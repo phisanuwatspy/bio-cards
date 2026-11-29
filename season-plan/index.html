@@ -56,7 +56,16 @@ h1{font-size:30px;line-height:1.1;margin:0;font-weight:700}
 .nav button{width:44px;height:44px;border-radius:12px;border:1.5px solid var(--line);background:var(--bg);color:var(--ink);font-size:20px;cursor:pointer}
 .note{margin:12px 0 0;padding:8px 12px;border-radius:10px;background:var(--pA);font-size:15px}
 ul.list{list-style:none;margin:12px 0 0;padding:0}
-.list li{display:grid;grid-template-columns:56px 5px minmax(0,1fr);gap:10px;padding:8px 0;border-top:1px solid var(--line)}
+.list li{border-top:1px solid var(--line)}
+.row{display:grid;grid-template-columns:26px 52px 5px minmax(0,1fr);gap:10px;align-items:start;padding:10px 0;min-height:44px;cursor:pointer}
+.row input{appearance:none;-webkit-appearance:none;width:24px;height:24px;margin:0;border:2px solid var(--mute);border-radius:6px;background:var(--bg);display:grid;place-content:center;cursor:pointer}
+.row input:checked{background:var(--green);border-color:var(--green)}
+.row input:checked::after{content:"✓";color:#fff;font-size:16px;font-weight:700;line-height:1}
+.row input:focus-visible{outline:3px solid var(--brick);outline-offset:2px}
+li.done .h,li.done .s,li.done .t{text-decoration:line-through;opacity:.55}
+.cnt{display:flex;gap:14px;flex-wrap:wrap;margin-top:10px;font-size:14px;color:var(--mute)}
+.cnt b{color:var(--ink);font-variant-numeric:tabular-nums}
+.d .ck{color:var(--green);font-weight:700;font-size:14px;line-height:1;margin-top:auto}
 .list li:first-child{border-top:0}
 .list .t{font-weight:700;font-size:15px;white-space:nowrap;font-variant-numeric:tabular-nums}
 .list .bar{border-radius:4px}
@@ -71,7 +80,7 @@ details ol{margin:6px 0 0;padding-left:22px}
 .legend i{width:12px;height:12px;border-radius:3px}
 .foot{margin-top:14px;font-size:13px;color:var(--mute)}
 @media(prefers-reduced-motion:no-preference){.day{animation:in .25s ease}@keyframes in{from{opacity:0;transform:translateY(6px)}}}
-@media(max-width:380px){h1{font-size:26px}.d .n{font-size:14px}.list li{grid-template-columns:50px 5px minmax(0,1fr);gap:8px}}
+@media(max-width:380px){h1{font-size:26px}.d .n{font-size:14px}.row{grid-template-columns:24px 46px 5px minmax(0,1fr);gap:8px}}
 </style>
 </head>
 <body>
@@ -81,7 +90,7 @@ details ol{margin:6px 0 0;padding-left:22px}
       <h1>Season Plan</h1>
       <div class="sub">29 พ.ย. 2026 → 27 ก.พ. 2027</div>
     </div>
-    <div class="ver">V.29 พ.ย.</div>
+    <div class="ver">V.29 พ.ย. 23:10</div>
   </header>
   <div class="prog"><i id="pbar"></i></div>
   <div class="progt" id="ptxt"></div>
@@ -160,6 +169,12 @@ function items(d){
 }
 function tag(d){const k=key(d);if(EXAM.has(k))return['สอบ','brick'];if(REST.has(k))return['พัก','gray'];if(k==='2027-1-6')return['เปิด','ink'];if(k==='2027-2-27')return['จบ','brick'];if(k==='2026-12-24')return['นอน','green'];if(READ.has(k))return['อ่าน','yellow'];return null}
 
+let DONE={};try{DONE=JSON.parse(localStorage.getItem('sp-done')||'{}')||{}}catch(e){DONE={}}
+const save=()=>{try{localStorage.setItem('sp-done',JSON.stringify(DONE))}catch(e){}};
+const iid=x=>x.t+'|'+x.h;
+const isDone=(d,x)=>(DONE[key(d)]||[]).includes(iid(x));
+function stat(d){const L=items(d).filter(x=>!x.opt);return{n:L.filter(x=>isDone(d,x)).length,t:L.length}}
+function weekPct(d){const mon=D(d.getFullYear(),d.getMonth(),d.getDate()-((d.getDay()+6)%7));let n=0,t=0;for(let i=0;i<7;i++){const x=D(mon.getFullYear(),mon.getMonth(),mon.getDate()+i);if(!inSeason(x))continue;const s=stat(x);n+=s.n;t+=s.t}return t?Math.round(n/t*100):0}
 const now=new Date(),today=D(now.getFullYear(),now.getMonth(),now.getDate());
 let sel=today<P0?P0:today>END?END:today;
 let mon=sel.getMonth()===11||sel.getMonth()===10?0:sel.getMonth()===0?1:2;
@@ -173,12 +188,12 @@ function renderCal(){
   let h='';
   for(let d=new Date(start);d<=stop;d=D(d.getFullYear(),d.getMonth(),d.getDate()+1)){
     const ok=inSeason(d),t=tag(d),L=ok?items(d):[];
-    const hasB=L.some(x=>x.c==='blue'),hasY=L.some(x=>x.c==='yellow');
+    const hasB=L.some(x=>x.c==='blue'),hasY=L.some(x=>x.c==='yellow'),st=ok?stat(d):{n:0,t:1},all=st.t&&st.n===st.t;
     const cls=['d',phase(d),d.getMonth()!==m?'other':'',ok?'':'off',+d===+sel?'sel':'',+d===+today?'today':''].join(' ');
     const lab=TH_D[d.getDay()]+' '+d.getDate()+' '+TH_M[d.getMonth()];
     h+='<button class="'+cls+'" data-k="'+(+d)+'" '+(ok?'':'disabled ')+'aria-label="'+lab+'"><span class="n">'+d.getDate()+'</span>'+
       (t&&ok?'<span class="tag" style="color:'+(t[1]==='ink'?'var(--ink)':C[t[1]])+'">'+t[0]+'</span>':'')+
-      '<span class="dots">'+(hasB?'<i style="background:var(--blue)"></i>':'')+(hasY?'<i style="background:var(--yellow)"></i>':'')+'</span></button>';
+      (all?'<span class="ck">✓</span>':'<span class="dots">'+(hasB?'<i style="background:var(--blue)"></i>':'')+(hasY?'<i style="background:var(--yellow)"></i>':'')+'</span>')+'</button>';
   }
   cal.innerHTML=h;
 }
@@ -187,15 +202,19 @@ function renderDay(){
   const names={A:'ช่วง A · ช่วงสอบ',B:'ช่วง B · ปิดเทอม',C:'ช่วง C · เปิดเทอม'};
   let h='<div class="dh nav"><button id="prev" aria-label="วันก่อนหน้า">‹</button><h2>'+(rel?rel+' · ':'')+TH_D[sel.getDay()]+' '+sel.getDate()+' '+TH_M[sel.getMonth()]+'<small>'+names[ph]+'</small></h2><button id="next" aria-label="วันถัดไป">›</button></div>';
   if(NOTE[k])h+='<p class="note">'+NOTE[k]+'</p>';
-  h+='<ul class="list">'+L.map(x=>'<li class="'+(x.opt?'opt':'')+'"><span class="t">'+x.t+'</span><span class="bar" style="background:'+C[x.c]+'"></span><span><span class="h">'+x.h+'</span>'+(x.s?'<br><span class="s">'+x.s+'</span>':'')+'</span></li>').join('')+'</ul>';
+  h+='<div class="cnt" id="cnt"></div>';
+  h+='<ul class="list">'+L.map(x=>{const dn=isDone(sel,x);return '<li class="'+(x.opt?'opt ':'')+(dn?'done':'')+'"><label class="row"><input type="checkbox" data-id="'+iid(x)+'"'+(dn?' checked':'')+' aria-label="'+x.h+'"><span class="t">'+x.t+'</span><span class="bar" style="background:'+C[x.c]+'"></span><span><span class="h">'+x.h+'</span>'+(x.s?'<br><span class="s">'+x.s+'</span>':'')+'</span></label></li>'}).join('')+'</ul>';
   if(sel.getDay()===0)h+='<details><summary>5 คำถาม Weekly check-in</summary><ol><li>Quest แต่ละอันเป็นยังไงบ้าง? 🟢🟡🔴</li><li>ทำตามตารางได้กี่ %?</li><li>ข้ามอะไรไปบ้าง เพราะอะไร? งานไม่ชัด กลัว หรือแค่ขี้เกียจเริ่ม?</li><li>สัปดาห์หน้าจะปรับอะไร 1 อย่าง?</li><li>จดตัวเลข tracking ลง Notes แล้วหรือยัง?</li></ol></details>';
   day.innerHTML=h;
+  counts();
   document.getElementById('prev').disabled=+sel<=+P0;
   document.getElementById('next').disabled=+sel>=+END;
 }
+function counts(){const s=stat(sel);document.getElementById('cnt').innerHTML='<span>วันนี้ทำแล้ว <b>'+s.n+'/'+s.t+'</b></span><span>สัปดาห์นี้ <b>'+weekPct(sel)+'%</b></span>'}
 function pick(d){if(!inSeason(d))return;sel=d;const m=d.getMonth();mon=m===11||m===10?0:m===0?1:2;renderCal();renderDay()}
 function step(n){pick(D(sel.getFullYear(),sel.getMonth(),sel.getDate()+n))}
 cal.addEventListener('click',e=>{const b=e.target.closest('.d');if(b&&!b.disabled)pick(new Date(+b.dataset.k))});
+day.addEventListener('change',e=>{const c=e.target;if(!c.dataset||!c.dataset.id)return;const k=key(sel),a=DONE[k]||[];DONE[k]=c.checked?[...new Set([...a,c.dataset.id])]:a.filter(v=>v!==c.dataset.id);if(!DONE[k].length)delete DONE[k];save();c.closest('li').classList.toggle('done',c.checked);counts();renderCal()});
 day.addEventListener('click',e=>{if(e.target.id==='prev')step(-1);if(e.target.id==='next')step(1)});
 tabs.forEach((b,i)=>b.addEventListener('click',()=>{mon=i;renderCal()}));
 document.addEventListener('keydown',e=>{if(e.target.closest&&e.target.closest('summary'))return;if(e.key==='ArrowLeft')step(-1);if(e.key==='ArrowRight')step(1)});
