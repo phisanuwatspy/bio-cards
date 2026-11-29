@@ -36,3 +36,11 @@
 
 - แก้ข้อมูลที่ `drug-detective/src/stems.js` (ui ที่ `src/template.html`)
 - Build: `python3 drug-detective/src/build.py "V.29 พ.ย."` (ตรวจข้อมูลแล้วสร้าง `drug-detective/index.html`) แล้ว bump `VERSION` ใน `drug-detective/sw.js`
+
+## Season Plan
+
+ปฏิทินแผน 90 วัน (29 พ.ย. 2026 → 27 ก.พ. 2027) แตะวันเพื่อดูตารางของวันนั้น
+
+เปิดใช้งาน: https://phisanuwatspy.github.io/bio-cards/season-plan/
+
+- แก้ข้อมูลที่ `season-plan/index.html` (ไฟล์เดียว: วันสอบ `EXAM`, วันอ่าน `READ`, โน้ต `NOTE`)
