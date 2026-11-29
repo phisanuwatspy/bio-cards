@@ -44,3 +44,4 @@
 เปิดใช้งาน: https://phisanuwatspy.github.io/bio-cards/season-plan/
 
 - แก้ข้อมูลที่ `season-plan/index.html` (ไฟล์เดียว: วันสอบ `EXAM`, วันอ่าน `READ`, โน้ต `NOTE`)
+- ติดตั้งเป็นแอปได้ (Add to Home Screen) · แก้แล้ว bump `VERSION` ใน `season-plan/sw.js`
