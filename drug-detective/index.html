@@ -1,0 +1,829 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#FAF5EC">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Drug Detective">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<title>Drug Detective · แกะ stem ชื่อยา</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Thai+Looped:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#FAF5EC;--card:#FFFDF8;--ink:#3A2E27;--mute:#7A6A5E;--line:#EADFCF;
+  --acc:#8C4A6B;--acc-soft:#F4E7EE;--acc-dark:#6A3350;
+  --ok:#5E8A4E;--ok-soft:#E6EFDF;--bad:#B8473A;--bad-soft:#F8E4DF;--warn:#D9A441;
+}
+*{box-sizing:border-box}
+html,body{margin:0;background:var(--bg);color:var(--ink)}
+body{font-family:'Noto Sans Thai Looped',system-ui,sans-serif;line-height:1.7;font-size:17px;-webkit-font-smoothing:antialiased}
+button{font:inherit;color:inherit;cursor:pointer;-webkit-tap-highlight-color:transparent}
+header{padding-top:env(safe-area-inset-top);position:sticky;top:0;z-index:20;background:rgba(250,245,236,.96);backdrop-filter:blur(6px);border-bottom:1px solid var(--line)}
+.top{max-width:820px;margin:0 auto;padding:12px 16px 2px;display:flex;align-items:baseline;gap:10px}
+.top h1{font-size:20px;margin:0;font-weight:700;color:var(--acc-dark)}
+.top .sub{font-size:13.5px;color:var(--mute);flex:1;min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.ver{font-size:11.5px;color:var(--mute);white-space:nowrap;flex:0 0 auto;margin-left:auto}
+nav{max-width:820px;margin:0 auto;display:flex;gap:6px;padding:8px 16px 10px;overflow-x:auto;scrollbar-width:none}
+nav::-webkit-scrollbar{display:none}
+nav button{flex:0 0 auto;border:1px solid var(--line);background:var(--card);border-radius:999px;padding:6px 16px;font-size:15px;white-space:nowrap}
+nav button.on{background:var(--acc);color:#fff;border-color:var(--acc)}
+main{max-width:820px;margin:0 auto;padding:16px max(16px,env(safe-area-inset-right)) calc(60px + env(safe-area-inset-bottom)) max(16px,env(safe-area-inset-left))}
+section.view{display:none;animation:fade .3s ease}
+section.view.on{display:block}
+@keyframes fade{from{opacity:0;transform:translateY(5px)}to{opacity:1;transform:none}}
+.card{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:18px;margin:0 0 14px}
+.lbl{font-size:13px;color:var(--mute)}
+.chips{display:flex;gap:6px;flex-wrap:wrap;padding:2px 0 12px}
+.chips::-webkit-scrollbar{display:none}
+.chip{flex:0 0 auto;border:1px solid var(--line);background:#fff;border-radius:999px;padding:4px 12px;font-size:14px;white-space:nowrap}
+.chip.on{background:var(--acc-soft);border-color:var(--acc);color:var(--acc-dark);font-weight:600}
+.btn{border:1px solid var(--line);background:#fff;border-radius:14px;padding:10px 18px;font-size:16px;transition:transform .12s}
+.btn:active{transform:scale(.97)}
+.btn.pri{background:var(--acc);color:#fff;border-color:var(--acc)}
+.btn.ok{background:var(--ok);color:#fff;border-color:var(--ok)}
+.btn.bad{background:var(--bad);color:#fff;border-color:var(--bad)}
+.row{display:flex;gap:10px;flex-wrap:wrap}
+.row .btn{flex:1 1 140px}
+.kbd{font-size:11.5px;opacity:.75;margin-left:6px}
+
+/* detective */
+.case{text-align:center;padding:26px 18px 22px}
+.case .sys{font-size:13px;color:var(--mute)}
+.drug{font-size:clamp(30px,7vw,46px);font-weight:700;letter-spacing:.01em;margin:6px 0 4px;word-break:break-word;line-height:1.3}
+mark{background:none;color:var(--acc);border-bottom:2px solid var(--acc)}
+.drug mark{border-bottom-width:3px}
+.think{font-size:15px;color:var(--mute);margin:6px 0 18px}
+.steps{list-style:none;margin:0;padding:0;text-align:left}
+.steps li{display:flex;gap:12px;padding:10px 0;border-top:1px dashed var(--line)}
+.steps li:first-child{border-top:0}
+.steps .n{flex:0 0 26px;height:26px;border-radius:50%;background:var(--acc-soft);color:var(--acc-dark);font-size:13px;font-weight:700;display:flex;align-items:center;justify-content:center;margin-top:2px}
+.steps .t{flex:1;min-width:0}
+.steps .k{font-size:12.5px;color:var(--mute);display:block}
+.stem-tag{font-weight:700;color:var(--acc-dark)}
+.trap{background:var(--bad-soft);border-radius:12px;padding:8px 12px;margin-top:4px}
+.progress{display:flex;align-items:center;gap:10px;font-size:14px;color:var(--mute);margin-bottom:12px}
+.bar{flex:1;height:8px;background:var(--line);border-radius:99px;overflow:hidden}
+.bar i{display:block;height:100%;background:var(--acc);border-radius:99px;transition:width .4s}
+
+/* time attack */
+.hud{display:flex;align-items:center;gap:10px;margin-bottom:12px;flex-wrap:wrap}
+.clock{font-size:28px;font-weight:700;font-variant-numeric:tabular-nums;min-width:92px}
+.clock.low{color:var(--bad)}
+.pill{border-radius:999px;padding:3px 12px;font-size:14px;background:var(--acc-soft);color:var(--acc-dark);white-space:nowrap}
+.pill.bad{background:var(--bad-soft);color:var(--bad)}
+.q{font-size:clamp(21px,4.4vw,27px);font-weight:700;text-align:center;margin:8px 0 18px;line-height:1.45;word-break:break-word}
+.q small{display:block;font-size:14px;font-weight:400;color:var(--mute)}
+.opts{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+@media (max-width:560px){.opts{grid-template-columns:1fr}}
+.opt{border:1.5px solid var(--line);background:#fff;border-radius:14px;padding:14px 14px;font-size:17px;text-align:left;display:flex;gap:10px;align-items:flex-start;line-height:1.45;transition:background .15s,border-color .15s}
+.opt .num{flex:0 0 24px;height:24px;border-radius:7px;background:var(--bg);font-size:13px;display:flex;align-items:center;justify-content:center;color:var(--mute);margin-top:1px}
+.opt span:last-child{flex:1;min-width:0;word-break:break-word}
+.opt.right{background:var(--ok-soft);border-color:var(--ok)}
+.opt.wrong{background:var(--bad-soft);border-color:var(--bad)}
+.opt:disabled{cursor:default}
+.big{font-size:40px;font-weight:700;font-variant-numeric:tabular-nums;line-height:1.2}
+.res-head{text-align:center;padding:24px 18px}
+.res-head .tag{display:inline-block;border-radius:999px;padding:4px 16px;font-weight:700;margin-bottom:8px}
+.tag.pass{background:var(--ok-soft);color:var(--ok)}
+.tag.fail{background:var(--bad-soft);color:var(--bad)}
+.tag.pb{background:#FBF1DE;color:#9A6B12;margin-left:6px}
+.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-top:14px}
+.stat{background:var(--bg);border-radius:12px;padding:10px 6px;text-align:center}
+.stat b{display:block;font-size:22px;font-variant-numeric:tabular-nums}
+.stat small{color:var(--mute);font-size:12.5px}
+.rv{border-top:1px dashed var(--line);padding:10px 0}
+.rv:first-of-type{border-top:0}
+.rv .d{font-weight:700}
+.rv .c{color:var(--acc-dark)}
+.rv .m{font-size:15px;color:var(--mute)}
+.hist{list-style:none;margin:8px 0 0;padding:0;font-size:15px}
+.hist li{display:flex;justify-content:space-between;gap:10px;padding:6px 0;border-top:1px solid var(--line)}
+.hist li:first-child{border-top:0}
+.dot{display:inline-block;width:8px;height:8px;border-radius:50%;margin-right:8px;vertical-align:middle}
+.rules{margin:6px 0 0;padding-left:20px;font-size:15.5px}
+
+/* library */
+.grp{margin:0 0 8px;font-size:14px;color:var(--mute);font-weight:600}
+.lib{list-style:none;margin:0 0 18px;padding:0}
+.lib li{border:1px solid var(--line);background:#fff;border-radius:14px;margin-bottom:8px;overflow:hidden}
+.lib summary{list-style:none;display:flex;gap:12px;align-items:baseline;padding:10px 14px;cursor:pointer}
+.lib summary::-webkit-details-marker{display:none}
+.lib .st{flex:0 0 auto;font-weight:700;color:var(--acc-dark);min-width:96px}
+.lib .cl{flex:1;min-width:0}
+.lib .cl small{display:block;color:var(--mute);font-size:13px}
+.lib .bx{flex:0 0 auto;font-size:12px;color:var(--mute)}
+.lib .body{padding:0 14px 12px;font-size:15.5px}
+.lib .body p{margin:6px 0}
+@media (max-width:520px){.top .sub{display:none}.lib .st{min-width:80px}.stats{gap:6px}}
+</style>
+</head>
+<body>
+<header>
+  <div class="top">
+    <h1>Drug Detective</h1>
+    <span class="sub">แกะ stem ชื่อยา → class → MOA</span>
+    <span class="ver">V.29 พ.ย.</span>
+  </div>
+  <nav id="tabs">
+    <button data-v="det" class="on">🔍 นักสืบ</button>
+    <button data-v="ta">⏱ Time-Attack</button>
+    <button data-v="lib">📚 คลัง Stem</button>
+  </nav>
+</header>
+<main>
+  <div class="chips" id="sysChips"></div>
+
+  <!-- DETECTIVE -->
+  <section class="view on" id="v-det">
+    <div class="progress"><span id="detMastered"></span><div class="bar"><i id="detBar"></i></div></div>
+    <div class="card case" id="detCard"></div>
+  </section>
+
+  <!-- TIME ATTACK -->
+  <section class="view" id="v-ta">
+    <div id="taBox"></div>
+  </section>
+
+  <!-- LIBRARY -->
+  <section class="view" id="v-lib">
+    <div id="libBox"></div>
+  </section>
+</main>
+
+<script>
+// Drug stems data for Drug Detective. Edit here, then run: python3 drug-detective/src/build.py
+const SYS = [
+  {id:'cv',   short:'หัวใจ · เลือด', name:'หัวใจ · หลอดเลือด · เลือด'},
+  {id:'endo', short:'ต่อมไร้ท่อ', name:'ต่อมไร้ท่อ · เบาหวาน · กระดูก'},
+  {id:'gi',   short:'ทางเดินอาหาร', name:'ทางเดินอาหาร'},
+  {id:'resp', short:'หายใจ · แพ้', name:'ทางเดินหายใจ · แพ้'},
+  {id:'inf',  short:'ยาต้านเชื้อ', name:'ยาต้านเชื้อ'},
+  {id:'cns',  short:'สมอง · ประสาท', name:'สมอง · ประสาท'},
+  {id:'pain', short:'ปวด · ยาชา', name:'ปวด · ยาชา · คลายกล้ามเนื้อ'},
+  {id:'onc',  short:'มะเร็ง', name:'มะเร็ง · ภูมิคุ้มกัน'}
+];
+
+const STEMS = [
+// ───── CV ─────
+{id:'olol',s:'-olol',sys:'cv',cls:'β-blocker',th:'ปิดกั้นตัวรับ β',m:['olol'],
+ ex:['Propranolol','Metoprolol','Atenolol','Bisoprolol'],
+ moa:'Block β1 ที่หัวใจ → ↓HR, ↓contractility, ↓renin → BP ลด',
+ hook:'A–M (Atenolol, Bisoprolol, Metoprolol) มักเลือก β1 · N–Z (Nadolol, Propranolol, Timolol) ไม่เลือก',
+ trap:'Labetalol, Carvedilol ชื่อคล้ายกัน แต่ block ทั้ง α1 + β',cf:['alol','osin','terol']},
+{id:'alol',s:'-alol / -dilol',sys:'cv',cls:'α1 + β blocker',th:'ปิดกั้นทั้ง α1 และ β',m:['alol','dilol'],
+ ex:['Labetalol','Carvedilol'],
+ moa:'Block β (↓HR) + α1 (หลอดเลือดขยาย) → BP ลด',
+ hook:'มี a / di แทรกหน้า -lol = ได้ฤทธิ์ α เพิ่ม',
+ trap:'Labetalol ใช้ในหญิงตั้งครรภ์ความดันสูง · Carvedilol ใช้ใน heart failure',cf:['olol','osin']},
+{id:'pril',s:'-pril',sys:'cv',cls:'ACE inhibitor',th:'ยับยั้งเอนไซม์ ACE',m:['pril'],
+ ex:['Enalapril','Captopril','Lisinopril','Ramipril'],
+ moa:'ยับยั้ง ACE → ↓Angiotensin II (หลอดเลือดขยาย, ↓aldosterone) + ↑bradykinin',
+ hook:'bradykinin สะสม → ไอแห้ง (dry cough), angioedema',
+ trap:'ห้ามใช้ในหญิงตั้งครรภ์ (teratogenic) · Enalapril เป็น prodrug → enalaprilat',cf:['sartan','kiren']},
+{id:'sartan',s:'-sartan',sys:'cv',cls:'Angiotensin receptor blocker',th:'ปิดกั้นตัวรับ angiotensin II (AT1)',m:['sartan'],
+ ex:['Losartan','Valsartan','Telmisartan','Candesartan'],
+ moa:'Block AT1 receptor → Angiotensin II ออกฤทธิ์ไม่ได้ → หลอดเลือดขยาย, ↓aldosterone',
+ hook:'ไม่ยุ่งกับ bradykinin → ไม่ไอ จึงใช้แทน -pril',
+ trap:'ห้ามใช้ในหญิงตั้งครรภ์เหมือน -pril',cf:['pril','kiren']},
+{id:'dipine',s:'-dipine',sys:'cv',cls:'Dihydropyridine CCB',th:'ปิดกั้นช่อง Ca²⁺ กลุ่ม DHP',m:['dipine'],
+ ex:['Amlodipine','Nifedipine','Felodipine'],
+ moa:'Block L-type Ca²⁺ channel ที่ vascular smooth muscle → หลอดเลือดแดงขยาย',
+ root:'di-hydro-pyridine = วง pyridine ที่เติม H 2 ตัว',
+ hook:'ออกฤทธิ์ที่หลอดเลือด > หัวใจ → ข้อเท้าบวม, reflex tachycardia',
+ trap:'-apine (Clozapine, Olanzapine) = ยาจิตเวช · Verapamil, Diltiazem เป็น CCB ที่ไม่มี stem นี้',cf:['apine','peridol']},
+{id:'kiren',s:'-kiren',sys:'cv',cls:'Direct renin inhibitor',th:'ยับยั้ง renin โดยตรง',m:['kiren'],
+ ex:['Aliskiren'],
+ moa:'ยับยั้ง renin → angiotensinogen ไม่ถูกเปลี่ยนเป็น Ang I → RAAS ทั้งสายลดลง',
+ hook:'kiren ≈ renin',
+ trap:'ห้ามใช้คู่ ACEI / ARB ในผู้ป่วยเบาหวาน',cf:['pril','sartan']},
+{id:'statin',s:'-statin',sys:'cv',cls:'HMG-CoA reductase inhibitor',th:'ยาลดไขมันกลุ่ม statin',m:['statin'],
+ ex:['Atorvastatin','Simvastatin','Rosuvastatin','Pravastatin'],
+ moa:'ยับยั้ง HMG-CoA reductase (ขั้นจำกัดอัตราการสร้าง cholesterol) → ตับเพิ่ม LDL receptor → ↓LDL',
+ hook:'ตับสร้าง cholesterol ตอนกลางคืน → statin t½ สั้น (Simvastatin) กินก่อนนอน',
+ trap:'Nystatin = ยาต้านเชื้อรา (ตั้งชื่อตาม New York State) · ADR: myopathy',cf:['fibrate','fungin']},
+{id:'fibrate',s:'-fibrate',sys:'cv',cls:'PPAR-α agonist',th:'ยาลดไขมันกลุ่ม fibrate',m:['fibrate'],
+ ex:['Fenofibrate','Bezafibrate'],
+ moa:'กระตุ้น PPAR-α → ↑lipoprotein lipase → ↓triglyceride มาก, ↑HDL',
+ root:'มาจาก fibric acid',
+ trap:'Gemfibrozil เป็น fibrate แต่ไม่มี stem · ใช้คู่ statin → ↑myopathy',cf:['statin','glitazone']},
+{id:'xaban',s:'-xaban',sys:'cv',cls:'Direct factor Xa inhibitor',th:'ยับยั้ง factor Xa โดยตรง',m:['xaban'],
+ ex:['Rivaroxaban','Apixaban','Edoxaban'],
+ moa:'จับ factor Xa โดยตรง (ไม่ต้องพึ่ง antithrombin) → ↓thrombin → ไม่เกิดลิ่มเลือด',
+ root:'X-a-ban = ban factor Xa',
+ trap:'Fondaparinux ยับยั้ง Xa ทางอ้อมผ่าน antithrombin',cf:['gatran','parin','grel']},
+{id:'gatran',s:'-gatran',sys:'cv',cls:'Direct thrombin inhibitor',th:'ยับยั้ง thrombin (IIa) โดยตรง',m:['gatran'],
+ ex:['Dabigatran'],
+ moa:'จับ thrombin โดยตรง → fibrinogen ไม่ถูกเปลี่ยนเป็น fibrin',
+ hook:'gatran ≈ thrombin',
+ trap:'ยาแก้ฤทธิ์คือ Idarucizumab (-mab)',cf:['xaban','parin']},
+{id:'parin',s:'-parin',sys:'cv',cls:'Low molecular weight heparin',th:'heparin โมเลกุลเล็ก (LMWH)',m:['parin'],
+ ex:['Enoxaparin','Dalteparin','Tinzaparin'],
+ moa:'เสริมฤทธิ์ antithrombin → ยับยั้ง factor Xa มากกว่า thrombin',
+ root:'hepar (กรีก) = ตับ เพราะสกัด heparin ได้จากตับครั้งแรก',
+ trap:'Heparin (UFH) ยับยั้ง Xa ≈ IIa และติดตามด้วย aPTT · ADR: HIT',cf:['xaban','gatran']},
+{id:'grel',s:'-grel',sys:'cv',cls:'P2Y12 inhibitor',th:'ต้านเกล็ดเลือด ปิดตัวรับ ADP',m:['grel'],
+ ex:['Clopidogrel','Prasugrel','Ticagrelor'],
+ moa:'Block P2Y12 (ADP receptor) บนเกล็ดเลือด → GP IIb/IIIa ไม่ถูกกระตุ้น → เกล็ดเลือดไม่เกาะกัน',
+ hook:'grel ← aggregation (การเกาะกลุ่ม)',
+ trap:'Clopidogrel เป็น prodrug ต้องผ่าน CYP2C19 · Ticagrelor จับแบบ reversible',cf:['xaban','teplase']},
+{id:'teplase',s:'-teplase',sys:'cv',cls:'Tissue plasminogen activator',th:'ยาละลายลิ่มเลือด',m:['teplase'],
+ ex:['Alteplase','Tenecteplase','Reteplase'],
+ moa:'เปลี่ยน plasminogen → plasmin → ย่อย fibrin ในลิ่มเลือด',
+ root:'-plase ← plasminogen activator',
+ trap:'ต่างจาก anticoagulant: ละลายลิ่มที่เกิดแล้ว · ADR: เลือดออก',cf:['parin','xaban']},
+{id:'semide',s:'-semide',sys:'cv',cls:'Loop diuretic',th:'ยาขับปัสสาวะกลุ่ม loop',m:['semide'],
+ ex:['Furosemide','Torsemide'],
+ moa:'ยับยั้ง Na⁺-K⁺-2Cl⁻ cotransporter (NKCC2) ที่ thick ascending limb → ขับน้ำแรงที่สุด',
+ hook:'loop ขับ Ca²⁺ ออก · thiazide เก็บ Ca²⁺ ไว้',
+ trap:'Bumetanide เป็น loop แต่ไม่มี stem · ADR: ↓K⁺, ototoxicity',cf:['thiazide','zolamide']},
+{id:'thiazide',s:'-thiazide',sys:'cv',cls:'Thiazide diuretic',th:'ยาขับปัสสาวะกลุ่ม thiazide',m:['thiazide'],
+ ex:['Hydrochlorothiazide','Chlorothiazide'],
+ moa:'ยับยั้ง Na⁺-Cl⁻ cotransporter ที่ distal convoluted tubule',
+ root:'thia = กำมะถัน (S) ในวง benzothiadiazine',
+ trap:'Chlorthalidone, Indapamide = thiazide-like ไม่มี stem · ADR: ↓K⁺, ↑uric acid',cf:['semide','zolamide']},
+{id:'osin',s:'-osin',sys:'cv',cls:'α1-blocker',th:'ปิดกั้นตัวรับ α1',m:['osin'],
+ ex:['Prazosin','Doxazosin','Terazosin','Tamsulosin'],
+ moa:'Block α1 ที่หลอดเลือดและต่อมลูกหมาก → หลอดเลือดขยาย, ปัสสาวะคล่อง (BPH)',
+ hook:'First-dose hypotension → เริ่มยาก่อนนอน',
+ trap:'Tamsulosin เลือก α1A (ต่อมลูกหมาก) → ใช้ BPH มากกว่าลดความดัน',cf:['olol','alol']},
+{id:'afil',s:'-afil',sys:'cv',cls:'PDE5 inhibitor',th:'ยับยั้ง phosphodiesterase-5',m:['afil'],
+ ex:['Sildenafil','Tadalafil','Vardenafil'],
+ moa:'ยับยั้ง PDE5 → cGMP ไม่ถูกทำลาย → smooth muscle คลาย หลอดเลือดขยาย',
+ trap:'ห้ามใช้ร่วมกับ nitrate → ความดันตกรุนแรง',cf:['osin']},
+{id:'zolamide',s:'-zolamide',sys:'cv',cls:'Carbonic anhydrase inhibitor',th:'ยับยั้งเอนไซม์ carbonic anhydrase',m:['zolamide'],
+ ex:['Acetazolamide','Dorzolamide','Brinzolamide'],
+ moa:'ยับยั้ง CA ที่ proximal tubule → ขับ HCO₃⁻ · ที่ตา → ↓aqueous humor',
+ root:'(thiadi)azole + sulfonamide',
+ hook:'ใช้ต้อหิน (glaucoma), altitude sickness',
+ trap:'ADR: metabolic acidosis',cf:['thiazide','semide']},
+// ───── ENDO ─────
+{id:'gliflozin',s:'-gliflozin',sys:'endo',cls:'SGLT2 inhibitor',th:'ยับยั้งตัวขนส่ง SGLT2 ที่ไต',m:['gliflozin'],
+ ex:['Empagliflozin','Dapagliflozin','Canagliflozin'],
+ moa:'Block SGLT2 ที่ proximal tubule → glucose ไม่ถูกดูดกลับ → ขับทิ้งทางปัสสาวะ',
+ root:'gli (glucose) + phlorizin (สารจากเปลือกต้นแอปเปิลที่ยับยั้ง SGLT)',
+ trap:'ADR: ติดเชื้อทางเดินปัสสาวะ / อวัยวะเพศ, euglycemic DKA',cf:['gliptin','glitazone','gli']},
+{id:'gliptin',s:'-gliptin',sys:'endo',cls:'DPP-4 inhibitor',th:'ยับยั้งเอนไซม์ DPP-4',m:['gliptin'],
+ ex:['Sitagliptin','Vildagliptin','Linagliptin'],
+ moa:'ยับยั้ง DPP-4 → incretin (GLP-1, GIP) อยู่นานขึ้น → ↑insulin เมื่อน้ำตาลสูง',
+ hook:'Linagliptin ไม่ต้องปรับขนาดตามไต',
+ trap:'ใช้เดี่ยวไม่ทำให้น้ำตาลต่ำ',cf:['gliflozin','glutide','gli']},
+{id:'glitazone',s:'-glitazone',sys:'endo',cls:'PPAR-γ agonist',th:'กลุ่ม thiazolidinedione (TZD)',m:['glitazone'],
+ ex:['Pioglitazone','Rosiglitazone'],
+ moa:'กระตุ้น PPAR-γ ใน adipose tissue → ↑insulin sensitivity',
+ root:'gli + thiazolidinedione',
+ trap:'ADR: บวมน้ำ, heart failure แย่ลง · PPAR-α = fibrate',cf:['fibrate','gli']},
+{id:'gli',s:'gli-',sys:'endo',cls:'Sulfonylurea',th:'ยากระตุ้นการหลั่ง insulin',m:['gli'],pre:true,
+ ex:['Glipizide','Gliclazide','Glimepiride','Glibenclamide'],
+ moa:'ปิด K⁺-ATP channel บน β-cell → depolarize → Ca²⁺ เข้า → หลั่ง insulin',
+ hook:'ขึ้นต้น gli- และไม่ได้ลงท้าย -gliptin / -gliflozin / -glitazone',
+ trap:'ADR: hypoglycemia, น้ำหนักขึ้น',cf:['gliptin','gliflozin','glitazone']},
+{id:'glutide',s:'-glutide',sys:'endo',cls:'GLP-1 receptor agonist',th:'กระตุ้นตัวรับ GLP-1',m:['glutide'],
+ ex:['Liraglutide','Semaglutide','Dulaglutide'],
+ moa:'เลียนแบบ GLP-1 → ↑insulin ตามระดับน้ำตาล, ↓glucagon, กระเพาะบีบช้า อิ่มนาน',
+ root:'-tide = peptide (โปรตีนสายสั้น) → ส่วนใหญ่ต้องฉีด',
+ trap:'Semaglutide มีแบบกินด้วย · ADR: คลื่นไส้',cf:['gliptin','gli']},
+{id:'formin',s:'-formin',sys:'endo',cls:'Biguanide',th:'ยาเบาหวานกลุ่ม biguanide',m:['formin'],
+ ex:['Metformin'],
+ moa:'กระตุ้น AMPK → ↓gluconeogenesis ที่ตับ, ↑insulin sensitivity',
+ trap:'ADR: lactic acidosis (ระวังไตเสื่อม), ท้องเสีย · ใช้เดี่ยวไม่ทำให้น้ำตาลต่ำ',cf:['gli','glitazone']},
+{id:'sone',s:'-sone / -olone',sys:'endo',cls:'Corticosteroid',th:'ยาสเตียรอยด์ (glucocorticoid)',m:['sone','olone'],
+ ex:['Prednisolone','Dexamethasone','Hydrocortisone','Triamcinolone'],
+ moa:'จับ glucocorticoid receptor → เข้านิวเคลียส → ↓การสร้าง cytokine และ prostaglandin → ต้านอักเสบ',
+ trap:'-sterone (Testosterone, Progesterone) = ฮอร์โมนเพศ · Spironolactone = ยาขับปัสสาวะ',cf:['dronate']},
+{id:'dronate',s:'-dronate',sys:'endo',cls:'Bisphosphonate',th:'ยารักษากระดูกพรุน',m:['dronate'],
+ ex:['Alendronate','Risedronate','Ibandronate','Zoledronate'],
+ moa:'เกาะ hydroxyapatite ในกระดูก → osteoclast กลืนเข้าไป → ยับยั้ง farnesyl pyrophosphate synthase → osteoclast ตาย',
+ hook:'กินตอนท้องว่าง น้ำเปล่าเต็มแก้ว นั่งตัวตรง 30 นาที (กันหลอดอาหารอักเสบ)',
+ trap:'ADR: osteonecrosis of the jaw',cf:['sone']},
+// ───── GI ─────
+{id:'prazole',s:'-prazole',sys:'gi',cls:'Proton pump inhibitor',th:'ยับยั้งปั๊มโปรตอน',m:['prazole'],
+ ex:['Omeprazole','Esomeprazole','Lansoprazole','Pantoprazole'],
+ moa:'prodrug ถูกกระตุ้นในกรด → จับ H⁺/K⁺-ATPase แบบ irreversible → ลดกรดได้มากที่สุด',
+ root:'(benz)imid-azole',
+ hook:'กินก่อนอาหารเช้า 30–60 นาที (ปั๊มทำงานตอนกินอาหาร)',
+ trap:'Aripiprazole (-piprazole) = ยาจิตเวช',cf:['tidine','apine','conazole']},
+{id:'tidine',s:'-tidine',sys:'gi',cls:'H2 receptor antagonist',th:'ปิดกั้นตัวรับ histamine H2',m:['tidine'],
+ ex:['Famotidine','Cimetidine','Nizatidine'],
+ moa:'Block H2 ที่ parietal cell → ↓การหลั่งกรด',
+ hook:'-tidine = Tummy (H2 · กระเพาะ) · -tadine = H1 (แพ้)',
+ trap:'Cimetidine ยับยั้ง CYP หลายตัว → drug interaction เยอะ',cf:['tadine','prazole']},
+{id:'setron',s:'-setron',sys:'gi',cls:'5-HT3 antagonist',th:'ยาแก้อาเจียนกลุ่ม 5-HT3',m:['setron'],
+ ex:['Ondansetron','Granisetron','Palonosetron'],
+ moa:'Block 5-HT3 ที่ CTZ และ vagal afferent ในลำไส้ → ระงับอาเจียน',
+ hook:'se-tron ← serotonin',
+ trap:'ADR: QT prolongation, ท้องผูก · -triptan = 5-HT1B/1D agonist',cf:['triptan','oxetine']},
+// ───── RESP ─────
+{id:'terol',s:'-terol',sys:'resp',cls:'β2 agonist',th:'กระตุ้นตัวรับ β2 · ขยายหลอดลม',m:['terol'],
+ ex:['Salmeterol','Formoterol','Albuterol','Indacaterol'],
+ moa:'กระตุ้น β2 → ↑cAMP → กล้ามเนื้อหลอดลมคลาย',
+ hook:'Salmeterol, Formoterol = LABA (ออกฤทธิ์ยาว)',
+ trap:'Salbutamol (ชื่อ INN ของ Albuterol) ไม่มี stem นี้ · ADR: มือสั่น, ↓K⁺',cf:['olol','tropium']},
+{id:'lukast',s:'-lukast',sys:'resp',cls:'Leukotriene receptor antagonist',th:'ปิดกั้นตัวรับ leukotriene',m:['lukast'],
+ ex:['Montelukast','Zafirlukast'],
+ moa:'Block CysLT1 receptor → ลดหลอดลมหดตัวและการอักเสบ',
+ hook:'luk ← leukotriene · ast ← asthma',
+ trap:'Zileuton ยับยั้ง 5-lipoxygenase (การสร้าง) ไม่ใช่ receptor',cf:['terol','tropium']},
+{id:'tropium',s:'-tropium',sys:'resp',cls:'Inhaled antimuscarinic',th:'ยาต้าน muscarinic แบบสูด',m:['tropium'],
+ ex:['Ipratropium','Tiotropium'],
+ moa:'Block M3 ที่หลอดลม → หลอดลมขยาย, ↓เสมหะ',
+ root:'atropine + -ium (quaternary ammonium มีประจุ → ดูดซึมเข้าร่างกายน้อย)',
+ hook:'Ipratropium = SAMA · Tiotropium = LAMA',
+ trap:'Atropine (ไม่มี -ium) เข้าสมองได้',cf:['terol','stigmine']},
+{id:'tadine',s:'-tadine',sys:'resp',cls:'H1 antihistamine',th:'ยาแก้แพ้ ปิดตัวรับ H1',m:['tadine'],
+ ex:['Loratadine','Desloratadine'],
+ moa:'Block H1 → ลดคัน น้ำมูก ผื่นลมพิษ',
+ hook:'Loratadine = รุ่น 2 ผ่านเข้าสมองน้อย ง่วงน้อย',
+ trap:'Amantadine = ยาต้านไวรัส / Parkinson · -tidine = H2',cf:['tidine','setron']},
+// ───── INF ─────
+{id:'cillin',s:'-cillin',sys:'inf',cls:'Penicillin',th:'ยาปฏิชีวนะกลุ่ม penicillin',m:['cillin'],
+ ex:['Amoxicillin','Ampicillin','Cloxacillin','Piperacillin'],
+ moa:'จับ penicillin-binding protein (PBP) → ยับยั้ง transpeptidation สร้าง cell wall → แบคทีเรียแตก',
+ root:'Penicillium (ราที่ค้นพบ) ← penicillus = พู่กันเล็ก',
+ trap:'β-lactamase ทำลายได้ → คู่ clavulanate · แพ้ข้ามกับ cephalosporin ได้',cf:['cef','penem']},
+{id:'cef',s:'cef- / ceph-',sys:'inf',cls:'Cephalosporin',th:'ยาปฏิชีวนะกลุ่ม cephalosporin',m:['ceph','cef'],pre:true,
+ ex:['Ceftriaxone','Cefazolin','Cephalexin','Cefepime'],
+ moa:'β-lactam จับ PBP → ยับยั้ง cell wall (ทน β-lactamase มากกว่า penicillin)',
+ root:'Cephalosporium (ราที่ค้นพบ)',
+ hook:'รุ่นสูงขึ้น → ครอบคลุม Gram-negative มากขึ้น',
+ trap:'Ceftriaxone ห้ามให้ร่วมกับ Ca²⁺ ในทารกแรกเกิด (ตกตะกอน)',cf:['cillin','penem']},
+{id:'penem',s:'-penem',sys:'inf',cls:'Carbapenem',th:'β-lactam กลุ่ม carbapenem',m:['penem'],
+ ex:['Meropenem','Imipenem','Ertapenem'],
+ moa:'จับ PBP ยับยั้ง cell wall · ทน β-lactamase ส่วนใหญ่ → spectrum กว้างที่สุด',
+ hook:'ยาสำรองสำหรับเชื้อดื้อยา',
+ trap:'Imipenem ต้องคู่ Cilastatin (กันไตทำลายยา) · ADR: ชัก',cf:['cillin','cef']},
+{id:'thromycin',s:'-thromycin',sys:'inf',cls:'Macrolide',th:'ยาปฏิชีวนะกลุ่ม macrolide',m:['thromycin'],
+ ex:['Azithromycin','Clarithromycin','Erythromycin'],
+ moa:'จับ ribosome 50S → ยับยั้ง translocation → แบคทีเรียสร้างโปรตีนไม่ได้',
+ root:'erythro = แดง · mykes (กรีก) = รา',
+ trap:'Vancomycin = glycopeptide, Clindamycin = lincosamide แม้ลงท้าย -mycin · ADR: QT prolongation',cf:['micin','cycline']},
+{id:'micin',s:'-micin / -kacin',sys:'inf',cls:'Aminoglycoside',th:'ยาปฏิชีวนะกลุ่ม aminoglycoside',m:['micin','kacin'],
+ ex:['Gentamicin','Amikacin','Netilmicin'],
+ moa:'จับ ribosome 30S → อ่านรหัสผิด (misreading) → โปรตีนผิดปกติ → แบคทีเรียตาย',
+ root:'-micin = จากเชื้อ Micromonospora',
+ hook:'พิษ 2 ที่: ไต + หู (nephro / ototoxicity)',
+ trap:'Tobramycin, Streptomycin เป็น aminoglycoside แต่ลงท้าย -mycin',cf:['thromycin','cycline']},
+{id:'floxacin',s:'-floxacin',sys:'inf',cls:'Fluoroquinolone',th:'ยาปฏิชีวนะกลุ่ม fluoroquinolone',m:['floxacin'],
+ ex:['Ciprofloxacin','Levofloxacin','Moxifloxacin','Norfloxacin'],
+ moa:'ยับยั้ง DNA gyrase + topoisomerase IV → DNA แบคทีเรียแตก',
+ root:'flox = fluorine (F) ในโครงสร้าง',
+ trap:'ADR: เอ็นอักเสบ / ขาด, QT prolongation · ห้ามกินพร้อม Ca²⁺ / Mg²⁺ / Fe (chelation)',cf:['cycline','thromycin']},
+{id:'cycline',s:'-cycline',sys:'inf',cls:'Tetracycline',th:'ยาปฏิชีวนะกลุ่ม tetracycline',m:['cycline'],
+ ex:['Doxycycline','Minocycline','Tigecycline'],
+ moa:'จับ ribosome 30S → กัน aminoacyl-tRNA เกาะ → หยุดสร้างโปรตีน',
+ root:'tetra = 4 · cycl = วง → โครงสร้าง 4 วง',
+ trap:'ห้ามในเด็ก < 8 ปีและหญิงตั้งครรภ์ (ฟันเหลือง) · ห้ามกินพร้อมนม (chelation)',cf:['micin','thromycin']},
+{id:'sulfa',s:'sulfa-',sys:'inf',cls:'Sulfonamide',th:'ยาปฏิชีวนะกลุ่ม sulfonamide',m:['sulfa'],pre:true,
+ ex:['Sulfamethoxazole','Sulfadiazine'],
+ moa:'เลียนแบบ PABA → ยับยั้ง dihydropteroate synthase → แบคทีเรียสร้าง folate ไม่ได้',
+ hook:'คู่ Trimethoprim = Co-trimoxazole (บล็อก 2 ขั้นในสาย folate)',
+ trap:'ADR: SJS / TEN, แพ้ sulfa',cf:['nidazole']},
+{id:'nidazole',s:'-nidazole',sys:'inf',cls:'Nitroimidazole',th:'ยาฆ่าเชื้อ anaerobe และโปรโตซัว',m:['nidazole'],
+ ex:['Metronidazole','Tinidazole'],
+ moa:'กลุ่ม nitro ถูก reduce ในเชื้อ anaerobe → free radical ทำลาย DNA',
+ root:'ni(tro) + (im)idazole',
+ trap:'ห้ามดื่มแอลกอฮอล์ (disulfiram-like reaction) · ลิ้นรับรสโลหะ',cf:['conazole','bendazole']},
+{id:'conazole',s:'-conazole',sys:'inf',cls:'Azole antifungal',th:'ยาต้านเชื้อรากลุ่ม azole',m:['conazole'],
+ ex:['Fluconazole','Itraconazole','Ketoconazole','Voriconazole'],
+ moa:'ยับยั้ง lanosterol 14α-demethylase (CYP51) → เชื้อราสร้าง ergosterol ไม่ได้ → เยื่อหุ้มเซลล์รั่ว',
+ hook:'ยับยั้ง CYP3A4 ของคนด้วย → drug interaction เยอะ',
+ trap:'Omeprazole, Metronidazole ลงท้าย -azole แต่ไม่ใช่ยาเชื้อรา',cf:['fungin','nidazole','prazole']},
+{id:'fungin',s:'-fungin',sys:'inf',cls:'Echinocandin',th:'ยาต้านเชื้อรากลุ่ม echinocandin',m:['fungin'],
+ ex:['Caspofungin','Micafungin','Anidulafungin'],
+ moa:'ยับยั้ง β-1,3-glucan synthase → ผนังเซลล์เชื้อราสร้างไม่ได้',
+ hook:'เซลล์คนไม่มีผนังเซลล์ → พิษต่ำ',
+ trap:'ให้ทาง IV เท่านั้น',cf:['conazole']},
+{id:'ciclovir',s:'-ciclovir',sys:'inf',cls:'Anti-herpes antiviral',th:'ยาต้านไวรัสเริม / งูสวัด',m:['ciclovir','cyclovir'],
+ ex:['Acyclovir','Valacyclovir','Ganciclovir'],
+ moa:'ถูก viral thymidine kinase เติม phosphate → ยับยั้ง viral DNA polymerase + chain termination',
+ root:'a-cyclo = ไม่มีวง (น้ำตาลไม่ครบวง) → ต่อสาย DNA ไม่ได้',
+ hook:'ถูกกระตุ้นเฉพาะในเซลล์ที่ติดเชื้อ',
+ trap:'Valacyclovir = prodrug ดูดซึมดีกว่า · Ganciclovir ใช้กับ CMV',cf:['vudine','navir','amivir']},
+{id:'navir',s:'-navir',sys:'inf',cls:'HIV protease inhibitor',th:'ยับยั้งเอนไซม์ protease ของ HIV',m:['navir'],
+ ex:['Ritonavir','Lopinavir','Darunavir','Atazanavir'],
+ moa:'ยับยั้ง HIV protease → ตัด polyprotein ไม่ได้ → ไวรัสใหม่ไม่สมบูรณ์',
+ hook:'Ritonavir ยับยั้ง CYP3A4 แรง → ใช้ boost ยาตัวอื่น',
+ trap:'ADR: ไขมัน / น้ำตาลผิดปกติ, lipodystrophy',cf:['vudine','amivir']},
+{id:'amivir',s:'-amivir',sys:'inf',cls:'Neuraminidase inhibitor',th:'ยาต้านไข้หวัดใหญ่',m:['amivir'],
+ ex:['Oseltamivir','Zanamivir','Peramivir'],
+ moa:'ยับยั้ง neuraminidase → ไวรัสใหม่หลุดออกจากเซลล์ไม่ได้',
+ hook:'ได้ผลดีถ้าเริ่มภายใน 48 ชม. หลังมีอาการ',
+ trap:'Oseltamivir = prodrug ชนิดกิน · Zanamivir = ชนิดสูด',cf:['navir','ciclovir']},
+{id:'vudine',s:'-vudine',sys:'inf',cls:'Nucleoside reverse transcriptase inhibitor',th:'ยาต้าน HIV กลุ่ม NRTI',m:['vudine'],
+ ex:['Zidovudine','Lamivudine','Stavudine'],
+ moa:'เลียนแบบ nucleoside → ยับยั้ง reverse transcriptase + chain termination',
+ hook:'Lamivudine ใช้ทั้ง HIV และ HBV',
+ trap:'Tenofovir, Abacavir เป็น NRTI แต่ไม่มี stem · Zidovudine: กดไขกระดูก',cf:['ciclovir','navir']},
+{id:'bendazole',s:'-bendazole',sys:'inf',cls:'Benzimidazole anthelmintic',th:'ยาถ่ายพยาธิ',m:['bendazole'],
+ ex:['Albendazole','Mebendazole'],
+ moa:'จับ β-tubulin ของพยาธิ → microtubule ไม่เกิด → ดูด glucose ไม่ได้ ตาย',
+ root:'benz + imidazole',
+ trap:'ห้ามในหญิงตั้งครรภ์ไตรมาสแรก',cf:['nidazole','conazole']},
+// ───── CNS ─────
+{id:'azepam',s:'-azepam / -azolam',sys:'cns',cls:'Benzodiazepine',th:'ยาคลายกังวล / นอนหลับ',m:['azepam','azolam'],
+ ex:['Diazepam','Lorazepam','Clonazepam','Alprazolam','Midazolam'],
+ moa:'Positive allosteric modulator ของ GABA-A → ↑ความถี่การเปิด Cl⁻ channel → neuron hyperpolarize',
+ root:'di-azepine = วง 7 เหลี่ยมที่มี N 2 ตัว',
+ hook:'ยาแก้พิษ: Flumazenil',
+ trap:'Zolpidem (Z-drug) จับ BZD site แต่โครงสร้างไม่ใช่ BZD',cf:['barbital','apine']},
+{id:'barbital',s:'-barbital',sys:'cns',cls:'Barbiturate',th:'ยากดประสาทกลุ่ม barbiturate',m:['barbital'],
+ ex:['Phenobarbital','Pentobarbital'],
+ moa:'จับ GABA-A → ↑ระยะเวลาการเปิด Cl⁻ channel (ขนาดสูงเปิดเองได้โดยไม่ต้องมี GABA)',
+ root:'barbituric acid',
+ trap:'ไม่มียาแก้พิษเฉพาะ · Phenobarbital เหนี่ยวนำ CYP แรง',cf:['azepam']},
+{id:'oxetine',s:'-oxetine',sys:'cns',cls:'SSRI',th:'ยาต้านเศร้ากลุ่ม SSRI',m:['oxetine'],
+ ex:['Fluoxetine','Paroxetine'],
+ moa:'ยับยั้ง serotonin transporter (SERT) → 5-HT ใน synapse เพิ่ม',
+ hook:'ใช้ 2–4 สัปดาห์กว่าจะเห็นผล',
+ trap:'Duloxetine = SNRI, Atomoxetine = NRI (ADHD) แม้ลงท้ายเหมือนกัน · Sertraline, Citalopram เป็น SSRI ไม่มี stem',cf:['triptyline','setron']},
+{id:'triptyline',s:'-triptyline / -ipramine',sys:'cns',cls:'Tricyclic antidepressant',th:'ยาต้านเศร้ากลุ่ม TCA',m:['triptyline','ipramine'],
+ ex:['Amitriptyline','Nortriptyline','Imipramine','Clomipramine'],
+ moa:'ยับยั้ง reuptake ของ NE + 5-HT · ยัง block M, H1, α1 ด้วย',
+ hook:'block M → ปากแห้ง ท้องผูก · H1 → ง่วง · α1 → หน้ามืด',
+ trap:'Overdose อันตราย: arrhythmia (block Na⁺ channel)',cf:['oxetine','triptan']},
+{id:'peridol',s:'-peridol',sys:'cns',cls:'Typical antipsychotic',th:'ยาต้านโรคจิตรุ่นแรก',m:['peridol'],
+ ex:['Haloperidol','Droperidol'],
+ moa:'Block D2 ใน mesolimbic pathway อย่างแรง',
+ root:'peridol ← วง piperidine',
+ hook:'block D2 ที่ nigrostriatal → EPS (ตัวแข็ง สั่น)',
+ trap:'ADR: EPS, ↑prolactin, NMS',cf:['apine']},
+{id:'apine',s:'-apine',sys:'cns',cls:'Atypical antipsychotic',th:'ยาต้านโรคจิตรุ่นสอง',m:['apine'],
+ ex:['Clozapine','Olanzapine','Quetiapine'],
+ moa:'Block 5-HT2A + D2 → EPS น้อยกว่ารุ่นแรก',
+ root:'-apine ← วง (di)azepine',
+ hook:'Olanzapine, Clozapine → น้ำหนักขึ้น น้ำตาลสูง',
+ trap:'-dipine (Amlodipine) = CCB · Clozapine: agranulocytosis ต้องเจาะเลือด · Aripiprazole = atypical แบบ D2 partial agonist',cf:['peridol','dipine']},
+{id:'triptan',s:'-triptan',sys:'cns',cls:'5-HT1B/1D agonist',th:'ยาแก้ไมเกรนกลุ่ม triptan',m:['triptan'],
+ ex:['Sumatriptan','Rizatriptan','Zolmitriptan'],
+ moa:'กระตุ้น 5-HT1B (หลอดเลือดสมองหด) + 5-HT1D (↓ปล่อย CGRP) → หยุดปวดไมเกรน',
+ root:'tryptamine (5-HT = 5-hydroxytryptamine)',
+ trap:'ห้ามในโรคหลอดเลือดหัวใจ · ใช้ตอนปวด ไม่ใช่ป้องกัน',cf:['setron','triptyline']},
+{id:'stigmine',s:'-stigmine',sys:'cns',cls:'Cholinesterase inhibitor',th:'ยับยั้งเอนไซม์ acetylcholinesterase',m:['stigmine'],
+ ex:['Neostigmine','Pyridostigmine','Physostigmine','Rivastigmine'],
+ moa:'ยับยั้ง AChE → ACh สะสม → กระตุ้น muscarinic + nicotinic',
+ root:'Physostigma venenosum (ถั่ว Calabar ต้นกำเนิด)',
+ hook:'Pyridostigmine → myasthenia gravis · Rivastigmine → Alzheimer',
+ trap:'Neostigmine (quaternary) ไม่เข้าสมอง · Physostigmine เข้าได้ → แก้พิษ anticholinergic',cf:['tropium','curonium']},
+// ───── PAIN ─────
+{id:'profen',s:'-profen',sys:'pain',cls:'Non-selective NSAID',th:'ยาต้านอักเสบ NSAID',m:['profen'],
+ ex:['Ibuprofen','Ketoprofen','Flurbiprofen'],
+ moa:'ยับยั้ง COX-1 + COX-2 → ↓prostaglandin → ลดปวด ไข้ อักเสบ',
+ root:'pro(pionic acid) + phen(yl)',
+ hook:'COX-1 ปกป้องกระเพาะ → ยับยั้งแล้วกัดกระเพาะ',
+ trap:'Naproxen (-proxen) ก็กลุ่มเดียวกัน · ADR: แผลในกระเพาะ, ไตเสื่อม',cf:['coxib']},
+{id:'coxib',s:'-coxib',sys:'pain',cls:'COX-2 selective inhibitor',th:'NSAID เลือก COX-2',m:['coxib'],
+ ex:['Celecoxib','Etoricoxib','Parecoxib'],
+ moa:'ยับยั้ง COX-2 เป็นหลัก → ต้านอักเสบโดยกัดกระเพาะน้อยกว่า',
+ root:'COX-2 + -ib (inhibitor)',
+ trap:'เสี่ยงหัวใจ / หลอดเลือด (↓PGI₂ แต่ TXA₂ ยังอยู่)',cf:['profen']},
+{id:'caine',s:'-caine',sys:'pain',cls:'Local anesthetic',th:'ยาชาเฉพาะที่',m:['caine'],
+ ex:['Lidocaine','Bupivacaine','Procaine','Benzocaine'],
+ moa:'Block voltage-gated Na⁺ channel จากด้านในเซลล์ → กระแสประสาทไม่ผ่าน',
+ root:'จาก cocaine (ต้น coca)',
+ hook:'มีตัว i สองตัวในชื่อ = amide (Lidocaine, Bupivacaine) · ตัวเดียว = ester (Procaine)',
+ trap:'Bupivacaine: พิษต่อหัวใจสูง · Lidocaine ใช้เป็น antiarrhythmic ได้ด้วย',cf:['curonium']},
+{id:'curonium',s:'-curonium / -curium',sys:'pain',cls:'Neuromuscular blocker',th:'ยาคลายกล้ามเนื้อขณะดมยา',m:['curonium','curium'],
+ ex:['Rocuronium','Vecuronium','Atracurium','Cisatracurium'],
+ moa:'แย่งจับ nicotinic (Nm) receptor ที่ neuromuscular junction → กล้ามเนื้อลายอ่อนแรง',
+ root:'curare (ยาพิษลูกดอกของชนพื้นเมืองอเมริกาใต้)',
+ hook:'แก้ฤทธิ์ด้วย Neostigmine หรือ Sugammadex (จับ Rocuronium)',
+ trap:'Succinylcholine = depolarizing ไม่มี stem นี้',cf:['stigmine','caine']},
+// ───── ONC ─────
+{id:'mab',s:'-mab',sys:'onc',cls:'Monoclonal antibody',th:'แอนติบอดีโคลนเดียว',m:['mab'],
+ ex:['Rituximab','Adalimumab','Trastuzumab','Infliximab'],
+ moa:'จับเป้าหมายเฉพาะ (receptor, cytokine, แอนติเจนบนเซลล์) → ปิดสัญญาณ หรือให้ภูมิคุ้มกันทำลาย',
+ root:'m-a-b = monoclonal antibody',
+ hook:'-ximab = chimeric (หนู + คน) · -zumab = humanized · -umab = human',
+ trap:'เป็นโปรตีน → ต้องฉีด',cf:['tinib']},
+{id:'tinib',s:'-tinib',sys:'onc',cls:'Tyrosine kinase inhibitor',th:'ยับยั้ง tyrosine kinase (ยามุ่งเป้า)',m:['tinib'],
+ ex:['Imatinib','Gefitinib','Erlotinib'],
+ moa:'แย่งจับ ATP site ของ tyrosine kinase → ตัดสัญญาณการแบ่งเซลล์มะเร็ง',
+ root:'ti (tyrosine kinase) + nib (inhibitor)',
+ hook:'Imatinib → BCR-ABL ใน CML',
+ trap:'เป็นยาเม็ด ต่างจาก -mab ที่ต้องฉีด',cf:['mab','platin']},
+{id:'platin',s:'-platin',sys:'onc',cls:'Platinum agent',th:'ยาเคมีบำบัดกลุ่มแพลทินัม',m:['platin'],
+ ex:['Cisplatin','Carboplatin','Oxaliplatin'],
+ moa:'จับ DNA เกิด cross-link → DNA จำลองตัวไม่ได้ → apoptosis',
+ root:'platin = platinum (Pt)',
+ hook:'Cisplatin: พิษไต + หู + คลื่นไส้รุนแรง',
+ trap:'Oxaliplatin: ปลายประสาทชาเมื่อโดนความเย็น',cf:['rubicin','tecan']},
+{id:'rubicin',s:'-rubicin',sys:'onc',cls:'Anthracycline',th:'ยาเคมีบำบัดกลุ่ม anthracycline',m:['rubicin'],
+ ex:['Doxorubicin','Daunorubicin','Epirubicin'],
+ moa:'แทรกตัวใน DNA (intercalation) + ยับยั้ง topoisomerase II + สร้าง free radical',
+ root:'ruber (ละติน) = แดง → ยาสีแดง ปัสสาวะสีแดง',
+ trap:'ADR สำคัญ: cardiotoxicity (จำกัดขนาดยาสะสม) · ป้องกันด้วย Dexrazoxane',cf:['platin','tecan']},
+{id:'tecan',s:'-tecan',sys:'onc',cls:'Topoisomerase I inhibitor',th:'ยับยั้ง topoisomerase I',m:['tecan'],
+ ex:['Irinotecan','Topotecan'],
+ moa:'ล็อก topoisomerase I กับ DNA → DNA สายเดี่ยวแตก',
+ root:'จาก camptothecin (ต้น Camptotheca)',
+ trap:'Irinotecan: ท้องเสียรุนแรง · Etoposide ยับยั้ง topo II',cf:['rubicin','platin']}
+];
+
+
+const BYID = Object.fromEntries(STEMS.map(s => [s.id, s]));
+const SYSNAME = Object.fromEntries(SYS.map(s => [s.id, s.name]));
+const RUN_N = 20, RUN_MS = 10 * 60 * 1000, MAX_WRONG = 2;
+
+// ---- storage (safe) ----
+const store = {
+  get(k, d){ try{ const v = localStorage.getItem('dd.' + k); return v == null ? d : JSON.parse(v); }catch(e){ return d; } },
+  set(k, v){ try{ localStorage.setItem('dd.' + k, JSON.stringify(v)); }catch(e){} }
+};
+let box = store.get('box', {});           // stem id -> 0..4 (Leitner box)
+let sysFilter = store.get('sys', 'all');
+let view = 'det';
+
+// ---- helpers ----
+const $ = id => document.getElementById(id);
+const rnd = a => a[Math.floor(Math.random() * a.length)];
+const shuffle = a => { a = a.slice(); for(let i = a.length - 1; i > 0; i--){ const j = Math.floor(Math.random() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; } return a; };
+const pool = () => sysFilter === 'all' ? STEMS : STEMS.filter(s => s.sys === sysFilter);
+const fmt = ms => { const s = Math.max(0, Math.round(ms / 1000)); return Math.floor(s / 60) + ':' + String(s % 60).padStart(2, '0'); };
+const esc = t => String(t).replace(/[&<>"]/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+
+function mark(name, st){
+  const low = name.toLowerCase();
+  let best = null;
+  for(const p of st.m){
+    const i = st.pre ? (low.startsWith(p) ? 0 : -1) : low.lastIndexOf(p);
+    if(i >= 0 && (!best || p.length > best[1])) best = [i, p.length];
+  }
+  if(!best) return esc(name);
+  const [i, n] = best;
+  return esc(name.slice(0, i)) + '<mark>' + esc(name.slice(i, i + n)) + '</mark>' + esc(name.slice(i + n));
+}
+
+// ---- system chips ----
+function renderChips(){
+  const items = [{id:'all', short:'ทั้งหมด'}].concat(SYS);
+  $('sysChips').innerHTML = items.map(s => {
+    const n = s.id === 'all' ? STEMS.length : STEMS.filter(x => x.sys === s.id).length;
+    return `<button class="chip${sysFilter === s.id ? ' on' : ''}" data-s="${s.id}">${esc(s.short)} · ${n}</button>`;
+  }).join('');
+  $('sysChips').style.display = view === 'lib' ? 'flex' : (taState && taState.running ? 'none' : 'flex');
+}
+$('sysChips').addEventListener('click', e => {
+  const b = e.target.closest('.chip'); if(!b) return;
+  sysFilter = b.dataset.s; store.set('sys', sysFilter);
+  renderChips(); detCur = null; renderDet(); renderTAStart(); renderLib();
+});
+
+// ---- tabs ----
+$('tabs').addEventListener('click', e => {
+  const b = e.target.closest('button'); if(!b) return;
+  if(taState && taState.running && b.dataset.v !== 'ta' && !confirmLeave()) return;
+  view = b.dataset.v;
+  document.querySelectorAll('#tabs button').forEach(x => x.classList.toggle('on', x === b));
+  document.querySelectorAll('.view').forEach(x => x.classList.toggle('on', x.id === 'v-' + view));
+  renderChips();
+  if(view === 'lib') renderLib();
+  if(view === 'det') renderDet();
+  window.scrollTo(0, 0);
+});
+function confirmLeave(){ stopRun(true); return true; }
+
+// ================= DETECTIVE =================
+let detCur = null, detOpen = false, detLast = null;
+function pickStem(){
+  const p = pool();
+  const w = p.map(s => { const b = box[s.id]; return (b == null ? 4 : 5 - b) * (s.id === detLast ? 0.15 : 1); });
+  let r = Math.random() * w.reduce((a, b) => a + b, 0);
+  for(let i = 0; i < p.length; i++){ r -= w[i]; if(r <= 0) return p[i]; }
+  return p[p.length - 1];
+}
+function nextCase(){
+  const st = pickStem();
+  detCur = {st, drug: rnd(st.ex)}; detOpen = false; detLast = st.id;
+  renderDet();
+}
+function renderDetProgress(){
+  const p = pool(), m = p.filter(s => (box[s.id] || 0) >= 3).length;
+  $('detMastered').textContent = `เชี่ยวชาญ ${m}/${p.length} stem`;
+  $('detBar').style.width = (p.length ? m / p.length * 100 : 0) + '%';
+}
+function renderDet(){
+  renderDetProgress();
+  if(!detCur || !pool().includes(detCur.st)){ nextCase(); return; }
+  const {st, drug} = detCur;
+  const others = st.ex.filter(x => x !== drug);
+  let h = `<div class="sys">${esc(SYSNAME[st.sys])}</div>
+    <div class="drug">${detOpen ? mark(drug, st) : esc(drug)}</div>`;
+  if(!detOpen){
+    h += `<div class="think">คิดในหัวก่อน: stem คืออะไร → กลุ่มยาอะไร → ออกฤทธิ์ยังไง</div>
+      <div class="row"><button class="btn pri" id="detReveal">เปิดเฉลย<span class="kbd">Space</span></button></div>`;
+  } else {
+    h += `<ol class="steps" style="margin-top:14px">
+      <li><span class="n">1</span><span class="t"><span class="k">Stem · รากศัพท์</span><span class="stem-tag">${esc(st.s)}</span>${st.root ? ' — ' + esc(st.root) : ''}</span></li>
+      <li><span class="n">2</span><span class="t"><span class="k">Class · กลุ่มยา</span><b>${esc(st.cls)}</b> · ${esc(st.th)}</span></li>
+      <li><span class="n">3</span><span class="t"><span class="k">MOA · กลไก</span>${esc(st.moa)}</span></li>
+      ${st.hook ? `<li><span class="n">4</span><span class="t"><span class="k">จำง่าย</span>${esc(st.hook)}</span></li>` : ''}
+      ${st.trap ? `<li><span class="n">!</span><span class="t"><span class="k">หลุมพราง</span><div class="trap">${esc(st.trap)}</div></span></li>` : ''}
+      ${others.length ? `<li><span class="n">+</span><span class="t"><span class="k">ตัวอื่นใน stem นี้</span>${others.map(esc).join(', ')}</span></li>` : ''}
+    </ol>
+    <div class="row" style="margin-top:14px">
+      <button class="btn bad" data-g="0">ทายผิด<span class="kbd">2</span></button>
+      <button class="btn ok" data-g="1">ทายถูก<span class="kbd">1</span></button>
+    </div>`;
+  }
+  $('detCard').innerHTML = h;
+}
+function detGrade(ok){
+  const id = detCur.st.id;
+  box[id] = ok ? Math.min(4, (box[id] || 0) + 1) : 0;
+  store.set('box', box);
+  nextCase();
+}
+$('detCard').addEventListener('click', e => {
+  if(e.target.closest('#detReveal')){ detOpen = true; renderDet(); return; }
+  const g = e.target.closest('[data-g]'); if(g) detGrade(g.dataset.g === '1');
+});
+
+// ================= TIME ATTACK =================
+let taState = null, taTimer = null;
+const runKey = () => 'runs.' + sysFilter;
+
+function distractStems(st, n){
+  const out = [], seen = new Set([st.id]);
+  const add = s => { if(s && !seen.has(s.id) && out.length < n){ seen.add(s.id); out.push(s); } };
+  shuffle(st.cf || []).slice(0, 2).forEach(id => add(BYID[id]));
+  shuffle(STEMS.filter(s => s.sys === st.sys)).forEach(add);
+  shuffle(STEMS).forEach(add);
+  return out;
+}
+function makeQ(st){
+  const drug = rnd(st.ex);
+  const ds = distractStems(st, 3);
+  if(Math.random() < 0.7){
+    const opts = shuffle([st, ...ds]).map(s => ({t: s.cls, ok: s === st}));
+    return {st, drug, kind:'A', q:`<small>ยานี้อยู่กลุ่มไหน</small>${esc(drug)}`, opts};
+  }
+  const opts = shuffle([{t: drug, ok: true}, ...ds.map(s => ({t: rnd(s.ex), ok: false}))]);
+  return {st, drug, kind:'B', q:`<small>ข้อใดเป็น</small>${esc(st.cls)}`, opts};
+}
+function buildRun(){
+  const p = pool(); let order = [];
+  while(order.length < RUN_N) order = order.concat(shuffle(p));
+  order = order.slice(0, RUN_N);
+  for(let i = 1; i < order.length; i++) if(order[i] === order[i - 1] && p.length > 1){ const j = (i + 1) % order.length; [order[i], order[j]] = [order[j], order[i]]; }
+  return order.map(makeQ);
+}
+function renderTAStart(){
+  if(taState && taState.running) return;
+  const runs = store.get(runKey(), []);
+  const passes = runs.filter(r => r.pass);
+  const pb = passes.length ? Math.min(...passes.map(r => r.t)) : null;
+  const scope = sysFilter === 'all' ? 'ทั้งหมด' : SYSNAME[sysFilter];
+  let h = `<div class="card">
+    <div class="lbl">ด่าน · ${esc(scope)}</div>
+    <ul class="rules">
+      <li>${RUN_N} ข้อ ภายใน 10 นาที</li>
+      <li>ผิดได้ไม่เกิน ${MAX_WRONG} ข้อ ถึงจะผ่าน</li>
+      <li>เวลาที่ผ่านด่านเร็วที่สุด = สถิติของคุณ</li>
+    </ul>
+    <div class="stats">
+      <div class="stat"><b>${pb != null ? fmt(pb) : '–'}</b><small>สถิติดีสุด</small></div>
+      <div class="stat"><b>${passes.length}</b><small>ผ่านแล้ว</small></div>
+      <div class="stat"><b>${runs.length}</b><small>เล่นทั้งหมด</small></div>
+    </div>
+    <div class="row" style="margin-top:16px"><button class="btn pri" id="taGo">เริ่มจับเวลา<span class="kbd">Enter</span></button></div>
+  </div>`;
+  if(runs.length){
+    h += `<div class="card"><div class="lbl">5 รอบล่าสุด</div><ul class="hist">` +
+      runs.slice(-5).reverse().map(r => `<li><span><span class="dot" style="background:${r.pass ? 'var(--ok)' : 'var(--bad)'}"></span>${new Date(r.at).toLocaleDateString('th-TH', {day:'numeric', month:'short'})} · ${r.pass ? 'ผ่าน' : 'ไม่ผ่าน'}</span><span>${fmt(r.t)} · ผิด ${r.w}</span></li>`).join('') +
+      `</ul></div>`;
+  }
+  $('taBox').innerHTML = h;
+}
+function startRun(){
+  taState = {qs: buildRun(), i: 0, wrong: 0, start: Date.now(), running: true, lock: false, missed: []};
+  renderChips(); renderQ();
+  taTimer = setInterval(tick, 200);
+}
+function tick(){
+  if(!taState || !taState.running) return;
+  const left = RUN_MS - (Date.now() - taState.start);
+  const c = $('taClock');
+  if(c){ c.textContent = fmt(left); c.classList.toggle('low', left < 60000); }
+  if(left <= 0) finishRun('time');
+}
+function renderQ(){
+  const s = taState, q = s.qs[s.i];
+  const left = MAX_WRONG - s.wrong;
+  $('taBox').innerHTML = `<div class="card">
+    <div class="hud">
+      <span class="clock" id="taClock">${fmt(RUN_MS - (Date.now() - s.start))}</span>
+      <span class="pill">ข้อ ${s.i + 1}/${RUN_N}</span>
+      <span class="pill${left < 0 ? ' bad' : ''}">${left >= 0 ? 'ผิดได้อีก ' + left : 'เกินแล้ว ' + (-left)}</span>
+    </div>
+    <div class="bar" style="margin-bottom:6px"><i style="width:${s.i / RUN_N * 100}%"></i></div>
+    <div class="q">${q.q}</div>
+    <div class="opts">${q.opts.map((o, k) => `<button class="opt" data-k="${k}"><span class="num">${k + 1}</span><span>${esc(o.t)}</span></button>`).join('')}</div>
+    <div class="row" style="margin-top:16px"><button class="btn" id="taQuit">ยอมแพ้</button></div>
+  </div>`;
+  tick();
+}
+function answer(k){
+  const s = taState; if(!s || !s.running || s.lock) return;
+  const q = s.qs[s.i], ok = q.opts[k].ok;
+  s.lock = true;
+  const btns = document.querySelectorAll('.opt');
+  btns.forEach((b, j) => { b.disabled = true; if(q.opts[j].ok) b.classList.add('right'); });
+  if(!ok){ btns[k].classList.add('wrong'); s.wrong++; s.missed.push({q, pick: q.opts[k].t}); }
+  setTimeout(() => {
+    s.lock = false; s.i++;
+    if(s.i >= RUN_N) finishRun(false); else renderQ();
+  }, ok ? 380 : 1100);
+}
+function stopRun(silent){
+  clearInterval(taTimer);
+  if(taState) taState.running = false;
+  taState = null;
+  if(silent) renderTAStart();
+}
+function finishRun(reason){
+  const s = taState; if(!s) return;
+  clearInterval(taTimer); s.running = false;
+  const t = Math.min(RUN_MS, Date.now() - s.start);
+  const timeout = !!reason;
+  const unanswered = RUN_N - s.i;
+  const wrongTotal = s.wrong + unanswered;
+  const pass = !timeout && s.wrong <= MAX_WRONG;
+  const runs = store.get(runKey(), []);
+  const prevPB = runs.filter(r => r.pass).reduce((m, r) => Math.min(m, r.t), Infinity);
+  const isPB = pass && t < prevPB;
+  runs.push({t, w: wrongTotal, pass, at: Date.now()});
+  store.set(runKey(), runs.slice(-50));
+  // wrong stems go back to box 0 for Detective
+  s.missed.forEach(m => { box[m.q.st.id] = 0; }); store.set('box', box);
+  taState = null; renderChips();
+
+  let h = `<div class="card res-head">
+    <span class="tag ${pass ? 'pass' : 'fail'}">${pass ? 'ผ่านด่าน' : reason === 'time' ? 'หมดเวลา' : reason === 'quit' ? 'ยอมแพ้' : 'ไม่ผ่าน'}</span>${isPB ? '<span class="tag pb">สถิติใหม่</span>' : ''}
+    <div class="big">${fmt(t)}</div>
+    <div class="lbl">${isFinite(prevPB) ? 'สถิติเดิม ' + fmt(prevPB) : 'ยังไม่มีสถิติเดิม'}</div>
+    <div class="stats">
+      <div class="stat"><b>${s.i - s.wrong}</b><small>ถูก</small></div>
+      <div class="stat"><b>${s.wrong}</b><small>ผิด</small></div>
+      <div class="stat"><b>${unanswered}</b><small>ไม่ได้ตอบ</small></div>
+    </div>
+    <div class="row" style="margin-top:16px"><button class="btn" id="taHome">กลับหน้าด่าน</button><button class="btn pri" id="taGo">เล่นอีกรอบ</button></div>
+  </div>`;
+  if(s.missed.length){
+    h += `<div class="card"><div class="lbl" style="margin-bottom:4px">ทวนข้อที่ผิด (ส่ง stem เหล่านี้ไปทวนในโหมดนักสืบแล้ว)</div>` +
+      s.missed.map(m => `<div class="rv">
+        <div class="d">${mark(m.q.drug, m.q.st)} <span class="lbl">· ${esc(m.q.st.s)}</span></div>
+        <div class="c">${esc(m.q.st.cls)} · ${esc(m.q.st.th)}</div>
+        <div class="m">ตอบ: ${esc(m.pick)}</div>
+        <div class="m">${esc(m.q.st.moa)}</div>
+      </div>`).join('') + `</div>`;
+  }
+  $('taBox').innerHTML = h;
+  renderDetProgress();
+}
+$('taBox').addEventListener('click', e => {
+  if(e.target.closest('#taGo')) return startRun();
+  if(e.target.closest('#taHome')) return renderTAStart();
+  if(e.target.closest('#taQuit')) return finishRun('quit');
+  const o = e.target.closest('.opt'); if(o) answer(+o.dataset.k);
+});
+
+// ================= LIBRARY =================
+function renderLib(){
+  const groups = SYS.filter(g => sysFilter === 'all' || g.id === sysFilter);
+  $('libBox').innerHTML = groups.map(g => {
+    const list = STEMS.filter(s => s.sys === g.id);
+    return `<div class="grp">${esc(g.name)}</div><ul class="lib">` + list.map(s => {
+      const b = box[s.id];
+      return `<li><details><summary><span class="st">${esc(s.s)}</span><span class="cl">${esc(s.cls)}<small>${esc(s.th)}</small></span><span class="bx">${b == null ? '' : (b >= 3 ? '✓' : '•'.repeat(b + 1))}</span></summary>
+        <div class="body">
+          <p><b>ตัวอย่าง</b> ${s.ex.map(x => mark(x, s)).join(', ')}</p>
+          <p><b>MOA</b> ${esc(s.moa)}</p>
+          ${s.root ? `<p><b>รากศัพท์</b> ${esc(s.root)}</p>` : ''}
+          ${s.hook ? `<p><b>จำง่าย</b> ${esc(s.hook)}</p>` : ''}
+          ${s.trap ? `<p class="trap"><b>หลุมพราง</b> ${esc(s.trap)}</p>` : ''}
+        </div></details></li>`;
+    }).join('') + `</ul>`;
+  }).join('');
+}
+
+// ---- keyboard (Mac) ----
+document.addEventListener('keydown', e => {
+  if(e.metaKey || e.ctrlKey || e.altKey) return;
+  if(view === 'det'){
+    if(e.code === 'Space' && !detOpen){ e.preventDefault(); detOpen = true; renderDet(); }
+    else if(detOpen && e.key === '1') detGrade(true);
+    else if(detOpen && e.key === '2') detGrade(false);
+  } else if(view === 'ta'){
+    if(taState && taState.running && /^[1-4]$/.test(e.key)) answer(+e.key - 1);
+    else if(!taState && e.key === 'Enter' && $('taGo')){ e.preventDefault(); startRun(); }
+  }
+});
+
+renderChips(); renderDet(); renderTAStart(); renderLib();
+if('serviceWorker' in navigator) navigator.serviceWorker.register('sw.js').catch(() => {});
+</script>
+</body>
+</html>

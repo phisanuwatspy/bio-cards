@@ -27,3 +27,12 @@
 เปิดใช้งาน: https://phisanuwatspy.github.io/bio-cards/music-final/
 
 - แก้เนื้อหาที่ `music-final/index.html` (ไฟล์เดียว) แล้ว bump `VERSION` ใน `music-final/sw.js`
+
+## Drug Detective
+
+เกมนักสืบแกะ stem ชื่อยา (66 stem, ~200 ยา) + Time-Attack 20 ข้อ / 10 นาที / ผิดได้ไม่เกิน 2 พร้อมบันทึกสถิติ
+
+เปิดใช้งาน: https://phisanuwatspy.github.io/bio-cards/drug-detective/
+
+- แก้ข้อมูลที่ `drug-detective/src/stems.js` (ui ที่ `src/template.html`)
+- Build: `python3 drug-detective/src/build.py "V.29 พ.ย."` (ตรวจข้อมูลแล้วสร้าง `drug-detective/index.html`) แล้ว bump `VERSION` ใน `drug-detective/sw.js`
