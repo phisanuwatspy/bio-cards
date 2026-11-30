@@ -1,0 +1,253 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Mind map</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Thai+Looped:wght@400;500;600;700&display=swap">
+<style>
+:root{--bg:#F2F5FA;--surface:#FFFFFF;--ink:#1B2535;--muted:#5D6B80;--line:#DCE3EE;--soft:#E6EDF7;--brand:#2B5A9A;--a:#2B5A9A;
+  --ff:"IBM Plex Sans Thai Looped","IBM Plex Sans Thai",-apple-system,BlinkMacSystemFont,sans-serif}
+*{box-sizing:border-box}
+html,body{margin:0;height:100%;background:var(--bg);color:var(--ink);font:15px/1.5 var(--ff);-webkit-text-size-adjust:100%;-webkit-tap-highlight-color:transparent}
+.app{display:grid;grid-template-rows:auto 1fr;height:100%}
+.top{display:flex;flex-wrap:wrap;align-items:center;gap:8px;padding:10px 14px;border-bottom:1px solid var(--line);background:var(--surface)}
+.ttl{display:flex;flex-direction:column;margin-right:auto;min-width:0}
+.ttl small{font-size:12px;color:var(--muted);letter-spacing:.02em}
+.ttl b{font-size:17px;line-height:1.25;color:var(--a)}
+.seg{display:inline-flex;background:var(--soft);border-radius:12px;padding:3px}
+.seg button,.btn{all:unset;cursor:pointer;font:500 13.5px/1 var(--ff);padding:8px 12px;border-radius:9px;color:var(--muted);white-space:nowrap}
+.seg button[aria-pressed="true"]{background:var(--surface);color:var(--ink);box-shadow:0 1px 3px rgba(27,37,53,.14)}
+.btn{background:var(--surface);border:1px solid var(--line);color:var(--ink)}
+.btn[aria-pressed="true"]{background:color-mix(in srgb,var(--a) 10%,#fff);border-color:var(--a);color:var(--a)}
+.leaf.hid rect{fill:color-mix(in srgb,var(--a) 4%,#fff);stroke-dasharray:5 4}
+.btn:focus-visible,.seg button:focus-visible{outline:2px solid var(--a);outline-offset:2px}
+.tools{display:flex;gap:6px;flex-wrap:wrap}
+.wrap{position:relative;overflow:auto;-webkit-overflow-scrolling:touch;touch-action:pan-x pan-y;display:grid}
+svg{display:block;margin:auto}
+.ed{fill:none;stroke-width:2.4;stroke-linecap:round;opacity:.55}
+.nd{cursor:pointer}
+.nd rect{stroke-width:1.5}
+.nd text{font-family:var(--ff);dominant-baseline:middle}
+.nd:focus{outline:none}.nd:focus-visible rect{stroke-width:3}
+.nd.sel rect{stroke-width:3}
+.leaf rect{fill:#fff}
+.tog{font:700 13px var(--ff)}
+.hint{position:fixed;left:12px;bottom:12px;transition:opacity .4s;font-size:12px;color:var(--muted);background:rgba(255,255,255,.85);padding:4px 10px;border-radius:8px;pointer-events:none}
+.panel{position:fixed;right:14px;bottom:14px;width:min(380px,calc(100vw - 28px));max-height:min(60vh,520px);overflow:auto;background:var(--surface);border:1px solid var(--line);border-radius:18px;box-shadow:0 18px 40px -20px rgba(27,37,53,.45);padding:16px 18px 14px;z-index:10}
+.panel[hidden]{display:none}
+.panel .k{font-size:12px;font-weight:600;letter-spacing:.04em;color:var(--pc,var(--a))}
+.panel h3{margin:2px 0 6px;font-size:18px;line-height:1.35}
+.panel p{margin:0 0 8px;font-size:15px}
+.panel ul{margin:6px 0 8px;padding-left:18px}
+.panel li{margin:0 0 6px;font-size:14px}
+.panel .src{font-size:12.5px;color:var(--muted)}
+.panel .x{all:unset;cursor:pointer;position:absolute;top:10px;right:10px;width:30px;height:30px;display:grid;place-items:center;border-radius:9px;color:var(--muted);font-size:20px}
+.panel .go{all:unset;cursor:pointer;display:inline-block;margin-top:6px;padding:8px 12px;border-radius:10px;background:var(--pc,var(--a));color:#fff;font-weight:600;font-size:14px}
+@media (max-width:640px){
+  .top{padding:8px 10px}.ttl b{font-size:15.5px}
+  .seg button,.btn{padding:7px 10px;font-size:13px}
+  .panel{left:10px;right:10px;width:auto;bottom:10px;max-height:52vh}
+}
+</style>
+</head>
+<body>
+<div class="app">
+  <div class="top">
+    <div class="ttl"><small id="kick">MIND MAP</small><b id="ttl">Mind map</b></div>
+    <div class="seg" role="group" aria-label="ขอบเขต"><button type="button" id="vCh" aria-pressed="true">บทนี้</button><button type="button" id="vAll" aria-pressed="false">รวม 4 บท</button></div>
+    <div class="tools">
+      <button type="button" class="btn" id="bBlank" aria-pressed="false">Blank-Sheet</button>
+      <button type="button" class="btn" id="bNote" aria-pressed="false">แสดงคำอธิบาย</button>
+      <button type="button" class="btn" id="bAll">กางทั้งหมด</button>
+      <button type="button" class="btn" id="bOut" aria-label="ซูมออก">−</button>
+      <button type="button" class="btn" id="bFit">พอดีจอ</button>
+      <button type="button" class="btn" id="bIn" aria-label="ซูมเข้า">+</button>
+    </div>
+  </div>
+  <div class="wrap" id="wrap"><svg id="svg" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Mind map"></svg><div class="hint" id="hint">แตะกิ่งเพื่อกาง/หุบ · แตะคำเพื่อดูคำอธิบาย</div></div>
+</div>
+<div class="panel" id="panel" hidden role="dialog" aria-live="polite"><button class="x" id="px" aria-label="ปิด">×</button><div id="pb"></div></div>
+<script src="mm-data-1.js?v=2"></script>
+<script>
+(function(){
+const CHS=[["c01","01","AI Types & Tools","#2B5A9A"],["c02","02","Content Transformation","#A85A1B"],["c03","03","Prompt Engineering","#6748AE"],["c04","04","Limitations, Ethics & Law","#A83A5E"]];
+const SRCF={c01:"Cheat sheet + เฉลย 43 ข้อ",c02:"Cheat sheet + เฉลย 43 ข้อ",c03:"Cheat sheet + เฉลย 43 ข้อ",c04:"Cheat sheet + เฉลย 43 ข้อ"};
+/* branch colours: dark enough for text on white (contrast ≥ 4.5) */
+const BC=["#2B5A9A","#A83A5E","#327566","#86660F","#6748AE","#A85A1B","#5A7A2A","#894587","#B0412D","#2E6F8E"];
+const qs=new URLSearchParams(location.search);
+let chId=(qs.get("c")||"c01").toLowerCase();if(!CHS.some(c=>c[0]===chId))chId="c01";
+let view=qs.get("v")==="all"?"all":"ch";
+const ch=CHS.find(c=>c[0]===chId);
+document.documentElement.style.setProperty("--a",ch[3]);
+const $=id=>document.getElementById(id);
+const svg=$("svg"),wrap=$("wrap"),panel=$("panel"),pb=$("pb");
+const NS="http://www.w3.org/2000/svg";
+const esc=s=>String(s).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"})[c]);
+const store={get(k){try{return localStorage.getItem(k)}catch(e){return null}},set(k,v){try{localStorage.setItem(k,v)}catch(e){}}};
+let blankMM=false,revealed=new Set();let showNote=store.get("mm-note")==="1",zoom=1,fitZoom=1,userZoomed=false;
+let collapsed=new Set();let LESSONS=null;
+const ctx=document.createElement("canvas").getContext("2d");
+function tw(t,size,weight){ctx.font=(weight||500)+" "+size+"px "+getComputedStyle(document.body).fontFamily;return ctx.measureText(t).width;}
+function wrapText(t,size,weight,max){ // break into lines that fit max px (by spaces / ·)
+  if(tw(t,size,weight)<=max)return [t];
+  const parts=t.split(/(\s+)/);const out=[];let line="";
+  parts.forEach(p=>{const tryL=line+p;if(tw(tryL.trim(),size,weight)>max&&line.trim()){out.push(line.trim());line=p.trimStart();}else line=tryL;});
+  if(line.trim())out.push(line.trim());
+  return out;
+}
+function el(n,a,p){const e=document.createElementNS(NS,n);for(const k in a)e.setAttribute(k,a[k]);if(p)p.appendChild(e);return e;}
+
+/* ---------- data model ---------- */
+function model(){
+  if(view==="all"){
+    return {root:"Generative AI",sub:"4 บท",color:"#327566",b:CHS.map((c,i)=>{const m=MM[c[0]];return {id:c[0],label:c[1]+" · "+c[2],color:c[3],ch:c[0],kids:m.b.map(x=>({label:x[0],note:x[2].map(l=>l[0]).slice(0,4).join(" · "),ch:c[0],li:x[1]}))}})};
+  }
+  const m=MM[chId];
+  return {root:m.root,sub:"บท "+ch[1],color:ch[3],b:m.b.map((x,i)=>({id:chId+"-"+i,label:x[0],li:x[1],color:BC[i%BC.length],ch:chId,kids:x[2].map(l=>({label:l[0],note:l[1],ch:chId,li:x[1]}))}))};
+}
+
+/* ---------- layout ---------- */
+let NODES=[];
+function render(){
+  const M=model();
+  const W=wrap.clientWidth||900;const twoSide=W>=1000;
+  const FS=view==="all"?15:15.5,FSN=12.5,PADX=14,LH=FS*1.32;
+  const leafMax=twoSide?250:230,brMax=twoSide?200:190;
+  svg.innerHTML="";NODES=[];
+  const gE=el("g",{},svg),gN=el("g",{},svg);
+  // size helpers
+  function leafBox(k){if(blankMM&&!revealed.has(k.ch+"|"+k.label)){const t="?  แตะเพื่อเปิด";return {lines:[t],nl:[],w:Math.ceil(tw(t,FS,500))+PADX*2,h:Math.ceil(LH+14),hid:true};}
+    const lines=wrapText(k.label,FS,500,leafMax);let w=Math.max(...lines.map(l=>tw(l,FS,500)));let nl=[];
+    if(showNote&&k.note){nl=wrapText(k.note,FSN,400,leafMax);w=Math.max(w,...nl.map(l=>tw(l,FSN,400)));}
+    const h=lines.length*LH+(nl.length?nl.length*FSN*1.35+4:0)+14;return {lines,nl,w:Math.ceil(w)+PADX*2,h:Math.ceil(h)};}
+  function brBox(b){const lines=wrapText(b.label,FS+1,700,brMax);const w=Math.max(...lines.map(l=>tw(l,FS+1,700)));return {lines,w:Math.ceil(w)+PADX*2+26,h:Math.ceil(lines.length*(FS+1)*1.32+18)};}
+  const rootLines=wrapText(M.root,20,700,220);const rootW=Math.max(...rootLines.map(l=>tw(l,20,700)),tw(M.sub,12.5,500))+40;const rootH=rootLines.length*27+38;
+  // assign sides
+  const L=[],R=[];M.b.forEach((b,i)=>{b.box=brBox(b);b.open=!collapsed.has(b.id);b.kb=b.kids.map(leafBox);(twoSide&&i%2===1?L:R).push(b);});
+  if(twoSide&&L.length>R.length)R.push(L.pop());
+  const GAPB=22,GAPL=10;
+  function blockH(b){if(!b.open||!b.kids.length)return b.box.h;return Math.max(b.box.h,b.kb.reduce((s,k)=>s+k.h,0)+GAPL*(b.kb.length-1));}
+  function sideH(arr){return arr.reduce((s,b)=>s+blockH(b),0)+GAPB*Math.max(0,arr.length-1);}
+  const H=Math.max(sideH(L),sideH(R),rootH)+80;
+  const maxBrW=Math.max(...M.b.map(b=>b.box.w));
+  const maxLeafW=Math.max(120,...M.b.map(b=>b.open?Math.max(0,...b.kb.map(k=>k.w)):0));
+  const D1=rootW/2+60, D2=D1+maxBrW+56;
+  const half=D2+maxLeafW+30;
+  const cx=twoSide?half:rootW/2+24, cy=H/2;
+  const totalW=twoSide?half*2:cx+half;
+  function place(arr,dir){
+    let y=cy-sideH(arr)/2;
+    arr.forEach(b=>{const bh=blockH(b);const by=y+bh/2;
+      const bx=cx+dir*D1;b.x=bx;b.y=by;b.dir=dir;
+      if(b.open){let ly=by-(b.kb.reduce((s,k)=>s+k.h,0)+GAPL*(b.kb.length-1))/2;
+        b.kids.forEach((k,j)=>{const kb=b.kb[j];k.box=kb;k.x=cx+dir*D2;k.y=ly+kb.h/2;ly+=kb.h+GAPL;});}
+      y+=bh+GAPB;});
+  }
+  place(R,1);place(L,-1);
+  svg.setAttribute("viewBox","0 0 "+Math.ceil(totalW)+" "+Math.ceil(H));
+  svg.dataset.w=Math.ceil(totalW);svg.dataset.h=Math.ceil(H);
+  // edges
+  M.b.forEach(b=>{const x0=cx+b.dir*(rootW/2-6),y0=cy,x1=b.x,y1=b.y,mx=(x0+x1)/2;
+    el("path",{d:`M${x0},${y0} C${mx},${y0} ${mx},${y1} ${x1},${y1}`,class:"ed",stroke:b.color,"stroke-width":3.4},gE);
+    if(b.open)b.kids.forEach(k=>{const bx=b.x+b.dir*b.box.w,kx=k.x,m2=(bx+kx)/2;
+      el("path",{d:`M${bx},${b.y} C${m2},${b.y} ${m2},${k.y} ${kx},${k.y}`,class:"ed",stroke:b.color},gE);});});
+  // root
+  const gr=el("g",{class:"nd",tabindex:"0",role:"button","aria-label":M.root},gN);
+  el("rect",{x:cx-rootW/2,y:cy-rootH/2,width:rootW,height:rootH,rx:20,fill:M.color,stroke:M.color},gr);
+  rootLines.forEach((l,i)=>{const t=el("text",{x:cx,y:cy-rootH/2+24+i*27,"text-anchor":"middle",fill:"#fff","font-size":20,"font-weight":700},gr);t.textContent=l;});
+  const st=el("text",{x:cx,y:cy+rootH/2-14,"text-anchor":"middle",fill:"#fff","font-size":12.5,"font-weight":500,opacity:.85},gr);st.textContent=M.sub;
+  gr.addEventListener("click",()=>openRoot(M));
+  // branches
+  M.b.forEach(b=>{
+    const g=el("g",{class:"nd br",tabindex:"0",role:"button","aria-expanded":String(b.open),"aria-label":b.label,"data-id":b.id},gN);
+    const x=b.dir===1?b.x:b.x-b.box.w;
+    el("rect",{x,y:b.y-b.box.h/2,width:b.box.w,height:b.box.h,rx:14,fill:mix(b.color,.12),stroke:b.color},g);
+    b.box.lines.forEach((l,i)=>{const t=el("text",{x:x+PADX,y:b.y-b.box.h/2+9+(FS+1)*0.66+i*(FS+1)*1.32,fill:b.color,"font-size":FS+1,"font-weight":700},g);t.textContent=l;});
+    // toggle bubble
+    const tx=x+b.box.w-PADX-4;el("circle",{cx:tx,cy:b.y,r:10,fill:b.color},g);
+    const tt=el("text",{x:tx,y:b.y+1,"text-anchor":"middle",fill:"#fff",class:"tog"},g);tt.textContent=b.open?"−":String(b.kids.length);
+    g.addEventListener("click",e=>{if(view==="all"&&!e.target.closest("circle")&&!e.target.classList.contains("tog")){openChapter(b);return;}toggle(b.id);});
+    g.addEventListener("keydown",e=>{if(e.key==="Enter"||e.key===" "){e.preventDefault();toggle(b.id);}});
+    NODES.push(g);
+    if(b.open)b.kids.forEach(k=>{
+      const kg=el("g",{class:"nd leaf"+(k.box.hid?" hid":""),tabindex:"0",role:"button","aria-label":k.label+(k.note?" — "+k.note:""),"data-p":b.id},gN);
+      const kx=b.dir===1?k.x:k.x-k.box.w;
+      el("rect",{x:kx,y:k.y-k.box.h/2,width:k.box.w,height:k.box.h,rx:11,stroke:mix(b.color,k.box.hid?.7:.45),fill:"#fff"},kg);
+      let yy=k.y-k.box.h/2+7+FS*0.66;
+      k.box.lines.forEach(l=>{const t=el("text",{x:kx+PADX,y:yy,fill:k.box.hid?b.color:"#1B2535","font-size":FS,"font-weight":k.box.hid?600:500},kg);t.textContent=l;yy+=LH;});
+      k.box.nl.forEach((l,i)=>{const t=el("text",{x:kx+PADX,y:yy-LH+FS*0.66+4+FSN*0.9+i*FSN*1.35,fill:"#5D6B80","font-size":FSN,"font-weight":400},kg);t.textContent=l;});
+      kg.addEventListener("click",()=>{if(k.box.hid){revealed.add(k.ch+"|"+k.label);render();return;}openLeaf(b,k,kg);});
+      kg.addEventListener("keydown",e=>{if(e.key==="Enter"||e.key===" "){e.preventDefault();if(k.box.hid){revealed.add(k.ch+"|"+k.label);render();return;}openLeaf(b,k,kg);}});
+    });
+  });
+  $("bAll").textContent=M.b.some(b=>collapsed.has(b.id))?"กางทั้งหมด":"หุบทั้งหมด";
+  fitZoom=Math.min(1,(wrap.clientWidth-16)/totalW);
+  if(!userZoomed)zoom=twoSide?Math.max(fitZoom,.7):Math.max(fitZoom,.85);
+  applyZoom();
+}
+function mix(hex,a){const n=parseInt(hex.slice(1),16),r=n>>16,g=n>>8&255,b=n&255;const m=c=>Math.round(c*a+255*(1-a));return "rgb("+m(r)+","+m(g)+","+m(b)+")";}
+function applyZoom(){const w=+svg.dataset.w,h=+svg.dataset.h;svg.setAttribute("width",Math.round(w*zoom));svg.setAttribute("height",Math.round(h*zoom));}
+function toggle(id){const opening=collapsed.has(id);opening?collapsed.delete(id):collapsed.add(id);render();if(opening)requestAnimationFrame(()=>reveal(id));}
+function reveal(id){const gs=[svg.querySelector('[data-id="'+id+'"]'),...svg.querySelectorAll('[data-p="'+id+'"]')].filter(Boolean);if(!gs.length)return;
+  const wb=wrap.getBoundingClientRect();let L=1e9,T=1e9,Rr=-1e9,B=-1e9;gs.forEach(g=>{const r=g.getBoundingClientRect();L=Math.min(L,r.left);T=Math.min(T,r.top);Rr=Math.max(Rr,r.right);B=Math.max(B,r.bottom);});
+  let sl=wrap.scrollLeft,st=wrap.scrollTop;
+  if(Rr-wb.left>wrap.clientWidth||L<wb.left)sl+=(Rr-L<=wrap.clientWidth)?(Rr-wb.left-wrap.clientWidth+12):(L-wb.left-8);
+  if(B-wb.top>wrap.clientHeight||T<wb.top)st+=(B-T<=wrap.clientHeight)?((T+B)/2-wb.top-wrap.clientHeight/2):(T-wb.top-8);
+  wrap.scrollTo({left:Math.max(0,sl),top:Math.max(0,st),behavior:"smooth"});}
+
+/* ---------- panel ---------- */
+function show(html,color){pb.innerHTML=html;panel.style.setProperty("--pc",color);panel.hidden=false;}
+$("px").onclick=()=>{panel.hidden=true;svg.querySelectorAll(".sel").forEach(n=>n.classList.remove("sel"));};
+function srcLine(cid,li){const L=lessonsOf(cid);const s=L&&L[li]&&L[li].s;return '<p class="src">ที่มา: '+esc(SRCF[cid])+(s?" · "+esc(String(s).split(" · ")[0]):"")+"</p>";}
+function openLeaf(b,k,g){svg.querySelectorAll(".sel").forEach(n=>n.classList.remove("sel"));g.classList.add("sel");
+  const c=CHS.find(x=>x[0]===k.ch);
+  show('<div class="k">'+esc(b.label)+'</div><h3>'+esc(k.label)+'</h3>'+(k.note?'<p>'+esc(k.note)+'</p>':'')+srcLine(k.ch,k.li)+(view==="all"?'<button class="go" data-go="'+k.ch+'">เปิด mind map บท '+c[1]+'</button>':''),b.color);
+  wireGo();}
+function openChapter(b){const c=CHS.find(x=>x[0]===b.ch);
+  show('<div class="k">บท '+c[1]+'</div><h3>'+esc(c[2])+'</h3><ul>'+b.kids.map(k=>'<li><b>'+esc(k.label)+'</b></li>').join("")+'</ul><p class="src">ที่มา: '+esc(SRCF[c[0]])+'</p><button class="go" data-go="'+c[0]+'">เปิด mind map บทนี้</button>',b.color);wireGo();}
+function openRoot(M){show('<div class="k">'+esc(M.sub)+'</div><h3>'+esc(M.root)+'</h3><p>มี '+M.b.length+' กิ่ง · แตะกิ่งเพื่อกาง/หุบ · แตะคำเพื่อดูคำอธิบาย</p>',M.color);}
+function wireGo(){pb.querySelectorAll("[data-go]").forEach(x=>x.onclick=()=>{const id=x.dataset.go;
+  const i=CHS.findIndex(c=>c[0]===id);
+  try{if(window.parent!==window&&window.parent.__mind){window.parent.__mind(i);return;}}catch(e){}
+  location.search="?c="+id;});}
+/* lesson points (for slide refs) */
+function lessonsOf(cid){return (LESSONS&&LESSONS[cid])||null;}
+function addScript(src){return new Promise(r=>{const s=document.createElement("script");s.src=src;s.onload=r;s.onerror=r;document.head.appendChild(s);});}
+function loadLessons(cid){if(LESSONS&&LESSONS[cid])return Promise.resolve();return addScript(cid+"-1.js").then(()=>{LESSONS=LESSONS||{};LESSONS[cid]=(window.CH&&window.CH.lessons)||[];});}
+
+/* ---------- controls ---------- */
+function paint(){
+  $("vCh").setAttribute("aria-pressed",String(view==="ch"));$("vAll").setAttribute("aria-pressed",String(view==="all"));
+  $("bNote").setAttribute("aria-pressed",String(showNote));$("bNote").textContent=showNote?"ซ่อนคำอธิบาย":"แสดงคำอธิบาย";
+  $("kick").textContent=view==="all"?"MIND MAP · ภาพรวม":"MIND MAP · บท "+ch[1];
+  $("ttl").textContent=view==="all"?"Generative AI 01–04":ch[2];
+  document.documentElement.style.setProperty("--a",view==="all"?"#2B5A9A":ch[3]);
+  if($("hint"))$("hint").textContent=view==="all"?"แตะชื่อบทเพื่อดูหัวข้อ · แตะวงกลมเพื่อกาง/หุบ":"แตะกิ่งเพื่อกาง/หุบ · แตะคำเพื่อดูคำอธิบาย";
+}
+$("vCh").onclick=()=>{if(view==="ch")return;view="ch";collapsed=narrow()?new Set(MM[chId].b.map((x,i)=>chId+"-"+i)):new Set();userZoomed=false;panel.hidden=true;paint();render();requestAnimationFrame(centerRoot);};
+$("vAll").onclick=()=>{if(view==="all")return;view="all";collapsed=new Set(CHS.map(c=>c[0]));userZoomed=false;panel.hidden=true;paint();render();requestAnimationFrame(centerRoot);};
+$("bBlank").onclick=()=>{blankMM=!blankMM;revealed=new Set();panel.hidden=true;$("bBlank").setAttribute("aria-pressed",String(blankMM));$("bBlank").textContent=blankMM?"เลิก Blank-Sheet":"Blank-Sheet";if($("hint"))$("hint").textContent=blankMM?"นึกคำของแต่ละกิ่งก่อน แล้วแตะ ? เพื่อเปิด":"";render();};
+$("bNote").onclick=()=>{showNote=!showNote;store.set("mm-note",showNote?"1":"0");paint();render();};
+$("bAll").onclick=()=>{const M=model();const anyClosed=M.b.some(b=>collapsed.has(b.id));collapsed=anyClosed?new Set():new Set(M.b.map(b=>b.id));$("bAll").textContent=anyClosed?"หุบทั้งหมด":"กางทั้งหมด";render();};
+$("bIn").onclick=()=>{zoom=Math.min(2,zoom*1.2);userZoomed=true;applyZoom();};
+$("bOut").onclick=()=>{zoom=Math.max(.3,zoom/1.2);userZoomed=true;applyZoom();};
+$("bFit").onclick=()=>{zoom=fitZoom;userZoomed=true;applyZoom();wrap.scrollTo({left:0,top:0});};
+let rt;addEventListener("resize",()=>{clearTimeout(rt);rt=setTimeout(render,150);});
+document.addEventListener("keydown",e=>{if(e.key==="Escape")$("px").click();});
+const narrow=()=>(wrap.clientWidth||innerWidth)<1000;
+if(view==="all")collapsed=new Set(CHS.map(c=>c[0]));else if(narrow())collapsed=new Set(MM[chId].b.map((x,i)=>chId+"-"+i));
+paint();
+const ready=(document.fonts&&document.fonts.ready)?document.fonts.ready:Promise.resolve();
+function centerRoot(){const r=svg.querySelector(".nd rect");if(!r)return;const bb=r.getBoundingClientRect(),wb=wrap.getBoundingClientRect();
+  const twoSide=wrap.clientWidth>=1000;wrap.scrollLeft=twoSide?Math.max(0,wrap.scrollLeft+bb.left+bb.width/2-wb.left-wrap.clientWidth/2):0;
+  wrap.scrollTop=Math.max(0,wrap.scrollTop+bb.top+bb.height/2-wb.top-wrap.clientHeight/2);}
+const hint=$("hint");let hintGone=false;function hideHint(){if(hintGone)return;hintGone=true;hint.style.opacity="0";setTimeout(()=>hint.remove(),450);}
+["scroll","pointerdown","keydown"].forEach(ev=>wrap.addEventListener(ev,hideHint,{once:true,passive:true}));setTimeout(hideHint,6000);
+Promise.all([ready,Promise.race([loadLessons(chId),new Promise(r=>setTimeout(r,1500))])]).then(()=>{render();requestAnimationFrame(centerRoot);});
+})();
+</script>
+</body>
+</html>
