@@ -71,6 +71,9 @@ ul.list{list-style:none;margin:12px 0 0;padding:0}
 li.done .h,li.done .s,li.done .t{text-decoration:line-through;opacity:.55}
 .cnt{display:flex;gap:14px;flex-wrap:wrap;margin-top:10px;font-size:14px;color:var(--mute)}
 .cnt b{color:var(--ink);font-variant-numeric:tabular-nums}
+.lk{display:flex;flex-wrap:wrap;gap:6px;margin-top:6px}
+.lk a{display:inline-flex;align-items:center;min-height:34px;padding:4px 12px;border-radius:999px;border:1.5px solid var(--line);background:var(--bg);color:var(--ink);font-size:14px;font-weight:600;text-decoration:none;white-space:nowrap}
+.lk a:focus-visible{outline:3px solid var(--brick);outline-offset:2px}
 .d .ck{color:var(--green);font-weight:700;font-size:14px;line-height:1;margin-top:auto}
 .list li:first-child{border-top:0}
 .list .t{font-weight:700;font-size:15px;white-space:nowrap;font-variant-numeric:tabular-nums}
@@ -96,7 +99,7 @@ details ol{margin:6px 0 0;padding-left:22px}
       <h1>Season Plan</h1>
       <div class="sub">29 พ.ย. 2026 → 27 ก.พ. 2027</div>
     </div>
-    <div class="ver">V.29 พ.ย. 23:30</div>
+    <div class="ver">V.30 พ.ย.</div>
   </header>
   <div class="prog"><i id="pbar"></i></div>
   <div class="progt" id="ptxt"></div>
@@ -140,7 +143,28 @@ const READ=new Set(['2026-12-8','2026-12-9','2026-12-10','2026-12-14','2026-12-1
 const EVE=new Set(['2026-12-10','2026-12-16','2026-12-18']);
 const REST=new Set(['2026-12-31','2027-1-1']);
 const NOTE={'2026-11-30':'เริ่มแผนวันแรก · ตั้งนาฬิกาปลุก 2 ตัว','2026-12-20':'เริ่มช่วง B · ปิดเทอม','2026-12-24':'เป้าการนอน: นอน 00:00 ตื่น 07:30 ให้ได้ภายในวันนี้','2026-12-31':'หยุดพักปีใหม่','2027-1-1':'หยุดพักปีใหม่','2027-1-6':'เปิดเทอมวันแรก · เริ่มตารางช่วง C','2027-2-27':'จบ season · ถึงเวลาวางแผน season ใหม่'};
-const SUBJ={1:'Biochem',3:'Orgchem',5:'A&P'};
+const HUB={B:'https://claude.ai/artifact/8mhs96BKuRaFjWTtTZoUAf',O:'https://claude.ai/artifact/8Ww8ciBuWAPzhPndBwj67T',A:'https://claude.ai/artifact/AjNjDRMZbaHdyWvaMWENcG'};
+const HN={B:'Biochem',O:'Orchem',A:'A&P'};
+const lk=(sb,id,mode,t)=>({t:t||HN[sb],u:HUB[sb]+(id?'#'+id+(mode?'-'+mode:''):'')});
+const ALL3=[lk('B'),lk('O'),lk('A')];
+const pre=(sb,id,no,name)=>({h:'ปูพื้น '+HN[sb]+' '+no+' · '+name,s:'ดู → แผนที่ · 45 นาที · ยังไม่ต้องทำสอบ',links:[lk(sb,id,'watch','ดู'),lk(sb,id,'map','แผนที่')]});
+const rev=(sb,ids,label)=>({h:'สอบรวม '+HN[sb]+' '+label,s:'โหมดสอบทีละบท · ผ่านเมื่อ ≥ 80%',links:ids.map(id=>lk(sb,id,'exam','บท '+(+id.slice(1))))});
+const PRE={
+ '2026-11-30':pre('B','s01','1','Intro to Biochem'),
+ '2026-12-2':pre('O','s01','01','Introduction'),
+ '2026-12-4':pre('A','c01','01','Homeostasis ⭐'),
+ '2026-12-7':pre('B','s02','2','Carbohydrate'),
+ '2026-12-9':pre('O','s02','02','Nomenclature'),
+ '2026-12-14':pre('A','c02','02','Cell Structure'),
+ '2026-12-16':pre('O','s03','03','Reactions'),
+ '2026-12-18':pre('A','c03','03','Membrane Transport ⭐'),
+ '2026-12-21':pre('B','s03','3','Lipid'),
+ '2026-12-23':pre('A','c04','04','Cell Signaling ⭐'),
+ '2026-12-25':pre('A','c05','05','Membrane Potential ⭐'),
+ '2026-12-28':rev('B',['s01','s02','s03'],'1–3'),
+ '2026-12-30':rev('O',['s01','s02','s03'],'01–03'),
+ '2027-1-4':rev('A',['c01','c02','c03','c04','c05'],'01–05')
+};
 const C={blue:'var(--blue)',green:'var(--green)',yellow:'var(--yellow)',gray:'var(--gray)',dark:'var(--dark)',brick:'var(--brick)'};
 const inSeason=d=>d>=P0&&d<=END;
 const phase=d=>d<B0?'A':d<C0?'B':'C';
@@ -148,26 +172,26 @@ const hm=m=>{m=((m%1440)+1440)%1440;return String(Math.floor(m/60)).padStart(2,'
 function sleep(d){const k=Math.min(8,Math.max(1,Math.floor(dayDiff(d,P0)/3)+1));return{wake:570-15*k,bed:1560-15*k,k}}
 function items(d){
   const k=key(d),w=d.getDay(),ph=phase(d),sl=sleep(d),L=[];
-  const add=(t,c,h,s,opt)=>L.push({t,c,h,s:s||'',opt});
+  const add=(t,c,h,s,opt,links)=>L.push({t,c,h,s:s||'',opt,links});
   const shifting=ph!=='C'&&sl.k<8;
   add(hm(sl.wake),'green','ตื่น + โดนแดด',shifting?'ขยับอีก 15 นาทีทุก 3 วัน':'');
   if(REST.has(k)){add('ทั้งวัน','gray','พักเต็มวัน','ไม่อ่านอะไรเลย')}
   else if(ph!=='C'){
     if(EXAM.has(k))add('สอบ','brick','วันสอบ','ดูเวลาตามตารางสอบ');
-    if(SUBJ[w]&&!EXAM.has(k))add('10:00','blue','ปูพื้น '+SUBJ[w],'45 นาที · หัวข้อหลัก + key terms');
+    const pr=PRE[k];if(pr&&!EXAM.has(k))add('10:00','blue',pr.h,pr.s,0,pr.links);
     if(READ.has(k))add('14:00','yellow','อ่านสอบ','1.5 ชม. · ใช้แอป แลปกริ๊ง / ดนตรี Final');
     if(w===0)add('บ่าย','gray','พัก','½ วัน');
   }else{
-    if(w>=1&&w<=5){add('09:00','dark','เรียน','ถึง 16:00');add('16:00','blue','สรุป 3 บรรทัด','10 นาที · ก่อนเปิดมือถือ')}
+    if(w>=1&&w<=5){add('09:00','dark','เรียน','ถึง 16:00');add('16:00','blue','สรุป 3 บรรทัด','เขียนจากความจำก่อน แล้วเช็กกับแผนที่ · 10 นาที',0,ALL3)}
     if(w===2||w===4)add('17:00','gray','งานกลุ่ม','ถึง 18:30');
-    if(w===6){add('09:00','blue','สรุปเต็ม + Active recall','ถึง 12:00 · ที่โต๊ะ');if(d.getMonth()===1)add('13:00','blue','ทบทวนรอบใหญ่','ถ้าอยู่ใน 2 สัปดาห์ก่อน Mid 1 · ถึง 15:00',1)}
-    if(w===0){add('09:00','blue','Active recall','ถึง 11:00');if(d.getMonth()===1)add('11:00','blue','ทบทวนรอบใหญ่','ถ้าอยู่ใน 2 สัปดาห์ก่อน Mid 1 · ถึง 13:00',1);add('13:00','gray','พัก','บ่าย–ค่ำ')}
+    if(w===6){add('09:00','blue','Biochem · Tutor + สอบ','บทที่เรียนสัปดาห์นี้ · Tutor 40 นาที → สอบ 1 รอบ',0,[lk('B')]);add('10:00','blue','Orchem · Tutor + สอบ','บทที่เรียนสัปดาห์นี้ · Tutor 40 นาที → สอบ 1 รอบ',0,[lk('O')]);add('11:00','blue','A&P · Tutor + สอบ','บทที่เรียนสัปดาห์นี้ · Tutor 40 นาที → สอบ 1 รอบ',0,[lk('A')]);if(d.getMonth()===1)add('13:00','blue','ทบทวนรอบใหญ่','ถ้าอยู่ใน 2 สัปดาห์ก่อน Mid · แผนที่รวม → สอบทุกบท · ถึง 15:00',1,[lk('B','overview',''),lk('O','overview',''),lk('A','overview','')].map(x=>({t:x.t+' แผนที่รวม',u:x.u})))}
+    if(w===0){add('09:00','blue','สอบซ้ำ (spaced)','บทของสัปดาห์ก่อน + บทที่ยังต่ำกว่า 80% · ถึง 11:00',0,ALL3);if(d.getMonth()===1)add('11:00','blue','ทบทวนรอบใหญ่','ถ้าอยู่ใน 2 สัปดาห์ก่อน Mid · เก็บบทที่ < 80% · Orchem ใช้บท 08 สรุปรวม · ถึง 13:00',1,[lk('O','s08','tutor','Orchem 08 สรุปรวม')]);add('13:00','gray','พัก','บ่าย–ค่ำ')}
   }
   if(!REST.has(k)){
     if(w>=1&&w<=4)add('19:00','yellow','ยา','15 นาที · 10 ตัวต่อสัปดาห์');
     if(w===1||w===3||w===5)add('19:30','yellow','เคมีคำนวณ','20 นาที · 10 ข้อต่อสัปดาห์');
   }
-  if(w===0)add('20:00','gray','Weekly review','10 นาที · ตอบ 5 คำถาม');
+  if(w===0)add('20:00','gray','Weekly review','10 นาที · ตอบ 5 คำถาม · นับบทที่สอบ ≥ 80% จาก 22 บท');
   if(EVE.has(k))add('21:30','yellow','ทบทวนเบา ๆ','30 นาที แล้วนอนตามเวลา');
   add(hm(sl.bed-30),'green','วางมือถือ','ชาร์จไว้ห่างเตียง');
   add(hm(sl.bed),'green','นอน','');
@@ -209,8 +233,8 @@ function renderDay(){
   let h='<div class="dh nav"><button id="prev" aria-label="วันก่อนหน้า">‹</button><h2>'+(rel?rel+' · ':'')+TH_D[sel.getDay()]+' '+sel.getDate()+' '+TH_M[sel.getMonth()]+'<small>'+names[ph]+'</small></h2><button id="next" aria-label="วันถัดไป">›</button></div>';
   if(NOTE[k])h+='<p class="note">'+NOTE[k]+'</p>';
   h+='<div class="cnt" id="cnt"></div>';
-  h+='<ul class="list">'+L.map(x=>{const dn=isDone(sel,x);return '<li class="'+(x.opt?'opt ':'')+(dn?'done':'')+'"><label class="row"><input type="checkbox" data-id="'+iid(x)+'"'+(dn?' checked':'')+' aria-label="'+x.h+'"><span class="t">'+x.t+'</span><span class="bar" style="background:'+C[x.c]+'"></span><span><span class="h">'+x.h+'</span>'+(x.s?'<br><span class="s">'+x.s+'</span>':'')+'</span></label></li>'}).join('')+'</ul>';
-  if(sel.getDay()===0)h+='<details><summary>5 คำถาม Weekly check-in</summary><ol><li>Quest แต่ละอันเป็นยังไงบ้าง? 🟢🟡🔴</li><li>ทำตามตารางได้กี่ %?</li><li>ข้ามอะไรไปบ้าง เพราะอะไร? งานไม่ชัด กลัว หรือแค่ขี้เกียจเริ่ม?</li><li>สัปดาห์หน้าจะปรับอะไร 1 อย่าง?</li><li>จดตัวเลข tracking ลง Notes แล้วหรือยัง?</li></ol></details>';
+  h+='<ul class="list">'+L.map(x=>{const dn=isDone(sel,x);return '<li class="'+(x.opt?'opt ':'')+(dn?'done':'')+'"><label class="row"><input type="checkbox" data-id="'+iid(x)+'"'+(dn?' checked':'')+' aria-label="'+x.h+'"><span class="t">'+x.t+'</span><span class="bar" style="background:'+C[x.c]+'"></span><span><span class="h">'+x.h+'</span>'+(x.s?'<br><span class="s">'+x.s+'</span>':'')+(x.links?'<span class="lk">'+x.links.map(l=>'<a href="'+l.u+'" target="_blank" rel="noopener">'+l.t+' ↗</a>').join('')+'</span>':'')+'</span></label></li>'}).join('')+'</ul>';
+  if(sel.getDay()===0)h+='<details><summary>5 คำถาม Weekly check-in</summary><ol><li>Quest แต่ละอันเป็นยังไงบ้าง? 🟢🟡🔴</li><li>ทำตามตารางได้กี่ %?</li><li>ข้ามอะไรไปบ้าง เพราะอะไร? งานไม่ชัด กลัว หรือแค่ขี้เกียจเริ่ม?</li><li>สัปดาห์หน้าจะปรับอะไร 1 อย่าง?</li><li>จดตัวเลข tracking ลง Notes แล้วหรือยัง? (บทผ่าน x/22 · สรุป 3 บรรทัด · ตื่น 07:30)</li></ol></details>';
   day.innerHTML=h;
   counts();
   document.getElementById('prev').disabled=+sel<=+P0;
