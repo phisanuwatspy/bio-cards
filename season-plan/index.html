@@ -99,7 +99,7 @@ details ol{margin:6px 0 0;padding-left:22px}
       <h1>Season Plan</h1>
       <div class="sub">29 พ.ย. 2026 → 27 ก.พ. 2027</div>
     </div>
-    <div class="ver">V.30 พ.ย. 15:05</div>
+    <div class="ver">V.30 พ.ย. 16:05</div>
   </header>
   <div class="prog"><i id="pbar"></i></div>
   <div class="progt" id="ptxt"></div>
@@ -138,11 +138,13 @@ const B0=D(2026,11,20),C0=D(2027,0,6);
 const TH_M=['ม.ค.','ก.พ.','มี.ค.','เม.ย.','พ.ค.','มิ.ย.','ก.ค.','ส.ค.','ก.ย.','ต.ค.','พ.ย.','ธ.ค.'];
 const TH_D=['อาทิตย์','จันทร์','อังคาร','พุธ','พฤหัสบดี','ศุกร์','เสาร์'];
 const MONTHS=[[2026,11],[2027,0],[2027,1]];
-const EXAM=new Set(['2026-12-11','2026-12-17','2026-12-19']);
-const READ=new Set(['2026-12-8','2026-12-9','2026-12-10','2026-12-14','2026-12-15','2026-12-16','2026-12-17','2026-12-18']);
-const EVE=new Set(['2026-12-10','2026-12-16','2026-12-18']);
+const PAUSE=new Set(['2026-11-30','2026-12-1','2026-12-2']);
+const LABK={t:'แลปกริ๊ง Gen Bio',u:'https://claude.ai/artifact/JgvZybwbSfSASKtV8weN3w'};
+const EXAM=new Set(['2026-12-2','2026-12-11','2026-12-17','2026-12-19']);
+const READ=new Set(['2026-11-30','2026-12-1','2026-12-8','2026-12-9','2026-12-10','2026-12-14','2026-12-15','2026-12-16','2026-12-17','2026-12-18']);
+const EVE=new Set(['2026-12-1','2026-12-10','2026-12-16','2026-12-18']);
 const REST=new Set(['2026-12-31','2027-1-1']);
-const NOTE={'2026-11-30':'เริ่มแผนวันแรก · ตั้งนาฬิกาปลุก 2 ตัว','2026-12-20':'เริ่มช่วง B · ปิดเทอม','2026-12-24':'เป้าการนอน: นอน 00:00 ตื่น 07:30 ให้ได้ภายในวันนี้','2026-12-31':'หยุดพักปีใหม่','2027-1-1':'หยุดพักปีใหม่','2027-1-6':'เปิดเทอมวันแรก · เริ่มตารางช่วง C','2027-2-27':'จบ season · ถึงเวลาวางแผน season ใหม่'};
+const NOTE={'2026-11-30':'อ่านสอบแลปกริ๊ง · พักบล็อกอื่น 2 วัน · ตั้งนาฬิกาปลุก 2 ตัว','2026-12-2':'สอบแลปกริ๊ง · สอบเสร็จพักได้เลย · แผนกลับมา พฤ 3 ธ.ค.','2026-12-3':'กลับเข้าแผน · เริ่มขยับเวลานอนวันนี้','2026-12-20':'เริ่มช่วง B · ปิดเทอม','2026-12-24':'เป้าการนอน: นอน 00:00 ตื่น 07:30 ให้ได้ภายในวันนี้','2026-12-31':'หยุดพักปีใหม่','2027-1-1':'หยุดพักปีใหม่','2027-1-6':'เปิดเทอมวันแรก · เริ่มตารางช่วง C','2027-2-27':'จบ season · ถึงเวลาวางแผน season ใหม่'};
 const HUB={B:'https://claude.ai/artifact/8mhs96BKuRaFjWTtTZoUAf',O:'https://claude.ai/artifact/8Ww8ciBuWAPzhPndBwj67T',A:'https://claude.ai/artifact/AjNjDRMZbaHdyWvaMWENcG'};
 const HN={B:'Biochem',O:'Orchem',A:'A&P'};
 const lk=(sb,id,mode,t)=>({t:t||HN[sb],u:HUB[sb]+(id?'#'+id+(mode?'-'+mode:''):'')});
@@ -180,16 +182,16 @@ const cwk=d=>{let r=CWK[0];for(const x of CWK)if(d>=x[0])r=x;return r[1]};
 const CHEM={t:'ติวคำนวณเคมี',u:'https://claude.ai/artifact/TXXrKhu96npkDDphPLfVjk'};
 const dwk=d=>{let r=DWK[0];for(const x of DWK)if(d>=x[0])r=x;return r};
 const PRE={
- '2026-11-30':pre('B','s01','1','Intro to Biochem'),
- '2026-12-2':pre('O','s01','01','Introduction'),
  '2026-12-4':pre('A','c01','01','Homeostasis ⭐'),
- '2026-12-7':pre('B','s02','2','Carbohydrate'),
- '2026-12-9':pre('O','s02','02','Nomenclature'),
+ '2026-12-7':pre('B','s01','1','Intro to Biochem'),
+ '2026-12-9':pre('O','s01','01','Introduction'),
  '2026-12-14':pre('A','c02','02','Cell Structure'),
- '2026-12-16':pre('O','s03','03','Reactions'),
+ '2026-12-16':pre('O','s02','02','Nomenclature'),
  '2026-12-18':pre('A','c03','03','Membrane Transport ⭐'),
- '2026-12-21':pre('B','s03','3','Lipid'),
+ '2026-12-21':pre('B','s02','2','Carbohydrate'),
+ '2026-12-22':pre('B','s03','3','Lipid'),
  '2026-12-23':pre('A','c04','04','Cell Signaling ⭐'),
+ '2026-12-24':pre('O','s03','03','Reactions'),
  '2026-12-25':pre('A','c05','05','Membrane Potential ⭐'),
  '2026-12-28':rev('B',['s01','s02','s03'],'1–3'),
  '2026-12-30':rev('O',['s01','s02','s03'],'01–03'),
@@ -199,17 +201,17 @@ const C={blue:'var(--blue)',green:'var(--green)',yellow:'var(--yellow)',gray:'va
 const inSeason=d=>d>=P0&&d<=END;
 const phase=d=>d<B0?'A':d<C0?'B':'C';
 const hm=m=>{m=((m%1440)+1440)%1440;return String(Math.floor(m/60)).padStart(2,'0')+':'+String(m%60).padStart(2,'0')};
-function sleep(d){const k=Math.min(8,Math.max(1,Math.floor(dayDiff(d,P0)/3)+1));return{wake:570-15*k,bed:1560-15*k,k}}
+function sleep(d){const dd=dayDiff(d,D(2026,11,3)),k=dd<0?0:Math.min(8,Math.floor(dd/3)+1);return{wake:570-15*k,bed:1560-15*k,k}}
 function items(d){
   const k=key(d),w=d.getDay(),ph=phase(d),sl=sleep(d),L=[];
   const add=(t,c,h,s,opt,links)=>L.push({t,c,h,s:s||'',opt,links});
-  const shifting=ph!=='C'&&sl.k<8;
+  const shifting=ph!=='C'&&sl.k<8&&sl.k>0;
   add(hm(sl.wake),'green','ตื่น + โดนแดด',shifting?'ขยับอีก 15 นาทีทุก 3 วัน':'');
   if(REST.has(k)){add('ทั้งวัน','gray','พักเต็มวัน','ไม่อ่านอะไรเลย')}
   else if(ph!=='C'){
-    if(EXAM.has(k))add('สอบ','brick','วันสอบ','ดูเวลาตามตารางสอบ');
+    if(EXAM.has(k))add('สอบ','brick',k==='2026-12-2'?'สอบแลปกริ๊ง':'วันสอบ','ดูเวลาตามตารางสอบ');
     const pr=PRE[k];if(pr&&!EXAM.has(k))add('10:00','blue',pr.h,pr.s,0,pr.links);
-    if(READ.has(k))add('14:00','yellow','อ่านสอบ','1.5 ชม. · ใช้แอป แลปกริ๊ง / ดนตรี Final');
+    if(READ.has(k)){if(PAUSE.has(k))add('ทั้งวัน','yellow','อ่านสอบแลปกริ๊ง','ใช้เวลาเต็มที่ · ข้ามบล็อกอื่นได้ · ไม่อดนอน',0,[LABK]);else add('14:00','yellow','อ่านสอบ','1.5 ชม. · ใช้แอป แลปกริ๊ง / ดนตรี Final',0,[LABK]);}
     if(w===0)add('บ่าย','gray','พัก','½ วัน');
   }else{
     if(w>=1&&w<=5){add('09:00','dark','เรียน','ถึง 16:00');add('16:00','blue','สรุป 3 บรรทัด','เขียนจากความจำก่อน แล้วเช็กกับแผนที่ · 10 นาที',0,ALL3)}
@@ -217,18 +219,19 @@ function items(d){
     if(w===6){add('09:00','blue','Biochem · Tutor + สอบ','บทที่เรียนสัปดาห์นี้ · Tutor 40 นาที → สอบ 1 รอบ',0,[lk('B')]);add('10:00','blue','Orchem · Tutor + สอบ','บทที่เรียนสัปดาห์นี้ · Tutor 40 นาที → สอบ 1 รอบ',0,[lk('O')]);add('11:00','blue','A&P · Tutor + สอบ','บทที่เรียนสัปดาห์นี้ · Tutor 40 นาที → สอบ 1 รอบ',0,[lk('A')]);if(d.getMonth()===1)add('13:00','blue','ทบทวนรอบใหญ่','ถ้าอยู่ใน 2 สัปดาห์ก่อน Mid · แผนที่รวม → สอบทุกบท · ถึง 15:00',1,[lk('B','overview',''),lk('O','overview',''),lk('A','overview','')].map(x=>({t:x.t+' แผนที่รวม',u:x.u})))}
     if(w===0){add('09:00','blue','สอบซ้ำ (spaced)','บทของสัปดาห์ก่อน + บทที่ยังต่ำกว่า 80% · ถึง 11:00',0,ALL3);if(d.getMonth()===1)add('11:00','blue','ทบทวนรอบใหญ่','ถ้าอยู่ใน 2 สัปดาห์ก่อน Mid · เก็บบทที่ < 80% · Orchem ใช้บท 08 สรุปรวม · ถึง 13:00',1,[lk('O','s08','tutor','Orchem 08 สรุปรวม')]);add('13:00','gray','พัก','บ่าย–ค่ำ')}
   }
-  if(!REST.has(k)){
-    if(w>=1&&w<=4){const [,fam,why]=dwk(d);
+  if(!REST.has(k)&&!PAUSE.has(k)){
+    const w0=w,dw=k==='2026-12-3'?1:w0,cw=k==='2026-12-4'?1:w0;{const w=dw;if(w>=1&&w<=4){const [,fam,why]=dwk(d);
       if(w===1)add('19:00','yellow','ยา · อ่านตระกูล: '+fam,'หลักร่วม + จุดต่างของแต่ละตัว · 15 นาที · '+why,0,[DT.fam]);
       if(w===2)add('19:00','yellow','ยา · เติม 4 ช่อง: '+fam,'MOA · ใช้รักษา · ADR · CI/DDI จาก Core Drug List · 15 นาที',0,[DT.find]);
       if(w===3)add('19:00','yellow','ยา · แกะ stem: '+fam,'ชื่อ → stem → ตระกูล · 15 นาที',0,[DT.det]);
-      if(w===4)add('19:00','yellow','ยา · สอบผสมตระกูลเก่า','ตระกูล '+fam+' + ตระกูลเก่า · 15 นาที',0,[{t:'Time-Attack',u:DT.det.u},DT.quiz]);}
+      if(w===4)add('19:00','yellow','ยา · สอบผสมตระกูลเก่า','ตระกูล '+fam+' + ตระกูลเก่า · 15 นาที',0,[{t:'Time-Attack',u:DT.det.u},DT.quiz]);}}
+    {const w=cw;
     if(w===1)add('19:30','yellow','เคมีคำนวณ · หมวดใหม่: '+cwk(d),'~4 ข้อ · เริ่มข้อเส้นประ · เปิด "ที่มาของสูตร" ก่อน · 20 นาที',0,[CHEM]);
     if(w===3)add('19:30','yellow','เคมีคำนวณ · ฝึกต่อ: '+cwk(d),'~4 ข้อ · ติด 5 นาที → คำใบ้ → ดูทีละขั้น · 10 นาทีแล้วยังไม่ได้ค่อยดูเฉลย',0,[CHEM]);
-    if(w===5)add('19:30','yellow','เคมีคำนวณ · เก็บข้อเหลือง/แดง','กด "ข้อถัดไปที่ยังไม่ถูก" · นับข้อเขียวของสัปดาห์ (เป้า 10)',0,[CHEM]);
+    if(w===5)add('19:30','yellow','เคมีคำนวณ · เก็บข้อเหลือง/แดง','กด "ข้อถัดไปที่ยังไม่ถูก" · นับข้อเขียวของสัปดาห์ (เป้า 10)',0,[CHEM]);}
   }
   if(w===0)add('20:00','gray','Weekly review','10 นาที · ตอบ 5 คำถาม · นับบทที่สอบ ≥ 80% จาก 22 บท · ข้อเขียวเคมีคำนวณ');
-  if(EVE.has(k))add('21:30','yellow','ทบทวนเบา ๆ','30 นาที แล้วนอนตามเวลา');
+  if(EVE.has(k))add('21:30','yellow','ทบทวนเบา ๆ','30 นาที แล้วนอนตามเวลา',0,[LABK].filter(()=>k==='2026-12-1'));
   add(hm(sl.bed-30),'green','วางมือถือ','ชาร์จไว้ห่างเตียง');
   add(hm(sl.bed),'green','นอน','');
   return L;
