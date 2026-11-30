@@ -99,7 +99,7 @@ details ol{margin:6px 0 0;padding-left:22px}
       <h1>Season Plan</h1>
       <div class="sub">29 พ.ย. 2026 → 27 ก.พ. 2027</div>
     </div>
-    <div class="ver">V.30 พ.ย. 15:00</div>
+    <div class="ver">V.30 พ.ย. 15:05</div>
   </header>
   <div class="prog"><i id="pbar"></i></div>
   <div class="progt" id="ptxt"></div>
@@ -165,6 +165,19 @@ const DWK=[
  [D(2027,1,15),'Protein synthesis inhibitors','Biochem 4 Protein'],
  [D(2027,1,22),'ทบทวนทุกตระกูล','ก่อน Mid']
 ];
+const CWK=[
+ [D(2026,10,30),'สารละลาย · ความเข้มข้น'],
+ [D(2026,11,7),'สารละลาย · การเจือจาง'],
+ [D(2026,11,14),'สารละลาย · เก็บตกทั้งบท'],
+ [D(2026,11,21),'กรด-เบส · กรดอ่อน/เบสอ่อน'],
+ [D(2026,11,28),'กรด-เบส · บัฟเฟอร์ (Henderson–Hasselbalch)'],
+ [D(2027,0,4),'ไฟฟ้าเคมี · Nernst (คู่กับ A&P 05)'],
+ [D(2027,0,11),'ไฟฟ้าเคมี · เซลล์กัลวานิก · ΔG'],
+ [D(2027,0,18),'บทที่มีข้อเหลือง/แดงเยอะสุด'],
+ [D(2027,1,22),'เก็บข้อเหลือง/แดงทั้งหมด']
+];
+const cwk=d=>{let r=CWK[0];for(const x of CWK)if(d>=x[0])r=x;return r[1]};
+const CHEM={t:'ติวคำนวณเคมี',u:'https://claude.ai/artifact/TXXrKhu96npkDDphPLfVjk'};
 const dwk=d=>{let r=DWK[0];for(const x of DWK)if(d>=x[0])r=x;return r};
 const PRE={
  '2026-11-30':pre('B','s01','1','Intro to Biochem'),
@@ -210,9 +223,11 @@ function items(d){
       if(w===2)add('19:00','yellow','ยา · เติม 4 ช่อง: '+fam,'MOA · ใช้รักษา · ADR · CI/DDI จาก Core Drug List · 15 นาที',0,[DT.find]);
       if(w===3)add('19:00','yellow','ยา · แกะ stem: '+fam,'ชื่อ → stem → ตระกูล · 15 นาที',0,[DT.det]);
       if(w===4)add('19:00','yellow','ยา · สอบผสมตระกูลเก่า','ตระกูล '+fam+' + ตระกูลเก่า · 15 นาที',0,[{t:'Time-Attack',u:DT.det.u},DT.quiz]);}
-    if(w===1||w===3||w===5)add('19:30','yellow','เคมีคำนวณ','20 นาที · 10 ข้อต่อสัปดาห์ · ติดเกิน 10 นาทีให้ดูเฉลยแล้วข้าม',0,[{t:'ติวคำนวณเคมี',u:'https://claude.ai/artifact/TXXrKhu96npkDDphPLfVjk'}]);
+    if(w===1)add('19:30','yellow','เคมีคำนวณ · หมวดใหม่: '+cwk(d),'~4 ข้อ · เริ่มข้อเส้นประ · เปิด "ที่มาของสูตร" ก่อน · 20 นาที',0,[CHEM]);
+    if(w===3)add('19:30','yellow','เคมีคำนวณ · ฝึกต่อ: '+cwk(d),'~4 ข้อ · ติด 5 นาที → คำใบ้ → ดูทีละขั้น · 10 นาทีแล้วยังไม่ได้ค่อยดูเฉลย',0,[CHEM]);
+    if(w===5)add('19:30','yellow','เคมีคำนวณ · เก็บข้อเหลือง/แดง','กด "ข้อถัดไปที่ยังไม่ถูก" · นับข้อเขียวของสัปดาห์ (เป้า 10)',0,[CHEM]);
   }
-  if(w===0)add('20:00','gray','Weekly review','10 นาที · ตอบ 5 คำถาม · นับบทที่สอบ ≥ 80% จาก 22 บท');
+  if(w===0)add('20:00','gray','Weekly review','10 นาที · ตอบ 5 คำถาม · นับบทที่สอบ ≥ 80% จาก 22 บท · ข้อเขียวเคมีคำนวณ');
   if(EVE.has(k))add('21:30','yellow','ทบทวนเบา ๆ','30 นาที แล้วนอนตามเวลา');
   add(hm(sl.bed-30),'green','วางมือถือ','ชาร์จไว้ห่างเตียง');
   add(hm(sl.bed),'green','นอน','');
@@ -255,7 +270,7 @@ function renderDay(){
   if(NOTE[k])h+='<p class="note">'+NOTE[k]+'</p>';
   h+='<div class="cnt" id="cnt"></div>';
   h+='<ul class="list">'+L.map(x=>{const dn=isDone(sel,x);return '<li class="'+(x.opt?'opt ':'')+(dn?'done':'')+'"><label class="row"><input type="checkbox" data-id="'+iid(x)+'"'+(dn?' checked':'')+' aria-label="'+x.h+'"><span class="t">'+x.t+'</span><span class="bar" style="background:'+C[x.c]+'"></span><span><span class="h">'+x.h+'</span>'+(x.s?'<br><span class="s">'+x.s+'</span>':'')+(x.links?'<span class="lk">'+x.links.map(l=>'<a href="'+l.u+'" target="_blank" rel="noopener">'+l.t+' ↗</a>').join('')+'</span>':'')+'</span></label></li>'}).join('')+'</ul>';
-  if(sel.getDay()===0)h+='<details><summary>5 คำถาม Weekly check-in</summary><ol><li>Quest แต่ละอันเป็นยังไงบ้าง? 🟢🟡🔴</li><li>ทำตามตารางได้กี่ %?</li><li>ข้ามอะไรไปบ้าง เพราะอะไร? งานไม่ชัด กลัว หรือแค่ขี้เกียจเริ่ม?</li><li>สัปดาห์หน้าจะปรับอะไร 1 อย่าง?</li><li>จดตัวเลข tracking ลง Notes แล้วหรือยัง? (บทผ่าน x/22 · สรุป 3 บรรทัด · ตื่น 07:30)</li></ol></details>';
+  if(sel.getDay()===0)h+='<details><summary>5 คำถาม Weekly check-in</summary><ol><li>Quest แต่ละอันเป็นยังไงบ้าง? 🟢🟡🔴</li><li>ทำตามตารางได้กี่ %?</li><li>ข้ามอะไรไปบ้าง เพราะอะไร? งานไม่ชัด กลัว หรือแค่ขี้เกียจเริ่ม?</li><li>สัปดาห์หน้าจะปรับอะไร 1 อย่าง?</li><li>จดตัวเลข tracking ลง Notes แล้วหรือยัง? (บทผ่าน x/22 · ข้อเขียวเคมี · สรุป 3 บรรทัด · ตื่น 07:30)</li></ol></details>';
   day.innerHTML=h;
   counts();
   document.getElementById('prev').disabled=+sel<=+P0;
