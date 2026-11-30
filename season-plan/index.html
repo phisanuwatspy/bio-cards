@@ -99,7 +99,7 @@ details ol{margin:6px 0 0;padding-left:22px}
       <h1>Season Plan</h1>
       <div class="sub">29 พ.ย. 2026 → 27 ก.พ. 2027</div>
     </div>
-    <div class="ver">V.30 พ.ย.</div>
+    <div class="ver">V.30 พ.ย. 15:00</div>
   </header>
   <div class="prog"><i id="pbar"></i></div>
   <div class="progt" id="ptxt"></div>
@@ -149,6 +149,23 @@ const lk=(sb,id,mode,t)=>({t:t||HN[sb],u:HUB[sb]+(id?'#'+id+(mode?'-'+mode:''):'
 const ALL3=[lk('B'),lk('O'),lk('A')];
 const pre=(sb,id,no,name)=>({h:'ปูพื้น '+HN[sb]+' '+no+' · '+name,s:'ดู → แผนที่ · 45 นาที · ยังไม่ต้องทำสอบ',links:[lk(sb,id,'watch','ดู'),lk(sb,id,'map','แผนที่')]});
 const rev=(sb,ids,label)=>({h:'สอบรวม '+HN[sb]+' '+label,s:'โหมดสอบทีละบท · ผ่านเมื่อ ≥ 80%',links:ids.map(id=>lk(sb,id,'exam','บท '+(+id.slice(1))))});
+const DT={fam:{t:'DRUG CITY Families',u:'https://claude.ai/artifact/Xp9AVPgQpm1yyRBCPaYDjr'},find:{t:'ค้นหายา',u:'https://claude.ai/artifact/AnAwVmm9HgQuWd1Jud2Him'},det:{t:'Drug Detective',u:'https://phisanuwatspy.github.io/bio-cards/drug-detective/'},quiz:{t:'Drug Quiz',u:'https://phisanuwatspy.github.io/bio-cards/drug-quiz/'}};
+const DWK=[
+ [D(2026,10,30),'Diuretics','A&P 01 Homeostasis'],
+ [D(2026,11,7),'Antidiabetics','Biochem 2 Carbohydrate'],
+ [D(2026,11,14),'PPIs · Digoxin · SGLT2i','A&P 03 Membrane Transport'],
+ [D(2026,11,21),'NSAIDs · Statins','Biochem 3 Lipid'],
+ [D(2026,11,28),'β-blockers','A&P 04 Cell Signaling (GPCR)'],
+ [D(2027,0,4),'Local anesthetics','A&P 05–06 Na⁺ channel'],
+ [D(2027,0,11),'Cholinergic · Anticholinergic','A&P 07 Synapse'],
+ [D(2027,0,18),'NM blockers','A&P 07 NMJ'],
+ [D(2027,0,25),'Adrenergic agonists','A&P 08 Nervous system'],
+ [D(2027,1,1),'Benzodiazepines · Antidepressants','A&P 08 CNS'],
+ [D(2027,1,8),'ACE inhibitors · ARBs','Biochem 5 Enzyme'],
+ [D(2027,1,15),'Protein synthesis inhibitors','Biochem 4 Protein'],
+ [D(2027,1,22),'ทบทวนทุกตระกูล','ก่อน Mid']
+];
+const dwk=d=>{let r=DWK[0];for(const x of DWK)if(d>=x[0])r=x;return r};
 const PRE={
  '2026-11-30':pre('B','s01','1','Intro to Biochem'),
  '2026-12-2':pre('O','s01','01','Introduction'),
@@ -188,8 +205,12 @@ function items(d){
     if(w===0){add('09:00','blue','สอบซ้ำ (spaced)','บทของสัปดาห์ก่อน + บทที่ยังต่ำกว่า 80% · ถึง 11:00',0,ALL3);if(d.getMonth()===1)add('11:00','blue','ทบทวนรอบใหญ่','ถ้าอยู่ใน 2 สัปดาห์ก่อน Mid · เก็บบทที่ < 80% · Orchem ใช้บท 08 สรุปรวม · ถึง 13:00',1,[lk('O','s08','tutor','Orchem 08 สรุปรวม')]);add('13:00','gray','พัก','บ่าย–ค่ำ')}
   }
   if(!REST.has(k)){
-    if(w>=1&&w<=4)add('19:00','yellow','ยา','15 นาที · 10 ตัวต่อสัปดาห์');
-    if(w===1||w===3||w===5)add('19:30','yellow','เคมีคำนวณ','20 นาที · 10 ข้อต่อสัปดาห์');
+    if(w>=1&&w<=4){const [,fam,why]=dwk(d);
+      if(w===1)add('19:00','yellow','ยา · อ่านตระกูล: '+fam,'หลักร่วม + จุดต่างของแต่ละตัว · 15 นาที · '+why,0,[DT.fam]);
+      if(w===2)add('19:00','yellow','ยา · เติม 4 ช่อง: '+fam,'MOA · ใช้รักษา · ADR · CI/DDI จาก Core Drug List · 15 นาที',0,[DT.find]);
+      if(w===3)add('19:00','yellow','ยา · แกะ stem: '+fam,'ชื่อ → stem → ตระกูล · 15 นาที',0,[DT.det]);
+      if(w===4)add('19:00','yellow','ยา · สอบผสมตระกูลเก่า','ตระกูล '+fam+' + ตระกูลเก่า · 15 นาที',0,[{t:'Time-Attack',u:DT.det.u},DT.quiz]);}
+    if(w===1||w===3||w===5)add('19:30','yellow','เคมีคำนวณ','20 นาที · 10 ข้อต่อสัปดาห์ · ติดเกิน 10 นาทีให้ดูเฉลยแล้วข้าม',0,[{t:'ติวคำนวณเคมี',u:'https://claude.ai/artifact/TXXrKhu96npkDDphPLfVjk'}]);
   }
   if(w===0)add('20:00','gray','Weekly review','10 นาที · ตอบ 5 คำถาม · นับบทที่สอบ ≥ 80% จาก 22 บท');
   if(EVE.has(k))add('21:30','yellow','ทบทวนเบา ๆ','30 นาที แล้วนอนตามเวลา');
