@@ -1,9 +1,9 @@
 /* Generative AI chapter kit: builds hero + mode bar + Explore / Tutor views from window.CH.
-   Exam is mounted separately by exam-kit (XK.mount on #examView). */
+   Exam is mounted separately by rx-kit (RX.mount on #examView, real-exam format). */
 (function(){
 "use strict";
 const C=window.CH;if(!C)return;
-const VER="V.30 พ.ย. 18:29";
+const VER="V.3 ธ.ค.";
 const $=(s,r)=>(r||document).querySelector(s),$$=(s,r)=>[...(r||document).querySelectorAll(s)];
 const ls={get(k){try{return localStorage.getItem(k)}catch(e){return null}},set(k,v){try{localStorage.setItem(k,v)}catch(e){}}};
 const esc=t=>String(t).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));

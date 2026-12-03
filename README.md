@@ -53,5 +53,6 @@ Study Hub 4 บท (Domain 1–4) · ดู · Explore · Tutor · แผนท�
 เปิดใช้งาน: https://phisanuwatspy.github.io/bio-cards/gen-ai/
 
 - เนื้อหาบทเรียน: `gen-ai/cNN-1.js` · ข้อสอบจริง: `gen-ai/cNN-add1.js` – `cNN-add3.js`
-- ป้ายเวอร์ชัน: `VER` ใน `gen-ai/ap-kit-11.js` และ `.ver` ใน `gen-ai/index.html`
+- ข้อสอบโหมดใหม่ (รูปแบบข้อสอบจริง): ข้อมูล `gen-ai/real-bank-1.js` · engine `gen-ai/rx-kit-1.js` · สอบรวม `gen-ai/exam.html`
+- ป้ายเวอร์ชัน: `VER` ใน `gen-ai/ap-kit-12.js` และ `.ver` ใน `gen-ai/index.html`
 - ติดตั้งเป็นแอปได้ (Add to Home Screen) · แก้แล้ว bump `VERSION` ใน `gen-ai/sw.js`

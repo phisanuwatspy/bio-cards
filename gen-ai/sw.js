@@ -1,6 +1,6 @@
 // Offline cache for Generative AI Study Hub. Bump VERSION when index.html changes.
-const VERSION = "genai-v1";
-const SHELL = ["./", "ap-1.css", "ap-kit-11.js", "apple-touch-icon.png", "c01-1.js", "c01-add1.js", "c01-add2.js", "c01-add3.js", "c01-x4.html", "c02-1.js", "c02-add1.js", "c02-add2.js", "c02-add3.js", "c02-x4.html", "c03-1.js", "c03-add1.js", "c03-add2.js", "c03-add3.js", "c03-x4.html", "c04-1.js", "c04-add1.js", "c04-add2.js", "c04-x4.html", "cog-data-1.js", "cog.html", "exam-kit-1.js", "fig-bulldog.png", "fig-pop.png", "fig-profit.png", "hl-kit-4.js", "icon-192.png", "icon-512.png", "icon-maskable-512.png", "index.html", "manifest.webmanifest", "map/p0.html", "map/p1.html", "map/p2.html", "map/p3.html", "map/p4.html", "map/theme-2.css", "maptab.html", "mind.html", "mm-data-1.js", "real-kit-3.js", "watch.html"];
+const VERSION = "genai-v2";
+const SHELL = ["./", "ap-1.css", "ap-kit-12.js", "apple-touch-icon.png", "c01-1.js", "c01-add1.js", "c01-add2.js", "c01-add3.js", "c01-x5.html", "c02-1.js", "c02-add1.js", "c02-add2.js", "c02-add3.js", "c02-x5.html", "c03-1.js", "c03-add1.js", "c03-add2.js", "c03-add3.js", "c03-x5.html", "c04-1.js", "c04-add1.js", "c04-add2.js", "c04-x5.html", "cog-data-1.js", "cog.html", "exam.html", "fig-bulldog.png", "fig-pop.png", "fig-profit.png", "hl-kit-4.js", "icon-192.png", "icon-512.png", "icon-maskable-512.png", "index.html", "manifest.webmanifest", "map/p0.html", "map/p1.html", "map/p2.html", "map/p3.html", "map/p4.html", "map/theme-2.css", "maptab.html", "mind.html", "mm-data-1.js", "real-bank-1.js", "real-kit-3.js", "rx-kit-1.js", "watch.html"];
 
 self.addEventListener("install", e => {
   e.waitUntil(caches.open(VERSION).then(c => c.addAll(SHELL)).then(() => self.skipWaiting()));

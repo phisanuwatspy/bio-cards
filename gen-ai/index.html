@@ -137,7 +137,7 @@ main iframe[hidden]{display:none}
 </style>
 </head>
 <body>
-<section id="home" hidden><span class="ver">V.30 พ.ย. 18:29</span>
+<section id="home" hidden><span class="ver">V.3 ธ.ค.</span>
   <div class="hin">
     <div class="hd"><h1>Generative AI 01–04</h1><p>เลือกบทครั้งเดียว แล้วสลับ ดู · Explore · Tutor · แผนที่ (TPAT1 · Mind map · Cognitive map) · สอบ ได้ทันที · ⭐ = มีจุดที่ออกสอบบ่อย · 🎯 ข้อสอบจริงครบ 43 ข้อ อยู่ใน Explore · Tutor · สอบ ของแต่ละบท</p></div>
     <button type="button" class="resume" id="resume" hidden></button>
@@ -163,10 +163,10 @@ main iframe[hidden]{display:none}
 (function(){
 "use strict";
 const T=[
-  {id:"c01",no:"01",lec:1,c:"--c01",sh:"AI Types & Tools",th:"Domain 1 · Methods & Methodologies · ข้อสอบจริง 12 ข้อ",st:1},
-  {id:"c02",no:"02",lec:2,c:"--c02",sh:"Content Transformation",th:"Domain 2 · Basic Prompt Engineering · ข้อสอบจริง 9 ข้อ",st:1},
-  {id:"c03",no:"03",lec:3,c:"--c03",sh:"Prompt Engineering",th:"Domain 3 · Prompt Refinement · ข้อสอบจริง 9 ข้อ",st:1},
-  {id:"c04",no:"04",lec:4,c:"--c04",sh:"Limitations, Ethics & Law",th:"Domain 4 · Ethics, Law & Society · ข้อสอบจริง 13 ข้อ",st:1}
+  {id:"c01",no:"01",lec:1,c:"--c01",sh:"AI Types & Tools",th:"Domain 1 · Methods & Methodologies · ข้อสอบจริง 13 ข้อ",st:1},
+  {id:"c02",no:"02",lec:2,c:"--c02",sh:"Content Transformation",th:"Domain 2 · Basic Prompt Engineering · ข้อสอบจริง 10 ข้อ",st:1},
+  {id:"c03",no:"03",lec:3,c:"--c03",sh:"Prompt Engineering",th:"Domain 3 · Prompt Refinement · ข้อสอบจริง 10 ข้อ",st:1},
+  {id:"c04",no:"04",lec:4,c:"--c04",sh:"Limitations, Ethics & Law",th:"Domain 4 · Ethics, Law & Society · ข้อสอบจริง 10 ข้อ",st:1}
 ];
 const IC={
   watch:'<circle cx="12" cy="12" r="9"/><path d="M10 8.5v7l6-3.5z"/>',
@@ -206,6 +206,10 @@ function renderHome(){
   m.innerHTML='<div class="top"><span class="no" style="--c:var(--brand)">'+ico("map").replace('class="i"','class="i" style="width:20px;height:20px"')+'</span></div><div><b>แผนที่รวม 4 บท</b><span class="th">เห็นเส้นเชื่อมข้ามบททั้งหมด · TPAT1</span></div>';
   m.onclick=()=>{location.hash="overview";};
   g.appendChild(m);
+  const bx=best("all"),x=document.createElement("button");x.type="button";x.className="card map";x.style.setProperty("--k",T.length+1);
+  x.innerHTML='<div class="top"><span class="no" style="--c:var(--brand)">'+ico("map").replace('class="i"','class="i" style="width:20px;height:20px"')+'</span>'+(bx!=null?'<span class="meta"><span class="pill">สอบสูงสุด '+bx+'%</span></span>':'')+'</div><div><b>สอบรวม 43 ข้อ</b><span class="th">ข้อสอบจริงครบ 4 Domain · รูปแบบเดียวกับหน้าข้อสอบ · ฝึก / จำลองสอบ</span></div>';
+  x.onclick=()=>{location.hash="mock";};
+  g.appendChild(x);
   let last=null;try{last=JSON.parse(ls.get("app-last")||"null")}catch(e){}
   const r=$("resume");
   if(last&&byId(last.id)){
@@ -248,7 +252,7 @@ document.addEventListener("keydown",e=>{
 let cur=null,tab=null,frames={},examLock=false;
 const MODE={};T.forEach(t=>MODE[t.id]={sel:".modebar button[data-mode-go]",m:e=>e.dataset.modeGo});
 const kind=k=>LEARN[k]?"learn":k;
-const FILE=id=>id+"-x4.html"; // bump the number each content update so devices skip cached copies
+const FILE=id=>id+"-x5.html"; // bump the number each content update so devices skip cached copies
 function srcFor(k,t){return k==="learn"?FILE(t.id):k==="watch"?"watch.html?v=2&lec="+t.lec:"maptab.html?v=2&c="+t.id+"&lec="+t.lec;}
 function frame(k){
   if(frames[k])return frames[k];
@@ -320,8 +324,17 @@ function showOverview(){
   chapBtn.style.display="none";tabsEl.style.display="none";$("ovt").hidden=false;
   const f=document.createElement("iframe");f.className="ld";f.title="แผนที่รวม";f.setAttribute("allow","fullscreen");
   f.addEventListener("load",()=>{f.classList.remove("ld");loading.hidden=true;});
-  f.src="map/p0.html?v=1";stage.appendChild(f);frames.over=f;loading.hidden=false;
+  $("ovt").textContent="แผนที่รวม 4 บท";f.src="map/p0.html?v=1";stage.appendChild(f);frames.over=f;loading.hidden=false;
   document.title="แผนที่รวม · Generative AI 01–04";
+}
+function showMock(){
+  dropFrames();cur=null;tab=null;
+  home.hidden=true;study.hidden=false;openMenu(false);
+  chapBtn.style.display="none";tabsEl.style.display="none";$("ovt").hidden=false;$("ovt").textContent="สอบรวม 43 ข้อ";
+  const f=document.createElement("iframe");f.className="ld";f.title="สอบรวม 43 ข้อ";
+  f.addEventListener("load",()=>{f.classList.remove("ld");loading.hidden=true;});
+  f.src="exam.html?v=1";stage.appendChild(f);frames.over=f;loading.hidden=false;
+  document.title="สอบรวม 43 ข้อ · Generative AI 01–04";
 }
 function showHome(){dropFrames();cur=null;tab=null;study.hidden=true;home.hidden=false;renderHome();document.title="Generative AI 01–04 · เรียนครบในที่เดียว";}
 // map pages call parent.__show(i): i = chapter index → open its map, null → overview list
@@ -335,6 +348,7 @@ function route(){
   if(m&&m[2]==="mind"){ls.set("ap-map-sub","mind");m[2]="map";}
   if(m&&byId(m[1])){showStudy(m[1],TABS.some(t=>t[0]===m[2])?m[2]:lastTab(m[1]));}
   else if(h==="overview")showOverview();
+  else if(h==="mock")showMock();
   else if(!booted&&!h){ // open straight to where the student left off
     let last=null;try{last=JSON.parse(ls.get("app-last")||"null")}catch(e){}
     booted=true;if(last&&byId(last.id)){showStudy(last.id,last.tab);return;}
