@@ -1,4 +1,4 @@
-/* RX · Real-exam style kit (Generative AI)
+/* RX · Real-exam style kit (Generative AI) · v2 adds ลิสต์คำเฉลย
    RX.mount({host, id, title, sub, pick:q=>bool})  — questions come from window.RB
    modes: practice (เฉลยทันทีหลังกดตรวจ) · exam (จับเวลา เฉลยตอนส่ง)
    storage: rx-<id>-cur (progress) · xk-<id>-hist (scores; the hub reads it) · rx-th (Thai on/off) */
@@ -111,6 +111,24 @@ const css=document.createElement("style");css.textContent=`
 .rx-list .st{flex:none;font-weight:700;min-width:64px;text-align:center;border-radius:8px;padding:3px 6px;font-size:13px}
 .rx-list .st.ok{background:var(--okb);color:#25603A}.rx-list .st.no{background:var(--nob);color:#8E3A26}.rx-list .st.pt{background:var(--ptb);color:#7A5C10}
 .rx-list .tx{flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.rx-lbtn{display:flex;gap:12px;align-items:center;width:100%;text-align:left;border:1.5px dashed #B6AEE4;background:#FBFAFF;border-radius:16px;padding:14px 16px;margin:4px 0 8px}
+.rx-lbtn b{display:block;font-size:17px}.rx-lbtn span{color:var(--mut);font-size:14.5px}
+.rx-lbar{position:sticky;top:0;z-index:5;display:flex;gap:8px;flex-wrap:wrap;align-items:center;background:rgba(255,255,255,.95);backdrop-filter:blur(6px);border:1px solid var(--line);border-radius:16px;padding:8px 10px;margin-bottom:12px}
+.rx-lbar input{flex:1 1 160px;min-width:0;font:inherit;font-size:16px;border:1.5px solid var(--line);border-radius:10px;padding:7px 10px;min-height:38px}
+.rx-sbtn.on{background:var(--pur);border-color:var(--pur);color:#fff}
+.rx-dh{font-size:15px;font-weight:700;color:#4E4A6B;margin:18px 2px 8px}
+.rx-li{background:#fff;border:1px solid var(--line);border-radius:16px;padding:12px 14px;margin-bottom:10px}
+.rx-li .rx-chips{margin-bottom:6px}.rx-li .rx-chips span{font-size:12.5px;padding:2px 9px}
+.rx-li .cue{font-size:15.5px;line-height:1.55;color:#3A365C}
+.rx-li .cue q{font-family:"IBM Plex Mono",ui-monospace,monospace;font-size:14px;background:var(--chip);border-radius:6px;padding:0 5px;quotes:none}
+.rx-li .ky{margin-top:8px;border-radius:12px;background:var(--okb);border:1px solid #BFDCC7;padding:8px 12px;font-size:16px;line-height:1.55}
+.rx-li .ky div+div{margin-top:4px;padding-top:4px;border-top:1px dashed #BFDCC7}
+.rx-li .ky .tag{display:inline-block;min-width:34px;font:700 13px "IBM Plex Mono",ui-monospace,monospace;color:#25603A;margin-right:6px}
+.rx-li .ky .tag.n{color:#8E3A26}
+.rx-li .ky .sm{color:var(--mut);font-size:14px}
+.rx-li.hide .ky{filter:blur(6px);cursor:pointer;user-select:none}
+
+.rx-li details{margin-top:6px;font-size:14.5px;color:#3A365C}.rx-li summary{cursor:pointer;color:var(--mut)}
 .rx-toast{position:fixed;left:50%;bottom:22px;transform:translateX(-50%);background:#1D1846;color:#fff;padding:10px 16px;border-radius:12px;font-size:15px;z-index:60}
 @media(max-width:640px){.rx-card{padding:16px 14px}.rx-q{font-size:17.5px}.rx-opt{font-size:16px;padding:12px}
  .rx-match{grid-template-columns:1fr}.rx-pool{position:sticky;top:62px;z-index:3;max-height:42vh;overflow:auto}
@@ -176,6 +194,7 @@ window.RX={mount(o){
       <div class="rx-row"><label>ลำดับข้อ</label><select data-ord><option value="seq">ตามลำดับ</option><option value="rnd">สุ่ม</option></select>
         <span data-tw><label>เวลา</label> <select data-tm><option value="1">1 นาที/ข้อ</option><option value="1.5">1.5 นาที/ข้อ</option><option value="2">2 นาที/ข้อ</option></select></span>${thBtn()}</div>
       <button type="button" class="rx-btn pri" data-go style="width:100%;margin-top:6px">${resume?"เริ่มชุดใหม่":"เริ่มทำ"}</button>
+      <button type="button" class="rx-lbtn" data-list style="margin-top:12px"><span style="font-size:26px">📋</span><span><b>ลิสต์คำเฉลย</b><span>โจทย์สั้น ๆ + คำตอบจริงทุกข้อ ไว้ท่องเร็ว · ซ่อนคำตอบเพื่อทดสอบตัวเองได้</span></span></button>
       ${hist.length?`<div class="rx-hist">ครั้งก่อน: ${hist.slice(-5).reverse().map(h=>`<b>${h.p}%</b> <small>(${h.m==="exam"?"สอบ":"ฝึก"} ${new Date(h.t).toLocaleDateString("th-TH",{day:"numeric",month:"short"})})</small>`).join(" · ")} · สูงสุด <b>${Math.max(...hist.map(h=>h.p))}%</b></div>`:""}
     </div>`;
     const tw=root.querySelector("[data-tw]");const sync=()=>tw.style.display=mode==="exam"?"":"none";sync();
@@ -183,6 +202,7 @@ window.RX={mount(o){
     const ordSel=root.querySelector("[data-ord]");ordSel.value=LS.get("rx-ord")||"seq";
     const tmSel=root.querySelector("[data-tm]");tmSel.value=LS.get("rx-tm")||"1";
     wireTh(root);
+    root.querySelector("[data-list]").onclick=()=>list();
     if(resume)root.querySelector("[data-resume]").onclick=()=>{if(S.mode==="exam")lock(true);show();};
     root.querySelector("[data-go]").onclick=()=>{
       LS.set("rx-ord",ordSel.value);LS.set("rx-tm",tmSel.value);
@@ -319,6 +339,46 @@ window.RX={mount(o){
     root.querySelectorAll("[data-j]").forEach(b=>b.onclick=()=>{S.i=+b.dataset.j;save();show();});
     root.querySelector("[data-wrong]").onclick=()=>{const w=S.order.findIndex(k=>score(byN[k],S.ans[k])<1);if(w<0){toast("เต็มทุกข้อ 🎉");return;}S.i=w;save();show();};
     root.querySelector("[data-new]").onclick=()=>{S=null;LS.del(KEY);start();};
+  }
+  /* ---------- ลิสต์คำเฉลย ---------- */
+  function cue(q){
+    let t=q.en.replace(/<figure[\s\S]*?<\/figure>/g,"").replace(/<pre[^>]*>(?:<b>[^<]*<\/b>)?([\s\S]*?)<\/pre>/g,(m,x)=>" \u0001"+x.replace(/\n/g," ").trim()+"\u0002 ").replace(/<br>/g," ").replace(/<[^>]+>/g,"").replace(/\s+/g," ").trim();
+    t=t.replace(/Note: You will receive (?:partial )?credit for each correct (?:answer|selection)\./,"").trim();
+    if(t.length>260)t=t.slice(0,250).replace(/\s\S*$/,"")+" …";
+    return esc(t).replace(/\u0001([^\u0002]*)\u0002?/g,(m,x)=>"<q>"+(x.length>110?x.slice(0,105)+"…":x)+"</q>");
+  }
+  function keyHtml(q){
+    const th=x=>x?`<span class="th">${esc(x)}</span>`:"";
+    if(q.type==="mc")return `<div><span class="tag">${L[q.a]})</span>${esc(q.o[q.a][0])}${th(q.o[q.a][1])}</div>`;
+    if(q.type==="multi")return q.a.map(i=>`<div><span class="tag">${L[i]})</span>${esc(q.o[i][0])}${th(q.o[i][1])}</div>`).join("");
+    if(q.type==="matrix")return q.rows.map(r=>`<div><span class="tag${r[2]?" n":""}">${esc(q.cols[r[2]][0])}</span>${esc(r[0])}${th(r[1])}</div>`).join("");
+    if(q.type==="match")return q.slots.map(s=>`<div><span class="sm">${esc(s[0])}</span><br>→ <b>${esc(q.pool[s[2]][0])}</b>${q.pool[s[2]][1]?` <span class="sm">· ${esc(q.pool[s[2]][1])}</span>`:""}</div>`).join("");
+    if(q.type==="drop")return q.stmts.map(s=>`<div><span class="sm">${esc(s[0])}</span> <b>${esc(q.opts[s[3]])}</b>${esc(s[1])}</div>`).join("");
+  }
+  function list(){
+    clearInterval(tick);lock(false);
+    let hide=LS.get("rx-lhide")==="1",dom=0,qs="";
+    const doms=[...new Set(ALL.map(q=>q.d))].sort();
+    root.innerHTML=`<div class="rx-lbar"><button type="button" class="rx-sbtn" data-back>← กลับ</button><input type="search" placeholder="ค้นหา เช่น few-shot, Canva, 3.5" data-q>
+      <button type="button" class="rx-sbtn${hide?" on":""}" data-hide>ซ่อนคำตอบ</button>${thBtn()}
+      ${doms.length>1?`<span style="display:flex;gap:6px;flex-wrap:wrap"><button type="button" class="rx-sbtn on" data-d="0">ทั้งหมด</button>${doms.map(d=>`<button type="button" class="rx-sbtn" data-d="${d}">D${d}</button>`).join("")}</span>`:""}</div>
+      <p class="rx-hint" data-n></p><div data-l></div>`;
+    wireTh(root);
+    const box=root.querySelector("[data-l]");
+    const draw=()=>{const f=qs.toLowerCase();let n=0,h="";
+      doms.forEach(d=>{if(dom&&d!==dom)return;
+        const items=ALL.filter(q=>q.d===d&&(!f||(q.code+" "+q.en+" "+q.th+" "+keyHtml(q)).toLowerCase().includes(f))).sort((a,b)=>a.code.localeCompare(b.code,undefined,{numeric:true})||a.n-b.n);
+        if(!items.length)return;n+=items.length;
+        h+=`<div class="rx-dh">Domain ${d} · ${esc(RB_DOM[d])} <span class="th" style="display:inline">(${items.length})</span></div>`+items.map(q=>`<div class="rx-li${hide?" hide":""}"><div class="rx-chips"><span class="code">${esc(q.code)}</span><span>${KIND[q.type]}</span></div>
+          <div class="cue">${cue(q)}</div><div class="ky" style="position:relative">${keyHtml(q)}</div><details><summary>ทำไม</summary>${q.e}</details></div>`).join("");});
+      box.innerHTML=h||'<p class="rx-hint">ไม่พบข้อที่ตรงกับคำค้น</p>';
+      root.querySelector("[data-n]").textContent=n+" ข้อ · เรียงตามรหัสข้อ (objective)"+(hide?" · แตะกล่องเขียวเพื่อดูคำตอบ":"");
+      box.querySelectorAll(".rx-li.hide .ky").forEach(k=>k.onclick=()=>k.parentElement.classList.remove("hide"));};
+    draw();
+    root.querySelector("[data-back]").onclick=()=>start();
+    root.querySelector("[data-q]").oninput=e=>{qs=e.target.value.trim();draw();};
+    root.querySelector("[data-hide]").onclick=e=>{hide=!hide;LS.set("rx-lhide",hide?"1":"0");e.target.classList.toggle("on",hide);draw();};
+    root.querySelectorAll("[data-d]").forEach(b=>b.onclick=()=>{dom=+b.dataset.d;root.querySelectorAll("[data-d]").forEach(x=>x.classList.toggle("on",x===b));draw();});
   }
   if(S&&S.done)result();else start();
 }};

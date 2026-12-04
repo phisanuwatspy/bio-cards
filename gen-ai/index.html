@@ -137,7 +137,7 @@ main iframe[hidden]{display:none}
 </style>
 </head>
 <body>
-<section id="home" hidden><span class="ver">V.3 ธ.ค.</span>
+<section id="home" hidden><span class="ver">V.4 ธ.ค.</span>
   <div class="hin">
     <div class="hd"><h1>Generative AI 01–04</h1><p>เลือกบทครั้งเดียว แล้วสลับ ดู · Explore · Tutor · แผนที่ (TPAT1 · Mind map · Cognitive map) · สอบ ได้ทันที · ⭐ = มีจุดที่ออกสอบบ่อย · 🎯 ข้อสอบจริงครบ 43 ข้อ อยู่ใน Explore · Tutor · สอบ ของแต่ละบท</p></div>
     <button type="button" class="resume" id="resume" hidden></button>
@@ -207,7 +207,7 @@ function renderHome(){
   m.onclick=()=>{location.hash="overview";};
   g.appendChild(m);
   const bx=best("all"),x=document.createElement("button");x.type="button";x.className="card map";x.style.setProperty("--k",T.length+1);
-  x.innerHTML='<div class="top"><span class="no" style="--c:var(--brand)">'+ico("map").replace('class="i"','class="i" style="width:20px;height:20px"')+'</span>'+(bx!=null?'<span class="meta"><span class="pill">สอบสูงสุด '+bx+'%</span></span>':'')+'</div><div><b>สอบรวม 43 ข้อ</b><span class="th">ข้อสอบจริงครบ 4 Domain · รูปแบบเดียวกับหน้าข้อสอบ · ฝึก / จำลองสอบ</span></div>';
+  x.innerHTML='<div class="top"><span class="no" style="--c:var(--brand)">'+ico("map").replace('class="i"','class="i" style="width:20px;height:20px"')+'</span>'+(bx!=null?'<span class="meta"><span class="pill">สอบสูงสุด '+bx+'%</span></span>':'')+'</div><div><b>สอบรวม 43 ข้อ</b><span class="th">ข้อสอบจริงครบ 4 Domain · ฝึก / จำลองสอบ / ลิสต์คำเฉลย</span></div>';
   x.onclick=()=>{location.hash="mock";};
   g.appendChild(x);
   let last=null;try{last=JSON.parse(ls.get("app-last")||"null")}catch(e){}
@@ -252,7 +252,7 @@ document.addEventListener("keydown",e=>{
 let cur=null,tab=null,frames={},examLock=false;
 const MODE={};T.forEach(t=>MODE[t.id]={sel:".modebar button[data-mode-go]",m:e=>e.dataset.modeGo});
 const kind=k=>LEARN[k]?"learn":k;
-const FILE=id=>id+"-x5.html"; // bump the number each content update so devices skip cached copies
+const FILE=id=>id+"-x6.html"; // bump the number each content update so devices skip cached copies
 function srcFor(k,t){return k==="learn"?FILE(t.id):k==="watch"?"watch.html?v=2&lec="+t.lec:"maptab.html?v=2&c="+t.id+"&lec="+t.lec;}
 function frame(k){
   if(frames[k])return frames[k];
@@ -333,7 +333,7 @@ function showMock(){
   chapBtn.style.display="none";tabsEl.style.display="none";$("ovt").hidden=false;$("ovt").textContent="สอบรวม 43 ข้อ";
   const f=document.createElement("iframe");f.className="ld";f.title="สอบรวม 43 ข้อ";
   f.addEventListener("load",()=>{f.classList.remove("ld");loading.hidden=true;});
-  f.src="exam.html?v=1";stage.appendChild(f);frames.over=f;loading.hidden=false;
+  f.src="exam.html?v=2";stage.appendChild(f);frames.over=f;loading.hidden=false;
   document.title="สอบรวม 43 ข้อ · Generative AI 01–04";
 }
 function showHome(){dropFrames();cur=null;tab=null;study.hidden=true;home.hidden=false;renderHome();document.title="Generative AI 01–04 · เรียนครบในที่เดียว";}
