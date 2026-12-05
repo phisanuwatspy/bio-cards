@@ -1,0 +1,17 @@
+{
+  "name": "ติวคำนวณเคมีทั่วไป",
+  "short_name": "ติวเคมี",
+  "description": "โจทย์คำนวณเคมีทั่วไป 8 บท 401 ข้อ พร้อมตรวจคำตอบ คำใบ้ เฉลยทีละขั้น และภาพที่มาของสูตร",
+  "lang": "th",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "any",
+  "background_color": "#F6F5F9",
+  "theme_color": "#6B2A86",
+  "icons": [
+    {"src": "icon-192.png", "sizes": "192x192", "type": "image/png"},
+    {"src": "icon-512.png", "sizes": "512x512", "type": "image/png"},
+    {"src": "icon-maskable-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable"}
+  ]
+}

@@ -56,3 +56,13 @@ Study Hub 4 บท (Domain 1–4) · ดู · Explore · Tutor · แผนท�
 - ข้อสอบโหมดใหม่ (รูปแบบข้อสอบจริง): ข้อมูล `gen-ai/real-bank-1.js` · engine `gen-ai/rx-kit-2.js` (มีลิสต์คำเฉลย) · สอบรวม `gen-ai/exam.html`
 - ป้ายเวอร์ชัน: `VER` ใน `gen-ai/ap-kit-13.js` และ `.ver` ใน `gen-ai/index.html`
 - ติดตั้งเป็นแอปได้ (Add to Home Screen) · แก้แล้ว bump `VERSION` ใน `gen-ai/sw.js`
+
+## ติวคำนวณเคมีทั่วไป
+
+โจทย์คำนวณ 8 บท 401 ข้อ (ปริมาณสารสัมพันธ์ · แก๊ส · ของเหลวและสารละลาย · คอลลิเกทีฟ · จลศาสตร์ · สมดุล · กรด-เบส · เคมีไฟฟ้า) ตรวจคำตอบ คำใบ้ เฉลยทีละขั้น และภาพที่มาของสูตร
+
+เปิดใช้งาน: https://phisanuwatspy.github.io/bio-cards/chem-calc/
+
+- แก้ที่ `chem-calc/index.html` (ไฟล์เดียว: generator `G`/`G2`, โจทย์ `*_P`, ภาพ `WHY`/`WHY2`)
+- ป้ายเวอร์ชัน: `.ver` ใน `chem-calc/index.html`
+- ติดตั้งเป็นแอปได้ (Add to Home Screen) · แก้แล้ว bump `VERSION` ใน `chem-calc/sw.js`
