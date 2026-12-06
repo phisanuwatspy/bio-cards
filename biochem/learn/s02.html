@@ -1,0 +1,1129 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+<meta charset="utf-8">
+<script>try{if(window.parent!==window){document.documentElement.classList.add("embedded");if(!window.claude&&window.parent.claude)window.claude=window.parent.claude;}}catch(e){}</script>
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>บทที่ 2 · Carbohydrate</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Thai+Looped:wght@400;500;600;700&family=IBM+Plex+Mono:wght@500;600&display=swap">
+<style>
+
+/* Layout: hero, one sticky bar (mode switch + chapter chips), one view at a time. Explore = one interactive per chapter, Tutor = index + step card, Exam = timed bank. Single light look matching Slide 11. */
+:root{
+  --bg:#F3F7F6; --surface:#ffffff; --sunk:#E7F0EE; --ink:#1C2A29; --muted:#4F5E5C; --line:#D3E0DD;
+  --hema:#1F6F6B; --eosin:#94650F; --mat:#C2416F; --pat:#3866C2; --spindle:#B97A0C; --plate:#7F86A8;
+  --cyto:#F2EDE2; --nuc:#DCEFEB; --membrane:#B04E7C;
+  --ok:#1C7F57; --ok-soft:#DDF1E7; --bad:#C2363C; --bad-soft:#FBE1E2; --warn:#A86200; --warn-soft:#FCEFD8;
+  --fsh:#2f9e5b; --lh:#3b6fd6; --est:#d18a12; --pro:#8a4fd6; --temp:#d13f3f; --endo:#e88aa6;
+  --on:#ffffff; --grid:rgba(31,111,107,.06);
+  --aC:#4A4F52; --aH:#F4F6F6; --aO:#D2453A; --aN:#3A66C8;
+  --font-display:"IBM Plex Sans Thai Looped","IBM Plex Sans Thai",system-ui,sans-serif;
+  --font-body:"IBM Plex Sans Thai Looped","IBM Plex Sans Thai",system-ui,-apple-system,sans-serif;
+  --font-mono:"IBM Plex Mono",ui-monospace,Menlo,monospace;
+  --font:var(--font-body);
+  color-scheme:light;
+}
+*{box-sizing:border-box}
+[hidden]{display:none!important}
+html{scroll-padding-top:120px}
+body{margin:0;background:var(--bg);color:var(--ink);font:400 16.5px/1.65 var(--font-body);
+  padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px));padding-block:0 110px}
+body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);z-index:30;background:var(--bg)}
+.wrap{max-width:1040px;margin:0 auto}
+h1,h2,h3,h4{font-family:var(--font-display);text-wrap:balance;margin:0;line-height:1.25}
+p{margin:0}
+button{font:inherit;color:inherit}
+b,strong{font-weight:600}
+.en{font-family:var(--font-display);font-weight:600}
+.hero{padding-block:26px 14px;display:grid;gap:8px}
+.eyebrow{font:600 12px/1.4 var(--font-mono);letter-spacing:.08em;text-transform:uppercase;color:var(--muted)}
+.hero h1{font-size:clamp(30px,6.4vw,46px);font-weight:700;letter-spacing:-.01em}
+.hero h1 span{color:var(--eosin)}
+.hero .sub{color:var(--muted);max-width:68ch}
+.keyline{display:flex;flex-wrap:wrap;gap:6px 16px;font:500 12.5px/1.5 var(--font-mono);color:var(--muted)}
+.keyline .x{font-style:italic}
+
+/* sticky bar */
+.tabs{position:sticky;top:env(safe-area-inset-top,0px);z-index:20;background:var(--bg);padding-block:10px;border-bottom:1px solid var(--line);margin-bottom:22px;display:grid;gap:10px}
+.modebar{display:grid;grid-template-columns:repeat(3,1fr);gap:4px;padding:4px;background:var(--sunk);border:1.5px solid var(--line);border-radius:18px}
+.modebar button{font:600 17px/1 var(--font-display);color:var(--muted);background:transparent;border:0;border-radius:14px;padding:13px 6px;cursor:pointer;min-height:46px}
+.modebar button[aria-selected="true"]{background:var(--hema);color:var(--on);box-shadow:0 1px 3px rgba(0,0,0,.15)}
+.modebar button:focus-visible{outline:2px solid var(--hema);outline-offset:2px}
+.subnav{display:flex;gap:8px;overflow-x:auto;scrollbar-width:none;padding:2px 2px 4px}
+.subnav::-webkit-scrollbar{display:none}
+.chip{flex:0 0 auto;font:600 15px/1 var(--font-body);color:var(--muted);background:var(--surface);border:1px solid var(--line);border-radius:999px;padding:10px 14px;cursor:pointer;white-space:nowrap}
+.chip b{font-family:var(--font-mono);font-weight:600;margin-right:6px;color:var(--eosin)}
+.chip[aria-selected="true"]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.chip[aria-selected="true"] b{color:var(--bg);opacity:.75}
+.chip:focus-visible{outline:2px solid var(--hema);outline-offset:2px}
+
+/* generic blocks */
+.view{display:grid;gap:18px}
+.vh{display:grid;gap:6px}
+.vh h2{font-size:clamp(24px,5vw,32px);font-weight:700}
+.vh .lede{color:var(--muted);max-width:70ch}
+.slide{display:inline-block;font:600 12px/1.6 var(--font-mono);color:var(--hema);background:var(--nuc);border-radius:6px;padding:0 7px;margin-left:4px;white-space:nowrap;vertical-align:1px}
+.extra{display:inline-block;font:500 12px/1.6 var(--font-mono);font-style:italic;color:var(--warn);background:var(--warn-soft);border-radius:6px;padding:0 7px;white-space:nowrap;vertical-align:1px}
+.card{background:var(--surface);border:1px solid var(--line);border-radius:18px;padding:18px 20px}
+.card h3{font-size:19px;margin-bottom:6px}
+.muted{color:var(--muted)}
+.small{font-size:14px}
+.grid2{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:14px}
+.grid3{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,220px),1fr));gap:12px}
+ul.pts{margin:6px 0 0;padding-left:20px;display:grid;gap:4px}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;font:600 15px/1.2 var(--font-body);border-radius:12px;border:1.5px solid var(--line);background:var(--surface);color:var(--ink);padding:11px 16px;cursor:pointer;min-height:44px}
+.btn:hover{border-color:var(--hema)}
+.btn.pri{background:var(--hema);border-color:var(--hema);color:var(--on)}
+.btn.pri:hover{filter:brightness(1.08)}
+.btn:disabled{opacity:.45;cursor:not-allowed}
+.btn:focus-visible{outline:2px solid var(--hema);outline-offset:2px}
+.row{display:flex;flex-wrap:wrap;gap:10px;align-items:center}
+.seg{display:inline-flex;gap:3px;padding:3px;border-radius:12px;background:var(--sunk);border:1px solid var(--line);flex-wrap:wrap}
+.seg button{border:0;background:transparent;border-radius:9px;padding:8px 12px;font:600 14px/1.2 var(--font-body);color:var(--muted);cursor:pointer;min-height:38px}
+.seg button[aria-pressed="true"]{background:var(--surface);color:var(--hema);box-shadow:0 1px 3px rgba(0,0,0,.12)}
+.switch{display:inline-flex;align-items:center;gap:8px;font:500 14.5px var(--font-body);cursor:pointer;user-select:none}
+.switch input{width:20px;height:20px;accent-color:var(--hema)}
+
+/* scope (lab stage) */
+.scope{border:1px solid var(--line);border-radius:18px;overflow:hidden;background:
+  linear-gradient(var(--grid) 1px,transparent 1px) 0 0/24px 24px,
+  linear-gradient(90deg,var(--grid) 1px,transparent 1px) 0 0/24px 24px,var(--surface)}
+.scope svg{display:block;width:100%;height:auto}
+.scope svg.mei{max-height:min(50vh,440px);margin:0 auto}
+.scope-foot.stack{display:grid;gap:8px;justify-content:stretch;align-items:stretch}
+svg text{font-family:"IBM Plex Sans Thai Looped","IBM Plex Sans Thai",system-ui,-apple-system,sans-serif}
+.scope-foot{display:flex;flex-wrap:wrap;gap:8px 16px;align-items:center;justify-content:space-between;padding:10px 14px;border-top:1px solid var(--line);background:var(--surface);font-size:14px;color:var(--muted)}
+
+/* meiosis animator */
+.stagebar{display:flex;gap:6px;overflow-x:auto;scrollbar-width:thin;padding:2px 2px 6px}
+.stagebar .grp{display:flex;gap:4px;align-items:center;padding:4px;border-radius:12px;background:var(--sunk);flex:none}
+.stagebar .gl{font:600 11.5px/1.2 var(--font-mono);color:var(--muted);padding:0 6px;writing-mode:horizontal-tb;white-space:nowrap}
+.stagebar button{border:1px solid transparent;background:transparent;border-radius:9px;padding:7px 9px;font:600 13px/1.15 var(--font-body);color:var(--muted);cursor:pointer;white-space:nowrap}
+.stagebar button[aria-current="step"]{background:var(--hema);color:var(--on)}
+.stagebar button:hover:not([aria-current="step"]){border-color:var(--line);color:var(--ink)}
+.mei .ct{transition:transform .95s cubic-bezier(.45,.05,.25,1),opacity .7s}
+.mei .ct rect{transition:fill .8s}
+.mei .fade{transition:opacity .8s,transform .95s cubic-bezier(.45,.05,.25,1)}
+.mei.calm .ct,.mei.calm .fade,.mei.calm .ct rect{transition:none}
+.counts{display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:8px}
+.counts div{background:var(--sunk);border-radius:12px;padding:10px 12px;display:grid;gap:2px}
+.counts span{font-size:12.5px;color:var(--muted);line-height:1.3}
+.counts b{font:700 22px/1.1 var(--font-display);font-variant-numeric:tabular-nums}
+.stinfo h3{font-size:22px}
+.stinfo .tag{font:600 12px/1.4 var(--font-mono);color:var(--eosin);letter-spacing:.05em;text-transform:uppercase}
+.legend{display:flex;flex-wrap:wrap;gap:6px 14px;font-size:13.5px;color:var(--muted)}
+.legend i{display:inline-block;width:14px;height:14px;border-radius:4px;vertical-align:-2px;margin-right:5px}
+.gam{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px}
+.gam div{background:var(--sunk);border-radius:12px;padding:8px;text-align:center;font-size:13px;color:var(--muted)}
+.gam svg{width:100%;height:auto;max-height:90px}
+
+/* sort game & choose */
+.sortq{display:grid;gap:14px}
+.sortq .item{font:600 20px/1.35 var(--font-display)}
+.choices{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,180px),1fr));gap:8px}
+.choices button{border:1.5px solid var(--line);background:var(--surface);border-radius:12px;padding:12px;font:600 15px/1.3 var(--font-body);cursor:pointer;text-align:center;min-height:52px}
+.choices button:hover:not(:disabled){border-color:var(--hema)}
+.choices button.ok{border-color:var(--ok);background:var(--ok-soft)}
+.choices button.ng{border-color:var(--bad);background:var(--bad-soft)}
+.fb{border-radius:12px;padding:10px 14px;font-size:15px}
+.fb.ok{background:var(--ok-soft)}
+.fb.ng{background:var(--bad-soft)}
+.fb.hint{background:var(--warn-soft)}
+.score{font:600 14px var(--font-mono);color:var(--muted)}
+.bins{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,200px),1fr));gap:10px}
+.bins div{border:1px dashed var(--line);border-radius:14px;padding:10px 12px;background:var(--surface);min-height:70px}
+.bins h4{font-size:15px;margin-bottom:6px}
+.bins span{display:inline-block;font-size:13px;background:var(--sunk);border-radius:8px;padding:2px 8px;margin:0 4px 4px 0}
+
+/* compare table */
+table.cmp{width:100%;border-collapse:separate;border-spacing:0;font-size:15px;background:var(--surface);border:1px solid var(--line);border-radius:14px;overflow:hidden}
+table.cmp th,table.cmp td{padding:10px 12px;border-bottom:1px solid var(--line);vertical-align:top;text-align:left}
+table.cmp tr:last-child td{border-bottom:0}
+table.cmp th{background:var(--sunk);font-family:var(--font-display)}
+.tblwrap{overflow-x:auto}
+
+/* flow (gametogenesis) */
+.flow svg{display:block;width:100%;height:auto}
+.flow .node{cursor:pointer}
+.flow .node:focus-visible{outline:none}
+.flow .node:focus-visible circle.hit{stroke:var(--hema);stroke-width:3}
+.flow .node.sel circle.hit{stroke:var(--eosin);stroke-width:3}
+.partlist{display:flex;flex-wrap:wrap;gap:6px}
+.partlist button{border:1.5px solid var(--line);background:var(--surface);border-radius:999px;padding:7px 12px;font:600 14px/1.2 var(--font-body);cursor:pointer}
+.partlist button[aria-pressed="true"]{border-color:var(--eosin);background:var(--cyto);color:var(--eosin)}
+
+/* cycle chart */
+.range{width:100%;accent-color:var(--hema);height:28px}
+.readout{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,230px),1fr));gap:10px}
+.readout div{background:var(--sunk);border-radius:12px;padding:10px 12px}
+.readout span{display:block;font-size:12.5px;color:var(--muted)}
+.readout .lv{display:inline-block;color:#fff;font:600 12.5px/1.7 var(--font-mono);margin:0 2px;}
+.lv{display:inline-block;min-width:54px;font:600 12px/1.6 var(--font-mono);text-align:center;border-radius:6px;padding:0 6px;color:#fff}
+
+
+/* labelled diagrams + steppers */
+.dg{display:grid;grid-template-columns:minmax(0,1.35fr) minmax(0,1fr);gap:0;align-items:stretch}
+.dg .pic{background:var(--surface);display:grid;place-items:center;padding:8px}
+.dg .pic svg{width:100%;height:auto;max-height:min(56vh,460px)}
+.dg .side{border-left:1px solid var(--line);padding:14px 16px;display:grid;gap:10px;align-content:start;background:var(--surface)}
+.dg .side h3{font-size:18px}
+.dg .info{background:var(--sunk);border-radius:12px;padding:10px 12px;font-size:15px;min-height:72px}
+@media (max-width:760px){.dg{grid-template-columns:1fr}.dg .side{border-left:0;border-top:1px solid var(--line)}}
+[data-part]{cursor:pointer;transition:filter .2s,opacity .2s}
+[data-part]:hover{filter:brightness(1.06)}
+svg.dim [data-part]:not(.hl){opacity:.38}
+[data-part].hl{filter:drop-shadow(0 0 5px rgba(209,63,124,.85))}
+.stepctl{display:flex;flex-wrap:wrap;gap:8px;align-items:center;justify-content:space-between}
+.stepctl .dots{display:flex;gap:5px;flex-wrap:wrap}
+.stepctl .dots button{width:30px;height:30px;border-radius:50%;border:1.5px solid var(--line);background:var(--surface);font:600 12.5px/1 var(--font-mono);cursor:pointer}
+.stepctl .dots button[aria-current="step"]{background:var(--hema);border-color:var(--hema);color:#fff}
+.cap{font-size:15.5px}
+.cap b.en{color:var(--hema)}
+.mini{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,230px),1fr));gap:12px}
+.mini .card{display:grid;gap:6px;align-content:start}
+.mini svg{width:100%;height:auto;background:var(--sunk);border-radius:12px}
+.mini ol{margin:0;padding-left:18px;font-size:14px;color:var(--muted)}
+.tl{display:flex;border-radius:12px;overflow:hidden;border:1px solid var(--line)}
+.tl button{border:0;padding:10px 8px;font:600 14px/1.3 var(--font-body);cursor:pointer;color:var(--ink);text-align:center}
+.tl button[aria-pressed="true"]{outline:3px solid var(--hema);outline-offset:-3px}
+.gl3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
+.gl3 div{border-radius:12px;padding:10px;font-size:14px}
+@media (max-width:560px){.gl3{grid-template-columns:1fr}}
+.stepPic svg{display:block;margin:0 auto;width:100%;height:auto;max-height:min(42vh,320px)}
+.tl button{min-width:128px}
+/* asexual loops */
+.loop *{transform-box:fill-box;transform-origin:center}
+.anim .bfL{animation:bfL 4.5s ease-in-out infinite}.anim .bfR{animation:bfR 4.5s ease-in-out infinite}
+@keyframes bfL{0%,22%{transform:translateX(0) scaleX(1)}70%,100%{transform:translateX(-34px) scaleX(.62)}}
+@keyframes bfR{0%,22%{transform:translateX(0) scaleX(1)}70%,100%{transform:translateX(34px) scaleX(.62)}}
+.anim .bud{animation:bud 5s ease-in-out infinite}
+@keyframes bud{0%{transform:translate(0,0) scale(0)}45%{transform:translate(0,0) scale(1)}70%{transform:translate(0,0) scale(1.1)}100%{transform:translate(34px,-26px) scale(1.15)}}
+.anim .frL{animation:frL 4.5s ease-in-out infinite}.anim .frR{animation:frR 4.5s ease-in-out infinite}
+@keyframes frL{0%,30%{transform:translate(0,0) rotate(0)}75%,100%{transform:translate(-20px,8px) rotate(-8deg)}}
+@keyframes frR{0%,30%{transform:translate(0,0) rotate(0)}75%,100%{transform:translate(20px,-8px) rotate(8deg)}}
+.anim .sp{animation:sp 4s ease-out infinite}
+@keyframes sp{0%,15%{transform:translate(0,0);opacity:0}25%{opacity:1}100%{transform:translate(var(--dx),var(--dy));opacity:0}}
+.anim .root{stroke-dasharray:60;stroke-dashoffset:60;animation:root 4.5s ease-out infinite}
+@keyframes root{0%,15%{stroke-dashoffset:60}75%,100%{stroke-dashoffset:0}}
+.anim .tilt{animation:tilt 5s ease-in-out infinite}
+@keyframes tilt{0%,20%{opacity:0}45%,100%{opacity:1}}
+
+
+/* ===== motion layer ===== */
+@keyframes fadeUp{from{opacity:0;transform:translateY(16px)}to{opacity:1;transform:none}}
+@keyframes frameIn{from{opacity:0;transform:scale(.96)}to{opacity:1;transform:none}}
+@keyframes pop{0%{transform:scale(1)}40%{transform:scale(1.05)}100%{transform:scale(1)}}
+@keyframes shake{0%,100%{transform:translateX(0)}20%{transform:translateX(-7px)}40%{transform:translateX(7px)}60%{transform:translateX(-4px)}80%{transform:translateX(4px)}}
+@keyframes flash{0%{box-shadow:0 0 0 3px rgba(209,63,124,.45)}100%{box-shadow:0 0 0 0 rgba(209,63,124,0)}}
+@keyframes glow{0%,100%{filter:drop-shadow(0 0 3px rgba(209,63,124,.55))}50%{filter:drop-shadow(0 0 10px rgba(209,63,124,1))}}
+@keyframes pulse{0%,100%{transform:scale(1)}50%{transform:scale(1.1)}}
+@keyframes bob{0%,100%{transform:translateY(0) rotate(0)}50%{transform:translateY(-5px) rotate(-1.5deg)}}
+@keyframes flowd{to{stroke-dashoffset:-22}}
+@keyframes wob{0%,100%{transform:rotate(-2deg)}50%{transform:rotate(2deg)}}
+@keyframes wig{0%,100%{transform:rotate(-9deg)}50%{transform:rotate(9deg)}}
+@keyframes spin{to{transform:rotate(360deg)}}
+@keyframes popin{from{opacity:0;transform:scale(.3)}to{opacity:1;transform:none}}
+@keyframes toastIn{from{opacity:0;transform:translate(-50%,20px)}to{opacity:1;transform:translate(-50%,0)}}
+@keyframes growin{from{transform:scale(var(--from))}to{transform:none}}
+.growin{animation:growin .9s cubic-bezier(.2,.7,.2,1);transform-box:fill-box;transform-origin:center}
+.fxin{animation:fadeUp .45s cubic-bezier(.2,.7,.2,1) both}
+.reveal{opacity:0;transform:translateY(22px);transition:opacity .6s ease,transform .6s cubic-bezier(.2,.7,.2,1)}
+.reveal.in{opacity:1;transform:none}
+.stepPic>svg.fx,.stepPic>div.fx{animation:frameIn .5s cubic-bezier(.2,.7,.2,1) both}
+.flash{animation:flash .9s ease-out}
+.choices button.ok,.opts button.ok{animation:pop .45s}
+.choices button.ng,.opts button.ng{animation:shake .45s}
+[data-part].hl{animation:glow 1.6s ease-in-out infinite}
+.pulse,.bob,.wob,.wig,.spin,.popin{transform-box:fill-box;transform-origin:center}
+.pulse{animation:pulse 1.6s ease-in-out infinite}
+.bob{animation:bob 3.2s ease-in-out infinite}
+.wob{animation:wob 2.6s ease-in-out infinite}
+.wig{animation:wig .7s ease-in-out infinite;transform-box:view-box}
+.spin{animation:spin 24s linear infinite}
+.popin{animation:popin .5s cubic-bezier(.2,.9,.3,1.3) both}
+.flowline{stroke-dasharray:6 5;animation:flowd 1.1s linear infinite}
+.mei .sp path{stroke-dasharray:420;stroke-dashoffset:420;transition:stroke-dashoffset 1.3s ease}
+.mei .sp.on path{stroke-dashoffset:0}
+.bins span{animation:popin .45s both}
+.btn{transition:transform .12s,filter .15s,border-color .15s}
+.btn:active:not(:disabled){transform:scale(.96)}
+.chip,.partlist button,.seg button,.stagebar button,.qm{transition:background .2s,color .2s,border-color .2s,transform .12s}
+.chip:active,.partlist button:active,.qm:active{transform:scale(.95)}
+.toast{position:fixed;left:50%;bottom:calc(84px + env(safe-area-inset-bottom,0px));transform:translateX(-50%);z-index:90;background:var(--ink);color:#fff;border-radius:999px;padding:10px 18px;font:600 15px var(--font-body);box-shadow:0 10px 30px -10px rgba(0,0,0,.5);animation:toastIn .35s both;pointer-events:none}
+.mswitch{display:inline-flex;align-items:center;gap:8px;font:600 13.5px var(--font-body);color:var(--muted);cursor:pointer}
+.rmnote{display:flex;flex-wrap:wrap;gap:8px 12px;align-items:center;background:var(--warn-soft);border:1px solid #f0d29a;border-radius:14px;padding:10px 14px;font-size:14.5px}
+.rmnote b{color:#8a5200}
+.mswitch input{width:18px;height:18px;accent-color:var(--hema)}
+html.calm *,html.calm *::before,html.calm *::after{animation:none!important;transition:none!important}
+html.calm .reveal{opacity:1;transform:none}
+
+/* tutor */
+.tlayout{display:grid;grid-template-columns:280px minmax(0,1fr);gap:18px;align-items:start}
+aside.index{position:sticky;top:calc(env(safe-area-inset-top,0px) + 140px);display:grid;gap:4px;max-height:calc(100vh - 160px);overflow:auto;padding-bottom:8px}
+aside.index h4{font:600 13px/1.4 var(--font-body);color:var(--muted);margin:10px 4px 2px}
+aside.index button{display:grid;grid-template-columns:24px minmax(0,1fr);gap:8px;align-items:start;text-align:left;border:1px solid transparent;background:transparent;border-radius:12px;padding:8px 10px;cursor:pointer}
+aside.index button:hover{background:var(--surface);border-color:var(--line)}
+aside.index button[aria-current="true"]{background:var(--surface);border-color:var(--hema);box-shadow:inset 3px 0 0 var(--hema)}
+aside.index .dot{width:22px;height:22px;border-radius:50%;border:2px solid var(--line);display:grid;place-items:center;font:700 12px/1 var(--font-mono);color:var(--on);margin-top:1px}
+aside.index .dot.done{background:var(--ok);border-color:var(--ok)}
+aside.index .ti{font:600 14.5px/1.35 var(--font-body)}
+aside.index .ts{display:block;font-size:12.5px;color:var(--muted);line-height:1.35}
+.player{background:var(--surface);border:1px solid var(--line);border-radius:20px;overflow:hidden;display:grid}
+.phead{padding:16px 20px;border-bottom:1px solid var(--line);display:grid;gap:4px}
+.phead .k{font:600 12.5px/1.4 var(--font-mono);color:var(--eosin)}
+.phead h3{font-size:22px}
+.pbar{height:5px;background:var(--sunk);border-radius:3px;overflow:hidden;margin-top:6px}
+.pbar i{display:block;height:100%;background:var(--hema);transition:width .4s}
+.pbody{padding:20px;display:grid;gap:14px;min-height:280px;align-content:start}
+.pbody .ill{background:var(--sunk);border-radius:14px;padding:10px;display:grid;place-items:center}
+.pbody .ill svg{max-width:100%;height:auto;max-height:240px}
+.tutorline{display:grid;grid-template-columns:40px minmax(0,1fr);gap:12px;align-items:start}
+.tutorline .av{width:40px;height:40px;border-radius:50%;background:var(--hema);display:grid;place-items:center;color:#fff}
+.bubble{background:var(--sunk);border-radius:16px;padding:12px 16px;display:grid;gap:8px}
+.qtxt{font:600 18px/1.5 var(--font-display)}
+.opts{display:grid;gap:8px}
+.opts button{display:grid;grid-template-columns:30px minmax(0,1fr);gap:10px;align-items:start;text-align:left;border:1.5px solid var(--line);background:var(--surface);border-radius:12px;padding:11px 14px;cursor:pointer;font:500 15.5px/1.5 var(--font-body)}
+.opts button .L{font:700 14px/1.5 var(--font-mono);color:var(--muted)}
+.opts button:hover:not(:disabled){border-color:var(--hema)}
+.opts button.ok{border-color:var(--ok);background:var(--ok-soft)}
+.opts button.ng{border-color:var(--bad);background:var(--bad-soft)}
+.opts button.pick{border-color:var(--hema);background:var(--nuc)}
+.opts button:disabled{cursor:default}
+.pfoot{display:flex;justify-content:space-between;gap:10px;padding:12px 20px;border-top:1px solid var(--line);background:var(--surface);flex-wrap:wrap}
+.thome{display:grid;gap:14px}
+.chcards{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,200px),1fr));gap:10px}
+.chcards button{border:1px solid var(--line);background:var(--surface);border-radius:16px;padding:14px;text-align:left;cursor:pointer;display:grid;gap:6px}
+.chcards button:hover{border-color:var(--hema)}
+.chcards .n{font:700 26px/1 var(--font-display);color:var(--hema)}
+.chcards .bar{height:5px;background:var(--sunk);border-radius:3px;overflow:hidden}
+.chcards .bar i{display:block;height:100%;background:var(--ok)}
+.aiask{border:1px dashed var(--hema);border-radius:12px;padding:10px 14px;display:grid;gap:8px}
+.aiask .ans{font-size:15px}
+
+/* exam */
+.exsetup{display:grid;gap:14px}
+.exbar{position:sticky;top:calc(env(safe-area-inset-top,0px) + 10px);z-index:15;display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;padding:10px 14px;border-radius:16px;background:var(--surface);border:1px solid var(--line);box-shadow:0 6px 18px -14px rgba(0,0,0,.4)}
+.xcancel{color:var(--bad);border-color:#efc3c5}
+.xcancel:hover{border-color:var(--bad);background:var(--bad-soft)}
+.extime{font:700 20px/1 var(--font-mono);font-variant-numeric:tabular-nums}
+.extime.low{color:var(--bad)}
+.exgrid{display:grid;grid-template-columns:minmax(0,1fr) 260px;gap:16px;align-items:start}
+.expal{position:sticky;top:calc(env(safe-area-inset-top,0px) + 86px);display:grid;gap:10px}
+.qmap{display:grid;grid-template-columns:repeat(6,1fr);gap:6px}
+.qm{position:relative;border:1.5px solid var(--line);background:var(--surface);border-radius:9px;padding:7px 0;font:600 13px/1 var(--font-mono);cursor:pointer;text-align:center}
+.qm.ans{background:var(--nuc);border-color:var(--hema)}
+.qm.cur{outline:2.5px solid var(--eosin);outline-offset:1px}
+.qm.flag::after{content:"";position:absolute;top:3px;right:3px;width:7px;height:7px;border-radius:50%;background:var(--warn)}
+.qm.ok{background:var(--ok-soft);border-color:var(--ok)}
+.qm.ng{background:var(--bad-soft);border-color:var(--bad)}
+.big{font:700 clamp(40px,9vw,56px)/1 var(--font-display);font-variant-numeric:tabular-nums}
+.chrow{display:grid;grid-template-columns:minmax(120px,32%) 1fr 54px;gap:10px;align-items:center;font-size:14px}
+.chrow .bar{height:8px;background:var(--sunk);border-radius:4px;overflow:hidden}
+.chrow .bar i{display:block;height:100%;background:var(--hema)}
+.chrow span:last-child{font:600 13px var(--font-mono);text-align:right}
+.rv{display:grid;gap:10px}
+.rv details{border:1px solid var(--line);border-radius:14px;background:var(--surface)}
+.rv summary{display:grid;grid-template-columns:34px minmax(0,1fr);gap:10px;align-items:start;padding:12px 14px;cursor:pointer;list-style:none;font-size:15px}
+.rv summary::-webkit-details-marker{display:none}
+.rv .mk{font:700 13px/1.6 var(--font-mono);text-align:center;border-radius:7px}
+.rv .mk.ok{background:var(--ok-soft);color:var(--ok)}
+.rv .mk.ng{background:var(--bad-soft);color:var(--bad)}
+.rv .mk.na{background:var(--warn-soft);color:var(--warn)}
+.rv .rvb{padding:0 14px 14px;display:grid;gap:8px}
+.why{font-size:14.5px;background:var(--sunk);border-radius:10px;padding:9px 12px}
+.dialog{position:fixed;inset:0;z-index:80;background:rgba(20,14,35,.45);display:grid;place-items:center;padding:20px}
+.dialog .card{max-width:420px;width:100%;display:grid;gap:12px;box-shadow:0 20px 50px -20px rgba(0,0,0,.5)}
+body.examlock .modebar,body.examlock .subnav,body.examlock .hero,body.examlock .foot{display:none!important}
+body.examlock .tabs{display:none}
+
+.qk{display:grid;gap:4px;text-align:left;cursor:pointer;font:inherit;color:inherit;transition:border-color .2s,transform .15s,box-shadow .2s}
+.qk:hover{border-color:var(--hema);box-shadow:0 8px 22px -16px rgba(31,111,107,.6);transform:translateY(-2px)}
+.qk:active{transform:scale(.98)}
+.qk b{font:700 18px/1.3 var(--font-display)}
+.qkic{font-size:26px;line-height:1}
+.tyb{display:inline-block;font:600 12px/1.6 var(--font-body);border-radius:999px;padding:0 9px;vertical-align:1px;white-space:nowrap}
+.ty-rec{background:var(--sunk);color:var(--muted)}
+.ty-ana{background:#e3edfb;color:#2a5aa8}
+.ty-app{background:#e2f4ea;color:#1c7a4f}
+/* chat */
+.fab{position:fixed;right:max(18px,env(safe-area-inset-right,0px));bottom:calc(18px + env(safe-area-inset-bottom,0px));z-index:40;border:0;border-radius:999px;background:var(--hema);color:#fff;font:600 15px/1 var(--font-body);padding:14px 18px;box-shadow:0 10px 24px -10px rgba(31,111,107,.7);cursor:pointer}
+.chat{position:fixed;right:max(14px,env(safe-area-inset-right,0px));bottom:calc(14px + env(safe-area-inset-bottom,0px));z-index:41;width:min(420px,calc(100vw - 28px));height:min(560px,calc(100vh - 40px));background:var(--surface);border:1px solid var(--line);border-radius:18px;box-shadow:0 24px 60px -24px rgba(0,0,0,.5);display:grid;grid-template-rows:auto minmax(0,1fr) auto auto}
+.chat header{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:12px 14px;border-bottom:1px solid var(--line)}
+.chat header b{font-family:var(--font-display);font-size:16px}
+.chat header span{display:block;font-size:12.5px;color:var(--muted)}
+.msgs{overflow:auto;padding:12px 14px;display:grid;gap:10px;align-content:start}
+.m{border-radius:14px;padding:9px 12px;font-size:15px;line-height:1.6;max-width:92%}
+.m.u{background:var(--hema);color:#fff;justify-self:end}
+.m.a{background:var(--sunk)}
+.m.note{background:var(--warn-soft);font-size:14px}
+.m p{margin:0 0 6px}.m p:last-child{margin:0}
+.m ul{margin:4px 0;padding-left:18px}
+.qchips{display:flex;gap:6px;overflow-x:auto;padding:6px 14px;scrollbar-width:none}
+.qchips button{flex:none;border:1px solid var(--line);background:var(--surface);border-radius:999px;padding:6px 10px;font-size:13px;cursor:pointer}
+.compose{display:flex;gap:8px;padding:10px 14px;border-top:1px solid var(--line)}
+.compose textarea{flex:1;resize:none;border:1px solid var(--line);border-radius:12px;padding:9px 12px;font:inherit;font-size:15px;min-height:44px;max-height:120px}
+.thinking i{display:inline-block;width:7px;height:7px;border-radius:50%;background:var(--muted);margin-right:4px;animation:blink 1.2s infinite}
+.thinking i:nth-child(2){animation-delay:.2s}.thinking i:nth-child(3){animation-delay:.4s}
+@keyframes blink{0%,80%,100%{opacity:.25}40%{opacity:1}}
+.foot{margin-top:30px;color:var(--muted);font-size:13px}
+
+@media (max-width:860px){
+  .tlayout{grid-template-columns:1fr}
+  aside.index{position:static;max-height:none;display:flex;overflow-x:auto;gap:6px;padding-bottom:4px}
+  aside.index h4{display:none}
+  aside.index button{flex:none;grid-template-columns:22px auto;max-width:240px}
+  aside.index .ts{display:none}
+  .exgrid{grid-template-columns:1fr}
+  .expal{position:static}
+  .qmap{grid-template-columns:repeat(10,1fr)}
+}
+@media (max-width:560px){
+  .exbar>.row:last-child{display:grid;grid-template-columns:repeat(3,1fr);width:100%;gap:8px}
+  .exbar>.row:last-child .extime{grid-column:1/-1}
+  .exbar>.row:last-child .btn{padding:10px 6px}
+  body{font-size:16px}
+  .gam{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .qmap{grid-template-columns:repeat(8,1fr)}
+  .card{padding:15px}
+}
+/* ---- Slide 13 additions ---- */
+.view>.card,.view>.grid2,.view>.grid3,.view>.pgrid,.view>p{margin-top:14px}
+.view{display:block}
+.warnbox{margin-top:12px;background:var(--warn-soft);border-radius:12px;padding:10px 14px;font-size:14.5px;line-height:1.6}
+.warnbox b:first-child{color:var(--warn)}
+.pgnav{display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap;margin:26px 0 6px}
+.pgnav .btn{flex-direction:column;align-items:flex-start;gap:2px;min-height:54px;padding:9px 16px;text-decoration:none;max-width:48%}
+.pgnav .btn.pri{margin-left:auto;align-items:flex-end;text-align:right}
+.pgnav small{font-weight:500;font-size:12px;opacity:.8}
+.taxw{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:14px;align-items:center;margin-top:10px}
+.taxw svg{width:100%;height:auto}
+.habw{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);gap:14px;align-items:start}
+.habw .info,.taxw .info{background:var(--sunk);border-radius:12px;padding:12px 14px;min-height:90px;font-size:15px}
+.card>.info{background:var(--sunk);border-radius:12px;padding:12px 14px;font-size:15px}
+@media (max-width:700px){.taxw,.habw{grid-template-columns:1fr}}
+.papaya{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin-top:10px}
+.papaya div{background:var(--sunk);border-radius:12px;padding:8px 10px;display:grid}
+.papaya span{font-size:12.5px;color:var(--muted)}.papaya b{font-size:16px}
+.binom{display:flex;gap:10px;margin:10px 0;font:italic 600 22px/1.2 var(--font-display)}
+.binom span{padding:6px 14px;border-radius:12px;border:2px dashed var(--line)}
+.binom .g{color:var(--hema);border-color:var(--hema)}.binom .s{color:var(--eosin);border-color:var(--eosin)}
+.kings{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:8px;margin-top:10px}
+.kings button{border:2px solid var(--k);background:color-mix(in srgb,var(--k) 8%,#fff);border-radius:14px;padding:10px 6px;cursor:pointer;display:grid;gap:2px;text-align:center;min-height:64px}
+.kings button b{color:var(--k);font:700 15px/1.2 var(--font-display)}.kings button span{font-size:12px;color:var(--muted)}
+.kings button[aria-pressed="true"]{background:var(--k)}.kings button[aria-pressed="true"] b,.kings button[aria-pressed="true"] span{color:#fff}
+@media (max-width:640px){.kings{grid-template-columns:repeat(3,minmax(0,1fr))}.papaya{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.pgrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,240px),1fr));gap:12px}
+.pcard{border-top:5px solid var(--pc)}
+.pcard .pts{margin-top:8px}
+.match{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.match>div{display:grid;gap:8px;align-content:start}
+.match button{border:1.5px solid var(--line);background:var(--surface);border-radius:12px;padding:10px 12px;min-height:48px;font:600 14.5px/1.35 var(--font-body);cursor:pointer;text-align:left}
+.match button.sel{border-color:var(--hema);background:var(--nuc)}
+.match button.ok{border-color:var(--ok);background:var(--ok-soft);opacity:.85}
+.match button.ng{border-color:var(--bad);background:var(--bad-soft)}
+.mfb{margin-top:10px}
+table.rt{width:100%;border-collapse:separate;border-spacing:0 6px;font-size:14.5px}
+table.rt th,table.rt td{text-align:left;vertical-align:top;padding:6px 8px}
+table.rt thead th{font-size:13px;color:var(--muted);font-weight:600}
+table.rt tbody th{width:22%;font-weight:700;background:var(--sunk);border-radius:10px 0 0 10px}
+table.rt.plain tbody td{background:var(--surface);border-bottom:1px solid var(--line)}
+.rv{all:unset;box-sizing:border-box;display:block;width:100%;min-height:40px;padding:8px 10px;border-radius:10px;border:1.5px dashed var(--line);cursor:pointer;background:var(--surface);line-height:1.5}
+.rv .a{display:none}.rv .q{color:var(--muted);font-size:13px}
+.rv[aria-expanded="true"]{border-style:solid;border-color:var(--hema);background:var(--nuc)}
+.rv[aria-expanded="true"] .a{display:inline}.rv[aria-expanded="true"] .q{display:none}
+.rv:focus-visible{outline:2px solid var(--hema);outline-offset:2px}
+.hcol{border-radius:14px;padding:12px;background:color-mix(in srgb,var(--hc) 8%,#fff);border:1.5px solid color-mix(in srgb,var(--hc) 40%,#fff);display:grid;gap:4px}
+.hcol b{color:var(--hc);font:700 17px/1.2 var(--font-display)}
+.hcol .ins{font:700 12.5px/1 var(--font-mono);color:#fff;background:var(--hc);border-radius:6px;padding:4px 8px;justify-self:start}
+.algc{border-radius:16px;border:2px solid var(--ac);padding:14px;background:color-mix(in srgb,var(--ac) 5%,#fff)}
+.algh{display:flex;gap:10px;align-items:center;margin-bottom:10px}
+.algh .dot{width:28px;height:28px;border-radius:50%;background:var(--ac);flex:none}
+.algc em.pg{font-style:normal;display:inline-block;margin:3px 4px 0 0;padding:2px 8px;border-radius:999px;background:var(--surface);border:1px solid var(--line);font-size:13px}
+.bars{display:grid;gap:10px}
+.bar{display:grid;grid-template-columns:minmax(120px,1.1fr) minmax(0,2fr) auto;gap:10px;align-items:center}
+.bl{display:grid}.bl b{font-size:15px}.bl span{font-size:12px;color:var(--muted)}
+.bt{height:18px;border-radius:9px;background:var(--sunk);overflow:hidden}
+.bt i{display:block;height:100%;border-radius:9px;transition:width .8s cubic-bezier(.2,.7,.2,1)}
+.bv{font:600 13px/1 var(--font-mono);white-space:nowrap}
+@media (max-width:520px){.bar{grid-template-columns:1fr auto}.bar .bt{grid-column:1/-1;grid-row:2}}
+.wwflow{display:grid;grid-template-columns:1fr auto 1fr;gap:10px;align-items:stretch;margin-top:10px}
+.ww{border-radius:14px;padding:12px;display:grid;gap:4px;position:relative;overflow:hidden;align-content:start}
+.ww.aer{background:#e6f3fb;border:1.5px solid #9cc8e4}.ww.ana{background:#efe7dc;border:1.5px solid #c9b394}
+.ww .bub{position:relative;height:26px}
+.ww .bub i{position:absolute;bottom:0;width:9px;height:9px;border-radius:50%;background:#fff;border:1px solid #9cc8e4;animation:rise 2.4s linear infinite}
+@keyframes rise{from{transform:translateY(0);opacity:1}to{transform:translateY(-22px);opacity:0}}
+html.calm .ww .bub i{animation:none}
+.wwflow .arr{align-self:center;font-size:13px;color:var(--muted);text-align:center;max-width:90px}
+@media (max-width:640px){.wwflow{grid-template-columns:1fr}.wwflow .arr{max-width:none}}
+ul.pts{margin:6px 0 0;padding-left:20px;display:grid;gap:4px}
+
+.view .card>svg,.view .card>div>svg,#gsPic svg,#gePic svg,#nPic svg,#fmPic svg,#szSvg{max-height:330px}
+.view .habw svg{max-height:300px}
+
+.fflow{display:flex;align-items:center;gap:10px;flex-wrap:nowrap}
+.fbox{border-radius:14px;padding:10px 14px;background:var(--sunk);border:1.5px solid var(--line);display:grid;gap:2px;min-width:0}
+.fbox span{font-size:12px;color:var(--muted)}.fbox b{font-size:15.5px;line-height:1.35}
+.fbox.p{background:color-mix(in srgb,var(--fc) 10%,#fff);border-color:color-mix(in srgb,var(--fc) 45%,#fff)}
+.fprods{display:grid;gap:8px;flex:1;min-width:0}
+.fmic{display:grid;justify-items:center;gap:2px;flex:none}.fmic span{font:700 13px/1 var(--font-body);color:var(--fc)}
+.farr{display:flex;gap:5px;flex:none}.farr i{width:7px;height:7px;border-radius:50%;background:var(--fc);opacity:.25;animation:fdot 1.2s infinite}
+.farr i:nth-child(2){animation-delay:.2s}.farr i:nth-child(3){animation-delay:.4s}
+@keyframes fdot{50%{opacity:1;transform:scale(1.3)}}
+.bob{animation:bobk 1.8s ease-in-out infinite}@keyframes bobk{50%{transform:translateY(-4px)}}
+html.calm .farr i,html.calm .bob{animation:none}
+@media (max-width:640px){.fflow{flex-direction:column;align-items:stretch}.farr{justify-content:center;transform:rotate(90deg);height:14px}.fmic{justify-self:center;align-self:center}}
+
+/* ---- Biochem add-ons ---- */
+.hdot{color:var(--aH);-webkit-text-stroke:1px var(--muted)}
+canvas.mol{display:block;width:100%;background:var(--sunk);border:1px solid var(--line);border-radius:14px;margin-top:10px}
+.m3 .seg{margin-bottom:2px}
+.m3leg{margin-top:8px}
+.m3ctl{margin-top:10px}
+.m3ctl .btn[aria-pressed="true"]{background:var(--ink);border-color:var(--ink);color:#fff}
+.vh2{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap}
+.vt{display:inline-flex;border:1px solid var(--line);border-radius:999px;overflow:hidden;background:var(--surface)}
+.vt button{font:600 14px/1 var(--font-body);border:0;background:transparent;color:var(--muted);padding:8px 14px;cursor:pointer;min-height:36px}
+.vt button[aria-pressed="true"]{background:var(--hema);color:#fff}
+.bstage{display:block;width:100%;height:auto;margin-top:10px}
+.bstage text{font-size:16px;fill:var(--ink)}
+.bstage .ts{font-size:12.5px;fill:var(--muted)}
+.bstage .tb{font-weight:700}
+.bstage .ta{fill:var(--eosin)} .bstage .tg{fill:var(--hema)} .bstage .tbad{fill:var(--bad)}
+.bstage .c{text-anchor:middle} .bstage .e{text-anchor:end}
+.bstage .ln{stroke:var(--ink);stroke-width:2;fill:none;stroke-linecap:round}
+.bstage .lm{stroke:var(--muted);stroke-width:1.5;fill:none}
+.bstage .la{stroke:var(--eosin);stroke-width:3;fill:none;stroke-linecap:round}
+.bstage .lg{stroke:var(--hema);stroke-width:3;fill:none;stroke-linecap:round}
+.bstage .dash{stroke-dasharray:5 5}
+.bstage .fa{fill:var(--eosin)} .bstage .fg{fill:var(--hema)} .bstage .fs{fill:var(--sunk)} .bstage .fsur{fill:var(--surface)} .bstage .fb{fill:var(--bad)}
+.bstage .halo{fill:none;stroke:var(--eosin);stroke-width:3}
+.bstage .badge{fill:var(--eosin)} .bstage .badge-t{fill:#fff;font-size:13px;font-weight:700;text-anchor:middle}
+.bstage [data-s]{opacity:0;transition:opacity .45s ease}
+.bstage [data-s].on{opacity:1}
+.bstage .dim{opacity:.22;transition:opacity .45s ease}
+.bstage .mv{transition:transform .8s cubic-bezier(.4,0,.2,1)}
+html.calm .bstage *{transition:none!important}
+.beakers{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:10px}
+.beaker{background:var(--sunk);border:1px solid var(--line);border-radius:14px;padding:10px 12px}
+.beaker .bl{display:block;margin:0;font-weight:600;font-size:14.5px;line-height:1.45}
+.beaker .ph{margin:2px 0 6px;font-size:15px}
+.beaker .ph b{font-size:24px;color:var(--eosin);font-variant-numeric:tabular-nums}
+.phbar{position:relative;height:10px;border-radius:5px;background:linear-gradient(90deg,#C8423A,#E39A3B,#E8D24A,#7FB04B,#3F8FB8,#4B5BB0,#6A3E9E)}
+.phbar i{position:absolute;top:-4px;width:4px;height:18px;border-radius:2px;background:var(--ink);transition:left .5s ease}
+.phscale{display:flex;justify-content:space-between;font-size:12px;color:var(--muted)}
+.coc{display:grid;grid-template-columns:repeat(auto-fill,minmax(170px,1fr));gap:10px;margin-top:10px}
+.coc button{font:inherit;text-align:left;background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:10px 12px;cursor:pointer;color:var(--ink);min-height:92px}
+.coc .f{font-weight:600;font-size:15.5px;display:block;overflow-wrap:anywhere}
+.coc .b{display:none;font-size:14px;line-height:1.5}
+.coc .h{display:block;font-size:13px;color:var(--muted)}
+.coc button.open{background:var(--cyto);border-color:var(--eosin)}
+.coc button.open .b{display:block}
+.coc button.open .h{display:none}
+.coc .v{color:var(--eosin);font-weight:600}
+.lab3{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,150px),1fr));gap:10px;margin-top:10px}
+.tube{display:grid;justify-items:center;gap:6px;background:var(--sunk);border:1px solid var(--line);border-radius:14px;padding:10px}
+.tube svg{width:56px;height:120px}
+.tube b{font-size:14px}
+.tube span{font-size:12.5px;color:var(--muted);text-align:center;line-height:1.4}
+.calcrow{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin-top:10px}
+.calcrow input[type=range]{flex:1;min-width:180px;accent-color:var(--hema)}
+.calcrow label{font-weight:600}
+.bigv{font:700 28px/1.1 var(--font-display);color:var(--eosin);font-variant-numeric:tabular-nums}
+canvas.kin{display:block;width:100%;margin-top:10px;background:var(--surface);border:1px solid var(--line);border-radius:14px}
+@media (max-width:560px){.beakers{grid-template-columns:1fr}}
+.kleg{display:flex;flex-wrap:wrap;gap:6px 16px;font-size:13px;color:var(--muted);margin:2px 0 6px}
+.kleg i{display:inline-block;width:18px;height:4px;border-radius:2px;vertical-align:middle;margin-right:6px}
+.ecrow{display:flex;align-items:center;justify-content:center;gap:6px;margin:12px 0;font-size:28px;font-weight:700}
+.ecrow button{min-width:56px;height:56px;border-radius:14px;border:1.5px solid var(--line);background:var(--surface);font:inherit;color:var(--ink);cursor:pointer}
+.ecrow button[aria-pressed="true"]{background:var(--hema);color:#fff;border-color:var(--hema)}
+.bstage .tbad{fill:var(--bad)}
+.hero{position:relative}
+.hero .pver{position:absolute;top:10px;right:12px;font-size:11px;color:var(--muted);opacity:.8}
+.hero .srcline{font-size:13px;color:var(--muted);margin-top:6px}
+.starbox{margin-top:12px;padding:10px 12px;border-radius:12px;background:#FFF6D6;border:1px solid #E8C65A;color:#4A3A06;font-size:15px;line-height:1.6}
+.starbox b{color:#7A5A00;margin-right:4px}
+
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header class="hero">
+    <p class="eyebrow">Biochemistry · บท 2</p><span class="pver">V.6 ธ.ค.</span><script>if(window.parent!==window)document.currentScript.previousElementSibling.remove();</script>
+    <h1><span>Carbohydrate</span></h1>
+    <p class="sub">คาร์โบไฮเดรต · ไอโซเมอร์ของน้ำตาล · อนุพันธ์ · โอลิโก/โพลิแซคคาไรด์ · การทดสอบ</p>
+    <p class="srcline">ที่มา: ไฟล์ ชีวเคมี · คาร์โบไฮเดรต (Carbohydrate) · เลขสไลด์ = เลขหน้าในไฟล์ PDF (54 หน้า)</p>
+    <p class="keyline"><span class="x">ข้อมูลเสริม = ไม่อยู่ในเอกสาร เพิ่มเพื่อให้เข้าใจง่ายขึ้น</span><label class="mswitch"><input type="checkbox" id="motionOn" checked>Motion ภาพเคลื่อนไหว</label></p>
+  </header>
+
+  <div class="rmnote" id="rmNote" hidden><span><b>ภาพเคลื่อนไหวถูกปิดอยู่</b> เพราะอุปกรณ์นี้ตั้งค่า “ลดการเคลื่อนไหว” (Reduce Motion) ไว้</span><button class="btn pri" type="button" id="rmOn">เปิดภาพเคลื่อนไหว</button></div>
+  <nav class="tabs" aria-label="เมนู">
+    <div class="modebar" role="tablist" aria-label="โหมด">
+      <button type="button" role="tab" data-mode-go="lab" aria-selected="true">Explore</button>
+      <button type="button" role="tab" data-mode-go="tutor" aria-selected="false">Tutor</button>
+      <button type="button" role="tab" data-mode-go="exam" aria-selected="false">Exam</button>
+    </div>
+    <div class="subnav" id="labNav" role="tablist" aria-label="บทใน Explore"></div>
+  </nav>
+
+  <main>
+    <section id="labView" class="view"></section>
+    <section id="tutorView" class="view" hidden></section>
+    <section id="examView" class="view" hidden></section>
+  </main>
+
+  <p class="foot">อ้างอิงเนื้อหา: เอกสารประกอบการสอนวิชาชีวเคมี คาร์โบไฮเดรต (Carbohydrate) · อาจารย์ปิยนุสร์ น้อยด้วง · คณะเภสัชศาสตร์ มหาวิทยาลัยสยาม</p>
+</div>
+
+<button class="fab" id="fab" type="button" hidden>ถามติวเตอร์</button>
+<section class="chat" id="chat" hidden aria-label="ถามติวเตอร์">
+  <header><div><b>ติวเตอร์ บทที่ 2</b><span id="chatCtx">หน้าแรก</span></div><button class="btn" id="chatClose" type="button" aria-label="ปิด">ปิด</button></header>
+  <div class="msgs" id="msgs" aria-live="polite"></div>
+  <div class="qchips" id="qchips"></div>
+  <form class="compose" id="compose"><textarea id="chatIn" rows="1" placeholder="พิมพ์คำถาม…" aria-label="คำถาม"></textarea><button class="btn pri" id="sendBtn" type="submit">ส่ง</button></form>
+</section>
+<div class="dialog" id="dlg" hidden><div class="card" role="dialog" aria-modal="true" aria-labelledby="dlgT"><h3 id="dlgT"></h3><p id="dlgB" class="muted"></p><div class="row" id="dlgA"></div></div></div>
+<script src="mol3d-1.js"></script>
+<script>
+(function(){
+"use strict";
+const $=(s,r=document)=>r.querySelector(s), $$=(s,r=document)=>[...r.querySelectorAll(s)];
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const store={get(k,d){try{const v=localStorage.getItem(k);return v?JSON.parse(v):d;}catch(e){return d;}},set(k,v){try{localStorage.setItem(k,JSON.stringify(v));}catch(e){}}};
+const SL=n=>`<span class="slide">สไลด์ ${n}</span>`, EX=`<span class="extra">ข้อมูลเสริม</span>`;
+const WARN=t=>`<p class="warnbox"><b>⚠ ข้อควรรู้</b> ${t}</p>`;
+window.M12={$,$$,esc,store,SL,EX};
+/* ---- shared lab helpers (Biochem) ---- */
+const BUILD={};
+const vh=(h,lede)=>`<div class="vh"><h2>${h}</h2>${lede?`<p class="lede">${lede}</p>`:""}</div>`;
+const NS="http://www.w3.org/2000/svg";
+function sv(tag,attrs,parent,text){const e=document.createElementNS(NS,tag);for(const k in attrs)e.setAttribute(k,attrs[k]);if(text!=null)e.textContent=text;if(parent)parent.appendChild(e);return e;}
+/* show elements whose data-s="a" or "a-b" covers step i; data-dim="k" fades from step k */
+function dsteps(svg,i){
+  $$("[data-s]",svg).forEach(e=>{const p=e.dataset.s.split("-");const lo=+p[0],hi=p.length>1?+p[1]:99;e.classList.toggle("on",i>=lo&&i<=hi);});
+  $$("[data-dim]",svg).forEach(e=>e.classList.toggle("dim",i>=+e.dataset.dim));
+}
+/* step card: svg markup + captions → stepper with info line */
+function stepCard(el,svgHTML,caps,onStep,ms){
+  el.insertAdjacentHTML("beforeend",`${svgHTML}<div class="info stinfo" aria-live="polite"></div><div class="sc-ctl" style="margin-top:10px"></div>`);
+  const svg=el.querySelector("svg"),info=el.querySelector(".stinfo"),ctl=el.querySelector(".sc-ctl");
+  return stepper(ctl,caps.length,i=>{dsteps(svg,i);info.innerHTML=caps[i];if(onStep)onStep(i,svg);},{ms:ms||3200});
+}
+const pick2=(id,on)=>id;
+
+const LABS=[
+  {id:"basic",t:"คาร์โบไฮเดรตเบื้องต้น"},
+  {id:"iso",t:"ไอโซเมอร์ของน้ำตาล"},
+  {id:"deriv",t:"อนุพันธ์ของน้ำตาล"},
+  {id:"di",t:"โอลิโก & ไดแซคคาไรด์"},
+  {id:"poly",t:"โพลิแซคคาไรด์"},
+  {id:"test",t:"สมบัติ & การทดสอบ"}
+];
+
+/* =========================== 1 · Basics =========================== */
+const MONO=[
+  {t:"Glucose (C6, –CHO)",a:0,w:"aldohexose",s:"4"},{t:"Fructose (C6, C=O ที่ C2)",a:1,w:"ketohexose",s:"4"},
+  {t:"Glyceraldehyde (C3)",a:0,w:"aldotriose ตัวอ้างอิงระบบ DL",s:"4"},{t:"Dihydroxyacetone (C3)",a:1,w:"ketotriose",s:"4"},
+  {t:"Ribose (C5, –CHO)",a:0,w:"aldopentose ในกรดนิวคลีอิก",s:"4"},{t:"Galactose (C6, –CHO)",a:0,w:"aldohexose",s:"4"}
+];
+const ROLE=["เป็นแหล่งให้พลังงาน","เป็นโครงสร้างของเนื้อเยื่อและป้องกันอันตราย","เป็นสารตั้งต้นในการสังเคราะห์สารอื่น","เป็น cell recognition","เป็นส่วนประกอบของกรดนิวคลีอิก"];
+BUILD.basic=el=>{
+  el.innerHTML=vh("คาร์โบไฮเดรต (Carbohydrate)",`polyhydroxy aldehyde หรือ ketone · ชื่ออื่น carbon hydrate หรือ saccharide (กรีก sakcharon = น้ำตาล) · สูตรทั่วไป (CH₂O)ₙ, n ≥ 3 ${SL(2)}`)+
+  `<div class="grid2"><div class="card"><h3>บทบาทหน้าที่ ${SL(2)}</h3><ul class="pts">${ROLE.map(r=>`<li>${r}</li>`).join("")}</ul></div>
+   <div class="card"><h3>3 ประเภทตามจำนวนหน่วยน้ำตาล ${SL("3, 22, 29")}</h3><div class="counts"><div><span>Monosaccharide</span><b style="font-size:17px">1 หน่วย</b></div><div><span>Oligosaccharide</span><b style="font-size:17px">2–10 หน่วย</b></div><div><span>Polysaccharide</span><b style="font-size:17px">หลายหน่วย</b></div></div>
+   <p class="small muted" style="margin-top:8px">ต่อกันด้วย <b>O-glycosidic linkage</b> · ชื่อ monosaccharide ลงท้าย -ose</p></div></div>
+  <div class="card"><h3>ตั้งชื่อตามจำนวน C และหมู่ฟังก์ชัน ${SL("3–4")}</h3><div id="cSeg" style="margin-top:8px"></div><div class="info" id="cInfo" aria-live="polite" style="margin-top:10px"></div></div>
+  <div class="card"><h3>ฝึก: Aldose หรือ Ketose ${SL(4)}</h3><div id="akSort" style="margin-top:8px"></div></div>
+  <div class="card"><h3>วิธีจำ ${EX}</h3><p>คำนำหน้า <b>aldo-/keto-</b> บอกหมู่ฟังก์ชัน คำกลาง <b>tri/tetr/pent/hex</b> บอกจำนวน C ลงท้าย <b>-ose</b> = น้ำตาล → glucose = <b>aldo + hex + ose</b></p></div>`;
+  const NC=[{id:"3",l:"3 C",n:"triose",ex:"glyceraldehyde · dihydroxyacetone"},{id:"4",l:"4 C",n:"tetrose",ex:"erythrose"+" "+EX},{id:"5",l:"5 C",n:"pentose",ex:"ribose · deoxyribose"},{id:"6",l:"6 C",n:"hexose",ex:"glucose · galactose · fructose · mannose"}];
+  seg($("#cSeg",el),NC.map(x=>({id:x.id,l:x.l})),id=>{const x=NC.find(n=>n.id===id);$("#cInfo",el).innerHTML=`<b>${x.n}</b> · ตัวอย่าง: ${x.ex} · ถ้ามี –CHO = aldo${x.n} · ถ้ามี C=O ตรงกลาง = keto${x.n} ${SL(3)}`;});
+  sortGame($("#akSort",el),MONO,["Aldose (–CHO)","Ketose (C=O)"]);
+};
+
+/* =========================== 2 · Sugar isomers =========================== */
+const EPI=[
+  {l:"Glucose ↔ Mannose",r:"epimer ต่างกันที่ C2",s:"11"},
+  {l:"Glucose ↔ Galactose",r:"epimer ต่างกันที่ C4",s:"11"},
+  {l:"D-Glucose ↔ L-Glucose",r:"enantiomer (ภาพในกระจก)",s:"10"},
+  {l:"α-D-Glucose ↔ β-D-Glucose",r:"anomer ต่างกันที่ C1",s:"13"},
+  {l:"Pyranose ↔ Furanose",r:"วงแหวน 6 เหลี่ยม vs 5 เหลี่ยม",s:"11"}
+];
+function glcSVG(){
+  const row=(y,l,r)=>`<text x="96" y="${y+6}" class="e">${l}</text><line x1="100" y1="${y}" x2="112" y2="${y}" class="ln"/><text x="120" y="${y+6}" class="c tb">C</text><line x1="128" y1="${y}" x2="140" y2="${y}" class="ln"/><text x="144" y="${y+6}">${r}</text>`;
+  return `<svg viewBox="0 0 540 275" class="bstage" role="img" aria-label="การปิดวงของกลูโคส"><defs><marker id="arB2" viewBox="0 0 10 10" refX="7" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 0L10 5L0 10z" fill="var(--eosin)"/></marker></defs>
+  <g data-dim="2">${[1,2,3,4,5,6].map((n,i)=>`<text x="40" y="${45+i*40}" class="c ts">${n}</text>`).join("")}
+   <text x="120" y="46" class="c tb">CHO</text><line x1="120" y1="54" x2="120" y2="68" class="ln"/>${row(80,"H","OH")}<line x1="120" y1="94" x2="120" y2="108" class="ln"/>${row(120,"HO","H")}<line x1="120" y1="134" x2="120" y2="148" class="ln"/>${row(160,"H","OH")}<line x1="120" y1="174" x2="120" y2="188" class="ln"/>${row(200,"H","OH")}<line x1="120" y1="214" x2="120" y2="228" class="ln"/><text x="120" y="246" class="c tb">CH₂OH</text></g>
+  <g data-s="1-1"><circle cx="120" cy="40" r="22" class="halo"/><circle cx="156" cy="200" r="18" class="halo"/><path d="M176 196 C 250 170, 240 60, 148 40" class="la" marker-end="url(#arB2)"/><text x="236" y="122">O ของ C5 เข้าจับ C1</text></g>
+  <g data-s="2"><path d="M360 95 L440 95 L480 140 L445 185 L355 185 L320 140 Z" class="ln" style="stroke-width:2.5"/><line x1="445" y1="185" x2="355" y2="185" class="ln" style="stroke-width:6"/>
+   <circle cx="440" cy="95" r="12" class="fsur"/><text x="440" y="101" class="c tb ta">O</text>
+   <line x1="360" y1="95" x2="360" y2="64" class="ln"/><text x="360" y="54" class="c">CH₂OH</text>
+   <line x1="445" y1="185" x2="445" y2="214" class="ln"/><text x="445" y="232" class="c">OH</text>
+   <line x1="355" y1="185" x2="355" y2="160" class="ln"/><text x="355" y="153" class="c">OH</text>
+   <line x1="320" y1="140" x2="320" y2="170" class="ln"/><text x="320" y="188" class="c">OH</text>
+   <text x="497" y="136" class="ts">1</text><text x="436" y="206" class="ts e">2</text><text x="338" y="206" class="ts">3</text><text x="302" y="136" class="ts e">4</text><text x="344" y="110" class="ts e">5</text>
+   <circle cx="480" cy="140" r="11" class="halo"/><text x="410" y="266" class="c ts">วงแหวน 6 เหลี่ยม (5C + 1O) = pyranose</text></g>
+  <g data-s="3-3"><line x1="480" y1="151" x2="480" y2="178" class="la"/><text x="480" y="196" class="c tb ta">OH</text><text x="518" y="198" class="tb ta" style="font-size:24px">α</text></g>
+  <g data-s="4"><line x1="480" y1="129" x2="480" y2="102" class="lg"/><text x="480" y="94" class="c tb tg">OH</text><text x="518" y="96" class="tb tg" style="font-size:24px">β</text></g></svg>`;
+}
+BUILD.iso=el=>{
+  el.innerHTML=vh("ไอโซเมอร์ของน้ำตาล",`4 แบบที่ต้องแยกให้ออก: D/L · epimer · pyranose/furanose · anomer (α/β) ${SL("10–13")}`)+
+  `<div class="card"><div class="vh2"><h3>Glucose ปิดวง และเกิด α / β ${SL("11–13")}</h3><div class="vt" role="group" aria-label="มุมมอง"><button type="button" data-v="2" aria-pressed="true">2D</button><button type="button" data-v="3" aria-pressed="false">3D</button></div></div><div id="g2"></div><div id="g3" hidden></div></div>
+  <div class="grid2"><div class="card"><h3>D / L ของน้ำตาล ${SL(10)}</h3><p>ดู –H และ –OH ที่ asymmetric C <b>ตัวสุดท้าย</b> (ติดกับ primary alcohol –CH₂OH) เทียบกับ glyceraldehyde: –OH ขวา = <b>D</b> ซ้าย = <b>L</b></p></div>
+   <div class="card"><h3>Mutarotation ${SL(48)}</h3><p>การหมุนเชิงแสงของสารละลายน้ำตาลเปลี่ยนตามเวลาจนสมดุล เพราะ α ⇌ β ผ่านโซ่เปิดชั่วคราว · <b>β-D-glucose เสถียรกว่า</b> เพราะ –OH ที่ C1 อยู่ equatorial</p></div></div>
+  <div class="card"><h3>ฝึก: จับคู่ความสัมพันธ์ ${SL("10–13")}</h3><div id="epM" style="margin-top:8px"></div></div>
+  <div class="card"><h3>4 แบบการเขียนสูตรโครงสร้าง ${SL("8–9")}</h3><div class="grid3">${["Wedge-slash","Fischer projection","Haworth projection","Conformation (chair/boat)"].map((t,i)=>`<div class="counts"><div><span>แบบที่ ${i+1}</span><b style="font-size:16px">${t}</b></div></div>`).join("")}</div>
+   <p class="small muted" style="margin-top:8px">chair form เสถียรกว่า boat · หมู่ใหญ่ที่อยู่ equatorial ทำให้เสถียรกว่า ${SL(14)}</p></div>
+  <div class="card"><h3>เปรียบเทียบกับชีวิตจริง ${EX}</h3><p>การปิดวงเหมือน<b>งูกัดหางตัวเอง</b> (–OH ที่ C5 วนมาจับ C1) · α = OH <b>ลง</b>ล่าง, β = <b>B</b>ird บินขึ้นบน (ฝั่งเดียวกับ CH₂OH)</p></div>`;
+  const g2=$("#g2",el);
+  stepCard(g2,glcSVG(),[
+    "D-Glucose แบบโซ่เปิด (Fischer): C1 เป็น –CHO · –OH ที่ C5 อยู่ขวา = D-form "+SL(10),
+    "–OH ที่ <b>C5</b> เข้าจับ C=O ที่ <b>C1</b> → เกิด <b>hemiacetal</b> "+SL(12),
+    "ได้วง 6 เหลี่ยม = <b>pyranose</b> (Haworth) · C1 กลายเป็น <b>anomeric carbon</b> "+SL("11–13"),
+    "<b>α-D-glucose</b>: –OH ที่ C1 อยู่ด้านล่าง "+SL(13),
+    "<b>β-D-glucose</b>: –OH ที่ C1 อยู่ด้านบน · ในน้ำ α ⇌ β (mutarotation) "+SL("13, 48")
+  ]);
+  let m3=null;
+  $$(".vt button",el).forEach(b=>b.onclick=()=>{const v=b.dataset.v;$$(".vt button",el).forEach(x=>x.setAttribute("aria-pressed",String(x===b)));g2.hidden=v==="3";$("#g3",el).hidden=v!=="3";
+    if(v==="3"&&!m3&&window.Mol3D)m3=Mol3D.mount($("#g3",el),{variants:[
+      {k:"b",l:"β-D-Glucose",d:"glcB",view:[-1.2,.35],z:1.35,cap:"<b>β-D-Glucose (chair form)</b> · –OH ทุกตัวและ CH₂OH อยู่ <b>equatorial</b> (กางออกรอบวง) ชนกันน้อย จึงเสถียรกว่า · หมุนดูจากด้านข้างจะเห็นรูปเก้าอี้"},
+      {k:"a",l:"α-D-Glucose",d:"glcA",view:[-1.2,.35],z:1.35,cap:"<b>α-D-Glucose (chair form)</b> · –OH ที่ C1 ชี้ <b>axial</b> (ตั้งฉากกับวง) ไปเบียดกับ H axial ตัวอื่น"}]});
+    if(m3)requestAnimationFrame(m3.draw);});
+  matchGame($("#epM",el),EPI,"คู่น้ำตาล","ความสัมพันธ์");
+};
+
+/* =========================== 3 · Derived sugars =========================== */
+const DER=[
+  {l:"Sugar alcohol (น้ำตาลแอลกอฮอล์)",r:"C=O ถูกรีดิวซ์เป็น –CH₂OH",w:"เช่น sorbitol "+EX,s:"16"},
+  {l:"Amino sugar",r:"–OH ถูกแทนด้วย –NH₂",w:"เช่น glucosamine",s:"17"},
+  {l:"Aldonic acid",r:"ออกซิไดซ์เฉพาะ –CHO (C1)",w:"D-glucose → D-gluconic acid",s:"18"},
+  {l:"Aldaric acid",r:"ออกซิไดซ์ทั้ง –CHO และ –CH₂OH",w:"D-glucose → D-glucaric acid",s:"18"},
+  {l:"Uronic acid",r:"ออกซิไดซ์เฉพาะ –CH₂OH (C6)",w:"D-glucose → D-glucuronic acid",s:"18"},
+  {l:"Sugar ester",r:"–OH ถูกแทนด้วย phosphate/sulfate",w:"เช่น glucose-6-phosphate",s:"19"},
+  {l:"Deoxy sugar",r:"–OH ในวงถูกแทนด้วย –H",w:"D-ribose → D-2-deoxyribose · L-fucose · L-rhamnose",s:"20"},
+  {l:"Glycoside",r:"aglycone (genin) + ส่วนน้ำตาล",w:"ใช้เป็นยา เช่น oleandrin",s:"21"}
+];
+function acidSVG(mode){
+  const on=(k)=>mode===k||mode==="aldaric"&&(k==="c1"||k==="c6");
+  return `<svg viewBox="0 0 360 230" class="bstage" role="img" aria-label="ตำแหน่งที่ถูกออกซิไดซ์">
+   <text x="150" y="36" class="c tb ${on("c1")?"ta":""}">${on("c1")?"COOH":"CHO"}</text><text x="250" y="36" class="ts">C1</text>
+   ${[0,1,2,3].map(i=>`<line x1="150" y1="${46+i*36}" x2="150" y2="${62+i*36}" class="ln"/><text x="150" y="${82+i*36}" class="c">H–C–OH</text>`).join("")}
+   <line x1="150" y1="190" x2="150" y2="200" class="ln"/><text x="150" y="220" class="c tb ${on("c6")?"ta":""}">${on("c6")?"COOH":"CH₂OH"}</text><text x="250" y="220" class="ts">C6</text>
+   ${on("c1")?`<circle cx="150" cy="30" r="30" class="halo"/>`:""}${on("c6")?`<circle cx="150" cy="214" r="34" class="halo"/>`:""}</svg>`;
+}
+BUILD.deriv=el=>{
+  el.innerHTML=vh("อนุพันธ์ของน้ำตาล (Derived sugars)",`เปลี่ยนหมู่ฟังก์ชันของ monosaccharide ได้สารใหม่หลายชนิด ${SL("16–21")}`)+
+  `<div class="card"><h3>น้ำตาลกรด 3 แบบ: ออกซิไดซ์ตรงไหน ${SL(18)}</h3><p class="small muted">แผนภาพแบบย่อ ${EX}</p><div id="acSeg" style="margin-top:8px"></div><div class="grid2" style="margin-top:8px;align-items:center"><div id="acPic"></div><div class="info" id="acInfo" aria-live="polite"></div></div></div>
+  <div class="card"><h3>ฝึก: จับคู่ชนิดอนุพันธ์กับการเปลี่ยนแปลง ${SL("16–21")}</h3><div id="dvM" style="margin-top:8px"></div></div>
+  <div class="card"><h3>Sialic acid ${SL(19)}</h3><p>N-acetylneuraminic acid (NANA) จัดอยู่ในกลุ่มน้ำตาลกรด</p></div>
+  <div class="card"><h3>วิธีจำ ${EX}</h3><p><b>ON</b>ic = ปลายบน (C1) · <b>UR</b>onic = <b>U</b>nder (ปลายล่าง C6) · <b>AR</b>ic = <b>A</b>ll (ทั้งสองปลาย)</p></div>`;
+  const A={c1:["Aldonic acid","ออกซิไดซ์เฉพาะหมู่ aldehyde (–CHO) ที่ C1 → D-gluconic acid"],c6:["Uronic acid","ออกซิไดซ์เฉพาะ primary alcohol (–CH₂OH) ที่ C6 → D-glucuronic acid"],aldaric:["Aldaric acid","ออกซิไดซ์ทั้ง C1 และ C6 → D-glucaric acid"]};
+  seg($("#acSeg",el),[{id:"c1",l:"Aldonic"},{id:"c6",l:"Uronic"},{id:"aldaric",l:"Aldaric"}],id=>{$("#acPic",el).innerHTML=acidSVG(id);$("#acInfo",el).innerHTML=`<b>${A[id][0]}</b> ${A[id][1]} ${SL(18)}`;});
+  matchGame($("#dvM",el),DER,"ชนิด","เกิดจาก");
+};
+
+/* =========================== 4 · Oligo & disaccharides =========================== */
+BUILD.di=el=>{
+  el.innerHTML=vh("โอลิโก & ไดแซคคาไรด์",`Oligosaccharide = monosaccharide 2–10 หน่วย ต่อด้วย O-glycosidic linkage ต่างกันที่ชนิดของน้ำตาลและตำแหน่งที่เชื่อม · ที่พบมากคือ disaccharide ${SL("22–23")}`)+
+  `<div class="card"><h3>ตาราง disaccharide (แตะเพื่อดู) ${SL("23–25")}</h3><div id="diTbl" style="margin-top:8px"></div></div>
+  <div class="card"><h3>Reducing vs Non-reducing sugar ${SL(25)}</h3><div id="rdSeg" style="margin-top:8px"></div><div class="info" id="rdInfo" aria-live="polite" style="margin-top:10px"></div>
+   ${WARN("จุดตัดสิน: ต้องมี <b>anomeric –OH อิสระ</b> เหลืออย่างน้อย 1 ตัว จึงรีดิวซ์สารอื่นได้ "+SL(25))}</div>
+  <div class="card"><h3>Trisaccharide ${SL(28)}</h3><p>ตัวอย่างในเอกสารเป็น non-reducing sugar</p></div>
+  <div class="card"><h3>เปรียบเทียบกับชีวิตจริง ${EX}</h3><p>Reducing sugar = คนที่ยัง<b>มีมือว่าง</b> (anomeric –OH) ไปจับ/รีดิวซ์สารอื่นได้ · Sucrose เอา C1 ของ glucose จับ C2 ของ fructose <b>จับมือกันทั้งสองข้าง</b> จึงไม่มีมือว่าง</p></div>`;
+  revealTable($("#diTbl",el),["Disaccharide","ประกอบด้วย","พันธะ","Reducing?"],[["Maltose","Glucose + Glucose","α(1→4)","ใช่"],["Lactose","Galactose + Glucose","β(1→4)","ใช่"],["Sucrose","Glucose + Fructose","α1→β2","ไม่ใช่"],["Cellobiose "+EX,"Glucose + Glucose","β(1→4)","ใช่"]]);
+  const R={mal:"<b>Maltose</b>: C1 ของ glucose ตัวแรกต่อกับ C4 ของตัวที่สอง → C1 ของตัวที่สอง<b>ยังว่าง</b> = reducing",lac:"<b>Lactose</b>: C1 ของ galactose ต่อกับ C4 ของ glucose → C1 ของ glucose <b>ยังว่าง</b> = reducing",suc:"<b>Sucrose</b>: C1 ของ glucose ต่อกับ C2 ของ fructose ใช้ anomeric C <b>ทั้งคู่</b> = non-reducing"};
+  seg($("#rdSeg",el),[{id:"mal",l:"Maltose"},{id:"lac",l:"Lactose"},{id:"suc",l:"Sucrose"}],id=>{$("#rdInfo",el).innerHTML=R[id]+" "+SL(25);});
+};
+
+/* =========================== 5 · Polysaccharides =========================== */
+const PD={
+  amylose:{bond:"α(1→4) เท่านั้น",br:"ไม่แตกแขนง ขดเป็นเกลียว · glucose 100–1,000 หน่วย",io:["น้ำเงิน","#2F4F9E"],w:"แป้งในพืช ~20% · ไม่ละลายน้ำแต่กระจายเป็นไมเซลล์ได้",s:"31–32"},
+  amylopectin:{bond:"α(1→4) + จุดแตกแขนง α(1→6)",br:"แตกแขนงทุก 24–30 หน่วย · glucose 300–6,000 หน่วย",io:["น้ำตาลแดง/ม่วงแดง","#8A3A66"],w:"แป้งในพืช ~80% · ละลายน้ำเป็นคอลลอยด์",s:"32"},
+  glycogen:{bond:"α(1→4) + α(1→6)",br:"คล้าย amylopectin แต่แขนงสั้นกว่า แต่ละแขนงมี glucose 8–12 โมเลกุล",io:["คล้าย amylopectin",null],w:"animal starch ในสัตว์",s:"33"},
+  cellulose:{bond:"β(1→4) ของ D-glucose",br:"สายตรงยาว ไม่แตกกิ่ง ไม่ละลายน้ำ",io:["ไม่เกิดสี "+EX,null],w:"ผนังเซลล์พืช · คนไม่มีเอนไซม์ย่อย β(1→4) จึงเป็นใยอาหาร",s:"34"}
+};
+const PSORT=[
+  {t:"Starch (แป้ง)",a:0,w:"homopolysaccharide ของ glucose",s:"31"},{t:"Glycogen",a:0,w:"homopolymer ของ glucose ในสัตว์",s:"33"},{t:"Cellulose",a:0,w:"homopolymer ของ D-glucose",s:"34"},
+  {t:"Chitin",a:0,w:"homopolymer ของ N-acetyl-D-glucosamine",s:"36"},{t:"Inulin",a:0,w:"homopolymer ของ β-D-fructose",s:"37"},
+  {t:"Hyaluronic acid",a:1,w:"heteropolysaccharide ในเนื้อเยื่อเกี่ยวพัน",s:"39"},{t:"Heparin",a:1,w:"heteropolysaccharide ใน mast cell",s:"39"},{t:"Chondroitin sulfate",a:1,w:"heteropolysaccharide ในกระดูกอ่อน",s:"39"}
+];
+function polyDraw(svg,k){
+  svg.innerHTML="";const node=(x,y,br)=>sv("circle",{cx:x,cy:y,r:br?7.5:6,fill:br?"var(--hema)":"var(--eosin)",stroke:"var(--surface)","stroke-width":1.5},svg);
+  const chain=p=>sv("polyline",{points:p.map(q=>q.join(",")).join(" "),fill:"none",stroke:"var(--muted)","stroke-width":2},svg);
+  if(k==="amylose"){const p=[];for(let i=0;i<28;i++)p.push([30+i*17,112+40*Math.sin(i*.9)]);chain(p);p.forEach(q=>node(q[0],q[1]));}
+  if(k==="amylopectin"){const m=[];for(let i=0;i<27;i++)m.push([30+i*17.5,180]);chain(m);const bs=[4,12,20],brs=[];
+    bs.forEach(b=>{const o=m[b],p=[o];for(let j=1;j<=7;j++)p.push([o[0]+j*11,180-j*18]);chain(p);brs.push(p);});m.forEach((q,i)=>node(q[0],q[1],bs.includes(i)));brs.forEach(p=>p.slice(1).forEach(q=>node(q[0],q[1])));}
+  if(k==="glycogen"){const ns=[],bp=[];function grow(x,y,a,d){const p=[[x,y]];let cx=x,cy=y;for(let j=1;j<=3;j++){cx+=Math.cos(a)*13;cy+=Math.sin(a)*13;p.push([cx,cy]);ns.push([cx,cy]);}chain(p);if(d>0){bp.push(p[1]);grow(p[1][0],p[1][1],a-.75,d-1);bp.push(p[3]);grow(p[3][0],p[3][1],a+.55,d-1);}}
+    for(let r=0;r<5;r++)grow(260,112,r*2*Math.PI/5-.3,2);ns.forEach(q=>node(q[0],q[1]));bp.forEach(q=>node(q[0],q[1],true));node(260,112,true);}
+  if(k==="cellulose"){[70,112,154].forEach((y,ci)=>{const p=[];for(let i=0;i<25;i++)p.push([40+i*18.5,y]);chain(p);p.forEach((q,i)=>{sv("line",{x1:q[0],y1:q[1],x2:q[0],y2:q[1]+(i%2?-11:11),stroke:"var(--muted)","stroke-width":1.5},svg);node(q[0],q[1]);});
+    if(ci<2)for(let i=1;i<25;i+=3)sv("line",{x1:40+i*18.5,y1:y+8,x2:40+i*18.5,y2:y+34,stroke:"var(--hema)","stroke-width":1.5,"stroke-dasharray":"4 4"},svg);});
+    sv("text",{x:505,y:205,"text-anchor":"end",class:"ts"},svg,"เส้นประ = H-bond ระหว่างสาย");}
+}
+BUILD.poly=el=>{
+  el.innerHTML=vh("โพลิแซคคาไรด์ (Polysaccharide)",`monosaccharide จำนวนมากต่อด้วย O-glycosidic bond · ต่างกันที่ชนิดน้ำตาล ตำแหน่งพันธะ และสายตรง/แตกกิ่ง ${SL("29–30")}`)+
+  `<div class="card"><h3>glucose ก้อนเดียวกัน ต่อคนละแบบ ${SL("31–34")}</h3><div id="pSeg" style="margin-top:8px"></div><svg viewBox="0 0 520 224" class="bstage" id="pSvg" aria-label="โครงสร้างพอลิแซคคาไรด์"></svg>
+   <p class="small muted"><span style="color:var(--eosin)">●</span> glucose &nbsp; <span style="color:var(--hema)">●</span> จุดแตกแขนง α(1→6) · ภาพจำลองแบบย่อ ${EX}</p><div class="info" id="pInfo" aria-live="polite"></div></div>
+  <div class="card"><h3>ฝึก: Homo หรือ Hetero polysaccharide ${SL("30–40")}</h3><div id="phSort" style="margin-top:8px"></div></div>
+  <div class="grid2"><div class="card"><h3>Heteropolysaccharide ที่พบบ่อย ${SL("39–41")}</h3><ul class="pts small"><li>Hyaluronic acid (HA): เนื้อเยื่อเกี่ยวพัน</li><li>Chondroitin sulfate: กระดูกอ่อน กระจกตา</li><li>Heparin: mast cell (ตับและปอด)</li><li>Dermatan sulfate: ผิวหนัง · Keratan sulfate: กระดูกอ่อน แก้วตา</li><li>Pectin: ผลไม้ galacturonic acid α(1→4) ~65% เกิดวุ้น</li><li>Agar (วุ้น): สาหร่ายแดง Gelidium, Gracilaria · agarose 70% + agaropectin 30%</li></ul></div>
+   <div class="card"><h3>Homopolysaccharide อื่น ${SL("36–37")}</h3><ul class="pts small"><li><b>Chitin</b>: N-acetyl-D-glucosamine β(1→4) ไม่ละลายน้ำ · กำจัด acetyl → chitosan</li><li><b>Inulin</b>: β-D-fructose β(1→2) พบในหัวและราก เช่น หัวหอม กระเทียม แก่นตะวัน ละลายในน้ำอุ่น</li></ul>
+   <p class="small" style="margin-top:8px"><b>Resistant starch</b> สมบัติเทียบเท่าใยอาหาร · <b>Prebiotics</b> = ใยอาหารที่ร่างกายย่อยไม่ได้แต่เป็นอาหารของ probiotics ${SL("44–45")}</p></div></div>
+  <div class="card"><h3>เปรียบเทียบกับชีวิตจริง ${EX}</h3><p>Lego ก้อนเดียวกัน (glucose) ต่อด้วยข้อต่อต่างมุม: <b>α</b> → บันไดวน (แป้ง ย่อยได้) · <b>β</b> → ไม้กระดานตรงวางซ้อน (cellulose ย่อยไม่ได้) · glycogen = ต้นไม้กิ่งถี่ ตัด glucose ออกได้หลายปลายพร้อมกัน</p></div>`;
+  const svg=$("#pSvg",el);
+  seg($("#pSeg",el),[{id:"amylose",l:"Amylose"},{id:"amylopectin",l:"Amylopectin"},{id:"glycogen",l:"Glycogen"},{id:"cellulose",l:"Cellulose"}],k=>{polyDraw(svg,k);const d=PD[k];
+    $("#pInfo",el).innerHTML=`<b>พันธะ:</b> ${d.bond}<br><b>รูปร่าง:</b> ${d.br}<br><b>พบที่:</b> ${d.w}<br><b>Iodine:</b> ${d.io[1]?`<span style="display:inline-block;width:14px;height:14px;border-radius:3px;vertical-align:-2px;background:${d.io[1]}"></span> `:""}${d.io[0]} ${SL(d.s)}`;});
+  sortGame($("#phSort",el),PSORT,["Homopolysaccharide","Heteropolysaccharide"]);
+};
+
+/* =========================== 6 · Properties & tests =========================== */
+const SAMPLES={
+  glc:{l:"Glucose",red:1,ket:0,pen:0,sta:0,carb:1},
+  fru:{l:"Fructose",red:1,ket:1,pen:0,sta:0,carb:1},
+  rib:{l:"Ribose",red:1,ket:0,pen:1,sta:0,carb:1},
+  suc:{l:"Sucrose",red:0,ket:1,pen:0,sta:0,carb:1},
+  sta:{l:"แป้ง (Starch)",red:0,ket:0,pen:0,sta:1,carb:1},
+  wat:{l:"น้ำกลั่น (ตัวควบคุม)",red:0,ket:0,pen:0,sta:0,carb:0}
+};
+const TESTS=[
+  {id:"mol",l:"Molisch",k:"carb",pos:["#8A3A66","วงแหวนสีม่วง"],what:"คาร์โบไฮเดรตทุกชนิด (การเกิด furfural)",s:"51–52"},
+  {id:"ben",l:"Benedict",k:"red",pos:["#C2551F","ตะกอนสีแดงอิฐ "+EX],what:"reducing sugar",s:50},
+  {id:"sel",l:"Seliwanoff",k:"ket",pos:["#C2363C","สีแดงเร็ว "+EX],what:"ketose (เช่น fructose และ sucrose ที่มี fructose)",s:"51, 54"},
+  {id:"bia",l:"Bial",k:"pen",pos:["#2E7D5B","สีเขียว/น้ำเงินเขียว "+EX],what:"pentose",s:"51, 53"},
+  {id:"iod",l:"Iodine",k:"sta",pos:["#2F4F9E","สีน้ำเงินเข้ม"],what:"แป้ง (สารประกอบเชิงซ้อนกับ I₂)",s:54}
+];
+function tube(c,neg){return `<svg viewBox="0 0 56 120" aria-hidden="true"><path d="M14 6 L14 96 Q14 114 28 114 Q42 114 42 96 L42 6" fill="none" stroke="var(--ink)" stroke-width="2.5"/><path d="M15.5 46 L15.5 96 Q15.5 112.5 28 112.5 Q40.5 112.5 40.5 96 L40.5 46 Z" fill="${neg?"#E9EEF0":c}" opacity="${neg?1:.88}"/></svg>`;}
+BUILD.test=el=>{
+  el.innerHTML=vh("สมบัติ & การทดสอบคาร์โบไฮเดรต",`สมบัติกายภาพ: น้ำหนักโมเลกุล การละลาย optical activity (d = บิดขวา +, l = บิดซ้าย −) · สมบัติเคมี: esterification ของ –OH, oxidation → sugar acid, reduction → sugar alcohol ${SL("47–49")}`)+
+  `<div class="card"><h3>แลปจำลอง: เลือกตัวอย่าง แล้วดูผลทุกการทดสอบ ${SL("50–54")}</h3><p class="small muted">สีของผลบวกเป็นภาพประกอบ ${EX} · หลักการทดสอบตามเอกสาร</p><div id="smSeg" style="margin-top:8px"></div><div class="lab3" id="tubes"></div><div class="info" id="tInfo" aria-live="polite" style="margin-top:10px"></div></div>
+  <div class="card"><h3>3 กลุ่มของการทดสอบ ${SL("50–54")}</h3><div id="tTbl"></div></div>
+  <div class="card"><h3>Mutarotation ${SL(48)}</h3><p>เมื่อละลายน้ำ α และ β anomer เปลี่ยนกลับไปมาผ่านโซ่เปิดจนสมดุล การหมุนเชิงแสงจึงเปลี่ยนตามเวลา</p></div>`;
+  seg($("#smSeg",el),Object.entries(SAMPLES).map(([id,s])=>({id,l:s.l})),id=>{const s=SAMPLES[id];
+    $("#tubes",el).innerHTML=TESTS.map(t=>{const p=!!s[t.k];return `<div class="tube">${tube(t.pos[0],!p)}<b>${t.l}</b><span>${p?"ผลบวก · "+t.pos[1]:"ผลลบ"}</span></div>`;}).join("");
+    const pos=TESTS.filter(t=>s[t.k]).map(t=>t.l);
+    $("#tInfo",el).innerHTML=`<b>${s.l}</b>: ${pos.length?"ให้ผลบวกกับ "+pos.join(", "):"ไม่ให้ผลบวกกับการทดสอบใด"}${id==="suc"?" · sucrose เป็น <b>non-reducing</b> จึงลบกับ Benedict แต่มี fructose จึงบวกกับ Seliwanoff":""}${id==="fru"?" · fructose เป็น ketose และเป็น reducing sugar":""}`;});
+  revealTable($("#tTbl",el),["กลุ่ม","การทดสอบ","ตรวจอะไร"],[["สมบัติการรีดิวซ์","Fehling · Benedict · Barfoed","reducing sugar"],["การเกิด furfural / อนุพันธ์","Molisch · Anthrone · Bial · Phloroglucinol · Seliwanoff","คาร์โบไฮเดรต · pentose · ketose"],["สารประกอบเชิงซ้อนของแป้ง","Iodine test","แป้ง"]]);
+};
+
+const labNav=$("#labNav"), labView=$("#labView");
+labNav.innerHTML=LABS.map((l,i)=>`<button type="button" class="chip" role="tab" data-lab="${l.id}" aria-selected="false"><b>${i+1}</b>${esc(l.t)}</button>`).join("");
+labNav.addEventListener("click",e=>{const b=e.target.closest("[data-lab]");if(b)location.hash="lab-"+b.dataset.lab;});
+const built={};let labCur=null;
+function showLab(id){
+  if(!LABS.some(l=>l.id===id))id=store.get("bc2-lab",LABS[0].id)||LABS[0].id;
+  if(!LABS.some(l=>l.id===id))id=LABS[0].id;
+  labCur=id;store.set("bc2-lab",id);
+  $$("#labNav [data-lab]").forEach(b=>b.setAttribute("aria-selected",String(b.dataset.lab===id)));
+  if(!built[id]){const s=document.createElement("div");s.className="view";s.dataset.lab=id;labView.appendChild(s);BUILD[id](s);
+    const i=LABS.findIndex(l=>l.id===id);
+    s.insertAdjacentHTML("beforeend",`<div class="pgnav">${i>0?`<a class="btn" href="#lab-${LABS[i-1].id}"><small>← ก่อนหน้า</small>${esc(LABS[i-1].t)}</a>`:"<span></span>"}${i<LABS.length-1?`<a class="btn pri" href="#lab-${LABS[i+1].id}"><small>ถัดไป →</small>${esc(LABS[i+1].t)}</a>`:`<a class="btn pri" href="#exam"><small>จบบทแล้ว →</small>ไปสอบบทนี้</a>`}</div>`);
+    built[id]=s;}
+  Object.entries(built).forEach(([k,el])=>el.hidden=k!==id);
+  const b=$(`#labNav [data-lab="${id}"]`);if(b&&b.scrollIntoView)try{b.scrollIntoView({block:"nearest",inline:"nearest"})}catch(e){}
+  if(window.Mol3D)requestAnimationFrame(window.Mol3D.drawAll);
+}
+window.M12.showLab=showLab;window.M12.labCur=()=>labCur;window.M12.LABS=LABS;
+
+/* ---------------- shared helpers ---------------- */
+function wireParts(svg,chips,info,list,intro){
+  chips.innerHTML=list.map((p,k)=>`<button type="button" data-p="${p.id}" aria-pressed="false"><b style="font-family:var(--font-mono);margin-right:4px">${k+1}</b>${esc(p.l)}</button>`).join("");
+  const idle=intro||"แตะที่ภาพหรือชื่อด้านบนเพื่ออ่านคำอธิบาย";info.innerHTML=idle;
+  const pick=id=>{const p=list.find(x=>x.id===id);if(!p)return;svg.classList.add("dim");
+    $$("[data-part]",svg).forEach(g=>g.classList.toggle("hl",g.dataset.part===id));
+    $$("button",chips).forEach(b=>b.setAttribute("aria-pressed",String(b.dataset.p===id)));
+    info.innerHTML=`<b>${list.indexOf(p)+1}. ${esc(p.l)}</b> ${p.i} ${p.s?SL(p.s):""}`;};
+  chips.onclick=e=>{const b=e.target.closest("[data-p]");if(b)pick(b.dataset.p);};
+  svg.addEventListener("click",e=>{const g=e.target.closest("[data-part]");if(g)pick(g.dataset.part);else{svg.classList.remove("dim");$$("[data-part]",svg).forEach(x=>x.classList.remove("hl"));$$("button",chips).forEach(b=>b.setAttribute("aria-pressed","false"));info.innerHTML=idle;}});
+  return pick;
+}
+function diagramCard(title,lede,svgHTML,id){
+  return `<div class="card" style="padding:0;overflow:hidden"><div style="padding:14px 18px 0"><h3>${title}</h3>${lede?`<p class="small muted">${lede}</p>`:""}</div>
+  <div class="dg" style="margin-top:10px"><div class="pic">${svgHTML}</div><div class="side"><div class="partlist" id="${id}Chips"></div><div class="info" id="${id}Info" aria-live="polite"></div></div></div></div>`;
+}
+function stepper(host,n,draw,opt={}){
+  let i=0,timer=null;
+  host.innerHTML=`<div class="stepctl"><div class="row"><button class="btn" type="button" data-a="p" aria-label="ก่อนหน้า">←</button><button class="btn pri" type="button" data-a="play">▶ เล่น</button><button class="btn" type="button" data-a="n" aria-label="ถัดไป">→</button></div><div class="dots">${Array.from({length:n},(_,k)=>`<button type="button" data-k="${k}" aria-label="ขั้น ${k+1}">${k+1}</button>`).join("")}</div></div>`;
+  const stop=()=>{if(timer){clearInterval(timer);timer=null;}$('[data-a="play"]',host).textContent="▶ เล่น";};
+  const go=k=>{i=Math.max(0,Math.min(n-1,k));$$(".dots button",host).forEach((b,j)=>{if(j===i)b.setAttribute("aria-current","step");else b.removeAttribute("aria-current");});$('[data-a="p"]',host).disabled=i===0;$('[data-a="n"]',host).disabled=i===n-1;draw(i);};
+  host.onclick=e=>{const b=e.target.closest("button");if(!b)return;
+    if(b.dataset.k!=null){stop();go(+b.dataset.k);}
+    else if(b.dataset.a==="p"){stop();go(i-1);}else if(b.dataset.a==="n"){stop();go(i+1);}
+    else if(b.dataset.a==="play"){if(timer){stop();return;}if(i===n-1)go(0);b.textContent="❚❚ หยุด";timer=setInterval(()=>{if(i>=n-1){stop();return;}go(i+1);},opt.ms||2600);}
+  };
+  document.addEventListener("visibilitychange",()=>{if(document.hidden)stop();});
+  go(0);return {go,stop};
+}
+/* seg picker: items [{id,l}] → render(id) */
+function seg(host,items,render,start){
+  host.innerHTML=`<div class="seg" role="group">${items.map(x=>`<button type="button" data-id="${x.id}" aria-pressed="false">${x.l}</button>`).join("")}</div>`;
+  const go=id=>{$$("button",host).forEach(b=>b.setAttribute("aria-pressed",String(b.dataset.id===id)));render(id);};
+  host.onclick=e=>{const b=e.target.closest("[data-id]");if(b)go(b.dataset.id);};
+  go(start||items[0].id);return go;
+}
+/* sort game: items [{t,a,w,s}] bins [labels] */
+function sortGame(el,items,bins,opt={}){
+  let order=[...items.keys()].sort(()=>Math.random()-.5),k=0,score=0;const placed=bins.map(()=>[]);
+  function draw(){
+    if(k>=order.length){el.innerHTML=`<div class="sortq"><p class="item">ครบ ${items.length} ข้อ · ถูก ${score} ข้อ</p><div class="bins">${bins.map((b,i)=>`<div><h4>${b}</h4>${placed[i].map(x=>`<span>${x}</span>`).join("")}</div>`).join("")}</div><div class="row"><button class="btn pri" type="button" data-r>เล่นอีกครั้ง</button></div></div>`;$("[data-r]",el).onclick=()=>{order=[...items.keys()].sort(()=>Math.random()-.5);k=0;score=0;placed.forEach(p=>p.length=0);draw();};return;}
+    const it=items[order[k]];
+    el.innerHTML=`<div class="sortq" id="sortq"><p class="small muted">ข้อ ${k+1} / ${items.length} · ถูก ${score}</p><p class="item">${it.t}</p><div class="choices">${bins.map((b,i)=>`<button type="button" data-b="${i}">${b}</button>`).join("")}</div><div id="sortFb" aria-live="polite"></div></div>`;
+    $$(".choices button",el).forEach(b=>b.onclick=()=>{
+      const i=+b.dataset.b,ok=i===it.a;if(ok)score++;placed[it.a].push(it.short||it.t);
+      $$(".choices button",el).forEach(x=>{x.disabled=true;if(+x.dataset.b===it.a)x.classList.add("ok");else if(x===b)x.classList.add("ng");});
+      $("#sortFb",el).innerHTML=`<p class="fb ${ok?"ok":"ng"}"><b>${ok?"ถูกต้อง":"ยังไม่ใช่ · คำตอบคือ "+bins[it.a]}</b> ${it.w} ${it.s?SL(it.s):""}</p><div class="row" style="margin-top:8px"><button class="btn pri" type="button" data-n>${k<order.length-1?"ข้อต่อไป →":"ดูผล"}</button></div>`;
+      $("[data-n]",el).onclick=()=>{k++;draw();};
+    });
+  }
+  draw();
+}
+/* self-test table: cells hidden until tapped */
+function revealTable(el,head,rows,note){
+  el.innerHTML=`<div class="tblwrap"><table class="rt"><thead><tr>${head.map(h=>`<th>${h}</th>`).join("")}</tr></thead><tbody>${rows.map(r=>`<tr><th scope="row">${r[0]}</th>${r.slice(1).map(c=>`<td><button type="button" class="rv" aria-expanded="false"><span class="q">แตะเพื่อดู</span><span class="a">${c}</span></button></td>`).join("")}</tr>`).join("")}</tbody></table></div><div class="row" style="margin-top:10px"><button class="btn" type="button" data-all>เปิดทั้งหมด</button><button class="btn" type="button" data-hide>ซ่อนทั้งหมด (ทดสอบตัวเอง)</button></div>${note||""}`;
+  el.addEventListener("click",e=>{const b=e.target.closest(".rv");if(b){b.setAttribute("aria-expanded",String(b.getAttribute("aria-expanded")!=="true"));}
+    if(e.target.closest("[data-all]"))$$(".rv",el).forEach(x=>x.setAttribute("aria-expanded","true"));
+    if(e.target.closest("[data-hide]"))$$(".rv",el).forEach(x=>x.setAttribute("aria-expanded","false"));});
+}
+/* match game: pairs [{l,r,w,s}] — tap left then right */
+function matchGame(el,pairs,lt,rt){
+  let sel=null,done=0;const R=[...pairs.keys()].sort(()=>Math.random()-.5);
+  el.innerHTML=`<div class="match"><div><p class="small muted">${lt}</p>${pairs.map((p,i)=>`<button type="button" class="mL" data-i="${i}">${p.l}</button>`).join("")}</div><div><p class="small muted">${rt}</p>${R.map(i=>`<button type="button" class="mR" data-i="${i}">${pairs[i].r}</button>`).join("")}</div></div><div class="mfb" aria-live="polite"><p class="small muted">แตะซ้าย 1 อัน แล้วแตะขวาที่คู่กัน</p></div>`;
+  const fb=$(".mfb",el);
+  el.onclick=e=>{const b=e.target.closest("button");if(!b||b.disabled)return;
+    if(b.classList.contains("mL")){$$(".mL",el).forEach(x=>x.classList.toggle("sel",x===b));sel=+b.dataset.i;return;}
+    if(b.classList.contains("mR")){if(sel==null){fb.innerHTML=`<p class="fb hint">เลือกด้านซ้ายก่อน</p>`;return;}
+      const i=+b.dataset.i;
+      if(i===sel){[$(`.mL[data-i="${i}"]`,el),b].forEach(x=>{x.disabled=true;x.classList.add("ok");x.classList.remove("sel");});done++;
+        fb.innerHTML=`<p class="fb ok"><b>ถูกต้อง</b> ${pairs[i].w||""} ${pairs[i].s?SL(pairs[i].s):""}</p>`+(done===pairs.length?`<div class="row" style="margin-top:8px"><button class="btn pri" type="button" data-again>เล่นอีกครั้ง</button></div>`:"");
+        const ag=$("[data-again]",el);if(ag)ag.onclick=e2=>{e2.stopPropagation();matchGame(el,pairs,lt,rt);};sel=null;}
+      else{b.classList.add("ng");setTimeout(()=>b.classList.remove("ng"),600);fb.innerHTML=`<p class="fb ng">ยังไม่ใช่คู่กัน ลองใหม่</p>`;}
+    }};
+}
+
+const RMQ=window.matchMedia?matchMedia("(prefers-reduced-motion: reduce)").matches:false;
+let MOTION=store.get("bc2-motion",!RMQ);
+function pauseSVGs(root){(root.tagName==="svg"?[root]:$$("svg",root)).forEach(s=>{try{MOTION?s.unpauseAnimations():s.pauseAnimations();}catch(e){}});}
+function applyMotion(){document.documentElement.classList.toggle("calm",!MOTION);pauseSVGs(document.body);}
+const motionBox=$("#motionOn"),rmNote=$("#rmNote");
+function setMotion(v){MOTION=v;store.set("bc2-motion",v);if(motionBox)motionBox.checked=v;if(rmNote)rmNote.hidden=v||!RMQ;applyMotion();}
+if(motionBox){motionBox.checked=MOTION;motionBox.onchange=()=>setMotion(motionBox.checked);}
+if(rmNote){rmNote.hidden=MOTION||!RMQ;$("#rmOn").onclick=()=>setMotion(true);}
+window.M12.motion=()=>MOTION;
+function restart(el,cls){if(!el||!MOTION)return;el.classList.remove(cls);void el.offsetWidth;el.classList.add(cls);}
+new MutationObserver(ms=>{const seen=new Set();ms.forEach(m=>{const t=m.target.nodeType===1?m.target:m.target.parentElement;
+  if(!MOTION)m.addedNodes.forEach(n=>{if(n.nodeType===1)pauseSVGs(n);});
+  if(!t||seen.has(t))return;seen.add(t);
+  if(t.classList&&t.classList.contains("info")){const now=performance.now();if(!t._fl||now-t._fl>600){t._fl=now;restart(t,"flash");}}
+  if(t.id==="sortq"||t.id==="tMain"&&t.firstElementChild)restart(t.id==="tMain"?t.firstElementChild:t,"fxin");
+});}).observe(document.body,{childList:true,subtree:true});
+const IO=("IntersectionObserver" in window)?new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add("in");IO.unobserve(e.target);}}),{rootMargin:"0px 0px -6% 0px",threshold:.04}):null;
+const _show=showLab,revealed=new Set();
+window.M12.showLab=function(id){_show(id);const el=built[labCur];if(!el)return;restart(el,"fxin");
+  if(!revealed.has(labCur)&&IO&&MOTION){revealed.add(labCur);[...el.children].forEach((c,i)=>{if(i===0)return;c.classList.add("reveal");c.style.transitionDelay=Math.min(i,4)*40+"ms";IO.observe(c);});}
+  if(!MOTION)pauseSVGs(el);};
+applyMotion();
+
+/* ---------------- router ---------------- */
+let mode="lab";
+window.M12.mode=()=>mode;
+window.M12.examBusy=()=>document.body.classList.contains("xk-lock");
+function setMode(m){
+  mode=m;
+  $$(".modebar [data-mode-go]").forEach(b=>b.setAttribute("aria-selected",String(b.dataset.modeGo===m)));
+  $("#labView").hidden=m!=="lab";$("#tutorView").hidden=m!=="tutor";$("#examView").hidden=m!=="exam";
+  $("#labNav").hidden=m!=="lab";
+  window.M12.fabVis&&window.M12.fabVis();
+}
+function route(){
+  if(window.M12.examBusy()){if(location.hash!=="#exam")history.replaceState(null,"","#exam");return;}
+  const h=location.hash.slice(1);
+  if(h==="tutor"){setMode("tutor");window.M12.renderTutor&&window.M12.renderTutor();}
+  else if(h==="exam"){setMode("exam");}
+  else{setMode("lab");window.M12.showLab(h.startsWith("lab-")?h.slice(4):null);}
+  window.scrollTo(0,0);
+}
+$$(".modebar [data-mode-go]").forEach(b=>b.addEventListener("click",()=>{
+  if(window.M12.examBusy())return;
+  const m=b.dataset.modeGo;const target=m==="lab"?"lab-"+(window.M12.labCur()||window.M12.LABS[0].id):m;
+  if(location.hash==="#"+target)route();else location.hash=target;
+}));
+window.addEventListener("hashchange",route);
+window.M12.route=route;
+if(document.readyState==="loading")document.addEventListener("DOMContentLoaded",route);else setTimeout(route,0);
+})();
+
+
+</script>
+<script>
+(function(){
+"use strict";
+const {$,$$,esc,store,SL,EX}=window.M12;
+const LET=["ก","ข","ค","ง"];
+const shuffle=a=>{a=[...a];for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]];}return a;};
+const plain=s=>String(s).replace(/<[^>]+>/g,"");
+window.M12.LET=LET;window.M12.shuffle=shuffle;window.M12.plain=plain;
+/* ---------------- lessons ---------------- */
+const CH=["Monosaccharide และไอโซเมอร์","อนุพันธ์และไดแซคคาไรด์","โพลิแซคคาไรด์และการทดสอบ"];
+const L=[
+ {k:"1.1",c:0,title:"คาร์โบไฮเดรตคืออะไร",sub:"(CH₂O)ₙ · aldose/ketose · 3 ประเภท",steps:[
+  {t:"ex",h:"นิยามและบทบาท",s:"2",p:["คาร์โบไฮเดรต = polyhydroxy aldehyde หรือ ketone สูตร (CH₂O)ₙ, n ≥ 3","บทบาท: ให้พลังงาน · โครงสร้างเนื้อเยื่อ · สารตั้งต้น · cell recognition · ส่วนประกอบของกรดนิวคลีอิก"]},
+  {t:"ex",h:"Aldose / Ketose และจำนวน C",s:"3–4",p:["<b>Aldose</b> มีหมู่ aldehyde (–CHO) เช่น glyceraldehyde · <b>Ketose</b> มีหมู่ ketone เช่น dihydroxyacetone","3 C = triose · 4 = tetrose · 5 = pentose · 6 = hexose → glucose = aldohexose, fructose = ketohexose"]},
+  {t:"q",q:"Fructose มี C 6 ตัวและมีหมู่ ketone จัดเป็นน้ำตาลแบบใด",o:["Ketohexose","Aldohexose","Ketopentose","Aldopentose"],a:0,hint:"6 C = hexose และมีหมู่ ketone",why:"fructose = ketohexose ส่วน glucose = aldohexose",s:"4"},
+  {t:"q",q:"Oligosaccharide ประกอบด้วย monosaccharide กี่หน่วย",o:["2–10 หน่วย","1 หน่วย","100 หน่วยขึ้นไป","เฉพาะ 3 หน่วย"],a:0,hint:"oligo = น้อย",why:"oligosaccharide = 2–10 หน่วย ต่อด้วย O-glycosidic linkage",s:"22"},
+  {t:"sum",pts:["(CH₂O)ₙ, n ≥ 3","aldo-/keto- + จำนวน C + -ose","mono → oligo (2–10) → poly"]}]},
+ {k:"1.2",c:0,title:"ไอโซเมอร์ของน้ำตาล",sub:"D/L · epimer · pyranose/furanose · anomer",steps:[
+  {t:"ex",h:"D/L และ Epimer",s:"10–11",p:["D/L ดู –OH ที่ asymmetric C ตัวสุดท้าย (ติด –CH₂OH): ขวา = D","<b>Epimer</b>: ต่างกันที่การจัด –H/–OH ที่ C ตำแหน่งเดียว (C2, C3 หรือ C4) เช่น glucose–mannose (C2), glucose–galactose (C4)"]},
+  {t:"ex",h:"การปิดวงและ Anomer",s:"11–13",p:["–OH ที่ C5 จับ C1 → hemiacetal ได้วง 6 เหลี่ยม (pyranose) หรือวง 5 เหลี่ยม (furanose)","C1 กลายเป็น <b>anomeric carbon</b> · –OH ด้านล่าง = <b>α</b> · ด้านบน = <b>β</b> · ในน้ำเปลี่ยนไปมา (mutarotation) β เสถียรกว่า"]},
+  {t:"q",q:"D-glucose กับ D-galactose ต่างกันเฉพาะที่ C4 ความสัมพันธ์นี้เรียกว่าอะไร",o:["Epimer","Anomer","Enantiomer","Racemic mixture"],a:0,hint:"ต่างกันที่ C ตำแหน่งเดียวที่ไม่ใช่ C1",why:"epimer = ต่างกันที่ C ตำแหน่งเดียว (C2, C3 หรือ C4)",s:"11"},
+  {t:"q",q:"β-D-glucose เสถียรกว่า α-D-glucose เพราะเหตุใด",o:["–OH ที่ C1 อยู่ตำแหน่ง equatorial","–OH ที่ C1 อยู่ตำแหน่ง axial","β มีวงแหวน 5 เหลี่ยม","β ไม่มี anomeric carbon"],a:0,hint:"หมู่ใหญ่ชอบกางออกรอบวง ไม่ชนกัน",why:"equatorial เบียดกับหมู่อื่นน้อยกว่า axial",s:"48"},
+  {t:"sum",pts:["Epimer: ต่างที่ C2/C3/C4","Anomer: ต่างที่ C1 (α ล่าง β บน)","pyranose 6 เหลี่ยม · furanose 5 เหลี่ยม"]}]},
+ {k:"2.1",c:1,title:"อนุพันธ์ของน้ำตาล",sub:"alcohol · amino · acid · ester · deoxy · glycoside",steps:[
+  {t:"ex",h:"น้ำตาลกรด 3 แบบ",s:"18",p:["<b>Aldonic</b> = ออกซิไดซ์ –CHO (C1) → gluconic acid · <b>Uronic</b> = ออกซิไดซ์ –CH₂OH (C6) → glucuronic acid","<b>Aldaric</b> = ออกซิไดซ์ทั้งสองปลาย → glucaric acid"]},
+  {t:"ex",h:"อนุพันธ์อื่น",s:"16–21",p:["Sugar alcohol (รีดิวซ์ C=O) · Amino sugar (–OH → –NH₂) · Sugar ester (–OH → phosphate/sulfate เช่น glucose-6-phosphate)","Deoxy sugar (–OH → –H เช่น 2-deoxyribose) · Glycoside = aglycone (genin) + น้ำตาล ใช้เป็นยา"]},
+  {t:"q",q:"D-glucose ถูกออกซิไดซ์ทั้ง C1 และ C6 ได้สารใด",o:["D-glucaric acid","D-gluconic acid","D-glucuronic acid","D-glucosamine"],a:0,hint:"aldaric = ทั้งสองปลาย",why:"gluconic = C1, glucuronic = C6, glucaric = ทั้งคู่",s:"18"},
+  {t:"q",q:"Glycoside ประกอบด้วยส่วนใด",o:["ส่วนน้ำตาลกับ aglycone (genin)","กรดไขมันกับ glycerol","กรดอะมิโนกับน้ำตาล","phosphate กับ glycerol"],a:0,hint:"ส่วนที่ไม่ใช่น้ำตาลมีชื่อเฉพาะ",why:"glycoside = aglycone หรือ genin + น้ำตาล ละลายน้ำดี ใช้เป็นยา",s:"21"},
+  {t:"sum",pts:["ONic = C1 · URonic = C6 · ARic = ทั้งคู่","deoxy = เอา O ออก","glycoside = aglycone + น้ำตาล"]}]},
+ {k:"2.2",c:1,title:"ไดแซคคาไรด์และ Reducing sugar",sub:"maltose · lactose · sucrose",steps:[
+  {t:"ex",h:"ไดแซคคาไรด์หลัก",s:"23–25",p:["Maltose = Glc-α(1→4)-Glc · Lactose = Gal-β(1→4)-Glc · Sucrose = Glc-α1→β2-Fru","<b>Reducing sugar</b> = มี anomeric –OH อิสระ จึงรีดิวซ์สารอื่นได้"]},
+  {t:"q",q:"ข้อใดเป็น non-reducing sugar",o:["Sucrose","Maltose","Lactose","Glucose"],a:0,hint:"ดูว่าใช้ anomeric C ของทั้งสองตัวหรือไม่",why:"sucrose ต่อ C1 ของ glucose กับ C2 ของ fructose ไม่เหลือ anomeric –OH อิสระ",s:"25"},
+  {t:"q",q:"Lactose เป็น reducing sugar หรือไม่",o:["เป็น เพราะ C1 ของ glucose ยังว่าง","ไม่เป็น เพราะใช้ C1 ทั้งสองตัว","ไม่เป็น เพราะต่อด้วย β-bond","เป็น เพราะ galactose มี C4 ว่าง"],a:0,hint:"glucose ใช้ C ตำแหน่งไหนต่อ",why:"glucose ใช้ C4 ต่อ C1 ของมันจึงว่าง",s:"25"},
+  {t:"sum",pts:["Maltose α1→4 · Lactose β1→4 · Sucrose α1→β2","Reducing = anomeric –OH ว่าง","Sucrose = non-reducing"]}]},
+ {k:"3.1",c:2,title:"โพลิแซคคาไรด์",sub:"starch · glycogen · cellulose · chitin · inulin",steps:[
+  {t:"ex",h:"Starch และ Glycogen",s:"31–33",p:["แป้ง = amylose (~20%, α1→4, I₂ สีน้ำเงิน) + amylopectin (~80%, α1→4 + α1→6 ทุก 24–30 หน่วย, I₂ สีน้ำตาลแดง/ม่วงแดง)","Glycogen (animal starch) คล้าย amylopectin แต่แขนงสั้นกว่า แต่ละแขนงมี glucose 8–12 โมเลกุล"]},
+  {t:"ex",h:"Cellulose · Chitin · Inulin",s:"34–37",p:["Cellulose: D-glucose β(1→4) สายตรง ไม่ละลายน้ำ","Chitin: N-acetyl-D-glucosamine β(1→4) · Inulin: β-D-fructose β(1→2) พบในหัวและราก"]},
+  {t:"q",q:"Cellulose ต่อกันด้วยพันธะใด",o:["β(1→4) glycosidic","α(1→4) glycosidic","α(1→6) glycosidic","β(1→2) glycosidic"],a:0,hint:"สายตรงยาว คนย่อยไม่ได้",why:"β(1→4) ทำให้เป็นสายตรงเรียงขนานยึดด้วย H-bond",s:"34"},
+  {t:"q",q:"จุดแตกแขนงของ amylopectin เป็นพันธะใด",o:["α(1→6)","α(1→4)","β(1→4)","β(1→2)"],a:0,hint:"สายหลักใช้ C4 แขนงออกจาก C6",why:"amylopectin และ glycogen แตกแขนงด้วย α(1→6)",s:"32"},
+  {t:"sum",pts:["Amylose α1→4 (น้ำเงิน) · Amylopectin + α1→6","Glycogen แขนงถี่ 8–12","Cellulose β1→4 · Chitin · Inulin (fructose)"]}]},
+ {k:"3.2",c:2,title:"การทดสอบคาร์โบไฮเดรต",sub:"Benedict · Molisch · Seliwanoff · Bial · Iodine",steps:[
+  {t:"ex",h:"3 กลุ่มการทดสอบ",s:"50–54",p:["สมบัติรีดิวซ์: Fehling, Benedict, Barfoed","การเกิด furfural: Molisch (ทุกคาร์โบไฮเดรต), Anthrone, Bial และ Phloroglucinol (pentose), Seliwanoff (ketose) · แป้ง: Iodine test"]},
+  {t:"q",q:"การทดสอบใดใช้แยก ketose ออกจาก aldose",o:["Seliwanoff test","Bial test","Iodine test","Barfoed test"],a:0,hint:"ทดสอบที่จำเพาะกับ fructose",why:"Seliwanoff → ketose · Bial → pentose · Iodine → แป้ง",s:"51"},
+  {t:"q",q:"สาร X ให้ผลบวกกับ Benedict และ Seliwanoff แต่ผลลบกับ Bial สาร X น่าจะเป็นสารใด",o:["Fructose","Glucose","Ribose","Sucrose"],a:0,hint:"reducing + ketose + ไม่ใช่ pentose",why:"fructose เป็น reducing ketohexose · sucrose ลบกับ Benedict",s:"50–53"},
+  {t:"sum",pts:["Benedict = reducing","Molisch = ทุกคาร์โบไฮเดรต","Seliwanoff = ketose · Bial = pentose · Iodine = แป้ง"]}]}
+];
+
+const STARS=[["1.2", 0, "บอก D/L-configuration และจำนวน stereoisomer จาก Fischer projection"], ["1.2", 1, "บอก α/β-configuration และเลขตำแหน่ง anomeric carbon (C1) จาก Haworth"], ["2.1", 1, "Amino sugar (–OH → –NH₂) · Deoxy sugar (–OH → –H)"], ["3.1", 0, "พันธะ: amylose α1,4 · amylopectin α1,4 + แขนง α1,6 · glycogen แขนงสั้นกว่า · เทียบ glycogen กับ cellulose · Resistant starch = แป้งที่เอนไซม์ในลำไส้เล็กย่อยไม่ได้ (สไลด์ 44)"], ["3.1", 1, "inulin β1,2 (β-D-fructose) · cellulose β1,4 · chitin β1,4 (N-acetylglucosamine) · homo- vs heteropolysaccharide (สไลด์ 30)"]];STARS.forEach(([k,i,t])=>{const l=L.find(x=>x.k===k);const ex=l?l.steps.filter(s=>s.t==="ex"):[];if(ex[i])ex[i].star=t;});
+
+
+/* ---------------- AI tutor (sample capability) ---------------- */
+let sample=null,ctl=null;const turns=[];
+const HIDE=["not_granted","unavailable","unsupported","not_served"];
+function errMsg(c){return c==="rate_limited"?"ติวเตอร์ตอบไม่ทันตอนนี้ รอสักครู่แล้วลองใหม่":c==="not_granted"?"ยังไม่ได้อนุญาตให้ใช้ติวเตอร์":c==="cancelled"?"หยุดแล้ว":"ติวเตอร์ตอบไม่สำเร็จ ลองอีกครั้ง";}
+const RULES=`คุณคือติวเตอร์ชีวเคมีของนักศึกษาเภสัชศาสตร์ปี 1 มหาวิทยาลัยสยาม หัวข้อ บทที่ 2 "คาร์โบไฮเดรต" (Carbohydrate) ของ อ.ปิยนุสร์ น้อยด้วง
+กติกา: ตอบภาษาไทย ใช้ศัพท์เฉพาะเป็นภาษาอังกฤษ กระชับ ไม่เกิน 150 คำเว้นแต่ผู้เรียนขอยาว ใช้ markdown ง่ายๆ ยึดเนื้อหาเอกสาร ถ้าเกินจากเอกสารให้บอกว่า "ข้อมูลเสริม" และถ้าเอกสารผิดให้บอกตรงๆ ชอบการเปรียบเทียบกับชีวิตจริง
+เนื้อหาเอกสาร: polyhydroxy aldehyde/ketone (CH2O)n n≥3 · บทบาท พลังงาน โครงสร้าง สารตั้งต้น cell recognition ส่วนประกอบกรดนิวคลีอิก · mono oligo(2-10) poly · triose tetrose pentose hexose · aldose (glyceraldehyde) ketose (dihydroxyacetone) · สูตร wedge-slash, Fischer, Haworth, conformation chair/boat · ไอโซเมอร์ D/L (asym C ตัวสุดท้าย), epimer (C2,3,4; glucose-mannose C2, glucose-galactose C4), pyranose/furanose, anomer α (OH ล่าง) β (OH บน) ที่ C1 hemiacetal/hemiketal · chair เสถียรกว่า equatorial · อนุพันธ์ alcohol sugar, amino sugar, acid sugar (aldonic C1 gluconic; aldaric C1+C6 glucaric; uronic C6 glucuronic), sialic acid NANA, sugar ester (G6P, F6P), deoxy sugar (2-deoxyribose, L-fucose, L-rhamnose), glycoside aglycone/genin oleandrin · disaccharide reducing (anomeric OH อิสระ) maltose α1-4, lactose β1-4, sucrose α1-β2 non-reducing · trisaccharide · polysaccharide homo/hetero, storage/structural · starch amylose 20% α1-4 100-1000 glucose I2 น้ำเงิน; amylopectin 80% α1-4+α1-6 ทุก 24-30 300-6000 I2 น้ำตาลแดง/ม่วงแดง · glycogen แขนงสั้น 8-12 · cellulose β1-4 · chitin N-acetyl-D-glucosamine β1-4 → chitosan · inulin β-D-fructose β1-2 · hetero: hyaluronic acid, chondroitin sulfate, heparin (mast cell), dermatan sulfate (ผิวหนัง), keratan sulfate, pectin (galacturonic α1-4 65%, HMP LMP), agar (Gelidium Gracilaria, agarose 70% agaropectin 30%), peptidoglycan, blood group antigen · complex carbohydrates, resistant starch, prebiotics · optical activity d(+) l(-) · mutarotation β-D-glucose เสถียรกว่า · esterification (cellulose acetate, nitrate) · oxidation → sugar acid · reduction → sugar alcohol · ทดสอบ Fehling Benedict Barfoed (reducing), Molisch Anthrone Bial Phloroglucinol Seliwanoff (furfural), Iodine (แป้ง)`;
+function md(s){
+  const lines=esc(s).replace(/\*\*(.+?)\*\*/g,"<b>$1</b>").split(/\n/);let h="",inl=false;
+  lines.forEach(l=>{const m=l.match(/^\s*[-•*]\s+(.*)/);if(m){if(!inl){h+="<ul>";inl=true;}h+=`<li>${m[1]}</li>`;}else{if(inl){h+="</ul>";inl=false;}if(l.trim())h+=`<p>${l}</p>`;}});
+  if(inl)h+="</ul>";return h||"<p></p>";
+}
+const THINK=`<span class="thinking"><i></i><i></i><i></i></span>`;
+function ctxText(){
+  const m=window.M12.mode&&window.M12.mode();
+  if(m==="lab"){const id=window.M12.labCur(),l=window.M12.LABS.find(x=>x.id===id);const info=document.querySelector(`[data-lab="${id}"] .stinfo`)||[...document.querySelectorAll(`[data-lab="${id}"] [aria-live]`)].find(n=>n.textContent.trim().length>20);return `Explore: ${l?l.t:""}${info?" · บนจอ: "+info.textContent.slice(0,400):""}`;}
+  if(m==="tutor"&&tcur!==null){const st=L[tcur].steps[si];return `Tutor บท ${L[tcur].k} ${L[tcur].title} · ${st.t==="q"?"คำถาม: "+plain(st.q):st.t==="ex"?plain(st.h+" "+st.p.join(" ")).slice(0,500):"สรุป"}`;}
+  return "หน้าแรกของ Tutor";
+}
+function addMsg(cls,html){const m=document.createElement("div");m.className="m "+cls;m.innerHTML=html;$("#msgs").appendChild(m);$("#msgs").scrollTop=1e9;return m;}
+function openChat(){$("#chat").hidden=false;$("#fab").hidden=true;$("#chatCtx").textContent=ctxText().slice(0,60);if(!$("#msgs").children.length)addMsg("a",md("ถามอะไรก็ได้เกี่ยวกับ บทที่ 2 เช่น \"epimer กับ anomer ต่างกันยังไง\" หรือ \"ทำไม sucrose เป็น non-reducing sugar\""));setTimeout(()=>$("#chatIn").focus(),50);}
+function closeChat(){$("#chat").hidden=true;fabVis();if(ctl)ctl.abort();}
+function fabVis(){const m=window.M12.mode&&window.M12.mode();$("#fab").hidden=!sample||!$("#chat").hidden||m==="exam";}
+window.M12.fabVis=fabVis;
+$("#fab").onclick=openChat;$("#chatClose").onclick=closeChat;
+const QCH=["อธิบายหน้านี้ให้ง่ายกว่านี้","ขอวิธีจำไม่ให้สับสน","ขอโจทย์ฝึก 1 ข้อ","เกี่ยวกับงานเภสัชยังไง"];
+$("#qchips").innerHTML=QCH.map(c=>`<button type="button">${c}</button>`).join("");
+$("#qchips").onclick=e=>{const b=e.target.closest("button");if(b)ask(b.textContent);};
+$("#compose").onsubmit=e=>{e.preventDefault();const v=$("#chatIn").value.trim();if(v){$("#chatIn").value="";ask(v);}};
+$("#chatIn").addEventListener("keydown",e=>{if(e.key==="Enter"&&!e.shiftKey&&!e.isComposing){e.preventDefault();$("#compose").requestSubmit();}});
+async function ask(q){
+  if(!sample)return;if(ctl)ctl.abort();
+  addMsg("u",esc(q));$("#chatCtx").textContent=ctxText().slice(0,60);
+  turns.push({role:"user",content:`[สิ่งที่ผู้เรียนดูอยู่: ${ctxText()}]\n\nคำถาม: ${q}`});
+  const m=addMsg("a",THINK),sb=$("#sendBtn");sb.textContent="หยุด";sb.type="button";
+  ctl=new AbortController();const my=ctl;sb.onclick=()=>my.abort();
+  try{const{text}=await sample([{role:"user",content:RULES},{role:"assistant",content:"รับทราบครับ"},...turns.slice(-10)],{cache:false,signal:my.signal,onText:({text})=>{m.innerHTML=md(text);$("#msgs").scrollTop=1e9;}});
+    m.innerHTML=md(text);turns.push({role:"assistant",content:text});}
+  catch(e){turns.pop();
+    if(e&&e.code==="cancelled")m.innerHTML=e.text?md(e.text):"<i>หยุดแล้ว</i>";
+    else if(e&&HIDE.includes(e.code)){m.remove();addMsg("note",esc(errMsg(e.code)));if(e.code!=="not_granted"){sample=null;fabVis();}}
+    else m.innerHTML=(e&&e.text?md(e.text):"")+`<p><i>${esc(errMsg(e&&e.code))}</i></p>`;}
+  finally{if(ctl===my)ctl=null;sb.textContent="ส่ง";sb.type="submit";sb.onclick=null;}
+}
+async function explainAgain(box,st,picked){
+  const b=$("button",box),out=$(".ans",box);b.disabled=true;out.hidden=false;out.innerHTML=THINK;
+  const prompt=`${RULES}\n\nผู้เรียนตอบคำถามนี้ผิด ช่วยอธิบายอีกแบบที่ต่างจากเฉลยเดิม ใช้การเปรียบเทียบหรือคิดทีละขั้น ไม่เกิน 120 คำ และชี้ว่าคำตอบที่เลือกผิดตรงไหน\n\nคำถาม: ${plain(st.q)}\nตัวเลือก: ${st.o.map(plain).join(" | ")}\nผู้เรียนเลือก: ${picked.map(i=>plain(st.o[i])).join(", ")}\nคำตอบที่ถูก: ${plain(st.o[st.a])}\nเฉลยเดิม: ${plain(st.why)}`;
+  try{const{text}=await sample(prompt,{onText:({text})=>{out.innerHTML=md(text);}});out.innerHTML=md(text);b.remove();}
+  catch(e){if(e&&HIDE.includes(e.code)){box.remove();if(e.code!=="not_granted"){sample=null;fabVis();}return;}out.innerHTML=esc(errMsg(e&&e.code));b.disabled=false;}
+}
+if(window.claude&&window.claude.use){window.claude.use("sample").then(s=>{if(!s)return;sample=s;fabVis();if(tcur!==null)renderStep();}).catch(()=>{});}
+
+
+/* ---------------- tutor engine ---------------- */
+const tv=$("#tutorView");
+const prog=store.get("bc2-tutor",{done:{},last:null});
+let tcur=null,si=0,qs=null;
+function saveP(){store.set("bc2-tutor",prog);}
+function doneCount(c){return L.filter(l=>l.c===c&&prog.done[l.k]).length;}
+function renderTutor(){
+  const total=L.filter(l=>prog.done[l.k]).length;
+  tv.innerHTML=`<div class="row" style="justify-content:space-between"><div class="vh"><p class="lede">ผ่านแล้ว ${total} / ${L.length} บท</p></div></div>
+  <div class="tlayout"><aside class="index" id="tIndex" aria-label="สารบัญ">
+    <button type="button" data-k="home" ${tcur===null?'aria-current="true"':""}><span class="dot" style="border-color:var(--hema);color:var(--hema)">⌂</span><span><span class="ti">หน้าแรก Tutor</span><span class="ts">ภาพรวมและวิธีเรียน</span></span></button>
+    ${CH.map((c,ci)=>`<h4>บทที่ ${ci+1} · ${esc(c)}</h4>`+L.filter(l=>l.c===ci).map(l=>`<button type="button" data-k="${l.k}" ${tcur!==null&&L[tcur].k===l.k?'aria-current="true"':""}><span class="dot ${prog.done[l.k]?"done":""}">${prog.done[l.k]?"✓":""}</span><span><span class="ti">${l.k} ${esc(l.title)}</span><span class="ts">${esc(l.sub)}</span></span></button>`).join("")).join("")}
+  </aside><div id="tMain"></div></div>`;
+  $("#tIndex").onclick=e=>{const b=e.target.closest("[data-k]");if(!b)return;if(b.dataset.k==="home"){tcur=null;}else{tcur=L.findIndex(l=>l.k===b.dataset.k);si=0;}renderTutor();window.scrollTo({top:0});};
+  if(tcur===null)renderHome();else renderStep();
+}
+function renderHome(){
+  const nx=L.findIndex(l=>!prog.done[l.k]);
+  $("#tMain").innerHTML=`<div class="player"><div class="phead"><span class="k">เริ่มที่นี่</span><h3>ติวเตอร์ คาร์โบไฮเดรต</h3></div><div class="pbody">
+    <div class="tutorline"><div class="av" aria-hidden="true">✦</div><div class="bubble"><p>สวัสดีครับ ผมจะพาเรียน บทที่ 2 ทีละก้าว ตั้งแต่ aldose/ketose การปิดวง α/β อนุพันธ์ของน้ำตาล ไปจนถึงแป้ง cellulose และการทดสอบในแลป</p></div></div>
+    
+    <div class="row"><button class="btn pri" type="button" id="tStart">${nx<0?"ทบทวนตั้งแต่บทแรก":"เริ่ม "+L[nx].k+" "+esc(L[nx].title)} →</button>${Object.keys(prog.done).length?`<button class="btn" type="button" id="tReset">ล้างความคืบหน้า</button>`:""}</div>
+    <div class="chcards">${CH.map((c,ci)=>{const n=L.filter(l=>l.c===ci).length,d=doneCount(ci);return `<button type="button" data-c="${ci}"><span class="n">${ci+1}</span><b>${esc(c)}</b><span class="small muted">${d}/${n} บท</span><span class="bar"><i style="width:${d/n*100}%"></i></span></button>`;}).join("")}</div>
+  </div></div>`;
+  $("#tStart").onclick=()=>{tcur=nx<0?0:nx;si=0;renderTutor();};
+  const r=$("#tReset");if(r)r.onclick=()=>{prog.done={};saveP();renderTutor();};
+  $(".chcards").onclick=e=>{const b=e.target.closest("[data-c]");if(!b)return;tcur=L.findIndex(l=>l.c===+b.dataset.c);si=0;renderTutor();};
+}
+function renderStep(){
+  const les=L[tcur],st=les.steps[si],n=les.steps.length;
+  let body="";
+  if(st.t==="ex"){body=`<h3 style="font-size:20px">${st.h} ${SL(st.s)}</h3>${st.p.map(p=>`<p>${p}</p>`).join("")}${st.star?`<div class="starbox"><b>⭐ ออกข้อเขียน</b> ${st.star}</div>`:""}`;}
+  else if(st.t==="sum"){body=`<div class="tutorline"><div class="av" aria-hidden="true">✓</div><div class="bubble"><b>สรุปบท ${les.k}</b><ul class="pts">${st.pts.map(p=>`<li>${p}</li>`).join("")}</ul></div></div>`;}
+  else{
+    if(!qs||qs.k!==les.k+"-"+si){qs={k:les.k+"-"+si,ord:shuffle([...st.o.keys()]),wrong:[],done:false};}
+    body=`<p class="qtxt">${st.q}</p><div class="opts" id="opts">${qs.ord.map((oi,j)=>`<button type="button" data-o="${oi}" class="${qs.done&&oi===st.a?"ok":qs.wrong.includes(oi)?"ng":""}" ${qs.done||qs.wrong.includes(oi)?"disabled":""}><span class="L">${LET[j]}</span><span>${st.o[oi]}</span></button>`).join("")}</div><div id="qfb" aria-live="polite"></div>`;
+  }
+  $("#tMain").innerHTML=`<div class="player"><div class="phead"><span class="k">บท ${les.k} · ขั้น ${si+1}/${n}</span><h3>${esc(les.title)}</h3><div class="pbar"><i style="width:${(si+1)/n*100}%"></i></div></div>
+  <div class="pbody">${body}</div>
+  <div class="pfoot"><button class="btn" type="button" id="tPrev" ${si===0?"disabled":""}>← ย้อน</button><button class="btn pri" type="button" id="tNext">${si===n-1?(tcur===L.length-1?"จบ Tutor ✓":"บทถัดไป →"):"ถัดไป →"}</button></div></div>`;
+  if(st.t==="q")wireQ(st);
+  $("#tPrev").onclick=()=>{si--;qs=null;renderStep();};
+  $("#tNext").onclick=()=>{
+    if(si<n-1){si++;qs=null;renderStep();return;}
+    prog.done[les.k]=true;prog.last=les.k;saveP();
+    if(tcur<L.length-1){tcur++;si=0;}else{tcur=null;}
+    qs=null;renderTutor();window.scrollTo({top:0});
+  };
+  const nb=$("#tNext");if(st.t==="q"&&!qs.done)nb.disabled=true;
+}
+function wireQ(st){
+  const fb=$("#qfb");
+  if(qs.done)fb.innerHTML=`<p class="fb ok"><b>${qs.wrong.length===0?"ถูกต้อง":qs.wrong.length>=2?"เฉลย":"ถูกแล้ว"}</b> ${st.why} ${SL(st.s)}</p>`;
+  else if(qs.wrong.length===1)fb.innerHTML=`<p class="fb hint"><b>คำใบ้</b> ${st.hint}</p>`;
+  $$("#opts button").forEach(b=>b.onclick=()=>{
+    const oi=+b.dataset.o;
+    if(oi===st.a){qs.done=true;}
+    else{qs.wrong.push(oi);if(qs.wrong.length>=2)qs.done=true;}
+    renderStep();
+    if(qs.done&&qs.wrong.length&&sample){const box=document.createElement("div");box.className="aiask";box.innerHTML=`<button class="btn" type="button">ให้ติวเตอร์อธิบายอีกแบบ</button><div class="ans" hidden></div>`;$("#qfb").appendChild(box);$("button",box).onclick=()=>explainAgain(box,st,qs.wrong);}
+  });
+}
+window.M12.renderTutor=()=>{renderTutor();fabVis();};
+})();
+
+
+</script>
+<style id="hub-embed">html.embedded .modebar{display:none!important}html.embedded .tabs:has(#labNav[hidden]){display:none}html.embedded aside.index{top:calc(env(safe-area-inset-top,0px) + 12px);max-height:calc(100vh - 24px)}</style>
+<script src="xk2-bank-s02.js?v=2"></script><script src="exam-kit-8.js"></script>
+<script>(function(){function go(){if(!window.XK||!window.XK_BANK)return;XK.mount({host:"#examView",id:"s02",title:"Carbohydrate",bank:window.XK_BANK,accent:"#94650F",src:"ชีวเคมี · คาร์โบไฮเดรต (Carbohydrate)",hide:[".tabs", "#fab", "#chat", ".hero"]});}if(document.readyState==="loading")document.addEventListener("DOMContentLoaded",go);else go();})();</script>
+<script>window.HLK={"en": ["Carbohydrate", "saccharide", "polyhydroxy aldehyde", "Monosaccharide", "Oligosaccharide", "Polysaccharide", "Disaccharide", "aldose", "ketose", "triose", "pentose", "hexose", "glycosidic", "O-glycosidic", "epimer", "anomer", "anomeric carbon", "pyranose", "furanose", "hemiacetal", "hemiketal", "Haworth", "Fischer projection", "mutarotation", "equatorial", "axial", "aldonic acid", "aldaric acid", "uronic acid", "sialic acid", "glycoside", "aglycone", "deoxy sugar", "amino sugar", "sugar alcohol", "reducing sugar", "non-reducing", "maltose", "lactose", "sucrose", "amylose", "amylopectin", "glycogen", "cellulose", "chitin", "chitosan", "inulin", "hyaluronic acid", "chondroitin sulfate", "heparin", "pectin", "agar", "resistant starch", "prebiotics", "Benedict", "Fehling", "Barfoed", "Molisch", "Seliwanoff", "Bial", "Iodine test", "furfural"], "th": ["คาร์โบไฮเดรต", "แป้ง", "น้ำตาลกรด"], "css": ".slide{background:none!important;color:var(--muted)!important;opacity:.7;font:500 11px/1.5 var(--font-mono)!important;padding:0!important;margin-left:6px!important}\nheader.hero > .eyebrow,header.hero > h1,header.hero > .sub,header.hero .keyline > span{display:none!important}\nhtml.hub-exam header.hero{display:none!important}\nhtml.hub-exam footer,html.hub-exam .foot{display:none!important}"};</script><script src="hl-kit-3.js"></script>
+</body>
+</html>

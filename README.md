@@ -66,3 +66,14 @@ Study Hub 4 บท (Domain 1–4) · ดู · Explore · Tutor · แผนท�
 - แก้ที่ `chem-calc/index.html` (ไฟล์เดียว: generator `G`/`G2`, โจทย์ `*_P`, ภาพ `WHY`/`WHY2`)
 - ป้ายเวอร์ชัน: `.ver` ใน `chem-calc/index.html`
 - ติดตั้งเป็นแอปได้ (Add to Home Screen) · แก้แล้ว bump `VERSION` ใน `chem-calc/sw.js`
+
+## Biochem 1–5 · เรียนครบในที่เดียว
+
+ชีวเคมี บท 1–5 (Intro · Carbohydrate · Lipid · Amino acid & Protein · Enzyme) · 5 แท็บ ดู · Explore · Tutor · แผนที่ (TPAT1 · Mind map · Cognitive map) · สอบ (สอบจริง · ฝึกทำ · กริ๊ง) · ⭐ จุดที่ออกข้อเขียน
+
+เปิดใช้งาน: https://phisanuwatspy.github.io/bio-cards/biochem/
+
+- หน้าบท: `biochem/learn/sNN.html` · ข้อสอบ `biochem/learn/xk2-bank-sNN.js` · engine `biochem/learn/exam-kit-8.js`
+- แผนที่: `biochem/maptab.html` · `biochem/map/pN.html` · Mind map `biochem/mm-data-1.js` · Cognitive map `biochem/cog-data-1.js`
+- ป้ายเวอร์ชัน: `.ver` ใน `biochem/index.html` และ `.pver` ในหน้าบท
+- ติดตั้งเป็นแอปได้ (Add to Home Screen) · แก้แล้ว bump `VERSION` ใน `biochem/sw.js`

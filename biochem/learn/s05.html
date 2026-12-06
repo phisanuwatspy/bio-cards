@@ -1,0 +1,1190 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+<meta charset="utf-8">
+<script>try{if(window.parent!==window){document.documentElement.classList.add("embedded");if(!window.claude&&window.parent.claude)window.claude=window.parent.claude;}}catch(e){}</script>
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>บทที่ 5 · Enzyme</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Thai+Looped:wght@400;500;600;700&family=IBM+Plex+Mono:wght@500;600&display=swap">
+<style>
+
+/* Layout: hero, one sticky bar (mode switch + chapter chips), one view at a time. Explore = one interactive per chapter, Tutor = index + step card, Exam = timed bank. Single light look matching Slide 11. */
+:root{
+  --bg:#F3F7F6; --surface:#ffffff; --sunk:#E7F0EE; --ink:#1C2A29; --muted:#4F5E5C; --line:#D3E0DD;
+  --hema:#1F6F6B; --eosin:#2B7A3E; --mat:#C2416F; --pat:#3866C2; --spindle:#B97A0C; --plate:#7F86A8;
+  --cyto:#E6EFE8; --nuc:#DCEFEB; --membrane:#B04E7C;
+  --ok:#1C7F57; --ok-soft:#DDF1E7; --bad:#C2363C; --bad-soft:#FBE1E2; --warn:#A86200; --warn-soft:#FCEFD8;
+  --fsh:#2f9e5b; --lh:#3b6fd6; --est:#d18a12; --pro:#8a4fd6; --temp:#d13f3f; --endo:#e88aa6;
+  --on:#ffffff; --grid:rgba(31,111,107,.06);
+  --aC:#4A4F52; --aH:#F4F6F6; --aO:#D2453A; --aN:#3A66C8;
+  --font-display:"IBM Plex Sans Thai Looped","IBM Plex Sans Thai",system-ui,sans-serif;
+  --font-body:"IBM Plex Sans Thai Looped","IBM Plex Sans Thai",system-ui,-apple-system,sans-serif;
+  --font-mono:"IBM Plex Mono",ui-monospace,Menlo,monospace;
+  --font:var(--font-body);
+  color-scheme:light;
+}
+*{box-sizing:border-box}
+[hidden]{display:none!important}
+html{scroll-padding-top:120px}
+body{margin:0;background:var(--bg);color:var(--ink);font:400 16.5px/1.65 var(--font-body);
+  padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px));padding-block:0 110px}
+body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);z-index:30;background:var(--bg)}
+.wrap{max-width:1040px;margin:0 auto}
+h1,h2,h3,h4{font-family:var(--font-display);text-wrap:balance;margin:0;line-height:1.25}
+p{margin:0}
+button{font:inherit;color:inherit}
+b,strong{font-weight:600}
+.en{font-family:var(--font-display);font-weight:600}
+.hero{padding-block:26px 14px;display:grid;gap:8px}
+.eyebrow{font:600 12px/1.4 var(--font-mono);letter-spacing:.08em;text-transform:uppercase;color:var(--muted)}
+.hero h1{font-size:clamp(30px,6.4vw,46px);font-weight:700;letter-spacing:-.01em}
+.hero h1 span{color:var(--eosin)}
+.hero .sub{color:var(--muted);max-width:68ch}
+.keyline{display:flex;flex-wrap:wrap;gap:6px 16px;font:500 12.5px/1.5 var(--font-mono);color:var(--muted)}
+.keyline .x{font-style:italic}
+
+/* sticky bar */
+.tabs{position:sticky;top:env(safe-area-inset-top,0px);z-index:20;background:var(--bg);padding-block:10px;border-bottom:1px solid var(--line);margin-bottom:22px;display:grid;gap:10px}
+.modebar{display:grid;grid-template-columns:repeat(3,1fr);gap:4px;padding:4px;background:var(--sunk);border:1.5px solid var(--line);border-radius:18px}
+.modebar button{font:600 17px/1 var(--font-display);color:var(--muted);background:transparent;border:0;border-radius:14px;padding:13px 6px;cursor:pointer;min-height:46px}
+.modebar button[aria-selected="true"]{background:var(--hema);color:var(--on);box-shadow:0 1px 3px rgba(0,0,0,.15)}
+.modebar button:focus-visible{outline:2px solid var(--hema);outline-offset:2px}
+.subnav{display:flex;gap:8px;overflow-x:auto;scrollbar-width:none;padding:2px 2px 4px}
+.subnav::-webkit-scrollbar{display:none}
+.chip{flex:0 0 auto;font:600 15px/1 var(--font-body);color:var(--muted);background:var(--surface);border:1px solid var(--line);border-radius:999px;padding:10px 14px;cursor:pointer;white-space:nowrap}
+.chip b{font-family:var(--font-mono);font-weight:600;margin-right:6px;color:var(--eosin)}
+.chip[aria-selected="true"]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.chip[aria-selected="true"] b{color:var(--bg);opacity:.75}
+.chip:focus-visible{outline:2px solid var(--hema);outline-offset:2px}
+
+/* generic blocks */
+.view{display:grid;gap:18px}
+.vh{display:grid;gap:6px}
+.vh h2{font-size:clamp(24px,5vw,32px);font-weight:700}
+.vh .lede{color:var(--muted);max-width:70ch}
+.slide{display:inline-block;font:600 12px/1.6 var(--font-mono);color:var(--hema);background:var(--nuc);border-radius:6px;padding:0 7px;margin-left:4px;white-space:nowrap;vertical-align:1px}
+.extra{display:inline-block;font:500 12px/1.6 var(--font-mono);font-style:italic;color:var(--warn);background:var(--warn-soft);border-radius:6px;padding:0 7px;white-space:nowrap;vertical-align:1px}
+.card{background:var(--surface);border:1px solid var(--line);border-radius:18px;padding:18px 20px}
+.card h3{font-size:19px;margin-bottom:6px}
+.muted{color:var(--muted)}
+.small{font-size:14px}
+.grid2{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:14px}
+.grid3{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,220px),1fr));gap:12px}
+ul.pts{margin:6px 0 0;padding-left:20px;display:grid;gap:4px}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;font:600 15px/1.2 var(--font-body);border-radius:12px;border:1.5px solid var(--line);background:var(--surface);color:var(--ink);padding:11px 16px;cursor:pointer;min-height:44px}
+.btn:hover{border-color:var(--hema)}
+.btn.pri{background:var(--hema);border-color:var(--hema);color:var(--on)}
+.btn.pri:hover{filter:brightness(1.08)}
+.btn:disabled{opacity:.45;cursor:not-allowed}
+.btn:focus-visible{outline:2px solid var(--hema);outline-offset:2px}
+.row{display:flex;flex-wrap:wrap;gap:10px;align-items:center}
+.seg{display:inline-flex;gap:3px;padding:3px;border-radius:12px;background:var(--sunk);border:1px solid var(--line);flex-wrap:wrap}
+.seg button{border:0;background:transparent;border-radius:9px;padding:8px 12px;font:600 14px/1.2 var(--font-body);color:var(--muted);cursor:pointer;min-height:38px}
+.seg button[aria-pressed="true"]{background:var(--surface);color:var(--hema);box-shadow:0 1px 3px rgba(0,0,0,.12)}
+.switch{display:inline-flex;align-items:center;gap:8px;font:500 14.5px var(--font-body);cursor:pointer;user-select:none}
+.switch input{width:20px;height:20px;accent-color:var(--hema)}
+
+/* scope (lab stage) */
+.scope{border:1px solid var(--line);border-radius:18px;overflow:hidden;background:
+  linear-gradient(var(--grid) 1px,transparent 1px) 0 0/24px 24px,
+  linear-gradient(90deg,var(--grid) 1px,transparent 1px) 0 0/24px 24px,var(--surface)}
+.scope svg{display:block;width:100%;height:auto}
+.scope svg.mei{max-height:min(50vh,440px);margin:0 auto}
+.scope-foot.stack{display:grid;gap:8px;justify-content:stretch;align-items:stretch}
+svg text{font-family:"IBM Plex Sans Thai Looped","IBM Plex Sans Thai",system-ui,-apple-system,sans-serif}
+.scope-foot{display:flex;flex-wrap:wrap;gap:8px 16px;align-items:center;justify-content:space-between;padding:10px 14px;border-top:1px solid var(--line);background:var(--surface);font-size:14px;color:var(--muted)}
+
+/* meiosis animator */
+.stagebar{display:flex;gap:6px;overflow-x:auto;scrollbar-width:thin;padding:2px 2px 6px}
+.stagebar .grp{display:flex;gap:4px;align-items:center;padding:4px;border-radius:12px;background:var(--sunk);flex:none}
+.stagebar .gl{font:600 11.5px/1.2 var(--font-mono);color:var(--muted);padding:0 6px;writing-mode:horizontal-tb;white-space:nowrap}
+.stagebar button{border:1px solid transparent;background:transparent;border-radius:9px;padding:7px 9px;font:600 13px/1.15 var(--font-body);color:var(--muted);cursor:pointer;white-space:nowrap}
+.stagebar button[aria-current="step"]{background:var(--hema);color:var(--on)}
+.stagebar button:hover:not([aria-current="step"]){border-color:var(--line);color:var(--ink)}
+.mei .ct{transition:transform .95s cubic-bezier(.45,.05,.25,1),opacity .7s}
+.mei .ct rect{transition:fill .8s}
+.mei .fade{transition:opacity .8s,transform .95s cubic-bezier(.45,.05,.25,1)}
+.mei.calm .ct,.mei.calm .fade,.mei.calm .ct rect{transition:none}
+.counts{display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:8px}
+.counts div{background:var(--sunk);border-radius:12px;padding:10px 12px;display:grid;gap:2px}
+.counts span{font-size:12.5px;color:var(--muted);line-height:1.3}
+.counts b{font:700 22px/1.1 var(--font-display);font-variant-numeric:tabular-nums}
+.stinfo h3{font-size:22px}
+.stinfo .tag{font:600 12px/1.4 var(--font-mono);color:var(--eosin);letter-spacing:.05em;text-transform:uppercase}
+.legend{display:flex;flex-wrap:wrap;gap:6px 14px;font-size:13.5px;color:var(--muted)}
+.legend i{display:inline-block;width:14px;height:14px;border-radius:4px;vertical-align:-2px;margin-right:5px}
+.gam{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px}
+.gam div{background:var(--sunk);border-radius:12px;padding:8px;text-align:center;font-size:13px;color:var(--muted)}
+.gam svg{width:100%;height:auto;max-height:90px}
+
+/* sort game & choose */
+.sortq{display:grid;gap:14px}
+.sortq .item{font:600 20px/1.35 var(--font-display)}
+.choices{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,180px),1fr));gap:8px}
+.choices button{border:1.5px solid var(--line);background:var(--surface);border-radius:12px;padding:12px;font:600 15px/1.3 var(--font-body);cursor:pointer;text-align:center;min-height:52px}
+.choices button:hover:not(:disabled){border-color:var(--hema)}
+.choices button.ok{border-color:var(--ok);background:var(--ok-soft)}
+.choices button.ng{border-color:var(--bad);background:var(--bad-soft)}
+.fb{border-radius:12px;padding:10px 14px;font-size:15px}
+.fb.ok{background:var(--ok-soft)}
+.fb.ng{background:var(--bad-soft)}
+.fb.hint{background:var(--warn-soft)}
+.score{font:600 14px var(--font-mono);color:var(--muted)}
+.bins{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,200px),1fr));gap:10px}
+.bins div{border:1px dashed var(--line);border-radius:14px;padding:10px 12px;background:var(--surface);min-height:70px}
+.bins h4{font-size:15px;margin-bottom:6px}
+.bins span{display:inline-block;font-size:13px;background:var(--sunk);border-radius:8px;padding:2px 8px;margin:0 4px 4px 0}
+
+/* compare table */
+table.cmp{width:100%;border-collapse:separate;border-spacing:0;font-size:15px;background:var(--surface);border:1px solid var(--line);border-radius:14px;overflow:hidden}
+table.cmp th,table.cmp td{padding:10px 12px;border-bottom:1px solid var(--line);vertical-align:top;text-align:left}
+table.cmp tr:last-child td{border-bottom:0}
+table.cmp th{background:var(--sunk);font-family:var(--font-display)}
+.tblwrap{overflow-x:auto}
+
+/* flow (gametogenesis) */
+.flow svg{display:block;width:100%;height:auto}
+.flow .node{cursor:pointer}
+.flow .node:focus-visible{outline:none}
+.flow .node:focus-visible circle.hit{stroke:var(--hema);stroke-width:3}
+.flow .node.sel circle.hit{stroke:var(--eosin);stroke-width:3}
+.partlist{display:flex;flex-wrap:wrap;gap:6px}
+.partlist button{border:1.5px solid var(--line);background:var(--surface);border-radius:999px;padding:7px 12px;font:600 14px/1.2 var(--font-body);cursor:pointer}
+.partlist button[aria-pressed="true"]{border-color:var(--eosin);background:var(--cyto);color:var(--eosin)}
+
+/* cycle chart */
+.range{width:100%;accent-color:var(--hema);height:28px}
+.readout{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,230px),1fr));gap:10px}
+.readout div{background:var(--sunk);border-radius:12px;padding:10px 12px}
+.readout span{display:block;font-size:12.5px;color:var(--muted)}
+.readout .lv{display:inline-block;color:#fff;font:600 12.5px/1.7 var(--font-mono);margin:0 2px;}
+.lv{display:inline-block;min-width:54px;font:600 12px/1.6 var(--font-mono);text-align:center;border-radius:6px;padding:0 6px;color:#fff}
+
+
+/* labelled diagrams + steppers */
+.dg{display:grid;grid-template-columns:minmax(0,1.35fr) minmax(0,1fr);gap:0;align-items:stretch}
+.dg .pic{background:var(--surface);display:grid;place-items:center;padding:8px}
+.dg .pic svg{width:100%;height:auto;max-height:min(56vh,460px)}
+.dg .side{border-left:1px solid var(--line);padding:14px 16px;display:grid;gap:10px;align-content:start;background:var(--surface)}
+.dg .side h3{font-size:18px}
+.dg .info{background:var(--sunk);border-radius:12px;padding:10px 12px;font-size:15px;min-height:72px}
+@media (max-width:760px){.dg{grid-template-columns:1fr}.dg .side{border-left:0;border-top:1px solid var(--line)}}
+[data-part]{cursor:pointer;transition:filter .2s,opacity .2s}
+[data-part]:hover{filter:brightness(1.06)}
+svg.dim [data-part]:not(.hl){opacity:.38}
+[data-part].hl{filter:drop-shadow(0 0 5px rgba(209,63,124,.85))}
+.stepctl{display:flex;flex-wrap:wrap;gap:8px;align-items:center;justify-content:space-between}
+.stepctl .dots{display:flex;gap:5px;flex-wrap:wrap}
+.stepctl .dots button{width:30px;height:30px;border-radius:50%;border:1.5px solid var(--line);background:var(--surface);font:600 12.5px/1 var(--font-mono);cursor:pointer}
+.stepctl .dots button[aria-current="step"]{background:var(--hema);border-color:var(--hema);color:#fff}
+.cap{font-size:15.5px}
+.cap b.en{color:var(--hema)}
+.mini{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,230px),1fr));gap:12px}
+.mini .card{display:grid;gap:6px;align-content:start}
+.mini svg{width:100%;height:auto;background:var(--sunk);border-radius:12px}
+.mini ol{margin:0;padding-left:18px;font-size:14px;color:var(--muted)}
+.tl{display:flex;border-radius:12px;overflow:hidden;border:1px solid var(--line)}
+.tl button{border:0;padding:10px 8px;font:600 14px/1.3 var(--font-body);cursor:pointer;color:var(--ink);text-align:center}
+.tl button[aria-pressed="true"]{outline:3px solid var(--hema);outline-offset:-3px}
+.gl3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
+.gl3 div{border-radius:12px;padding:10px;font-size:14px}
+@media (max-width:560px){.gl3{grid-template-columns:1fr}}
+.stepPic svg{display:block;margin:0 auto;width:100%;height:auto;max-height:min(42vh,320px)}
+.tl button{min-width:128px}
+/* asexual loops */
+.loop *{transform-box:fill-box;transform-origin:center}
+.anim .bfL{animation:bfL 4.5s ease-in-out infinite}.anim .bfR{animation:bfR 4.5s ease-in-out infinite}
+@keyframes bfL{0%,22%{transform:translateX(0) scaleX(1)}70%,100%{transform:translateX(-34px) scaleX(.62)}}
+@keyframes bfR{0%,22%{transform:translateX(0) scaleX(1)}70%,100%{transform:translateX(34px) scaleX(.62)}}
+.anim .bud{animation:bud 5s ease-in-out infinite}
+@keyframes bud{0%{transform:translate(0,0) scale(0)}45%{transform:translate(0,0) scale(1)}70%{transform:translate(0,0) scale(1.1)}100%{transform:translate(34px,-26px) scale(1.15)}}
+.anim .frL{animation:frL 4.5s ease-in-out infinite}.anim .frR{animation:frR 4.5s ease-in-out infinite}
+@keyframes frL{0%,30%{transform:translate(0,0) rotate(0)}75%,100%{transform:translate(-20px,8px) rotate(-8deg)}}
+@keyframes frR{0%,30%{transform:translate(0,0) rotate(0)}75%,100%{transform:translate(20px,-8px) rotate(8deg)}}
+.anim .sp{animation:sp 4s ease-out infinite}
+@keyframes sp{0%,15%{transform:translate(0,0);opacity:0}25%{opacity:1}100%{transform:translate(var(--dx),var(--dy));opacity:0}}
+.anim .root{stroke-dasharray:60;stroke-dashoffset:60;animation:root 4.5s ease-out infinite}
+@keyframes root{0%,15%{stroke-dashoffset:60}75%,100%{stroke-dashoffset:0}}
+.anim .tilt{animation:tilt 5s ease-in-out infinite}
+@keyframes tilt{0%,20%{opacity:0}45%,100%{opacity:1}}
+
+
+/* ===== motion layer ===== */
+@keyframes fadeUp{from{opacity:0;transform:translateY(16px)}to{opacity:1;transform:none}}
+@keyframes frameIn{from{opacity:0;transform:scale(.96)}to{opacity:1;transform:none}}
+@keyframes pop{0%{transform:scale(1)}40%{transform:scale(1.05)}100%{transform:scale(1)}}
+@keyframes shake{0%,100%{transform:translateX(0)}20%{transform:translateX(-7px)}40%{transform:translateX(7px)}60%{transform:translateX(-4px)}80%{transform:translateX(4px)}}
+@keyframes flash{0%{box-shadow:0 0 0 3px rgba(209,63,124,.45)}100%{box-shadow:0 0 0 0 rgba(209,63,124,0)}}
+@keyframes glow{0%,100%{filter:drop-shadow(0 0 3px rgba(209,63,124,.55))}50%{filter:drop-shadow(0 0 10px rgba(209,63,124,1))}}
+@keyframes pulse{0%,100%{transform:scale(1)}50%{transform:scale(1.1)}}
+@keyframes bob{0%,100%{transform:translateY(0) rotate(0)}50%{transform:translateY(-5px) rotate(-1.5deg)}}
+@keyframes flowd{to{stroke-dashoffset:-22}}
+@keyframes wob{0%,100%{transform:rotate(-2deg)}50%{transform:rotate(2deg)}}
+@keyframes wig{0%,100%{transform:rotate(-9deg)}50%{transform:rotate(9deg)}}
+@keyframes spin{to{transform:rotate(360deg)}}
+@keyframes popin{from{opacity:0;transform:scale(.3)}to{opacity:1;transform:none}}
+@keyframes toastIn{from{opacity:0;transform:translate(-50%,20px)}to{opacity:1;transform:translate(-50%,0)}}
+@keyframes growin{from{transform:scale(var(--from))}to{transform:none}}
+.growin{animation:growin .9s cubic-bezier(.2,.7,.2,1);transform-box:fill-box;transform-origin:center}
+.fxin{animation:fadeUp .45s cubic-bezier(.2,.7,.2,1) both}
+.reveal{opacity:0;transform:translateY(22px);transition:opacity .6s ease,transform .6s cubic-bezier(.2,.7,.2,1)}
+.reveal.in{opacity:1;transform:none}
+.stepPic>svg.fx,.stepPic>div.fx{animation:frameIn .5s cubic-bezier(.2,.7,.2,1) both}
+.flash{animation:flash .9s ease-out}
+.choices button.ok,.opts button.ok{animation:pop .45s}
+.choices button.ng,.opts button.ng{animation:shake .45s}
+[data-part].hl{animation:glow 1.6s ease-in-out infinite}
+.pulse,.bob,.wob,.wig,.spin,.popin{transform-box:fill-box;transform-origin:center}
+.pulse{animation:pulse 1.6s ease-in-out infinite}
+.bob{animation:bob 3.2s ease-in-out infinite}
+.wob{animation:wob 2.6s ease-in-out infinite}
+.wig{animation:wig .7s ease-in-out infinite;transform-box:view-box}
+.spin{animation:spin 24s linear infinite}
+.popin{animation:popin .5s cubic-bezier(.2,.9,.3,1.3) both}
+.flowline{stroke-dasharray:6 5;animation:flowd 1.1s linear infinite}
+.mei .sp path{stroke-dasharray:420;stroke-dashoffset:420;transition:stroke-dashoffset 1.3s ease}
+.mei .sp.on path{stroke-dashoffset:0}
+.bins span{animation:popin .45s both}
+.btn{transition:transform .12s,filter .15s,border-color .15s}
+.btn:active:not(:disabled){transform:scale(.96)}
+.chip,.partlist button,.seg button,.stagebar button,.qm{transition:background .2s,color .2s,border-color .2s,transform .12s}
+.chip:active,.partlist button:active,.qm:active{transform:scale(.95)}
+.toast{position:fixed;left:50%;bottom:calc(84px + env(safe-area-inset-bottom,0px));transform:translateX(-50%);z-index:90;background:var(--ink);color:#fff;border-radius:999px;padding:10px 18px;font:600 15px var(--font-body);box-shadow:0 10px 30px -10px rgba(0,0,0,.5);animation:toastIn .35s both;pointer-events:none}
+.mswitch{display:inline-flex;align-items:center;gap:8px;font:600 13.5px var(--font-body);color:var(--muted);cursor:pointer}
+.rmnote{display:flex;flex-wrap:wrap;gap:8px 12px;align-items:center;background:var(--warn-soft);border:1px solid #f0d29a;border-radius:14px;padding:10px 14px;font-size:14.5px}
+.rmnote b{color:#8a5200}
+.mswitch input{width:18px;height:18px;accent-color:var(--hema)}
+html.calm *,html.calm *::before,html.calm *::after{animation:none!important;transition:none!important}
+html.calm .reveal{opacity:1;transform:none}
+
+/* tutor */
+.tlayout{display:grid;grid-template-columns:280px minmax(0,1fr);gap:18px;align-items:start}
+aside.index{position:sticky;top:calc(env(safe-area-inset-top,0px) + 140px);display:grid;gap:4px;max-height:calc(100vh - 160px);overflow:auto;padding-bottom:8px}
+aside.index h4{font:600 13px/1.4 var(--font-body);color:var(--muted);margin:10px 4px 2px}
+aside.index button{display:grid;grid-template-columns:24px minmax(0,1fr);gap:8px;align-items:start;text-align:left;border:1px solid transparent;background:transparent;border-radius:12px;padding:8px 10px;cursor:pointer}
+aside.index button:hover{background:var(--surface);border-color:var(--line)}
+aside.index button[aria-current="true"]{background:var(--surface);border-color:var(--hema);box-shadow:inset 3px 0 0 var(--hema)}
+aside.index .dot{width:22px;height:22px;border-radius:50%;border:2px solid var(--line);display:grid;place-items:center;font:700 12px/1 var(--font-mono);color:var(--on);margin-top:1px}
+aside.index .dot.done{background:var(--ok);border-color:var(--ok)}
+aside.index .ti{font:600 14.5px/1.35 var(--font-body)}
+aside.index .ts{display:block;font-size:12.5px;color:var(--muted);line-height:1.35}
+.player{background:var(--surface);border:1px solid var(--line);border-radius:20px;overflow:hidden;display:grid}
+.phead{padding:16px 20px;border-bottom:1px solid var(--line);display:grid;gap:4px}
+.phead .k{font:600 12.5px/1.4 var(--font-mono);color:var(--eosin)}
+.phead h3{font-size:22px}
+.pbar{height:5px;background:var(--sunk);border-radius:3px;overflow:hidden;margin-top:6px}
+.pbar i{display:block;height:100%;background:var(--hema);transition:width .4s}
+.pbody{padding:20px;display:grid;gap:14px;min-height:280px;align-content:start}
+.pbody .ill{background:var(--sunk);border-radius:14px;padding:10px;display:grid;place-items:center}
+.pbody .ill svg{max-width:100%;height:auto;max-height:240px}
+.tutorline{display:grid;grid-template-columns:40px minmax(0,1fr);gap:12px;align-items:start}
+.tutorline .av{width:40px;height:40px;border-radius:50%;background:var(--hema);display:grid;place-items:center;color:#fff}
+.bubble{background:var(--sunk);border-radius:16px;padding:12px 16px;display:grid;gap:8px}
+.qtxt{font:600 18px/1.5 var(--font-display)}
+.opts{display:grid;gap:8px}
+.opts button{display:grid;grid-template-columns:30px minmax(0,1fr);gap:10px;align-items:start;text-align:left;border:1.5px solid var(--line);background:var(--surface);border-radius:12px;padding:11px 14px;cursor:pointer;font:500 15.5px/1.5 var(--font-body)}
+.opts button .L{font:700 14px/1.5 var(--font-mono);color:var(--muted)}
+.opts button:hover:not(:disabled){border-color:var(--hema)}
+.opts button.ok{border-color:var(--ok);background:var(--ok-soft)}
+.opts button.ng{border-color:var(--bad);background:var(--bad-soft)}
+.opts button.pick{border-color:var(--hema);background:var(--nuc)}
+.opts button:disabled{cursor:default}
+.pfoot{display:flex;justify-content:space-between;gap:10px;padding:12px 20px;border-top:1px solid var(--line);background:var(--surface);flex-wrap:wrap}
+.thome{display:grid;gap:14px}
+.chcards{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,200px),1fr));gap:10px}
+.chcards button{border:1px solid var(--line);background:var(--surface);border-radius:16px;padding:14px;text-align:left;cursor:pointer;display:grid;gap:6px}
+.chcards button:hover{border-color:var(--hema)}
+.chcards .n{font:700 26px/1 var(--font-display);color:var(--hema)}
+.chcards .bar{height:5px;background:var(--sunk);border-radius:3px;overflow:hidden}
+.chcards .bar i{display:block;height:100%;background:var(--ok)}
+.aiask{border:1px dashed var(--hema);border-radius:12px;padding:10px 14px;display:grid;gap:8px}
+.aiask .ans{font-size:15px}
+
+/* exam */
+.exsetup{display:grid;gap:14px}
+.exbar{position:sticky;top:calc(env(safe-area-inset-top,0px) + 10px);z-index:15;display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;padding:10px 14px;border-radius:16px;background:var(--surface);border:1px solid var(--line);box-shadow:0 6px 18px -14px rgba(0,0,0,.4)}
+.xcancel{color:var(--bad);border-color:#efc3c5}
+.xcancel:hover{border-color:var(--bad);background:var(--bad-soft)}
+.extime{font:700 20px/1 var(--font-mono);font-variant-numeric:tabular-nums}
+.extime.low{color:var(--bad)}
+.exgrid{display:grid;grid-template-columns:minmax(0,1fr) 260px;gap:16px;align-items:start}
+.expal{position:sticky;top:calc(env(safe-area-inset-top,0px) + 86px);display:grid;gap:10px}
+.qmap{display:grid;grid-template-columns:repeat(6,1fr);gap:6px}
+.qm{position:relative;border:1.5px solid var(--line);background:var(--surface);border-radius:9px;padding:7px 0;font:600 13px/1 var(--font-mono);cursor:pointer;text-align:center}
+.qm.ans{background:var(--nuc);border-color:var(--hema)}
+.qm.cur{outline:2.5px solid var(--eosin);outline-offset:1px}
+.qm.flag::after{content:"";position:absolute;top:3px;right:3px;width:7px;height:7px;border-radius:50%;background:var(--warn)}
+.qm.ok{background:var(--ok-soft);border-color:var(--ok)}
+.qm.ng{background:var(--bad-soft);border-color:var(--bad)}
+.big{font:700 clamp(40px,9vw,56px)/1 var(--font-display);font-variant-numeric:tabular-nums}
+.chrow{display:grid;grid-template-columns:minmax(120px,32%) 1fr 54px;gap:10px;align-items:center;font-size:14px}
+.chrow .bar{height:8px;background:var(--sunk);border-radius:4px;overflow:hidden}
+.chrow .bar i{display:block;height:100%;background:var(--hema)}
+.chrow span:last-child{font:600 13px var(--font-mono);text-align:right}
+.rv{display:grid;gap:10px}
+.rv details{border:1px solid var(--line);border-radius:14px;background:var(--surface)}
+.rv summary{display:grid;grid-template-columns:34px minmax(0,1fr);gap:10px;align-items:start;padding:12px 14px;cursor:pointer;list-style:none;font-size:15px}
+.rv summary::-webkit-details-marker{display:none}
+.rv .mk{font:700 13px/1.6 var(--font-mono);text-align:center;border-radius:7px}
+.rv .mk.ok{background:var(--ok-soft);color:var(--ok)}
+.rv .mk.ng{background:var(--bad-soft);color:var(--bad)}
+.rv .mk.na{background:var(--warn-soft);color:var(--warn)}
+.rv .rvb{padding:0 14px 14px;display:grid;gap:8px}
+.why{font-size:14.5px;background:var(--sunk);border-radius:10px;padding:9px 12px}
+.dialog{position:fixed;inset:0;z-index:80;background:rgba(20,14,35,.45);display:grid;place-items:center;padding:20px}
+.dialog .card{max-width:420px;width:100%;display:grid;gap:12px;box-shadow:0 20px 50px -20px rgba(0,0,0,.5)}
+body.examlock .modebar,body.examlock .subnav,body.examlock .hero,body.examlock .foot{display:none!important}
+body.examlock .tabs{display:none}
+
+.qk{display:grid;gap:4px;text-align:left;cursor:pointer;font:inherit;color:inherit;transition:border-color .2s,transform .15s,box-shadow .2s}
+.qk:hover{border-color:var(--hema);box-shadow:0 8px 22px -16px rgba(31,111,107,.6);transform:translateY(-2px)}
+.qk:active{transform:scale(.98)}
+.qk b{font:700 18px/1.3 var(--font-display)}
+.qkic{font-size:26px;line-height:1}
+.tyb{display:inline-block;font:600 12px/1.6 var(--font-body);border-radius:999px;padding:0 9px;vertical-align:1px;white-space:nowrap}
+.ty-rec{background:var(--sunk);color:var(--muted)}
+.ty-ana{background:#e3edfb;color:#2a5aa8}
+.ty-app{background:#e2f4ea;color:#1c7a4f}
+/* chat */
+.fab{position:fixed;right:max(18px,env(safe-area-inset-right,0px));bottom:calc(18px + env(safe-area-inset-bottom,0px));z-index:40;border:0;border-radius:999px;background:var(--hema);color:#fff;font:600 15px/1 var(--font-body);padding:14px 18px;box-shadow:0 10px 24px -10px rgba(31,111,107,.7);cursor:pointer}
+.chat{position:fixed;right:max(14px,env(safe-area-inset-right,0px));bottom:calc(14px + env(safe-area-inset-bottom,0px));z-index:41;width:min(420px,calc(100vw - 28px));height:min(560px,calc(100vh - 40px));background:var(--surface);border:1px solid var(--line);border-radius:18px;box-shadow:0 24px 60px -24px rgba(0,0,0,.5);display:grid;grid-template-rows:auto minmax(0,1fr) auto auto}
+.chat header{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:12px 14px;border-bottom:1px solid var(--line)}
+.chat header b{font-family:var(--font-display);font-size:16px}
+.chat header span{display:block;font-size:12.5px;color:var(--muted)}
+.msgs{overflow:auto;padding:12px 14px;display:grid;gap:10px;align-content:start}
+.m{border-radius:14px;padding:9px 12px;font-size:15px;line-height:1.6;max-width:92%}
+.m.u{background:var(--hema);color:#fff;justify-self:end}
+.m.a{background:var(--sunk)}
+.m.note{background:var(--warn-soft);font-size:14px}
+.m p{margin:0 0 6px}.m p:last-child{margin:0}
+.m ul{margin:4px 0;padding-left:18px}
+.qchips{display:flex;gap:6px;overflow-x:auto;padding:6px 14px;scrollbar-width:none}
+.qchips button{flex:none;border:1px solid var(--line);background:var(--surface);border-radius:999px;padding:6px 10px;font-size:13px;cursor:pointer}
+.compose{display:flex;gap:8px;padding:10px 14px;border-top:1px solid var(--line)}
+.compose textarea{flex:1;resize:none;border:1px solid var(--line);border-radius:12px;padding:9px 12px;font:inherit;font-size:15px;min-height:44px;max-height:120px}
+.thinking i{display:inline-block;width:7px;height:7px;border-radius:50%;background:var(--muted);margin-right:4px;animation:blink 1.2s infinite}
+.thinking i:nth-child(2){animation-delay:.2s}.thinking i:nth-child(3){animation-delay:.4s}
+@keyframes blink{0%,80%,100%{opacity:.25}40%{opacity:1}}
+.foot{margin-top:30px;color:var(--muted);font-size:13px}
+
+@media (max-width:860px){
+  .tlayout{grid-template-columns:1fr}
+  aside.index{position:static;max-height:none;display:flex;overflow-x:auto;gap:6px;padding-bottom:4px}
+  aside.index h4{display:none}
+  aside.index button{flex:none;grid-template-columns:22px auto;max-width:240px}
+  aside.index .ts{display:none}
+  .exgrid{grid-template-columns:1fr}
+  .expal{position:static}
+  .qmap{grid-template-columns:repeat(10,1fr)}
+}
+@media (max-width:560px){
+  .exbar>.row:last-child{display:grid;grid-template-columns:repeat(3,1fr);width:100%;gap:8px}
+  .exbar>.row:last-child .extime{grid-column:1/-1}
+  .exbar>.row:last-child .btn{padding:10px 6px}
+  body{font-size:16px}
+  .gam{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .qmap{grid-template-columns:repeat(8,1fr)}
+  .card{padding:15px}
+}
+/* ---- Slide 13 additions ---- */
+.view>.card,.view>.grid2,.view>.grid3,.view>.pgrid,.view>p{margin-top:14px}
+.view{display:block}
+.warnbox{margin-top:12px;background:var(--warn-soft);border-radius:12px;padding:10px 14px;font-size:14.5px;line-height:1.6}
+.warnbox b:first-child{color:var(--warn)}
+.pgnav{display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap;margin:26px 0 6px}
+.pgnav .btn{flex-direction:column;align-items:flex-start;gap:2px;min-height:54px;padding:9px 16px;text-decoration:none;max-width:48%}
+.pgnav .btn.pri{margin-left:auto;align-items:flex-end;text-align:right}
+.pgnav small{font-weight:500;font-size:12px;opacity:.8}
+.taxw{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:14px;align-items:center;margin-top:10px}
+.taxw svg{width:100%;height:auto}
+.habw{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);gap:14px;align-items:start}
+.habw .info,.taxw .info{background:var(--sunk);border-radius:12px;padding:12px 14px;min-height:90px;font-size:15px}
+.card>.info{background:var(--sunk);border-radius:12px;padding:12px 14px;font-size:15px}
+@media (max-width:700px){.taxw,.habw{grid-template-columns:1fr}}
+.papaya{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin-top:10px}
+.papaya div{background:var(--sunk);border-radius:12px;padding:8px 10px;display:grid}
+.papaya span{font-size:12.5px;color:var(--muted)}.papaya b{font-size:16px}
+.binom{display:flex;gap:10px;margin:10px 0;font:italic 600 22px/1.2 var(--font-display)}
+.binom span{padding:6px 14px;border-radius:12px;border:2px dashed var(--line)}
+.binom .g{color:var(--hema);border-color:var(--hema)}.binom .s{color:var(--eosin);border-color:var(--eosin)}
+.kings{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:8px;margin-top:10px}
+.kings button{border:2px solid var(--k);background:color-mix(in srgb,var(--k) 8%,#fff);border-radius:14px;padding:10px 6px;cursor:pointer;display:grid;gap:2px;text-align:center;min-height:64px}
+.kings button b{color:var(--k);font:700 15px/1.2 var(--font-display)}.kings button span{font-size:12px;color:var(--muted)}
+.kings button[aria-pressed="true"]{background:var(--k)}.kings button[aria-pressed="true"] b,.kings button[aria-pressed="true"] span{color:#fff}
+@media (max-width:640px){.kings{grid-template-columns:repeat(3,minmax(0,1fr))}.papaya{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.pgrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,240px),1fr));gap:12px}
+.pcard{border-top:5px solid var(--pc)}
+.pcard .pts{margin-top:8px}
+.match{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.match>div{display:grid;gap:8px;align-content:start}
+.match button{border:1.5px solid var(--line);background:var(--surface);border-radius:12px;padding:10px 12px;min-height:48px;font:600 14.5px/1.35 var(--font-body);cursor:pointer;text-align:left}
+.match button.sel{border-color:var(--hema);background:var(--nuc)}
+.match button.ok{border-color:var(--ok);background:var(--ok-soft);opacity:.85}
+.match button.ng{border-color:var(--bad);background:var(--bad-soft)}
+.mfb{margin-top:10px}
+table.rt{width:100%;border-collapse:separate;border-spacing:0 6px;font-size:14.5px}
+table.rt th,table.rt td{text-align:left;vertical-align:top;padding:6px 8px}
+table.rt thead th{font-size:13px;color:var(--muted);font-weight:600}
+table.rt tbody th{width:22%;font-weight:700;background:var(--sunk);border-radius:10px 0 0 10px}
+table.rt.plain tbody td{background:var(--surface);border-bottom:1px solid var(--line)}
+.rv{all:unset;box-sizing:border-box;display:block;width:100%;min-height:40px;padding:8px 10px;border-radius:10px;border:1.5px dashed var(--line);cursor:pointer;background:var(--surface);line-height:1.5}
+.rv .a{display:none}.rv .q{color:var(--muted);font-size:13px}
+.rv[aria-expanded="true"]{border-style:solid;border-color:var(--hema);background:var(--nuc)}
+.rv[aria-expanded="true"] .a{display:inline}.rv[aria-expanded="true"] .q{display:none}
+.rv:focus-visible{outline:2px solid var(--hema);outline-offset:2px}
+.hcol{border-radius:14px;padding:12px;background:color-mix(in srgb,var(--hc) 8%,#fff);border:1.5px solid color-mix(in srgb,var(--hc) 40%,#fff);display:grid;gap:4px}
+.hcol b{color:var(--hc);font:700 17px/1.2 var(--font-display)}
+.hcol .ins{font:700 12.5px/1 var(--font-mono);color:#fff;background:var(--hc);border-radius:6px;padding:4px 8px;justify-self:start}
+.algc{border-radius:16px;border:2px solid var(--ac);padding:14px;background:color-mix(in srgb,var(--ac) 5%,#fff)}
+.algh{display:flex;gap:10px;align-items:center;margin-bottom:10px}
+.algh .dot{width:28px;height:28px;border-radius:50%;background:var(--ac);flex:none}
+.algc em.pg{font-style:normal;display:inline-block;margin:3px 4px 0 0;padding:2px 8px;border-radius:999px;background:var(--surface);border:1px solid var(--line);font-size:13px}
+.bars{display:grid;gap:10px}
+.bar{display:grid;grid-template-columns:minmax(120px,1.1fr) minmax(0,2fr) auto;gap:10px;align-items:center}
+.bl{display:grid}.bl b{font-size:15px}.bl span{font-size:12px;color:var(--muted)}
+.bt{height:18px;border-radius:9px;background:var(--sunk);overflow:hidden}
+.bt i{display:block;height:100%;border-radius:9px;transition:width .8s cubic-bezier(.2,.7,.2,1)}
+.bv{font:600 13px/1 var(--font-mono);white-space:nowrap}
+@media (max-width:520px){.bar{grid-template-columns:1fr auto}.bar .bt{grid-column:1/-1;grid-row:2}}
+.wwflow{display:grid;grid-template-columns:1fr auto 1fr;gap:10px;align-items:stretch;margin-top:10px}
+.ww{border-radius:14px;padding:12px;display:grid;gap:4px;position:relative;overflow:hidden;align-content:start}
+.ww.aer{background:#e6f3fb;border:1.5px solid #9cc8e4}.ww.ana{background:#efe7dc;border:1.5px solid #c9b394}
+.ww .bub{position:relative;height:26px}
+.ww .bub i{position:absolute;bottom:0;width:9px;height:9px;border-radius:50%;background:#fff;border:1px solid #9cc8e4;animation:rise 2.4s linear infinite}
+@keyframes rise{from{transform:translateY(0);opacity:1}to{transform:translateY(-22px);opacity:0}}
+html.calm .ww .bub i{animation:none}
+.wwflow .arr{align-self:center;font-size:13px;color:var(--muted);text-align:center;max-width:90px}
+@media (max-width:640px){.wwflow{grid-template-columns:1fr}.wwflow .arr{max-width:none}}
+ul.pts{margin:6px 0 0;padding-left:20px;display:grid;gap:4px}
+
+.view .card>svg,.view .card>div>svg,#gsPic svg,#gePic svg,#nPic svg,#fmPic svg,#szSvg{max-height:330px}
+.view .habw svg{max-height:300px}
+
+.fflow{display:flex;align-items:center;gap:10px;flex-wrap:nowrap}
+.fbox{border-radius:14px;padding:10px 14px;background:var(--sunk);border:1.5px solid var(--line);display:grid;gap:2px;min-width:0}
+.fbox span{font-size:12px;color:var(--muted)}.fbox b{font-size:15.5px;line-height:1.35}
+.fbox.p{background:color-mix(in srgb,var(--fc) 10%,#fff);border-color:color-mix(in srgb,var(--fc) 45%,#fff)}
+.fprods{display:grid;gap:8px;flex:1;min-width:0}
+.fmic{display:grid;justify-items:center;gap:2px;flex:none}.fmic span{font:700 13px/1 var(--font-body);color:var(--fc)}
+.farr{display:flex;gap:5px;flex:none}.farr i{width:7px;height:7px;border-radius:50%;background:var(--fc);opacity:.25;animation:fdot 1.2s infinite}
+.farr i:nth-child(2){animation-delay:.2s}.farr i:nth-child(3){animation-delay:.4s}
+@keyframes fdot{50%{opacity:1;transform:scale(1.3)}}
+.bob{animation:bobk 1.8s ease-in-out infinite}@keyframes bobk{50%{transform:translateY(-4px)}}
+html.calm .farr i,html.calm .bob{animation:none}
+@media (max-width:640px){.fflow{flex-direction:column;align-items:stretch}.farr{justify-content:center;transform:rotate(90deg);height:14px}.fmic{justify-self:center;align-self:center}}
+
+/* ---- Biochem add-ons ---- */
+.hdot{color:var(--aH);-webkit-text-stroke:1px var(--muted)}
+canvas.mol{display:block;width:100%;background:var(--sunk);border:1px solid var(--line);border-radius:14px;margin-top:10px}
+.m3 .seg{margin-bottom:2px}
+.m3leg{margin-top:8px}
+.m3ctl{margin-top:10px}
+.m3ctl .btn[aria-pressed="true"]{background:var(--ink);border-color:var(--ink);color:#fff}
+.vh2{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap}
+.vt{display:inline-flex;border:1px solid var(--line);border-radius:999px;overflow:hidden;background:var(--surface)}
+.vt button{font:600 14px/1 var(--font-body);border:0;background:transparent;color:var(--muted);padding:8px 14px;cursor:pointer;min-height:36px}
+.vt button[aria-pressed="true"]{background:var(--hema);color:#fff}
+.bstage{display:block;width:100%;height:auto;margin-top:10px}
+.bstage text{font-size:16px;fill:var(--ink)}
+.bstage .ts{font-size:12.5px;fill:var(--muted)}
+.bstage .tb{font-weight:700}
+.bstage .ta{fill:var(--eosin)} .bstage .tg{fill:var(--hema)} .bstage .tbad{fill:var(--bad)}
+.bstage .c{text-anchor:middle} .bstage .e{text-anchor:end}
+.bstage .ln{stroke:var(--ink);stroke-width:2;fill:none;stroke-linecap:round}
+.bstage .lm{stroke:var(--muted);stroke-width:1.5;fill:none}
+.bstage .la{stroke:var(--eosin);stroke-width:3;fill:none;stroke-linecap:round}
+.bstage .lg{stroke:var(--hema);stroke-width:3;fill:none;stroke-linecap:round}
+.bstage .dash{stroke-dasharray:5 5}
+.bstage .fa{fill:var(--eosin)} .bstage .fg{fill:var(--hema)} .bstage .fs{fill:var(--sunk)} .bstage .fsur{fill:var(--surface)} .bstage .fb{fill:var(--bad)}
+.bstage .halo{fill:none;stroke:var(--eosin);stroke-width:3}
+.bstage .badge{fill:var(--eosin)} .bstage .badge-t{fill:#fff;font-size:13px;font-weight:700;text-anchor:middle}
+.bstage [data-s]{opacity:0;transition:opacity .45s ease}
+.bstage [data-s].on{opacity:1}
+.bstage .dim{opacity:.22;transition:opacity .45s ease}
+.bstage .mv{transition:transform .8s cubic-bezier(.4,0,.2,1)}
+html.calm .bstage *{transition:none!important}
+.beakers{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:10px}
+.beaker{background:var(--sunk);border:1px solid var(--line);border-radius:14px;padding:10px 12px}
+.beaker .bl{display:block;margin:0;font-weight:600;font-size:14.5px;line-height:1.45}
+.beaker .ph{margin:2px 0 6px;font-size:15px}
+.beaker .ph b{font-size:24px;color:var(--eosin);font-variant-numeric:tabular-nums}
+.phbar{position:relative;height:10px;border-radius:5px;background:linear-gradient(90deg,#C8423A,#E39A3B,#E8D24A,#7FB04B,#3F8FB8,#4B5BB0,#6A3E9E)}
+.phbar i{position:absolute;top:-4px;width:4px;height:18px;border-radius:2px;background:var(--ink);transition:left .5s ease}
+.phscale{display:flex;justify-content:space-between;font-size:12px;color:var(--muted)}
+.coc{display:grid;grid-template-columns:repeat(auto-fill,minmax(170px,1fr));gap:10px;margin-top:10px}
+.coc button{font:inherit;text-align:left;background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:10px 12px;cursor:pointer;color:var(--ink);min-height:92px}
+.coc .f{font-weight:600;font-size:15.5px;display:block;overflow-wrap:anywhere}
+.coc .b{display:none;font-size:14px;line-height:1.5}
+.coc .h{display:block;font-size:13px;color:var(--muted)}
+.coc button.open{background:var(--cyto);border-color:var(--eosin)}
+.coc button.open .b{display:block}
+.coc button.open .h{display:none}
+.coc .v{color:var(--eosin);font-weight:600}
+.lab3{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,150px),1fr));gap:10px;margin-top:10px}
+.tube{display:grid;justify-items:center;gap:6px;background:var(--sunk);border:1px solid var(--line);border-radius:14px;padding:10px}
+.tube svg{width:56px;height:120px}
+.tube b{font-size:14px}
+.tube span{font-size:12.5px;color:var(--muted);text-align:center;line-height:1.4}
+.calcrow{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin-top:10px}
+.calcrow input[type=range]{flex:1;min-width:180px;accent-color:var(--hema)}
+.calcrow label{font-weight:600}
+.bigv{font:700 28px/1.1 var(--font-display);color:var(--eosin);font-variant-numeric:tabular-nums}
+canvas.kin{display:block;width:100%;margin-top:10px;background:var(--surface);border:1px solid var(--line);border-radius:14px}
+@media (max-width:560px){.beakers{grid-template-columns:1fr}}
+.kleg{display:flex;flex-wrap:wrap;gap:6px 16px;font-size:13px;color:var(--muted);margin:2px 0 6px}
+.kleg i{display:inline-block;width:18px;height:4px;border-radius:2px;vertical-align:middle;margin-right:6px}
+.ecrow{display:flex;align-items:center;justify-content:center;gap:6px;margin:12px 0;font-size:28px;font-weight:700}
+.ecrow button{min-width:56px;height:56px;border-radius:14px;border:1.5px solid var(--line);background:var(--surface);font:inherit;color:var(--ink);cursor:pointer}
+.ecrow button[aria-pressed="true"]{background:var(--hema);color:#fff;border-color:var(--hema)}
+.bstage .tbad{fill:var(--bad)}
+.hero{position:relative}
+.hero .pver{position:absolute;top:10px;right:12px;font-size:11px;color:var(--muted);opacity:.8}
+.hero .srcline{font-size:13px;color:var(--muted);margin-top:6px}
+.starbox{margin-top:12px;padding:10px 12px;border-radius:12px;background:#FFF6D6;border:1px solid #E8C65A;color:#4A3A06;font-size:15px;line-height:1.6}
+.starbox b{color:#7A5A00;margin-right:4px}
+
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header class="hero">
+    <p class="eyebrow">Biochemistry · บท 5</p><span class="pver">V.6 ธ.ค.</span><script>if(window.parent!==window)document.currentScript.previousElementSibling.remove();</script>
+    <h1><span>Enzyme</span></h1>
+    <p class="sub">เอนไซม์ · 6 classes · จลนศาสตร์ · inhibitor · การควบคุม · cofactor และ coenzyme</p>
+    <p class="srcline">ที่มา: ไฟล์ ชีวเคมี · เอนไซม์ (Enzyme) · เลขสไลด์ = เลขหน้าในไฟล์ PDF (74 หน้า)</p>
+    <p class="keyline"><span class="x">ข้อมูลเสริม = ไม่อยู่ในเอกสาร เพิ่มเพื่อให้เข้าใจง่ายขึ้น</span><label class="mswitch"><input type="checkbox" id="motionOn" checked>Motion ภาพเคลื่อนไหว</label></p>
+  </header>
+
+  <div class="rmnote" id="rmNote" hidden><span><b>ภาพเคลื่อนไหวถูกปิดอยู่</b> เพราะอุปกรณ์นี้ตั้งค่า “ลดการเคลื่อนไหว” (Reduce Motion) ไว้</span><button class="btn pri" type="button" id="rmOn">เปิดภาพเคลื่อนไหว</button></div>
+  <nav class="tabs" aria-label="เมนู">
+    <div class="modebar" role="tablist" aria-label="โหมด">
+      <button type="button" role="tab" data-mode-go="lab" aria-selected="true">Explore</button>
+      <button type="button" role="tab" data-mode-go="tutor" aria-selected="false">Tutor</button>
+      <button type="button" role="tab" data-mode-go="exam" aria-selected="false">Exam</button>
+    </div>
+    <div class="subnav" id="labNav" role="tablist" aria-label="บทใน Explore"></div>
+  </nav>
+
+  <main>
+    <section id="labView" class="view"></section>
+    <section id="tutorView" class="view" hidden></section>
+    <section id="examView" class="view" hidden></section>
+  </main>
+
+  <p class="foot">อ้างอิงเนื้อหา: เอกสารประกอบการสอนวิชาชีวเคมี เอนไซม์ (Enzyme) · อาจารย์ปิยนุสร์ น้อยด้วง · คณะเภสัชศาสตร์ มหาวิทยาลัยสยาม</p>
+</div>
+
+<button class="fab" id="fab" type="button" hidden>ถามติวเตอร์</button>
+<section class="chat" id="chat" hidden aria-label="ถามติวเตอร์">
+  <header><div><b>ติวเตอร์ บทที่ 5</b><span id="chatCtx">หน้าแรก</span></div><button class="btn" id="chatClose" type="button" aria-label="ปิด">ปิด</button></header>
+  <div class="msgs" id="msgs" aria-live="polite"></div>
+  <div class="qchips" id="qchips"></div>
+  <form class="compose" id="compose"><textarea id="chatIn" rows="1" placeholder="พิมพ์คำถาม…" aria-label="คำถาม"></textarea><button class="btn pri" id="sendBtn" type="submit">ส่ง</button></form>
+</section>
+<div class="dialog" id="dlg" hidden><div class="card" role="dialog" aria-modal="true" aria-labelledby="dlgT"><h3 id="dlgT"></h3><p id="dlgB" class="muted"></p><div class="row" id="dlgA"></div></div></div>
+
+<script>
+(function(){
+"use strict";
+const $=(s,r=document)=>r.querySelector(s), $$=(s,r=document)=>[...r.querySelectorAll(s)];
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const store={get(k,d){try{const v=localStorage.getItem(k);return v?JSON.parse(v):d;}catch(e){return d;}},set(k,v){try{localStorage.setItem(k,JSON.stringify(v));}catch(e){}}};
+const SL=n=>`<span class="slide">สไลด์ ${n}</span>`, EX=`<span class="extra">ข้อมูลเสริม</span>`;
+const WARN=t=>`<p class="warnbox"><b>⚠ ข้อควรรู้</b> ${t}</p>`;
+window.M12={$,$$,esc,store,SL,EX};
+/* ---- shared lab helpers (Biochem) ---- */
+const BUILD={};
+const vh=(h,lede)=>`<div class="vh"><h2>${h}</h2>${lede?`<p class="lede">${lede}</p>`:""}</div>`;
+const NS="http://www.w3.org/2000/svg";
+function sv(tag,attrs,parent,text){const e=document.createElementNS(NS,tag);for(const k in attrs)e.setAttribute(k,attrs[k]);if(text!=null)e.textContent=text;if(parent)parent.appendChild(e);return e;}
+/* show elements whose data-s="a" or "a-b" covers step i; data-dim="k" fades from step k */
+function dsteps(svg,i){
+  $$("[data-s]",svg).forEach(e=>{const p=e.dataset.s.split("-");const lo=+p[0],hi=p.length>1?+p[1]:99;e.classList.toggle("on",i>=lo&&i<=hi);});
+  $$("[data-dim]",svg).forEach(e=>e.classList.toggle("dim",i>=+e.dataset.dim));
+}
+/* step card: svg markup + captions → stepper with info line */
+function stepCard(el,svgHTML,caps,onStep,ms){
+  el.insertAdjacentHTML("beforeend",`${svgHTML}<div class="info stinfo" aria-live="polite"></div><div class="sc-ctl" style="margin-top:10px"></div>`);
+  const svg=el.querySelector("svg"),info=el.querySelector(".stinfo"),ctl=el.querySelector(".sc-ctl");
+  return stepper(ctl,caps.length,i=>{dsteps(svg,i);info.innerHTML=caps[i];if(onStep)onStep(i,svg);},{ms:ms||3200});
+}
+const pick2=(id,on)=>id;
+
+const LABS=[
+  {id:"basic",t:"เอนไซม์เบื้องต้น"},
+  {id:"class",t:"การเรียกชื่อ & 6 Class"},
+  {id:"kin",t:"จลนศาสตร์ (Kinetics)"},
+  {id:"factor",t:"ปัจจัยต่อการทำงาน"},
+  {id:"inhib",t:"ตัวยับยั้ง (Inhibitor)"},
+  {id:"reg",t:"การควบคุม & การใช้งาน"},
+  {id:"coenz",t:"Cofactor & Coenzyme"}
+];
+
+/* ---------- shared plot: Michaelis-Menten / Lineweaver-Burk ---------- */
+const KCOL=["var(--hema)","var(--eosin)","#7A52B3","#2F6FA8"];
+function plotK(svg,curves,mode,opt={}){
+  svg.innerHTML="";const W=520,H=240,L=54,R=16,T=18,B=36,pw=W-L-R,ph=H-T-B;
+  const lb=mode==="lb",xmin=lb?-2.2:0,xmax=lb?3:10,ymin=0,ymax=lb?(opt.ymax||8):(opt.ymax||1.25);
+  const X=x=>L+(x-xmin)/(xmax-xmin)*pw,Y=y=>T+ph-(y-ymin)/(ymax-ymin)*ph;
+  const id="ck"+Math.random().toString(36).slice(2,7);const df=sv("defs",{},svg);const cp=sv("clipPath",{id},df);sv("rect",{x:L,y:T,width:pw,height:ph},cp);
+  sv("line",{x1:L,y1:Y(0),x2:W-R,y2:Y(0),class:"lm"},svg);sv("line",{x1:X(0),y1:T,x2:X(0),y2:Y(0),class:"lm"},svg);
+  sv("text",{x:W-R,y:H-8,class:"ts e"},svg,lb?"1/[S]":"[S]");sv("text",{x:X(0)+6,y:T+10,class:"ts"},svg,lb?"1/V":"V");
+  const g=sv("g",{"clip-path":`url(#${id})`},svg);
+  curves.forEach((c,k)=>{const col=c.col||KCOL[k%4];let d="";
+    if(lb){const s=c.Km/c.V,b=1/c.V;d=`M${X(xmin)} ${Y(s*xmin+b)} L${X(xmax)} ${Y(s*xmax+b)}`;}
+    else for(let x=0;x<=xmax+.001;x+=.1)d+=(d?"L":"M")+X(x).toFixed(1)+" "+Y(c.V*x/(c.Km+x)).toFixed(1);
+    sv("path",{d,fill:"none",stroke:col,"stroke-width":3,"stroke-dasharray":c.dash||"","stroke-linecap":"round"},g);
+    if(opt.marks!==false){
+      if(lb){sv("circle",{cx:X(0),cy:Y(1/c.V),r:5,fill:col},g);sv("circle",{cx:X(-1/c.Km),cy:Y(0),r:5,fill:col},g);}
+      else{sv("line",{x1:L,y1:Y(c.V),x2:W-R,y2:Y(c.V),stroke:col,"stroke-dasharray":"4 4","stroke-width":1.2},g);
+        sv("line",{x1:X(c.Km),y1:Y(c.V/2),x2:X(c.Km),y2:Y(0),stroke:col,"stroke-dasharray":"4 4","stroke-width":1.2},g);sv("circle",{cx:X(c.Km),cy:Y(c.V/2),r:5,fill:col},g);}
+    }});
+  if(opt.label!==false){
+    if(lb){sv("text",{x:X(0)+8,y:H-B+22,class:"ts"},svg,"0");}
+    else{[0,2,4,6,8,10].forEach(v=>sv("text",{x:X(v),y:H-B+22,class:"ts c"},svg,String(v)));}
+  }
+  return {X,Y};
+}
+function legend(items){return `<div class="kleg">${items.map((t,k)=>`<span><i style="background:${KCOL[k%4]}"></i>${t}</span>`).join("")}</div>`;}
+
+/* =========================== 1 · Basics =========================== */
+const SPEC=[
+  {l:"Absolute specificity",r:"เร่งปฏิกิริยากับ substrate ชนิดเดียว",s:"6"},
+  {l:"Structural / Group specificity",r:"จำเพาะกับหมู่เคมีบางหมู่",s:"6"},
+  {l:"Optical / Stereochemical",r:"จำเพาะกับ isomer รูปใดรูปหนึ่ง",s:"6"},
+  {l:"Relative / Bond specificity",r:"จำเพาะกับชนิดของพันธะ",s:"6"}
+];
+function eaSVG(){
+  return `<svg viewBox="0 0 520 230" class="bstage" role="img" aria-label="แผนภาพพลังงานกระตุ้น">
+  <line x1="50" y1="200" x2="500" y2="200" class="lm"/><line x1="50" y1="20" x2="50" y2="200" class="lm"/>
+  <text x="56" y="16" class="ts">พลังงาน</text><text x="500" y="222" class="ts e">การดำเนินไปของปฏิกิริยา</text>
+  <path d="M60 130 C150 130 180 40 260 40 C340 40 360 165 470 165" class="lm" style="stroke-width:3" id="eaN"/>
+  <path d="M60 130 C150 130 190 95 260 95 C330 95 360 165 470 165" class="la" id="eaE"/>
+  <line x1="260" y1="130" x2="260" y2="40" class="lm dash" id="eaLn"/><text x="266" y="80" class="ts" id="eaLb">Ea₁</text>
+  <line x1="296" y1="130" x2="296" y2="101" stroke="var(--eosin)" stroke-width="2" stroke-dasharray="4 3" id="eaLe"/><text x="302" y="121" class="ts ta" id="eaLbe">Ea₂</text>
+  <line x1="60" y1="130" x2="320" y2="130" class="lm dash"/><text x="62" y="124" class="ts">Substrate (S)</text><text x="400" y="188" class="ts">Product (P)</text></svg>`;
+}
+BUILD.basic=el=>{
+  el.innerHTML=vh("เอนไซม์ (Enzyme)",`ตัวเร่ง (catalyst) ปฏิกิริยาเคมีในสิ่งมีชีวิต องค์ประกอบส่วนใหญ่เป็นโปรตีน อาจมีส่วนที่ไม่ใช่โปรตีนร่วมด้วย · บริเวณที่ E จับ S = <b>active site</b> (catalytic site) ${SL(2)}`)+
+  `<div class="card"><h3>เอนไซม์ลดพลังงานกระตุ้น (Ea) ${SL(4)}</h3><div id="eaSeg"></div>${eaSVG()}<div class="info" id="eaInfo" aria-live="polite"></div></div>
+  <div class="card"><h3>E + S → ES → EP → E + P ${SL("2, 5")}</h3><div id="fitSeg"></div><div id="fitBox" style="margin-top:8px"></div></div>
+  <div class="grid2"><div class="card"><h3>ไม่ใช่โปรตีนก็เร่งได้ ${SL(3)}</h3><ul class="pts small"><li><b>Ribozyme</b> = RNA ที่เร่งปฏิกิริยาได้ เช่น ตัด intron ใน mRNA แล้วเชื่อม exon</li><li><b>Abzyme</b> = antibody ที่เร่งปฏิกิริยาได้ (ใช้สารคล้าย transition state เป็น antigen)</li></ul></div>
+   <div class="card"><h3>Catalytic power ${SL(8)}</h3><ul class="pts small"><li><b>Proximity / orientation</b>: จับ S มาใกล้กันในทิศที่เหมาะ</li><li><b>Strain / distortion</b>: ดึงพันธะของ S ให้ตึงจนแตกง่าย</li></ul></div></div>
+  <div class="card"><h3>ฝึก: ความจำเพาะ 4 แบบ ${SL(6)}</h3><div id="spM" style="margin-top:8px"></div><p class="small muted" style="margin-top:6px">คำอธิบายฝั่งขวาเป็นคำแปลสั้นๆ ${EX}</p></div>`;
+  seg($("#eaSeg",el),[{id:"no",l:"ไม่มีเอนไซม์"},{id:"e",l:"มีเอนไซม์"}],id=>{const on=id==="e";
+    ["#eaE","#eaLe","#eaLbe"].forEach(s=>$(s,el).style.opacity=on?1:0);["#eaN","#eaLn","#eaLb"].forEach(s=>$(s,el).style.opacity=on?.45:1);
+    $("#eaInfo",el).innerHTML=on?`เอนไซม์ลด Ea₁ (เส้นเทา) เหลือ <b>Ea₂</b> (เส้นเขียว) → โมเลกุลที่มีพลังงานพอเกิดปฏิกิริยามากขึ้น ถึงสมดุลเร็วขึ้น · <b>ไม่เปลี่ยน</b>พลังงานของ S และ P ${EX}`:`ไม่มีเอนไซม์: ต้องข้ามเนิน <b>Ea₁</b> สูง ปฏิกิริยาจึงช้า ${SL(2)}`;},"e");
+  const FIT={lock:{c:["E กับ S อยู่แยกกัน","S เข้าพอดีกับ active site ทันที (รูปร่างไม่เปลี่ยน)","เกิด ES complex → EP","ได้ P และ E กลับมาใช้ใหม่"],t:"<b>Lock and key</b> (Emil Fischer, 1890): S จับ E ด้วยรูปร่างที่พอดีกัน เหมือนลูกกุญแจกับแม่กุญแจ"},
+   fit:{c:["E กับ S อยู่แยกกัน","S เข้าใกล้ active site","การจับเหนี่ยวนำให้ E เปลี่ยนรูปร่างโอบ S พอดี","ได้ P และ E กลับคืนรูปเดิม"],t:"<b>Induced fit</b> (Daniel Koshland, 1958): การจับของ S เหนี่ยวนำให้รูปร่าง E เปลี่ยนไปจับพอดี เหมือนถุงมือที่ยืดตามมือ"}};
+  seg($("#fitSeg",el),[{id:"lock",l:"Lock and key"},{id:"fit",l:"Induced fit"}],id=>{const f=FIT[id],b=$("#fitBox",el);b.innerHTML=`<p class="small">${f.t} ${SL(5)}</p>`;
+    const fitted=id==="fit";
+    stepCard(b,`<svg viewBox="0 0 520 180" class="bstage" aria-label="การจับของเอนไซม์กับสารตั้งต้น">
+     <g data-dim="99"><path d="${fitted?"M120 60 L120 150 L300 150 L300 60 L250 60 C250 95 170 95 170 60 Z":"M120 60 L120 150 L300 150 L300 60 L250 60 L250 100 L170 100 L170 60 Z"}" fill="var(--nuc)" stroke="var(--hema)" stroke-width="2" data-s="0-1"/>
+     <path d="M120 60 L120 150 L300 150 L300 60 L256 60 L256 100 L164 100 L164 60 Z" fill="var(--nuc)" stroke="var(--hema)" stroke-width="2" data-s="2-3"/>
+     <text x="210" y="134" class="c tb tg">E</text></g>
+     <g data-s="0-0"><rect x="380" y="20" width="80" height="40" rx="8" fill="var(--cyto)" stroke="var(--eosin)" stroke-width="2"/><text x="420" y="46" class="c tb ta">S</text></g>
+     <g data-s="1-1"><rect x="${fitted?260:170}" y="${fitted?22:58}" width="80" height="40" rx="8" fill="var(--cyto)" stroke="var(--eosin)" stroke-width="2"/><text x="${fitted?300:210}" y="${fitted?48:84}" class="c tb ta">S</text></g>
+     <g data-s="2-2"><rect x="170" y="58" width="80" height="40" rx="8" fill="var(--cyto)" stroke="var(--eosin)" stroke-width="2"/><line x1="210" y1="58" x2="210" y2="98" stroke="var(--eosin)" stroke-dasharray="4 3"/><text x="210" y="50" class="c ts">ES complex</text></g>
+     <g data-s="3-3"><rect x="350" y="30" width="38" height="40" rx="8" fill="var(--cyto)" stroke="var(--eosin)" stroke-width="2"/><rect x="400" y="40" width="38" height="40" rx="8" fill="var(--cyto)" stroke="var(--eosin)" stroke-width="2"/><text x="394" y="100" class="c tb ta">P</text></g></svg>`,f.c);});
+  matchGame($("#spM",el),SPEC,"ชนิด","ความหมาย");
+};
+
+/* =========================== 2 · Class =========================== */
+const ECC=[
+  {t:"Lactate dehydrogenase",a:0,w:"Oxidoreductase · EC 1",s:"11"},{t:"Alanine transaminase",a:1,w:"Transferase · EC 2.6.1.2",s:"13"},
+  {t:"Hexokinase (ATP: D-hexose-6-phosphotransferase)",a:1,w:"Transferase · EC 2.7.1.1",s:"13",short:"Hexokinase"},
+  {t:"Lipase, amylase",a:2,w:"Hydrolase · ย่อยด้วยน้ำ",s:"14"},{t:"Pyrophosphatase",a:2,w:"Hydrolase · EC 3.6.1.1",s:"14"},
+  {t:"Pyruvate decarboxylase",a:3,w:"Lyase · EC 4.1.1.1",s:"15"},{t:"Alanine racemase",a:4,w:"Isomerase · EC 5.1.1.1",s:"16"},
+  {t:"Glutamine synthetase",a:5,w:"Ligase · ใช้ ATP · EC 6.3.1.2",s:"17"}
+];
+BUILD.class=el=>{
+  el.innerHTML=vh("การเรียกชื่อ & 6 Class",`ชื่อสามัญ (trivial) เช่น urease, pepsin, trypsin · เอนไซม์ย่อยโปรตีนมักลงท้าย "-in" · ชื่อระบบ (systematic) = ชื่อ substrate + ชนิดปฏิกิริยา + "-ase" ${SL(9)}`)+
+  `<div class="card"><h3>ถอดรหัส EC number ${SL(9)}</h3><p class="small muted">แตะตัวเลขแต่ละหลักของ EC 2.7.3.2</p><div class="ecrow" id="ecRow">${["2","7","3","2"].map((d,i)=>`<button type="button" data-i="${i}">${d}</button>`).join('<span>.</span>')}</div><div class="info" id="ecInfo" aria-live="polite">EC = Enzyme Commission · ตัวเลข 4 ชุด</div></div>
+  <div class="card"><h3>6 Class ตามชนิดปฏิกิริยา ${SL("11–17")}</h3><div id="clSeg"></div><div class="info" id="clInfo" style="margin-top:10px" aria-live="polite"></div></div>
+  <div class="card"><h3>ฝึก: จัดเอนไซม์เข้า Class ${SL("11–17")}</h3><div id="clS" style="margin-top:8px"></div></div>
+  <div class="card"><h3>วิธีจำ ${EX}</h3><p><b>"Over The HiLL"</b> = <b>O</b>-<b>T</b>-<b>H</b>-<b>L</b>-<b>I</b>-<b>L</b> → Oxidoreductase · Transferase · Hydrolase · Lyase · Isomerase · Ligase (EC 1 → 6)</p></div>`;
+  const EC=["<b>2 = Class</b>: Transferases","<b>7 = Subclass</b>: Phosphotransferases","<b>3 = Sub-subclass</b>: phosphotransferase ที่มีหมู่ที่มีธาตุไนโตรเจน","<b>2 = Order / Substrate</b>: Creatine → EC 2.7.3.2 = ATP: creatine phosphotransferase"];
+  $("#ecRow",el).onclick=e=>{const b=e.target.closest("[data-i]");if(!b)return;$$("#ecRow button",el).forEach(x=>x.setAttribute("aria-pressed",String(x===b)));$("#ecInfo",el).innerHTML=EC[+b.dataset.i]+" "+SL(9);};
+  const CL=[["1","Oxidoreductase","Aox + Bred → Ared + Box","เร่ง oxidation–reduction เช่น dehydrogenase · L-Lactate: NAD⁺ oxidoreductase (EC 1.1.1.27)","11"],
+   ["2","Transferase","AB + CD → AC + BD","ย้ายหมู่ฟังก์ชันระหว่างโมเลกุล เช่น alanine transaminase (EC 2.6.1.2), hexokinase","13"],
+   ["3","Hydrolase","AB + H₂O → AOH + BH","ย่อยสลาย substrate ด้วยน้ำ เช่น lipase, amylase, pyrophosphatase","14"],
+   ["4","Lyase","ABC → AB + C","ตัดพันธะ C–C, C–S, C–N (ยกเว้น peptide bond) ได้พันธะคู่ เช่น decarboxylase","15"],
+   ["5","Isomerase","ABC → BAC","เปลี่ยนไปมาระหว่าง isomer เช่น alanine racemase, UDP-galactose-4-epimerase","16"],
+   ["6","Ligase / Synthetase","AB + C + ATP → ABC + ADP + Pi","สร้างโมเลกุลใหญ่จากโมเลกุลเล็ก ใช้พลังงานจาก ATP เช่น glutamine synthetase","17"]];
+  seg($("#clSeg",el),CL.map(c=>({id:c[0],l:c[0]+" · "+c[1]})),id=>{const c=CL[+id-1];$("#clInfo",el).innerHTML=`<b>EC ${c[0]} ${c[1]}</b><br><code>${c[2]}</code><br>${c[3]} ${SL(c[4])}`;});
+  sortGame($("#clS",el),ECC,["Oxidoreductase","Transferase","Hydrolase","Lyase","Isomerase","Ligase"]);
+};
+
+/* =========================== 3 · Kinetics =========================== */
+BUILD.kin=el=>{
+  el.innerHTML=vh("จลนศาสตร์เอนไซม์ (Enzyme Kinetics)",`ศึกษาอัตราเร็ว (V) ของปฏิกิริยาที่เร่งด้วยเอนไซม์ เทียบกับความเข้มข้น substrate [S] ${SL(18)}`)+
+  `<div class="card"><h3>Michaelis-Menten equation ${SL("18–20")}</h3><p class="bigv" style="font-size:20px;text-align:center">V = V<sub>max</sub>[S] / (K<sub>M</sub> + [S])</p>
+   <div id="kMode"></div>
+   <div class="calcrow"><label for="kV">V<sub>max</sub> <span id="kVv">1.0</span></label><input type="range" id="kV" min="0.4" max="1.2" step="0.05" value="1"></div>
+   <div class="calcrow"><label for="kK">K<sub>M</sub> <span id="kKv">1.0</span></label><input type="range" id="kK" min="0.4" max="4" step="0.1" value="1"></div>
+   <svg viewBox="0 0 520 240" class="bstage" id="kSvg" aria-label="กราฟจลนศาสตร์"></svg><div class="info" id="kInfo" aria-live="polite"></div></div>
+  <div class="card"><h3>3 ช่วงของกราฟ ${SL(20)}</h3><div id="kZone"></div><div class="info" id="kZi" style="margin-top:10px" aria-live="polite"></div></div>
+  <div class="grid2"><div class="card"><h3>K<sub>M</sub> · V<sub>max</sub> · k<sub>cat</sub> ${SL("21–22")}</h3><ul class="pts small"><li><b>K<sub>M</sub></b> ต่ำ = [ES] มาก = <b>affinity สูง</b> · K<sub>M</sub> สูง = affinity ต่ำ · ไม่ขึ้นกับ [E] แต่เปลี่ยนตาม temperature/pH</li><li><b>V<sub>max</sub></b> = อัตราเร็วสูงสุดเมื่อเอนไซม์อิ่มตัว · V<sub>max</sub> = k₂[E<sub>T</sub>]</li><li><b>k<sub>cat</sub></b> = V<sub>max</sub>/[E<sub>T</sub>] = <b>turnover number</b> (หน่วย /s หรือ /min)</li><li><b>k<sub>cat</sub>/K<sub>M</sub></b> = ประสิทธิภาพ + ความจำเพาะต่อ substrate</li></ul></div>
+   <div class="card"><h3>หน่วยวัด ${SL(29)}</h3><ul class="pts small"><li><b>1 U (IU)</b> = เปลี่ยน substrate 1 µmol ใน 1 นาที (25°C)</li><li><b>1 katal</b> = เปลี่ยน 1 mol ใน 1 วินาที (นิยม µkat, nkat)</li><li><b>Specific activity</b> = unit ต่อ 1 mg protein ใช้บอกความบริสุทธิ์</li></ul>
+   ${WARN("เอกสารเขียน \"1 kat = 1/60 U\" ไม่ถูกต้อง · ที่ถูก: <b>1 U = 1/60 µkat ≈ 16.67 nkat</b> หรือ 1 kat = 6 × 10⁷ U "+SL(29))}</div></div>
+  <div class="card"><h3>ฝึกคำนวณ k<sub>cat</sub> ${SL(22)}</h3><p>V<sub>max</sub> = <b>6 µmol/min</b> ใช้เอนไซม์ <b>0.002 µmol</b> → k<sub>cat</sub> = ?</p><div class="row" style="margin-top:8px" id="kcB">${["3,000 /min","50 /min","0.012 /min","12 /min"].map(t=>`<button class="btn" type="button">${t}</button>`).join("")}</div><div class="info" id="kcI" style="margin-top:8px" aria-live="polite"></div></div>`;
+  let mode="mm";const s=$("#kSvg",el),rV=$("#kV",el),rK=$("#kK",el);
+  function upd(){const V=+rV.value,K=+rK.value;$("#kVv",el).textContent=V.toFixed(2);$("#kKv",el).textContent=K.toFixed(1);
+    plotK(s,[{V,Km:K},{V:1,Km:1,col:"var(--muted)",dash:"5 5"}],mode,{ymax:mode==="lb"?6:1.3,marks:true});
+    $("#kInfo",el).innerHTML=mode==="mm"?`จุด = [S] ที่ V = V<sub>max</sub>/2 → อ่านได้ <b>K<sub>M</sub> = ${K.toFixed(1)}</b> · เส้นประเทา = ค่าเริ่มต้น (K<sub>M</sub> 1, V<sub>max</sub> 1) · เลื่อน K<sub>M</sub> สูงขึ้น กราฟขึ้นช้าลง = affinity ต่ำลง`:
+      `<b>Lineweaver-Burk</b> (double-reciprocal): 1/V = (K<sub>M</sub>/V<sub>max</sub>)(1/[S]) + 1/V<sub>max</sub> · ตัดแกน y = 1/V<sub>max</sub> = <b>${(1/V).toFixed(2)}</b> · ตัดแกน x = −1/K<sub>M</sub> = <b>${(-1/K).toFixed(2)}</b> ${SL(24)}`;}
+  seg($("#kMode",el),[{id:"mm",l:"Michaelis-Menten"},{id:"lb",l:"Lineweaver-Burk"}],id=>{mode=id;upd();});
+  rV.oninput=upd;rK.oninput=upd;
+  const Z={lo:`<b>[S] ≪ K<sub>M</sub></b>: V ∝ [S] → <b>first order</b> (เพิ่ม S เท่าไร V เพิ่มตาม)`,eq:`<b>[S] = K<sub>M</sub></b>: V = V<sub>max</sub>/2 · นิยาม K<sub>M</sub> คือ [S] ที่ให้ V ครึ่งหนึ่งของ V<sub>max</sub>`,hi:`<b>[S] ≫ K<sub>M</sub></b>: V ≈ V<sub>max</sub> → <b>zero order</b> เอนไซม์อิ่มตัว (saturating) เพิ่ม S ไม่ช่วยแล้ว`};
+  seg($("#kZone",el),[{id:"lo",l:"[S] ต่ำ"},{id:"eq",l:"[S] = Km"},{id:"hi",l:"[S] สูง"}],id=>{$("#kZi",el).innerHTML=Z[id]+" "+SL("20, 27")+`<p class="small muted" style="margin-top:6px">เปรียบเทียบ ${EX}: แคชเชียร์ (E) กับลูกค้า (S) · ลูกค้าน้อย คิวไวตามจำนวนคน · ลูกค้าล้น แคชเชียร์ทำงานเต็มที่ เร็วสุดเท่าเดิม = V<sub>max</sub></p>`;});
+  $("#kcB",el).onclick=e=>{const b=e.target.closest("button");if(!b)return;const ok=b.textContent.startsWith("3,000");$$("#kcB button",el).forEach(x=>x.classList.toggle("ok",x.textContent.startsWith("3,000")&&!!b));
+    $("#kcI",el).innerHTML=`<p class="fb ${ok?"ok":"ng"}"><b>${ok?"ถูกต้อง":"ยังไม่ใช่"}</b> k<sub>cat</sub> = V<sub>max</sub>/[E<sub>T</sub>] = 6 / 0.002 = <b>3,000 /min</b> = เอนไซม์ 1 โมเลกุลเปลี่ยน S ได้ 3,000 โมเลกุลต่อนาที ${EX}</p>`;};
+};
+
+/* =========================== 4 · Factors =========================== */
+BUILD.factor=el=>{
+  el.innerHTML=vh("ปัจจัยต่อการทำงานของเอนไซม์",`[S] · [E] · pH · อุณหภูมิ · ตัวยับยั้ง · ตัวเร่ง (activator) ${SL("27–40")}`)+
+  `<div class="card"><h3>ลองเปลี่ยนทีละปัจจัย</h3><div id="fSeg"></div><svg viewBox="0 0 520 220" class="bstage" id="fSvg" aria-label="กราฟปัจจัย"></svg><div class="calcrow" id="fRow"></div><div class="info" id="fInfo" aria-live="polite"></div></div>
+  <div class="card"><h3>Optimum pH ของเอนไซม์ (แตะเพื่อดู) ${SL(30)}</h3><div id="phT"></div></div>
+  <div class="card"><h3>Activator ${SL(40)}</h3><p>สารที่เพิ่มอัตราการเร่งของเอนไซม์ ได้แก่ <b>cofactor</b> (metal ion เช่น Mg²⁺, Cu²⁺, K⁺, Na⁺) หรือ <b>coenzyme</b> (NAD⁺, NADP⁺, FAD, PLP, TPP)</p></div>`;
+  const svg=$("#fSvg",el),row=$("#fRow",el),inf=$("#fInfo",el);const W=520,L=50,R=16,T=18,H=220,B=36,pw=W-L-R,ph=H-T-B;
+  const F={
+   s:{l:"[S]",min:0,max:10,v:3,x:"[S]",f:x=>x/(1+x),t:x=>x<1.5?"ช่วงแรก เพิ่ม [S] → V เพิ่มขึ้นชัด":"S มากเกินพอ → V คงที่ (≈ V<sub>max</sub>) เพราะเอนไซม์ไม่เหลือพอจับ S",s:"27"},
+   e:{l:"[E]",min:0,max:10,v:3,x:"[E]",f:x=>Math.min(x/5,1)*.95,t:x=>x<5?"ช่วงแรก เพิ่ม [E] → V เพิ่มขึ้นเป็นเส้นตรง":"เอนไซม์มากเกินพอ → V ไม่เพิ่มอีก เพราะ S ไม่เหลือพอ",s:"28"},
+   ph:{l:"pH",min:0,max:14,v:7,x:"pH",f:x=>Math.exp(-((x-7)**2)/3.2),t:x=>Math.abs(x-7)<.6?"<b>Optimum pH</b> ≈ 7 (เช่น urease, catalase) อัตราเร็วสูงสุด":"pH ห่างจาก optimum → ประจุ (+/−) ของเอนไซม์เปลี่ยน V ลดลง",s:"30"},
+   t:{l:"อุณหภูมิ (°C)",min:0,max:80,v:37,x:"°C",f:x=>x<=40?(x/40)**1.6:Math.max(0,1-((x-40)/18)**2),t:x=>x<36?"อุณหภูมิเพิ่ม → V สูงขึ้น":x<=44?"<b>Optimum temperature</b> อัตราเร็วสูงสุด":"สูงเกิน → เอนไซม์ (โปรตีน) <b>เสียสภาพ</b> V ลดฮวบ",s:"31"}};
+  let cur="s";
+  function draw(){const f=F[cur],r=$("input",row),x=+r.value;svg.innerHTML="";
+    const X=v=>L+(v-f.min)/(f.max-f.min)*pw,Y=y=>T+ph-y*ph*.9;
+    sv("line",{x1:L,y1:T+ph,x2:W-R,y2:T+ph,class:"lm"},svg);sv("line",{x1:L,y1:T,x2:L,y2:T+ph,class:"lm"},svg);
+    sv("text",{x:W-R,y:H-8,class:"ts e"},svg,f.x);sv("text",{x:L+6,y:T+10,class:"ts"},svg,"V");
+    let d="";for(let v=f.min;v<=f.max+.001;v+=(f.max-f.min)/120)d+=(d?"L":"M")+X(v).toFixed(1)+" "+Y(f.f(v)).toFixed(1);sv("path",{d,class:"la"},svg);
+    sv("circle",{cx:X(x),cy:Y(f.f(x)),r:8,fill:"var(--hema)",stroke:"var(--surface)","stroke-width":2},svg);
+    $("span",row).textContent=x;inf.innerHTML=f.t(x)+" "+SL(f.s)+(cur==="t"?` <span class="small muted">· รูปกราฟเป็นแบบจำลอง ${EX}</span>`:"");}
+  seg($("#fSeg",el),[{id:"s",l:"[S]"},{id:"e",l:"[E]"},{id:"ph",l:"pH"},{id:"t",l:"อุณหภูมิ"}],id=>{cur=id;const f=F[id];
+    row.innerHTML=`<label for="fR">${f.l} <span></span></label><input type="range" id="fR" min="${f.min}" max="${f.max}" step="${id==="t"?1:.1}" value="${f.v}">`;$("input",row).oninput=draw;draw();});
+  revealTable($("#phT",el),["Enzyme","Optimum pH"],[["Pepsin","1.5–1.6"],["Lipase (stomach)","4.0–5.0"],["Invertase","4.5"],["Urease · Catalase","7.0"],["Amylase (pancreas)","6.7–7.0"],["Lipase (pancreas)","8.0"],["Trypsin","7.8–8.7"]]);
+};
+
+/* =========================== 5 · Inhibitors =========================== */
+const INH={
+  comp:{n:"Competitive",c:[{V:1,Km:1},{V:1,Km:2.5}],r:"V<sub>max</sub> คงเดิม · <b>K<sub>M</sub> เพิ่มขึ้น</b>",d:"โครงสร้างคล้าย substrate แย่งจับที่ <b>active site</b> · แก้ได้ด้วยการเพิ่ม [S] · เช่น <b>malonic acid</b> ยับยั้ง succinate dehydrogenase",s:"33–34, 37"},
+  non:{n:"Noncompetitive",c:[{V:1,Km:1},{V:.5,Km:1}],r:"<b>V<sub>max</sub> ลดลง</b> · K<sub>M</sub> คงเดิม",d:"จับที่ <b>allosteric site</b> (ไม่ใช่ active site) จับได้ทั้ง E และ ES · เช่น EDTA (จับ cation ที่เป็น cofactor), Ag⁺, Pb²⁺",s:"35, 37"},
+  unc:{n:"Uncompetitive",c:[{V:1,Km:1},{V:.5,Km:.5}],r:"<b>V<sub>max</sub> และ K<sub>M</sub> ลดลง</b> (เส้นขนาน)",d:"จับกับ <b>ES complex เท่านั้น</b> ทำให้เกิด product ไม่ได้",s:"36–37"},
+  mix:{n:"Mixed",c:[{V:1,Km:1},{V:.5,Km:1.6}],r:"<b>V<sub>max</sub> ลดลง</b> · K<sub>M</sub> เปลี่ยนแปลง",d:`จับได้ทั้ง E และ ES แต่ด้วย affinity ไม่เท่ากัน ${EX}`,s:"36–37"}
+};
+const IRR=[
+  {t:"Malonic acid กับ succinate dehydrogenase",a:0,w:"competitive · คล้าย succinate",s:"34",short:"Malonic acid"},{t:"Oxaloacetic acid กับ succinate dehydrogenase",a:0,w:"competitive",s:"34",short:"Oxaloacetic acid"},
+  {t:"EDTA",a:1,w:"noncompetitive · จับ cation ที่เป็น cofactor",s:"35"},{t:"Ag⁺, Pb²⁺",a:1,w:"noncompetitive",s:"35"},
+  {t:"Iodoacetamide",a:2,w:"irreversible · ทำปฏิกิริยากับ –SH ของเอนไซม์",s:"38"},{t:"DIPF / DFP, sarin, parathion",a:2,w:"irreversible · จับ –OH ของ serine ใน active site",s:"39",short:"DIPF, sarin, parathion"}
+];
+BUILD.inhib=el=>{
+  el.innerHTML=vh("ตัวยับยั้ง (Inhibitor)",`สารที่ทำให้ activity ของเอนไซม์ลดลง · แบ่งเป็น <b>reversible</b> (competitive, uncompetitive, noncompetitive, mixed) และ <b>irreversible</b> ${SL("32–33")}`)+
+  `<div class="card"><h3>ดูผลต่อกราฟ ${SL(37)}</h3><div id="iSeg"></div><div id="iMode" style="margin-top:8px"></div><svg viewBox="0 0 520 240" class="bstage" id="iSvg" aria-label="กราฟผลของตัวยับยั้ง"></svg>${legend(["ไม่มี inhibitor","มี inhibitor"])}<div class="info" id="iInfo" aria-live="polite"></div></div>
+  ${WARN("เอกสารมีจุดขัดกันเอง: สไลด์ 33 เขียนว่า competitive ทำให้ K<sub>M</sub> <b>ลดลง</b> แต่ที่ถูกคือ <b>เพิ่มขึ้น</b> (ตรงกับตารางสไลด์ 37) · สไลด์ 36 สลับข้อความ: ที่ถูกคือ <b>uncompetitive → V<sub>max</sub> และ K<sub>M</sub> ลดลง</b> ส่วน <b>mixed → V<sub>max</sub> ลดลง K<sub>M</sub> เปลี่ยน</b> (ตามตารางสไลด์ 37)")}
+  <div class="card"><h3>Irreversible inhibitor ${SL("38–39")}</h3><p>จับเอนไซม์ด้วย <b>covalent bond</b> แยกออกไม่ได้ ทำลายส่วนของ active site · เช่น iodoacetamide, iodoacetic acid (จับ –SH) · DIPF/DFP, sarin, tabun, parathion</p></div>
+  <div class="card"><h3>ฝึก: จัดกลุ่มตัวยับยั้ง ${SL("34–39")}</h3><div id="iS" style="margin-top:8px"></div></div>
+  <div class="card"><h3>เปรียบเทียบกับชีวิตจริง ${EX}</h3><ul class="pts small"><li><b>Competitive</b> = มีคนแย่งนั่งเก้าอี้ตัวเดียวกัน → เพิ่มคนของเรา (S) มากๆ ก็ชนะได้</li><li><b>Noncompetitive</b> = มีคนมาถอดล้อรถ → รถทุกคันวิ่งช้าลง เพิ่มคนก็ไม่ช่วย</li><li><b>Irreversible</b> = เอากาวตราช้างหยอดรูกุญแจ พังถาวร</li></ul></div>`;
+  let cur="comp",mode="mm";
+  function draw(){const x=INH[cur];plotK($("#iSvg",el),x.c,mode,{ymax:mode==="lb"?6:1.25});
+    $("#iInfo",el).innerHTML=`<b>${x.n}</b>: ${x.d} → ${x.r} ${SL(x.s)}`;}
+  seg($("#iSeg",el),Object.keys(INH).map(k=>({id:k,l:INH[k].n})),id=>{cur=id;draw();});
+  seg($("#iMode",el),[{id:"mm",l:"Michaelis-Menten"},{id:"lb",l:"Lineweaver-Burk"}],id=>{mode=id;draw();});
+  sortGame($("#iS",el),IRR,["Competitive","Noncompetitive","Irreversible"]);
+};
+
+/* =========================== 6 · Regulation & use =========================== */
+const ZYM=[{l:"Pepsinogen",r:"H⁺ → Pepsin",s:"43"},{l:"Trypsinogen",r:"Enterokinase → Trypsin",s:"43"},{l:"Chymotrypsinogen",r:"Trypsin → Chymotrypsin",s:"43"}];
+const USE=[
+  {t:"Glucose oxidase & peroxidase",a:0,w:"ตรวจกลูโคสในเลือด/ปัสสาวะ",s:"47"},{t:"Creatine kinase",a:0,w:"ตรวจความผิดปกติของหัวใจและกล้ามเนื้อ",s:"47"},{t:"Uricase",a:0,w:"ตรวจ uric acid",s:"47"},
+  {t:"Amylase + protease (bromelain)",a:1,w:"ยาช่วยย่อยอาหาร",s:"47"},{t:"รักษามะเร็งเม็ดเลือดขาว (ALL)",a:1,w:"ใช้เอนไซม์รักษามะเร็งบางชนิด",s:"47"},
+  {t:"Rennet (chymosin, pepsin)",a:2,w:"ตกตะกอนในการผลิตชีส",s:"51"},{t:"Lactase",a:2,w:"นมปราศจาก lactose",s:"51"},{t:"Pectinase",a:2,w:"ย่อยผักผลไม้ ทำน้ำผลไม้",s:"56"},{t:"Papain, bromelain",a:2,w:"ย่อยเนื้อ ในโรงงานแปรรูปเนื้อสัตว์",s:"57"}
+];
+BUILD.reg=el=>{
+  el.innerHTML=vh("การควบคุม & การใช้งาน",`เอนไซม์ในกระบวนการ metabolism ถูกควบคุมได้หลายแบบ ${SL("41–45")}`)+
+  `<div class="card"><h3>Allosteric enzyme ${SL("41–42")}</h3><div id="alSeg"></div><svg viewBox="0 0 520 220" class="bstage" id="alSvg" aria-label="กราฟ allosteric"></svg><div class="info" id="alInfo" aria-live="polite"></div></div>
+  <div class="card"><h3>Feedback inhibition ${SL(42)}</h3><div id="fbBox"></div></div>
+  <div class="grid2"><div class="card"><h3>Zymogen ${SL(43)}</h3><p class="small">เอนไซม์ย่อยโปรตีนในทางเดินอาหารสร้างในรูป <b>zymogen</b> (ไม่ว่องไว) ต้องตัดสายเปปไทด์ (proteolytic activation) จึงทำงาน · ทิศทางเดียว (one-way)</p><div id="zyM" style="margin-top:8px"></div></div>
+   <div class="card"><h3>Covalent modification & Isozyme ${SL(45)}</h3><ul class="pts small"><li><b>Glycogen phosphorylase</b>: เติมหมู่ฟอสเฟต (phosphorylation) → เปลี่ยนรูปเป็นแบบว่องไว สลับไปมาได้</li><li><b>Isozyme</b> = โครงสร้างต่างกัน แต่เร่งปฏิกิริยาเดียวกัน เช่น <b>LDH</b> มี 5 isozyme จาก polypeptide 2 ชนิด (M, H)</li></ul></div></div>
+  <div class="card"><h3>ฝึก: เอนไซม์ใช้ทำอะไร ${SL("47–57")}</h3><div id="useS" style="margin-top:8px"></div></div>`;
+  const s=$("#alSvg",el);
+  const AL={mm:{f:x=>x/(1.5+x),t:"<b>Michaelis-Menten</b> (hyperbola) · เอนไซม์ทั่วไป"},al:{f:x=>x**2.6/(3**2.6+x**2.6),t:"<b>Allosteric enzyme</b> → กราฟรูปตัว S (<b>sigmoid curve</b>) · effector จับที่ <b>allosteric site</b> ไม่ใช่ active site"},
+    act:{f:x=>x**2.6/(1.5**2.6+x**2.6),t:"<b>Allosteric activator</b> จับแล้วเอนไซม์ทำงานดีขึ้น (กราฟเลื่อนซ้าย)"},inh:{f:x=>x**2.6/(5.5**2.6+x**2.6),t:"<b>Allosteric inhibitor</b> จับแล้วเอนไซม์ทำงานลดลง (กราฟเลื่อนขวา)"}};
+  seg($("#alSeg",el),[{id:"mm",l:"ปกติ"},{id:"al",l:"Allosteric"},{id:"act",l:"+ Activator"},{id:"inh",l:"+ Inhibitor"}],id=>{s.innerHTML="";const X=v=>50+v/10*454,Y=y=>196-y*170;
+    sv("line",{x1:50,y1:196,x2:504,y2:196,class:"lm"},s);sv("line",{x1:50,y1:20,x2:50,y2:196,class:"lm"},s);sv("text",{x:504,y:214,class:"ts e"},s,"[S]");sv("text",{x:56,y:28,class:"ts"},s,"V");
+    const path=f=>{let d="";for(let v=0;v<=10;v+=.08)d+=(d?"L":"M")+X(v).toFixed(1)+" "+Y(f(v)).toFixed(1);return d;};
+    if(id==="act"||id==="inh")sv("path",{d:path(AL.al.f),fill:"none",stroke:"var(--muted)","stroke-width":2,"stroke-dasharray":"5 5"},s);
+    sv("path",{d:path(AL[id].f),class:id==="mm"?"lg":"la"},s);$("#alInfo",el).innerHTML=AL[id].t+" "+SL(41)+(id!=="mm"?` <span class="small muted">· รูปกราฟเป็นแบบจำลอง ${EX}</span>`:"");});
+  stepCard($("#fbBox",el),`<svg viewBox="0 0 520 150" class="bstage" aria-label="feedback inhibition">
+   ${["A","B","C","D"].map((t,i)=>`<circle cx="${70+i*130}" cy="80" r="24" fill="${i===3?"var(--eosin)":"var(--nuc)"}" stroke="var(--line)"/><text x="${70+i*130}" y="87" class="c tb" ${i===3?'style="fill:#fff"':""}>${t}</text>`).join("")}
+   ${[0,1,2].map(i=>`<line x1="${98+i*130}" y1="80" x2="${172+i*130}" y2="80" class="ln" data-dim="${i===0?2:99}"/><text x="${135+i*130}" y="70" class="c ts">E${i+1}</text>`).join("")}
+   <path d="M460 52 C430 0 120 0 128 62" fill="none" stroke="var(--bad)" stroke-width="2.5" stroke-dasharray="6 4" data-s="1"/><text x="300" y="16" class="c ts tbad" data-s="1">D ยับยั้ง E1</text>
+   <text x="135" y="122" class="c tb tbad" data-s="2">✕ หยุด</text></svg>`,
+   ["Linear pathway: A → B → C → D (end product) เร่งโดย E1, E2, E3","End product D สะสมมาก → ไปจับ allosteric site ของ E1 (เอนไซม์ตัวแรก)","E1 ทำงานลดลง ทั้งสายช้าลง = <b>End-product / feedback inhibition</b> · ประหยัดสารตั้งต้นเหมือนเทอร์โมสตัทตัดแอร์เมื่อห้องเย็นพอ "+EX]);
+  matchGame($("#zyM",el),ZYM,"Zymogen","ตัวกระตุ้น → เอนไซม์");
+  sortGame($("#useS",el),USE,["ตรวจวิเคราะห์ (Diagnosis)","รักษาโรค (Therapy)","อุตสาหกรรม (Industry)"]);
+};
+
+/* =========================== 7 · Cofactor & coenzyme =========================== */
+const COE=[
+  {l:"NAD⁺ / NADP⁺",r:"Niacin (B3)",w:"electron carrier รับ hydride ion (H:⁻)",s:"63"},{l:"FMN / FAD",r:"Riboflavin (B2)",w:"electron carrier · prosthetic group ใน ETS",s:"64"},
+  {l:"TPP",r:"Thiamine (B1)",w:"ส่งหมู่ carbonyl (aldehyde/ketone) เช่น pyruvate decarboxylase",s:"66"},{l:"PLP",r:"Pyridoxine (B6)",w:"ย้ายหมู่ amino · transamination, decarboxylation",s:"67"},
+  {l:"Coenzyme A",r:"Pantothenic acid (B5)",w:"ย้ายหมู่ acyl",s:"68"},{l:"Biocytin",r:"Biotin",w:"ย้ายหมู่ carboxyl (carboxylation)",s:"69"},
+  {l:"THF (FH₄)",r:"Folic acid",w:"ย้ายหมู่คาร์บอน 1 อะตอม",s:"70"},{l:"5′-deoxyadenosylcobalamin",r:"Vitamin B12",w:"มี cobalt ใน corrin ring · ย้ายหมู่ methyl",s:"72"}
+];
+const CFN=[{t:"NAD⁺, FAD",a:0,w:"electron carrier",s:"63–64"},{t:"TPP",a:1,w:"carbonyl / aldehyde",s:"66"},{t:"PLP",a:2,w:"amino group",s:"67"},{t:"CoA, Lipoic acid",a:3,w:"acyl group",s:"68, 71"},{t:"Biotin",a:4,w:"carboxyl group",s:"69"},{t:"THF",a:5,w:"1-carbon unit",s:"70"}];
+BUILD.coenz=el=>{
+  el.innerHTML=vh("Cofactor & Coenzyme",`ส่วนที่ไม่ใช่โปรตีนของเอนไซม์ ${SL("58–72")}`)+
+  `<div class="card"><h3>Apoenzyme + Cofactor = Holoenzyme ${SL(58)}</h3><div id="hoBox"></div></div>
+  <div class="grid2"><div class="card"><h3>Metal ion ${SL("60–61")}</h3><ul class="pts small"><li>K⁺, Zn²⁺, Mg²⁺, Fe²⁺/Fe³⁺, Cu²⁺</li><li>ช่วยเร่ง · ช่วยให้โครงรูปเหมาะสม (active conformation) · เชื่อม E กับ S · ช่วย redox</li><li><b>Metalloenzyme</b>: transition metal (Zn²⁺, Fe²⁺) จับแน่นกับเอนไซม์</li></ul></div>
+   <div class="card"><h3>Coenzyme ${SL(62)}</h3><ul class="pts small"><li>สารอินทรีย์ที่จำเป็นต่อการเร่ง ส่วนใหญ่เป็น <b>อนุพันธ์ของวิตามิน</b></li><li><b>Prosthetic group</b> = coenzyme ที่จับแน่นกับเอนไซม์ เช่น FAD, biotin (จับ lysine ด้วย covalent bond)</li></ul></div></div>
+  <div class="card"><h3>ฝึก: จับคู่ Coenzyme ↔ วิตามิน ${SL(73)}</h3><div id="coM" style="margin-top:8px"></div><p class="small muted" style="margin-top:6px">ตรงกับ Home work ข้อ 1 ในเอกสาร</p></div>
+  <div class="card"><h3>ฝึก: Coenzyme นี้ย้ายอะไร ${SL("63–71")}</h3><div id="coS" style="margin-top:8px"></div></div>
+  <div class="card"><h3>วิธีจำ ${EX}</h3><p>เลขวิตามิน B เรียง <b>1-2-3-5-6</b> = <b>T-F-N-C-P</b> → B1 TPP · B2 FAD/FMN · B3 NAD · B5 CoA · B6 PLP</p></div>`;
+  stepCard($("#hoBox",el),`<svg viewBox="0 0 520 160" class="bstage" aria-label="apoenzyme และ holoenzyme">
+   <path d="M60 50 L60 130 L240 130 L240 50 L190 50 L190 82 L110 82 L110 50 Z" fill="var(--nuc)" stroke="var(--hema)" stroke-width="2"/><text x="150" y="114" class="c tb tg">Apoenzyme</text>
+   <text x="150" y="150" class="c ts" data-s="0">โปรตีนอย่างเดียว · ยังทำงานไม่ได้</text>
+   <g data-s="0"><rect x="360" y="40" width="70" height="36" rx="10" fill="var(--eosin)"/><text x="395" y="64" class="c tb" style="fill:#fff">Cofactor</text></g>
+   <g data-s="1-2"><rect x="115" y="50" width="70" height="30" rx="10" fill="var(--eosin)"/><text x="150" y="70" class="c tb" style="fill:#fff;font-size:12px">Cofactor</text></g>
+   <text x="150" y="150" class="c ts tg" data-s="1-2">Holoenzyme · พร้อมทำงาน</text>
+   <g data-s="2"><rect x="330" y="80" width="150" height="56" rx="12" fill="var(--sunk)" stroke="var(--line)"/><text x="405" y="104" class="c ts">metal ion หรือ</text><text x="405" y="124" class="c ts">coenzyme (วิตามิน)</text></g></svg>`,
+   ["<b>Apoenzyme</b> = ส่วนโปรตีน (inactive) "+SL(58),"Apoenzyme + <b>cofactor</b> → <b>Holoenzyme</b> (active) เหมือนสว่านไฟฟ้าที่ต้องใส่แบตจึงหมุนได้ "+EX,"Cofactor แบ่งเป็น inorganic metal ion และ coenzyme (complex organic compound) "+SL("58, 60")]);
+  matchGame($("#coM",el),COE,"Coenzyme","วิตามินต้นทาง");
+  sortGame($("#coS",el),CFN,["Electron","Carbonyl","Amino","Acyl","Carboxyl","1-Carbon"]);
+};
+
+const labNav=$("#labNav"), labView=$("#labView");
+labNav.innerHTML=LABS.map((l,i)=>`<button type="button" class="chip" role="tab" data-lab="${l.id}" aria-selected="false"><b>${i+1}</b>${esc(l.t)}</button>`).join("");
+labNav.addEventListener("click",e=>{const b=e.target.closest("[data-lab]");if(b)location.hash="lab-"+b.dataset.lab;});
+const built={};let labCur=null;
+function showLab(id){
+  if(!LABS.some(l=>l.id===id))id=store.get("bc5-lab",LABS[0].id)||LABS[0].id;
+  if(!LABS.some(l=>l.id===id))id=LABS[0].id;
+  labCur=id;store.set("bc5-lab",id);
+  $$("#labNav [data-lab]").forEach(b=>b.setAttribute("aria-selected",String(b.dataset.lab===id)));
+  if(!built[id]){const s=document.createElement("div");s.className="view";s.dataset.lab=id;labView.appendChild(s);BUILD[id](s);
+    const i=LABS.findIndex(l=>l.id===id);
+    s.insertAdjacentHTML("beforeend",`<div class="pgnav">${i>0?`<a class="btn" href="#lab-${LABS[i-1].id}"><small>← ก่อนหน้า</small>${esc(LABS[i-1].t)}</a>`:"<span></span>"}${i<LABS.length-1?`<a class="btn pri" href="#lab-${LABS[i+1].id}"><small>ถัดไป →</small>${esc(LABS[i+1].t)}</a>`:`<a class="btn pri" href="#exam"><small>จบบทแล้ว →</small>ไปสอบบทนี้</a>`}</div>`);
+    built[id]=s;}
+  Object.entries(built).forEach(([k,el])=>el.hidden=k!==id);
+  const b=$(`#labNav [data-lab="${id}"]`);if(b&&b.scrollIntoView)try{b.scrollIntoView({block:"nearest",inline:"nearest"})}catch(e){}
+  if(window.Mol3D)requestAnimationFrame(window.Mol3D.drawAll);
+}
+window.M12.showLab=showLab;window.M12.labCur=()=>labCur;window.M12.LABS=LABS;
+
+/* ---------------- shared helpers ---------------- */
+function wireParts(svg,chips,info,list,intro){
+  chips.innerHTML=list.map((p,k)=>`<button type="button" data-p="${p.id}" aria-pressed="false"><b style="font-family:var(--font-mono);margin-right:4px">${k+1}</b>${esc(p.l)}</button>`).join("");
+  const idle=intro||"แตะที่ภาพหรือชื่อด้านบนเพื่ออ่านคำอธิบาย";info.innerHTML=idle;
+  const pick=id=>{const p=list.find(x=>x.id===id);if(!p)return;svg.classList.add("dim");
+    $$("[data-part]",svg).forEach(g=>g.classList.toggle("hl",g.dataset.part===id));
+    $$("button",chips).forEach(b=>b.setAttribute("aria-pressed",String(b.dataset.p===id)));
+    info.innerHTML=`<b>${list.indexOf(p)+1}. ${esc(p.l)}</b> ${p.i} ${p.s?SL(p.s):""}`;};
+  chips.onclick=e=>{const b=e.target.closest("[data-p]");if(b)pick(b.dataset.p);};
+  svg.addEventListener("click",e=>{const g=e.target.closest("[data-part]");if(g)pick(g.dataset.part);else{svg.classList.remove("dim");$$("[data-part]",svg).forEach(x=>x.classList.remove("hl"));$$("button",chips).forEach(b=>b.setAttribute("aria-pressed","false"));info.innerHTML=idle;}});
+  return pick;
+}
+function diagramCard(title,lede,svgHTML,id){
+  return `<div class="card" style="padding:0;overflow:hidden"><div style="padding:14px 18px 0"><h3>${title}</h3>${lede?`<p class="small muted">${lede}</p>`:""}</div>
+  <div class="dg" style="margin-top:10px"><div class="pic">${svgHTML}</div><div class="side"><div class="partlist" id="${id}Chips"></div><div class="info" id="${id}Info" aria-live="polite"></div></div></div></div>`;
+}
+function stepper(host,n,draw,opt={}){
+  let i=0,timer=null;
+  host.innerHTML=`<div class="stepctl"><div class="row"><button class="btn" type="button" data-a="p" aria-label="ก่อนหน้า">←</button><button class="btn pri" type="button" data-a="play">▶ เล่น</button><button class="btn" type="button" data-a="n" aria-label="ถัดไป">→</button></div><div class="dots">${Array.from({length:n},(_,k)=>`<button type="button" data-k="${k}" aria-label="ขั้น ${k+1}">${k+1}</button>`).join("")}</div></div>`;
+  const stop=()=>{if(timer){clearInterval(timer);timer=null;}$('[data-a="play"]',host).textContent="▶ เล่น";};
+  const go=k=>{i=Math.max(0,Math.min(n-1,k));$$(".dots button",host).forEach((b,j)=>{if(j===i)b.setAttribute("aria-current","step");else b.removeAttribute("aria-current");});$('[data-a="p"]',host).disabled=i===0;$('[data-a="n"]',host).disabled=i===n-1;draw(i);};
+  host.onclick=e=>{const b=e.target.closest("button");if(!b)return;
+    if(b.dataset.k!=null){stop();go(+b.dataset.k);}
+    else if(b.dataset.a==="p"){stop();go(i-1);}else if(b.dataset.a==="n"){stop();go(i+1);}
+    else if(b.dataset.a==="play"){if(timer){stop();return;}if(i===n-1)go(0);b.textContent="❚❚ หยุด";timer=setInterval(()=>{if(i>=n-1){stop();return;}go(i+1);},opt.ms||2600);}
+  };
+  document.addEventListener("visibilitychange",()=>{if(document.hidden)stop();});
+  go(0);return {go,stop};
+}
+/* seg picker: items [{id,l}] → render(id) */
+function seg(host,items,render,start){
+  host.innerHTML=`<div class="seg" role="group">${items.map(x=>`<button type="button" data-id="${x.id}" aria-pressed="false">${x.l}</button>`).join("")}</div>`;
+  const go=id=>{$$("button",host).forEach(b=>b.setAttribute("aria-pressed",String(b.dataset.id===id)));render(id);};
+  host.onclick=e=>{const b=e.target.closest("[data-id]");if(b)go(b.dataset.id);};
+  go(start||items[0].id);return go;
+}
+/* sort game: items [{t,a,w,s}] bins [labels] */
+function sortGame(el,items,bins,opt={}){
+  let order=[...items.keys()].sort(()=>Math.random()-.5),k=0,score=0;const placed=bins.map(()=>[]);
+  function draw(){
+    if(k>=order.length){el.innerHTML=`<div class="sortq"><p class="item">ครบ ${items.length} ข้อ · ถูก ${score} ข้อ</p><div class="bins">${bins.map((b,i)=>`<div><h4>${b}</h4>${placed[i].map(x=>`<span>${x}</span>`).join("")}</div>`).join("")}</div><div class="row"><button class="btn pri" type="button" data-r>เล่นอีกครั้ง</button></div></div>`;$("[data-r]",el).onclick=()=>{order=[...items.keys()].sort(()=>Math.random()-.5);k=0;score=0;placed.forEach(p=>p.length=0);draw();};return;}
+    const it=items[order[k]];
+    el.innerHTML=`<div class="sortq" id="sortq"><p class="small muted">ข้อ ${k+1} / ${items.length} · ถูก ${score}</p><p class="item">${it.t}</p><div class="choices">${bins.map((b,i)=>`<button type="button" data-b="${i}">${b}</button>`).join("")}</div><div id="sortFb" aria-live="polite"></div></div>`;
+    $$(".choices button",el).forEach(b=>b.onclick=()=>{
+      const i=+b.dataset.b,ok=i===it.a;if(ok)score++;placed[it.a].push(it.short||it.t);
+      $$(".choices button",el).forEach(x=>{x.disabled=true;if(+x.dataset.b===it.a)x.classList.add("ok");else if(x===b)x.classList.add("ng");});
+      $("#sortFb",el).innerHTML=`<p class="fb ${ok?"ok":"ng"}"><b>${ok?"ถูกต้อง":"ยังไม่ใช่ · คำตอบคือ "+bins[it.a]}</b> ${it.w} ${it.s?SL(it.s):""}</p><div class="row" style="margin-top:8px"><button class="btn pri" type="button" data-n>${k<order.length-1?"ข้อต่อไป →":"ดูผล"}</button></div>`;
+      $("[data-n]",el).onclick=()=>{k++;draw();};
+    });
+  }
+  draw();
+}
+/* self-test table: cells hidden until tapped */
+function revealTable(el,head,rows,note){
+  el.innerHTML=`<div class="tblwrap"><table class="rt"><thead><tr>${head.map(h=>`<th>${h}</th>`).join("")}</tr></thead><tbody>${rows.map(r=>`<tr><th scope="row">${r[0]}</th>${r.slice(1).map(c=>`<td><button type="button" class="rv" aria-expanded="false"><span class="q">แตะเพื่อดู</span><span class="a">${c}</span></button></td>`).join("")}</tr>`).join("")}</tbody></table></div><div class="row" style="margin-top:10px"><button class="btn" type="button" data-all>เปิดทั้งหมด</button><button class="btn" type="button" data-hide>ซ่อนทั้งหมด (ทดสอบตัวเอง)</button></div>${note||""}`;
+  el.addEventListener("click",e=>{const b=e.target.closest(".rv");if(b){b.setAttribute("aria-expanded",String(b.getAttribute("aria-expanded")!=="true"));}
+    if(e.target.closest("[data-all]"))$$(".rv",el).forEach(x=>x.setAttribute("aria-expanded","true"));
+    if(e.target.closest("[data-hide]"))$$(".rv",el).forEach(x=>x.setAttribute("aria-expanded","false"));});
+}
+/* match game: pairs [{l,r,w,s}] — tap left then right */
+function matchGame(el,pairs,lt,rt){
+  let sel=null,done=0;const R=[...pairs.keys()].sort(()=>Math.random()-.5);
+  el.innerHTML=`<div class="match"><div><p class="small muted">${lt}</p>${pairs.map((p,i)=>`<button type="button" class="mL" data-i="${i}">${p.l}</button>`).join("")}</div><div><p class="small muted">${rt}</p>${R.map(i=>`<button type="button" class="mR" data-i="${i}">${pairs[i].r}</button>`).join("")}</div></div><div class="mfb" aria-live="polite"><p class="small muted">แตะซ้าย 1 อัน แล้วแตะขวาที่คู่กัน</p></div>`;
+  const fb=$(".mfb",el);
+  el.onclick=e=>{const b=e.target.closest("button");if(!b||b.disabled)return;
+    if(b.classList.contains("mL")){$$(".mL",el).forEach(x=>x.classList.toggle("sel",x===b));sel=+b.dataset.i;return;}
+    if(b.classList.contains("mR")){if(sel==null){fb.innerHTML=`<p class="fb hint">เลือกด้านซ้ายก่อน</p>`;return;}
+      const i=+b.dataset.i;
+      if(i===sel){[$(`.mL[data-i="${i}"]`,el),b].forEach(x=>{x.disabled=true;x.classList.add("ok");x.classList.remove("sel");});done++;
+        fb.innerHTML=`<p class="fb ok"><b>ถูกต้อง</b> ${pairs[i].w||""} ${pairs[i].s?SL(pairs[i].s):""}</p>`+(done===pairs.length?`<div class="row" style="margin-top:8px"><button class="btn pri" type="button" data-again>เล่นอีกครั้ง</button></div>`:"");
+        const ag=$("[data-again]",el);if(ag)ag.onclick=e2=>{e2.stopPropagation();matchGame(el,pairs,lt,rt);};sel=null;}
+      else{b.classList.add("ng");setTimeout(()=>b.classList.remove("ng"),600);fb.innerHTML=`<p class="fb ng">ยังไม่ใช่คู่กัน ลองใหม่</p>`;}
+    }};
+}
+
+const RMQ=window.matchMedia?matchMedia("(prefers-reduced-motion: reduce)").matches:false;
+let MOTION=store.get("bc5-motion",!RMQ);
+function pauseSVGs(root){(root.tagName==="svg"?[root]:$$("svg",root)).forEach(s=>{try{MOTION?s.unpauseAnimations():s.pauseAnimations();}catch(e){}});}
+function applyMotion(){document.documentElement.classList.toggle("calm",!MOTION);pauseSVGs(document.body);}
+const motionBox=$("#motionOn"),rmNote=$("#rmNote");
+function setMotion(v){MOTION=v;store.set("bc5-motion",v);if(motionBox)motionBox.checked=v;if(rmNote)rmNote.hidden=v||!RMQ;applyMotion();}
+if(motionBox){motionBox.checked=MOTION;motionBox.onchange=()=>setMotion(motionBox.checked);}
+if(rmNote){rmNote.hidden=MOTION||!RMQ;$("#rmOn").onclick=()=>setMotion(true);}
+window.M12.motion=()=>MOTION;
+function restart(el,cls){if(!el||!MOTION)return;el.classList.remove(cls);void el.offsetWidth;el.classList.add(cls);}
+new MutationObserver(ms=>{const seen=new Set();ms.forEach(m=>{const t=m.target.nodeType===1?m.target:m.target.parentElement;
+  if(!MOTION)m.addedNodes.forEach(n=>{if(n.nodeType===1)pauseSVGs(n);});
+  if(!t||seen.has(t))return;seen.add(t);
+  if(t.classList&&t.classList.contains("info")){const now=performance.now();if(!t._fl||now-t._fl>600){t._fl=now;restart(t,"flash");}}
+  if(t.id==="sortq"||t.id==="tMain"&&t.firstElementChild)restart(t.id==="tMain"?t.firstElementChild:t,"fxin");
+});}).observe(document.body,{childList:true,subtree:true});
+const IO=("IntersectionObserver" in window)?new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add("in");IO.unobserve(e.target);}}),{rootMargin:"0px 0px -6% 0px",threshold:.04}):null;
+const _show=showLab,revealed=new Set();
+window.M12.showLab=function(id){_show(id);const el=built[labCur];if(!el)return;restart(el,"fxin");
+  if(!revealed.has(labCur)&&IO&&MOTION){revealed.add(labCur);[...el.children].forEach((c,i)=>{if(i===0)return;c.classList.add("reveal");c.style.transitionDelay=Math.min(i,4)*40+"ms";IO.observe(c);});}
+  if(!MOTION)pauseSVGs(el);};
+applyMotion();
+
+/* ---------------- router ---------------- */
+let mode="lab";
+window.M12.mode=()=>mode;
+window.M12.examBusy=()=>document.body.classList.contains("xk-lock");
+function setMode(m){
+  mode=m;
+  $$(".modebar [data-mode-go]").forEach(b=>b.setAttribute("aria-selected",String(b.dataset.modeGo===m)));
+  $("#labView").hidden=m!=="lab";$("#tutorView").hidden=m!=="tutor";$("#examView").hidden=m!=="exam";
+  $("#labNav").hidden=m!=="lab";
+  window.M12.fabVis&&window.M12.fabVis();
+}
+function route(){
+  if(window.M12.examBusy()){if(location.hash!=="#exam")history.replaceState(null,"","#exam");return;}
+  const h=location.hash.slice(1);
+  if(h==="tutor"){setMode("tutor");window.M12.renderTutor&&window.M12.renderTutor();}
+  else if(h==="exam"){setMode("exam");}
+  else{setMode("lab");window.M12.showLab(h.startsWith("lab-")?h.slice(4):null);}
+  window.scrollTo(0,0);
+}
+$$(".modebar [data-mode-go]").forEach(b=>b.addEventListener("click",()=>{
+  if(window.M12.examBusy())return;
+  const m=b.dataset.modeGo;const target=m==="lab"?"lab-"+(window.M12.labCur()||window.M12.LABS[0].id):m;
+  if(location.hash==="#"+target)route();else location.hash=target;
+}));
+window.addEventListener("hashchange",route);
+window.M12.route=route;
+if(document.readyState==="loading")document.addEventListener("DOMContentLoaded",route);else setTimeout(route,0);
+})();
+
+
+</script>
+<script>
+(function(){
+"use strict";
+const {$,$$,esc,store,SL,EX}=window.M12;
+const LET=["ก","ข","ค","ง"];
+const shuffle=a=>{a=[...a];for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]];}return a;};
+const plain=s=>String(s).replace(/<[^>]+>/g,"");
+window.M12.LET=LET;window.M12.shuffle=shuffle;window.M12.plain=plain;
+/* ---------------- lessons ---------------- */
+const CH=["เอนไซม์และการจัดกลุ่ม","จลนศาสตร์และปัจจัย","การยับยั้งและการควบคุม","Cofactor & Coenzyme"];
+const L=[
+ {k:"1.1",c:0,title:"เอนไซม์ทำงานอย่างไร",sub:"Ea · active site · lock & key · induced fit",steps:[
+  {t:"ex",h:"หลักการ",s:"2–4",p:["เอนไซม์ = catalyst ในสิ่งมีชีวิต ส่วนใหญ่เป็นโปรตีน · E + S → ES → EP → E + P","ลดพลังงานกระตุ้น (Ea) ช่วยให้ถึงสมดุลเร็วขึ้น · ประสิทธิภาพสูงและจำเพาะ · Ribozyme (RNA) และ Abzyme (antibody) ก็เร่งได้"]},
+  {t:"ex",h:"การจับ E กับ S",s:"5–8",p:["<b>Lock and key</b> (Fischer, 1890): รูปร่างพอดีกัน · <b>Induced fit</b> (Koshland, 1958): S เหนี่ยวนำให้ E เปลี่ยนรูป","ความจำเพาะ: absolute, group, optical (stereochemical), bond · Catalytic power: proximity/orientation, strain/distortion"]},
+  {t:"q",q:"เอนไซม์เร่งปฏิกิริยาได้โดยกลไกหลักใด",o:["ลดพลังงานกระตุ้น (Ea)","เพิ่มพลังงานของผลิตภัณฑ์","เปลี่ยนค่าสมดุลของปฏิกิริยา","เพิ่มพลังงานกระตุ้น (Ea)"],a:0,hint:"ลดเนินพลังงาน",why:"เอนไซม์ลด Ea ทำให้ถึงสมดุลเร็วขึ้น ไม่เปลี่ยนค่าสมดุล",s:"4"},
+  {t:"q",q:"Ribozyme คืออะไร",o:["RNA ที่เร่งปฏิกิริยาได้","Antibody ที่เร่งปฏิกิริยาได้","โปรตีนที่ไม่มี active site","Coenzyme จากวิตามิน"],a:0,hint:"ribo- = RNA",why:"ribozyme เช่น ตัด intron แล้วเชื่อม exon · abzyme = antibody",s:"3"},
+  {t:"sum",pts:["ลด Ea · จำเพาะ · ประสิทธิภาพสูง","Lock & key vs Induced fit","Ribozyme = RNA · Abzyme = antibody"]}]},
+ {k:"1.2",c:0,title:"การเรียกชื่อและ 6 Class",sub:"EC number · Oxido → Ligase",steps:[
+  {t:"ex",h:"การเรียกชื่อ",s:"9",p:["trivial name: urease, pepsin, trypsin (proteolytic มักลงท้าย -in) · systematic: ชื่อ substrate + ปฏิกิริยา + -ase","EC X1.X2.X3.X4 = class.subclass.sub-subclass.substrate · EC 2.7.3.2 = ATP: creatine phosphotransferase"]},
+  {t:"ex",h:"6 Class",s:"11–17",p:["1 Oxidoreductase (redox) · 2 Transferase (ย้ายหมู่) · 3 Hydrolase (ใช้น้ำ)","4 Lyase (ตัดพันธะได้พันธะคู่) · 5 Isomerase (เปลี่ยน isomer) · 6 Ligase (ต่อโมเลกุล ใช้ ATP) — จำ <b>Over The HiLL</b>"]},
+  {t:"q",q:"Lipase และ amylase จัดอยู่ใน class ใด",o:["Hydrolase","Lyase","Transferase","Ligase"],a:0,hint:"ใช้น้ำย่อย",why:"hydrolase: AB + H₂O → AOH + BH",s:"14"},
+  {t:"q",q:"เอนไซม์ใน class 6 (Ligase) ต่างจาก class อื่นอย่างชัดเจนอย่างไร",o:["ใช้พลังงานจาก ATP สร้างพันธะใหม่","ใช้น้ำสลายพันธะ","ย้ายหมู่ฟังก์ชันระหว่างโมเลกุล","เปลี่ยน isomer ของสาร"],a:0,hint:"synthetase",why:"AB + C + ATP → ABC + ADP + Pi",s:"17"},
+  {t:"sum",pts:["EC 4 หลัก: class.subclass.sub-subclass.substrate","Over The HiLL","Ligase ใช้ ATP"]}]},
+ {k:"2.1",c:1,title:"Michaelis-Menten",sub:"Km · Vmax · kcat · Lineweaver-Burk",steps:[
+  {t:"ex",h:"สมการ",s:"18–20",p:["V = Vmax[S]/(Km + [S]) · ที่ [S] = Km → V = Vmax/2","[S] ต่ำ → first order · [S] สูง → zero order (อิ่มตัว)"]},
+  {t:"ex",h:"ความหมายของค่า",s:"21–24",p:["Km ต่ำ = affinity สูง · Vmax = k₂[E<sub>T</sub>] · kcat = Vmax/[E<sub>T</sub>] = turnover number · kcat/Km = ประสิทธิภาพ","Lineweaver-Burk: ตัดแกน y = 1/Vmax · ตัดแกน x = −1/Km"]},
+  {t:"q",q:"เอนไซม์ A มี Km 0.5 mM เอนไซม์ B มี Km 5 mM ข้อใดถูก",o:["A มี affinity ต่อ substrate สูงกว่า B","B มี affinity ต่อ substrate สูงกว่า A","A และ B มี affinity เท่ากัน","Km ไม่เกี่ยวกับ affinity"],a:0,hint:"Km ต่ำ = จับแน่น",why:"Km ต่ำ ใช้ [S] น้อยก็ถึงครึ่ง Vmax",s:"21"},
+  {t:"q",q:"ใน Lineweaver-Burk plot จุดตัดแกน x คือข้อใด",o:["−1/Km","1/Vmax","Km/Vmax","−Km"],a:0,hint:"ค่าลบเสมอ",why:"y = 1/Vmax · x = −1/Km · slope = Km/Vmax",s:"24"},
+  {t:"sum",pts:["[S] = Km → V = Vmax/2","Km ต่ำ affinity สูง","kcat = turnover number"]}]},
+ {k:"2.2",c:1,title:"ปัจจัยและหน่วยวัด",sub:"[S] · [E] · pH · temperature · U · katal",steps:[
+  {t:"ex",h:"ปัจจัย",s:"27–31",p:["[S] และ [E] เพิ่ม V ช่วงแรก แล้วคงที่ · optimum pH (pepsin 1.5–1.6, trypsin 7.8–8.7) · optimum temperature แล้วเสียสภาพ"]},
+  {t:"ex",h:"หน่วย",s:"29",p:["1 U = 1 µmol/min · 1 katal = 1 mol/s · specific activity = U/mg protein บอกความบริสุทธิ์","⚠ เอกสารเขียน 1 kat = 1/60 U ไม่ถูก ที่ถูกคือ 1 U = 1/60 µkat ≈ 16.67 nkat"]},
+  {t:"q",q:"เอนไซม์ใดมี optimum pH ต่ำที่สุดตามเอกสาร",o:["Pepsin","Trypsin","Urease","Lipase (pancreas)"],a:0,hint:"ทำงานในกระเพาะอาหาร",why:"pepsin 1.5–1.6",s:"30"},
+  {t:"q",q:"Specific activity ใช้บอกอะไร",o:["ความบริสุทธิ์ของเอนไซม์","อุณหภูมิที่เหมาะสม","ค่า Km ของเอนไซม์","ชนิดของ inhibitor"],a:0,hint:"unit ต่อ mg protein",why:"ยิ่ง purify สูง specific activity ยิ่งมาก",s:"29"},
+  {t:"sum",pts:["optimum pH / temperature","1 U = µmol/min · kat = mol/s","specific activity = ความบริสุทธิ์"]}]},
+ {k:"3.1",c:2,title:"ตัวยับยั้ง",sub:"competitive · noncompetitive · uncompetitive · irreversible",steps:[
+  {t:"ex",h:"Reversible",s:"33–37",p:["<b>Competitive</b>: แย่ง active site → Km ↑ Vmax เท่าเดิม (แก้ด้วยเพิ่ม [S]) เช่น malonic acid","<b>Noncompetitive</b>: จับ allosteric site → Vmax ↓ Km เท่าเดิม เช่น EDTA, Ag⁺, Pb²⁺ · <b>Uncompetitive</b>: จับ ES → Vmax ↓ Km ↓"]},
+  {t:"ex",h:"Irreversible",s:"38–39",p:["จับด้วย covalent bond ทำลาย active site เช่น iodoacetamide (–SH), DIPF/DFP, sarin, parathion","⚠ สไลด์ 33 และ 36 เขียนผลต่อ Km สลับ ให้ยึดตารางสไลด์ 37"]},
+  {t:"q",q:"Competitive inhibitor มีผลต่อ Km และ Vmax อย่างไร",o:["Km เพิ่มขึ้น Vmax คงเดิม","Km ลดลง Vmax คงเดิม","Km คงเดิม Vmax ลดลง","Km และ Vmax ลดลง"],a:0,hint:"ต้องใช้ S มากขึ้นจึงถึงครึ่ง Vmax",why:"ตารางสไลด์ 37: Km increased (สไลด์ 33 เขียนผิดว่าลดลง)",s:"37"},
+  {t:"q",q:"Uncompetitive inhibitor จับกับอะไร",o:["ES complex เท่านั้น","Free enzyme เท่านั้น","Active site แทน substrate","Substrate อิสระ"],a:0,hint:"un- = ต้องมี S ก่อน",why:"จับ ES จึงลดทั้ง Vmax และ Km",s:"36"},
+  {t:"sum",pts:["Comp: Km↑ Vmax=","Noncomp: Vmax↓ Km=","Uncomp: ทั้งคู่↓ · Irreversible = covalent"]}]},
+ {k:"3.2",c:2,title:"การควบคุมเอนไซม์",sub:"allosteric · feedback · zymogen · isozyme",steps:[
+  {t:"ex",h:"Allosteric & feedback",s:"41–42",p:["effector จับ allosteric site → activator (ดีขึ้น) / inhibitor (ลดลง) · กราฟ sigmoid","end product ยับยั้งเอนไซม์ตัวแรก = feedback inhibition"]},
+  {t:"ex",h:"Zymogen · covalent · isozyme",s:"43–45",p:["pepsinogen (H⁺), trypsinogen (enterokinase), chymotrypsinogen (trypsin) · one-way","glycogen phosphorylase ใช้ phosphorylation · isozyme เช่น LDH 5 ชนิด"]},
+  {t:"q",q:"Trypsinogen ถูกกระตุ้นเป็น trypsin โดยอะไร",o:["Enterokinase","H⁺ (กรดในกระเพาะ)","Pepsin","Chymotrypsin"],a:0,hint:"เอนไซม์ในลำไส้เล็ก",why:"pepsinogen ใช้ H⁺ · chymotrypsinogen ใช้ trypsin",s:"43"},
+  {t:"q",q:"กราฟของ allosteric enzyme มีลักษณะใด",o:["Sigmoid (รูปตัว S)","Hyperbola","เส้นตรงผ่านจุดกำเนิด","รูประฆังคว่ำ"],a:0,hint:"ไม่ใช่ Michaelis-Menten",why:"sigmoid curve",s:"41"},
+  {t:"sum",pts:["allosteric → sigmoid","feedback inhibition","zymogen · isozyme (LDH)"]}]},
+ {k:"4.1",c:3,title:"Cofactor & Coenzyme",sub:"apo + cofactor = holo · วิตามิน B",steps:[
+  {t:"ex",h:"Cofactor",s:"58–62",p:["apoenzyme (inactive) + cofactor = holoenzyme (active) · cofactor = metal ion หรือ coenzyme","prosthetic group = จับแน่น เช่น FAD, biotin"]},
+  {t:"ex",h:"Coenzyme ↔ วิตามิน",s:"63–72",p:["NAD⁺ (B3) · FAD/FMN (B2) · TPP (B1) · PLP (B6) · CoA (B5) · biotin · THF (folic acid) · cobalamin (B12)","หน้าที่: NAD/FAD electron · TPP carbonyl · PLP amino · CoA acyl · biotin carboxyl · THF 1-carbon"]},
+  {t:"q",q:"Coenzyme ใดทำหน้าที่ย้ายหมู่ carboxyl",o:["Biotin (biocytin)","Coenzyme A","PLP","TPP"],a:0,hint:"carboxylation",why:"biotin จับ lysine ด้วย covalent bond",s:"69"},
+  {t:"q",q:"PLP สร้างมาจากวิตามินใด",o:["Vitamin B6","Vitamin B1","Vitamin B2","Vitamin B12"],a:0,hint:"pyridoxal",why:"pyridoxine/pyridoxal/pyridoxamine = B6",s:"67"},
+  {t:"sum",pts:["apo + cofactor = holo","B1 TPP · B2 FAD · B3 NAD · B5 CoA · B6 PLP","biotin carboxyl · THF 1-C"]}]}
+];
+
+const STARS=[["1.1", 0, "Abzyme = antibody ที่เร่งปฏิกิริยาได้"], ["2.1", 0, "เขียนสูตร V = Vmax[S] / (Km + [S]) · Km = [S] ที่ V = Vmax/2"], ["3.1", 0, "Competitive: Vmax เท่าเดิม Km ↑ · Uncompetitive: Vmax ↓ Km ↓ · Noncompetitive: Vmax ↓ Km เท่าเดิม (ตามตารางสไลด์ 37)"], ["3.2", 1, "Zymogen: pepsinogen → pepsin, trypsinogen → trypsin · Isozyme = โครงสร้างต่างกันแต่เร่งปฏิกิริยาเดียวกัน"]];STARS.forEach(([k,i,t])=>{const l=L.find(x=>x.k===k);const ex=l?l.steps.filter(s=>s.t==="ex"):[];if(ex[i])ex[i].star=t;});
+
+
+/* ---------------- AI tutor (sample capability) ---------------- */
+let sample=null,ctl=null;const turns=[];
+const HIDE=["not_granted","unavailable","unsupported","not_served"];
+function errMsg(c){return c==="rate_limited"?"ติวเตอร์ตอบไม่ทันตอนนี้ รอสักครู่แล้วลองใหม่":c==="not_granted"?"ยังไม่ได้อนุญาตให้ใช้ติวเตอร์":c==="cancelled"?"หยุดแล้ว":"ติวเตอร์ตอบไม่สำเร็จ ลองอีกครั้ง";}
+const RULES=`คุณคือติวเตอร์ชีวเคมีของนักศึกษาเภสัชศาสตร์ปี 1 มหาวิทยาลัยสยาม หัวข้อ บทที่ 5 "เอนไซม์" (Enzyme) ของ อ.ปิยนุสร์ น้อยด้วง
+กติกา: ตอบภาษาไทย ใช้ศัพท์เฉพาะเป็นภาษาอังกฤษ กระชับ ไม่เกิน 150 คำเว้นแต่ผู้เรียนขอยาว ใช้ markdown ง่ายๆ ยึดเนื้อหาเอกสาร ถ้าเกินเอกสารให้บอกว่า "ข้อมูลเสริม" ชอบการเปรียบเทียบกับชีวิตจริง
+จุดที่เอกสารผิด ต้องบอกตรงๆ: สไลด์ 33 เขียน competitive ทำให้ Km ลดลง ที่ถูกคือ Km เพิ่ม Vmax คงเดิม (ตรงตารางสไลด์ 37) · สไลด์ 36 สลับ ที่ถูกคือ uncompetitive Vmax และ Km ลดลง, mixed Vmax ลดลง Km เปลี่ยน · สไลด์ 29 "1 kat = 1/60 U" ผิด ที่ถูกคือ 1 U = 1/60 µkat ≈ 16.67 nkat
+เนื้อหาเอกสาร: Ea · E+S→ES→EP→E+P · active site/catalytic site · ribozyme (RNA ตัด intron เชื่อม exon) abzyme (antibody, transition state analog) · ลด Ea ถึงสมดุลเร็ว efficiency specificity · Lock and key (Fischer 1890) Induced fit (Koshland 1958) · specificity: absolute, structural/group, optical/stereochemical, relative/bond · catalytic power proximity/orientation, strain/distortion · ชื่อ trivial (urease pepsin catalase trypsin phosphatase lactase; proteolytic -in) systematic -ase · EC X1.X2.X3.X4 class subclass sub-subclass substrate · EC 2.7.3.2 ATP: creatine phosphotransferase · 6 class: oxidoreductase (dehydrogenase, L-lactate:NAD+ oxidoreductase 1.1.1.27, D-amino acid oxidase 1.4.3.3), transferase (alanine transaminase 2.6.1.2, hexokinase 2.7.1.1, methylmalonyl-CoA carboxytransferase 2.1.3.1), hydrolase (lipase amylase phosphatase 3.1.3.1 pyrophosphatase 3.6.1.1), lyase (ตัด C-C C-S C-N ยกเว้น peptide bond ได้พันธะคู่ histidine decarboxylase 4.1.1.22 pyruvate decarboxylase 4.1.1.1), isomerase (alanine racemase 5.1.1.1, UDP-galactose-4-epimerase), ligase/synthetase ใช้ ATP (glutamine synthetase 6.3.1.2) · Michaelis-Menten V=Vmax[S]/(Km+[S]) steady state · [S] ต่ำ first order, สูง zero order, [S]=Km V=Vmax/2 · Km affinity (ต่ำ=สูง) ไม่ขึ้นกับ [E] เปลี่ยนตาม temp/pH · Vmax=k2[ET] · kcat=Vmax/[ET] turnover number · kcat/Km · Lineweaver-Burk, Eadie-Hofstee, Hanes-Woolf · ปัจจัย [S] [E] pH (pepsin 1.5-1.6, trypsin 7.8-8.7, urease 7, invertase 4.5, lipase pancreas 8, catalase 7) temperature inhibitor activator · unit U µmol/min 25°C, katal mol/s, specific activity U/mg protein · inhibitor reversible competitive (substrate analog, malonic oxalic glutaric oxaloacetic acid กับ succinate dehydrogenase), noncompetitive (allosteric site จับ E และ ES, EDTA Ag+ Pb2+), uncompetitive (ES เท่านั้น), mixed · irreversible covalent (iodoacetamide iodoacetic acid chloroacetophenone p-chloromercuribenzoate จับ -SH; DIPF/DFP sarin tabun parathion TEPP) · activator metal ions Mg Cu K Na, coenzymes NAD NADP FAD PLP TPP · allosteric enzyme sigmoid, allosteric activator/inhibitor, feedback inhibition, feed forward · zymogen pepsinogen(H+) trypsinogen(enterokinase) chymotrypsinogen(trypsin) · glycogen phosphorylase phosphorylation · isozyme LDH 5 ชนิด M H · การแพทย์: arginase cholesterol esterase creatine kinase glycerol-3-P DH uricase glucose oxidase & peroxidase, ยาช่วยย่อย amylase+protease bromelain, รักษา ALL, H. pylori urease · อุตสาหกรรม rennet lactase protease lipase catalase ในชีส, α-amylase glucoamylase pullulanase glucose isomerase ทำ syrup, lipoxygenase ขนมปัง, protease cracker, cellulase pectinase amylase protease tannase เครื่องดื่ม, transglutaminase papain bromelain เนื้อ · apoenzyme + cofactor = holoenzyme · metal ions metalloenzyme · coenzyme cosubstrate prosthetic group · NAD/NADP B3 hydride · FMN/FAD B2 · TPP B1 carbonyl · PLP B6 amino transamination · CoA B5 acyl · biotin carboxyl lysine · THF folic acid 1-carbon · lipoic acid acyl+electron α-keto acid · B12 5'-deoxyadenosylcobalamin cobalt corrin ring methyl`;
+function md(s){
+  const lines=esc(s).replace(/\*\*(.+?)\*\*/g,"<b>$1</b>").split(/\n/);let h="",inl=false;
+  lines.forEach(l=>{const m=l.match(/^\s*[-•*]\s+(.*)/);if(m){if(!inl){h+="<ul>";inl=true;}h+=`<li>${m[1]}</li>`;}else{if(inl){h+="</ul>";inl=false;}if(l.trim())h+=`<p>${l}</p>`;}});
+  if(inl)h+="</ul>";return h||"<p></p>";
+}
+const THINK=`<span class="thinking"><i></i><i></i><i></i></span>`;
+function ctxText(){
+  const m=window.M12.mode&&window.M12.mode();
+  if(m==="lab"){const id=window.M12.labCur(),l=window.M12.LABS.find(x=>x.id===id);const info=document.querySelector(`[data-lab="${id}"] .stinfo`)||[...document.querySelectorAll(`[data-lab="${id}"] [aria-live]`)].find(n=>n.textContent.trim().length>20);return `Explore: ${l?l.t:""}${info?" · บนจอ: "+info.textContent.slice(0,400):""}`;}
+  if(m==="tutor"&&tcur!==null){const st=L[tcur].steps[si];return `Tutor บท ${L[tcur].k} ${L[tcur].title} · ${st.t==="q"?"คำถาม: "+plain(st.q):st.t==="ex"?plain(st.h+" "+st.p.join(" ")).slice(0,500):"สรุป"}`;}
+  return "หน้าแรกของ Tutor";
+}
+function addMsg(cls,html){const m=document.createElement("div");m.className="m "+cls;m.innerHTML=html;$("#msgs").appendChild(m);$("#msgs").scrollTop=1e9;return m;}
+function openChat(){$("#chat").hidden=false;$("#fab").hidden=true;$("#chatCtx").textContent=ctxText().slice(0,60);if(!$("#msgs").children.length)addMsg("a",md("ถามอะไรก็ได้เกี่ยวกับ บทที่ 5 เช่น \"Km ต่ำแปลว่าอะไร\" หรือ \"ขอวิธีจำ inhibitor 3 แบบ\""));setTimeout(()=>$("#chatIn").focus(),50);}
+function closeChat(){$("#chat").hidden=true;fabVis();if(ctl)ctl.abort();}
+function fabVis(){const m=window.M12.mode&&window.M12.mode();$("#fab").hidden=!sample||!$("#chat").hidden||m==="exam";}
+window.M12.fabVis=fabVis;
+$("#fab").onclick=openChat;$("#chatClose").onclick=closeChat;
+const QCH=["อธิบายหน้านี้ให้ง่ายกว่านี้","ขอวิธีจำไม่ให้สับสน","ขอโจทย์ฝึก 1 ข้อ","เกี่ยวกับงานเภสัชยังไง"];
+$("#qchips").innerHTML=QCH.map(c=>`<button type="button">${c}</button>`).join("");
+$("#qchips").onclick=e=>{const b=e.target.closest("button");if(b)ask(b.textContent);};
+$("#compose").onsubmit=e=>{e.preventDefault();const v=$("#chatIn").value.trim();if(v){$("#chatIn").value="";ask(v);}};
+$("#chatIn").addEventListener("keydown",e=>{if(e.key==="Enter"&&!e.shiftKey&&!e.isComposing){e.preventDefault();$("#compose").requestSubmit();}});
+async function ask(q){
+  if(!sample)return;if(ctl)ctl.abort();
+  addMsg("u",esc(q));$("#chatCtx").textContent=ctxText().slice(0,60);
+  turns.push({role:"user",content:`[สิ่งที่ผู้เรียนดูอยู่: ${ctxText()}]\n\nคำถาม: ${q}`});
+  const m=addMsg("a",THINK),sb=$("#sendBtn");sb.textContent="หยุด";sb.type="button";
+  ctl=new AbortController();const my=ctl;sb.onclick=()=>my.abort();
+  try{const{text}=await sample([{role:"user",content:RULES},{role:"assistant",content:"รับทราบครับ"},...turns.slice(-10)],{cache:false,signal:my.signal,onText:({text})=>{m.innerHTML=md(text);$("#msgs").scrollTop=1e9;}});
+    m.innerHTML=md(text);turns.push({role:"assistant",content:text});}
+  catch(e){turns.pop();
+    if(e&&e.code==="cancelled")m.innerHTML=e.text?md(e.text):"<i>หยุดแล้ว</i>";
+    else if(e&&HIDE.includes(e.code)){m.remove();addMsg("note",esc(errMsg(e.code)));if(e.code!=="not_granted"){sample=null;fabVis();}}
+    else m.innerHTML=(e&&e.text?md(e.text):"")+`<p><i>${esc(errMsg(e&&e.code))}</i></p>`;}
+  finally{if(ctl===my)ctl=null;sb.textContent="ส่ง";sb.type="submit";sb.onclick=null;}
+}
+async function explainAgain(box,st,picked){
+  const b=$("button",box),out=$(".ans",box);b.disabled=true;out.hidden=false;out.innerHTML=THINK;
+  const prompt=`${RULES}\n\nผู้เรียนตอบคำถามนี้ผิด ช่วยอธิบายอีกแบบที่ต่างจากเฉลยเดิม ใช้การเปรียบเทียบหรือคิดทีละขั้น ไม่เกิน 120 คำ และชี้ว่าคำตอบที่เลือกผิดตรงไหน\n\nคำถาม: ${plain(st.q)}\nตัวเลือก: ${st.o.map(plain).join(" | ")}\nผู้เรียนเลือก: ${picked.map(i=>plain(st.o[i])).join(", ")}\nคำตอบที่ถูก: ${plain(st.o[st.a])}\nเฉลยเดิม: ${plain(st.why)}`;
+  try{const{text}=await sample(prompt,{onText:({text})=>{out.innerHTML=md(text);}});out.innerHTML=md(text);b.remove();}
+  catch(e){if(e&&HIDE.includes(e.code)){box.remove();if(e.code!=="not_granted"){sample=null;fabVis();}return;}out.innerHTML=esc(errMsg(e&&e.code));b.disabled=false;}
+}
+if(window.claude&&window.claude.use){window.claude.use("sample").then(s=>{if(!s)return;sample=s;fabVis();if(tcur!==null)renderStep();}).catch(()=>{});}
+
+
+/* ---------------- tutor engine ---------------- */
+const tv=$("#tutorView");
+const prog=store.get("bc5-tutor",{done:{},last:null});
+let tcur=null,si=0,qs=null;
+function saveP(){store.set("bc5-tutor",prog);}
+function doneCount(c){return L.filter(l=>l.c===c&&prog.done[l.k]).length;}
+function renderTutor(){
+  const total=L.filter(l=>prog.done[l.k]).length;
+  tv.innerHTML=`<div class="row" style="justify-content:space-between"><div class="vh"><p class="lede">ผ่านแล้ว ${total} / ${L.length} บท</p></div></div>
+  <div class="tlayout"><aside class="index" id="tIndex" aria-label="สารบัญ">
+    <button type="button" data-k="home" ${tcur===null?'aria-current="true"':""}><span class="dot" style="border-color:var(--hema);color:var(--hema)">⌂</span><span><span class="ti">หน้าแรก Tutor</span><span class="ts">ภาพรวมและวิธีเรียน</span></span></button>
+    ${CH.map((c,ci)=>`<h4>บทที่ ${ci+1} · ${esc(c)}</h4>`+L.filter(l=>l.c===ci).map(l=>`<button type="button" data-k="${l.k}" ${tcur!==null&&L[tcur].k===l.k?'aria-current="true"':""}><span class="dot ${prog.done[l.k]?"done":""}">${prog.done[l.k]?"✓":""}</span><span><span class="ti">${l.k} ${esc(l.title)}</span><span class="ts">${esc(l.sub)}</span></span></button>`).join("")).join("")}
+  </aside><div id="tMain"></div></div>`;
+  $("#tIndex").onclick=e=>{const b=e.target.closest("[data-k]");if(!b)return;if(b.dataset.k==="home"){tcur=null;}else{tcur=L.findIndex(l=>l.k===b.dataset.k);si=0;}renderTutor();window.scrollTo({top:0});};
+  if(tcur===null)renderHome();else renderStep();
+}
+function renderHome(){
+  const nx=L.findIndex(l=>!prog.done[l.k]);
+  $("#tMain").innerHTML=`<div class="player"><div class="phead"><span class="k">เริ่มที่นี่</span><h3>ติวเตอร์ เอนไซม์</h3></div><div class="pbody">
+    <div class="tutorline"><div class="av" aria-hidden="true">✦</div><div class="bubble"><p>สวัสดีครับ ผมจะพาเรียน บทที่ 5 ทีละก้าว ตั้งแต่เอนไซม์ทำงานอย่างไร 6 classes จลนศาสตร์ Km Vmax ตัวยับยั้ง ไปจนถึง coenzyme ที่มาจากวิตามิน</p></div></div>
+    
+    <div class="row"><button class="btn pri" type="button" id="tStart">${nx<0?"ทบทวนตั้งแต่บทแรก":"เริ่ม "+L[nx].k+" "+esc(L[nx].title)} →</button>${Object.keys(prog.done).length?`<button class="btn" type="button" id="tReset">ล้างความคืบหน้า</button>`:""}</div>
+    <div class="chcards">${CH.map((c,ci)=>{const n=L.filter(l=>l.c===ci).length,d=doneCount(ci);return `<button type="button" data-c="${ci}"><span class="n">${ci+1}</span><b>${esc(c)}</b><span class="small muted">${d}/${n} บท</span><span class="bar"><i style="width:${d/n*100}%"></i></span></button>`;}).join("")}</div>
+  </div></div>`;
+  $("#tStart").onclick=()=>{tcur=nx<0?0:nx;si=0;renderTutor();};
+  const r=$("#tReset");if(r)r.onclick=()=>{prog.done={};saveP();renderTutor();};
+  $(".chcards").onclick=e=>{const b=e.target.closest("[data-c]");if(!b)return;tcur=L.findIndex(l=>l.c===+b.dataset.c);si=0;renderTutor();};
+}
+function renderStep(){
+  const les=L[tcur],st=les.steps[si],n=les.steps.length;
+  let body="";
+  if(st.t==="ex"){body=`<h3 style="font-size:20px">${st.h} ${SL(st.s)}</h3>${st.p.map(p=>`<p>${p}</p>`).join("")}${st.star?`<div class="starbox"><b>⭐ ออกข้อเขียน</b> ${st.star}</div>`:""}`;}
+  else if(st.t==="sum"){body=`<div class="tutorline"><div class="av" aria-hidden="true">✓</div><div class="bubble"><b>สรุปบท ${les.k}</b><ul class="pts">${st.pts.map(p=>`<li>${p}</li>`).join("")}</ul></div></div>`;}
+  else{
+    if(!qs||qs.k!==les.k+"-"+si){qs={k:les.k+"-"+si,ord:shuffle([...st.o.keys()]),wrong:[],done:false};}
+    body=`<p class="qtxt">${st.q}</p><div class="opts" id="opts">${qs.ord.map((oi,j)=>`<button type="button" data-o="${oi}" class="${qs.done&&oi===st.a?"ok":qs.wrong.includes(oi)?"ng":""}" ${qs.done||qs.wrong.includes(oi)?"disabled":""}><span class="L">${LET[j]}</span><span>${st.o[oi]}</span></button>`).join("")}</div><div id="qfb" aria-live="polite"></div>`;
+  }
+  $("#tMain").innerHTML=`<div class="player"><div class="phead"><span class="k">บท ${les.k} · ขั้น ${si+1}/${n}</span><h3>${esc(les.title)}</h3><div class="pbar"><i style="width:${(si+1)/n*100}%"></i></div></div>
+  <div class="pbody">${body}</div>
+  <div class="pfoot"><button class="btn" type="button" id="tPrev" ${si===0?"disabled":""}>← ย้อน</button><button class="btn pri" type="button" id="tNext">${si===n-1?(tcur===L.length-1?"จบ Tutor ✓":"บทถัดไป →"):"ถัดไป →"}</button></div></div>`;
+  if(st.t==="q")wireQ(st);
+  $("#tPrev").onclick=()=>{si--;qs=null;renderStep();};
+  $("#tNext").onclick=()=>{
+    if(si<n-1){si++;qs=null;renderStep();return;}
+    prog.done[les.k]=true;prog.last=les.k;saveP();
+    if(tcur<L.length-1){tcur++;si=0;}else{tcur=null;}
+    qs=null;renderTutor();window.scrollTo({top:0});
+  };
+  const nb=$("#tNext");if(st.t==="q"&&!qs.done)nb.disabled=true;
+}
+function wireQ(st){
+  const fb=$("#qfb");
+  if(qs.done)fb.innerHTML=`<p class="fb ok"><b>${qs.wrong.length===0?"ถูกต้อง":qs.wrong.length>=2?"เฉลย":"ถูกแล้ว"}</b> ${st.why} ${SL(st.s)}</p>`;
+  else if(qs.wrong.length===1)fb.innerHTML=`<p class="fb hint"><b>คำใบ้</b> ${st.hint}</p>`;
+  $$("#opts button").forEach(b=>b.onclick=()=>{
+    const oi=+b.dataset.o;
+    if(oi===st.a){qs.done=true;}
+    else{qs.wrong.push(oi);if(qs.wrong.length>=2)qs.done=true;}
+    renderStep();
+    if(qs.done&&qs.wrong.length&&sample){const box=document.createElement("div");box.className="aiask";box.innerHTML=`<button class="btn" type="button">ให้ติวเตอร์อธิบายอีกแบบ</button><div class="ans" hidden></div>`;$("#qfb").appendChild(box);$("button",box).onclick=()=>explainAgain(box,st,qs.wrong);}
+  });
+}
+window.M12.renderTutor=()=>{renderTutor();fabVis();};
+})();
+
+
+</script>
+<style id="hub-embed">html.embedded .modebar{display:none!important}html.embedded .tabs:has(#labNav[hidden]){display:none}html.embedded aside.index{top:calc(env(safe-area-inset-top,0px) + 12px);max-height:calc(100vh - 24px)}</style>
+<script src="xk2-bank-s05.js?v=2"></script><script src="exam-kit-8.js"></script>
+<script>(function(){function go(){if(!window.XK||!window.XK_BANK)return;XK.mount({host:"#examView",id:"s05",title:"Enzyme",bank:window.XK_BANK,accent:"#2B7A3E",src:"ชีวเคมี · เอนไซม์ (Enzyme)",hide:[".tabs", "#fab", "#chat", ".hero"]});}if(document.readyState==="loading")document.addEventListener("DOMContentLoaded",go);else go();})();</script>
+<script>window.HLK={"en": ["catalyst", "active site", "catalytic site", "activation energy", "Ea", "Ribozyme", "Abzyme", "Lock and key", "Induced fit", "specificity", "EC", "Oxidoreductase", "Transferase", "Hydrolase", "Lyase", "Isomerase", "Ligase", "Michaelis-Menten", "Km", "Vmax", "kcat", "turnover number", "Lineweaver-Burk", "first order", "zero order", "optimum pH", "optimum temperature", "specific activity", "katal", "inhibitor", "competitive", "noncompetitive", "uncompetitive", "mixed", "irreversible", "allosteric", "allosteric site", "sigmoid", "feedback inhibition", "zymogen", "isozyme", "phosphorylation", "cofactor", "coenzyme", "apoenzyme", "holoenzyme", "prosthetic group", "metalloenzyme", "NAD⁺", "FAD", "TPP", "PLP", "Coenzyme A", "Biotin", "THF"], "th": ["สารตั้งต้น", "ผลิตภัณฑ์", "ตัวยับยั้ง", "พลังงานกระตุ้น"], "css": ".slide{background:none!important;color:var(--muted)!important;opacity:.7;font:500 11px/1.5 var(--font-mono)!important;padding:0!important;margin-left:6px!important}\nheader.hero > .eyebrow,header.hero > h1,header.hero > .sub,header.hero .keyline > span{display:none!important}\nhtml.hub-exam header.hero{display:none!important}\nhtml.hub-exam footer,html.hub-exam .foot{display:none!important}"};</script><script src="hl-kit-3.js"></script>
+</body>
+</html>

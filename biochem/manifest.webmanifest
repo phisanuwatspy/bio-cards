@@ -1,0 +1,30 @@
+{
+ "name": "Biochem 1–5 · เรียนครบในที่เดียว",
+ "short_name": "Biochem 1–5",
+ "description": "ชีวเคมี บท 1–5 · ดู · Explore · Tutor · แผนที่ · สอบ",
+ "lang": "th",
+ "start_url": "./",
+ "scope": "./",
+ "display": "standalone",
+ "orientation": "any",
+ "background_color": "#F3F7F6",
+ "theme_color": "#1F6F6B",
+ "icons": [
+  {
+   "src": "bc-icon-192.png",
+   "sizes": "192x192",
+   "type": "image/png"
+  },
+  {
+   "src": "icon-512.png",
+   "sizes": "512x512",
+   "type": "image/png"
+  },
+  {
+   "src": "icon-maskable-512.png",
+   "sizes": "512x512",
+   "type": "image/png",
+   "purpose": "maskable"
+  }
+ ]
+}

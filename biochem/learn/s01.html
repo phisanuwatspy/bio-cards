@@ -1,0 +1,1181 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+<meta charset="utf-8">
+<script>try{if(window.parent!==window){document.documentElement.classList.add("embedded");if(!window.claude&&window.parent.claude)window.claude=window.parent.claude;}}catch(e){}</script>
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>บทที่ 1 · Introduction to Biochemistry</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Thai+Looped:wght@400;500;600;700&family=IBM+Plex+Mono:wght@500;600&display=swap">
+<style>
+
+/* Layout: hero, one sticky bar (mode switch + chapter chips), one view at a time. Explore = one interactive per chapter, Tutor = index + step card, Exam = timed bank. Single light look matching Slide 11. */
+:root{
+  --bg:#F3F7F6; --surface:#ffffff; --sunk:#E7F0EE; --ink:#1C2A29; --muted:#4F5E5C; --line:#D3E0DD;
+  --hema:#1F6F6B; --eosin:#2F6FA8; --mat:#C2416F; --pat:#3866C2; --spindle:#B97A0C; --plate:#7F86A8;
+  --cyto:#E6EEF5; --nuc:#DCEFEB; --membrane:#B04E7C;
+  --ok:#1C7F57; --ok-soft:#DDF1E7; --bad:#C2363C; --bad-soft:#FBE1E2; --warn:#A86200; --warn-soft:#FCEFD8;
+  --fsh:#2f9e5b; --lh:#3b6fd6; --est:#d18a12; --pro:#8a4fd6; --temp:#d13f3f; --endo:#e88aa6;
+  --on:#ffffff; --grid:rgba(31,111,107,.06);
+  --aC:#4A4F52; --aH:#F4F6F6; --aO:#D2453A; --aN:#3A66C8;
+  --font-display:"IBM Plex Sans Thai Looped","IBM Plex Sans Thai",system-ui,sans-serif;
+  --font-body:"IBM Plex Sans Thai Looped","IBM Plex Sans Thai",system-ui,-apple-system,sans-serif;
+  --font-mono:"IBM Plex Mono",ui-monospace,Menlo,monospace;
+  --font:var(--font-body);
+  color-scheme:light;
+}
+*{box-sizing:border-box}
+[hidden]{display:none!important}
+html{scroll-padding-top:120px}
+body{margin:0;background:var(--bg);color:var(--ink);font:400 16.5px/1.65 var(--font-body);
+  padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px));padding-block:0 110px}
+body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);z-index:30;background:var(--bg)}
+.wrap{max-width:1040px;margin:0 auto}
+h1,h2,h3,h4{font-family:var(--font-display);text-wrap:balance;margin:0;line-height:1.25}
+p{margin:0}
+button{font:inherit;color:inherit}
+b,strong{font-weight:600}
+.en{font-family:var(--font-display);font-weight:600}
+.hero{padding-block:26px 14px;display:grid;gap:8px}
+.eyebrow{font:600 12px/1.4 var(--font-mono);letter-spacing:.08em;text-transform:uppercase;color:var(--muted)}
+.hero h1{font-size:clamp(30px,6.4vw,46px);font-weight:700;letter-spacing:-.01em}
+.hero h1 span{color:var(--eosin)}
+.hero .sub{color:var(--muted);max-width:68ch}
+.keyline{display:flex;flex-wrap:wrap;gap:6px 16px;font:500 12.5px/1.5 var(--font-mono);color:var(--muted)}
+.keyline .x{font-style:italic}
+
+/* sticky bar */
+.tabs{position:sticky;top:env(safe-area-inset-top,0px);z-index:20;background:var(--bg);padding-block:10px;border-bottom:1px solid var(--line);margin-bottom:22px;display:grid;gap:10px}
+.modebar{display:grid;grid-template-columns:repeat(3,1fr);gap:4px;padding:4px;background:var(--sunk);border:1.5px solid var(--line);border-radius:18px}
+.modebar button{font:600 17px/1 var(--font-display);color:var(--muted);background:transparent;border:0;border-radius:14px;padding:13px 6px;cursor:pointer;min-height:46px}
+.modebar button[aria-selected="true"]{background:var(--hema);color:var(--on);box-shadow:0 1px 3px rgba(0,0,0,.15)}
+.modebar button:focus-visible{outline:2px solid var(--hema);outline-offset:2px}
+.subnav{display:flex;gap:8px;overflow-x:auto;scrollbar-width:none;padding:2px 2px 4px}
+.subnav::-webkit-scrollbar{display:none}
+.chip{flex:0 0 auto;font:600 15px/1 var(--font-body);color:var(--muted);background:var(--surface);border:1px solid var(--line);border-radius:999px;padding:10px 14px;cursor:pointer;white-space:nowrap}
+.chip b{font-family:var(--font-mono);font-weight:600;margin-right:6px;color:var(--eosin)}
+.chip[aria-selected="true"]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.chip[aria-selected="true"] b{color:var(--bg);opacity:.75}
+.chip:focus-visible{outline:2px solid var(--hema);outline-offset:2px}
+
+/* generic blocks */
+.view{display:grid;gap:18px}
+.vh{display:grid;gap:6px}
+.vh h2{font-size:clamp(24px,5vw,32px);font-weight:700}
+.vh .lede{color:var(--muted);max-width:70ch}
+.slide{display:inline-block;font:600 12px/1.6 var(--font-mono);color:var(--hema);background:var(--nuc);border-radius:6px;padding:0 7px;margin-left:4px;white-space:nowrap;vertical-align:1px}
+.extra{display:inline-block;font:500 12px/1.6 var(--font-mono);font-style:italic;color:var(--warn);background:var(--warn-soft);border-radius:6px;padding:0 7px;white-space:nowrap;vertical-align:1px}
+.card{background:var(--surface);border:1px solid var(--line);border-radius:18px;padding:18px 20px}
+.card h3{font-size:19px;margin-bottom:6px}
+.muted{color:var(--muted)}
+.small{font-size:14px}
+.grid2{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:14px}
+.grid3{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,220px),1fr));gap:12px}
+ul.pts{margin:6px 0 0;padding-left:20px;display:grid;gap:4px}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;font:600 15px/1.2 var(--font-body);border-radius:12px;border:1.5px solid var(--line);background:var(--surface);color:var(--ink);padding:11px 16px;cursor:pointer;min-height:44px}
+.btn:hover{border-color:var(--hema)}
+.btn.pri{background:var(--hema);border-color:var(--hema);color:var(--on)}
+.btn.pri:hover{filter:brightness(1.08)}
+.btn:disabled{opacity:.45;cursor:not-allowed}
+.btn:focus-visible{outline:2px solid var(--hema);outline-offset:2px}
+.row{display:flex;flex-wrap:wrap;gap:10px;align-items:center}
+.seg{display:inline-flex;gap:3px;padding:3px;border-radius:12px;background:var(--sunk);border:1px solid var(--line);flex-wrap:wrap}
+.seg button{border:0;background:transparent;border-radius:9px;padding:8px 12px;font:600 14px/1.2 var(--font-body);color:var(--muted);cursor:pointer;min-height:38px}
+.seg button[aria-pressed="true"]{background:var(--surface);color:var(--hema);box-shadow:0 1px 3px rgba(0,0,0,.12)}
+.switch{display:inline-flex;align-items:center;gap:8px;font:500 14.5px var(--font-body);cursor:pointer;user-select:none}
+.switch input{width:20px;height:20px;accent-color:var(--hema)}
+
+/* scope (lab stage) */
+.scope{border:1px solid var(--line);border-radius:18px;overflow:hidden;background:
+  linear-gradient(var(--grid) 1px,transparent 1px) 0 0/24px 24px,
+  linear-gradient(90deg,var(--grid) 1px,transparent 1px) 0 0/24px 24px,var(--surface)}
+.scope svg{display:block;width:100%;height:auto}
+.scope svg.mei{max-height:min(50vh,440px);margin:0 auto}
+.scope-foot.stack{display:grid;gap:8px;justify-content:stretch;align-items:stretch}
+svg text{font-family:"IBM Plex Sans Thai Looped","IBM Plex Sans Thai",system-ui,-apple-system,sans-serif}
+.scope-foot{display:flex;flex-wrap:wrap;gap:8px 16px;align-items:center;justify-content:space-between;padding:10px 14px;border-top:1px solid var(--line);background:var(--surface);font-size:14px;color:var(--muted)}
+
+/* meiosis animator */
+.stagebar{display:flex;gap:6px;overflow-x:auto;scrollbar-width:thin;padding:2px 2px 6px}
+.stagebar .grp{display:flex;gap:4px;align-items:center;padding:4px;border-radius:12px;background:var(--sunk);flex:none}
+.stagebar .gl{font:600 11.5px/1.2 var(--font-mono);color:var(--muted);padding:0 6px;writing-mode:horizontal-tb;white-space:nowrap}
+.stagebar button{border:1px solid transparent;background:transparent;border-radius:9px;padding:7px 9px;font:600 13px/1.15 var(--font-body);color:var(--muted);cursor:pointer;white-space:nowrap}
+.stagebar button[aria-current="step"]{background:var(--hema);color:var(--on)}
+.stagebar button:hover:not([aria-current="step"]){border-color:var(--line);color:var(--ink)}
+.mei .ct{transition:transform .95s cubic-bezier(.45,.05,.25,1),opacity .7s}
+.mei .ct rect{transition:fill .8s}
+.mei .fade{transition:opacity .8s,transform .95s cubic-bezier(.45,.05,.25,1)}
+.mei.calm .ct,.mei.calm .fade,.mei.calm .ct rect{transition:none}
+.counts{display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:8px}
+.counts div{background:var(--sunk);border-radius:12px;padding:10px 12px;display:grid;gap:2px}
+.counts span{font-size:12.5px;color:var(--muted);line-height:1.3}
+.counts b{font:700 22px/1.1 var(--font-display);font-variant-numeric:tabular-nums}
+.stinfo h3{font-size:22px}
+.stinfo .tag{font:600 12px/1.4 var(--font-mono);color:var(--eosin);letter-spacing:.05em;text-transform:uppercase}
+.legend{display:flex;flex-wrap:wrap;gap:6px 14px;font-size:13.5px;color:var(--muted)}
+.legend i{display:inline-block;width:14px;height:14px;border-radius:4px;vertical-align:-2px;margin-right:5px}
+.gam{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px}
+.gam div{background:var(--sunk);border-radius:12px;padding:8px;text-align:center;font-size:13px;color:var(--muted)}
+.gam svg{width:100%;height:auto;max-height:90px}
+
+/* sort game & choose */
+.sortq{display:grid;gap:14px}
+.sortq .item{font:600 20px/1.35 var(--font-display)}
+.choices{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,180px),1fr));gap:8px}
+.choices button{border:1.5px solid var(--line);background:var(--surface);border-radius:12px;padding:12px;font:600 15px/1.3 var(--font-body);cursor:pointer;text-align:center;min-height:52px}
+.choices button:hover:not(:disabled){border-color:var(--hema)}
+.choices button.ok{border-color:var(--ok);background:var(--ok-soft)}
+.choices button.ng{border-color:var(--bad);background:var(--bad-soft)}
+.fb{border-radius:12px;padding:10px 14px;font-size:15px}
+.fb.ok{background:var(--ok-soft)}
+.fb.ng{background:var(--bad-soft)}
+.fb.hint{background:var(--warn-soft)}
+.score{font:600 14px var(--font-mono);color:var(--muted)}
+.bins{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,200px),1fr));gap:10px}
+.bins div{border:1px dashed var(--line);border-radius:14px;padding:10px 12px;background:var(--surface);min-height:70px}
+.bins h4{font-size:15px;margin-bottom:6px}
+.bins span{display:inline-block;font-size:13px;background:var(--sunk);border-radius:8px;padding:2px 8px;margin:0 4px 4px 0}
+
+/* compare table */
+table.cmp{width:100%;border-collapse:separate;border-spacing:0;font-size:15px;background:var(--surface);border:1px solid var(--line);border-radius:14px;overflow:hidden}
+table.cmp th,table.cmp td{padding:10px 12px;border-bottom:1px solid var(--line);vertical-align:top;text-align:left}
+table.cmp tr:last-child td{border-bottom:0}
+table.cmp th{background:var(--sunk);font-family:var(--font-display)}
+.tblwrap{overflow-x:auto}
+
+/* flow (gametogenesis) */
+.flow svg{display:block;width:100%;height:auto}
+.flow .node{cursor:pointer}
+.flow .node:focus-visible{outline:none}
+.flow .node:focus-visible circle.hit{stroke:var(--hema);stroke-width:3}
+.flow .node.sel circle.hit{stroke:var(--eosin);stroke-width:3}
+.partlist{display:flex;flex-wrap:wrap;gap:6px}
+.partlist button{border:1.5px solid var(--line);background:var(--surface);border-radius:999px;padding:7px 12px;font:600 14px/1.2 var(--font-body);cursor:pointer}
+.partlist button[aria-pressed="true"]{border-color:var(--eosin);background:var(--cyto);color:var(--eosin)}
+
+/* cycle chart */
+.range{width:100%;accent-color:var(--hema);height:28px}
+.readout{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,230px),1fr));gap:10px}
+.readout div{background:var(--sunk);border-radius:12px;padding:10px 12px}
+.readout span{display:block;font-size:12.5px;color:var(--muted)}
+.readout .lv{display:inline-block;color:#fff;font:600 12.5px/1.7 var(--font-mono);margin:0 2px;}
+.lv{display:inline-block;min-width:54px;font:600 12px/1.6 var(--font-mono);text-align:center;border-radius:6px;padding:0 6px;color:#fff}
+
+
+/* labelled diagrams + steppers */
+.dg{display:grid;grid-template-columns:minmax(0,1.35fr) minmax(0,1fr);gap:0;align-items:stretch}
+.dg .pic{background:var(--surface);display:grid;place-items:center;padding:8px}
+.dg .pic svg{width:100%;height:auto;max-height:min(56vh,460px)}
+.dg .side{border-left:1px solid var(--line);padding:14px 16px;display:grid;gap:10px;align-content:start;background:var(--surface)}
+.dg .side h3{font-size:18px}
+.dg .info{background:var(--sunk);border-radius:12px;padding:10px 12px;font-size:15px;min-height:72px}
+@media (max-width:760px){.dg{grid-template-columns:1fr}.dg .side{border-left:0;border-top:1px solid var(--line)}}
+[data-part]{cursor:pointer;transition:filter .2s,opacity .2s}
+[data-part]:hover{filter:brightness(1.06)}
+svg.dim [data-part]:not(.hl){opacity:.38}
+[data-part].hl{filter:drop-shadow(0 0 5px rgba(209,63,124,.85))}
+.stepctl{display:flex;flex-wrap:wrap;gap:8px;align-items:center;justify-content:space-between}
+.stepctl .dots{display:flex;gap:5px;flex-wrap:wrap}
+.stepctl .dots button{width:30px;height:30px;border-radius:50%;border:1.5px solid var(--line);background:var(--surface);font:600 12.5px/1 var(--font-mono);cursor:pointer}
+.stepctl .dots button[aria-current="step"]{background:var(--hema);border-color:var(--hema);color:#fff}
+.cap{font-size:15.5px}
+.cap b.en{color:var(--hema)}
+.mini{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,230px),1fr));gap:12px}
+.mini .card{display:grid;gap:6px;align-content:start}
+.mini svg{width:100%;height:auto;background:var(--sunk);border-radius:12px}
+.mini ol{margin:0;padding-left:18px;font-size:14px;color:var(--muted)}
+.tl{display:flex;border-radius:12px;overflow:hidden;border:1px solid var(--line)}
+.tl button{border:0;padding:10px 8px;font:600 14px/1.3 var(--font-body);cursor:pointer;color:var(--ink);text-align:center}
+.tl button[aria-pressed="true"]{outline:3px solid var(--hema);outline-offset:-3px}
+.gl3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
+.gl3 div{border-radius:12px;padding:10px;font-size:14px}
+@media (max-width:560px){.gl3{grid-template-columns:1fr}}
+.stepPic svg{display:block;margin:0 auto;width:100%;height:auto;max-height:min(42vh,320px)}
+.tl button{min-width:128px}
+/* asexual loops */
+.loop *{transform-box:fill-box;transform-origin:center}
+.anim .bfL{animation:bfL 4.5s ease-in-out infinite}.anim .bfR{animation:bfR 4.5s ease-in-out infinite}
+@keyframes bfL{0%,22%{transform:translateX(0) scaleX(1)}70%,100%{transform:translateX(-34px) scaleX(.62)}}
+@keyframes bfR{0%,22%{transform:translateX(0) scaleX(1)}70%,100%{transform:translateX(34px) scaleX(.62)}}
+.anim .bud{animation:bud 5s ease-in-out infinite}
+@keyframes bud{0%{transform:translate(0,0) scale(0)}45%{transform:translate(0,0) scale(1)}70%{transform:translate(0,0) scale(1.1)}100%{transform:translate(34px,-26px) scale(1.15)}}
+.anim .frL{animation:frL 4.5s ease-in-out infinite}.anim .frR{animation:frR 4.5s ease-in-out infinite}
+@keyframes frL{0%,30%{transform:translate(0,0) rotate(0)}75%,100%{transform:translate(-20px,8px) rotate(-8deg)}}
+@keyframes frR{0%,30%{transform:translate(0,0) rotate(0)}75%,100%{transform:translate(20px,-8px) rotate(8deg)}}
+.anim .sp{animation:sp 4s ease-out infinite}
+@keyframes sp{0%,15%{transform:translate(0,0);opacity:0}25%{opacity:1}100%{transform:translate(var(--dx),var(--dy));opacity:0}}
+.anim .root{stroke-dasharray:60;stroke-dashoffset:60;animation:root 4.5s ease-out infinite}
+@keyframes root{0%,15%{stroke-dashoffset:60}75%,100%{stroke-dashoffset:0}}
+.anim .tilt{animation:tilt 5s ease-in-out infinite}
+@keyframes tilt{0%,20%{opacity:0}45%,100%{opacity:1}}
+
+
+/* ===== motion layer ===== */
+@keyframes fadeUp{from{opacity:0;transform:translateY(16px)}to{opacity:1;transform:none}}
+@keyframes frameIn{from{opacity:0;transform:scale(.96)}to{opacity:1;transform:none}}
+@keyframes pop{0%{transform:scale(1)}40%{transform:scale(1.05)}100%{transform:scale(1)}}
+@keyframes shake{0%,100%{transform:translateX(0)}20%{transform:translateX(-7px)}40%{transform:translateX(7px)}60%{transform:translateX(-4px)}80%{transform:translateX(4px)}}
+@keyframes flash{0%{box-shadow:0 0 0 3px rgba(209,63,124,.45)}100%{box-shadow:0 0 0 0 rgba(209,63,124,0)}}
+@keyframes glow{0%,100%{filter:drop-shadow(0 0 3px rgba(209,63,124,.55))}50%{filter:drop-shadow(0 0 10px rgba(209,63,124,1))}}
+@keyframes pulse{0%,100%{transform:scale(1)}50%{transform:scale(1.1)}}
+@keyframes bob{0%,100%{transform:translateY(0) rotate(0)}50%{transform:translateY(-5px) rotate(-1.5deg)}}
+@keyframes flowd{to{stroke-dashoffset:-22}}
+@keyframes wob{0%,100%{transform:rotate(-2deg)}50%{transform:rotate(2deg)}}
+@keyframes wig{0%,100%{transform:rotate(-9deg)}50%{transform:rotate(9deg)}}
+@keyframes spin{to{transform:rotate(360deg)}}
+@keyframes popin{from{opacity:0;transform:scale(.3)}to{opacity:1;transform:none}}
+@keyframes toastIn{from{opacity:0;transform:translate(-50%,20px)}to{opacity:1;transform:translate(-50%,0)}}
+@keyframes growin{from{transform:scale(var(--from))}to{transform:none}}
+.growin{animation:growin .9s cubic-bezier(.2,.7,.2,1);transform-box:fill-box;transform-origin:center}
+.fxin{animation:fadeUp .45s cubic-bezier(.2,.7,.2,1) both}
+.reveal{opacity:0;transform:translateY(22px);transition:opacity .6s ease,transform .6s cubic-bezier(.2,.7,.2,1)}
+.reveal.in{opacity:1;transform:none}
+.stepPic>svg.fx,.stepPic>div.fx{animation:frameIn .5s cubic-bezier(.2,.7,.2,1) both}
+.flash{animation:flash .9s ease-out}
+.choices button.ok,.opts button.ok{animation:pop .45s}
+.choices button.ng,.opts button.ng{animation:shake .45s}
+[data-part].hl{animation:glow 1.6s ease-in-out infinite}
+.pulse,.bob,.wob,.wig,.spin,.popin{transform-box:fill-box;transform-origin:center}
+.pulse{animation:pulse 1.6s ease-in-out infinite}
+.bob{animation:bob 3.2s ease-in-out infinite}
+.wob{animation:wob 2.6s ease-in-out infinite}
+.wig{animation:wig .7s ease-in-out infinite;transform-box:view-box}
+.spin{animation:spin 24s linear infinite}
+.popin{animation:popin .5s cubic-bezier(.2,.9,.3,1.3) both}
+.flowline{stroke-dasharray:6 5;animation:flowd 1.1s linear infinite}
+.mei .sp path{stroke-dasharray:420;stroke-dashoffset:420;transition:stroke-dashoffset 1.3s ease}
+.mei .sp.on path{stroke-dashoffset:0}
+.bins span{animation:popin .45s both}
+.btn{transition:transform .12s,filter .15s,border-color .15s}
+.btn:active:not(:disabled){transform:scale(.96)}
+.chip,.partlist button,.seg button,.stagebar button,.qm{transition:background .2s,color .2s,border-color .2s,transform .12s}
+.chip:active,.partlist button:active,.qm:active{transform:scale(.95)}
+.toast{position:fixed;left:50%;bottom:calc(84px + env(safe-area-inset-bottom,0px));transform:translateX(-50%);z-index:90;background:var(--ink);color:#fff;border-radius:999px;padding:10px 18px;font:600 15px var(--font-body);box-shadow:0 10px 30px -10px rgba(0,0,0,.5);animation:toastIn .35s both;pointer-events:none}
+.mswitch{display:inline-flex;align-items:center;gap:8px;font:600 13.5px var(--font-body);color:var(--muted);cursor:pointer}
+.rmnote{display:flex;flex-wrap:wrap;gap:8px 12px;align-items:center;background:var(--warn-soft);border:1px solid #f0d29a;border-radius:14px;padding:10px 14px;font-size:14.5px}
+.rmnote b{color:#8a5200}
+.mswitch input{width:18px;height:18px;accent-color:var(--hema)}
+html.calm *,html.calm *::before,html.calm *::after{animation:none!important;transition:none!important}
+html.calm .reveal{opacity:1;transform:none}
+
+/* tutor */
+.tlayout{display:grid;grid-template-columns:280px minmax(0,1fr);gap:18px;align-items:start}
+aside.index{position:sticky;top:calc(env(safe-area-inset-top,0px) + 140px);display:grid;gap:4px;max-height:calc(100vh - 160px);overflow:auto;padding-bottom:8px}
+aside.index h4{font:600 13px/1.4 var(--font-body);color:var(--muted);margin:10px 4px 2px}
+aside.index button{display:grid;grid-template-columns:24px minmax(0,1fr);gap:8px;align-items:start;text-align:left;border:1px solid transparent;background:transparent;border-radius:12px;padding:8px 10px;cursor:pointer}
+aside.index button:hover{background:var(--surface);border-color:var(--line)}
+aside.index button[aria-current="true"]{background:var(--surface);border-color:var(--hema);box-shadow:inset 3px 0 0 var(--hema)}
+aside.index .dot{width:22px;height:22px;border-radius:50%;border:2px solid var(--line);display:grid;place-items:center;font:700 12px/1 var(--font-mono);color:var(--on);margin-top:1px}
+aside.index .dot.done{background:var(--ok);border-color:var(--ok)}
+aside.index .ti{font:600 14.5px/1.35 var(--font-body)}
+aside.index .ts{display:block;font-size:12.5px;color:var(--muted);line-height:1.35}
+.player{background:var(--surface);border:1px solid var(--line);border-radius:20px;overflow:hidden;display:grid}
+.phead{padding:16px 20px;border-bottom:1px solid var(--line);display:grid;gap:4px}
+.phead .k{font:600 12.5px/1.4 var(--font-mono);color:var(--eosin)}
+.phead h3{font-size:22px}
+.pbar{height:5px;background:var(--sunk);border-radius:3px;overflow:hidden;margin-top:6px}
+.pbar i{display:block;height:100%;background:var(--hema);transition:width .4s}
+.pbody{padding:20px;display:grid;gap:14px;min-height:280px;align-content:start}
+.pbody .ill{background:var(--sunk);border-radius:14px;padding:10px;display:grid;place-items:center}
+.pbody .ill svg{max-width:100%;height:auto;max-height:240px}
+.tutorline{display:grid;grid-template-columns:40px minmax(0,1fr);gap:12px;align-items:start}
+.tutorline .av{width:40px;height:40px;border-radius:50%;background:var(--hema);display:grid;place-items:center;color:#fff}
+.bubble{background:var(--sunk);border-radius:16px;padding:12px 16px;display:grid;gap:8px}
+.qtxt{font:600 18px/1.5 var(--font-display)}
+.opts{display:grid;gap:8px}
+.opts button{display:grid;grid-template-columns:30px minmax(0,1fr);gap:10px;align-items:start;text-align:left;border:1.5px solid var(--line);background:var(--surface);border-radius:12px;padding:11px 14px;cursor:pointer;font:500 15.5px/1.5 var(--font-body)}
+.opts button .L{font:700 14px/1.5 var(--font-mono);color:var(--muted)}
+.opts button:hover:not(:disabled){border-color:var(--hema)}
+.opts button.ok{border-color:var(--ok);background:var(--ok-soft)}
+.opts button.ng{border-color:var(--bad);background:var(--bad-soft)}
+.opts button.pick{border-color:var(--hema);background:var(--nuc)}
+.opts button:disabled{cursor:default}
+.pfoot{display:flex;justify-content:space-between;gap:10px;padding:12px 20px;border-top:1px solid var(--line);background:var(--surface);flex-wrap:wrap}
+.thome{display:grid;gap:14px}
+.chcards{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,200px),1fr));gap:10px}
+.chcards button{border:1px solid var(--line);background:var(--surface);border-radius:16px;padding:14px;text-align:left;cursor:pointer;display:grid;gap:6px}
+.chcards button:hover{border-color:var(--hema)}
+.chcards .n{font:700 26px/1 var(--font-display);color:var(--hema)}
+.chcards .bar{height:5px;background:var(--sunk);border-radius:3px;overflow:hidden}
+.chcards .bar i{display:block;height:100%;background:var(--ok)}
+.aiask{border:1px dashed var(--hema);border-radius:12px;padding:10px 14px;display:grid;gap:8px}
+.aiask .ans{font-size:15px}
+
+/* exam */
+.exsetup{display:grid;gap:14px}
+.exbar{position:sticky;top:calc(env(safe-area-inset-top,0px) + 10px);z-index:15;display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;padding:10px 14px;border-radius:16px;background:var(--surface);border:1px solid var(--line);box-shadow:0 6px 18px -14px rgba(0,0,0,.4)}
+.xcancel{color:var(--bad);border-color:#efc3c5}
+.xcancel:hover{border-color:var(--bad);background:var(--bad-soft)}
+.extime{font:700 20px/1 var(--font-mono);font-variant-numeric:tabular-nums}
+.extime.low{color:var(--bad)}
+.exgrid{display:grid;grid-template-columns:minmax(0,1fr) 260px;gap:16px;align-items:start}
+.expal{position:sticky;top:calc(env(safe-area-inset-top,0px) + 86px);display:grid;gap:10px}
+.qmap{display:grid;grid-template-columns:repeat(6,1fr);gap:6px}
+.qm{position:relative;border:1.5px solid var(--line);background:var(--surface);border-radius:9px;padding:7px 0;font:600 13px/1 var(--font-mono);cursor:pointer;text-align:center}
+.qm.ans{background:var(--nuc);border-color:var(--hema)}
+.qm.cur{outline:2.5px solid var(--eosin);outline-offset:1px}
+.qm.flag::after{content:"";position:absolute;top:3px;right:3px;width:7px;height:7px;border-radius:50%;background:var(--warn)}
+.qm.ok{background:var(--ok-soft);border-color:var(--ok)}
+.qm.ng{background:var(--bad-soft);border-color:var(--bad)}
+.big{font:700 clamp(40px,9vw,56px)/1 var(--font-display);font-variant-numeric:tabular-nums}
+.chrow{display:grid;grid-template-columns:minmax(120px,32%) 1fr 54px;gap:10px;align-items:center;font-size:14px}
+.chrow .bar{height:8px;background:var(--sunk);border-radius:4px;overflow:hidden}
+.chrow .bar i{display:block;height:100%;background:var(--hema)}
+.chrow span:last-child{font:600 13px var(--font-mono);text-align:right}
+.rv{display:grid;gap:10px}
+.rv details{border:1px solid var(--line);border-radius:14px;background:var(--surface)}
+.rv summary{display:grid;grid-template-columns:34px minmax(0,1fr);gap:10px;align-items:start;padding:12px 14px;cursor:pointer;list-style:none;font-size:15px}
+.rv summary::-webkit-details-marker{display:none}
+.rv .mk{font:700 13px/1.6 var(--font-mono);text-align:center;border-radius:7px}
+.rv .mk.ok{background:var(--ok-soft);color:var(--ok)}
+.rv .mk.ng{background:var(--bad-soft);color:var(--bad)}
+.rv .mk.na{background:var(--warn-soft);color:var(--warn)}
+.rv .rvb{padding:0 14px 14px;display:grid;gap:8px}
+.why{font-size:14.5px;background:var(--sunk);border-radius:10px;padding:9px 12px}
+.dialog{position:fixed;inset:0;z-index:80;background:rgba(20,14,35,.45);display:grid;place-items:center;padding:20px}
+.dialog .card{max-width:420px;width:100%;display:grid;gap:12px;box-shadow:0 20px 50px -20px rgba(0,0,0,.5)}
+body.examlock .modebar,body.examlock .subnav,body.examlock .hero,body.examlock .foot{display:none!important}
+body.examlock .tabs{display:none}
+
+.qk{display:grid;gap:4px;text-align:left;cursor:pointer;font:inherit;color:inherit;transition:border-color .2s,transform .15s,box-shadow .2s}
+.qk:hover{border-color:var(--hema);box-shadow:0 8px 22px -16px rgba(31,111,107,.6);transform:translateY(-2px)}
+.qk:active{transform:scale(.98)}
+.qk b{font:700 18px/1.3 var(--font-display)}
+.qkic{font-size:26px;line-height:1}
+.tyb{display:inline-block;font:600 12px/1.6 var(--font-body);border-radius:999px;padding:0 9px;vertical-align:1px;white-space:nowrap}
+.ty-rec{background:var(--sunk);color:var(--muted)}
+.ty-ana{background:#e3edfb;color:#2a5aa8}
+.ty-app{background:#e2f4ea;color:#1c7a4f}
+/* chat */
+.fab{position:fixed;right:max(18px,env(safe-area-inset-right,0px));bottom:calc(18px + env(safe-area-inset-bottom,0px));z-index:40;border:0;border-radius:999px;background:var(--hema);color:#fff;font:600 15px/1 var(--font-body);padding:14px 18px;box-shadow:0 10px 24px -10px rgba(31,111,107,.7);cursor:pointer}
+.chat{position:fixed;right:max(14px,env(safe-area-inset-right,0px));bottom:calc(14px + env(safe-area-inset-bottom,0px));z-index:41;width:min(420px,calc(100vw - 28px));height:min(560px,calc(100vh - 40px));background:var(--surface);border:1px solid var(--line);border-radius:18px;box-shadow:0 24px 60px -24px rgba(0,0,0,.5);display:grid;grid-template-rows:auto minmax(0,1fr) auto auto}
+.chat header{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:12px 14px;border-bottom:1px solid var(--line)}
+.chat header b{font-family:var(--font-display);font-size:16px}
+.chat header span{display:block;font-size:12.5px;color:var(--muted)}
+.msgs{overflow:auto;padding:12px 14px;display:grid;gap:10px;align-content:start}
+.m{border-radius:14px;padding:9px 12px;font-size:15px;line-height:1.6;max-width:92%}
+.m.u{background:var(--hema);color:#fff;justify-self:end}
+.m.a{background:var(--sunk)}
+.m.note{background:var(--warn-soft);font-size:14px}
+.m p{margin:0 0 6px}.m p:last-child{margin:0}
+.m ul{margin:4px 0;padding-left:18px}
+.qchips{display:flex;gap:6px;overflow-x:auto;padding:6px 14px;scrollbar-width:none}
+.qchips button{flex:none;border:1px solid var(--line);background:var(--surface);border-radius:999px;padding:6px 10px;font-size:13px;cursor:pointer}
+.compose{display:flex;gap:8px;padding:10px 14px;border-top:1px solid var(--line)}
+.compose textarea{flex:1;resize:none;border:1px solid var(--line);border-radius:12px;padding:9px 12px;font:inherit;font-size:15px;min-height:44px;max-height:120px}
+.thinking i{display:inline-block;width:7px;height:7px;border-radius:50%;background:var(--muted);margin-right:4px;animation:blink 1.2s infinite}
+.thinking i:nth-child(2){animation-delay:.2s}.thinking i:nth-child(3){animation-delay:.4s}
+@keyframes blink{0%,80%,100%{opacity:.25}40%{opacity:1}}
+.foot{margin-top:30px;color:var(--muted);font-size:13px}
+
+@media (max-width:860px){
+  .tlayout{grid-template-columns:1fr}
+  aside.index{position:static;max-height:none;display:flex;overflow-x:auto;gap:6px;padding-bottom:4px}
+  aside.index h4{display:none}
+  aside.index button{flex:none;grid-template-columns:22px auto;max-width:240px}
+  aside.index .ts{display:none}
+  .exgrid{grid-template-columns:1fr}
+  .expal{position:static}
+  .qmap{grid-template-columns:repeat(10,1fr)}
+}
+@media (max-width:560px){
+  .exbar>.row:last-child{display:grid;grid-template-columns:repeat(3,1fr);width:100%;gap:8px}
+  .exbar>.row:last-child .extime{grid-column:1/-1}
+  .exbar>.row:last-child .btn{padding:10px 6px}
+  body{font-size:16px}
+  .gam{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .qmap{grid-template-columns:repeat(8,1fr)}
+  .card{padding:15px}
+}
+/* ---- Slide 13 additions ---- */
+.view>.card,.view>.grid2,.view>.grid3,.view>.pgrid,.view>p{margin-top:14px}
+.view{display:block}
+.warnbox{margin-top:12px;background:var(--warn-soft);border-radius:12px;padding:10px 14px;font-size:14.5px;line-height:1.6}
+.warnbox b:first-child{color:var(--warn)}
+.pgnav{display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap;margin:26px 0 6px}
+.pgnav .btn{flex-direction:column;align-items:flex-start;gap:2px;min-height:54px;padding:9px 16px;text-decoration:none;max-width:48%}
+.pgnav .btn.pri{margin-left:auto;align-items:flex-end;text-align:right}
+.pgnav small{font-weight:500;font-size:12px;opacity:.8}
+.taxw{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:14px;align-items:center;margin-top:10px}
+.taxw svg{width:100%;height:auto}
+.habw{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);gap:14px;align-items:start}
+.habw .info,.taxw .info{background:var(--sunk);border-radius:12px;padding:12px 14px;min-height:90px;font-size:15px}
+.card>.info{background:var(--sunk);border-radius:12px;padding:12px 14px;font-size:15px}
+@media (max-width:700px){.taxw,.habw{grid-template-columns:1fr}}
+.papaya{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin-top:10px}
+.papaya div{background:var(--sunk);border-radius:12px;padding:8px 10px;display:grid}
+.papaya span{font-size:12.5px;color:var(--muted)}.papaya b{font-size:16px}
+.binom{display:flex;gap:10px;margin:10px 0;font:italic 600 22px/1.2 var(--font-display)}
+.binom span{padding:6px 14px;border-radius:12px;border:2px dashed var(--line)}
+.binom .g{color:var(--hema);border-color:var(--hema)}.binom .s{color:var(--eosin);border-color:var(--eosin)}
+.kings{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:8px;margin-top:10px}
+.kings button{border:2px solid var(--k);background:color-mix(in srgb,var(--k) 8%,#fff);border-radius:14px;padding:10px 6px;cursor:pointer;display:grid;gap:2px;text-align:center;min-height:64px}
+.kings button b{color:var(--k);font:700 15px/1.2 var(--font-display)}.kings button span{font-size:12px;color:var(--muted)}
+.kings button[aria-pressed="true"]{background:var(--k)}.kings button[aria-pressed="true"] b,.kings button[aria-pressed="true"] span{color:#fff}
+@media (max-width:640px){.kings{grid-template-columns:repeat(3,minmax(0,1fr))}.papaya{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.pgrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,240px),1fr));gap:12px}
+.pcard{border-top:5px solid var(--pc)}
+.pcard .pts{margin-top:8px}
+.match{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.match>div{display:grid;gap:8px;align-content:start}
+.match button{border:1.5px solid var(--line);background:var(--surface);border-radius:12px;padding:10px 12px;min-height:48px;font:600 14.5px/1.35 var(--font-body);cursor:pointer;text-align:left}
+.match button.sel{border-color:var(--hema);background:var(--nuc)}
+.match button.ok{border-color:var(--ok);background:var(--ok-soft);opacity:.85}
+.match button.ng{border-color:var(--bad);background:var(--bad-soft)}
+.mfb{margin-top:10px}
+table.rt{width:100%;border-collapse:separate;border-spacing:0 6px;font-size:14.5px}
+table.rt th,table.rt td{text-align:left;vertical-align:top;padding:6px 8px}
+table.rt thead th{font-size:13px;color:var(--muted);font-weight:600}
+table.rt tbody th{width:22%;font-weight:700;background:var(--sunk);border-radius:10px 0 0 10px}
+table.rt.plain tbody td{background:var(--surface);border-bottom:1px solid var(--line)}
+.rv{all:unset;box-sizing:border-box;display:block;width:100%;min-height:40px;padding:8px 10px;border-radius:10px;border:1.5px dashed var(--line);cursor:pointer;background:var(--surface);line-height:1.5}
+.rv .a{display:none}.rv .q{color:var(--muted);font-size:13px}
+.rv[aria-expanded="true"]{border-style:solid;border-color:var(--hema);background:var(--nuc)}
+.rv[aria-expanded="true"] .a{display:inline}.rv[aria-expanded="true"] .q{display:none}
+.rv:focus-visible{outline:2px solid var(--hema);outline-offset:2px}
+.hcol{border-radius:14px;padding:12px;background:color-mix(in srgb,var(--hc) 8%,#fff);border:1.5px solid color-mix(in srgb,var(--hc) 40%,#fff);display:grid;gap:4px}
+.hcol b{color:var(--hc);font:700 17px/1.2 var(--font-display)}
+.hcol .ins{font:700 12.5px/1 var(--font-mono);color:#fff;background:var(--hc);border-radius:6px;padding:4px 8px;justify-self:start}
+.algc{border-radius:16px;border:2px solid var(--ac);padding:14px;background:color-mix(in srgb,var(--ac) 5%,#fff)}
+.algh{display:flex;gap:10px;align-items:center;margin-bottom:10px}
+.algh .dot{width:28px;height:28px;border-radius:50%;background:var(--ac);flex:none}
+.algc em.pg{font-style:normal;display:inline-block;margin:3px 4px 0 0;padding:2px 8px;border-radius:999px;background:var(--surface);border:1px solid var(--line);font-size:13px}
+.bars{display:grid;gap:10px}
+.bar{display:grid;grid-template-columns:minmax(120px,1.1fr) minmax(0,2fr) auto;gap:10px;align-items:center}
+.bl{display:grid}.bl b{font-size:15px}.bl span{font-size:12px;color:var(--muted)}
+.bt{height:18px;border-radius:9px;background:var(--sunk);overflow:hidden}
+.bt i{display:block;height:100%;border-radius:9px;transition:width .8s cubic-bezier(.2,.7,.2,1)}
+.bv{font:600 13px/1 var(--font-mono);white-space:nowrap}
+@media (max-width:520px){.bar{grid-template-columns:1fr auto}.bar .bt{grid-column:1/-1;grid-row:2}}
+.wwflow{display:grid;grid-template-columns:1fr auto 1fr;gap:10px;align-items:stretch;margin-top:10px}
+.ww{border-radius:14px;padding:12px;display:grid;gap:4px;position:relative;overflow:hidden;align-content:start}
+.ww.aer{background:#e6f3fb;border:1.5px solid #9cc8e4}.ww.ana{background:#efe7dc;border:1.5px solid #c9b394}
+.ww .bub{position:relative;height:26px}
+.ww .bub i{position:absolute;bottom:0;width:9px;height:9px;border-radius:50%;background:#fff;border:1px solid #9cc8e4;animation:rise 2.4s linear infinite}
+@keyframes rise{from{transform:translateY(0);opacity:1}to{transform:translateY(-22px);opacity:0}}
+html.calm .ww .bub i{animation:none}
+.wwflow .arr{align-self:center;font-size:13px;color:var(--muted);text-align:center;max-width:90px}
+@media (max-width:640px){.wwflow{grid-template-columns:1fr}.wwflow .arr{max-width:none}}
+ul.pts{margin:6px 0 0;padding-left:20px;display:grid;gap:4px}
+
+.view .card>svg,.view .card>div>svg,#gsPic svg,#gePic svg,#nPic svg,#fmPic svg,#szSvg{max-height:330px}
+.view .habw svg{max-height:300px}
+
+.fflow{display:flex;align-items:center;gap:10px;flex-wrap:nowrap}
+.fbox{border-radius:14px;padding:10px 14px;background:var(--sunk);border:1.5px solid var(--line);display:grid;gap:2px;min-width:0}
+.fbox span{font-size:12px;color:var(--muted)}.fbox b{font-size:15.5px;line-height:1.35}
+.fbox.p{background:color-mix(in srgb,var(--fc) 10%,#fff);border-color:color-mix(in srgb,var(--fc) 45%,#fff)}
+.fprods{display:grid;gap:8px;flex:1;min-width:0}
+.fmic{display:grid;justify-items:center;gap:2px;flex:none}.fmic span{font:700 13px/1 var(--font-body);color:var(--fc)}
+.farr{display:flex;gap:5px;flex:none}.farr i{width:7px;height:7px;border-radius:50%;background:var(--fc);opacity:.25;animation:fdot 1.2s infinite}
+.farr i:nth-child(2){animation-delay:.2s}.farr i:nth-child(3){animation-delay:.4s}
+@keyframes fdot{50%{opacity:1;transform:scale(1.3)}}
+.bob{animation:bobk 1.8s ease-in-out infinite}@keyframes bobk{50%{transform:translateY(-4px)}}
+html.calm .farr i,html.calm .bob{animation:none}
+@media (max-width:640px){.fflow{flex-direction:column;align-items:stretch}.farr{justify-content:center;transform:rotate(90deg);height:14px}.fmic{justify-self:center;align-self:center}}
+
+/* ---- Biochem add-ons ---- */
+.hdot{color:var(--aH);-webkit-text-stroke:1px var(--muted)}
+canvas.mol{display:block;width:100%;background:var(--sunk);border:1px solid var(--line);border-radius:14px;margin-top:10px}
+.m3 .seg{margin-bottom:2px}
+.m3leg{margin-top:8px}
+.m3ctl{margin-top:10px}
+.m3ctl .btn[aria-pressed="true"]{background:var(--ink);border-color:var(--ink);color:#fff}
+.vh2{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap}
+.vt{display:inline-flex;border:1px solid var(--line);border-radius:999px;overflow:hidden;background:var(--surface)}
+.vt button{font:600 14px/1 var(--font-body);border:0;background:transparent;color:var(--muted);padding:8px 14px;cursor:pointer;min-height:36px}
+.vt button[aria-pressed="true"]{background:var(--hema);color:#fff}
+.bstage{display:block;width:100%;height:auto;margin-top:10px}
+.bstage text{font-size:16px;fill:var(--ink)}
+.bstage .ts{font-size:12.5px;fill:var(--muted)}
+.bstage .tb{font-weight:700}
+.bstage .ta{fill:var(--eosin)} .bstage .tg{fill:var(--hema)} .bstage .tbad{fill:var(--bad)}
+.bstage .c{text-anchor:middle} .bstage .e{text-anchor:end}
+.bstage .ln{stroke:var(--ink);stroke-width:2;fill:none;stroke-linecap:round}
+.bstage .lm{stroke:var(--muted);stroke-width:1.5;fill:none}
+.bstage .la{stroke:var(--eosin);stroke-width:3;fill:none;stroke-linecap:round}
+.bstage .lg{stroke:var(--hema);stroke-width:3;fill:none;stroke-linecap:round}
+.bstage .dash{stroke-dasharray:5 5}
+.bstage .fa{fill:var(--eosin)} .bstage .fg{fill:var(--hema)} .bstage .fs{fill:var(--sunk)} .bstage .fsur{fill:var(--surface)} .bstage .fb{fill:var(--bad)}
+.bstage .halo{fill:none;stroke:var(--eosin);stroke-width:3}
+.bstage .badge{fill:var(--eosin)} .bstage .badge-t{fill:#fff;font-size:13px;font-weight:700;text-anchor:middle}
+.bstage [data-s]{opacity:0;transition:opacity .45s ease}
+.bstage [data-s].on{opacity:1}
+.bstage .dim{opacity:.22;transition:opacity .45s ease}
+.bstage .mv{transition:transform .8s cubic-bezier(.4,0,.2,1)}
+html.calm .bstage *{transition:none!important}
+.beakers{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:10px}
+.beaker{background:var(--sunk);border:1px solid var(--line);border-radius:14px;padding:10px 12px}
+.beaker .bl{display:block;margin:0;font-weight:600;font-size:14.5px;line-height:1.45}
+.beaker .ph{margin:2px 0 6px;font-size:15px}
+.beaker .ph b{font-size:24px;color:var(--eosin);font-variant-numeric:tabular-nums}
+.phbar{position:relative;height:10px;border-radius:5px;background:linear-gradient(90deg,#C8423A,#E39A3B,#E8D24A,#7FB04B,#3F8FB8,#4B5BB0,#6A3E9E)}
+.phbar i{position:absolute;top:-4px;width:4px;height:18px;border-radius:2px;background:var(--ink);transition:left .5s ease}
+.phscale{display:flex;justify-content:space-between;font-size:12px;color:var(--muted)}
+.coc{display:grid;grid-template-columns:repeat(auto-fill,minmax(170px,1fr));gap:10px;margin-top:10px}
+.coc button{font:inherit;text-align:left;background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:10px 12px;cursor:pointer;color:var(--ink);min-height:92px}
+.coc .f{font-weight:600;font-size:15.5px;display:block;overflow-wrap:anywhere}
+.coc .b{display:none;font-size:14px;line-height:1.5}
+.coc .h{display:block;font-size:13px;color:var(--muted)}
+.coc button.open{background:var(--cyto);border-color:var(--eosin)}
+.coc button.open .b{display:block}
+.coc button.open .h{display:none}
+.coc .v{color:var(--eosin);font-weight:600}
+.lab3{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,150px),1fr));gap:10px;margin-top:10px}
+.tube{display:grid;justify-items:center;gap:6px;background:var(--sunk);border:1px solid var(--line);border-radius:14px;padding:10px}
+.tube svg{width:56px;height:120px}
+.tube b{font-size:14px}
+.tube span{font-size:12.5px;color:var(--muted);text-align:center;line-height:1.4}
+.calcrow{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin-top:10px}
+.calcrow input[type=range]{flex:1;min-width:180px;accent-color:var(--hema)}
+.calcrow label{font-weight:600}
+.bigv{font:700 28px/1.1 var(--font-display);color:var(--eosin);font-variant-numeric:tabular-nums}
+canvas.kin{display:block;width:100%;margin-top:10px;background:var(--surface);border:1px solid var(--line);border-radius:14px}
+@media (max-width:560px){.beakers{grid-template-columns:1fr}}
+.kleg{display:flex;flex-wrap:wrap;gap:6px 16px;font-size:13px;color:var(--muted);margin:2px 0 6px}
+.kleg i{display:inline-block;width:18px;height:4px;border-radius:2px;vertical-align:middle;margin-right:6px}
+.ecrow{display:flex;align-items:center;justify-content:center;gap:6px;margin:12px 0;font-size:28px;font-weight:700}
+.ecrow button{min-width:56px;height:56px;border-radius:14px;border:1.5px solid var(--line);background:var(--surface);font:inherit;color:var(--ink);cursor:pointer}
+.ecrow button[aria-pressed="true"]{background:var(--hema);color:#fff;border-color:var(--hema)}
+.bstage .tbad{fill:var(--bad)}
+.hero{position:relative}
+.hero .pver{position:absolute;top:10px;right:12px;font-size:11px;color:var(--muted);opacity:.8}
+.hero .srcline{font-size:13px;color:var(--muted);margin-top:6px}
+.starbox{margin-top:12px;padding:10px 12px;border-radius:12px;background:#FFF6D6;border:1px solid #E8C65A;color:#4A3A06;font-size:15px;line-height:1.6}
+.starbox b{color:#7A5A00;margin-right:4px}
+
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header class="hero">
+    <p class="eyebrow">Biochemistry · บท 1</p><span class="pver">V.6 ธ.ค.</span><script>if(window.parent!==window)document.currentScript.previousElementSibling.remove();</script>
+    <h1>Introduction to <span>Biochemistry</span></h1>
+    <p class="sub">ความรู้เบื้องต้นเกี่ยวกับชีวเคมี · น้ำ · กรด เบส บัฟเฟอร์ · ไอโซเมอร์</p>
+    <p class="srcline">ที่มา: ไฟล์ ชีวเคมี · ความรู้เบื้องต้นเกี่ยวกับชีวเคมี · เลขสไลด์ = เลขหน้าในไฟล์ PDF (58 หน้า)</p>
+    <p class="keyline"><span class="x">ข้อมูลเสริม = ไม่อยู่ในเอกสาร เพิ่มเพื่อให้เข้าใจง่ายขึ้น</span><label class="mswitch"><input type="checkbox" id="motionOn" checked>Motion ภาพเคลื่อนไหว</label></p>
+  </header>
+
+  <div class="rmnote" id="rmNote" hidden><span><b>ภาพเคลื่อนไหวถูกปิดอยู่</b> เพราะอุปกรณ์นี้ตั้งค่า “ลดการเคลื่อนไหว” (Reduce Motion) ไว้</span><button class="btn pri" type="button" id="rmOn">เปิดภาพเคลื่อนไหว</button></div>
+  <nav class="tabs" aria-label="เมนู">
+    <div class="modebar" role="tablist" aria-label="โหมด">
+      <button type="button" role="tab" data-mode-go="lab" aria-selected="true">Explore</button>
+      <button type="button" role="tab" data-mode-go="tutor" aria-selected="false">Tutor</button>
+      <button type="button" role="tab" data-mode-go="exam" aria-selected="false">Exam</button>
+    </div>
+    <div class="subnav" id="labNav" role="tablist" aria-label="บทใน Explore"></div>
+  </nav>
+
+  <main>
+    <section id="labView" class="view"></section>
+    <section id="tutorView" class="view" hidden></section>
+    <section id="examView" class="view" hidden></section>
+  </main>
+
+  <p class="foot">อ้างอิงเนื้อหา: เอกสารประกอบการสอนวิชาชีวเคมี ความรู้เบื้องต้นเกี่ยวกับชีวเคมี · อาจารย์ปิยนุสร์ น้อยด้วง · คณะเภสัชศาสตร์ มหาวิทยาลัยสยาม</p>
+</div>
+
+<button class="fab" id="fab" type="button" hidden>ถามติวเตอร์</button>
+<section class="chat" id="chat" hidden aria-label="ถามติวเตอร์">
+  <header><div><b>ติวเตอร์ บทที่ 1</b><span id="chatCtx">หน้าแรก</span></div><button class="btn" id="chatClose" type="button" aria-label="ปิด">ปิด</button></header>
+  <div class="msgs" id="msgs" aria-live="polite"></div>
+  <div class="qchips" id="qchips"></div>
+  <form class="compose" id="compose"><textarea id="chatIn" rows="1" placeholder="พิมพ์คำถาม…" aria-label="คำถาม"></textarea><button class="btn pri" id="sendBtn" type="submit">ส่ง</button></form>
+</section>
+<div class="dialog" id="dlg" hidden><div class="card" role="dialog" aria-modal="true" aria-labelledby="dlgT"><h3 id="dlgT"></h3><p id="dlgB" class="muted"></p><div class="row" id="dlgA"></div></div></div>
+<script src="mol3d-1.js"></script>
+<script>
+(function(){
+"use strict";
+const $=(s,r=document)=>r.querySelector(s), $$=(s,r=document)=>[...r.querySelectorAll(s)];
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const store={get(k,d){try{const v=localStorage.getItem(k);return v?JSON.parse(v):d;}catch(e){return d;}},set(k,v){try{localStorage.setItem(k,JSON.stringify(v));}catch(e){}}};
+const SL=n=>`<span class="slide">สไลด์ ${n}</span>`, EX=`<span class="extra">ข้อมูลเสริม</span>`;
+const WARN=t=>`<p class="warnbox"><b>⚠ ข้อควรรู้</b> ${t}</p>`;
+window.M12={$,$$,esc,store,SL,EX};
+/* ---- shared lab helpers (Biochem) ---- */
+const BUILD={};
+const vh=(h,lede)=>`<div class="vh"><h2>${h}</h2>${lede?`<p class="lede">${lede}</p>`:""}</div>`;
+const NS="http://www.w3.org/2000/svg";
+function sv(tag,attrs,parent,text){const e=document.createElementNS(NS,tag);for(const k in attrs)e.setAttribute(k,attrs[k]);if(text!=null)e.textContent=text;if(parent)parent.appendChild(e);return e;}
+/* show elements whose data-s="a" or "a-b" covers step i; data-dim="k" fades from step k */
+function dsteps(svg,i){
+  $$("[data-s]",svg).forEach(e=>{const p=e.dataset.s.split("-");const lo=+p[0],hi=p.length>1?+p[1]:99;e.classList.toggle("on",i>=lo&&i<=hi);});
+  $$("[data-dim]",svg).forEach(e=>e.classList.toggle("dim",i>=+e.dataset.dim));
+}
+/* step card: svg markup + captions → stepper with info line */
+function stepCard(el,svgHTML,caps,onStep,ms){
+  el.insertAdjacentHTML("beforeend",`${svgHTML}<div class="info stinfo" aria-live="polite"></div><div class="sc-ctl" style="margin-top:10px"></div>`);
+  const svg=el.querySelector("svg"),info=el.querySelector(".stinfo"),ctl=el.querySelector(".sc-ctl");
+  return stepper(ctl,caps.length,i=>{dsteps(svg,i);info.innerHTML=caps[i];if(onStep)onStep(i,svg);},{ms:ms||3200});
+}
+const pick2=(id,on)=>id;
+
+const LABS=[
+  {id:"bio",t:"ชีวเคมีคืออะไร"},
+  {id:"water",t:"น้ำ & แรงยึดเหนี่ยว"},
+  {id:"ph",t:"pH & ทฤษฎีกรด-เบส"},
+  {id:"buffer",t:"บัฟเฟอร์ (Buffer)"},
+  {id:"isomer",t:"ไอโซเมอร์ (Isomer)"},
+  {id:"config",t:"D/L · R/S · 3D"}
+];
+
+/* =========================== 1 · Biochemistry =========================== */
+const BIOM=[
+  {t:"Glucose (กลูโคส)",a:0,w:"น้ำตาลโมเลกุลเดี่ยว เป็นแหล่งพลังงาน"},
+  {t:"Cellulose",a:0,w:"polysaccharide โครงสร้างผนังเซลล์พืช"},
+  {t:"Cholesterol",a:1,w:"steroid จัดเป็นลิพิด"},
+  {t:"Triglyceride",a:1,w:"ester ของ glycerol กับกรดไขมัน 3 สาย"},
+  {t:"Insulin",a:2,w:"ฮอร์โมนที่เป็นโปรตีน"},
+  {t:"Enzyme ส่วนใหญ่",a:2,w:"เอนไซม์ส่วนใหญ่เป็นโปรตีน"},
+  {t:"DNA",a:3,w:"กรดนิวคลีอิก เก็บข้อมูลพันธุกรรม"},
+  {t:"RNA",a:3,w:"กรดนิวคลีอิก"}
+];
+const PRINC=["ชีวโมเลกุลทุกชนิดมีหน้าที่หรือบทบาทต่อสิ่งมีชีวิต","ชีวโมเลกุลที่สกัดออกมาศึกษาในหลอดทดลอง (in vitro) ช่วยบอกโครงสร้างและหน้าที่ในสิ่งมีชีวิต","ชีวโมเลกุลทั่วไปทำงานได้ดีในน้ำ","ชีวโมเลกุลแต่ละชนิดมีอยู่ในสิ่งมีชีวิตปริมาณน้อย","ปฏิกิริยาในสิ่งมีชีวิตเกือบทั้งหมดต้องอาศัยเอนไซม์ (enzyme)","พันธุกรรมและสิ่งแวดล้อมเป็นตัวกำหนดโครงสร้างของชีวโมเลกุล","สิ่งมีชีวิตจะไม่ใช้พลังงานโดยไม่จำเป็น และไม่สะสมชีวโมเลกุลที่ไม่จำเป็น","พฤติกรรมที่ศึกษาในสิ่งมีชีวิตหนึ่ง ใช้กับสิ่งมีชีวิตอื่นที่คล้ายกันได้"];
+BUILD.bio=el=>{
+  el.innerHTML=vh("ชีวเคมี (Biochemistry) คืออะไร",`ศึกษาโครงสร้าง การสร้าง การสลาย และการควบคุมการทำงานของชีวโมเลกุล (biomolecules) — “the chemistry of living systems” ${SL(2)}`)+
+  `<div class="grid2">
+    <div class="card"><h3>2 ส่วนหลัก ${SL(2)}</h3><ul class="pts"><li><b>Biomolecules</b> = โมเลกุลที่ประกอบเป็นสิ่งมีชีวิต</li><li><b>Metabolism</b> = ปฏิกิริยาเคมีในเซลล์และเนื้อเยื่อ</li></ul>
+     <p class="small muted" style="margin-top:8px">เปรียบเทียบ: biomolecules คือ “ตัวละคร” ส่วน metabolism คือ “บทละคร” ที่ตัวละครเล่นด้วยกัน ${EX}</p></div>
+    <div class="card"><h3>อินทรีย์เคมี vs ชีวเคมี ${SL(3)}</h3><div id="ocTbl"></div></div>
+  </div>
+  <div class="card"><h3>ฝึก: จัดชีวโมเลกุลเข้า 4 กลุ่มหลัก ${SL(9)}</h3><p class="small muted">Four major classes of biomolecules</p><div id="bioSort" style="margin-top:8px"></div></div>
+  <div class="card"><h3>หลักการสำคัญของชีวเคมี 8 ข้อ ${SL(4)}</h3><ol class="pts">${PRINC.map(p=>`<li>${p}</li>`).join("")}</ol></div>
+  <div class="card"><h3>สมบัติของชีวโมเลกุล ${SL(8)}</h3><div class="grid3">${[["ขนาด","เล็ก / ใหญ่"],["ประจุ","0 / + / −"],["ความมีขั้ว","มีขั้ว / ไม่มีขั้ว"],["การละลาย","ขึ้นกับพันธะและแรงอ่อนระหว่างชีวโมเลกุลกับตัวทำละลาย"]].map(([a,b])=>`<div class="counts"><div><span>${a}</span><b style="font-size:17px">${b}</b></div></div>`).join("")}</div>
+   <p class="small muted" style="margin-top:8px">ประโยชน์ของชีวเคมี: การแพทย์ การเกษตร การอุตสาหกรรม ${SL(6)}</p></div>`;
+  revealTable($("#ocTbl",el),["","ศึกษาอะไร"],[["อินทรีย์เคมี","โครงสร้างของชีวโมเลกุลขนาดเล็ก เพื่อหาทางสังเคราะห์สารในหลอดทดลอง"],["ชีวเคมี","โครงสร้างของชีวโมเลกุลทั้งเล็กและใหญ่ เพื่อรู้หน้าที่ในสิ่งมีชีวิต และสิ่งมีชีวิตสร้าง/ใช้มันอย่างไร"]]);
+  sortGame($("#bioSort",el),BIOM,["Carbohydrate","Lipid","Protein","Nucleic acid"]);
+};
+
+/* =========================== 2 · Water & bonds =========================== */
+const WATERP=[
+  {id:"o",l:"อะตอม O (δ−)",i:"O ดึงอิเล็กตรอนแรงกว่า H จึงมีประจุลบบางส่วน (δ−) โมเลกุลน้ำเป็นมุมงอ → มีขั้ว (polar)",s:"11"},
+  {id:"h",l:"อะตอม H (δ+)",i:"H มีประจุบวกบางส่วน (δ+) ไปดึงดูดกับ O ของน้ำโมเลกุลอื่น",s:"11"},
+  {id:"hb",l:"พันธะไฮโดรเจน (H-bond)",i:"แรงดึงดูดระหว่าง H (δ+) ของโมเลกุลหนึ่งกับ O (δ−) ของอีกโมเลกุล ทำให้น้ำเกาะกันและละลายสารมีขั้วได้ดี",s:"11"},
+  {id:"ion",l:"น้ำล้อมรอบไอออน",i:"ด้าน O ของน้ำหันเข้าหา Na⁺ ส่วนด้าน H หันเข้าหา Cl⁻ (hydration) เกลือจึงละลายน้ำ",s:"12"}
+];
+const HPH=[
+  {t:"Glucose",a:0,w:"มีหมู่ –OH จำนวนมาก มีขั้ว ละลายน้ำ"},
+  {t:"Na⁺ และ Cl⁻",a:0,w:"ไอออนถูกน้ำล้อมรอบ (hydration)"},
+  {t:"สายไฮโดรคาร์บอนของกรดไขมัน",a:1,w:"ไม่มีขั้ว ไม่ชอบน้ำ"},
+  {t:"Triglyceride (น้ำมัน)",a:1,w:"ส่วนใหญ่ไม่มีขั้ว ไม่ผสมกับน้ำ"},
+  {t:"Phospholipid",a:2,w:"หัวมีขั้ว หางไม่มีขั้ว จัดตัวเป็น micelle / bilayer"},
+  {t:"Polypeptide (โปรตีน)",a:2,w:"เอกสารยกตัวอย่างว่าเป็น amphiphilic"},
+  {t:"Nucleic acid",a:2,w:"เอกสารยกตัวอย่างว่าเป็น amphiphilic"}
+];
+const BONDS=[
+  {t:"Ionic bond (พันธะไอออนิก)",a:0,w:"แรงภายในโมเลกุล ระหว่างอะตอม"},
+  {t:"Covalent bond (พันธะโคเวเลนต์)",a:0,w:"แรงภายในโมเลกุล ใช้อิเล็กตรอนร่วมกัน"},
+  {t:"Coordinate covalent bond",a:0,w:"แรงภายในโมเลกุล อะตอมเดียวให้คู่อิเล็กตรอน"},
+  {t:"Hydrogen bond (พันธะไฮโดรเจน)",a:1,w:"แรงระหว่างโมเลกุล"},
+  {t:"Van der Waals force",a:1,w:"แรงระหว่างโมเลกุล อ่อนที่สุด"},
+  {t:"แรงดึงดูดระหว่างขั้ว (dipole-dipole)",a:1,w:"แรงระหว่างโมเลกุล"}
+];
+function waterSVG(){
+  const mol=(x,y,r,cls)=>`<g transform="translate(${x},${y}) rotate(${r})"><circle r="20" fill="var(--aO)"/><circle cx="-17" cy="15" r="11" fill="var(--aH)" stroke="var(--muted)"/><circle cx="17" cy="15" r="11" fill="var(--aH)" stroke="var(--muted)"/></g>`;
+  return `<svg viewBox="0 0 520 250" class="bstage" role="img" aria-label="โมเลกุลน้ำ">
+  <g data-part="o">${mol(110,90,0)}<text x="110" y="52" class="c tb ta">δ−</text></g>
+  <g data-part="h"><text x="78" y="140" class="c tb tg">δ+</text><text x="142" y="140" class="c tb tg">δ+</text></g>
+  <g data-part="hb">${mol(250,150,-40)}<line x1="128" y1="108" x2="226" y2="140" class="la dash"/><text x="182" y="114" class="c ts">H-bond</text></g>
+  <g data-part="ion"><circle cx="420" cy="125" r="22" fill="#9A7BD6"/><text x="420" y="131" class="c tb" style="fill:#fff">Na⁺</text>
+   ${[[0,-62,180],[60,-10,250],[-58,0,110],[10,62,0]].map(([dx,dy,r])=>mol(420+dx,125+dy,r)).join("")}<text x="420" y="232" class="c ts">ด้าน O หันเข้าหา Na⁺</text></g></svg>`;
+}
+BUILD.water=el=>{
+  el.innerHTML=vh("น้ำ & แรงยึดเหนี่ยว",`น้ำ (H₂O) เป็นโมเลกุลมีขั้ว รูปมุมงอ เป็นทั้งตัวทำละลาย (reactant) และตัวเร่งปฏิกิริยา (catalyst) ${SL(11)}`)+
+  diagramCard("โมเลกุลน้ำและพันธะไฮโดรเจน "+SL("11–12"),"แตะส่วนต่างๆ ของภาพ",waterSVG(),"wat")+
+  `<div class="card"><h3>ฝึก: hydrophilic · hydrophobic · amphiphilic ${SL(13)}</h3><p class="small muted">ชีวโมเลกุลส่วนใหญ่เป็น amphiphilic (มีทั้งส่วนชอบน้ำและไม่ชอบน้ำ)</p><div id="hphSort" style="margin-top:8px"></div></div>
+  <div class="card"><h3>ฝึก: แรงภายในโมเลกุล หรือ ระหว่างโมเลกุล ${SL("14–16")}</h3><div id="bondSort" style="margin-top:8px"></div></div>
+  <div class="card"><h3>เปรียบเทียบกับชีวิตจริง ${EX}</h3><p>Amphiphilic เหมือน<b>ไม้ขีดไฟ</b>: หัว (hydrophilic) ชอบน้ำ ก้าน (hydrophobic) กลัวน้ำ เมื่ออยู่ในน้ำจึงหันหัวออกหาน้ำ ซ่อนก้านไว้ข้างใน = <b>micelle</b></p></div>`;
+  wireParts($("#watChips",el).closest(".dg").querySelector("svg"),$("#watChips",el),$("#watInfo",el),WATERP);
+  sortGame($("#hphSort",el),HPH,["Hydrophilic","Hydrophobic","Amphiphilic"]);
+  sortGame($("#bondSort",el),BONDS,["ภายในโมเลกุล","ระหว่างโมเลกุล"]);
+};
+
+/* =========================== 3 · pH =========================== */
+const FLUID=[["พลาสมา (plasma)","7.4"],["ของเหลวภายในเซลล์","7.4"],["ไซโทซอลเซลล์ตับ","6.9"],["เมทริกซ์ของไลโซโซม","5.5–6.5"],["น้ำย่อยกระเพาะอาหาร","1.5–3.0"],["น้ำย่อยจากตับอ่อน","7.8–8.0"],["น้ำลาย","6.4–7.0"],["ปัสสาวะ","5.0–8.0"]];
+const THEORY=[
+  {l:"Arrhenius",r:"กรดละลายน้ำแตกตัวให้ H⁺ · เบสแตกตัวให้ OH⁻",w:"เช่น HCl → H⁺ + Cl⁻, NaOH → Na⁺ + OH⁻",s:"21"},
+  {l:"Brønsted",r:"กรด = ให้โปรตอน (H⁺) · เบส = รับโปรตอน",w:"ทุกกรดมีคู่เบส (conjugate base) และทุกเบสมีคู่กรด",s:"21"},
+  {l:"Lewis",r:"กรด = รับคู่อิเล็กตรอน · เบส = ให้คู่อิเล็กตรอน",w:"เช่น NH₃ (เบส) ให้คู่ e⁻ แก่ BF₃ (กรด)",s:"21"}
+];
+const STRONG=[
+  {t:"HCl",a:0,w:"กรดแก่ แตกตัวสมบูรณ์"},{t:"H₂SO₄",a:0,w:"กรดแก่"},{t:"HNO₃",a:0,w:"กรดแก่"},
+  {t:"HF",a:1,w:"กรดอ่อน แตกตัวไม่สมบูรณ์"},{t:"CH₃COOH (acetic acid)",a:1,w:"กรดอ่อน"},
+  {t:"NaOH",a:2,w:"เบสแก่"},{t:"KOH",a:2,w:"เบสแก่"}
+];
+BUILD.ph=el=>{
+  el.innerHTML=vh("pH & ทฤษฎีกรด-เบส",`pH = −log[H⁺] · น้ำบริสุทธิ์ [H⁺] = [OH⁻] = 10⁻⁷ M → pH 7 · Kw = 10⁻¹⁴ M² ที่ 25°C ${SL("17–18")}`)+
+  `<div class="card"><h3>เครื่องคำนวณ pH ${SL("17–24")}</h3><p class="small muted">เลือกชนิดสาร แล้วเลื่อนความเข้มข้น (กรดแก่/เบสแก่ แตกตัวสมบูรณ์)</p>
+   <div id="phSeg" style="margin-top:8px"></div>
+   <div class="calcrow"><label for="phExp">ความเข้มข้น = 10<sup id="phExpV">−3</sup> M</label><input type="range" id="phExp" min="1" max="13" step="1" value="3"></div>
+   <div class="calcrow"><div><span class="small muted">pH</span><div class="bigv" id="phOut">3</div></div><div style="flex:1;min-width:200px"><div class="phbar"><i id="phMk"></i></div><div class="phscale"><span>0 กรด</span><span>7 กลาง</span><span>14 เบส</span></div></div></div>
+   <div class="info" id="phInfo" aria-live="polite"></div></div>
+  <div class="card"><h3>pH ของของเหลวในร่างกาย ${SL("19")}</h3><p class="small muted">แตะเพื่อดู แล้วกด “ซ่อนทั้งหมด” เพื่อทดสอบตัวเอง</p><div id="flTbl" style="margin-top:8px"></div></div>
+  <div class="card"><h3>ฝึก: จับคู่ทฤษฎีกรด-เบส ${SL(21)}</h3><div id="thM" style="margin-top:8px"></div></div>
+  <div class="card"><h3>ฝึก: กรดแก่ · กรดอ่อน · เบสแก่ ${SL(22)}</h3><div id="stSort" style="margin-top:8px"></div></div>`;
+  let kind="acid";
+  const exp=$("#phExp",el),out=$("#phOut",el),mk=$("#phMk",el),info=$("#phInfo",el);
+  function upd(){const n=+exp.value;$("#phExpV",el).textContent="−"+n;
+    let ph,txt;
+    if(kind==="acid"){ph=n;txt=`[H⁺] = 10⁻${n} M → pH = −log(10⁻${n}) = <b>${n}</b>`;}
+    else{ph=14-n;txt=`[OH⁻] = 10⁻${n} M → pOH = ${n} → pH = 14 − ${n} = <b>${ph}</b>`;}
+    if(n>=7)txt+=` · ${EX} ความเข้มข้นต่ำมาก น้ำแตกตัวเอง (10⁻⁷ M) จะมีผลมากขึ้น ค่าจริงจะเข้าใกล้ pH 7`;
+    out.textContent=ph;mk.style.left=`calc(${ph/14*100}% - 2px)`;info.innerHTML=txt+` · ${ph<7?"เป็นกรด (pH < 7)":ph>7?"เป็นเบส (pH > 7)":"เป็นกลาง"}`;}
+  seg($("#phSeg",el),[{id:"acid",l:"กรดแก่ เช่น HCl"},{id:"base",l:"เบสแก่ เช่น NaOH"}],id=>{kind=id;upd();});
+  exp.oninput=upd;upd();
+  revealTable($("#flTbl",el),["ของเหลว","pH"],FLUID);
+  matchGame($("#thM",el),THEORY,"ทฤษฎี","นิยาม");
+  sortGame($("#stSort",el),STRONG,["กรดแก่","กรดอ่อน","เบสแก่"]);
+};
+
+/* =========================== 4 · Buffer =========================== */
+BUILD.buffer=el=>{
+  el.innerHTML=vh("บัฟเฟอร์ (Buffer)",`สารละลายที่ต้านการเปลี่ยน pH เมื่อเติมกรดหรือเบส ประกอบด้วย กรดอ่อน + เกลือของกรดอ่อน หรือ เบสอ่อน + เกลือของเบสอ่อน ${SL(26)}`)+
+  `<div class="card"><h3>ทดลอง: น้ำเปล่า vs buffer ${SL("26–28")}</h3><p class="small muted">กดเติมกรดหรือเบส แล้วดูว่า pH ฝั่งไหนเปลี่ยนมากกว่า · ตัวเลขเป็นแบบจำลอง ${EX}</p>
+   <div class="beakers"><div class="beaker"><label class="bl">น้ำบริสุทธิ์</label><svg viewBox="0 0 200 150" id="bw" class="bstage" aria-label="บีกเกอร์น้ำ"></svg><p class="ph">pH <b id="phw">7.00</b></p><div class="phbar"><i id="mw"></i></div></div>
+   <div class="beaker"><label class="bl">Buffer CH₃COOH / CH₃COO⁻ (pKa 4.76)</label><svg viewBox="0 0 200 150" id="bb" class="bstage" aria-label="บีกเกอร์บัฟเฟอร์"></svg><p class="ph">pH <b id="phb">4.76</b></p><div class="phbar"><i id="mb"></i></div></div></div>
+   <p class="small muted" style="margin-top:8px"><span style="color:var(--eosin)">●</span> HA &nbsp; <span style="color:var(--hema)">○</span> A⁻ &nbsp; <span style="color:var(--bad)">●</span> H⁺ ที่เกิน &nbsp; <span style="color:var(--pat)">●</span> OH⁻ ที่เกิน</p>
+   <div class="info" id="bufInfo" aria-live="polite"></div>
+   <div class="row" style="margin-top:10px"><button class="btn" type="button" id="addH">+ เติม H⁺ (กรด)</button><button class="btn" type="button" id="addOH">+ เติม OH⁻ (เบส)</button><button class="btn" type="button" id="bufR">เริ่มใหม่</button></div></div>
+  <div class="card"><h3>Henderson-Hasselbalch ${SL(25)}</h3><p class="lede" style="margin:0">pH = pKa + log ( [A⁻] / [HA] )</p>
+   <div class="calcrow"><label for="hhR">[A⁻] : [HA] = <span id="hhV">1 : 1</span></label><input type="range" id="hhR" min="-2" max="2" step="1" value="0"></div>
+   <div class="info" id="hhInfo" aria-live="polite"></div>
+   ${WARN("buffer มีประสิทธิภาพสูงสุดเมื่อ [A⁻] = [HA] หรือ [salt] = [acid] → pH = pKa "+SL(28))}</div>
+  <div class="card"><h3>ระบบควบคุม pH ในพลาสมา ${SL(29)}</h3><div class="grid3">${[["1 · บัฟเฟอร์เคมี","ทำงานทันที"],["2 · ระบบหายใจ","ขับ CO₂ ออกทางลมหายใจ"],["3 · ไต","กำจัด H⁺ ทางปัสสาวะ"]].map(([a,b])=>`<div class="counts"><div><b style="font-size:17px">${a}</b><span>${b}</span></div></div>`).join("")}</div>
+   <svg viewBox="0 0 520 120" class="bstage" role="img" aria-label="ช่วง pH เลือด">${[[6.6,"เสียชีวิต","var(--bad)"],[7.0,"acidosis","var(--warn)"],[7.4,"ปกติ","var(--ok)"],[7.8,"alkalosis","var(--warn)"],[8.2,"เสียชีวิต","var(--bad)"]].map(([p,t,c])=>{const x=40+(p-6.6)/1.6*440;return `<circle cx="${x}" cy="50" r="12" fill="${c}"/><text x="${x}" y="28" class="c tb">${p.toFixed(1)}</text><text x="${x}" y="86" class="c ts">${t}</text>`;}).join("")}<line x1="40" y1="50" x2="480" y2="50" class="lm" style="stroke-width:3"/>${[[6.6,"var(--bad)"],[7.0,"var(--warn)"],[7.4,"var(--ok)"],[7.8,"var(--warn)"],[8.2,"var(--bad)"]].map(([p,c])=>`<circle cx="${40+(p-6.6)/1.6*440}" cy="50" r="10" fill="${c}"/>`).join("")}<text x="260" y="112" class="c ts">pH ของเลือด · [H⁺] ปกติ 40 nmol/L</text></svg></div>
+  <div class="card"><h3>เปรียบเทียบกับชีวิตจริง ${EX}</h3><p>Buffer เหมือน<b>ฟองน้ำ</b>: A⁻ คอยซับ H⁺ ที่หกลงมา ส่วน HA คอยปล่อย H⁺ ไปจับ OH⁻ จนกว่าฟองน้ำจะอิ่ม (หมด buffer capacity) pH ถึงจะเปลี่ยนแรง</p></div>`;
+  const bw=$("#bw",el),bb=$("#bb",el),info=$("#bufInfo",el);const pKa=4.76;let s;
+  const beaker=g=>{g.innerHTML=`<path d="M30 12 L30 128 Q30 140 42 140 L158 140 Q170 140 170 128 L170 12" class="ln" style="stroke-width:2.5"/><rect x="33" y="40" width="134" height="97" rx="6" fill="var(--surface)"/>`;};
+  const gp=k=>[48+(k%7)*17.5,58+Math.floor(k/7)*19];
+  const phW=()=>{const n=s.wH-s.wOH;return n>0?3-Math.log10(n):n<0?11+Math.log10(-n):7;};
+  const phB=()=>s.exH>0?3-Math.log10(s.exH):s.exOH>0?11+Math.log10(s.exOH):pKa+Math.log10(Math.max(s.A,.5)/Math.max(s.HA,.5));
+  function draw(){beaker(bw);beaker(bb);
+    const n=s.wH-s.wOH;for(let k=0;k<Math.min(Math.abs(n),28);k++){const[x,y]=gp(k);sv("circle",{cx:x,cy:y,r:5,fill:n>0?"var(--bad)":"var(--pat)"},bw);}
+    let k=0;for(let j=0;j<s.HA;j++){const[x,y]=gp(k++);sv("circle",{cx:x,cy:y,r:6,fill:"var(--eosin)"},bb);}
+    for(let j=0;j<s.A;j++){const[x,y]=gp(k++);sv("circle",{cx:x,cy:y,r:5,fill:"none",stroke:"var(--hema)","stroke-width":2.5},bb);}
+    const ex=s.exH||s.exOH;for(let j=0;j<Math.min(ex,8);j++){const[x,y]=gp(k++);sv("circle",{cx:x,cy:y,r:4,fill:s.exH?"var(--bad)":"var(--pat)"},bb);}
+    const a=phW(),b=phB();$("#phw",el).textContent=a.toFixed(2);$("#phb",el).textContent=b.toFixed(2);
+    $("#mw",el).style.left=`calc(${a/14*100}% - 2px)`;$("#mb",el).style.left=`calc(${b/14*100}% - 2px)`;}
+  function reset(){s={wH:0,wOH:0,HA:10,A:10,exH:0,exOH:0};draw();info.innerHTML="เริ่มต้น: HA และ A⁻ เท่ากัน → pH = pKa จุดที่ต้านได้ดีที่สุด";}
+  $("#addH",el).onclick=()=>{if(s.wH-s.wOH>=12&&s.exH>=6)return;s.wH++;
+    if(s.exOH>0){s.exOH--;info.innerHTML="H⁺ ไปจับ OH⁻ ที่เกินอยู่กลายเป็นน้ำ";}
+    else if(s.A>0){s.A--;s.HA++;info.innerHTML="เติม H⁺: น้ำเปล่า pH ร่วงทันที · ใน buffer <b>A⁻ + H⁺ → HA</b> pH เปลี่ยนนิดเดียว";}
+    else{s.exH++;info.innerHTML="A⁻ หมดแล้ว (เกิน buffer capacity) H⁺ ที่เติมเพิ่มทำให้ pH ตกเร็ว";}draw();};
+  $("#addOH",el).onclick=()=>{if(s.wOH-s.wH>=12&&s.exOH>=6)return;s.wOH++;
+    if(s.exH>0){s.exH--;info.innerHTML="OH⁻ ไปจับ H⁺ ที่เกินอยู่กลายเป็นน้ำ";}
+    else if(s.HA>0){s.HA--;s.A++;info.innerHTML="เติม OH⁻: <b>HA + OH⁻ → H₂O + A⁻</b> pH ขึ้นนิดเดียว";}
+    else{s.exOH++;info.innerHTML="HA หมดแล้ว (เกิน buffer capacity) OH⁻ ที่เติมเพิ่มทำให้ pH ขึ้นเร็ว";}draw();};
+  $("#bufR",el).onclick=reset;reset();
+  const hh=$("#hhR",el);const R=["1 : 100","1 : 10","1 : 1","10 : 1","100 : 1"];
+  hh.oninput=()=>{const v=+hh.value;$("#hhV",el).textContent=R[v+2];const ph=pKa+v;
+    $("#hhInfo",el).innerHTML=`pH = 4.76 + log(${R[v+2].replace(" : ","/")}) = 4.76 ${v>=0?"+":"−"} ${Math.abs(v)} = <b>${ph.toFixed(2)}</b>${v===0?" · ตรงกับ pKa ต้านได้ทั้งกรดและเบสเท่ากัน":v>0?" · A⁻ มากกว่า รับกรดได้ดี แต่รับเบสได้น้อย":" · HA มากกว่า รับเบสได้ดี แต่รับกรดได้น้อย"}`;};
+  hh.oninput();
+};
+
+/* =========================== 5 · Isomer =========================== */
+const ISOP=[
+  {id:"str",l:"Structural isomer",i:"สูตรโมเลกุลเหมือนกัน แต่อะตอมต่อกันต่างกัน แบ่งเป็น carbon skeleton · ตำแหน่งหมู่แทนที่ · หมู่ฟังก์ชัน",s:"30"},
+  {id:"ste",l:"Stereoisomer",i:"อะตอมต่อกันเหมือนกันทุกอย่าง ต่างกันที่การจัดตัวในที่ว่าง (3 มิติ)",s:"34"},
+  {id:"ena",l:"Enantiomer",i:"เป็นภาพในกระจกซึ่งกันและกันและซ้อนทับไม่ได้ (non-superimposable) สมบัติกายภาพ/เคมีเหมือนกัน แต่บิดแสงโพลาไรซ์ทิศตรงข้าม",s:"35–36"},
+  {id:"dia",l:"Diastereomer",i:"stereoisomer ที่ไม่เป็นภาพในกระจกซึ่งกันและกัน สมบัติกายภาพต่างกัน",s:"37"},
+  {id:"geo",l:"Geometric (cis/trans)",i:"เกิดเพราะพันธะคู่หมุนอิสระไม่ได้ · cis = หมู่ใหญ่ด้านเดียวกัน · trans = คนละด้าน",s:"52"}
+];
+function isoTree(){
+  const box=(x,y,w,t,part,c)=>`<g data-part="${part}"><rect x="${x-w/2}" y="${y-20}" width="${w}" height="40" rx="12" fill="${c||"var(--surface)"}" stroke="var(--line)" stroke-width="1.5"/><text x="${x}" y="${y+6}" class="c tb">${t}</text></g>`;
+  return `<svg viewBox="0 0 560 250" class="bstage" role="img" aria-label="แผนผังประเภทไอโซเมอร์">
+   <line x1="280" y1="46" x2="140" y2="98" class="lm"/><line x1="280" y1="46" x2="420" y2="98" class="lm"/>
+   <line x1="420" y1="138" x2="330" y2="190" class="lm"/><line x1="420" y1="138" x2="510" y2="190" class="lm"/><line x1="330" y1="230" x2="330" y2="230" class="lm"/>
+   ${box(280,30,140,"Isomer","",`var(--sunk)`)}${box(140,118,200,"Structural","str")}${box(420,118,170,"Stereoisomer","ste")}
+   ${box(330,210,160,"Enantiomer","ena")}${box(500,210,110,"Diastereomer","dia")}
+   <text x="500" y="244" class="c ts">รวม cis/trans</text></svg>`;
+}
+const MOLS=[{id:"g3",l:"Glyceraldehyde",n:1,i:"มี asymmetric C 1 ตัว (C2)"},{id:"t4",l:"Aldotetrose",n:2,i:"มี asymmetric C 2 ตัว (C2, C3)"},{id:"p5",l:"Aldopentose",n:3,i:"มี asymmetric C 3 ตัว"},{id:"h6",l:"Aldohexose (glucose)",n:4,i:"มี asymmetric C 4 ตัว (C2–C5)"}];
+const ISOM=[
+  {l:"Enantiomer",r:"ภาพในกระจก ซ้อนทับกันไม่ได้",s:"35"},
+  {l:"Diastereomer",r:"stereoisomer ที่ไม่ใช่ภาพในกระจก",s:"37"},
+  {l:"Racemic mixture",r:"enantiomer ผสมกันเท่ากัน ไม่บิดแสง",s:"39"},
+  {l:"Meso compound",r:"มี chiral C แต่มีระนาบสมมาตรภายใน ไม่บิดแสง",s:"40"},
+  {l:"Conformation",r:"รูปร่างเปลี่ยนจากการหมุนรอบพันธะเดี่ยว",s:"53"}
+];
+BUILD.isomer=el=>{
+  el.innerHTML=vh("ไอโซเมอร์ (Isomer)",`ไอโซเมอริซึม = สารที่มีสูตรโมเลกุลเหมือนกัน แต่สูตรโครงสร้างต่างกัน ${SL(32)}`)+
+  diagramCard("ประเภทของไอโซเมอร์ "+SL("30–37"),"แตะกล่องเพื่ออ่าน",isoTree(),"iso")+
+  `<div class="card"><h3>นับจำนวนไอโซเมอร์ = 2ⁿ ${SL(32)}</h3><p class="small muted">n = จำนวน asymmetric (chiral) carbon คือ C ที่จับหมู่ 4 หมู่ไม่ซ้ำกัน</p><div id="cntSeg" style="margin-top:8px"></div>
+   <div class="calcrow"><div><span class="small muted">n</span><div class="bigv" id="cntN">1</div></div><div><span class="small muted">2ⁿ</span><div class="bigv" id="cntI">2</div></div><div class="info" id="cntInfo" style="flex:1;min-width:200px"></div></div></div>
+  <div class="card"><h3>ฝึก: จับคู่คำศัพท์ ${SL("35–53")}</h3><div id="isoM" style="margin-top:8px"></div></div>
+  <div class="card"><h3>Chair vs Boat form ${SL("53–54")}</h3><p>วงแหวน 6 เหลี่ยมเกิดได้ 2 conformation · <b>chair form เสถียรกว่า boat form</b> เพราะอะตอมเบียดกันน้อยกว่า</p><p class="small muted" style="margin-top:6px">ดู chair form แบบ 3D ได้ใน บทที่ 2 (D-Glucose) ${EX}</p></div>
+  <div class="card"><h3>เปรียบเทียบกับชีวิตจริง ${EX}</h3><p>Enantiomer เหมือน<b>มือซ้ายกับมือขวา</b>: ส่องกระจกแล้วเหมือนกัน แต่วางซ้อนกันไม่ได้ ถุงมือข้างขวาจึงใส่มือซ้ายไม่พอดี — receptor ในร่างกายก็ “เลือกมือ” แบบนี้</p></div>`;
+  wireParts($("#isoChips",el).closest(".dg").querySelector("svg"),$("#isoChips",el),$("#isoInfo",el),ISOP);
+  seg($("#cntSeg",el),MOLS.map(m=>({id:m.id,l:m.l})),id=>{const m=MOLS.find(x=>x.id===id);$("#cntN",el).textContent=m.n;$("#cntI",el).textContent=2**m.n;$("#cntInfo",el).innerHTML=`${m.i} → 2<sup>${m.n}</sup> = <b>${2**m.n}</b> isomer`;});
+  matchGame($("#isoM",el),ISOM,"คำศัพท์","ความหมาย");
+};
+
+/* =========================== 6 · Configuration =========================== */
+const PRIO=[
+  {t:"–OH",a:0,w:"O (เลขอะตอม 8) ติด chiral C โดยตรง"},
+  {t:"–CHO",a:1,w:"C ที่มี C=O นับเหมือนจับ O 2 ตัว จึงชนะ –CH₂OH"},
+  {t:"–CH₂OH",a:2,w:"C ที่จับ O 1 ตัว"},
+  {t:"–H",a:3,w:"เลขอะตอมน้อยที่สุด"}
+];
+function rsSVG(){
+  return `<svg viewBox="0 0 400 240" class="bstage" role="img" aria-label="R S configuration"><defs><marker id="arA1" viewBox="0 0 10 10" refX="7" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 0L10 5L0 10z" fill="var(--eosin)"/></marker></defs>
+  <circle cx="200" cy="125" r="26" class="halo" data-s="0-0"/>
+  <line x1="200" y1="125" x2="200" y2="50" class="ln"/><line x1="200" y1="125" x2="292" y2="172" class="ln"/><line x1="200" y1="125" x2="108" y2="172" class="ln"/><line x1="200" y1="125" x2="166" y2="112" class="ln dash"/>
+  <circle cx="200" cy="125" r="15" class="fs"/><text x="200" y="131" class="c tb">C</text>
+  <text x="200" y="38" class="c tb">OH</text><text x="322" y="190" class="c tb">CHO</text><text x="76" y="190" class="c tb">CH₂OH</text><text x="152" y="113" class="c">H</text>
+  <g data-s="1"><circle cx="232" cy="32" r="11" class="badge"/><text x="232" y="37" class="badge-t">1</text><circle cx="358" cy="184" r="11" class="badge"/><text x="358" y="189" class="badge-t">2</text><circle cx="30" cy="184" r="11" class="badge"/><text x="30" y="189" class="badge-t">3</text><circle cx="134" cy="106" r="11" class="badge"/><text x="134" y="111" class="badge-t">4</text></g>
+  <g data-s="2"><circle cx="152" cy="107" r="16" class="halo"/><text x="120" y="80" class="c ts">ชี้ไปด้านหลัง</text></g>
+  <g data-s="3"><path d="M235 64 A70 70 0 1 1 146 172" class="la" marker-end="url(#arA1)"/><text x="200" y="232" class="c tb ta">1 → 2 → 3 ตามเข็มนาฬิกา = R</text></g></svg>`;
+}
+BUILD.config=el=>{
+  el.innerHTML=vh("การกำหนดโครงแบบ (Configuration)",`2 ระบบ: <b>DL</b> (เทียบกับ glyceraldehyde) และ <b>RS</b> ของ Cahn-Ingold-Prelog ${SL("44–48")}`)+
+  `<div class="grid2"><div class="card"><h3>ระบบ D / L ${SL("44–45")}</h3><ul class="pts"><li>ดู <b>–OH</b> (หรือ –NH₂ ในกรดอะมิโน) ที่ asymmetric C <b>ตัวสุดท้าย</b> ใน Fischer projection</li><li>อยู่ขวา = <b>D</b> · อยู่ซ้าย = <b>L</b></li><li>ข้อจำกัด: บอกได้เฉพาะ asymmetric C ตัวสุดท้าย</li></ul></div>
+   <div class="card"><h3>D/L ≠ d/l ${SL(46)}</h3><ul class="pts"><li><b>d</b> หรือ (+) = dextrorotatory บิดแสงตามเข็มนาฬิกา (ขวา)</li><li><b>l</b> หรือ (−) = levorotatory บิดทวนเข็ม (ซ้าย)</li><li>d/l วัดจากเครื่อง ไม่ได้ดูจากโครงสร้าง</li></ul></div></div>
+  <div class="card"><div class="vh2"><h3>หา R / S ทีละขั้น ${SL("47–48")}</h3><div class="vt" role="group" aria-label="มุมมอง"><button type="button" data-v="2" aria-pressed="true">2D</button><button type="button" data-v="3" aria-pressed="false">3D</button></div></div>
+   <div id="rs2"></div><div id="rs3" hidden></div></div>
+  <div class="card"><h3>ฝึก: เรียง priority ของ glyceraldehyde ${SL(48)}</h3><p class="small muted">เกณฑ์: เลขอะตอมที่ติด chiral C มากกว่า = สำคัญกว่า · ถ้าเท่ากันดูอะตอมถัดไป · พันธะคู่นับเหมือนพันธะเดี่ยว 2 ครั้ง</p><div id="prSort" style="margin-top:8px"></div></div>
+  <div class="card"><h3>เปรียบเทียบกับชีวิตจริง ${EX}</h3><p>R/S เหมือน<b>หมุนพวงมาลัย</b>: ให้ H อยู่หลังพวงมาลัย แล้วหมุนจาก 1 → 2 → 3 ถ้าเลี้ยวขวา (ตามเข็ม) = <b>R</b> (rectus) เลี้ยวซ้าย = <b>S</b> (sinister)</p></div>`;
+  const s2=$("#rs2",el);
+  stepCard(s2,rsSVG(),[
+    "Glyceraldehyde: C ตรงกลางจับ 4 หมู่ไม่ซ้ำกัน → เป็น <b>chiral carbon</b> "+SL(31),
+    "จัด <b>priority</b> ตามเลขอะตอม: –OH > –CHO > –CH₂OH > –H "+SL(48),
+    "หมุนให้หมู่ priority ต่ำสุด (–H) <b>ชี้ไปด้านหลัง</b> (เส้นประ) "+SL(47),
+    "ลาก 1 → 2 → 3: ตามเข็มนาฬิกา = <b>R</b> · ทวนเข็ม = <b>S</b> "+SL(47)
+  ]);
+  let m3=null;
+  $$(".vt button",el).forEach(b=>b.onclick=()=>{const v=b.dataset.v;$$(".vt button",el).forEach(x=>x.setAttribute("aria-pressed",String(x===b)));
+    s2.hidden=v==="3";$("#rs3",el).hidden=v!=="3";
+    if(v==="3"&&!m3&&window.Mol3D)m3=Mol3D.mount($("#rs3",el),{variants:[
+      {k:"R",l:"D- (R)",d:"glyR",view:[.28,-.32],z:1.1,cap:"<b>D-Glyceraldehyde = R</b> · มุมเริ่มต้น H อยู่ด้านหลัง C2: 1 OH → 2 CHO → 3 CH₂OH วนตามเข็มนาฬิกา · ลองหมุนให้ H หันเข้าหาเรา ทิศจะกลับด้าน"},
+      {k:"S",l:"L- (S)",d:"glyS",view:[.28,.32],z:1.1,cap:"<b>L-Glyceraldehyde = S</b> · ภาพในกระจกของตัว R (enantiomer) หมุนเท่าไรก็ซ้อนกับตัว R ไม่ได้"}]});
+    if(m3)requestAnimationFrame(m3.draw);});
+  sortGame($("#prSort",el),PRIO,["1 สูงสุด","2","3","4 ต่ำสุด"]);
+};
+
+const labNav=$("#labNav"), labView=$("#labView");
+labNav.innerHTML=LABS.map((l,i)=>`<button type="button" class="chip" role="tab" data-lab="${l.id}" aria-selected="false"><b>${i+1}</b>${esc(l.t)}</button>`).join("");
+labNav.addEventListener("click",e=>{const b=e.target.closest("[data-lab]");if(b)location.hash="lab-"+b.dataset.lab;});
+const built={};let labCur=null;
+function showLab(id){
+  if(!LABS.some(l=>l.id===id))id=store.get("bc1-lab",LABS[0].id)||LABS[0].id;
+  if(!LABS.some(l=>l.id===id))id=LABS[0].id;
+  labCur=id;store.set("bc1-lab",id);
+  $$("#labNav [data-lab]").forEach(b=>b.setAttribute("aria-selected",String(b.dataset.lab===id)));
+  if(!built[id]){const s=document.createElement("div");s.className="view";s.dataset.lab=id;labView.appendChild(s);BUILD[id](s);
+    const i=LABS.findIndex(l=>l.id===id);
+    s.insertAdjacentHTML("beforeend",`<div class="pgnav">${i>0?`<a class="btn" href="#lab-${LABS[i-1].id}"><small>← ก่อนหน้า</small>${esc(LABS[i-1].t)}</a>`:"<span></span>"}${i<LABS.length-1?`<a class="btn pri" href="#lab-${LABS[i+1].id}"><small>ถัดไป →</small>${esc(LABS[i+1].t)}</a>`:`<a class="btn pri" href="#exam"><small>จบบทแล้ว →</small>ไปสอบบทนี้</a>`}</div>`);
+    built[id]=s;}
+  Object.entries(built).forEach(([k,el])=>el.hidden=k!==id);
+  const b=$(`#labNav [data-lab="${id}"]`);if(b&&b.scrollIntoView)try{b.scrollIntoView({block:"nearest",inline:"nearest"})}catch(e){}
+  if(window.Mol3D)requestAnimationFrame(window.Mol3D.drawAll);
+}
+window.M12.showLab=showLab;window.M12.labCur=()=>labCur;window.M12.LABS=LABS;
+
+/* ---------------- shared helpers ---------------- */
+function wireParts(svg,chips,info,list,intro){
+  chips.innerHTML=list.map((p,k)=>`<button type="button" data-p="${p.id}" aria-pressed="false"><b style="font-family:var(--font-mono);margin-right:4px">${k+1}</b>${esc(p.l)}</button>`).join("");
+  const idle=intro||"แตะที่ภาพหรือชื่อด้านบนเพื่ออ่านคำอธิบาย";info.innerHTML=idle;
+  const pick=id=>{const p=list.find(x=>x.id===id);if(!p)return;svg.classList.add("dim");
+    $$("[data-part]",svg).forEach(g=>g.classList.toggle("hl",g.dataset.part===id));
+    $$("button",chips).forEach(b=>b.setAttribute("aria-pressed",String(b.dataset.p===id)));
+    info.innerHTML=`<b>${list.indexOf(p)+1}. ${esc(p.l)}</b> ${p.i} ${p.s?SL(p.s):""}`;};
+  chips.onclick=e=>{const b=e.target.closest("[data-p]");if(b)pick(b.dataset.p);};
+  svg.addEventListener("click",e=>{const g=e.target.closest("[data-part]");if(g)pick(g.dataset.part);else{svg.classList.remove("dim");$$("[data-part]",svg).forEach(x=>x.classList.remove("hl"));$$("button",chips).forEach(b=>b.setAttribute("aria-pressed","false"));info.innerHTML=idle;}});
+  return pick;
+}
+function diagramCard(title,lede,svgHTML,id){
+  return `<div class="card" style="padding:0;overflow:hidden"><div style="padding:14px 18px 0"><h3>${title}</h3>${lede?`<p class="small muted">${lede}</p>`:""}</div>
+  <div class="dg" style="margin-top:10px"><div class="pic">${svgHTML}</div><div class="side"><div class="partlist" id="${id}Chips"></div><div class="info" id="${id}Info" aria-live="polite"></div></div></div></div>`;
+}
+function stepper(host,n,draw,opt={}){
+  let i=0,timer=null;
+  host.innerHTML=`<div class="stepctl"><div class="row"><button class="btn" type="button" data-a="p" aria-label="ก่อนหน้า">←</button><button class="btn pri" type="button" data-a="play">▶ เล่น</button><button class="btn" type="button" data-a="n" aria-label="ถัดไป">→</button></div><div class="dots">${Array.from({length:n},(_,k)=>`<button type="button" data-k="${k}" aria-label="ขั้น ${k+1}">${k+1}</button>`).join("")}</div></div>`;
+  const stop=()=>{if(timer){clearInterval(timer);timer=null;}$('[data-a="play"]',host).textContent="▶ เล่น";};
+  const go=k=>{i=Math.max(0,Math.min(n-1,k));$$(".dots button",host).forEach((b,j)=>{if(j===i)b.setAttribute("aria-current","step");else b.removeAttribute("aria-current");});$('[data-a="p"]',host).disabled=i===0;$('[data-a="n"]',host).disabled=i===n-1;draw(i);};
+  host.onclick=e=>{const b=e.target.closest("button");if(!b)return;
+    if(b.dataset.k!=null){stop();go(+b.dataset.k);}
+    else if(b.dataset.a==="p"){stop();go(i-1);}else if(b.dataset.a==="n"){stop();go(i+1);}
+    else if(b.dataset.a==="play"){if(timer){stop();return;}if(i===n-1)go(0);b.textContent="❚❚ หยุด";timer=setInterval(()=>{if(i>=n-1){stop();return;}go(i+1);},opt.ms||2600);}
+  };
+  document.addEventListener("visibilitychange",()=>{if(document.hidden)stop();});
+  go(0);return {go,stop};
+}
+/* seg picker: items [{id,l}] → render(id) */
+function seg(host,items,render,start){
+  host.innerHTML=`<div class="seg" role="group">${items.map(x=>`<button type="button" data-id="${x.id}" aria-pressed="false">${x.l}</button>`).join("")}</div>`;
+  const go=id=>{$$("button",host).forEach(b=>b.setAttribute("aria-pressed",String(b.dataset.id===id)));render(id);};
+  host.onclick=e=>{const b=e.target.closest("[data-id]");if(b)go(b.dataset.id);};
+  go(start||items[0].id);return go;
+}
+/* sort game: items [{t,a,w,s}] bins [labels] */
+function sortGame(el,items,bins,opt={}){
+  let order=[...items.keys()].sort(()=>Math.random()-.5),k=0,score=0;const placed=bins.map(()=>[]);
+  function draw(){
+    if(k>=order.length){el.innerHTML=`<div class="sortq"><p class="item">ครบ ${items.length} ข้อ · ถูก ${score} ข้อ</p><div class="bins">${bins.map((b,i)=>`<div><h4>${b}</h4>${placed[i].map(x=>`<span>${x}</span>`).join("")}</div>`).join("")}</div><div class="row"><button class="btn pri" type="button" data-r>เล่นอีกครั้ง</button></div></div>`;$("[data-r]",el).onclick=()=>{order=[...items.keys()].sort(()=>Math.random()-.5);k=0;score=0;placed.forEach(p=>p.length=0);draw();};return;}
+    const it=items[order[k]];
+    el.innerHTML=`<div class="sortq" id="sortq"><p class="small muted">ข้อ ${k+1} / ${items.length} · ถูก ${score}</p><p class="item">${it.t}</p><div class="choices">${bins.map((b,i)=>`<button type="button" data-b="${i}">${b}</button>`).join("")}</div><div id="sortFb" aria-live="polite"></div></div>`;
+    $$(".choices button",el).forEach(b=>b.onclick=()=>{
+      const i=+b.dataset.b,ok=i===it.a;if(ok)score++;placed[it.a].push(it.short||it.t);
+      $$(".choices button",el).forEach(x=>{x.disabled=true;if(+x.dataset.b===it.a)x.classList.add("ok");else if(x===b)x.classList.add("ng");});
+      $("#sortFb",el).innerHTML=`<p class="fb ${ok?"ok":"ng"}"><b>${ok?"ถูกต้อง":"ยังไม่ใช่ · คำตอบคือ "+bins[it.a]}</b> ${it.w} ${it.s?SL(it.s):""}</p><div class="row" style="margin-top:8px"><button class="btn pri" type="button" data-n>${k<order.length-1?"ข้อต่อไป →":"ดูผล"}</button></div>`;
+      $("[data-n]",el).onclick=()=>{k++;draw();};
+    });
+  }
+  draw();
+}
+/* self-test table: cells hidden until tapped */
+function revealTable(el,head,rows,note){
+  el.innerHTML=`<div class="tblwrap"><table class="rt"><thead><tr>${head.map(h=>`<th>${h}</th>`).join("")}</tr></thead><tbody>${rows.map(r=>`<tr><th scope="row">${r[0]}</th>${r.slice(1).map(c=>`<td><button type="button" class="rv" aria-expanded="false"><span class="q">แตะเพื่อดู</span><span class="a">${c}</span></button></td>`).join("")}</tr>`).join("")}</tbody></table></div><div class="row" style="margin-top:10px"><button class="btn" type="button" data-all>เปิดทั้งหมด</button><button class="btn" type="button" data-hide>ซ่อนทั้งหมด (ทดสอบตัวเอง)</button></div>${note||""}`;
+  el.addEventListener("click",e=>{const b=e.target.closest(".rv");if(b){b.setAttribute("aria-expanded",String(b.getAttribute("aria-expanded")!=="true"));}
+    if(e.target.closest("[data-all]"))$$(".rv",el).forEach(x=>x.setAttribute("aria-expanded","true"));
+    if(e.target.closest("[data-hide]"))$$(".rv",el).forEach(x=>x.setAttribute("aria-expanded","false"));});
+}
+/* match game: pairs [{l,r,w,s}] — tap left then right */
+function matchGame(el,pairs,lt,rt){
+  let sel=null,done=0;const R=[...pairs.keys()].sort(()=>Math.random()-.5);
+  el.innerHTML=`<div class="match"><div><p class="small muted">${lt}</p>${pairs.map((p,i)=>`<button type="button" class="mL" data-i="${i}">${p.l}</button>`).join("")}</div><div><p class="small muted">${rt}</p>${R.map(i=>`<button type="button" class="mR" data-i="${i}">${pairs[i].r}</button>`).join("")}</div></div><div class="mfb" aria-live="polite"><p class="small muted">แตะซ้าย 1 อัน แล้วแตะขวาที่คู่กัน</p></div>`;
+  const fb=$(".mfb",el);
+  el.onclick=e=>{const b=e.target.closest("button");if(!b||b.disabled)return;
+    if(b.classList.contains("mL")){$$(".mL",el).forEach(x=>x.classList.toggle("sel",x===b));sel=+b.dataset.i;return;}
+    if(b.classList.contains("mR")){if(sel==null){fb.innerHTML=`<p class="fb hint">เลือกด้านซ้ายก่อน</p>`;return;}
+      const i=+b.dataset.i;
+      if(i===sel){[$(`.mL[data-i="${i}"]`,el),b].forEach(x=>{x.disabled=true;x.classList.add("ok");x.classList.remove("sel");});done++;
+        fb.innerHTML=`<p class="fb ok"><b>ถูกต้อง</b> ${pairs[i].w||""} ${pairs[i].s?SL(pairs[i].s):""}</p>`+(done===pairs.length?`<div class="row" style="margin-top:8px"><button class="btn pri" type="button" data-again>เล่นอีกครั้ง</button></div>`:"");
+        const ag=$("[data-again]",el);if(ag)ag.onclick=e2=>{e2.stopPropagation();matchGame(el,pairs,lt,rt);};sel=null;}
+      else{b.classList.add("ng");setTimeout(()=>b.classList.remove("ng"),600);fb.innerHTML=`<p class="fb ng">ยังไม่ใช่คู่กัน ลองใหม่</p>`;}
+    }};
+}
+
+const RMQ=window.matchMedia?matchMedia("(prefers-reduced-motion: reduce)").matches:false;
+let MOTION=store.get("bc1-motion",!RMQ);
+function pauseSVGs(root){(root.tagName==="svg"?[root]:$$("svg",root)).forEach(s=>{try{MOTION?s.unpauseAnimations():s.pauseAnimations();}catch(e){}});}
+function applyMotion(){document.documentElement.classList.toggle("calm",!MOTION);pauseSVGs(document.body);}
+const motionBox=$("#motionOn"),rmNote=$("#rmNote");
+function setMotion(v){MOTION=v;store.set("bc1-motion",v);if(motionBox)motionBox.checked=v;if(rmNote)rmNote.hidden=v||!RMQ;applyMotion();}
+if(motionBox){motionBox.checked=MOTION;motionBox.onchange=()=>setMotion(motionBox.checked);}
+if(rmNote){rmNote.hidden=MOTION||!RMQ;$("#rmOn").onclick=()=>setMotion(true);}
+window.M12.motion=()=>MOTION;
+function restart(el,cls){if(!el||!MOTION)return;el.classList.remove(cls);void el.offsetWidth;el.classList.add(cls);}
+new MutationObserver(ms=>{const seen=new Set();ms.forEach(m=>{const t=m.target.nodeType===1?m.target:m.target.parentElement;
+  if(!MOTION)m.addedNodes.forEach(n=>{if(n.nodeType===1)pauseSVGs(n);});
+  if(!t||seen.has(t))return;seen.add(t);
+  if(t.classList&&t.classList.contains("info")){const now=performance.now();if(!t._fl||now-t._fl>600){t._fl=now;restart(t,"flash");}}
+  if(t.id==="sortq"||t.id==="tMain"&&t.firstElementChild)restart(t.id==="tMain"?t.firstElementChild:t,"fxin");
+});}).observe(document.body,{childList:true,subtree:true});
+const IO=("IntersectionObserver" in window)?new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add("in");IO.unobserve(e.target);}}),{rootMargin:"0px 0px -6% 0px",threshold:.04}):null;
+const _show=showLab,revealed=new Set();
+window.M12.showLab=function(id){_show(id);const el=built[labCur];if(!el)return;restart(el,"fxin");
+  if(!revealed.has(labCur)&&IO&&MOTION){revealed.add(labCur);[...el.children].forEach((c,i)=>{if(i===0)return;c.classList.add("reveal");c.style.transitionDelay=Math.min(i,4)*40+"ms";IO.observe(c);});}
+  if(!MOTION)pauseSVGs(el);};
+applyMotion();
+
+/* ---------------- router ---------------- */
+let mode="lab";
+window.M12.mode=()=>mode;
+window.M12.examBusy=()=>document.body.classList.contains("xk-lock");
+function setMode(m){
+  mode=m;
+  $$(".modebar [data-mode-go]").forEach(b=>b.setAttribute("aria-selected",String(b.dataset.modeGo===m)));
+  $("#labView").hidden=m!=="lab";$("#tutorView").hidden=m!=="tutor";$("#examView").hidden=m!=="exam";
+  $("#labNav").hidden=m!=="lab";
+  window.M12.fabVis&&window.M12.fabVis();
+}
+function route(){
+  if(window.M12.examBusy()){if(location.hash!=="#exam")history.replaceState(null,"","#exam");return;}
+  const h=location.hash.slice(1);
+  if(h==="tutor"){setMode("tutor");window.M12.renderTutor&&window.M12.renderTutor();}
+  else if(h==="exam"){setMode("exam");}
+  else{setMode("lab");window.M12.showLab(h.startsWith("lab-")?h.slice(4):null);}
+  window.scrollTo(0,0);
+}
+$$(".modebar [data-mode-go]").forEach(b=>b.addEventListener("click",()=>{
+  if(window.M12.examBusy())return;
+  const m=b.dataset.modeGo;const target=m==="lab"?"lab-"+(window.M12.labCur()||window.M12.LABS[0].id):m;
+  if(location.hash==="#"+target)route();else location.hash=target;
+}));
+window.addEventListener("hashchange",route);
+window.M12.route=route;
+if(document.readyState==="loading")document.addEventListener("DOMContentLoaded",route);else setTimeout(route,0);
+})();
+
+
+</script>
+<script>
+(function(){
+"use strict";
+const {$,$$,esc,store,SL,EX}=window.M12;
+const LET=["ก","ข","ค","ง"];
+const shuffle=a=>{a=[...a];for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]];}return a;};
+const plain=s=>String(s).replace(/<[^>]+>/g,"");
+window.M12.LET=LET;window.M12.shuffle=shuffle;window.M12.plain=plain;
+/* ---------------- lessons ---------------- */
+const CH=["ชีวโมเลกุล น้ำ และแรงยึดเหนี่ยว","กรด เบส และบัฟเฟอร์","ไอโซเมอร์และโครงแบบ"];
+const L=[
+ {k:"1.1",c:0,title:"ชีวเคมีคืออะไร",sub:"2 ส่วนหลัก · 4 กลุ่มชีวโมเลกุล",steps:[
+  {t:"ex",h:"นิยามและ 2 ส่วนหลัก",s:"2",p:["ชีวเคมี (Biochemistry) ศึกษาโครงสร้าง การสร้าง การสลาย และการควบคุมการทำงานของชีวโมเลกุล","แบ่งเป็น <b>Biomolecules</b> (โมเลกุลที่ประกอบเป็นสิ่งมีชีวิต) และ <b>Metabolism</b> (ปฏิกิริยาเคมีในเซลล์และเนื้อเยื่อ)"]},
+  {t:"ex",h:"ต่างจากอินทรีย์เคมีอย่างไร",s:"3",p:["อินทรีย์เคมีศึกษาโครงสร้างชีวโมเลกุลขนาดเล็กเพื่อหาทาง<b>สังเคราะห์ในหลอดทดลอง</b>","ชีวเคมีศึกษาทั้งโมเลกุลเล็กและใหญ่ เพื่อรู้<b>หน้าที่ในสิ่งมีชีวิต</b> · ชีวโมเลกุล 4 กลุ่มหลัก: carbohydrate, lipid, protein, nucleic acid"]},
+  {t:"q",q:"ข้อใดเป็นหลักการสำคัญของชีวเคมีตามเอกสาร",o:["ปฏิกิริยาในสิ่งมีชีวิตเกือบทั้งหมดต้องอาศัยเอนไซม์","ชีวโมเลกุลมีอยู่ในสิ่งมีชีวิตปริมาณมากเสมอ","ชีวโมเลกุลทำงานได้ดีในตัวทำละลายไม่มีขั้ว","สิ่งมีชีวิตสะสมชีวโมเลกุลทุกชนิดไว้ใช้ภายหลัง"],a:0,hint:"นึกถึงตัวเร่งที่ทำให้ปฏิกิริยาในเซลล์เกิดได้เร็ว",why:"ชีวโมเลกุลมีปริมาณน้อย ทำงานได้ดีในน้ำ และสิ่งมีชีวิตไม่สะสมสิ่งที่ไม่จำเป็น",s:"4"},
+  {t:"sum",pts:["Biochemistry = the chemistry of living systems","2 ส่วน: Biomolecules + Metabolism","4 กลุ่ม: carbohydrate · lipid · protein · nucleic acid"]}]},
+ {k:"1.2",c:0,title:"น้ำและแรงยึดเหนี่ยว",sub:"polar · H-bond · amphiphilic",steps:[
+  {t:"ex",h:"น้ำมีขั้ว",s:"11–12",p:["H₂O เป็นโมเลกุลมุมงอ O มีประจุลบบางส่วน H มีประจุบวกบางส่วน จึง<b>มีขั้ว (polar)</b> และสร้าง <b>พันธะไฮโดรเจน</b> ได้","น้ำเป็นทั้งตัวทำละลาย (reactant) และตัวเร่ง (catalyst) และล้อมรอบไอออน Na⁺ Cl⁻ ทำให้เกลือละลาย"]},
+  {t:"ex",h:"hydrophilic · hydrophobic · amphiphilic",s:"13–16",p:["hydrophilic = ชอบน้ำ (มีขั้ว) · hydrophobic = ไม่ชอบน้ำ (ไม่มีขั้ว) · <b>amphiphilic</b> = มีทั้งสองส่วน เช่น phospholipid ชีวโมเลกุลส่วนใหญ่เป็นแบบนี้","แรงภายในโมเลกุล: ionic, covalent, coordinate covalent · แรงระหว่างโมเลกุล: H-bond, van der Waals, แรงดึงดูดระหว่างขั้ว"]},
+  {t:"q",q:"Phospholipid จัดเป็นโมเลกุลแบบใด",o:["Amphiphilic","Hydrophilic ทั้งโมเลกุล","Hydrophobic ทั้งโมเลกุล","ไม่มีส่วนใดสัมพันธ์กับน้ำ"],a:0,hint:"หัวกับหางของมันชอบน้ำไม่เท่ากัน",why:"หัวมีขั้ว (ชอบน้ำ) หางกรดไขมันไม่มีขั้ว จึงจัดตัวเป็น micelle หรือ bilayer",s:"13"},
+  {t:"q",q:"ข้อใดเป็นแรงระหว่างโมเลกุล",o:["Hydrogen bond","Ionic bond","Covalent bond","Coordinate covalent bond"],a:0,hint:"แรงภายในโมเลกุลคือพันธะที่ยึดอะตอมเข้าด้วยกัน",why:"H-bond, van der Waals และแรงระหว่างขั้วเป็นแรงระหว่างโมเลกุล",s:"14"},
+  {t:"sum",pts:["น้ำ: มีขั้ว · มุมงอ · สร้าง H-bond","ชีวโมเลกุลส่วนใหญ่ amphiphilic","แรงภายใน vs ระหว่างโมเลกุล"]}]},
+ {k:"2.1",c:1,title:"pH และทฤษฎีกรด-เบส",sub:"pH = −log[H⁺] · Arrhenius · Brønsted · Lewis",steps:[
+  {t:"ex",h:"pH",s:"17–18",p:["<b>pH = −log[H⁺]</b> · Kw = [H⁺][OH⁻] = 10⁻¹⁴ ที่ 25°C · น้ำบริสุทธิ์ [H⁺] = 10⁻⁷ → pH 7","[H⁺] > 10⁻⁷ = กรด (pH < 7) · [H⁺] < 10⁻⁷ = เบส (pH > 7) · pH + pOH = 14"]},
+  {t:"q",q:"สารละลายที่มี [H⁺] = 10⁻⁸ M มี pH เท่าใด",o:["8","6","−8","7"],a:0,hint:"−log(10⁻ˣ) = x",why:"−log(10⁻⁸) = 8 จึงเป็นเบสอ่อนๆ",s:"17"},
+  {t:"q",q:"สารละลาย NaOH 5 × 10⁻⁴ M มี pOH ประมาณเท่าใด",o:["3.3","4.0","10.7","5.0"],a:0,hint:"pOH = −log[OH⁻] และ log 5 ≈ 0.7",why:"−log(5 × 10⁻⁴) = 4 − 0.7 = 3.3 → pH = 14 − 3.3 = 10.7",s:"24"},
+  {t:"ex",h:"3 ทฤษฎีกรด-เบส",s:"21–22",p:["<b>Arrhenius</b>: ในน้ำกรดให้ H⁺ เบสให้ OH⁻ · <b>Brønsted</b>: กรดให้ proton เบสรับ proton (มีคู่ conjugate) · <b>Lewis</b>: กรดรับคู่ e⁻ เบสให้คู่ e⁻","กรดแก่/เบสแก่แตกตัวสมบูรณ์ (HCl, H₂SO₄, HNO₃, NaOH, KOH) · กรดอ่อนแตกตัวไม่สมบูรณ์ (HF)"]},
+  {t:"q",q:"ตามทฤษฎีของ Lewis กรดคือสารที่ทำอะไร",o:["รับคู่อิเล็กตรอน","ให้คู่อิเล็กตรอน","ให้โปรตอนแก่สารอื่น","แตกตัวให้ OH⁻ ในน้ำ"],a:0,hint:"NH₃ ให้คู่ e⁻ แก่ BF₃ ใครเป็นกรด",why:"BF₃ รับคู่ e⁻ จึงเป็นกรด Lewis",s:"21"},
+  {t:"sum",pts:["pH = −log[H⁺] · pH + pOH = 14","Brønsted: ให้/รับ H⁺ · Lewis: รับ/ให้คู่ e⁻","กรดแก่แตกตัวสมบูรณ์ กรดอ่อนไม่สมบูรณ์"]}]},
+ {k:"2.2",c:1,title:"บัฟเฟอร์",sub:"Henderson-Hasselbalch · buffer capacity · 3 ระบบในร่างกาย",steps:[
+  {t:"ex",h:"บัฟเฟอร์ทำงานอย่างไร",s:"26",p:["บัฟเฟอร์ = กรดอ่อน + เกลือของมัน (HA/A⁻) หรือเบสอ่อน + เกลือของมัน","เติมกรด: H⁺ + A⁻ → HA · เติมเบส: OH⁻ + HA → H₂O + A⁻ · pH จึงเปลี่ยนน้อย"]},
+  {t:"ex",h:"Henderson-Hasselbalch",s:"25–28",p:["<b>pH = pKa + log([A⁻]/[HA])</b>","มีประสิทธิภาพสูงสุดเมื่อ [A⁻] = [HA] → pH = pKa · buffer capacity ขึ้นกับความเข้มข้นและอัตราส่วนเกลือต่อกรด"]},
+  {t:"q",q:"Buffer acetate (pKa 4.76) มี [A⁻] = 10 เท่าของ [HA] มี pH เท่าใด",o:["5.76","3.76","4.76","14.76"],a:0,hint:"log 10 = 1",why:"4.76 + log 10 = 5.76",s:"25"},
+  {t:"q",q:"ข้อใดไม่ใช่ระบบควบคุม pH ในพลาสมา",o:["การหลั่งน้ำย่อยจากตับอ่อน","ระบบบัฟเฟอร์เคมี","ระบบหายใจขับ CO₂","ไตกำจัด H⁺ ทางปัสสาวะ"],a:0,hint:"เอกสารบอก 3 ระบบ",why:"3 ระบบ: buffer เคมี, การหายใจ (CO₂), ไต (H⁺ ทางปัสสาวะ)",s:"29"},
+  {t:"sum",pts:["pH = pKa + log([A⁻]/[HA])","ดีที่สุดเมื่อ pH = pKa","เลือด pH 7.4 · 7.0 acidosis · 7.8 alkalosis"]}]},
+ {k:"3.1",c:2,title:"ประเภทของไอโซเมอร์",sub:"structural · stereo · enantiomer · diastereomer",steps:[
+  {t:"ex",h:"Structural vs Stereoisomer",s:"30–34",p:["<b>Structural</b>: สูตรโมเลกุลเหมือน แต่ต่อกันต่าง · <b>Stereoisomer</b>: ต่อเหมือนกัน ต่างที่การจัดตัวในที่ว่าง","จำนวนไอโซเมอร์ = <b>2ⁿ</b> เมื่อ n = จำนวน asymmetric carbon"]},
+  {t:"ex",h:"Enantiomer · Diastereomer · Racemic · Meso",s:"35–41",p:["<b>Enantiomer</b>: ภาพในกระจก ซ้อนไม่ได้ บิดแสงทิศตรงข้าม สมบัติอื่นเหมือนกัน · <b>Diastereomer</b>: ไม่ใช่ภาพในกระจก สมบัติกายภาพต่างกัน","<b>Racemic mixture</b>: enantiomer เท่ากัน ไม่บิดแสง · <b>Meso</b>: มีระนาบสมมาตรภายใน ไม่บิดแสง"]},
+  {t:"q",q:"โมเลกุลที่มี asymmetric carbon 3 ตำแหน่ง มี stereoisomer สูงสุดกี่แบบ",o:["8","6","3","9"],a:0,hint:"2 ยกกำลัง n",why:"2³ = 8",s:"32"},
+  {t:"q",q:"ข้อใดคือนิยามของ Diastereomer",o:["Stereoisomer ที่ไม่เป็นภาพในกระจกซึ่งกันและกัน","Isomer ที่เป็นภาพในกระจกและซ้อนกันไม่ได้","ของผสม enantiomer ปริมาณเท่ากัน","สารที่มีระนาบสมมาตรภายในโมเลกุล"],a:0,hint:"ตัวเลือกอื่นคือ enantiomer, racemic และ meso",why:"diastereomer ไม่ใช่ภาพในกระจก และมีสมบัติกายภาพต่างกัน",s:"37"},
+  {t:"sum",pts:["2ⁿ isomer","Enantiomer = มือซ้าย-ขวา","Racemic และ meso: optically inactive"]}]},
+ {k:"3.2",c:2,title:"D/L และ R/S",sub:"Fischer · Cahn-Ingold-Prelog · cis/trans",steps:[
+  {t:"ex",h:"ระบบ D/L",s:"44–46",p:["ดู –OH ที่ asymmetric C ตัวสุดท้ายใน Fischer projection: ขวา = D ซ้าย = L (เทียบกับ glyceraldehyde)","<b>D/L ≠ d/l</b>: d/l หรือ (+)/(−) บอกทิศการบิดแสงที่วัดได้ เช่น D-fructose บิดแสงไปทางซ้าย"]},
+  {t:"ex",h:"ระบบ R/S",s:"47–48",p:["จัด priority ตามเลขอะตอม เช่น –OH > –CHO > –CH₂OH > –H","ให้ priority ต่ำสุดชี้ไปด้านหลัง แล้ววน 1 → 2 → 3 ตามเข็ม = <b>R</b> ทวนเข็ม = <b>S</b>"]},
+  {t:"q",q:"ข้อใดถูกต้อง",o:["D-isomer อาจบิดแสงไปทางซ้าย (−) ได้","D-isomer บิดแสงไปทางขวาเสมอ","L-isomer บิดแสงไปทางซ้ายเสมอ","d/l ดูจากตำแหน่งหมู่ –OH"],a:0,hint:"D/L มาจากโครงสร้าง ส่วน (+)/(−) มาจากการทดลอง",why:"สองระบบไม่เกี่ยวกัน เช่น D-(−)-fructose",s:"46"},
+  {t:"q",q:"ตามระบบ Cahn-Ingold-Prelog หมู่ใดมี priority สูงสุด",o:["–OH","–COOH","–NH₂","–CH₂OH"],a:0,hint:"ดูเลขอะตอมของอะตอมที่ติดกับ chiral C โดยตรง",why:"O (8) > N (7) > C (6) จึงเป็น –OH",s:"48"},
+  {t:"sum",pts:["D/L: –OH ที่ chiral C ตัวสุดท้าย","R/S: H หลัง → ตามเข็ม = R","cis = ด้านเดียวกัน · trans = คนละด้าน"]}]}
+];
+
+const STARS=[["2.1", 1, "ทฤษฎีกรด-เบส 3 แบบ: Arrhenius (ในน้ำให้ H⁺ / OH⁻) · Brønsted (ให้ / รับ H⁺) · Lewis (รับ / ให้คู่ e⁻)"], ["2.2", 1, "บัฟเฟอร์มีประสิทธิภาพสูงสุดเมื่อ [A⁻] = [HA] → pH = pKa"], ["3.1", 1, "Racemic mixture · จำนวน stereoisomer = 2ⁿ"], ["3.2", 0, "บอก D/L จาก –OH ที่ asymmetric C ตัวสุดท้าย"], ["3.2", 1, "หา R/S พร้อมระบุตำแหน่ง C (เช่น C3 = R) โดยใช้ลำดับ priority ที่โจทย์กำหนด"]];STARS.forEach(([k,i,t])=>{const l=L.find(x=>x.k===k);const ex=l?l.steps.filter(s=>s.t==="ex"):[];if(ex[i])ex[i].star=t;});
+
+
+/* ---------------- AI tutor (sample capability) ---------------- */
+let sample=null,ctl=null;const turns=[];
+const HIDE=["not_granted","unavailable","unsupported","not_served"];
+function errMsg(c){return c==="rate_limited"?"ติวเตอร์ตอบไม่ทันตอนนี้ รอสักครู่แล้วลองใหม่":c==="not_granted"?"ยังไม่ได้อนุญาตให้ใช้ติวเตอร์":c==="cancelled"?"หยุดแล้ว":"ติวเตอร์ตอบไม่สำเร็จ ลองอีกครั้ง";}
+const RULES=`คุณคือติวเตอร์ชีวเคมีของนักศึกษาเภสัชศาสตร์ปี 1 มหาวิทยาลัยสยาม หัวข้อ บทที่ 1 "ความรู้เบื้องต้นเกี่ยวกับชีวเคมี" (Introduction to Biochemistry) ของ อ.ปิยนุสร์ น้อยด้วง
+กติกา: ตอบภาษาไทย ใช้ศัพท์เฉพาะเป็นภาษาอังกฤษ กระชับ ไม่เกิน 150 คำเว้นแต่ผู้เรียนขอยาว ใช้ markdown ง่ายๆ (**ตัวหนา**, - รายการ) ยึดเนื้อหาเอกสาร ถ้าเกินจากเอกสารให้บอกว่า "ข้อมูลเสริม" และถ้าเอกสารผิดให้บอกตรงๆ ชอบการเปรียบเทียบกับชีวิตจริง
+เนื้อหาเอกสาร: ชีวเคมี = ศึกษาโครงสร้าง การสร้าง การสลาย การควบคุมของชีวโมเลกุล 2 ส่วน biomolecules + metabolism · อินทรีย์เคมี vs ชีวเคมี · หลักการ 8 ข้อ (ชีวโมเลกุลมีหน้าที่, in vitro, ทำงานดีในน้ำ, ปริมาณน้อย, เกือบทุกปฏิกิริยาใช้ enzyme, พันธุกรรมและสิ่งแวดล้อมกำหนดโครงสร้าง, ไม่ใช้พลังงาน/ไม่สะสมเกินจำเป็น, ใช้ข้ามสิ่งมีชีวิตได้) · นักวิทยาศาสตร์ Wöhler Pasteur Fischer Buchner Neuberg Krebs Watson Crick Wilkins Franklin · ประโยชน์ การแพทย์ เกษตร อุตสาหกรรม · 4 กลุ่ม biomolecules · สมบัติ ขนาด ประจุ ขั้ว การละลาย · น้ำ polar มุมงอ H-bond เป็น reactant และ catalyst ล้อม Na+ Cl- · hydrophilic hydrophobic amphiphilic (phospholipid polypeptide nucleic acid) micelle · แรงภายในโมเลกุล ionic covalent coordinate covalent · ระหว่างโมเลกุล H-bond van der Waals dipole · pH = -log[H+], Kw 10^-14 ที่ 25°C, pH ของเหลวในร่างกาย plasma 7.4 กระเพาะ 1.5-3.0 ตับอ่อน 7.8-8.0 น้ำลาย 6.4-7.0 ปัสสาวะ 5.0-8.0 lysosome 5.5-6.5 · Arrhenius Brønsted (conjugate) Lewis (BF3 + NH3) · กรดแก่ HCl HBr HI H2SO4 HNO3 HClO4 เบสแก่ LiOH NaOH KOH RbOH CsOH · ตัวอย่าง HCl 2×10^-5 M pH 4.7, NaOH 5×10^-4 M pOH 3.3 pH 10.7 · Henderson-Hasselbalch pH = pKa + log[A-]/[HA] · buffer กรดอ่อน+เกลือ ดีที่สุดเมื่อ pH = pKa · buffer capacity · 3 ระบบในร่างกาย buffer เคมี หายใจขับ CO2 ไตขับ H+ · pH เลือด 6.6 ตาย 7.0 acidosis 7.4 ปกติ 7.8 alkalosis 8.2 ตาย · isomer structural (skeleton, ตำแหน่ง, functional) stereo (enantiomer, diastereomer) · 2^n · enantiomer optically active บิดแสงตรงข้าม · racemic · meso · DL (glyceraldehyde, -OH ขวา = D; amino acid -NH2) · D/L ≠ d/l (+/-) · RS Cahn-Ingold-Prelog priority เลขอะตอม isotope · geometric cis/trans · conformation chair > boat`;
+function md(s){
+  const lines=esc(s).replace(/\*\*(.+?)\*\*/g,"<b>$1</b>").split(/\n/);let h="",inl=false;
+  lines.forEach(l=>{const m=l.match(/^\s*[-•*]\s+(.*)/);if(m){if(!inl){h+="<ul>";inl=true;}h+=`<li>${m[1]}</li>`;}else{if(inl){h+="</ul>";inl=false;}if(l.trim())h+=`<p>${l}</p>`;}});
+  if(inl)h+="</ul>";return h||"<p></p>";
+}
+const THINK=`<span class="thinking"><i></i><i></i><i></i></span>`;
+function ctxText(){
+  const m=window.M12.mode&&window.M12.mode();
+  if(m==="lab"){const id=window.M12.labCur(),l=window.M12.LABS.find(x=>x.id===id);const info=document.querySelector(`[data-lab="${id}"] .stinfo`)||[...document.querySelectorAll(`[data-lab="${id}"] [aria-live]`)].find(n=>n.textContent.trim().length>20);return `Explore: ${l?l.t:""}${info?" · บนจอ: "+info.textContent.slice(0,400):""}`;}
+  if(m==="tutor"&&tcur!==null){const st=L[tcur].steps[si];return `Tutor บท ${L[tcur].k} ${L[tcur].title} · ${st.t==="q"?"คำถาม: "+plain(st.q):st.t==="ex"?plain(st.h+" "+st.p.join(" ")).slice(0,500):"สรุป"}`;}
+  return "หน้าแรกของ Tutor";
+}
+function addMsg(cls,html){const m=document.createElement("div");m.className="m "+cls;m.innerHTML=html;$("#msgs").appendChild(m);$("#msgs").scrollTop=1e9;return m;}
+function openChat(){$("#chat").hidden=false;$("#fab").hidden=true;$("#chatCtx").textContent=ctxText().slice(0,60);if(!$("#msgs").children.length)addMsg("a",md("ถามอะไรก็ได้เกี่ยวกับ บทที่ 1 ผมเห็นว่าคุณกำลังดูหน้าไหนอยู่ด้วย เช่น \"ทำไม buffer ดีที่สุดเมื่อ pH = pKa\" หรือ \"ขอวิธีหา R/S แบบง่ายๆ\""));setTimeout(()=>$("#chatIn").focus(),50);}
+function closeChat(){$("#chat").hidden=true;fabVis();if(ctl)ctl.abort();}
+function fabVis(){const m=window.M12.mode&&window.M12.mode();$("#fab").hidden=!sample||!$("#chat").hidden||m==="exam";}
+window.M12.fabVis=fabVis;
+$("#fab").onclick=openChat;$("#chatClose").onclick=closeChat;
+const QCH=["อธิบายหน้านี้ให้ง่ายกว่านี้","ขอวิธีจำไม่ให้สับสน","ขอโจทย์ฝึก 1 ข้อ","เกี่ยวกับงานเภสัชยังไง"];
+$("#qchips").innerHTML=QCH.map(c=>`<button type="button">${c}</button>`).join("");
+$("#qchips").onclick=e=>{const b=e.target.closest("button");if(b)ask(b.textContent);};
+$("#compose").onsubmit=e=>{e.preventDefault();const v=$("#chatIn").value.trim();if(v){$("#chatIn").value="";ask(v);}};
+$("#chatIn").addEventListener("keydown",e=>{if(e.key==="Enter"&&!e.shiftKey&&!e.isComposing){e.preventDefault();$("#compose").requestSubmit();}});
+async function ask(q){
+  if(!sample)return;if(ctl)ctl.abort();
+  addMsg("u",esc(q));$("#chatCtx").textContent=ctxText().slice(0,60);
+  turns.push({role:"user",content:`[สิ่งที่ผู้เรียนดูอยู่: ${ctxText()}]\n\nคำถาม: ${q}`});
+  const m=addMsg("a",THINK),sb=$("#sendBtn");sb.textContent="หยุด";sb.type="button";
+  ctl=new AbortController();const my=ctl;sb.onclick=()=>my.abort();
+  try{const{text}=await sample([{role:"user",content:RULES},{role:"assistant",content:"รับทราบครับ"},...turns.slice(-10)],{cache:false,signal:my.signal,onText:({text})=>{m.innerHTML=md(text);$("#msgs").scrollTop=1e9;}});
+    m.innerHTML=md(text);turns.push({role:"assistant",content:text});}
+  catch(e){turns.pop();
+    if(e&&e.code==="cancelled")m.innerHTML=e.text?md(e.text):"<i>หยุดแล้ว</i>";
+    else if(e&&HIDE.includes(e.code)){m.remove();addMsg("note",esc(errMsg(e.code)));if(e.code!=="not_granted"){sample=null;fabVis();}}
+    else m.innerHTML=(e&&e.text?md(e.text):"")+`<p><i>${esc(errMsg(e&&e.code))}</i></p>`;}
+  finally{if(ctl===my)ctl=null;sb.textContent="ส่ง";sb.type="submit";sb.onclick=null;}
+}
+async function explainAgain(box,st,picked){
+  const b=$("button",box),out=$(".ans",box);b.disabled=true;out.hidden=false;out.innerHTML=THINK;
+  const prompt=`${RULES}\n\nผู้เรียนตอบคำถามนี้ผิด ช่วยอธิบายอีกแบบที่ต่างจากเฉลยเดิม ใช้การเปรียบเทียบหรือคิดทีละขั้น ไม่เกิน 120 คำ และชี้ว่าคำตอบที่เลือกผิดตรงไหน\n\nคำถาม: ${plain(st.q)}\nตัวเลือก: ${st.o.map(plain).join(" | ")}\nผู้เรียนเลือก: ${picked.map(i=>plain(st.o[i])).join(", ")}\nคำตอบที่ถูก: ${plain(st.o[st.a])}\nเฉลยเดิม: ${plain(st.why)}`;
+  try{const{text}=await sample(prompt,{onText:({text})=>{out.innerHTML=md(text);}});out.innerHTML=md(text);b.remove();}
+  catch(e){if(e&&HIDE.includes(e.code)){box.remove();if(e.code!=="not_granted"){sample=null;fabVis();}return;}out.innerHTML=esc(errMsg(e&&e.code));b.disabled=false;}
+}
+if(window.claude&&window.claude.use){window.claude.use("sample").then(s=>{if(!s)return;sample=s;fabVis();if(tcur!==null)renderStep();}).catch(()=>{});}
+
+
+/* ---------------- tutor engine ---------------- */
+const tv=$("#tutorView");
+const prog=store.get("bc1-tutor",{done:{},last:null});
+let tcur=null,si=0,qs=null;
+function saveP(){store.set("bc1-tutor",prog);}
+function doneCount(c){return L.filter(l=>l.c===c&&prog.done[l.k]).length;}
+function renderTutor(){
+  const total=L.filter(l=>prog.done[l.k]).length;
+  tv.innerHTML=`<div class="row" style="justify-content:space-between"><div class="vh"><p class="lede">ผ่านแล้ว ${total} / ${L.length} บท</p></div></div>
+  <div class="tlayout"><aside class="index" id="tIndex" aria-label="สารบัญ">
+    <button type="button" data-k="home" ${tcur===null?'aria-current="true"':""}><span class="dot" style="border-color:var(--hema);color:var(--hema)">⌂</span><span><span class="ti">หน้าแรก Tutor</span><span class="ts">ภาพรวมและวิธีเรียน</span></span></button>
+    ${CH.map((c,ci)=>`<h4>บทที่ ${ci+1} · ${esc(c)}</h4>`+L.filter(l=>l.c===ci).map(l=>`<button type="button" data-k="${l.k}" ${tcur!==null&&L[tcur].k===l.k?'aria-current="true"':""}><span class="dot ${prog.done[l.k]?"done":""}">${prog.done[l.k]?"✓":""}</span><span><span class="ti">${l.k} ${esc(l.title)}</span><span class="ts">${esc(l.sub)}</span></span></button>`).join("")).join("")}
+  </aside><div id="tMain"></div></div>`;
+  $("#tIndex").onclick=e=>{const b=e.target.closest("[data-k]");if(!b)return;if(b.dataset.k==="home"){tcur=null;}else{tcur=L.findIndex(l=>l.k===b.dataset.k);si=0;}renderTutor();window.scrollTo({top:0});};
+  if(tcur===null)renderHome();else renderStep();
+}
+function renderHome(){
+  const nx=L.findIndex(l=>!prog.done[l.k]);
+  $("#tMain").innerHTML=`<div class="player"><div class="phead"><span class="k">เริ่มที่นี่</span><h3>ติวเตอร์ ความรู้เบื้องต้นเกี่ยวกับชีวเคมี</h3></div><div class="pbody">
+    <div class="tutorline"><div class="av" aria-hidden="true">✦</div><div class="bubble"><p>สวัสดีครับ ผมจะพาเรียน บทที่ 1 ทีละก้าว ตั้งแต่ชีวโมเลกุลและน้ำ การคำนวณ pH บัฟเฟอร์ ไปจนถึงไอโซเมอร์และการกำหนด D/L กับ R/S</p></div></div>
+    
+    <div class="row"><button class="btn pri" type="button" id="tStart">${nx<0?"ทบทวนตั้งแต่บทแรก":"เริ่ม "+L[nx].k+" "+esc(L[nx].title)} →</button>${Object.keys(prog.done).length?`<button class="btn" type="button" id="tReset">ล้างความคืบหน้า</button>`:""}</div>
+    <div class="chcards">${CH.map((c,ci)=>{const n=L.filter(l=>l.c===ci).length,d=doneCount(ci);return `<button type="button" data-c="${ci}"><span class="n">${ci+1}</span><b>${esc(c)}</b><span class="small muted">${d}/${n} บท</span><span class="bar"><i style="width:${d/n*100}%"></i></span></button>`;}).join("")}</div>
+  </div></div>`;
+  $("#tStart").onclick=()=>{tcur=nx<0?0:nx;si=0;renderTutor();};
+  const r=$("#tReset");if(r)r.onclick=()=>{prog.done={};saveP();renderTutor();};
+  $(".chcards").onclick=e=>{const b=e.target.closest("[data-c]");if(!b)return;tcur=L.findIndex(l=>l.c===+b.dataset.c);si=0;renderTutor();};
+}
+function renderStep(){
+  const les=L[tcur],st=les.steps[si],n=les.steps.length;
+  let body="";
+  if(st.t==="ex"){body=`<h3 style="font-size:20px">${st.h} ${SL(st.s)}</h3>${st.p.map(p=>`<p>${p}</p>`).join("")}${st.star?`<div class="starbox"><b>⭐ ออกข้อเขียน</b> ${st.star}</div>`:""}`;}
+  else if(st.t==="sum"){body=`<div class="tutorline"><div class="av" aria-hidden="true">✓</div><div class="bubble"><b>สรุปบท ${les.k}</b><ul class="pts">${st.pts.map(p=>`<li>${p}</li>`).join("")}</ul></div></div>`;}
+  else{
+    if(!qs||qs.k!==les.k+"-"+si){qs={k:les.k+"-"+si,ord:shuffle([...st.o.keys()]),wrong:[],done:false};}
+    body=`<p class="qtxt">${st.q}</p><div class="opts" id="opts">${qs.ord.map((oi,j)=>`<button type="button" data-o="${oi}" class="${qs.done&&oi===st.a?"ok":qs.wrong.includes(oi)?"ng":""}" ${qs.done||qs.wrong.includes(oi)?"disabled":""}><span class="L">${LET[j]}</span><span>${st.o[oi]}</span></button>`).join("")}</div><div id="qfb" aria-live="polite"></div>`;
+  }
+  $("#tMain").innerHTML=`<div class="player"><div class="phead"><span class="k">บท ${les.k} · ขั้น ${si+1}/${n}</span><h3>${esc(les.title)}</h3><div class="pbar"><i style="width:${(si+1)/n*100}%"></i></div></div>
+  <div class="pbody">${body}</div>
+  <div class="pfoot"><button class="btn" type="button" id="tPrev" ${si===0?"disabled":""}>← ย้อน</button><button class="btn pri" type="button" id="tNext">${si===n-1?(tcur===L.length-1?"จบ Tutor ✓":"บทถัดไป →"):"ถัดไป →"}</button></div></div>`;
+  if(st.t==="q")wireQ(st);
+  $("#tPrev").onclick=()=>{si--;qs=null;renderStep();};
+  $("#tNext").onclick=()=>{
+    if(si<n-1){si++;qs=null;renderStep();return;}
+    prog.done[les.k]=true;prog.last=les.k;saveP();
+    if(tcur<L.length-1){tcur++;si=0;}else{tcur=null;}
+    qs=null;renderTutor();window.scrollTo({top:0});
+  };
+  const nb=$("#tNext");if(st.t==="q"&&!qs.done)nb.disabled=true;
+}
+function wireQ(st){
+  const fb=$("#qfb");
+  if(qs.done)fb.innerHTML=`<p class="fb ok"><b>${qs.wrong.length===0?"ถูกต้อง":qs.wrong.length>=2?"เฉลย":"ถูกแล้ว"}</b> ${st.why} ${SL(st.s)}</p>`;
+  else if(qs.wrong.length===1)fb.innerHTML=`<p class="fb hint"><b>คำใบ้</b> ${st.hint}</p>`;
+  $$("#opts button").forEach(b=>b.onclick=()=>{
+    const oi=+b.dataset.o;
+    if(oi===st.a){qs.done=true;}
+    else{qs.wrong.push(oi);if(qs.wrong.length>=2)qs.done=true;}
+    renderStep();
+    if(qs.done&&qs.wrong.length&&sample){const box=document.createElement("div");box.className="aiask";box.innerHTML=`<button class="btn" type="button">ให้ติวเตอร์อธิบายอีกแบบ</button><div class="ans" hidden></div>`;$("#qfb").appendChild(box);$("button",box).onclick=()=>explainAgain(box,st,qs.wrong);}
+  });
+}
+window.M12.renderTutor=()=>{renderTutor();fabVis();};
+})();
+
+
+</script>
+<style id="hub-embed">html.embedded .modebar{display:none!important}html.embedded .tabs:has(#labNav[hidden]){display:none}html.embedded aside.index{top:calc(env(safe-area-inset-top,0px) + 12px);max-height:calc(100vh - 24px)}</style>
+<script src="xk2-bank-s01.js?v=2"></script><script src="exam-kit-8.js"></script>
+<script>(function(){function go(){if(!window.XK||!window.XK_BANK)return;XK.mount({host:"#examView",id:"s01",title:"Introduction to Biochemistry",bank:window.XK_BANK,accent:"#2F6FA8",src:"ชีวเคมี · ความรู้เบื้องต้นเกี่ยวกับชีวเคมี",hide:[".tabs", "#fab", "#chat", ".hero"]});}if(document.readyState==="loading")document.addEventListener("DOMContentLoaded",go);else go();})();</script>
+<script>window.HLK={"en": ["Biochemistry", "biomolecules", "Metabolism", "in vitro", "enzyme", "hydrophilic", "hydrophobic", "amphiphilic", "micelle", "hydrogen bond", "H-bond", "van der Waals", "ionic bond", "covalent bond", "polar", "Arrhenius", "Brønsted", "Lewis", "conjugate base", "conjugate acid", "Henderson-Hasselbalch", "buffer", "buffer capacity", "pKa", "acidosis", "alkalosis", "isomer", "structural isomer", "stereoisomer", "enantiomer", "diastereomer", "racemic mixture", "meso", "chiral", "asymmetric carbon", "optically active", "dextrorotatory", "levorotatory", "Fischer projection", "Cahn-Ingold-Prelog", "priority", "cis", "trans", "conformation", "chair form", "boat form"], "th": ["ชีวโมเลกุล", "พันธะไฮโดรเจน", "บัฟเฟอร์", "ไอโซเมอร์"], "css": ".slide{background:none!important;color:var(--muted)!important;opacity:.7;font:500 11px/1.5 var(--font-mono)!important;padding:0!important;margin-left:6px!important}\nheader.hero > .eyebrow,header.hero > h1,header.hero > .sub,header.hero .keyline > span{display:none!important}\nhtml.hub-exam header.hero{display:none!important}\nhtml.hub-exam footer,html.hub-exam .foot{display:none!important}"};</script><script src="hl-kit-3.js"></script>
+</body>
+</html>
