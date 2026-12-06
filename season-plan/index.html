@@ -81,9 +81,27 @@ li.done .h,li.done .s,li.done .t{text-decoration:line-through;opacity:.55}
 .list .h{font-weight:600}
 .list .s{font-size:14px;color:var(--mute)}
 .list li.opt{opacity:.7}.list li.opt .bar{background:repeating-linear-gradient(180deg,var(--blue) 0 4px,transparent 4px 8px)!important}
-details{margin-top:10px;font-size:15px}
-summary{cursor:pointer;font-weight:600;min-height:32px}
-details ol{margin:6px 0 0;padding-left:22px}
+.rev{margin-top:16px;border-top:2px solid var(--line);padding-top:14px;display:grid;gap:16px}
+.rev h3{margin:0;font-size:18px;line-height:1.3}
+.rev .lead{margin:2px 0 0;font-size:14px;color:var(--mute)}
+.stats{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+.tile{background:var(--bg);border:1px solid var(--line);border-radius:12px;padding:10px 12px}
+.tile b{display:block;font-size:22px;line-height:1.2;font-variant-numeric:tabular-nums}
+.tile span{display:block;font-size:13px;line-height:1.35;color:var(--mute)}
+.qq h4{margin:0 0 6px;font-size:15px}
+.qq .s{font-size:13px;color:var(--mute);margin:0 0 6px}
+.rate{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:6px 10px;align-items:center;font-size:15px}
+.rate .g{display:flex;gap:6px}
+.rate button,.chip{min-height:40px;border-radius:999px;border:1.5px solid var(--line);background:var(--bg);color:var(--ink);font:inherit;font-size:15px;cursor:pointer}
+.rate button{width:44px}
+.rate button[aria-pressed=true],.chip[aria-pressed=true]{border-color:var(--ink);background:var(--ink);color:var(--bg)}
+.chips{display:flex;flex-wrap:wrap;gap:6px}.chip{padding:4px 14px}
+.tip{margin:8px 0 0;padding:8px 12px;border-radius:10px;background:var(--pA);font-size:14px}
+.tip:empty{display:none}
+.rev input[type=number],.rev input[type=text]{font:inherit;font-size:16px;color:var(--ink);background:var(--bg);border:1.5px solid var(--line);border-radius:10px;padding:8px 10px;min-height:44px}
+.rev input[type=number]{width:90px}.rev input[type=text]{width:100%}
+.rev input:focus-visible,.rate button:focus-visible,.chip:focus-visible{outline:3px solid var(--brick);outline-offset:2px}
+.saved{font-size:13px;color:var(--green)}
 .legend{display:flex;flex-wrap:wrap;gap:8px 14px;margin-top:18px;font-size:14px}
 .legend span{display:inline-flex;align-items:center;gap:6px}
 .legend i{width:12px;height:12px;border-radius:3px}
@@ -99,7 +117,7 @@ details ol{margin:6px 0 0;padding-left:22px}
       <h1>Season Plan</h1>
       <div class="sub">29 พ.ย. 2026 → 27 ก.พ. 2027</div>
     </div>
-    <div class="ver">V.30 พ.ย. 16:05</div>
+    <div class="ver">V.6 ธ.ค.</div>
   </header>
   <div class="prog"><i id="pbar"></i></div>
   <div class="progt" id="ptxt"></div>
@@ -179,7 +197,7 @@ const CWK=[
  [D(2027,1,22),'เก็บข้อเหลือง/แดงทั้งหมด']
 ];
 const cwk=d=>{let r=CWK[0];for(const x of CWK)if(d>=x[0])r=x;return r[1]};
-const CHEM={t:'ติวคำนวณเคมี',u:'https://claude.ai/artifact/TXXrKhu96npkDDphPLfVjk'};
+const CHEM={t:'ติวคำนวณเคมี',u:'https://phisanuwatspy.github.io/bio-cards/chem-calc/'};
 const dwk=d=>{let r=DWK[0];for(const x of DWK)if(d>=x[0])r=x;return r};
 const PRE={
  '2026-12-4':pre('A','c01','01','Homeostasis ⭐'),
@@ -230,7 +248,7 @@ function items(d){
     if(w===3)add('19:30','yellow','เคมีคำนวณ · ฝึกต่อ: '+cwk(d),'~4 ข้อ · ติด 5 นาที → คำใบ้ → ดูทีละขั้น · 10 นาทีแล้วยังไม่ได้ค่อยดูเฉลย',0,[CHEM]);
     if(w===5)add('19:30','yellow','เคมีคำนวณ · เก็บข้อเหลือง/แดง','กด "ข้อถัดไปที่ยังไม่ถูก" · นับข้อเขียวของสัปดาห์ (เป้า 10)',0,[CHEM]);}
   }
-  if(w===0)add('20:00','gray','Weekly review','10 นาที · ตอบ 5 คำถาม · นับบทที่สอบ ≥ 80% จาก 22 บท · ข้อเขียวเคมีคำนวณ');
+  if(w===0)add('20:00','gray','สรุปสัปดาห์','5 นาที · เลื่อนลงไปกรอกในกล่อง "สรุปสัปดาห์" ด้านล่าง');
   if(EVE.has(k))add('21:30','yellow','ทบทวนเบา ๆ','30 นาที แล้วนอนตามเวลา',0,[LABK].filter(()=>k==='2026-12-1'));
   add(hm(sl.bed-30),'green','วางมือถือ','ชาร์จไว้ห่างเตียง');
   add(hm(sl.bed),'green','นอน','');
@@ -273,20 +291,52 @@ function renderDay(){
   if(NOTE[k])h+='<p class="note">'+NOTE[k]+'</p>';
   h+='<div class="cnt" id="cnt"></div>';
   h+='<ul class="list">'+L.map(x=>{const dn=isDone(sel,x);return '<li class="'+(x.opt?'opt ':'')+(dn?'done':'')+'"><label class="row"><input type="checkbox" data-id="'+iid(x)+'"'+(dn?' checked':'')+' aria-label="'+x.h+'"><span class="t">'+x.t+'</span><span class="bar" style="background:'+C[x.c]+'"></span><span><span class="h">'+x.h+'</span>'+(x.s?'<br><span class="s">'+x.s+'</span>':'')+(x.links?'<span class="lk">'+x.links.map(l=>'<a href="'+l.u+'" target="_blank" rel="noopener">'+l.t+' ↗</a>').join('')+'</span>':'')+'</span></label></li>'}).join('')+'</ul>';
-  if(sel.getDay()===0)h+='<details><summary>5 คำถาม Weekly check-in</summary><ol><li>Quest แต่ละอันเป็นยังไงบ้าง? 🟢🟡🔴</li><li>ทำตามตารางได้กี่ %?</li><li>ข้ามอะไรไปบ้าง เพราะอะไร? งานไม่ชัด กลัว หรือแค่ขี้เกียจเริ่ม?</li><li>สัปดาห์หน้าจะปรับอะไร 1 อย่าง?</li><li>จดตัวเลข tracking ลง Notes แล้วหรือยัง? (บทผ่าน x/22 · ข้อเขียวเคมี · สรุป 3 บรรทัด · ตื่น 07:30)</li></ol></details>';
+  if(sel.getDay()===0)h+=revHTML();
   day.innerHTML=h;
   counts();
   document.getElementById('prev').disabled=+sel<=+P0;
   document.getElementById('next').disabled=+sel>=+END;
 }
-function counts(){const s=stat(sel);document.getElementById('cnt').innerHTML='<span>วันนี้ทำแล้ว <b>'+s.n+'/'+s.t+'</b></span><span>สัปดาห์นี้ <b>'+weekPct(sel)+'%</b></span>'}
+function counts(){const s=stat(sel);document.getElementById('cnt').innerHTML='<span>วันนี้ทำแล้ว <b>'+s.n+'/'+s.t+'</b></span><span>สัปดาห์นี้ <b>'+weekPct(sel)+'%</b></span>';const st=document.getElementById('stats');if(st)st.innerHTML=statsHTML();}
+/* ---------- weekly review ---------- */
+let REV={};try{REV=JSON.parse(localStorage.getItem('sp-review')||'{}')||{}}catch(e){REV={}}
+const saveRev=()=>{try{localStorage.setItem('sp-review',JSON.stringify(REV))}catch(e){}};
+const wkStart=d=>D(d.getFullYear(),d.getMonth(),d.getDate()-((d.getDay()+6)%7));
+const fmt=d=>d.getDate()+' '+TH_M[d.getMonth()];
+function greens(){try{const c=JSON.parse(localStorage.getItem('chem-tutor-v2')||'null');if(!c||!c.ch)return null;let n=0;for(const k in c.ch)for(const i in (c.ch[k].s||{}))if(c.ch[k].s[i]==='ok')n++;return n}catch(e){return null}}
+function wkCount(d){const m=wkStart(d),r={all:[0,0],wake:[0,0],main:[0,0],drug:[0,0],chem:[0,0]};
+  for(let i=0;i<7;i++){const x=D(m.getFullYear(),m.getMonth(),m.getDate()+i);if(!inSeason(x))continue;
+    for(const it of items(x)){if(it.opt)continue;const dn=isDone(x,it)?1:0;r.all[0]+=dn;r.all[1]++;
+      const g=it.h.startsWith('ตื่น')?'wake':it.h.startsWith('ยา')?'drug':it.h.startsWith('เคมีคำนวณ')?'chem':it.c==='blue'?'main':null;
+      if(g){r[g][0]+=dn;r[g][1]++;}}}
+  return r}
+function statsHTML(){const r=wkCount(sel),p=r.all[1]?Math.round(r.all[0]/r.all[1]*100):0,g=greens(),wk=key(wkStart(sel)),prev=REV[key(D(wkStart(sel).getFullYear(),wkStart(sel).getMonth(),wkStart(sel).getDate()-7))];
+  const T=(v,l)=>'<div class="tile"><b>'+v+'</b><span>'+l+'</span></div>';
+  return T(p+'%','ทำตามแผนได้ · เป้า 70–80%')+T(r.wake[0]+'/'+r.wake[1],'วันที่ตื่นตรงเวลา')+T(r.main[0]+'/'+r.main[1],'บล็อก 3 วิชาหลัก')+T(r.drug[0]+'/'+r.drug[1]+' · '+r.chem[0]+'/'+r.chem[1],'ยา · เคมีคำนวณ')+
+    (g!=null?T(g+(prev&&prev.g!=null?' <small style="font-size:14px;color:var(--green)">+'+Math.max(0,g-prev.g)+'</small>':''),'ข้อเขียวเคมีสะสม'):'')}
+const WHY=[['unclear','ไม่รู้จะเริ่มตรงไหน','งานใหญ่ไป ให้เขียนก้าวแรกให้เล็กลง เช่น "เปิดบท 1 แล้วดู 10 นาที"'],['fear','กลัวทำไม่ได้','ตั้งใจทำแค่ 2 นาทีแรก ส่วนใหญ่พอเริ่มได้ก็ทำต่อเอง'],['lazy','ขี้เกียจเริ่ม','ผูกกับสิ่งที่ทำอยู่แล้ว เช่น ทำทันทีหลังกินข้าว และวางมือถือไว้ไกลตัว'],['time','ไม่มีเวลาจริง','side quest ลดเหลือครึ่งได้ แต่บล็อกเสาร์ของ 3 วิชาหลักให้เก็บไว้'],['none','ไม่ได้ข้าม','ดีมาก รักษาจังหวะนี้ไว้']];
+const RATE=[['main','3 วิชาหลัก'],['sleep','การนอน'],['drug','ยา'],['chem','เคมีคำนวณ']];
+function revHTML(){const wk=key(wkStart(sel)),v=REV[wk]||{},end=D(wkStart(sel).getFullYear(),wkStart(sel).getMonth(),wkStart(sel).getDate()+6);
+  const esc=t=>String(t||'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'})[c]);
+  return '<section class="rev" id="rev" data-wk="'+wk+'"><div><h3>สรุปสัปดาห์ '+fmt(wkStart(sel))+' – '+fmt(end)+'</h3><p class="lead">ใช้ 5 นาที · ตัวเลขด้านล่างแอปนับให้เองจากกล่องที่ติ๊กไว้</p></div>'+
+  '<div class="stats" id="stats">'+statsHTML()+'</div>'+
+  '<div class="qq"><h4>1. แต่ละเรื่องสัปดาห์นี้เป็นยังไง</h4><p class="s">แตะสี: 🟢 ไปได้ดี · 🟡 พอใช้ · 🔴 หลุด</p><div class="rate">'+RATE.map(([k,l])=>'<span>'+l+'</span><span class="g">'+['🟢','🟡','🔴'].map(c=>'<button type="button" data-r="'+k+'" data-v="'+c+'" aria-pressed="'+((v.c||{})[k]===c)+'" aria-label="'+l+' '+c+'">'+c+'</button>').join('')+'</span>').join('')+'</div></div>'+
+  '<div class="qq"><h4>2. ที่ข้ามไป ส่วนใหญ่เพราะอะไร</h4><p class="s">เลือกได้หลายข้อ แล้วดูวิธีแก้ด้านล่าง</p><div class="chips">'+WHY.map(([k,l])=>'<button type="button" class="chip" data-w="'+k+'" aria-pressed="'+((v.why||[]).includes(k))+'">'+l+'</button>').join('')+'</div><p class="tip" id="tip">'+tipText(v.why)+'</p></div>'+
+  '<div class="qq"><h4>3. บทที่สอบผ่าน ≥ 80% ตอนนี้กี่บท</h4><p class="s">ดูคะแนน "สอบสูงสุด" ในหน้าแรกของ hub ทั้ง 3 วิชา</p><input type="number" id="rPass" min="0" max="22" inputmode="numeric" value="'+(v.pass??'')+'"> <span>/ 22 บท</span></div>'+
+  '<div class="qq"><h4>4. สัปดาห์หน้าจะปรับอะไร 1 อย่าง</h4><input type="text" id="rNext" maxlength="120" placeholder="เช่น ย้ายยาไปทำหลังกินข้าวกลางวัน" value="'+esc(v.next)+'"></div>'+
+  '<span class="saved" id="saved" aria-live="polite"></span></section>'}
+function tipText(w){return (w||[]).map(k=>{const x=WHY.find(y=>y[0]===k);return x?'• '+x[2]:''}).join('<br>')}
+function revSet(f){const r=document.getElementById('rev');if(!r)return;const wk=r.dataset.wk,v=REV[wk]||(REV[wk]={});f(v);const g=greens();if(g!=null)v.g=g;saveRev();const s=document.getElementById('saved');if(s){s.textContent='บันทึกแล้ว ✓';clearTimeout(revSet.t);revSet.t=setTimeout(()=>s.textContent='',1500)}}
 function pick(d){if(!inSeason(d))return;sel=d;const m=d.getMonth();mon=m===11||m===10?0:m===0?1:2;renderCal();renderDay()}
 function step(n){pick(D(sel.getFullYear(),sel.getMonth(),sel.getDate()+n))}
 cal.addEventListener('click',e=>{const b=e.target.closest('.d');if(b&&!b.disabled)pick(new Date(+b.dataset.k))});
+day.addEventListener('input',e=>{if(e.target.id==='rPass')revSet(v=>{const n=parseInt(e.target.value,10);v.pass=isFinite(n)?Math.max(0,Math.min(22,n)):null});if(e.target.id==='rNext')revSet(v=>{v.next=e.target.value.slice(0,120)})});
 day.addEventListener('change',e=>{const c=e.target;if(!c.dataset||!c.dataset.id)return;const k=key(sel),a=DONE[k]||[];DONE[k]=c.checked?[...new Set([...a,c.dataset.id])]:a.filter(v=>v!==c.dataset.id);if(!DONE[k].length)delete DONE[k];save();c.closest('li').classList.toggle('done',c.checked);counts();renderCal()});
-day.addEventListener('click',e=>{if(e.target.id==='prev')step(-1);if(e.target.id==='next')step(1)});
+day.addEventListener('click',e=>{const rb=e.target.closest('[data-r]');if(rb){revSet(v=>{v.c=v.c||{};v.c[rb.dataset.r]=v.c[rb.dataset.r]===rb.dataset.v?null:rb.dataset.v});rb.parentNode.querySelectorAll('button').forEach(b=>b.setAttribute('aria-pressed',String(b===rb&&((REV[key(wkStart(sel))]||{}).c||{})[rb.dataset.r]===rb.dataset.v)));return}
+  const cb=e.target.closest('[data-w]');if(cb){let w2;revSet(v=>{const a=new Set(v.why||[]);a.has(cb.dataset.w)?a.delete(cb.dataset.w):a.add(cb.dataset.w);v.why=[...a];w2=v.why});cb.setAttribute('aria-pressed',String(w2.includes(cb.dataset.w)));document.getElementById('tip').innerHTML=tipText(w2);return}
+if(e.target.id==='prev')step(-1);if(e.target.id==='next')step(1)});
 tabs.forEach((b,i)=>b.addEventListener('click',()=>{mon=i;renderCal()}));
-document.addEventListener('keydown',e=>{if(e.target.closest&&e.target.closest('summary'))return;if(e.key==='ArrowLeft')step(-1);if(e.key==='ArrowRight')step(1)});
+document.addEventListener('keydown',e=>{if(e.target.closest&&e.target.closest('input,textarea,button[data-r],button[data-w]'))return;if(e.key==='ArrowLeft')step(-1);if(e.key==='ArrowRight')step(1)});
 progress();renderCal();renderDay();
 try{if('serviceWorker' in navigator&&/github\.io$/.test(location.hostname))navigator.serviceWorker.register('sw.js')}catch(e){}
 }
