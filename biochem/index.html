@@ -256,7 +256,7 @@ const MODE={
   s05:{sel:".modebar button[data-mode-go]",m:e=>e.dataset.modeGo}
 };
 const kind=k=>LEARN[k]?"learn":k;
-function srcFor(k,t){return k==="learn"?"learn/"+t.id+".html?v=2":k==="watch"?"watch.html?v=2&lec="+t.lec:"maptab.html?v=1&c="+t.id+"&lec="+t.lec;}
+function srcFor(k,t){return k==="learn"?"learn/"+t.id+".html?v=3":k==="watch"?"watch.html?v=2&lec="+t.lec:"maptab.html?v=2&c="+t.id+"&lec="+t.lec;}
 function frame(k){
   if(frames[k])return frames[k];
   const t=byId(cur),f=document.createElement("iframe");
