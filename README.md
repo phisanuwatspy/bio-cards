@@ -77,3 +77,14 @@ Study Hub 4 บท (Domain 1–4) · ดู · Explore · Tutor · แผนท�
 - แผนที่: `biochem/maptab.html` · `biochem/map/pN.html` · Mind map `biochem/mm-data-1.js` · Cognitive map `biochem/cog-data-1.js`
 - ป้ายเวอร์ชัน: `.ver` ใน `biochem/index.html` และ `.pver` ในหน้าบท
 - ติดตั้งเป็นแอปได้ (Add to Home Screen) · แก้แล้ว bump `VERSION` ใน `biochem/sw.js`
+
+## A&P 01–09 · เรียนครบในที่เดียว
+
+Anatomy & Physiology บท 1–9 (Homeostasis · Cell Structure · Membrane Transport · Cell Signaling · Membrane Potential · Action Potential · Synapse & NMJ · Nervous System Anatomy · Cerebral Circulation & CSF) · 5 แท็บ ดู · Explore · Tutor · แผนที่ (TPAT1 · Mind map · Cognitive map) · สอบ (สอบจริง · ฝึกทำ · กริ๊ง) · ⭐ จุดที่อาจารย์ใบ้
+
+เปิดใช้งาน: https://phisanuwatspy.github.io/bio-cards/ap/
+
+- หน้าบท: `ap/cNN-x8.html` · เนื้อหา+ข้อสอบ `ap/cNN-2.js` + `ap/cNN-add2.js` · engine `ap/ap-kit-8.js` · `ap/exam-kit-8.js`
+- แผนที่: `ap/maptab.html` · `ap/map/pN.html` · Mind map `ap/mm-data-*.js` · Cognitive map `ap/cog-data-*.js`
+- ป้ายเวอร์ชัน: `.ver` ใน `ap/index.html` และ `VER` ใน `ap/ap-kit-8.js`
+- ติดตั้งเป็นแอปได้ (Add to Home Screen) · แก้แล้ว bump `VERSION` ใน `ap/sw.js`

@@ -1,0 +1,210 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Cognitive map</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Thai+Looped:wght@400;500;600;700&display=swap">
+<style>
+:root{--bg:#F2F5FA;--surface:#FFFFFF;--ink:#1B2535;--muted:#5D6B80;--line:#DCE3EE;--soft:#E6EDF7;--a:#2B5A9A;--ok:#1C7F46;--okBg:#E3F3E9;--bad:#B4322A;--badBg:#FBE6E4;
+  --q1:#2B5A9A;--q2:#327566;--q3:#86660F;--q4:#A83A5E;
+  --ff:"IBM Plex Sans Thai Looped","IBM Plex Sans Thai",-apple-system,BlinkMacSystemFont,sans-serif}
+*{box-sizing:border-box}
+html,body{margin:0;background:var(--bg);color:var(--ink);font:15.5px/1.55 var(--ff);-webkit-text-size-adjust:100%;-webkit-tap-highlight-color:transparent}
+button{font:inherit;color:inherit}
+.wrap{max-width:1080px;margin:0 auto;padding:14px 16px 90px}
+.head{display:flex;flex-wrap:wrap;align-items:flex-end;gap:10px 14px;margin-bottom:10px}
+.head .t{margin-right:auto;min-width:0}
+.head small{display:block;font-size:12px;letter-spacing:.04em;color:var(--muted)}
+.head h1{margin:0;font-size:21px;line-height:1.3;color:var(--a)}
+.mode{display:inline-flex;background:var(--soft);border-radius:12px;padding:3px}
+.mode button{all:unset;cursor:pointer;padding:8px 13px;border-radius:9px;font-weight:600;font-size:14px;color:var(--muted);white-space:nowrap}
+.mode button[aria-pressed="true"]{background:var(--surface);color:var(--a);box-shadow:0 1px 3px rgba(27,37,53,.14)}
+.chips{display:flex;gap:8px;overflow-x:auto;padding:2px 2px 10px;margin:0 -2px;scrollbar-width:none}
+.chips::-webkit-scrollbar{display:none}
+.chip{all:unset;cursor:pointer;flex:none;display:flex;align-items:center;gap:8px;padding:9px 13px;border-radius:14px;background:var(--surface);border:1px solid var(--line);font-size:14px;font-weight:600}
+.chip .tg{font-size:11.5px;font-weight:600;padding:2px 7px;border-radius:999px;background:var(--soft);color:var(--muted)}
+.chip[aria-selected="true"]{border-color:var(--a);box-shadow:0 0 0 1px var(--a) inset;color:var(--a)}
+.chip:focus-visible,.mode button:focus-visible,.btn:focus-visible,.cell:focus-visible{outline:2px solid var(--a);outline-offset:2px}
+.why{display:flex;gap:10px;align-items:flex-start;background:var(--surface);border:1px solid var(--line);border-radius:16px;padding:12px 14px;margin-bottom:14px}
+.why .badge{flex:none;font-size:12px;font-weight:700;letter-spacing:.03em;padding:4px 9px;border-radius:9px;color:#fff;background:var(--a)}
+.why p{margin:0;font-size:14px;color:var(--muted)}
+.why p b{color:var(--ink)}
+.ic{width:22px;height:22px;flex:none;fill:none;stroke:currentColor;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}
+/* hidden answers */
+.ans{transition:filter .25s,opacity .25s}
+.blank .cell:not(.open) .ans{display:none}
+.blank .cell:not(.open) .ph{display:flex}
+.ph{display:none;align-items:center;gap:8px;margin-top:6px;padding:8px 10px;border-radius:10px;border:1.5px dashed color-mix(in srgb,var(--a) 45%,var(--line));color:color-mix(in srgb,var(--a) 80%,#000);font-size:13.5px;font-weight:600;background:color-mix(in srgb,var(--a) 5%,#fff)}
+.cell{position:relative}
+.blank .cell{cursor:pointer}
+.rate{display:none;gap:6px;margin-top:8px}
+.blank .cell.open .rate{display:flex}
+.rate button{all:unset;cursor:pointer;font-size:13px;font-weight:600;padding:6px 11px;border-radius:9px;border:1px solid var(--line);background:#fff}
+.rate .y[aria-pressed="true"]{background:var(--okBg);border-color:var(--ok);color:var(--ok)}
+.rate .n[aria-pressed="true"]{background:var(--badBg);border-color:var(--bad);color:var(--bad)}
+.cell.r-y::after,.cell.r-n::after{position:absolute;top:8px;right:10px;font-size:12px;font-weight:700}
+.blank .cell.r-y::after{content:"✓";color:var(--ok)}
+.blank .cell.r-n::after{content:"✗";color:var(--bad)}
+/* palace */
+.route{position:relative;display:grid;gap:12px;padding-left:4px}
+.stop{display:grid;grid-template-columns:44px 1fr;gap:12px;align-items:start}
+.pin{position:relative;display:grid;place-items:center;width:44px;height:44px;border-radius:50%;background:var(--a);color:#fff;font-weight:700;font-size:16px;z-index:1}
+.stop:not(:last-child) .pin::after{content:"";position:absolute;left:50%;top:44px;width:0;height:calc(100% + 40px);border-left:2.5px dashed color-mix(in srgb,var(--a) 45%,#fff);transform:translateX(-50%);z-index:-1}
+.card{background:var(--surface);border:1px solid var(--line);border-radius:16px;padding:12px 14px}
+.stop .card{border-left:4px solid var(--a)}
+.place{display:flex;align-items:center;gap:8px;font-weight:700;font-size:16px;color:var(--a)}
+.img{margin:6px 0 4px;font-size:14.5px;color:#3B4659;font-style:italic}
+.fact{font-size:15px;font-weight:500}
+.stop.cur .card{box-shadow:0 0 0 2px var(--a)}
+.walk{display:flex;align-items:center;flex-wrap:wrap;gap:8px 12px;margin:0 0 12px}
+.walk .btn{white-space:nowrap}
+.walk span{flex:1 1 220px}
+.btn{all:unset;cursor:pointer;padding:9px 14px;border-radius:11px;border:1px solid var(--line);background:var(--surface);font-weight:600;font-size:14px}
+.btn.pri{background:var(--a);border-color:var(--a);color:#fff}
+/* canvas */
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.quad{border-radius:18px;padding:12px;background:var(--surface);border:1px solid var(--line);border-top:5px solid var(--qc)}
+.quad h3{display:flex;align-items:center;gap:8px;margin:0 0 8px;font-size:14px;color:var(--qc);letter-spacing:.01em}
+.quad h3 .pos{font-size:16px}
+.quad .cell{padding:9px 11px;border-radius:12px;background:color-mix(in srgb,var(--qc) 6%,#fff);margin-top:8px}
+.quad .cell:first-of-type{margin-top:0}
+.cue{font-weight:700;font-size:14.5px}
+.quad .ans{font-size:14.5px;margin-top:2px}
+.q1{--qc:var(--q1)}.q2{--qc:var(--q2)}.q3{--qc:var(--q3)}.q4{--qc:var(--q4)}
+.legend{display:flex;flex-wrap:wrap;gap:6px 14px;font-size:12.5px;color:var(--muted);margin:0 0 10px}
+.legend span b{color:var(--ink)}
+/* world */
+.setting{background:color-mix(in srgb,var(--a) 7%,#fff);border:1px solid color-mix(in srgb,var(--a) 25%,var(--line));border-radius:16px;padding:12px 14px;margin-bottom:12px;font-size:15px}
+.city{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:12px}
+.dist .head2{display:flex;align-items:center;gap:10px}
+.dist .head2 .ic{width:28px;height:28px;color:var(--a)}
+.dist b.pn{font-size:15.5px;line-height:1.35;display:block}
+.dist small{display:block;color:var(--muted);font-size:13px}
+.char{margin-top:10px;padding:9px 11px;border-radius:12px;background:var(--soft)}
+.char .nm{font-weight:700;font-size:14.5px}
+.char .ps{font-size:13px;color:var(--muted)}
+.char .ans{font-size:14.5px;margin-top:3px}
+.src{font-size:12.5px;color:var(--muted);margin-top:14px}
+/* score bar */
+.score{position:fixed;left:50%;bottom:12px;transform:translateX(-50%);display:none;align-items:center;gap:10px;padding:8px 10px 8px 14px;border-radius:16px;background:var(--surface);border:1px solid var(--line);box-shadow:0 14px 30px -18px rgba(27,37,53,.5);z-index:5;width:max-content;max-width:calc(100vw - 20px);white-space:nowrap}
+.blank~.score,.score.on{display:flex}
+.score b{font-size:15px}
+.score .btn{padding:7px 11px;font-size:13px}
+@media (max-width:700px){
+  .wrap{padding:12px 12px 120px}
+  .head h1{font-size:18.5px}
+  .grid{grid-template-columns:1fr}
+  .city{grid-template-columns:1fr}
+  .score{gap:6px;padding:7px 8px 7px 12px}.score b{font-size:14px}.score .btn{padding:7px 9px;font-size:12.5px}#sc2{display:none}
+  .stop{grid-template-columns:38px 1fr;gap:10px}.pin{width:38px;height:38px;font-size:14.5px}.stop:not(:last-child) .pin::after{top:38px}
+}
+@media (prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}}
+</style>
+</head>
+<body>
+<div class="wrap" id="app">
+  <div class="head">
+    <div class="t"><small id="kick">COGNITIVE MAP</small><h1 id="ttl">Cognitive map</h1></div>
+    <div class="mode" role="group" aria-label="โหมด"><button type="button" id="mLearn" aria-pressed="true">เรียน</button><button type="button" id="mBlank" aria-pressed="false">Blank-Sheet</button></div>
+  </div>
+  <div class="chips" id="chips" role="tablist" aria-label="ฉาก"></div>
+  <div class="why" id="why"></div>
+  <div id="body"></div>
+  <div class="src" id="src"></div>
+</div>
+<div class="score" id="score"><b id="sc">0 / 0</b><span id="sc2" style="font-size:13px;color:var(--muted)"></span><button type="button" class="btn" id="weak">ฝึกจุดที่ยังไม่ได้</button><button type="button" class="btn" id="reset">เริ่มใหม่</button></div>
+<script src="cog-data-1.js?v=2"></script>
+<script src="cog-data-2.js?v=2"></script>
+<script src="cog-data-3.js?v=2"></script>
+<script>
+(function(){
+const CHS={c01:["01","Homeostasis","#B0412D"],c02:["02","Cell Structure","#A85A1B"],c03:["03","Membrane Transport","#86660F"],c04:["04","Cell Signaling","#5A7A2A"],c05:["05","Membrane Potential","#327566"],c06:["06","Action Potential","#2B5A9A"],c07:["07","Synapse & NMJ","#6748AE"],c08:["08","Nervous System Anatomy","#894587"],c09:["09","Cerebral Circulation","#A83A5E"]};
+const SRCF={c01:"Introduction to human anatomy & physiology",c02:"Introduction to human anatomy & physiology",c03:"Introduction to human anatomy & physiology",c04:"Introduction to human anatomy & physiology",c05:"Introduction to human anatomy & physiology",c06:"Physiology of Nerve Cells and Synapses",c07:"Physiology of Nerve Cells and Synapses",c08:"Anatomy of the Nervous System",c09:"Cerebral circulation · BBB · Ventricular system"};
+const TECH={palace:["Memory Palace","ลำดับขั้น · เดินตามจุดแวะ"],canvas:["Spatial Canvas","จัดกลุ่ม · ผังพิกัด 4 มุม"],world:["World-Building","กลไกที่มองไม่เห็น · เมือง + ตัวละคร"]};
+const QH=[["↖","โครงสร้าง · กลไกหลัก"],["↗","หน้าที่ · ตัวอย่าง"],["↙","จุดสังเกต · ข้อยกเว้น"],["↘","ข้อควรระวัง · ถ้าผิดปกติ"]];
+/* minimal line icons, 24×24 */
+const IP={snow:'<path d="M12 3v18M4.2 7.5l15.6 9M4.2 16.5l15.6-9M9.5 4.5 12 7l2.5-2.5M9.5 19.5 12 17l2.5 2.5"/>',eye:'<path d="M2.5 12S6 5.5 12 5.5 21.5 12 21.5 12 18 18.5 12 18.5 2.5 12 2.5 12z"/><circle cx="12" cy="12" r="3"/>',brain:'<path d="M9 4.5a3 3 0 0 0-3 3 3 3 0 0 0-2 5 3 3 0 0 0 2 5 3 3 0 0 0 3 2V4.5zM15 4.5a3 3 0 0 1 3 3 3 3 0 0 1 2 5 3 3 0 0 1-2 5 3 3 0 0 1-3 2V4.5z"/>',bolt:'<path d="M13 2.5 5 13.5h6l-1 8 8-11h-6z"/>',flame:'<path d="M12 21c-3.5 0-6-2.4-6-5.6C6 11 11 9 10.5 3c3.5 2 7.5 6.5 7.5 12 0 3.6-2.5 6-6 6z"/><path d="M12 21c-1.5 0-2.5-1-2.5-2.5 0-2 2.5-3 2.5-5 1.5 1 2.5 3 2.5 5 0 1.5-1 2.5-2.5 2.5z"/>',home:'<path d="M3.5 11 12 4l8.5 7"/><path d="M5.5 9.5V20h13V9.5"/><path d="M10 20v-5h4v5"/>',calc:'<rect x="5" y="3" width="14" height="18" rx="2"/><path d="M8 7h8M8.5 12h.01M12 12h.01M15.5 12h.01M8.5 16h.01M12 16h.01M15.5 16h.01"/>',road:'<path d="M8 3 4 21M16 3l4 18M12 4v3M12 10.5v3M12 17v3"/>',river:'<path d="M3 8c3-2 6 2 9 0s6 2 9 0M3 13c3-2 6 2 9 0s6 2 9 0M3 18c3-2 6 2 9 0s6 2 9 0"/>',shield:'<path d="M12 3 4.5 6v6c0 4.5 3.2 7.8 7.5 9 4.3-1.2 7.5-4.5 7.5-9V6z"/>',building:'<rect x="5" y="3.5" width="14" height="17" rx="1.5"/><path d="M9 7.5h1.5M13.5 7.5H15M9 11h1.5M13.5 11H15M9 14.5h1.5M13.5 14.5H15M10.5 20.5v-3h3v3"/>',factory:'<path d="M3 20.5V10l5 3V10l5 3V10l5 3V4h3v16.5z"/><path d="M7 17h2M12 17h2"/>',drop:'<path d="M12 3s6 6.8 6 11a6 6 0 0 1-12 0c0-4.2 6-11 6-11z"/>',mail:'<rect x="3" y="5.5" width="18" height="13" rx="2"/><path d="m3.5 7 8.5 6 8.5-6"/>',trash:'<path d="M4.5 7h15M9.5 7V4.5h5V7M6.5 7l1 13.5h9l1-13.5M10 11v6M14 11v6"/>',train:'<rect x="6" y="3" width="12" height="13" rx="3"/><path d="M6 10h12M9 19.5 7.5 21M15 19.5l1.5 1.5M9 13h.01M15 13h.01"/>',gear:'<circle cx="12" cy="12" r="3"/><path d="M12 2.5v3M12 18.5v3M2.5 12h3M18.5 12h3M5.3 5.3l2.1 2.1M16.6 16.6l2.1 2.1M5.3 18.7l2.1-2.1M16.6 7.4l2.1-2.1"/>',truck:'<path d="M2.5 6h11v10h-11zM13.5 9.5h4l3 3.5v3h-7"/><circle cx="6.5" cy="17.5" r="1.8"/><circle cx="17" cy="17.5" r="1.8"/>',door:'<path d="M6 21V4h10v17M3.5 21h17"/><path d="M13 12.5h.01"/>',gate:'<path d="M4 21V5M20 21V5M4 9h16M4 15h16M9 9v6M15 9v6"/>',pump:'<circle cx="12" cy="12" r="7.5"/><path d="M12 4.5v15M4.5 12h15M8 8l8 8"/>',users:'<circle cx="9" cy="8" r="3.2"/><path d="M3 20c0-3.3 2.7-6 6-6s6 2.7 6 6"/><circle cx="17" cy="9" r="2.6"/><path d="M16 14.3c2.8.3 5 2.6 5 5.7"/>',ghost:'<path d="M5.5 20.5V10a6.5 6.5 0 0 1 13 0v10.5l-2.2-1.6-2.1 1.6-2.2-1.6-2.1 1.6-2.2-1.6z"/><path d="M9.5 10.5h.01M14.5 10.5h.01"/>',sun:'<circle cx="12" cy="12" r="4"/><path d="M12 2.5v2M12 19.5v2M2.5 12h2M19.5 12h2M5.3 5.3l1.4 1.4M17.3 17.3l1.4 1.4M5.3 18.7l1.4-1.4M17.3 6.7l1.4-1.4"/>',battery:'<rect x="3" y="7.5" width="16" height="9" rx="2"/><path d="M21 10.5v3M6.5 10.5v3M9.5 10.5v3"/>',printer:'<path d="M7 9V3.5h10V9M7 17H4.5V10.5a1.5 1.5 0 0 1 1.5-1.5h12a1.5 1.5 0 0 1 1.5 1.5V17H17"/><rect x="7" y="14" width="10" height="6.5"/>',scissors:'<circle cx="6" cy="7" r="2.6"/><circle cx="6" cy="17" r="2.6"/><path d="M8.2 8.4 20 17M8.2 15.6 20 7"/>',user:'<circle cx="12" cy="8" r="3.6"/><path d="M5 20.5c0-3.9 3.1-7 7-7s7 3.1 7 7"/>',bell:'<path d="M6 16.5V11a6 6 0 0 1 12 0v5.5l1.5 2h-15zM10 20.5a2 2 0 0 0 4 0"/>',key:'<circle cx="8" cy="12" r="4"/><path d="M12 12h9M18 12v3M21 12v2.5"/>',run:'<circle cx="14.5" cy="4.5" r="2"/><path d="m8 21 3-6 3 2.5V21M6.5 12.5 9 8.5h5l2.5 3.5 3 .5M11 15l-1.5-6.5"/>',anchor:'<circle cx="12" cy="5" r="2"/><path d="M12 7v14M5 13a7 7 0 0 0 14 0M8.5 10.5h7"/>',magnet:'<path d="M5.5 3.5v8a6.5 6.5 0 0 0 13 0v-8h-4v8a2.5 2.5 0 0 1-5 0v-8z"/><path d="M5.5 7.5h4M14.5 7.5h4"/>',slope:'<path d="M3 6l18 13H3z"/>',scale:'<path d="M12 3.5v17M7 20.5h10M4 7.5h16M4 7.5 1.5 13a3 3 0 0 0 5 0zM20 7.5 17.5 13a3 3 0 0 0 5 0z"/>',rocket:'<path d="M12 2.5c3.5 2.5 5 6.5 4.5 11.5h-9C7 9 8.5 5 12 2.5z"/><path d="M7.5 14 5 18.5l4-1M16.5 14l2.5 4.5-4-1M10 18l2 3.5 2-3.5"/><circle cx="12" cy="9" r="1.6"/>',lock:'<rect x="5" y="10.5" width="14" height="10" rx="2"/><path d="M8 10.5V7.5a4 4 0 0 1 8 0v3M12 14.5v2.5"/>',flag:'<path d="M5.5 21V3.5M5.5 4h11l-2.5 4 2.5 4h-11"/>',valley:'<path d="M2.5 6c4 0 5 12 9.5 12S17.5 6 21.5 6"/>',tunnel:'<path d="M3 20.5V12a9 9 0 0 1 18 0v8.5M3 20.5h18M8 20.5V13a4 4 0 0 1 8 0v7.5"/>',station:'<path d="M3 20.5h18M5 20.5V9.5L12 5l7 4.5v11M9.5 20.5v-5h5v5"/>',tool:'<path d="M14.5 6.5a4 4 0 0 0 5 5L12 19a2.1 2.1 0 0 1-3-3l7.5-7.5a4 4 0 0 0-2-2z"/>',box:'<path d="M3.5 7.5 12 3l8.5 4.5v9L12 21l-8.5-4.5zM3.5 7.5 12 12l8.5-4.5M12 12v9"/>',vote:'<path d="M4 13.5h16v7H4zM7.5 13.5 10 4l5 1.5-1.5 8"/><path d="m9.5 8.5 3 .5"/>',mute:'<path d="M4 9.5h3.5L12 5v14l-4.5-4.5H4z"/><path d="m16 9.5 5 5M21 9.5l-5 5"/>',clock:'<circle cx="12" cy="12" r="8.5"/><path d="M12 7v5l3.5 2"/>',gavel:'<path d="m13.5 4.5 6 6M10.5 7.5l6 6M12 6l-4 4 6 6 4-4M9.5 12.5 3 19"/><path d="M13 21h8"/>',crown:'<path d="M3.5 17.5 2.5 7l5.5 4 4-6.5 4 6.5 5.5-4-1 10.5z"/><path d="M4 20.5h16"/>',film:'<rect x="3" y="4.5" width="18" height="15" rx="2"/><path d="M7 4.5v15M17 4.5v15M3 9h4M3 15h4M17 9h4M17 15h4"/>',phone:'<path d="M5 3.5h4l1.5 4.5-2.5 1.5a11 11 0 0 0 6 6l1.5-2.5 4.5 1.5v4a2 2 0 0 1-2 2A16 16 0 0 1 3 5.5a2 2 0 0 1 2-2z"/>',thermo:'<path d="M14 14.5V5a2 2 0 0 0-4 0v9.5a4 4 0 1 0 4 0z"/><path d="M12 10v7"/>',wind:'<path d="M3 8.5h11a3 3 0 1 0-3-3M3 12.5h16a3 3 0 1 1-3 3M3 16.5h7"/>',heart:'<path d="M12 20.5s-8-4.8-8-10.5a4.5 4.5 0 0 1 8-2.8A4.5 4.5 0 0 1 20 10c0 5.7-8 10.5-8 10.5z"/>',balance:'<circle cx="12" cy="4.5" r="2"/><path d="M2.5 9.5h19M12 6.5v8M8.5 21l3.5-6.5 3.5 6.5"/>',ladder:'<path d="M7 2.5v19M17 2.5v19M7 6.5h10M7 11h10M7 15.5h10M7 20h10"/>',tent:'<path d="M2.5 20.5 12 4l9.5 16.5zM12 4v16.5M9 20.5l3-5 3 5"/>',valve:'<path d="M3 12h4M17 12h4M7 7.5v9l10-9v9z"/><path d="M12 12V5M9.5 5h5"/>',pipe:'<path d="M3 9.5h10a4 4 0 0 1 4 4v7M3 14.5h8a1.5 1.5 0 0 1 1.5 1.5v4.5M3 7.5v9M10 20.5h9"/>',circle:'<circle cx="12" cy="12" r="7"/><circle cx="12" cy="5" r="1.8"/><circle cx="12" cy="19" r="1.8"/><circle cx="5" cy="12" r="1.8"/><circle cx="19" cy="12" r="1.8"/>',gauge:'<path d="M3.5 17a8.5 8.5 0 1 1 17 0"/><path d="m12 17 4-5.5M7 17h.01M17 17h.01"/>',warn:'<path d="M12 3.5 2.5 20h19z"/><path d="M12 10v4.5M12 17.5h.01"/>',ear:'<path d="M7 9a5 5 0 0 1 10 0c0 3-3 4-3 7a3 3 0 0 1-6 0"/><path d="M10 9.5a2 2 0 0 1 4 0c0 1.5-1.5 2-1.5 3.5"/>',mic:'<rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5.5 11a6.5 6.5 0 0 0 13 0M12 17.5v3.5M8.5 21h7"/>',bridge:'<path d="M2.5 15.5h19M2.5 15.5a9.5 9.5 0 0 1 19 0M6.5 15.5V20M17.5 15.5V20M12 6v9.5"/>'};
+const ico=k=>'<svg class="ic" viewBox="0 0 24 24" aria-hidden="true">'+(IP[k]||'<circle cx="12" cy="12" r="6"/>')+'</svg>';
+const esc=s=>String(s).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"})[c]);
+const ls={get(k){try{return localStorage.getItem(k)}catch(e){return null}},set(k,v){try{localStorage.setItem(k,v)}catch(e){}}};
+const q=new URLSearchParams(location.search);
+let cid=(q.get("c")||"c01").toLowerCase();if(!CHS[cid])cid="c01";
+const ch=CHS[cid],SC=COG[cid]||[];
+document.documentElement.style.setProperty("--a",ch[2]);
+const $=id=>document.getElementById(id),app=$("app"),body=$("body");
+let si=Math.min(+(ls.get("cog-"+cid+"-s")||0),SC.length-1)||0;
+let blank=ls.get("cog-blank")==="1",weakOnly=false,walk=-1;
+const rkey=()=>"cog-"+cid+"-"+si+"-r";
+let R={};function loadR(){try{R=JSON.parse(ls.get(rkey())||"{}")}catch(e){R={}}}function saveR(){ls.set(rkey(),JSON.stringify(R));}
+
+function chips(){
+  $("chips").innerHTML=SC.map((s,i)=>'<button type="button" class="chip" role="tab" aria-selected="'+(i===si)+'" data-i="'+i+'">'+esc(s.n)+'<span class="tg">'+TECH[s.t][0]+'</span></button>').join("");
+  $("chips").querySelectorAll(".chip").forEach(b=>b.onclick=()=>{si=+b.dataset.i;ls.set("cog-"+cid+"-s",si);weakOnly=false;walk=-1;render();});
+}
+function ph(cue){return '<div class="ph" aria-hidden="true">'+ico("eye").replace('class="ic"','class="ic" style="width:18px;height:18px"')+(cue?esc(cue):"แตะเพื่อเปิด")+'</div>';}
+function rate(){return '<div class="rate"><button type="button" class="y" aria-pressed="false">✓ จำได้</button><button type="button" class="n" aria-pressed="false">✗ ยังไม่ได้</button></div>';}
+function cellAttrs(id){const r=R[id];return ' data-id="'+id+'" tabindex="'+(blank?0:-1)+'" role="'+(blank?"button":"group")+'"'+(r?' data-r="'+r+'"':'');}
+
+function renderPalace(s){
+  let h='<div class="walk"><button type="button" class="btn pri" id="wk">'+(walk<0?"▶ เดินทีละจุด":walk>=s.stops.length-1?"↺ เดินใหม่":"เดินต่อ → จุดที่ "+(walk+2))+'</button>'+(s.intro?'<span style="align-self:center;font-size:13.5px;color:var(--muted)">'+esc(s.intro)+'</span>':'')+'</div><div class="route">';
+  s.stops.forEach((p,i)=>{const id="p"+i;if(weakOnly&&R[id]==="y")return;
+    h+='<div class="stop'+(walk===i?" cur":"")+'" id="st'+i+'"><div class="pin">'+(i+1)+'</div><div class="card cell"'+cellAttrs(id)+'><div class="place">'+ico(p[0])+esc(p[1])+'</div>'+ph("นึกภาพและข้อเท็จจริงของจุดนี้")+'<div class="ans"><div class="img">'+esc(p[2])+'</div><div class="fact">'+esc(p[3])+'</div></div>'+rate()+'</div></div>';});
+  body.innerHTML=h+'</div>';
+  $("wk").onclick=()=>{walk=walk>=s.stops.length-1?0:walk+1;render();const e=$("st"+walk);if(e){e.scrollIntoView({behavior:"smooth",block:"center"});if(blank){const c=e.querySelector(".cell");if(c&&!c.classList.contains("open"))c.click();}}};
+}
+function renderCanvas(s){
+  let h='<div class="legend">'+QH.map((x,i)=>'<span>'+x[0]+' <b>'+x[1]+'</b></span>').join("")+'</div><div class="grid">';
+  s.q.forEach((items,qi)=>{h+='<section class="quad q'+(qi+1)+'"><h3><span class="pos">'+QH[qi][0]+'</span>'+QH[qi][1]+'</h3>';
+    items.forEach((it,j)=>{const id="q"+qi+"-"+j;if(weakOnly&&R[id]==="y")return;
+      h+='<div class="cell"'+cellAttrs(id)+'><div class="cue">'+esc(it[0])+'</div>'+ph()+'<div class="ans">'+esc(it[1])+'</div>'+rate()+'</div>';});
+    h+='</section>';});
+  body.innerHTML=h+'</div>';
+}
+function renderWorld(s){
+  let h='<div class="setting">'+esc(s.setting)+'</div><div class="city">';
+  s.places.forEach((p,pi)=>{let inner="";
+    p[3].forEach((c,j)=>{const id="w"+pi+"-"+j;if(weakOnly&&R[id]==="y")return;
+      inner+='<div class="char cell"'+cellAttrs(id)+'><div class="nm">'+esc(c[0])+'</div><div class="ps">'+esc(c[1])+'</div>'+ph("ตัวละครนี้ทำอะไร")+'<div class="ans">'+esc(c[2])+'</div>'+rate()+'</div>';});
+    if(!inner)return;
+    h+='<div class="card dist"><div class="head2">'+ico(p[0])+'<div><b class="pn">'+esc(p[1])+'</b><small>'+esc(p[2])+'</small></div></div>'+inner+'</div>';});
+  body.innerHTML=h+'</div>';
+}
+function wireCells(){
+  body.querySelectorAll(".cell").forEach(c=>{
+    const id=c.dataset.id;if(R[id])c.classList.add("r-"+R[id]);
+    const y=c.querySelector(".rate .y"),n=c.querySelector(".rate .n");
+    if(y){y.setAttribute("aria-pressed",String(R[id]==="y"));n.setAttribute("aria-pressed",String(R[id]==="n"));
+      y.onclick=e=>{e.stopPropagation();mark(c,"y")};n.onclick=e=>{e.stopPropagation();mark(c,"n")};}
+    c.addEventListener("click",()=>{if(!blank||c.classList.contains("open"))return;c.classList.add("open");});
+    c.addEventListener("keydown",e=>{if(blank&&(e.key==="Enter"||e.key===" ")&&e.target===c){e.preventDefault();c.classList.add("open");}});
+  });
+}
+function mark(c,v){const id=c.dataset.id;R[id]=v;saveR();c.classList.remove("r-y","r-n");c.classList.add("r-"+v);
+  c.querySelector(".rate .y").setAttribute("aria-pressed",String(v==="y"));c.querySelector(".rate .n").setAttribute("aria-pressed",String(v==="n"));score();}
+function totalIds(s){if(s.t==="palace")return s.stops.map((_,i)=>"p"+i);if(s.t==="canvas")return s.q.flatMap((it,qi)=>it.map((_,j)=>"q"+qi+"-"+j));return s.places.flatMap((p,pi)=>p[3].map((_,j)=>"w"+pi+"-"+j));}
+function score(){const s=SC[si],ids=totalIds(s),y=ids.filter(i=>R[i]==="y").length,n=ids.filter(i=>R[i]==="n").length;
+  $("sc").textContent="จำได้ "+y+" / "+ids.length;$("sc2").textContent=n?"ยังไม่ได้ "+n+" จุด":"";
+  $("weak").textContent=weakOnly?"แสดงทุกจุด":"ฝึกจุดที่ยังไม่ได้";$("weak").disabled=!weakOnly&&y===0;}
+function render(){
+  loadR();chips();const s=SC[si];if(!s){body.innerHTML="";return;}
+  app.classList.toggle("blank",blank);$("score").classList.toggle("on",blank);
+  $("mLearn").setAttribute("aria-pressed",String(!blank));$("mBlank").setAttribute("aria-pressed",String(blank));
+  $("kick").textContent="COGNITIVE MAP · บท "+ch[0];$("ttl").textContent=s.n;
+  $("why").innerHTML='<span class="badge">'+TECH[s.t][0]+'</span><p><b>'+TECH[s.t][1]+'</b> · '+esc(s.why)+(blank?' · <b>Blank-Sheet:</b> นึกคำตอบก่อน แล้วแตะเพื่อเปิด กด ✓ หรือ ✗':'')+'</p>';
+  ({palace:renderPalace,canvas:renderCanvas,world:renderWorld})[s.t](s);
+  if(weakOnly&&!body.querySelector(".cell"))body.innerHTML='<div class="card" style="text-align:center">จำได้ครบทุกจุดในฉากนี้แล้ว 🎉</div>';
+  wireCells();score();
+  $("src").textContent="ที่มา: "+SRCF[cid]+" · "+s.s;
+}
+$("mLearn").onclick=()=>{blank=false;ls.set("cog-blank","0");weakOnly=false;render();};
+$("mBlank").onclick=()=>{blank=true;ls.set("cog-blank","1");render();};
+$("weak").onclick=()=>{weakOnly=!weakOnly;render();};
+$("reset").onclick=()=>{R={};saveR();weakOnly=false;render();};
+render();
+})();
+</script>
+</body>
+</html>

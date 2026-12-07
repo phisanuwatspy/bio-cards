@@ -1,0 +1,810 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>A&amp;P Squad</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Thai:wght@400;500;600&family=Mitr:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{
+  /* One visual world: night-blue "inside the body" stage with a sunny accent. Stage left, story card right; stacked on phones. */
+  --bg:#0e1530;
+  --panel:#172048;
+  --line:#2a3566;
+  --ink:#f4f1ff;
+  --muted:#aab2da;
+  --accent:#ffcf4a;
+  --display:'Mitr','IBM Plex Sans Thai','Loma',system-ui,sans-serif;
+  --body:'IBM Plex Sans Thai','Sukhumvit Set','Thonburi','Loma',system-ui,sans-serif;
+  color-scheme:dark;
+}
+html,body{height:100%;margin:0}
+body{background:var(--bg);color:var(--ink);font-family:var(--body);-webkit-font-smoothing:antialiased;overflow:hidden}
+.app{height:100%;box-sizing:border-box;display:grid;grid-template-columns:minmax(0,1fr) 360px;grid-template-rows:auto minmax(0,1fr) auto;grid-template-areas:"top top" "stage card" "ctl card";gap:12px 18px;padding:14px 18px}
+.top{grid-area:top;display:flex;align-items:center;justify-content:space-between;gap:12px}
+.brand{font-family:var(--display);font-weight:500;font-size:20px}
+.brand b{color:var(--accent);font-weight:500}
+.count{font-family:var(--display);color:var(--muted);font-variant-numeric:tabular-nums;font-size:15px}
+.stage-wrap{grid-area:stage;display:flex;align-items:center;justify-content:center;min-height:0;min-width:0}
+.stage{position:relative;aspect-ratio:8/5;width:100%;border-radius:20px;overflow:hidden;background:radial-gradient(120% 90% at 30% 20%,#22306a 0%,#141d44 55%,#0b1129 100%);box-shadow:0 0 0 1px var(--line) inset;cursor:pointer}
+.scene{position:absolute;inset:0}
+.scene svg{width:100%;height:100%;display:block}
+.card{grid-area:card;background:var(--panel);border:1px solid var(--line);border-radius:20px;padding:22px 22px 18px;overflow-y:auto;min-height:0}
+.tag{display:inline-block;font-family:var(--display);font-size:13px;color:#141a36;background:var(--c,var(--accent));padding:4px 12px;border-radius:999px}
+.card h2{font-family:var(--display);font-weight:500;font-size:28px;line-height:1.25;margin:12px 0 4px;text-wrap:balance}
+.card .sub{color:var(--muted);font-size:15.5px;margin:0 0 12px;line-height:1.5}
+.facts{margin:0}
+.facts .f{border-top:1px solid var(--line);padding:10px 0}
+.facts dt{font-family:var(--display);font-size:14px;color:var(--c,var(--accent))}
+.facts dd{margin:3px 0 0;font-size:16.5px;line-height:1.55}
+.controls{grid-area:ctl;display:flex;flex-direction:column;gap:10px}
+.bar{height:6px;background:var(--line);border-radius:3px;overflow:hidden}
+.bar i{display:block;height:100%;background:var(--accent);transform-origin:left center;transform:scaleX(0)}
+.row{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+.btn{width:46px;height:46px;border-radius:50%;border:1px solid var(--line);background:var(--panel);color:var(--ink);display:grid;place-items:center;cursor:pointer;padding:0}
+.btn:hover{border-color:var(--accent)}
+.btn.main{background:var(--accent);color:#141a36;border-color:var(--accent);width:54px;height:54px}
+.btn svg{width:22px;height:22px}
+.btn:focus-visible,.dot:focus-visible,.stage:focus-visible{outline:3px solid var(--accent);outline-offset:3px}
+.dots{display:flex;gap:6px;flex-wrap:wrap;margin-left:auto}
+.kw{color:var(--ink);font-weight:600;background:rgba(255,255,255,.1);background:color-mix(in srgb,var(--c) 28%,transparent);border-radius:5px;padding:0 4px;-webkit-box-decoration-break:clone;box-decoration-break:clone}
+.ez{color:#7ad7f0;font-weight:600;border-bottom:2px dotted #7ad7f0}
+.num{color:#ffcf4a;font-weight:600}
+.use,.gain{font-weight:600;border-radius:5px;padding:0 4px;-webkit-box-decoration-break:clone;box-decoration-break:clone}
+.use{color:#ff8a73;background:rgba(255,138,115,.16)}
+.gain{color:#3ddc97;background:rgba(61,220,151,.16)}
+.subs{margin:4px 0 14px;padding-bottom:12px;border-bottom:1px solid var(--line)}
+.subs-h{font-family:var(--display);font-size:13px;color:var(--muted);margin-bottom:8px}
+.subs-h b{color:var(--c,var(--accent));font-weight:600}
+.subs-l{display:flex;flex-wrap:wrap;gap:6px}
+.tp{font-family:var(--body);font-size:12.5px;line-height:1.35;text-align:left;padding:5px 9px;border-radius:10px;border:1px solid var(--line);background:#1f2a5c;color:var(--muted);cursor:pointer;display:inline-flex;gap:6px;align-items:baseline}
+.tp:hover{border-color:var(--c,var(--accent));color:var(--ink)}
+.tp .sn{font-family:var(--display);color:var(--c,var(--accent));font-weight:600}
+.tp[aria-current="true"]{background:var(--c,var(--accent));color:#141a36;border-color:var(--c,var(--accent))}
+.tp[aria-current="true"] .sn{color:#141a36}
+.tp:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
+.legend{display:flex;flex-wrap:wrap;gap:6px 12px;margin-top:12px;padding-top:10px;border-top:1px solid var(--line);font-size:13px;color:var(--muted);line-height:1.8}
+.chap{font-family:var(--display);font-size:13px;color:var(--muted);margin-bottom:8px}
+.chap-b{font-family:var(--display);font-size:13px;padding:6px 11px;border-radius:999px;border:1px solid var(--line);background:var(--panel);color:var(--muted);cursor:pointer}
+.chap-b[aria-current="true"]{background:var(--accent);color:#141a36;border-color:var(--accent)}
+.chap-b b{color:var(--lc,var(--accent));font-weight:700}
+.chap-b[aria-current="true"] b{color:#141a36}
+.chap-b[aria-current="true"]{background:var(--lc,var(--accent));border-color:var(--lc,var(--accent))}
+.chap{font-size:14px}.chap b{font-weight:700}
+.grp{flex-basis:100%;font-family:var(--display);font-size:12px;color:var(--c,var(--accent));margin:6px 0 0;font-weight:600}
+.chap-b:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
+.pt{font-family:var(--display);fill:#f4f1ff;font-size:16px}
+.pt2{font-family:var(--body);fill:#aab2da;font-size:14px}
+.chip .ban-r{fill:#24336e;stroke:#4a5fb0;stroke-width:2}
+.chip .ban-t{fill:#f4f1ff;font-size:15px}
+.chip.on .ban-r{fill:var(--accent);stroke:#141a36}
+.chip.on .ban-t{fill:#141a36}
+.dot{width:12px;height:12px;border-radius:6px;border:0;background:#3a4785;padding:0;cursor:pointer;transition:width .3s,background .3s}
+.dot[aria-current="true"]{background:var(--accent);width:28px}
+#full{position:fixed;inset:0;z-index:50;background:#070b1c;display:none;align-items:center;justify-content:center;overflow:hidden}
+body.expanded #full{display:flex}
+body.expanded{overflow:hidden}
+.full-in{display:flex;flex-direction:column;align-items:center;gap:10px;transform-origin:center center}
+.full-in.rot{transform:rotate(90deg)}
+.mini{display:flex;gap:10px;align-items:center}
+.mini .btn{width:44px;height:44px;background:rgba(23,32,72,.9)}
+.mini .btn.main{width:50px;height:50px;background:var(--accent);color:#141a36}
+/* SVG text */
+.lbl{font-family:var(--display);fill:#f4f1ff;paint-order:stroke;stroke:#0e1530;stroke-width:5px;stroke-linejoin:round;font-weight:500}
+.ttl{font-family:var(--display);fill:var(--accent);font-weight:600;paint-order:stroke;stroke:#0e1530;stroke-width:6px}
+.ban-t{font-family:var(--display);fill:#141a36;font-weight:500;font-size:23px}
+.ban-r{fill:var(--accent);stroke:#141a36;stroke-width:3}
+.ban.warn .ban-r{fill:#ff8a73}
+@media (orientation:landscape) and (max-height:540px){
+  .top{display:none}
+  .app{grid-template-columns:minmax(0,1fr) 290px;grid-template-rows:minmax(0,1fr) auto;grid-template-areas:"stage card" "ctl card";padding:8px 12px;gap:8px 12px}
+  .btn{width:40px;height:40px}.btn.main{width:46px;height:46px}
+  .card{padding:16px}.card h2{font-size:22px}.facts dd{font-size:15px}
+}
+@media (max-width:600px), (orientation:portrait){
+  body{overflow:auto}
+  .app{height:auto;min-height:100%;grid-template-columns:minmax(0,1fr);grid-template-rows:auto auto auto auto;grid-template-areas:"top" "stage" "ctl" "card";padding:12px 14px 22px}
+  .card{overflow:visible}
+  .card h2{font-size:25px}
+  .brand{font-size:18px}
+}
+html.embed .top,html.embed .dots,html.embed .card>.chap{display:none!important}
+html.embed .app{grid-template-rows:minmax(0,1fr) auto;grid-template-areas:"stage card" "ctl card";padding-top:12px}
+@media (max-width:600px),(orientation:portrait){html.embed .app{grid-template-rows:auto auto auto;grid-template-areas:"stage" "ctl" "card"}}
+</style>
+</head>
+<body>
+<div class="app">
+  <header class="top">
+    <div class="brand">A&amp;P <b>Squad</b></div>
+    <div class="count" id="count">ฉาก 1</div>
+  </header>
+  <div class="stage-wrap" id="wrap">
+    <div class="stage" id="stage" tabindex="0" role="img" aria-label="ภาพเคลื่อนไหวตัวละครยา"></div>
+  </div>
+  <aside class="card" id="card" aria-live="polite"></aside>
+  <nav class="controls" aria-label="ควบคุมการเล่น">
+    <div class="bar"><i id="prog"></i></div>
+    <div class="row">
+      <button class="btn" id="prev" aria-label="ฉากก่อนหน้า"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M15 5l-7 7 7 7"/></svg></button>
+      <button class="btn main" id="play" aria-label="หยุดชั่วคราว"></button>
+      <button class="btn" id="next" aria-label="ฉากถัดไป"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M9 5l7 7-7 7"/></svg></button>
+      <button class="btn" id="replay" aria-label="เล่นฉากนี้ใหม่"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12a8 8 0 1 0 2.4-5.7"/><path d="M4 4v4h4"/></svg></button>
+      <button class="btn" id="expand" aria-label="ขยายภาพเต็มจอ"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5"/></svg></button>
+      <div class="dots" id="dots"></div>
+    </div>
+  </nav>
+</div>
+<div id="full" role="dialog" aria-label="ภาพขยาย">
+  <div class="full-in" id="fullIn">
+    <div id="fullSlot"></div>
+    <div class="mini">
+      <button class="btn" id="fprev" aria-label="ฉากก่อนหน้า"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M15 5l-7 7 7 7"/></svg></button>
+      <button class="btn main" id="fplay" aria-label="หยุดชั่วคราว"></button>
+      <button class="btn" id="fnext" aria-label="ฉากถัดไป"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M9 5l7 7-7 7"/></svg></button>
+      <button class="btn" id="fclose" aria-label="ย่อกลับ"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M9 4v5H4M15 4v5h5M9 20v-5H4M15 20v-5h5"/></svg></button>
+    </div>
+  </div>
+</div>
+<script>
+(()=>{
+const K='#141a36';
+const S=`stroke="${K}" stroke-width="3" stroke-linejoin="round"`;
+const f1=n=>Math.round(n*10)/10;
+const P=(x,y,inner,cls='',extra='')=>`<g transform="translate(${x},${y})${extra}"><g class="${cls}">${inner}</g></g>`;
+const label=(x,y,t,size=20,anchor='middle',fill)=>`<text class="lbl" x="${x}" y="${y}" font-size="${Math.round(size*1.12)}" text-anchor="${anchor}"${fill?` style="fill:${fill}"`:''}>${t}</text>`;
+const banner=(x,y,t,cls='',warn=false)=>P(x,y,`<rect class="ban-r" rx="14"/><text class="ban-t" text-anchor="middle" y="7">${t}</text>`,`ban ${warn?'warn ':''}${cls}`);
+
+function rng(seed){return()=>{seed|=0;seed=seed+0x6D2B79F5|0;let t=Math.imul(seed^seed>>>15,1|seed);t=t+Math.imul(t^t>>>7,61|t)^t;return((t^t>>>14)>>>0)/4294967296}}
+function blob(r,n=12,amp=.08,seed=1){
+  const R=rng(seed),pts=[];
+  for(let i=0;i<n;i++){const a=i/n*Math.PI*2,rr=r*(1+(R()*2-1)*amp);pts.push([rr*Math.cos(a),rr*Math.sin(a)])}
+  const mid=(p,q)=>[f1((p[0]+q[0])/2),f1((p[1]+q[1])/2)];
+  let m=mid(pts[n-1],pts[0]),d=`M${m}`;
+  for(let i=0;i<n;i++){const q=mid(pts[i],pts[(i+1)%n]);d+=` Q${f1(pts[i][0])},${f1(pts[i][1])} ${q}`}
+  return d+'Z';
+}
+const star=(r,c,cls='')=>`<path class="${cls}" d="M0 ${-r} L${r*.22} ${-r*.22} L${r} 0 L${r*.22} ${r*.22} L0 ${r} L${-r*.22} ${r*.22} L${-r} 0 L${-r*.22} ${-r*.22}Z" fill="${c}"/>`;
+function burst(r,c){let d='';for(let i=0;i<16;i++){const a=i/16*Math.PI*2,rr=i%2?r*.5:r;d+=(i?'L':'M')+f1(rr*Math.cos(a))+' '+f1(rr*Math.sin(a))}return `<path d="${d}Z" fill="${c}" ${S}/>`}
+
+/* ---------- faces ---------- */
+const MOUTH={
+  smile:`<path d="M-9 8 Q0 16 9 8" fill="none" stroke="${K}" stroke-width="3" stroke-linecap="round"/>`,
+  grin:`<path d="M-11 6 Q0 21 11 6 Z" fill="${K}" stroke="${K}" stroke-width="2" stroke-linejoin="round"/><path d="M-6 12.5 Q0 16.5 6 12.5" fill="#ff7a8a"/>`,
+  sad:`<path d="M-8 14 Q0 7 8 14" fill="none" stroke="${K}" stroke-width="3" stroke-linecap="round"/>`,
+  o:`<ellipse cx="0" cy="11" rx="4.5" ry="5.5" fill="${K}"/>`,
+  flat:`<path d="M-7 11 H7" stroke="${K}" stroke-width="3" stroke-linecap="round"/>`,
+  evil:`<path d="M-11 5 Q-2 15 11 3" fill="none" stroke="${K}" stroke-width="3" stroke-linecap="round"/>`,
+  firm:`<path d="M-8 10 Q0 13 8 10" fill="none" stroke="${K}" stroke-width="3" stroke-linecap="round"/>`
+};
+const BROW={
+  angry:`<path d="M-18 -16 L-5 -11 M18 -16 L5 -11" stroke="${K}" stroke-width="3" stroke-linecap="round"/>`,
+  worried:`<path d="M-17 -11 L-6 -16 M17 -11 L6 -16" stroke="${K}" stroke-width="3" stroke-linecap="round"/>`,
+  firm:`<path d="M-17 -15 L-5 -13 M17 -15 L5 -13" stroke="${K}" stroke-width="3" stroke-linecap="round"/>`
+};
+function face(x,y,s=1,o={}){
+  let h=`<g transform="translate(${x},${y}) scale(${s})">`;
+  if(o.cheek!==false)h+=`<circle cx="-19" cy="7" r="4.5" fill="#ff8fa3" opacity=".65"/><circle cx="19" cy="7" r="4.5" fill="#ff8fa3" opacity=".65"/>`;
+  h+=`<g class="eyes"><circle cx="-11" cy="-4" r="7" fill="#fff" stroke="${K}" stroke-width="2.5"/><circle cx="11" cy="-4" r="7" fill="#fff" stroke="${K}" stroke-width="2.5"/><g class="pupils"><circle cx="-10" cy="-3" r="3.6" fill="${K}"/><circle cx="12" cy="-3" r="3.6" fill="${K}"/></g></g>`;
+  if(o.lid)h+=`<g class="lid"><path d="M-18.5 -4 A7.5 7.5 0 0 1 -3.5 -4 Z M3.5 -4 A7.5 7.5 0 0 1 18.5 -4 Z" fill="${o.lid}" stroke="${K}" stroke-width="2.5"/></g>`;
+  if(o.brow)h+=`<g class="b-a">${BROW[o.brow]}</g>`;
+  if(o.toBrow)h+=`<g class="b-b" style="opacity:0">${BROW[o.toBrow]}</g>`;
+  h+=`<g class="m-a">${MOUTH[o.m||'smile']}</g>`;
+  if(o.to)h+=`<g class="m-b" style="opacity:0">${MOUTH[o.to]}</g>`;
+  return h+'</g>';
+}
+
+/* ---------- characters ---------- */
+function capsule(c1,c2,o={}){
+  const sign=o.sign?`<g class="stop"><line x1="52" y1="-24" x2="52" y2="-78" stroke="${K}" stroke-width="5" stroke-linecap="round"/><g transform="translate(52,-104)"><path d="M-12 -29 H12 L29 -12 V12 L12 29 H-12 L-29 12 V-12Z" fill="#ff4d5e" ${S}/><text y="6" text-anchor="middle" font-size="15" font-family="Mitr, Loma, sans-serif" font-weight="600" fill="#fff">STOP</text></g></g>`:'';
+  return `<path d="M-12 58 L-15 80 M12 58 L15 80" stroke="${K}" stroke-width="5" stroke-linecap="round"/><ellipse cx="-17" cy="82" rx="10" ry="5" fill="${K}"/><ellipse cx="17" cy="82" rx="10" ry="5" fill="${K}"/>
+  <path d="M-29 8 Q-48 22 -46 44" stroke="${K}" stroke-width="5" fill="none" stroke-linecap="round"/>
+  <path d="M29 6 Q46 0 52 -22" stroke="${K}" stroke-width="5" fill="none" stroke-linecap="round"/>
+  ${sign}
+  <rect x="-30" y="-60" width="60" height="120" rx="30" fill="${c2}"/><path d="M-30 0 V-30 A30 30 0 0 1 30 -30 V0 Z" fill="${c1}"/>
+  <rect x="-30" y="-60" width="60" height="120" rx="30" fill="none" ${S}/><line x1="-30" y1="0" x2="30" y2="0" ${S}/>
+  <path d="M-18 -42 Q-12 -50 -3 -52" stroke="#fff" stroke-opacity=".55" stroke-width="4" fill="none" stroke-linecap="round"/>
+  ${face(0,-22,.85,o)}`;
+}
+function antibody(c,ang=0,o={}){
+  const arm=r=>`<g transform="rotate(${r})"><rect x="-10" y="-82" width="20" height="66" rx="10" fill="${c}" ${S}/><rect x="-6" y="-78" width="12" height="18" rx="6" fill="#fff" fill-opacity=".35"/></g>`;
+  const extra=o.bomb?`<g class="bomb"><path d="M0 52 Q-30 60 -44 46" stroke="${K}" stroke-width="3" fill="none"/><circle cx="-56" cy="60" r="21" fill="#2b2f4a" ${S}/><path d="M-50 40 q4 -10 12 -10" stroke="#ffcf4a" stroke-width="3" fill="none"/><text x="-56" y="65" text-anchor="middle" font-size="13" font-family="Mitr, Loma, sans-serif" font-weight="600" fill="#fff">DM1</text></g>`:'';
+  return `<g transform="rotate(${ang})"><rect x="-10" y="12" width="20" height="70" rx="10" fill="${c}" ${S}/>${arm(-38)}${arm(38)}${extra}</g><circle r="28" fill="${c}" ${S}/>${face(0,2,.8,o)}`;
+}
+function tablet(c,name,o={}){
+  return `<ellipse cx="-12" cy="33" rx="9" ry="5" fill="${K}"/><ellipse cx="12" cy="33" rx="9" ry="5" fill="${K}"/>${o.cape?`<path d="M-20 -18 Q-58 10 -46 44 Q-20 30 0 34 Z" fill="#ff4d6d" ${S}/>`:''}<circle r="30" fill="${c}" ${S}/><path d="M-21 -17 Q-14 -25 -4 -26" stroke="#fff" stroke-opacity=".6" stroke-width="4" fill="none" stroke-linecap="round"/>${o.badge?`<circle cx="22" cy="-22" r="11" fill="#ffcf4a" ${S}/><text x="22" y="-17" text-anchor="middle" font-size="13" font-family="Mitr, Loma, sans-serif" font-weight="600" fill="${K}">${o.badge}</text>`:''}${face(0,4,.72,o)}${name?label(0,58,name,17):''}`;
+}
+const ANT='#ffffff';
+function ambient(seed){
+  const R=rng(seed);let h='';
+  for(let i=0;i<9;i++){h+=P(f1(R()*800),f1(R()*500),`<circle r="${f1(4+R()*14)}" fill="${ANT}" fill-opacity="${f1(.03+R()*.05)}"/>`,'amb')}
+  return h;
+}
+
+/* ---------- scenes ---------- */
+
+const arrow=(x1,y1,x2,y2,cls='',c='#aab2da')=>{const a=Math.atan2(y2-y1,x2-x1),h=12;const p1=[x2-h*Math.cos(a-.45),y2-h*Math.sin(a-.45)],p2=[x2-h*Math.cos(a+.45),y2-h*Math.sin(a+.45)];return `<g class="${cls}"><line x1="${x1}" y1="${y1}" x2="${x2}" y2="${y2}" stroke="${c}" stroke-width="4" stroke-linecap="round"/><path d="M${f1(p1[0])} ${f1(p1[1])} L${x2} ${y2} L${f1(p2[0])} ${f1(p2[1])}" fill="none" stroke="${c}" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/></g>`};
+const chip=(x,y,t,cls='')=>P(x,y,`<rect class="ban-r" rx="12"/><text class="ban-t" text-anchor="middle" y="5">${t}</text>`,`ban chip ${cls}`);
+const ptext=(x,y,t,cls='pt',anchor='start')=>`<text class="${cls}" x="${x}" y="${y}" text-anchor="${anchor}">${t}</text>`;
+function arm(th,c,L,W,cap){return `<g transform="rotate(${th})"><rect x="${-W/2}" y="${-L}" width="${W}" height="${L}" rx="${W/2}" fill="${c}" stroke="${K}" stroke-width="2.5"/>${cap?`<rect class="cap" x="${-W/2+1}" y="${-L-7}" width="${W-2}" height="12" rx="${(W-2)/2}" fill="#ffcf4a" stroke="${K}" stroke-width="2.5"/>`:''}</g>`}
+function chromX(c1,c2,L=24,W=10,o={}){
+  return `<g class="chL">${arm(-16,c1,L,W,o.cap)}${arm(196,c1,L,W,o.cap)}</g><g class="chR">${arm(16,c2,L,W,o.cap)}${arm(164,c2,L,W,o.cap)}</g>`+(o.face?face(0,0,o.face,{cheek:false,m:o.m||'smile',to:o.to}):`<circle r="${f1(W*.55)}" fill="#ffcf4a" stroke="${K}" stroke-width="2"/>`);
+}
+function rodsIn(n,y,thin){let h='';const cs=['#5aa9ff','#ff7eb6'],L=[22,22,15,15];for(let i=0;i<n;i++){const x=(i-(n-1)/2)*11;h+=`<rect x="${x-3.5}" y="${y-L[i%4]/2}" width="7" height="${L[i%4]}" rx="3.5" fill="${cs[i%2]}" stroke="${K}" stroke-width="1.8"/>`}return h}
+function cellR(r,c,n,o={}){return `<circle r="${r}" fill="${c}" ${S}/>${face(0,-r*.3,r/62,o)}${rodsIn(n,r*.42)}`}
+function tile(x,y,w,t,c,cls,fs=16,icon=''){return P(x,y,`<rect x="${-w/2}" y="-26" width="${w}" height="52" rx="14" fill="#1f2a5c" stroke="${c}" stroke-width="3"/><circle cx="${-w/2+26}" cy="0" r="16" fill="${c}" stroke="${K}" stroke-width="2.5"/><g transform="translate(${-w/2+26},0)">${icon}</g>${t.includes('|')?`<text class="pt" x="${-w/2+50}" y="-3" style="font-size:${fs}px"><tspan x="${-w/2+50}">${t.split('|')[0]}</tspan><tspan x="${-w/2+50}" dy="17">${t.split('|')[1]}</tspan></text>`:`<text class="pt" x="${-w/2+50}" y="6" style="font-size:${fs}px">${t}</text>`}`,cls)}
+function cop(){return `<circle r="55" fill="#5aa9ff" ${S}/><path d="M-46 -30 Q0 -78 46 -30 Z" fill="#24336e" ${S}/><rect x="-50" y="-34" width="100" height="12" rx="6" fill="#141a36"/><circle cx="0" cy="-48" r="8" fill="#ffcf4a" ${S}/>${face(0,-2,1,{brow:'firm',m:'firm',to:'sad',toBrow:'worried'})}<rect x="-20" y="24" width="40" height="20" rx="6" fill="#ffcf4a" ${S}/><text y="39" text-anchor="middle" font-family="Mitr, Loma, sans-serif" font-size="14" font-weight="600" fill="${K}">p53</text>`}
+const IC={
+  scalpel:`<path d="M-8 7 L7 -7" stroke="${K}" stroke-width="3.5" stroke-linecap="round"/>`,
+  rad:`<circle r="3" fill="${K}"/><path d="M0 -4 L-5 -12 A13 13 0 0 1 5 -12Z M3.5 2 L12 1 A13 13 0 0 1 7 10Z M-3.5 2 L-7 10 A13 13 0 0 1 -12 1Z" fill="${K}"/>`,
+  drop:`<path d="M0 -10 C5 -3 8 1 8 5 A8 8 0 0 1 -8 5 C-8 1 -5 -3 0 -10Z" fill="#fff"/>`,
+  target:`<circle r="9" fill="none" stroke="${K}" stroke-width="2.5"/><circle r="3.5" fill="${K}"/>`,
+  flame:`<path d="M0 -11 C7 -3 9 3 6 8 A7 7 0 0 1 -6 8 C-8 3 -4 -2 0 -11Z" fill="#fff3b0"/>`,
+  y:`<path d="M0 10 V0 L-7 -9 M0 0 L7 -9" stroke="${K}" stroke-width="3" fill="none" stroke-linecap="round"/>`,
+  star:`<path d="M0 -10 L3 -3 L10 0 L3 3 L0 10 L-3 3 L-10 0 L-3 -3Z" fill="#fff"/>`
+};
+
+const rowsP=(rows,x=640,y0=88,dy=88,w=300)=>rows.map(([a,b,c],i)=>P(x,y0+i*dy,`<rect x="${-w/2}" y="-34" width="${w}" height="68" rx="14" fill="#1f2a5c" stroke="${c}" stroke-width="2.5"/><rect x="${-w/2+8}" y="-22" width="6" height="44" rx="3" fill="${c}"/>${ptext(-w/2+24,b?-5:6,a,'pt')}${b?ptext(-w/2+24,19,b,'pt2'):''}`,`row r${i}`)).join('');
+const showRows=(H,ts)=>ts.forEach((t,i)=>H.A(`.r${i}`,[{transform:'translateX(40px)',opacity:0},{transform:'translateX(0px)',opacity:1}],{t,d:500,e:'cubic-bezier(.2,.8,.3,1)'}));
+const tx=(x,y,t,size=16,anchor='start',fill='#f4f1ff',w=500)=>`<text x="${x}" y="${y}" text-anchor="${anchor}" style="font-family:var(--display);font-size:${size}px;fill:${fill};font-weight:${w}">${t}</text>`;
+const sup=(b,s)=>`${b}<tspan dy="-7" style="font-size:70%">${s}</tspan><tspan dy="7"></tspan>`;
+const chipC=(x,y,t,c,cls='')=>P(x,y,`<rect class="ban-r" rx="12" style="fill:${c};stroke:#141a36;stroke-width:2.5"/><text class="ban-t" text-anchor="middle" y="5" style="fill:#141a36;font-size:15px">${t}</text>`,`ban chip ${cls}`);
+const tok=(t,c,cls='')=>{const w=Math.max(34,t.length*8.5+16);return `<g class="${cls}"><rect x="${-w/2}" y="-13" width="${w}" height="26" rx="13" fill="${c}" stroke="${K}" stroke-width="2.5"/><text y="5" text-anchor="middle" style="font-family:var(--display);font-size:13px;font-weight:600;fill:#141a36">${t}</text></g>`};
+const fblob=(r,c,o={},seed=3)=>`<path d="${blob(r,11,o.amp||.06,seed)}" fill="${c}" ${S}/>${face(0,o.fy||0,o.fs||r/45,o)}`;
+const hexC=(r,c,o={})=>{let d='';for(let i=0;i<6;i++){const a=(i/6)*Math.PI*2-Math.PI/2;d+=(i?'L':'M')+f1(r*Math.cos(a))+' '+f1(r*Math.sin(a))}return `<path d="${d}Z" fill="${c}" ${S}/>${o.face===false?'':face(0,2,r/40,o)}`};
+const rbcD=(r=16,c='#e63950')=>`<ellipse rx="${r}" ry="${f1(r*.8)}" fill="${c}" stroke="${K}" stroke-width="2"/><ellipse rx="${f1(r*.45)}" ry="${f1(r*.3)}" fill="#b52a3d"/>`;
+/* ===================== A&P scenes ===================== */
+const L={};
+const W='#f4f1ff',MU='#aab2da',Y='#ffcf4a',OR='#ff9f43',PK='#ff7eb6',BL='#5aa9ff',GR='#3ddc97',PU='#c86bff',RD='#ff6b6b',TE='#7ad7f0';
+const ions=(n,x,y,c,t,cls,spread=40,seed=9)=>{const R=rng(seed);let h='';for(let i=0;i<n;i++)h+=P(f1(x+(R()-.5)*spread*2),f1(y+(R()-.5)*spread),`<circle r="11" fill="${c}" stroke="${K}" stroke-width="2"/><text y="4" text-anchor="middle" style="font-family:var(--display);font-size:10px;font-weight:600;fill:#141a36">${t}</text>`,cls);return h};
+const ion=(x,y,c,t,cls='',r=12)=>P(x,y,`<circle r="${r}" fill="${c}" stroke="${K}" stroke-width="2"/><text y="4" text-anchor="middle" style="font-family:var(--display);font-size:${r>12?12:10}px;font-weight:600;fill:#141a36">${t}</text>`,cls);
+const memb=(y,x0=0,x1=800,h=56,cls='')=>{let g=`<rect x="${x0}" y="${y}" width="${x1-x0}" height="${h}" fill="#2a3570"/>`;for(let x=x0+10;x<x1;x+=20){g+=`<circle cx="${x}" cy="${y+7}" r="7" fill="#ff9f43" stroke="${K}" stroke-width="1.5"/><circle cx="${x}" cy="${y+h-7}" r="7" fill="#ff9f43" stroke="${K}" stroke-width="1.5"/>`}return `<g class="${cls}">${g}</g>`};
+const hero=(k,c,x=200,y=270,s=1,o={})=>P(x,y,`<g transform="scale(${s})">${k==='cap'?capsule(c,W,o):k==='ab'?antibody(c,0,o):k==='tab'?tablet(c,'',o):fblob(52,c,o)}</g>`,'hero');
+function rowsS(o){return {ch:o.ch,tag:o.tag,color:o.color,dur:o.dur||13000,title:o.title,sub:o.sub,facts:o.facts,
+  svg(){const n=o.rows.length,dy=n>4?80:92,y0=250-(n-1)*dy/2;return `${ambient(o.seed||11)}${o.hero||hero('cap',o.color)}${o.cap?`<g class="hc">${tx(200,440,o.cap,18,'middle',Y,600)}</g>`:''}${rowsP(o.rows,575,y0,dy,410)}`},
+  play(H){H.pop('.hero',200);H.bob('.hero',900,6,1300);H.fade('.hc',700);showRows(H,o.rows.map((_,i)=>1100+i*900));o.extra&&o.extra(H)}}}
+function flowS(o){return {ch:o.ch,tag:o.tag,color:o.color,dur:o.dur||14000,title:o.title,sub:o.sub,facts:o.facts,
+  svg(){const n=o.steps.length,dy=n>5?70:82,y0=250-(n-1)*dy/2,x=o.x||250;let g='';o.steps.forEach(([t,c],i)=>{const y=y0+i*dy;g+=tile(x,y,o.w||330,t,c,`st s${i}`,o.fs||16);if(i<n-1)g+=`<g class="ar a${i}">${arrow(x,y+28,x,y+dy-28)}</g>`});
+    return `${ambient(o.seed||21)}${g}${o.right||''}`},
+  play(H){o.steps.forEach((_,i)=>{H.A(`.s${i}`,[{transform:'translateX(-30px)',opacity:0},{transform:'translateX(0px)',opacity:1}],{t:400+i*1100,d:500,e:'cubic-bezier(.2,.8,.3,1)'});H.fade(`.a${i}`,900+i*1100,300)});o.extra&&o.extra(H)}}}
+
+/* ---------- start ---------- */
+L.start={ch:0,tag:'เริ่มต้น',color:Y,dur:8000,title:'A&P Squad',sub:'Anatomy & Physiology 9 บท เล่าด้วยตัวละครเคลื่อนไหว',
+facts:[['01','Homeostasis · body water · feedback'],['02','Cell membrane · organelles · cytoskeleton'],['03','Membrane transport · Km/Vmax · GLUT'],['04','Cell signaling · GPCR · RTK · nuclear receptor'],['05','Resting membrane potential · Nernst · Donnan'],['06','Action potential · conduction · fiber types'],['07','Synapse · EPSP/IPSP · NMJ'],['08','Anatomy of the nervous system'],['09','Cerebral circulation · BBB · CSF']],
+svg(){return `${ambient(1)}<text class="big" x="400" y="190" text-anchor="middle" style="font-family:var(--display);font-size:92px;font-weight:700;fill:${Y}">A&amp;P</text><g class="st">${tx(400,240,'Anatomy &amp; Physiology',28,'middle',W,600)}${tx(400,272,'กดชื่อบทด้านล่าง หรือดูต่อไปเรื่อย ๆ',16,'middle',MU,400)}</g>${P(150,370,`<g transform="scale(.8)">${capsule(OR,W,{m:'grin'})}</g>`,'cv')}${P(650,370,`<g transform="scale(.8)">${antibody(BL,0,{m:'grin'})}</g>`,'cv')}${P(400,390,`<g transform="scale(.9)">${tablet(PK,'',{})}</g>`,'cv')}`},
+play(H){H.A('.big',[{transform:'scale(.4)',opacity:0},{transform:'scale(1.08)',opacity:1,offset:.7},{transform:'scale(1)',opacity:1}],{t:200,d:700});H.fade('.st',800);H.pop('.cv',900,{st:250});H.bob('.cv',1800,8,1200)}};
+
+/* ================= 01 Homeostasis ================= */
+L.ap=rowsS({ch:1,tag:'01 · Anatomy vs Physiology',color:OR,title:'Anatomy vs Physiology',sub:'โครงสร้าง (structure) vs หน้าที่ (function)',
+facts:[['Anatomy (กายวิภาคศาสตร์)','ศึกษารูปร่างโครงสร้าง (morphology) ตำแหน่ง และความสัมพันธ์ของอวัยวะ'],['Physiology (สรีรวิทยา)','ศึกษาหน้าที่การทำงาน (function) ของ cell เนื้อเยื่อ อวัยวะ ระบบ'],['⭐ ออกสอบ #1','ข้อใดเป็นความหมายของสรีรวิทยา → ศึกษาหน้าที่การทำงาน'],['Anatomy ย่อย','Gross (surface, regional, systemic) · Microscopic (cytology, histology)'],['Physiology ย่อย','Cell · Systemic · Pathophysiology']],
+rows:[['Anatomy = โครงสร้าง','รูปร่าง ตำแหน่ง morphology',OR],['Physiology = หน้าที่','การทำงาน (function)',GR],['Microscopic anatomy','cytology · histology',BL],['Pathophysiology','หน้าที่เปลี่ยนเมื่อเป็นโรค',PK]],cap:'แบบแปลนบ้าน vs ระบบไฟ'});
+L.levels={ch:1,tag:'01 · Organization',color:OR,dur:11000,title:'6 ระดับของร่างกาย',sub:'จากอะตอมจนเป็นสิ่งมีชีวิต',
+facts:[['ลำดับ','Chemical → Cellular → Tissue → Organ → System → Organism'],['วงจร','Cells ประกอบเป็นระบบ → ระบบรักษา homeostasis → homeostasis ให้ cell อยู่รอด']],
+svg(){const lv=['Chemical','Cellular','Tissue','Organ','System','Organism'],cs=[TE,BL,PU,PK,OR,Y];let g='';lv.forEach((t,i)=>{const w=180+i*70,y=440-i*66;g+=P(400,y,`<rect x="${-w/2}" y="-24" width="${w}" height="48" rx="14" fill="#1f2a5c" stroke="${cs[i]}" stroke-width="3"/>${tx(0,7,(i+1)+' · '+t,18,'middle',W,600)}`,`lv v${i}`)});return ambient(3)+g},
+play(H){H.A('.lv',[{transform:'translateY(30px)',opacity:0},{transform:'translateY(0px)',opacity:1}],{t:300,d:500,st:700})}};
+L.water={ch:2,tag:'01 · Body water',color:BL,dur:15000,title:'น้ำในร่างกาย 60-40-20',sub:'Total body water 60% ของ body weight',
+facts:[['Total body water','60% ของ body weight'],['ICF','40% (สารน้ำใน cell)'],['ECF','20% = interstitial fluid (IF) 15% + plasma 5%'],['⭐ ออกสอบ #2','น้ำหนัก 60 kg → TBW 36 kg · IF 9 kg'],['ทำไมคุม plasma ก่อน','สิ่งแวดล้อมภายนอกกระทบ plasma ก่อน แล้วไป ECF → ICF']],
+svg(){const b=(cls,x,y,w,c,t)=>`<g class="${cls}"><rect x="${x}" y="${y}" width="${w}" height="56" rx="14" fill="${c}" stroke="${K}" stroke-width="2.5"/>${tx(x+w/2,y+36,t,18,'middle','#141a36',600)}</g>`;
+  return `${ambient(4)}${b('w0',80,60,600,BL,'Total body water 60%')}${b('w1',80,150,400,OR,'ICF 40%')}${b('w2',488,150,192,TE,'ECF 20%')}${b('w3',488,240,144,'#9fb9e0','IF 15%')}${b('w4',640,240,40,RD,'')}<g class="w5">${tx(660,330,'plasma 5%',15,'middle',W)}</g>
+  <g class="ex">${banner(400,410,'60 kg → TBW = 36 kg · IF = 9 kg')}</g>${P(150,320,`<g transform="scale(.6)">${tablet(BL,'',{})}</g>`,'hero')}`},
+play(H){['.w0','.w1','.w2','.w3','.w4'].forEach((c,i)=>H.A(c,[{transform:'scaleX(0)'},{transform:'scaleX(1)'}],{t:300+i*900,d:700,o:'left center'}));H.fade('.w5',4200);H.pop('.ex',5600);H.pop('.hero',600);H.bob('.hero',1200,6,1200)}};
+L.homeo=rowsS({ch:2,tag:'01 · Homeostasis',color:GR,title:'Homeostasis',sub:'คุมตัวแปรให้อยู่ใน physiological range',
+facts:[['องค์ประกอบ','sensors → integrating system (& set points) → effectors'],['Nervous system','ตอบสนองเร็ว ผ่าน neuron & neurotransmitter'],['Endocrine system','ตอบสนองช้า แต่ผลอยู่นาน ผ่าน hormone'],['ค่าปกติ','O₂ 100, CO₂ 40 mmHg · blood volume 4–6 L · BP 120/80 · 37 °C']],
+rows:[['Sensor','สำรวจตัวแปร (afferent)',BL],['Control center','เทียบกับ set point → error signal',Y],['Effector','ตอบสนอง (efferent)',OR],['Nervous = เร็ว','Endocrine = ช้าแต่นาน',PK]],hero:hero('ab',GR),cap:'เหมือนแอร์ตั้ง 25 °C'});
+L.negfb={ch:2,tag:'01 · Negative feedback',color:BL,dur:15000,title:'Negative feedback: temperature',sub:'ปรับไปทิศตรงข้ามกับที่ถูกรบกวน',
+facts:[['ลำดับ','Room temp ↓ → heat loss ↑ → body temp ↓'],['Effectors','skin blood vessel หดตัว · ขดตัว (curling up) · สั่น (shivering)'],['ผล','Heat loss ↓ · heat production ↑ → กลับ 37 °C'],['⭐ ออกสอบ #3–4','แผนภาพนี้ ถามแต่ละช่องและผลที่ตามมา'],['BP','BP สูง → baroreceptors → brain → heart ลด HR → BP ลด']],
+svg(){return `${ambient(5)}<g class="sn">${[0,1,2,3,4,5].map(i=>`<circle cx="${80+i*40}" cy="${60+(i%2)*30}" r="5" fill="#dfe9ff"/>`).join('')}</g>
+  <rect x="560" y="80" width="40" height="280" rx="20" fill="#1f2a5c" stroke="${MU}" stroke-width="3"/><rect class="merc" x="570" y="150" width="20" height="200" rx="10" fill="${RD}"/><circle cx="580" cy="370" r="34" fill="${RD}" stroke="${K}" stroke-width="3"/>
+  <g class="t37">${tx(640,160,'37 °C',22,'start',W,600)}</g><g class="tlo">${tx(640,250,'↓ ต่ำลง',20,'start',TE,600)}</g>
+  ${P(260,300,capsule(BL,W,{m:'smile',to:'sad'}),'guy')}
+  <g class="eff">${chip(260,440,'blood vessel หดตัว · ขดตัว · สั่น')}</g><g class="back">${banner(400,40,'heat loss ↓ · heat production ↑')}</g>`},
+play(H){H.A('.sn circle',[{transform:'translateY(-20px)',opacity:0},{transform:'translateY(60px)',opacity:1}],{t:0,d:2400,i:Infinity,st:300});
+  H.A('.merc',[{transform:'scaleY(1)'},{transform:'scaleY(.65)',offset:.4},{transform:'scaleY(.65)',offset:.7},{transform:'scaleY(1)'}],{t:500,d:9000,o:'bottom'});
+  H.fade('.tlo',2000);H.mood('.guy',2200);H.fade('.eff',4000);H.shake('.guy',4300,2400);H.fade('.back',6500);H.fade('.tlo',8500,400,true);H.mood('.guy',8800,true);H.hop('.guy',9200,2)}};
+L.posfb={ch:2,tag:'01 · Positive feedback',color:PK,dur:13000,title:'Positive feedback',sub:'เร่งให้เปลี่ยนมากขึ้นเรื่อย ๆ จนจบเหตุการณ์',
+facts:[['หลัก','ไม่กลับสู่ set point แต่เร่งให้ตัวแปรเปลี่ยนมากขึ้น'],['Blood clot','platelet ปล่อย Thromboxane A₂ ดึง platelet มาเกาะเพิ่ม'],['Childbirth','cervical stretch → oxytocin → uterine contraction ↑ … จบเมื่อคลอด'],['⭐ ออกสอบ #5','ข้อใดเป็น positive → การจับเป็นลิ่มของเลือด']],
+svg(){let p='';for(let i=0;i<14;i++){const a=i*0.9,r=18+i*5;p+=P(f1(260+Math.cos(a)*r),f1(250+Math.sin(a)*r*.7),`<path d="M-9 0 L0 -9 L9 0 L0 9Z" fill="${Y}" stroke="${K}" stroke-width="2"/>`,`pl q${i}`)}
+  return `${ambient(6)}<path d="M80 250 Q260 210 440 250" stroke="${RD}" stroke-width="44" fill="none" stroke-linecap="round" opacity=".7"/>${p}<g class="tx">${tx(260,360,'Thromboxane A₂ → ดึงเพิ่ม',18,'middle',Y,600)}</g>
+  ${flowParts()}`;
+  function flowParts(){return ['Cervix ยืด','Oxytocin ↑','uterus หดตัว ↑','คลอด = จบ'].map((t,i)=>P(620,110+i*90,`<rect x="-110" y="-26" width="220" height="52" rx="14" fill="#1f2a5c" stroke="${i===3?GR:PK}" stroke-width="3"/>${tx(0,7,t,17,'middle',W,600)}`,`cb c${i}`)+(i<3?`<g class="ca c${i}">${arrow(620,138+i*90,620,172+i*90,'',PK)}</g>`:'')).join('')}},
+play(H){H.A('.pl',[{transform:'scale(0)',opacity:0},{transform:'scale(1)',opacity:1}],{t:300,d:300,st:280});H.fade('.tx',4300);H.A('.cb',[{transform:'translateX(30px)',opacity:0},{transform:'translateX(0)',opacity:1}],{t:5200,d:450,st:900});H.fade('.ca',5800,300)}};
+
+/* ================= 02 Cell ================= */
+L.mem={ch:3,tag:'02 · Cell membrane',color:OR,dur:13000,title:'Phospholipid bilayer',sub:'หนา 75 nm · fluid mosaic',
+facts:[['Phospholipid 75%','polar head หันหาน้ำ · lipid tail หันเข้าหากัน'],['Cholesterol 20%','แทรกระหว่าง phospholipid ทำให้แข็ง (stiffening)'],['Glycolipid 5%','carbohydrate ด้านนอก → recognition, adhesion'],['Fluid mosaic','lipid flip, rotate, flow · protein ไหลตามระนาบ · tight junction กั้น']],
+svg(){let g='';for(let x=60;x<=740;x+=34){g+=`<g class="pl"><circle cx="${x}" cy="200" r="13" fill="${OR}" stroke="${K}" stroke-width="2"/><path d="M${x-5} 213 v40 M${x+5} 213 v40" stroke="${Y}" stroke-width="4"/><circle cx="${x}" cy="320" r="13" fill="${OR}" stroke="${K}" stroke-width="2"/><path d="M${x-5} 307 v-40 M${x+5} 307 v-40" stroke="${Y}" stroke-width="4"/></g>`}
+  const ch=[170,375,580].map((x,i)=>`<g class="ch"><rect x="${x}" y="225" width="14" height="70" rx="6" fill="${Y}" stroke="${K}" stroke-width="2"/></g>`).join('');
+  const gl=[260,500].map(x=>`<g class="gl"><path d="M${x} 186 l-12 -30 m12 30 l12 -30 m-12 -30" stroke="${GR}" stroke-width="4"/><circle cx="${x-12}" cy="150" r="8" fill="${GR}" stroke="${K}" stroke-width="2"/><circle cx="${x+12}" cy="150" r="8" fill="${GR}" stroke="${K}" stroke-width="2"/></g>`).join('');
+  return `${ambient(7)}${tx(30,120,'ECF',16,'start',MU)}${tx(30,400,'ICF',16,'start',MU)}${g}${ch}${gl}<g class="lab">${chipC(150,440,'phospholipid 75%',OR)}${chipC(400,440,'cholesterol 20%',Y)}${chipC(640,440,'glycolipid 5%',GR)}</g><g class="nm">${banner(400,60,'75 nm')}</g>`},
+play(H){H.A('.pl',[{opacity:0,transform:'translateY(-10px)'},{opacity:1,transform:'translateY(0)'}],{t:200,d:300,st:60});H.pop('.ch',2000,{st:300});H.pop('.gl',3000,{st:300});H.fade('.lab',3800);H.pop('.nm',4500);H.A('.pl',[{transform:'translateX(0)'},{transform:'translateX(4px)'}],{t:5000,d:900,i:Infinity,dir:'alternate',c:'add',f:'none'})}};
+L.mprot=rowsS({ch:3,tag:'02 · Membrane proteins',color:BL,title:'หน้าที่ของ membrane protein',sub:'peripheral vs integral (transmembrane)',
+facts:[['Peripheral','เกาะผิวด้านในหรือนอก'],['Integral','ฝังด้านเดียวหรือทะลุตลอดความหนา · มี carbohydrate = glycoprotein'],['6 หน้าที่','Channels · Transporters · Receptors · Cell identity markers (MHC) · Cell adhesion · Membrane enzyme (lactase, adenylyl cyclase)']],
+rows:[['Channel · Transporter','ประตู · ลิฟต์ขนของ',BL],['Receptor','กริ่ง: จับ ligand → signal',PU],['Identity marker','MHC = บัตรประชาชน',Y],['Adhesion · Enzyme','ยึด cell · lactase',GR]],hero:hero('ab',BL)});
+L.organ={ch:4,tag:'02 · Organelles',color:GR,dur:15000,title:'organelle ใน cell',sub:'มีเยื่อหุ้ม vs ไม่มีเยื่อหุ้ม',
+facts:[['Membranous','mitochondria · ER · Golgi · lysosome · peroxisome'],['Non-membranous','cytoskeleton · centriole · cilia · flagella · ribosome'],['Nucleus','เยื่อหุ้ม 2 ชั้น outer ต่อ rough ER · nucleolus ไม่มีเยื่อหุ้ม (สร้าง ribosome)'],['Mitochondria','double membrane · cristae · ATP · circular DNA จากแม่'],['Lysosome','จาก Golgi · pH 5.0 · autophagy'],['Peroxisome','catalase ทำลาย H₂O₂ · liver · kidney · ใช้ O₂ ไม่ได้ ATP']],
+svg(){const o=(x,y,g,l,i)=>P(x,y,g,`og o${i}`)+`<g class="ol o${i}">${label(x,y+(l[1]||44),l[0],15)}</g>`;
+  return `${ambient(8)}<ellipse cx="400" cy="250" rx="340" ry="210" fill="#2a3570" fill-opacity=".5" stroke="${GR}" stroke-width="6"/>
+  ${o(400,250,`<circle r="70" fill="#7a5bd0" stroke="${K}" stroke-width="3"/><circle r="24" fill="${PU}"/>`,['Nucleus',95],0)}
+  ${o(190,180,`<ellipse rx="56" ry="28" fill="${OR}" stroke="${K}" stroke-width="3"/><path d="M-40 0 l12 -14 12 28 12 -28 12 28 12 -14" stroke="${K}" stroke-width="2.5" fill="none"/>`,['Mitochondria',50],1)}
+  ${o(600,160,`<path d="M-60 -10 q30 -20 60 0 t60 0 M-60 10 q30 -20 60 0 t60 0" stroke="${TE}" stroke-width="9" fill="none" stroke-linecap="round"/>`,['Rough ER',40],2)}
+  ${o(610,330,`<path d="M-50 -16 q50 -24 100 0 M-44 2 q44 -22 88 0 M-38 20 q38 -20 76 0" stroke="${Y}" stroke-width="9" fill="none" stroke-linecap="round"/>`,['Golgi',46],3)}
+  ${o(200,340,`<circle r="22" fill="${PK}" stroke="${K}" stroke-width="3"/>`,['Lysosome',42],4)}
+  ${o(300,410,`<circle r="16" fill="${GR}" stroke="${K}" stroke-width="3"/>`,['Peroxisome',36],5)}
+  ${o(520,410,`<g fill="${W}"><circle r="5"/><circle cx="12" cy="4" r="5"/><circle cx="-12" cy="5" r="5"/></g>`,['Ribosome',30],6)}`},
+play(H){H.pop('.og',300,{st:900});H.fade('.ol',600,400);H.bob('.og',7000,4,1500)}};
+L.traffic=flowS({ch:4,tag:'02 · Protein trafficking',color:Y,title:'เส้นทางของ protein',sub:'Rough ER → Golgi → vesicle',
+facts:[['Rough ER','ribosome สร้าง protein (signal sequence + SRP นำไป ER)'],['Golgi','ด้านรับ (cis) หัน ER · ด้านส่ง (trans) หัน membrane · packages, modifies, distributes'],['ปลายทาง','lysosome · constitutive secretion (ต่อเนื่อง) · regulated secretion (รอสัญญาณ)'],['Ribosome','Prokaryote 70S (50S+30S) · Eukaryote 80S (60S+40S)']],
+steps:[['Ribosome บน rough ER',TE],['Golgi (cis → trans)',Y],['Vesicle',OR],['Lysosome / หลั่งออก',PK]],right:P(600,260,`<g transform="scale(.9)">${capsule(Y,W,{m:'grin'})}</g>`,'hero'),extra:H=>{H.pop('.hero',200);H.bob('.hero',800,6,1200)}});
+L.cyto={ch:4,tag:'02 · Cytoskeleton',color:PU,dur:13000,title:'Kinesin vs Dynein',sub:'motor protein เดินบน microtubule',
+facts:[['Microfilament','actin · บางสุด · microvilli · locomotion'],['Intermediate filament','ขนาดกลาง · Type I–VI · lamins (V) ใน nucleus'],['Microtubule','α/β tubulin → 13 protofilaments · cilia 9+2 · centriole 9+0'],['Kinesin','(−) → (+) = orthograde'],['Dynein','(+) → (−) = retrograde']],
+svg(){return `${ambient(9)}<rect x="60" y="250" width="680" height="16" rx="8" fill="#8f86b8" stroke="${K}" stroke-width="2"/>${tx(60,300,'(−) cell body',16,'start',MU)}${tx(740,300,'(+) ปลาย axon',16,'end',MU)}
+  ${P(150,210,`<circle r="22" fill="${PK}" stroke="${K}" stroke-width="2.5"/><path d="M-8 22 l-6 18 M8 22 l6 18" stroke="${K}" stroke-width="4"/>`,'kin')}<g class="kt">${tx(150,170,'Kinesin',16,'middle',PK,600)}</g>
+  ${P(650,320,`<circle r="22" fill="${TE}" stroke="${K}" stroke-width="2.5"/><path d="M-8 -22 l-6 -18 M8 -22 l6 -18" stroke="${K}" stroke-width="4"/>`,'dyn')}<g class="dt">${tx(650,380,'Dynein',16,'middle',TE,600)}</g>
+  <g class="ax">${chipC(250,440,'cilia 9+2',PU)}${chipC(550,440,'centriole 9+0',Y)}</g>`},
+play(H){H.to('.kin',[[0,0],[480,0]],600,5000);H.to('.dyn',[[0,0],[-480,0]],900,5000);H.fade('.kt',300);H.fade('.dt',300);H.fade('.ax',6000)}};
+
+/* ================= 03 Transport ================= */
+L.perm={ch:5,tag:'03 · Selective permeability',color:BL,dur:13000,title:'ใครผ่าน lipid bilayer ได้เอง',sub:'เล็ก · ไม่มีประจุ · ละลายใน lipid',
+facts:[['ผ่านได้','O₂, CO₂, N₂ · ethanol · steroid (lipophilic)'],['ผ่านเล็กน้อย','H₂O, urea'],['ผ่านไม่ได้','glucose · ions (Na⁺, K⁺, Cl⁻) · amino acids · ATP · protein'],['⭐ ออกสอบ #6','สารใดแพร่ผ่าน bilayer → C₂H₅OH']],
+svg(){return `${ambient(10)}${memb(222)}${tx(20,60,'ECF',16,'start',MU)}${tx(20,470,'ICF',16,'start',MU)}
+  ${ion(120,120,TE,'O₂','go g1')}${ion(230,110,TE,'CO₂','go g2')}${ion(340,120,Y,'EtOH','go g3',16)}
+  ${ion(470,110,OR,'Glc','no n1',16)}${ion(590,120,PK,'Na⁺','no n2')}${ion(700,110,PU,'aa','no n3')}
+  <g class="lg">${chipC(230,470,'ผ่านได้เอง',GR)}${chipC(590,470,'ต้องใช้ protein',RD)}</g>`},
+play(H){H.to('.go',[[0,0],[0,230]],600,2600);H.to('.no',[[0,0],[0,80,.5],[0,0]],900,2000);H.shake('.no',3000);H.fade('.lg',3600)}};
+L.fick={ch:5,tag:'03 · Fick’s law',color:TE,dur:12000,title:'Fick’s first law',sub:'J = −DA·ΔC/ΔX',
+facts:[['เพิ่มอัตรา','D (molecule เล็ก) · A พื้นที่มาก · ΔC มาก'],['ลดอัตรา','ΔX ระยะทาง/ความหนา membrane มาก'],['⭐ ออกสอบ #7','อัตราการแพร่แปรผกผันกับความหนาของ membrane'],['D = kT/6πrη','r ใหญ่หรือ η หนืด → แพร่ช้า']],
+svg(){return `${ambient(12)}<g class="eq">${tx(400,110,'J = − D · A · ΔC / ΔX',40,'middle',Y,700)}</g>
+  <rect class="wall" x="380" y="170" width="40" height="200" rx="8" fill="${OR}" stroke="${K}" stroke-width="3"/>${ions(10,250,270,TE,'•','m',60,3)}
+  <g class="arr">${arrow(440,270,640,270,'',GR)}</g><g class="c1">${tx(400,410,'membrane หนาขึ้น → J ลดลง',20,'middle',W,600)}</g>`},
+play(H){H.fade('.eq',200);H.A('.wall',[{transform:'scaleX(1)'},{transform:'scaleX(2.6)'}],{t:3000,d:2500});H.A('.arr',[{transform:'scaleX(1)'},{transform:'scaleX(.35)'}],{t:3000,d:2500,o:'left center'});H.fade('.c1',5200);H.bob('.m',300,6,900)}};
+L.tonic={ch:5,tag:'03 · Osmosis & tonicity',color:RD,dur:14000,title:'RBC ใน 3 สารละลาย',sub:'น้ำวิ่งจาก osmolarity ต่ำ → สูง',
+facts:[['Osmolarity','mmol × จำนวน particle · glucose 1 mM = 1 mOsm · NaCl 1 mM = 2 mOsm'],['Plasma','≈ 300 mOsm/L'],['⭐ ออกสอบ #8','NaCl 150 mM = 300 mOsm/L = isotonic → cell ไม่เปลี่ยน'],['Urea','ผ่าน membrane ได้ → ไม่ทำให้เกิด osmosis'],['π = nCRT','van’t Hoff']],
+svg(){return `${ambient(13)}${P(150,230,`<g class="r1">${rbcD(60)}</g>`)}${P(400,230,`<g class="r2">${rbcD(60)}</g>`)}${P(650,230,`<g class="r3">${rbcD(60)}</g>`)}
+  ${tx(150,360,'Hypertonic',20,'middle',W,600)}${tx(150,388,'เหี่ยว (crenated)',15,'middle',MU)}${tx(400,360,'Isotonic',20,'middle',W,600)}${tx(400,388,'NaCl 150 mM',15,'middle',Y)}${tx(650,360,'Hypotonic',20,'middle',W,600)}${tx(650,388,'บวม → แตก',15,'middle',MU)}
+  <g class="dr">${arrow(150,140,150,90,'',TE)}${arrow(650,80,650,130,'',TE)}</g>`},
+play(H){H.A('.r1',[{transform:'scale(1)'},{transform:'scale(.62) rotate(8deg)'}],{t:1000,d:3000});H.A('.r3',[{transform:'scale(1)'},{transform:'scale(1.45)'}],{t:1000,d:3000});H.fade('.dr',800);H.A('.r3',[{opacity:1},{opacity:.25}],{t:5200,d:1200});H.bob('.r2',500,4,1200)}};
+L.chtr={ch:5,tag:'03 · Channels & transporters',color:PU,dur:13000,title:'Channel vs Transporter',sub:'facilitated transport: specificity · saturation · competition',
+facts:[['Channel','เปิดแล้ว ion ไหลผ่านเร็ว (10⁶–10⁸/s) · gating: voltage, ligand, …'],['Transporter','จับ substrate แล้วเปลี่ยน conformation (200–50,000/s)'],['⭐ ออกสอบ #9','ต้องจับแล้วเปลี่ยนรูปร่าง → Transporter'],['แบบ','Uniport · Symport (Na⁺-glucose) · Antiport (Na⁺-H⁺)']],
+svg(){return `${ambient(14)}${memb(222)}<rect x="170" y="210" width="26" height="80" rx="8" fill="${PU}" stroke="${K}" stroke-width="2.5"/><rect x="234" y="210" width="26" height="80" rx="8" fill="${PU}" stroke="${K}" stroke-width="2.5"/>${[0,1,2,3].map(i=>ion(215,90-i*36,PK,'Na⁺','fl'))
+  .join('')}<g class="tr" transform="translate(560,250)"><g class="trr"><path d="M-40 -40 h80 v80 h-80z" fill="${TE}" stroke="${K}" stroke-width="3" rx="12"/><path d="M-12 -40 v30 h24 v-30" fill="#2a3570" stroke="${K}" stroke-width="2.5"/></g></g>${ion(560,170,OR,'Glc','gl',16)}
+  ${tx(215,460,'Channel',20,'middle',W,600)}${tx(560,460,'Transporter',20,'middle',W,600)}`},
+play(H){H.to('.fl',[[0,0],[0,330]],400,1200);H.A('.fl',[{transform:'translateY(0)'},{transform:'translateY(330px)'}],{t:400,d:1200,st:300,i:4});H.to('.gl',[[0,0],[0,70,.4],[0,70,.6],[0,190]],1000,3500);H.A('.trr',[{transform:'rotate(0deg)'},{transform:'rotate(0deg)',offset:.4},{transform:'rotate(180deg)',offset:.7},{transform:'rotate(180deg)'}],{t:1000,d:3500})}};
+L.pump={ch:6,tag:'03 · Primary active',color:Y,dur:12000,title:'Na⁺/K⁺ ATPase',sub:'3 Na⁺ ออก · 2 K⁺ เข้า · ใช้ ATP',
+facts:[['Primary active','ใช้ ATP ตรง สวน gradient (~40% ของ ATP cell)'],['หน้าที่','Na⁺ ใน cell ต่ำ K⁺ สูง · คุม osmotic pressure'],['ลดลงเมื่อ','ขาด ATP · K⁺ out = 0 · Na⁺ in = 0 · digitalis · temperature ต่ำ']],
+svg(){return `${ambient(15)}${memb(222)}<rect x="360" y="196" width="80" height="108" rx="20" fill="${Y}" stroke="${K}" stroke-width="3"/>${face(400,250,1,{m:'grin'})}
+  ${[0,1,2].map(i=>ion(330+i*40,360,PK,'Na⁺','na')).join('')}${[0,1].map(i=>ion(380+i*40,130,TE,'K⁺','k')).join('')}<g class="atp">${P(470,340,`${burst(26,Y)}${tx(0,5,'ATP',13,'middle','#141a36',700)}`)}</g>
+  ${tx(120,100,'นอก cell',16,'start',MU)}${tx(120,420,'ใน cell',16,'start',MU)}`},
+play(H){H.pop('.atp',600);H.to('.na',[[0,0],[0,-260]],1400,1800);H.to('.k',[[0,0],[0,230]],3400,1800);H.hop('.atp',1200,2)}};
+L.sglt={ch:6,tag:'03 · Secondary active',color:GR,dur:14000,title:'ดูดซึม glucose ที่ intestine',sub:'SGLT1 + Na⁺/K⁺ pump',
+facts:[['Glucose เข้า cell','Na⁺-glucose cotransporter (SGLT1) = secondary active'],['Na⁺ ออก (basolateral)','Na⁺/K⁺ ATPase = primary active'],['⭐ ออกสอบ #10–11','glucose เข้า = secondary · Na⁺ ออก = primary'],['Glucose → เลือด','facilitated (carrier, GLUT2)']],
+svg(){return `${ambient(16)}<rect x="250" y="80" width="300" height="340" rx="30" fill="#2a3570" stroke="${GR}" stroke-width="4"/>${tx(400,250,'Epithelial cell',18,'middle',MU)}
+  ${tx(110,60,'Lumen',16,'middle',MU)}${tx(690,60,'Blood',16,'middle',MU)}<circle cx="250" cy="180" r="18" fill="${GR}" stroke="${K}" stroke-width="2.5"/><circle cx="550" cy="180" r="18" fill="${Y}" stroke="${K}" stroke-width="2.5"/><circle cx="550" cy="320" r="18" fill="${TE}" stroke="${K}" stroke-width="2.5"/>
+  ${ion(110,170,PK,'Na⁺','a1')}${ion(110,200,OR,'Glc','a2',14)}${ion(400,170,PK,'Na⁺','b1')}${ion(400,320,OR,'Glc','b2',14)}
+  <g class="l1">${chipC(250,450,'SGLT1 = secondary',GR)}</g><g class="l2">${chipC(560,450,'Na⁺/K⁺ pump = primary',Y)}</g>`},
+play(H){H.to('.a1',[[0,0],[290,0]],400,1800);H.to('.a2',[[0,0],[290,0]],400,1800);H.fade('.l1',1600);H.to('.b1',[[0,0],[0,0,.3],[300,10]],2600,2000);H.fade('.l2',4200);H.to('.b2',[[0,0],[0,0,.3],[300,0]],5000,2000)}};
+L.kin={ch:6,tag:'03 · Kinetics',color:OR,dur:15000,title:'Km · Vmax · inhibitor',sub:'Km = [S] ที่ได้ ½ Vmax',
+facts:[['Km','low Km = high affinity · high Km = low affinity'],['⭐ ออกสอบ #13','ให้กราฟ หาค่า Km'],['Competitive','site เดียวกัน · Km ↑ · Vmax เท่าเดิม · เพิ่ม substrate ชนะได้'],['⭐ ออกสอบ #14 Non-competitive','คนละ site · Km เท่าเดิม · Vmax ↓'],['Vmax','ขึ้นกับจำนวน transporter (insulin → GLUT4 ↑)']],
+svg(){const X=s=>100+s*1.2,Yv=v=>400-v*2.8;const cur=(V,Km)=>{let d='';for(let s=0;s<=500;s+=10)d+=(s?'L':'M')+f1(X(s))+' '+f1(Yv(V*s/(Km+s)));return d};
+  return `${ambient(17)}<line x1="100" y1="400" x2="720" y2="400" stroke="${MU}" stroke-width="3"/><line x1="100" y1="400" x2="100" y2="80" stroke="${MU}" stroke-width="3"/>
+  <path class="c0" d="${cur(100,80)}" stroke="${Y}" stroke-width="5" fill="none" stroke-dasharray="1200" stroke-dashoffset="1200"/><g class="km">${`<line x1="100" y1="${Yv(50)}" x2="${X(80)}" y2="${Yv(50)}" stroke="${Y}" stroke-dasharray="6 6" stroke-width="2"/><line x1="${X(80)}" y1="${Yv(50)}" x2="${X(80)}" y2="400" stroke="${Y}" stroke-dasharray="6 6" stroke-width="2"/>`}${tx(X(80),428,'Km',18,'middle',Y,600)}${tx(110,Yv(50)-8,'½Vmax',14,'start',Y)}</g>
+  <path class="c1" d="${cur(100,220)}" stroke="${PK}" stroke-width="4" fill="none" stroke-dasharray="1200" stroke-dashoffset="1200"/><g class="t1">${tx(700,Yv(72),'Competitive',15,'end',PK,600)}</g>
+  <path class="c2" d="${cur(55,80)}" stroke="${TE}" stroke-width="4" fill="none" stroke-dasharray="1200" stroke-dashoffset="1200"/><g class="t2">${tx(700,Yv(52),'Non-competitive',15,'end',TE,600)}</g>`},
+play(H){H.dash('.c0',1200,0,300,2000);H.fade('.km',2400);H.dash('.c1',1200,0,5000,2000);H.fade('.t1',6500);H.dash('.c2',1200,0,8500,2000);H.fade('.t2',10000)}};
+L.glut=rowsS({ch:6,tag:'03 · GLUT',color:PK,title:'Glucose transporters',sub:'⭐ #15 ออก GLUT3',
+facts:[['GLUT1','ทั่วไป, BBB · low Km'],['GLUT2','β cells (sensor), intestine · liver · kidney · high Km high capacity'],['GLUT3 ⭐','neurons, placenta, testes · low Km high capacity'],['GLUT4','adipose, skeletal muscle · insulin sensitive'],['GLUT5','fructose · small intestine']],
+rows:[['GLUT1','BBB · low Km',TE],['GLUT2','β cell sensor · high Km',BL],['GLUT3 ⭐','neuron placenta testes',PK],['GLUT4','insulin sensitive',Y],['GLUT5','fructose',GR]],hero:hero('tab',PK)});
+
+/* ================= 04 Signaling ================= */
+L.comm=rowsS({ch:7,tag:'04 · Cell communication',color:PU,title:'การสื่อสารระหว่าง cell',sub:'ligand → receptor → biological action',
+facts:[['รูปแบบ','contact · paracrine · synaptic · endocrine · autocrine · gap junction'],['Agonist','จับ + เกิดผล (endogenous/exogenous)'],['Antagonist','จับ + ไม่เกิดผล (exogenous)'],['Second messenger','cAMP, cGMP, Ca²⁺, IP₃, DAG'],['⭐ ออกสอบ #21','long onset = gene transcription · short onset = เปิด channel']],
+rows:[['Endocrine','hormone ทางเลือด',OR],['Paracrine · Synaptic','เฉพาะที่ · neurotransmitter',BL],['Agonist','กุญแจที่ไขได้',GR],['Antagonist','กุญแจปลอม ไม่หมุน',RD]],hero:hero('ab',PU)});
+L.gpcr={ch:7,tag:'04 · GPCR',color:PU,dur:15000,title:'G protein cycle',sub:'⭐ #18 GDP หลุด GTP มาแทน',
+facts:[['GPCR','7 transmembrane domains · ligand = peptide hormone, NT'],['ลำดับ','ligand จับ → G protein จับ receptor → GDP ออก GTP เข้า → Gα-GTP แยกจาก βγ → คุม enzyme'],['ปิดสวิตช์','GTPase ใน Gα: GTP → GDP แล้วกลับรวม βγ'],['⭐ ออกสอบ #17','GPCR ข้อใดถูก']],
+svg(){return `${ambient(18)}<rect x="0" y="170" width="800" height="70" fill="#2a3570"/><rect x="190" y="140" width="80" height="130" rx="18" fill="${PU}" stroke="${K}" stroke-width="3"/>${tx(230,212,'GPCR',15,'middle','#141a36',700)}
+  ${P(230,90,`<circle r="24" fill="${Y}" stroke="${K}" stroke-width="2.5"/>${tx(0,5,'L',14,'middle','#141a36',700)}`,'lig')}
+  ${P(372,312,`<ellipse rx="30" ry="22" fill="#9fb9e0" stroke="${K}" stroke-width="2.5"/>${tx(0,5,'βγ',14,'middle','#141a36',700)}`,'bg')}
+  ${P(300,290,`<ellipse rx="38" ry="28" fill="${PK}" stroke="${K}" stroke-width="2.5"/><g class="gdp">${tx(0,6,'GDP',14,'middle','#141a36',700)}</g><g class="gtp" style="opacity:0">${tx(0,6,'GTP',14,'middle','#141a36',700)}</g>`,'ga')}
+  <rect x="540" y="160" width="140" height="90" rx="18" fill="#1f2a5c" stroke="${GR}" stroke-width="3"/>${tx(610,212,'Effector',16,'middle',W,600)}
+  <g class="sm">${chipC(610,330,'second messenger',GR)}</g>`},
+play(H){H.to('.lig',[[0,0],[0,30]],500,900);H.fade('.gdp',2200,300,true);H.fade('.gtp',2400,300);H.to('.ga',[[0,0],[260,-60]],3600,1400);H.fade('.sm',5200);H.to('.ga',[[260,-60],[0,0]],8500,1400);H.fade('.gtp',8600,300,true);H.fade('.gdp',8800,300)}};
+L.galpha=rowsS({ch:7,tag:'04 · Gα subunits',color:PK,title:'ชนิดของ Gα',sub:'⭐ #19 ข้อใดไม่ใช่หน้าที่ Gαq',
+facts:[['Gαs','กระตุ้น adenylyl cyclase → cAMP ↑ (β-adrenergic, glucagon)'],['Gαi','ยับยั้ง AC → cAMP ↓ (α₂, muscarinic)'],['Gαq','phospholipase C → IP₃ + DAG (α₁)'],['Gαolf','olfactory → cAMP'],['Gαt','transducin → PDE → cGMP ↓ (rhodopsin)']],
+rows:[['Gαs','AC ↑ → cAMP ↑',GR],['Gαi','AC ↓ → cAMP ↓',RD],['Gαq','PLC → IP₃ + DAG',Y],['Gαt','PDE → cGMP ↓ (แสง)',TE]],hero:hero('cap',PK)});
+L.camp=flowS({ch:7,tag:'04 · cAMP',color:GR,title:'cAMP → PKA',sub:'⭐ #20 ยับยั้ง PDE → cAMP เพิ่ม',
+facts:[['Adenylyl cyclase','ATP → cAMP'],['PKA','cAMP กระตุ้น protein kinase A → phosphorylate target'],['PDE','cAMP → 5′-AMP · caffeine, theophylline ยับยั้ง'],['ผล cAMP ↑','heart β₁ เต้นแรง · bronchi ขยาย β₂'],['Phosphatase','ตัด phosphate ออก']],
+steps:[['Gαs-GTP',PK],['Adenylyl cyclase',GR],['ATP → cAMP',Y],['PKA',OR],['Response',BL]],right:`<g class="pde">${P(600,250,`<rect x="-110" y="-40" width="220" height="80" rx="16" fill="#3a1f3a" stroke="${RD}" stroke-width="3"/>${tx(0,-6,'PDE: cAMP → 5′-AMP',15,'middle',W,600)}${tx(0,20,'✕ caffeine · theophylline',14,'middle',RD,600)}`)}</g>`,extra:H=>H.pop('.pde',6000)});
+L.ip3=flowS({ch:7,tag:'04 · IP₃ · DAG · Ca²⁺',color:Y,title:'Gαq → PLC',sub:'⭐ #22 Ca²⁺ ออกนอก cell ด้วย exchanger + pump บน plasma membrane',
+facts:[['PLC','PIP₂ → IP₃ + DAG'],['IP₃','จับ IP₃R บน ER → ปล่อย Ca²⁺'],['DAG + Ca²⁺','→ PKC'],['Ca²⁺ binding','troponin C (หดตัว) · calmodulin → CaM kinase'],['กำจัด Ca²⁺','ออกนอก cell: Na⁺/Ca²⁺ exchanger, Ca²⁺ pump (PM) · เก็บ: pump ER/mito, binding molecules']],
+steps:[['Gαq',PK],['Phospholipase C',Y],['PIP₂ → IP₃ + DAG',OR],['IP₃ → Ca²⁺ จาก ER',TE],['DAG + Ca²⁺ → PKC',GR]],right:P(600,260,`<g transform="scale(.85)">${tablet(Y,'',{})}</g>`,'hero'),extra:H=>{H.pop('.hero',300);H.bob('.hero',900,6,1200)}});
+L.rtk=flowS({ch:8,tag:'04 · RTK',color:BL,title:'Receptor tyrosine kinase',sub:'⭐ #23 insulin receptor = RTK · #24 Ras → MAP kinase',
+facts:[['ตัวอย่าง','EGF, FGF, NGF, insulin, IGF-1'],['กลไก','dimerization → autotransphosphorylation → docking site'],['Ras','Grb2 (adaptor) + SOS (GEF) → Ras-GTP'],['MAP kinase','MAPKKK → MAPKK → MAPK → gene expression']],
+steps:[['Ligand จับ → dimer',BL],['Autophosphorylation',Y],['Grb2 + SOS',OR],['Ras-GTP',PK],['MAP kinase cascade',GR]],right:P(600,260,`<g transform="scale(.85)">${antibody(BL,0,{m:'grin'})}</g>`,'hero'),extra:H=>{H.pop('.hero',300);H.bob('.hero',900,6,1200)}});
+L.jak=rowsS({ch:8,tag:'04 · JAK-STAT · cGMP',color:TE,title:'JAK-STAT และ guanylyl cyclase',sub:'⭐ #25 JAK = tyrosine kinase · #26 NO → cGMP ↑',
+facts:[['JAK-STAT','cytokines, GH, prolactin, interferon, erythropoietin · JAK = tyrosine kinase'],['Receptor GC','ANP, BNP → cGMP → PKG → vasodilation, ขับ Na⁺/น้ำ'],['Soluble GC','NO (จาก arginine โดย NOS) → cGMP ↑ → smooth muscle คลายตัว']],
+rows:[['JAK-STAT','GH · prolactin · IFN',TE],['JAK','= tyrosine kinase ⭐',Y],['ANP / BNP','receptor GC → cGMP',GR],['NO','soluble GC → cGMP ↑ ⭐',PK]],hero:hero('ab',TE)});
+L.nuc={ch:8,tag:'04 · Nuclear receptor',color:OR,dur:13000,title:'Nuclear receptor',sub:'⭐ #16 transcription factor + dimer',
+facts:[['Ligand','small hydrophobic: steroid, thyroid hormone, retinoids, vitamin D'],['กลไก','จับ ligand → dimer → จับ DNA → transcription'],['Inactive receptor','จับ inhibitory protein (hsp90) เช่น glucocorticoid receptor'],['Heterodimer กับ RXR','VDR, THR, RAR, FXR, LXR, PPAR'],['ผล','ช้าแต่อยู่นาน (long onset)']],
+svg(){return `${ambient(19)}<circle cx="400" cy="260" r="210" fill="#2a3570" fill-opacity=".5" stroke="${OR}" stroke-width="5"/><circle cx="400" cy="300" r="95" fill="#3a2f70" stroke="${PU}" stroke-width="4"/>
+  <path class="dna" d="M320 320 q20 -20 40 0 t40 0 t40 0 t40 0" stroke="${TE}" stroke-width="6" fill="none"/>
+  ${P(120,90,`<g transform="scale(.6)">${tablet(Y,'',{})}</g>`,'ster')}${P(300,200,`<rect x="-26" y="-18" width="52" height="36" rx="12" fill="${OR}" stroke="${K}" stroke-width="2.5"/>`,'r1')}${P(500,200,`<rect x="-26" y="-18" width="52" height="36" rx="12" fill="${OR}" stroke="${K}" stroke-width="2.5"/>`,'r2')}
+  <g class="tr">${banner(400,450,'dimer จับ DNA → transcription')}</g>`},
+play(H){H.to('.ster',[[0,0],[170,90]],400,1800);H.to('.r1',[[0,0],[70,90]],2600,1500);H.to('.r2',[[0,0],[-70,90]],2600,1500);H.pop('.tr',4300);H.A('.dna',[{opacity:.4},{opacity:1}],{t:4300,d:600,i:6,dir:'alternate'})}};
+
+/* ================= 05 RMP ================= */
+L.rmp={ch:9,tag:'05 · Membrane potential',color:RD,dur:12000,title:'RMP = −70 mV',sub:'ใน cell ลบเมื่อเทียบนอก cell',
+facts:[['Membrane potential','ความต่างศักย์ 2 ข้างของ membrane (ในเทียบนอก)'],['RMP','ขณะพัก · ติดลบเสมอ'],['กลไก 4','1 ion · >1 ion · Donnan · electrogenic pump']],
+svg(){let pm='';for(let i=0;i<20;i++){const a=i/20*Math.PI*2;pm+=`<g class="pm">${tx(f1(330+Math.cos(a)*175),f1(260+Math.sin(a)*175+6),'+',22,'middle',Y,700)}${tx(f1(330+Math.cos(a)*130),f1(260+Math.sin(a)*130+6),'−',22,'middle',TE,700)}</g>`}
+  return `${ambient(20)}<circle cx="330" cy="260" r="152" fill="#2a3570" stroke="${RD}" stroke-width="6"/>${pm}${P(330,260,`<g transform="scale(.7)">${fblob(52,RD,{m:'smile'})}</g>`,'hero')}
+  ${P(640,180,`<circle r="60" fill="#1f2a5c" stroke="${W}" stroke-width="4"/><line class="nd" x1="0" y1="0" x2="0" y2="-46" stroke="${Y}" stroke-width="5" stroke-linecap="round"/>`)}<g class="v">${tx(640,290,'−70 mV',34,'middle',Y,700)}</g>`},
+play(H){H.fade('.pm',300,600);H.A('.nd',[{transform:'rotate(0deg)'},{transform:'rotate(-70deg)'}],{t:1400,d:1600,o:'50% 100%'});H.pop('.v',3000);H.bob('.hero',500,5,1200)}};
+L.nernst={ch:9,tag:'05 · Nernst',color:BL,dur:15000,title:'Nernst equation',sub:'⭐ #27 คำนวณ E (ระวังเครื่องหมาย)',
+facts:[['สมดุล','concentration gradient = electrical gradient → net flux = 0'],['สูตร 37 °C','Eₓ = −(61.5/z) · log([X]in/[X]out)'],['K⁺ 150/3','E_K = −104.5 mV'],['Na⁺ 15/150','E_Na = +61.5 mV'],['Cl⁻ 20/40 (z = −1)','E_Cl = −18.5 mV']],
+svg(){return `${ambient(21)}<g class="eq">${tx(400,80,'E = −(61.5/z) · log(in/out)',30,'middle',Y,700)}</g>${memb(220,60,740)}
+  ${ions(8,250,370,TE,'K⁺','kin',80,5)}${ions(2,550,130,TE,'K⁺','kout',60,7)}${P(250,410,`<circle r="16" fill="${PU}" stroke="${K}" stroke-width="2"/>${tx(0,5,'P⁻',12,'middle','#141a36',700)}`)}
+  <g class="ar1">${arrow(330,320,470,150,'',TE)}${tx(480,300,'conc. gradient →',15,'start',TE,600)}</g><g class="ar2">${arrow(520,170,380,320,'',PK)}${tx(120,190,'← electrical gradient',15,'start',PK,600)}</g>
+  <g class="res">${banner(400,465,'K⁺ 150/3 mM → E_K = −104.5 mV')}</g>`},
+play(H){H.fade('.eq',200);H.fade('.ar1',1500);H.to('.kin',[[0,0],[60,-60,.5],[0,0]],2000,2400);H.fade('.ar2',4000);H.pop('.res',6500)}};
+L.ghk=rowsS({ch:9,tag:'05 · หลาย ion',color:TE,title:'ion เคลื่อนไปทางไหน (Eₘ = −84.6)',sub:'⭐ #28 ให้ตาราง ถามเข้า/ออก',
+facts:[['GHK','Eₘ ใกล้ E ของ ion ที่ permeability สูงสุด'],['Na⁺ +61.5','เคลื่อนเข้า cell'],['K⁺ −104.5','เคลื่อนออกจาก cell'],['Cl⁻ −18.5','เคลื่อนออกจาก cell (ตามสไลด์)'],['Reversal potential','Eₘ = E ของ ion → หยุดเคลื่อน']],
+rows:[['Na⁺ (E +61.5)','→ เข้า cell',PK],['K⁺ (E −104.5)','→ ออกจาก cell',TE],['Cl⁻ (E −18.5)','→ ออกจาก cell',GR],['Eₘ = E','ion หยุดเคลื่อน',Y]],hero:hero('cap',TE)});
+L.krmp=rowsS({ch:9,tag:'05 · กลไก RMP',color:OR,title:'ทำไม RMP ใกล้ E_K',sub:'⭐ #31 hyperkalemia → depolarization',
+facts:[['ขณะพัก','permeability K⁺ สูงสุด → K⁺ ออก ทิ้ง Prot⁻ ไว้'],['ค่า','E_Na +55 · E_Cl −66 · E_K −75.5 · RMP −70 → ใกล้ K⁺/Cl⁻'],['Hyperkalemia','K⁺ out ↑ → depolarization'],['Hypokalemia','K⁺ out ↓ → hyperpolarization'],['⭐ #30 Electrogenic pump','3 Na⁺ ออก 2 K⁺ เข้า → ภายในลบ']],
+rows:[['K⁺ leak','permeability สูงสุดขณะพัก',TE],['Hyperkalemia ⭐','→ depolarization',RD],['Hypokalemia','→ hyperpolarization',BL],['Na⁺/K⁺ pump ⭐','3 ออก 2 เข้า → ลบ',Y]],hero:hero('tab',OR)});
+L.donnan={ch:9,tag:'05 · Donnan',color:PU,dur:13000,title:'Donnan equilibrium',sub:'⭐ #29 K⁺ ฝั่งที่มี P⁻ มากกว่า',
+facts:[['เกิดเมื่อ','มี impermeant ion (P⁻) ด้านเดียว'],['กลไก','Cl⁻ ตาม conc. gradient · K⁺ ตาม Cl⁻ ด้วย electrical gradient'],['สมดุล','[K⁺]₁[Cl⁻]₁ = [K⁺]₂[Cl⁻]₂ · electroneutrality'],['ผล','ฝั่ง P⁻ มี K⁺ มากกว่า Cl⁻ น้อยกว่า → น้ำเข้า cell']],
+svg(){return `${ambient(22)}<rect x="396" y="70" width="8" height="360" fill="${MU}"/>${tx(200,60,'ใน cell (มี P⁻)',17,'middle',W,600)}${tx(600,60,'นอก cell',17,'middle',W,600)}
+  ${[0,1,2,3].map(i=>P(130+i*70,380,`<circle r="18" fill="${PU}" stroke="${K}" stroke-width="2"/>${tx(0,5,'P⁻',12,'middle','#141a36',700)}`)).join('')}
+  ${ions(7,200,220,TE,'K⁺','kl',120,4)}${ions(3,600,220,TE,'K⁺','kr',120,6)}${ions(2,200,280,GR,'Cl⁻','cl',100,8)}${ions(5,600,280,GR,'Cl⁻','cr',120,9)}
+  <g class="eq">${banner(400,465,'[K⁺]₁[Cl⁻]₁ = [K⁺]₂[Cl⁻]₂')}</g>`},
+play(H){H.fade('.kl',300);H.fade('.kr',300);H.bob('.kl',600,5,1100);H.bob('.cr',600,5,1300);H.pop('.eq',4000)}};
+
+/* ================= 06 AP ================= */
+L.neuron={ch:10,tag:'06 · Neuron',color:OR,dur:12000,title:'Neuron & glia',sub:'กระแสไป dendrite → axon เสมอ',
+facts:[['Neuron','dendrite · soma · axon · axon hillock = initial segment'],['Myelin','Schwann (PNS) / oligodendroglia (CNS) · node of Ranvier'],['Glia','astrocyte (BBB) · microglia (phagocytic) · ependymal (CSF)'],['คุณสมบัติ','excitability · conductivity · accommodation']],
+svg(){return `${ambient(23)}<g transform="translate(150,250)"><circle r="50" fill="${OR}" stroke="${K}" stroke-width="3"/>${face(0,0,1,{m:'smile'})}${[0,1,2,3,4].map(i=>`<path d="M0 0 L${f1(Math.cos(1.6+i*.6)*110)} ${f1(Math.sin(1.6+i*.6)*110)}" stroke="${OR}" stroke-width="8" stroke-linecap="round"/>`).join('')}</g>
+  <rect x="200" y="243" width="520" height="14" rx="7" fill="${OR}"/>${[0,1,2,3,4].map(i=>`<rect x="${240+i*95}" y="232" width="78" height="36" rx="16" fill="#e9d4b8" stroke="${K}" stroke-width="2"/>`).join('')}<circle cx="735" cy="250" r="18" fill="${OR}" stroke="${K}" stroke-width="2"/>
+  ${tx(150,370,'dendrite → soma',16,'middle',MU)}${tx(220,210,'axon hillock',14,'middle',Y,600)}${tx(470,210,'myelin · node of Ranvier',15,'middle',MU)}<circle class="sig" cx="60" cy="250" r="12" fill="${Y}"/>`},
+play(H){H.A('.sig',[{transform:'translateX(0)'},{transform:'translateX(680px)'}],{t:600,d:3500,i:2,e:'linear'})}};
+L.allnone={ch:10,tag:'06 · All-or-none',color:Y,dur:14000,title:'Threshold & all-or-none',sub:'แรงไม่ถึง = local response · ถึงแล้ว = AP เท่าเดิม',
+facts:[['Subthreshold','local response เท่านั้น'],['Threshold','≈ −55 mV → เกิด AP'],['Suprathreshold','AP ไม่ใหญ่ขึ้น (single nerve)'],['Compound nerve','ไม่ all-or-none (threshold ต่างกัน) · maximal / supramaximal'],['Rheobase · Chronaxie','แรงต่ำสุด · เวลาสั้นสุดที่แรง 2× rheobase']],
+svg(){const Yv=v=>330-(v+70)*2.4;const ap=(x)=>`M${x} ${Yv(-70)} L${x+20} ${Yv(-55)} L${x+40} ${Yv(40)} L${x+80} ${Yv(-80)} L${x+130} ${Yv(-70)}`;
+  return `${ambient(24)}<line x1="60" y1="${Yv(-70)}" x2="760" y2="${Yv(-70)}" stroke="${MU}" stroke-width="2"/><line x1="60" y1="${Yv(-55)}" x2="760" y2="${Yv(-55)}" stroke="${RD}" stroke-dasharray="8 6" stroke-width="2"/>${tx(60,Yv(-55)-8,'threshold',14,'start',RD)}
+  <path class="p1" d="M90 ${Yv(-70)} Q120 ${Yv(-60)} 160 ${Yv(-70)}" stroke="${TE}" stroke-width="5" fill="none" stroke-dasharray="400" stroke-dashoffset="400"/>${'<g class="l1">'+tx(125,Yv(-70)+40,'sub',16,'middle',TE,600)+'</g>'}
+  <path class="p2" d="${ap(270)}" stroke="${Y}" stroke-width="5" fill="none" stroke-dasharray="800" stroke-dashoffset="800"/><g class="l2">${tx(330,Yv(-70)+40,'threshold',16,'middle',Y,600)}</g>
+  <path class="p3" d="${ap(500)}" stroke="${OR}" stroke-width="5" fill="none" stroke-dasharray="800" stroke-dashoffset="800"/><g class="l3">${tx(560,Yv(-70)+40,'supra (เท่าเดิม)',16,'middle',OR,600)}</g>`},
+play(H){H.dash('.p1',400,0,500,1000);H.fade('.l1',1200);H.dash('.p2',800,0,3000,1200);H.fade('.l2',4000);H.dash('.p3',800,0,6000,1200);H.fade('.l3',7000)}};
+L.phases={ch:10,tag:'06 · กลไก AP',color:PK,dur:15000,title:'Na⁺ เข้าก่อน · K⁺ ออกทีหลัง',sub:'depolarization → repolarization → hyperpolarization',
+facts:[['Depolarization','voltage-gated Na⁺ (fast) activation gate เปิด → Na⁺ เข้า → overshoot'],['Repolarization','Na⁺ inactivation gate ปิด + K⁺ (slow) เปิด → K⁺ ออก'],['Hyperpolarization','K⁺ ปิดช้า → ต่ำกว่า RMP'],['คืนสภาพ','Na⁺/K⁺ pump']],
+svg(){const Yv=v=>360-(v+90)*2;const d=`M60 ${Yv(-70)} L240 ${Yv(-70)} L280 ${Yv(-55)} L330 ${Yv(40)} L420 ${Yv(-85)} L560 ${Yv(-70)} L740 ${Yv(-70)}`;
+  return `${ambient(25)}<path class="ap" d="${d}" stroke="${PK}" stroke-width="6" fill="none" stroke-dasharray="1100" stroke-dashoffset="1100" stroke-linejoin="round"/>
+  <g class="na">${ion(250,Yv(20),Y,'Na⁺')}${arrow(270,Yv(20)+20,290,Yv(-30),'',Y)}${tx(200,Yv(40),'Na⁺ เข้า',17,'middle',Y,600)}</g>
+  <g class="k">${ion(420,Yv(10),TE,'K⁺')}${arrow(420,Yv(-10),420,Yv(25),'',TE)}${tx(500,Yv(20),'K⁺ ออก',17,'middle',TE,600)}</g>
+  <g class="hy">${tx(430,Yv(-85)+34,'hyperpolarization',15,'middle',MU)}</g><g class="ps">${tx(300,Yv(45)-14,'overshoot',15,'middle',PK,600)}</g>`},
+play(H){H.dash('.ap',1100,0,400,4500);H.fade('.na',1600);H.fade('.ps',2400);H.fade('.k',3200);H.fade('.hy',4400)}};
+L.refr={ch:10,tag:'06 · Refractory period',color:TE,dur:13000,title:'Refractory period',sub:'กลไก: Na⁺ channel inactivation',
+facts:[['Absolute','กระตุ้นแรงเท่าใดก็ไม่เกิด AP'],['Relative','ต้อง suprathreshold และ AP เล็กกว่าปกติ'],['ความสำคัญ','AP เดินทางทิศเดียว'],['Accommodation','กระตุ้นค่อย ๆ เพิ่ม → Na⁺ inactivation → ไม่เกิด AP']],
+svg(){const Yv=v=>330-(v+90)*2;return `${ambient(26)}<rect class="abs" x="250" y="80" width="130" height="300" fill="${RD}" fill-opacity=".18"/><rect class="rel" x="380" y="80" width="170" height="300" fill="${Y}" fill-opacity=".12"/>${tx(315,400,'absolute',16,'middle',RD,600)}${tx(465,400,'relative',16,'middle',Y,600)}
+  <path d="M60 ${Yv(-70)} L220 ${Yv(-70)} L250 ${Yv(-55)} L290 ${Yv(40)} L380 ${Yv(-85)} L550 ${Yv(-70)} L740 ${Yv(-70)}" stroke="${TE}" stroke-width="5" fill="none"/>
+  <g class="s2">${arrow(320,460,320,420,'',W)}${tx(320,488,'✕ ไม่เกิด',15,'middle',RD,600)}</g><g class="s3">${arrow(470,460,470,420,'',W)}<path d="M470 ${Yv(-72)} L490 ${Yv(0)} L530 ${Yv(-78)}" stroke="${Y}" stroke-width="4" fill="none"/>${tx(470,488,'AP เล็กลง',15,'middle',Y,600)}</g>`},
+play(H){H.fade('.abs',300);H.fade('.rel',1200);H.fade('.s2',2600);H.shake('.s2',3000);H.fade('.s3',5000)}};
+L.salt={ch:11,tag:'06 · Conduction',color:GR,dur:13000,title:'Saltatory conduction',sub:'กระโดดตาม node of Ranvier',
+facts:[['Local current','depolarize ข้างเคียงจนถึง threshold'],['เร็วขึ้นเมื่อ','capacitance ↓ · membrane resistance ↑ · axon ใหญ่ (longitudinal resistance ↓)'],['Myelin','ลด capacitance เพิ่ม resistance'],['Node of Ranvier','voltage-gated Na⁺ channel หนาแน่น']],
+svg(){const nodes=[90,210,330,450,570,690];return `${ambient(27)}${tx(60,120,'Myelinated',18,'start',W,600)}<rect x="60" y="160" width="680" height="14" rx="7" fill="${GR}"/>${nodes.slice(0,-1).map(x=>`<rect x="${x+14}" y="146" width="92" height="42" rx="18" fill="#e9d4b8" stroke="${K}" stroke-width="2"/>`).join('')}<circle class="j" cx="${nodes[0]}" cy="167" r="13" fill="${Y}" stroke="${K}" stroke-width="2"/>
+  ${tx(60,300,'Unmyelinated',18,'start',W,600)}<rect x="60" y="330" width="680" height="14" rx="7" fill="${BL}"/><circle class="c" cx="60" cy="337" r="13" fill="${Y}" stroke="${K}" stroke-width="2"/>`},
+play(H){H.A('.j',[0,1,2,3,4,5].flatMap(k=>[{transform:`translateX(${k*120}px)`,offset:k/5}]),{t:400,d:3000,e:'steps(5,end)',i:3});H.A('.c',[{transform:'translateX(0)'},{transform:'translateX(680px)'}],{t:400,d:9000,e:'linear'})}};
+L.fiber=rowsS({ch:11,tag:'06 · Fiber types',color:BL,title:'ชนิดของเส้นใยประสาท',sub:'ใหญ่-เร็ว → เล็ก-ช้า',
+facts:[['Aα','proprioception, somatic motor · 70–120 m/s'],['Aβ','touch, pressure · 30–70'],['Aγ','motor to muscle spindle · 15–30'],['Aδ','pain, cold, touch · 12–30'],['B','preganglionic autonomic · 3–15'],['C','unmyelinated pain/temp · 0.5–2'],['Compound AP','เส้นใยเร็วต่างกัน → หลาย peak']],
+rows:[['Aα  70–120 m/s','proprioception · motor',OR],['Aβ  30–70','touch · pressure',Y],['Aδ  12–30','fast pain · เย็น',PK],['B  3–15','preganglionic',TE],['C  0.5–2','slow pain · ไม่มี myelin',MU]],hero:hero('cap',BL)});
+L.degen=rowsS({ch:11,tag:'06 · Degeneration',color:PU,title:'เสื่อมและงอกใหม่',sub:'regeneration ได้ใน PNS ถ้า cell body อยู่',
+facts:[['Wallerian degeneration','axon ส่วนปลายต่อรอยตัดเสื่อม'],['Chromatolysis','Nissl (rER) ใน cell body กระจาย'],['Scavenging','microglia (CNS) · macrophage (PNS)'],['Regeneration','PNS + cell body ยังอยู่ → axon ใหม่ไป synapse'],['Axonal transport','kinesin orthograde · dynein retrograde']],
+rows:[['Wallerian','axon ส่วนปลายเสื่อม',RD],['Chromatolysis','Nissl ใน cell body กระจาย',Y],['Regeneration','PNS · cell body ต้องอยู่',GR]],hero:hero('ab',PU)});
+
+/* ================= 07 Synapse ================= */
+L.syn={ch:12,tag:'07 · Chemical synapse',color:GR,dur:15000,title:'ส่งสัญญาณข้าม synapse',sub:'Ca²⁺ เข้า → exocytosis',
+facts:[['1','AP ถึง terminal → voltage-gated Ca²⁺ channel เปิด'],['2','Ca²⁺ เข้า (synaptotagmin) → vesicle fuse (SNARE)'],['3–4','NT แพร่ใน cleft (synaptic delay)'],['5–6','จับ receptor → channel เปิด → PSP'],['Electrical synapse','gap junction · ไม่มี synaptic delay']],
+svg(){return `${ambient(28)}<path d="M240 20h320v170q0 60-60 70h-200q-60-10-60-70z" fill="#f5e6b8" stroke="#c9a23c" stroke-width="4"/><rect x="250" y="200" width="22" height="40" rx="6" fill="${GR}" stroke="${K}" stroke-width="2"/>
+  ${[[330,120],[400,100],[470,130],[360,190],[440,195]].map(([x,y],i)=>P(x,y,`<circle r="22" fill="#fff" stroke="#c9a23c" stroke-width="3"/><circle cx="-6" cy="-4" r="4" fill="${GR}"/><circle cx="6" cy="2" r="4" fill="${GR}"/><circle cx="0" cy="8" r="4" fill="${GR}"/>`,`v v${i}`)).join('')}
+  ${ion(200,230,Y,'Ca²⁺','ca',14)}<g class="nt">${[0,1,2,3,4,5,6,7].map(k=>`<circle cx="${340+k*16}" cy="${290+(k%3)*8}" r="5" fill="${GR}"/>`).join('')}</g>
+  <rect x="200" y="360" width="400" height="60" rx="14" fill="#cde8dc"/>${[0,1,2].map(k=>`<rect class="rc" x="${320+k*60}" y="340" width="34" height="30" rx="8" fill="#7fb7a2" stroke="${K}" stroke-width="2"/>`).join('')}${tx(400,400,'Post-synaptic',16,'middle','#141a36',600)}<g class="psp">${banner(680,380,'PSP')}</g>`},
+play(H){H.to('.ca',[[0,0],[70,-10]],500,1200);H.to('.v3',[[0,0],[0,40]],1800,900);H.to('.v4',[[0,0],[0,40]],1900,900);H.A('.nt',[{opacity:0,transform:'translateY(-20px)'},{opacity:1,transform:'translateY(30px)'}],{t:2900,d:1600});H.A('.rc',[{fill:'#7fb7a2'},{fill:'#3ddc97'}],{t:4500,d:400});H.pop('.psp',5000)}};
+L.ionmet=rowsS({ch:12,tag:'07 · Ionotropic vs metabotropic',color:TE,title:'Ionotropic vs metabotropic',sub:'ผลโดยตรง vs ผลโดยอ้อม',
+facts:[['Ionotropic','receptor = ligand-gated channel (nicotinic)'],['Metabotropic','GPCR → second messenger (muscarinic; heart → K⁺ เปิด → HR ↓)'],['Spontaneous release','สุ่ม → miniature PSP · quantum = NT ใน 1 vesicle'],['Evoked release','Ca²⁺ เข้า · ปริมาณ ∝ Ca²⁺']],
+rows:[['Ionotropic','ประตูอัตโนมัติ · nicotinic',GR],['Metabotropic','แจ้งยาม · muscarinic',PU],['Quantum','NT จาก 1 vesicle',Y],['Miniature PSP','spontaneous release',TE]],hero:hero('cap',TE)});
+L.sum={ch:12,tag:'07 · EPSP & IPSP',color:Y,dur:14000,title:'Summation ที่ axon hillock',sub:'EPSP เดี่ยวเล็กเกินไป',
+facts:[['EPSP','depolarization (Na⁺/Ca²⁺ เข้า)'],['IPSP','hyperpolarization (K⁺ ออก / Cl⁻ เข้า)'],['Spatial','หลาย terminal พร้อมกัน'],['Temporal','กระตุ้นซ้ำถี่ ๆ'],['PSP vs AP','PSP ไม่มี threshold · graded · summation ได้ · ไม่มี refractory']],
+svg(){const Yv=v=>380-(v+75)*8;return `${ambient(29)}<line x1="60" y1="${Yv(-70)}" x2="760" y2="${Yv(-70)}" stroke="${MU}" stroke-width="2"/><line x1="60" y1="${Yv(-55)}" x2="760" y2="${Yv(-55)}" stroke="${RD}" stroke-dasharray="8 6" stroke-width="2"/>${tx(760,Yv(-55)-8,'threshold −55',14,'end',RD)}
+  <path class="e" d="M60 ${Yv(-70)} L160 ${Yv(-70)} Q190 ${Yv(-66)} 230 ${Yv(-70)} L300 ${Yv(-70)} Q330 ${Yv(-64)} 360 ${Yv(-62)} Q390 ${Yv(-59)} 420 ${Yv(-56)} Q440 ${Yv(-54)} 450 ${Yv(-55)} L470 ${Yv(-40)}" stroke="${Y}" stroke-width="5" fill="none" stroke-dasharray="900" stroke-dashoffset="900"/>
+  <g class="t1">${tx(195,Yv(-70)+40,'EPSP เดี่ยว',15,'middle',MU)}</g><g class="t2">${tx(380,Yv(-70)+40,'temporal summation',15,'middle',Y,600)}</g><g class="ap">${banner(560,Yv(-45),'AP!',true)}</g>`},
+play(H){H.dash('.e',900,0,500,5000);H.fade('.t1',1200);H.fade('.t2',3500);H.pop('.ap',5600)}};
+L.inhib=rowsS({ch:12,tag:'07 · Inhibition',color:RD,title:'Synaptic inhibition & facilitation',sub:'post vs pre',
+facts:[['Post-synaptic (direct)','inhibitory neuron → IPSP · reciprocal innervation (glycine)'],['Pre-synaptic (indirect)','axo-axonic → terminal หลั่ง NT กระตุ้นน้อยลง'],['Pre-synaptic facilitation','serotonin → ปิด K⁺ → Ca²⁺ เข้ามาก → EPSP ใหญ่ขึ้น']],
+rows:[['Post-synaptic','ปิดหูผู้ฟัง · IPSP',RD],['Pre-synaptic','ลดไมค์ผู้พูด · axo-axonic',OR],['Facilitation','serotonin ปิด K⁺ → EPSP ↑',GR]],hero:hero('ab',RD,200,270,1,{m:'firm'})});
+L.nmj={ch:13,tag:'07 · NMJ',color:GR,dur:14000,title:'Neuromuscular junction',sub:'ACh → nicotinic (N1) → EPP',
+facts:[['NMJ','motor neuron + skeletal muscle · motor end plate'],['ACh','จับ nicotinic N1 = ligand-gated Na⁺ channel → EPP'],['EPP','กระตุ้นอย่างเดียว · summation ได้'],['Toxins','botulinum ยับยั้งหลั่ง ACh · d-tubocurarine block receptor · physostigmine ยับยั้ง AChE · tetrodotoxin block Na⁺']],
+svg(){return `${ambient(30)}<path d="M300 30h200v140q0 50-50 60h-100q-50-10-50-60z" fill="#f5e6b8" stroke="#c9a23c" stroke-width="4"/>${tx(400,80,'motor neuron',16,'middle','#141a36',600)}
+  <path d="M80 330 q40 -40 80 0 t80 0 t80 0 t80 0 t80 0 t80 0 t80 0 t80 0" fill="none" stroke="${RD}" stroke-width="40" opacity=".6"/><g class="ach">${[0,1,2,3,4,5].map(k=>`<circle cx="${350+k*20}" cy="${250+(k%2)*10}" r="6" fill="${GR}"/>`).join('')}</g>
+  ${[0,1,2].map(k=>`<rect class="n1" x="${340+k*45}" y="286" width="30" height="26" rx="8" fill="#7fb7a2" stroke="${K}" stroke-width="2"/>`).join('')}<g class="epp">${banner(400,420,'EPP → muscle หดตัว')}</g>`},
+play(H){H.A('.ach',[{opacity:0,transform:'translateY(-30px)'},{opacity:1,transform:'translateY(20px)'}],{t:500,d:1600});H.A('.n1',[{fill:'#7fb7a2'},{fill:'#3ddc97'}],{t:2100,d:400});H.pop('.epp',2800);H.A('path[stroke="#ff6b6b"]',[{transform:'scaleX(1)'},{transform:'scaleX(.93)'}],{t:3200,d:500,i:4,dir:'alternate'})}};
+L.mg=rowsS({ch:13,tag:'07 · Myasthenia gravis',color:PK,title:'MG vs Lambert-Eaton',sub:'ปัญหาที่ผู้รับ vs ผู้ส่ง',
+facts:[['Myasthenia gravis','autoimmune: antibody ต่อ nicotinic receptor → receptor ลดลง · ptosis, diplopia, เคี้ยว dysphagia'],['Lambert-Eaton','antibody ต่อ voltage-gated Ca²⁺ channel (pre-synaptic) → ACh หลั่งลดลง'],['Varicosities','ปลายประสาทอัตโนมัติที่ smooth muscle/heart']],
+rows:[['Myasthenia gravis','antibody ต่อ nicotinic receptor',PK],['อาการ MG','ptosis · diplopia',Y],['Lambert-Eaton','antibody ต่อ Ca²⁺ channel',BL]],hero:hero('cap',PK,200,270,1,{m:'sad'})});
+
+/* ================= 08 Anatomy ================= */
+L.org=rowsS({ch:14,tag:'08 · Organization',color:BL,title:'CNS & PNS',sub:'sensory → integrative → motor',
+facts:[['CNS','brain + spinal cord'],['PNS','cranial nerves 12 คู่ · spinal nerves 31 คู่ · ganglia'],['Neuron','bipolar · pseudo-unipolar (sensory) · multipolar (motor)'],['CT ใน PNS','endoneurium → perineurium → epineurium']],
+rows:[['CNS','brain + spinal cord',BL],['PNS','CN 12 · spinal 31 · ganglia',GR],['Pseudo-unipolar','sensory neuron',Y],['Endo → Peri → Epi','ใน → รอบ → นอก',PK]],hero:hero('ab',BL)});
+L.mening={ch:14,tag:'08 · Meninges',color:PU,dur:12000,title:'Meninges 3 ชั้น',sub:'Dura · Arachnoid · Pia',
+facts:[['Dura mater','นอกสุด หนาเหนียว · 2 ชั้น มี dural venous sinus'],['Arachnoid','ใยแมงมุม ไม่มี blood vessel · subarachnoid space มี CSF · arachnoid granulation'],['Pia mater','แนบผิว brain'],['Epidural space','spinal cord: lipid · vein · ไม่มี valve → epidural anesthesia']],
+svg(){const arc=(r,c,w,cls)=>`<path class="${cls}" d="M${400-r} 470 A${r} ${r} 0 0 1 ${400+r} 470" fill="none" stroke="${c}" stroke-width="${w}"/>`;
+  return `${ambient(31)}<path d="M120 470 A280 280 0 0 1 680 470Z" fill="#d6a3b8" opacity=".5"/>${arc(360,'#cfc4b6',18,'m0')}${arc(338,PU,14,'m1')}${arc(316,TE,22,'m2')}${arc(300,PK,8,'m3')}
+  <g class="lb">${[['Skull','#cfc4b6'],['Dura mater',PU],['Arachnoid + subarachnoid (CSF)',TE],['Pia mater',PK]].map(([t,c],i)=>`<rect x="20" y="${30+i*34}" width="18" height="18" rx="5" fill="${c}"/>${tx(46,44+i*34,t,16,'start',W,600)}`).join('')}</g>`},
+play(H){['.m0','.m1','.m2','.m3'].forEach((c,i)=>H.fade(c,300+i*700));H.fade('.lb',3200)}};
+L.lobes={ch:14,tag:'08 · Cerebral lobes',color:OR,dur:14000,title:'5 lobes ของ cerebrum',sub:'central sulcus · lateral fissure',
+facts:[['Frontal','motor (precentral, area 4) · Broca 44,45 · prefrontal'],['Parietal','somatosensory (postcentral, 3,1,2) · spatial'],['Temporal','auditory · Wernicke 22 · hippocampus · amygdala'],['Occipital','visual area 17'],['Insular','gustatory · interoception'],['White matter','commissural (corpus callosum) · association · projection (internal capsule)']],
+svg(){const z=(d,c,cls)=>`<path class="${cls}" d="${d}" fill="${c}" stroke="${K}" stroke-width="3"/>`;
+  return `${ambient(32)}${z('M120 290Q90 140 230 80Q330 40 390 60L370 270Q260 290 180 330Z',BL,'z z0')}${z('M390 60Q550 55 620 150L570 260Q470 275 370 270Z',PU,'z z1')}${z('M620 150Q690 230 670 320L590 350Q575 300 570 260Z',OR,'z z2')}${z('M180 330Q260 290 370 270L570 260Q575 300 590 350Q480 410 320 400Q220 390 180 330Z',GR,'z z3')}${z('M500 400Q600 380 650 390Q670 440 610 460Q540 470 500 440Z',Y,'z z4')}
+  <g class="lb">${label(230,190,'Frontal',20)}${label(500,160,'Parietal',20)}${label(615,265,'Occ.',16)}${label(380,340,'Temporal',20)}${label(580,430,'Cerebellum',15)}</g><path class="cs" d="M390 60L370 270" stroke="${Y}" stroke-width="6"/><g class="ct">${tx(400,40,'central sulcus',15,'middle',Y,600)}</g>`},
+play(H){H.pop('.z',300,{st:500});H.fade('.lb',2800);H.fade('.cs',3600);H.fade('.ct',3800)}};
+L.deep=rowsS({ch:14,tag:'08 · Deep structures',color:Y,title:'Basal ganglia & diencephalon',sub:'ควบคุมการเคลื่อนไหว · ศูนย์ relay',
+facts:[['Basal ganglia','striatum = caudate + putamen · lentiform = putamen + globus pallidus · Parkinson, Huntington'],['Basal forebrain','nucleus basalis of Meynert (ACh) · accumbens (reward) · amygdala (fear)'],['Thalamus','relay ทุกความรู้สึก ยกเว้นกลิ่น'],['Hypothalamus','homeostasis · SCN sleep-wake · arcuate หิว-อิ่ม'],['Epithalamus','pineal → melatonin']],
+rows:[['Striatum','caudate + putamen',OR],['Lentiform','putamen + globus pallidus',Y],['Thalamus','relay (ยกเว้นกลิ่น)',BL],['Hypothalamus','homeostasis · SCN',GR],['Pineal','melatonin',PU]],hero:hero('tab',Y)});
+L.stem={ch:15,tag:'08 · Brainstem',color:TE,dur:14000,title:'Cranial nerve ออกจากไหน',sub:'Midbrain 3-4 · Pons 5-8 · Medulla 9-12',
+facts:[['Midbrain','cerebral aqueduct · colliculi · CN III, IV · substantia nigra (dopamine)'],['Pons','พื้น 4th ventricle · CN V, VI, VII, VIII · respiratory center'],['Medulla','olive · pyramid (decussation) · CN IX–XII · respiratory, cardiovascular & vomiting centers'],['Cerebellum','ปรับการเคลื่อนไหว · Purkinje (GABA) · ataxia']],
+svg(){const blk=(y,h,c,t,cns,cls)=>`<g class="${cls}"><rect x="250" y="${y}" width="200" height="${h}" rx="26" fill="${c}" stroke="${K}" stroke-width="3"/>${tx(350,y+h/2+7,t,20,'middle','#141a36',700)}</g>`+cns.map((n,i)=>`<g class="${cls}c">${chipC(560+(i%2)*110,y+18+Math.floor(i/2)*44,'CN '+n,c)}</g>`).join('');
+  return `${ambient(33)}${blk(50,110,PU,'Midbrain',['III','IV'],'b0')}${blk(170,140,OR,'Pons',['V','VI','VII','VIII'],'b1')}${blk(320,140,TE,'Medulla',['IX','X','XI','XII'],'b2')}${P(150,260,`<g transform="scale(.75)">${capsule(TE,W,{m:'grin'})}</g>`,'hero')}`},
+play(H){['b0','b1','b2'].forEach((c,i)=>{H.from('.'+c,-40,0,400+i*2200,600);H.pop('.'+c+'c',1000+i*2200,{st:250})});H.pop('.hero',200);H.bob('.hero',800,6,1200)}};
+L.cord={ch:15,tag:'08 · Spinal cord',color:GR,dur:13000,title:'Spinal cord 31 segments',sub:'C8 · T12 · L5 · S5 · Co1',
+facts:[['เริ่ม','foramen magnum · สิ้นสุด conus medullaris L1–L2'],['Lumbar puncture','L3–L4'],['Enlargement','cervical C4–T1 (แขน) · lumbosacral L2–S3 (ขา)'],['Gray matter','dorsal horn = sensory · ventral horn = motor · lateral = autonomic'],['PNS','12 CN · 31 spinal nerves · DRG = sensory ganglion']],
+svg(){const sg=[['C',8,BL],['T',12,PU],['L',5,GR],['S',5,OR],['Co',1,RD]];let x=60,g='';sg.forEach(([n,c,col],i)=>{const w=c*680/31;g+=`<g class="sg g${i}"><rect x="${x}" y="200" width="${w-4}" height="80" rx="14" fill="${col}" stroke="${K}" stroke-width="2.5"/>${w>40?tx(x+w/2-2,248,n+c,20,'middle','#141a36',700):tx(x+w/2-2,190,n+c,16,'middle',col,700)}</g>`;x+=w});
+  return `${ambient(34)}${g}<g class="tt">${banner(400,120,'รวม 31 คู่ spinal nerves')}</g><g class="lp">${tx(400,350,'conus medullaris L1–L2 · เจาะหลัง L3–L4',18,'middle',Y,600)}</g>`},
+play(H){H.A('.sg',[{transform:'scaleY(0)',opacity:0},{transform:'scaleY(1)',opacity:1}],{t:300,d:500,st:500});H.pop('.tt',3000);H.fade('.lp',4000)}};
+
+/* ================= 09 Cerebral ================= */
+L.demand={ch:16,tag:'09 · Brain demand',color:PK,dur:12000,title:'brain กินเลือดและ O₂ มาก',sub:'2% ของ body weight',
+facts:[['น้ำหนัก','2% ของร่างกาย'],['เลือด','15–17% ของ cardiac output (750–900 mL/min)'],['O₂','25% ของร่างกาย'],['Glucose','carrier ไม่ต้องใช้ insulin · glycogen สำรองน้อย'],['ขาด','O₂ 3–5 นาที / glucose 10–15 นาที → cell ตาย']],
+svg(){const bar=(y,p,c,t,cls)=>`<g class="${cls}"><rect x="260" y="${y}" width="${p*16}" height="46" rx="12" fill="${c}" stroke="${K}" stroke-width="2.5"/>${tx(250,y+30,t,18,'end',W,600)}${tx(270+p*16,y+30,p+'%',18,'start',c,700)}</g>`;
+  return `${ambient(35)}${bar(110,2,MU,'body weight','b0')}${bar(200,16,PK,'cardiac output','b1')}${bar(290,25,Y,'O₂','b2')}<g class="w">${banner(400,420,'ขาด O₂ 3–5 นาที → brain cell ตาย',true)}</g>`},
+play(H){['.b0','.b1','.b2'].forEach((c,i)=>H.A(c,[{transform:'scaleX(0)'},{transform:'scaleX(1)'}],{t:300+i*1200,d:900,o:'left center'}));H.pop('.w',4200)}};
+L.willis={ch:16,tag:'09 · Circle of Willis',color:RD,dur:15000,title:'Circle of Willis',sub:'วงเวียน collateral circulation',
+facts:[['Anterior','ICA (จาก common carotid) → MCA (frontal, temporal, parietal) · ACA'],['Posterior','vertebral (จาก subclavian) ×2 → basilar ที่ pons → PCA (occipital, thalamus)'],['ส่วนประกอบ','basilar · PCA · PCom · ACA · ACom'],['Middle meningeal a.','จาก external carotid · pterion แตก → epidural hematoma']],
+svg(){return `${ambient(36)}<ellipse class="ring" cx="400" cy="230" rx="140" ry="110" fill="none" stroke="${RD}" stroke-width="10" stroke-dasharray="900" stroke-dashoffset="900"/>
+  <path class="ica" d="M260 470 L300 300 M540 470 L500 300" stroke="${OR}" stroke-width="12" stroke-linecap="round"/><path class="va" d="M370 480 L395 360 M430 480 L405 360" stroke="${BL}" stroke-width="10" stroke-linecap="round"/><path class="ba" d="M400 360 L400 330" stroke="${BL}" stroke-width="14"/>
+  <g class="lb">${label(240,440,'ICA',16)}${label(470,470,'Vertebral',15)}${label(450,350,'Basilar',15)}${label(400,105,'ACom · ACA',16)}${label(230,230,'MCA →',16)}${label(400,300,'PCA',16)}${label(570,230,'PCom',16)}</g>`},
+play(H){H.fade('.ica',300);H.fade('.va',900);H.fade('.ba',1500);H.dash('.ring',900,0,2200,2500);H.fade('.lb',4500)}};
+L.veins=flowS({ch:16,tag:'09 · Venous drainage',color:BL,title:'ทางเลือดดำออกจาก brain',sub:'vein · ไม่มี valve',
+facts:[['เส้นทาง','sagittal sinus → confluence → transverse → sigmoid → internal jugular vein'],['Intracranial hemorrhage','EDH · SDH · SAH · ICH'],['Spinal cord','anterior & posterior spinal artery']],
+steps:[['Superior/inferior sagittal',BL],['Confluence of sinuses',PU],['Transverse sinuses',TE],['Sigmoid sinuses',GR],['Internal jugular vein',Y]],right:P(600,260,`<g transform="scale(.85)">${tablet(BL,'',{})}</g>`,'hero'),extra:H=>{H.pop('.hero',300);H.bob('.hero',900,6,1200)}});
+L.autoreg={ch:16,tag:'09 · Autoregulation',color:GR,dur:14000,title:'Cerebral autoregulation',sub:'MAP 60–180 → CBF คงที่',
+facts:[['blood pressure','myogenic · MAP < 60 หมดสติ · > 180 edema/hemorrhage'],['CSF pressure','> 100 mmHg → CBF ลด'],['nervous system','sympathetic α₁ หดตัวเล็กน้อย'],['Local factor','PCO₂ ↑ หรือ PO₂ ↓ → vasodilation → CBF ↑'],['Metabolic','ส่วนที่ทำงานมาก CBF มาก']],
+svg(){const X=m=>80+m*3,Yv=v=>380-v*4;const d=`M${X(20)} ${Yv(15)} L${X(60)} ${Yv(50)} L${X(180)} ${Yv(50)} L${X(220)} ${Yv(80)}`;
+  return `${ambient(37)}<rect x="${X(60)}" y="80" width="${X(180)-X(60)}" height="300" fill="${GR}" fill-opacity=".1"/>${tx((X(60)+X(180))/2,105,'60–180 mmHg',16,'middle',GR,600)}<line x1="80" y1="380" x2="760" y2="380" stroke="${MU}" stroke-width="3"/>${tx(420,420,'MAP',16,'middle',MU)}
+  <path class="cv" d="${d}" stroke="${GR}" stroke-width="5" fill="none" stroke-dasharray="1000" stroke-dashoffset="1000"/><circle class="dot" cx="${X(20)}" cy="${Yv(15)}" r="12" fill="${Y}" stroke="${K}" stroke-width="2"/>
+  <g class="lo">${tx(X(30),Yv(30),'หมดสติ',15,'middle',RD,600)}</g><g class="hi">${tx(X(205),Yv(90),'edema',15,'middle',RD,600)}</g>`},
+play(H){H.dash('.cv',1000,0,300,2500);H.A('.dot',[{transform:'translate(0px,0px)'},{transform:`translate(${120}px,${-140}px)`,offset:.25},{transform:`translate(${480}px,${-140}px)`,offset:.75},{transform:`translate(${600}px,${-260}px)`}],{t:2900,d:6000});H.fade('.lo',2800);H.fade('.hi',8400)}};
+L.bbb={ch:17,tag:'09 · Blood-brain barrier',color:PU,dur:14000,title:'Blood-brain barrier',sub:'endothelium + tight junction + astrocyte',
+facts:[['องค์ประกอบ','endothelial cells (continuous, TJ) · astrocyte foot process · pericyte · microglia · basement membrane'],['Simple diffusion','alcohol, caffeine, nicotine, barbiturate'],['Transcytosis','insulin, transferrin'],['Facilitated','D-glucose (GLUT1/3), amino acids'],['Active efflux','ขับยา/toxin ออก'],['BBB เสีย','vasodilation, hypoxia, trauma, infection']],
+svg(){return `${ambient(38)}<rect x="60" y="180" width="680" height="120" rx="60" fill="${RD}" fill-opacity=".35" stroke="${PU}" stroke-width="12"/>${[200,330,460,590].map(x=>`<rect x="${x}" y="170" width="10" height="20" fill="${Y}"/><rect x="${x}" y="290" width="10" height="20" fill="${Y}"/>`).join('')}${tx(400,247,'เลือด',18,'middle',W,600)}
+  ${[150,400,650].map(x=>`<path class="ast" d="M${x} 440 q0 -60 -20 -110 M${x} 440 q0 -60 20 -110" stroke="${TE}" stroke-width="8" fill="none" stroke-linecap="round"/><circle class="ast" cx="${x}" cy="450" r="22" fill="${TE}" stroke="${K}" stroke-width="2"/>`).join('')}
+  ${ion(270,240,Y,'EtOH','ok',16)}${ion(520,240,OR,'Glc','gl',15)}${ion(620,250,RD,'Tx','bad',14)}<g class="tj">${tx(400,150,'tight junction',15,'middle',Y,600)}</g>`},
+play(H){H.fade('.tj',300);H.pop('.ast',800,{st:120});H.to('.ok',[[0,0],[0,170]],2200,1600);H.to('.gl',[[0,0],[0,40,.4],[0,170]],3600,2000);H.to('.bad',[[0,0],[0,50,.5],[0,0]],6000,1600);H.shake('.bad',7700)}};
+L.cvo=rowsS({ch:17,tag:'09 · CVOs',color:Y,title:'Circumventricular organs',sub:'ไม่มี BBB · fenestrated capillary',
+facts:[['Area postrema','chemoreceptor trigger zone (vomiting)'],['Pineal','melatonin'],['SCO','spondin'],['SFO','ดื่มน้ำ สมดุลน้ำ'],['OVLT','osmolality'],['Median eminence','hypothalamus → anterior pituitary'],['Neurohypophysis','vasopressin, oxytocin']],
+rows:[['Area postrema','vomiting (CTZ)',PK],['OVLT · SFO','osmolality · กระหายน้ำ',BL],['Median eminence','hormone → ant. pituitary',GR],['Neurohypophysis','vasopressin · oxytocin',Y]],hero:hero('cap',Y)});
+L.csf=flowS({ch:17,tag:'09 · CSF',color:TE,dur:15000,title:'การไหลของ CSF',sub:'สร้างที่ choroid plexus',
+facts:[['สร้าง','choroid plexus · active secretion (carbonic anhydrase, Na⁺/K⁺ ATPase) · ยับยั้ง: acetazolamide'],['หน้าที่','buoyancy · ion · กำจัดของเสีย · ขนส่ง hormone'],['เทียบ plasma','protein ต่ำมาก · K⁺ Ca²⁺ glucose ต่ำ · Cl⁻ Mg²⁺ สูง · infection: glucose ↓ protein ↑'],['Hydrocephalus','CSF คั่ง']],
+steps:[['Lateral v. → Monro',TE],['3rd v. → aqueduct',BL],['4th v. → Magendie/Luschka',PU],['Cisterna magna → subarachnoid',GR],['Arachnoid villi → sinus',Y]],fs:15,right:P(610,260,`<g transform="scale(.85)">${fblob(52,TE,{m:'grin'})}</g>`,'hero'),extra:H=>{H.pop('.hero',300);H.bob('.hero',900,6,1200)}});
+
+L.end={ch:18,tag:'จบ',color:Y,dur:9000,title:'ครบ 9 บท',sub:'ทบทวนต่อด้วย Tutor แผนที่ และสอบ',
+facts:[['⭐ จุดออกสอบ','#1–31 อยู่ในบท 01, 03, 04, 05'],['ทบทวน','แตะชื่อบทด้านล่างเพื่อกระโดดไปบทนั้น']],
+svg(){return `${ambient(40)}<text class="big" x="400" y="210" text-anchor="middle" style="font-family:var(--display);font-size:96px;font-weight:700;fill:${Y}">THE END</text>${P(250,380,`<g transform="scale(.8)">${capsule(OR,W,{m:'grin'})}</g>`,'cv')}${P(550,380,`<g transform="scale(.8)">${antibody(BL,0,{m:'grin'})}</g>`,'cv')}`},
+play(H){H.pop('.big',200);H.pop('.cv',700,{st:200});H.hop('.cv',1400,3)}};
+
+const SC=[L.start,L.ap,L.levels,L.water,L.homeo,L.negfb,L.posfb,
+ L.mem,L.mprot,L.organ,L.traffic,L.cyto,
+ L.perm,L.fick,L.tonic,L.chtr,L.pump,L.sglt,L.kin,L.glut,
+ L.comm,L.gpcr,L.galpha,L.camp,L.ip3,L.rtk,L.jak,L.nuc,
+ L.rmp,L.nernst,L.ghk,L.krmp,L.donnan,
+ L.neuron,L.allnone,L.phases,L.refr,L.salt,L.fiber,L.degen,
+ L.syn,L.ionmet,L.sum,L.inhib,L.nmj,L.mg,
+ L.org,L.mening,L.lobes,L.deep,L.stem,L.cord,
+ L.demand,L.willis,L.veins,L.autoreg,L.bbb,L.cvo,L.csf,L.end];
+const CHN=['เริ่ม','Anatomy & Physiology','Homeostasis','Cell membrane','Organelles','Passive transport','Active · kinetics','Receptors · GPCR','Enzyme-linked · nuclear','Membrane potential','Action potential','Conduction','Synapse','NMJ','Brain','Brainstem · spinal cord','Blood supply','BBB · CSF','จบ'];
+const CHF=CHN;
+const LEC=[[0],[1,2],[3,4],[5,6],[7,8],[9],[10,11],[12,13],[14,15],[16,17],[18]];
+const LN=['เริ่ม','01','02','03','04','05','06','07','08','09','จบ'];
+const LS=['','Homeostasis','Cell','Transport','Signaling','RMP','Action potential','Synapse','Anatomy','Cerebral',''];
+const LT=['','Intro to A&P · Homeostasis','Cell structures & functions','Membrane transport','Cell signaling','Resting membrane potential','Nerve action potential','Synapse & neuromuscular junction','Anatomy of the nervous system','Cerebral circulation · BBB · CSF',''];
+const LC=['#ffcf4a','#ff9f43','#3ddc97','#5aa9ff','#c86bff','#ff6b6b','#ffb15a','#3ddc97','#8fa3ff','#ff7eb6','#ffcf4a'];
+const lecOf=c=>LEC.findIndex(a=>a.includes(c));
+for(let l=LN.length-2;l>=1;l--){
+  const k=SC.findIndex(x=>lecOf(x.ch)===l);if(k<0)continue;
+  const topics=LEC[l].map(c=>[CHN[c],SC.filter(x=>x.ch===c).length]);
+  const n=topics.reduce((a,t)=>a+t[1],0);
+  SC.splice(k,0,{ch:LEC[l][0],cover:true,tag:`บท ${LN[l]}`,color:LC[l],dur:6500,title:`บท ${LN[l]} · ${LS[l]}`,sub:LT[l],
+   facts:[['บทนี้มี',`${n} ฉาก แบ่งเป็น ${topics.length} หัวข้อ`],...topics.map(([t,c])=>[t,`${c} ฉาก`])],
+   svg(){
+     return `${ambient(600+l)}
+     <text x="400" y="150" text-anchor="middle" style="font-family:var(--display);font-size:120px;font-weight:700;fill:${LC[l]}" class="big">${LN[l]}</text>
+     <g class="st">${tx(400,200,LS[l],30,'middle','#f4f1ff',600)}</g>
+     ${topics.map(([t,c],j)=>chip(400,262+j*54,`${t} · ${c} ฉาก`,`tc`)).join('')}
+     ${P(110,380,`<g transform="scale(.7)">${capsule(LC[l],'#f4f1ff',{m:'grin'})}</g>`,'cv')}
+     ${P(690,380,`<g transform="scale(.75)">${antibody(LC[l],0,{m:'grin'})}</g>`,'cv')}`;
+   },
+   play(H){H.A('.big',[{transform:'scale(.4)',opacity:0},{transform:'scale(1.08)',opacity:1,offset:.7},{transform:'scale(1)',opacity:1}],{t:200,d:700,e:'ease-out'});
+     H.fade('.st',800,500);H.A('.tc',[{transform:'translateY(16px)',opacity:0},{transform:'translateY(0px)',opacity:1}],{t:1300,d:450,st:250});
+     H.pop('.cv',600,{st:200});H.bob('.cv',1600,8,1200);}});
+}
+/* ---------- app embed: one lecture only ---------- */
+{const q=new URLSearchParams(location.search),l=+q.get('lec');
+ if(l>=1&&l<=LN.length-2){const keep=SC.filter(x=>lecOf(x.ch)===l);SC.length=0;SC.push(...keep);document.documentElement.classList.add('embed');}}
+
+/* ---------- engine ---------- */
+const stage=document.getElementById('stage'),wrap=document.getElementById('wrap'),card=document.getElementById('card');
+const prog=document.getElementById('prog'),playBtn=document.getElementById('play'),dots=document.getElementById('dots'),count=document.getElementById('count');
+const reduce=false; // the viewer asked for motion: play even when the device has Reduce Motion on
+const ICON_PAUSE='<svg viewBox="0 0 24 24" fill="currentColor"><rect x="6" y="5" width="4" height="14" rx="1.5"/><rect x="14" y="5" width="4" height="14" rx="1.5"/></svg>';
+const ICON_PLAY='<svg viewBox="0 0 24 24" fill="currentColor"><path d="M8 5.5v13a1 1 0 0 0 1.5.86l10.5-6.5a1 1 0 0 0 0-1.72L9.5 4.64A1 1 0 0 0 8 5.5z"/></svg>';
+let cur=0,anims=[],progA=null,playing=!reduce,curEl=null;
+
+const ADD_OK=(()=>{try{const d=document.createElement('div');const a=d.animate([{opacity:0},{opacity:1}],{duration:1,composite:'add'});const ok=a.effect&&a.effect.composite==='add';a.cancel();return ok}catch(e){return false}})();
+function helpers(root,list,seed){
+  const R=rng(seed);
+  const q=s=>typeof s==='string'?[...root.querySelectorAll(s)]:(s instanceof Element?[s]:[...s]);
+  const A=(s,kf,o={})=>{q(s).forEach((el,i)=>{if(o.o!==false){el.style.transformBox='fill-box';el.style.transformOrigin=o.o||'center'}
+    const opt={duration:o.d||600,delay:(o.t||0)+(o.st||0)*i,easing:o.e||'ease',iterations:o.i||1,fill:o.f||'both',direction:o.dir||'normal'};
+    if(o.c==='add'&&!ADD_OK)return;
+    if(o.c)opt.composite=o.c;
+    try{const a=el.animate(kf,opt);list.push(a)}catch(e){}})};
+  const H={A,
+    each:(s,fn)=>q(s).forEach((el,i)=>fn(el,i,R)),
+    pop:(s,t,o={})=>A(s,[{transform:'scale(0)',opacity:0},{transform:'scale(1.12)',opacity:1,offset:.7},{transform:'scale(1)',opacity:1}],{t,d:o.d||520,e:'ease-out',st:o.st,o:o.o}),
+    fade:(s,t,d=500,out=false)=>A(s,out?[{opacity:1},{opacity:0}]:[{opacity:0},{opacity:1}],{t,d,f:out?'forwards':'both'}),
+    from:(s,dx,dy,t,d,e)=>A(s,[{transform:`translate(${dx}px,${dy}px)`},{transform:'translate(0px,0px)'}],{t,d,e:e||'cubic-bezier(.2,.8,.3,1)'}),
+    to:(s,pts,t,d,e,f='forwards')=>A(s,pts.map(p=>{const k={transform:`translate(${p[0]}px,${p[1]}px)${p[3]!=null?` scale(${p[3]})`:''}`};if(p[2]!=null)k.offset=p[2];return k}),{t,d,e:e||'ease-in-out',f}),
+    bob:(s,t=0,amp=6,d=1400)=>A(s,[{transform:'translateY(0px)'},{transform:`translateY(${-amp}px)`}],{t,d,i:Infinity,dir:'alternate',e:'ease-in-out',c:'add',f:'none'}),
+    shake:(s,t,d=700)=>A(s,[0,-9,9,-7,7,-3,0].map(x=>({transform:`translateX(${x}px)`})),{t,d,c:'add',f:'none'}),
+    hop:(s,t,n=3,h=14)=>A(s,[{transform:'translateY(0px)'},{transform:`translateY(${-h}px)`,offset:.5},{transform:'translateY(0px)'}],{t,d:420,i:n,c:'add',f:'none',e:'ease-in-out'}),
+    dash:(s,a,b,t,d)=>A(s,[{strokeDashoffset:a},{strokeDashoffset:b}],{t,d,e:'ease-out'}),
+    mood:(s,t,back=false)=>q(s).forEach(el=>{
+      const ma=el.querySelectorAll('.m-a,.b-a'),mb=el.querySelectorAll('.m-b,.b-b');
+      A(ma,back?[{opacity:0},{opacity:1}]:[{opacity:1},{opacity:0}],{t,d:200,f:'forwards'});
+      A(mb,back?[{opacity:1},{opacity:0}]:[{opacity:0},{opacity:1}],{t,d:200,f:'forwards'});
+    })};
+  return H;
+}
+function fitBanners(root){
+  root.querySelectorAll('.ban').forEach(g=>{const t=g.querySelector('.ban-t'),r=g.querySelector('.ban-r');try{const b=t.getBBox();r.setAttribute('x',f1(b.x-18));r.setAttribute('y',f1(b.y-9));r.setAttribute('width',f1(b.width+36));r.setAttribute('height',f1(b.height+18))}catch(e){}});
+}
+const TRANS=[
+  {in:[{clipPath:'circle(0% at 50% 50%)'},{clipPath:'circle(75% at 50% 50%)'}],out:[{opacity:1},{opacity:.4}]},
+  {in:[{transform:'translateX(100%)'},{transform:'translateX(0)'}],out:[{transform:'translateX(0)',opacity:1},{transform:'translateX(-35%)',opacity:0}]},
+  {in:[{transform:'scale(1.35)',opacity:0},{transform:'scale(1)',opacity:1}],out:[{transform:'scale(1)',opacity:1},{transform:'scale(.82)',opacity:0}]},
+  {in:[{clipPath:'inset(0 100% 0 0 round 20px)'},{clipPath:'inset(0 0 0 0 round 20px)'}],out:[{opacity:1},{opacity:.5}]},
+  {in:[{transform:'translateY(100%)'},{transform:'translateY(0)'}],out:[{transform:'translateY(0)',opacity:1},{transform:'translateY(-25%)',opacity:0}]}
+];
+const GL=['homeostasis','set point','negative feedback','positive feedback','ICF','ECF','interstitial fluid','plasma','baroreceptors','oxytocin','Thromboxane A₂','phospholipid','cholesterol','glycolipid','tight junction','mitochondria','lysosome','peroxisome','catalase','Golgi','rough ER','ribosome','microtubule','kinesin','dynein','actin','ethanol','osmolarity','isotonic','hypertonic','hypotonic','channel','transporter','Transporter','symport','antiport','SGLT1','GLUT1','GLUT2','GLUT3','GLUT4','GLUT5','Km','Vmax','competitive','Competitive','Non-competitive','GPCR','Gαs','Gαi','Gαq','Gαt','GTP','GDP','cAMP','cGMP','PKA','PKC','PDE','IP₃','DAG','PIP₂','calmodulin','troponin C','JAK','STAT','Ras','MAP kinase','Grb2','SOS','NO','ANP','BNP','RXR','RMP','Nernst','GHK','Donnan','Hyperkalemia','Hypokalemia','depolarization','hyperpolarization','repolarization','overshoot','threshold','axon hillock','myelin','node of Ranvier','local current','EPSP','IPSP','PSP','EPP','ACh','nicotinic','muscarinic','synaptotagmin','SNARE','botulinum','d-tubocurarine','physostigmine','tetrodotoxin','CNS','PNS','Dura mater','Arachnoid','Pia mater','CSF','Broca','Wernicke','striatum','thalamus','Thalamus','hypothalamus','Hypothalamus','melatonin','Purkinje','ICA','MCA','ACA','PCA','Circle of Willis','choroid plexus','arachnoid granulation','OVLT','Area postrema','BBB'];
+const NOTENZ=/^(phase|disease|release|base|increase|decrease|database|case|purchase|vase)$/i;
+const escR=t=>t.replace(/[.*+?^${}()|[\]\\]/g,'\\$&');
+const HLRX=new RegExp('(^|[^A-Za-z0-9])(?:'+
+  '(ใช้(?:ไป)?\\s?\\d*\\s?ATP)'+
+  '|(ได้\\s?\\d*\\s?(?:ATP|NADH|FADH2|GTP|CO2))'+
+  '|(\\d{2},\\s?X+Y*(?:,\\s?\\+\\d+)?)'+
+  '|((?:[A-Za-z0-9-]+ )?[A-Za-z0-9-]{3,}ase)'+
+  '|('+GL.slice().sort((a,b)=>b.length-a.length).map(escR).join('|')+')'+
+  '|(\\d+(?:[.,]\\d+)?(?:\\s?[:/×–-]\\s?\\d+(?:[.,]\\d+)?)*(?:\\s?(?:kcal\\/mol|kJ\\/mol|nm|ng\\/dL|%|°C|CFU\\/ml|ซม\\.|คู่|แท่ง|molecule|ชนิด|ขั้นตอน|วัน|ปี|พันธะ|ATP|NADH|FADH2|CO2|GTP|H\\+))?)'+
+  ')(?![A-Za-z0-9])','gi');
+const GLRX=new RegExp('(^|[^A-Za-z0-9])('+GL.slice().sort((a,b)=>b.length-a.length).map(escR).join('|')+')(?![A-Za-z0-9])','gi');
+const glo1=t=>t.replace(GLRX,(m,pre,g)=>pre+`<span class="kw">${g}</span>`);
+function hl(t){return t.replace(HLRX,(m,pre,use,gain,kar,enz,glo,num)=>{
+  if(use)return pre+`<span class="use">${use}</span>`;
+  if(gain)return pre+`<span class="gain">${gain}</span>`;
+  if(kar)return pre+`<span class="num">${kar}</span>`;
+  if(glo)return pre+`<span class="kw">${glo}</span>`;
+  if(enz){const last=enz.split(' ').pop();return NOTENZ.test(last)||/phase$/i.test(last)?pre+glo1(enz):pre+`<span class="ez">${enz}</span>`}
+  if(num)return pre+`<span class="num">${num}</span>`;
+  return m;})}
+function renderCard(s,dir){
+  card.style.setProperty('--c',s.color);
+  const lec=lecOf(s.ch),sib=SC.map((x,k)=>lecOf(x.ch)===lec?k:-1).filter(k=>k>=0),pos=sib.indexOf(cur)+1;
+  let lastC=-1,items='';sib.forEach((k,j)=>{const c=SC[k].ch;if(LEC[lec].length>1&&c!==lastC&&!SC[k].cover){items+=`<div class="grp">${CHN[c]}</div>`}lastC=SC[k].cover?-1:c;items+=`<button class="tp" data-k="${k}" aria-current="${k===cur}"><span class="sn">${SC[k].cover?'★':j}</span>${SC[k].cover?'ภาพรวมบท':SC[k].title}</button>`});
+  const subs=sib.length>1?`<div class="subs"><div class="subs-h">หัวข้อย่อยในบท ${LN[lec]} <b>${pos} / ${sib.length}</b></div><div class="subs-l">${items}</div></div>`:'';
+  card.innerHTML=`${lec>0&&lec<LN.length-1?`<div class="chap"><b style="color:${LC[lec]}">บท ${LN[lec]}</b> · ${LT[lec]}</div>`:''}${subs}<span class="tag">${s.tag}</span><h2>${s.title}</h2><p class="sub">${s.sub}</p><dl class="facts">${s.facts.map(([a,b])=>`<div class="f"><dt>${a}</dt><dd>${hl(b)}</dd></div>`).join('')}</dl><div class="legend"><span class="kw">คำสำคัญ</span><span class="ez">enzyme</span><span class="num">ตัวเลข/สัดส่วน</span><span class="use">ใช้ไป</span><span class="gain">ได้</span></div>`;
+  if(!reduce){
+    card.querySelector('h2').animate([{transform:`translateY(14px)`,opacity:0},{transform:'none',opacity:1}],{duration:500,easing:'cubic-bezier(.2,.8,.3,1)',fill:'both'});
+    card.querySelectorAll('.f').forEach((f,i)=>f.animate([{transform:'translateX(18px)',opacity:0},{transform:'none',opacity:1}],{duration:450,delay:250+i*140,easing:'ease-out',fill:'both'}));
+  }
+}
+function setPlayIcon(){[playBtn,document.getElementById('fplay')].forEach(b=>{b.innerHTML=playing?ICON_PAUSE:ICON_PLAY;b.setAttribute('aria-label',playing?'หยุดชั่วคราว':'เล่น')})}
+function show(i,dir=1){
+  i=(i+SC.length)%SC.length;cur=i;
+  const oldAnims=anims;oldAnims.forEach(a=>{try{a.pause()}catch(e){}});anims=[];
+  if(progA){progA.onfinish=null;progA.cancel()}
+  const s=SC[i],old=curEl;
+  const el=document.createElement('div');el.className='scene';
+  el.innerHTML=`<svg viewBox="0 0 800 500" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">${s.svg()}</svg>`;
+  stage.appendChild(el);curEl=el;
+  fitBanners(el);
+  const H=helpers(el,anims,i*31+7);
+  // life: blinking + glancing + ambient drift
+  el.querySelectorAll('.eyes').forEach(e=>H.A(e,[{transform:'scaleY(1)'},{transform:'scaleY(1)',offset:.92},{transform:'scaleY(.1)',offset:.96},{transform:'scaleY(1)'}],{d:2600+Math.random()*2200,t:Math.random()*1200,i:Infinity,f:'none'}));
+  el.querySelectorAll('.pupils').forEach(p=>H.A(p,[{transform:'translateX(0px)'},{transform:'translateX(1.8px)',offset:.3},{transform:'translateX(-1.8px)',offset:.7},{transform:'translateX(0px)'}],{d:4200+Math.random()*1500,t:Math.random()*2000,i:Infinity,f:'none'}));
+  el.querySelectorAll('.amb').forEach((a,k)=>H.A(a,[{transform:'translate(0px,0px)'},{transform:`translate(${(k%2?1:-1)*14}px,-18px)`}],{d:3000+k*400,i:Infinity,dir:'alternate',e:'ease-in-out',f:'none'}));
+  s.play(H);
+  if(old){
+    const t=TRANS[i%TRANS.length];
+    const kill=()=>{oldAnims.forEach(a=>{try{a.cancel()}catch(e){}});old.remove()};
+    if(reduce){kill()}else{
+      const ao=old.animate(t.out,{duration:650,easing:'cubic-bezier(.6,0,.4,1)',fill:'forwards'});ao.onfinish=kill;
+      el.animate(t.in,{duration:800,easing:'cubic-bezier(.2,.8,.2,1)',fill:'backwards'});
+    }
+  }
+  if(reduce){anims.forEach(a=>{const it=a.effect.getTiming().iterations;if(it===Infinity)a.cancel();else a.finish()})}
+  window.__dbg={finish:()=>anims.forEach(a=>{try{a.effect.getTiming().iterations===Infinity?a.cancel():a.finish()}catch(e){}})};
+  progA=prog.animate([{transform:'scaleX(0)'},{transform:'scaleX(1)'}],{duration:s.dur,fill:'forwards'});
+  progA.onfinish=()=>{if(!playing)return;if(cur<SC.length-1)show(cur+1);else{playing=false;setPlayIcon()}};
+  if(reduce)progA.finish();
+  if(!playing&&!reduce){anims.forEach(a=>a.pause());progA.pause()}
+  renderCard(s,dir);
+  count.textContent=`ฉาก ${i+1} / ${SC.length}`;
+  [...dots.children].forEach(d=>d.setAttribute('aria-current',+d.dataset.l===lecOf(s.ch)?'true':'false'));
+  stage.setAttribute('aria-label',`ฉาก ${i+1}: ${s.title}`);
+}
+function setPlaying(p){
+  playing=p;setPlayIcon();
+  if(reduce)return;
+  if(p){
+    if(progA&&progA.playState==='finished'){show(cur<SC.length-1?cur+1:0);return}
+    anims.forEach(a=>{if(a.playState==='paused')a.play()});if(progA&&progA.playState==='paused')progA.play();
+  }else{anims.forEach(a=>{if(a.playState==='running')a.pause()});if(progA&&progA.playState==='running')progA.pause()}
+}
+card.addEventListener('click',e=>{const b=e.target.closest('.tp');if(!b)return;const k=+b.dataset.k;if(k===cur)return;if(!reduce){playing=true;setPlayIcon()}show(k,k>cur?1:-1)});
+LN.forEach((n,l)=>{const k=SC.findIndex(x=>lecOf(x.ch)===l);if(k<0)return;const cnt=SC.filter(x=>lecOf(x.ch)===l).length;const b=document.createElement('button');b.className='chap-b';b.dataset.l=l;b.style.setProperty('--lc',LC[l]);b.innerHTML=LS[l]?`<b>${n}</b> ${LS[l]} · ${cnt}`:n;b.setAttribute('aria-label',`ไปบท ${n} ${LS[l]}`);b.onclick=()=>{if(!reduce){playing=true;setPlayIcon()}show(k,k>cur?1:-1)};dots.appendChild(b)});
+document.getElementById('prev').onclick=()=>{if(!reduce){playing=true;setPlayIcon()}show(cur-1,-1)};
+document.getElementById('next').onclick=()=>{if(!reduce){playing=true;setPlayIcon()}show(cur+1,1)};
+document.getElementById('replay').onclick=()=>{if(!reduce){playing=true;setPlayIcon()}show(cur,1)};
+playBtn.onclick=()=>setPlaying(!playing);
+stage.onclick=()=>setPlaying(!playing);
+document.addEventListener('keydown',e=>{if(e.key==='ArrowRight'){e.preventDefault();document.getElementById('next').click()}else if(e.key==='ArrowLeft'){e.preventDefault();document.getElementById('prev').click()}else if(e.key===' '&&(e.target===document.body||e.target===stage)){e.preventDefault();setPlaying(!playing)}});
+let expanded=false;
+const fullIn=document.getElementById('fullIn'),fullSlot=document.getElementById('fullSlot');
+function fitFull(){
+  const W=innerWidth,H=innerHeight,rot=H>W*1.15;
+  fullIn.classList.toggle('rot',rot);
+  const aw=(rot?H:W)*.97,ah=(rot?W:H)*.97-64;
+  const w=Math.max(200,Math.min(aw,ah*1.6));
+  stage.style.width=w+'px';stage.style.borderRadius='14px';
+}
+function setExpanded(on){
+  expanded=on;document.body.classList.toggle('expanded',on);
+  if(on){fullSlot.appendChild(stage);fitFull();
+    const de=document.documentElement;try{const r=de.requestFullscreen&&de.requestFullscreen();if(r&&r.catch)r.catch(()=>{})}catch(e){}
+  }else{wrap.appendChild(stage);stage.style.borderRadius='';
+    try{if(document.fullscreenElement){const r=document.exitFullscreen();if(r&&r.catch)r.catch(()=>{})}}catch(e){}
+    fit();
+  }
+}
+document.getElementById('expand').onclick=()=>setExpanded(true);
+document.getElementById('fclose').onclick=()=>setExpanded(false);
+document.getElementById('fprev').onclick=()=>document.getElementById('prev').click();
+document.getElementById('fnext').onclick=()=>document.getElementById('next').click();
+document.getElementById('fplay').onclick=()=>setPlaying(!playing);
+document.addEventListener('fullscreenchange',()=>{if(expanded)fitFull()});
+document.addEventListener('keydown',e=>{if(e.key==='Escape'&&expanded)setExpanded(false)});
+function fit(){
+  if(expanded){fitFull();return}
+  const portrait=matchMedia('(max-width:600px), (orientation:portrait)').matches;
+  if(portrait){stage.style.width='100%';return}
+  const w=wrap.clientWidth,h=wrap.clientHeight;stage.style.width=Math.min(w,h*1.6)+'px';
+}
+addEventListener('resize',fit);fit();
+setPlayIcon();
+window.__pause=()=>{if(playing)setPlaying(false)};
+const start=()=>{const m=/^#scene-(\d+)$/.exec(location.hash);show(m?Math.min(SC.length-1,Math.max(0,+m[1]-1)):0)};
+start();
+if(document.fonts&&document.fonts.ready)document.fonts.ready.then(()=>{if(curEl)fitBanners(curEl)});
+})();
+</script>
+</body>
+</html>

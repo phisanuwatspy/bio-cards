@@ -1,0 +1,12 @@
+window.XK_BANK.push(
+{sec:"Membrane potential",q:"ความต่างศักย์ไฟฟ้าระหว่างสองด้านของ membrane เกิดขึ้นได้เพราะคุณสมบัติใดของ membrane",o:["Selective permeability","Fluidity","Glycocalyx","Electrical conductivity สูง"],a:0,e:"Ion ผ่านได้ไม่เท่ากัน จึงเกิด transmembrane electrochemical potential",s:"สไลด์ 212",t:"rec"},
+{sec:"Nernst",q:"Nernst equilibrium potential หมายถึงอะไร",o:["Membrane potential ที่ ion นั้นไม่มีการเคลื่อนที่สุทธิ","Membrane potential ขณะเกิด AP สูงสุด","ความต่าง concentration ของ ion ระหว่างสองด้าน","ค่า RMP ที่เท่ากันในทุก cell ของร่างกาย"],a:0,e:"ที่ equilibrium Δμ = 0: แรงจาก concentration เท่ากับแรงไฟฟ้า",s:"สไลด์ 217",t:"rec"},
+{sec:"Nernst",q:"[Ca²⁺] นอก cell 2 mM ใน cell 0.0002 mM E_Ca ที่ 37 °C ประมาณเท่าใด",o:["+123 mV","−123 mV","+61.5 mV","+246 mV"],a:0,e:"E = −(61.5/2) log(0.0002/2) = −30.75 × (−4) = +123",s:"สไลด์ 218",t:"ana"},
+{sec:"Nernst",q:"ถ้า [K⁺] ใน cell และนอก cell เท่ากัน E_K จะเป็นเท่าใด",o:["0 mV","−61.5 mV","+61.5 mV","−90 mV"],a:0,e:"log 1 = 0",s:"สไลด์ 218",t:"ana"},
+{sec:"Nernst",q:"ถ้าเพิ่ม [K⁺] นอก cell จาก 4 เป็น 8 mM ([K⁺]ใน 150 mM) E_K จะเปลี่ยนอย่างไร",o:["ลบน้อยลงประมาณ 18.5 mV","ลบมากขึ้นประมาณ 18.5 mV","ไม่เปลี่ยน","กลายเป็นบวก"],a:0,e:"61.5 × log 2 ≈ 18.5 mV · gradient ลดลง E_K จึงลบน้อยลง",s:"สไลด์ 218",t:"ana"},
+{sec:"RMP",q:"ถ้า membrane ยอมให้เฉพาะ Na⁺ ผ่านได้อย่างอิสระ membrane potential จะเข้าใกล้ค่าใด",o:["E_Na ประมาณ +61.5 mV","E_K ประมาณ −104.5 mV","0 mV","E_Cl ประมาณ −18.5 mV"],a:0,e:"Membrane potential เข้าใกล้ E ของ ion ที่ผ่านได้มากที่สุด",s:"สไลด์ 228",t:"ana"},
+{sec:"RMP",q:"เหตุใด RMP (−70 mV) จึงไม่เท่ากับ E_K พอดี",o:["มี Na⁺ รั่วเข้า cell เล็กน้อย","K⁺ ไม่สามารถผ่าน membrane ได้","Na⁺/K⁺ pump ทำให้ภายในบวก","Cl⁻ มี concentration ใน cell สูงมาก"],a:0,e:"Na⁺ permeability น้อยแต่ไม่เป็นศูนย์ ดึง Eₘ ให้บวกกว่า E_K เล็กน้อย",s:"สไลด์ 229",t:"ana"},
+{sec:"Hyper/Depolarization",q:"ผู้ป่วยได้รับ K⁺ ทาง blood vessel เร็วเกินไปจน [K⁺] ในเลือดสูง cardiac muscle cell จะเป็นอย่างไร",o:["RMP ลบน้อยลง เกิด depolarization","RMP ลบมากขึ้น เกิด hyperpolarization","RMP ไม่เปลี่ยน","Na⁺ channel ทำงานเพิ่มถาวร"],a:0,e:"Hyperkalemia ลด K⁺ gradient → depolarization อาจทำให้ heart เต้นผิดจังหวะ",s:"สไลด์ 232",t:"app"}
+);
+
+(function(){const l=window.CH.lessons.find(x=>String(x.s).includes("nerve สไลด์"));if(l)l.s="สไลด์ 226–231 · Introduction to human anatomy & physiology · สไลด์ 28 · Physiology of Nerve Cells and Synapses";})();
