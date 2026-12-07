@@ -1,0 +1,30 @@
+{
+ "name": "Orchem 01–08 · เรียนครบในที่เดียว",
+ "short_name": "Orchem",
+ "description": "Organic Chemistry บท 01–08 · ดู · Explore · Tutor · แผนที่ · สอบ",
+ "lang": "th",
+ "start_url": "./",
+ "scope": "./",
+ "display": "standalone",
+ "orientation": "any",
+ "background_color": "#F7F2EA",
+ "theme_color": "#B85A2E",
+ "icons": [
+  {
+   "src": "oc-icon-192.png",
+   "sizes": "192x192",
+   "type": "image/png"
+  },
+  {
+   "src": "oc-icon-512.png",
+   "sizes": "512x512",
+   "type": "image/png"
+  },
+  {
+   "src": "oc-icon-maskable-512.png",
+   "sizes": "512x512",
+   "type": "image/png",
+   "purpose": "maskable"
+  }
+ ]
+}

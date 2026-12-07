@@ -1,0 +1,807 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Orchem Squad</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Thai+Looped:wght@400;500;600&family=Mitr:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{
+  /* One visual world: night-blue "inside the body" stage with a sunny accent. Stage left, story card right; stacked on phones. */
+  --bg:#0e1530;
+  --panel:#172048;
+  --line:#2a3566;
+  --ink:#f4f1ff;
+  --muted:#aab2da;
+  --accent:#ffcf4a;
+  --display:'Mitr','IBM Plex Sans Thai','Loma',system-ui,sans-serif;
+  --body:'IBM Plex Sans Thai Looped','IBM Plex Sans Thai','Sukhumvit Set','Thonburi','Loma',system-ui,sans-serif;
+  color-scheme:dark;
+}
+html,body{height:100%;margin:0}
+body{background:var(--bg);color:var(--ink);font-family:var(--body);-webkit-font-smoothing:antialiased;overflow:hidden}
+.app{height:100%;box-sizing:border-box;display:grid;grid-template-columns:minmax(0,1fr) 360px;grid-template-rows:auto minmax(0,1fr) auto;grid-template-areas:"top top" "stage card" "ctl card";gap:12px 18px;padding:14px 18px}
+.top{grid-area:top;display:flex;align-items:center;justify-content:space-between;gap:12px}
+.brand{font-family:var(--display);font-weight:500;font-size:20px}
+.brand b{color:var(--accent);font-weight:500}
+.count{font-family:var(--display);color:var(--muted);font-variant-numeric:tabular-nums;font-size:15px}
+.stage-wrap{grid-area:stage;display:flex;align-items:center;justify-content:center;min-height:0;min-width:0}
+.stage{position:relative;aspect-ratio:8/5;width:100%;border-radius:20px;overflow:hidden;background:radial-gradient(120% 90% at 30% 20%,#22306a 0%,#141d44 55%,#0b1129 100%);box-shadow:0 0 0 1px var(--line) inset;cursor:pointer}
+.scene{position:absolute;inset:0}
+.scene svg{width:100%;height:100%;display:block}
+.card{grid-area:card;background:var(--panel);border:1px solid var(--line);border-radius:20px;padding:22px 22px 18px;overflow-y:auto;min-height:0}
+.tag{display:inline-block;font-family:var(--display);font-size:13px;color:#141a36;background:var(--c,var(--accent));padding:4px 12px;border-radius:999px}
+.card h2{font-family:var(--display);font-weight:500;font-size:28px;line-height:1.25;margin:12px 0 4px;text-wrap:balance}
+.card .sub{color:var(--muted);font-size:15.5px;margin:0 0 12px;line-height:1.5}
+.facts{margin:0}
+.facts .f{border-top:1px solid var(--line);padding:10px 0}
+.facts dt{font-family:var(--display);font-size:14px;color:var(--c,var(--accent))}
+.facts dd{margin:3px 0 0;font-size:16.5px;line-height:1.55}
+.controls{grid-area:ctl;display:flex;flex-direction:column;gap:10px}
+.bar{height:6px;background:var(--line);border-radius:3px;overflow:hidden}
+.bar i{display:block;height:100%;background:var(--accent);transform-origin:left center;transform:scaleX(0)}
+.row{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+.btn{width:46px;height:46px;border-radius:50%;border:1px solid var(--line);background:var(--panel);color:var(--ink);display:grid;place-items:center;cursor:pointer;padding:0}
+.btn:hover{border-color:var(--accent)}
+.btn.main{background:var(--accent);color:#141a36;border-color:var(--accent);width:54px;height:54px}
+.btn svg{width:22px;height:22px}
+.btn:focus-visible,.dot:focus-visible,.stage:focus-visible{outline:3px solid var(--accent);outline-offset:3px}
+.dots{display:flex;gap:6px;flex-wrap:wrap;margin-left:auto}
+.kw{color:var(--ink);font-weight:600;background:rgba(255,255,255,.1);background:color-mix(in srgb,var(--c) 28%,transparent);border-radius:5px;padding:0 4px;-webkit-box-decoration-break:clone;box-decoration-break:clone}
+.ez{color:#7ad7f0;font-weight:600;border-bottom:2px dotted #7ad7f0}
+.num{color:#ffcf4a;font-weight:600}
+.use,.gain{font-weight:600;border-radius:5px;padding:0 4px;-webkit-box-decoration-break:clone;box-decoration-break:clone}
+.use{color:#ff8a73;background:rgba(255,138,115,.16)}
+.gain{color:#3ddc97;background:rgba(61,220,151,.16)}
+.subs{margin:4px 0 14px;padding-bottom:12px;border-bottom:1px solid var(--line)}
+.subs-h{font-family:var(--display);font-size:13px;color:var(--muted);margin-bottom:8px}
+.subs-h b{color:var(--c,var(--accent));font-weight:600}
+.subs-l{display:flex;flex-wrap:wrap;gap:6px}
+.tp{font-family:var(--body);font-size:12.5px;line-height:1.35;text-align:left;padding:5px 9px;border-radius:10px;border:1px solid var(--line);background:#1f2a5c;color:var(--muted);cursor:pointer;display:inline-flex;gap:6px;align-items:baseline}
+.tp:hover{border-color:var(--c,var(--accent));color:var(--ink)}
+.tp .sn{font-family:var(--display);color:var(--c,var(--accent));font-weight:600}
+.tp[aria-current="true"]{background:var(--c,var(--accent));color:#141a36;border-color:var(--c,var(--accent))}
+.tp[aria-current="true"] .sn{color:#141a36}
+.tp:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
+.legend{display:flex;flex-wrap:wrap;gap:6px 12px;margin-top:12px;padding-top:10px;border-top:1px solid var(--line);font-size:13px;color:var(--muted);line-height:1.8}
+.chap{font-family:var(--display);font-size:13px;color:var(--muted);margin-bottom:8px}
+.chap-b{font-family:var(--display);font-size:13px;padding:6px 11px;border-radius:999px;border:1px solid var(--line);background:var(--panel);color:var(--muted);cursor:pointer}
+.chap-b[aria-current="true"]{background:var(--accent);color:#141a36;border-color:var(--accent)}
+.chap-b b{color:var(--lc,var(--accent));font-weight:700}
+.chap-b[aria-current="true"] b{color:#141a36}
+.chap-b[aria-current="true"]{background:var(--lc,var(--accent));border-color:var(--lc,var(--accent))}
+.chap{font-size:14px}.chap b{font-weight:700}
+.grp{flex-basis:100%;font-family:var(--display);font-size:12px;color:var(--c,var(--accent));margin:6px 0 0;font-weight:600}
+.chap-b:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
+.pt{font-family:var(--display);fill:#f4f1ff;font-size:16px}
+.pt2{font-family:var(--body);fill:#aab2da;font-size:14px}
+.chip .ban-r{fill:#24336e;stroke:#4a5fb0;stroke-width:2}
+.chip .ban-t{fill:#f4f1ff;font-size:15px}
+.chip.on .ban-r{fill:var(--accent);stroke:#141a36}
+.chip.on .ban-t{fill:#141a36}
+.dot{width:12px;height:12px;border-radius:6px;border:0;background:#3a4785;padding:0;cursor:pointer;transition:width .3s,background .3s}
+.dot[aria-current="true"]{background:var(--accent);width:28px}
+#full{position:fixed;inset:0;z-index:50;background:#070b1c;display:none;align-items:center;justify-content:center;overflow:hidden}
+body.expanded #full{display:flex}
+body.expanded{overflow:hidden}
+.full-in{display:flex;flex-direction:column;align-items:center;gap:10px;transform-origin:center center}
+.full-in.rot{transform:rotate(90deg)}
+.mini{display:flex;gap:10px;align-items:center}
+.mini .btn{width:44px;height:44px;background:rgba(23,32,72,.9)}
+.mini .btn.main{width:50px;height:50px;background:var(--accent);color:#141a36}
+/* SVG text */
+.lbl{font-family:var(--display);fill:#f4f1ff;paint-order:stroke;stroke:#0e1530;stroke-width:5px;stroke-linejoin:round;font-weight:500}
+.ttl{font-family:var(--display);fill:var(--accent);font-weight:600;paint-order:stroke;stroke:#0e1530;stroke-width:6px}
+.ban-t{font-family:var(--display);fill:#141a36;font-weight:500;font-size:23px}
+.ban-r{fill:var(--accent);stroke:#141a36;stroke-width:3}
+.ban.warn .ban-r{fill:#ff8a73}
+@media (orientation:landscape) and (max-height:540px){
+  .top{display:none}
+  .app{grid-template-columns:minmax(0,1fr) 290px;grid-template-rows:minmax(0,1fr) auto;grid-template-areas:"stage card" "ctl card";padding:8px 12px;gap:8px 12px}
+  .btn{width:40px;height:40px}.btn.main{width:46px;height:46px}
+  .card{padding:16px}.card h2{font-size:22px}.facts dd{font-size:15px}
+}
+@media (max-width:600px), (orientation:portrait){
+  body{overflow:auto}
+  .app{height:auto;min-height:100%;grid-template-columns:minmax(0,1fr);grid-template-rows:auto auto auto auto;grid-template-areas:"top" "stage" "ctl" "card";padding:12px 14px 22px}
+  .card{overflow:visible}
+  .card h2{font-size:25px}
+  .brand{font-size:18px}
+}
+html.embed .top,html.embed .dots,html.embed .card>.chap{display:none!important}
+html.embed .app{grid-template-rows:minmax(0,1fr) auto;grid-template-areas:"stage card" "ctl card";padding-top:12px}
+@media (max-width:600px),(orientation:portrait){html.embed .app{grid-template-rows:auto auto auto;grid-template-areas:"stage" "ctl" "card"}}
+</style>
+</head>
+<body>
+<div class="app">
+  <header class="top">
+    <div class="brand">Orchem <b>Squad</b></div>
+    <div class="count" id="count">ฉาก 1</div>
+  </header>
+  <div class="stage-wrap" id="wrap">
+    <div class="stage" id="stage" tabindex="0" role="img" aria-label="ภาพเคลื่อนไหวเคมีอินทรีย์"></div>
+  </div>
+  <aside class="card" id="card" aria-live="polite"></aside>
+  <nav class="controls" aria-label="ควบคุมการเล่น">
+    <div class="bar"><i id="prog"></i></div>
+    <div class="row">
+      <button class="btn" id="prev" aria-label="ฉากก่อนหน้า"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M15 5l-7 7 7 7"/></svg></button>
+      <button class="btn main" id="play" aria-label="หยุดชั่วคราว"></button>
+      <button class="btn" id="next" aria-label="ฉากถัดไป"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M9 5l7 7-7 7"/></svg></button>
+      <button class="btn" id="replay" aria-label="เล่นฉากนี้ใหม่"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12a8 8 0 1 0 2.4-5.7"/><path d="M4 4v4h4"/></svg></button>
+      <button class="btn" id="expand" aria-label="ขยายภาพเต็มจอ"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5"/></svg></button>
+      <div class="dots" id="dots"></div>
+    </div>
+  </nav>
+</div>
+<div id="full" role="dialog" aria-label="ภาพขยาย">
+  <div class="full-in" id="fullIn">
+    <div id="fullSlot"></div>
+    <div class="mini">
+      <button class="btn" id="fprev" aria-label="ฉากก่อนหน้า"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M15 5l-7 7 7 7"/></svg></button>
+      <button class="btn main" id="fplay" aria-label="หยุดชั่วคราว"></button>
+      <button class="btn" id="fnext" aria-label="ฉากถัดไป"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M9 5l7 7-7 7"/></svg></button>
+      <button class="btn" id="fclose" aria-label="ย่อกลับ"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M9 4v5H4M15 4v5h5M9 20v-5H4M15 20v-5h5"/></svg></button>
+    </div>
+  </div>
+</div>
+<script>
+(()=>{
+const K='#141a36';
+const S=`stroke="${K}" stroke-width="3" stroke-linejoin="round"`;
+const f1=n=>Math.round(n*10)/10;
+const P=(x,y,inner,cls='',extra='')=>`<g transform="translate(${x},${y})${extra}"><g class="${cls}">${inner}</g></g>`;
+const label=(x,y,t,size=20,anchor='middle',fill)=>`<text class="lbl" x="${x}" y="${y}" font-size="${Math.round(size*1.12)}" text-anchor="${anchor}"${fill?` style="fill:${fill}"`:''}>${t}</text>`;
+const banner=(x,y,t,cls='',warn=false)=>P(x,y,`<rect class="ban-r" rx="14"/><text class="ban-t" text-anchor="middle" y="7">${t}</text>`,`ban ${warn?'warn ':''}${cls}`);
+
+function rng(seed){return()=>{seed|=0;seed=seed+0x6D2B79F5|0;let t=Math.imul(seed^seed>>>15,1|seed);t=t+Math.imul(t^t>>>7,61|t)^t;return((t^t>>>14)>>>0)/4294967296}}
+function blob(r,n=12,amp=.08,seed=1){
+  const R=rng(seed),pts=[];
+  for(let i=0;i<n;i++){const a=i/n*Math.PI*2,rr=r*(1+(R()*2-1)*amp);pts.push([rr*Math.cos(a),rr*Math.sin(a)])}
+  const mid=(p,q)=>[f1((p[0]+q[0])/2),f1((p[1]+q[1])/2)];
+  let m=mid(pts[n-1],pts[0]),d=`M${m}`;
+  for(let i=0;i<n;i++){const q=mid(pts[i],pts[(i+1)%n]);d+=` Q${f1(pts[i][0])},${f1(pts[i][1])} ${q}`}
+  return d+'Z';
+}
+const star=(r,c,cls='')=>`<path class="${cls}" d="M0 ${-r} L${r*.22} ${-r*.22} L${r} 0 L${r*.22} ${r*.22} L0 ${r} L${-r*.22} ${r*.22} L${-r} 0 L${-r*.22} ${-r*.22}Z" fill="${c}"/>`;
+function burst(r,c){let d='';for(let i=0;i<16;i++){const a=i/16*Math.PI*2,rr=i%2?r*.5:r;d+=(i?'L':'M')+f1(rr*Math.cos(a))+' '+f1(rr*Math.sin(a))}return `<path d="${d}Z" fill="${c}" ${S}/>`}
+
+/* ---------- faces ---------- */
+const MOUTH={
+  smile:`<path d="M-9 8 Q0 16 9 8" fill="none" stroke="${K}" stroke-width="3" stroke-linecap="round"/>`,
+  grin:`<path d="M-11 6 Q0 21 11 6 Z" fill="${K}" stroke="${K}" stroke-width="2" stroke-linejoin="round"/><path d="M-6 12.5 Q0 16.5 6 12.5" fill="#ff7a8a"/>`,
+  sad:`<path d="M-8 14 Q0 7 8 14" fill="none" stroke="${K}" stroke-width="3" stroke-linecap="round"/>`,
+  o:`<ellipse cx="0" cy="11" rx="4.5" ry="5.5" fill="${K}"/>`,
+  flat:`<path d="M-7 11 H7" stroke="${K}" stroke-width="3" stroke-linecap="round"/>`,
+  evil:`<path d="M-11 5 Q-2 15 11 3" fill="none" stroke="${K}" stroke-width="3" stroke-linecap="round"/>`,
+  firm:`<path d="M-8 10 Q0 13 8 10" fill="none" stroke="${K}" stroke-width="3" stroke-linecap="round"/>`
+};
+const BROW={
+  angry:`<path d="M-18 -16 L-5 -11 M18 -16 L5 -11" stroke="${K}" stroke-width="3" stroke-linecap="round"/>`,
+  worried:`<path d="M-17 -11 L-6 -16 M17 -11 L6 -16" stroke="${K}" stroke-width="3" stroke-linecap="round"/>`,
+  firm:`<path d="M-17 -15 L-5 -13 M17 -15 L5 -13" stroke="${K}" stroke-width="3" stroke-linecap="round"/>`
+};
+function face(x,y,s=1,o={}){
+  let h=`<g transform="translate(${x},${y}) scale(${s})">`;
+  if(o.cheek!==false)h+=`<circle cx="-19" cy="7" r="4.5" fill="#ff8fa3" opacity=".65"/><circle cx="19" cy="7" r="4.5" fill="#ff8fa3" opacity=".65"/>`;
+  h+=`<g class="eyes"><circle cx="-11" cy="-4" r="7" fill="#fff" stroke="${K}" stroke-width="2.5"/><circle cx="11" cy="-4" r="7" fill="#fff" stroke="${K}" stroke-width="2.5"/><g class="pupils"><circle cx="-10" cy="-3" r="3.6" fill="${K}"/><circle cx="12" cy="-3" r="3.6" fill="${K}"/></g></g>`;
+  if(o.lid)h+=`<g class="lid"><path d="M-18.5 -4 A7.5 7.5 0 0 1 -3.5 -4 Z M3.5 -4 A7.5 7.5 0 0 1 18.5 -4 Z" fill="${o.lid}" stroke="${K}" stroke-width="2.5"/></g>`;
+  if(o.brow)h+=`<g class="b-a">${BROW[o.brow]}</g>`;
+  if(o.toBrow)h+=`<g class="b-b" style="opacity:0">${BROW[o.toBrow]}</g>`;
+  h+=`<g class="m-a">${MOUTH[o.m||'smile']}</g>`;
+  if(o.to)h+=`<g class="m-b" style="opacity:0">${MOUTH[o.to]}</g>`;
+  return h+'</g>';
+}
+
+/* ---------- characters ---------- */
+function capsule(c1,c2,o={}){
+  const sign=o.sign?`<g class="stop"><line x1="52" y1="-24" x2="52" y2="-78" stroke="${K}" stroke-width="5" stroke-linecap="round"/><g transform="translate(52,-104)"><path d="M-12 -29 H12 L29 -12 V12 L12 29 H-12 L-29 12 V-12Z" fill="#ff4d5e" ${S}/><text y="6" text-anchor="middle" font-size="15" font-family="Mitr, Loma, sans-serif" font-weight="600" fill="#fff">STOP</text></g></g>`:'';
+  return `<path d="M-12 58 L-15 80 M12 58 L15 80" stroke="${K}" stroke-width="5" stroke-linecap="round"/><ellipse cx="-17" cy="82" rx="10" ry="5" fill="${K}"/><ellipse cx="17" cy="82" rx="10" ry="5" fill="${K}"/>
+  <path d="M-29 8 Q-48 22 -46 44" stroke="${K}" stroke-width="5" fill="none" stroke-linecap="round"/>
+  <path d="M29 6 Q46 0 52 -22" stroke="${K}" stroke-width="5" fill="none" stroke-linecap="round"/>
+  ${sign}
+  <rect x="-30" y="-60" width="60" height="120" rx="30" fill="${c2}"/><path d="M-30 0 V-30 A30 30 0 0 1 30 -30 V0 Z" fill="${c1}"/>
+  <rect x="-30" y="-60" width="60" height="120" rx="30" fill="none" ${S}/><line x1="-30" y1="0" x2="30" y2="0" ${S}/>
+  <path d="M-18 -42 Q-12 -50 -3 -52" stroke="#fff" stroke-opacity=".55" stroke-width="4" fill="none" stroke-linecap="round"/>
+  ${face(0,-22,.85,o)}`;
+}
+function antibody(c,ang=0,o={}){
+  const arm=r=>`<g transform="rotate(${r})"><rect x="-10" y="-82" width="20" height="66" rx="10" fill="${c}" ${S}/><rect x="-6" y="-78" width="12" height="18" rx="6" fill="#fff" fill-opacity=".35"/></g>`;
+  const extra=o.bomb?`<g class="bomb"><path d="M0 52 Q-30 60 -44 46" stroke="${K}" stroke-width="3" fill="none"/><circle cx="-56" cy="60" r="21" fill="#2b2f4a" ${S}/><path d="M-50 40 q4 -10 12 -10" stroke="#ffcf4a" stroke-width="3" fill="none"/><text x="-56" y="65" text-anchor="middle" font-size="13" font-family="Mitr, Loma, sans-serif" font-weight="600" fill="#fff">DM1</text></g>`:'';
+  return `<g transform="rotate(${ang})"><rect x="-10" y="12" width="20" height="70" rx="10" fill="${c}" ${S}/>${arm(-38)}${arm(38)}${extra}</g><circle r="28" fill="${c}" ${S}/>${face(0,2,.8,o)}`;
+}
+function tablet(c,name,o={}){
+  return `<ellipse cx="-12" cy="33" rx="9" ry="5" fill="${K}"/><ellipse cx="12" cy="33" rx="9" ry="5" fill="${K}"/>${o.cape?`<path d="M-20 -18 Q-58 10 -46 44 Q-20 30 0 34 Z" fill="#ff4d6d" ${S}/>`:''}<circle r="30" fill="${c}" ${S}/><path d="M-21 -17 Q-14 -25 -4 -26" stroke="#fff" stroke-opacity=".6" stroke-width="4" fill="none" stroke-linecap="round"/>${o.badge?`<circle cx="22" cy="-22" r="11" fill="#ffcf4a" ${S}/><text x="22" y="-17" text-anchor="middle" font-size="13" font-family="Mitr, Loma, sans-serif" font-weight="600" fill="${K}">${o.badge}</text>`:''}${face(0,4,.72,o)}${name?label(0,58,name,17):''}`;
+}
+const ANT='#ffffff';
+function ambient(seed){
+  const R=rng(seed);let h='';
+  for(let i=0;i<9;i++){h+=P(f1(R()*800),f1(R()*500),`<circle r="${f1(4+R()*14)}" fill="${ANT}" fill-opacity="${f1(.03+R()*.05)}"/>`,'amb')}
+  return h;
+}
+
+const arrow=(x1,y1,x2,y2,cls='',c='#aab2da')=>{const a=Math.atan2(y2-y1,x2-x1),h=12;const p1=[x2-h*Math.cos(a-.45),y2-h*Math.sin(a-.45)],p2=[x2-h*Math.cos(a+.45),y2-h*Math.sin(a+.45)];return `<g class="${cls}"><line x1="${x1}" y1="${y1}" x2="${x2}" y2="${y2}" stroke="${c}" stroke-width="4" stroke-linecap="round"/><path d="M${f1(p1[0])} ${f1(p1[1])} L${x2} ${y2} L${f1(p2[0])} ${f1(p2[1])}" fill="none" stroke="${c}" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/></g>`};
+const chip=(x,y,t,cls='')=>P(x,y,`<rect class="ban-r" rx="12"/><text class="ban-t" text-anchor="middle" y="5">${t}</text>`,`ban chip ${cls}`);
+const ptext=(x,y,t,cls='pt',anchor='start')=>`<text class="${cls}" x="${x}" y="${y}" text-anchor="${anchor}">${t}</text>`;
+function arm(th,c,L,W,cap){return `<g transform="rotate(${th})"><rect x="${-W/2}" y="${-L}" width="${W}" height="${L}" rx="${W/2}" fill="${c}" stroke="${K}" stroke-width="2.5"/>${cap?`<rect class="cap" x="${-W/2+1}" y="${-L-7}" width="${W-2}" height="12" rx="${(W-2)/2}" fill="#ffcf4a" stroke="${K}" stroke-width="2.5"/>`:''}</g>`}
+function chromX(c1,c2,L=24,W=10,o={}){
+  return `<g class="chL">${arm(-16,c1,L,W,o.cap)}${arm(196,c1,L,W,o.cap)}</g><g class="chR">${arm(16,c2,L,W,o.cap)}${arm(164,c2,L,W,o.cap)}</g>`+(o.face?face(0,0,o.face,{cheek:false,m:o.m||'smile',to:o.to}):`<circle r="${f1(W*.55)}" fill="#ffcf4a" stroke="${K}" stroke-width="2"/>`);
+}
+function rodsIn(n,y,thin){let h='';const cs=['#5aa9ff','#ff7eb6'],L=[22,22,15,15];for(let i=0;i<n;i++){const x=(i-(n-1)/2)*11;h+=`<rect x="${x-3.5}" y="${y-L[i%4]/2}" width="7" height="${L[i%4]}" rx="3.5" fill="${cs[i%2]}" stroke="${K}" stroke-width="1.8"/>`}return h}
+function cellR(r,c,n,o={}){return `<circle r="${r}" fill="${c}" ${S}/>${face(0,-r*.3,r/62,o)}${rodsIn(n,r*.42)}`}
+function tile(x,y,w,t,c,cls,fs=16,icon=''){return P(x,y,`<rect x="${-w/2}" y="-26" width="${w}" height="52" rx="14" fill="#1f2a5c" stroke="${c}" stroke-width="3"/><circle cx="${-w/2+26}" cy="0" r="16" fill="${c}" stroke="${K}" stroke-width="2.5"/><g transform="translate(${-w/2+26},0)">${icon}</g>${t.includes('|')?`<text class="pt" x="${-w/2+50}" y="-3" style="font-size:${fs}px"><tspan x="${-w/2+50}">${t.split('|')[0]}</tspan><tspan x="${-w/2+50}" dy="17">${t.split('|')[1]}</tspan></text>`:`<text class="pt" x="${-w/2+50}" y="6" style="font-size:${fs}px">${t}</text>`}`,cls)}
+function cop(){return `<circle r="55" fill="#5aa9ff" ${S}/><path d="M-46 -30 Q0 -78 46 -30 Z" fill="#24336e" ${S}/><rect x="-50" y="-34" width="100" height="12" rx="6" fill="#141a36"/><circle cx="0" cy="-48" r="8" fill="#ffcf4a" ${S}/>${face(0,-2,1,{brow:'firm',m:'firm',to:'sad',toBrow:'worried'})}<rect x="-20" y="24" width="40" height="20" rx="6" fill="#ffcf4a" ${S}/><text y="39" text-anchor="middle" font-family="Mitr, Loma, sans-serif" font-size="14" font-weight="600" fill="${K}">p53</text>`}
+const IC={
+  scalpel:`<path d="M-8 7 L7 -7" stroke="${K}" stroke-width="3.5" stroke-linecap="round"/>`,
+  rad:`<circle r="3" fill="${K}"/><path d="M0 -4 L-5 -12 A13 13 0 0 1 5 -12Z M3.5 2 L12 1 A13 13 0 0 1 7 10Z M-3.5 2 L-7 10 A13 13 0 0 1 -12 1Z" fill="${K}"/>`,
+  drop:`<path d="M0 -10 C5 -3 8 1 8 5 A8 8 0 0 1 -8 5 C-8 1 -5 -3 0 -10Z" fill="#fff"/>`,
+  target:`<circle r="9" fill="none" stroke="${K}" stroke-width="2.5"/><circle r="3.5" fill="${K}"/>`,
+  flame:`<path d="M0 -11 C7 -3 9 3 6 8 A7 7 0 0 1 -6 8 C-8 3 -4 -2 0 -11Z" fill="#fff3b0"/>`,
+  y:`<path d="M0 10 V0 L-7 -9 M0 0 L7 -9" stroke="${K}" stroke-width="3" fill="none" stroke-linecap="round"/>`,
+  star:`<path d="M0 -10 L3 -3 L10 0 L3 3 L0 10 L-3 3 L-10 0 L-3 -3Z" fill="#fff"/>`
+};
+const rowsP=(rows,x=640,y0=88,dy=88,w=300)=>rows.map(([a,b,c],i)=>P(x,y0+i*dy,`<rect x="${-w/2}" y="-34" width="${w}" height="68" rx="14" fill="#1f2a5c" stroke="${c}" stroke-width="2.5"/><rect x="${-w/2+8}" y="-22" width="6" height="44" rx="3" fill="${c}"/>${ptext(-w/2+24,b?-5:6,a,'pt')}${b?ptext(-w/2+24,19,b,'pt2'):''}`,`row r${i}`)).join('');
+const showRows=(H,ts)=>ts.forEach((t,i)=>H.A(`.r${i}`,[{transform:'translateX(40px)',opacity:0},{transform:'translateX(0px)',opacity:1}],{t,d:500,e:'cubic-bezier(.2,.8,.3,1)'}));
+const tx=(x,y,t,size=16,anchor='start',fill='#f4f1ff',w=500)=>`<text x="${x}" y="${y}" text-anchor="${anchor}" style="font-family:var(--display);font-size:${size}px;fill:${fill};font-weight:${w}">${t}</text>`;
+const sup=(b,s)=>`${b}<tspan dy="-7" style="font-size:70%">${s}</tspan><tspan dy="7"></tspan>`;
+const chipC=(x,y,t,c,cls='')=>P(x,y,`<rect class="ban-r" rx="12" style="fill:${c};stroke:#141a36;stroke-width:2.5"/><text class="ban-t" text-anchor="middle" y="5" style="fill:#141a36;font-size:15px">${t}</text>`,`ban chip ${cls}`);
+const tok=(t,c,cls='')=>{const w=Math.max(34,t.length*8.5+16);return `<g class="${cls}"><rect x="${-w/2}" y="-13" width="${w}" height="26" rx="13" fill="${c}" stroke="${K}" stroke-width="2.5"/><text y="5" text-anchor="middle" style="font-family:var(--display);font-size:13px;font-weight:600;fill:#141a36">${t}</text></g>`};
+const fblob=(r,c,o={},seed=3)=>`<path d="${blob(r,11,o.amp||.06,seed)}" fill="${c}" ${S}/>${face(0,o.fy||0,o.fs||r/45,o)}`;
+const hexC=(r,c,o={})=>{let d='';for(let i=0;i<6;i++){const a=(i/6)*Math.PI*2-Math.PI/2;d+=(i?'L':'M')+f1(r*Math.cos(a))+' '+f1(r*Math.sin(a))}return `<path d="${d}Z" fill="${c}" ${S}/>${o.face===false?'':face(0,2,r/40,o)}`};
+const rbcD=(r=16,c='#e63950')=>`<ellipse rx="${r}" ry="${f1(r*.8)}" fill="${c}" stroke="${K}" stroke-width="2"/><ellipse rx="${f1(r*.45)}" ry="${f1(r*.3)}" fill="#b52a3d"/>`;
+/* ================= ORCHEM SCENES ================= */
+const atom=(t,c,r=22,fs)=>`<circle r="${r}" fill="${c}" ${S}/><text y="${f1(r*.34)}" text-anchor="middle" style="font-family:var(--display);font-size:${fs||Math.round(r*.95)}px;font-weight:600;fill:#141a36">${t}</text>`;
+const atomF=(t,c,r=34,o={})=>`<circle r="${r}" fill="${c}" ${S}/>${face(0,-r*.12,r/52,o)}${o.lab===false?'':`<text y="${f1(-r-10)}" text-anchor="middle" style="font-family:var(--display);font-size:${Math.round(r*.62)}px;font-weight:600;fill:${c}">${t}</text>`}`;
+const eD=(cls='',c='#7ad7f0')=>`<g class="${cls}"><circle r="6" fill="${c}" stroke="${K}" stroke-width="2"/></g>`;
+const bondL=(x1,y1,x2,y2,cls='',c='#f4f1ff',w=5)=>`<line class="${cls}" x1="${x1}" y1="${y1}" x2="${x2}" y2="${y2}" stroke="${c}" stroke-width="${w}" stroke-linecap="round"/>`;
+const OC={};
+
+/* ---------- 01 Intro ---------- */
+OC.share={ch:11,tag:'01 · พื้นฐาน',color:'#ff9a73',dur:12000,title:'C ชอบแชร์ e⁻',sub:'valence e⁻ 4 ตัว → สร้างได้ 4 พันธะ',
+facts:[['Organic chemistry','ศึกษา structure, properties และ reactions ของสารประกอบของ C ที่ต่อกันด้วย covalent bond (ยกเว้น CO, CO₂, carbonate)'],['ทำไม C ทำได้หลายล้านชนิด','C มี valence e⁻ 4 ตัว ไม่ให้ไม่รับ แต่แชร์ → 4 พันธะ และต่อกับ C ด้วยกันเองเป็นโซ่ กิ่ง หรือวงได้'],['Wöhler (1828)','สังเคราะห์ urea จาก ammonium cyanate → ล้มทฤษฎี vital force และเป็นที่มาของคำว่า isomer']],
+svg(){const H4=[[-110,0],[110,0],[0,-110],[0,110]];
+  return `${ambient(101)}
+  ${P(230,250,atomF('C','#ffb36b',44,{m:'grin',lab:false}),'cc')}
+  ${H4.map(([dx,dy],i)=>bondL(230+dx*.32,250+dy*.32,230+dx*.72,250+dy*.72,`bd b${i}`)).join('')}
+  ${H4.map(([dx,dy],i)=>P(230+dx,250+dy,atom('H','#f4f1ff',20),`hh h${i}`)).join('')}
+  ${H4.map(([dx,dy],i)=>P(230+dx*.5,250+dy*.5+(dx?-12:0)+(dy?0:0),`<g transform="translate(${dy?12:0},0)">${eD()}</g>`,`ee e${i}`)).join('')}
+  ${P(230,440,`<rect x="-120" y="-20" width="240" height="40" rx="14" fill="#1f2a5c" stroke="#ffb36b" stroke-width="2.5"/>`+tx(0,7,'CH₄ · methane',18,'middle','#ffb36b',600),'nm')}
+  ${rowsP([['valence e⁻ 4 ตัว','ไม่ให้ ไม่รับ แต่แชร์','#ffb36b'],['สร้างได้ 4 พันธะ','covalent bond','#7ad7f0'],['ต่อกับ C เองได้','โซ่ · กิ่ง · วง','#9be7b0'],['Wöhler → urea','ล้ม vital force · isomer','#ff9ad5']])}`},
+play(H){H.pop('.cc',200);H.bob('.cc',1200,6,1400);
+  H.A('.hh',[{transform:'translate(0px,0px)',opacity:0},{opacity:1}],{t:700,d:400,st:250});
+  H.pop('.ee',1800,{st:300});H.A('.bd',[{opacity:0},{opacity:1}],{t:3200,d:400,st:300});H.fade('.ee',4600,400,true);
+  H.pop('.nm',5000);H.hop('.cc',5200,2,10);showRows(H,[1000,3000,5400,7400]);}};
+
+OC.en={ch:12,tag:'01 · Electronegativity',color:'#ff9a73',dur:12500,title:'EN = ชักเย่อ e⁻',sub:'อะตอมที่ EN สูงกว่าดึง e⁻ เข้าหาตัว',
+facts:[['Electronegativity (EN)','ความสามารถของอะตอมในการดึง e⁻ ในพันธะ · เพิ่มจากซ้ายไปขวา ลดจากบนลงล่าง: F > O > N > C > H'],['ชนิดพันธะจาก ΔEN','< 0.5 nonpolar covalent · 0.5–2 polar covalent · > 2 ionic'],['ขั้วของพันธะ','อะตอม EN สูงเป็น δ− อะตอม EN ต่ำเป็น δ+ เช่น O–H: O เป็น δ−']],
+svg(){return `${ambient(102)}
+  <line x1="110" y1="250" x2="350" y2="250" stroke="#c9a56a" stroke-width="8" stroke-linecap="round"/>
+  ${P(80,250,atomF('H · 2.1','#f4f1ff',34,{m:'firm',to:'sad',toBrow:'worried'}),'ha')}
+  ${P(380,250,atomF('O · 3.5','#ff8f7a',46,{m:'grin',brow:'firm'}),'oa')}
+  ${P(230,250,`<g class="pair">${eD('',)}<g transform="translate(16,0)">${eD()}</g></g>`,'pp')}
+  <g class="dl">${tx(80,330,'δ+',30,'middle','#7ad7f0',600)}${tx(380,330,'δ−',30,'middle','#ff8f7a',600)}</g>
+  ${P(230,420,`<rect x="-150" y="-20" width="300" height="40" rx="14" fill="#1f2a5c" stroke="#ffb36b" stroke-width="2.5"/>`+tx(0,7,'ΔEN = 1.4 → polar covalent',17,'middle','#ffb36b',600),'res')}
+  ${rowsP([['EN เพิ่ม ซ้าย → ขวา','ลด บน → ล่าง','#ffb36b'],['ΔEN < 0.5','nonpolar covalent','#9be7b0'],['ΔEN 0.5–2','polar covalent','#7ad7f0'],['ΔEN > 2','ionic','#ff8f7a']])}`},
+play(H){H.fade('.dl,.res',0,10,true);H.pop('.ha,.oa',200,{st:200});
+  H.to('.pp',[[0,0],[40,0,.4],[20,0,.6],[70,0]],1600,2600,'ease-in-out');H.shake('.ha',2000);H.A('.oa',[{transform:'translateX(0px)'},{transform:'translateX(8px)'}],{t:1800,d:600,dir:'alternate',i:4,c:'add',f:'none'});
+  H.mood('.ha',3600);H.fade('.dl',4400,10);H.pop('.dl',4400);H.fade('.res',5600,10);H.pop('.res',5600);showRows(H,[1000,6400,7200,8000]);}};
+
+OC.latte={ch:13,tag:'01 · Hybridization',color:'#ff9a73',dur:13000,title:'Hybridization = ชงลาเต้',sub:'ผสม s กับ p แล้วแบ่งใหม่ให้เท่ากัน',
+facts:[['sp³','s 1 + p 3 → 4 orbital เท่ากัน · 109.5° tetrahedral · 25% s · เช่น CH₄'],['sp²','s 1 + p 2 → 3 orbital · 120° trigonal planar · เหลือ p 1 อันทำ π · เช่น C=C'],['sp','s 1 + p 1 → 2 orbital · 180° linear · เหลือ p 2 อันทำ π 2 พันธะ · เช่น C≡C'],['ข้อมูลเสริม','การเปรียบเทียบกับลาเต้เป็นวิธีจำ ไม่ใช่ภาพจริงของ orbital']],
+svg(){const cup=(c,t,lv=1)=>`<path d="M-22 -30 L22 -30 L17 30 L-17 30Z" fill="#1f2a5c" ${S}/><path d="M${f1(-22+5*(1-lv))} ${f1(30-60*lv)} L${f1(22-5*(1-lv))} ${f1(30-60*lv)} L17 30 L-17 30Z" fill="${c}"/>${tx(0,56,t,14,'middle','#f4f1ff',600)}`;
+  return `${ambient(103)}
+  ${P(70,140,cup('#8a5a2b','s'),'in s0')}${[0,1,2].map(i=>P(150+i*70,140,cup('#f2e6d0','p'),`in p${i}`)).join('')}
+  ${P(240,270,`<ellipse rx="90" ry="34" fill="#2a3566" ${S}/><ellipse rx="70" ry="20" fill="#c8a27a"/>`,'mix')}
+  ${[0,1,2,3].map(i=>P(105+i*90,400,cup('#c8a27a','sp³'),`out o${i}`)).join('')}
+  ${rowsP([['sp³ · 109.5°','s + 3p · tetrahedral','#ffb36b'],['sp² · 120°','s + 2p · เหลือ p 1 → π','#7ad7f0'],['sp · 180°','s + p · เหลือ p 2 → 2π','#9be7b0'],['% s character','sp³ 25 · sp² 33 · sp 50','#ff9ad5']])}`},
+play(H){H.fade('.out,.mix',0,10,true);H.pop('.in',200,{st:200});
+  H.to('.s0',[[0,0],[150,90,null,.4]],1600,900);H.to('.p0',[[0,0],[80,90,null,.4]],1800,900);H.to('.p1',[[0,0],[20,90,null,.4]],2000,900);H.to('.p2',[[0,0],[-60,90,null,.4]],2200,900);
+  H.fade('.mix',2600,10);H.pop('.mix',2600);H.A('.mix',[{transform:'rotate(0deg)'},{transform:'rotate(8deg)'}],{t:3200,d:300,i:6,dir:'alternate',c:'add',f:'none'});
+  H.fade('.in',2700,300,true);H.fade('.out',5000,10);H.pop('.out',5000,{st:220});H.hop('.out',6400,2,8);showRows(H,[6000,7000,8000,9000]);}};
+
+/* ---------- 02 Nomenclature ---------- */
+OC.iupac={ch:21,tag:'02 · IUPAC',color:'#ffa862',dur:14000,title:'ตั้งชื่อ IUPAC ทีละขั้น',sub:'CH₃CH(CH₃)CH₂CH₂CH₃ → 2-methylpentane',
+facts:[['1. หาโซ่หลัก','โซ่ C ที่ยาวที่สุด (ที่มี functional group หลัก) → 5 C = pent-'],['2. นับเลข','นับจากปลายที่ทำให้หมู่แทนที่ได้เลขต่ำสุด → CH₃ อยู่ที่ C2'],['3. ประกอบชื่อ','prefix (ตำแหน่ง-หมู่) + parent + suffix → 2-methyl + pent + ane'],['เรียงตัวอักษร','หลายหมู่เรียงตามตัวอักษร ไม่นับ di-, tri-']],
+svg(){const xs=[70,150,230,310,390];
+  return `${ambient(201)}
+  ${xs.slice(0,4).map((x,i)=>bondL(x+22,200,xs[i+1]-22,200,'cb')).join('')}${bondL(150,222,150,268,'cb')}
+  ${xs.map((x,i)=>P(x,200,atom('C','#b6d96a',22),`ca a${i}`)).join('')}${P(150,290,atom('CH₃','#ffcf4a',24,15),'me')}
+  ${xs.map((x,i)=>P(x,150,tx(0,0,String(i+1),22,'middle','#7ad7f0',600),`num n${i}`)).join('')}
+  <rect class="hl" x="44" y="176" width="372" height="48" rx="24" fill="none" stroke="#7ad7f0" stroke-width="3" stroke-dasharray="8 6"/>
+  ${chipC(120,400,'2-methyl','#ffcf4a','pt0')}${chipC(230,400,'pent','#b6d96a','pt1')}${chipC(320,400,'ane','#7ad7f0','pt2')}
+  ${P(230,460,tx(0,0,'2-methylpentane',24,'middle','#f4f1ff',600),'full')}
+  ${rowsP([['โซ่ยาวที่สุด','5 C → pent-','#b6d96a'],['นับให้เลขต่ำสุด','CH₃ ที่ C2 (ไม่ใช่ C4)','#7ad7f0'],['prefix + parent + suffix','2-methyl · pent · ane','#ffcf4a'],['หลายหมู่','เรียงตัวอักษร ไม่นับ di- tri-','#ff9ad5']])}`},
+play(H){H.fade('.num,.hl,.full,.pt0,.pt1,.pt2',0,10,true);H.pop('.ca',200,{st:150});H.pop('.me',1100);
+  H.fade('.hl',2000,10);H.dash('.hl',200,0,2000,800);H.fade('.num',3600,10);H.pop('.num',3600,{st:250});
+  H.fade('.pt0',6000,10);H.pop('.pt0',6000);H.fade('.pt1',6600,10);H.pop('.pt1',6600);H.fade('.pt2',7200,10);H.pop('.pt2',7200);
+  H.fade('.full',8200,10);H.pop('.full',8200);showRows(H,[2200,3800,6200,9000]);}};
+
+OC.fg={ch:22,tag:'02 · Functional group',color:'#ffa862',dur:13000,title:'หมู่ฟังก์ชัน = เครื่องแบบ',sub:'ดูหมู่ก็รู้ว่าสารเป็นกลุ่มไหน',
+facts:[['–OH','บน C sp³ = alcohol (-ol) · บนวง aromatic = phenol'],['C=O','–CHO aldehyde (-al) · R–CO–R ketone (-one)'],['–COOH และอนุพันธ์','carboxylic acid (-oic acid) · ester (-oate) · amide'],['N','–NH₂ amine · –C≡N nitrile · –NO₂ nitro']],
+svg(){const g=[['–OH','alcohol','#7ad7f0'],['C=O','ketone','#ffcf4a'],['–COOH','acid','#ff8f7a'],['–NH₂','amine','#c9a0ff']];
+  return `${ambient(202)}
+  ${g.map(([b,n,c],i)=>{const x=80+(i%2)*200,y=i<2?150:350;return P(x,y,`<rect x="-40" y="-46" width="80" height="92" rx="34" fill="#f4f1ff" ${S}/>${face(0,-14,.7,{m:'grin'})}<g class="bd${i}"><rect x="-34" y="10" width="68" height="28" rx="10" fill="${c}" stroke="${K}" stroke-width="2.5"/>${tx(0,30,b,15,'middle','#141a36',600)}</g>`,`pp q${i}`)+`<g class="nl l${i}">${tx(x+52,y+6,n,18,'start',c,600)}</g>`}).join('')}
+  ${rowsP([['–OH','alcohol · phenol','#7ad7f0'],['C=O','aldehyde · ketone','#ffcf4a'],['–COOH','acid · ester · amide','#ff8f7a'],['N','amine · nitrile · nitro','#c9a0ff']])}`},
+play(H){H.fade('.nl',0,10,true);[0,1,2,3].forEach(i=>{H.pop(`.q${i}`,300+i*1600);H.fade(`.l${i}`,1000+i*1600,400);H.hop(`.q${i}`,1100+i*1600,1,10)});showRows(H,[900,2500,4100,5700]);}};
+
+OC.omp={ch:23,tag:'02 · Benzene',color:'#ffa862',dur:12500,title:'ortho · meta · para = โต๊ะกลม 6 ที่',sub:'2 หมู่บนวง benzene',
+facts:[['ortho (o-)','ตำแหน่ง 1,2 · นั่งติดกัน · เช่น 1,2-dichlorobenzene'],['meta (m-)','ตำแหน่ง 1,3 · เว้น 1 ที่'],['para (p-)','ตำแหน่ง 1,4 · นั่งตรงข้าม · เช่น paracetamol'],['3 หมู่ขึ้นไป','ต้องใช้ตัวเลข ไม่ใช้ o/m/p']],
+svg(){const R=90,cx=220,cy=250,pt=k=>{const a=-Math.PI/2+k*Math.PI/3;return [f1(cx+R*Math.cos(a)),f1(cy+R*Math.sin(a))]},po=k=>{const a=-Math.PI/2+k*Math.PI/3;return [f1(cx+(R+52)*Math.cos(a)),f1(cy+(R+52)*Math.sin(a))]};
+  let d='';for(let k=0;k<6;k++){const [x,y]=pt(k);d+=(k?'L':'M')+x+' '+y}
+  return `${ambient(203)}
+  <path d="${d}Z" fill="#1f2a5c" stroke="#b6d96a" stroke-width="5"/><circle cx="${cx}" cy="${cy}" r="52" fill="none" stroke="#b6d96a" stroke-width="3"/>
+  ${[0,1,2,3,4,5].map(k=>{const[x,y]=pt(k);return tx(x,y+5,String(k+1),14,'middle','#aab2da',600)}).join('')}
+  ${P(...po(0),atom('Cl','#9be7b0',24,17),'c1')}
+  ${[1,2,3].map(k=>P(...po(k),atom('Cl','#ffcf4a',24,17),`c2 k${k}`)).join('')}
+  ${['ortho 1,2','meta 1,3','para 1,4'].map((t,i)=>P(cx,470,tx(0,0,t,22,'middle','#ffcf4a',600),`lb m${i}`)).join('')}
+  ${rowsP([['ortho (o-)','1,2 · ติดกัน','#9be7b0'],['meta (m-)','1,3 · เว้น 1','#7ad7f0'],['para (p-)','1,4 · ตรงข้าม','#ffcf4a'],['≥ 3 หมู่','ใช้ตัวเลข','#ff9ad5']])}`},
+play(H){H.fade('.c2,.lb',0,10,true);H.pop('.c1',300);
+  [1,2,3].forEach((k,i)=>{const t=1200+i*2600;H.fade(`.k${k}`,t,10);H.pop(`.k${k}`,t);H.fade(`.m${i}`,t,300);if(i<2){H.fade(`.k${k}`,t+2300,300,true);H.fade(`.m${i}`,t+2300,300,true)}});
+  showRows(H,[1400,4000,6600,9000]);}};
+
+/* ---------- 03 Reactions ---------- */
+OC.cleave={ch:31,tag:'03 · Bond cleavage',color:'#ffb655',dur:13000,title:'Homolytic vs Heterolytic',sub:'การแตกพันธะ 2 แบบ',
+facts:[['Homolytic','e⁻ แบ่งคนละ 1 ตัว → radical 2 ตัว · ใช้แสง (hν) หรือความร้อน · ลูกศรหัวเดียว (fishhook)'],['Heterolytic','อะตอม EN สูงกว่าเอา e⁻ ไปทั้งคู่ → cation + anion · ลูกศรหัวเต็ม'],['ตัวอย่าง','Cl₂ + hν → 2Cl• · H–Cl → H⁺ + Cl⁻']],
+svg(){return `${ambient(301)}
+  ${tx(130,70,'Homolytic',20,'middle','#d39bff',600)}${tx(360,70,'Heterolytic',20,'middle','#ff8f7a',600)}
+  <line x1="245" y1="90" x2="245" y2="460" stroke="#33438a" stroke-width="3" stroke-dasharray="8 8"/>
+  ${P(80,220,atomF('Cl','#9be7b0',32,{m:'smile'}),'aL')}${P(180,220,atomF('Cl','#9be7b0',32,{m:'smile'}),'bL')}
+  ${P(122,220,eD(),'e1')}${P(138,220,eD(),'e2')}
+  ${P(310,220,atomF('H','#f4f1ff',28,{m:'smile',to:'sad'}),'aR')}${P(410,220,atomF('Cl','#9be7b0',34,{m:'smile'}),'bR')}
+  ${P(352,220,eD(),'e3')}${P(368,220,eD(),'e4')}
+  <g class="rL">${tx(80,300,'Cl•',22,'middle','#d39bff',600)}${tx(180,300,'•Cl',22,'middle','#d39bff',600)}</g>
+  <g class="rR">${tx(300,300,'H⁺',22,'middle','#7ad7f0',600)}${tx(420,300,'Cl⁻',22,'middle','#ff8f7a',600)}</g>
+  ${P(130,400,chipC(0,0,'แสง hν · ความร้อน','#ffcf4a'),'hv')}${P(360,400,chipC(0,0,'EN สูงเอาไปหมด','#ff8f7a'),'en')}
+  ${rowsP([['Homolytic','คนละ 1 e⁻ → radical','#d39bff'],['Heterolytic','e⁻ คู่ไปฝั่ง EN สูง','#ff8f7a'],['fishhook ↼','e⁻ 1 ตัว','#ffcf4a'],['หัวเต็ม →','e⁻ 1 คู่','#7ad7f0']])}`},
+play(H){H.fade('.rL,.rR,.hv,.en',0,10,true);H.pop('.aL,.bL,.aR,.bR',200,{st:150});H.pop('.e1,.e2,.e3,.e4',900,{st:100});
+  H.fade('.hv',2000,10);H.pop('.hv',2000);H.to('.aL',[[0,0],[-30,0]],2800,700);H.to('.bL',[[0,0],[30,0]],2800,700);H.to('.e1',[[0,0],[-50,-20]],2800,700);H.to('.e2',[[0,0],[50,-20]],2800,700);H.fade('.rL',3600,400);
+  H.fade('.en',5000,10);H.pop('.en',5000);H.to('.aR',[[0,0],[-30,0]],5800,700);H.to('.bR',[[0,0],[20,0]],5800,700);H.to('.e3',[[0,0],[50,-20]],5800,700);H.to('.e4',[[0,0],[40,10]],5800,700);H.mood('.aR',6400);H.fade('.rR',6600,400);
+  showRows(H,[3800,6800,7600,8400]);}};
+
+OC.cation={ch:32,tag:'03 · Intermediates',color:'#ffb655',dur:13000,title:'Carbocation: เพื่อนยิ่งเยอะ ยิ่งมั่นคง',sub:'หมู่ alkyl ช่วยดัน e⁻ ให้ C⁺',
+facts:[['Carbocation','C⁺ มี e⁻ 6 ตัว sp² แบน ขาด e⁻ จึงเป็น electrophile'],['ความเสถียร','3° > 2° > 1° > methyl · หมู่ alkyl ช่วยดัน e⁻ มาให้'],['Radical','เรียงเหมือน carbocation: 3° > 2° > 1° > methyl'],['Carbanion','เรียงกลับกัน: methyl > 1° > 2° > 3°']],
+svg(){const sp=[[-80,-60],[80,-60],[0,92]];
+  return `${ambient(302)}
+  ${P(220,240,atomF('C⁺','#d39bff',44,{m:'firm',to:'smile',brow:'worried'}),'cp')}
+  ${sp.map(([dx,dy],i)=>P(220+dx,240+dy,atom('CH₃','#ffcf4a',26,15),`al a${i}`)+`<g class="ar r${i}">${arrow(220+dx*.72,240+dy*.72,220+dx*.42,240+dy*.42,'','#7ad7f0')}</g>`).join('')}
+  <rect x="80" y="420" width="280" height="22" rx="11" fill="#1f2a5c" stroke="#aab2da" stroke-width="2"/><rect class="bar" x="82" y="422" width="276" height="18" rx="9" fill="#9be7b0"/>
+  ${['methyl','1°','2°','3°'].map((t,i)=>P(220,400,tx(0,0,t,20,'middle','#9be7b0',600),`lv v${i}`)).join('')}
+  ${rowsP([['C⁺','e⁻ 6 ตัว · sp² · electrophile','#d39bff'],['3° > 2° > 1° > methyl','carbocation · radical','#9be7b0'],['methyl > 1° > 2° > 3°','carbanion (กลับกัน)','#ff8f7a'],['เสถียรกว่า','เกิดง่ายกว่า → major','#ffcf4a']])}`},
+play(H){H.fade('.al,.ar,.lv',0,10,true);H.pop('.cp',200);H.shake('.cp',900);H.fade('.v0',800,300);
+  H.A('.bar',[{transform:'scaleX(.08)'},{transform:'scaleX(.08)'}],{t:0,d:10,o:'left center',f:'forwards'});
+  [0,1,2].forEach(i=>{const t=2000+i*1800;H.fade(`.a${i}`,t,10);H.pop(`.a${i}`,t);H.fade(`.r${i}`,t+400,300);H.fade(`.v${i}`,t,200,true);H.fade(`.v${i+1}`,t+200,300);
+    H.A('.bar',[{transform:`scaleX(${.08+i*.3})`},{transform:`scaleX(${.38+i*.3})`}],{t:t+300,d:600,o:'left center',f:'forwards'})});
+  H.mood('.cp',7600);H.hop('.cp',7800,2,10);showRows(H,[1000,4000,7000,8600]);}};
+
+OC.nuE={ch:33,tag:'03 · Nu & E',color:'#ffb655',dur:12500,title:'Nucleophile เจอ Electrophile',sub:'e⁻ เคลื่อนจากที่หนาแน่นไปที่ขาด',
+facts:[['Nucleophile (Nu)','e⁻ rich = Lewis base: OH⁻, CN⁻, RO⁻, NH₃, H₂O'],['Electrophile (E)','e⁻ poor = Lewis acid: H⁺, C⁺, BF₃, AlCl₃'],['ลูกศรกลไก','เริ่มที่ lone pair หรือพันธะ ชี้ไปยังอะตอมที่ขาด e⁻ เสมอ'],['Concerted','OH⁻ + CH₃Br → CH₃OH + Br⁻ เกิดในขั้นเดียว']],
+svg(){return `${ambient(303)}
+  ${P(90,250,atomF('OH⁻','#7ad7f0',40,{m:'grin'}),'nu')}
+  ${P(300,250,atomF('CH₃','#ffcf4a',38,{m:'smile'}),'ce')}${P(410,250,atomF('Br','#ff8f7a',34,{m:'smile',to:'sad'}),'br')}
+  ${bondL(338,250,376,250,'cb')}
+  <path class="cur" d="M120 214 Q190 150 268 220" fill="none" stroke="#ffcf4a" stroke-width="4" stroke-dasharray="6 6"/>
+  <path class="cur2" d="M350 240 Q370 200 400 214" fill="none" stroke="#ffcf4a" stroke-width="4" stroke-dasharray="6 6"/>
+  ${tx(300,320,'δ+',22,'middle','#ffcf4a',600)}${tx(410,320,'δ−',22,'middle','#ff8f7a',600)}
+  ${P(220,430,chipC(0,0,'CH₃OH + Br⁻','#9be7b0'),'pr')}
+  ${rowsP([['Nu','e⁻ rich · Lewis base','#7ad7f0'],['E','e⁻ poor · Lewis acid','#ffcf4a'],['ลูกศร','จาก e⁻ → ไปที่ขาด e⁻','#ff9ad5'],['Concerted','แตก + สร้างพร้อมกัน','#9be7b0']])}`},
+play(H){H.fade('.cur,.cur2,.pr',0,10,true);H.pop('.nu,.ce,.br',200,{st:200});H.bob('.nu',1000,5,1000);
+  H.fade('.cur',2000,10);H.dash('.cur',200,0,2000,900);H.fade('.cur2',3000,10);H.dash('.cur2',100,0,3000,700);
+  H.fade('.cur,.cur2',4000,300,true);H.to('.nu',[[0,0],[120,0]],4200,900);H.A('.cb',[{opacity:1},{opacity:0}],{t:4400,d:600,f:'forwards'});H.to('.br',[[0,0],[40,0]],4400,900);H.mood('.br',4800);
+  H.fade('.pr',5600,10);H.pop('.pr',5600);showRows(H,[1000,2200,3200,6000]);}};
+
+/* ---------- 04 Alkanes ---------- */
+OC.newman={ch:41,tag:'04 · Conformation',color:'#ffc24f',dur:13000,title:'Newman: staggered vs eclipsed',sub:'หมุนรอบพันธะ C–C ของ ethane',
+facts:[['Newman projection','มองตามแกน C–C · C หน้า = จุดกลาง · C หลัง = วงกลม'],['Staggered','พันธะ C–H สลับกัน ห่างที่สุด ผลักกันน้อย → เสถียร'],['Eclipsed','พันธะ C–H ทับกัน ผลักกันมาก → ไม่เสถียร'],['Butane','anti > gauche > eclipsed > fully eclipsed']],
+svg(){const cx=210,cy=240,arm=(a,L,c)=>{const r=a*Math.PI/180;return `<line x1="${f1(Math.cos(r)*(L==='f'?0:64))}" y1="${f1(Math.sin(r)*(L==='f'?0:64))}" x2="${f1(Math.cos(r)*112)}" y2="${f1(Math.sin(r)*112)}" stroke="${c}" stroke-width="6" stroke-linecap="round"/><circle cx="${f1(Math.cos(r)*124)}" cy="${f1(Math.sin(r)*124)}" r="13" fill="${c}" stroke="${K}" stroke-width="2.5"/>`};
+  return `${ambient(401)}
+  <g transform="translate(${cx},${cy})"><g class="back">${[30,150,270].map(a=>arm(a,'b','#c9a0ff')).join('')}</g>
+  <circle r="64" fill="#1f2a5c" stroke="#6fd6c9" stroke-width="5"/>${[-90,30,150].map(a=>arm(a,'f','#6fd6c9')).join('')}<circle r="9" fill="#6fd6c9" stroke="${K}" stroke-width="2"/></g>
+  <g class="st">${tx(cx,440,'staggered · เสถียร',22,'middle','#9be7b0',600)}</g><g class="ec">${tx(cx,440,'eclipsed · ไม่เสถียร',22,'middle','#ff8f7a',600)}</g>
+  ${rowsP([['Newman','มองตามแกน C–C','#6fd6c9'],['Staggered','H สลับกัน · เสถียร','#9be7b0'],['Eclipsed','H ทับกัน · ไม่เสถียร','#ff8f7a'],['Butane','anti > gauche > eclipsed','#ffcf4a']])}`},
+play(H){H.fade('.ec',0,10,true);H.fade('.st',0,10,true);
+  H.A('.back',[{transform:'rotate(0deg)'},{transform:'rotate(30deg)'}],{t:1200,d:900,o:false,f:'forwards'});H.fade('.st',2200,300);H.fade('.st',4200,300,true);
+  H.A('.back',[{transform:'rotate(30deg)'},{transform:'rotate(90deg)'}],{t:4400,d:1200,o:false,f:'forwards'});H.fade('.ec',5700,300);H.fade('.ec',7700,300,true);
+  H.A('.back',[{transform:'rotate(90deg)'},{transform:'rotate(150deg)'}],{t:7900,d:1200,o:false,f:'forwards'});H.fade('.st',9200,300);
+  showRows(H,[600,2400,5900,9400]);}};
+
+OC.chain={ch:42,tag:'04 · Halogenation',color:'#ffc24f',dur:14000,title:'Radical chain = เกมส่งต่อไม้',sub:'CH₄ + Cl₂ (hν) → CH₃Cl + HCl',
+facts:[['Initiation','Cl₂ + hν → 2Cl• (homolytic)'],['Propagation','Cl• + CH₄ → HCl + •CH₃ แล้ว •CH₃ + Cl₂ → CH₃Cl + Cl• (radical 1 → radical 1 วนซ้ำ)'],['Termination','radical 2 ตัวจับคู่กัน เช่น •CH₃ + Cl• → CH₃Cl'],['Major product','มาจาก radical ที่เสถียรที่สุด 3° > 2° > 1°']],
+svg(){const box=(y,c,h,eq,cls)=>P(235,y,`<rect x="-205" y="-38" width="410" height="76" rx="16" fill="#1f2a5c" stroke="${c}" stroke-width="3"/>${tx(-185,-8,h,16,'start',c,600)}${tx(-185,22,eq,19,'start','#f4f1ff',600)}`,cls);
+  return `${ambient(402)}
+  ${P(420,60,star(24,'#ffcf4a'),'sun')}${tx(380,66,'hν',20,'end','#ffcf4a',600)}
+  ${box(130,'#ffcf4a','1 Initiation','Cl–Cl → Cl• + •Cl','b0')}
+  ${box(225,'#7ad7f0','2 Propagation','Cl• + CH₄ → HCl + •CH₃','b1')}
+  ${box(320,'#7ad7f0','2 Propagation (ต่อ)','•CH₃ + Cl₂ → CH₃Cl + Cl•','b2')}
+  ${box(415,'#ff9ad5','3 Termination','•CH₃ + Cl• → CH₃Cl','b3')}
+  <g class="loop">${arrow(455,330,455,240,'','#7ad7f0')}${tx(462,290,'วน',14,'start','#7ad7f0',600)}</g>
+  ${rowsP([['Initiation','Cl₂ → 2Cl•','#ffcf4a'],['Propagation','radical 1 → radical 1','#7ad7f0'],['Termination','radical จับคู่ → หมด','#ff9ad5'],['Major','radical 3° > 2° > 1°','#9be7b0']])}`},
+play(H){H.fade('.loop',0,10,true);H.pop('.sun',200);H.A('.sun',[{transform:'rotate(0deg)'},{transform:'rotate(180deg)'}],{t:200,d:6000,i:Infinity,c:'add',f:'none'});
+  ['.b0','.b1','.b2','.b3'].forEach((c,i)=>H.from(c,-40,0,800+i*2000,600));['.b0','.b1','.b2','.b3'].forEach((c,i)=>H.fade(c,800+i*2000,500));
+  H.fade('.loop',5600,400);H.A('.loop',[{transform:'translateY(0px)'},{transform:'translateY(-6px)'}],{t:6000,d:600,i:6,dir:'alternate',c:'add',f:'none'});
+  showRows(H,[1200,3200,7200,9000]);}};
+
+OC.chair={ch:43,tag:'04 · Cyclohexane',color:'#ffc24f',dur:12000,title:'Chair: หมู่ใหญ่ชอบ equatorial',sub:'ring flip สลับ axial ↔ equatorial',
+facts:[['Chair','รูปที่เสถียรที่สุดของ cyclohexane ไม่มีพันธะ eclipsed · boat เสถียรน้อยกว่า'],['Axial','พันธะตั้งขึ้น–ลงสลับกัน'],['Equatorial','พันธะชี้ออกข้างวง'],['Ring flip','axial ↔ equatorial · หมู่ใหญ่ (เช่น tert-butyl) ชอบ equatorial เพราะชนอะตอมอื่นน้อยกว่า']],
+svg(){const V=[[70,280],[142,320],[254,301],[326,256],[254,216],[142,235]];
+  return `${ambient(403)}
+  <path d="M${V.map(p=>p.join(' ')).join(' L')}Z" fill="#1f2a5c" stroke="#6fd6c9" stroke-width="6" stroke-linejoin="round"/>
+  ${V.map(([x,y])=>`<circle cx="${x}" cy="${y}" r="7" fill="#6fd6c9" stroke="${K}" stroke-width="2"/>`).join('')}
+  <g class="axg">${bondL(326,256,326,170,'','#c9a0ff',5)}${P(326,140,atomF('t-Bu','#ffcf4a',28,{m:'firm',brow:'worried'}),'tb1')}${bondL(142,235,142,172,'','#aab2da',3)}${P(142,158,atom('H','#f4f1ff',14,12),'')}${bondL(254,216,254,160,'','#aab2da',3)}${P(254,146,atom('H','#f4f1ff',14,12),'')}</g>
+  <g class="eqg">${bondL(326,256,398,272,'','#9be7b0',5)}${P(428,280,atomF('t-Bu','#ffcf4a',28,{m:'grin'}),'tb2')}</g>
+  <g class="la">${tx(220,420,'axial · ชนกับ H ด้านบน',20,'middle','#ff8f7a',600)}</g><g class="le">${tx(220,420,'equatorial · สบายกว่า',20,'middle','#9be7b0',600)}</g>
+  ${P(200,370,chipC(0,0,'ring flip ↻','#7ad7f0'),'fl')}
+  ${rowsP([['Chair > boat','ไม่มีพันธะ eclipsed','#6fd6c9'],['Axial','ตั้งขึ้น–ลงสลับ','#c9a0ff'],['Equatorial','ชี้ออกข้างวง','#9be7b0'],['หมู่ใหญ่','อยู่ equatorial','#ffcf4a']])}`},
+play(H){H.fade('.eqg,.le,.fl',0,10,true);H.fade('.axg',300,400);H.fade('.la',1600,300);H.shake('.tb1',2000);
+  H.fade('.fl',4000,10);H.pop('.fl',4000);H.fade('.axg',5000,400,true);H.fade('.la',5000,300,true);H.fade('.eqg',5400,400);H.fade('.le',5800,300);H.hop('.tb2',6200,2,10);
+  showRows(H,[1000,2400,5800,7200]);}};
+
+/* ---------- 05 Alkenes ---------- */
+OC.markov={ch:51,tag:'05 · Markovnikov',color:'#f3cd55',dur:14500,title:'Markovnikov: H⁺ ไป C ที่มี H มากกว่า',sub:'propene + HBr → 2-bromopropane',
+facts:[['ขั้นที่ 1','e⁻ จากพันธะ π จับ H⁺ → ได้ carbocation'],['เลือกทาง','H⁺ ลง CH₂ ปลาย → C⁺ อยู่ที่ C กลาง (2°) ซึ่งเสถียรกว่า 1°'],['ขั้นที่ 2','Br⁻ เข้าจับ C⁺ → 2-bromopropane (major)'],['Markovnikov’s rule','H⁺ ไป C ที่มีหมู่ alkyl น้อยกว่า · X ไป C ที่มีหมู่ alkyl มากกว่า']],
+svg(){return `${ambient(501)}
+  ${P(110,220,atom('CH₂','#f4f1ff',30,16),'c1')}${P(230,220,atomF('CH','#ff8f7a',34,{m:'smile',to:'grin'}),'c2')}${P(350,220,atom('CH₃','#f4f1ff',30,16),'c3')}
+  <g class="pi">${bondL(140,212,196,212,'','#7ad7f0',5)}</g>${bondL(140,228,196,228,'','#f4f1ff',5)}${bondL(264,220,320,220,'','#f4f1ff',5)}
+  ${P(110,110,atom('H⁺','#ffcf4a',22,15),'hp')}${P(230,380,atom('Br⁻','#c9a0ff',26,15),'brm')}
+  <g class="plus">${tx(270,170,'2° C⁺',20,'middle','#ffcf4a',600)}</g>
+  ${P(230,460,tx(0,0,'2-bromopropane (major)',20,'middle','#9be7b0',600),'res')}
+  ${rowsP([['π จับ H⁺','ได้ carbocation','#7ad7f0'],['C⁺ 2° > 1°','เลือกทางที่เสถียรกว่า','#ffcf4a'],['Br⁻ จับ C⁺','ได้ alkyl halide','#c9a0ff'],['Markovnikov','H → C ที่ H มากกว่า','#ff8f7a']])}`},
+play(H){H.fade('.plus,.res',0,10,true);H.pop('.c1,.c2,.c3',200,{st:150});H.pop('.hp',1000);H.bob('.hp',1400,5,900);
+  H.to('.hp',[[0,0],[0,60]],3000,900);H.fade('.pi',3600,500,true);H.fade('.plus',4200,10);H.pop('.plus',4200);H.shake('.c2',4400);
+  H.to('.brm',[[0,0],[0,-110]],6600,1000);H.mood('.c2',7600);H.fade('.plus',7400,300,true);H.fade('.res',8200,10);H.pop('.res',8200);
+  showRows(H,[3400,4800,7800,9200]);}};
+
+OC.perox={ch:52,tag:'05 · Peroxide effect',color:'#f3cd55',dur:13500,title:'HBr + ROOR: anti-Markovnikov',sub:'Br• เข้าก่อน ผลจึงกลับข้าง',
+facts:[['Peroxide (ROOR)','พันธะ O–O อ่อน แตกเป็น RO• แล้วดึง H จาก HBr ได้ Br•'],['Br• เข้าจับ C ปลาย','ได้ radical บน C กลาง (2° หรือ 3°) ที่เสถียรกว่า'],['ผล','Br อยู่ C ที่มี H มากกว่า = anti-Markovnikov เช่น propene → 1-bromopropane'],['ข้อควรรู้','peroxide effect ใช้ได้กับ HBr เท่านั้น ไม่เกิดกับ HCl, HI']],
+svg(){return `${ambient(502)}
+  ${P(90,90,`<rect x="-46" y="-22" width="92" height="44" rx="14" fill="#c9a0ff" ${S}/>`+tx(0,7,'RO–OR',16,'middle','#141a36',600),'rx')}
+  ${P(110,240,atom('CH₂','#f4f1ff',30,16),'c1')}${P(230,240,atomF('CH','#ff8f7a',34,{m:'smile'}),'c2')}${P(350,240,atom('CH₃','#f4f1ff',30,16),'c3')}
+  <g class="pi">${bondL(140,232,196,232,'','#7ad7f0',5)}</g>${bondL(140,248,196,248,'','#f4f1ff',5)}${bondL(264,240,320,240,'','#f4f1ff',5)}
+  ${P(230,110,atom('Br•','#ffcf4a',26,15),'brr')}
+  <g class="rad">${tx(272,190,'• 2°',20,'middle','#ffcf4a',600)}</g>
+  ${P(230,450,tx(0,0,'1-bromopropane',22,'middle','#9be7b0',600),'res')}
+  ${rowsP([['ROOR → RO•','O–O อ่อน แตกง่าย','#c9a0ff'],['Br• → C ปลาย','radical 2° เสถียรกว่า','#ffcf4a'],['anti-Markovnikov','Br → C ที่ H มากกว่า','#9be7b0'],['HBr เท่านั้น','ไม่ใช่ HCl, HI','#ff8f7a']])}`},
+play(H){H.fade('.rad,.res,.brr',0,10,true);H.pop('.rx',200);H.shake('.rx',1200);H.pop('.c1,.c2,.c3',600,{st:150});
+  H.fade('.brr',2400,10);H.pop('.brr',2400);H.to('.brr',[[0,0],[-120,70]],3600,1000);H.fade('.pi',4400,400,true);H.fade('.rad',4800,10);H.pop('.rad',4800);
+  H.fade('.res',7200,10);H.pop('.res',7200);H.hop('.c2',7400,2,8);showRows(H,[1400,4200,7400,8800]);}};
+
+OC.ez={ch:53,tag:'05 · E,Z',color:'#f3cd55',dur:12500,title:'Z = ข้างเดียวกัน · E = คนละข้าง',sub:'เทียบ priority ตาม atomic number',
+facts:[['Priority','อะตอมที่ต่อกับ C ของพันธะคู่: atomic number สูงกว่า = priority สูงกว่า · เท่ากันให้ดูอะตอมถัดไป'],['Z (zusammen)','หมู่ priority สูงของทั้งสองฝั่งอยู่ข้างเดียวกัน'],['E (entgegen)','หมู่ priority สูงอยู่คนละข้าง'],['ข้อควรรู้','cis/trans ดูหมู่ที่เหมือนกัน ส่วน E/Z ดู priority จึงไม่จำเป็นต้องตรงกันเสมอ']],
+svg(){const crown=`<path d="M-14 0 L-14 -14 L-7 -6 L0 -16 L7 -6 L14 -14 L14 0Z" fill="#ffcf4a" stroke="${K}" stroke-width="2"/>`;
+  return `${ambient(503)}
+  ${bondL(170,244,290,244,'','#f4f1ff',6)}${bondL(170,258,290,258,'','#7ad7f0',6)}
+  ${P(170,250,atom('C','#ff8f7a',26),'')}${P(290,250,atom('C','#ff8f7a',26),'')}
+  ${bondL(150,232,110,170)}${bondL(150,268,110,330)}${P(96,150,atom('Br','#c9a0ff',26,16),'')}${P(96,350,atom('H','#f4f1ff',18,13),'')}${P(96,112,crown,'cr1')}
+  <g transform="translate(0,250)"><g class="R"><g transform="translate(0,-250)">${bondL(310,232,350,170)}${bondL(310,268,350,330)}${P(364,150,atom('Cl','#9be7b0',24,16),'')}${P(364,350,atom('H','#f4f1ff',18,13),'')}${P(364,114,crown,'cr2')}</g></g></g>
+  <g class="zl">${tx(230,450,'Z · priority สูงข้างเดียวกัน',20,'middle','#9be7b0',600)}</g><g class="el">${tx(230,450,'E · priority สูงคนละข้าง',20,'middle','#ffcf4a',600)}</g>
+  ${rowsP([['Priority','atomic number สูงกว่า','#ffcf4a'],['Br (35) > H','Cl (17) > H','#c9a0ff'],['Z','ข้างเดียวกัน (zusammen)','#9be7b0'],['E','คนละข้าง (entgegen)','#ff8f7a']])}`},
+play(H){H.fade('.zl,.el',0,10,true);H.pop('.cr1',1200);H.pop('.cr2',1800);H.fade('.zl',2800,300);H.fade('.zl',5800,300,true);
+  H.A('.R',[{transform:'scaleY(1)'},{transform:'scaleY(-1)'}],{t:6000,d:900,o:false,f:'forwards'});H.fade('.el',7100,300);
+  showRows(H,[1000,2000,3000,7300]);}};
+
+/* ---------- 06 Alkynes ---------- */
+OC.triple={ch:61,tag:'06 · พันธะสาม',color:'#e6d46a',dur:12000,title:'พันธะสาม = เชือก 3 เส้น',sub:'1σ + 2π · sp · 180°',
+facts:[['C sp','s + p → 2 sp orbital ทำมุม 180° (linear) · 50% s character'],['C≡C','1σ (sp–sp) + 2π (p–p ตั้งฉากกัน) เมฆ π เป็นทรงกระบอก'],['Ethyne','HC≡CH มี 3σ + 2π · terminal alkyne มี H บน C sp']],
+svg(){return `${ambient(601)}
+  ${P(70,250,atom('H','#f4f1ff',20),'')}${P(390,250,atom('H','#f4f1ff',20),'')}
+  ${bondL(90,250,140,250,'','#f4f1ff',5)}${bondL(320,250,370,250,'','#f4f1ff',5)}
+  ${P(160,250,atomF('C','#8fb8ff',30,{m:'grin'}),'cl')}${P(300,250,atomF('C','#8fb8ff',30,{m:'grin'}),'cr')}
+  <g class="sg">${bondL(190,250,270,250,'','#f4f1ff',7)}</g>
+  <ellipse class="p1" cx="230" cy="250" rx="80" ry="40" fill="none" stroke="#7ad7f0" stroke-width="4"/>
+  <ellipse class="p2" cx="230" cy="250" rx="80" ry="22" fill="none" stroke="#ffcf4a" stroke-width="4" transform="rotate(0)"/>
+  <g class="ang">${tx(230,350,'H–C≡C–H · 180°',22,'middle','#8fb8ff',600)}</g>
+  ${rowsP([['σ 1 เส้น','sp–sp ตามแกน','#f4f1ff'],['π 2 เส้น','p–p ตั้งฉากกัน','#7ad7f0'],['sp · 180°','linear · 50% s','#8fb8ff'],['สั้นที่สุด','C≡C < C=C < C–C','#ffcf4a']])}`},
+play(H){H.fade('.sg,.p1,.p2,.ang',0,10,true);H.pop('.cl,.cr',200,{st:150});H.fade('.sg',1400,400);H.fade('.p1',3000,400);H.fade('.p2',4600,400);
+  H.to('.cl',[[0,0],[12,0]],5400,600);H.to('.cr',[[0,0],[-12,0]],5400,600);H.fade('.ang',6400,10);H.pop('.ang',6400);showRows(H,[1600,3200,6600,8000]);}};
+
+OC.reduce={ch:62,tag:'06 · Reduction',color:'#e6d46a',dur:13500,title:'เลือก reagent = เลือกปลายทาง',sub:'alkyne → alkane · cis · trans',
+facts:[['H₂ + Pt/Pd/Ni','เติม H₂ จนสุด → alkane'],['H₂ + Lindlar','syn-addition หยุดที่ alkene → cis-alkene'],['Na หรือ Li / NH₃(l)','anti-addition → trans-alkene'],['O₃ หรือ KMnO₄','oxidative cleavage ตัดที่ C≡C ได้ carboxylic acid']],
+svg(){return `${ambient(602)}
+  ${P(230,90,`<rect x="-80" y="-24" width="160" height="48" rx="16" fill="#1f2a5c" stroke="#8fb8ff" stroke-width="3"/>`+tx(0,8,'R–C≡C–R',20,'middle','#8fb8ff',600),'src')}
+  <g class="w0">${arrow(200,120,90,250,'','#aab2da')}${P(90,290,chipC(0,0,'Pt → alkane','#f4f1ff'),'')}</g>
+  <g class="w1">${arrow(230,120,230,250,'','#aab2da')}${P(230,290,chipC(0,0,'Lindlar → cis','#9be7b0'),'')}${P(230,380,`<rect x="-40" y="-22" width="80" height="44" rx="12" fill="#9be7b0" ${S}/>`+tx(0,7,'🛑 เบรก',15,'middle','#141a36',600),'brk')}</g>
+  <g class="w2">${arrow(260,120,370,250,'','#aab2da')}${P(370,290,chipC(0,0,'Na/NH₃ → trans','#ffcf4a'),'')}</g>
+  ${rowsP([['H₂ + Pt','→ alkane','#f4f1ff'],['H₂ + Lindlar','→ cis-alkene (syn)','#9be7b0'],['Na / NH₃(l)','→ trans-alkene (anti)','#ffcf4a'],['O₃ / KMnO₄','→ carboxylic acid 2 ตัว','#ff8f7a']])}`},
+play(H){H.fade('.w0,.w1,.w2',0,10,true);H.pop('.src',200);H.fade('.w0',1400,500);H.fade('.w1',3600,500);H.pop('.brk',4200);H.shake('.brk',4800);H.fade('.w2',6200,500);
+  showRows(H,[1800,4000,6600,8400]);}};
+
+OC.hook={ch:63,tag:'06 · Acetylide',color:'#e6d46a',dur:13500,title:'Acetylide = ตะขอต่อโซ่',sub:'NaNH₂ ดึง H แล้วเกี่ยว CH₃Br',
+facts:[['ความเป็นกรด','H บน C sp เป็นกรดอ่อน: ethyne > ethene > ethane (sp > sp² > sp³)'],['NaNH₂','เบสแรง ดึง H⁺ ได้ acetylide anion RC≡C⁻'],['ต่อโซ่','acetylide แทนที่ X ของ CH₃X หรือ 1° RX → alkyne โซ่ยาวขึ้น'],['ข้อควรรู้','internal alkyne ไม่มี H บน C sp · 3° RX ใช้ไม่ได้']],
+svg(){return `${ambient(603)}
+  ${P(90,220,atom('H','#f4f1ff',18,14),'hh')}${P(170,220,atomF('C⁻','#8fb8ff',30,{m:'smile',to:'grin'}),'cc')}
+  ${tx(206,229,'≡C–CH₃',24,'start','#8fb8ff',600)}${bondL(108,220,140,220,'hb','#f4f1ff',5)}${bondL(116,220,140,220,'nb','#9be7b0',5)}
+  ${P(80,90,atomF('NH₂⁻','#c9a0ff',30,{m:'grin'}),'nh')}
+  ${P(170,380,atom('CH₃','#ffcf4a',26,15),'me')}${P(240,380,atom('Br','#ff8f7a',24,15),'br')}${bondL(196,380,216,380,'mb','#f4f1ff',5)}
+  ${P(230,470,tx(0,0,'CH₃–C≡C–CH₃ (2-butyne)',20,'middle','#9be7b0',600),'res')}
+  ${rowsP([['sp > sp² > sp³','ความเป็นกรด','#8fb8ff'],['NaNH₂','ดึง H⁺ → C⁻','#c9a0ff'],['C⁻ + CH₃Br','ต่อโซ่ · Br⁻ หลุด','#ffcf4a'],['ใช้ได้','CH₃X · 1° RX','#9be7b0']])}`},
+play(H){H.fade('.res',0,10,true);H.pop('.cc,.nh,.me,.br',200,{st:150});
+  H.to('.nh',[[0,0],[10,110]],1600,900);H.fade('.hb',2500,300,true);H.to('.hh',[[0,0],[-10,-120]],2600,900);H.to('.nh',[[10,110],[0,0]],2600,900);H.mood('.cc',3200);
+  H.fade('.nb',0,10,true);H.to('.me',[[0,0],[-80,-160]],5000,1000);H.fade('.mb',5000,300,true);H.to('.br',[[0,0],[140,20]],5200,900);H.fade('.nb',6000,300);H.fade('.res',7400,10);H.pop('.res',7400);
+  showRows(H,[1200,3200,6200,8200]);}};
+
+/* ---------- 07 Aromatics ---------- */
+const hexP=(cx,cy,R,c,w=5)=>{let d='';for(let k=0;k<6;k++){const a=-Math.PI/2+k*Math.PI/3;d+=(k?'L':'M')+f1(cx+R*Math.cos(a))+' '+f1(cy+R*Math.sin(a))}return `<path d="${d}Z" fill="#1f2a5c" stroke="${c}" stroke-width="${w}"/>`};
+const hexV=(cx,cy,R,k)=>{const a=-Math.PI/2+k*Math.PI/3;return [f1(cx+R*Math.cos(a)),f1(cy+R*Math.sin(a))]};
+OC.huckel={ch:71,tag:'07 · Aromatic',color:'#f0a860',dur:13000,title:'Aromatic = วง π ที่ครบและพอดี',sub:'Hückel’s rule: π e⁻ = 4n + 2',
+facts:[['เงื่อนไข','cyclic · planar · ทุกอะตอมในวงมี p orbital'],['Hückel’s rule','π e⁻ = 4n + 2 (n = 0, 1, 2, …) → จำนวนคู่เป็นเลขคี่'],['benzene','π e⁻ 6 → n = 1 → aromatic'],['cyclobutadiene','π e⁻ 4 → n = ½ → not aromatic']],
+svg(){const cx=200,cy=215;
+  return `${ambient(701)}
+  ${hexP(cx,cy,92,'#f0a860')}<circle cx="${cx}" cy="${cy}" r="54" fill="none" stroke="#f0a860" stroke-width="3" stroke-dasharray="8 7"/>
+  ${P(cx,cy,[0,1,2,3,4,5].map(k=>{const a=k*Math.PI/3;return `<g transform="translate(${f1(54*Math.cos(a))},${f1(54*Math.sin(a))})">${eD('','#7ad7f0')}</g>`}).join(''),'spin')}
+  ${P(cx,345,tx(0,0,'π e⁻ = 6 → n = 1 ✓',24,'middle','#9be7b0',600),'ok1')}
+  <g class="cb"><rect x="135" y="390" width="70" height="70" rx="6" fill="#1f2a5c" stroke="#aab2da" stroke-width="4"/>
+  ${[[135,390],[205,390],[205,460],[135,460]].map(([x,y])=>P(x,y,eD('','#ff8f7a'),'')).join('')}
+  ${tx(300,433,'4 e⁻ → n = ½ ✗',20,'middle','#ff8f7a',600)}</g>
+  ${rowsP([['cyclic · planar','ทุกอะตอมมี p orbital','#f0a860'],['4n + 2','π e⁻ = 2, 6, 10, …','#7ad7f0'],['benzene','6 e⁻ · n = 1 ✓','#9be7b0'],['cyclobutadiene','4 e⁻ · n = ½ ✗','#ff8f7a']])}`},
+play(H){H.fade('.ok1,.cb',0,10,true);H.A('.spin',[{transform:'rotate(0deg)'},{transform:'rotate(360deg)'}],{t:600,d:4200,i:3,e:'linear',c:'add',f:'none'});
+  H.fade('.ok1',3600,10);H.pop('.ok1',3600);H.fade('.cb',6600,400);H.shake('.cb',7400);showRows(H,[1000,2400,3800,6800]);}};
+
+OC.eas={ch:72,tag:'07 · EAS',color:'#f0a860',dur:14000,title:'EAS = เปลี่ยนตัวผู้เล่น',sub:'E⁺ เข้าแทน H · วงยัง aromatic',
+facts:[['benzene = Nu','เมฆ π เหนือ–ใต้วงให้ e⁻ แก่ electrophile (Y⁺)'],['ขั้น 1 (slow)','ได้ carbocation intermediate · resonance 3 แบบ'],['ขั้น 2 (fast)','base ดึง H⁺ จาก C ที่มี Y · e⁻ กลับเข้าวง'],['ทำไม substitution','product ที่ยังเป็น aromatic เสถียรกว่า addition']],
+svg(){const cx=200,cy=300,[tx0,ty0]=hexV(cx,cy,86,0);
+  return `${ambient(702)}
+  ${hexP(cx,cy,86,'#f0a860')}<circle class="ar" cx="${cx}" cy="${cy}" r="50" fill="none" stroke="#f0a860" stroke-width="3"/><circle class="ar2" cx="${cx}" cy="${cy}" r="50" fill="none" stroke="#9be7b0" stroke-width="3"/>
+  ${P(cx,cy+8,tx(0,0,'+',44,'middle','#ffcf4a',600),'plus')}
+  ${bondL(tx0,ty0,tx0-30,ty0-40,'bh','#f4f1ff',5)}${bondL(tx0,ty0,tx0+40,ty0-40,'by','#ff8f7a',5)}${P(tx0-44,ty0-58,atom('H','#f4f1ff',20),'hh')}
+  ${P(400,130,atomF('Y⁺','#ff8f7a',30,{m:'grin'}),'yy')}
+  ${P(60,120,atomF(':B','#c9a0ff',28,{m:'smile',to:'grin'}),'bb')}
+  ${P(200,480,tx(0,0,'C₆H₅–H + Y⁺ → C₆H₅–Y + H⁺',20,'middle','#9be7b0',600),'eq')}
+  ${rowsP([['benzene = Nu','π e⁻ เหนือ–ใต้วง','#7ad7f0'],['ขั้น 1 · slow','ได้ carbocation','#ffcf4a'],['ขั้น 2 · fast','base ดึง H⁺','#c9a0ff'],['substitution','aromatic เสถียรกว่า','#9be7b0']])}`},
+play(H){H.fade('.plus,.eq,.by,.ar2',0,10,true);H.pop('.yy',200);H.fade('.by',2700,300);H.pop('.bb',400);
+  H.to('.yy',[[0,0],[-140,40]],1800,1000);H.fade('.ar',2600,400,true);H.fade('.plus',2800,10);H.pop('.plus',2800);
+  H.to('.bb',[[0,0],[70,40]],5000,900);H.to('.hh',[[0,0],[-60,-70]],6000,900);H.to('.bb',[[70,40],[10,-40]],6000,900);H.fade('.bh',6000,300,true);
+  H.fade('.plus',6600,300,true);H.fade('.ar2',6800,500);H.fade('.eq',8200,10);H.pop('.eq',8200);showRows(H,[1000,2800,6200,8400]);}};
+
+OC.director={ch:73,tag:'07 · หมู่แทนที่',color:'#f0a860',dur:14500,title:'หมู่แทนที่ = เจ้าบ้านชี้ที่นั่ง',sub:'ให้ e⁻ → o/p เร็ว · ดึง e⁻ → meta ช้า',
+facts:[['หมู่ให้ e⁻','–OH, –NH₂, –OR, –CH₃ → เร็วกว่า benzene · เข้า ortho/para'],['หมู่ดึง e⁻','–NO₂, –CN, –CHO, –COOH, –SO₃H → ช้ากว่า · เข้า meta'],['halogen','ดึง e⁻ (inductive) จึงช้าลง แต่ยังเข้า ortho/para'],['อัตรา nitration','–OH 1000 · benzene 1 · –Cl 0.033 · –NO₂ 6 × 10⁻⁸']],
+svg(){const cx=200,cy=290,R=80,[gx,gy]=hexV(cx,cy,R,0);
+  const mk=(k,c,cls)=>P(...hexV(cx,cy,R+44,k),`<circle r="24" fill="${c}" stroke="#141a36" stroke-width="2.5"/>`+tx(0,6,['','o','m','p','m','o'][k],18,'middle','#141a36',600),cls);
+  return `${ambient(703)}
+  ${hexP(cx,cy,R,'#f0a860')}<circle cx="${cx}" cy="${cy}" r="46" fill="none" stroke="#f0a860" stroke-width="3"/>
+  ${bondL(gx,gy,gx,gy-40,'','#f4f1ff',5)}
+  ${P(gx,gy-66,atomF('OH','#9be7b0',28,{m:'grin'}),'ga')}${P(gx,gy-66,atomF('NO₂','#ff8f7a',28,{m:'grin'}),'gb')}
+  ${mk(1,'#9be7b0','op')}${mk(5,'#9be7b0','op')}${mk(3,'#9be7b0','op')}${mk(2,'#ff8f7a','mm')}${mk(4,'#ff8f7a','mm')}
+  ${P(cx,470,tx(0,0,'ให้ e⁻ → ortho / para · เร็วขึ้น',20,'middle','#9be7b0',600),'ta')}${P(cx,470,tx(0,0,'ดึง e⁻ → meta · ช้าลง',20,'middle','#ff8f7a',600),'tb')}
+  ${rowsP([['หมู่ให้ e⁻','–OH –NH₂ –CH₃ → o/p','#9be7b0'],['หมู่ดึง e⁻','–NO₂ –CN –CHO → m','#ff8f7a'],['halogen','ช้าลง แต่ o/p','#ffcf4a'],['nitration','–OH ×1000 · –NO₂ ×6×10⁻⁸','#7ad7f0']])}`},
+play(H){H.fade('.gb,.op,.mm,.ta,.tb',0,10,true);H.pop('.ga',200);H.fade('.op',1200,10);H.pop('.op',1200,{st:200});H.fade('.ta',2200,400);
+  H.fade('.ga,.op,.ta',6000,300,true);H.fade('.gb',6300,10);H.pop('.gb',6300);H.fade('.mm',7200,10);H.pop('.mm',7200,{st:200});H.fade('.tb',8000,400);
+  showRows(H,[1400,7400,9600,11000]);}};
+
+/* ---------- 08 สรุปรวม ---------- */
+OC.bridge={ch:81,tag:'สรุป · 3 ตระกูล',color:'#d9b48a',dur:12500,title:'เดี่ยว–คู่–สาม = สะพาน 1–2–3 เลน',sub:'alkane · alkene · alkyne',
+facts:[['Alkane','CₙH₂ₙ₊₂ · sp³ · 109.5° · σ ล้วน · ทำปฏิกิริยายาก'],['Alkene','CₙH₂ₙ · sp² · 120° · 1σ + 1π · หมุนรอบ C=C ไม่ได้'],['Alkyne','CₙH₂ₙ₋₂ · sp · 180° · 1σ + 2π · terminal เป็นกรดอ่อน'],['ทั้ง 3','nonpolar · van der Waals · เบากว่าน้ำ']],
+svg(){const row=(y,n,lab,sub,c,cls)=>`<g class="${cls}">${P(90,y,atomF('C','#8fb8ff',26,{m:'grin'}),'')}${P(250,y,atomF('C','#8fb8ff',26,{m:'grin'}),'')}
+    ${n>=1?bondL(118,y,222,y,'','#f4f1ff',6):''}${n>=2?bondL(118,y-14,222,y-14,'','#7ad7f0',4):''}${n>=3?bondL(118,y+14,222,y+14,'','#ffcf4a',4):''}
+    ${tx(300,y-4,lab,22,'start',c,600)}${tx(300,y+24,sub,16,'start','#aab2da',500)}</g>`;
+  return `${ambient(801)}${row(150,1,'Alkane','sp³ · 109.5°','#f4f1ff','r1')}${row(290,2,'Alkene','sp² · 120°','#7ad7f0','r2')}${row(430,3,'Alkyne','sp · 180°','#ffcf4a','r3')}
+  ${rowsP([['Alkane','CₙH₂ₙ₊₂ · σ ล้วน','#f4f1ff'],['Alkene','CₙH₂ₙ · 1σ + 1π','#7ad7f0'],['Alkyne','CₙH₂ₙ₋₂ · 1σ + 2π','#ffcf4a'],['π = เลนเสริม','reagent เข้าทำ addition','#9be7b0']])}`},
+play(H){H.fade('.r1,.r2,.r3',0,10,true);H.fade('.r1',300,500);H.fade('.r2',2600,500);H.fade('.r3',4900,500);showRows(H,[800,3100,5400,7600]);}};
+
+OC.rxkind={ch:82,tag:'สรุป · ประเภทปฏิกิริยา',color:'#d9b48a',dur:12500,title:'แลก · เติม · กำจัด · ย้าย',sub:'ประเภทปฏิกิริยาเคมีอินทรีย์',
+facts:[['Substitution','A–B + C–D → A–C + B–D · ด้วย Nu⁻, E⁺ หรือ radical'],['Addition','เติมที่พันธะ π · ไม่อิ่มตัว → อิ่มตัว'],['Elimination','กำจัดโมเลกุลเล็ก (HX, H₂O) → ได้พันธะ π'],['Redox · อื่นๆ','oxidation +O/−H · reduction −O/+H · rearrangement · polymerization']],
+svg(){const k=[['แลก','substitution','#7ad7f0'],['เติม','addition','#9be7b0'],['กำจัด','elimination','#ff8f7a'],['+O / −H','oxidation','#ffcf4a']];
+  return `${ambient(802)}${k.map(([a,b,c],i)=>{const x=110+(i%2)*200,y=i<2?190:370;return P(x,y,`<rect x="-80" y="-60" width="160" height="120" rx="22" fill="#1f2a5c" stroke="${c}" stroke-width="4"/>`+tx(0,-6,a,28,'middle',c,600)+tx(0,30,b,17,'middle','#f4f1ff',500),`kk k${i}`)}).join('')}
+  ${rowsP([['Substitution','R–Cl + OH⁻ → R–OH + Cl⁻','#7ad7f0'],['Addition','C=C + HX → C–C','#9be7b0'],['Elimination','C–C → C=C + HX','#ff8f7a'],['Redox','KMnO₄ ออกซิไดซ์ · LiAlH₄ รีดิวซ์','#ffcf4a']])}`},
+play(H){H.fade('.kk',0,10,true);[0,1,2,3].forEach(i=>{H.fade(`.k${i}`,300+i*1900,10);H.pop(`.k${i}`,300+i*1900);});showRows(H,[700,2600,4500,6400]);}};
+
+OC.arrows={ch:83,tag:'สรุป · ลูกศร e⁻',color:'#d9b48a',dur:13500,title:'ลูกศร = ทิศที่ e⁻ ไหล',sub:'เต็มหัว = คู่ · หัวเดียว = ตัวเดียว',
+facts:[['Heterolytic','อะตอม EN สูงได้ e⁻ ทั้งคู่ → cation + anion · ลูกศรเต็มหัว'],['Homolytic','แยกอะตอมละ 1 ตัว → radical · ลูกศรหัวเดียว (fishhook)'],['Stepwise','ผ่าน intermediate เช่น H₂C=CH₂ + HBr ผ่าน carbocation'],['Concerted','ขั้นเดียว เช่น OH⁻ + CH₃Br (backside attack)']],
+svg(){const pair=(y,cls,lab,c)=>`<g class="${cls}">${P(110,y,atom('A','#8fb8ff',26),'')}${P(290,y,atom('B','#ff8f7a',26),'')}${P(190,y-8,eD('','#7ad7f0'),`e1${cls}`)}${P(210,y+8,eD('','#7ad7f0'),`e2${cls}`)}${tx(200,y+64,lab,18,'middle',c,600)}</g>`;
+  return `${ambient(803)}${pair(180,'he','heterolytic → A⁺ + B⁻','#ff8f7a')}${pair(380,'ho','homolytic → A• + B•','#9be7b0')}
+  ${rowsP([['ลูกศรเต็มหัว','e⁻ 1 คู่ · polar','#ff8f7a'],['fishhook','e⁻ 1 ตัว · radical','#9be7b0'],['stepwise','ผ่าน intermediate','#7ad7f0'],['concerted','ขั้นเดียว · backside attack','#ffcf4a']])}`},
+play(H){H.fade('.he,.ho',0,10,true);H.fade('.he',300,400);H.to('.e1he',[[0,0],[78,0]],1400,900);H.to('.e2he',[[0,0],[58,0]],1400,900);
+  H.fade('.ho',3800,400);H.to('.e1ho',[[0,0],[-58,0]],4800,900);H.to('.e2ho',[[0,0],[58,0]],4800,900);showRows(H,[1200,4600,7000,8800]);}};
+
+/* ---------- start & end ---------- */
+OC.start={ch:0,tag:'เริ่มต้น',color:'#ffcf4a',dur:9000,title:'Orchem Squad',sub:'เคมีอินทรีย์ บท 1–7 + สรุปรวม เล่าด้วยตัวละครเคลื่อนไหว',
+facts:[['01','บทนำ: พันธะ EN hybridization แรงระหว่างโมเลกุล กรด–เบส formal charge'],['02','การจำแนกและเรียกชื่อ: หมู่ฟังก์ชัน IUPAC benzene'],['03','ปฏิกิริยา: การแตกพันธะ intermediates Nu/E กลไก'],['04–07','Alkanes · Alkenes · Alkynes · Aromatics'],['สรุป','ทบทวน alkane–alkyne และปฏิกิริยา']],
+svg(){const cs=['#ffb36b','#b6d96a','#d39bff','#6fd6c9','#ff8f7a','#8fb8ff'];
+  return `${ambient(1)}<text class="ttl" x="400" y="130" text-anchor="middle" style="font-family:var(--display);font-size:76px;font-weight:600;fill:#ffcf4a">Orchem Squad</text>
+  ${label(400,180,'Organic Chemistry · บท 1–7 + สรุป',22)}
+  ${cs.map((c,i)=>P(150+i*100,320,atomF(['C','N','O','Br','H','Cl'][i],c,34,{m:'grin'}),'pa')).join('')}`},
+play(H){H.from('.ttl',0,-50,100,800);H.fade('.ttl',100,500);H.pop('.pa',700,{st:150});H.A('.pa',[{transform:'translateY(0px)'},{transform:'translateY(-16px)',offset:.5},{transform:'translateY(0px)'}],{t:2400,d:500,i:3,st:90,c:'add',f:'none'});}};
+OC.end={ch:7,tag:'จบ',color:'#ffcf4a',dur:8000,title:'THE END',sub:'ครบ 7 บท + สรุปรวม',
+facts:[['ต่อไป','เปิดแท็บ Explore เพื่อลองเล่นเอง หรือแท็บ สอบ เพื่อทดสอบตัวเอง'],['ทบทวน','แผนที่รวม ช่วยเชื่อมเรื่องข้ามบท']],
+svg(){return `${ambient(7)}<text class="ttl" x="400" y="160" text-anchor="middle" style="font-family:var(--display);font-size:72px;font-weight:600;fill:#ffcf4a">THE END</text>
+  ${['01 Intro','02 Names','03 Reactions','04 Alkanes','05 Alkenes','06 Alkynes','07 Aromatics','สรุปรวม'].map((t,i)=>chip(160+(i%3)*240,290+Math.floor(i/3)*66,t,'cc')).join('')}`},
+play(H){H.from('.ttl',0,-50,100,800);H.fade('.ttl',100,500);H.pop('.cc',900,{st:150});}};
+
+const SC=[OC.start,OC.share,OC.en,OC.latte,OC.iupac,OC.fg,OC.omp,OC.cleave,OC.cation,OC.nuE,OC.newman,OC.chain,OC.chair,OC.markov,OC.perox,OC.ez,OC.triple,OC.reduce,OC.hook,OC.huckel,OC.eas,OC.director,OC.bridge,OC.rxkind,OC.arrows,OC.end];
+const CHN={0:'เริ่ม',7:'จบ',11:'C ชอบแชร์',12:'Electronegativity',13:'Hybridization',21:'IUPAC',22:'หมู่ฟังก์ชัน',23:'Benzene o/m/p',31:'การแตกพันธะ',32:'Intermediates',33:'Nu & E',41:'Conformation',42:'Halogenation',43:'Cyclohexane',51:'Markovnikov',52:'Peroxide effect',53:'E,Z',61:'พันธะสาม',62:'Reduction',63:'Acetylide',71:'Hückel',72:'EAS',73:'หมู่แทนที่',81:'3 ตระกูล',82:'ประเภทปฏิกิริยา',83:'ลูกศร e⁻'};
+const LEC=[[0],[11,12,13],[21,22,23],[31,32,33],[41,42,43],[51,52,53],[61,62,63],[71,72,73],[81,82,83],[7]];
+const LN=['เริ่ม','01','02','03','04','05','06','07','สรุป','จบ'];
+const LS=['','Intro','Names','Reactions','Alkanes','Alkenes','Alkynes','Aromatics','Review',''];
+const LT=['','บทนำอินทรีย์เคมี','การจำแนกและเรียกชื่อสารอินทรีย์','ปฏิกิริยาของสารอินทรีย์','แอลเคน (Alkanes)','แอลคีน (Alkenes)','แอลไคน์ (Alkynes)','อะโรมาติก (Aromatics)','สรุปรวม Alkane–Alkyne & ปฏิกิริยา',''];
+const LC=['#ffcf4a','#ff9a8a','#ffb070','#f3cd55','#c5d86a','#7fd8c6','#8fb8ff','#c9a0ff','#d9b48a','#ffcf4a'];
+const lecOf=c=>LEC.findIndex(a=>a.includes(c));
+for(let l=8;l>=1;l--){
+  const k=SC.findIndex(x=>lecOf(x.ch)===l);if(k<0)continue;
+  const topics=LEC[l].map(c=>[CHN[c],SC.filter(x=>x.ch===c).length]);
+  const n=topics.reduce((a,t)=>a+t[1],0);
+  SC.splice(k,0,{ch:LEC[l][0],cover:true,tag:`บท ${LN[l]}`,color:LC[l],dur:6500,title:`${LN[l]} · ${LS[l]}`,sub:LT[l],
+   facts:[['บทนี้มี',`${n} ฉาก`],...topics.map(([t,c])=>[t,`${c} ฉาก`])],
+   svg(){
+     return `${ambient(600+l)}
+     <text x="400" y="150" text-anchor="middle" style="font-family:var(--display);font-size:120px;font-weight:600;fill:${LC[l]}" class="big">${LN[l]}</text>
+     <g class="st">${tx(400,200,LT[l],28,'middle','#f4f1ff',600)}</g>
+     ${topics.map(([t,c],j)=>chip(400,262+j*54,t,`tc`)).join('')}
+     ${P(110,380,`<g transform="scale(.7)">${capsule(LC[l],'#f4f1ff',{m:'grin'})}</g>`,'cv')}
+     ${P(690,380,`<g transform="scale(.75)">${antibody(LC[l],0,{m:'grin'})}</g>`,'cv')}`;
+   },
+   play(H){H.A('.big',[{transform:'scale(.4)',opacity:0},{transform:'scale(1.08)',opacity:1,offset:.7},{transform:'scale(1)',opacity:1}],{t:200,d:700,e:'ease-out'});
+     H.fade('.st',800,500);H.A('.tc',[{transform:'translateY(16px)',opacity:0},{transform:'translateY(0px)',opacity:1}],{t:1300,d:450,st:250});
+     H.pop('.cv',600,{st:200});H.bob('.cv',1600,8,1200);}});
+}
+{const q=new URLSearchParams(location.search),l=+q.get('lec');
+ if(l>=1&&l<=8){const keep=SC.filter(x=>lecOf(x.ch)===l);SC.length=0;SC.push(...keep);document.documentElement.classList.add('embed');}}
+
+/* ---------- engine ---------- */
+const stage=document.getElementById('stage'),wrap=document.getElementById('wrap'),card=document.getElementById('card');
+const prog=document.getElementById('prog'),playBtn=document.getElementById('play'),dots=document.getElementById('dots'),count=document.getElementById('count');
+const reduce=false; // the viewer asked for motion: play even when the device has Reduce Motion on
+const ICON_PAUSE='<svg viewBox="0 0 24 24" fill="currentColor"><rect x="6" y="5" width="4" height="14" rx="1.5"/><rect x="14" y="5" width="4" height="14" rx="1.5"/></svg>';
+const ICON_PLAY='<svg viewBox="0 0 24 24" fill="currentColor"><path d="M8 5.5v13a1 1 0 0 0 1.5.86l10.5-6.5a1 1 0 0 0 0-1.72L9.5 4.64A1 1 0 0 0 8 5.5z"/></svg>';
+let cur=0,anims=[],progA=null,playing=!reduce,curEl=null;
+
+const ADD_OK=(()=>{try{const d=document.createElement('div');const a=d.animate([{opacity:0},{opacity:1}],{duration:1,composite:'add'});const ok=a.effect&&a.effect.composite==='add';a.cancel();return ok}catch(e){return false}})();
+function helpers(root,list,seed){
+  const R=rng(seed);
+  const q=s=>typeof s==='string'?[...root.querySelectorAll(s)]:(s instanceof Element?[s]:[...s]);
+  const A=(s,kf,o={})=>{q(s).forEach((el,i)=>{if(o.o!==false){el.style.transformBox='fill-box';el.style.transformOrigin=o.o||'center'}
+    const opt={duration:o.d||600,delay:(o.t||0)+(o.st||0)*i,easing:o.e||'ease',iterations:o.i||1,fill:o.f||'both',direction:o.dir||'normal'};
+    if(o.c==='add'&&!ADD_OK)return;
+    if(o.c)opt.composite=o.c;
+    try{const a=el.animate(kf,opt);list.push(a)}catch(e){}})};
+  const H={A,
+    each:(s,fn)=>q(s).forEach((el,i)=>fn(el,i,R)),
+    pop:(s,t,o={})=>A(s,[{transform:'scale(0)',opacity:0},{transform:'scale(1.12)',opacity:1,offset:.7},{transform:'scale(1)',opacity:1}],{t,d:o.d||520,e:'ease-out',st:o.st,o:o.o}),
+    fade:(s,t,d=500,out=false)=>A(s,out?[{opacity:1},{opacity:0}]:[{opacity:0},{opacity:1}],{t,d,f:out?'forwards':'both'}),
+    from:(s,dx,dy,t,d,e)=>A(s,[{transform:`translate(${dx}px,${dy}px)`},{transform:'translate(0px,0px)'}],{t,d,e:e||'cubic-bezier(.2,.8,.3,1)'}),
+    to:(s,pts,t,d,e,f='forwards')=>A(s,pts.map(p=>{const k={transform:`translate(${p[0]}px,${p[1]}px)${p[3]!=null?` scale(${p[3]})`:''}`};if(p[2]!=null)k.offset=p[2];return k}),{t,d,e:e||'ease-in-out',f}),
+    bob:(s,t=0,amp=6,d=1400)=>A(s,[{transform:'translateY(0px)'},{transform:`translateY(${-amp}px)`}],{t,d,i:Infinity,dir:'alternate',e:'ease-in-out',c:'add',f:'none'}),
+    shake:(s,t,d=700)=>A(s,[0,-9,9,-7,7,-3,0].map(x=>({transform:`translateX(${x}px)`})),{t,d,c:'add',f:'none'}),
+    hop:(s,t,n=3,h=14)=>A(s,[{transform:'translateY(0px)'},{transform:`translateY(${-h}px)`,offset:.5},{transform:'translateY(0px)'}],{t,d:420,i:n,c:'add',f:'none',e:'ease-in-out'}),
+    dash:(s,a,b,t,d)=>A(s,[{strokeDashoffset:a},{strokeDashoffset:b}],{t,d,e:'ease-out'}),
+    mood:(s,t,back=false)=>q(s).forEach(el=>{
+      const ma=el.querySelectorAll('.m-a,.b-a'),mb=el.querySelectorAll('.m-b,.b-b');
+      A(ma,back?[{opacity:0},{opacity:1}]:[{opacity:1},{opacity:0}],{t,d:200,f:'forwards'});
+      A(mb,back?[{opacity:1},{opacity:0}]:[{opacity:0},{opacity:1}],{t,d:200,f:'forwards'});
+    })};
+  return H;
+}
+function fitBanners(root){
+  root.querySelectorAll('.ban').forEach(g=>{const t=g.querySelector('.ban-t'),r=g.querySelector('.ban-r');try{const b=t.getBBox();r.setAttribute('x',f1(b.x-18));r.setAttribute('y',f1(b.y-9));r.setAttribute('width',f1(b.width+36));r.setAttribute('height',f1(b.height+18))}catch(e){}});
+}
+const TRANS=[
+  {in:[{clipPath:'circle(0% at 50% 50%)'},{clipPath:'circle(75% at 50% 50%)'}],out:[{opacity:1},{opacity:.4}]},
+  {in:[{transform:'translateX(100%)'},{transform:'translateX(0)'}],out:[{transform:'translateX(0)',opacity:1},{transform:'translateX(-35%)',opacity:0}]},
+  {in:[{transform:'scale(1.35)',opacity:0},{transform:'scale(1)',opacity:1}],out:[{transform:'scale(1)',opacity:1},{transform:'scale(.82)',opacity:0}]},
+  {in:[{clipPath:'inset(0 100% 0 0 round 20px)'},{clipPath:'inset(0 0 0 0 round 20px)'}],out:[{opacity:1},{opacity:.5}]},
+  {in:[{transform:'translateY(100%)'},{transform:'translateY(0)'}],out:[{transform:'translateY(0)',opacity:1},{transform:'translateY(-25%)',opacity:0}]}
+];
+const GL=['covalent bond','electronegativity','hybridization','sp³','sp²','lone pair','formal charge','van der Waals','H-bond','IUPAC','ortho','meta','para','radical','carbocation','carbanion','nucleophile','electrophile','homolytic','heterolytic','fishhook','staggered','eclipsed','axial','equatorial','chair','boat','Markovnikov','anti-Markovnikov','peroxide','Lindlar','acetylide','enol','syn','anti','initiation','propagation','termination','concerted','polar covalent','nonpolar covalent','ionic','Wöhler','urea','isomer','zusammen','entgegen','priority','oxidative cleavage','carboxylic acid','alkane','alkene','alkyne'];
+const NOTENZ=/^(phase|disease|release|base|increase|decrease|database|case|purchase|vase)$/i;
+const escR=t=>t.replace(/[.*+?^${}()|[\]\\]/g,'\\$&');
+const HLRX=new RegExp('(^|[^A-Za-z0-9])(?:'+
+  '(ใช้(?:ไป)?\\s?\\d*\\s?ATP)'+
+  '|(ได้\\s?\\d*\\s?(?:ATP|NADH|FADH2|GTP|CO2))'+
+  '|(\\d{2},\\s?X+Y*(?:,\\s?\\+\\d+)?)'+
+  '|((?:[A-Za-z0-9-]+ )?[A-Za-z0-9-]{3,}ase)'+
+  '|('+GL.slice().sort((a,b)=>b.length-a.length).map(escR).join('|')+')'+
+  '|(\\d+(?:[.,]\\d+)?(?:\\s?[:/×–-]\\s?\\d+(?:[.,]\\d+)?)*(?:\\s?(?:kcal\\/mol|kJ\\/mol|nm|ng\\/dL|%|°C|CFU\\/ml|ซม\\.|คู่|แท่ง|โมเลกุล|ชนิด|ขั้นตอน|วัน|ปี|พันธะ|ATP|NADH|FADH2|CO2|GTP|H\\+))?)'+
+  ')(?![A-Za-z0-9])','gi');
+const GLRX=new RegExp('(^|[^A-Za-z0-9])('+GL.slice().sort((a,b)=>b.length-a.length).map(escR).join('|')+')(?![A-Za-z0-9])','gi');
+const glo1=t=>t.replace(GLRX,(m,pre,g)=>pre+`<span class="kw">${g}</span>`);
+function hl(t){return t.replace(HLRX,(m,pre,use,gain,kar,enz,glo,num)=>{
+  if(use)return pre+`<span class="use">${use}</span>`;
+  if(gain)return pre+`<span class="gain">${gain}</span>`;
+  if(kar)return pre+`<span class="num">${kar}</span>`;
+  if(glo)return pre+`<span class="kw">${glo}</span>`;
+  if(enz){const last=enz.split(' ').pop();return NOTENZ.test(last)||/phase$/i.test(last)?pre+glo1(enz):pre+`<span class="ez">${enz}</span>`}
+  if(num)return pre+`<span class="num">${num}</span>`;
+  return m;})}
+function renderCard(s,dir){
+  card.style.setProperty('--c',s.color);
+  const lec=lecOf(s.ch),sib=SC.map((x,k)=>lecOf(x.ch)===lec?k:-1).filter(k=>k>=0),pos=sib.indexOf(cur)+1;
+  let lastC=-1,items='';sib.forEach((k,j)=>{const c=SC[k].ch;if(LEC[lec].length>1&&c!==lastC&&!SC[k].cover){items+=`<div class="grp">${CHN[c]}</div>`}lastC=SC[k].cover?-1:c;items+=`<button class="tp" data-k="${k}" aria-current="${k===cur}"><span class="sn">${SC[k].cover?'★':j}</span>${SC[k].cover?'ภาพรวมบท':SC[k].title}</button>`});
+  const subs=sib.length>1?`<div class="subs"><div class="subs-h">หัวข้อย่อยในบท ${LN[lec]} <b>${pos} / ${sib.length}</b></div><div class="subs-l">${items}</div></div>`:'';
+  card.innerHTML=`${lec>0&&lec<LN.length-1?`<div class="chap"><b style="color:${LC[lec]}">บท ${LN[lec]}</b> · ${LT[lec]}</div>`:''}${subs}<span class="tag">${s.tag}</span><h2>${s.title}</h2><p class="sub">${s.sub}</p><dl class="facts">${s.facts.map(([a,b])=>`<div class="f"><dt>${a}</dt><dd>${hl(b)}</dd></div>`).join('')}</dl><div class="legend"><span class="kw">คำสำคัญ</span><span class="ez">enzyme</span><span class="num">ตัวเลข/สัดส่วน</span><span class="use">ใช้ไป</span><span class="gain">ได้</span></div>`;
+  if(!reduce){
+    card.querySelector('h2').animate([{transform:`translateY(14px)`,opacity:0},{transform:'none',opacity:1}],{duration:500,easing:'cubic-bezier(.2,.8,.3,1)',fill:'both'});
+    card.querySelectorAll('.f').forEach((f,i)=>f.animate([{transform:'translateX(18px)',opacity:0},{transform:'none',opacity:1}],{duration:450,delay:250+i*140,easing:'ease-out',fill:'both'}));
+  }
+}
+function setPlayIcon(){[playBtn,document.getElementById('fplay')].forEach(b=>{b.innerHTML=playing?ICON_PAUSE:ICON_PLAY;b.setAttribute('aria-label',playing?'หยุดชั่วคราว':'เล่น')})}
+function show(i,dir=1){
+  i=(i+SC.length)%SC.length;cur=i;
+  const oldAnims=anims;oldAnims.forEach(a=>{try{a.pause()}catch(e){}});anims=[];
+  if(progA){progA.onfinish=null;progA.cancel()}
+  const s=SC[i],old=curEl;
+  const el=document.createElement('div');el.className='scene';
+  el.innerHTML=`<svg viewBox="0 0 800 500" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">${s.svg()}</svg>`;
+  stage.appendChild(el);curEl=el;
+  fitBanners(el);
+  const H=helpers(el,anims,i*31+7);
+  // life: blinking + glancing + ambient drift
+  el.querySelectorAll('.eyes').forEach(e=>H.A(e,[{transform:'scaleY(1)'},{transform:'scaleY(1)',offset:.92},{transform:'scaleY(.1)',offset:.96},{transform:'scaleY(1)'}],{d:2600+Math.random()*2200,t:Math.random()*1200,i:Infinity,f:'none'}));
+  el.querySelectorAll('.pupils').forEach(p=>H.A(p,[{transform:'translateX(0px)'},{transform:'translateX(1.8px)',offset:.3},{transform:'translateX(-1.8px)',offset:.7},{transform:'translateX(0px)'}],{d:4200+Math.random()*1500,t:Math.random()*2000,i:Infinity,f:'none'}));
+  el.querySelectorAll('.amb').forEach((a,k)=>H.A(a,[{transform:'translate(0px,0px)'},{transform:`translate(${(k%2?1:-1)*14}px,-18px)`}],{d:3000+k*400,i:Infinity,dir:'alternate',e:'ease-in-out',f:'none'}));
+  s.play(H);
+  if(old){
+    const t=TRANS[i%TRANS.length];
+    const kill=()=>{oldAnims.forEach(a=>{try{a.cancel()}catch(e){}});old.remove()};
+    if(reduce){kill()}else{
+      const ao=old.animate(t.out,{duration:650,easing:'cubic-bezier(.6,0,.4,1)',fill:'forwards'});ao.onfinish=kill;
+      el.animate(t.in,{duration:800,easing:'cubic-bezier(.2,.8,.2,1)',fill:'backwards'});
+    }
+  }
+  if(reduce){anims.forEach(a=>{const it=a.effect.getTiming().iterations;if(it===Infinity)a.cancel();else a.finish()})}
+  window.__dbg={finish:()=>anims.forEach(a=>{try{a.effect.getTiming().iterations===Infinity?a.cancel():a.finish()}catch(e){}})};
+  progA=prog.animate([{transform:'scaleX(0)'},{transform:'scaleX(1)'}],{duration:s.dur,fill:'forwards'});
+  progA.onfinish=()=>{if(!playing)return;if(cur<SC.length-1)show(cur+1);else{playing=false;setPlayIcon()}};
+  if(reduce)progA.finish();
+  if(!playing&&!reduce){anims.forEach(a=>a.pause());progA.pause()}
+  renderCard(s,dir);
+  count.textContent=`ฉาก ${i+1} / ${SC.length}`;
+  [...dots.children].forEach(d=>d.setAttribute('aria-current',+d.dataset.l===lecOf(s.ch)?'true':'false'));
+  stage.setAttribute('aria-label',`ฉาก ${i+1}: ${s.title}`);
+}
+function setPlaying(p){
+  playing=p;setPlayIcon();
+  if(reduce)return;
+  if(p){
+    if(progA&&progA.playState==='finished'){show(cur<SC.length-1?cur+1:0);return}
+    anims.forEach(a=>{if(a.playState==='paused')a.play()});if(progA&&progA.playState==='paused')progA.play();
+  }else{anims.forEach(a=>{if(a.playState==='running')a.pause()});if(progA&&progA.playState==='running')progA.pause()}
+}
+card.addEventListener('click',e=>{const b=e.target.closest('.tp');if(!b)return;const k=+b.dataset.k;if(k===cur)return;if(!reduce){playing=true;setPlayIcon()}show(k,k>cur?1:-1)});
+LN.forEach((n,l)=>{const k=SC.findIndex(x=>lecOf(x.ch)===l);if(k<0)return;const cnt=SC.filter(x=>lecOf(x.ch)===l).length;const b=document.createElement('button');b.className='chap-b';b.dataset.l=l;b.style.setProperty('--lc',LC[l]);b.innerHTML=LS[l]?`<b>${n}</b> ${LS[l]} · ${cnt}`:n;b.setAttribute('aria-label',`ไปบท ${n} ${LS[l]}`);b.onclick=()=>{if(!reduce){playing=true;setPlayIcon()}show(k,k>cur?1:-1)};dots.appendChild(b)});
+document.getElementById('prev').onclick=()=>{if(!reduce){playing=true;setPlayIcon()}show(cur-1,-1)};
+document.getElementById('next').onclick=()=>{if(!reduce){playing=true;setPlayIcon()}show(cur+1,1)};
+document.getElementById('replay').onclick=()=>{if(!reduce){playing=true;setPlayIcon()}show(cur,1)};
+playBtn.onclick=()=>setPlaying(!playing);
+stage.onclick=()=>setPlaying(!playing);
+document.addEventListener('keydown',e=>{if(e.key==='ArrowRight'){e.preventDefault();document.getElementById('next').click()}else if(e.key==='ArrowLeft'){e.preventDefault();document.getElementById('prev').click()}else if(e.key===' '&&(e.target===document.body||e.target===stage)){e.preventDefault();setPlaying(!playing)}});
+let expanded=false;
+const fullIn=document.getElementById('fullIn'),fullSlot=document.getElementById('fullSlot');
+function fitFull(){
+  const W=innerWidth,H=innerHeight,rot=H>W*1.15;
+  fullIn.classList.toggle('rot',rot);
+  const aw=(rot?H:W)*.97,ah=(rot?W:H)*.97-64;
+  const w=Math.max(200,Math.min(aw,ah*1.6));
+  stage.style.width=w+'px';stage.style.borderRadius='14px';
+}
+function setExpanded(on){
+  expanded=on;document.body.classList.toggle('expanded',on);
+  if(on){fullSlot.appendChild(stage);fitFull();
+    const de=document.documentElement;try{const r=de.requestFullscreen&&de.requestFullscreen();if(r&&r.catch)r.catch(()=>{})}catch(e){}
+  }else{wrap.appendChild(stage);stage.style.borderRadius='';
+    try{if(document.fullscreenElement){const r=document.exitFullscreen();if(r&&r.catch)r.catch(()=>{})}}catch(e){}
+    fit();
+  }
+}
+document.getElementById('expand').onclick=()=>setExpanded(true);
+document.getElementById('fclose').onclick=()=>setExpanded(false);
+document.getElementById('fprev').onclick=()=>document.getElementById('prev').click();
+document.getElementById('fnext').onclick=()=>document.getElementById('next').click();
+document.getElementById('fplay').onclick=()=>setPlaying(!playing);
+document.addEventListener('fullscreenchange',()=>{if(expanded)fitFull()});
+document.addEventListener('keydown',e=>{if(e.key==='Escape'&&expanded)setExpanded(false)});
+function fit(){
+  if(expanded){fitFull();return}
+  const portrait=matchMedia('(max-width:600px), (orientation:portrait)').matches;
+  if(portrait){stage.style.width='100%';return}
+  const w=wrap.clientWidth,h=wrap.clientHeight;stage.style.width=Math.min(w,h*1.6)+'px';
+}
+addEventListener('resize',fit);fit();
+setPlayIcon();
+window.__pause=()=>{if(playing)setPlaying(false)};
+const start=()=>{const m=/^#scene-(\d+)$/.exec(location.hash);show(m?Math.min(SC.length-1,Math.max(0,+m[1]-1)):0)};
+start();
+if(document.fonts&&document.fonts.ready)document.fonts.ready.then(()=>{if(curEl)fitBanners(curEl)});
+})();
+</script>
+</body>
+</html>

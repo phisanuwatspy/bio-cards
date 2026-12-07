@@ -88,3 +88,15 @@ Anatomy & Physiology บท 1–9 (Homeostasis · Cell Structure · Membrane Tra
 - แผนที่: `ap/maptab.html` · `ap/map/pN.html` · Mind map `ap/mm-data-*.js` · Cognitive map `ap/cog-data-*.js`
 - ป้ายเวอร์ชัน: `.ver` ใน `ap/index.html` และ `VER` ใน `ap/ap-kit-8.js`
 - ติดตั้งเป็นแอปได้ (Add to Home Screen) · แก้แล้ว bump `VERSION` ใน `ap/sw.js`
+
+## Orchem 01–08 · เรียนครบในที่เดียว
+
+Organic Chemistry บท 01–08 (Intro · Nomenclature · Reactions · Alkanes · Alkenes · Alkynes · Aromatics · สรุปรวม) · 5 แท็บ ดู · Explore (+ ∞ It all connected) · Tutor · แผนที่ (TPAT1 · Mind map · Cognitive map) · สอบ (สอบจริง · ฝึกทำ · กริ๊ง · ดูประวัติย้อนหลัง) · เปิดดูสไลด์ต้นฉบับ (`docs.html`)
+
+เปิดใช้งาน: https://phisanuwatspy.github.io/bio-cards/orchem/
+
+- หน้าบท: `orchem/learn/sNN.html` · ข้อสอบ `orchem/learn/xk2-bank-sNN.js` · engine `orchem/learn/exam-kit-10.js`
+- It all connected: `orchem/learn/connect-data-1.js` · renderer `orchem/learn/connect-1.js`
+- แผนที่: `orchem/maptab.html` · `orchem/map/pN.html` · Mind map `orchem/mm-data-1.js` · Cognitive map `orchem/cog-data-*.js`
+- ป้ายเวอร์ชัน: ใน `orchem/index.html`
+- ติดตั้งเป็นแอปได้ (Add to Home Screen) · แก้แล้ว bump `VERSION` ใน `orchem/sw.js`
