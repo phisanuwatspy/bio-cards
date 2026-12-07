@@ -546,11 +546,12 @@ canvas.kin{display:block;width:100%;margin-top:10px;background:var(--surface);bo
 .starbox b{color:#7A5A00;margin-right:4px}
 
 </style>
+<script src="connect-data-1.js?v=1"></script><script src="connect-1.js"></script>
 </head>
 <body>
 <div class="wrap">
   <header class="hero">
-    <p class="eyebrow">Biochemistry · บท 5</p><span class="pver">V.6 ธ.ค.</span><script>if(window.parent!==window)document.currentScript.previousElementSibling.remove();</script>
+    <p class="eyebrow">Biochemistry · บท 5</p><span class="pver">V.7 ธ.ค.</span><script>if(window.parent!==window)document.currentScript.previousElementSibling.remove();</script>
     <h1><span>Enzyme</span></h1>
     <p class="sub">เอนไซม์ · 6 classes · จลนศาสตร์ · inhibitor · การควบคุม · cofactor และ coenzyme</p>
     <p class="srcline">ที่มา: ไฟล์ ชีวเคมี · เอนไซม์ (Enzyme) · เลขสไลด์ = เลขหน้าในไฟล์ PDF (74 หน้า)</p>
@@ -855,8 +856,10 @@ BUILD.coenz=el=>{
   sortGame($("#coS",el),CFN,["Electron","Carbonyl","Amino","Acyl","Carboxyl","1-Carbon"]);
 };
 
+LABS.push({id:"conn",t:"It all connected",n:"∞"});BUILD.conn=el=>CX.render(el,CXD.s05,{accent:"#2B7A3E",href:id=>"#lab-"+id});
+
 const labNav=$("#labNav"), labView=$("#labView");
-labNav.innerHTML=LABS.map((l,i)=>`<button type="button" class="chip" role="tab" data-lab="${l.id}" aria-selected="false"><b>${i+1}</b>${esc(l.t)}</button>`).join("");
+labNav.innerHTML=LABS.map((l,i)=>`<button type="button" class="chip" role="tab" data-lab="${l.id}" aria-selected="false"><b>${l.n||i+1}</b>${esc(l.t)}</button>`).join("");
 labNav.addEventListener("click",e=>{const b=e.target.closest("[data-lab]");if(b)location.hash="lab-"+b.dataset.lab;});
 const built={};let labCur=null;
 function showLab(id){
@@ -1183,7 +1186,7 @@ window.M12.renderTutor=()=>{renderTutor();fabVis();};
 
 </script>
 <style id="hub-embed">html.embedded .modebar{display:none!important}html.embedded .tabs:has(#labNav[hidden]){display:none}html.embedded aside.index{top:calc(env(safe-area-inset-top,0px) + 12px);max-height:calc(100vh - 24px)}</style>
-<script src="xk2-bank-s05.js?v=2"></script><script src="exam-kit-8.js"></script>
+<script src="xk2-bank-s05.js?v=3"></script><script src="exam-kit-8.js"></script>
 <script>(function(){function go(){if(!window.XK||!window.XK_BANK)return;XK.mount({host:"#examView",id:"s05",title:"Enzyme",bank:window.XK_BANK,accent:"#2B7A3E",src:"ชีวเคมี · เอนไซม์ (Enzyme)",hide:[".tabs", "#fab", "#chat", ".hero"]});}if(document.readyState==="loading")document.addEventListener("DOMContentLoaded",go);else go();})();</script>
 <script>window.HLK={"en": ["catalyst", "active site", "catalytic site", "activation energy", "Ea", "Ribozyme", "Abzyme", "Lock and key", "Induced fit", "specificity", "EC", "Oxidoreductase", "Transferase", "Hydrolase", "Lyase", "Isomerase", "Ligase", "Michaelis-Menten", "Km", "Vmax", "kcat", "turnover number", "Lineweaver-Burk", "first order", "zero order", "optimum pH", "optimum temperature", "specific activity", "katal", "inhibitor", "competitive", "noncompetitive", "uncompetitive", "mixed", "irreversible", "allosteric", "allosteric site", "sigmoid", "feedback inhibition", "zymogen", "isozyme", "phosphorylation", "cofactor", "coenzyme", "apoenzyme", "holoenzyme", "prosthetic group", "metalloenzyme", "NAD⁺", "FAD", "TPP", "PLP", "Coenzyme A", "Biotin", "THF"], "th": ["สารตั้งต้น", "ผลิตภัณฑ์", "ตัวยับยั้ง", "พลังงานกระตุ้น"], "css": ".slide{background:none!important;color:var(--muted)!important;opacity:.7;font:500 11px/1.5 var(--font-mono)!important;padding:0!important;margin-left:6px!important}\nheader.hero > .eyebrow,header.hero > h1,header.hero > .sub,header.hero .keyline > span{display:none!important}\nhtml.hub-exam header.hero{display:none!important}\nhtml.hub-exam footer,html.hub-exam .foot{display:none!important}"};</script><script src="hl-kit-3.js"></script>
 </body>

@@ -138,7 +138,7 @@ main iframe[hidden]{display:none}
 <meta name="theme-color" content="#1F6F6B">
 </head>
 <body>
-<div class="ver" aria-label="เวอร์ชัน">V.6 ธ.ค.</div>
+<div class="ver" aria-label="เวอร์ชัน">V.7 ธ.ค.</div>
 <section id="home" hidden>
   <div class="hin">
     <div class="hd"><h1>ชีวเคมี 1–5</h1><p>เลือกบทครั้งเดียว แล้วสลับ ดู · Explore · Tutor · แผนที่ · สอบ ได้ทันที</p></div>
@@ -256,7 +256,7 @@ const MODE={
   s05:{sel:".modebar button[data-mode-go]",m:e=>e.dataset.modeGo}
 };
 const kind=k=>LEARN[k]?"learn":k;
-function srcFor(k,t){return k==="learn"?"learn/"+t.id+".html?v=3":k==="watch"?"watch.html?v=2&lec="+t.lec:"maptab.html?v=2&c="+t.id+"&lec="+t.lec;}
+function srcFor(k,t){return k==="learn"?"learn/"+t.id+".html?v=4":k==="watch"?"watch.html?v=2&lec="+t.lec:"maptab.html?v=2&c="+t.id+"&lec="+t.lec;}
 function frame(k){
   if(frames[k])return frames[k];
   const t=byId(cur),f=document.createElement("iframe");

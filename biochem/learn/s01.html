@@ -546,11 +546,12 @@ canvas.kin{display:block;width:100%;margin-top:10px;background:var(--surface);bo
 .starbox b{color:#7A5A00;margin-right:4px}
 
 </style>
+<script src="connect-data-1.js?v=1"></script><script src="connect-1.js"></script>
 </head>
 <body>
 <div class="wrap">
   <header class="hero">
-    <p class="eyebrow">Biochemistry · บท 1</p><span class="pver">V.6 ธ.ค.</span><script>if(window.parent!==window)document.currentScript.previousElementSibling.remove();</script>
+    <p class="eyebrow">Biochemistry · บท 1</p><span class="pver">V.7 ธ.ค.</span><script>if(window.parent!==window)document.currentScript.previousElementSibling.remove();</script>
     <h1>Introduction to <span>Biochemistry</span></h1>
     <p class="sub">ความรู้เบื้องต้นเกี่ยวกับชีวเคมี · น้ำ · กรด เบส บัฟเฟอร์ · ไอโซเมอร์</p>
     <p class="srcline">ที่มา: ไฟล์ ชีวเคมี · ความรู้เบื้องต้นเกี่ยวกับชีวเคมี · เลขสไลด์ = เลขหน้าในไฟล์ PDF (58 หน้า)</p>
@@ -853,8 +854,10 @@ BUILD.config=el=>{
   sortGame($("#prSort",el),PRIO,["1 สูงสุด","2","3","4 ต่ำสุด"]);
 };
 
+LABS.push({id:"conn",t:"It all connected",n:"∞"});BUILD.conn=el=>CX.render(el,CXD.s01,{accent:"#2F6FA8",href:id=>"#lab-"+id});
+
 const labNav=$("#labNav"), labView=$("#labView");
-labNav.innerHTML=LABS.map((l,i)=>`<button type="button" class="chip" role="tab" data-lab="${l.id}" aria-selected="false"><b>${i+1}</b>${esc(l.t)}</button>`).join("");
+labNav.innerHTML=LABS.map((l,i)=>`<button type="button" class="chip" role="tab" data-lab="${l.id}" aria-selected="false"><b>${l.n||i+1}</b>${esc(l.t)}</button>`).join("");
 labNav.addEventListener("click",e=>{const b=e.target.closest("[data-lab]");if(b)location.hash="lab-"+b.dataset.lab;});
 const built={};let labCur=null;
 function showLab(id){
@@ -1174,7 +1177,7 @@ window.M12.renderTutor=()=>{renderTutor();fabVis();};
 
 </script>
 <style id="hub-embed">html.embedded .modebar{display:none!important}html.embedded .tabs:has(#labNav[hidden]){display:none}html.embedded aside.index{top:calc(env(safe-area-inset-top,0px) + 12px);max-height:calc(100vh - 24px)}</style>
-<script src="xk2-bank-s01.js?v=2"></script><script src="exam-kit-8.js"></script>
+<script src="xk2-bank-s01.js?v=3"></script><script src="exam-kit-8.js"></script>
 <script>(function(){function go(){if(!window.XK||!window.XK_BANK)return;XK.mount({host:"#examView",id:"s01",title:"Introduction to Biochemistry",bank:window.XK_BANK,accent:"#2F6FA8",src:"ชีวเคมี · ความรู้เบื้องต้นเกี่ยวกับชีวเคมี",hide:[".tabs", "#fab", "#chat", ".hero"]});}if(document.readyState==="loading")document.addEventListener("DOMContentLoaded",go);else go();})();</script>
 <script>window.HLK={"en": ["Biochemistry", "biomolecules", "Metabolism", "in vitro", "enzyme", "hydrophilic", "hydrophobic", "amphiphilic", "micelle", "hydrogen bond", "H-bond", "van der Waals", "ionic bond", "covalent bond", "polar", "Arrhenius", "Brønsted", "Lewis", "conjugate base", "conjugate acid", "Henderson-Hasselbalch", "buffer", "buffer capacity", "pKa", "acidosis", "alkalosis", "isomer", "structural isomer", "stereoisomer", "enantiomer", "diastereomer", "racemic mixture", "meso", "chiral", "asymmetric carbon", "optically active", "dextrorotatory", "levorotatory", "Fischer projection", "Cahn-Ingold-Prelog", "priority", "cis", "trans", "conformation", "chair form", "boat form"], "th": ["ชีวโมเลกุล", "พันธะไฮโดรเจน", "บัฟเฟอร์", "ไอโซเมอร์"], "css": ".slide{background:none!important;color:var(--muted)!important;opacity:.7;font:500 11px/1.5 var(--font-mono)!important;padding:0!important;margin-left:6px!important}\nheader.hero > .eyebrow,header.hero > h1,header.hero > .sub,header.hero .keyline > span{display:none!important}\nhtml.hub-exam header.hero{display:none!important}\nhtml.hub-exam footer,html.hub-exam .foot{display:none!important}"};</script><script src="hl-kit-3.js"></script>
 </body>

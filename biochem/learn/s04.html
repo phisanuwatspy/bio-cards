@@ -546,11 +546,12 @@ canvas.kin{display:block;width:100%;margin-top:10px;background:var(--surface);bo
 .starbox b{color:#7A5A00;margin-right:4px}
 
 </style>
+<script src="connect-data-1.js?v=1"></script><script src="connect-1.js"></script>
 </head>
 <body>
 <div class="wrap">
   <header class="hero">
-    <p class="eyebrow">Biochemistry · บท 4</p><span class="pver">V.6 ธ.ค.</span><script>if(window.parent!==window)document.currentScript.previousElementSibling.remove();</script>
+    <p class="eyebrow">Biochemistry · บท 4</p><span class="pver">V.7 ธ.ค.</span><script>if(window.parent!==window)document.currentScript.previousElementSibling.remove();</script>
     <h1>Amino acid &amp; <span>Protein</span></h1>
     <p class="sub">กรดอะมิโนและโปรตีน · zwitterion · ปฏิกิริยาทดสอบ · โครงสร้าง 4 ระดับ · การเสียสภาพ</p>
     <p class="srcline">ที่มา: ไฟล์ ชีวเคมี · กรดอะมิโนและโปรตีน (Amino acid & Protein) · เลขสไลด์ = เลขหน้าในไฟล์ PDF (54 หน้า)</p>
@@ -794,8 +795,10 @@ BUILD.denat=el=>{
   r.oninput=upd;upd();
 };
 
+LABS.push({id:"conn",t:"It all connected",n:"∞"});BUILD.conn=el=>CX.render(el,CXD.s04,{accent:"#7A52B3",href:id=>"#lab-"+id});
+
 const labNav=$("#labNav"), labView=$("#labView");
-labNav.innerHTML=LABS.map((l,i)=>`<button type="button" class="chip" role="tab" data-lab="${l.id}" aria-selected="false"><b>${i+1}</b>${esc(l.t)}</button>`).join("");
+labNav.innerHTML=LABS.map((l,i)=>`<button type="button" class="chip" role="tab" data-lab="${l.id}" aria-selected="false"><b>${l.n||i+1}</b>${esc(l.t)}</button>`).join("");
 labNav.addEventListener("click",e=>{const b=e.target.closest("[data-lab]");if(b)location.hash="lab-"+b.dataset.lab;});
 const built={};let labCur=null;
 function showLab(id){
@@ -1120,7 +1123,7 @@ window.M12.renderTutor=()=>{renderTutor();fabVis();};
 
 </script>
 <style id="hub-embed">html.embedded .modebar{display:none!important}html.embedded .tabs:has(#labNav[hidden]){display:none}html.embedded aside.index{top:calc(env(safe-area-inset-top,0px) + 12px);max-height:calc(100vh - 24px)}</style>
-<script src="xk2-bank-s04.js?v=2"></script><script src="exam-kit-8.js"></script>
+<script src="xk2-bank-s04.js?v=3"></script><script src="exam-kit-8.js"></script>
 <script>(function(){function go(){if(!window.XK||!window.XK_BANK)return;XK.mount({host:"#examView",id:"s04",title:"Amino acid & Protein",bank:window.XK_BANK,accent:"#7A52B3",src:"ชีวเคมี · กรดอะมิโนและโปรตีน (Amino acid & Protein)",hide:[".tabs", "#fab", "#chat", ".hero"]});}if(document.readyState==="loading")document.addEventListener("DOMContentLoaded",go);else go();})();</script>
 <script>window.HLK={"en": ["amino acid", "side chain", "α-carbon", "L-form", "essential amino acid", "zwitterion", "isoelectric point", "pI", "pKa", "Ninhydrin", "Ruhemann's purple", "Xanthoproteic", "Sakaguchi", "Hopkins-Cole", "guanidine", "indole", "peptide bond", "dipeptide", "tripeptide", "oligopeptide", "polypeptide", "N-terminal", "C-terminal", "glutathione", "bradykinin", "oxytocin", "globular", "fibrous", "conjugated protein", "prosthetic group", "Primary structure", "Secondary structure", "Tertiary structure", "Quaternary structure", "α-helix", "β-pleated sheet", "β-turn", "disulfide bond", "subunit", "hemoglobin", "denaturation", "renaturation", "salting in", "salting out", "emulsifier", "foaming", "gelation", "Kjeldahl", "Biuret", "Bradford", "Lowry"], "th": ["เปปไทด์", "เสียสภาพ"], "css": ".slide{background:none!important;color:var(--muted)!important;opacity:.7;font:500 11px/1.5 var(--font-mono)!important;padding:0!important;margin-left:6px!important}\nheader.hero > .eyebrow,header.hero > h1,header.hero > .sub,header.hero .keyline > span{display:none!important}\nhtml.hub-exam header.hero{display:none!important}\nhtml.hub-exam footer,html.hub-exam .foot{display:none!important}"};</script><script src="hl-kit-3.js"></script>
 </body>
