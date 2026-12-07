@@ -1,9 +1,9 @@
-/* A&P chapter kit v9 (Bio 07–13 layout): builds hero + mode bar + Explore / Tutor views from window.CH.
+/* A&P chapter kit v10 (Bio 07–13 layout): builds hero + mode bar + Explore / Tutor views from window.CH.
    Exam is mounted separately by exam-kit (XK.mount on #examView). */
 (function(){
 "use strict";
 const C=window.CH;if(!C)return;
-const VER="V.7 ธ.ค. 23:50";
+const VER="V.7 ธ.ค. 23:55";
 const $=(s,r)=>(r||document).querySelector(s),$$=(s,r)=>[...(r||document).querySelectorAll(s)];
 const ls={get(k){try{return localStorage.getItem(k)}catch(e){return null}},set(k,v){try{localStorage.setItem(k,v)}catch(e){}}};
 const esc=t=>String(t).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
@@ -62,10 +62,15 @@ $$(".modebar [data-mode-go]").forEach(b=>b.addEventListener("click",()=>{const w
 let topics=[],tcur0=0;
 function buildTopics(){
   const lv=$("#labView"),head=$(".lab-h",lv);
+  let cxc=null;
+  if(window.CX&&window.CXD&&window.CXD[C.id]){cxc=document.createElement("div");cxc.className="card cxcard";lv.appendChild(cxc);
+    try{CX.render(cxc,window.CXD[C.id],{accent:C.accent,href:id=>"#"+id});}catch(e){console.error(e);cxc.remove();cxc=null;}
+    if(cxc)cxc.addEventListener("click",e=>{const a=e.target.closest("a[href^='#t']");if(!a)return;e.preventDefault();const i=+a.getAttribute("href").slice(2);if(!(i>=0&&i<L.length))return;
+      cur=i;si=0;ans={};ls.set(K+"les",cur);renderTutor();mode("tutor");scrollTo({top:0});});}
   topics=$$(":scope>.card",lv);if(!topics.length)return;
   const hname=head?($("h2",head)||head).textContent.replace(/^ลองเล่น[:：]\s*/,"").trim():"";
-  const names=topics.map((c,i)=>{const h=$("h3,h2",c);let t=h?h.textContent.replace(/^\s*\d+\s*[·.]\s*/,"").trim():"";if(!t)t=i===0&&hname?hname:"หัวข้อ "+(i+1);return t;});
-  labNav.innerHTML=names.map((t,i)=>`<button type="button" class="chip" role="tab" data-t="${i}" aria-selected="false"><b>${i+1}</b>${esc(t)}</button>`).join("");
+  const names=topics.map((c,i)=>{const h=$("h3,h2",c);let t=h?h.textContent.replace(/^\s*\d+\s*[·.]\s*/,"").trim():"";if(!t)t=i===0&&hname?hname:"หัวข้อ "+(i+1);if(c===cxc)t="It all connected";return t;});
+  labNav.innerHTML=names.map((t,i)=>`<button type="button" class="chip" role="tab" data-t="${i}" aria-selected="false"><b>${topics[i]===cxc?"∞":i+1}</b>${esc(t)}</button>`).join("");
   const pg=document.createElement("div");pg.className="lpager";lv.appendChild(pg);
   function show(i,scroll){
     tcur0=Math.max(0,Math.min(topics.length-1,i));ls.set(K+"topic",tcur0);

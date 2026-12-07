@@ -137,7 +137,7 @@ main iframe[hidden]{display:none}
 </style>
 </head>
 <body>
-<section id="home" hidden><span class="ver">V.7 ธ.ค. 23:50</span>
+<section id="home" hidden><span class="ver">V.7 ธ.ค. 23:55</span>
   <div class="hin">
     <div class="hd"><h1>Anatomy &amp; Physiology 01–09</h1><p>เลือกบทครั้งเดียว แล้วสลับ ดู · Explore · Tutor · แผนที่ (TPAT1 · Mind map · Cognitive map) · สอบ ได้ทันที · ⭐ = มีจุดที่อาจารย์ใบ้ว่าออกสอบ</p></div>
     <button type="button" class="resume" id="resume" hidden></button>
@@ -253,7 +253,7 @@ document.addEventListener("keydown",e=>{
 let cur=null,tab=null,frames={},examLock=false;
 const MODE={};T.forEach(t=>MODE[t.id]={sel:".modebar button[data-mode-go]",m:e=>e.dataset.modeGo});
 const kind=k=>LEARN[k]?"learn":k;
-const FILE=id=>id+"-x9.html"; // bump the number each content update so devices skip cached copies
+const FILE=id=>id+"-x10.html"; // bump the number each content update so devices skip cached copies
 function srcFor(k,t){return k==="learn"?FILE(t.id):k==="watch"?"watch.html?v=2&lec="+t.lec:"maptab.html?v=3&c="+t.id+"&lec="+t.lec;}
 function frame(k){
   if(frames[k])return frames[k];
