@@ -101,3 +101,14 @@ Organic Chemistry บท 01–08 (Intro · Nomenclature · Reactions · Alkanes 
 - แผนที่: `orchem/maptab.html` · `orchem/map/pN.html` · Mind map `orchem/mm-data-1.js` · Cognitive map `orchem/cog-data-*.js`
 - ป้ายเวอร์ชัน: ใน `orchem/index.html`
 - ติดตั้งเป็นแอปได้ (Add to Home Screen) · แก้แล้ว bump `VERSION` ใน `orchem/sw.js`
+
+## Genbio Lab · เรียนครบในที่เดียว
+
+ปฏิบัติการชีววิทยาทั่วไป บท 01 · 04 · 05 · 06 · 07 · 08 (Microscope · Diffusion & Osmosis · Enzyme · Photosynthesis · Cellular respiration · Genetic material) · 5 แท็บ ดู · Explore (+ ∞ It all connected) · Tutor · แผนที่ (TPAT1 · Mind map · Cognitive map) · สอบ (สอบจริง · ฝึกทำ · กริ๊ง) · บทละ 80 ข้อ
+
+เปิดใช้งาน: https://phisanuwatspy.github.io/bio-cards/genbio-lab/
+
+- หน้าบท: `genbio-lab/cNN-x1.html` · เนื้อหา `genbio-lab/cNN-1.js` · ข้อสอบ `genbio-lab/cNN-b1.js` · engine `genbio-lab/gb-kit-1.js` · `genbio-lab/gb-1.css` · `genbio-lab/exam-kit-8.js`
+- แผนที่: `genbio-lab/maptab.html` · `genbio-lab/map/pN.html` · Mind map `genbio-lab/mm-data-gb1.js` · Cognitive map `genbio-lab/cog-data-gb1.js`
+- ป้ายเวอร์ชัน: `.ver` ใน `genbio-lab/index.html` และ `VER` ใน `genbio-lab/gb-kit-1.js`
+- ติดตั้งเป็นแอปได้ (Add to Home Screen) · แก้แล้ว bump `VERSION` ใน `genbio-lab/sw.js`

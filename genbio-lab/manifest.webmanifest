@@ -1,0 +1,30 @@
+{
+ "name": "Genbio Lab · เรียนครบในที่เดียว",
+ "short_name": "Genbio Lab",
+ "description": "ปฏิบัติการชีววิทยาทั่วไป 6 บท · ดู · Explore · Tutor · แผนที่ · สอบ",
+ "lang": "th",
+ "start_url": "./",
+ "scope": "./",
+ "display": "standalone",
+ "orientation": "any",
+ "background_color": "#FBF7F1",
+ "theme_color": "#8B4A2B",
+ "icons": [
+  {
+   "src": "gb-icon-192.png",
+   "sizes": "192x192",
+   "type": "image/png"
+  },
+  {
+   "src": "icon-512.png",
+   "sizes": "512x512",
+   "type": "image/png"
+  },
+  {
+   "src": "icon-maskable-512.png",
+   "sizes": "512x512",
+   "type": "image/png",
+   "purpose": "maskable"
+  }
+ ]
+}

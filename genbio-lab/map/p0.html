@@ -1,0 +1,1040 @@
+<!doctype html><html lang="th"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><style>body{margin:0}img{max-width:100%}[hidden]{display:none!important}.back{display:none!important}</style></head><body><script>try{if(parent!==window&&parent.claude)window.claude=parent.claude;}catch(e){}</script><style>.top{display:none!important}#fs{display:none!important}.wrap{padding-block:10px 20px!important}</style><title>แผนที่รวม · TPAT1 เชื่อมโยง</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Anuphan:wght@500;600;700&family=IBM+Plex+Sans+Thai:wght@400;500;600&family=IBM+Plex+Mono:wght@500;600&display=swap">
+<style>
+/* Layout: one graph-paper canvas holding every concept from both lessons, laid out as a 7 × 10 grid of nodes; topic = node outline colour, relation = edge style. Side panel switches between explore, story paths and a relation quiz. */
+:root{
+  --bg:#E8EDF0; --surface:#FBFCFD; --hlk:rgba(255,214,60,.26); --hlb:#C99A06; --ink:#13212C; --muted:#56687A; --line:#C3CFD8; --grid:#E2E9EE;
+  --cause:#1E4F8F; --part:#6A7C8B; --inhib:#C7372F; --pair:#0B807C;
+  --keyFill:#E1EAF5; --ok:#1C7F46; --bad:#C2372E; --okBg:#E3F3E9; --badBg:#FBE6E4;
+  --t-mic:#8B4A2B; --t-dif:#2C6E8A; --t-enz:#A0461F; --t-pho:#3F7A2A; --t-res:#9B3B52; --t-gen:#5E4BA3;
+
+  --t-mic:#8B4A2B; --t-dif:#2C6E8A; --t-enz:#A0461F; --t-pho:#3F7A2A; --t-res:#9B3B52; --t-gen:#5E4BA3;
+  --fd:"Anuphan","IBM Plex Sans Thai","Noto Sans Thai",system-ui,sans-serif;
+  --fb:"IBM Plex Sans Thai","Noto Sans Thai",system-ui,sans-serif;
+  --fm:"IBM Plex Mono",ui-monospace,"SF Mono",Menlo,monospace;
+}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]){
+  --bg:#0C141B; --surface:#131E27; --hlk:rgba(255,200,40,.16); --hlb:#D9A520; --ink:#E3EBF1; --muted:#93A6B5; --line:#2B3B48; --grid:#17242E;
+  --cause:#86B6F2; --part:#8FA1AF; --inhib:#FF7A70; --pair:#4AC9C1;
+  --keyFill:#1A2D41; --ok:#5ED18E; --bad:#FF7D73; --okBg:#123224; --badBg:#3A1A1A;
+  --t-mic:#E0A07E; --t-dif:#7FC0DE; --t-enz:#F09A6E; --t-pho:#8FCF73; --t-res:#E88AA2; --t-gen:#B3A4F0;
+  color-scheme:dark}}
+:root[data-theme="dark"]{
+  --bg:#0C141B; --surface:#131E27; --hlk:rgba(255,200,40,.16); --hlb:#D9A520; --ink:#E3EBF1; --muted:#93A6B5; --line:#2B3B48; --grid:#17242E;
+  --cause:#86B6F2; --part:#8FA1AF; --inhib:#FF7A70; --pair:#4AC9C1;
+  --keyFill:#1A2D41; --ok:#5ED18E; --bad:#FF7D73; --okBg:#123224; --badBg:#3A1A1A;
+  --t-mic:#E0A07E; --t-dif:#7FC0DE; --t-enz:#F09A6E; --t-pho:#8FCF73; --t-res:#E88AA2; --t-gen:#B3A4F0;
+  color-scheme:dark}
+
+*{box-sizing:border-box}
+[hidden]{display:none!important}
+body{background:var(--bg);color:var(--ink);font-family:var(--fb);font-size:16px;line-height:1.6}
+.wrap{max-width:1440px;margin:0 auto;padding-block:16px 32px;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px));display:flex;flex-direction:column;gap:14px}
+.top{display:flex;flex-wrap:wrap;align-items:flex-end;justify-content:space-between;gap:12px 24px}
+.eyebrow{margin:0;font:500 13px var(--fm);letter-spacing:.06em;color:var(--muted)}
+h1{margin:2px 0 0;font:700 32px/1.15 var(--fd);text-wrap:balance}
+h1 em{font-style:normal;color:var(--cause)}
+.legend{list-style:none;margin:0;padding:0;display:flex;flex-wrap:wrap;gap:6px 18px}
+.legend li{display:flex;align-items:center;gap:8px;font-size:15px;color:var(--muted)}
+.legend b{color:var(--ink);font-weight:600}
+.legend svg{width:46px;height:16px;flex:none;overflow:visible}
+.app{display:flex;flex-direction:column;gap:12px;min-width:0}
+.bar{display:flex;align-items:flex-start;gap:10px;min-width:0}
+.chips{flex:1;min-width:0;display:flex;flex-wrap:wrap;gap:5px}
+.chip{flex:none;display:flex;align-items:center;gap:7px;border:1px solid var(--line);background:var(--surface);color:var(--ink);border-radius:999px;padding:5px 11px;font:500 14px var(--fb);cursor:pointer;transition:background .25s,border-color .25s}
+.chip i{width:11px;height:11px;border-radius:50%;background:var(--tc);flex:none}
+.chip[aria-pressed="true"]{border-color:var(--tc);background:var(--tc);color:var(--surface);font-weight:600}
+.chip[aria-pressed="true"] i{background:var(--surface)}
+.btn{border:1px solid var(--line);background:var(--surface);color:var(--ink);border-radius:10px;padding:9px 14px;font:600 15.5px var(--fb);cursor:pointer}
+.btn.primary{background:var(--cause);border-color:var(--cause);color:var(--surface)}
+.btn:disabled{opacity:.4;cursor:default}
+.fsb{flex:none;display:flex;align-items:center;gap:6px;padding:8px 14px}
+.fsb svg{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.btn:focus-visible,.chip:focus-visible,.seg button:focus-visible,.rl:focus-visible,.rel:focus-visible,.pth:focus-visible,.zoom button:focus-visible{outline:3px solid var(--pair);outline-offset:2px}
+.player{display:grid;grid-template-columns:minmax(0,1fr) 340px;gap:14px;align-items:start}
+@media (max-width:980px){.player{grid-template-columns:minmax(0,1fr)}}
+.stage{position:relative;min-width:0;background:var(--surface);border:1px solid var(--line);border-radius:18px;overflow:hidden}
+#svg{display:block;width:100%;height:auto;aspect-ratio:2655/1640;touch-action:none;cursor:grab;user-select:none;-webkit-user-select:none}
+#svg.grab{cursor:grabbing}
+/* progress */
+.cch{position:relative}
+.cring{width:18px;height:18px;flex:none;margin-left:-2px}
+.cring svg{width:18px;height:18px;transform:rotate(-90deg)}
+.cring circle{fill:none;stroke:var(--line);stroke-width:3}
+.cring circle.v{stroke:var(--ok);stroke-dasharray:50.27;stroke-dashoffset:50.27;stroke-linecap:round;transition:stroke-dashoffset .8s ease}
+.prog{margin:14px 0 4px;padding:14px;border:1px solid var(--line);border-radius:16px;background:var(--bg)}
+.ph{display:flex;align-items:center;gap:14px}
+.pring{--p:0;width:64px;height:64px;flex:none;border-radius:50%;display:grid;place-items:center;background:conic-gradient(var(--ok) calc(var(--p)*1%),var(--line) 0)}
+.pring b{width:50px;height:50px;border-radius:50%;background:var(--bg);display:grid;place-items:center;font:700 16px var(--fd);font-variant-numeric:tabular-nums}
+.pt{margin:0;font:700 17px var(--fd)}.ps{margin:2px 0 0;font-size:13.5px;color:var(--muted)}
+.pbars{display:grid;gap:4px;margin-top:12px}
+.pbar{display:grid;grid-template-columns:30px 1fr 70px 38px;align-items:center;gap:8px;border:0;background:transparent;color:var(--ink);padding:4px 2px;border-radius:8px;cursor:pointer;font:500 14px var(--fb);text-align:left}
+.pbar:hover{background:var(--surface)}
+.pbar .pn{font:600 12px var(--fm);color:var(--muted)}.pbar .pl{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.pbar .pb{height:6px;border-radius:3px;background:var(--line);overflow:hidden}.pbar .pb i{display:block;height:100%;background:var(--ok);border-radius:3px}
+.pbar .pv{font:600 12.5px var(--fm);text-align:right;color:var(--muted)}
+.pw{margin:12px 0 6px;font:600 13px var(--fm);color:var(--bad)}
+/* practice */
+.pseg{display:flex;gap:6px;margin-bottom:12px}
+.pseg button{flex:1;border:1px solid var(--line);background:var(--surface);color:var(--muted);border-radius:10px;padding:7px 6px;font:600 14px var(--fb);cursor:pointer}
+.pseg button[aria-pressed="true"]{border-color:var(--ink);color:var(--ink);box-shadow:0 0 0 1px var(--ink) inset}
+.xstem{margin:6px 0 12px;font:500 19px/1.55 var(--fd);color:var(--ink)}
+.xstem b{color:var(--cause)}
+.xopts{display:grid;gap:7px}
+.xo{display:flex;align-items:center;gap:12px;border:1.5px solid var(--line);background:var(--surface);color:var(--ink);border-radius:12px;padding:10px 12px;font:500 16px/1.45 var(--fb);text-align:left;cursor:pointer;transition:border-color .2s,background .2s}
+.xo:hover:not(:disabled){border-color:var(--muted)}
+.xo .xl{flex:none;width:28px;height:28px;border-radius:50%;display:grid;place-items:center;background:var(--bg);font:600 14px var(--fd);color:var(--muted)}
+.xo.right{border-color:var(--ok);background:color-mix(in srgb,var(--ok) 10%,var(--surface))}.xo.right .xl{background:var(--ok);color:var(--surface)}
+.xo.wrong{border-color:var(--bad);background:color-mix(in srgb,var(--bad) 9%,var(--surface))}.xo.wrong .xl{background:var(--bad);color:var(--surface)}
+.xo:disabled{cursor:default}
+#xfb{margin-top:12px;display:grid;gap:8px}
+.xres{display:flex;gap:6px;margin:10px 0}.xres i{width:22px;height:22px;border-radius:6px;background:var(--line)}.xres i.ok{background:var(--ok)}.xres i.no{background:var(--bad)}
+.xhist{display:flex;gap:8px;align-items:flex-end;height:70px;margin-top:6px}
+.xhist span{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:flex-end;height:100%;gap:3px}
+.xhist i{width:100%;max-width:26px;height:calc(var(--h)*52px + 3px);background:var(--cause);border-radius:5px 5px 2px 2px;opacity:.8}
+.xhist b{font:600 12px var(--fm);color:var(--muted)}
+/* summary */
+.sch{display:flex;flex-wrap:wrap;gap:5px;margin:8px 0 4px}
+.sch button{border:1px solid var(--line);background:var(--surface);color:var(--muted);border-radius:9px;padding:5px 10px;font:600 13px var(--fm);cursor:pointer}
+.sch button[aria-pressed="true"]{background:var(--ink);border-color:var(--ink);color:var(--surface)}
+.snum{display:grid;gap:6px}
+.sn{display:grid;grid-template-columns:minmax(0,auto);gap:2px;border:1px solid var(--line);background:var(--surface);color:var(--ink);border-radius:12px;padding:9px 12px;text-align:left;cursor:pointer;font:400 14.5px/1.5 var(--fb)}
+.sn b{font:700 17px var(--fd);color:var(--cause)}.sn span{color:var(--muted)}
+.sn:hover{border-color:var(--muted)}
+.strap{margin:0;padding-left:20px;display:grid;gap:6px;font-size:15.5px;line-height:1.7}
+.spair{width:100%;border-collapse:collapse;margin:6px 0 10px;font-size:14px;line-height:1.5;background:var(--surface);border-radius:10px;overflow:hidden}
+.spair th,.spair td{border:1px solid var(--line);padding:6px 8px;text-align:left;vertical-align:top}
+.spair thead th{background:var(--bg);font:600 14px var(--fd)}.spair tbody th{color:var(--muted);font-weight:500;white-space:nowrap}
+.anim{display:flex;align-items:center;gap:10px;margin:12px 0 4px;padding:11px 14px;border:1px solid var(--line);border-radius:14px;background:var(--surface);color:var(--ink);text-decoration:none;font:600 15px var(--fd)}
+.anim span{width:28px;height:28px;flex:none;border-radius:50%;display:grid;place-items:center;background:var(--cause);color:var(--surface);font-size:12px}
+.anim:hover{border-color:var(--cause)}
+.sw{display:inline-flex;gap:4px;padding:4px;border:1px solid var(--line);border-radius:14px;background:var(--surface)}
+.swb{display:inline-flex;align-items:center;gap:7px;padding:8px 14px;border-radius:10px;font:600 15px var(--fb);color:var(--muted);text-decoration:none;white-space:nowrap;touch-action:manipulation}
+.swb svg{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.swb.on{background:var(--cause);color:var(--surface)}
+a.swb:hover{color:var(--ink);background:var(--bg)}
+.top{align-items:center}
+.legend .lg{padding:3px 11px 3px 7px;font-size:14px}.legend .lg svg.ico{width:18px;height:18px}
+.ptext.sm{font-size:15px;color:var(--muted);margin:2px 0 10px}
+.howd{margin:14px 0 4px;border:1px solid var(--line);border-radius:14px;background:var(--surface)}
+.howd summary{cursor:pointer;padding:11px 14px;font:600 15px var(--fd);list-style:none;display:flex;justify-content:space-between;align-items:center}
+.howd summary::-webkit-details-marker{display:none}.howd summary::after{content:"+";font:500 20px var(--fm);color:var(--muted)}.howd[open] summary::after{content:"−"}
+.howd .howto{border:0;margin:0;padding:0 12px 12px;background:transparent}
+.quick{display:grid;grid-template-columns:repeat(3,1fr);gap:6px;margin-top:10px}
+.quick button,.quick a{display:flex;flex-direction:column;gap:1px;border:1px solid var(--line);background:var(--surface);color:var(--ink);border-radius:12px;padding:9px 10px;text-align:left;text-decoration:none;cursor:pointer;font-family:var(--fb)}
+.quick b{font:600 14.5px var(--fd)}.quick span{font-size:12px;color:var(--muted);line-height:1.35}
+.quick button:hover,.quick a:hover{border-color:var(--cause)}
+.pbar{padding:2px 2px}.pbars{gap:1px;margin-top:10px}
+.sbar{flex-wrap:wrap;gap:8px 14px}.sbar .legend{gap:5px 6px;margin-right:auto}.sbar .hint{display:none}
+@media (min-width:1500px){.sbar .hint{display:block}}
+#printSum{display:none}
+@media print{body>*:not(#printSum){display:none!important}#printSum{display:block;color:#000;font:12px/1.55 "IBM Plex Sans Thai",sans-serif}
+ #printSum h1{font:700 20px Anuphan,sans-serif;margin:0 0 8px}#printSum h2{font:700 15px Anuphan,sans-serif;margin:14px 0 4px;border-bottom:1px solid #999}
+ #printSum section{break-inside:avoid-page}#printSum ul{margin:2px 0 6px;padding-left:18px}#printSum .pt{margin:4px 0 0;font-weight:600}
+ #printSum table{border-collapse:collapse;margin:4px 0 8px}#printSum th,#printSum td{border:1px solid #999;padding:3px 6px;text-align:left}}
+
+/* topic territories */
+.zone{opacity:.075;transition:opacity .45s ease;pointer-events:none}.zone rect{fill:var(--tc)}
+#svg.foc .zone{opacity:.03}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]) .zone{opacity:.11}}
+:root[data-theme="dark"] .zone{opacity:.11}
+/* chips grouped by slide */
+.chips.chap{display:flex;flex-direction:column;gap:8px}
+.crow{display:flex;flex-wrap:wrap;gap:6px}
+.trow{display:flex;flex-wrap:wrap;gap:6px}.trow:empty{display:none}
+.cch{display:flex;align-items:center;gap:8px;border:1px solid var(--line);background:var(--surface);color:var(--ink);border-radius:14px;padding:6px 12px 6px 6px;font:500 14.5px var(--fb);cursor:pointer;transition:background .25s,border-color .25s,box-shadow .25s}
+.cch .cno{font:600 12.5px var(--fm);background:var(--bg);color:var(--muted);border-radius:9px;padding:3px 7px;transition:inherit}
+.cch .cdots{display:flex;gap:3px}.cch .cdots i{width:7px;height:7px;border-radius:50%}
+.cch:hover{border-color:var(--muted)}
+.cch[aria-pressed="true"]{border-color:var(--ink);box-shadow:0 0 0 1px var(--ink) inset}
+.cch[aria-pressed="true"] .cno{background:var(--ink);color:var(--surface)}
+/* ask box */
+.ask{margin:16px 0 6px;padding:14px;border:1px solid var(--line);border-radius:16px;background:var(--bg)}
+.askq{margin:0 0 10px;font:600 16.5px var(--fd);display:flex;gap:8px;align-items:center;color:var(--ink)}
+.askq .sy{color:var(--cause)}
+.ask .search+.search{margin-top:8px}
+.ask .btn.ghost{margin-top:10px;width:100%}
+.askmsg{margin:8px 0 0;font-size:14px;line-height:1.6;color:var(--muted)}
+.askmsg:empty{display:none}
+.pth-h{margin-top:18px!important}
+
+#g3{display:block;width:100%;aspect-ratio:2655/1640;touch-action:none;cursor:grab;user-select:none;-webkit-user-select:none}
+#g3[hidden]{display:none}
+#d3[aria-pressed="true"]{background:var(--ink);border-color:var(--ink);color:var(--surface)}
+.zoom{display:flex;gap:6px;flex:none}
+.zoom button{border:1px solid var(--line);background:var(--surface);color:var(--ink);border-radius:10px;min-width:40px;height:40px;padding:0 12px;font:600 18px var(--fb);cursor:pointer}
+.zoom button.wide{font-size:15px}
+.sbar{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:8px 10px;border-top:1px solid var(--line);background:var(--surface)}
+.hint{margin:0;min-width:0;font-size:13.5px;color:var(--muted)}
+.panel{background:var(--surface);border:1px solid var(--line);border-radius:16px;padding:16px 18px 20px;display:flex;flex-direction:column;gap:14px;min-width:0}
+@media (min-width:981px){.panel{position:sticky;top:12px;max-height:calc(100vh - 24px);overflow:auto}}
+.seg{display:grid;grid-template-columns:repeat(3,1fr);gap:4px;background:var(--bg);border-radius:12px;padding:4px}
+.seg button{border:0;background:transparent;color:var(--muted);border-radius:9px;padding:8px 2px;font:600 14px var(--fb);white-space:nowrap;cursor:pointer}
+.seg button[aria-selected="true"]{background:var(--surface);color:var(--ink);box-shadow:0 1px 2px rgba(0,0,0,.12)}
+#pane{display:flex;flex-direction:column;gap:12px}
+.kick{margin:0;display:flex;align-items:center;gap:8px;font:600 13px var(--fm);letter-spacing:.04em;color:var(--muted)}
+.kick i{width:11px;height:11px;border-radius:50%;background:var(--tc)}
+#pane h2{margin:0;font:700 25px/1.3 var(--fd);text-wrap:balance}
+#pane h3{margin:4px 0 0;font:600 13px var(--fm);letter-spacing:.05em;color:var(--muted)}
+.ptext{margin:0;font-size:17px;line-height:2}
+.rels{display:flex;flex-direction:column;gap:6px}
+.rl{display:flex;flex-direction:column;gap:2px;text-align:left;border:1px solid var(--line);background:var(--bg);color:var(--ink);border-radius:10px;padding:8px 10px;font:500 16px/1.45 var(--fb);cursor:pointer}
+.rl b{font-weight:600}
+.rl small{font-size:14px;color:var(--muted)}
+.sy{font:700 19px var(--fd);margin:0 4px}
+.sy.cause{color:var(--cause)}.sy.part{color:var(--part)}.sy.inhib{color:var(--inhib)}.sy.pair{color:var(--pair)}.sy.none{color:var(--muted)}
+.hubs{display:flex;flex-wrap:wrap;gap:6px}
+.hubs button{border:1.5px solid var(--tc);background:var(--surface);color:var(--ink);border-radius:999px;padding:5px 12px;font:500 15px var(--fb);cursor:pointer}
+.search{display:flex;gap:6px}
+.search input{flex:1;min-width:0;border:1px solid var(--line);background:var(--bg);color:var(--ink);border-radius:10px;padding:9px 12px;font:400 16px var(--fb)}
+.pths{display:flex;flex-direction:column;gap:6px}
+.pth{display:flex;justify-content:space-between;align-items:center;gap:8px;text-align:left;border:1px solid var(--line);background:var(--bg);color:var(--ink);border-radius:10px;padding:10px 12px;font:600 16px var(--fb);cursor:pointer}
+.pth span{font:500 13px var(--fm);color:var(--muted)}
+.stepn{font:600 13px var(--fm);color:var(--cause)}
+.pdots{display:flex;gap:6px;flex-wrap:wrap}
+.pdots i{width:10px;height:10px;border-radius:50%;background:var(--line);transition:background .3s,transform .3s}
+.pdots i.on{background:var(--cause)}
+.pdots i.cur{transform:scale(1.4)}
+.ctl{display:flex;gap:8px;flex-wrap:wrap}
+.qcard{display:flex;flex-wrap:wrap;align-items:center;gap:8px;font-size:18px;padding:14px;border:1px solid var(--line);border-radius:14px;background:var(--bg)}
+.qcard .t{border:1.5px solid var(--tc);border-radius:8px;padding:3px 10px;background:var(--surface);font-weight:600}
+.qcard .q{font:700 22px var(--fd);color:var(--muted)}
+.relb{display:grid;grid-template-columns:1fr;gap:6px}
+.rel{display:flex;align-items:center;gap:10px;border:1.5px solid var(--line);background:var(--surface);color:var(--ink);border-radius:10px;padding:8px 12px;font:500 16px var(--fb);cursor:pointer;text-align:left}
+.rel .s{font:700 20px var(--fd);min-width:22px;text-align:center}
+.rel.cause .s{color:var(--cause)}.rel.part .s{color:var(--part)}.rel.inhib .s{color:var(--inhib)}.rel.pair .s{color:var(--pair)}.rel.none .s{color:var(--muted)}
+.rel:disabled{cursor:default}
+.right{border-color:var(--ok)!important;background:var(--okBg)!important}
+.wrong{border-color:var(--bad)!important;background:var(--badBg)!important}
+.fb{margin:0;font-size:15.5px;line-height:1.65;padding:8px 12px;border-radius:10px;background:var(--bg);border-left:3px solid var(--cause)}
+.fb.ok b{color:var(--ok)}.fb.no b{color:var(--bad)}
+.score{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.score div{border:1px solid var(--line);border-radius:12px;padding:8px 12px;background:var(--bg)}
+.score b{display:block;font:700 26px var(--fd);font-variant-numeric:tabular-nums}
+.score span{font-size:14px;color:var(--muted)}
+
+/* ---------- map ---------- */
+.nd{cursor:pointer;transition:opacity .45s}
+.nd .pop{opacity:0;transform:scale(.55);transform-box:fill-box;transform-origin:center;transition:opacity .5s ease,transform .75s cubic-bezier(.34,1.56,.64,1)}
+#svg.on .nd .pop{opacity:1;transform:none}
+.nd .bg{fill:var(--surface);stroke:var(--tc);stroke-width:max(1.5px,calc(var(--k,1) * 1.25px));transition:stroke-width .3s,stroke-opacity .45s}
+.nd.key .bg{fill:var(--keyFill);stroke-width:max(2px,calc(var(--k,1) * 1.7px))}
+.nl{font:600 21px var(--fd);fill:var(--ink)}
+.nl.big{font-weight:700}
+.ns{font:400 14px var(--fb);fill:var(--muted)}
+.nd.hl .bg{stroke-width:max(2.2px,calc(var(--k,1) * 1.8px))}
+.nd.sel .bg{stroke:var(--ink);stroke-width:max(2.4px,calc(var(--k,1) * 2px))}
+.nd:focus-visible{outline:none}.nd:focus-visible .bg{stroke:var(--pair);stroke-width:4}
+.nd.dim .bg{stroke-opacity:.62}
+.nd text{transition:opacity .45s}
+.nd.dim text{opacity:.45}
+.eg{transition:opacity .45s}
+.eg path,.eg line{fill:none;stroke-linecap:round;stroke-linejoin:round}
+.eg path{stroke-opacity:.72;transition:stroke-opacity .3s}.eg.show path,.eg.cur path{stroke-opacity:1}
+.eg.cause path{stroke:var(--cause);stroke-width:2.4}
+.eg.part path{stroke:var(--part);stroke-width:2;stroke-dasharray:6 6}
+.eg.part .main{marker-end:url(#m-part)}
+.eg.inhib path{stroke:var(--inhib);stroke-width:2.4}
+.eg.pair path{stroke:var(--pair);stroke-width:2}
+.eg.dim{opacity:.08}
+.eg.show path{stroke-width:3}
+.eg.cur path{stroke-width:5}
+.draw{stroke-dasharray:1;stroke-dashoffset:1;transition:stroke-dashoffset 1.2s cubic-bezier(.65,0,.35,1)}
+#svg.on .draw{stroke-dashoffset:0}
+.eg.part path{opacity:0;transition:opacity .8s 1s}
+#svg.on .eg.part path{opacity:1}
+.eg.done.cause .main{marker-end:url(#m-cause)}
+.eg.done.inhib .main{marker-end:url(#m-inhib)}
+.mk-cause{fill:var(--cause)}.mk-part{fill:var(--surface);stroke:var(--part);stroke-width:2}.mk-inhib{fill:var(--inhib)}
+.flowg{opacity:0;transition:opacity .4s}
+.eg.done .flowg{opacity:.85}
+.eg.dim .flowg{opacity:0}
+.flow{fill:none;stroke-width:2.6;stroke-linecap:round;stroke-linejoin:round}.eg.cause .flow{stroke:var(--cause)}.eg.inhib .flow{stroke:var(--inhib)}
+.eg.cur .flow{stroke-width:3.4}
+.elab{opacity:0;transition:opacity .35s;pointer-events:none}
+.elab.show{opacity:1}
+.elab rect{fill:var(--surface);stroke:var(--line);stroke-width:1}
+.el{font:500 15px var(--fb);fill:var(--ink)}
+.elab.cause .el{fill:var(--cause)}.elab.inhib .el{fill:var(--inhib)}.elab.pair .el{fill:var(--pair)}.elab.part .el{fill:var(--muted)}
+@keyframes march{to{stroke-dashoffset:-13}}
+#svg.on .eg.part.done.show .main{animation:march .9s linear infinite}
+@keyframes pairPulse{50%{opacity:.35}}
+.eg.pair.done path{animation:pairPulse 1.8s ease-in-out infinite}
+@keyframes selPulse{0%,100%{stroke-opacity:1}50%{stroke-opacity:.72}}
+.nd.sel .bg,.nd.cur .bg{animation:selPulse 1.4s ease-in-out infinite}
+@keyframes bob{0%,100%{transform:translateY(0)}50%{transform:translateY(-3px)}}
+.nd.sel .pop,.nd.cur .pop{animation:bob 2.2s ease-in-out .8s infinite}
+@keyframes paneIn{from{opacity:0;transform:translateY(14px)}}
+#pane.in>*{animation:paneIn .5s cubic-bezier(.22,1,.36,1) both}
+#pane.in>*:nth-child(2){animation-delay:.05s}#pane.in>*:nth-child(3){animation-delay:.1s}#pane.in>*:nth-child(4){animation-delay:.15s}#pane.in>*:nth-child(5){animation-delay:.2s}#pane.in>*:nth-child(n+6){animation-delay:.25s}
+
+/* ---------- readable relations ---------- */
+.eb{cursor:pointer;transition:opacity .45s}
+.eb.dim{opacity:.08;pointer-events:none}
+.badge{transition:opacity .3s}
+.badge circle{fill:var(--surface);stroke-width:2.4}
+.bi{fill:none;stroke-width:2.3;stroke-linecap:round;stroke-linejoin:round}
+.eb.cause .badge circle{stroke:var(--cause)}.eb.cause .bi{stroke:var(--cause)}
+.eb.part .badge circle{stroke:var(--part)}.eb.part .bi{stroke:var(--part)}
+.eb.inhib .badge circle{stroke:var(--inhib)}.eb.inhib .bi{stroke:var(--inhib)}
+.eb.pair .badge circle{stroke:var(--pair)}.eb.pair .bi{stroke:var(--pair)}
+.elab{opacity:0}
+.eb.show .elab,#svg.zoomed .eb:not(.dim) .elab{opacity:1}
+.eb.show .badge,#svg.zoomed .eb:not(.dim) .badge{opacity:0}
+.eb.nofit .elab,.eb.under .elab{display:none}.eb.under .badge{opacity:1!important}.eb.nofit .badge{opacity:1!important}.eb.bunder .badge{opacity:0!important}
+.eb.sm .badge{transform:scale(.8)}
+.eb.nob .badge{display:none}
+.eb.dock.show .badge,#svg.zoomed .eb.dock:not(.dim) .badge{opacity:1}
+.eb.dock .badge circle{fill:var(--surface)}
+.elab rect{stroke-width:2}
+.elab.cause rect{stroke:var(--cause)}.elab.part rect{stroke:var(--part)}.elab.inhib rect{stroke:var(--inhib)}.elab.pair rect{stroke:var(--pair)}
+.el{font:600 15px var(--fb)}
+.rtag{opacity:0;transform:translateY(6px);transition:opacity .35s,transform .45s cubic-bezier(.34,1.56,.64,1);pointer-events:none}
+.rtag.on{opacity:1;transform:none}
+.rtag rect{fill:var(--cause)}
+.rtag.part rect{fill:var(--part)}.rtag.inhib rect{fill:var(--inhib)}.rtag.pair rect{fill:var(--pair)}.rtag.me rect{fill:var(--ink)}
+.rtag text{font:600 14.5px var(--fb);fill:var(--surface)}
+.howto{display:flex;flex-direction:column;gap:6px;padding:12px;border:1px solid var(--line);border-radius:12px;background:var(--bg)}
+.howto p{margin:0;font-size:14px;color:var(--muted)}
+.hw{display:grid;grid-template-columns:28px 1fr;align-items:center;gap:8px;border:0;background:transparent;color:var(--ink);text-align:left;font:500 15.5px/1.45 var(--fb);cursor:pointer;padding:4px 0}
+.hw .sy{margin:0;text-align:center;font-size:22px}
+.grp{display:flex;flex-direction:column;gap:6px}
+.gh{margin:6px 0 0;display:flex;align-items:center;gap:8px;font:700 16px var(--fd);color:var(--gc)}
+.gh .sy{margin:0;font-size:20px;color:var(--gc)}
+.rl{border-left:4px solid var(--gc)!important}
+.sent{font-size:18px;line-height:1.6;margin:0;padding:12px 14px;border-radius:12px;background:var(--bg);border-left:4px solid var(--gc)}
+.sent b{font-weight:700}
+
+/* ---------- deep explanations ---------- */
+.rx{border:1.5px solid var(--line);border-left:5px solid var(--gc);border-radius:10px;background:var(--bg)}
+.rx summary{list-style:none;cursor:pointer;display:grid;grid-template-columns:1fr 18px;gap:2px 8px;padding:9px 10px;font:500 16px/1.45 var(--fb)}
+.rx summary::-webkit-details-marker{display:none}
+.rx summary small{grid-column:1;font-size:14px;color:var(--muted)}
+.rx .rs{grid-column:1}.rx .rs b{font-weight:600}
+.chev{grid-column:2;grid-row:1/span 2;align-self:center;width:10px;height:10px;border-right:2.4px solid var(--muted);border-bottom:2.4px solid var(--muted);transform:rotate(45deg);transition:transform .25s}
+.rx[open] .chev{transform:rotate(225deg)}
+.rx[open]{background:var(--surface)}
+.rb{display:flex;flex-direction:column;gap:10px;padding:2px 12px 12px}
+.rb.open{padding:12px;border-radius:12px;background:var(--bg);border-left:4px solid var(--gc)}
+.xr{display:flex;flex-direction:column;gap:2px}
+.xl{display:flex;align-items:center;gap:6px;font:700 13.5px var(--fb);color:var(--gc)}
+.xl svg{width:17px;height:17px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round;flex:none}
+.xr p{margin:0;font-size:15.5px;line-height:2.05;color:var(--ink)}
+mark.kw{color:inherit;font-weight:600;background:var(--hlk);border:1px solid var(--hlb);padding:2px 3px 0;margin:0 1px;border-radius:5px;-webkit-box-decoration-break:clone;box-decoration-break:clone}
+.lnk{align-self:flex-start;border:1.5px solid var(--gc);background:var(--surface);color:var(--ink);border-radius:999px;padding:5px 12px;font:600 14.5px var(--fb);cursor:pointer}
+@keyframes rxIn{from{opacity:0;transform:translateY(-6px)}}
+.rx[open] .rb{animation:rxIn .35s cubic-bezier(.22,1,.36,1)}
+
+/* ---------- fullscreen ---------- */
+.app.full{position:fixed;inset:0;z-index:50;background:var(--bg);overflow:auto;gap:10px;
+  padding-block:max(10px,env(safe-area-inset-top,0px)) max(10px,env(safe-area-inset-bottom,0px));
+  padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
+.app.full .player{flex:1;min-height:0;grid-template-columns:minmax(0,1fr) 340px;align-items:stretch}
+.app.full .stage{display:flex;flex-direction:column}
+.app.full #svg,.app.full #g3{flex:1;height:100%;min-height:0;aspect-ratio:auto}
+.app.full .panel{position:static;overflow:auto;min-height:0;max-height:none}
+@media (max-width:980px){.app.full .player{flex:none;grid-template-columns:minmax(0,1fr)}.app.full #svg,.app.full #g3{flex:none;height:auto;aspect-ratio:2655/1640}}
+.still *,.still *::before{animation:none!important}
+.still .nd,.still .nd .pop,.still .draw,.still .eg,.still .eg.part path,.still .elab,.still .flowg{transition:none!important}
+.still .flowg{display:none}
+
+/* ---------- relation icons ---------- */
+.ico{width:1.25em;height:1.25em;flex:none;vertical-align:-.27em;fill:none;stroke:currentColor;stroke-width:2.1;stroke-linecap:round;stroke-linejoin:round}
+.ico.cause{color:var(--cause)}.ico.part{color:var(--part)}.ico.inhib{color:var(--inhib)}.ico.pair{color:var(--pair)}.ico.none{color:var(--muted)}
+.legend .lg{display:flex;align-items:center;gap:7px;padding:5px 13px 5px 9px;border:1.5px solid var(--line);border-radius:999px;background:var(--surface);font-size:15.5px;color:var(--ink)}
+.legend .lg b{font-weight:600}
+.legend .lg svg.ico{width:22px;height:22px;overflow:visible}
+.legend .lg.cause{border-color:var(--cause)}.legend .lg.part{border-color:var(--part)}.legend .lg.inhib{border-color:var(--inhib)}.legend .lg.pair{border-color:var(--pair)}
+.mk-cause{fill:var(--cause)}
+.mk-part{fill:var(--part);stroke:var(--surface);stroke-width:1.6}
+.ico.part path,.eb.part .bi{fill:currentColor}
+.mk-inhib{fill:var(--surface);stroke:var(--inhib);stroke-width:2.4;stroke-linecap:round}
+
+/* ---------- touch: no double-tap-zoom delay, clear press feedback ---------- */
+button,.chip,.tab,.rel,.opt,.rl,.pth,.nd,.eb{touch-action:manipulation;-webkit-tap-highlight-color:transparent}
+button:active,.chip:active,.tab:active{filter:brightness(.9)}
+button,.chip,.tab{transition:filter .12s,background .25s,border-color .25s,color .25s}
+</style>
+
+<div class="wrap">
+  <header class="top">
+    <div>
+      <p class="eyebrow">Genbio Lab · บท 01 04 05 06 07 08 · 6 บท</p>
+      <h1>แผนที่รวม <em>TPAT1 เชื่อมโยง</em></h1>
+    </div>
+    <nav class="sw" aria-label="สลับมุมมอง"><span class="swb on"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="6" cy="6" r="2.5"/><circle cx="18" cy="8" r="2.5"/><circle cx="10" cy="18" r="2.5"/><path d="M8.3 7l7.4.8M7 8.3l2.2 7.4M16.4 10l-4.6 6"/></svg>แผนที่รวม</span><a href="#" data-slide="-2" class="swb"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3.5" y="4" width="7" height="7" rx="1.5"/><rect x="13.5" y="4" width="7" height="7" rx="1.5"/><rect x="3.5" y="14" width="7" height="7" rx="1.5"/><rect x="13.5" y="14" width="7" height="7" rx="1.5"/></svg>แยกหัวข้อ</a></nav>
+  </header>
+  <div class="app" id="app">
+    <div class="bar"><div class="chips" id="chips" aria-label="หัวข้อ"></div><button class="btn fsb" id="d3" aria-pressed="false" title="มุมมอง 3 มิติ"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.5l8.5 4.8v9.4L12 21.5l-8.5-4.8V7.3z"/><path d="M3.5 7.3L12 12l8.5-4.7M12 12v9.5"/></svg>3D</button><button class="btn fsb" id="mo" aria-pressed="true"></button><button class="btn fsb" id="fs" aria-pressed="false" title="เต็มจอ (กด F)"></button></div>
+    <main class="player">
+      <section class="stage" id="stage">
+        <svg id="svg" viewBox="0 0 2655 1640" role="img" aria-label="แผนที่เชื่อมโยงรวม"></svg><canvas id="g3" hidden aria-label="แผนที่ 3 มิติ แยกชั้นตามบท"></canvas>
+        <div class="sbar"><ul class="legend" aria-label="ความหมายของสัญลักษณ์"><li class="lg cause"><svg class="ico cause" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M12 5l7 7-7 7"/></svg><b>ทำให้เกิด</b></li><li class="lg part"><svg class="ico part" viewBox="0 0 24 24" aria-hidden="true"><path d="M2 12h3.5M8 12h3.5M17.5 12m-3.6 0a3.6 3.6 0 1 0 7.2 0a3.6 3.6 0 1 0-7.2 0"/></svg><b>ประกอบด้วย</b></li><li class="lg inhib"><svg class="ico inhib" viewBox="0 0 24 24" aria-hidden="true"><path d="M2 12a10 10 0 1 0 20 0a10 10 0 1 0-20 0M4.9 4.9l14.2 14.2"/></svg><b>ยับยั้ง</b></li><li class="lg pair"><svg class="ico pair" viewBox="0 0 24 24" aria-hidden="true"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"/></svg><b>จับคู่กับ</b></li></ul><p class="hint" id="hint">ลากเพื่อเลื่อน · Ctrl + เลื่อนล้อ หรือ 2 นิ้วเพื่อซูม</p><div class="zoom"><button id="zout" aria-label="ซูมออก">−</button><button id="zin" aria-label="ซูมเข้า">+</button><button id="zfit" class="wide">ดูทั้งหมด</button></div></div>
+      </section>
+      <aside class="panel">
+        <div class="seg" role="tablist">
+          <button role="tab" id="m-ex" aria-selected="true">สำรวจ</button>
+          <button role="tab" id="m-pa" aria-selected="false">เส้นทาง</button>
+          <button role="tab" id="m-qz" aria-selected="false">ทายเส้นเชื่อม</button>
+        </div>
+        <div id="pane" aria-live="polite"></div>
+      </aside>
+    </main>
+  </div>
+</div>
+
+<script>
+const ICON={"cause": "M5 12h14M12 5l7 7-7 7", "part": "M2 12h3.5M8 12h3.5M17.5 12m-3.6 0a3.6 3.6 0 1 0 7.2 0a3.6 3.6 0 1 0-7.2 0", "inhib": "M2 12a10 10 0 1 0 20 0a10 10 0 1 0-20 0M4.9 4.9l14.2 14.2", "pair": "M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71", "none": "M5 9h14M5 15h14M19 5L5 19"};
+const ic=(t,rev)=>`<svg class="ico ${t}" viewBox="0 0 24 24" aria-hidden="true"${rev?' style="transform:scaleX(-1)"':''}><path d="${ICON[t]}"/></svg>`;
+const RW={cause:'ทำให้เกิด',part:'ประกอบด้วย',inhib:'ยับยั้ง',pair:'จับคู่กับ',none:'ไม่เกี่ยวกัน'};
+const NS='http://www.w3.org/2000/svg';
+const $=id=>document.getElementById(id);
+const svg=$('svg');const W=2655,H=1180,AR=W/H;
+function S(tag,a,p){const e=document.createElementNS(NS,tag);if(a)for(const k in a){if(a[k]!=null)e.setAttribute(k,a[k]);}if(p)p.appendChild(e);return e;}
+const f1=v=>(+v).toFixed(1);
+function tx(p,x,y,t,cls){const e=S('text',{x,y,class:cls,'text-anchor':'middle','dominant-baseline':'central'},p);e.textContent=t;return e;}
+let still=(()=>{try{return localStorage.getItem('motion')==='off'}catch(e){return false}})();
+document.documentElement.classList.toggle('still',still);
+function retrig(el){el.classList.remove('in');void el.getBoundingClientRect();el.classList.add('in');}
+
+/* ---------- data ---------- */
+const TOP={"mic": "กล้องจุลทรรศน์", "dif": "การแพร่ · ออสโมซิส", "enz": "เอนไซม์", "pho": "สังเคราะห์แสง", "res": "การหายใจของเซลล์", "gen": "สารพันธุกรรม"};
+const NODES=[["lsrc", 0, 0, "Light source", "หลอดไฟ · กระจกเว้า", "mic", 0, "แหล่งแสงของ compound microscope · กระจกเงาด้านเว้ารวมแสงดีกว่าด้านเรียบ"], ["iris", 1, 1, "Iris diaphragm", "ปรับปริมาณแสง", "mic", 0, "ม่านปรับปริมาณแสงเข้าสู่ condenser · ปิดแคบลงภาพมืดลงแต่คมขึ้น"], ["cond", 0, 2, "Condenser", "รวมแสง", "mic", 0, "เลนส์ 2 อันรวมลำแสงให้ผ่านตัวอย่างได้ดีขึ้น"], ["obj", 1, 3, "Objective", "4x 10x 40x 100x", "mic", 1, "เลนส์ใกล้วัตถุ · 4x–20x low power · 40x high dry · 100x oil immersion · ขยายสูง working distance สั้น"], ["ocu", 0, 4, "Ocular", "10x", "mic", 0, "เลนส์ใกล้ตา · กำลังขยายรวม = objective × ocular"], ["oil", 1, 5, "Immersion oil", "n = 1.52", "mic", 0, "ดัชนีหักเหเท่าแก้ว แสงไม่หักเหออก ใช้กับ objective 100x"], ["rp", 0, 6, "Resolving power", "0.61λ ÷ N.A.", "mic", 1, "ความสามารถแยก 2 จุดที่ชิดกัน · ค่าน้อย = เห็นรายละเอียดดี · 520 nm + N.A. 1.3 → 244 nm"], ["ster", 1, 7, "Stereo microscope", "3 มิติ · 7–30x", "mic", 0, "เลนส์ตา 2 objective 1 zoom knob · ภาพตั้งตรง ใช้ดูดอกไม้ แมลง"], ["em", 0, 8, "Electron microscope", "TEM 2D · SEM 3D", "mic", 0, "ใช้ electron และสนามแม่เหล็กไฟฟ้า ละเอียดกว่ากล้องแสง ~1,000 เท่า"], ["ke", 2, 0, "Kinetic energy", "พลังงานจลน์", "dif", 0, "ทำให้โมเลกุลเคลื่อนที่ไร้ทิศ (Brownian movement) และชนกัน"], ["diff", 3, 1, "Diffusion", "สูง → ต่ำ", "dif", 1, "โมเลกุลเคลื่อนจากที่เข้มข้นสูงไปต่ำ จนถึง dynamic equilibrium"], ["grah", 2, 2, "Graham’s law", "rate ∝ 1/√MW", "dif", 0, "แก๊สเบาแพร่เร็วกว่า · NH₃ (17) เร็วกว่า HCl (36.5) ≈ 1.47 เท่า"], ["ring", 3, 3, "วงแหวน NH₄Cl", "ใกล้ด้าน HCl", "dif", 0, "ควันขาวที่เกิดเมื่อ NH₃ พบ HCl ในหลอดแก้ว"], ["osm", 2, 4, "Osmosis", "น้ำผ่านเยื่อ", "dif", 1, "การแพร่ของน้ำผ่านเยื่อเลือกผ่าน จากเจือจาง → เข้มข้น"], ["hypo", 3, 5, "Hypotonic", "น้ำเข้าเซลล์", "dif", 0, "นอกเซลล์เจือจางกว่า เซลล์บวม · RBC แตก · พืชเต่ง"], ["hemo", 2, 6, "Hemolysis", "RBC แตก", "dif", 0, "RBC แตกในน้ำกลั่นหรือเมื่อสารเข้าเซลล์จนน้ำตาม · ethylene glycol เร็วสุด"], ["hyper", 3, 7, "Hypertonic", "น้ำออก", "dif", 0, "นอกเซลล์เข้มข้นกว่า เซลล์เหี่ยว · พืช plasmolysis"], ["plas", 2, 8, "Plasmolysis", "เยื่อแยกจากผนัง", "dif", 0, "เยื่อหุ้มเซลล์และ cytoplasm หดแยกจาก cell wall ใน hypertonic"], ["enzy", 4, 0, "Enzyme", "biological catalyst", "enz", 1, "โปรตีนที่เร่งปฏิกิริยาโดยไม่ถูกใช้หมด อาจมี cofactors"], ["ea", 5, 1, "Activation energy ↓", "เอนไซม์ลดกำแพง", "enz", 0, "เอนไซม์ลดพลังงานกระตุ้น ปฏิกิริยาจึงเร็วขึ้น"], ["asite", 4, 2, "Active site", "Lock and Key", "enz", 0, "บริเวณจับ substrate อย่างจำเพาะ เกิด ES complex · Emil Fischer 1884"], ["amyl", 5, 3, "น้ำลาย ย่อยแป้ง", "Benedict ส้มอิฐ", "enz", 0, "น้ำแป้ง + น้ำลาย → iodine จาง · Benedict ตะกอนส้มอิฐ · rennet ไม่ย่อย"], ["cat", 4, 4, "Catalase", "H₂O₂ → H₂O + O₂", "enz", 1, "จากมันฝรั่ง สลาย H₂O₂ ที่เป็นพิษ วัดอัตราจากความสูงฟอง"], ["heat", 5, 5, "ความร้อนสูง", "denature ถาวร", "enz", 0, "ต้มเดือด 10 นาที เอนไซม์เสียสภาพ แทบไม่มีฟอง · ความเย็นแค่ทำให้ช้า"], ["cuso", 4, 6, "CuSO₄", "inhibitor", "enz", 0, "โลหะหนักยับยั้งเอนไซม์ ฟอง O₂ ลดลง"], ["ph", 5, 7, "pH เหมาะสม", "ส่วนใหญ่ 6–7.5", "enz", 0, "เอนไซม์ส่วนใหญ่ดีที่ pH 6–7.5 · pepsin 1.5–2.5"], ["light", 6, 0, "แสง", "โคมไฟ 15 cm = 100%", "pho", 0, "แสงมากขึ้น อัตราการสังเคราะห์แสงเพิ่ม นับจากฟองต่อนาที"], ["chl", 7, 1, "Chlorophyll", "ดูดซับแสง", "pho", 1, "รงควัตถุสีเขียวใน chloroplast เปลี่ยนพลังงานแสงเป็นพลังงานเคมี"], ["lr", 7, 3, "Light reaction", "electron transport", "pho", 0, "แสงยกระดับ electron ใน chlorophyll ส่งต่อตามลูกโซ่"], ["o2p", 6, 4, "ฟอง O₂", "จากสาหร่าย", "pho", 0, "O₂ ที่ปล่อยออกมาเป็นฟองจากรอยตัดโคนก้านสาหร่าย"], ["co2", 6, 6, "CO₂ (NaHCO₃)", "2.5 · 5 · 10%", "pho", 0, "วัตถุดิบของ dark reaction · NaHCO₃ เป็นแหล่ง CO₂"], ["dr", 7, 5, "Dark reaction", "สร้างน้ำตาล", "pho", 0, "ใช้พลังงานจาก light reaction และ CO₂ สร้างน้ำตาล"], ["starch", 7, 7, "แป้ง", "I₂/KI น้ำเงินดำ", "pho", 1, "น้ำตาลเก็บสะสมเป็นแป้ง · ใบด่างถูกแสง เฉพาะส่วนเขียวมีแป้ง"], ["chrom", 6, 2, "Chromatography", "Rf = สาร ÷ solvent", "pho", 0, "แยกรงควัตถุ: carotene ส้ม · xanthophyll เหลือง · chl a เขียว · chl b เขียวอมเหลือง"], ["glu", 8, 0, "Glucose", "respiratory substrate", "res", 0, "สารตั้งต้นหลักของการหายใจระดับเซลล์"], ["gly", 9, 1, "Glycolysis", "→ 2 pyruvate", "res", 0, "glucose 1 → pyruvate 2 ได้ ATP + NADH ใน cytoplasm"], ["krebs", 8, 2, "Krebs cycle", "matrix · CO₂", "res", 0, "acetyl CoA + oxaloacetic acid → citric acid ปล่อย CO₂ ได้ NADH FADH₂ ATP"], ["ets", 9, 3, "Electron transport", "O₂ รับ e⁻", "res", 1, "ส่ง electron ให้ O₂ ตัวรับสุดท้าย สร้าง ATP มากที่สุด"], ["atp", 8, 4, "ATP", "พลังงานพร้อมใช้", "res", 1, "สารพลังงานสูงที่เซลล์นำไปใช้"], ["ferm", 9, 5, "Fermentation", "2 ATP · ไม่มี O₂", "res", 0, "glycolysis + fermentation · ยีสต์ได้ ethanol + CO₂ · กล้ามเนื้อได้ lactic acid"], ["naf", 8, 6, "NaF", "ยับยั้งการสลาย glucose", "res", 0, "NaF 2% 4% ลดแก๊ส CO₂ ใน Durham’s tube"], ["mblue", 9, 7, "Methylene blue", "รับ H → จาง", "res", 0, "ยีสต์มีชีวิตทำให้สีจาง · ยีสต์ต้มเดือดสีคงเดิม"], ["lact", 8, 8, "Lactic acid", "โยเกิร์ต · ไทเทรต", "res", 0, "ไทเทรต NaOH 0.1 M: 1 mL = 0.009 g lactic acid"], ["nt", 10, 0, "Nucleotide", "sugar + base + P", "gen", 0, "หน่วยย่อยของ DNA/RNA"], ["dna", 10, 2, "DNA", "deoxyribose · A G T C", "gen", 1, "double helix เวียนขวา · A=T 2 พันธะ H · G≡C 3 พันธะ H"], ["mrna", 10, 4, "mRNA", "codon 3 เบส", "gen", 0, "ลอกรหัสจาก DNA (transcription) ใช้ U แทน T"], ["ribo", 10, 6, "Ribosome + tRNA", "translation", "gen", 0, "tRNA ใช้ anticodon จับ codon พากรดอะมิโนมาต่อเป็นสาย"], ["prot", 10, 8, "Protein", "one gene one polypeptide", "gen", 1, "ยีน 1 ช่วงใช้สร้างโปรตีน 1 ชนิด · เอนไซม์ก็เป็นโปรตีน"], ["mend", 10, 10, "Mendel", "F2 = 3 : 1", "gen", 0, "กฎการแยกตัว · กฎการรวมกลุ่มอิสระ · ถั่วลันเตา"]];
+const EDGES=[["lsrc", "iris", "cause", "ส่งแสง", "แสงจากหลอดไฟผ่าน iris diaphragm"], ["iris", "cond", "cause", "ส่งต่อ", "iris ปรับปริมาณแสงแล้วส่งเข้า condenser"], ["cond", "obj", "cause", "รวมแสงผ่านตัวอย่าง", "condenser รวมแสงผ่านสไลด์เข้าสู่ objective"], ["obj", "ocu", "cause", "ขยายต่อ", "ภาพจาก objective ผ่าน body tube ไปยัง ocular"], ["oil", "rp", "cause", "N.A. สูง ภาพชัด", "น้ำมันเพิ่ม N.A. ทำให้ค่า resolving power น้อยลง"], ["em", "rp", "pair", "ละเอียดกว่า", "EM แจกแจงรายละเอียดได้มากกว่ากล้องแสงประมาณ 1,000 เท่า"], ["ke", "diff", "cause", "ทำให้เกิด", "พลังงานจลน์ทำให้โมเลกุลแพร่"], ["grah", "diff", "pair", "อธิบายอัตรา", "กฎของแกรแฮมอธิบายว่าแก๊สเบาแพร่เร็วกว่า"], ["diff", "ring", "cause", "NH₃ พบ HCl", "การแพร่ของแก๊สทำให้เกิดวงแหวน NH₄Cl"], ["diff", "osm", "pair", "เฉพาะน้ำ", "osmosis คือการแพร่ของน้ำผ่านเยื่อ"], ["osm", "hypo", "cause", "น้ำเข้า", "ในสารละลาย hypotonic น้ำเข้าเซลล์"], ["hypo", "hemo", "cause", "RBC", "RBC บวมจนแตก"], ["osm", "hyper", "cause", "น้ำออก", "ในสารละลาย hypertonic น้ำออกจากเซลล์"], ["hyper", "plas", "cause", "เซลล์พืช", "เซลล์พืชเกิด plasmolysis"], ["asite", "enzy", "part", "", "เอนไซม์มี active site"], ["enzy", "ea", "cause", "ลด", "เอนไซม์ลด activation energy"], ["asite", "amyl", "cause", "จำเพาะ", "active site จำเพาะ จึงมีเพียงน้ำลายที่ย่อยแป้ง"], ["heat", "cat", "inhib", "denature", "ความร้อนสูงทำให้ catalase เสียสภาพถาวร"], ["cuso", "cat", "inhib", "ยับยั้ง", "Cu²⁺ ยับยั้ง catalase"], ["ph", "cat", "cause", "ฟองมากสุด", "pH ที่เหมาะทำให้ catalase ทำงานดีที่สุด"], ["light", "chl", "cause", "กระตุ้น", "แสงกระตุ้น chlorophyll"], ["chl", "lr", "cause", "เริ่ม", "chlorophyll เริ่ม light reaction"], ["lr", "o2p", "cause", "ปล่อย", "light reaction ปล่อย O₂"], ["lr", "dr", "cause", "ส่งพลังงาน", "light reaction ส่งพลังงานให้ dark reaction"], ["co2", "dr", "cause", "วัตถุดิบ", "CO₂ เป็นวัตถุดิบของ dark reaction"], ["dr", "starch", "cause", "น้ำตาล → แป้ง", "น้ำตาลเก็บเป็นแป้ง"], ["chrom", "chl", "pair", "แยกได้", "chromatography แยก chlorophyll ออกจากรงควัตถุอื่น"], ["glu", "gly", "cause", "เข้าสู่", "glucose เข้าสู่ glycolysis"], ["gly", "krebs", "cause", "acetyl CoA", "pyruvate → acetyl CoA เข้าสู่ Krebs cycle"], ["krebs", "ets", "cause", "NADH FADH₂", "ส่ง reducing power ให้ ETS"], ["ets", "atp", "cause", "สร้างมาก", "ETS สร้าง ATP มากที่สุด"], ["ferm", "lact", "cause", "กล้ามเนื้อ · LAB", "lactic acid fermentation"], ["nt", "dna", "part", "", "DNA ประกอบด้วย nucleotide"], ["dna", "mrna", "cause", "transcription", "ลอกรหัสเป็น mRNA"], ["mrna", "ribo", "cause", "translation", "mRNA ไปที่ ribosome"], ["ribo", "prot", "cause", "ต่อกรดอะมิโน", "ได้สาย polypeptide"], ["o2p", "ets", "cause", "O₂ ใช้รับ e⁻", "O₂ จากการสังเคราะห์แสงเป็นตัวรับ electron ตัวสุดท้ายของการหายใจ"], ["ster", "em", "pair", "ชนิดกล้องอื่น", "stereo และ electron microscope เป็นกล้องชนิดอื่นนอกจาก compound"], ["asite", "cat", "cause", "จับ H₂O₂", "active site ของ catalase จับ H₂O₂ อย่างจำเพาะ"], ["atp", "ferm", "pair", "แค่ 2 ATP", "fermentation ให้ ATP เพียง 2 โมเลกุลต่อ glucose"], ["naf", "ferm", "inhib", "ลดแก๊ส CO₂", "NaF ยับยั้งการสลาย glucose ของยีสต์ แก๊ส CO₂ ลดลง"], ["mblue", "ferm", "pair", "ทดลองกับยีสต์", "methylene blue รับ H จากยีสต์ที่กำลังสลาย glucose"], ["mend", "prot", "pair", "ลักษณะจากยีน", "ลักษณะที่ Mendel ศึกษาถูกกำหนดโดยยีนผ่านโปรตีน"], ["oil", "obj", "pair", "ใช้กับ 100x", "immersion oil ใช้กับ objective 100x"]];
+EDGES.forEach(r=>{if(r[2]==='part'){[r[0],r[1]]=[r[1],r[0]];if(r[5])r[5]=r[5].slice().reverse();}});
+const NONE=[["iris", "cat", "iris diaphragm เป็นส่วนของกล้อง ไม่เกี่ยวกับ catalase"], ["hemo", "chrom", "hemolysis ไม่เกี่ยวกับ chromatography"], ["grah", "mend", "กฎของแกรแฮมไม่เกี่ยวกับการถ่ายทอดลักษณะ"], ["ster", "krebs", "stereo microscope ไม่เกี่ยวกับ Krebs cycle"], ["cuso", "starch", "CuSO₄ ในบทนี้ใช้ยับยั้ง catalase ไม่ได้สร้างแป้ง"], ["plas", "mrna", "plasmolysis ไม่เกี่ยวกับ mRNA"]];
+const PATHS=[{"n": "ทางเดินแสงในกล้อง", "s": [["lsrc", "iris", "แสงผ่าน iris"], ["iris", "cond", "ส่งเข้า condenser"], ["cond", "obj", "ผ่านตัวอย่างเข้า objective"], ["obj", "ocu", "ขยายครั้งที่ 2"], ["oil", "rp", "oil เพิ่ม N.A. ภาพชัด"]]}, {"n": "แสง → O₂ → ATP", "s": [["light", "chl", "แสงกระตุ้น chlorophyll"], ["chl", "lr", "เริ่ม light reaction"], ["lr", "o2p", "ปล่อย O₂"], ["o2p", "ets", "O₂ เป็นตัวรับ e⁻ ของการหายใจ"], ["ets", "atp", "สร้าง ATP"]]}, {"n": "DNA → โปรตีน", "s": [["nt", "dna", "nucleotide ต่อเป็น DNA"], ["dna", "mrna", "transcription"], ["mrna", "ribo", "translation"], ["ribo", "prot", "ได้โปรตีน"], ["mend", "prot", "ลักษณะที่ Mendel เห็น"]]}, {"n": "แพร่ → ออสโมซิส → เซลล์", "s": [["ke", "diff", "พลังงานจลน์"], ["diff", "osm", "น้ำแพร่ผ่านเยื่อ"], ["osm", "hypo", "น้ำเข้า"], ["hypo", "hemo", "RBC แตก"], ["osm", "hyper", "น้ำออก"], ["hyper", "plas", "พืช plasmolysis"]]}];
+const EX={"oil>rp": {"m": "น้ำมันมีดัชนีหักเหเท่าแก้ว แสงจากตัวอย่างไม่หักเหออก เลนส์รับแสงได้มุมกว้างขึ้น N.A. สูง ค่า resolving power จึงน้อยลง", "v": "เหมือนใส่แว่นดำน้ำ ถ้ามีอากาศคั่น ภาพเบลอ", "f": "ลืมหยดน้ำมันที่ 100x ภาพจะมัวมาก"}, "o2p>ets": {"m": "O₂ ที่พืชปล่อยจาก light reaction เป็นตัวรับ electron ตัวสุดท้ายของการหายใจในเซลล์ที่ใช้ O₂", "v": "พืชผลิตออกซิเจน สัตว์ใช้ออกซิเจนเป็นปลายทางของสายพานพลังงาน", "f": "ถ้าไม่มี O₂ เซลล์ต้องหันไปใช้ fermentation ได้แค่ 2 ATP"}, "heat>cat": {"m": "ความร้อนสูงทำลายพันธะที่คงโครงสร้างโปรตีน active site เสียรูป จับ H₂O₂ ไม่ได้อีก", "v": "เหมือนกุญแจพลาสติกที่ละลาย ไขประตูไม่ได้แม้ปล่อยให้เย็นแล้ว", "f": "หลอดต้มเดือดแทบไม่มีฟอง"}, "hypo>hemo": {"m": "นอก RBC เจือจางกว่า น้ำไหลเข้า RBC ไม่มี cell wall จึงบวมจนแตก hemoglobin ออก สารละลายใส", "v": "ลูกโป่งที่เติมน้ำไม่หยุดจนแตก", "f": "จึงไม่ฉีดน้ำกลั่นเข้าหลอดเลือดโดยตรง"}};
+const SYM={cause:'→',part:'◇',inhib:'⊣',pair:'═',none:'✕'};
+function exRows(e,skipF){const x=EX[e.a+'>'+e.b]||EX[e.b+'>'+e.a];if(!x)return '';const sk=hlSkip(e.a,e.b),seen=new Set();const R=(ico,l,t)=>t?`<div class="xr"><span class="xl">${ico}${l}</span><p>${hl(t,sk,seen)}</p></div>`:'';
+  return R('<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v3M5.6 5.6l2.1 2.1M3 12h3M18.4 5.6l-2.1 2.1M21 12h-3M9 18h6M10 21h4M12 8a4 4 0 0 0-2.5 7.1V16h5v-.9A4 4 0 0 0 12 8z"/></svg>','ทำไมจึงเป็นแบบนี้',x.m)
+   +R('<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/></svg>','นึกภาพง่าย ๆ',x.v)
+   +(skipF?'':R('<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 9v4M12 17h.01M10.3 3.9L1.8 18a2 2 0 0 0 1.7 3h17a2 2 0 0 0 1.7-3L13.7 3.9a2 2 0 0 0-3.4 0z"/></svg>',x.fl||'ถ้าขาดหรือผิดปกติ',x.f));}
+function rxCard(e,from){const o=e.a===from?e.b:e.a;
+  return `<details class="rx" data-x="${e.i}" style="--gc:${GC[e.type]}"><summary><span class="rs"><b>${esc(nodes[e.a].label)}</b> ${VERB[e.type]} <b>${esc(nodes[e.b].label)}</b></span><small>${esc(e.why)}</small><span class="chev" aria-hidden="true"></span></summary><div class="rb">${exRows(e)}<button class="lnk" data-go="${o}">ไปที่ ${esc(nodes[o].label)} →</button></div></details>`;}
+const VERB={cause:'ทำให้เกิด',part:'ประกอบด้วย',inhib:'ยับยั้ง',pair:'จับคู่กับ'};
+const ROLE={cause:['ต้นเหตุ','ผลที่ตามมา'],part:['ภาพใหญ่','องค์ประกอบ'],inhib:['ตัวยับยั้ง','ถูกยับยั้ง'],pair:['จับคู่','จับคู่']};
+const GC={cause:'var(--cause)',part:'var(--part)',inhib:'var(--inhib)',pair:'var(--pair)'};
+const REL=[['ก','cause','ทำให้เกิด / นำไปสู่'],['ข','part','ประกอบด้วย / มีชนิดย่อยคือ'],['ค','inhib','ยับยั้ง / ทำลาย / ป้องกัน'],['ง','pair','จับคู่ / จับกัน'],['จ','none','ไม่สัมพันธ์โดยตรง']];
+
+/* ---------- build ---------- */
+const nodes={},edges=[],adj={};
+const col=c=>c<=7?120+c*230:c<10?1730+(c-7)*255:2525,row=r=>70+r*100;
+function clip(n,dx,dy,pad){const hw=n.w/2+pad,hh=n.h/2+pad;let t=Infinity;if(Math.abs(dx)>1e-6)t=Math.min(t,hw/Math.abs(dx));if(Math.abs(dy)>1e-6)t=Math.min(t,hh/Math.abs(dy));return[n.x+dx*t,n.y+dy*t];}
+/* text width that still works when the map is built while hidden (WebKit returns 0 then) */
+let mctx=null,measuredBlind=false;
+function tw(t){let L=0;try{L=t.getComputedTextLength();}catch(err){}
+  if(L>0||!t.textContent)return L;measuredBlind=true;
+  if(!mctx)mctx=document.createElement('canvas').getContext('2d');
+  const s=getComputedStyle(t);const fam=s.fontFamily||'sans-serif',fs=s.fontSize||'16px',fw=s.fontWeight||'400';
+  mctx.font=`${fw} ${fs} ${fam}`;return mctx.measureText(t.textContent).width*1.02;}
+function build(){measuredBlind=false;
+  svg.innerHTML='';svg.classList.remove('on');for(const k in nodes)delete nodes[k];edges.length=0;
+  const defs=S('defs',null,svg);
+  const m1=S('marker',{id:'m-cause',viewBox:'0 0 10 10',refX:9,refY:5,markerWidth:17,markerHeight:17,markerUnits:'userSpaceOnUse',orient:'auto'},defs);S('path',{d:'M0 0L10 5L0 10z',class:'mk-cause'},m1);
+  const m2=S('marker',{id:'m-part',viewBox:'0 0 14 14',refX:7,refY:7,markerWidth:15,markerHeight:15,markerUnits:'userSpaceOnUse',orient:'auto'},defs);S('circle',{cx:7,cy:7,r:5,class:'mk-part'},m2);
+  const m3=S('marker',{id:'m-inhib',viewBox:'0 0 22 22',refX:20,refY:11,markerWidth:24,markerHeight:24,markerUnits:'userSpaceOnUse',orient:'auto'},defs);S('circle',{cx:11,cy:11,r:8.5,class:'mk-inhib'},m3);S('path',{d:'M5 5L17 17',class:'mk-inhib'},m3);
+  const gE=S('g',null,svg),gN=S('g',null,svg),gL=S('g',null,svg),gT=S('g',null,svg);
+  NODES.forEach((n,i)=>{const [id,c,r,label,sub,topic,key,desc]=n;const x=col(c),y=row(r);
+    const g=S('g',{class:'nd'+(key?' key':''),transform:`translate(${x},${y})`,tabindex:0,role:'button','aria-label':label+' · '+sub,'data-id':id},gN);
+    g.style.setProperty('--tc',`var(--t-${topic})`);
+    const p=S('g',{class:'pop'},g);if(!still)p.style.transitionDelay=Math.round(i/Math.max(1,NODES.length-1)*1000)+'ms';
+    const bg=S('rect',{class:'bg'},p);const t1=tx(p,0,-10,label,'nl'+(key?' big':''));const t2=tx(p,0,15,sub,'ns');
+    const w=Math.max(tw(t1),tw(t2))+30,h=60;
+    bg.setAttribute('x',f1(-w/2));bg.setAttribute('y',-h/2);bg.setAttribute('width',f1(w));bg.setAttribute('height',h);bg.setAttribute('rx',14);
+    const tag=S('g',{class:'rtag'},S('g',{transform:`translate(${x},${y})`},gT));const tagR=S('rect',{y:-h/2-30,height:25,rx:12.5},tag);const tagT=tx(tag,0,-h/2-17,'','');
+    nodes[id]={id,x,y,w,h,label,sub,topic,key,desc,g,tag,tagR,tagT};adj[id]=[];
+    g.addEventListener('click',e=>{e.stopPropagation();if(drag.moved)return;onNode(id);});
+    g.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();onNode(id);}});
+  });
+  EDGES.forEach((e,i)=>{const [a,b,type,label,why,via]=e;const A=nodes[a],B=nodes[b];
+    const dx=B.x-A.x,dy=B.y-A.y,px=dy/Math.hypot(dx,dy),py=-dx/Math.hypot(dx,dy);
+    const v0=via?via[0]:[B.x,B.y],v1=via?via[via.length-1]:[A.x,A.y];
+    const st=clip(A,v0[0]-A.x,v0[1]-A.y,6),en=clip(B,v1[0]-B.x,v1[1]-B.y,type==='part'?7:8);
+    const pts=[st,...(via||[]),en];let len=0;for(let k=1;k<pts.length;k++)len+=Math.hypot(pts[k][0]-pts[k-1][0],pts[k][1]-pts[k-1][1]);
+    const g=S('g',{class:'eg '+type},gE);let d;
+    if(type==='pair'){[-2.6,2.6].forEach(o=>{S('path',{d:`M${f1(st[0]+px*o)} ${f1(st[1]+py*o)}L${f1(en[0]+px*o)} ${f1(en[1]+py*o)}`,class:'draw',pathLength:1},g);});d=`M${f1(st[0])} ${f1(st[1])}L${f1(en[0])} ${f1(en[1])}`;}
+    else{d='M'+pts.map(p=>f1(p[0])+' '+f1(p[1])).join('L');S('path',{d,class:type==='part'?'main':'main draw',pathLength:type==='part'?null:1},g);}
+    const mi=Math.floor((pts.length-1)/2),pa=pts[mi],pb=pts[mi+1];
+    const eb=S('g',{class:'eb '+type,transform:`translate(${f1((pa[0]+pb[0])/2)},${f1((pa[1]+pb[1])/2)})`,role:'button','aria-label':nodes[a].label+' '+VERB[type]+' '+nodes[b].label},gL);
+    const bd=S('g',{class:'badge'},eb);S('circle',{r:15},bd);S('path',{d:ICON[type],class:'bi',transform:'translate(-9.6,-9.6) scale(.8)'},bd);
+    const lab=S('g',{class:'elab '+type},eb);const r=S('rect',null,lab);const t=tx(lab,0,1,(label||VERB[type]),'el');const lw=tw(t)+46;t.setAttribute('x',13);S('path',{d:ICON[type],class:'bi',transform:`translate(${f1(-lw/2+10)},-9) scale(.75)`},lab);r.setAttribute('x',f1(-lw/2));r.setAttribute('y',-15);r.setAttribute('width',f1(lw));r.setAttribute('height',30);r.setAttribute('rx',15);
+    eb.addEventListener('click',ev=>{ev.stopPropagation();if(drag.moved)return;onEdge(i);});
+    edges.push({i,a,b,type,label,why,g,eb,d,pts,lw,len,fg:null});adj[a].push(i);adj[b].push(i);
+  });
+  placeBadges();
+  requestAnimationFrame(()=>requestAnimationFrame(()=>{svg.classList.add('on');setTimeout(()=>{edges.forEach(e=>e.g.classList.add('done'));rollIdle();},still?0:1400);}));
+}
+
+/* ---------- badge placement: no badge or label may sit on another badge, a box, or another line ---------- */
+function ptAt(pts,t){let L=0;for(let k=1;k<pts.length;k++)L+=Math.hypot(pts[k][0]-pts[k-1][0],pts[k][1]-pts[k-1][1]);let d=t*L;
+  for(let k=1;k<pts.length;k++){const p=pts[k-1],q=pts[k],l=Math.hypot(q[0]-p[0],q[1]-p[1]);if(d<=l||k===pts.length-1){const r=l?Math.min(1,d/l):0;return[p[0]+(q[0]-p[0])*r,p[1]+(q[1]-p[1])*r];}d-=l;}}
+function segD(x,y,p,q){const dx=q[0]-p[0],dy=q[1]-p[1],L2=dx*dx+dy*dy;let t=L2?((x-p[0])*dx+(y-p[1])*dy)/L2:0;t=Math.max(0,Math.min(1,t));return Math.hypot(x-p[0]-t*dx,y-p[1]-t*dy);}
+function placeBadges(){const placed=[],anchors=[],pills=[];
+  const TS=[];for(let k=0;k<29;k++){const t=.5+(k%2?1:-1)*Math.ceil(k/2)*.025;if(t>.12&&t<.88)TS.push(t);}
+  const outD=(x,y,n)=>Math.hypot(Math.max(Math.abs(x-n.x)-n.w/2,0),Math.max(Math.abs(y-n.y)-n.h/2,0));
+  /* line-end symbols are obstacles: arrowheads, stop signs, docked puzzle pieces */
+  edges.forEach(e=>{const P=e.pts,q=P[P.length-1];
+    if(e.type!=='pair')placed.push([q[0],q[1],e.type==='inhib'?13:10]);});
+  const score=(e,x,y,R)=>{let sB=99,sN=99,sL=99;placed.concat(anchors).forEach(p=>{sB=Math.min(sB,Math.hypot(p[0]-x,p[1]-y)-p[2]-R);});
+    for(const id in nodes)sN=Math.min(sN,outD(x,y,nodes[id])-R);
+    edges.forEach(o=>{if(o===e)return;for(let k=1;k<o.pts.length;k++)sL=Math.min(sL,segD(x,y,o.pts[k-1],o.pts[k])-R);});
+    return Math.min(sB/8,sN/4,sL/4,1);};
+  edges.map(e=>e.i).sort((a,b)=>edges[a].len-edges[b].len).forEach(i=>{const e=edges[i];const P=e.pts;let best=null;
+    for(const R of [15,12]){let bs=-1e9,bp=null;TS.forEach(t=>{const [x,y]=ptAt(P,t);const sc=score(e,x,y,R)-Math.abs(t-.5)*.02;if(sc>bs){bs=sc;bp=[x,y];}});
+      if(!best||bs>best.s)best={p:bp,s:bs,R};if(bs>=.95)break;}
+    const a=[best.p[0],best.p[1],best.R];e.lp=a;e.eb.setAttribute('transform',`translate(${f1(a[0])},${f1(a[1])})`);
+    const bd=e.eb.querySelector('.badge');
+    if(e.type==='pair'){placed.push(a);e.bp=a;e.eb.classList.toggle('sm',best.R<15);}
+    else{e.eb.classList.add('nob');anchors.push(a);}});
+  edges.forEach(e=>{const [x,y]=e.lp,hw=e.lw/2;let bad=false;
+    for(const id in nodes){const n=nodes[id];if(Math.abs(x-n.x)<n.w/2+hw+4&&Math.abs(y-n.y)<n.h/2+18){bad=true;break;}}
+    if(!bad)bad=pills.some(p=>Math.abs(p[0]-x)<(p[2]+e.lw)/2+6&&Math.abs(p[1]-y)<34);
+    if(!bad)bad=placed.some(p=>p!==e.bp&&Math.abs(p[0]-x)<hw+p[2]+4&&Math.abs(p[1]-y)<p[2]+18);
+    if(bad)e.eb.classList.add('nofit');else pills.push([x,y,e.lw]);});
+}
+
+/* ---------- view box ---------- */
+let vb={x:0,y:0,w:W,h:H},vbRaf=0;
+function setVB(v){vb=v;svg.setAttribute('viewBox',`${f1(v.x)} ${f1(v.y)} ${f1(v.w)} ${f1(v.h)}`);svg.classList.toggle('zoomed',v.w<1080);const r=svg.getBoundingClientRect();if(r.width)svg.style.setProperty('--k',Math.max(v.w/r.width,v.h/r.height).toFixed(3));}
+window.addEventListener('resize',()=>setVB(vb));
+function tweenVB(t,dur){cancelAnimationFrame(vbRaf);if(still){setVB(t);return;}const f={...vb},t0=performance.now();dur=dur||850;
+  const loop=n=>{let k=Math.min(1,(n-t0)/dur);k=1-Math.pow(1-k,3);setVB({x:f.x+(t.x-f.x)*k,y:f.y+(t.y-f.y)*k,w:f.w+(t.w-f.w)*k,h:f.h+(t.h-f.h)*k});if(k<1)vbRaf=requestAnimationFrame(loop);};vbRaf=requestAnimationFrame(loop);}
+function boxAround(cx,cy,w){w=Math.max(480,Math.min(W*1.3,w));const h=w/AR;return{x:cx-w/2,y:cy-h/2,w,h};}
+function fitIds(ids,pad){pad=pad??70;let x0=1e9,y0=1e9,x1=-1e9,y1=-1e9;ids.forEach(id=>{const n=nodes[id];x0=Math.min(x0,n.x-n.w/2);x1=Math.max(x1,n.x+n.w/2);y0=Math.min(y0,n.y-n.h/2);y1=Math.max(y1,n.y+n.h/2);});
+  x0-=pad;x1+=pad;y0-=pad;y1+=pad;const w=Math.max(x1-x0,(y1-y0)*AR);tweenVB(boxAround((x0+x1)/2,(y0+y1)/2,w));}
+const fitAll=()=>tweenVB({x:0,y:0,w:W,h:H});
+function renderScale(v){const r=svg.getBoundingClientRect();const sc=Math.min(r.width/v.w,r.height/v.h);return{r,sc,ox:(r.width-v.w*sc)/2,oy:(r.height-v.h*sc)/2};}
+function zoomAt(f,cx,cy,base){const {r,sc,ox,oy}=renderScale(base);const ux=base.x+(cx-r.left-ox)/sc,uy=base.y+(cy-r.top-oy)/sc;
+  const nw=Math.max(480,Math.min(W*1.4,base.w*f)),k=nw/base.w;return{x:ux-(ux-base.x)*k,y:uy-(uy-base.y)*k,w:nw,h:nw/AR};}
+$('zin').onclick=()=>{const r=svg.getBoundingClientRect();tweenVB(zoomAt(.7,r.left+r.width/2,r.top+r.height/2,vb),450);};
+$('zout').onclick=()=>{const r=svg.getBoundingClientRect();tweenVB(zoomAt(1/.7,r.left+r.width/2,r.top+r.height/2,vb),450);};
+$('zfit').onclick=fitAll;
+const pts=new Map();let drag={moved:false};
+svg.addEventListener('pointerdown',e=>{pts.set(e.pointerId,[e.clientX,e.clientY]);
+  if(pts.size===1)drag={moved:false,x:e.clientX,y:e.clientY,vb:{...vb},pinch:0};
+  else if(pts.size===2){const [p,q]=[...pts.values()];drag.pinch=Math.hypot(p[0]-q[0],p[1]-q[1]);drag.vb={...vb};drag.mid=[(p[0]+q[0])/2,(p[1]+q[1])/2];drag.moved=true;}});
+window.addEventListener('pointermove',e=>{if(!pts.has(e.pointerId))return;pts.set(e.pointerId,[e.clientX,e.clientY]);
+  if(pts.size===1&&!drag.pinch){const dx=e.clientX-drag.x,dy=e.clientY-drag.y;if(!drag.moved&&Math.hypot(dx,dy)<6)return;drag.moved=true;cancelAnimationFrame(vbRaf);const {sc}=renderScale(drag.vb);setVB({...drag.vb,x:drag.vb.x-dx/sc,y:drag.vb.y-dy/sc});svg.classList.add('grab');}
+  else if(pts.size===2&&drag.pinch){const [p,q]=[...pts.values()];const d=Math.hypot(p[0]-q[0],p[1]-q[1]);cancelAnimationFrame(vbRaf);setVB(zoomAt(drag.pinch/d,drag.mid[0],drag.mid[1],drag.vb));}});
+const endPtr=e=>{pts.delete(e.pointerId);if(pts.size<2)drag.pinch=0;if(!pts.size)svg.classList.remove('grab');};
+window.addEventListener('pointerup',endPtr);window.addEventListener('pointercancel',endPtr);
+svg.addEventListener('click',()=>{if(drag.moved)return;if(mode==='ex'){clearSel();renderExplore();}});
+svg.addEventListener('wheel',e=>{if(!(e.ctrlKey||e.metaKey))return;e.preventDefault();cancelAnimationFrame(vbRaf);setVB(zoomAt(Math.exp(e.deltaY*0.0022),e.clientX,e.clientY,vb));},{passive:false});
+
+/* ---------- highlight ---------- */
+let sel=null,topicSel=null;
+function focus(ns,es,cur,curNodes){const any=!!ns;
+  for(const id in nodes){const n=nodes[id];n.g.classList.toggle('dim',any&&!ns.has(id));n.g.classList.toggle('hl',any&&ns.has(id));n.g.classList.toggle('sel',id===sel);n.g.classList.toggle('cur',!!curNodes&&curNodes.includes(id));}
+  edges.forEach(e=>{const on=any&&es.has(e.i);e.g.classList.toggle('dim',any&&!on);e.g.classList.toggle('show',on);e.g.classList.toggle('cur',cur===e.i);e.eb.classList.toggle('show',on);e.eb.classList.toggle('dim',any&&!on);});
+  clearTags();setFlows(any?es:idleSet);focusAny=any;
+}
+let idleSet=new Set(),focusAny=false;
+function setFlows(set){edges.forEach(e=>{const want=!still&&set.has(e.i)&&(e.type==='cause'||e.type==='inhib');
+  if(want&&!e.fg){const fg=S('g',{class:'flowg'},e.g);const c=S('path',{class:'flow',d:'M-5 -5L1.5 0L-5 5'},fg);const dv=Math.max(1.4,e.len/130),dur=dv.toFixed(2)+'s';
+    S('animateMotion',{path:e.d,dur,begin:'indefinite',repeatCount:'indefinite',rotate:'auto'},c);S('animate',{attributeName:'opacity',values:'0;1;1;0',keyTimes:'0;0.15;0.8;1',dur,begin:'indefinite',repeatCount:'indefinite'},c);
+    c.querySelectorAll('animateMotion,animate').forEach(a=>{try{a.beginElement();}catch(err){}});e.fg=fg;}
+  else if(!want&&e.fg){e.fg.remove();e.fg=null;}});}
+function rollIdle(){const pool=edges.filter(e=>e.type==='cause'||e.type==='inhib');idleSet=new Set();for(let k=0;k<7&&pool.length;k++)idleSet.add(pool.splice(Math.floor(Math.random()*pool.length),1)[0].i);if(!focusAny)setFlows(idleSet);}
+setInterval(()=>{if(!document.hidden)rollIdle();},6500);
+function clearTags(){for(const id in nodes)nodes[id].tag.setAttribute('class','rtag');edges.forEach(e=>e.eb.classList.remove('under','bunder'));}
+/* a role tag must never sit on an edge label: hide that label (its symbol stays) */
+function tagClear(n,w){const t=[n.x-w/2-4,n.y-n.h/2-34,n.x+w/2+4,n.y-n.h/2-1];edges.forEach(e=>{if(!e.lp)return;const l=[e.lp[0]-e.lw/2,e.lp[1]-15,e.lp[0]+e.lw/2,e.lp[1]+15];if(l[0]<t[2]&&t[0]<l[2]&&l[1]<t[3]&&t[1]<l[3])e.eb.classList.add('under');const c=e.dock||e.lp;if(c[0]>t[0]-15&&c[0]<t[2]+15&&c[1]>t[1]-15&&c[1]<t[3]+15)e.eb.classList.add('bunder');});}
+function setTag(id,text,cls){const n=nodes[id];n.tagT.textContent=text;const w=tw(n.tagT)+20;n.tagR.setAttribute('x',f1(-w/2));n.tagR.setAttribute('width',f1(w));n.tag.setAttribute('class','rtag on '+cls);tagClear(n,w);}
+function tagEdge(e){setTag(e.a,ROLE[e.type][0],e.type);setTag(e.b,ROLE[e.type][1],e.type);}
+function clearSel(){sel=null;focus(null);}
+function selectNode(id,zoom){sel=id;topicSel=null;syncChips();const ns=new Set([id]),es=new Set(adj[id]);adj[id].forEach(i=>{ns.add(edges[i].a);ns.add(edges[i].b);});focus(ns,es);
+  adj[id].forEach(i=>{const e=edges[i],o=e.a===id?e.b:e.a;setTag(o,ROLE[e.type][e.a===id?1:0],e.type);});setTag(id,'เรื่องที่เลือก','me');if(zoom)fitIds([...ns],70);}
+function onEdge(i){if(mode!=='ex'){mode='ex';['ex','pa','qz'].forEach(k=>$('m-'+k).setAttribute('aria-selected',k==='ex'?'true':'false'));stopPath();}
+  const e=edges[i];sel=null;topicSel=null;syncChips();focus(new Set([e.a,e.b]),new Set([i]),i,[e.a,e.b]);tagEdge(e);fitIds([e.a,e.b],110);
+  pane.innerHTML=`<p class="kick"><i style="background:${GC[e.type]}"></i>ความสัมพันธ์ 1 เส้น</p><h2>${esc(nodes[e.a].label)} <span class="sy ${e.type}">${ic(e.type)}</span> ${esc(nodes[e.b].label)}</h2>
+   <p class="sent" style="--gc:${GC[e.type]}"><b>${esc(nodes[e.a].label)}</b> ${VERB[e.type]} <b>${esc(nodes[e.b].label)}</b></p><p class="ptext">${esc(e.why)}</p><div class="rb open" style="--gc:${GC[e.type]}">${exRows(e)}</div>
+   <div class="hubs"><button data-go="${e.a}" style="--tc:var(--t-${nodes[e.a].topic})">${ROLE[e.type][0]}: ${esc(nodes[e.a].label)}</button><button data-go="${e.b}" style="--tc:var(--t-${nodes[e.b].topic})">${ROLE[e.type][1]}: ${esc(nodes[e.b].label)}</button></div>
+   <div class="ctl"><button class="btn" id="back">← ภาพรวม</button></div>`;
+  retrig(pane);pane.querySelectorAll('[data-go]').forEach(b=>b.onclick=()=>{selectNode(b.dataset.go,true);renderExplore();});
+  $('back').onclick=()=>{focus(null);fitAll();renderExplore();};}
+function edgeOf(a,b){return edges.find(e=>(e.a===a&&e.b===b)||(e.a===b&&e.b===a));}
+
+/* ---------- topic chips ---------- */
+const chips=$('chips');
+Object.entries(TOP).forEach(([k,v])=>{const b=document.createElement('button');b.className='chip';b.dataset.t=k;b.style.setProperty('--tc',`var(--t-${k})`);b.innerHTML=`<i></i>${v}`;b.setAttribute('aria-pressed','false');
+  b.onclick=()=>{if(topicSel===k){topicSel=null;syncChips();focus(null);fitAll();return;}topicSel=k;sel=null;syncChips();const ids=Object.keys(nodes).filter(id=>nodes[id].topic===k);const ns=new Set(ids),es=new Set();edges.forEach(e=>{if(ns.has(e.a)||ns.has(e.b))es.add(e.i);});
+    const all=new Set(ids);es.forEach(i=>{all.add(edges[i].a);all.add(edges[i].b);});focus(all,es);ids.forEach(id=>nodes[id].g.classList.add('cur'));fitIds([...all],50);if(mode!=='ex')setMode('ex');else renderExplore();};
+  chips.appendChild(b);});
+function syncChips(){[...chips.children].forEach(b=>b.setAttribute('aria-pressed',b.dataset.t===topicSel?'true':'false'));}
+
+/* ---------- panel ---------- */
+let mode='ex';const pane=$('pane');
+function setMode(m){mode=m;['ex','pa','qz'].forEach(k=>$('m-'+k).setAttribute('aria-selected',k===m?'true':'false'));stopPath();
+  if(m==='ex'){renderExplore();}else if(m==='pa'){sel=null;topicSel=null;syncChips();focus(null);fitAll();renderPaths();}else{sel=null;topicSel=null;syncChips();focus(null);nextQ();}}
+$('m-ex').onclick=()=>setMode('ex');$('m-pa').onclick=()=>setMode('pa');$('m-qz').onclick=()=>setMode('qz');
+function onNode(id){if(mode==='pa')setMode('ex');if(mode==='qz')setMode('ex');selectNode(id,true);renderExplore();}
+const esc=s=>s.replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+/* ---------- keyword highlighter for the explanation panel ---------- */
+const HSTOP=new Set(['chromosome','chromosomes','dna','rna','gene','genes','cell','cells','enzyme','protein','e','e-','and','or','of','the','a','b','c','i','ii','x','y','vs']);
+const HTH=['สั้นที่สุด','ชัดที่สุด','มากที่สุด','สูงที่สุด','ต่ำที่สุด','ไม่แยก','ไม่หยุด','ไม่ทัน','หยุดทำงาน','ตัวรับสุดท้าย','ตัวรับอิเล็กตรอน','เป็นหมัน','พาหะ','ลักษณะเด่น','ลักษณะด้อย','ยีนด้อย','ยีนเด่น','จากแม่','จากพ่อ','อย่างอิสระ','เข้าคู่','แยกจากกัน','สะสม','เกินมา','ขาดหาย','บวม','เม็ดเลือดแดงแตก','กลายพันธุ์','ถ่ายทอด','ยับยั้ง','ทำลาย','กระตุ้น','เร่ง','ควบคุมแบบลบ','ควบคุมแบบบวก','ดื้อยา','ตายแบบ','ซ่อมแซม','อายุแม่','ผลข้างเคียง','ต้องเลี่ยง'];
+const HNUM=/\d+(?:,[XY]+)+(?:,[+\-−]\d+)?|\d+(?:\.\d+)?\s?(?:[:/]\s?\d+(?:\.\d+)?\s?)+|\d+(?:[.,]\d+)?\s?(?:ATP|NADH|FADH2|GTP|CO2|แท่ง|คู่|kcal\/mol|ชั่วโมง|โมเลกุล|รอบ|เท่า|ครั้ง|%|C\b|CFU|ปี|วัน)|\d+[–-]\d+|10[⁰¹²³⁴⁵⁶⁷⁸⁹]+/g;
+const HLAT=/[A-Za-zα-ωΑ-Ω0-9][A-Za-z0-9α-ω⁺⁻₀-₉ᴴʰ+'’-]*/g;
+const HMULTI=new Set(['rna polymerase','dna polymerase','amino acid','peptide bond','hydrogen bond','phosphodiester bond','okazaki fragment','cytochrome c','cytochrome b','cytochrome a+a3','sister chromatid','sister chromatids','nuclear envelope','spindle checkpoint','restriction point','transcription factor','replication fork','poly-a tail','photo 51','krebs cycle','atp synthase','oxidative phosphorylation','electron transport chain','pentose phosphate pathway','pyruvate dehydrogenase complex','catabolite repression','basal level','shuttle system','lactic acidosis','lactic acid','homologous chromosome','sex chromosome','down syndrome','resistant starch','saccharomyces boulardii','cleavage furrow','apoptotic bodies','tumor lysis syndrome','end-replication problem','stem cell','bh3 mimetic','myocardial infarction','thymine dimer','hydroxyl radical','antigen d','rh antigen','glutamic acid','daughter chromosomes','cap site','cyp inducer','β subunit','acetyl coa','spindle fiber','cell plate','x-ray','vitamin c','vitamin e','vitamin b3','vitamin b2','vitamin k','factor viii','factor ix','gene p21','phosphate rb','benzo pyrene','aminoacyl-trna synthetase','proto-oncogene','chromosome n+1','e. coli']);
+function hl(t,skip,seen){
+  const c=[];let m;
+  const add=(s,e,p,key)=>c.push({s,e,p,key:key.toLowerCase()});
+  HNUM.lastIndex=0;while((m=HNUM.exec(t)))add(m.index,m.index+m[0].trimEnd().length,3,m[0].trim());
+  for(const w of HTH){let i=-1;while((i=t.indexOf(w,i+1))>=0)add(i,i+w.length,2,w);}
+  const tk=[];HLAT.lastIndex=0;while((m=HLAT.exec(t)))tk.push([m.index,m.index+m[0].length]);
+  for(let i=0;i<tk.length;i++){let j=i;for(let k=Math.min(tk.length-1,i+3);k>i;k--){let ok=true;for(let q=i;q<k;q++)if(t.slice(tk[q][1],tk[q+1][0])!==' ')ok=false;if(ok&&HMULTI.has(t.slice(tk[i][0],tk[k][1]).toLowerCase())){j=k;break;}}
+    const s=tk[i][0],e=tk[j][1],w=t.slice(s,e),ws=w.toLowerCase().split(/[ -]/).filter(Boolean);i=j;
+    if(/^[\d+\-–.,]+$/.test(w))continue;
+    if(ws.every(x=>HSTOP.has(x)||skip.has(x)))continue;
+    if(w.length<2)continue;add(s,e,2,w);}
+  c.sort((a,b)=>b.p-a.p||(b.e-b.s)-(a.e-a.s));
+  const pick=[];for(const x of c){if(pick.length>=4)break;if(seen.has(x.key))continue;if(pick.some(y=>x.s<y.e&&y.s<x.e))continue;pick.push(x);seen.add(x.key);}
+  pick.sort((a,b)=>a.s-b.s);let o='',k=0;for(const x of pick){o+=esc(t.slice(k,x.s))+'<mark class="kw">'+esc(t.slice(x.s,x.e))+'</mark>';k=x.e;}
+  return o+esc(t.slice(k));}
+const hlSkip=(...ids)=>{const s=new Set();ids.forEach(id=>{const n=nodes[id];if(!n)return;(n.label+' '+n.sub).toLowerCase().split(/[ ·–\-/,]+/).forEach(w=>{if(/[a-z]/.test(w))s.add(w);});});return s;};
+
+function renderExplore(){
+  let h='';
+  if(sel){const n=nodes[sel];
+    h+=`<p class="kick" style="--tc:var(--t-${n.topic})"><i></i>${TOP[n.topic]}</p><h2>${esc(n.label)}</h2><p class="ptext">${hl(n.desc,hlSkip(n.id),new Set())}</p><div class="ctl"><button class="btn" id="xall">กางคำอธิบายทั้งหมด</button></div><div class="rels">`;
+    const G=[['cause',1,'เกิดจาก · ต้นเหตุ'],['cause',0,'ทำให้เกิด · ผลที่ตามมา'],['part',0,'ประกอบด้วย · องค์ประกอบ'],['part',1,'เป็นส่วนของ'],['inhib',1,'ถูกยับยั้งโดย'],['inhib',0,'ยับยั้ง'],['pair',2,'จับคู่กับ']];
+    G.forEach(([t,dir,head])=>{const list=adj[sel].map(i=>edges[i]).filter(e=>e.type===t&&(dir===2||(dir===0?e.a===sel:e.b===sel)));if(!list.length)return;
+      h+=`<div class="grp" style="--gc:${GC[t]}"><p class="gh"><span class="sy">${ic(t)}</span>${head}</p>`;
+      list.forEach(e=>{h+=rxCard(e,sel);});h+='</div>';});
+    h+=`</div><div class="ctl"><button class="btn" id="back">← ภาพรวม</button></div>`;
+  }else if(topicSel){const ids=Object.keys(nodes).filter(id=>nodes[id].topic===topicSel);
+    h+=`<p class="kick" style="--tc:var(--t-${topicSel})"><i></i>หัวข้อ</p><h2>${TOP[topicSel]}</h2><p class="ptext">กรอบที่กะพริบคือ ${ids.length} เรื่องในหัวข้อนี้ เส้นที่ยังสว่างคือเส้นที่เชื่อมออกไปหาหัวข้ออื่น</p><div class="hubs">${ids.map(id=>`<button data-go="${id}" style="--tc:var(--t-${topicSel})">${esc(nodes[id].label)}</button>`).join('')}</div><div class="ctl"><button class="btn" id="back">← ภาพรวม</button></div>`;
+  }else{
+    const hubs=['obj', 'diff', 'osm', 'cat', 'lr', 'ets', 'dna'];
+    h+=`<p class="kick"><i style="background:var(--cause)"></i>ภาพรวม</p><h2>${NODES.length} เรื่อง เชื่อมกัน ${EDGES.length} เส้น</h2><p class="ptext sm">แตะกล่องบนแผนที่ หรือค้นหาเรื่องที่อยากดู</p>
+    <div class="search"><input id="q" list="names" placeholder="ค้นหา เช่น ATP, Osmosis" aria-label="ค้นหาเรื่อง"><datalist id="names">${NODES.map(n=>`<option value="${esc(n[3])}">`).join('')}</datalist><button class="btn" id="qgo">ไป</button></div>
+    <details class="howd"><summary>วิธีอ่านเส้นบนแผนที่</summary><div class="howto"><p>อ่านจากต้นเส้นไปหัวเส้นเสมอ แตะตัวอย่างเพื่อดูบนแผนที่</p>
+    ${[['oil', 'rp'], ['hypo', 'hemo'], ['o2p', 'ets'], ['heat', 'cat']].map(([a,b])=>{const e=edgeOf(a,b);return `<button class="hw" data-e="${e.i}"><span class="sy ${e.type}">${ic(e.type)}</span><span><b>${esc(nodes[a].label)}</b> ${VERB[e.type]} <b>${esc(nodes[b].label)}</b></span></button>`;}).join('')}</div></details>
+    <h3>จุดเชื่อมสำคัญ</h3><div class="hubs">${hubs.map(id=>`<button data-go="${id}" style="--tc:var(--t-${nodes[id].topic})">${esc(nodes[id].label)} · ${adj[id].length}</button>`).join('')}</div>`;
+  }
+  pane.innerHTML=h;retrig(pane);
+  pane.querySelectorAll('[data-go]').forEach(b=>b.onclick=()=>{selectNode(b.dataset.go,true);renderExplore();});
+  pane.querySelectorAll('[data-e]').forEach(b=>b.onclick=()=>onEdge(+b.dataset.e));
+  pane.querySelectorAll('details.rx').forEach(d=>d.addEventListener('toggle',()=>{const e=edges[+d.dataset.x];e.g.classList.toggle('cur',d.open);if(d.open)tagEdge(e);else if(sel)selectNode(sel,false);}));
+  const xa=$('xall');if(xa)xa.onclick=()=>{const ds=[...pane.querySelectorAll('details.rx')];const open=!ds.every(d=>d.open);ds.forEach(d=>d.open=open);xa.textContent=open?'พับคำอธิบายทั้งหมด':'กางคำอธิบายทั้งหมด';};
+  const bk=$('back');if(bk)bk.onclick=()=>{sel=null;topicSel=null;syncChips();focus(null);fitAll();renderExplore();};
+  const q=$('q');if(q){const go=()=>{const v=q.value.trim().toLowerCase();const n=NODES.find(n=>n[3].toLowerCase()===v)||NODES.find(n=>n[3].toLowerCase().includes(v)&&v);if(n){selectNode(n[0],true);renderExplore();}};$('qgo').onclick=go;q.addEventListener('change',go);q.addEventListener('keydown',e=>{if(e.key==='Enter')go();});}
+}
+/* paths */
+let P=null;
+function renderPaths(){pane.innerHTML=`<p class="kick"><i style="background:var(--cause)"></i>เส้นทางเชื่อมโยง</p><h2>เลือกเรื่องที่จะเล่า</h2><p class="ptext">แต่ละเส้นทางไล่ความสัมพันธ์ข้ามหัวข้อทีละขั้น และเล่นต่อเองอัตโนมัติ</p><div class="pths">${PATHS.map((p,i)=>`<button class="pth" data-p="${i}">${esc(p.n)}<span>${p.s.length} ขั้น</span></button>`).join('')}</div>`;retrig(pane);
+  pane.querySelectorAll('[data-p]').forEach(b=>b.onclick=()=>startPath(+b.dataset.p));}
+function startPath(i){P={i,k:0,play:true,t:null};const ids=new Set();PATHS[i].s.forEach(s=>{ids.add(s[0]);ids.add(s[1]);});fitIds([...ids],60);showStep();schedule();}
+function schedule(){clearTimeout(P&&P.t);if(P&&P.play)P.t=setTimeout(()=>{if(P.k<PATHS[P.i].s.length-1){P.k++;showStep();schedule();}else{P.play=false;showStep();}},3800);}
+function stopPath(){if(P)clearTimeout(P.t);P=null;}
+function showStep(){const p=PATHS[P.i],st=p.s[P.k];const ns=new Set(),es=new Set();let cur=null;
+  p.s.slice(0,P.k+1).forEach((s,j)=>{ns.add(s[0]);ns.add(s[1]);const e=edgeOf(s[0],s[1]);if(e){es.add(e.i);if(j===P.k)cur=e.i;}});
+  sel=null;focus(ns,es,cur,[st[0],st[1]]);
+  const e=edgeOf(st[0],st[1]);tagEdge(e);
+  pane.innerHTML=`<p class="kick"><i style="background:var(--cause)"></i>${esc(p.n)}</p><p class="stepn">ขั้นที่ ${P.k+1} / ${p.s.length}</p><p class="sent" style="--gc:${GC[e.type]}"><b>${esc(nodes[e.a].label)}</b> <span class="sy ${e.type}">${ic(e.type)}</span> ${VERB[e.type]} <b>${esc(nodes[e.b].label)}</b></p><p class="ptext">${esc(st[2])}</p><div class="rb open" style="--gc:${GC[e.type]}">${exRows(e,true)}</div>
+   <div class="pdots">${p.s.map((_,j)=>`<i class="${j<=P.k?'on':''} ${j===P.k?'cur':''}"></i>`).join('')}</div>
+   <div class="ctl"><button class="btn" id="pp" ${P.k===0?'disabled':''}>←</button><button class="btn primary" id="pl">${P.play?'❚❚ หยุด':'▶ เล่น'}</button><button class="btn" id="pn" ${P.k>=p.s.length-1?'disabled':''}>→</button><button class="btn" id="pb">เส้นทางอื่น</button></div>`;
+  retrig(pane);
+  $('pp').onclick=()=>{P.play=false;P.k--;showStep();schedule();};$('pn').onclick=()=>{P.play=false;P.k++;showStep();schedule();};
+  $('pl').onclick=()=>{if(!P.play&&P.k>=p.s.length-1)P.k=0;P.play=!P.play;showStep();schedule();};
+  $('pb').onclick=()=>{stopPath();focus(null);fitAll();renderPaths();};}
+/* quiz */
+const sc={ok:0,n:0};let queue=[];
+function makeQueue(){const qs=EDGES.map(e=>({a:e[0],b:e[1],t:e[2],w:e[4]})).concat(NONE.map(n=>({a:n[0],b:n[1],t:'none',w:n[2]})));for(let i=qs.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[qs[i],qs[j]]=[qs[j],qs[i]];}return qs;}
+function nextQ(){if(!queue.length)queue=makeQueue();const q=queue.pop();focus(new Set([q.a,q.b]),new Set(),null,[q.a,q.b]);
+  const A=nodes[q.a],B=nodes[q.b];
+  pane.innerHTML=`<p class="kick"><i style="background:var(--cause)"></i>ทายความสัมพันธ์</p><h2>อ่านจากซ้ายไปขวา</h2><div class="qcard"><span class="t" style="--tc:var(--t-${A.topic})">${esc(A.label)}</span><span class="q">?</span><span class="t" style="--tc:var(--t-${B.topic})">${esc(B.label)}</span></div>
+   <div class="relb">${REL.map(r=>`<button class="rel ${r[1]}" data-r="${r[1]}"><span class="s">${ic(r[1])}</span>${r[0]} · ${r[2]}</button>`).join('')}</div><div id="qfb"></div>
+   <div class="score"><div><b>${sc.ok}/${sc.n}</b><span>ตอบถูก</span></div><div><b>${sc.n?Math.round(sc.ok/sc.n*100):0}%</b><span>ความแม่น</span></div></div>`;
+  retrig(pane);fitIds([q.a,q.b],120);
+  pane.querySelectorAll('[data-r]').forEach(b=>b.onclick=()=>{const ok=b.dataset.r===q.t;sc.n++;if(ok)sc.ok++;
+    pane.querySelectorAll('[data-r]').forEach(x=>{x.disabled=true;if(x.dataset.r===q.t)x.classList.add('right');});if(!ok)b.classList.add('wrong');
+    const R=REL.find(r=>r[1]===q.t);const e0=q.t==='none'?null:edgeOf(q.a,q.b);$('qfb').innerHTML=`<p class="fb ${ok?'ok':'no'}"><b>${ok?'ถูกต้อง':'ยังไม่ใช่'}</b> · คำตอบ ${R[0]} ${ic(q.t)} ${q.t==='none'?'':'<b>'+esc(nodes[q.a].label)+'</b> '+VERB[q.t]+' <b>'+esc(nodes[q.b].label)+'</b> · '}${esc(q.w)}</p>${e0?`<div class="rb open" style="--gc:${GC[q.t]};margin-top:8px">${exRows(e0,true)}</div>`:''}<div class="ctl" style="margin-top:8px"><button class="btn primary" id="qn">ข้อต่อไป →</button></div>`;
+    const e=edgeOf(q.a,q.b);focus(new Set([q.a,q.b]),new Set(e?[e.i]:[]),e?e.i:null,[q.a,q.b]);if(e)tagEdge(e);
+    pane.querySelector('.score').innerHTML=`<div><b>${sc.ok}/${sc.n}</b><span>ตอบถูก</span></div><div><b>${Math.round(sc.ok/sc.n*100)}%</b><span>ความแม่น</span></div>`;
+    $('qn').onclick=nextQ;$('qn').focus({preventScroll:true});});}
+
+/* ---------- fullscreen + motion ---------- */
+const app=$('app'),fsBtn=$('fs'),moBtn=$('mo');
+const ICON_IN='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5"/></svg>';
+const ICON_OUT='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 4v5H4M15 4v5h5M9 20v-5H4M15 20v-5h5"/></svg>';
+let savedY=null;function setFull(on){if(on&&savedY===null){savedY=window.scrollY||0;window.scrollTo(0,0);}else if(!on&&savedY!==null){const y=savedY;savedY=null;requestAnimationFrame(()=>window.scrollTo(0,y));}app.classList.toggle('full',on);if(on)app.scrollTop=0;document.documentElement.style.overflow=on?'hidden':'';fsBtn.innerHTML=(on?ICON_OUT+'ย่อหน้าจอ':ICON_IN+'เต็มจอ');fsBtn.setAttribute('aria-pressed',on?'true':'false');}
+const fsEl=()=>document.fullscreenElement||document.webkitFullscreenElement;
+async function toggleFull(){if(app.classList.contains('full')){if(fsEl()){try{await (document.exitFullscreen||document.webkitExitFullscreen).call(document);}catch(e){}}setFull(false);return;}
+  setFull(true);const req=app.requestFullscreen||app.webkitRequestFullscreen;if(req){try{await req.call(app);}catch(e){}}}
+fsBtn.onclick=toggleFull;
+['fullscreenchange','webkitfullscreenchange'].forEach(ev=>document.addEventListener(ev,()=>{if(!fsEl()&&app.classList.contains('full'))setFull(false);}));
+document.addEventListener('keydown',e=>{if(e.target.closest&&e.target.closest('input'))return;
+  if(e.key==='Escape'){if(app.classList.contains('full')&&!fsEl())setFull(false);else if(mode==='ex'&&(sel||topicSel)){sel=null;topicSel=null;syncChips();focus(null);fitAll();renderExplore();}}
+  else if((e.key==='f'||e.key==='F')&&!e.metaKey&&!e.ctrlKey&&!e.altKey)toggleFull();});
+function setMoLabel(){moBtn.innerHTML='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 12h4l3-8 4 16 3-8h4"/></svg>'+(still?'เคลื่อนไหว: ปิด':'เคลื่อนไหว: เปิด');moBtn.setAttribute('aria-pressed',still?'false':'true');}
+moBtn.onclick=()=>{still=!still;try{localStorage.setItem('motion',still?'off':'on');}catch(e){}document.documentElement.classList.toggle('still',still);setMoLabel();
+  const keep={sel,topicSel,mode};build();if(keep.mode==='ex'&&keep.sel)selectNode(keep.sel,false);else if(keep.mode==='pa'&&P)showStep();};
+setFull(false);setMoLabel();
+
+/* ---------- layout check (dev aid) ---------- */
+window.__check=()=>{const out=[];const ids=Object.keys(nodes);
+  for(let i=0;i<ids.length;i++)for(let j=i+1;j<ids.length;j++){const a=nodes[ids[i]],b=nodes[ids[j]];if(Math.abs(a.x-b.x)<(a.w+b.w)/2+14&&Math.abs(a.y-b.y)<(a.h+b.h)/2+8)out.push('overlap '+a.id+' '+b.id);}
+  edges.forEach(e=>{for(let s=1;s<e.pts.length;s++){const p=e.pts[s-1],q=e.pts[s];for(let k=0;k<=40;k++){const t=k/40,x=p[0]+(q[0]-p[0])*t,y=p[1]+(q[1]-p[1])*t;for(const id of ids){if(id===e.a||id===e.b)continue;const n=nodes[id];if(Math.abs(x-n.x)<n.w/2+4&&Math.abs(y-n.y)<n.h/2+4){out.push('cross '+e.a+'>'+e.b+' over '+id);return;}}}}});
+  const vis=edges.filter(e=>e.type==='pair');
+  vis.forEach((ea,i)=>{const a=ea.bp;vis.forEach((eb2,j)=>{if(j<=i)return;const b=eb2.bp;if(Math.hypot(a[0]-b[0],a[1]-b[1])<a[2]+b[2]+2)out.push('badge-badge '+ea.a+'>'+ea.b+' / '+eb2.a+'>'+eb2.b);});
+    edges.forEach(o=>{if(o.type==='pair')return;const q=o.pts[o.pts.length-1];if(Math.hypot(a[0]-q[0],a[1]-q[1])<a[2]+12)out.push('badge-end '+ea.a+'>'+ea.b+' / '+o.a+'>'+o.b);});
+    if(ea.type==='pair')for(const id of ids){const n=nodes[id];if(Math.abs(a[0]-n.x)<n.w/2+a[2]&&Math.abs(a[1]-n.y)<n.h/2+a[2])out.push('badge-node '+ea.a+'>'+ea.b+' '+id);}
+    edges.forEach(o=>{if(o===ea)return;for(let k=1;k<o.pts.length;k++)if(segD(a[0],a[1],o.pts[k-1],o.pts[k])<a[2]-2){out.push('badge-line '+ea.a+'>'+ea.b+' on '+o.a+'>'+o.b);break;}});});
+  const ends=edges.filter(e=>e.type!=='pair').map(e=>[e.pts[e.pts.length-1],e]);
+  ends.forEach(([p,e],i)=>ends.forEach(([q,f],j)=>{if(j>i&&Math.hypot(p[0]-q[0],p[1]-q[1])<20)out.push('end-end '+e.a+'>'+e.b+' / '+f.a+'>'+f.b);}));
+  return out;};
+
+build();renderExplore();
+/* if it was built while hidden, rebuild with real measurements as soon as it shows */
+if(window.ResizeObserver)new ResizeObserver(()=>{if(measuredBlind&&svg.getBoundingClientRect().width>0){const keep=sel;build();setVB(vb);if(keep)selectNode(keep,false);}}).observe(svg);
+document.addEventListener('visibilitychange',()=>{if(!document.hidden&&measuredBlind&&svg.getBoundingClientRect().width>0){const keep=sel;build();if(keep)selectNode(keep,false);}});
+if(document.fonts&&document.fonts.ready)document.fonts.ready.then(()=>{const keep=sel;build();if(keep)selectNode(keep,false);});
+
+/* ---------- 3D mode: the same map laid on a tilted ground, concepts stand up as cards, links arc through the air (pure canvas) ---------- */
+let F3={ns:null,es:null,cur:null};
+{const _f=focus;focus=function(ns,es,cur,curNodes){_f(ns,es,cur,curNodes);F3={ns:ns||null,es:es||null,cur:cur??null};if(G3.on)G3.kick();};}
+const G3=(()=>{
+  const cv=$('g3'),ctx=cv.getContext('2d');const FOV=38*Math.PI/180,LIFT=34,ZS=1.75;
+  let on=false,raf=0,theta=-0.18,phi=0.9,dist=0,tgt=[0,0,240],goal=null,lastAct=0,cols={},P={},rects=[];
+  const cam={};
+  function css(){const s=getComputedStyle(document.documentElement);const g=v=>s.getPropertyValue(v).trim();
+    cols={surface:g('--surface'),ink:g('--ink'),muted:g('--muted'),line:g('--line'),bg:g('--bg'),keyFill:g('--keyFill'),cause:g('--cause'),part:g('--part'),inhib:g('--inhib'),pair:g('--pair')};
+    for(const k in TOP)cols['t-'+k]=g('--t-'+k);}
+  function layout(){P={};for(const id in nodes){const n=nodes[id];P[id]=[n.x-W/2,LIFT,(n.y-H/2)*ZS];}}
+  function fitDist(){const r=cv.clientWidth/Math.max(1,cv.clientHeight);const R=Math.hypot(W/2,H*ZS/2)*0.84;return R/Math.tan(FOV/2)/Math.min(1.25,r*0.62);}
+  const clampD=d=>Math.max(380,Math.min(fitDist()*1.7,d));
+  function camera(){const cp=Math.cos(phi);const c=[tgt[0]+dist*cp*Math.sin(theta),tgt[1]+dist*Math.sin(phi),tgt[2]+dist*cp*Math.cos(theta)];
+    let f=[tgt[0]-c[0],tgt[1]-c[1],tgt[2]-c[2]];const fl=Math.hypot(...f);f=f.map(v=>v/fl);
+    let r=[-f[2],0,f[0]];const rl=Math.hypot(...r)||1;r=r.map(v=>v/rl);const u=[r[1]*f[2]-r[2]*f[1],r[2]*f[0]-r[0]*f[2],r[0]*f[1]-r[1]*f[0]];
+    cam.c=c;cam.f=f;cam.r=r;cam.u=u;cam.F=(cv.height/2)/Math.tan(FOV/2);cam.cx=cv.width/2;cam.cy=cv.height/2;}
+  function pr(p){const d=[p[0]-cam.c[0],p[1]-cam.c[1],p[2]-cam.c[2]];const z=d[0]*cam.f[0]+d[1]*cam.f[1]+d[2]*cam.f[2];if(z<30)return null;
+    const x=d[0]*cam.r[0]+d[1]*cam.r[1]+d[2]*cam.r[2],y=d[0]*cam.u[0]+d[1]*cam.u[1]+d[2]*cam.u[2];return [cam.cx+cam.F*x/z,cam.cy-cam.F*y/z,z];}
+  function rr(x,y,w,h,r){ctx.beginPath();ctx.moveTo(x+r,y);ctx.arcTo(x+w,y,x+w,y+h,r);ctx.arcTo(x+w,y+h,x,y+h,r);ctx.arcTo(x,y+h,x,y,r);ctx.arcTo(x,y,x+w,y,r);ctx.closePath();}
+  const inR=(p,o,m)=>p[0]>o.x-o.w/2-m&&p[0]<o.x+o.w/2+m&&p[1]>o.y-o.h/2-m&&p[1]<o.y+o.h/2+m;
+  const FD='Anuphan, "IBM Plex Sans Thai", sans-serif',FB='"IBM Plex Sans Thai", sans-serif';
+  function draw(now){
+    const dpr=Math.min(2.5,window.devicePixelRatio||1);const cw=Math.round(cv.clientWidth*dpr),ch=Math.round(cv.clientHeight*dpr);
+    if(!cw||!ch){raf=on?requestAnimationFrame(draw):0;return;}
+    if(cv.width!==cw||cv.height!==ch){cv.width=cw;cv.height=ch;}
+    if(!dist)dist=fitDist();
+    if(!still&&!F3.ns&&now-lastAct>4000&&!goal)theta=-0.18+Math.sin((now-lastAct-4000)/9000)*0.32;
+    if(goal){const k=0.11;let done=true;
+      if(goal.dist!==undefined){dist+=(goal.dist-dist)*k;if(Math.abs(goal.dist-dist)>2)done=false;}
+      if(goal.phi!==undefined){phi+=(goal.phi-phi)*k;if(Math.abs(goal.phi-phi)>0.002)done=false;}
+      if(goal.theta!==undefined){theta+=(goal.theta-theta)*k;if(Math.abs(goal.theta-theta)>0.002)done=false;}
+      if(goal.t){for(let j=0;j<3;j++){tgt[j]+=(goal.t[j]-tgt[j])*k;if(Math.abs(goal.t[j]-tgt[j])>1)done=false;}}
+      if(done)goal=null;}
+    camera();
+    ctx.setTransform(1,0,0,1,0,0);ctx.fillStyle=cols.surface;ctx.fillRect(0,0,cw,ch);
+    const ns=F3.ns,es=F3.es,anySel=!!ns;
+    /* ground: soft plate + faint rows */
+    const gx0=-W/2-40,gx1=W/2+40,gz0=(-H/2-50)*ZS,gz1=(H/2+50)*ZS;
+    const gc=[[gx0,0,gz0],[gx1,0,gz0],[gx1,0,gz1],[gx0,0,gz1]].map(pr);
+    if(gc.every(Boolean)){ctx.beginPath();gc.forEach((c,k)=>k?ctx.lineTo(c[0],c[1]):ctx.moveTo(c[0],c[1]));ctx.closePath();ctx.fillStyle=cols.bg;ctx.globalAlpha=.55;ctx.fill();ctx.globalAlpha=1;ctx.strokeStyle=cols.line;ctx.lineWidth=1*dpr;ctx.stroke();
+      ctx.globalAlpha=.35;for(let zz=gz0+100*ZS;zz<gz1;zz+=100*ZS){const a=pr([gx0,0,zz]),b=pr([gx1,0,zz]);if(a&&b){ctx.beginPath();ctx.moveTo(a[0],a[1]);ctx.lineTo(b[0],b[1]);ctx.stroke();}}ctx.globalAlpha=1;}
+    /* cards: screen size */
+    const SC={};for(const id in nodes){if(!P[id])continue;const p=pr(P[id]);if(!p)continue;const n=nodes[id];const s=cam.F/p[2];SC[id]={x:p[0],y:p[1],z:p[2],s,n};
+      const g=pr([P[id][0],0,P[id][2]]);SC[id].g=g;}
+    for(const id in SC){const o=SC[id],n=o.n;const big=anySel?ns.has(id):!!n.key;let fsz=21*o.s;const show=fsz>=8.5*dpr||big;
+      if(show&&fsz<11*dpr)fsz=11*dpr;o.show=show;o.fs=fsz;
+      if(show){ctx.font=`600 ${fsz}px ${FD}`;const t1=ctx.measureText(n.label).width;const sub=fsz>=13*dpr;let t2=0;if(sub){ctx.font=`400 ${fsz*0.66}px ${FB}`;t2=ctx.measureText(n.sub).width;}
+        o.sub=sub;o.w=Math.max(t1,t2)+fsz*1.25;o.h=sub?fsz*2.7:fsz*1.7;}
+      else{o.w=Math.max(9*dpr,n.w*o.s*.55);o.h=Math.max(5*dpr,24*o.s);}}
+    /* links arc through the air */
+    const t=now/1000;
+    edges.forEach(e=>{const A=SC[e.a],B=SC[e.b];if(!A||!B)return;const onE=es&&es.has(e.i);
+      const pa=P[e.a],pb=P[e.b];const L=Math.hypot(pb[0]-pa[0],pb[2]-pa[2]);const hgt=Math.min(520,L*0.28+20);
+      const pts=[];for(let k=0;k<=18;k++){const u=k/18,m=4*u*(1-u);const q=pr([pa[0]+(pb[0]-pa[0])*u,LIFT+hgt*m,pa[2]+(pb[2]-pa[2])*u]);if(q)pts.push(q);}
+      let i0=0,i1=pts.length-1;while(i0<i1&&inR(pts[i0],A,3*dpr))i0++;while(i1>i0&&inR(pts[i1],B,3*dpr))i1--;
+      if(i1-i0<1)return;const seg=pts.slice(i0,i1+1);
+      const al=anySel?(onE?1:0.05):(L>520?0.6:0.38);const col=cols[e.type];
+      ctx.globalAlpha=al;ctx.strokeStyle=col;ctx.fillStyle=col;ctx.lineWidth=(onE?2.6:1.3)*dpr;ctx.lineJoin='round';ctx.lineCap='round';ctx.setLineDash(e.type==='part'?[5*dpr,5*dpr]:[]);
+      ctx.beginPath();seg.forEach((p,k)=>k?ctx.lineTo(p[0],p[1]):ctx.moveTo(p[0],p[1]));ctx.stroke();ctx.setLineDash([]);
+      const p1=seg[seg.length-1],p0=seg[seg.length-2];const LL=Math.hypot(p1[0]-p0[0],p1[1]-p0[1])||1,ux=(p1[0]-p0[0])/LL,uy=(p1[1]-p0[1])/LL,hs=(onE?11:7.5)*dpr;
+      if(e.type==='cause'){ctx.beginPath();ctx.moveTo(p1[0],p1[1]);ctx.lineTo(p1[0]-ux*hs-uy*hs*.55,p1[1]-uy*hs+ux*hs*.55);ctx.lineTo(p1[0]-ux*hs+uy*hs*.55,p1[1]-uy*hs-ux*hs*.55);ctx.closePath();ctx.fill();}
+      else if(e.type==='inhib'){const r=hs*.6,cx=p1[0]-ux*r,cy=p1[1]-uy*r;ctx.beginPath();ctx.arc(cx,cy,r,0,7);ctx.fillStyle=cols.surface;ctx.fill();ctx.stroke();ctx.beginPath();ctx.moveTo(cx-r*.7,cy-r*.7);ctx.lineTo(cx+r*.7,cy+r*.7);ctx.stroke();}
+      else if(e.type==='part'){ctx.setLineDash([]);ctx.beginPath();ctx.arc(p1[0]-ux*hs*.45,p1[1]-uy*hs*.45,hs*.45,0,Math.PI*2);ctx.fill();}
+      if(!still&&onE&&(e.type==='cause'||e.type==='inhib')){const k=(t*0.5+e.i*0.137)%1;const fi=Math.min(seg.length-1,Math.floor(k*(seg.length-1))),fr=k*(seg.length-1)-fi;const a=seg[fi],b=seg[Math.min(seg.length-1,fi+1)];
+        ctx.globalAlpha=k<.1?k/.1:k>.85?(1-k)/.15:1;ctx.fillStyle=col;ctx.beginPath();ctx.arc(a[0]+(b[0]-a[0])*fr,a[1]+(b[1]-a[1])*fr,4*dpr,0,7);ctx.fill();}
+      ctx.globalAlpha=1;});
+    /* cards back-to-front, each with a soft shadow on the ground */
+    rects=[];const order=Object.keys(SC).sort((a,b)=>SC[b].z-SC[a].z);
+    const zs=order.map(id=>SC[id].z),zmin=Math.min(...zs),zmax=Math.max(...zs);
+    order.forEach(id=>{const o=SC[id],n=o.n;const hl=anySel&&ns.has(id),dim=anySel&&!hl;const depth=zmax>zmin?(o.z-zmin)/(zmax-zmin):0;const tc=cols['t-'+n.topic];
+      if(o.g){ctx.globalAlpha=dim?.05:.12;ctx.fillStyle=cols.ink;ctx.beginPath();ctx.ellipse(o.g[0],o.g[1],o.w*.42,Math.max(2,o.w*.08),0,0,7);ctx.fill();
+        ctx.globalAlpha=dim?.08:.35;ctx.strokeStyle=tc;ctx.lineWidth=1*dpr;ctx.beginPath();ctx.moveTo(o.g[0],o.g[1]);ctx.lineTo(o.x,o.y+o.h/2);ctx.stroke();}
+      ctx.globalAlpha=dim?0.2:1-depth*0.3;const x=o.x-o.w/2,y=o.y-o.h/2;
+      rr(x,y,o.w,o.h,Math.min(o.h/2,10*dpr));ctx.fillStyle=n.key?cols.keyFill:cols.surface;ctx.fill();ctx.lineWidth=(id===sel?2.4:hl?1.8:1.2)*dpr;ctx.strokeStyle=id===sel?cols.ink:tc;ctx.stroke();
+      if(o.show){ctx.fillStyle=cols.ink;ctx.textAlign='center';ctx.textBaseline='middle';ctx.font=`600 ${o.fs}px ${FD}`;
+        ctx.fillText(n.label,o.x,o.sub?o.y-o.fs*0.42:o.y+o.fs*0.05);
+        if(o.sub){ctx.fillStyle=cols.muted;ctx.font=`400 ${o.fs*0.66}px ${FB}`;ctx.fillText(n.sub,o.x,o.y+o.fs*0.7);}
+        ctx.textAlign='start';}
+      ctx.globalAlpha=1;rects.push({id,x,y,w:o.w,h:o.h});});
+    raf=on?requestAnimationFrame(draw):0;}
+  /* interaction: 1 finger / mouse = rotate · 2 fingers = zoom + move · shift or right-drag = move */
+  const pts=new Map();let drag=null;
+  cv.addEventListener('pointerdown',e=>{try{cv.setPointerCapture(e.pointerId);}catch(err){}pts.set(e.pointerId,[e.clientX,e.clientY]);lastAct=performance.now();goal=null;
+    if(pts.size===1)drag={x:e.clientX,y:e.clientY,th:theta,ph:phi,moved:false,pan:e.button===2||e.shiftKey,t:[...tgt]};
+    else if(pts.size===2){const [p,q]=[...pts.values()];drag={pinch:Math.hypot(p[0]-q[0],p[1]-q[1]),d:dist,mid:[(p[0]+q[0])/2,(p[1]+q[1])/2],t:[...tgt],moved:true};}});
+  cv.addEventListener('pointermove',e=>{if(!pts.has(e.pointerId)||!drag)return;pts.set(e.pointerId,[e.clientX,e.clientY]);lastAct=performance.now();
+    if(pts.size===1&&!drag.pinch){const dx=e.clientX-drag.x,dy=e.clientY-drag.y;if(!drag.moved&&Math.hypot(dx,dy)<6)return;drag.moved=true;
+      if(drag.pan)panBy(dx,dy,drag.t);else{theta=drag.th-dx*0.006;phi=Math.max(0.18,Math.min(1.5,drag.ph+dy*0.005));}}
+    else if(pts.size===2&&drag.pinch){const [p,q]=[...pts.values()];const d=Math.hypot(p[0]-q[0],p[1]-q[1]);dist=clampD(drag.d*drag.pinch/d);
+      panBy((p[0]+q[0])/2-drag.mid[0],(p[1]+q[1])/2-drag.mid[1],drag.t);}});
+  function panBy(dx,dy,from){const k=dist*Math.tan(FOV/2)*2/cv.clientHeight;const fw=[cam.f[0],0,cam.f[2]];const fl=Math.hypot(fw[0],fw[2])||1;
+    for(let j=0;j<3;j++)tgt[j]=from[j]-cam.r[j]*dx*k+fw[j]/fl*dy*k/Math.max(.35,Math.sin(phi));}
+  const up=e=>{if(!pts.has(e.pointerId))return;pts.delete(e.pointerId);
+    if(drag&&!drag.moved&&!drag.pinch&&pts.size===0){const r=cv.getBoundingClientRect(),dpr=cv.width/r.width;const x=(e.clientX-r.left)*dpr,y=(e.clientY-r.top)*dpr;
+      for(let k=rects.length-1;k>=0;k--){const o=rects[k];if(x>=o.x-6*dpr&&x<=o.x+o.w+6*dpr&&y>=o.y-6*dpr&&y<=o.y+o.h+6*dpr){onNode(o.id);break;}}}
+    if(pts.size===0)drag=null;else if(pts.size===1){const [p]=[...pts.values()];drag={x:p[0],y:p[1],th:theta,ph:phi,moved:true,t:[...tgt]};}};
+  cv.addEventListener('pointerup',up);cv.addEventListener('pointercancel',up);cv.addEventListener('contextmenu',e=>e.preventDefault());
+  cv.addEventListener('wheel',e=>{e.preventDefault();lastAct=performance.now();goal=null;dist=clampD(dist*Math.exp(e.deltaY*0.0016));},{passive:false});
+  function flyTo(id){if(!P[id])return;goal={t:[P[id][0],0,P[id][2]],dist:Math.min(Math.max(dist,1100),1700)};}
+  function fit(){goal={t:[0,0,240],dist:fitDist(),phi:0.9,theta:-0.18};lastAct=performance.now();}
+  function zoom(f){goal={dist:clampD(dist*f)};lastAct=performance.now();}
+  function setOn(v){on=v;cancelAnimationFrame(raf);raf=0;if(v){css();layout();lastAct=performance.now();raf=requestAnimationFrame(draw);}}
+  try{matchMedia('(prefers-color-scheme: dark)').addEventListener('change',()=>{if(on)css();});}catch(e){}
+  return {get on(){return on},setOn,fit,zoom,flyTo,kick(){lastAct=performance.now();if(!on||!F3.ns)return;const ids=[...F3.ns].filter(id=>P[id]);if(!ids.length)return;
+    let x0=1e9,x1=-1e9,z0=1e9,z1=-1e9;ids.forEach(id=>{const p=P[id];x0=Math.min(x0,p[0]);x1=Math.max(x1,p[0]);z0=Math.min(z0,p[2]);z1=Math.max(z1,p[2]);});
+    const ext=Math.max(x1-x0+300,(z1-z0)*0.8+300);goal={t:[(x0+x1)/2,0,(z0+z1)/2+80],dist:Math.max(1100,Math.min(fitDist(),ext*1.35))};},relayout(){if(on){css();layout();}}};
+})();
+const d3Btn=$('d3');
+function set3D(v){G3.setOn(v);$('svg').toggleAttribute('hidden',v);$('g3').toggleAttribute('hidden',!v);d3Btn.setAttribute('aria-pressed',v?'true':'false');
+  $('hint').textContent=v?'ลากเพื่อหมุน · 2 นิ้วเพื่อซูมและเลื่อน · แตะการ์ดเพื่อดูคำอธิบาย':'ลากเพื่อเลื่อน · Ctrl + เลื่อนล้อ หรือ 2 นิ้วเพื่อซูม';
+  try{localStorage.setItem('view3d',v?'1':'0');}catch(e){}}
+d3Btn.onclick=()=>set3D(!G3.on);
+{const zi=$('zin').onclick,zo=$('zout').onclick,zf=$('zfit').onclick;
+ $('zin').onclick=()=>G3.on?G3.zoom(.7):zi();$('zout').onclick=()=>G3.on?G3.zoom(1/.7):zo();$('zfit').onclick=()=>G3.on?G3.fit():zf();}
+{const _b=build;build=function(){_b();G3.relayout();};}
+try{if(localStorage.getItem('view3d')==='1')set3D(true);}catch(e){}
+
+/* ---------- smart link finder: "A เกี่ยวกับ B อย่างไร?" ---------- */
+const nl=document.createElement('datalist');nl.id='nl';document.body.appendChild(nl);
+function fillNL(){nl.innerHTML=Object.values(nodes).map(n=>`<option value="${esc(n.label)}">`).join('');}
+function findId(t){t=(t||'').trim().toLowerCase();if(!t)return null;const L=Object.values(nodes);
+  const n=L.find(n=>n.label.toLowerCase()===t)||L.find(n=>n.label.toLowerCase().startsWith(t))||L.find(n=>(n.label+' '+n.sub).toLowerCase().includes(t));return n?n.id:null;}
+function linkChain(a,b){if(a===b)return null;const D={[a]:0},prev={},Q=[[0,a]],done=new Set();
+  while(Q.length){Q.sort((x,y)=>x[0]-y[0]);const [d,u]=Q.shift();if(done.has(u))continue;done.add(u);if(u===b)break;
+    adj[u].forEach(i=>{const e=edges[i],v=e.a===u?e.b:e.a;const nd=d+1+(e.type==='part'?0.35:0);if(nd<(D[v]??1e9)){D[v]=nd;prev[v]=i;Q.push([nd,v]);}});}
+  if(!(b in prev))return null;const out=[];let v=b;while(v!==a){const e=edges[prev[v]];out.unshift(e);v=e.a===v?e.b:e.a;}return out;}
+function showLink(a,b){const ch=linkChain(a,b);if(!ch)return false;
+  const p={n:`${nodes[a].label} ↔ ${nodes[b].label}`,tmp:true,s:ch.map(e=>[e.a,e.b,e.why])};
+  let k=PATHS.findIndex(x=>x.tmp);if(k<0){PATHS.push(p);k=PATHS.length-1;}else PATHS[k]=p;
+  if(mode!=='pa'){mode='pa';['ex','pa','qz'].forEach(m=>$('m-'+m).setAttribute('aria-selected',m==='pa'?'true':'false'));}
+  stopPath();sel=null;topicSel=null;syncChips();startPath(k);return true;}
+function farPair(){const ids=Object.keys(nodes);for(let t=0;t<200;t++){const a=ids[Math.floor(Math.random()*ids.length)],b=ids[Math.floor(Math.random()*ids.length)];
+    if(nodes[a].topic===nodes[b].topic)continue;const c=linkChain(a,b);if(c&&c.length>=3&&c.length<=6)return [a,b];}return ['diff', 'osm'];}
+function askBox(fromId){return `<div class="ask"><p class="askq"><span class="sy cause">${ic('cause')}</span>${fromId?`<b>${esc(nodes[fromId].label)}</b> เกี่ยวกับเรื่องไหน อย่างไร?`:'เรื่องไหนเกี่ยวกับเรื่องไหน อย่างไร?'}</p>
+  ${fromId?'':`<div class="search"><input id="askA" list="nl" placeholder="เรื่องแรก เช่น Catalase" aria-label="เรื่องแรก"></div>`}
+  <div class="search"><input id="askB" list="nl" placeholder="${fromId?'พิมพ์อีกเรื่อง เช่น Hemolysis':'เรื่องที่สอง เช่น Plasmolysis'}" aria-label="เรื่องที่สอง"><button class="btn primary" id="askGo">เชื่อมให้ดู</button></div>
+  ${fromId?'':`<button class="btn ghost" id="askRnd">สุ่มโจทย์ TPAT1</button>`}<p class="askmsg" id="askMsg"></p></div>`;}
+function wireAsk(fromId){const go=$('askGo');if(!go)return;
+  const run=()=>{const a=fromId||findId($('askA').value),b=findId($('askB').value);const m=$('askMsg');
+    if(!a||!b){m.textContent='ไม่พบชื่อเรื่องนี้ ลองเลือกจากรายการที่ขึ้นมา';return;}
+    if(a===b){m.textContent='เลือกสองเรื่องที่ต่างกัน';return;}
+    if(!showLink(a,b))m.textContent='สองเรื่องนี้ยังไม่มีทางเชื่อมบนแผนที่';};
+  go.onclick=run;['askA','askB'].forEach(id=>{const el=$(id);if(el)el.addEventListener('keydown',e=>{if(e.key==='Enter')run();});});
+  const r=$('askRnd');if(r)r.onclick=()=>{const [a,b]=farPair();$('askA').value=nodes[a].label;$('askB').value=nodes[b].label;$('askMsg').textContent='ลองนึกก่อนว่าเชื่อมกันอย่างไร แล้วกด "เชื่อมให้ดู"';};}
+/* hook the finder into the explore (node) view and the paths tab */
+{const _re=renderExplore;renderExplore=function(){_re();if(sel&&!pane.querySelector('.ask')){const c=pane.querySelector('.ctl');if(c){c.insertAdjacentHTML('afterend',askBox(sel));wireAsk(sel);}}};}
+{const _rp=renderPaths;renderPaths=function(){const keep=PATHS.filter(p=>!p.tmp);const tmp=PATHS.filter(p=>p.tmp);PATHS.length=0;PATHS.push(...keep);_rp();PATHS.push(...tmp);
+  const h2=pane.querySelector('.pths');if(h2){h2.insertAdjacentHTML('beforebegin',askBox(null)+'<h3 class="pth-h">เส้นทางที่เตรียมไว้</h3>');wireAsk(null);}};}
+
+/* ---------- topic zones: soft territories behind each topic ---------- */
+function drawZones(){const old=svg.querySelector('.zones');if(old)old.remove();
+  const gz=S('g',{class:'zones'},null);svg.insertBefore(gz,svg.firstChild);const PAD=16,grid={};
+  NODES.forEach(r=>{grid[r[1]+','+r[2]]=r[0];});
+  const byT={};NODES.forEach(r=>{(byT[r[5]]=byT[r[5]]||[]).push(r);});
+  for(const t in byT){if(t==='trt')continue;const g=S('g',{class:'zone',style:`--tc:var(--t-${t})`},gz);
+    byT[t].forEach(r=>{const n=nodes[r[0]];if(!n)return;S('rect',{x:n.x-n.w/2-PAD,y:n.y-n.h/2-PAD,width:n.w+2*PAD,height:n.h+2*PAD,rx:24},g);
+      [[1,0],[0,1]].forEach(([dc,dr])=>{const o=grid[(r[1]+dc)+','+(r[2]+dr)];const m=o&&nodes[o];if(!m||m.topic!==t)return;
+        if(dc){const hh=n.h+2*PAD;S('rect',{x:n.x,y:n.y-hh/2,width:m.x-n.x,height:hh},g);}
+        else{const ww=Math.min(n.w,m.w)+2*PAD;S('rect',{x:n.x-ww/2,y:n.y,width:ww,height:m.y-n.y},g);}});});}}
+{const _f=focus;focus=function(ns,...r){_f(ns,...r);svg.classList.toggle('foc',!!ns);};}
+{const _b=build;build=function(){_b();drawZones();fillNL();};}
+drawZones();fillNL();
+
+/* ---------- chapter bar: pick a slide, then (optionally) one of its topics ---------- */
+const CHAP=[["01", "Microscope", ["mic"]], ["04", "Diffusion", ["dif"]], ["05", "Enzyme", ["enz"]], ["06", "Photosynthesis", ["pho"]], ["07", "Respiration", ["res"]], ["08", "Genetics", ["gen"]]];
+let chapSel=null;
+{const tchips={};[...chips.querySelectorAll('.chip')].forEach(b=>{tchips[b.dataset.t]=b;b.remove();});
+ chips.classList.add('chap');const row1=document.createElement('div');row1.className='crow';const row2=document.createElement('div');row2.className='trow';chips.append(row1,row2);
+ CHAP.forEach(([no,name,ts],ci)=>{const b=document.createElement('button');b.className='cch';b.dataset.c=ci;b.setAttribute('aria-pressed','false');
+   b.innerHTML=`<span class="cno">${no==='ยา'?'Rx':no}</span><span class="cnm">${name}</span><span class="cdots">${ts.map(t=>`<i style="background:var(--t-${t})"></i>`).join('')}</span>`;
+   b.onclick=()=>pickChap(chapSel===ci?null:ci);row1.appendChild(b);});
+ window.__tchips=tchips;
+ function pickChap(ci){chapSel=ci;topicSel=null;sel=null;row2.innerHTML='';
+   if(ci==null){syncChips();focus(null);fitAll();if(mode!=='ex')setMode('ex');else renderExplore();return;}
+   const ts=CHAP[ci][2];if(ts.length>1)ts.forEach(t=>row2.appendChild(tchips[t]));
+   const ids=Object.keys(nodes).filter(id=>ts.includes(nodes[id].topic));const ns=new Set(ids),es=new Set();let out=0;
+   edges.forEach(e=>{const ia=ns.has(e.a),ib=ns.has(e.b);if(ia||ib){es.add(e.i);if(ia!==ib)out++;}});const all=new Set(ids);es.forEach(i=>{all.add(edges[i].a);all.add(edges[i].b);});
+   if(mode!=='ex'){mode='ex';['ex','pa','qz'].forEach(k=>$('m-'+k).setAttribute('aria-selected',k==='ex'?'true':'false'));stopPath();}
+   focus(all,es);ids.forEach(id=>nodes[id].g.classList.add('cur'));fitIds(ids,50);syncChips();
+   const others={};es.forEach(i=>{const e=edges[i];const o=ns.has(e.a)?e.b:e.a;if(!ns.has(o)){const t=nodes[o].topic;others[t]=(others[t]||0)+1;}});
+   pane.innerHTML=`<p class="kick"><i style="background:var(--t-${ts[0]})"></i>${CHAP[ci][0]==='ยา'?'ทุกบท':'บท '+CHAP[ci][0]}</p><h2>${esc(CHAP[ci][1])}</h2>
+    <p class="ptext">${ids.length} เรื่องในบทนี้ กรอบที่กะพริบคือเรื่องของบทนี้ และมี <b>${out}</b> เส้นที่เชื่อมออกไปหาบทอื่น</p>
+    ${ts.length>1?`<h3>หัวข้อในบทนี้</h3><div class="hubs">${ts.map(t=>`<button data-t="${t}" style="--tc:var(--t-${t})">${esc(TOP[t])}</button>`).join('')}</div>`:''}
+    ${Object.keys(others).length?`<h3>เชื่อมออกไปที่</h3><div class="hubs">${Object.entries(others).sort((a,b)=>b[1]-a[1]).map(([t,n])=>`<button data-t="${t}" style="--tc:var(--t-${t})">${esc(TOP[t])} · ${n}</button>`).join('')}</div>`:''}
+    <h3>เรื่องในบทนี้</h3><div class="hubs">${ids.map(id=>`<button data-go="${id}" style="--tc:var(--t-${nodes[id].topic})">${esc(nodes[id].label)}</button>`).join('')}</div>
+    ${typeof animLink==="function"?animLink(ci):""}<div class="ctl"><button class="btn" id="back">← ภาพรวม</button></div>`;
+   retrig(pane);pane.querySelectorAll('[data-go]').forEach(b=>b.onclick=()=>{selectNode(b.dataset.go,true);renderExplore();});
+   pane.querySelectorAll('[data-t]').forEach(b=>b.onclick=()=>tchips[b.dataset.t].click());$('back').onclick=()=>pickChap(null);}
+ window.pickChap=pickChap;}
+syncChips=function(){chips.querySelectorAll('.cch').forEach(b=>b.setAttribute('aria-pressed',String(+b.dataset.c===chapSel)));Object.values(window.__tchips).forEach(b=>b.setAttribute('aria-pressed',b.dataset.t===topicSel?'true':'false'));};
+{const _s=selectNode;selectNode=function(...a){chapSel=null;_s(...a);};}
+
+/* =====================================================================
+   Learning layer: progress (per viewer), TPAT1-style exam, exam summary
+   ===================================================================== */
+const shuf=a=>{a=[...a];for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]];}return a;};
+const pick=a=>a[Math.floor(Math.random()*a.length)];
+const ekey=e=>e.a+'>'+e.b;
+const chapOfTopic=t=>CHAP.findIndex(c=>c[2].includes(t));
+
+/* ---------- progress store: browser first (instant), private db doc when available ---------- */
+const PG={v:{},e:{},h:[]};
+const Store=(()=>{let db=null,ref=null,timer=null;
+  try{const s=JSON.parse(localStorage.getItem('gbl-tpat1-progress')||'null');if(s){Object.assign(PG.v,s.v||{});Object.assign(PG.e,s.e||{});PG.h=s.h||[];}}catch(err){}
+  function merge(o){if(!o)return;for(const k in o.v||{})PG.v[k]=1;for(const k in o.e||{}){const a=PG.e[k],b=o.e[k];if(!a||(b.n||0)>(a.n||0))PG.e[k]=b;}if((o.h||[]).length>PG.h.length)PG.h=o.h;}
+  function save(){try{localStorage.setItem('gbl-tpat1-progress',JSON.stringify(PG));}catch(err){}
+    clearTimeout(timer);if(ref)timer=setTimeout(()=>{ref.set({v:PG.v,e:PG.e,h:PG.h.slice(-30),t:Date.now()}).catch(()=>{});},1500);paintProgress();}
+  (async()=>{try{if(!window.claude||!claude.use)return;const [d,u]=await Promise.all([claude.use('db'),claude.use('user')]);if(!d||!u)return;const id=await u.id();if(!id)return;
+    db=d;ref=db.collection('data/users/'+id).doc('progress');const t=setTimeout(()=>{},10000);const s=await ref.get();clearTimeout(t);if(s.exists){merge(s.data());try{localStorage.setItem('gbl-tpat1-progress',JSON.stringify(PG));}catch(err){}paintProgress();if(!sel&&!topicSel&&mode==='ex'&&chapSel==null)renderExplore();}}catch(err){}})();
+  return {save,reset(){PG.v={};PG.e={};PG.h=[];save();}};})();
+function markSeen(id){if(id&&!PG.v[id]){PG.v[id]=1;Store.save();}}
+function record(keys,ok){keys.forEach(k=>{const r=PG.e[k]||{n:0,ok:0,last:0};r.n++;if(ok)r.ok++;r.last=ok?1:0;PG.e[k]=r;});Store.save();}
+{const _s=selectNode;selectNode=function(id,...r){_s(id,...r);markSeen(id);};}
+function readiness(ci){const ts=ci==null?null:CHAP[ci][2];const ids=Object.keys(nodes).filter(id=>!ts||ts.includes(nodes[id].topic));const S=new Set(ids);
+  const es=edges.filter(e=>S.has(e.a)||S.has(e.b));if(!ids.length)return 0;
+  const seen=ids.filter(id=>PG.v[id]).length/ids.length;const m=es.length?es.filter(e=>{const r=PG.e[ekey(e)];return r&&r.last===1;}).length/es.length:0;
+  return Math.round(100*(0.3*seen+0.7*m));}
+function weakEdges(n){return edges.map(e=>({e,r:PG.e[ekey(e)]})).filter(o=>o.r&&o.r.last===0).sort((a,b)=>(b.r.n-b.r.ok)-(a.r.n-a.r.ok)).slice(0,n).map(o=>o.e);}
+function paintProgress(){document.querySelectorAll('.cch').forEach(b=>{const p=readiness(+b.dataset.c);let r=b.querySelector('.cring');
+  if(!r){r=document.createElement('span');r.className='cring';r.innerHTML='<svg viewBox="0 0 20 20"><circle cx="10" cy="10" r="8"/><circle class="v" cx="10" cy="10" r="8"/></svg>';b.appendChild(r);}
+  r.querySelector('.v').style.strokeDashoffset=String(50.27*(1-p/100));r.title=`ความพร้อม ${p}%`;b.setAttribute('aria-label',`${b.textContent.trim()} ความพร้อม ${p}%`);});}
+function progressCard(){const all=readiness(null);const w=weakEdges(5);const done=Object.keys(PG.e).length;
+  return `<div class="prog"><div class="ph"><div class="pring" style="--p:${all}"><b>${all}%</b></div><div><p class="pt">ความพร้อมสอบ</p><p class="ps">ดูแล้ว ${Object.keys(PG.v).length}/${NODES.length} เรื่อง · ฝึกแล้ว ${done}/${EDGES.length} เส้น</p></div></div>
+   <div class="pbars">${CHAP.map((c,i)=>{const p=readiness(i);return `<button class="pbar" data-ci="${i}"><span class="pn">${c[0]==='ยา'?'Rx':c[0]}</span><span class="pl">${esc(c[1])}</span><span class="pb"><i style="width:${p}%"></i></span><span class="pv">${p}%</span></button>`;}).join('')}</div>
+   ${w.length?`<p class="pw">จุดที่ยังตอบผิด</p><div class="hubs">${w.map(e=>`<button data-we="${e.i}" style="--tc:var(--bad)">${esc(nodes[e.a].label)} ${ic(e.type)} ${esc(nodes[e.b].label)}</button>`).join('')}</div>`:''}
+   <div class="ctl" style="margin-top:10px"><button class="btn primary" id="goEx">${done?'ทำข้อสอบชุดใหม่':'เริ่มทำข้อสอบ TPAT1'}</button>${w.length?'<button class="btn" id="goWeak">ทบทวนจุดอ่อน</button>':''}</div>
+   <div class="quick"><button data-qm="pa"><b>เส้นทาง</b><span>ทีละขั้น</span></button><button data-qm="sm"><b>สรุป</b><span>ก่อนสอบ</span></button><a href="#" data-slide="-2"><b>แยกหัวข้อ</b><span>แอนิเมชัน</span></a></div></div>`;}
+function wireProgress(){pane.querySelectorAll('[data-ci]').forEach(b=>b.onclick=()=>pickChap(+b.dataset.ci));pane.querySelectorAll('[data-we]').forEach(b=>b.onclick=()=>onEdge(+b.dataset.we));
+  pane.querySelectorAll('[data-qm]').forEach(b=>b.onclick=()=>setMode(b.dataset.qm));const g=$('goEx');if(g)g.onclick=()=>openPractice('exam',false);const k=$('goWeak');if(k)k.onclick=()=>openPractice('exam',true);}
+{const _re=renderExplore;renderExplore=function(){_re();if(!sel&&!topicSel){const h2=pane.querySelector('.search')||pane.querySelector('h2');if(h2&&!pane.querySelector('.prog')){h2.insertAdjacentHTML('afterend',progressCard());wireProgress();}}};}
+{const _oe=onEdge;onEdge=function(i){_oe(i);markSeen(edges[i].a);markSeen(edges[i].b);};}
+
+/* ---------- TPAT1-style exam generator ---------- */
+const OUT=(id,t)=>adj[id].map(i=>edges[i]).filter(e=>e.a===id&&e.type===t).map(e=>e.b);
+const INN=(id,t)=>adj[id].map(i=>edges[i]).filter(e=>e.b===id&&e.type===t).map(e=>e.a);
+const NB=id=>new Set(adj[id].map(i=>{const e=edges[i];return e.a===id?e.b:e.a;}));
+function reach(id,dir,hops){const out=new Set();let fr=[id];for(let h=0;h<hops;h++){const nx=[];fr.forEach(u=>adj[u].forEach(i=>{const e=edges[i];if(e.type!=='cause')return;const v=dir>0?(e.a===u?e.b:null):(e.b===u?e.a:null);if(v&&!out.has(v)){out.add(v);nx.push(v);}}));fr=nx;}return out;}
+function distract(n,bad,prefer){const pool=[];const seen=new Set(bad);const add=id=>{if(id&&nodes[id]&&!seen.has(id)){seen.add(id);pool.push(id);}};
+  shuf(prefer||[]).forEach(add);if(pool.length<n){const ids=shuf(Object.keys(nodes));ids.forEach(add);}return pool.slice(0,n);}
+const L=id=>nodes[id].label;
+const QG={
+  effect(e){const A=e.a;const bad=new Set([A,...OUT(A,'cause'),...reach(A,1,3)]);const pref=[...INN(A,'cause'),...OUT(A,'inhib'),...[...NB(e.b)].filter(x=>!bad.has(x)),...Object.keys(nodes).filter(x=>nodes[x].topic===nodes[e.b].topic)];
+    return {kind:'ผลที่ตามมา',stem:`ข้อใด<b>เป็นผลโดยตรง</b>ของ “${esc(L(A))}”`,ans:e.b,dis:distract(4,bad,pref),edges:[e]};},
+  cause(e){const B=e.b;const bad=new Set([B,...INN(B,'cause'),...reach(B,-1,3)]);const pref=[...OUT(B,'cause'),...INN(B,'inhib'),...[...NB(e.a)].filter(x=>!bad.has(x)),...Object.keys(nodes).filter(x=>nodes[x].topic===nodes[e.a].topic)];
+    return {kind:'ต้นเหตุ',stem:`ข้อใด<b>ทำให้เกิด</b> “${esc(L(B))}” โดยตรง`,ans:e.a,dis:distract(4,bad,pref),edges:[e]};},
+  inhib(e){const B=e.b;const bad=new Set([B,...INN(B,'inhib')]);const pref=[...INN(B,'cause'),...OUT(B,'cause'),...[...NB(e.a)]];
+    return {kind:'การยับยั้ง',stem:`ข้อใด<b>ยับยั้ง</b> “${esc(L(B))}”`,ans:e.a,dis:distract(4,bad,pref),edges:[e]};},
+  part(e){const B=e.a;const bad=new Set([B,...OUT(B,'part')]);const pref=[...INN(B,'part'),...INN(B,'cause'),...OUT(B,'cause'),...Object.keys(nodes).filter(x=>nodes[x].topic===nodes[B].topic)];
+    return {kind:'องค์ประกอบ',stem:`ข้อใด<b>เป็นส่วนประกอบของ</b> “${esc(L(B))}”`,ans:e.b,dis:distract(4,bad,pref),edges:[e]};},
+  analogy(e){if(e.type==='pair')return null;const same=edges.filter(x=>x.type===e.type&&x!==e&&x.a!==e.a&&x.b!==e.b&&x.a!==e.b&&x.b!==e.a);if(!same.length)return null;
+    const c=pick(same.filter(x=>nodes[x.a].topic!==nodes[e.a].topic).length?same.filter(x=>nodes[x.a].topic!==nodes[e.a].topic):same);
+    const fmt=(a,b)=>`${esc(L(a))} : ${esc(L(b))}`;const opts=[];
+    if(e.type!=='pair'&&!edgeOf(c.b,c.a))opts.push(fmt(c.b,c.a));
+    shuf(edges.filter(x=>x.type!==e.type&&x.type!=='pair'&&!edges.some(y=>y.type===e.type&&y.a===x.a&&y.b===x.b))).slice(0,6).forEach(x=>opts.push(fmt(x.a,x.b)));
+    shuf(NONE).slice(0,2).forEach(n=>opts.push(fmt(n[0],n[1])));
+    const dis=[...new Set(opts)].filter(o=>o!==fmt(c.a,c.b)).slice(0,4);
+    return {kind:'อุปมาอุปไมย',stem:`“${esc(L(e.a))} : ${esc(L(e.b))}” สัมพันธ์กัน<b>แบบเดียวกับ</b>ข้อใด`,ansT:fmt(c.a,c.b),disT:dis,edges:[e,c],note:`ทั้งสองคู่เป็นแบบ “${VERB[e.type]}” โดยอ่านจากซ้ายไปขวา`};},
+  bridge(e){const A=e.a,X=e.b;const NA=NB(A);const cs=[...NB(X)].filter(c=>c!==A&&!NA.has(c));if(!cs.length)return null;const C=pick(cs);const e2=edgeOf(X,C);const NC=NB(C);
+    const bad=new Set([A,C,...[...NA].filter(x=>NC.has(x))]);const pref=[...[...NA].filter(x=>!NC.has(x)),...[...NC].filter(x=>!NA.has(x))];
+    return {kind:'ตัวเชื่อม',stem:`ข้อใดเป็น<b>ตัวเชื่อม</b>ระหว่าง “${esc(L(A))}” กับ “${esc(L(C))}”`,ans:X,dis:distract(4,bad,pref),edges:[e,e2]};},
+  knock(e){const ok=['hom','tra','sig','rmp','ap','syn','cer'];if(!ok.includes(nodes[e.a].topic))return null;if(e.type!=='cause'&&e.type!=='inhib')return null;
+    const B=e.b,up=e.type==='inhib';const near=new Set([e.a,...NB(e.a)]);reach(e.a,1,2).forEach(x=>near.add(x));
+    const others=shuf(Object.keys(nodes).filter(x=>!near.has(x)&&nodes[x].topic!=='disc')).slice(0,3);
+    const dis=[`${esc(L(B))} ${up?'ลดลง':'เพิ่มขึ้น'}`,...others.map((x,i)=>`${esc(L(x))} ${i%2?'ลดลง':'เพิ่มขึ้น'}`)];
+    return {kind:'ถ้าขาดไป',stem:`ถ้า “${esc(L(e.a))}” <b>ทำงานไม่ได้</b> ข้อใดจะเกิดขึ้นโดยตรง`,ansT:`${esc(L(B))} ${up?'เพิ่มขึ้น':'ลดลง'}`,disT:dis,edges:[e],note:up?`เพราะ ${esc(L(e.a))} ยับยั้ง ${esc(L(B))} อยู่ เมื่อหายไป ${esc(L(B))} จึงเพิ่มขึ้น`:`เพราะ ${esc(L(e.a))} ทำให้เกิด ${esc(L(B))} เมื่อหายไป ${esc(L(B))} จึงลดลง`};}
+};
+const GEN={cause:['effect','cause','analogy','knock','bridge'],inhib:['inhib','analogy','knock','bridge'],part:['part','analogy','bridge'],pair:['bridge']};
+function makeQ(weak,base){base=base||edges;let pool=base;if(weak){const w=weakEdges(30).filter(e=>base.includes(e));if(w.length)pool=w;}
+  else{const fresh=base.filter(e=>!PG.e[ekey(e)]);if(fresh.length&&Math.random()<.7)pool=fresh;}
+  for(let t=0;t<40;t++){const e=pick(pool);const g=QG[pick(GEN[e.type])](e);if(!g)continue;
+    let opts;if(g.ansT){opts=[{t:g.ansT,ok:1},...g.disT.map(t=>({t,ok:0}))];}else{opts=[{t:esc(L(g.ans)),ok:1,id:g.ans},...g.dis.map(id=>({t:esc(L(id)),ok:0,id}))];}
+    const uniq=[...new Map(opts.map(o=>[o.t,o])).values()];if(uniq.length<5)continue;g.opts=shuf(uniq.slice(0,5));return g;}
+  return null;}
+
+/* ---------- practice tab: exam set of 10, or the old relation guesser ---------- */
+let EXS=null,pmode='exam';
+function practiceBar(){return `<div class="pseg"><button data-pm="exam" aria-pressed="${pmode==='exam'}">ข้อสอบ TPAT1</button><button data-pm="rel" aria-pressed="${pmode==='rel'}">ทายชนิดเส้น</button></div>`;}
+function wirePB(){pane.querySelectorAll('[data-pm]').forEach(b=>b.onclick=()=>openPractice(b.dataset.pm,false));}
+function openPractice(pm,weak,base){pmode=pm;if(mode!=='qz'){mode='qz';tabSync();stopPath();}sel=null;topicSel=null;chapSel=null;syncChips();
+  if(pm==='rel'){focus(null);nextQ();return;}EXS={k:0,n:10,ok:0,weak,base:base||null,res:[]};examQ();}
+function examQ(){const q=makeQ(EXS.weak,EXS.base);if(!q){pane.innerHTML=practiceBar()+'<p class="ptext">ยังสร้างข้อสอบไม่ได้</p>';wirePB();return;}EXS.cur=q;
+  const ids=new Set();q.edges.forEach(e=>{ids.add(e.a);ids.add(e.b);});focus(null);fitAll();
+  pane.innerHTML=`${practiceBar()}<p class="kick"><i style="background:var(--cause)"></i>${EXS.weak?'ทบทวนจุดอ่อน':'ข้อสอบแนว TPAT1'} · ${esc(q.kind)}</p><p class="stepn">ข้อ ${EXS.k+1} / ${EXS.n} · ถูก ${EXS.ok}</p>
+   <p class="xstem">${q.stem}</p><div class="xopts">${q.opts.map((o,i)=>`<button class="xo" data-o="${i}"><span class="xl">${'กขคงจ'[i]}</span><span>${o.t}</span></button>`).join('')}</div><div id="xfb"></div>`;
+  retrig(pane);wirePB();pane.querySelectorAll('[data-o]').forEach(b=>b.onclick=()=>answer(+b.dataset.o));}
+function answer(i){const q=EXS.cur,o=q.opts[i],ok=!!o.ok;EXS.res.push(ok);if(ok)EXS.ok++;record(q.edges.map(ekey),ok);
+  pane.querySelectorAll('[data-o]').forEach((b,j)=>{b.disabled=true;if(q.opts[j].ok)b.classList.add('right');});if(!ok)pane.querySelector(`[data-o="${i}"]`).classList.add('wrong');
+  const ns=new Set(),es=new Set();q.edges.forEach(e=>{ns.add(e.a);ns.add(e.b);es.add(e.i);});if(o.id)ns.add(o.id);
+  focus(ns,es,q.edges[0].i,[...ns]);q.edges.forEach(tagEdge);fitIds([...ns],90);
+  const why=q.edges.map(e=>`<p class="sent" style="--gc:${GC[e.type]}"><b>${esc(L(e.a))}</b> <span class="sy ${e.type}">${ic(e.type)}</span> ${VERB[e.type]} <b>${esc(L(e.b))}</b></p><p class="ptext">${hl(e.why,hlSkip(e.a,e.b),new Set())}</p>`).join('');
+  const last=EXS.k>=EXS.n-1;
+  $('xfb').innerHTML=`<p class="fb ${ok?'ok':'no'}"><b>${ok?'ถูกต้อง':'ยังไม่ใช่'}</b>${q.note?' · '+q.note:''}</p>${why}<div class="rb open" style="--gc:${GC[q.edges[0].type]}">${exRows(q.edges[0],true)}</div>
+   <div class="ctl" style="margin-top:8px"><button class="btn primary" id="xn">${last?'ดูผลชุดนี้':'ข้อต่อไป →'}</button></div>`;
+  $('xn').onclick=()=>{if(last)examEnd();else{EXS.k++;examQ();}};$('xn').focus({preventScroll:true});}
+function examEnd(){const s=EXS.ok,n=EXS.n;PG.h.push({t:Date.now(),s,n,w:EXS.weak?1:0});Store.save();focus(null);fitAll();
+  const msg=s>=9?'ยอดเยี่ยม พร้อมสอบมาก':s>=7?'ดีมาก เหลือจุดที่ต้องเก็บอีกนิด':s>=5?'ผ่านครึ่ง ลองทบทวนจุดอ่อนต่อ':'ลองอ่านเส้นทางในแท็บเส้นทางก่อน แล้วกลับมาใหม่';
+  const hist=PG.h.slice(-8);
+  pane.innerHTML=`${practiceBar()}<p class="kick"><i style="background:var(--cause)"></i>สรุปผลชุดนี้</p><h2>${s} / ${n} ข้อ</h2><p class="ptext">${msg}</p>
+   <div class="xres">${EXS.res.map(r=>`<i class="${r?'ok':'no'}"></i>`).join('')}</div>
+   ${hist.length>1?`<h3>ผลย้อนหลัง</h3><div class="xhist">${hist.map(h=>`<span style="--h:${h.s/h.n}"><i></i><b>${h.s}</b></span>`).join('')}</div>`:''}
+   <div class="ctl" style="margin-top:12px"><button class="btn primary" id="xa">ทำชุดใหม่</button>${weakEdges(1).length?'<button class="btn" id="xw">ทบทวนจุดอ่อน</button>':''}<button class="btn" id="xb">← ภาพรวม</button></div>`;
+  retrig(pane);wirePB();const base=EXS.base;$('xa').onclick=()=>openPractice('exam',false,base);const w=$('xw');if(w)w.onclick=()=>openPractice('exam',true);$('xb').onclick=()=>setMode('ex');}
+const _nextQ=nextQ;nextQ=function(){_nextQ();pane.insertAdjacentHTML('afterbegin',practiceBar());wirePB();
+  pane.querySelectorAll('[data-r]').forEach(b=>b.addEventListener('click',()=>{const t=pane.querySelectorAll('.qcard .t');const a=[...nodes?Object.values(nodes):[]].find(n=>n.label===t[0]?.textContent),c=[...Object.values(nodes)].find(n=>n.label===t[1]?.textContent);
+    if(a&&c){const e=edgeOf(a.id,c.id);if(e)record([ekey(e)],b.classList.contains('right'));}}));};
+
+/* ---------- exam summary: numbers, traps, look-alikes per slide ---------- */
+const SUM=[{"c": 0, "nums": [["× (คูณ)", "objective × ocular", "obj"], ["1.52", "n ของ immersion oil", "oil"], ["0.13 mm", "WD ของ 100x", "obj"], ["244 nm", "520 nm · N.A. 1.3", "rp"]], "traps": ["40x/100x ห้ามใช้ปุ่มหยาบ", "compound ภาพกลับ 180° · stereo ตั้งตรง", "RP ค่าน้อย = ดี"], "pairs": [["TEM", "SEM", [["ภาพ", "2 มิติ เห็นภายใน", "3 มิติ เห็นผิว"], ["ขยาย", "1,000,000 เท่า", "75,000–100,000 เท่า"]]]]}, {"c": 1, "nums": [["17 · 36.5", "MW ของ NH₃ · HCl", "grah"], ["≈ 1.47", "relative rate ทฤษฎี", "ring"], ["62 · 92 · 180", "ethylene glycol · glycerol · glucose", "hemo"], ["0.5 M", "สารละลายในการทดลอง 4", "hemo"]], "traps": ["วงแหวนเกิดใกล้ HCl ไม่ใช่กลางหลอด", "ตารางเขียน Cl₂ แต่แก๊สจริงคือ HCl", "พืชใน hypotonic เต่งแต่ไม่แตก"], "pairs": [["Hypotonic", "Hypertonic", [["น้ำ", "เข้าเซลล์", "ออกจากเซลล์"], ["ผล", "RBC แตก · พืชเต่ง", "เหี่ยว · plasmolysis"]]]]}, {"c": 2, "nums": [["6–7.5", "pH ที่เอนไซม์ส่วนใหญ่ชอบ", "ph"], ["1.5–2.5", "pH ของ pepsin", "ph"], ["25–40 °C", "อุณหภูมิเหมาะสม", "heat"], ["1 · 3 · 5%", "H₂O₂ ในการทดลอง 2.1", "cat"]], "traps": ["ความเย็นไม่ทำให้ denature ถาวร", "rennet ไม่ย่อยแป้ง", "Ca²⁺ = activator · Cu²⁺ = inhibitor"], "pairs": [["Iodine", "Benedict", [["ตรวจ", "แป้ง", "น้ำตาลรีดิวซ์"], ["ผลบวก", "น้ำเงินดำ", "ตะกอนส้มอิฐ"]]]]}, {"c": 3, "nums": [["15 cm", "ความเข้มแสง 100%", "light"], ["2.5 · 5 · 10%", "NaHCO₃", "co2"], ["9 : 1", "petroleum ether : acetone", "chrom"], ["7 วัน", "ต้นในที่มืด", "starch"]], "traps": ["ต้มแอลกอฮอล์ในอ่างน้ำเดือด ห้ามบนเปลวไฟ", "Rf = สาร ÷ solvent (≤ 1)", "ใบในที่มืดไม่มีแป้ง แม้เป็นสีเขียว"], "pairs": [["Chlorophyll a", "Chlorophyll b", [["สี", "เขียวใบไม้", "เขียวอมเหลือง"]]]]}, {"c": 4, "nums": [["2 ATP", "fermentation ต่อ glucose", "ferm"], ["0.009 g", "lactic acid ต่อ NaOH 0.1 M 1 mL", "lact"], ["40 · 40–45 °C", "S. thermophilus · L. bulgaricus", "lact"], ["2% · 4%", "NaF หลอด B · C", "naf"]], "traps": ["แก๊สใน Durham’s tube คือ CO₂", "ยีสต์ต้มเดือด methylene blue ยังน้ำเงิน", "Krebs อยู่ใน matrix · glycolysis ใน cytoplasm"], "pairs": [["Aerobic", "Anaerobic", [["ตัวรับ e⁻", "O₂", "ไม่มี (pyruvate/ acetaldehyde)"], ["ATP", "มาก", "2"]]]]}, {"c": 5, "nums": [["2 · 3", "H-bond ของ A=T · G≡C", "dna"], ["64", "จำนวน codon", "mrna"], ["3 : 1", "F2 phenotype", "mend"], ["1949 · 1953", "Chargaff · Watson & Crick", "dna"]], "traps": ["RNA ใช้ U แทน T", "หลัง stop codon ไม่แปลต่อ", "nucleoside ไม่มีฟอสเฟต"], "pairs": [["DNA", "RNA", [["น้ำตาล", "deoxyribose", "ribose"], ["เบส", "A G T C", "A G C U"]]]]}];
+let sumCi=0;
+function renderSummary(){const s=SUM.find(x=>x.c===sumCi)||SUM[0];const c=CHAP[s.c];
+  pane.innerHTML=`<p class="kick"><i style="background:var(--t-${c[2][0]})"></i>สรุปก่อนสอบ</p><div class="sch">${CHAP.map((x,i)=>`<button data-sc="${i}" aria-pressed="${i===sumCi}">${x[0]==='ยา'?'Rx':x[0]}</button>`).join('')}</div>
+   <h2>${esc(c[1])}</h2><h3>ตัวเลขและคำที่ต้องจำ</h3><div class="snum">${s.nums.map(n=>`<button class="sn" ${n[2]&&nodes[n[2]]?`data-go="${n[2]}"`:''}><b>${esc(n[0])}</b><span>${esc(n[1])}</span></button>`).join('')}</div>
+   <h3>กับดักที่มักออก</h3><ul class="strap">${s.traps.map(t=>`<li>${hl(t,new Set(),new Set())}</li>`).join('')}</ul>
+   ${s.pairs.length?`<h3>คู่ที่มักสับสน</h3>${s.pairs.map(p=>`<table class="spair"><thead><tr><th></th><th>${esc(p[0])}</th><th>${esc(p[1])}</th></tr></thead><tbody>${p[2].map(r=>`<tr><th>${esc(r[0])}</th><td>${esc(r[1])}</td><td>${esc(r[2])}</td></tr>`).join('')}</tbody></table>`).join('')}`:''}
+   ${animLink(s.c)}<div class="ctl" style="margin-top:12px"><button class="btn primary" id="sEx">ทำข้อสอบบทนี้</button><button class="btn" id="sPr">พิมพ์สรุปทุกบท</button></div>`;
+  retrig(pane);pane.querySelectorAll('[data-sc]').forEach(b=>b.onclick=()=>{sumCi=+b.dataset.sc;renderSummary();pickChapQuiet(sumCi);});
+  pane.querySelectorAll('[data-go]').forEach(b=>b.onclick=()=>{const id=b.dataset.go;const ns=new Set([id]),es=new Set(adj[id]);adj[id].forEach(i=>{ns.add(edges[i].a);ns.add(edges[i].b);});focus(ns,es);fitIds([...ns],70);markSeen(id);});
+  $('sEx').onclick=()=>{const ts=c[2];openPractice('exam',false,edges.filter(e=>ts.includes(nodes[e.a].topic)||ts.includes(nodes[e.b].topic)));};$('sPr').onclick=printSummary;}
+function pickChapQuiet(ci){const ts=CHAP[ci][2];const ids=Object.keys(nodes).filter(id=>ts.includes(nodes[id].topic));const ns=new Set(ids);const es=new Set();edges.forEach(e=>{if(ns.has(e.a)&&ns.has(e.b))es.add(e.i);});focus(ns,es);fitIds(ids,50);}
+function printSummary(){let el=$('printSum');if(!el){el=document.createElement('div');el.id='printSum';document.body.appendChild(el);}
+  el.innerHTML=`<h1>สรุปก่อนสอบ · TPAT1 เชื่อมโยง</h1>`+SUM.map(s=>{const c=CHAP[s.c];return `<section><h2>${c[0]==='ยา'?'ยาและการรักษา':'บท '+c[0]+' · '+esc(c[1])}</h2><ul class="pn">${s.nums.map(n=>`<li><b>${esc(n[0])}</b> ${esc(n[1])}</li>`).join('')}</ul><p class="pt">กับดัก</p><ul>${s.traps.map(t=>`<li>${esc(t)}</li>`).join('')}</ul>${s.pairs.map(p=>`<table><tr><th></th><th>${esc(p[0])}</th><th>${esc(p[1])}</th></tr>${p[2].map(r=>`<tr><th>${esc(r[0])}</th><td>${esc(r[1])}</td><td>${esc(r[2])}</td></tr>`).join('')}</table>`).join('')}</section>`;}).join('');
+  try{window.print();}catch(err){}}
+
+/* ---------- tabs: สำรวจ · เส้นทาง · ฝึก · สรุป ---------- */
+{const seg=$('m-qz').parentElement;$('m-qz').textContent='ฝึก';const b=document.createElement('button');b.setAttribute('role','tab');b.id='m-sm';b.setAttribute('aria-selected','false');b.textContent='สรุป';seg.appendChild(b);seg.style.gridTemplateColumns='repeat(4,1fr)';}
+function tabSync(){['ex','pa','qz','sm'].forEach(k=>$('m-'+k).setAttribute('aria-selected',k===mode?'true':'false'));}
+{const _sm=setMode;setMode=function(m){if(m==='qz'){openPractice(pmode,false);return;}if(m==='sm'){mode='sm';tabSync();stopPath();sel=null;topicSel=null;chapSel=null;syncChips();sumCi=Math.max(0,sumCi);renderSummary();pickChapQuiet(sumCi);return;}_sm(m);tabSync();};}
+$('m-ex').onclick=()=>setMode('ex');$('m-pa').onclick=()=>setMode('pa');$('m-qz').onclick=()=>setMode('qz');$('m-sm').onclick=()=>setMode('sm');
+{const _on=onNode;onNode=function(id){if(mode==='sm'){mode='ex';tabSync();}_on(id);};}
+
+/* ---------- links to the per-slide animation pages ---------- */
+const ANIM=["l1", "l2", "l3", "l4", "l5", "l6"];
+function animLink(ci){if(ci==null||ci<0||!ANIM[ci])return '';return `<a class="anim" href="#" data-slide="${ci}"><span>▶</span>ดูแอนิเมชัน บท ${CHAP[ci][0]} · ${esc(CHAP[ci][1])}</a>`;}
+{const _re2=renderExplore;renderExplore=function(){_re2();if(sel&&!pane.querySelector('.anim')){const n=nodes[sel];const a=animLink(chapOfTopic(n.topic));const ask=pane.querySelector('.ask');if(a&&ask)ask.insertAdjacentHTML('afterend',a);}};}
+paintProgress();
+if(mode==='ex'&&!sel&&!topicSel)renderExplore();
+{const _sl=showLink;showLink=function(a,b){const r=_sl(a,b);tabSync();return r;};}
+</script>
+<script>document.addEventListener("click",e=>{const a=e.target.closest&&e.target.closest("a[data-slide]");if(!a)return;e.preventDefault();const i=+a.dataset.slide;try{if(parent&&parent.__show)parent.__show(i<0?null:i);}catch(err){}},true);</script>
+<script>document.addEventListener("click",e=>{const a=e.target.closest&&e.target.closest('a[href*="claude.ai/artifact/"]');if(!a)return;const id=a.href.split("/artifact/")[1];let i=typeof ANIM!=="undefined"?ANIM.indexOf(id):-1;if(i<0&&id.indexOf("LddFgvUqqq9LTEt3vG9qJu")===0)i=-2;if(i===-1)return;e.preventDefault();try{parent.__show(i===-2?null:i);}catch(err){}},true);</script><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Thai+Looped:wght@400;500;600;700&display=swap"><link rel="stylesheet" href="theme-gb1.css"><script>document.documentElement.dataset.theme="light"</script><script>(()=>{const svg=document.getElementById('svg');if(!svg)return;let q=0;
+const fit=()=>{q=0;svg.querySelectorAll('.nd').forEach(n=>{const r=n.querySelector('.bg'),t=n.querySelector('.nl');if(!r||!t)return;try{const w=+r.getAttribute('width'),b=t.getBBox();if(!b.width)return;t.style.setProperty('--fit',Math.max(1,Math.min(1.3,(w-18)/b.width,40/b.height)).toFixed(3))}catch(e){}})};
+new MutationObserver(()=>{if(!q)q=setTimeout(fit,150)}).observe(svg,{childList:true,subtree:true});
+(document.fonts&&document.fonts.ready||Promise.resolve()).then(()=>setTimeout(fit,200));setTimeout(fit,600);})()</script></body></html>
