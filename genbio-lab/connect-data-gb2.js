@@ -1,4 +1,4 @@
-/* ∞ It all connected — General Biology Lab (facts from each chapter of the official manual ปี 68; links: tN = Tutor บทย่อย N+1) */
+/* ∞ It all connected — General Biology Lab (facts from each chapter of the official manual ปี 69; links: tN = Tutor บทย่อย N+1) */
 window.CXD={
 c01:{
  title:"เห็นของเล็กได้ชัด ต้องมีทั้งกำลังขยาย ความละเอียด และวิธีใช้ที่ถูก",

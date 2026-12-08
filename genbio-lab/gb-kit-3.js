@@ -3,11 +3,11 @@
 (function(){
 "use strict";
 const C=window.CH;if(!C)return;
-const VER="V.8 ธ.ค. 21:45";
+const VER="V.8 ธ.ค. 21:55";
 const $=(s,r)=>(r||document).querySelector(s),$$=(s,r)=>[...(r||document).querySelectorAll(s)];
 const ls={get(k){try{return localStorage.getItem(k)}catch(e){return null}},set(k,v){try{localStorage.setItem(k,v)}catch(e){}}};
 const esc=t=>String(t).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
-const SRCF={c01:"บท01 กล้องจุลทรรศน์ 68",c04:"บท04 การแพร่และออสโมซิส 68",c05:"บทที่05 เอนไซม์ 68",c06:"บทที่06 การสังเคราะห์แสงของพืช 68",c07:"บทที่07 การหายใจของเซลล์ 68",c08:"บทที่08 สารพันธุกรรม 68"};
+const SRCF={c01:"01_กล้องจุลทรรศน์ 69",c04:"บท04 การแพร่และออสโมซิส 69",c05:"บทที่05 เอนไซม์ 69",c06:"บทที่06 การสังเคราะห์แสงของพืช 69",c07:"บทที่07 การหายใจของเซลล์ 69",c08:"บทที่08 สารพันธุกรรม 69"};
 const SRC_FILE=SRCF[C.id]||"";window.SRC_FILE=SRC_FILE;
 const hasF=s=>Object.values(SRCF).some(f=>String(s).includes(f));
 (C.lessons||[]).forEach(l=>{if(l.s&&!hasF(l.s))l.s=l.s+" · "+SRC_FILE;});
