@@ -58,7 +58,7 @@
       '<ol class="cx-story">'+D.steps.map(function(s,i){
         return '<li class="cx-step'+(i===n-1?' cx-last':'')+'"'+(i?' hidden':'')+'><span class="cx-dot" aria-hidden="true">'+(i+1)+'</span><div class="cx-body"><p class="cx-f">'+s.f+'</p>'+
           '<div class="cx-meta">'+(s.go||[]).map(function(g){return lk(g[0],'→ '+g[1])}).join('')+(s.src?'<span class="cx-src">'+esc(s.src)+'</span>':'')+'</div>'+
-          (s.why?'<p class="cx-why">เพราะฉะนั้น… '+s.why+'</p>':'')+'</div></li>'}).join('')+'</ol>'+
+          (s.why?'<p class="cx-why">→ '+s.why+'</p>':'')+'</div></li>'}).join('')+'</ol>'+
       '<div class="cx-aha" hidden><b>อ๋อ!</b> <span>'+D.aha+'</span></div>'+
       '<div class="cx-btns"><button type="button" class="cx-btn" data-cx="next">ต่อไป</button><button type="button" class="cx-btn gh" data-cx="all">ดูทั้งหมด</button><button type="button" class="cx-btn gh" data-cx="reset">เริ่มใหม่</button>'+(o.after||'')+'</div></div>';
     el.innerHTML=h;
