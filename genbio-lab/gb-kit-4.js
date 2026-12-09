@@ -3,7 +3,7 @@
 (function(){
 "use strict";
 const C=window.CH;if(!C)return;
-const VER="V.8 ธ.ค. 21:55";
+const VER="V.9 ธ.ค.";
 const $=(s,r)=>(r||document).querySelector(s),$$=(s,r)=>[...(r||document).querySelectorAll(s)];
 const ls={get(k){try{return localStorage.getItem(k)}catch(e){return null}},set(k,v){try{localStorage.setItem(k,v)}catch(e){}}};
 const esc=t=>String(t).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
@@ -58,10 +58,51 @@ function mode(m){
 let labDone=false;
 $$(".modebar [data-mode-go]").forEach(b=>b.addEventListener("click",()=>{const was=b.getAttribute("aria-selected")==="true";mode(b.dataset.modeGo);if(!was)scrollTo({top:0});}));
 
+/* ---------- Explore: สรุปกันตาย (KT data) ---------- */
+function renderKT(el,D){
+  if(!document.getElementById("ktcss")){const st=document.createElement("style");st.id="ktcss";st.textContent=`
+.ktcard .kt-s{color:var(--muted);font-size:14px;margin:0 0 12px}
+.ktcard .kt-bar{display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin-bottom:6px}
+.ktcard .kt-n{margin-left:auto;font-size:14px;color:var(--muted)}
+.ktcard .kt-g{font-size:15px;color:var(--a);margin:16px 0 6px;padding-bottom:4px;border-bottom:1px solid var(--line)}
+.ktcard .kt-l{list-style:none;margin:0;padding:0}
+.ktcard .kt-i{display:flex;gap:10px;align-items:flex-start;padding:9px 0;border-bottom:1px dashed var(--line)}
+.ktcard .kt-i:last-child{border-bottom:0}
+.ktcard .kt-t{flex:1;min-width:0;line-height:1.55}
+.ktcard .kt-q{display:block;font-size:15px}
+.ktcard .kt-a{display:block;font-size:15px;color:var(--ink)}
+.ktcard .kt-a b{color:var(--a)}
+.ktcard .kt-p{display:block;font-size:12px;color:var(--muted);margin-top:2px}
+.ktcard .kt-c{flex:none;width:40px;height:40px;border-radius:50%;border:1.5px solid var(--line);background:var(--surface);color:var(--muted);font-size:17px;cursor:pointer}
+.ktcard .kt-i.ok .kt-c{background:var(--ok);border-color:var(--ok);color:#fff}
+.ktcard .kt-i.ok .kt-q{color:var(--muted)}
+.ktcard.hide .kt-t{cursor:pointer}
+.ktcard .kt-ph{display:none}
+.ktcard.hide .kt-i:not(.open) .kt-a{display:none}
+.ktcard.hide .kt-i:not(.open) .kt-ph{display:block;margin-top:4px;padding:6px 10px;border-radius:8px;background:var(--sunk);color:var(--muted);font-size:13px}
+`;document.head.appendChild(st);}
+  const key=K+"kt";let ok={};try{ok=JSON.parse(ls.get(key)||"{}")}catch(e){}
+  let hide=ls.get(K+"kth")==="1",n=0;
+  const body=D.g.map(([gt,arr])=>`<h4 class="kt-g">${esc(gt)}</h4><ul class="kt-l">${arr.map(([q,a,p])=>{const id=n++;return `<li class="kt-i${ok[id]?" ok":""}" data-i="${id}"><div class="kt-t"><b class="kt-q">${esc(q)}</b><span class="kt-a">${a}</span><span class="kt-ph">แตะเพื่อดูคำตอบ</span><small class="kt-p">${esc(p)}</small></div><button type="button" class="kt-c" aria-label="จำได้แล้ว" aria-pressed="${!!ok[id]}">✓</button></li>`}).join("")}</ul>`).join("");
+  el.innerHTML=`<h3 style="font-size:19px;margin-bottom:4px">สรุปกันตาย</h3><p class="kt-s">จุดที่น่าจะออกสอบ · จากคำถามท้ายการทดลองและตารางผลในคู่มือปี 69${D.note?" · "+esc(D.note):""}</p><div class="kt-bar"><button type="button" class="btn kt-h"></button><button type="button" class="btn kt-r">ล้าง ✓</button><span class="kt-n"></span></div>${body}`;
+  const sync=()=>{el.classList.toggle("hide",hide);$(".kt-h",el).textContent=hide?"แสดงคำตอบทั้งหมด":"ซ่อนคำตอบ (ทดสอบตัวเอง)";$(".kt-h",el).setAttribute("aria-pressed",String(hide));
+    $(".kt-n",el).textContent=`จำได้ ${Object.keys(ok).filter(k=>ok[k]).length} / ${n}`;};
+  sync();
+  el.addEventListener("click",e=>{
+    if(e.target.closest(".kt-h")){hide=!hide;ls.set(K+"kth",hide?"1":"0");$$(".kt-i.open",el).forEach(x=>x.classList.remove("open"));sync();return;}
+    if(e.target.closest(".kt-r")){ok={};ls.set(key,"{}");$$(".kt-i",el).forEach(x=>{x.classList.remove("ok");$(".kt-c",x).setAttribute("aria-pressed","false")});sync();return;}
+    const li=e.target.closest(".kt-i");if(!li)return;
+    if(e.target.closest(".kt-c")){const i=li.dataset.i;ok[i]=!ok[i];if(!ok[i])delete ok[i];ls.set(key,JSON.stringify(ok));li.classList.toggle("ok",!!ok[i]);$(".kt-c",li).setAttribute("aria-pressed",String(!!ok[i]));sync();return;}
+    if(hide&&e.target.closest(".kt-t"))li.classList.toggle("open");
+  });
+}
+
 /* ---------- Explore: one topic at a time ---------- */
 let topics=[],tcur0=0;
 function buildTopics(){
   const lv=$("#labView"),head=$(".lab-h",lv);
+  let ktc=null;const KD=window.KT&&window.KT[C.id];
+  if(KD){ktc=document.createElement("div");ktc.className="card ktcard";lv.appendChild(ktc);try{renderKT(ktc,KD)}catch(e){console.error(e);ktc.remove();ktc=null;}}
   let cxc=null;
   if(window.CX&&window.CXD&&window.CXD[C.id]){cxc=document.createElement("div");cxc.className="card cxcard";lv.appendChild(cxc);
     try{CX.render(cxc,window.CXD[C.id],{accent:C.accent,href:id=>"#"+id});}catch(e){console.error(e);cxc.remove();cxc=null;}
@@ -69,8 +110,8 @@ function buildTopics(){
       cur=i;si=0;ans={};ls.set(K+"les",cur);renderTutor();mode("tutor");scrollTo({top:0});});}
   topics=$$(":scope>.card",lv);if(!topics.length)return;
   const hname=head?($("h2",head)||head).textContent.replace(/^ลองเล่น[:：]\s*/,"").trim():"";
-  const names=topics.map((c,i)=>{const h=$("h3,h2",c);let t=h?h.textContent.replace(/^\s*\d+\s*[·.]\s*/,"").trim():"";if(!t)t=i===0&&hname?hname:"หัวข้อ "+(i+1);if(c===cxc)t="It all connected";return t;});
-  labNav.innerHTML=names.map((t,i)=>`<button type="button" class="chip" role="tab" data-t="${i}" aria-selected="false"><b>${topics[i]===cxc?"∞":i+1}</b>${esc(t)}</button>`).join("");
+  const names=topics.map((c,i)=>{const h=$("h3,h2",c);let t=h?h.textContent.replace(/^\s*\d+\s*[·.]\s*/,"").trim():"";if(!t)t=i===0&&hname?hname:"หัวข้อ "+(i+1);if(c===cxc)t="It all connected";if(c===ktc)t="สรุปกันตาย";return t;});
+  labNav.innerHTML=names.map((t,i)=>`<button type="button" class="chip" role="tab" data-t="${i}" aria-selected="false"><b>${topics[i]===cxc?"∞":topics[i]===ktc?"!":i+1}</b>${esc(t)}</button>`).join("");
   const pg=document.createElement("div");pg.className="lpager";lv.appendChild(pg);
   function show(i,scroll){
     tcur0=Math.max(0,Math.min(topics.length-1,i));ls.set(K+"topic",tcur0);
