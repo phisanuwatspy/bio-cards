@@ -140,7 +140,7 @@ main iframe[hidden]{display:none}
 </style>
 </head>
 <body>
-<div class="ver" aria-label="เวอร์ชัน">V.9 ธ.ค.</div>
+<div class="ver" aria-label="เวอร์ชัน">V.9 ธ.ค. 23:55</div>
 <section id="home" hidden>
   <div class="hin">
     <div class="hd"><h1>เคมีอินทรีย์ · <span class="midb">Mid</span></h1><p>บท 01–08 สำหรับสอบ Mid · เลือกบทครั้งเดียว แล้วสลับ ดู · Explore · Tutor · แผนที่ · สอบ ได้ทันที</p></div>
@@ -269,7 +269,7 @@ const MODE={
   s08:{sel:".modebar button[data-mode-go]",m:e=>e.dataset.modeGo}
 };
 const kind=k=>LEARN[k]?"learn":k;
-function srcFor(k,t){return k==="learn"?"learn/"+t.id+".html?v=4":k==="watch"?"watch.html?v=2&lec="+t.lec:"maptab.html?v=1&c="+t.id+"&lec="+t.lec;}
+function srcFor(k,t){return k==="learn"?"learn/"+t.id+".html?v=5":k==="watch"?"watch.html?v=2&lec="+t.lec:"maptab.html?v=1&c="+t.id+"&lec="+t.lec;}
 function frame(k){
   if(frames[k])return frames[k];
   const t=byId(cur),f=document.createElement("iframe");
