@@ -70,7 +70,7 @@ svg{display:block;margin:auto}
   <div class="wrap" id="wrap"><svg id="svg" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Mind map"></svg><div class="hint" id="hint">แตะกิ่งเพื่อกาง/หุบ · แตะคำเพื่อดูคำอธิบาย</div></div>
 </div>
 <div class="panel" id="panel" hidden role="dialog" aria-live="polite"><button class="x" id="px" aria-label="ปิด">×</button><div id="pb"></div></div>
-<script src="mm-data-gb1.js?v=1"></script>
+<script src="mm-data-gb2.js?v=2"></script>
 <script>
 (function(){
 const CHS=[["c01", "01", "Microscope", "#8B4A2B"], ["c04", "04", "Diffusion & Osmosis", "#2C6E8A"], ["c05", "05", "Enzyme", "#A0461F"], ["c06", "06", "Photosynthesis", "#3F7A2A"], ["c07", "07", "Cellular Respiration", "#9B3B52"], ["c08", "08", "Genetic Material", "#5E4BA3"]];
@@ -87,7 +87,7 @@ const svg=$("svg"),wrap=$("wrap"),panel=$("panel"),pb=$("pb");
 const NS="http://www.w3.org/2000/svg";
 const esc=s=>String(s).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"})[c]);
 const store={get(k){try{return localStorage.getItem(k)}catch(e){return null}},set(k,v){try{localStorage.setItem(k,v)}catch(e){}}};
-let blankMM=false,revealed=new Set();let showNote=store.get("gbl-mm-note")==="1",zoom=1,fitZoom=1,userZoomed=false;
+let blankMM=false,revealed=new Set();let showNote=store.get("gbl-mm-note2")!=="0",zoom=1,fitZoom=1,userZoomed=false;
 let collapsed=new Set();let LESSONS=null;
 const ctx=document.createElement("canvas").getContext("2d");
 function tw(t,size,weight){ctx.font=(weight||500)+" "+size+"px "+getComputedStyle(document.body).fontFamily;return ctx.measureText(t).width;}
@@ -103,7 +103,7 @@ function el(n,a,p){const e=document.createElementNS(NS,n);for(const k in a)e.set
 /* ---------- data model ---------- */
 function model(){
   if(view==="all"){
-    return {root:"General Biology Lab",sub:"6 บท",color:"#8B4A2B",b:CHS.map((c,i)=>{const m=MM[c[0]];return {id:c[0],label:c[1]+" · "+c[2],color:c[3],ch:c[0],kids:m.b.map(x=>({label:x[0],note:x[2].map(l=>l[0]).slice(0,4).join(" · "),ch:c[0],li:x[1]}))}})};
+    return {root:"General Biology Lab",sub:"6 บท",color:"#8B4A2B",b:CHS.map((c,i)=>{const m=MM[c[0]];return {id:c[0],label:c[1]+" · "+c[2],color:c[3],ch:c[0],kids:m.b.map(x=>({label:x[0],note:x[2].map(l=>l[0]).slice(0,3).join(" · "),ch:c[0],li:x[1]}))}})};
   }
   const m=MM[chId];
   return {root:m.root,sub:"บท "+ch[1],color:ch[3],b:m.b.map((x,i)=>({id:chId+"-"+i,label:x[0],li:x[1],color:BC[i%BC.length],ch:chId,kids:x[2].map(l=>({label:l[0],note:l[1],ch:chId,li:x[1]}))}))};
@@ -114,17 +114,17 @@ let NODES=[];
 function render(){
   const M=model();
   const W=wrap.clientWidth||900;const twoSide=W>=1000;
-  const FS=view==="all"?15:15.5,FSN=12.5,PADX=14,LH=FS*1.32;
-  const leafMax=twoSide?250:230,brMax=twoSide?200:190;
+  const FS=view==="all"?15:15.5,FSN=13,PADX=14,LH=FS*1.32;
+  const leafMax=twoSide?290:Math.min(300,W-70),brMax=twoSide?200:160;
   svg.innerHTML="";NODES=[];
   const gE=el("g",{},svg),gN=el("g",{},svg);
   // size helpers
   function leafBox(k){if(blankMM&&!revealed.has(k.ch+"|"+k.label)){const t="?  แตะเพื่อเปิด";return {lines:[t],nl:[],w:Math.ceil(tw(t,FS,500))+PADX*2,h:Math.ceil(LH+14),hid:true};}
-    const lines=wrapText(k.label,FS,500,leafMax);let w=Math.max(...lines.map(l=>tw(l,FS,500)));let nl=[];
+    const lines=wrapText(k.label,FS,600,leafMax);let w=Math.max(...lines.map(l=>tw(l,FS,600)));let nl=[];
     if(showNote&&k.note){nl=wrapText(k.note,FSN,400,leafMax);w=Math.max(w,...nl.map(l=>tw(l,FSN,400)));}
     const h=lines.length*LH+(nl.length?nl.length*FSN*1.35+4:0)+14;return {lines,nl,w:Math.ceil(w)+PADX*2,h:Math.ceil(h)};}
   function brBox(b){const lines=wrapText(b.label,FS+1,700,brMax);const w=Math.max(...lines.map(l=>tw(l,FS+1,700)));return {lines,w:Math.ceil(w)+PADX*2+26,h:Math.ceil(lines.length*(FS+1)*1.32+18)};}
-  const rootLines=wrapText(M.root,20,700,220);const rootW=Math.max(...rootLines.map(l=>tw(l,20,700)),tw(M.sub,12.5,500))+40;const rootH=rootLines.length*27+38;
+  const RF=twoSide?20:17;const rootLines=wrapText(M.root,RF,700,twoSide?220:130);const rootW=Math.max(...rootLines.map(l=>tw(l,RF,700)),tw(M.sub,12.5,500))+(twoSide?40:28);const rootH=rootLines.length*27+38;
   // assign sides
   const L=[],R=[];M.b.forEach((b,i)=>{b.box=brBox(b);b.open=!collapsed.has(b.id);b.kb=b.kids.map(leafBox);(twoSide&&i%2===1?L:R).push(b);});
   if(twoSide&&L.length>R.length)R.push(L.pop());
@@ -134,7 +134,7 @@ function render(){
   const H=Math.max(sideH(L),sideH(R),rootH)+80;
   const maxBrW=Math.max(...M.b.map(b=>b.box.w));
   const maxLeafW=Math.max(120,...M.b.map(b=>b.open?Math.max(0,...b.kb.map(k=>k.w)):0));
-  const D1=rootW/2+60, D2=D1+maxBrW+56;
+  const D1=rootW/2+(twoSide?60:36), D2=D1+maxBrW+(twoSide?56:40);
   const half=D2+maxLeafW+30;
   const cx=twoSide?half:rootW/2+24, cy=H/2;
   const totalW=twoSide?half*2:cx+half;
@@ -157,7 +157,7 @@ function render(){
   // root
   const gr=el("g",{class:"nd",tabindex:"0",role:"button","aria-label":M.root},gN);
   el("rect",{x:cx-rootW/2,y:cy-rootH/2,width:rootW,height:rootH,rx:20,fill:M.color,stroke:M.color},gr);
-  rootLines.forEach((l,i)=>{const t=el("text",{x:cx,y:cy-rootH/2+24+i*27,"text-anchor":"middle",fill:"#fff","font-size":20,"font-weight":700},gr);t.textContent=l;});
+  rootLines.forEach((l,i)=>{const t=el("text",{x:cx,y:cy-rootH/2+24+i*27,"text-anchor":"middle",fill:"#fff","font-size":RF,"font-weight":700},gr);t.textContent=l;});
   const st=el("text",{x:cx,y:cy+rootH/2-14,"text-anchor":"middle",fill:"#fff","font-size":12.5,"font-weight":500,opacity:.85},gr);st.textContent=M.sub;
   gr.addEventListener("click",()=>openRoot(M));
   // branches
@@ -177,21 +177,22 @@ function render(){
       const kx=b.dir===1?k.x:k.x-k.box.w;
       el("rect",{x:kx,y:k.y-k.box.h/2,width:k.box.w,height:k.box.h,rx:11,stroke:mix(b.color,k.box.hid?.7:.45),fill:"#fff"},kg);
       let yy=k.y-k.box.h/2+7+FS*0.66;
-      k.box.lines.forEach(l=>{const t=el("text",{x:kx+PADX,y:yy,fill:k.box.hid?b.color:"#1B2535","font-size":FS,"font-weight":k.box.hid?600:500},kg);t.textContent=l;yy+=LH;});
-      k.box.nl.forEach((l,i)=>{const t=el("text",{x:kx+PADX,y:yy-LH+FS*0.66+4+FSN*0.9+i*FSN*1.35,fill:"#5D6B80","font-size":FSN,"font-weight":400},kg);t.textContent=l;});
+      k.box.lines.forEach(l=>{const t=el("text",{x:kx+PADX,y:yy,fill:k.box.hid?b.color:"#2A2118","font-size":FS,"font-weight":600},kg);t.textContent=l;yy+=LH;});
+      k.box.nl.forEach((l,i)=>{const t=el("text",{x:kx+PADX,y:yy-LH+FS*0.66+4+FSN*0.9+i*FSN*1.35,fill:"#5A4E43","font-size":FSN,"font-weight":400},kg);t.textContent=l;});
       kg.addEventListener("click",()=>{if(k.box.hid){revealed.add(k.ch+"|"+k.label);render();return;}openLeaf(b,k,kg);});
       kg.addEventListener("keydown",e=>{if(e.key==="Enter"||e.key===" "){e.preventDefault();if(k.box.hid){revealed.add(k.ch+"|"+k.label);render();return;}openLeaf(b,k,kg);}});
     });
   });
   $("bAll").textContent=M.b.some(b=>collapsed.has(b.id))?"กางทั้งหมด":"หุบทั้งหมด";
   fitZoom=Math.min(1,(wrap.clientWidth-16)/totalW);
-  if(!userZoomed)zoom=twoSide?Math.max(fitZoom,.7):Math.max(fitZoom,.85);
+  if(!userZoomed)zoom=twoSide?Math.max(fitZoom,.7):Math.max(fitZoom,Math.min(.85,(wrap.clientWidth-10)/(cx+D1+maxBrW+8)));
   applyZoom();
 }
 function mix(hex,a){const n=parseInt(hex.slice(1),16),r=n>>16,g=n>>8&255,b=n&255;const m=c=>Math.round(c*a+255*(1-a));return "rgb("+m(r)+","+m(g)+","+m(b)+")";}
 function applyZoom(){const w=+svg.dataset.w,h=+svg.dataset.h;svg.setAttribute("width",Math.round(w*zoom));svg.setAttribute("height",Math.round(h*zoom));}
 function toggle(id){const opening=collapsed.has(id);opening?collapsed.delete(id):collapsed.add(id);render();if(opening)requestAnimationFrame(()=>reveal(id));}
-function reveal(id){const gs=[svg.querySelector('[data-id="'+id+'"]'),...svg.querySelectorAll('[data-p="'+id+'"]')].filter(Boolean);if(!gs.length)return;
+function reveal(id){let gs=[svg.querySelector('[data-id="'+id+'"]'),...svg.querySelectorAll('[data-p="'+id+'"]')].filter(Boolean);if(!gs.length)return;
+  {const bb=gs.map(g=>g.getBoundingClientRect());const w=Math.max(...bb.map(r=>r.right))-Math.min(...bb.map(r=>r.left));const lv=[...svg.querySelectorAll('[data-p="'+id+'"]')];if(w>wrap.clientWidth-8&&lv.length)gs=lv;}
   const wb=wrap.getBoundingClientRect();let L=1e9,T=1e9,Rr=-1e9,B=-1e9;gs.forEach(g=>{const r=g.getBoundingClientRect();L=Math.min(L,r.left);T=Math.min(T,r.top);Rr=Math.max(Rr,r.right);B=Math.max(B,r.bottom);});
   let sl=wrap.scrollLeft,st=wrap.scrollTop;
   if(Rr-wb.left>wrap.clientWidth||L<wb.left)sl+=(Rr-L<=wrap.clientWidth)?(Rr-wb.left-wrap.clientWidth+12):(L-wb.left-8);
@@ -230,7 +231,7 @@ function paint(){
 $("vCh").onclick=()=>{if(view==="ch")return;view="ch";collapsed=narrow()?new Set(MM[chId].b.map((x,i)=>chId+"-"+i)):new Set();userZoomed=false;panel.hidden=true;paint();render();requestAnimationFrame(centerRoot);};
 $("vAll").onclick=()=>{if(view==="all")return;view="all";collapsed=new Set(CHS.map(c=>c[0]));userZoomed=false;panel.hidden=true;paint();render();requestAnimationFrame(centerRoot);};
 $("bBlank").onclick=()=>{blankMM=!blankMM;revealed=new Set();panel.hidden=true;$("bBlank").setAttribute("aria-pressed",String(blankMM));$("bBlank").textContent=blankMM?"เลิก Blank-Sheet":"Blank-Sheet";if($("hint"))$("hint").textContent=blankMM?"นึกคำของแต่ละกิ่งก่อน แล้วแตะ ? เพื่อเปิด":"";render();};
-$("bNote").onclick=()=>{showNote=!showNote;store.set("gbl-mm-note",showNote?"1":"0");paint();render();};
+$("bNote").onclick=()=>{showNote=!showNote;store.set("gbl-mm-note2",showNote?"1":"0");paint();render();};
 $("bAll").onclick=()=>{const M=model();const anyClosed=M.b.some(b=>collapsed.has(b.id));collapsed=anyClosed?new Set():new Set(M.b.map(b=>b.id));$("bAll").textContent=anyClosed?"หุบทั้งหมด":"กางทั้งหมด";render();};
 $("bIn").onclick=()=>{zoom=Math.min(2,zoom*1.2);userZoomed=true;applyZoom();};
 $("bOut").onclick=()=>{zoom=Math.max(.3,zoom/1.2);userZoomed=true;applyZoom();};
