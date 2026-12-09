@@ -1,0 +1,842 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+<script>(function(){try{var S=Storage.prototype;if(S.__ns)return;S.__ns=1;var P="ocmid:",g=S.getItem,s=S.setItem,r=S.removeItem;S.getItem=function(k){return g.call(this,P+k)};S.setItem=function(k,v){return s.call(this,P+k,v)};S.removeItem=function(k){return r.call(this,P+k)}}catch(e){}})();</script>
+<meta charset="utf-8">
+<script>try{if(window.parent!==window){document.documentElement.classList.add("embedded");if(!window.claude&&window.parent.claude)window.claude=window.parent.claude;}}catch(e){}</script>
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Orchem 07 · Aromatics · Benzene</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Thai+Looped:wght@400;500;600;700&family=IBM+Plex+Mono:wght@500;600&display=swap">
+<style>
+/* Layout: hero, one sticky bar (mode switch + chapter chips), one view at a time. Explore = one interactive per chapter, Tutor = index + step card, Exam = timed bank. Single light look matching Slide 11. */
+:root{
+  --bg:#f7f4f8; --surface:#ffffff; --sunk:#f0ebf4; --ink:#241c37; --muted:#5f5775; --line:#e0d8e8;
+  --hema:#16735f; --eosin:#c2410c; --mat:#d6407f; --pat:#3b6fd6; --spindle:#cf850f; --plate:#8a7fb0;
+  --cyto:#fdf0e6; --nuc:#dff1ea; --membrane:#bf4d84;
+  --ok:#1c8f61; --ok-soft:#dcf2e7; --bad:#c9343a; --bad-soft:#fbe0e1; --warn:#b86e00; --warn-soft:#fdf0d9;
+  --fsh:#2f9e5b; --lh:#3b6fd6; --est:#d18a12; --pro:#8a4fd6; --temp:#d13f3f; --endo:#e88aa6;
+  --on:#ffffff; --grid:rgba(22,115,95,.06);
+  --font-display:"Bai Jamjuree","IBM Plex Sans Thai",system-ui,sans-serif;
+  --font-body:"IBM Plex Sans Thai",system-ui,-apple-system,sans-serif;
+  --font-mono:"IBM Plex Mono",ui-monospace,Menlo,monospace;
+  color-scheme:light;
+}
+*{box-sizing:border-box}
+[hidden]{display:none!important}
+html{scroll-padding-top:120px}
+body{margin:0;background:var(--bg);color:var(--ink);font:400 16.5px/1.65 var(--font-body);
+  padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px));padding-block:0 110px}
+body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);z-index:30;background:var(--bg)}
+.wrap{max-width:1040px;margin:0 auto}
+h1,h2,h3,h4{font-family:var(--font-display);text-wrap:balance;margin:0;line-height:1.25}
+p{margin:0}
+button{font:inherit;color:inherit}
+b,strong{font-weight:600}
+.en{font-family:var(--font-display);font-weight:600}
+.hero{padding-block:26px 14px;display:grid;gap:8px}
+.eyebrow{font:600 12px/1.4 var(--font-mono);letter-spacing:.08em;text-transform:uppercase;color:var(--muted)}
+.hero h1{font-size:clamp(30px,6.4vw,46px);font-weight:700;letter-spacing:-.01em}
+.hero h1 span{color:var(--eosin)}
+.hero .sub{color:var(--muted);max-width:68ch}
+.keyline{display:flex;flex-wrap:wrap;gap:6px 16px;font:500 12.5px/1.5 var(--font-mono);color:var(--muted)}
+.keyline .x{font-style:italic}
+
+/* sticky bar */
+.tabs{position:sticky;top:env(safe-area-inset-top,0px);z-index:20;background:var(--bg);padding-block:10px;border-bottom:1px solid var(--line);margin-bottom:22px;display:grid;gap:10px}
+.modebar{display:grid;grid-template-columns:repeat(3,1fr);gap:4px;padding:4px;background:var(--sunk);border:1.5px solid var(--line);border-radius:18px}
+.modebar button{font:600 17px/1 var(--font-display);color:var(--muted);background:transparent;border:0;border-radius:14px;padding:13px 6px;cursor:pointer;min-height:46px}
+.modebar button[aria-selected="true"]{background:var(--hema);color:var(--on);box-shadow:0 1px 3px rgba(0,0,0,.15)}
+.modebar button:focus-visible{outline:2px solid var(--hema);outline-offset:2px}
+.subnav{display:flex;gap:8px;overflow-x:auto;scrollbar-width:none;padding:2px 2px 4px}
+.subnav::-webkit-scrollbar{display:none}
+.chip{flex:0 0 auto;font:600 15px/1 var(--font-body);color:var(--muted);background:var(--surface);border:1px solid var(--line);border-radius:999px;padding:10px 14px;cursor:pointer;white-space:nowrap}
+.chip b{font-family:var(--font-mono);font-weight:600;margin-right:6px;color:var(--eosin)}
+.chip[aria-selected="true"]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.chip[aria-selected="true"] b{color:var(--bg);opacity:.75}
+.chip:focus-visible{outline:2px solid var(--hema);outline-offset:2px}
+
+/* generic blocks */
+.view{display:grid;gap:18px}
+.vh{display:grid;gap:6px}
+.vh h2{font-size:clamp(24px,5vw,32px);font-weight:700}
+.vh .lede{color:var(--muted);max-width:70ch}
+.slide{display:inline-block;font:600 12px/1.6 var(--font-mono);color:var(--hema);background:var(--nuc);border-radius:6px;padding:0 7px;margin-left:4px;white-space:nowrap;vertical-align:1px}
+.extra{display:inline-block;font:500 12px/1.6 var(--font-mono);font-style:italic;color:var(--warn);background:var(--warn-soft);border-radius:6px;padding:0 7px;white-space:nowrap;vertical-align:1px}
+.card{background:var(--surface);border:1px solid var(--line);border-radius:18px;padding:18px 20px}
+.card h3{font-size:19px;margin-bottom:6px}
+.muted{color:var(--muted)}
+.small{font-size:14px}
+.grid2{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:14px}
+.grid3{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,220px),1fr));gap:12px}
+ul.pts{margin:6px 0 0;padding-left:20px;display:grid;gap:4px}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;font:600 15px/1.2 var(--font-body);border-radius:12px;border:1.5px solid var(--line);background:var(--surface);color:var(--ink);padding:11px 16px;cursor:pointer;min-height:44px}
+.btn:hover{border-color:var(--hema)}
+.btn.pri{background:var(--hema);border-color:var(--hema);color:var(--on)}
+.btn.pri:hover{filter:brightness(1.08)}
+.btn:disabled{opacity:.45;cursor:not-allowed}
+.btn:focus-visible{outline:2px solid var(--hema);outline-offset:2px}
+.row{display:flex;flex-wrap:wrap;gap:10px;align-items:center}
+.seg{display:inline-flex;gap:3px;padding:3px;border-radius:12px;background:var(--sunk);border:1px solid var(--line);flex-wrap:wrap}
+.seg button{border:0;background:transparent;border-radius:9px;padding:8px 12px;font:600 14px/1.2 var(--font-body);color:var(--muted);cursor:pointer;min-height:38px}
+.seg button[aria-pressed="true"]{background:var(--surface);color:var(--hema);box-shadow:0 1px 3px rgba(0,0,0,.12)}
+.switch{display:inline-flex;align-items:center;gap:8px;font:500 14.5px var(--font-body);cursor:pointer;user-select:none}
+.switch input{width:20px;height:20px;accent-color:var(--hema)}
+
+/* scope (lab stage) */
+.scope{border:1px solid var(--line);border-radius:18px;overflow:hidden;background:
+  linear-gradient(var(--grid) 1px,transparent 1px) 0 0/24px 24px,
+  linear-gradient(90deg,var(--grid) 1px,transparent 1px) 0 0/24px 24px,var(--surface)}
+.scope svg{display:block;width:100%;height:auto}
+.scope svg.mei{max-height:min(50vh,440px);margin:0 auto}
+.scope-foot.stack{display:grid;gap:8px;justify-content:stretch;align-items:stretch}
+
+.scope-foot{display:flex;flex-wrap:wrap;gap:8px 16px;align-items:center;justify-content:space-between;padding:10px 14px;border-top:1px solid var(--line);background:var(--surface);font-size:14px;color:var(--muted)}
+
+/* meiosis animator */
+.stagebar{display:flex;gap:6px;overflow-x:auto;scrollbar-width:thin;padding:2px 2px 6px}
+.stagebar .grp{display:flex;gap:4px;align-items:center;padding:4px;border-radius:12px;background:var(--sunk);flex:none}
+.stagebar .gl{font:600 11.5px/1.2 var(--font-mono);color:var(--muted);padding:0 6px;writing-mode:horizontal-tb;white-space:nowrap}
+.stagebar button{border:1px solid transparent;background:transparent;border-radius:9px;padding:7px 9px;font:600 13px/1.15 var(--font-body);color:var(--muted);cursor:pointer;white-space:nowrap}
+.stagebar button[aria-current="step"]{background:var(--hema);color:var(--on)}
+.stagebar button:hover:not([aria-current="step"]){border-color:var(--line);color:var(--ink)}
+.mei .ct{transition:transform .95s cubic-bezier(.45,.05,.25,1),opacity .7s}
+.mei .ct rect{transition:fill .8s}
+.mei .fade{transition:opacity .8s,transform .95s cubic-bezier(.45,.05,.25,1)}
+.mei.calm .ct,.mei.calm .fade,.mei.calm .ct rect{transition:none}
+.counts{display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:8px}
+.counts div{background:var(--sunk);border-radius:12px;padding:10px 12px;display:grid;gap:2px}
+.counts span{font-size:12.5px;color:var(--muted);line-height:1.3}
+.counts b{font:700 22px/1.1 var(--font-display);font-variant-numeric:tabular-nums}
+.stinfo h3{font-size:22px}
+.stinfo .tag{font:600 12px/1.4 var(--font-mono);color:var(--eosin);letter-spacing:.05em;text-transform:uppercase}
+.legend{display:flex;flex-wrap:wrap;gap:6px 14px;font-size:13.5px;color:var(--muted)}
+.legend i{display:inline-block;width:14px;height:14px;border-radius:4px;vertical-align:-2px;margin-right:5px}
+.gam{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px}
+.gam div{background:var(--sunk);border-radius:12px;padding:8px;text-align:center;font-size:13px;color:var(--muted)}
+.gam svg{width:100%;height:auto;max-height:90px}
+
+/* sort game & choose */
+.sortq{display:grid;gap:14px}
+.sortq .item{font:600 20px/1.35 var(--font-display)}
+.choices{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,180px),1fr));gap:8px}
+.choices button{border:1.5px solid var(--line);background:var(--surface);border-radius:12px;padding:12px;font:600 15px/1.3 var(--font-body);cursor:pointer;text-align:center;min-height:52px}
+.choices button:hover:not(:disabled){border-color:var(--hema)}
+.choices button.ok{border-color:var(--ok);background:var(--ok-soft)}
+.choices button.ng{border-color:var(--bad);background:var(--bad-soft)}
+.fb{border-radius:12px;padding:10px 14px;font-size:15px}
+.fb.ok{background:var(--ok-soft)}
+.fb.ng{background:var(--bad-soft)}
+.fb.hint{background:var(--warn-soft)}
+.score{font:600 14px var(--font-mono);color:var(--muted)}
+.bins{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,200px),1fr));gap:10px}
+.bins div{border:1px dashed var(--line);border-radius:14px;padding:10px 12px;background:var(--surface);min-height:70px}
+.bins h4{font-size:15px;margin-bottom:6px}
+.bins span{display:inline-block;font-size:13px;background:var(--sunk);border-radius:8px;padding:2px 8px;margin:0 4px 4px 0}
+
+/* compare table */
+table.cmp{width:100%;border-collapse:separate;border-spacing:0;font-size:15px;background:var(--surface);border:1px solid var(--line);border-radius:14px;overflow:hidden}
+table.cmp th,table.cmp td{padding:10px 12px;border-bottom:1px solid var(--line);vertical-align:top;text-align:left}
+table.cmp tr:last-child td{border-bottom:0}
+table.cmp th{background:var(--sunk);font-family:var(--font-display)}
+.tblwrap{overflow-x:auto}
+
+/* flow (gametogenesis) */
+.flow svg{display:block;width:100%;height:auto}
+.flow .node{cursor:pointer}
+.flow .node:focus-visible{outline:none}
+.flow .node:focus-visible circle.hit{stroke:var(--hema);stroke-width:3}
+.flow .node.sel circle.hit{stroke:var(--eosin);stroke-width:3}
+.partlist{display:flex;flex-wrap:wrap;gap:6px}
+.partlist button{border:1.5px solid var(--line);background:var(--surface);border-radius:999px;padding:7px 12px;font:600 14px/1.2 var(--font-body);cursor:pointer}
+.partlist button[aria-pressed="true"]{border-color:var(--eosin);background:var(--cyto);color:var(--eosin)}
+
+/* cycle chart */
+.range{width:100%;accent-color:var(--hema);height:28px}
+.readout{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,230px),1fr));gap:10px}
+.readout div{background:var(--sunk);border-radius:12px;padding:10px 12px}
+.readout span{display:block;font-size:12.5px;color:var(--muted)}
+.readout .lv{display:inline-block;color:#fff;font:600 12.5px/1.7 var(--font-mono);margin:0 2px;}
+.lv{display:inline-block;min-width:54px;font:600 12px/1.6 var(--font-mono);text-align:center;border-radius:6px;padding:0 6px;color:#fff}
+
+
+/* labelled diagrams + steppers */
+.dg{display:grid;grid-template-columns:minmax(0,1.35fr) minmax(0,1fr);gap:0;align-items:stretch}
+.dg .pic{background:var(--surface);display:grid;place-items:center;padding:8px}
+.dg .pic svg{width:100%;height:auto;max-height:min(56vh,460px)}
+.dg .side{border-left:1px solid var(--line);padding:14px 16px;display:grid;gap:10px;align-content:start;background:var(--surface)}
+.dg .side h3{font-size:18px}
+.dg .info{background:var(--sunk);border-radius:12px;padding:10px 12px;font-size:15px;min-height:72px}
+@media (max-width:760px){.dg{grid-template-columns:1fr}.dg .side{border-left:0;border-top:1px solid var(--line)}}
+[data-part]{cursor:pointer;transition:filter .2s,opacity .2s}
+[data-part]:hover{filter:brightness(1.06)}
+svg.dim [data-part]:not(.hl){opacity:.38}
+[data-part].hl{filter:drop-shadow(0 0 5px rgba(209,63,124,.85))}
+.stepctl{display:flex;flex-wrap:wrap;gap:8px;align-items:center;justify-content:space-between}
+.stepctl .dots{display:flex;gap:5px;flex-wrap:wrap}
+.stepctl .dots button{width:30px;height:30px;border-radius:50%;border:1.5px solid var(--line);background:var(--surface);font:600 12.5px/1 var(--font-mono);cursor:pointer}
+.stepctl .dots button[aria-current="step"]{background:var(--hema);border-color:var(--hema);color:#fff}
+.cap{font-size:15.5px}
+.cap b.en{color:var(--hema)}
+.mini{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,230px),1fr));gap:12px}
+.mini .card{display:grid;gap:6px;align-content:start}
+.mini svg{width:100%;height:auto;background:var(--sunk);border-radius:12px}
+.mini ol{margin:0;padding-left:18px;font-size:14px;color:var(--muted)}
+.tl{display:flex;border-radius:12px;overflow:hidden;border:1px solid var(--line)}
+.tl button{border:0;padding:10px 8px;font:600 14px/1.3 var(--font-body);cursor:pointer;color:var(--ink);text-align:center}
+.tl button[aria-pressed="true"]{outline:3px solid var(--hema);outline-offset:-3px}
+.gl3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
+.gl3 div{border-radius:12px;padding:10px;font-size:14px}
+@media (max-width:560px){.gl3{grid-template-columns:1fr}}
+.stepPic svg{display:block;margin:0 auto;width:100%;height:auto;max-height:min(42vh,320px)}
+.tl button{min-width:128px}
+/* asexual loops */
+.loop *{transform-box:fill-box;transform-origin:center}
+.anim .bfL{animation:bfL 4.5s ease-in-out infinite}.anim .bfR{animation:bfR 4.5s ease-in-out infinite}
+@keyframes bfL{0%,22%{transform:translateX(0) scaleX(1)}70%,100%{transform:translateX(-34px) scaleX(.62)}}
+@keyframes bfR{0%,22%{transform:translateX(0) scaleX(1)}70%,100%{transform:translateX(34px) scaleX(.62)}}
+.anim .bud{animation:bud 5s ease-in-out infinite}
+@keyframes bud{0%{transform:translate(0,0) scale(0)}45%{transform:translate(0,0) scale(1)}70%{transform:translate(0,0) scale(1.1)}100%{transform:translate(34px,-26px) scale(1.15)}}
+.anim .frL{animation:frL 4.5s ease-in-out infinite}.anim .frR{animation:frR 4.5s ease-in-out infinite}
+@keyframes frL{0%,30%{transform:translate(0,0) rotate(0)}75%,100%{transform:translate(-20px,8px) rotate(-8deg)}}
+@keyframes frR{0%,30%{transform:translate(0,0) rotate(0)}75%,100%{transform:translate(20px,-8px) rotate(8deg)}}
+.anim .sp{animation:sp 4s ease-out infinite}
+@keyframes sp{0%,15%{transform:translate(0,0);opacity:0}25%{opacity:1}100%{transform:translate(var(--dx),var(--dy));opacity:0}}
+.anim .root{stroke-dasharray:60;stroke-dashoffset:60;animation:root 4.5s ease-out infinite}
+@keyframes root{0%,15%{stroke-dashoffset:60}75%,100%{stroke-dashoffset:0}}
+.anim .tilt{animation:tilt 5s ease-in-out infinite}
+@keyframes tilt{0%,20%{opacity:0}45%,100%{opacity:1}}
+
+
+/* ===== motion layer ===== */
+@keyframes fadeUp{from{opacity:0;transform:translateY(16px)}to{opacity:1;transform:none}}
+@keyframes frameIn{from{opacity:0;transform:scale(.96)}to{opacity:1;transform:none}}
+@keyframes pop{0%{transform:scale(1)}40%{transform:scale(1.05)}100%{transform:scale(1)}}
+@keyframes shake{0%,100%{transform:translateX(0)}20%{transform:translateX(-7px)}40%{transform:translateX(7px)}60%{transform:translateX(-4px)}80%{transform:translateX(4px)}}
+@keyframes flash{0%{box-shadow:0 0 0 3px rgba(209,63,124,.45)}100%{box-shadow:0 0 0 0 rgba(209,63,124,0)}}
+@keyframes glow{0%,100%{filter:drop-shadow(0 0 3px rgba(209,63,124,.55))}50%{filter:drop-shadow(0 0 10px rgba(209,63,124,1))}}
+@keyframes pulse{0%,100%{transform:scale(1)}50%{transform:scale(1.1)}}
+@keyframes bob{0%,100%{transform:translateY(0) rotate(0)}50%{transform:translateY(-5px) rotate(-1.5deg)}}
+@keyframes flowd{to{stroke-dashoffset:-22}}
+@keyframes wob{0%,100%{transform:rotate(-2deg)}50%{transform:rotate(2deg)}}
+@keyframes wig{0%,100%{transform:rotate(-9deg)}50%{transform:rotate(9deg)}}
+@keyframes spin{to{transform:rotate(360deg)}}
+@keyframes popin{from{opacity:0;transform:scale(.3)}to{opacity:1;transform:none}}
+@keyframes toastIn{from{opacity:0;transform:translate(-50%,20px)}to{opacity:1;transform:translate(-50%,0)}}
+@keyframes growin{from{transform:scale(var(--from))}to{transform:none}}
+.growin{animation:growin .9s cubic-bezier(.2,.7,.2,1);transform-box:fill-box;transform-origin:center}
+.fxin{animation:fadeUp .45s cubic-bezier(.2,.7,.2,1) both}
+.reveal{opacity:0;transform:translateY(22px);transition:opacity .6s ease,transform .6s cubic-bezier(.2,.7,.2,1)}
+.reveal.in{opacity:1;transform:none}
+.stepPic>svg.fx,.stepPic>div.fx{animation:frameIn .5s cubic-bezier(.2,.7,.2,1) both}
+.flash{animation:flash .9s ease-out}
+.choices button.ok,.opts button.ok{animation:pop .45s}
+.choices button.ng,.opts button.ng{animation:shake .45s}
+[data-part].hl{animation:glow 1.6s ease-in-out infinite}
+.pulse,.bob,.wob,.wig,.spin,.popin{transform-box:fill-box;transform-origin:center}
+.pulse{animation:pulse 1.6s ease-in-out infinite}
+.bob{animation:bob 3.2s ease-in-out infinite}
+.wob{animation:wob 2.6s ease-in-out infinite}
+.wig{animation:wig .7s ease-in-out infinite;transform-box:view-box}
+.spin{animation:spin 24s linear infinite}
+.popin{animation:popin .5s cubic-bezier(.2,.9,.3,1.3) both}
+.flowline{stroke-dasharray:6 5;animation:flowd 1.1s linear infinite}
+.mei .sp path{stroke-dasharray:420;stroke-dashoffset:420;transition:stroke-dashoffset 1.3s ease}
+.mei .sp.on path{stroke-dashoffset:0}
+.bins span{animation:popin .45s both}
+.btn{transition:transform .12s,filter .15s,border-color .15s}
+.btn:active:not(:disabled){transform:scale(.96)}
+.chip,.partlist button,.seg button,.stagebar button,.qm{transition:background .2s,color .2s,border-color .2s,transform .12s}
+.chip:active,.partlist button:active,.qm:active{transform:scale(.95)}
+.toast{position:fixed;left:50%;bottom:calc(84px + env(safe-area-inset-bottom,0px));transform:translateX(-50%);z-index:90;background:var(--ink);color:#fff;border-radius:999px;padding:10px 18px;font:600 15px var(--font-body);box-shadow:0 10px 30px -10px rgba(0,0,0,.5);animation:toastIn .35s both;pointer-events:none}
+.mswitch{display:inline-flex;align-items:center;gap:8px;font:600 13.5px var(--font-body);color:var(--muted);cursor:pointer}
+.rmnote{display:flex;flex-wrap:wrap;gap:8px 12px;align-items:center;background:var(--warn-soft);border:1px solid #f0d29a;border-radius:14px;padding:10px 14px;font-size:14.5px}
+.rmnote b{color:#8a5200}
+.mswitch input{width:18px;height:18px;accent-color:var(--hema)}
+html.calm *,html.calm *::before,html.calm *::after{animation:none!important;transition:none!important}
+html.calm .reveal{opacity:1;transform:none}
+
+/* tutor */
+.tlayout{display:grid;grid-template-columns:280px minmax(0,1fr);gap:18px;align-items:start}
+aside.index{position:sticky;top:calc(env(safe-area-inset-top,0px) + 140px);display:grid;gap:4px;max-height:calc(100vh - 160px);overflow:auto;padding-bottom:8px}
+aside.index h4{font:600 13px/1.4 var(--font-body);color:var(--muted);margin:10px 4px 2px}
+aside.index button{display:grid;grid-template-columns:24px minmax(0,1fr);gap:8px;align-items:start;text-align:left;border:1px solid transparent;background:transparent;border-radius:12px;padding:8px 10px;cursor:pointer}
+aside.index button:hover{background:var(--surface);border-color:var(--line)}
+aside.index button[aria-current="true"]{background:var(--surface);border-color:var(--hema);box-shadow:inset 3px 0 0 var(--hema)}
+aside.index .dot{width:22px;height:22px;border-radius:50%;border:2px solid var(--line);display:grid;place-items:center;font:700 12px/1 var(--font-mono);color:var(--on);margin-top:1px}
+aside.index .dot.done{background:var(--ok);border-color:var(--ok)}
+aside.index .ti{font:600 14.5px/1.35 var(--font-body)}
+aside.index .ts{display:block;font-size:12.5px;color:var(--muted);line-height:1.35}
+.player{background:var(--surface);border:1px solid var(--line);border-radius:20px;overflow:hidden;display:grid}
+.phead{padding:16px 20px;border-bottom:1px solid var(--line);display:grid;gap:4px}
+.phead .k{font:600 12.5px/1.4 var(--font-mono);color:var(--eosin)}
+.phead h3{font-size:22px}
+.pbar{height:5px;background:var(--sunk);border-radius:3px;overflow:hidden;margin-top:6px}
+.pbar i{display:block;height:100%;background:var(--hema);transition:width .4s}
+.pbody{padding:20px;display:grid;gap:14px;min-height:280px;align-content:start}
+.pbody .ill{background:var(--sunk);border-radius:14px;padding:10px;display:grid;place-items:center}
+.pbody .ill svg{max-width:100%;height:auto;max-height:240px}
+.tutorline{display:grid;grid-template-columns:40px minmax(0,1fr);gap:12px;align-items:start}
+.tutorline .av{width:40px;height:40px;border-radius:50%;background:var(--hema);display:grid;place-items:center;color:#fff}
+.bubble{background:var(--sunk);border-radius:16px;padding:12px 16px;display:grid;gap:8px}
+.qtxt{font:600 18px/1.5 var(--font-display)}
+.opts{display:grid;gap:8px}
+.opts button{display:grid;grid-template-columns:30px minmax(0,1fr);gap:10px;align-items:start;text-align:left;border:1.5px solid var(--line);background:var(--surface);border-radius:12px;padding:11px 14px;cursor:pointer;font:500 15.5px/1.5 var(--font-body)}
+.opts button .L{font:700 14px/1.5 var(--font-mono);color:var(--muted)}
+.opts button:hover:not(:disabled){border-color:var(--hema)}
+.opts button.ok{border-color:var(--ok);background:var(--ok-soft)}
+.opts button.ng{border-color:var(--bad);background:var(--bad-soft)}
+.opts button.pick{border-color:var(--hema);background:var(--nuc)}
+.opts button:disabled{cursor:default}
+.pfoot{display:flex;justify-content:space-between;gap:10px;padding:12px 20px;border-top:1px solid var(--line);background:var(--surface);flex-wrap:wrap}
+.thome{display:grid;gap:14px}
+.chcards{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,200px),1fr));gap:10px}
+.chcards button{border:1px solid var(--line);background:var(--surface);border-radius:16px;padding:14px;text-align:left;cursor:pointer;display:grid;gap:6px}
+.chcards button:hover{border-color:var(--hema)}
+.chcards .n{font:700 26px/1 var(--font-display);color:var(--hema)}
+.chcards .bar{height:5px;background:var(--sunk);border-radius:3px;overflow:hidden}
+.chcards .bar i{display:block;height:100%;background:var(--ok)}
+.aiask{border:1px dashed var(--hema);border-radius:12px;padding:10px 14px;display:grid;gap:8px}
+.aiask .ans{font-size:15px}
+
+/* exam */
+.exsetup{display:grid;gap:14px}
+.exbar{position:sticky;top:calc(env(safe-area-inset-top,0px) + 10px);z-index:15;display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;padding:10px 14px;border-radius:16px;background:var(--surface);border:1px solid var(--line);box-shadow:0 6px 18px -14px rgba(0,0,0,.4)}
+.xcancel{color:var(--bad);border-color:#efc3c5}
+.xcancel:hover{border-color:var(--bad);background:var(--bad-soft)}
+.extime{font:700 20px/1 var(--font-mono);font-variant-numeric:tabular-nums}
+.extime.low{color:var(--bad)}
+.exgrid{display:grid;grid-template-columns:minmax(0,1fr) 260px;gap:16px;align-items:start}
+.expal{position:sticky;top:calc(env(safe-area-inset-top,0px) + 86px);display:grid;gap:10px}
+.qmap{display:grid;grid-template-columns:repeat(6,1fr);gap:6px}
+.qm{position:relative;border:1.5px solid var(--line);background:var(--surface);border-radius:9px;padding:7px 0;font:600 13px/1 var(--font-mono);cursor:pointer;text-align:center}
+.qm.ans{background:var(--nuc);border-color:var(--hema)}
+.qm.cur{outline:2.5px solid var(--eosin);outline-offset:1px}
+.qm.flag::after{content:"";position:absolute;top:3px;right:3px;width:7px;height:7px;border-radius:50%;background:var(--warn)}
+.qm.ok{background:var(--ok-soft);border-color:var(--ok)}
+.qm.ng{background:var(--bad-soft);border-color:var(--bad)}
+.big{font:700 clamp(40px,9vw,56px)/1 var(--font-display);font-variant-numeric:tabular-nums}
+.chrow{display:grid;grid-template-columns:minmax(120px,32%) 1fr 54px;gap:10px;align-items:center;font-size:14px}
+.chrow .bar{height:8px;background:var(--sunk);border-radius:4px;overflow:hidden}
+.chrow .bar i{display:block;height:100%;background:var(--hema)}
+.chrow span:last-child{font:600 13px var(--font-mono);text-align:right}
+.rv{display:grid;gap:10px}
+.rv details{border:1px solid var(--line);border-radius:14px;background:var(--surface)}
+.rv summary{display:grid;grid-template-columns:34px minmax(0,1fr);gap:10px;align-items:start;padding:12px 14px;cursor:pointer;list-style:none;font-size:15px}
+.rv summary::-webkit-details-marker{display:none}
+.rv .mk{font:700 13px/1.6 var(--font-mono);text-align:center;border-radius:7px}
+.rv .mk.ok{background:var(--ok-soft);color:var(--ok)}
+.rv .mk.ng{background:var(--bad-soft);color:var(--bad)}
+.rv .mk.na{background:var(--warn-soft);color:var(--warn)}
+.rv .rvb{padding:0 14px 14px;display:grid;gap:8px}
+.why{font-size:14.5px;background:var(--sunk);border-radius:10px;padding:9px 12px}
+.dialog{position:fixed;inset:0;z-index:80;background:rgba(20,14,35,.45);display:grid;place-items:center;padding:20px}
+.dialog .card{max-width:420px;width:100%;display:grid;gap:12px;box-shadow:0 20px 50px -20px rgba(0,0,0,.5)}
+body.examlock .modebar,body.examlock .subnav,body.examlock .hero,body.examlock .foot{display:none!important}
+body.examlock .tabs{display:none}
+
+.qk{display:grid;gap:4px;text-align:left;cursor:pointer;font:inherit;color:inherit;transition:border-color .2s,transform .15s,box-shadow .2s}
+.qk:hover{border-color:var(--hema);box-shadow:0 8px 22px -16px rgba(74,53,145,.7);transform:translateY(-2px)}
+.qk:active{transform:scale(.98)}
+.qk b{font:700 18px/1.3 var(--font-display)}
+.qkic{font-size:26px;line-height:1}
+.tyb{display:inline-block;font:600 12px/1.6 var(--font-body);border-radius:999px;padding:0 9px;vertical-align:1px;white-space:nowrap}
+.ty-rec{background:var(--sunk);color:var(--muted)}
+.ty-ana{background:#e3edfb;color:#2a5aa8}
+.ty-app{background:#e2f4ea;color:#1c7a4f}
+/* chat */
+.fab{position:fixed;right:max(18px,env(safe-area-inset-right,0px));bottom:calc(18px + env(safe-area-inset-bottom,0px));z-index:40;border:0;border-radius:999px;background:var(--hema);color:#fff;font:600 15px/1 var(--font-body);padding:14px 18px;box-shadow:0 10px 24px -10px rgba(74,53,145,.8);cursor:pointer}
+.chat{position:fixed;right:max(14px,env(safe-area-inset-right,0px));bottom:calc(14px + env(safe-area-inset-bottom,0px));z-index:41;width:min(420px,calc(100vw - 28px));height:min(560px,calc(100vh - 40px));background:var(--surface);border:1px solid var(--line);border-radius:18px;box-shadow:0 24px 60px -24px rgba(0,0,0,.5);display:grid;grid-template-rows:auto minmax(0,1fr) auto auto}
+.chat header{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:12px 14px;border-bottom:1px solid var(--line)}
+.chat header b{font-family:var(--font-display);font-size:16px}
+.chat header span{display:block;font-size:12.5px;color:var(--muted)}
+.msgs{overflow:auto;padding:12px 14px;display:grid;gap:10px;align-content:start}
+.m{border-radius:14px;padding:9px 12px;font-size:15px;line-height:1.6;max-width:92%}
+.m.u{background:var(--hema);color:#fff;justify-self:end}
+.m.a{background:var(--sunk)}
+.m.note{background:var(--warn-soft);font-size:14px}
+.m p{margin:0 0 6px}.m p:last-child{margin:0}
+.m ul{margin:4px 0;padding-left:18px}
+.qchips{display:flex;gap:6px;overflow-x:auto;padding:6px 14px;scrollbar-width:none}
+.qchips button{flex:none;border:1px solid var(--line);background:var(--surface);border-radius:999px;padding:6px 10px;font-size:13px;cursor:pointer}
+.compose{display:flex;gap:8px;padding:10px 14px;border-top:1px solid var(--line)}
+.compose textarea{flex:1;resize:none;border:1px solid var(--line);border-radius:12px;padding:9px 12px;font:inherit;font-size:15px;min-height:44px;max-height:120px}
+.thinking i{display:inline-block;width:7px;height:7px;border-radius:50%;background:var(--muted);margin-right:4px;animation:blink 1.2s infinite}
+.thinking i:nth-child(2){animation-delay:.2s}.thinking i:nth-child(3){animation-delay:.4s}
+@keyframes blink{0%,80%,100%{opacity:.25}40%{opacity:1}}
+.foot{margin-top:30px;color:var(--muted);font-size:13px}
+
+@media (max-width:860px){
+  .tlayout{grid-template-columns:1fr}
+  aside.index{position:static;max-height:none;display:flex;overflow-x:auto;gap:6px;padding-bottom:4px}
+  aside.index h4{display:none}
+  aside.index button{flex:none;grid-template-columns:22px auto;max-width:240px}
+  aside.index .ts{display:none}
+  .exgrid{grid-template-columns:1fr}
+  .expal{position:static}
+  .qmap{grid-template-columns:repeat(10,1fr)}
+}
+@media (max-width:560px){
+  .exbar>.row:last-child{display:grid;grid-template-columns:repeat(3,1fr);width:100%;gap:8px}
+  .exbar>.row:last-child .extime{grid-column:1/-1}
+  .exbar>.row:last-child .btn{padding:10px 6px}
+  body{font-size:16px}
+  .gam{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .qmap{grid-template-columns:repeat(8,1fr)}
+  .card{padding:15px}
+}
+/* ---- Slide 13 additions ---- */
+.view>.card,.view>.grid2,.view>.grid3,.view>.pgrid,.view>p{margin-top:14px}
+.view{display:block}
+.warnbox{margin-top:12px;background:var(--warn-soft);border-radius:12px;padding:10px 14px;font-size:14.5px;line-height:1.6}
+.warnbox b:first-child{color:var(--warn)}
+.pgnav{display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap;margin:26px 0 6px}
+.pgnav .btn{flex-direction:column;align-items:flex-start;gap:2px;min-height:54px;padding:9px 16px;text-decoration:none;max-width:48%}
+.pgnav .btn.pri{margin-left:auto;align-items:flex-end;text-align:right}
+.pgnav small{font-weight:500;font-size:12px;opacity:.8}
+.taxw{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:14px;align-items:center;margin-top:10px}
+.taxw svg{width:100%;height:auto}
+.habw{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);gap:14px;align-items:start}
+.habw .info,.taxw .info{background:var(--sunk);border-radius:12px;padding:12px 14px;min-height:90px;font-size:15px}
+.card>.info{background:var(--sunk);border-radius:12px;padding:12px 14px;font-size:15px}
+@media (max-width:700px){.taxw,.habw{grid-template-columns:1fr}}
+.papaya{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin-top:10px}
+.papaya div{background:var(--sunk);border-radius:12px;padding:8px 10px;display:grid}
+.papaya span{font-size:12.5px;color:var(--muted)}.papaya b{font-size:16px}
+.binom{display:flex;gap:10px;margin:10px 0;font:italic 600 22px/1.2 var(--font-display)}
+.binom span{padding:6px 14px;border-radius:12px;border:2px dashed var(--line)}
+.binom .g{color:var(--hema);border-color:var(--hema)}.binom .s{color:var(--eosin);border-color:var(--eosin)}
+.kings{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:8px;margin-top:10px}
+.kings button{border:2px solid var(--k);background:color-mix(in srgb,var(--k) 8%,#fff);border-radius:14px;padding:10px 6px;cursor:pointer;display:grid;gap:2px;text-align:center;min-height:64px}
+.kings button b{color:var(--k);font:700 15px/1.2 var(--font-display)}.kings button span{font-size:12px;color:var(--muted)}
+.kings button[aria-pressed="true"]{background:var(--k)}.kings button[aria-pressed="true"] b,.kings button[aria-pressed="true"] span{color:#fff}
+@media (max-width:640px){.kings{grid-template-columns:repeat(3,minmax(0,1fr))}.papaya{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.pgrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,240px),1fr));gap:12px}
+.pcard{border-top:5px solid var(--pc)}
+.pcard .pts{margin-top:8px}
+.match{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.match>div{display:grid;gap:8px;align-content:start}
+.match button{border:1.5px solid var(--line);background:var(--surface);border-radius:12px;padding:10px 12px;min-height:48px;font:600 14.5px/1.35 var(--font-body);cursor:pointer;text-align:left}
+.match button.sel{border-color:var(--hema);background:var(--nuc)}
+.match button.ok{border-color:var(--ok);background:var(--ok-soft);opacity:.85}
+.match button.ng{border-color:var(--bad);background:var(--bad-soft)}
+.mfb{margin-top:10px}
+table.rt{width:100%;border-collapse:separate;border-spacing:0 6px;font-size:14.5px}
+table.rt th,table.rt td{text-align:left;vertical-align:top;padding:6px 8px}
+table.rt thead th{font-size:13px;color:var(--muted);font-weight:600}
+table.rt tbody th{width:22%;font-weight:700;background:var(--sunk);border-radius:10px 0 0 10px}
+table.rt.plain tbody td{background:var(--surface);border-bottom:1px solid var(--line)}
+.rv{all:unset;box-sizing:border-box;display:block;width:100%;min-height:40px;padding:8px 10px;border-radius:10px;border:1.5px dashed var(--line);cursor:pointer;background:var(--surface);line-height:1.5}
+.rv .a{display:none}.rv .q{color:var(--muted);font-size:13px}
+.rv[aria-expanded="true"]{border-style:solid;border-color:var(--hema);background:var(--nuc)}
+.rv[aria-expanded="true"] .a{display:inline}.rv[aria-expanded="true"] .q{display:none}
+.rv:focus-visible{outline:2px solid var(--hema);outline-offset:2px}
+.hcol{border-radius:14px;padding:12px;background:color-mix(in srgb,var(--hc) 8%,#fff);border:1.5px solid color-mix(in srgb,var(--hc) 40%,#fff);display:grid;gap:4px}
+.hcol b{color:var(--hc);font:700 17px/1.2 var(--font-display)}
+.hcol .ins{font:700 12.5px/1 var(--font-mono);color:#fff;background:var(--hc);border-radius:6px;padding:4px 8px;justify-self:start}
+.algc{border-radius:16px;border:2px solid var(--ac);padding:14px;background:color-mix(in srgb,var(--ac) 5%,#fff)}
+.algh{display:flex;gap:10px;align-items:center;margin-bottom:10px}
+.algh .dot{width:28px;height:28px;border-radius:50%;background:var(--ac);flex:none}
+.algc em.pg{font-style:normal;display:inline-block;margin:3px 4px 0 0;padding:2px 8px;border-radius:999px;background:var(--surface);border:1px solid var(--line);font-size:13px}
+.bars{display:grid;gap:10px}
+.bar{display:grid;grid-template-columns:minmax(120px,1.1fr) minmax(0,2fr) auto;gap:10px;align-items:center}
+.bl{display:grid}.bl b{font-size:15px}.bl span{font-size:12px;color:var(--muted)}
+.bt{height:18px;border-radius:9px;background:var(--sunk);overflow:hidden}
+.bt i{display:block;height:100%;border-radius:9px;transition:width .8s cubic-bezier(.2,.7,.2,1)}
+.bv{font:600 13px/1 var(--font-mono);white-space:nowrap}
+@media (max-width:520px){.bar{grid-template-columns:1fr auto}.bar .bt{grid-column:1/-1;grid-row:2}}
+.wwflow{display:grid;grid-template-columns:1fr auto 1fr;gap:10px;align-items:stretch;margin-top:10px}
+.ww{border-radius:14px;padding:12px;display:grid;gap:4px;position:relative;overflow:hidden;align-content:start}
+.ww.aer{background:#e6f3fb;border:1.5px solid #9cc8e4}.ww.ana{background:#efe7dc;border:1.5px solid #c9b394}
+.ww .bub{position:relative;height:26px}
+.ww .bub i{position:absolute;bottom:0;width:9px;height:9px;border-radius:50%;background:#fff;border:1px solid #9cc8e4;animation:rise 2.4s linear infinite}
+@keyframes rise{from{transform:translateY(0);opacity:1}to{transform:translateY(-22px);opacity:0}}
+html.calm .ww .bub i{animation:none}
+.wwflow .arr{align-self:center;font-size:13px;color:var(--muted);text-align:center;max-width:90px}
+@media (max-width:640px){.wwflow{grid-template-columns:1fr}.wwflow .arr{max-width:none}}
+ul.pts{margin:6px 0 0;padding-left:20px;display:grid;gap:4px}
+
+.view .card>svg,.view .card>div>svg,#gsPic svg,#gePic svg,#nPic svg,#fmPic svg,#szSvg{max-height:330px}
+.view .habw svg{max-height:300px}
+
+.fflow{display:flex;align-items:center;gap:10px;flex-wrap:nowrap}
+.fbox{border-radius:14px;padding:10px 14px;background:var(--sunk);border:1.5px solid var(--line);display:grid;gap:2px;min-width:0}
+.fbox span{font-size:12px;color:var(--muted)}.fbox b{font-size:15.5px;line-height:1.35}
+.fbox.p{background:color-mix(in srgb,var(--fc) 10%,#fff);border-color:color-mix(in srgb,var(--fc) 45%,#fff)}
+.fprods{display:grid;gap:8px;flex:1;min-width:0}
+.fmic{display:grid;justify-items:center;gap:2px;flex:none}.fmic span{font:700 13px/1 var(--font-body);color:var(--fc)}
+.farr{display:flex;gap:5px;flex:none}.farr i{width:7px;height:7px;border-radius:50%;background:var(--fc);opacity:.25;animation:fdot 1.2s infinite}
+.farr i:nth-child(2){animation-delay:.2s}.farr i:nth-child(3){animation-delay:.4s}
+@keyframes fdot{50%{opacity:1;transform:scale(1.3)}}
+.bob{animation:bobk 1.8s ease-in-out infinite}@keyframes bobk{50%{transform:translateY(-4px)}}
+html.calm .farr i,html.calm .bob{animation:none}
+@media (max-width:640px){.fflow{flex-direction:column;align-items:stretch}.farr{justify-content:center;transform:rotate(90deg);height:14px}.fmic{justify-self:center;align-self:center}}
+:root{--bg:#F7F2EA;--surface:#FFFDF9;--sunk:#EFE6D8;--ink:#2A2420;--muted:#5E4E40;--line:#DCCDB9;--hema:#7A52B3;--eosin:#B85A2E;--nuc:#EEE7F0;--cyto:#FBF1E6;--membrane:#B85A2E;--ok:#3E6B2A;--ok-soft:#E2EED7;--bad:#B0302A;--bad-soft:#F7DEDA;--warn:#9A5B00;--warn-soft:#FBEBD0;--panel:#FFFDF9;--mute:#5E4E40;--acc:#7A52B3;--arr:#1F5FAE;--hl:#F8DDB5;--hl2:#DDEBCD;--chip:#EFE5D8;--ax:#7B4FC9;--eq:#1F8F82;--on:#FFFFFF;--font:"IBM Plex Sans Thai Looped","Noto Sans Thai Looped",system-ui,sans-serif;--font-display:"IBM Plex Sans Thai Looped","Noto Sans Thai Looped",system-ui,sans-serif;--font-body:"IBM Plex Sans Thai Looped","Noto Sans Thai Looped",system-ui,sans-serif;--grid:rgba(154,79,16,.05)}
+svg text{font-family:var(--font-body)}
+.sumcard ul.pts li{line-height:1.6}
+.anbox{background:var(--cyto);border:1px solid var(--line);border-left:5px solid var(--eosin);border-radius:14px;padding:12px 16px}
+.anbox b{color:var(--eosin)}
+.warnbox{background:var(--warn-soft);border-radius:14px;padding:12px 16px;font-size:15px}
+.bubble .an,.pbody .an{display:block;margin-top:8px;background:var(--cyto);border-radius:10px;padding:8px 12px}
+.molchips{display:flex;flex-wrap:wrap;gap:6px;margin:8px 0}
+.molchips button{border:1.5px solid var(--line);background:var(--surface);border-radius:999px;padding:7px 12px;font:600 14px/1.2 var(--font-body);cursor:pointer}
+.molchips button[aria-pressed="true"]{background:var(--hema);border-color:var(--hema);color:#fff}
+.v3wrap{margin-top:6px}
+.card .anim{margin-top:4px}
+.match{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.match>div{display:grid;gap:8px;align-content:start}
+.match button{border:1.5px solid var(--line);background:var(--surface);border-radius:12px;padding:10px 12px;font:600 14.5px/1.35 var(--font-body);cursor:pointer;text-align:left;min-height:46px;overflow-wrap:anywhere}
+.match button.sel{border-color:var(--hema);background:var(--nuc)}
+.match button.ok{border-color:var(--ok);background:var(--ok-soft)}
+.match button.ng{border-color:var(--bad);background:var(--bad-soft)}
+.mfb{margin-top:10px}
+.slide{white-space:normal!important;font-family:var(--font-body)!important}
+a.slide{text-decoration:underline;text-decoration-style:dotted;text-underline-offset:3px;cursor:pointer}
+</style>
+<script src="connect-data-1.js"></script><script src="connect-1.js"></script>
+</head>
+<body>
+<div class="wrap">
+  <header class="hero">
+    <p class="eyebrow">Organic Chemistry · Siam University · บทที่ 7</p>
+    <h1><span>Aromatics</span> · Benzene</h1>
+    <p class="sub">อะโรมาติก: Benzene และอนุพันธ์</p>
+    <p class="keyline"><span><b>ไฟล์ · หน้า</b> = หน้าใน PDF เอกสารประกอบการสอน</span><span class="x">ข้อมูลเสริม = ไม่อยู่ในเอกสาร เพิ่มเพื่อให้เข้าใจง่ายขึ้น</span><label class="mswitch"><input type="checkbox" id="motionOn" checked>Motion ภาพเคลื่อนไหว</label></p>
+  </header>
+  <div class="rmnote" id="rmNote" hidden><span><b>ภาพเคลื่อนไหวถูกปิดอยู่</b> เพราะอุปกรณ์นี้ตั้งค่า “ลดการเคลื่อนไหว” (Reduce Motion) ไว้</span><button class="btn pri" type="button" id="rmOn">เปิดภาพเคลื่อนไหว</button></div>
+  <nav class="tabs" aria-label="เมนู">
+    <div class="modebar" role="tablist" aria-label="โหมด">
+      <button type="button" role="tab" data-mode-go="lab" aria-selected="true">Explore</button>
+      <button type="button" role="tab" data-mode-go="tutor" aria-selected="false">Tutor</button>
+      <button type="button" role="tab" data-mode-go="exam" aria-selected="false">Exam</button>
+    </div>
+    <div class="subnav" id="labNav" role="tablist" aria-label="หัวข้อใน Explore"></div>
+  </nav>
+  <main>
+    <section id="labView" class="view"></section>
+    <section id="tutorView" class="view" hidden></section>
+    <section id="examView" class="view" hidden></section>
+  </main>
+  <p class="foot">อ้างอิงเนื้อหา: เอกสารประกอบการสอนรายวิชา 123-113 Organic Chemistry บทที่ 7 อะโรมาติก: Benzene และอนุพันธ์ · Faculty of Science, Siam University</p>
+</div>
+<button class="fab" id="fab" type="button" hidden>ถามติวเตอร์</button>
+<section class="chat" id="chat" hidden aria-label="ถามติวเตอร์">
+  <header><div><b>ติวเตอร์ บทที่ 7</b><span id="chatCtx">หน้าแรก</span></div><button class="btn" id="chatClose" type="button" aria-label="ปิด">ปิด</button></header>
+  <div class="msgs" id="msgs" aria-live="polite"></div>
+  <div class="qchips" id="qchips"></div>
+  <form class="compose" id="compose"><textarea id="chatIn" rows="1" placeholder="พิมพ์คำถาม…" aria-label="คำถาม"></textarea><button class="btn pri" id="sendBtn" type="submit">ส่ง</button></form>
+</section>
+<div class="dialog" id="dlg" hidden><div class="card" role="dialog" aria-modal="true" aria-labelledby="dlgT"><h3 id="dlgT"></h3><p id="dlgB" class="muted"></p><div class="row" id="dlgA"></div></div></div>
+<script src="orgo-kit-2.js"></script>
+<script>window.CHD={"n": 7, "ch": "ch7", "title": "Aromatics · Benzene", "th": "อะโรมาติก: Benzene และอนุพันธ์", "secs": [{"id": "aro", "t": "Aromaticity & Hückel’s rule", "s": "7. Aromatics, Benzene and its derivative.pdf · หน้า 1–4 · หัวข้อนำ · Criteria for aromaticity", "lede": "Aromatic compound ต้องมีเมฆ π e⁻ เป็นวงต่อเนื่อง (uninterrupted cyclic π cloud) และมีจำนวน<b>คู่<\/b> π e⁻ เป็นเลขคี่", "pts": ["เงื่อนไข 1: โมเลกุลเป็น<b>วง<\/b> (cyclic) · ทุกอะตอมในวงมี <b>p orbital<\/b> · โมเลกุล<b>แบนราบ<\/b> (planar) ให้ p orbital ซ้อนกันได้ตลอดวง", "เงื่อนไข 2: <b>Hückel’s rule<\/b> π e⁻ = <b>4n + 2<\/b> (n = 0, 1, 2, 3, …)", "benzene: π e⁻ 6 (3 คู่) → n = 1 → <b>aromatic<\/b>", "cyclobutadiene: π e⁻ 4 → n = ½ · cyclooctatetraene: π e⁻ 8 → n = 3/2 → <b>not aromatic<\/b>", "heterocycle ก็ aromatic ได้: <b>pyridine<\/b> (lone pair ของ N อยู่ใน sp² ไม่นับ) · <b>pyrrole<\/b> (lone pair ของ N อยู่ใน p นับรวม) · imidazole, furan, thiophene, purine, pyrimidine", "พบในยาและชีวโมเลกุล: parsalmide (analgesic), pargyline (antihypertensive), mestranol (ยาคุมกำเนิด), atorvastatin, เบสของ DNA/RNA, histidine"], "an": ["วง π = สายพานที่ต้องต่อครบรอบ", "ถ้ามีอะตอมไหนไม่มี p orbital (เช่น C sp³) สายพานก็ขาด เมฆ π เดินไม่ครบวง จึงไม่ aromatic"], "warn": "นับเฉพาะ e⁻ ที่อยู่ใน <b>p orbital<\/b> · lone pair ที่อยู่ใน sp² orbital (เช่น N ของ pyridine) ไม่นับเป็น π e⁻", "anim": [0], "mols": ["benzene", "pyridine", "pyrrole"], "game": {"k": "sort", "h": "aromatic หรือไม่", "bins": ["aromatic", "not aromatic"], "items": [{"t": "benzene", "a": 0, "w": "π e⁻ 6 · n = 1"}, {"t": "cyclobutadiene", "a": 1, "w": "π e⁻ 4 · n = ½"}, {"t": "cyclooctatetraene", "a": 1, "w": "π e⁻ 8 · n = 3/2"}, {"t": "pyridine", "a": 0, "w": "π e⁻ 6 · lone pair ของ N อยู่ใน sp²"}, {"t": "pyrrole", "a": 0, "w": "lone pair ของ N อยู่ใน p → π e⁻ 6"}, {"t": "naphthalene", "a": 0, "w": "aromatic hydrocarbon ในเอกสาร"}]}}, {"id": "nm", "t": "การเรียกชื่อ benzene & อนุพันธ์", "s": "7. Aromatics, Benzene and its derivative.pdf · หน้า 6–8 · หัวข้อ 1", "lede": "monosubstituted benzene เรียก “ชื่อหมู่แทนที่ + benzene” ส่วนบางตัวมีชื่อเฉพาะที่ต้องจำ", "pts": ["monosubstituted: <b>bromo<\/b>benzene, <b>nitro<\/b>benzene, <b>propyl<\/b>benzene", "ชื่อเฉพาะ: <b>toluene<\/b> (–CH₃) · <b>phenol<\/b> (–OH) · <b>aniline<\/b> (–NH₂) · <b>benzenesulfonic acid<\/b> (–SO₃H) · <b>anisole<\/b> (–OCH₃) · <b>styrene<\/b> (–CH=CH₂) · <b>benzaldehyde<\/b> (–CHO) · <b>benzoic acid<\/b> (–COOH) · <b>benzonitrile<\/b> (–C≡N)", "<b>phenyl<\/b> = C₆H₅– (เช่น 2-phenylheptane) · <b>benzyl<\/b> = C₆H₅CH₂–", "disubstituted: <b>ortho (o-) = 1,2<\/b> · <b>meta (m-) = 1,3<\/b> · <b>para (p-) = 1,4<\/b>", "ถ้ามีหมู่ที่ให้ชื่อเฉพาะ (–CH₃, –OH, –NH₂, –COOH) ใช้เป็นชื่อหลักและให้หมู่นั้นอยู่ C1 เช่น 3-chloroaniline (m-chloroaniline)", "หมู่ ≥ 3 และไม่มีชื่อเฉพาะ: ให้หมู่ที่ 2 ได้เลขต่ำสุด แล้วเรียงชื่อตาม<b>ตัวอักษร<\/b> เช่น 2-bromo-1-ethyl-4-nitrobenzene"], "an": ["o / m / p = ที่นั่งรอบโต๊ะกลม 6 ที่", "ortho นั่งติดกัน · meta เว้น 1 ที่ · para นั่งตรงข้ามกันพอดี"], "mols": ["toluene", "phenol", "aniline", "odcb", "mdcb", "pdcb"], "game": {"k": "match", "h": "จับคู่หมู่แทนที่กับชื่อเฉพาะ", "lt": "หมู่บน benzene", "rt": "ชื่อ", "pairs": [{"l": "–CH₃", "r": "toluene", "w": "methylbenzene"}, {"l": "–OH", "r": "phenol", "w": "hydroxy"}, {"l": "–NH₂", "r": "aniline", "w": "amino"}, {"l": "–OCH₃", "r": "anisole", "w": "methoxy"}, {"l": "–CHO", "r": "benzaldehyde", "w": "aldehyde"}, {"l": "–C≡N", "r": "benzonitrile", "w": "nitrile"}]}}, {"id": "bond", "t": "พันธะ ความเสถียร & สมบัติกายภาพ", "s": "7. Aromatics, Benzene and its derivative.pdf · หน้า 9–10 · หัวข้อ 2–3", "lede": "C ทั้ง 6 ของ benzene เป็น sp² วงแบนราบ มุม 120° และ π e⁻ 6 ตัวกระจาย (delocalized) ทั่ววง", "pts": ["C–H: σ จาก <b>sp²–s<\/b> · C–C: σ จาก <b>sp²–sp²<\/b> และ p–p π", "π e⁻ 6 ตัว <b>delocalized<\/b> เป็นเมฆรูปโดนัทเหนือและใต้ระนาบวง", "benzene เป็น unsaturated hydrocarbon เหมือน alkene, alkyne แต่<b>เสถียรกว่า<\/b>ทั้งคู่", "สมบัติกายภาพคล้าย alkane, alkene, alkyne: <b>nonpolar<\/b> · ไม่ละลายน้ำ ละลายใน nonpolar หรือ low polarity solvent · <b>ความหนาแน่นน้อยกว่าน้ำ<\/b>", "ตัวอย่าง: benzene bp 80 °C · toluene bp 111 °C · indene bp 182 °C · naphthalene mp 80 °C"], "an": ["π delocalized = โดนัท e⁻ 2 ชั้น", "e⁻ 6 ตัวไม่ได้ประจำอยู่ที่พันธะใด แต่วิ่งวนทั่ววงเหมือนโดนัทประกบบน–ล่าง วงจึงมั่นคงกว่า C=C ธรรมดา"], "mols": ["benzene", "toluene"], "game": {"k": "match", "h": "จับคู่โครงสร้างและสมบัติ", "lt": "คำถาม", "rt": "คำตอบ", "pairs": [{"l": "hybridization ของ C", "r": "sp²", "w": "ทุกตัวในวง"}, {"l": "มุมพันธะ", "r": "120°", "w": "planar"}, {"l": "π e⁻", "r": "6 ตัว delocalized", "w": "เมฆเหนือ–ใต้วง"}, {"l": "ละลายน้ำ", "r": "ไม่ละลาย", "w": "nonpolar"}, {"l": "ความหนาแน่น", "r": "น้อยกว่าน้ำ", "w": "ลอยน้ำ"}]}}, {"id": "eas", "t": "Electrophilic aromatic substitution", "s": "7. Aromatics, Benzene and its derivative.pdf · หน้า 11–13 · หัวข้อ 4", "lede": "เมฆ π เหนือและใต้วงทำให้ benzene เป็น <b>nucleophile<\/b> ทำปฏิกิริยากับ <b>electrophile (Y⁺)<\/b>", "pts": ["E⁺ เกาะวง → <b>carbocation intermediate<\/b> ที่เขียน resonance ได้ 3 แบบ", "<b>ขั้น 1 (slow)<\/b>: benzene + Y⁺ → carbocation · <b>ขั้น 2 (fast)<\/b>: base ดึง H⁺ ออก e⁻ คู่นั้นกลับเข้าวง ได้ aromaticity คืน", "H⁺ ถูกดึงออกจาก<b>C ตัวเดียวกับที่ E⁺ เพิ่งสร้างพันธะ<\/b>เสมอ", "เกิด <b>substitution<\/b> ไม่ใช่ addition เพราะ product ที่ยังเป็น aromatic <b>เสถียรกว่า<\/b>", "สมการรวม: C₆H₅–H + Y⁺ → C₆H₅–Y + H⁺"], "an": ["EAS = เปลี่ยนตัวผู้เล่น", "Y⁺ ลงสนามแทน H คนเดิม ทีม (วง aromatic) ยังครบ 6 คนเหมือนเดิม ถ้าเติมแบบ addition ทีมจะเสียรูปแบบ aromatic ไป"], "anim": [1], "mols": ["benzene"], "game": {"k": "sort", "h": "เกิดในขั้นไหน", "bins": ["ขั้น 1 (slow)", "ขั้น 2 (fast)"], "items": [{"t": "π e⁻ ของวงเข้าสร้างพันธะกับ Y⁺", "a": 0, "w": "วงเป็น Nu"}, {"t": "ได้ carbocation ที่มี resonance 3 แบบ", "a": 0, "w": "intermediate"}, {"t": "วงเสีย aromaticity ชั่วคราว", "a": 0, "w": "C หนึ่งตัวเป็น sp³"}, {"t": "base ดึง H⁺ ออก", "a": 1, "w": "จาก C ที่มี Y"}, {"t": "e⁻ ของพันธะ C–H กลับเข้าวง", "a": 1, "w": "ได้ aromaticity คืน"}]}}, {"id": "rx", "t": "5 ปฏิกิริยาของ benzene", "s": "7. Aromatics, Benzene and its derivative.pdf · หน้า 14–19 · หัวข้อ 4.1–4.5", "lede": "ทั้ง 5 ปฏิกิริยาเป็น EAS ต่างกันที่ reagent ที่ใช้สร้าง electrophile", "pts": ["<b>Halogenation<\/b>: Br₂/FeBr₃ หรือ Cl₂/FeCl₃ (<b>Lewis acid<\/b>) → bromobenzene, chlorobenzene + HX", "<b>Nitration<\/b>: HNO₃ + H₂SO₄ (catalyst) → nitrobenzene + H₂O · E⁺ = <b>nitronium ion (⁺NO₂)<\/b>", "<b>Sulfonation<\/b>: fuming H₂SO₄ (SO₃ ใน H₂SO₄) หรือ H₂SO₄ เข้มข้น → benzenesulfonic acid · ย้อนกลับได้", "<b>Friedel–Crafts acylation<\/b>: acyl chloride หรือ acid anhydride + AlCl₃ → C₆H₅COR · E⁺ = <b>acylium ion<\/b>", "<b>Friedel–Crafts alkylation<\/b>: RCl + AlCl₃ → C₆H₅R + HCl · E⁺ = R⁺", "Lewis acid = สารที่รับการแชร์ e⁻ คู่"], "an": ["Lewis acid = ตัวช่วยกระชาก", "FeBr₃ หรือ AlCl₃ ดึง e⁻ คู่จาก halogen ทำให้อีกฝั่งกลายเป็น E⁺ ที่แรงพอจะเข้าหาวง benzene ที่เสถียร"], "warn": "Halogenation ของ benzene <b>ต้องมี Lewis acid<\/b> (FeBr₃ หรือ FeCl₃) · Nitration ต้องมี H₂SO₄ เป็น catalyst", "anim": [2], "mols": ["benzene", "brbenz", "nitrobenz", "toluene"], "game": {"k": "table", "h": "ทดสอบตัวเอง: reagent → electrophile → product", "head": ["ปฏิกิริยา", "reagent", "electrophile", "product"], "rows": [["Halogenation", "Br₂ + FeBr₃", "Br⁺ (Br–Br⁺–FeBr₃⁻)", "bromobenzene"], ["Nitration", "HNO₃ + H₂SO₄", "⁺NO₂ (nitronium)", "nitrobenzene"], ["Sulfonation", "SO₃ + H₂SO₄", "⁺SO₃H", "benzenesulfonic acid"], ["FC acylation", "RCOCl + AlCl₃", "acylium ion", "C₆H₅COR"], ["FC alkylation", "RCl + AlCl₃", "R⁺", "C₆H₅R"]]}}, {"id": "sub", "t": "ผลของหมู่แทนที่", "s": "7. Aromatics, Benzene and its derivative.pdf · หน้า 20–32 · หัวข้อ 5", "lede": "หมู่ที่อยู่บนวงอยู่แล้วกำหนดทั้ง<b>อัตราเร็ว<\/b>และ<b>ตำแหน่ง<\/b>ที่หมู่ใหม่จะเข้า", "pts": ["<b>o/p-directing activator<\/b> (หมู่ให้ e⁻): –NH₂, –NHR, –NR₂, –NHCOR, –OH, –OR, –OCOR (resonance) · –R, –Ar (inductive) → เร็วกว่า benzene", "<b>meta-directing deactivator<\/b> (หมู่ดึง e⁻): –CHO, –COR, –COOH, –COOR, –COCl, –C≡N, –SO₃H, –CF₃, –NO₂, –NH₃⁺ → ช้ากว่า benzene", "<b>o/p-directing deactivator<\/b>: halogen –F, –Cl, –Br, –I · inductive ดึง e⁻ มากกว่า resonance ที่ให้ e⁻ → ช้ากว่า แต่เข้า o, p", "อัตรา nitration เทียบ benzene = 1: –OH 1000 · –Cl 0.033 · –NO₂ 6 × 10⁻⁸", "ตัวอย่าง: phenol → ortho 50%, para 50%, meta 0% · benzonitrile → meta 81% · benzaldehyde → meta 72%", "เหตุผล: o/p attack ของ toluene มีแบบ 3° carbocation (inductive) · ของ phenol มี oxonium ion (resonance) · หมู่ดึง e⁻ ทำให้ o/p attack ได้ C⁺ ติดกับหมู่นั้น ไม่เสถียร"], "an": ["หมู่แทนที่ = เจ้าบ้านชี้ที่นั่งแขก", "หมู่ให้ e⁻ เปิดประตูกว้าง (เร็วขึ้น) แล้วชี้ให้นั่งข้างๆ หรือตรงข้าม (o, p) · หมู่ดึง e⁻ แง้มประตู (ช้าลง) แล้วส่งไปนั่ง meta · halogen แง้มประตูแต่ยังชี้ o, p"], "warn": "Halogen เป็นข้อยกเว้น: <b>deactivating แต่ ortho/para-directing<\/b>", "anim": [3], "mols": ["phenol", "toluene", "clbenz", "nitrobenz", "benzald"], "game": {"k": "sort", "h": "จัดกลุ่มหมู่แทนที่", "bins": ["o/p activator", "meta deactivator", "o/p deactivator"], "items": [{"t": "–OH", "a": 0, "w": "ให้ e⁻ (resonance)"}, {"t": "–NH₂", "a": 0, "w": "ให้ e⁻ (resonance)"}, {"t": "–CH₃", "a": 0, "w": "ให้ e⁻ (inductive)"}, {"t": "–OCH₃", "a": 0, "w": "ให้ e⁻ (resonance)"}, {"t": "–NO₂", "a": 1, "w": "ดึง e⁻"}, {"t": "–CHO", "a": 1, "w": "ดึง e⁻"}, {"t": "–C≡N", "a": 1, "w": "ดึง e⁻"}, {"t": "–Cl", "a": 2, "w": "halogen"}, {"t": "–Br", "a": 2, "w": "halogen"}]}}], "L": [{"k": "7.1", "c": 0, "title": "Aromaticity & Hückel’s rule", "sub": "cyclic · planar · ทุกอะตอมมี p orbital", "steps": [{"t": "ex", "h": "เกณฑ์ของ aromatic", "s": "7. Aromatics, Benzene and its derivative.pdf · หน้า 3 · หัวข้อนำ · Criteria for aromaticity", "p": ["เมฆ π ต้องเป็นวง (cyclic) ต่อเนื่อง (ทุกอะตอมมี p orbital) และแบนราบ (planar)", "Hückel’s rule: π e⁻ = 4n + 2 โดย n ต้องเป็นจำนวนเต็ม 0, 1, 2, …"], "anim": 0}, {"t": "q", "q": "benzene มี π e⁻ กี่ตัว และ n ใน Hückel’s rule เท่ากับเท่าใด", "o": ["6 ตัว · n = 1", "6 ตัว · n = 2", "4 ตัว · n = 1", "8 ตัว · n = 2"], "a": 0, "hint": "แก้สมการ 4n + 2 = 6", "why": "4n + 2 = 6 → n = 1 เป็นจำนวนเต็ม → aromatic", "s": "7. Aromatics, Benzene and its derivative.pdf · หน้า 4 · หัวข้อนำ · Criteria for aromaticity"}, {"t": "ex", "h": "Heterocycle: นับ lone pair ไหม", "s": "7. Aromatics, Benzene and its derivative.pdf · หน้า 1 · หัวข้อนำ · Criteria for aromaticity", "p": ["pyridine: lone pair ของ N อยู่ใน sp² orbital ตั้งฉากกับ p orbital → ไม่นับ · π e⁻ = 6 จาก C=C 3 พันธะ", "pyrrole: lone pair ของ N อยู่ใน p orbital → นับ · π e⁻ = 4 + 2 = 6", "ทั้งสองเป็น aromatic"]}, {"t": "q", "q": "ข้อใดอธิบาย pyrrole ได้ถูกต้อง", "o": ["lone pair ของ N อยู่ใน p orbital และนับเป็น π e⁻", "lone pair ของ N อยู่ใน sp² orbital และไม่นับเป็น π e⁻", "pyrrole มี π e⁻ 4 ตัวจึงไม่เป็น aromatic", "N ของ pyrrole เป็น sp³ จึงไม่เป็น aromatic"], "a": 0, "hint": "ดู orbital structure of pyrrole", "why": "π จาก C=C 2 พันธะ (4 e⁻) + lone pair ใน p (2 e⁻) = 6", "s": "7. Aromatics, Benzene and its derivative.pdf · หน้า 1 · หัวข้อนำ · Criteria for aromaticity"}, {"t": "q", "q": "cyclobutadiene มี π e⁻ 4 ตัว เมื่อแทนใน Hückel’s rule ได้ผลอย่างไร", "o": ["n = ½ · not aromatic", "n = 1 · aromatic", "n = ½ · aromatic", "n = 3/2 · not aromatic"], "a": 0, "hint": "ลองตัดตัวเลือกที่ขัดกับสรุปของบทนี้ออกก่อน", "why": "4n + 2 = 4 → n = ½ ไม่เป็นจำนวนเต็ม", "s": "7. Aromatics, Benzene and its derivative.pdf · หน้า 4 · หัวข้อนำ · Criteria for aromaticity"}, {"t": "sum", "pts": ["cyclic · planar · ทุกอะตอมมี p orbital", "π e⁻ = 4n + 2 (จำนวนคู่เป็นเลขคี่)", "benzene 6 ✓ · cyclobutadiene 4 ✗ · cyclooctatetraene 8 ✗"]}]}, {"k": "7.2", "c": 0, "title": "การเรียกชื่อ benzene & อนุพันธ์", "sub": "ชื่อเฉพาะ: toluene · phenol · aniline · anisol", "steps": [{"t": "ex", "h": "ชื่อเฉพาะที่ต้องจำ", "s": "7. Aromatics, Benzene and its derivative.pdf · หน้า 6 · หัวข้อ 1", "p": ["toluene –CH₃ · phenol –OH · aniline –NH₂ · anisole –OCH₃", "benzaldehyde –CHO · benzoic acid –COOH · benzonitrile –C≡N · styrene –CH=CH₂", "phenyl = C₆H₅– · benzyl = C₆H₅CH₂–"]}, {"t": "q", "q": "C₆H₅–NH₂ มีชื่อว่าอะไร", "o": ["aniline", "anisole", "phenol", "toluene"], "a": 0, "hint": "–NH₂ = amino", "why": "aniline = benzene + –NH₂ · anisole = –OCH₃", "s": "7. Aromatics, Benzene and its derivative.pdf · หน้า 6 · หัวข้อ 1"}, {"t": "ex", "h": "ortho · meta · para", "s": "7. Aromatics, Benzene and its derivative.pdf · หน้า 7 · หัวข้อ 1", "p": ["o = 1,2 (ติดกัน) · m = 1,3 (เว้น 1) · p = 1,4 (ตรงข้าม)", "หมู่ที่ให้ชื่อเฉพาะอยู่ C1 เสมอ เช่น COOH ที่ C1 และ Br ที่ C4 = 4-bromobenzoic acid (p-bromobenzoic acid)"]}, {"t": "q", "q": "aniline ที่มี Cl อยู่ตำแหน่ง 3 เรียกแบบ o/m/p ว่าอะไร", "o": ["m-chloroaniline", "o-chloroaniline", "p-chloroaniline", "1-chloroaniline"], "a": 0, "hint": "ตำแหน่ง 1,3", "why": "NH₂ อยู่ C1 · Cl อยู่ C3 → meta", "s": "7. Aromatics, Benzene and its derivative.pdf · หน้า 7 · หัวข้อ 1"}, {"t": "q", "q": "benzaldehyde ที่มี Cl อยู่ตำแหน่ง 4 มีชื่อว่าอะไร", "o": ["p-chlorobenzaldehyde", "m-chlorobenzaldehyde", "o-chlorobenzaldehyde", "4-chlorophenol"], "a": 0, "hint": "ลองตัดตัวเลือกที่ขัดกับสรุปของบทนี้ออกก่อน", "why": "–CHO ให้ชื่อหลักและอยู่ C1 · Cl ที่ C4 = para", "s": "7. Aromatics, Benzene and its derivative.pdf · หน้า 7 · หัวข้อ 1"}, {"t": "sum", "pts": ["ชื่อเฉพาะ: toluene · phenol · aniline · anisole · styrene · benzaldehyde · benzoic acid · benzonitrile", "o = 1,2 · m = 1,3 · p = 1,4", "หมู่ชื่อเฉพาะอยู่ C1 · หลายหมู่เรียงตามตัวอักษร"]}]}, {"k": "7.3", "c": 0, "title": "พันธะ ความเสถียร & สมบัติกายภาพ", "sub": "sp² ทุกตัว · planar · 120°", "steps": [{"t": "ex", "h": "โครงสร้าง benzene", "s": "7. Aromatics, Benzene and its derivative.pdf · หน้า 9 · หัวข้อ 2–3", "p": ["C ทั้ง 6 เป็น sp² · มุม 120° · planar", "C–H = sp²–s · C–C = sp²–sp² + π จาก p–p", "π e⁻ 6 ตัว delocalized ทั่ววง → เสถียรกว่า alkene, alkyne"]}, {"t": "q", "q": "พันธะ σ ระหว่าง C–C ใน benzene เกิดจาก orbital ใด", "o": ["sp²–sp²", "sp³–sp³", "sp–sp", "sp²–s"], "a": 0, "hint": "C ในวงเป็น sp²", "why": "C–C ใช้ sp²–sp² ส่วน C–H ใช้ sp²–s", "s": "7. Aromatics, Benzene and its derivative.pdf · หน้า 9 · หัวข้อ 2–3"}, {"t": "q", "q": "จากข้อมูลในเอกสาร ข้อใดเรียงจุดเดือดจากต่ำไปสูงถูกต้อง", "o": ["benzene < toluene < indene", "toluene < benzene < indene", "indene < toluene < benzene", "benzene < indene < toluene"], "a": 0, "hint": "ลองตัดตัวเลือกที่ขัดกับสรุปของบทนี้ออกก่อน", "why": "benzene 80 °C · toluene 111 °C · indene 182 °C", "s": "7. Aromatics, Benzene and its derivative.pdf · หน้า 6 · หัวข้อ 2–3"}, {"t": "q", "q": "C ในวง benzene เป็น hybridization แบบใด", "o": ["sp²", "sp³", "sp", "sp³d"], "a": 0, "hint": "ลองตัดตัวเลือกที่ขัดกับสรุปของบทนี้ออกก่อน", "why": "C ทั้ง 6 เป็น sp² มี p orbital เหลือ 1 อันสร้าง π", "s": "7. Aromatics, Benzene and its derivative.pdf · หน้า 9 · หัวข้อ 2–3"}, {"t": "sum", "pts": ["sp² ทุกตัว · planar · 120°", "π 6 e⁻ delocalized → เสถียรกว่า alkene, alkyne", "nonpolar · ไม่ละลายน้ำ · เบากว่าน้ำ"]}]}, {"k": "7.4", "c": 0, "title": "Electrophilic aromatic substitution", "sub": "benzene = Nu · Y⁺ = E", "steps": [{"t": "ex", "h": "EAS 2 ขั้น", "s": "7. Aromatics, Benzene and its derivative.pdf · หน้า 13 · หัวข้อ 4", "p": ["ขั้น 1 (slow): π e⁻ เข้าหา Y⁺ ได้ carbocation intermediate", "ขั้น 2 (fast): base ดึง H⁺ จาก C ที่มี Y แล้ว e⁻ กลับเข้าวง"], "anim": 1}, {"t": "q", "q": "ทำไม benzene จึงเกิด substitution มากกว่า addition", "o": ["product ที่ยังเป็น aromatic เสถียรกว่า", "benzene ไม่มีพันธะ π ให้เติม", "addition ต้องใช้แสงเท่านั้น", "carbocation ของ benzene ไม่ทำปฏิกิริยาต่อ"], "a": 0, "hint": "เทียบ product ทาง a กับทาง b", "why": "ทาง a ได้ aromatic compound ที่เสถียรกว่า ทาง b ได้ nonaromatic", "s": "7. Aromatics, Benzene and its derivative.pdf · หน้า 11 · หัวข้อ 4"}, {"t": "q", "q": "สมการรวมของ electrophilic aromatic substitution คือข้อใด", "o": ["C₆H₅–H + Y⁺ → C₆H₅–Y + H⁺", "C₆H₆ + Y⁺ → C₆H₆Y⁺", "C₆H₅–H + Y⁻ → C₆H₅–Y + H⁻", "C₆H₆ + Y–Z → C₆H₆YZ"], "a": 0, "hint": "ลองตัดตัวเลือกที่ขัดกับสรุปของบทนี้ออกก่อน", "why": "Y แทนที่ H · ได้ H⁺ ออกมา", "s": "7. Aromatics, Benzene and its derivative.pdf · หน้า 12 · หัวข้อ 4"}, {"t": "q", "q": "ถ้า carbocation intermediate ถูก Z⁻ เข้าจับแทนการเสีย H⁺ จะได้อะไร", "o": ["product แบบ addition ที่ไม่เป็น aromatic", "product แบบ substitution ที่เป็น aromatic", "benzene กลับคืนมา", "carbanion ที่เสถียร"], "a": 0, "hint": "ลองตัดตัวเลือกที่ขัดกับสรุปของบทนี้ออกก่อน", "why": "ทาง b ในเอกสาร ได้ nonaromatic compound จึงไม่เป็นทางหลัก", "s": "7. Aromatics, Benzene and its derivative.pdf · หน้า 11 · หัวข้อ 4"}, {"t": "sum", "pts": ["benzene = Nu · Y⁺ = E", "slow: ได้ carbocation (resonance 3 แบบ) · fast: base ดึง H⁺", "substitution เพราะ aromatic product เสถียรกว่า"]}]}, {"k": "7.5", "c": 0, "title": "5 ปฏิกิริยาของ benzene", "sub": "Halogenation: X₂ + FeX₃", "steps": [{"t": "ex", "h": "สร้าง electrophile ก่อน", "s": "7. Aromatics, Benzene and its derivative.pdf · หน้า 15 · หัวข้อ 4.1–4.5", "p": ["halogenation: Lewis acid FeBr₃ / FeCl₃", "nitration: H₂SO₄ ช่วยให้ HNO₃ เสีย H₂O ได้ ⁺NO₂", "sulfonation: ⁺SO₃H จาก fuming H₂SO₄"], "anim": 2}, {"t": "q", "q": "electrophile ใน nitration ของ benzene คืออะไร", "o": ["nitronium ion (⁺NO₂)", "nitrate ion (NO₃⁻)", "nitrite ion (NO₂⁻)", "hydronium ion (H₃O⁺)"], "a": 0, "hint": "ดู mechanism for nitration", "why": "HNO₃ + H₂SO₄ → ⁺NO₂ + H₂O + HSO₄⁻", "s": "7. Aromatics, Benzene and its derivative.pdf · หน้า 15 · หัวข้อ 4.1–4.5"}, {"t": "ex", "h": "Friedel–Crafts", "s": "7. Aromatics, Benzene and its derivative.pdf · หน้า 17 · หัวข้อ 4.1–4.5", "p": ["acylation: acyl chloride หรือ acid anhydride + AlCl₃ → acylium ion R–C≡O⁺ → C₆H₅COR", "alkylation: RCl + AlCl₃ → R⁺ → C₆H₅R + HCl"]}, {"t": "q", "q": "benzene + CH₃COCl / AlCl₃ แล้วตามด้วย H₂O ได้อะไร", "o": ["C₆H₅COCH₃", "C₆H₅CH₂CH₃", "C₆H₅Cl", "C₆H₅COOH"], "a": 0, "hint": "acyl group = R–C=O", "why": "Friedel–Crafts acylation ติดหมู่ acyl (CH₃CO–) ลงวง ได้ ketone", "s": "7. Aromatics, Benzene and its derivative.pdf · หน้า 17 · หัวข้อ 4.1–4.5"}, {"t": "q", "q": "benzene + CH₃CH₂Cl / AlCl₃ ได้ product ใด", "o": ["ethylbenzene + HCl", "chlorobenzene + ethane", "toluene + CH₃Cl", "styrene + HCl"], "a": 0, "hint": "ลองตัดตัวเลือกที่ขัดกับสรุปของบทนี้ออกก่อน", "why": "FC alkylation: R⁺ = CH₃CH₂⁺ ติดลงวง", "s": "7. Aromatics, Benzene and its derivative.pdf · หน้า 18 · หัวข้อ 4.1–4.5"}, {"t": "sum", "pts": ["Halogenation: X₂ + FeX₃", "Nitration: HNO₃/H₂SO₄ → ⁺NO₂ · Sulfonation: SO₃/H₂SO₄", "Friedel–Crafts: AlCl₃ → acylium ion หรือ R⁺"]}]}, {"k": "7.6", "c": 0, "title": "ผลของหมู่แทนที่", "sub": "ให้ e⁻ → เร็วขึ้น · o/p (–OH, –NH₂, –OR, –R)", "steps": [{"t": "ex", "h": "activating vs deactivating", "s": "7. Aromatics, Benzene and its derivative.pdf · หน้า 21 · หัวข้อ 5", "p": ["หมู่ให้ e⁻ ทำให้วงมี e⁻ หนาแน่นขึ้น เป็น Nu ที่ดีขึ้น → เร็วขึ้น → o, p", "หมู่ดึง e⁻ ทำให้วงเป็น Nu ที่แย่ลง → ช้าลง → meta"], "anim": 3}, {"t": "q", "q": "toluene + HNO₃ / H₂SO₄ ได้ product หลักเป็นแบบใด", "o": ["ortho และ para", "meta เป็นหลัก", "ortho อย่างเดียว", "meta และ para"], "a": 0, "hint": "–CH₃ ให้ e⁻ ด้วย inductive", "why": "–CH₃ เป็น o/p-directing activator", "s": "7. Aromatics, Benzene and its derivative.pdf · หน้า 21 · หัวข้อ 5"}, {"t": "ex", "h": "halogen เป็นข้อยกเว้น", "s": "7. Aromatics, Benzene and its derivative.pdf · หน้า 23 · หัวข้อ 5", "p": ["X ดึง e⁻ ด้วย inductive แต่ให้ lone pair ด้วย resonance", "ผล inductive มากกว่า → ช้ากว่า benzene แต่ยังเข้า ortho/para"]}, {"t": "q", "q": "ข้อใดถูกต้องเกี่ยวกับ –Cl บนวง benzene", "o": ["ช้ากว่า benzene แต่ได้ product แบบ ortho/para", "เร็วกว่า benzene และได้ product แบบ ortho/para", "ช้ากว่า benzene และได้ product แบบ meta", "ไม่มีผลต่ออัตราเร็วและตำแหน่ง"], "a": 0, "hint": "inductive กับ resonance ของ halogen", "why": "halogen = o/p-directing deactivator", "s": "7. Aromatics, Benzene and its derivative.pdf · หน้า 23 · หัวข้อ 5"}, {"t": "q", "q": "จากอัตรา nitration ในเอกสาร ข้อใดเรียงความว่องไวจากมากไปน้อยถูก", "o": ["phenol > benzene > chlorobenzene > nitrobenzene", "nitrobenzene > chlorobenzene > benzene > phenol", "benzene > phenol > chlorobenzene > nitrobenzene", "phenol > chlorobenzene > benzene > nitrobenzene"], "a": 0, "hint": "ลองตัดตัวเลือกที่ขัดกับสรุปของบทนี้ออกก่อน", "why": "1000 > 1 > 0.033 > 6 × 10⁻⁸", "s": "7. Aromatics, Benzene and its derivative.pdf · หน้า 20 · หัวข้อ 5"}, {"t": "sum", "pts": ["ให้ e⁻ → เร็วขึ้น · o/p (–OH, –NH₂, –OR, –R)", "ดึง e⁻ → ช้าลง · meta (–NO₂, –CN, –CHO, –COOH, –SO₃H, –CF₃)", "halogen → ช้าลง แต่ o/p"]}]}], "CH": ["อะโรมาติก: Benzene และอนุพันธ์"]};</script>
+<script>
+(function(){
+"use strict";
+const D=window.CHD;
+const $=(s,r=document)=>r.querySelector(s), $$=(s,r=document)=>[...r.querySelectorAll(s)];
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const store={get(k,d){try{const v=localStorage.getItem(k);return v?JSON.parse(v):d;}catch(e){return d;}},set(k,v){try{localStorage.setItem(k,JSON.stringify(v));}catch(e){}}};
+const DOCMAP={"1. บทนำอินทรีย์เคมี.pdf": "c1", "2. การจำแนกและการเรียกชื่อสารอินทรีย์.pdf": "c2", "3. ปฏิกิริยาของสารอินทรีย์.pdf": "c3", "4. Alkanes.pdf": "c4", "5. Alkenes.pdf": "c5", "6. Alkynes.pdf": "c6", "7. Aromatics, Benzene and its derivative.pdf": "c7", "Alkane Alkene Alkyne Aromatic.pdf": "s1", "ปฏิกิริยาของสารอินทรีย์.pdf": "s2"};
+const SL=n=>{const m=/^(.+?\.pdf) · หน้า (\d+)/.exec(n||"");const id=m&&DOCMAP[m[1]];return id?`<a class="slide" href="../docs.html?f=${id}&p=${m[2]}" data-doc="${id}" data-pg="${m[2]}">${n} ↗</a>`:`<span class="slide">${n}</span>`;}, EX=`<span class="extra">ข้อมูลเสริม</span>`;
+document.addEventListener("click",e=>{const a=e.target.closest("[data-doc]");if(!a)return;e.preventDefault();e.stopPropagation();const f=a.dataset.doc,p=+a.dataset.pg||1;try{if(window.parent!==window&&window.parent.__doc){window.parent.__doc(f,p);return;}}catch(x){}window.open(`../docs.html?f=${f}&p=${p}`,"_blank");},true);
+const WARN=t=>`<p class="warnbox"><b>⚠ ข้อควรรู้</b> ${t}</p>`;
+const KEY="oc0"+D.n+"-";
+window.M12={$,$$,esc,store,SL,EX};
+const LABS=D.secs.map(s=>({id:s.id,t:s.t}));if(window.CXD&&CXD["s07"])LABS.push({id:"conn",t:"It all connected",cx:1});
+const labNav=$("#labNav"), labView=$("#labView");
+labNav.innerHTML=LABS.map((l,i)=>`<button type="button" class="chip" role="tab" data-lab="${l.id}" aria-selected="false"><b>${l.cx?"∞":i+1}</b>${esc(l.t)}</button>`).join("");
+labNav.addEventListener("click",e=>{const b=e.target.closest("[data-lab]");if(b)location.hash="lab-"+b.dataset.lab;});
+const built={};let labCur=null;const BUILD={};BUILD.conn=el=>CX.render(el,CXD["s07"],{accent:"#7A52B3",href:id=>"#lab-"+id});
+function showLab(id){
+  if(!LABS.some(l=>l.id===id))id=store.get(KEY+"lab",LABS[0].id)||LABS[0].id;
+  if(!LABS.some(l=>l.id===id))id=LABS[0].id;
+  labCur=id;store.set(KEY+"lab",id);
+  $$("#labNav [data-lab]").forEach(b=>b.setAttribute("aria-selected",String(b.dataset.lab===id)));
+  if(!built[id]){const s=document.createElement("div");s.className="view";s.dataset.lab=id;labView.appendChild(s);BUILD[id](s);
+    const i=LABS.findIndex(l=>l.id===id);
+    s.insertAdjacentHTML("beforeend",`<div class="pgnav">${i>0?`<a class="btn" href="#lab-${LABS[i-1].id}"><small>← ก่อนหน้า</small>${esc(LABS[i-1].t)}</a>`:"<span></span>"}${i<LABS.length-1?`<a class="btn pri" href="#lab-${LABS[i+1].id}"><small>ถัดไป →</small>${esc(LABS[i+1].t)}</a>`:`<a class="btn pri" href="#exam"><small>พร้อมแล้ว →</small>ไปสอบบทนี้</a>`}</div>`);
+    built[id]=s;}
+  Object.entries(built).forEach(([k,el])=>el.hidden=k!==id);
+  const b=$(`#labNav [data-lab="${id}"]`);if(b&&b.scrollIntoView)try{b.scrollIntoView({block:"nearest",inline:"nearest"})}catch(e){}
+}
+window.M12.showLab=showLab;window.M12.labCur=()=>labCur;window.M12.LABS=LABS;
+/* ---------------- shared helpers ---------------- */
+function wireParts(svg,chips,info,list,intro){
+  chips.innerHTML=list.map((p,k)=>`<button type="button" data-p="${p.id}" aria-pressed="false"><b style="font-family:var(--font-mono);margin-right:4px">${k+1}</b>${esc(p.l)}</button>`).join("");
+  const idle=intro||"แตะที่ภาพหรือชื่อด้านบนเพื่ออ่านคำอธิบาย";info.innerHTML=idle;
+  const pick=id=>{const p=list.find(x=>x.id===id);if(!p)return;svg.classList.add("dim");
+    $$("[data-part]",svg).forEach(g=>g.classList.toggle("hl",g.dataset.part===id));
+    $$("button",chips).forEach(b=>b.setAttribute("aria-pressed",String(b.dataset.p===id)));
+    info.innerHTML=`<b>${list.indexOf(p)+1}. ${esc(p.l)}</b> ${p.i} ${p.s?SL(p.s):""}`;};
+  chips.onclick=e=>{const b=e.target.closest("[data-p]");if(b)pick(b.dataset.p);};
+  svg.addEventListener("click",e=>{const g=e.target.closest("[data-part]");if(g)pick(g.dataset.part);else{svg.classList.remove("dim");$$("[data-part]",svg).forEach(x=>x.classList.remove("hl"));$$("button",chips).forEach(b=>b.setAttribute("aria-pressed","false"));info.innerHTML=idle;}});
+  return pick;
+}
+function diagramCard(title,lede,svgHTML,id){
+  return `<div class="card" style="padding:0;overflow:hidden"><div style="padding:14px 18px 0"><h3>${title}</h3>${lede?`<p class="small muted">${lede}</p>`:""}</div>
+  <div class="dg" style="margin-top:10px"><div class="pic">${svgHTML}</div><div class="side"><div class="partlist" id="${id}Chips"></div><div class="info" id="${id}Info" aria-live="polite"></div></div></div></div>`;
+}
+function stepper(host,n,draw,opt={}){
+  let i=0,timer=null;
+  host.innerHTML=`<div class="stepctl"><div class="row"><button class="btn" type="button" data-a="p" aria-label="ก่อนหน้า">←</button><button class="btn pri" type="button" data-a="play">▶ เล่น</button><button class="btn" type="button" data-a="n" aria-label="ถัดไป">→</button></div><div class="dots">${Array.from({length:n},(_,k)=>`<button type="button" data-k="${k}" aria-label="ขั้น ${k+1}">${k+1}</button>`).join("")}</div></div>`;
+  const stop=()=>{if(timer){clearInterval(timer);timer=null;}$('[data-a="play"]',host).textContent="▶ เล่น";};
+  const go=k=>{i=Math.max(0,Math.min(n-1,k));$$(".dots button",host).forEach((b,j)=>{if(j===i)b.setAttribute("aria-current","step");else b.removeAttribute("aria-current");});$('[data-a="p"]',host).disabled=i===0;$('[data-a="n"]',host).disabled=i===n-1;draw(i);};
+  host.onclick=e=>{const b=e.target.closest("button");if(!b)return;
+    if(b.dataset.k!=null){stop();go(+b.dataset.k);}
+    else if(b.dataset.a==="p"){stop();go(i-1);}else if(b.dataset.a==="n"){stop();go(i+1);}
+    else if(b.dataset.a==="play"){if(timer){stop();return;}if(i===n-1)go(0);b.textContent="❚❚ หยุด";timer=setInterval(()=>{if(i>=n-1){stop();return;}go(i+1);},opt.ms||2600);}
+  };
+  document.addEventListener("visibilitychange",()=>{if(document.hidden)stop();});
+  go(0);return {go,stop};
+}
+/* seg picker: items [{id,l}] → render(id) */
+function seg(host,items,render,start){
+  host.innerHTML=`<div class="seg" role="group">${items.map(x=>`<button type="button" data-id="${x.id}" aria-pressed="false">${x.l}</button>`).join("")}</div>`;
+  const go=id=>{$$("button",host).forEach(b=>b.setAttribute("aria-pressed",String(b.dataset.id===id)));render(id);};
+  host.onclick=e=>{const b=e.target.closest("[data-id]");if(b)go(b.dataset.id);};
+  go(start||items[0].id);return go;
+}
+/* sort game: items [{t,a,w,s}] bins [labels] */
+function sortGame(el,items,bins,opt={}){
+  let order=[...items.keys()].sort(()=>Math.random()-.5),k=0,score=0;const placed=bins.map(()=>[]);
+  function draw(){
+    if(k>=order.length){el.innerHTML=`<div class="sortq"><p class="item">ครบ ${items.length} ข้อ · ถูก ${score} ข้อ</p><div class="bins">${bins.map((b,i)=>`<div><h4>${b}</h4>${placed[i].map(x=>`<span>${x}</span>`).join("")}</div>`).join("")}</div><div class="row"><button class="btn pri" type="button" data-r>เล่นอีกครั้ง</button></div></div>`;$("[data-r]",el).onclick=()=>{order=[...items.keys()].sort(()=>Math.random()-.5);k=0;score=0;placed.forEach(p=>p.length=0);draw();};return;}
+    const it=items[order[k]];
+    el.innerHTML=`<div class="sortq" id="sortq"><p class="small muted">ข้อ ${k+1} / ${items.length} · ถูก ${score}</p><p class="item">${it.t}</p><div class="choices">${bins.map((b,i)=>`<button type="button" data-b="${i}">${b}</button>`).join("")}</div><div id="sortFb" aria-live="polite"></div></div>`;
+    $$(".choices button",el).forEach(b=>b.onclick=()=>{
+      const i=+b.dataset.b,ok=i===it.a;if(ok)score++;placed[it.a].push(it.short||it.t);
+      $$(".choices button",el).forEach(x=>{x.disabled=true;if(+x.dataset.b===it.a)x.classList.add("ok");else if(x===b)x.classList.add("ng");});
+      $("#sortFb",el).innerHTML=`<p class="fb ${ok?"ok":"ng"}"><b>${ok?"ถูกต้อง":"ยังไม่ใช่ · คำตอบคือ "+bins[it.a]}</b> ${it.w} ${it.s?SL(it.s):""}</p><div class="row" style="margin-top:8px"><button class="btn pri" type="button" data-n>${k<order.length-1?"ข้อต่อไป →":"ดูผล"}</button></div>`;
+      $("[data-n]",el).onclick=()=>{k++;draw();};
+    });
+  }
+  draw();
+}
+/* self-test table: cells hidden until tapped */
+function revealTable(el,head,rows,note){
+  el.innerHTML=`<div class="tblwrap"><table class="rt"><thead><tr>${head.map(h=>`<th>${h}</th>`).join("")}</tr></thead><tbody>${rows.map(r=>`<tr><th scope="row">${r[0]}</th>${r.slice(1).map(c=>`<td><button type="button" class="rv" aria-expanded="false"><span class="q">แตะเพื่อดู</span><span class="a">${c}</span></button></td>`).join("")}</tr>`).join("")}</tbody></table></div><div class="row" style="margin-top:10px"><button class="btn" type="button" data-all>เปิดทั้งหมด</button><button class="btn" type="button" data-hide>ซ่อนทั้งหมด (ทดสอบตัวเอง)</button></div>${note||""}`;
+  el.addEventListener("click",e=>{const b=e.target.closest(".rv");if(b){b.setAttribute("aria-expanded",String(b.getAttribute("aria-expanded")!=="true"));}
+    if(e.target.closest("[data-all]"))$$(".rv",el).forEach(x=>x.setAttribute("aria-expanded","true"));
+    if(e.target.closest("[data-hide]"))$$(".rv",el).forEach(x=>x.setAttribute("aria-expanded","false"));});
+}
+/* match game: pairs [{l,r,w,s}] — tap left then right */
+function matchGame(el,pairs,lt,rt){
+  let sel=null,done=0;const R=[...pairs.keys()].sort(()=>Math.random()-.5);
+  el.innerHTML=`<div class="match"><div><p class="small muted">${lt}</p>${pairs.map((p,i)=>`<button type="button" class="mL" data-i="${i}">${p.l}</button>`).join("")}</div><div><p class="small muted">${rt}</p>${R.map(i=>`<button type="button" class="mR" data-i="${i}">${pairs[i].r}</button>`).join("")}</div></div><div class="mfb" aria-live="polite"><p class="small muted">แตะซ้าย 1 อัน แล้วแตะขวาที่คู่กัน</p></div>`;
+  const fb=$(".mfb",el);
+  el.onclick=e=>{const b=e.target.closest("button");if(!b||b.disabled)return;
+    if(b.classList.contains("mL")){$$(".mL",el).forEach(x=>x.classList.toggle("sel",x===b));sel=+b.dataset.i;return;}
+    if(b.classList.contains("mR")){if(sel==null){fb.innerHTML=`<p class="fb hint">เลือกด้านซ้ายก่อน</p>`;return;}
+      const i=+b.dataset.i;
+      if(i===sel){[$(`.mL[data-i="${i}"]`,el),b].forEach(x=>{x.disabled=true;x.classList.add("ok");x.classList.remove("sel");});done++;
+        fb.innerHTML=`<p class="fb ok"><b>ถูกต้อง</b> ${pairs[i].w||""} ${pairs[i].s?SL(pairs[i].s):""}</p>`+(done===pairs.length?`<div class="row" style="margin-top:8px"><button class="btn pri" type="button" data-again>เล่นอีกครั้ง</button></div>`:"");
+        const ag=$("[data-again]",el);if(ag)ag.onclick=e2=>{e2.stopPropagation();matchGame(el,pairs,lt,rt);};sel=null;}
+      else{b.classList.add("ng");setTimeout(()=>b.classList.remove("ng"),600);fb.innerHTML=`<p class="fb ng">ยังไม่ใช่คู่กัน ลองใหม่</p>`;}
+    }};
+}
+const vh=(h,lede)=>`<div class="vh"><h2>${h}</h2>${lede?`<p class="lede">${lede}</p>`:""}</div>`;
+D.secs.forEach((S,si)=>{BUILD[S.id]=el=>{
+  let h=vh(`${si+1}. ${S.t}`,`${S.lede} ${SL(S.s)}`);
+  h+=`<div class="card sumcard"><h3>สรุปสั้น</h3><ul class="pts">${S.pts.map(p=>`<li>${p}</li>`).join("")}</ul></div>`;
+  if(S.an)h+=`<div class="anbox"><b>💡 ${S.an[0]}</b><p class="small" style="margin-top:4px">${S.an[1]}</p></div>`;
+  if(S.warn)h+=WARN(S.warn);
+  (S.anim||[]).forEach((a,k)=>{h+=`<div class="card"><h3>กดดูทีละขั้น</h3><p class="small muted">กด ถัดไป → หรือปุ่มลูกศรบนคีย์บอร์ด · บางอันกด “ดูแบบ 3D” ได้</p><div data-anim="${k}"></div></div>`;});
+  if(S.mols&&S.mols.length)h+=`<div class="card"><h3>โมเดล 3D</h3><p class="small muted">เลือกโมเลกุล แล้วลากเพื่อหมุนดูได้ทุกมุม</p><div class="molchips" role="group" aria-label="เลือกโมเลกุล"></div><div class="v3wrap"></div></div>`;
+  const G=S.game;h+=`<div class="card"><h3>${G.h}</h3><div data-game></div></div>`;
+  el.innerHTML=h;
+  (S.anim||[]).forEach((a,k)=>{const host=$(`[data-anim="${k}"]`,el);try{host.appendChild(OK.anim(D.ch,a));}catch(e){host.textContent="";}});
+  if(S.mols&&S.mols.length){const chips=$(".molchips",el),w=$(".v3wrap",el);let V=null;
+    chips.innerHTML=S.mols.map(m=>`<button type="button" data-m="${m}" aria-pressed="false">${esc((OK.MOLS[m]||{}).t||m)}</button>`).join("");
+    const pick=m=>{if(!V)V=OK.viewer(w);V.load(m);$$("button",chips).forEach(b=>b.setAttribute("aria-pressed",String(b.dataset.m===m)));};
+    chips.onclick=e=>{const b=e.target.closest("[data-m]");if(b)pick(b.dataset.m);};
+    requestAnimationFrame(()=>pick(S.mols[0]));}
+  const g=$("[data-game]",el);
+  if(G.k==="sort")sortGame(g,G.items,G.bins);
+  else if(G.k==="match")matchGame(g,G.pairs,G.lt,G.rt);
+  else revealTable(g,G.head,G.rows,`<p class="small muted" style="margin-top:8px">แตะช่องเพื่อเปิดดูคำตอบ แล้วลองปิดทั้งหมดเพื่อทดสอบตัวเอง</p>`);
+};});
+/* ===================== MOTION LAYER ===================== */
+const RMQ=window.matchMedia?matchMedia("(prefers-reduced-motion: reduce)").matches:false;
+let MOTION=store.get(KEY+"motion",!RMQ);
+function pauseSVGs(root){(root.tagName==="svg"?[root]:$$("svg",root)).forEach(s=>{try{MOTION?s.unpauseAnimations():s.pauseAnimations();}catch(e){}});}
+function applyMotion(){document.documentElement.classList.toggle("calm",!MOTION);pauseSVGs(document.body);}
+const motionBox=$("#motionOn"),rmNote=$("#rmNote");
+function setMotion(v){MOTION=v;store.set(KEY+"motion",v);if(motionBox)motionBox.checked=v;if(rmNote)rmNote.hidden=v||!RMQ;applyMotion();}
+if(motionBox){motionBox.checked=MOTION;motionBox.onchange=()=>setMotion(motionBox.checked);}
+if(rmNote){rmNote.hidden=MOTION||!RMQ;$("#rmOn").onclick=()=>setMotion(true);}
+window.M12.motion=()=>MOTION;
+function restart(el,cls){if(!el||!MOTION)return;el.classList.remove(cls);void el.offsetWidth;el.classList.add(cls);}
+new MutationObserver(ms=>{const seen=new Set();ms.forEach(m=>{const t=m.target.nodeType===1?m.target:m.target.parentElement;
+  if(!MOTION)m.addedNodes.forEach(n=>{if(n.nodeType===1)pauseSVGs(n);});
+  if(!t||seen.has(t))return;seen.add(t);
+  if(t.classList&&t.classList.contains("info")){const now=performance.now();if(!t._fl||now-t._fl>600){t._fl=now;restart(t,"flash");}}
+  if(t.id==="sortq"||t.id==="tMain"&&t.firstElementChild)restart(t.id==="tMain"?t.firstElementChild:t,"fxin");
+});}).observe(document.body,{childList:true,subtree:true});
+const IO=("IntersectionObserver" in window)?new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add("in");IO.unobserve(e.target);}}),{rootMargin:"0px 0px -6% 0px",threshold:.04}):null;
+const _show=showLab,revealed=new Set();
+window.M12.showLab=function(id){_show(id);const el=built[labCur];if(!el)return;restart(el,"fxin");
+  if(!revealed.has(labCur)&&IO&&MOTION){revealed.add(labCur);[...el.children].forEach((c,i)=>{if(i===0)return;c.classList.add("reveal");c.style.transitionDelay=Math.min(i,4)*40+"ms";IO.observe(c);});}
+  if(!MOTION)pauseSVGs(el);};
+applyMotion();
+
+/* ---------------- router ---------------- */
+let mode="lab";
+window.M12.mode=()=>mode;
+window.M12.examBusy=()=>document.body.classList.contains("xk-lock");
+function setMode(m){
+  mode=m;
+  $$(".modebar [data-mode-go]").forEach(b=>b.setAttribute("aria-selected",String(b.dataset.modeGo===m)));
+  $("#labView").hidden=m!=="lab";$("#tutorView").hidden=m!=="tutor";$("#examView").hidden=m!=="exam";
+  $("#labNav").hidden=m!=="lab";
+  window.M12.fabVis&&window.M12.fabVis();
+}
+function route(){
+  if(window.M12.examBusy()){if(location.hash!=="#exam")history.replaceState(null,"","#exam");return;}
+  const h=location.hash.slice(1);
+  if(h==="tutor"){setMode("tutor");window.M12.renderTutor&&window.M12.renderTutor();}
+  else if(h==="exam"){setMode("exam");}
+  else{setMode("lab");window.M12.showLab(h.startsWith("lab-")?h.slice(4):null);}
+  window.scrollTo(0,0);
+}
+$$(".modebar [data-mode-go]").forEach(b=>b.addEventListener("click",()=>{
+  if(window.M12.examBusy())return;
+  const m=b.dataset.modeGo;const target=m==="lab"?"lab-"+(window.M12.labCur()||LABS[0].id):m;
+  if(location.hash==="#"+target)route();else location.hash=target;
+}));
+window.addEventListener("hashchange",route);
+window.M12.route=route;
+if(document.readyState==="loading")document.addEventListener("DOMContentLoaded",route);else setTimeout(route,0);
+})();
+</script>
+<script>
+(function(){
+"use strict";
+const D=window.CHD;
+const {$,$$,esc,store,SL,EX}=window.M12;
+const LET=["ก","ข","ค","ง"];
+const shuffle=a=>{a=[...a];for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]];}return a;};
+const plain=s=>String(s).replace(/<[^>]+>/g,"");
+window.M12.LET=LET;window.M12.shuffle=shuffle;window.M12.plain=plain;
+const CH=D.CH, L=D.L;
+window.M12.LESSONS=L;window.M12.CH=CH;
+let sample=null,ctl=null;const turns=[];
+const HIDE=["not_granted","unavailable","unsupported","not_served"];
+function errMsg(c){return c==="rate_limited"?"ติวเตอร์ตอบไม่ทันตอนนี้ รอสักครู่แล้วลองใหม่":c==="not_granted"?"ยังไม่ได้อนุญาตให้ใช้ติวเตอร์":c==="cancelled"?"หยุดแล้ว":"ติวเตอร์ตอบไม่สำเร็จ ลองอีกครั้ง";}
+const RULES="คุณคือติวเตอร์เคมีอินทรีย์ของนักศึกษาเภสัชศาสตร์ปี 1 มหาวิทยาลัยสยาม วิชา 123-113 Organic Chemistry บทที่ 7 \"Aromatics · Benzene\" (อะโรมาติก: Benzene และอนุพันธ์)\nกติกา: ตอบภาษาไทย ใช้ศัพท์เฉพาะเป็นภาษาอังกฤษ กระชับ ไม่เกิน 150 คำเว้นแต่ผู้เรียนขอยาว ใช้ markdown ง่ายๆ (**ตัวหนา**, - รายการ) ยึดเนื้อหาในเอกสารประกอบการสอน ถ้าเกินจากเอกสารให้บอกว่า \"ข้อมูลเสริม\" ถ้าผู้เรียนเข้าใจผิดให้บอกตรงๆ ใช้การเปรียบเทียบกับชีวิตจริงเมื่อช่วยให้จำง่าย\nเนื้อหาเอกสาร: Aromaticity & Hückel’s rule: เงื่อนไข 1: โมเลกุลเป็นวง (cyclic) · ทุกอะตอมในวงมี p orbital · โมเลกุลแบนราบ (planar) ให้ p orbital ซ้อนกันได้ตลอดวง เงื่อนไข 2: Hückel’s rule π e⁻ = 4n + 2 (n = 0, 1, 2, 3, …) benzene: π e⁻ 6 (3 คู่) → n = 1 → aromatic cyclobutadiene: π e⁻ 4 → n = ½ · cyclooctatetraene: π e⁻ 8 → n = 3/2 → not aromatic heterocycle ก็ aromatic ได้: pyridine (lone pair ของ N อยู่ใน sp² ไม่นับ) · pyrrole (lone pair ของ N อยู่ใน p นับรวม) · imidazole, furan, thiophene, purine, pyrimidine พบในยาและชีวโมเลกุล: parsalmide (analgesic), pargyline (antihypertensive), mestranol (ยาคุมกำเนิด), atorvastatin, เบสของ DNA/RNA, histidine · การเรียกชื่อ benzene & อนุพันธ์: monosubstituted: bromobenzene, nitrobenzene, propylbenzene ชื่อเฉพาะ: toluene (–CH₃) · phenol (–OH) · aniline (–NH₂) · benzenesulfonic acid (–SO₃H) · anisole (–OCH₃) · styrene (–CH=CH₂) · benzaldehyde (–CHO) · benzoic acid (–COOH) · benzonitrile (–C≡N) phenyl = C₆H₅– (เช่น 2-phenylheptane) · benzyl = C₆H₅CH₂– disubstituted: ortho (o-) = 1,2 · meta (m-) = 1,3 · para (p-) = 1,4 ถ้ามีหมู่ที่ให้ชื่อเฉพาะ (–CH₃, –OH, –NH₂, –COOH) ใช้เป็นชื่อหลักและให้หมู่นั้นอยู่ C1 เช่น 3-chloroaniline (m-chloroaniline) หมู่ ≥ 3 และไม่มีชื่อเฉพาะ: ให้หมู่ที่ 2 ได้เลขต่ำสุด แล้วเรียงชื่อตามตัวอักษร เช่น 2-bromo-1-ethyl-4-nitrobenzene · พันธะ ความเสถียร & สมบัติกายภาพ: C–H: σ จาก sp²–s · C–C: σ จาก sp²–sp² และ p–p π π e⁻ 6 ตัว delocalized เป็นเมฆรูปโดนัทเหนือและใต้ระนาบวง benzene เป็น unsaturated hydrocarbon เหมือน alkene, alkyne แต่เสถียรกว่าทั้งคู่ สมบัติกายภาพคล้าย alkane, alkene, alkyne: nonpolar · ไม่ละลายน้ำ ละลายใน nonpolar หรือ low polarity solvent · ความหนาแน่นน้อยกว่าน้ำ ตัวอย่าง: benzene bp 80 °C · toluene bp 111 °C · indene bp 182 °C · naphthalene mp 80 °C · Electrophilic aromatic substitution: E⁺ เกาะวง → carbocation intermediate ที่เขียน resonance ได้ 3 แบบ ขั้น 1 (slow): benzene + Y⁺ → carbocation · ขั้น 2 (fast): base ดึง H⁺ ออก e⁻ คู่นั้นกลับเข้าวง ได้ aromaticity คืน H⁺ ถูกดึงออกจากC ตัวเดียวกับที่ E⁺ เพิ่งสร้างพันธะเสมอ เกิด substitution ไม่ใช่ addition เพราะ product ที่ยังเป็น aromatic เสถียรกว่า สมการรวม: C₆H₅–H + Y⁺ → C₆H₅–Y + H⁺ · 5 ปฏิกิริยาของ benzene: Halogenation: Br₂/FeBr₃ หรือ Cl₂/FeCl₃ (Lewis acid) → bromobenzene, chlorobenzene + HX Nitration: HNO₃ + H₂SO₄ (catalyst) → nitrobenzene + H₂O · E⁺ = nitronium ion (⁺NO₂) Sulfonation: fuming H₂SO₄ (SO₃ ใน H₂SO₄) หรือ H₂SO₄ เข้มข้น → benzenesulfonic acid · ย้อนกลับได้ Friedel–Crafts acylation: acyl chloride หรือ acid anhydride + AlCl₃ → C₆H₅COR · E⁺ = acylium ion Friedel–Crafts alkylation: RCl + AlCl₃ → C₆H₅R + HCl · E⁺ = R⁺ Lewis acid = สารที่รับการแชร์ e⁻ คู่ · ผลของหมู่แทนที่: o/p-directing activator (หมู่ให้ e⁻): –NH₂, –NHR, –NR₂, –NHCOR, –OH, –OR, –OCOR (resonance) · –R, –Ar (inductive) → เร็วกว่า benzene meta-directing deactivator (หมู่ดึง e⁻): –CHO, –COR, –COOH, –COOR, –COCl, –C≡N, –SO₃H, –CF₃, –NO₂, –NH₃⁺ → ช้ากว่า benzene o/p-directing deactivator: halogen –F, –Cl, –Br, –I · inductive ดึง e⁻ มากกว่า resonance ที่ให้ e⁻ → ช้ากว่า แต่เข้า o, p อัตรา nitration เทียบ benzene = 1: –OH 1000 · –Cl 0.033 · –NO₂ 6 × 10⁻⁸ ตัวอย่าง: phenol → ortho 50%, para 50%, meta 0% · benzonitrile → meta 81% · benzaldehyde → meta 72% เหตุผล: o/p attack ของ toluene มีแบบ 3° carbocation (inductive) · ของ phenol มี oxonium ion (resonance) · หมู่ดึง e⁻ ทำให้ o/p attack ได้ C⁺ ติดกับหมู่นั้น ไม่เสถียร";
+function md(s){
+  const lines=esc(s).replace(/\*\*(.+?)\*\*/g,"<b>$1</b>").split(/\n/);let h="",inl=false;
+  lines.forEach(l=>{const m=l.match(/^\s*[-•*]\s+(.*)/);if(m){if(!inl){h+="<ul>";inl=true;}h+=`<li>${m[1]}</li>`;}else{if(inl){h+="</ul>";inl=false;}if(l.trim())h+=`<p>${l}</p>`;}});
+  if(inl)h+="</ul>";return h||"<p></p>";
+}
+const THINK=`<span class="thinking"><i></i><i></i><i></i></span>`;
+function ctxText(){
+  const m=window.M12.mode&&window.M12.mode();
+  if(m==="lab"){const id=window.M12.labCur(),l=window.M12.LABS.find(x=>x.id===id);const info=document.querySelector(`[data-lab="${id}"] .stinfo`)||[...document.querySelectorAll(`[data-lab="${id}"] [aria-live]`)].find(n=>n.textContent.trim().length>20);return `Explore: ${l?l.t:""}${info?" · บนจอ: "+info.textContent.slice(0,400):""}`;}
+  if(m==="tutor"&&tcur!==null){const st=L[tcur].steps[si];return `Tutor บท ${L[tcur].k} ${L[tcur].title} · ${st.t==="q"?"คำถาม: "+plain(st.q):st.t==="ex"?plain(st.h+" "+st.p.join(" ")).slice(0,500):"สรุป"}`;}
+  return "หน้าแรกของ Tutor";
+}
+function addMsg(cls,html){const m=document.createElement("div");m.className="m "+cls;m.innerHTML=html;$("#msgs").appendChild(m);$("#msgs").scrollTop=1e9;return m;}
+function openChat(){$("#chat").hidden=false;$("#fab").hidden=true;$("#chatCtx").textContent=ctxText().slice(0,60);if(!$("#msgs").children.length)addMsg("a",md("ถามอะไรก็ได้เกี่ยวกับบทนี้ ผมเห็นว่าคุณกำลังดูหน้าไหนอยู่ด้วย เช่น \"ทำไม carbocation 3° เสถียรที่สุด\" หรือ \"ขอวิธีจำ Markovnikov\""));setTimeout(()=>$("#chatIn").focus(),50);}
+function closeChat(){$("#chat").hidden=true;fabVis();if(ctl)ctl.abort();}
+function fabVis(){const m=window.M12.mode&&window.M12.mode();$("#fab").hidden=!sample||!$("#chat").hidden||m==="exam";}
+window.M12.fabVis=fabVis;
+$("#fab").onclick=openChat;$("#chatClose").onclick=closeChat;
+const QCH=["อธิบายหน้านี้ให้ง่ายกว่านี้","ขอวิธีจำไม่ให้สับสน","ขอโจทย์ฝึก 1 ข้อ","เกี่ยวกับงานเภสัชยังไง"];
+$("#qchips").innerHTML=QCH.map(c=>`<button type="button">${c}</button>`).join("");
+$("#qchips").onclick=e=>{const b=e.target.closest("button");if(b)ask(b.textContent);};
+$("#compose").onsubmit=e=>{e.preventDefault();const v=$("#chatIn").value.trim();if(v){$("#chatIn").value="";ask(v);}};
+$("#chatIn").addEventListener("keydown",e=>{if(e.key==="Enter"&&!e.shiftKey&&!e.isComposing){e.preventDefault();$("#compose").requestSubmit();}});
+async function ask(q){
+  if(!sample)return;if(ctl)ctl.abort();
+  addMsg("u",esc(q));$("#chatCtx").textContent=ctxText().slice(0,60);
+  turns.push({role:"user",content:`[สิ่งที่ผู้เรียนดูอยู่: ${ctxText()}]\n\nคำถาม: ${q}`});
+  const m=addMsg("a",THINK),sb=$("#sendBtn");sb.textContent="หยุด";sb.type="button";
+  ctl=new AbortController();const my=ctl;sb.onclick=()=>my.abort();
+  try{const{text}=await sample([{role:"user",content:RULES},{role:"assistant",content:"รับทราบครับ"},...turns.slice(-10)],{cache:false,signal:my.signal,onText:({text})=>{m.innerHTML=md(text);$("#msgs").scrollTop=1e9;}});
+    m.innerHTML=md(text);turns.push({role:"assistant",content:text});}
+  catch(e){turns.pop();
+    if(e&&e.code==="cancelled")m.innerHTML=e.text?md(e.text):"<i>หยุดแล้ว</i>";
+    else if(e&&HIDE.includes(e.code)){m.remove();addMsg("note",esc(errMsg(e.code)));if(e.code!=="not_granted"){sample=null;fabVis();}}
+    else m.innerHTML=(e&&e.text?md(e.text):"")+`<p><i>${esc(errMsg(e&&e.code))}</i></p>`;}
+  finally{if(ctl===my)ctl=null;sb.textContent="ส่ง";sb.type="submit";sb.onclick=null;}
+}
+async function explainAgain(box,st,picked){
+  const b=$("button",box),out=$(".ans",box);b.disabled=true;out.hidden=false;out.innerHTML=THINK;
+  const prompt=`${RULES}\n\nผู้เรียนตอบคำถามนี้ผิด ช่วยอธิบายอีกแบบที่ต่างจากเฉลยเดิม ใช้การเปรียบเทียบหรือคิดทีละขั้น ไม่เกิน 120 คำ และชี้ว่าคำตอบที่เลือกผิดตรงไหน\n\nคำถาม: ${plain(st.q)}\nตัวเลือก: ${st.o.map(plain).join(" | ")}\nผู้เรียนเลือก: ${picked.map(i=>plain(st.o[i])).join(", ")}\nคำตอบที่ถูก: ${plain(st.o[st.a])}\nเฉลยเดิม: ${plain(st.why)}`;
+  try{const{text}=await sample(prompt,{onText:({text})=>{out.innerHTML=md(text);}});out.innerHTML=md(text);b.remove();}
+  catch(e){if(e&&HIDE.includes(e.code)){box.remove();if(e.code!=="not_granted"){sample=null;fabVis();}return;}out.innerHTML=esc(errMsg(e&&e.code));b.disabled=false;}
+}
+if(window.claude&&window.claude.use){window.claude.use("sample").then(s=>{if(!s)return;sample=s;fabVis();if(tcur!==null)renderStep();}).catch(()=>{});}
+/* ---------------- tutor engine ---------------- */
+const tv=$("#tutorView");
+const prog=store.get("oc0"+D.n+"-tutor",{done:{},last:null});
+let tcur=null,si=0,qs=null;
+function saveP(){store.set("oc0"+D.n+"-tutor",prog);}
+function doneCount(c){return L.filter(l=>l.c===c&&prog.done[l.k]).length;}
+function renderTutor(){
+  const total=L.filter(l=>prog.done[l.k]).length;
+  tv.innerHTML=`<div class="row" style="justify-content:space-between"><div class="vh"><p class="lede">ผ่านแล้ว ${total} / ${L.length} บท</p></div></div>
+  <div class="tlayout"><aside class="index" id="tIndex" aria-label="สารบัญ">
+    <button type="button" data-k="home" ${tcur===null?'aria-current="true"':""}><span class="dot" style="border-color:var(--hema);color:var(--hema)">⌂</span><span><span class="ti">หน้าแรก Tutor</span><span class="ts">ภาพรวมและวิธีเรียน</span></span></button>
+    ${CH.map((c,ci)=>`<h4>บทที่ ${D.n} · ${esc(c)}</h4>`+L.filter(l=>l.c===ci).map(l=>`<button type="button" data-k="${l.k}" ${tcur!==null&&L[tcur].k===l.k?'aria-current="true"':""}><span class="dot ${prog.done[l.k]?"done":""}">${prog.done[l.k]?"✓":""}</span><span><span class="ti">${l.k} ${esc(l.title)}</span><span class="ts">${esc(l.sub)}</span></span></button>`).join("")).join("")}
+  </aside><div id="tMain"></div></div>`;
+  $("#tIndex").onclick=e=>{const b=e.target.closest("[data-k]");if(!b)return;if(b.dataset.k==="home"){tcur=null;}else{tcur=L.findIndex(l=>l.k===b.dataset.k);si=0;}renderTutor();window.scrollTo({top:0});};
+  if(tcur===null)renderHome();else renderStep();
+}
+function renderHome(){
+  const nx=L.findIndex(l=>!prog.done[l.k]);
+  $("#tMain").innerHTML=`<div class="player"><div class="phead"><span class="k">เริ่มที่นี่</span><h3>ติวเตอร์ ${esc(D.th)}</h3></div><div class="pbody">
+    <div class="tutorline"><div class="av" aria-hidden="true">✦</div><div class="bubble"><p>สวัสดีครับ ผมจะพาเรียนบทที่ ${D.n} ทีละหัวข้อ แต่ละหัวข้ออธิบายสั้นๆ แล้วถามเช็คความเข้าใจ ตอบผิดครั้งแรกจะมีคำใบ้ จบแล้วไปสอบต่อได้เลย</p></div></div>
+    
+    <div class="row"><button class="btn pri" type="button" id="tStart">${nx<0?"ทบทวนตั้งแต่บทแรก":"เริ่ม "+L[nx].k+" "+esc(L[nx].title)} →</button>${Object.keys(prog.done).length?`<button class="btn" type="button" id="tReset">ล้างความคืบหน้า</button>`:""}</div>
+    <div class="chcards">${CH.map((c,ci)=>{const n=L.filter(l=>l.c===ci).length,d=doneCount(ci);return `<button type="button" data-c="${ci}"><span class="n">${ci+1}</span><b>${esc(c)}</b><span class="small muted">${d}/${n} บท</span><span class="bar"><i style="width:${d/n*100}%"></i></span></button>`;}).join("")}</div>
+  </div></div>`;
+  $("#tStart").onclick=()=>{tcur=nx<0?0:nx;si=0;renderTutor();};
+  const r=$("#tReset");if(r)r.onclick=()=>{prog.done={};saveP();renderTutor();};
+  $(".chcards").onclick=e=>{const b=e.target.closest("[data-c]");if(!b)return;tcur=L.findIndex(l=>l.c===+b.dataset.c);si=0;renderTutor();};
+}
+function renderStep(){
+  const les=L[tcur],st=les.steps[si],n=les.steps.length;
+  let body="";
+  if(st.t==="ex"){body=`<h3 style="font-size:20px">${st.h} ${SL(st.s)}</h3>${st.p.map(p=>`<p>${p}</p>`).join("")}`;}
+  else if(st.t==="sum"){body=`<div class="tutorline"><div class="av" aria-hidden="true">✓</div><div class="bubble"><b>สรุปบท ${les.k}</b><ul class="pts">${st.pts.map(p=>`<li>${p}</li>`).join("")}</ul></div></div>`;}
+  else{
+    if(!qs||qs.k!==les.k+"-"+si){qs={k:les.k+"-"+si,ord:shuffle([...st.o.keys()]),wrong:[],done:false};}
+    body=`<p class="qtxt">${st.q}</p><div class="opts" id="opts">${qs.ord.map((oi,j)=>`<button type="button" data-o="${oi}" class="${qs.done&&oi===st.a?"ok":qs.wrong.includes(oi)?"ng":""}" ${qs.done||qs.wrong.includes(oi)?"disabled":""}><span class="L">${LET[j]}</span><span>${st.o[oi]}</span></button>`).join("")}</div><div id="qfb" aria-live="polite"></div>`;
+  }
+  $("#tMain").innerHTML=`<div class="player"><div class="phead"><span class="k">บท ${les.k} · ขั้น ${si+1}/${n}</span><h3>${esc(les.title)}</h3><div class="pbar"><i style="width:${(si+1)/n*100}%"></i></div></div>
+  <div class="pbody">${body}</div>
+  <div class="pfoot"><button class="btn" type="button" id="tPrev" ${si===0?"disabled":""}>← ย้อน</button><button class="btn pri" type="button" id="tNext">${si===n-1?(tcur===L.length-1?"จบ Tutor → ไปสอบ":"หัวข้อถัดไป →"):"ถัดไป →"}</button></div></div>`;
+  if(st.t==="ex"&&st.anim!=null&&window.OK){try{$("#tMain .pbody").appendChild(OK.anim(D.ch,st.anim));}catch(e){}}
+  if(st.t==="q")wireQ(st);
+  $("#tPrev").onclick=()=>{si--;qs=null;renderStep();};
+  $("#tNext").onclick=()=>{
+    if(si<n-1){si++;qs=null;renderStep();return;}
+    prog.done[les.k]=true;prog.last=les.k;saveP();
+    if(tcur<L.length-1){tcur++;si=0;}else{tcur=null;qs=null;location.hash="exam";return;}
+    qs=null;renderTutor();window.scrollTo({top:0});
+  };
+  const nb=$("#tNext");if(st.t==="q"&&!qs.done)nb.disabled=true;
+}
+function wireQ(st){
+  const fb=$("#qfb");
+  if(qs.done)fb.innerHTML=`<p class="fb ok"><b>${qs.wrong.length===0?"ถูกต้อง":qs.wrong.length>=2?"เฉลย":"ถูกแล้ว"}</b> ${st.why} ${SL(st.s)}</p>`;
+  else if(qs.wrong.length===1)fb.innerHTML=`<p class="fb hint"><b>คำใบ้</b> ${st.hint}</p>`;
+  $$("#opts button").forEach(b=>b.onclick=()=>{
+    const oi=+b.dataset.o;
+    if(oi===st.a){qs.done=true;}
+    else{qs.wrong.push(oi);if(qs.wrong.length>=2)qs.done=true;}
+    renderStep();
+    if(qs.done&&qs.wrong.length&&sample){const box=document.createElement("div");box.className="aiask";box.innerHTML=`<button class="btn" type="button">ให้ติวเตอร์อธิบายอีกแบบ</button><div class="ans" hidden></div>`;$("#qfb").appendChild(box);$("button",box).onclick=()=>explainAgain(box,st,qs.wrong);}
+  });
+}
+window.M12.renderTutor=()=>{renderTutor();fabVis();};
+})();
+</script>
+<style id="hub-embed">html.embedded .modebar{display:none!important}html.embedded .tabs:has(#labNav[hidden]){display:none}html.embedded aside.index{top:calc(env(safe-area-inset-top,0px) + 12px);max-height:calc(100vh - 24px)}</style>
+<script src="xk2-bank-s07.js?v=2"></script><script src="exam-kit-10.js"></script>
+<script>(function(){function go(){if(!window.XK||!window.XK_BANK)return;XK.mount({host:"#examView",id:"s07",title:"Aromatics \u00b7 Benzene",bank:window.XK_BANK,accent:"#7A52B3",hide:[".tabs","#fab","#chat",".hero"]});}if(document.readyState==="loading")document.addEventListener("DOMContentLoaded",go);else go();})();</script>
+<script>window.HLK={"en": ["aromatic", "aromaticity", "Hückel", "4n + 2", "π cloud", "delocalized", "heterocyclic", "pyridine", "pyrrole", "imidazole", "furan", "thiophene", "cyclobutadiene", "cyclooctatetraene", "toluene", "phenol", "aniline", "anisole", "styrene", "benzaldehyde", "benzoic acid", "benzonitrile", "phenyl", "benzyl", "ortho", "meta", "para", "electrophilic aromatic substitution", "electrophile", "nucleophile", "carbocation", "arenium ion", "resonance", "halogenation", "nitration", "sulfonation", "Friedel–Crafts", "acylation", "alkylation", "Lewis acid", "nitronium", "acylium", "activating", "deactivating", "inductive", "oxonium"], "th": [], "css": ".slide{background:none!important;color:var(--muted)!important;opacity:.7;font:500 11px/1.5 var(--font-mono)!important;padding:0!important;margin-left:6px!important}\nheader.hero > .eyebrow,header.hero > h1,header.hero > .sub,header.hero .keyline > span{display:none!important}\nhtml.hub-exam header.hero{display:none!important}\nhtml.hub-exam footer,html.hub-exam .foot{display:none!important}"};</script><script src="hl-kit-3.js"></script>
+</body>
+</html>

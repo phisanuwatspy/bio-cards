@@ -1,0 +1,30 @@
+{
+ "name": "Orchem Mid · บท 01–08",
+ "short_name": "Orchem Mid",
+ "description": "Organic Chemistry บท 01–08 สำหรับสอบ Mid · ดู · Explore · Tutor · แผนที่ · สอบ",
+ "lang": "th",
+ "start_url": "./",
+ "scope": "./",
+ "display": "standalone",
+ "orientation": "any",
+ "background_color": "#F7F2EA",
+ "theme_color": "#7A3A1E",
+ "icons": [
+  {
+   "src": "om-icon-192.png",
+   "sizes": "192x192",
+   "type": "image/png"
+  },
+  {
+   "src": "om-icon-512.png",
+   "sizes": "512x512",
+   "type": "image/png"
+  },
+  {
+   "src": "om-icon-maskable-512.png",
+   "sizes": "512x512",
+   "type": "image/png",
+   "purpose": "maskable"
+  }
+ ]
+}

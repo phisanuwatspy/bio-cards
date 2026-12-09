@@ -1,0 +1,125 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+<script>(function(){try{var S=Storage.prototype;if(S.__ns)return;S.__ns=1;var P="ocmid:",g=S.getItem,s=S.setItem,r=S.removeItem;S.getItem=function(k){return g.call(this,P+k)};S.setItem=function(k,v){return s.call(this,P+k,v)};S.removeItem=function(k){return r.call(this,P+k)}}catch(e){}})();</script>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>เอกสาร · Orchem 01–07</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Thai+Looped:wght@400;500;600;700&display=swap">
+<style>
+:root{--bg:#F7F2EA;--surface:#FFFDF9;--sunk:#EFE6D8;--ink:#2A2420;--muted:#5E4E40;--line:#DCCDB9;--brand:#9A4F10;--soft:#F6E4D2;
+  --font:"IBM Plex Sans Thai Looped","Noto Sans Thai Looped",system-ui,sans-serif;
+  --st:env(safe-area-inset-top,0px);--sb:env(safe-area-inset-bottom,0px);--sl:env(safe-area-inset-left,0px);--sr:env(safe-area-inset-right,0px)}
+*{box-sizing:border-box;margin:0}
+html,body{height:100%}
+body{background:var(--bg);color:var(--ink);font:16px/1.6 var(--font);-webkit-text-size-adjust:100%}
+button,a,select{font:inherit;color:inherit}
+.hide{display:none!important}
+/* library */
+.lib{max-width:1100px;margin:0 auto;padding:calc(var(--st) + 22px) calc(var(--sr) + 18px) calc(var(--sb) + 28px) calc(var(--sl) + 18px)}
+.lib h1{font-size:26px;line-height:1.3}
+.lib .sub{color:var(--muted);margin:4px 0 18px}
+.lib h2{font-size:15px;color:var(--muted);font-weight:600;margin:22px 0 10px;letter-spacing:.02em}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:14px}
+.doc{display:flex;flex-direction:column;background:var(--surface);border:1px solid var(--line);border-radius:16px;overflow:hidden;text-align:left}
+.doc .th{display:block;width:100%;aspect-ratio:16/10;background:var(--sunk);border:0;padding:0;cursor:pointer;overflow:hidden}
+.doc .th img{width:100%;height:100%;object-fit:cover;object-position:top;display:block}
+.doc .bd{padding:10px 12px 12px;display:flex;flex-direction:column;gap:8px;flex:1}
+.doc b{font-size:15px;line-height:1.4;overflow-wrap:anywhere}
+.doc small{color:var(--muted);font-size:13px}
+.row{display:flex;gap:8px;flex-wrap:wrap;margin-top:auto}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:6px;min-height:40px;padding:8px 14px;border-radius:12px;border:1.5px solid var(--line);background:var(--surface);cursor:pointer;text-decoration:none;font-weight:600;font-size:14px}
+.btn.pri{background:var(--brand);border-color:var(--brand);color:#fff}
+/* viewer */
+.vw{position:fixed;inset:0;display:flex;flex-direction:column;background:#2A2420}
+.vbar{flex:none;display:flex;align-items:center;gap:8px;padding:calc(var(--st) + 10px) calc(var(--sr) + 12px) 10px calc(var(--sl) + 12px);background:var(--surface);border-bottom:1px solid var(--line)}
+.vbar .tt{flex:1;min-width:0;font-weight:600;font-size:15px;line-height:1.35;overflow-wrap:anywhere}
+.vbar select{min-height:40px;border-radius:12px;border:1.5px solid var(--line);background:var(--surface);padding:0 8px;font-weight:600}
+.pg{flex:1;min-height:0;overflow:auto;display:flex;align-items:flex-start;justify-content:center;padding:14px;-webkit-overflow-scrolling:touch}
+.pg img{max-width:100%;height:auto;background:#fff;border-radius:6px;box-shadow:0 10px 30px -12px rgba(0,0,0,.6)}
+.vnav{flex:none;display:flex;align-items:center;justify-content:center;gap:10px;padding:10px calc(var(--sr) + 12px) calc(var(--sb) + 10px) calc(var(--sl) + 12px);background:var(--surface);border-top:1px solid var(--line)}
+.vnav .n{min-width:96px;text-align:center;font-weight:600}
+.btn:disabled{opacity:.4;cursor:default}
+.hub .vbar{padding-top:calc(var(--st) + 18px)}.hub .lib{padding-top:calc(var(--st) + 24px)}
+@media (max-width:560px){.vbar .dl span{display:none}.grid{grid-template-columns:1fr 1fr}.doc b{font-size:14px}}
+</style>
+</head>
+<body>
+<section class="lib" id="lib">
+  <button class="btn hide" id="close" type="button" style="margin-bottom:12px">← กลับ</button>
+  <h1>เอกสาร 9 ไฟล์</h1>
+  <p class="sub">จากโฟลเดอร์ Mid › Document · กดที่ภาพเพื่อเปิดอ่านทีละหน้า หรือดาวน์โหลดไฟล์ PDF ต้นฉบับ</p>
+  <h2>เอกสารประกอบการสอน</h2><div class="grid" id="g1"></div>
+  <h2>สรุปเพิ่มเติม</h2><div class="grid" id="g2"></div>
+</section>
+<section class="vw hide" id="vw" aria-label="อ่านเอกสาร">
+  <div class="vbar">
+    <button class="btn" id="back" type="button">← <span id="backTx">เอกสารทั้งหมด</span></button>
+    <div class="tt" id="tt"></div>
+    <select id="sel" aria-label="เลือกหน้า"></select>
+    <a class="btn dl" id="dl" download><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M12 4v11m-5-5 5 5 5-5M5 20h14"/></svg><span>PDF</span></a>
+  </div>
+  <div class="pg" id="pg"><img id="img" alt=""></div>
+  <div class="vnav">
+    <button class="btn" id="prev" type="button" aria-label="หน้าก่อน">← ก่อน</button>
+    <span class="n" id="num"></span>
+    <button class="btn pri" id="next" type="button" aria-label="หน้าถัดไป">ถัดไป →</button>
+  </div>
+</section>
+<script>
+(function(){
+"use strict";
+const DOCS=[
+ {id:"c1",t:"1. บทนำอินทรีย์เคมี.pdf",n:100,g:1},
+ {id:"c2",t:"2. การจำแนกและการเรียกชื่อสารอินทรีย์.pdf",n:22,g:1},
+ {id:"c3",t:"3. ปฏิกิริยาของสารอินทรีย์.pdf",n:40,g:1},
+ {id:"c4",t:"4. Alkanes.pdf",n:35,g:1},
+ {id:"c5",t:"5. Alkenes.pdf",n:36,g:1},
+ {id:"c6",t:"6. Alkynes.pdf",n:23,g:1},
+ {id:"c7",t:"7. Aromatics, Benzene and its derivative.pdf",n:33,g:1},
+ {id:"s1",t:"Alkane Alkene Alkyne Aromatic.pdf",n:9,g:2,parts:[["s1-a",1,4],["s1-b",5,9]]},
+ {id:"s2",t:"ปฏิกิริยาของสารอินทรีย์.pdf",n:7,g:2}];
+const $=id=>document.getElementById(id);
+const esc=s=>String(s).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+const inHub=(()=>{try{return window.parent!==window&&typeof window.parent.__docClose==="function"}catch(e){return false}})();
+if(inHub){document.body.classList.add("hub");$("close").classList.remove("hide");$("close").onclick=()=>window.parent.__docClose();}
+const src=(d,p)=>`../orchem/docs/img/${d.id}/${p}.jpg`;
+const pname=(d,a,b)=>d.t.replace(/\.pdf$/i,"")+` (หน้า ${a}–${b}).pdf`;
+const dlLinks=d=>d.parts?d.parts.map(([f,a,b])=>`<a class="btn" href="../orchem/docs/pdf/${f}.pdf" download="${esc(pname(d,a,b))}">PDF หน้า ${a}–${b}</a>`).join(""):`<a class="btn" href="../orchem/docs/pdf/${d.id}.pdf" download="${esc(d.t)}">ดาวน์โหลด PDF</a>`;
+function setDl(){if(!D)return;let f=D.id,nm=D.t;if(D.parts){const x=D.parts.find(([,a,b])=>P>=a&&P<=b)||D.parts[0];f=x[0];nm=pname(D,x[1],x[2]);}$("dl").href=`../orchem/docs/pdf/${f}.pdf`;$("dl").setAttribute("download",nm);}
+[1,2].forEach(g=>{$("g"+g).innerHTML=DOCS.filter(d=>d.g===g).map(d=>`<div class="doc"><button class="th" type="button" data-open="${d.id}" aria-label="เปิด ${esc(d.t)}"><img loading="lazy" src="${src(d,1)}" alt=""></button><div class="bd"><b>${esc(d.t)}</b><small>${d.n} หน้า</small><div class="row"><button class="btn pri" type="button" data-open="${d.id}">เปิดอ่าน</button>${dlLinks(d)}</div></div></div>`).join("");});
+let D=null,P=1,fromLink=false;
+function show(id,p,push){
+  D=DOCS.find(d=>d.id===id);if(!D){lib();return;}
+  P=Math.min(Math.max(1,p|0||1),D.n);
+  $("lib").classList.add("hide");$("vw").classList.remove("hide");
+  $("tt").textContent=D.t;
+  $("sel").innerHTML=Array.from({length:D.n},(_,i)=>`<option value="${i+1}">หน้า ${i+1}</option>`).join("");
+  render();
+  if(push!==false)try{history.replaceState(null,"",`?f=${D.id}&p=${P}`)}catch(e){}
+}
+function render(){
+  $("img").src=src(D,P);$("img").alt=`${D.t} หน้า ${P}`;
+  setDl();$("sel").value=String(P);$("num").textContent=`${P} / ${D.n}`;
+  $("prev").disabled=P<=1;$("next").disabled=P>=D.n;$("pg").scrollTop=0;
+  [P-1,P+1].forEach(q=>{if(q>=1&&q<=D.n){const i=new Image();i.src=src(D,q);}});
+  try{history.replaceState(null,"",`?f=${D.id}&p=${P}`)}catch(e){}
+}
+function lib(){D=null;$("vw").classList.add("hide");$("lib").classList.remove("hide");try{history.replaceState(null,"","?")}catch(e){}}
+const step=k=>{if(!D)return;const q=P+k;if(q>=1&&q<=D.n){P=q;render();}};
+document.addEventListener("click",e=>{const b=e.target.closest("[data-open]");if(b){fromLink=false;$("backTx").textContent="เอกสารทั้งหมด";show(b.dataset.open,1);}});
+$("prev").onclick=()=>step(-1);$("next").onclick=()=>step(1);
+$("sel").onchange=e=>{P=+e.target.value;render();};
+$("back").onclick=()=>{if(fromLink&&inHub){window.parent.__docClose();}else lib();};
+addEventListener("keydown",e=>{if(!D)return;if(e.key==="ArrowRight")step(1);else if(e.key==="ArrowLeft")step(-1);else if(e.key==="Escape")$("back").click();});
+let x0=null;$("pg").addEventListener("touchstart",e=>{x0=e.touches.length===1?e.touches[0].clientX:null},{passive:true});
+$("pg").addEventListener("touchend",e=>{if(x0==null)return;const dx=e.changedTouches[0].clientX-x0;if(Math.abs(dx)>60)step(dx<0?1:-1);x0=null;},{passive:true});
+window.__open=(id,p)=>{fromLink=true;$("backTx").textContent=inHub?"กลับ":"เอกสารทั้งหมด";show(id,p);};
+const q=new URLSearchParams(location.search);
+if(q.get("f")){fromLink=true;$("backTx").textContent=inHub?"กลับ":"เอกสารทั้งหมด";show(q.get("f"),+q.get("p")||1);}
+})();
+</script>
+</body>
+</html>

@@ -102,6 +102,16 @@ Organic Chemistry บท 01–08 (Intro · Nomenclature · Reactions · Alkanes 
 - ป้ายเวอร์ชัน: ใน `orchem/index.html`
 - ติดตั้งเป็นแอปได้ (Add to Home Screen) · แก้แล้ว bump `VERSION` ใน `orchem/sw.js`
 
+## Orchem Mid 01–08 · เรียนครบในที่เดียว
+
+แอปแยกสำหรับสอบ Mid: Organic Chemistry บท 01–08 ชุดเดียวกับ `orchem/` ก่อนเพิ่มบท Final · คะแนนและความคืบหน้าแยกจาก `orchem/` (localStorage ขึ้นต้น `ocmid:`)
+
+เปิดใช้งาน: https://phisanuwatspy.github.io/bio-cards/orchem-mid/
+
+- สไลด์ต้นฉบับใช้ร่วมกับ `orchem/docs/` (ไม่ได้ copy ซ้ำ) — ถ้าย้ายหรือลบ `orchem/docs/` ต้องแก้ `orchem-mid/docs.html` ด้วย
+- ป้ายเวอร์ชัน: ใน `orchem-mid/index.html`
+- ติดตั้งเป็นแอปได้ (Add to Home Screen) · แก้แล้ว bump `VERSION` ใน `orchem-mid/sw.js` (cache prefix `ocmid-`)
+
 ## Genbio Lab · เรียนครบในที่เดียว
 
 ปฏิบัติการชีววิทยาทั่วไป บท 01 · 04 · 05 · 06 · 07 · 08 (Microscope · Diffusion & Osmosis · Enzyme · Photosynthesis · Cellular respiration · Genetic material) · 5 แท็บ ดู · Explore (+ ∞ It all connected) · Tutor · แผนที่ (TPAT1 · Mind map · Cognitive map) · สอบ (สอบจริง · ฝึกทำ · กริ๊ง) · บทละ 80 ข้อ
