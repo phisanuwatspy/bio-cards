@@ -3,7 +3,7 @@
 (function(){
 "use strict";
 const C=window.CH;if(!C)return;
-const VER="V.9 ธ.ค. 16:10";
+const VER="V.10 ธ.ค.";
 const $=(s,r)=>(r||document).querySelector(s),$$=(s,r)=>[...(r||document).querySelectorAll(s)];
 const ls={get(k){try{return localStorage.getItem(k)}catch(e){return null}},set(k,v){try{localStorage.setItem(k,v)}catch(e){}}};
 const esc=t=>String(t).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
@@ -58,37 +58,59 @@ function mode(m){
 let labDone=false;
 $$(".modebar [data-mode-go]").forEach(b=>b.addEventListener("click",()=>{const was=b.getAttribute("aria-selected")==="true";mode(b.dataset.modeGo);if(!was)scrollTo({top:0});}));
 
-/* ---------- Explore: สรุปกันตาย (KT data) ---------- */
+/* ---------- Explore: สรุปกันตาย (KT data v2: groups + tags) ---------- */
 function renderKT(el,D){
   if(!document.getElementById("ktcss")){const st=document.createElement("style");st.id="ktcss";st.textContent=`
 .ktcard .kt-s{color:var(--muted);font-size:14px;margin:0 0 12px}
-.ktcard .kt-bar{display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin-bottom:6px}
+.ktcard .kt-bar{display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin-bottom:10px}
 .ktcard .kt-n{margin-left:auto;font-size:14px;color:var(--muted)}
-.ktcard .kt-g{font-size:15px;color:var(--a);margin:16px 0 6px;padding-bottom:4px;border-bottom:1px solid var(--line)}
-.ktcard .kt-l{list-style:none;margin:0;padding:0}
-.ktcard .kt-i{display:flex;gap:10px;align-items:flex-start;padding:9px 0;border-bottom:1px dashed var(--line)}
+.ktcard .kt-nav{display:flex;gap:6px;overflow-x:auto;padding:2px 0 8px;margin-bottom:4px;scrollbar-width:none}
+.ktcard .kt-nav::-webkit-scrollbar{display:none}
+.ktcard .kt-nav button{flex:none;border:1px solid var(--line);background:var(--surface);color:var(--ink);border-radius:999px;padding:6px 12px;font:inherit;font-size:13px;cursor:pointer;white-space:nowrap}
+.ktcard .kt-nav button b{color:var(--a);margin-right:4px}
+.ktcard .kt-leg{display:flex;flex-wrap:wrap;gap:6px 10px;font-size:12px;color:var(--muted);margin:0 0 6px}
+.ktcard .kt-grp{margin-top:14px;border:1px solid var(--line);border-radius:14px;overflow:hidden;scroll-margin-top:12px}
+.ktcard .kt-gh{display:flex;align-items:center;gap:10px;width:100%;border:0;background:var(--a2);padding:11px 14px;font:inherit;text-align:left;cursor:pointer;color:var(--ink)}
+.ktcard .kt-gh .no{flex:none;width:26px;height:26px;border-radius:50%;background:var(--a);color:#fff;font-size:13px;font-weight:700;display:grid;place-items:center}
+.ktcard .kt-gh .tt{flex:1;min-width:0;font-weight:700;font-size:16px}
+.ktcard .kt-gh .ct{flex:none;font-size:12.5px;color:var(--muted)}
+.ktcard .kt-gh .ar{flex:none;transition:transform .2s;color:var(--muted)}
+.ktcard .kt-grp.fold .kt-gh .ar{transform:rotate(-90deg)}
+.ktcard .kt-grp.fold .kt-l{display:none}
+.ktcard .kt-grp.x .kt-gh{background:var(--bad-soft)}.ktcard .kt-grp.x .kt-gh .no{background:var(--bad)}
+.ktcard .kt-l{list-style:none;margin:0;padding:0 14px}
+.ktcard .kt-i{display:flex;gap:10px;align-items:flex-start;padding:10px 0;border-bottom:1px dashed var(--line)}
 .ktcard .kt-i:last-child{border-bottom:0}
 .ktcard .kt-t{flex:1;min-width:0;line-height:1.55}
 .ktcard .kt-q{display:block;font-size:15px}
-.ktcard .kt-a{display:block;font-size:15px;color:var(--ink)}
+.ktcard .tg{display:inline-block;font-size:11.5px;font-weight:600;padding:1px 7px;border-radius:6px;margin-right:6px;vertical-align:1px}
+.ktcard .tg.n{background:#E3EEF3;color:#1F5670}.ktcard .tg.m{background:#F3E7DF;color:#7A3F22}.ktcard .tg.r{background:#DCF2E7;color:#14704B}
+.ktcard .tg.w{background:#ECE7F6;color:#553D8F}.ktcard .tg.f{background:#FDF0D9;color:#8A5200}.ktcard .tg.x{background:#FBE0E1;color:#A82A30}
+.ktcard .kt-a{display:block;font-size:15px;color:var(--ink);margin-top:2px}
 .ktcard .kt-a b{color:var(--a)}
 .ktcard .kt-p{display:block;font-size:12px;color:var(--muted);margin-top:2px}
 .ktcard .kt-c{flex:none;width:40px;height:40px;border-radius:50%;border:1.5px solid var(--line);background:var(--surface);color:var(--muted);font-size:17px;cursor:pointer}
 .ktcard .kt-i.ok .kt-c{background:var(--ok);border-color:var(--ok);color:#fff}
 .ktcard .kt-i.ok .kt-q{color:var(--muted)}
-.ktcard.hide .kt-t{cursor:pointer}
 .ktcard .kt-ph{display:none}
+.ktcard.hide .kt-t{cursor:pointer}
 .ktcard.hide .kt-i:not(.open) .kt-a{display:none}
 .ktcard.hide .kt-i:not(.open) .kt-ph{display:block;margin-top:4px;padding:6px 10px;border-radius:8px;background:var(--sunk);color:var(--muted);font-size:13px}
 `;document.head.appendChild(st);}
-  const key=K+"kt";let ok={};try{ok=JSON.parse(ls.get(key)||"{}")}catch(e){}
+  const TG={n:"นิยาม",m:"วิธีทำ",r:"ผล",w:"ทำไม",f:"ตัวเลข/สูตร",x:"ระวัง"};
+  const key=K+"kt2";let ok={};try{ok=JSON.parse(ls.get(key)||"{}")}catch(e){}
+  let fold={};try{fold=JSON.parse(ls.get(K+"ktf")||"{}")}catch(e){}
   let hide=ls.get(K+"kth")==="1",n=0;
-  const body=D.g.map(([gt,arr])=>`<h4 class="kt-g">${esc(gt)}</h4><ul class="kt-l">${arr.map(([q,a,p])=>{const id=n++;return `<li class="kt-i${ok[id]?" ok":""}" data-i="${id}"><div class="kt-t"><b class="kt-q">${esc(q)}</b><span class="kt-a">${a}</span><span class="kt-ph">แตะเพื่อดูคำตอบ</span><small class="kt-p">${esc(p)}</small></div><button type="button" class="kt-c" aria-label="จำได้แล้ว" aria-pressed="${!!ok[id]}">✓</button></li>`}).join("")}</ul>`).join("");
-  el.innerHTML=`<h3 style="font-size:19px;margin-bottom:4px">สรุปกันตาย</h3><p class="kt-s">จุดที่น่าจะออกสอบ · จากคำถามท้ายการทดลองและตารางผลในคู่มือปี 69${D.note?" · "+esc(D.note):""}</p><div class="kt-bar"><button type="button" class="btn kt-h"></button><button type="button" class="btn kt-r">ล้าง ✓</button><span class="kt-n"></span></div>${body}`;
+  const used=new Set();D.g.forEach(g=>g.i.forEach(x=>used.add(x[0])));
+  const nav=D.g.map((g,gi)=>`<button type="button" data-gj="${gi}"><b>${gi+1}</b>${esc(g.t)}</button>`).join("");
+  const body=D.g.map((g,gi)=>{const isX=g.i.every(x=>x[0]==="x");return `<section class="kt-grp${isX?" x":""}${fold[gi]?" fold":""}" data-g="${gi}"><button type="button" class="kt-gh" aria-expanded="${!fold[gi]}"><span class="no">${isX?"!":gi+1}</span><span class="tt">${esc(g.t)}</span><span class="ct">${g.i.length} ข้อ</span><span class="ar">▾</span></button><ul class="kt-l">${g.i.map(([tg,q,a,p])=>{const id=n++;return `<li class="kt-i${ok[id]?" ok":""}" data-i="${id}"><div class="kt-t"><b class="kt-q"><span class="tg ${tg}">${TG[tg]||""}</span>${esc(q)}</b><span class="kt-a">${a}</span><span class="kt-ph">แตะเพื่อดูคำตอบ</span><small class="kt-p">${esc(p)}</small></div><button type="button" class="kt-c" aria-label="จำได้แล้ว" aria-pressed="${!!ok[id]}">✓</button></li>`}).join("")}</ul></section>`;}).join("");
+  el.innerHTML=`<h3 style="font-size:19px;margin-bottom:4px">สรุปกันตาย</h3><p class="kt-s">จุดที่น่าจะออกสอบ · จากคำถามท้ายการทดลองและตารางผลในคู่มือปี 69${D.note?" · "+esc(D.note):""}</p><div class="kt-bar"><button type="button" class="btn kt-h"></button><button type="button" class="btn kt-r">ล้าง ✓</button><span class="kt-n"></span></div><div class="kt-nav" role="navigation" aria-label="กลุ่ม">${nav}</div><div class="kt-leg"><span>ป้ายประเภท:</span>${[...used].map(t=>`<span><span class="tg ${t}">${TG[t]}</span></span>`).join("")}</div>${body}`;
   const sync=()=>{el.classList.toggle("hide",hide);$(".kt-h",el).textContent=hide?"แสดงคำตอบทั้งหมด":"ซ่อนคำตอบ (ทดสอบตัวเอง)";$(".kt-h",el).setAttribute("aria-pressed",String(hide));
     $(".kt-n",el).textContent=`จำได้ ${Object.keys(ok).filter(k=>ok[k]).length} / ${n}`;};
   sync();
   el.addEventListener("click",e=>{
+    const nj=e.target.closest("[data-gj]");if(nj){const s=$(`.kt-grp[data-g="${nj.dataset.gj}"]`,el);if(s){if(s.classList.contains("fold")){s.classList.remove("fold");delete fold[s.dataset.g];ls.set(K+"ktf",JSON.stringify(fold));$(".kt-gh",s).setAttribute("aria-expanded","true");}s.scrollIntoView({behavior:"smooth",block:"start"});}return;}
+    const gh=e.target.closest(".kt-gh");if(gh){const s=gh.parentElement;const f=s.classList.toggle("fold");if(f)fold[s.dataset.g]=1;else delete fold[s.dataset.g];ls.set(K+"ktf",JSON.stringify(fold));gh.setAttribute("aria-expanded",String(!f));return;}
     if(e.target.closest(".kt-h")){hide=!hide;ls.set(K+"kth",hide?"1":"0");$$(".kt-i.open",el).forEach(x=>x.classList.remove("open"));sync();return;}
     if(e.target.closest(".kt-r")){ok={};ls.set(key,"{}");$$(".kt-i",el).forEach(x=>{x.classList.remove("ok");$(".kt-c",x).setAttribute("aria-pressed","false")});sync();return;}
     const li=e.target.closest(".kt-i");if(!li)return;
