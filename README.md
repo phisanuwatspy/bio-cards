@@ -112,3 +112,14 @@ Organic Chemistry บท 01–08 (Intro · Nomenclature · Reactions · Alkanes 
 - แผนที่: `genbio-lab/maptab.html` · `genbio-lab/map/pN.html` · Mind map `genbio-lab/mm-data-gb1.js` · Cognitive map `genbio-lab/cog-data-gb1.js`
 - ป้ายเวอร์ชัน: `.ver` ใน `genbio-lab/index.html` และ `VER` ใน `genbio-lab/gb-kit-1.js`
 - ติดตั้งเป็นแอปได้ (Add to Home Screen) · แก้แล้ว bump `VERSION` ใน `genbio-lab/sw.js`
+
+## Biochem Final 6–14 · เรียนครบในที่เดียว
+
+ชีวเคมี Final บท 6–14 (Nucleic acid · DNA/RNA/Protein synthesis + Operon · Metabolism · CHO · Lipid · Amino acid · Nucleotide metabolism · Nutrition) · 4 แท็บ Explore · Tutor · Mind map · สอบ (สอบจริง · ฝึกทำ · กริ๊ง) · ⭐ ตามแนวข้อสอบปลายภาค
+
+เปิดใช้งาน: https://phisanuwatspy.github.io/bio-cards/biochem-final/
+
+- หน้าบท: `biochem-final/learn/bfNN.html` · เนื้อหา `bfNN-1.js` · ข้อสอบ `bank-bfNN-1.js` · engine `bf-kit-1.js` · `bf-1.css` · `exam-kit-8.js`
+- It all connected: `biochem-final/learn/connect-data-bf-1.js` · Mind map `biochem-final/mm-data-bf-1.js`
+- ป้ายเวอร์ชัน: `.ver` ใน `biochem-final/index.html` และ `BF_VER` ในหน้าบท
+- ติดตั้งเป็นแอปได้ (Add to Home Screen) · แก้แล้ว bump `VERSION` ใน `biochem-final/sw.js`
