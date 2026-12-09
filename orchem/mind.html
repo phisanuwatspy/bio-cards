@@ -57,7 +57,7 @@ svg{display:block;margin:auto}
 <div class="app">
   <div class="top">
     <div class="ttl"><small id="kick">MIND MAP</small><b id="ttl">Mind map</b></div>
-    <div class="seg" role="group" aria-label="ขอบเขต"><button type="button" id="vCh" aria-pressed="true">บทนี้</button><button type="button" id="vAll" aria-pressed="false">รวม 14 บท</button></div>
+    <div class="seg" role="group" aria-label="ขอบเขต"><button type="button" id="vCh" aria-pressed="true">บทนี้</button><button type="button" id="vAll" aria-pressed="false">รวม 8 บท</button></div>
     <div class="tools">
       <button type="button" class="btn" id="bBlank" aria-pressed="false">Blank-Sheet</button>
       <button type="button" class="btn" id="bNote" aria-pressed="false">แสดงคำอธิบาย</button>
@@ -70,11 +70,11 @@ svg{display:block;margin:auto}
   <div class="wrap" id="wrap"><svg id="svg" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Mind map"></svg><div class="hint" id="hint">แตะกิ่งเพื่อกาง/หุบ · แตะคำเพื่อดูคำอธิบาย</div></div>
 </div>
 <div class="panel" id="panel" hidden role="dialog" aria-live="polite"><button class="x" id="px" aria-label="ปิด">×</button><div id="pb"></div></div>
-<script src="mm-data-1.js?v=1"></script><script src="mm-data-2.js?v=1"></script>
+<script src="mm-data-1.js?v=1"></script>
 <script>
 (function(){
-const CHS=[["s01", "01", "Introduction", "#B23A2B"], ["s02", "02", "Nomenclature", "#B35210"], ["s03", "03", "Reactions", "#9A6A00"], ["s04", "04", "Alkanes", "#5F7A22"], ["s05", "05", "Alkenes", "#2F7A6E"], ["s06", "06", "Alkynes", "#3D6AA8"], ["s07", "07", "Aromatics", "#7A52B3"], ["s08", "Σ", "สรุปรวม", "#6B4A2E"], ["s09", "08", "Stereoisomers", "#A3324F"], ["s10", "09", "Alkyl halides", "#A4461B"], ["s11", "10", "Alcohol · Phenol · Ether", "#8A5A0A"], ["s12", "11", "Aldehydes & Ketones", "#2E6B4F"], ["s13", "12", "Carboxylic acids", "#2F5E8F"], ["s14", "13", "Amines", "#5B4A9E"]];
-const SRCF={s09:"8. Stereoisomer.pdf",s10:"9. Alkyl halides.pdf",s11:"10. Alcohol Phenol Ether.pdf",s12:"11. Aldehydes and Ketones.pdf",s13:"12. Carboxylic acid and derivatives.pdf",s14:"13. Amines.pdf",s01:"1. บทนำอินทรีย์เคมี.pdf",s02:"2. การจำแนกและการเรียกชื่อสารอินทรีย์.pdf",s03:"3. ปฏิกิริยาของสารอินทรีย์.pdf",s04:"4. Alkanes.pdf",s05:"5. Alkenes.pdf",s06:"6. Alkynes.pdf",s07:"7. Aromatics, Benzene and its derivative.pdf",s08:"โน้ตสรุปเพิ่มเติม (2 ไฟล์)"};
+const CHS=[["s01","01","Introduction","#B23A2B"],["s02","02","Nomenclature","#B35210"],["s03","03","Reactions","#9A6A00"],["s04","04","Alkanes","#5F7A22"],["s05","05","Alkenes","#2F7A6E"],["s06","06","Alkynes","#3D6AA8"],["s07","07","Aromatics","#7A52B3"],["s08","08","สรุปรวม","#6B4A2E"]];
+const SRCF={s01:"1. บทนำอินทรีย์เคมี.pdf",s02:"2. การจำแนกและการเรียกชื่อสารอินทรีย์.pdf",s03:"3. ปฏิกิริยาของสารอินทรีย์.pdf",s04:"4. Alkanes.pdf",s05:"5. Alkenes.pdf",s06:"6. Alkynes.pdf",s07:"7. Aromatics, Benzene and its derivative.pdf",s08:"โน้ตสรุปเพิ่มเติม (2 ไฟล์)"};
 /* branch colours: dark enough for text on white (contrast ≥ 4.5) */
 const BC=["#2B5A9A","#A83A5E","#327566","#86660F","#6748AE","#A85A1B","#5A7A2A","#894587","#B0412D","#2E6F8E"];
 const qs=new URLSearchParams(location.search);
@@ -103,7 +103,7 @@ function el(n,a,p){const e=document.createElementNS(NS,n);for(const k in a)e.set
 /* ---------- data model ---------- */
 function model(){
   if(view==="all"){
-    return {root:"Organic Chemistry",sub:"14 บท",color:"#B85A2E",b:CHS.map((c,i)=>{const m=MM[c[0]];return {id:c[0],label:c[1]+" · "+c[2],color:c[3],ch:c[0],kids:m.b.map(x=>({label:x[0],note:x[2].map(l=>l[0]).slice(0,4).join(" · "),ch:c[0],li:x[1]}))}})};
+    return {root:"Organic Chemistry",sub:"8 บท",color:"#B85A2E",b:CHS.map((c,i)=>{const m=MM[c[0]];return {id:c[0],label:c[1]+" · "+c[2],color:c[3],ch:c[0],kids:m.b.map(x=>({label:x[0],note:x[2].map(l=>l[0]).slice(0,4).join(" · "),ch:c[0],li:x[1]}))}})};
   }
   const m=MM[chId];
   return {root:m.root,sub:"บท "+ch[1],color:ch[3],b:m.b.map((x,i)=>({id:chId+"-"+i,label:x[0],li:x[1],color:BC[i%BC.length],ch:chId,kids:x[2].map(l=>({label:l[0],note:l[1],ch:chId,li:x[1]}))}))};
