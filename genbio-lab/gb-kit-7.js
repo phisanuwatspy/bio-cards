@@ -3,7 +3,7 @@
 (function(){
 "use strict";
 const C=window.CH;if(!C)return;
-const VER="V.10 ธ.ค.";
+const VER="V.10 ธ.ค. 00:55";
 const $=(s,r)=>(r||document).querySelector(s),$$=(s,r)=>[...(r||document).querySelectorAll(s)];
 const ls={get(k){try{return localStorage.getItem(k)}catch(e){return null}},set(k,v){try{localStorage.setItem(k,v)}catch(e){}}};
 const esc=t=>String(t).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
@@ -123,8 +123,21 @@ function renderKT(el,D){
 let topics=[],tcur0=0;
 function buildTopics(){
   const lv=$("#labView"),head=$(".lab-h",lv);
+  const EX=window.EXI||{},EXC=EX[C.id]||{};
+  const exiBox=d=>`<div class="exi"><div class="exi-h">หัวข้อนี้สื่ออะไร</div><div class="exi-r"><span class="exi-k">ใจความ</span><p>${d[0]}</p></div><div class="exi-r"><span class="exi-k">นึกภาพ</span><p>${d[1]}</p></div><div class="exi-r"><span class="exi-k">ลองทำ</span><p>${d[2]}</p></div></div>`;
+  if(!document.getElementById("exicss")){const st=document.createElement("style");st.id="exicss";st.textContent=`
+.exi{background:var(--a2);border-radius:14px;padding:12px 14px;margin:2px 0 16px}
+.exi-h{font-size:12.5px;font-weight:700;color:var(--a);margin-bottom:6px}
+.exi-r{display:grid;grid-template-columns:62px minmax(0,1fr);gap:8px;align-items:baseline;padding:4px 0}
+.exi-r+.exi-r{border-top:1px dashed var(--a3)}
+.exi-k{font-size:12px;font-weight:700;color:var(--muted)}
+.exi-r p{margin:0;font-size:15px;line-height:1.6;color:var(--ink)}
+.exi-r p b{color:var(--a)}
+@media(max-width:420px){.exi-r{grid-template-columns:1fr;gap:2px}}
+`;document.head.appendChild(st);}
+  $$(":scope>.card[id]",lv).forEach(c=>{const d=EXC[c.id];if(!d||$(".exi",c))return;const h=$("h3",c);if(h)h.insertAdjacentHTML("afterend",exiBox(d));else c.insertAdjacentHTML("afterbegin",exiBox(d));});
   let ktc=null;const KD=window.KT&&window.KT[C.id];
-  if(KD){ktc=document.createElement("div");ktc.className="card ktcard";lv.appendChild(ktc);try{renderKT(ktc,KD)}catch(e){console.error(e);ktc.remove();ktc=null;}}
+  if(KD){ktc=document.createElement("div");ktc.className="card ktcard";lv.appendChild(ktc);try{renderKT(ktc,KD);if(EX._kt){const h=$("h3",ktc);h&&h.insertAdjacentHTML("afterend",exiBox(EX._kt));}}catch(e){console.error(e);ktc.remove();ktc=null;}}
   let cxc=null;
   if(window.CX&&window.CXD&&window.CXD[C.id]){cxc=document.createElement("div");cxc.className="card cxcard";lv.appendChild(cxc);
     try{CX.render(cxc,window.CXD[C.id],{accent:C.accent,href:id=>"#"+id});}catch(e){console.error(e);cxc.remove();cxc=null;}
