@@ -36,12 +36,12 @@ iframe[hidden]{display:none}
 </div>
 <script>
 (function(){
-const PAL={s01:"#B23A2B",s02:"#B35210",s03:"#9A6A00",s04:"#5F7A22",s05:"#2F7A6E",s06:"#3D6AA8",s07:"#7A52B3",s08:"#6B4A2E"};
+const PAL={s01:"#B23A2B",s02:"#B35210",s03:"#9A6A00",s04:"#5F7A22",s05:"#2F7A6E",s06:"#3D6AA8",s07:"#7A52B3",s08:"#6B4A2E",s09:"#A3324F",s10:"#A4461B",s11:"#8A5A0A",s12:"#2E6B4F",s13:"#2F5E8F",s14:"#5B4A9E"};
 const q=new URLSearchParams(location.search);
 const c=(q.get("c")||"s01").toLowerCase(),lec=+(q.get("lec")||c.slice(1));
 document.documentElement.style.setProperty("--a",PAL[c]||"#B85A2E");
 const ls={get(k){try{return localStorage.getItem(k)}catch(e){return null}},set(k,v){try{localStorage.setItem(k,v)}catch(e){}}};
-const SRC={tpat:"map/p"+lec+".html?v=2",mind:"mind.html?v=1&c="+c,cog:"cog.html?v=1&c="+c};
+const SRC={tpat:"map/p"+lec+".html?v=3",mind:"mind.html?v=2&c="+c,cog:"cog.html?v=2&c="+c};
 const frames={},stage=document.getElementById("stage"),btns=[...document.querySelectorAll(".seg button")];
 let sub=q.get("s")||ls.get("oc-map-sub")||"tpat";if(!SRC[sub])sub="tpat";
 function show(s){sub=s;ls.set("oc-map-sub",s);

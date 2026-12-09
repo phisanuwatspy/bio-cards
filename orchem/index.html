@@ -11,7 +11,8 @@
 <link rel="manifest" href="manifest.webmanifest?v=2">
 <link rel="apple-touch-icon" sizes="180x180" href="oc-touch-180.png">
 <link rel="icon" type="image/png" sizes="192x192" href="oc-icon-192.png">
-<title>Orchem 01–07 · เรียนครบในที่เดียว</title>
+<title>Orchem 01–13 · เรียนครบในที่เดียว</title>
+<meta name="claude:search" content="แอปทบทวนเคมีอินทรีย์ 13 บท (Mid และ Final) สำหรับนักศึกษาเภสัชศาสตร์ เลือกบทแล้วสลับดูแอนิเมชัน Explore แบบโต้ตอบ Tutor ทีละขั้น แผนที่ความคิด และข้อสอบจับเวลา โทนอบอุ่น การ์ดสีประจำบท ครอบคลุม stereoisomer, alkyl halide, alcohol, aldehyde ketone, carboxylic acid และ amine">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Thai+Looped:wght@400;500;600;700&display=swap">
@@ -19,7 +20,7 @@
 :root{
   --bg:#F7F2EA; --surface:#FFFDF9; --ink:#2A2420; --muted:#7A6E64; --line:#E7DED2; --soft:#F0E8DC;
   --brand:#B85A2E; --brand-ink:#FFF8F2;
-  --c01:#B23A2B; --c02:#B35210; --c03:#9A6A00; --c04:#5F7A22; --c05:#2F7A6E; --c06:#3D6AA8; --c07:#7A52B3; --c08:#6B4A2E;
+  --c01:#B23A2B; --c02:#B35210; --c03:#9A6A00; --c04:#5F7A22; --c05:#2F7A6E; --c06:#3D6AA8; --c07:#7A52B3; --c08:#6B4A2E; --c09:#A3324F; --c10:#A4461B; --c11:#8A5A0A; --c12:#2E6B4F; --c13:#2F5E8F; --c14:#5B4A9E;
   --st:env(safe-area-inset-top,0px); --sb:env(safe-area-inset-bottom,0px); --sl:env(safe-area-inset-left,0px); --sr:env(safe-area-inset-right,0px);
   --ease:cubic-bezier(.22,1,.36,1);
   color-scheme:light;
@@ -138,10 +139,10 @@ main iframe[hidden]{display:none}
 </style>
 </head>
 <body>
-<div class="ver" aria-label="เวอร์ชัน">V.7 ธ.ค.</div>
+<div class="ver" aria-label="เวอร์ชัน">V.9 ธ.ค.</div>
 <section id="home" hidden>
   <div class="hin">
-    <div class="hd"><h1>เคมีอินทรีย์ บท 01–07 + สรุปรวม</h1><p>เลือกบทครั้งเดียว แล้วสลับ ดู · Explore · Tutor · แผนที่ · สอบ ได้ทันที</p></div>
+    <div class="hd"><h1>เคมีอินทรีย์ บท 01–13 · Mid + Final</h1><p>เลือกบทครั้งเดียว แล้วสลับ ดู · Explore · Tutor · แผนที่ · สอบ ได้ทันที</p></div>
     <button type="button" class="resume" id="resume" hidden></button>
     <div class="grid" id="grid"></div>
   </div>
@@ -173,7 +174,13 @@ const T=[
   {id:"s05",no:"05",lec:5,c:"--c05",sh:"Alkenes",th:"แอลคีน"},
   {id:"s06",no:"06",lec:6,c:"--c06",sh:"Alkynes",th:"แอลไคน์"},
   {id:"s07",no:"07",lec:7,c:"--c07",sh:"Aromatics",th:"อะโรมาติก · Benzene"},
-  {id:"s08",no:"08",lec:8,c:"--c08",sh:"สรุปรวม",th:"ทบทวนบท 3–6 ในที่เดียว"}
+  {id:"s08",no:"Σ",lec:8,c:"--c08",sh:"สรุปรวม Mid",th:"ทบทวนบท 3–6 ในที่เดียว"},
+  {id:"s09",no:"08",lec:9,c:"--c09",sh:"Stereoisomers",th:"สเตอริโอไอโซเมอร์ · R/S"},
+  {id:"s10",no:"09",lec:10,c:"--c10",sh:"Alkyl halides",th:"แอลคิลเฮไลด์ · SN1 SN2 E1 E2"},
+  {id:"s11",no:"10",lec:11,c:"--c11",sh:"Alcohol · Phenol · Ether",th:"แอลกอฮอล์ ฟีนอล อีเทอร์"},
+  {id:"s12",no:"11",lec:12,c:"--c12",sh:"Aldehydes & Ketones",th:"แอลดีไฮด์และคีโตน · C=O"},
+  {id:"s13",no:"12",lec:13,c:"--c13",sh:"Carboxylic acids",th:"กรดคาร์บอกซิลิกและอนุพันธ์"},
+  {id:"s14",no:"13",lec:14,c:"--c14",sh:"Amines",th:"เอมีน · เบสอินทรีย์"}
 ];
 const IC={
   watch:'<circle cx="12" cy="12" r="9"/><path d="M10 8.5v7l6-3.5z"/>',
@@ -264,10 +271,16 @@ const MODE={
   s05:{sel:".modebar button[data-mode-go]",m:e=>e.dataset.modeGo},
   s06:{sel:".modebar button[data-mode-go]",m:e=>e.dataset.modeGo},
   s07:{sel:".modebar button[data-mode-go]",m:e=>e.dataset.modeGo},
-  s08:{sel:".modebar button[data-mode-go]",m:e=>e.dataset.modeGo}
+  s08:{sel:".modebar button[data-mode-go]",m:e=>e.dataset.modeGo},
+  s09:{sel:".modebar button[data-mode-go]",m:e=>e.dataset.modeGo},
+  s10:{sel:".modebar button[data-mode-go]",m:e=>e.dataset.modeGo},
+  s11:{sel:".modebar button[data-mode-go]",m:e=>e.dataset.modeGo},
+  s12:{sel:".modebar button[data-mode-go]",m:e=>e.dataset.modeGo},
+  s13:{sel:".modebar button[data-mode-go]",m:e=>e.dataset.modeGo},
+  s14:{sel:".modebar button[data-mode-go]",m:e=>e.dataset.modeGo}
 };
 const kind=k=>LEARN[k]?"learn":k;
-function srcFor(k,t){return k==="learn"?"learn/"+t.id+".html?v=4":k==="watch"?"watch.html?v=2&lec="+t.lec:"maptab.html?v=1&c="+t.id+"&lec="+t.lec;}
+function srcFor(k,t){return k==="learn"?"learn/"+t.id+".html?v=4":k==="watch"?"watch.html?v=3&lec="+t.lec:"maptab.html?v=2&c="+t.id+"&lec="+t.lec;}
 function frame(k){
   if(frames[k])return frames[k];
   const t=byId(cur),f=document.createElement("iframe");
@@ -339,9 +352,9 @@ function showOverview(){
   const f=document.createElement("iframe");f.className="ld";f.title="แผนที่รวม";f.setAttribute("allow","fullscreen");
   f.addEventListener("load",()=>{f.classList.remove("ld");loading.hidden=true;});
   f.src="map/p0.html";stage.appendChild(f);frames.over=f;loading.hidden=false;
-  document.title="แผนที่รวม · Orchem 01–07";
+  document.title="แผนที่รวม · Orchem 01–13";
 }
-function showHome(){dropFrames();cur=null;tab=null;study.hidden=true;home.hidden=false;renderHome();document.title="Orchem 01–07 · เรียนครบในที่เดียว";}
+function showHome(){dropFrames();cur=null;tab=null;study.hidden=true;home.hidden=false;renderHome();document.title="Orchem 01–13 · เรียนครบในที่เดียว";}
 // map pages call parent.__show(i): i = chapter index → open its map, null → overview list
 window.__doc=(f,p)=>{const o=$("docOv"),fr=$("docFr");const want="docs.html"+(f?"?f="+encodeURIComponent(f)+"&p="+(p||1):"");
   if(!o.hidden&&f&&fr.contentWindow&&fr.contentWindow.__open){fr.contentWindow.__open(f,p);return;}
