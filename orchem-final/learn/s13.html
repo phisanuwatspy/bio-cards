@@ -493,7 +493,7 @@ svg text{font-family:var(--font-body)}
 .slide{white-space:normal!important;font-family:var(--font-body)!important}
 a.slide{text-decoration:underline;text-decoration-style:dotted;text-underline-offset:3px;cursor:pointer}
 </style>
-<script src="connect-data-2.js"></script><script src="connect-1.js"></script>
+<script src="must-1.js?v=1"></script><script src="connect-data-2.js"></script><script src="connect-1.js"></script>
 </head>
 <body>
 <div class="wrap">
@@ -542,11 +542,11 @@ document.addEventListener("click",e=>{const a=e.target.closest("[data-doc]");if(
 const WARN=t=>`<p class="warnbox"><b>⚠ ข้อควรรู้</b> ${t}</p>`;
 const KEY="oc0"+D.n+"-";
 window.M12={$,$$,esc,store,SL,EX};
-const LABS=D.secs.map(s=>({id:s.id,t:s.t}));if(window.CXD&&CXD["s13"])LABS.push({id:"conn",t:"It all connected",cx:1});
+const LABS=D.secs.map(s=>({id:s.id,t:s.t}));if(window.MUST&&MUST["s13"])LABS.push({id:"must",t:"สรุปกันตาย",mk:"★"});if(window.CXD&&CXD["s13"])LABS.push({id:"conn",t:"It all connected",cx:1});
 const labNav=$("#labNav"), labView=$("#labView");
-labNav.innerHTML=LABS.map((l,i)=>`<button type="button" class="chip" role="tab" data-lab="${l.id}" aria-selected="false"><b>${l.cx?"∞":i+1}</b>${esc(l.t)}</button>`).join("");
+labNav.innerHTML=LABS.map((l,i)=>`<button type="button" class="chip" role="tab" data-lab="${l.id}" aria-selected="false"><b>${l.cx?"∞":l.mk||i+1}</b>${esc(l.t)}</button>`).join("");
 labNav.addEventListener("click",e=>{const b=e.target.closest("[data-lab]");if(b)location.hash="lab-"+b.dataset.lab;});
-const built={};let labCur=null;const BUILD={};BUILD.conn=el=>CX.render(el,CXD["s13"],{accent:"#2F5E8F",href:id=>"#lab-"+id});
+const built={};let labCur=null;const BUILD={};BUILD.must=el=>MUSTR(el,"s13","#2F5E8F");BUILD.conn=el=>CX.render(el,CXD["s13"],{accent:"#2F5E8F",href:id=>"#lab-"+id});
 function showLab(id){
   if(!LABS.some(l=>l.id===id))id=store.get(KEY+"lab",LABS[0].id)||LABS[0].id;
   if(!LABS.some(l=>l.id===id))id=LABS[0].id;
