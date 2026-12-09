@@ -90,7 +90,7 @@ Anatomy & Physiology บท 1–9 (Homeostasis · Cell Structure · Membrane Tra
 - ป้ายเวอร์ชัน: `.ver` ใน `ap/index.html` และ `VER` ใน `ap/ap-kit-10.js`
 - ติดตั้งเป็นแอปได้ (Add to Home Screen) · แก้แล้ว bump `VERSION` ใน `ap/sw.js`
 
-## Orchem 01–08 · เรียนครบในที่เดียว
+## Orchem 01–07 · เรียนครบในที่เดียว
 
 Organic Chemistry บท 01–08 (Intro · Nomenclature · Reactions · Alkanes · Alkenes · Alkynes · Aromatics · สรุปรวม) · 5 แท็บ ดู · Explore (+ ∞ It all connected) · Tutor · แผนที่ (TPAT1 · Mind map · Cognitive map) · สอบ (สอบจริง · ฝึกทำ · กริ๊ง · ดูประวัติย้อนหลัง) · เปิดดูสไลด์ต้นฉบับ (`docs.html`)
 
@@ -111,6 +111,17 @@ Organic Chemistry บท 01–08 (Intro · Nomenclature · Reactions · Alkanes 
 - สไลด์ต้นฉบับใช้ร่วมกับ `orchem/docs/` (ไม่ได้ copy ซ้ำ) — ถ้าย้ายหรือลบ `orchem/docs/` ต้องแก้ `orchem-mid/docs.html` ด้วย
 - ป้ายเวอร์ชัน: ใน `orchem-mid/index.html`
 - ติดตั้งเป็นแอปได้ (Add to Home Screen) · แก้แล้ว bump `VERSION` ใน `orchem-mid/sw.js` (cache prefix `ocmid-`)
+
+## Orchem Final 08–13 · เรียนครบในที่เดียว
+
+แอปแยกสำหรับสอบ Final: Organic Chemistry บท 08–13 (Stereoisomers · Alkyl halides · Alcohols · Aldehydes & Ketones · Carboxylic acids · Amines)
+
+เปิดใช้งาน: https://phisanuwatspy.github.io/bio-cards/orchem-final/
+
+- หน้าบท: `orchem-final/learn/s09–s14.html` (= บท 08–13) · ข้อสอบ `orchem-final/learn/xk2-bank-sNN.js` · engine `exam-kit-10.js` · โมเลกุล/แอนิเมชัน `orgo-kit-3.js`
+- It all connected: `orchem-final/learn/connect-data-2.js` · Mind map `orchem-final/mm-data-2.js` · Cognitive map `orchem-final/cog-data-3.js`
+- ป้ายเวอร์ชัน: ใน `orchem-final/index.html`
+- ติดตั้งเป็นแอปได้ (Add to Home Screen) · แก้แล้ว bump `VERSION` ใน `orchem-final/sw.js` (cache prefix `ocf-`)
 
 ## Genbio Lab · เรียนครบในที่เดียว
 
