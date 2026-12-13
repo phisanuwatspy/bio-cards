@@ -1,9 +1,9 @@
-/* A&P chapter kit v10 (Bio 07–13 layout): builds hero + mode bar + Explore / Tutor views from window.CH.
+/* A&P chapter kit v11 (+ หัวข้อนี้บอกอะไร · ★ สรุปกันตาย) (Bio 07–13 layout): builds hero + mode bar + Explore / Tutor views from window.CH.
    Exam is mounted separately by exam-kit (XK.mount on #examView). */
 (function(){
 "use strict";
 const C=window.CH;if(!C)return;
-const VER="V.7 ธ.ค. 23:55";
+const VER="V.13 ธ.ค.";
 const $=(s,r)=>(r||document).querySelector(s),$$=(s,r)=>[...(r||document).querySelectorAll(s)];
 const ls={get(k){try{return localStorage.getItem(k)}catch(e){return null}},set(k,v){try{localStorage.setItem(k,v)}catch(e){}}};
 const esc=t=>String(t).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
@@ -34,6 +34,16 @@ wrap.innerHTML=`
 <p class="foot">อ้างอิงเนื้อหา: ไฟล์ ${SRC_FILE} · Anatomy &amp; Physiology บท ${C.no} · คณะเภสัชศาสตร์ มหาวิทยาลัยสยาม</p>`;
 document.body.prepend(wrap);
 const K="ap-"+C.id+"-";
+const IXCSS=`
+.ix{--ixa:var(--ix,#7a5);display:grid;gap:0;margin:12px 0 18px;border:1px solid color-mix(in srgb,var(--ixa) 28%,transparent);border-left:4px solid var(--ixa);border-radius:14px;background:color-mix(in srgb,var(--ixa) 5%,transparent);overflow:hidden;text-align:left;line-height:1.6}
+.ix *{box-sizing:border-box}
+.ix-r{display:grid;grid-template-columns:120px minmax(0,1fr);gap:12px;align-items:baseline;padding:10px 16px;border-top:1px solid color-mix(in srgb,var(--ixa) 14%,transparent)}
+.ix-r:first-child{border-top:0}
+.ix-k{font-size:13px;font-weight:700;letter-spacing:.01em;color:color-mix(in srgb,var(--ixa) 85%,#000)}
+.ix-t{margin:0;font-size:15.5px;overflow-wrap:anywhere}
+.ix-r.goal .ix-t{font-weight:600}
+@media (max-width:560px){.ix-r{grid-template-columns:1fr;gap:2px;padding:9px 13px}.ix-t{font-size:15px}}
+`;
 
 /* ---------- Motion ---------- */
 const RMQ=window.matchMedia?matchMedia("(prefers-reduced-motion: reduce)").matches:false;
@@ -67,10 +77,19 @@ function buildTopics(){
     try{CX.render(cxc,window.CXD[C.id],{accent:C.accent,href:id=>"#"+id});}catch(e){console.error(e);cxc.remove();cxc=null;}
     if(cxc)cxc.addEventListener("click",e=>{const a=e.target.closest("a[href^='#t']");if(!a)return;e.preventDefault();const i=+a.getAttribute("href").slice(2);if(!(i>=0&&i<L.length))return;
       cur=i;si=0;ans={};ls.set(K+"les",cur);renderTutor();mode("tutor");scrollTo({top:0});});}
+  let crc=null;
+  if(window.CRAM&&window.CRD&&window.CRD[C.id]){crc=document.createElement("div");crc.className="card crcard";lv.appendChild(crc);
+    try{CRAM.render(crc,window.CRD[C.id],{accent:C.accent,key:"ap-kt3-"+C.id});}catch(e){console.error(e);crc.remove();crc=null;}}
   topics=$$(":scope>.card",lv);if(!topics.length)return;
+  /* หัวข้อนี้บอกอะไร */
+  const IX=window.IXD&&window.IXD[C.id];
+  if(IX){if(!document.getElementById("ix-css")){const st=document.createElement("style");st.id="ix-css";st.textContent=IXCSS;document.head.appendChild(st);}
+    topics.forEach((c,i)=>{const d=IX[i];if(!d||c===cxc||c===crc||$(".ix",c))return;const el=document.createElement("div");el.className="ix";el.setAttribute("role","note");el.style.setProperty("--ix",C.accent);
+      el.innerHTML=`<div class="ix-r goal"><span class="ix-k">หัวข้อนี้บอกอะไร</span><p class="ix-t">${esc(d[0])}</p></div><div class="ix-r"><span class="ix-k">นึกภาพแบบนี้</span><p class="ix-t">${esc(d[1])}</p></div>${d[2]?`<div class="ix-r"><span class="ix-k">เชื่อมกับ</span><p class="ix-t">${esc(d[2])}</p></div>`:""}`;
+      const h=$(":scope>h3",c)||$(":scope>h2",c);if(h)h.insertAdjacentElement("afterend",el);else c.insertBefore(el,c.firstChild);});}
   const hname=head?($("h2",head)||head).textContent.replace(/^ลองเล่น[:：]\s*/,"").trim():"";
-  const names=topics.map((c,i)=>{const h=$("h3,h2",c);let t=h?h.textContent.replace(/^\s*\d+\s*[·.]\s*/,"").trim():"";if(!t)t=i===0&&hname?hname:"หัวข้อ "+(i+1);if(c===cxc)t="It all connected";return t;});
-  labNav.innerHTML=names.map((t,i)=>`<button type="button" class="chip" role="tab" data-t="${i}" aria-selected="false"><b>${topics[i]===cxc?"∞":i+1}</b>${esc(t)}</button>`).join("");
+  const names=topics.map((c,i)=>{const h=$("h3,h2",c);let t=h?h.textContent.replace(/^\s*\d+\s*[·.]\s*/,"").trim():"";if(!t)t=i===0&&hname?hname:"หัวข้อ "+(i+1);if(c===cxc)t="It all connected";if(c===crc)t="สรุปกันตาย";return t;});
+  labNav.innerHTML=names.map((t,i)=>`<button type="button" class="chip" role="tab" data-t="${i}" aria-selected="false"><b>${topics[i]===cxc?"∞":topics[i]===crc?"★":i+1}</b>${esc(t)}</button>`).join("");
   const pg=document.createElement("div");pg.className="lpager";lv.appendChild(pg);
   function show(i,scroll){
     tcur0=Math.max(0,Math.min(topics.length-1,i));ls.set(K+"topic",tcur0);

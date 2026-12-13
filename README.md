@@ -84,10 +84,11 @@ Anatomy & Physiology บท 1–9 (Homeostasis · Cell Structure · Membrane Tra
 
 เปิดใช้งาน: https://phisanuwatspy.github.io/bio-cards/ap/
 
-- หน้าบท: `ap/cNN-x10.html` · เนื้อหา+ข้อสอบ `ap/cNN-2.js` (บท 06: `cNN-3.js`) + `ap/cNN-add2.js` · engine `ap/ap-kit-10.js` · `ap/ap-3.css` · `ap/exam-kit-8.js`
-- แผนที่: `ap/maptab.html` · `ap/map/pN.html` · Mind map `ap/mm-data-*.js` · Cognitive map `ap/cog-data-*.js`
+- หน้าบท: `ap/cNN-x11.html` · เนื้อหา+ข้อสอบ `ap/cNN-2.js` (บท 06: `cNN-3.js`) + `ap/cNN-add2.js` · engine `ap/ap-kit-11.js` · `ap/ap-4.css` · `ap/exam-kit-9.js` (กริ๊ง + ประวัติสอบย้อนหลัง)
+- แผนที่: `ap/maptab.html` · `ap/map/pN.html` · Mind map 3 ระดับ `ap/mm-data-ap-*.js` · Cognitive map `ap/cog-data-*.js`
 - ∞ It all connected (หัวข้อสุดท้ายใน Explore): ข้อมูล `ap/connect-data-ap-1.js` · engine `ap/connect-1.js` (เหมือน biochem)
-- ป้ายเวอร์ชัน: `.ver` ใน `ap/index.html` และ `VER` ใน `ap/ap-kit-10.js`
+- ★ สรุปกันตาย (หัวข้อสุดท้าย): `ap/cram-data-ap-1.js` · `ap/cram-3.js` · กล่อง หัวข้อนี้บอกอะไร: `ap/intro-data-ap-1.js`
+- ป้ายเวอร์ชัน: `.ver` ใน `ap/index.html` และ `VER` ใน `ap/ap-kit-11.js`
 - ติดตั้งเป็นแอปได้ (Add to Home Screen) · แก้แล้ว bump `VERSION` ใน `ap/sw.js`
 
 ## Orchem 01–07 · เรียนครบในที่เดียว

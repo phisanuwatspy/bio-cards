@@ -1,4 +1,4 @@
-/* Shared Exam kit for A&P 01–09 · one layout for every chapter · modes: real / prac / ring (กริ๊ง)
+/* A&P build: SRC_FILE line + phone mode row. Shared Exam kit for Slide 07–13 · one layout for every chapter · modes: real / prac / ring (กริ๊ง)
    XK.mount({host, id, title, bank:[{sec,q,o,a,e,s,t,fig,fixed}], accent, hide:[selectors]}) */
 (function(){
 "use strict";
@@ -92,6 +92,15 @@ const CSS=`
 .xk .xk-src{display:block;margin-top:6px;font:500 12px/1.45 system-ui,sans-serif;color:#8f8b9c;letter-spacing:.01em}
 .xk .xk-why{font-size:14.5px;background:var(--bg2);border-radius:10px;padding:9px 12px;line-height:1.6}
 .xk .xk-big{font-size:clamp(42px,9vw,58px);font-weight:700;line-height:1;font-variant-numeric:tabular-nums}
+.xk .xk-hrow{all:unset;box-sizing:border-box;cursor:pointer;padding:9px 10px;border-radius:12px;transition:background .15s}
+.xk .xk-hrow:hover,.xk .xk-hrow:focus-visible{background:var(--a2)}
+.xk .xk-hrow[aria-disabled="true"]{cursor:default;opacity:.55}
+.xk .xk-hrow span:first-child{font-size:13.5px;line-height:1.35}
+.xk .xk-hchip{all:unset;cursor:pointer;background:var(--a2);border-radius:999px;padding:4px 11px;display:inline-flex;align-items:baseline;gap:5px;white-space:nowrap;color:var(--ink)}
+.xk .xk-hchip b{font-size:14.5px;line-height:1.4;font-variant-numeric:tabular-nums}
+.xk .xk-hchip span{font-size:12.5px;line-height:1.4;color:var(--a)}
+.xk .xk-hchip:focus-visible{outline:2px solid var(--a);outline-offset:2px}
+@media (max-width:640px){.xk .xk-hchip{padding:2px 8px}.xk .xk-hchip b{font-size:12.5px}.xk .xk-hchip span{font-size:11.5px}}
 .xk .xk-chrow{display:grid;grid-template-columns:minmax(110px,38%) 1fr 54px;gap:10px;align-items:center;font-size:14px}
 .xk .xk-chrow i{display:block;height:8px;border-radius:4px;background:var(--a)}
 .xk .xk-chrow .xk-bar2{height:8px;background:var(--bg2);border-radius:4px;overflow:hidden}
@@ -272,7 +281,7 @@ function mount(opt){
     const pool=poolOf(cfg.type).length;
     if(cfg.n!==0&&cfg.n>pool)cfg.n=0;
     const n=cfg.n?Math.min(cfg.n,pool):pool,mins=Math.round(n*per(cfg.type)/60);
-    root.innerHTML=`<div class="xk-in xk-head"><h2 class="xk-h">ข้อสอบ ${esc(opt.title)}</h2><div class="xk-stats"><div><b>${B.length}</b><span>ข้อ</span></div><div><span>สูงสุด</span><b>${best==null?"–":best+"%"}</b></div><div><span>ทำแล้ว</span><b>${hist.length}</b><span>ครั้ง</span></div></div></div>
+    root.innerHTML=`<div class="xk-in xk-head"><h2 class="xk-h">ข้อสอบ ${esc(opt.title)}</h2><div class="xk-stats"><div><b>${B.length}</b><span>ข้อ</span></div><div><span>สูงสุด</span><b>${best==null?"–":best+"%"}</b></div><button type="button" class="xk-hchip" id="xkHistC"><span>ทำแล้ว</span><b>${hist.length}</b><span>ครั้ง ›</span></button></div></div>
     ${resumable?`<div class="xk-card xk-resume xk-sum"><div><b>มีข้อสอบที่ทำค้างไว้</b><span>${saved.qs.length} ข้อ · ${TY[saved.cfg.type]} · ตอบแล้ว ${Object.keys(saved.ans).length} ข้อ</span></div><div class="xk-row"><button type="button" class="xk-btn" id="xkDrop">ทิ้งชุดนี้</button><button type="button" class="xk-btn xk-pri" id="xkResume">ทำต่อ →</button></div></div>`:""}
     <p class="xk-lab">ประเภทข้อสอบ</p>
     <div class="xk-opts xk-o3" id="xkT">
@@ -295,10 +304,11 @@ function mount(opt){
     <div class="xk-row"><button type="button" class="xk-btn" id="xkBellT">🔔 ทดลองเสียงกริ๊ง</button><span style="font-size:12.5px;color:var(--mut)">iPhone ต้องปิดโหมดเงียบจึงจะได้ยิน</span></div>`:""}
     <div class="xk-card xk-sum"><div><b>${n} ข้อ · ${TY[cfg.type]==="ผสม"?"ผสมทุกแบบ":TY[cfg.type]} · ${mlbl(cfg,mins)}</b></div><button type="button" class="xk-btn xk-pri xk-lg" id="xkGo">เริ่มสอบ →</button></div>
     <div class="xk-gostick"><div>${n} ข้อ · ${TY[cfg.type]==="ผสม"?"ผสมทุกแบบ":TY[cfg.type]}<span>${mlbl(cfg,mins)}</span></div><button type="button" class="xk-btn xk-pri" id="xkGo2">เริ่มสอบ →</button></div>
-    ${hist.length?`<div class="xk-card xk-hist" style="display:grid;gap:8px"><b>ประวัติการสอบ</b>${hist.slice(0,5).map(h=>`<div class="xk-chrow"><span>${esc(h.d)} · ${esc(h.ty)}${h.m==="prac"?" · ฝึก":h.m==="ring"?" · กริ๊ง":""}</span><span class="xk-bar2"><i style="width:${h.p}%"></i></span><span>${h.s}/${h.n}</span></div>`).join("")}</div>`:""}`;
+    ${hist.length?`<div class="xk-card xk-hist" style="display:grid;gap:4px"><div class="xk-row" style="justify-content:space-between"><b>ประวัติการสอบ</b><button type="button" class="xk-btn" id="xkHistAll">ดูทั้งหมด ${hist.length} ครั้ง →</button></div><div id="xkHL" style="display:grid;gap:4px">${hist.slice(0,5).map(histRow).join("")}</div><p style="font-size:12.5px;color:var(--mut)">แตะแถวเพื่อดูคำตอบและเฉลยทุกข้อ</p></div>`:""}`;
     const pick=(id,key,attr,num)=>$(id).addEventListener("click",e=>{const b=e.target.closest(`[data-${attr}]`);if(!b||b.getAttribute("aria-disabled")==="true")return;cfg[key]=num?+b.dataset[attr]:b.dataset[attr];if(key==="type"){const p=poolOf(cfg.type).length;if(cfg.n&&cfg.n>=p)cfg.n=0;}st.set(K+"cfg",cfg);const sc=scEl(),y=sc.scrollTop;setup();sc.scrollTop=y;});
     pick("#xkT","type","t",false);pick("#xkN","n","n",true);pick("#xkM","mode","m",false);if($("#xkS"))pick("#xkS","sec","s",true);if($("#xkBellT"))$("#xkBellT").onclick=bell;
     $("#xkGo").onclick=$("#xkGo2").onclick=()=>{if(cfg.mode==="ring")audioOn();start(Object.assign({},cfg));};
+    $("#xkHistC").onclick=histList;if($("#xkHistAll"))$("#xkHistAll").onclick=histList;if($("#xkHL"))$("#xkHL").onclick=e=>{const b=e.target.closest("[data-h]");if(b)openHist(+b.dataset.h);};
     if(resumable){$("#xkResume").onclick=()=>{E=saved;run();};$("#xkDrop").onclick=()=>{if(saved.seenBefore)st.set(K+"seen",saved.seenBefore);st.set(K+"run",null);setup();};}
   }
 
@@ -391,37 +401,78 @@ function mount(opt){
   /* ---------------- result ---------------- */
   function finish(timeout){
     clearInterval(tick);E.done=true;
-    const n=E.qs.length,c=E.cfg;let s=0;const bySec={},byTy={};
-    E.qs.forEach((it,k)=>{const q=B[it.i],ok=same(E.ans[k],q.a);if(ok)s++;
+    const n=E.qs.length,c=E.cfg;let s=0;
+    E.qs.forEach((it,k)=>{if(same(E.ans[k],B[it.i].a))s++;});
+    const p=Math.round(s/n*100),d=new Date();
+    const hist=st.get(K+"hist",[]);
+    hist.unshift({d:`${d.getDate()}/${d.getMonth()+1} ${String(d.getHours()).padStart(2,"0")}:${String(d.getMinutes()).padStart(2,"0")}`,s,n,p,ty:TY[c.type],m:c.mode,sec:c.sec,r:pack(E)});
+    hist.forEach((h,k)=>{if(k>=20)delete h.r;}); // detail kept for the latest 20 attempts
+    st.set(K+"hist",hist.slice(0,30));
+    st.set(K+"run",null);lock(false);
+    review(E,{head:E.ring?(timeout?"กริ๊ง! ครบทุกข้อแล้ว":"ส่งคำตอบเรียบร้อย"):timeout?"หมดเวลา ระบบส่งคำตอบให้แล้ว":"ส่งคำตอบเรียบร้อย",eb:"ผลสอบ",next:true,c});
+  }
+  /* compact record of one attempt so it can be reopened from history */
+  function pack(X){return {q:X.qs.map(it=>[it.i,it.ord,String(B[it.i].q||"").replace(/<[^>]+>/g,"").slice(0,30)]),a:X.ans,f:X.flag||{}};}
+  function unpack(r){
+    const key=i=>String((B[i]||{}).q||"").replace(/<[^>]+>/g,"").slice(0,30);
+    const qs=[],ans={},flag={};let lost=0;
+    r.q.forEach(([i,ord,qk],k)=>{let j=i;if(!B[j]||key(j)!==qk){j=B.findIndex((_,x)=>key(x)===qk);}
+      if(j<0){lost++;return;}const o=B[j].o.length===ord.length?ord:B[j].o.map((_,x)=>x);const nk=qs.length;qs.push({i:j,ord:o});
+      if(r.a&&r.a[k]!=null)ans[nk]=r.a[k];if(r.f&&r.f[k])flag[nk]=true;});
+    return {qs,ans,flag,lost};
+  }
+  function modeTx(h){return h.m==="prac"?"ฝึกทำ":h.m==="ring"?"กริ๊ง"+(h.sec?" "+h.sec+" วิ":""):"สอบจริง";}
+  function histRow(h,k){return `<button type="button" class="xk-chrow xk-hrow" data-h="${k}" ${h.r?"":'aria-disabled="true"'}><span>${esc(h.d)} · ${esc(h.ty)} · ${modeTx(h)}</span><span class="xk-bar2"><i style="width:${h.p}%"></i></span><span>${h.s}/${h.n}</span></button>`;}
+  function openHist(k){
+    const h=st.get(K+"hist",[])[k];if(!h)return;
+    if(!h.r){dialog("ดูรายละเอียดไม่ได้","ครั้งนี้ทำก่อนอัปเดตที่เก็บรายละเอียดคำตอบ จึงมีแค่คะแนน "+h.s+"/"+h.n,[{l:"ตกลง",cls:"xk-pri"}]);return;}
+    const R=unpack(h.r);
+    review(R,{head:`${h.s}/${h.n} · ${h.p}%`,eb:`ประวัติการสอบ · ${h.d} · ${h.ty} · ${modeTx(h)}`,next:false,back:"hist",lost:R.lost});
+  }
+  function histList(){
+    const hist=st.get(K+"hist",[]);
+    lock(false);root.classList.remove("xk-running","xk-setup","xk-ringmode","xk-flash");
+    root.innerHTML=`<div class="xk-in xk-head"><div><p class="xk-eb">ประวัติการสอบ · ${esc(opt.title)}</p><h2 class="xk-h">ทำไปแล้ว ${hist.length} ครั้ง</h2></div></div>
+    <div class="xk-row"><button type="button" class="xk-btn" id="xkSetup">← กลับไปตั้งค่า</button></div>
+    <div class="xk-card" style="display:grid;gap:4px" id="xkHL">${hist.length?hist.map(histRow).join(""):`<p style="color:var(--mut)">ยังไม่มีประวัติ ลองสอบสักชุดก่อน</p>`}
+    ${hist.some(h=>!h.r)?`<p style="font-size:12.5px;color:var(--mut);margin-top:6px">แถวสีจาง = ทำก่อนอัปเดต มีแค่คะแนน · แตะแถวอื่นเพื่อดูคำตอบทุกข้อ</p>`:`<p style="font-size:12.5px;color:var(--mut);margin-top:6px">แตะแถวเพื่อดูคำตอบและเฉลยทุกข้อ</p>`}</div>`;
+    $("#xkHL").onclick=e=>{const b=e.target.closest("[data-h]");if(b)openHist(+b.dataset.h);};
+    $("#xkSetup").onclick=()=>{setup();top();};
+    top();
+  }
+  function review(R,info){
+    const n=R.qs.length,c=info.c||{};let s=0;const bySec={},byTy={};
+    R.qs.forEach((it,k)=>{const q=B[it.i],ok=same(R.ans[k],q.a);if(ok)s++;
       (bySec[q.sec]=bySec[q.sec]||[0,0])[1]++;if(ok)bySec[q.sec][0]++;const t=tyOf(q);(byTy[t]=byTy[t]||[0,0])[1]++;if(ok)byTy[t][0]++;});
-    const p=Math.round(s/n*100),d=new Date(),R0=E;
-    const hist=st.get(K+"hist",[]);hist.unshift({d:`${d.getDate()}/${d.getMonth()+1} ${String(d.getHours()).padStart(2,"0")}:${String(d.getMinutes()).padStart(2,"0")}`,s,n,p,ty:TY[c.type],m:c.mode});st.set(K+"hist",hist.slice(0,30));
-    st.set(K+"run",null);lock(false);root.classList.remove("xk-running","xk-setup","xk-ringmode","xk-flash");
-    const R=E;let filt="all";
-    root.innerHTML=`<div class="xk-in"><p class="xk-eb">ผลสอบ · ${esc(opt.title)}</p><h2 class="xk-h">${R0.ring?(timeout?"กริ๊ง! ครบทุกข้อแล้ว":"ส่งคำตอบเรียบร้อย"):timeout?"หมดเวลา ระบบส่งคำตอบให้แล้ว":"ส่งคำตอบเรียบร้อย"}</h2></div>
+    const p=n?Math.round(s/n*100):0;
+    root.classList.remove("xk-running","xk-setup","xk-ringmode","xk-flash");
+    let filt="all";
+    root.innerHTML=`<div class="xk-in"><p class="xk-eb">${esc(info.eb)} · ${esc(opt.title)}</p><h2 class="xk-h">${esc(info.head)}</h2>${info.lost?`<p class="xk-lede">มี ${info.lost} ข้อที่ถูกแก้ไขในคลังข้อสอบแล้ว จึงไม่แสดง</p>`:""}</div>
     <div class="xk-opts xk-o2"><div class="xk-card" style="display:grid;gap:6px"><span class="xk-big">${s}<span style="font-size:.45em;color:var(--mut)"> / ${n}</span></span><b style="font-size:18px">${p}% ${p>=60?"· ผ่านเกณฑ์ 60%":"· ยังไม่ถึงเกณฑ์ 60%"}</b><p style="color:var(--mut)">${p>=80?"ยอดเยี่ยม พร้อมสอบจริงแล้ว":p>=60?"ดี ทบทวนข้อที่ผิดอีกนิด":"ลองกลับไปเรียนหัวข้อที่คะแนนน้อยใน Tutor แล้วสอบใหม่"}</p></div>
     <div class="xk-card" style="display:grid;gap:8px"><b>คะแนนรายหัวข้อ</b>${Object.entries(bySec).map(([k,v])=>`<div class="xk-chrow"><span>${esc(k)}</span><span class="xk-bar2"><i style="width:${v[0]/v[1]*100}%"></i></span><span>${v[0]}/${v[1]}</span></div>`).join("")}
       ${Object.keys(byTy).length>1?`<b style="margin-top:6px">คะแนนตามประเภท</b>${Object.entries(byTy).map(([k,v])=>`<div class="xk-chrow"><span>${TY[k]}</span><span class="xk-bar2"><i style="width:${v[0]/v[1]*100}%"></i></span><span>${v[0]}/${v[1]}</span></div>`).join("")}`:""}</div></div>
-    <p class="xk-lab">ทำชุดต่อไป</p>
+    ${info.next?`<p class="xk-lab">ทำชุดต่อไป</p>
     <div class="xk-opts xk-o3" id="xkNext">
       <button type="button" class="xk-pick" data-next="again"><span class="xk-ic">🎲</span><b>สุ่มข้อสอบชุดใหม่</b><span>ตั้งค่าเดิม · เลือกข้อที่ยังไม่เคยทำก่อน</span></button>
       <button type="button" class="xk-pick" data-next="ana" ${cnt("ana")?"":'aria-disabled="true"'}><span class="xk-ic">🔍</span><b>ข้อสอบวิเคราะห์</b><span>คำนวณ ตีความ · ${cnt("ana")} ข้อ</span></button>
       <button type="button" class="xk-pick" data-next="app" ${cnt("app")?"":'aria-disabled="true"'}><span class="xk-ic">💊</span><b>ข้อสอบประยุกต์</b><span>สถานการณ์จริง ยา และสุขภาพ · ${cnt("app")} ข้อ</span></button>
-    </div>
-    <div class="xk-row" style="justify-content:space-between"><button type="button" class="xk-btn" id="xkSetup">← กลับไปตั้งค่า</button><div class="xk-seg" id="xkF"><button type="button" data-f="all" aria-pressed="true">ทุกข้อ</button><button type="button" data-f="ng" aria-pressed="false">เฉพาะข้อผิด</button><button type="button" data-f="fl" aria-pressed="false">ข้อที่ปักธง</button></div></div>
+    </div>`:""}
+    <div class="xk-row" style="justify-content:space-between"><div class="xk-row"><button type="button" class="xk-btn" id="xkSetup">← ${info.back==="hist"?"กลับไปรายการประวัติ":"กลับไปตั้งค่า"}</button>${info.back==="hist"?"":`<button type="button" class="xk-btn" id="xkHistB">📋 ประวัติการสอบ</button>`}</div><div class="xk-seg" id="xkF"><button type="button" data-f="all" aria-pressed="true">ทุกข้อ</button><button type="button" data-f="ng" aria-pressed="false">เฉพาะข้อผิด</button><button type="button" data-f="fl" aria-pressed="false">ข้อที่ปักธง</button></div></div>
     <div class="xk-rv" id="xkRv"></div>`;
+    const ansd=k=>{const a=R.ans[k];return a!=null&&(!Array.isArray(a)||a.length>0);};
     const draw=()=>{const items=R.qs.map((it,k)=>({it,k,q:B[it.i]})).filter(x=>filt==="all"||(filt==="ng"&&!same(R.ans[x.k],x.q.a))||(filt==="fl"&&R.flag[x.k]));
-      $("#xkRv").innerHTML=items.length?items.map(({it,k,q})=>{const a=R.ans[k],ok=same(a,q.a),na=!answered.call(null,k)&&(a==null||(Array.isArray(a)&&!a.length));const isC=i=>isMulti(q)?q.a.includes(i):q.a===i,isS=i=>Array.isArray(a)?a.includes(i):a===i;
+      $("#xkRv").innerHTML=items.length?items.map(({it,k,q})=>{const a=R.ans[k],ok=same(a,q.a),na=!ansd(k);const isC=i=>isMulti(q)?q.a.includes(i):q.a===i,isS=i=>Array.isArray(a)?a.includes(i):a===i;
         return `<details><summary><span class="xk-mk ${ok?"xk-ok":na?"xk-na":"xk-ng"}">${k+1}</span><span><span class="xk-ty ty-${tyOf(q)}">${TY[tyOf(q)]}</span> ${q.q}</span></summary><div class="xk-rvb">${q.fig?`<div class="xk-fig">${q.fig}</div>`:""}
         ${it.ord.map((oi,j)=>`<div style="font-size:14.5px;line-height:1.5;${isC(oi)?"color:var(--ok);font-weight:600":isS(oi)?"color:var(--ng)":""}">${LET[j]}. ${q.o[oi]}${isC(oi)?" ✓":isS(oi)?" ✗ (ที่เลือก)":""}</div>`).join("")}
+        ${na?`<div style="font-size:13.5px;color:var(--mut)">ไม่ได้ตอบข้อนี้</div>`:""}
         <p class="xk-why">${q.e||""}${SRC(q)}</p></div></details>`;}).join(""):`<p style="color:var(--mut)">ไม่มีข้อในหมวดนี้</p>`;};
-    const ansd=k=>{const a=R.ans[k];return a!=null&&(!Array.isArray(a)||a.length>0);};
-    answered=ansd;draw();
+    draw();
     $("#xkF").onclick=e=>{const b=e.target.closest("[data-f]");if(!b)return;filt=b.dataset.f;$$("#xkF button").forEach(x=>x.setAttribute("aria-pressed",String(x===b)));draw();};
-    $("#xkSetup").onclick=()=>{E=null;answered=k=>{const a=E.ans[k];return a!=null&&(!Array.isArray(a)||a.length>0);};setup();top();};
-    $("#xkNext").onclick=e=>{const b=e.target.closest("[data-next]");if(!b||b.getAttribute("aria-disabled")==="true")return;const nx=b.dataset.next;
+    $("#xkSetup").onclick=()=>{E=null;if(info.back==="hist")histList();else{setup();top();}};
+    if($("#xkHistB"))$("#xkHistB").onclick=()=>{E=null;histList();};
+    if(info.next)$("#xkNext").onclick=e=>{const b=e.target.closest("[data-next]");if(!b||b.getAttribute("aria-disabled")==="true")return;const nx=b.dataset.next;
       const c2=nx==="again"?Object.assign({},c):Object.assign({},c,{type:nx,n:poolOf(nx).length<=30?0:30});
-      E=null;answered=k=>{const a=E.ans[k];return a!=null&&(!Array.isArray(a)||a.length>0);};cfg=Object.assign(cfg,{type:c2.type,n:c2.n,mode:c2.mode,sec:c2.sec||cfg.sec});st.set(K+"cfg",cfg);if(c2.mode==="ring")audioOn();start(c2);};
+      E=null;cfg=Object.assign(cfg,{type:c2.type,n:c2.n,mode:c2.mode,sec:c2.sec||cfg.sec});st.set(K+"cfg",cfg);if(c2.mode==="ring")audioOn();start(c2);};
     top();
   }
   document.addEventListener("keydown",e=>{
