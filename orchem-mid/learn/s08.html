@@ -494,7 +494,7 @@ svg text{font-family:var(--font-body)}
 .slide{white-space:normal!important;font-family:var(--font-body)!important}
 a.slide{text-decoration:underline;text-decoration-style:dotted;text-underline-offset:3px;cursor:pointer}
 </style>
-<script src="kt-data-1.js"></script><script src="kt-2.js"></script><script src="connect-data-1.js"></script><script src="connect-1.js"></script>
+<script src="kt-data-2.js"></script><script src="kt-3.js"></script><script src="connect-data-1.js"></script><script src="connect-1.js"></script>
 </head>
 <body>
 <div class="wrap">
@@ -547,7 +547,7 @@ const LABS=D.secs.map(s=>({id:s.id,t:s.t}));if(window.KT&&KT["s08"])LABS.push({i
 const labNav=$("#labNav"), labView=$("#labView");
 labNav.innerHTML=LABS.map((l,i)=>`<button type="button" class="chip" role="tab" data-lab="${l.id}" aria-selected="false"><b>${l.cx?"∞":l.kt?"★":i+1}</b>${esc(l.t)}</button>`).join("");
 labNav.addEventListener("click",e=>{const b=e.target.closest("[data-lab]");if(b)location.hash="lab-"+b.dataset.lab;});
-const built={};let labCur=null;const BUILD={};BUILD.kt=el=>KTR.render(el,KT["s08"],{accent:"#6B4A2E",key:"oc08-kt"});BUILD.conn=el=>CX.render(el,CXD["s08"],{accent:"#6B4A2E",href:id=>"#lab-"+id});
+const built={};let labCur=null;const BUILD={};BUILD.kt=el=>KTR.render(el,KT["s08"],{accent:"#6B4A2E",key:"oc08-kt2"});BUILD.conn=el=>CX.render(el,CXD["s08"],{accent:"#6B4A2E",href:id=>"#lab-"+id});
 function showLab(id){
   if(!LABS.some(l=>l.id===id))id=store.get(KEY+"lab",LABS[0].id)||LABS[0].id;
   if(!LABS.some(l=>l.id===id))id=LABS[0].id;

@@ -42,7 +42,7 @@
 .ktw.hide .kt-i:not(.open) .kt-ph{display:block;margin-top:4px;padding:6px 10px;border-radius:8px;background:var(--sunk,#EFE6D8);color:var(--muted,#5E4E40);font-size:13px}`;
     document.head.appendChild(st);
   }
-  const PAL=["#B23A2B","#256558","#3D6AA8","#7E5600","#7A52B3","#4D6618"];
+  const PAL=["#B23A2B","#256558","#3D6AA8","#7E5600","#7A52B3","#4D6618","#A3365F","#6B4A2E"];
   function render(el,D,o){
     css();o=o||{};const K=o.key||"kt";
     let ok={};try{ok=JSON.parse(get(K)||"{}")}catch(e){}
