@@ -81,12 +81,14 @@ document.addEventListener("click",e=>{const a=e.target.closest('a[href^="#t-"]')
 
 /* ---------- สรุปกันตาย ---------- */
 function cram(c){
-  const mark=x=>x.replace(/\[([esdrn])\|([^\]]+)\]/g,(_,k,t)=>'<span class="ck '+k+'" tabindex="0">'+t+'</span>');
+  const mark=x=>x.replace(/\[([esdrn])\|([^\]]+)\]/g,(_,k,t)=>'<span class="ck '+k+'" tabindex="0">'+t+'</span>').replace(/ · /g,'<span class="sp"> · </span>');
+  const blk=(b,i)=>{const hot=/⭐/.test(b[0]),t=b[0].replace(/\s*⭐\s*/g," ").trim();
+    return '<section class="cram-k'+(hot?' hot':'')+'"><h3><span class="i">'+(i+1)+'</span><span class="t">'+esc(t)+'</span>'+(hot?'<span class="tg">⭐ ออกสอบ</span>':'')+'</h3><ul>'+b[1].map(l=>'<li>'+mark(l)+'</li>').join("")+'</ul></section>';};
   const d=document.createElement("div");d.className="cram fxin";d.style.setProperty("--cc",c.c);
   d.innerHTML='<div class="cram-h"><span class="no">บท '+esc(c.no)+'</span><h2>สรุปกันตาย · '+esc(c.t)+'</h2><span class="xr">'+esc(c.x)+'</span></div>'+
    '<div class="cram-b"><div class="cram-star"><b>⭐ ออกสอบแน่:</b> '+esc(c.star)+'</div>'+
    '<div class="cram-leg"><span class="ck e">เอนไซม์</span><span class="ck s">สาร/ผลผลิต</span><span class="ck d">โรค</span><span class="ck r">ยา</span><span class="ck n">ตัวเลข</span><button type="button" class="btn sm" data-hide aria-pressed="false">ซ่อนคำไฮไลต์ ทดสอบตัวเอง</button></div>'+
-   '<div class="cram-g">'+c.b.map(b=>'<div class="cram-k"><h3>'+esc(b[0])+'</h3><ul>'+b[1].map(l=>'<li>'+mark(l)+'</li>').join("")+'</ul></div>').join("")+'</div>'+
+   '<div class="cram-g">'+c.b.map(blk).join("")+'</div>'+
    '<p class="cram-tip">'+c.tip+'</p></div>';
   const g=d.querySelector(".cram-g"),hb=d.querySelector("[data-hide]");
   hb.onclick=()=>{const on=!d.classList.contains("quiz");d.classList.toggle("quiz",on);hb.setAttribute("aria-pressed",String(on));hb.textContent=on?"แสดงคำไฮไลต์ทั้งหมด":"ซ่อนคำไฮไลต์ ทดสอบตัวเอง";g.querySelectorAll(".open").forEach(k=>k.classList.remove("open"));};
