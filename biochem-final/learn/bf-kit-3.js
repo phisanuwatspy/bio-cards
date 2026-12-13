@@ -4,6 +4,7 @@
 (function(){
 "use strict";
 const CH=window.CH;if(!CH)return;
+if(window.HLK)window.HLK.skip=(window.HLK.skip?window.HLK.skip+",":"")+".cram";
 const ID=CH.id,P="bf-"+ID+"-";
 const $=(s,r=document)=>r.querySelector(s),$$=(s,r=document)=>[...r.querySelectorAll(s)];
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
