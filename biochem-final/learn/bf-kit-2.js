@@ -19,6 +19,8 @@ document.title="บท "+CH.no+" · "+CH.title;
 
 /* ---------- page shell ---------- */
 const topics=CH.topics.slice();
+const CR=(window.CRAM||[]).find(c=>c.id===ID);
+if(CR)topics.push({id:"cram",t:"สรุปกันตาย",n:"⚡",cram:true});
 if(window.CXD&&window.CXD[ID])topics.push({id:"conn",t:"It all connected",n:"∞",conn:true});
 const wrap=document.createElement("div");wrap.className="wrap";
 wrap.innerHTML=
@@ -57,7 +59,8 @@ function openTopic(i,noScroll){
   $$(".chip",nav).forEach(c=>c.setAttribute("aria-selected",String(+c.dataset.i===cur)));
   const c=$$(".chip",nav)[cur];if(c&&c.scrollIntoView)try{c.scrollIntoView({block:"nearest",inline:"center"})}catch(e){}
   const v=$("#labView"),t=topics[cur];v.innerHTML="";
-  if(t.conn){const h=document.createElement("div");v.appendChild(h);
+  if(t.cram){v.appendChild(cram(CR));}
+  else if(t.conn){const h=document.createElement("div");v.appendChild(h);
     CX.render(h,window.CXD[ID],{accent:CH.accent,href:id=>"#t-"+id});}
   else{
     const head=document.createElement("div");head.className="vh fxin";
@@ -74,6 +77,22 @@ function openTopic(i,noScroll){
 }
 document.addEventListener("click",e=>{const a=e.target.closest('a[href^="#t-"]');if(!a)return;e.preventDefault();
   const id=a.getAttribute("href").slice(3),i=topics.findIndex(t=>t.id===id);if(i>=0){if(mode!=="lab")setMode("lab",true);openTopic(i);}});
+
+/* ---------- สรุปกันตาย ---------- */
+function cram(c){
+  const mark=x=>x.replace(/\[([esdrn])\|([^\]]+)\]/g,(_,k,t)=>'<span class="ck '+k+'" tabindex="0">'+t+'</span>');
+  const d=document.createElement("div");d.className="cram fxin";d.style.setProperty("--cc",c.c);
+  d.innerHTML='<div class="cram-h"><span class="no">บท '+esc(c.no)+'</span><h2>สรุปกันตาย · '+esc(c.t)+'</h2><span class="xr">'+esc(c.x)+'</span></div>'+
+   '<div class="cram-b"><div class="cram-star"><b>⭐ ออกสอบแน่:</b> '+esc(c.star)+'</div>'+
+   '<div class="cram-leg"><span class="ck e">เอนไซม์</span><span class="ck s">สาร/ผลผลิต</span><span class="ck d">โรค</span><span class="ck r">ยา</span><span class="ck n">ตัวเลข</span><button type="button" class="btn sm" data-hide aria-pressed="false">ซ่อนคำไฮไลต์ ทดสอบตัวเอง</button></div>'+
+   '<div class="cram-g">'+c.b.map(b=>'<div class="cram-k"><h3>'+esc(b[0])+'</h3><ul>'+b[1].map(l=>'<li>'+mark(l)+'</li>').join("")+'</ul></div>').join("")+'</div>'+
+   '<p class="cram-tip">'+c.tip+'</p></div>';
+  const g=d.querySelector(".cram-g"),hb=d.querySelector("[data-hide]");
+  hb.onclick=()=>{const on=!d.classList.contains("quiz");d.classList.toggle("quiz",on);hb.setAttribute("aria-pressed",String(on));hb.textContent=on?"แสดงคำไฮไลต์ทั้งหมด":"ซ่อนคำไฮไลต์ ทดสอบตัวเอง";g.querySelectorAll(".open").forEach(k=>k.classList.remove("open"));};
+  const tg=e=>{const k=e.target.closest(".cram-g .ck");if(k&&d.classList.contains("quiz")){if(e.type==="keydown"){if(e.key!=="Enter"&&e.key!==" ")return;e.preventDefault();}k.classList.toggle("open");}};
+  g.addEventListener("click",tg);g.addEventListener("keydown",tg);
+  return d;
+}
 
 /* ---------- blocks ---------- */
 function mk(cls,html){const d=document.createElement("div");d.className=cls;if(html!=null)d.innerHTML=html;return d;}

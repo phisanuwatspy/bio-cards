@@ -40,7 +40,7 @@ body.quiz #main .k.open{color:inherit}
 body.quiz #main .k.e.open{color:var(--e);background:var(--e-bg)}body.quiz #main .k.s.open{color:var(--s);background:var(--s-bg)}body.quiz #main .k.d.open{color:var(--d);background:var(--d-bg)}body.quiz #main .k.r.open{color:var(--r);background:var(--r-bg)}body.quiz #main .k.n.open{color:var(--n);background:var(--n-bg)}
 </style>
 <header class="top"><div class="wrap">
-  <div class="hd"><h1>สรุปกันตาย · Biochem Final</h1><span class="ver">V.13 ธ.ค.</span></div>
+  <div class="hd"><h1>สรุปกันตาย · Biochem Final</h1><span class="ver">V.13 ธ.ค. 18:10</span></div>
   <nav class="tabs" id="tabs" aria-label="ไปที่บท"></nav>
   <div class="bar2"><span class="k e">เอนไซม์</span><span class="k s">สาร/ผลผลิต</span><span class="k d">โรค</span><span class="k r">ยา</span><span class="k n">ตัวเลข</span>
     <button type="button" class="hide-btn" id="hide" aria-pressed="false">ซ่อนคำไฮไลต์ ทดสอบตัวเอง</button></div>
@@ -66,59 +66,11 @@ body.quiz #main .k.e.open{color:var(--e);background:var(--e-bg)}body.quiz #main 
 @media(max-width:600px){.chb{padding:12px 14px 14px}.chh{padding:12px 14px}}
 </style>
 <main class="wrap" id="main"></main>
+<script src="learn/cram-data-1.js"></script>
 
 <script>
 {
-const C=[
-{id:"bf06",no:"6",c:"#1B6E78",t:"Nucleic acid",x:"ข้อ 1–6",star:"สมบัติ DNA/RNA · การตรวจสอบด้วยสี · Tm และ hyperchromism",
- b:[["องค์ประกอบ",["Nucleotide = base + pentose + phosphate · nucleoside ไม่มี phosphate","Purine [s|A, G] · Pyrimidine [s|C, T, U] · RNA ใช้ U แทน T","NTP ต่อด้วย [s|anhydride bond] = สารพลังงานสูง"]],
-  ["ทดสอบด้วยสี ⭐",["Deoxyribose (DNA) + [s|diphenylamine] → น้ำเงิน","Ribose (RNA) + [s|orcinol] + FeCl₃ → เขียว","Feulgen (basic fuchsin) → ม่วงแดง · เบสดูด UV [n|260 nm]"]],
-  ["DNA",["B-DNA เวียนขวา [n|34 Å/รอบ] · [n|10 bp/รอบ] · ∅ [n|20 Å]","Chargaff: A = T, G = C, A+G = T+C","A=T [n|2] H-bond · G≡C [n|3] H-bond · antiparallel","แยกสาย → A260 ↑ (hyperchromism) · Tm = แยก [n|50%] · GC สูง → Tm สูง"]],
-  ["RNA & การแยก",["mRNA [n|5%] codon · AUG = start (Met) · stop UAA UAG UGA","tRNA [n|15%] anticodon · rRNA [n|80%] · 70S = 30S+50S · 80S = 40S+60S","Gel: (−) → (+) · polyacrylamide [n|< 500 bp] · agarose [n|1,000–2,000 bp]"]]],
- tip:"<b>จำสี:</b> <b>D</b>iphenylamine = <b>D</b>NA = ยีนส์สีน้ำเงิน · <b>O</b>rcinol = RNA = ใบไม้สีเขียว"},
-{id:"bf07",no:"7",c:"#2B5EA7",t:"DNA · RNA · Protein synthesis",x:"ข้อ 7–15 + เขียน",star:"ข้อเขียน: lac operon ปกติ vs มี repressor · transcription / translation",
- b:[["Replication",["Semiconservative · ใช้ [e|DNA pol] + Mg²⁺, template, [s|RNA primer], [s|dNTP] · 5′→3′ เสมอ","[e|Helicase] แยก · [e|gyrase] คลายปม · [s|SSB] กันกลับ · [e|primase] วาง primer","[e|pol III] สร้าง · [e|pol I] ตัด primer · [e|ligase] เชื่อม Okazaki","Eukaryote: α δ สร้าง · β ซ่อม · γ mitochondria"]],
-  ["Mutation",["Transition = purine↔purine · transversion = purine↔pyrimidine","Missense (aa เปลี่ยน) · nonsense (→ stop) · silent (AAA→AAG = Lys)","Frameshift = insertion / deletion · UV → thymine dimer"]],
-  ["Transcription & Translation ⭐",["[e|RNA pol] + ATP UTP GTP CTP · <b>ไม่ใช้ primer</b> · template = antisense","Eukaryote: pol I rRNA · pol II mRNA · pol III tRNA, 5S · TATA box","Met-tRNA เข้า <b>P site</b> (GTP) · ตัวถัดไปเข้า <b>A site</b> → peptide bond → A→P→E","Stop codon → [s|release factor] เติม H₂O ปลดสาย"]],
-  ["Operon ⭐",["P = RNA pol จับ · O = [s|repressor] จับ · i สร้าง repressor","lac ไม่มี lactose → repressor ปิด O · มี lactose → [s|allolactose] ดึง repressor ออก","Glucose หมด → cAMP ↑ → [s|CAP-cAMP] เร่งที่ promoter","trp สูง → trp = co-repressor ปิด + attenuation 2 hairpins"]]],
- tip:"<b>จำ operon:</b> repressor = ยามเฝ้าประตู · lactose = ออเดอร์มา ยามหลีกทาง · CAP-cAMP = ปุ่มเร่ง กดเมื่อ glucose หมด"},
-{id:"bf08",no:"8",c:"#5B4BA8",t:"Metabolism",x:"ข้อ 16–24",star:"รูปแบบ metabolism · การสร้าง ATP เป็นแบบไหน",
- b:[["แหล่ง C & พลังงาน",["Auto = CO₂ · Hetero = สารอินทรีย์ · Photo = แสง · Chemo = redox","คน/สัตว์ = chemoheterotroph · พืช = photoautotroph"]],
-  ["Vitamin → coenzyme",["B1 → [s|TPP] · niacin → [s|NAD⁺] · B2 → [s|FAD] · pantothenic → [s|CoA]","B6 → [s|PLP] (aminotransferase) · B12 ย้าย CH₃ · biotin ขน CO₂ · folic → [s|THF]"]],
-  ["รูปแบบวิถี ⭐",["Linear = glycolysis · Cyclic = Krebs · Spiral = β-oxidation, FA synthesis","Catabolism ปล่อยพลังงาน · Anabolism ใช้ ATP, NAD(P)H","ควบคุม: induction/repression · feedback inhibition (จุดแรก) · kinase/phosphatase"]],
-  ["ATP ⭐",["ATP → ADP + Pi [n|−7.3 kcal/mol] · coupling +3.3 − 7.3 = [n|−4.0]","ΔG − = exergonic, Keq > 1 · ΔG + = endergonic","Substrate-level: [s|PEP], [s|1,3-BPG], [s|creatine-P] · Oxidative: NADH/FADH₂ → ETC · Photo: chloroplast"]]],
- tip:"<b>จำรูปแบบ:</b> Krebs = ม้าหมุนวนกลับที่เดิม (cyclic) · β-ox = บันไดเวียนลงทีละขั้น (spiral)"},
-{id:"bf09",no:"9–10",c:"#B4491F",t:"CHO metabolism",x:"ข้อ 25–37 · ออกเยอะสุด + เขียน",star:"ผลผลิตแต่ละวิถี · เอนไซม์ไม่ผันกลับ · นับ ATP",
- b:[["Glycolysis ⭐",["Glucose → [s|2 pyruvate] + [n|2 ATP] + [n|2 NADH] (ใช้ 2 ได้ 4)","ไม่ผันกลับ: [e|hexokinase] · [e|PFK] · [e|pyruvate kinase]","PFK − ATP, citrate · + AMP, F2,6BP"]],
-  ["Pyruvate 3 ทาง",["มี O₂: [e|PDH] → [s|acetyl CoA] + CO₂ + NADH","กล้ามเนื้อขาด O₂: [e|LDH] → [s|lactate]","ยีสต์: [e|pyruvate decarboxylase] (TPP) → [s|ethanol] + CO₂"]],
-  ["Krebs · ETC · ATP ⭐",["2 acetyl CoA → [n|4 CO₂] [n|6 NADH] [n|2 FADH₂] [n|2 GTP]","NADH → complex I · FADH₂ → II · O₂ รับ e⁻ สุดท้าย","NADH = [n|3] · FADH₂ = [n|2] → รวม [n|38 ATP] (G3P shuttle [n|36])"]],
-  ["PPP · GNG · Glycogen",["PPP → [s|NADPH] + [s|ribose-5-P] · คุมที่ [e|G6PD]","GNG จาก lactate, alanine, glycerol · bypass 3 ขั้น · ใช้ [n|4 ATP + 2 GTP + 2 NADH]","[e|Glycogen phosphorylase] → G1P · [s|UDP-glucose] → [e|glycogen synthase]","[d|Galactosemia] (ต้อ) · [d|lactose intolerance] · [d|fructosuria]"]]],
- tip:"<b>จำ glycolysis:</b> ลงทุน 2 ได้คืน 4 = กำไร 2 · ประตูที่ย้อนไม่ได้มี 3 บาน: Hexo · PFK · PK"},
-{id:"bf11",no:"11",c:"#8A6A00",t:"Lipid metabolism",x:"ข้อ 38–47 + เขียน",star:"คำนวณ ATP จาก fatty acid · สังเคราะห์ TAG และ cholesterol",
- b:[["เข้าเผา",["Bile → micelle · [e|lipase] → FA + glycerol · activate ใช้ ATP → AMP","[s|Carnitine]: [e|CAT I] (ถูก malonyl CoA ยับยั้ง) → [e|CAT II]"]],
-  ["คำนวณ ATP ⭐",["1 รอบ = FADH₂ [n|2] + NADH [n|3] + acetyl CoA [n|12]","acetyl CoA = C/2 · รอบ = C/2 − 1 · หัก [n|1]","C16 = [n|130] · C18 = [n|147] · C18:2 = [n|143]","คี่ → propionyl → succinyl-CoA (นับ 22, หัก 2) · พันธะคู่: FADH₂ −1 ต่อพันธะ"]],
-  ["สร้าง FA · ketone",["Cytosol · [e|acetyl CoA carboxylase] → [s|malonyl CoA] · ACP · NADPH","Palmitate = [n|8 acetyl CoA] + [n|7 ATP] + [n|14 NADPH]","อดอาหาร → [s|acetoacetate], [s|β-OH-butyrate], [s|acetone]"]],
-  ["TAG · Cholesterol ⭐",["G3P → phosphatidic acid → DAG → [s|TAG]","HMG-CoA → IPP (C5) → [s|squalene] (C30) → sterol","Lipase + glucagon/epinephrine · − insulin","[d|Niemann-Pick] (sphingomyelinase) · [d|Gaucher] (β-glucosidase)"]]],
- tip:"<b>จำสูตร:</b> หั่นช็อกโกแลต 16 ช่อง → หั่น 7 ครั้ง ได้ 8 ชิ้น → 8×12 + 7×5 − 1 = 130"},
-{id:"bf12",no:"12",c:"#2E7D46",t:"Amino acid metabolism",x:"ข้อ 48–58",star:"amino acid สร้างอะไร · สลายได้อะไร · โรค",
- b:[["N ไปไหน",["[e|Transaminase] + PLP ส่ง –NH₂ ไป [s|glutamate] · [e|AST] Asp ⇌ OAA · [e|ALT] Ala ⇌ pyruvate","[e|GDH] ปล่อย NH₃ · ขนไปตับเป็น [s|alanine], [s|glutamine]","Urea cycle: [e|CPS I] → citrulline → +Asp → [e|arginase] → [s|urea] · ใช้ [n|3 ATP]"]],
-  ["Carbon skeleton",["Ketogenic ล้วน: [s|Leu, Lys]","ได้ทั้งสองแบบ: Phe, Tyr, Trp, Thr, Ile","Trypsin ตัด Lys/Arg · Chymotrypsin ตัด Phe/Trp/Tyr"]],
-  ["สร้างอะไร ⭐",["Glu → [s|GABA] · His → [s|histamine] · Trp → [s|serotonin]","Tyr → [s|dopamine, NE, epinephrine], [s|thyroxine], [s|melanin]","Glutathione = Glu-Cys-Gly (ตัวรีดิวซ์)"]],
-  ["โรค ⭐",["[d|PKU]: Phe hydroxylase · กลิ่นอับ","[d|Albinism]: tyrosinase · [d|Alkaptonuria]: ปัสสาวะดำ","[d|MSUD]: Leu, Ile, Val · ปัสสาวะกลิ่นน้ำเชื่อม"]]],
- tip:"<b>จำ ketogenic ล้วน:</b> <b>L</b>eu + <b>L</b>ys = LL = Lipid-Like กลายเป็นไขมันอย่างเดียว"},
-{id:"bf13",no:"13",c:"#A0306A",t:"Nucleotide metabolism",x:"ข้อ 59–67",star:"purine vs pyrimidine · ผลผลิตสลาย · สารที่ใช้สร้าง · ยา/โรค",
- b:[["สลาย ⭐",["Purine → [e|xanthine oxidase] → [s|uric acid] · ไม่ได้ ATP · เกิน → [d|gout]","Pyrimidine → [s|β-alanine], CO₂, NH₃ · ละลายน้ำดี · ได้ ATP"]],
-  ["สร้าง",["[s|PRPP] = ribose-5-P + ATP · salvage: [e|APRT], [e|HGPRT]","Purine: สร้างบน PRPP → [s|IMP] · N จาก Gln 2, Asp 1, Gly 1","AMP ใช้ <b>GTP</b> · GMP ใช้ <b>ATP</b> (ไขว้กัน)","Pyrimidine: [e|CPS II] (cytosol) → orotate → +PRPP → [s|UMP]"]],
-  ["ยา ⭐",["[r|Methotrexate] → DHFR (มะเร็ง) · [r|Trimethoprim] → DHFR แบคทีเรีย","[r|5-FU] → thymidylate synthase · [r|Acyclovir] → herpes","[r|Allopurinol] → xanthine oxidase (เกาต์)"]],
-  ["โรค",["[d|Lesch-Nyhan]: HGPRT · X-linked · uric acid ↑","[d|Orotic aciduria]: megaloblastic anemia · APRT ขาด → นิ่ว 2,8-dihydroxyadenine"]]],
- tip:"<b>จำ:</b> purine = ขยะชิ้นใหญ่ย่อยไม่หมด (uric acid ค้างในข้อ) · pyrimidine = เศษอาหาร ย่อยหมดแถมได้ปุ๋ย (ATP)"},
-{id:"bf14",no:"14",c:"#3F6A84",t:"Nutrition",x:"ข้อ 68–80 + เขียน",star:"สารให้พลังงาน · หน้าที่วิตามิน/เกลือแร่ · ขาดแล้วเป็นโรคอะไร · คำนวณ kcal",
- b:[["คำนวณพลังงาน ⭐",["Carb [n|4] · Protein [n|4] · Fat [n|9] kcal/g · fiber/vitamin/mineral/น้ำ = 0","350/25/120 g → 1,400 + 225 + 480 = [n|2,105 kcal]","TDEE = BMR + กิจกรรม · ข้าว 1 ทัพพี [n|80] · ผลไม้ [n|60] · น้ำมัน 1 ช้อนชา [n|45] kcal"]],
-  ["วิตามินละลายน้ำ (B, C)",["B1 → [d|เหน็บชา] · B2 → [d|ปากนกกระจอก] · B3 → [d|pellagra]","Folate → [d|megaloblastic anemia] · B12 → [d|pernicious anemia] · C → [d|scurvy]","เป็น coenzyme · ขับทางปัสสาวะ · พิษน้อย"]],
-  ["วิตามินละลายไขมัน (ADEK)",["A → [d|ตาบอดกลางคืน] · D → [d|rickets] (เด็ก) / [d|osteomalacia] (ผู้ใหญ่)","E → เม็ดเลือดแดงแตกง่าย (antioxidant) · K → เลือดออก","สะสมได้ · กินเกินเป็นพิษ (hypervitaminosis A, D)"]],
-  ["เกลือแร่ · ภาวะโภชนาการ",["Macro [n|0.3–1 g/วัน]: Na K Mg Ca P Cl · Trace [n|0.1–15 mg/วัน]","I → thyroxine · Fe → hemoglobin · Ca P Mg F → กระดูก","[d|Kwashiorkor] = ขาดโปรตีน · [d|Marasmus] = ขาดพลังงาน · GDA = พลังงาน น้ำตาล ไขมัน โซเดียม"]]],
- tip:"<b>จำ:</b> ไขมัน 9 = เลขใหญ่สุด · คาร์บกับโปรตีน 4 เท่ากัน · วิตามินกับเกลือแร่ = 0 แต่ขาดไม่ได้เหมือนน้ำมันเครื่อง"}
-];
+const C=window.CRAM||[];
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
 const mark=s=>s.replace(/\[([esdrn])\|([^\]]+)\]/g,(_,k,t)=>'<span class="k '+k+'" tabindex="0">'+t+'</span>');
 document.getElementById("tabs").innerHTML=C.map(c=>'<a href="#'+c.id+'" style="--c:'+c.c+'">'+c.no+' · '+esc(c.t)+'</a>').join("");
