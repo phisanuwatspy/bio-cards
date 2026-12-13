@@ -547,11 +547,12 @@ canvas.kin{display:block;width:100%;margin-top:10px;background:var(--surface);bo
 
 </style>
 <script src="connect-data-1.js?v=1"></script><script src="connect-1.js"></script>
+<script src="kt-data-1.js?v=1"></script><script src="kt-2.js"></script>
 </head>
 <body>
 <div class="wrap">
   <header class="hero">
-    <p class="eyebrow">Biochemistry · บท 5</p><span class="pver">V.7 ธ.ค.</span><script>if(window.parent!==window)document.currentScript.previousElementSibling.remove();</script>
+    <p class="eyebrow">Biochemistry · บท 5</p><span class="pver">V.13 ธ.ค.</span><script>if(window.parent!==window)document.currentScript.previousElementSibling.remove();</script>
     <h1><span>Enzyme</span></h1>
     <p class="sub">เอนไซม์ · 6 classes · จลนศาสตร์ · inhibitor · การควบคุม · cofactor และ coenzyme</p>
     <p class="srcline">ที่มา: ไฟล์ ชีวเคมี · เอนไซม์ (Enzyme) · เลขสไลด์ = เลขหน้าในไฟล์ PDF (74 หน้า)</p>
@@ -856,6 +857,7 @@ BUILD.coenz=el=>{
   sortGame($("#coS",el),CFN,["Electron","Carbonyl","Amino","Acyl","Carboxyl","1-Carbon"]);
 };
 
+LABS.push({id:"kt",t:"สรุปกันตาย",n:"★"});BUILD.kt=el=>KTR.render(el,KT.s05,{accent:"#2B7A3E",key:"bc05-kt"});
 LABS.push({id:"conn",t:"It all connected",n:"∞"});BUILD.conn=el=>CX.render(el,CXD.s05,{accent:"#2B7A3E",href:id=>"#lab-"+id});
 
 const labNav=$("#labNav"), labView=$("#labView");

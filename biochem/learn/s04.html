@@ -547,11 +547,12 @@ canvas.kin{display:block;width:100%;margin-top:10px;background:var(--surface);bo
 
 </style>
 <script src="connect-data-1.js?v=1"></script><script src="connect-1.js"></script>
+<script src="kt-data-1.js?v=1"></script><script src="kt-2.js"></script>
 </head>
 <body>
 <div class="wrap">
   <header class="hero">
-    <p class="eyebrow">Biochemistry · บท 4</p><span class="pver">V.7 ธ.ค.</span><script>if(window.parent!==window)document.currentScript.previousElementSibling.remove();</script>
+    <p class="eyebrow">Biochemistry · บท 4</p><span class="pver">V.13 ธ.ค.</span><script>if(window.parent!==window)document.currentScript.previousElementSibling.remove();</script>
     <h1>Amino acid &amp; <span>Protein</span></h1>
     <p class="sub">กรดอะมิโนและโปรตีน · zwitterion · ปฏิกิริยาทดสอบ · โครงสร้าง 4 ระดับ · การเสียสภาพ</p>
     <p class="srcline">ที่มา: ไฟล์ ชีวเคมี · กรดอะมิโนและโปรตีน (Amino acid & Protein) · เลขสไลด์ = เลขหน้าในไฟล์ PDF (54 หน้า)</p>
@@ -795,6 +796,7 @@ BUILD.denat=el=>{
   r.oninput=upd;upd();
 };
 
+LABS.push({id:"kt",t:"สรุปกันตาย",n:"★"});BUILD.kt=el=>KTR.render(el,KT.s04,{accent:"#7A52B3",key:"bc04-kt"});
 LABS.push({id:"conn",t:"It all connected",n:"∞"});BUILD.conn=el=>CX.render(el,CXD.s04,{accent:"#7A52B3",href:id=>"#lab-"+id});
 
 const labNav=$("#labNav"), labView=$("#labView");

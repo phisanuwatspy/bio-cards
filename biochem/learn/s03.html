@@ -547,11 +547,12 @@ canvas.kin{display:block;width:100%;margin-top:10px;background:var(--surface);bo
 
 </style>
 <script src="connect-data-1.js?v=1"></script><script src="connect-1.js"></script>
+<script src="kt-data-1.js?v=1"></script><script src="kt-2.js"></script>
 </head>
 <body>
 <div class="wrap">
   <header class="hero">
-    <p class="eyebrow">Biochemistry · บท 3</p><span class="pver">V.7 ธ.ค.</span><script>if(window.parent!==window)document.currentScript.previousElementSibling.remove();</script>
+    <p class="eyebrow">Biochemistry · บท 3</p><span class="pver">V.13 ธ.ค.</span><script>if(window.parent!==window)document.currentScript.previousElementSibling.remove();</script>
     <h1><span>Lipid</span></h1>
     <p class="sub">ไขมัน · กรดไขมัน · ประเภทของลิพิด · steroid · terpene · ปฏิกิริยาและการทดสอบ</p>
     <p class="srcline">ที่มา: ไฟล์ ชีวเคมี · ไขมัน (Lipid) · เลขสไลด์ = เลขหน้าในไฟล์ PDF (48 หน้า)</p>
@@ -772,6 +773,7 @@ BUILD.react=el=>{
   sortGame($("#lpS",el),LPS,["1 ต่ำสุด","2","3","4 สูงสุด"]);
 };
 
+LABS.push({id:"kt",t:"สรุปกันตาย",n:"★"});BUILD.kt=el=>KTR.render(el,KT.s03,{accent:"#B04A30",key:"bc03-kt"});
 LABS.push({id:"conn",t:"It all connected",n:"∞"});BUILD.conn=el=>CX.render(el,CXD.s03,{accent:"#B04A30",href:id=>"#lab-"+id});
 
 const labNav=$("#labNav"), labView=$("#labView");
