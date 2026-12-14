@@ -140,7 +140,7 @@ main iframe[hidden]{display:none}
 </style>
 </head>
 <body>
-<section id="home" hidden><span class="ver">V.14 ธ.ค. 11:41</span>
+<section id="home" hidden><span class="ver">V.14 ธ.ค. 11:43</span>
   <div class="hin">
     <div class="hd"><h1>Anatomy &amp; Physiology · Mid 2</h1><p>บท 10–19 · เลือกบทครั้งเดียว แล้วสลับ Explore · Tutor · สอบ ได้ทันที · ท้าย Explore ทุกบทมี ∞ It all connected และ ★ สรุปกันตาย</p></div>
     <button type="button" class="resume" id="resume" hidden></button>
@@ -242,7 +242,7 @@ document.addEventListener("keydown",e=>{
 let cur=null,tab=null,frames={},examLock=false;
 const MODE={};T.forEach(t=>MODE[t.id]={sel:".modebar button[data-mode-go]",m:e=>e.dataset.modeGo});
 const kind=k=>LEARN[k]?"learn":k;
-const FILE=id=>id+"-x3.html"; // bump the number each content update so devices skip cached copies
+const FILE=id=>id+"-x4.html"; // bump the number each content update so devices skip cached copies
 function srcFor(k,t){return FILE(t.id);}
 function frame(k){
   if(frames[k])return frames[k];
