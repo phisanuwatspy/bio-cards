@@ -415,8 +415,8 @@ function b4(){
   N('up',840,110,'ระดับปิเปต ↑',{s:2,kind:'key'});E('bag','up','cause','ทำให้',2);
   N('s10',500,320,'แช่น้ำตาล 10%',{s:3});N('dn',840,320,'ระดับปิเปต ↓',{s:3,d:200});E('s10','dn','cause','น้ำออก',3,{d:300});
   N('cr',160,330,'congo red',{s:4,sub:'ไม่ผ่านเยื่อ'});E('cr','bag','pair','อยู่ใน',4);
-  N('eg',160,530,'Ethylene glycol 62',{s:5});N('rbc',500,530,'RBC แตกเร็ว',{s:5,kind:'key',d:200});E('eg','rbc','cause','เข้าเร็ว',5,{d:300});
-  N('gl',840,530,'Glucose 180',{s:5,sub:'ช้าสุด',d:400});E('gl','rbc','inhib','ช้ากว่า',5,{d:500});
+  N('eg',160,530,'Ethylene glycol 62',{s:5});N('rbc',500,530,'RBC แตก',{s:5,kind:'key',sub:'hemolysis',d:200});E('eg','rbc','cause','เร็วสุด',5,{d:300});
+  N('gl',840,530,'Glucose 180',{s:5,sub:'ช้าสุด',d:400});E('gl','rbc','cause','ช้าสุด',5,{d:500});
 }
 const CH=[
  {tab:'การแพร่',kick:'1 · Diffusion',build:b1,steps:[

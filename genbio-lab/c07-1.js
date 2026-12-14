@@ -15,7 +15,7 @@ q:[{q:"Respiratory substrate ที่สำคัญที่สุดตาม
 pts:["ใช้ <b>O₂ เป็นตัวรับ electron ตัวสุดท้าย</b> · พบในสิ่งมีชีวิตชั้นสูงทั่วไป",
 "1) <b>Glycolysis</b>: glucose 1 → <b>pyruvate 2</b> ได้ ATP + NADH + H⁺",
 "2) <b>Pyruvate oxidation</b>: pyruvate → <b>acetyl CoA</b> ได้ NADH + H⁺ และ CO₂",
-"3) <b>Krebs cycle</b> ใน<b>matrix</b> ของ mitochondria: acetyl CoA + oxaloacetic acid → citric acid · ได้ CO₂ · NADH · FADH₂ · ATP",
+"3) <b>Krebs cycle</b> ใน <b>matrix</b> ของ mitochondria: acetyl CoA + oxaloacetic acid → citric acid · ได้ CO₂ · NADH · FADH₂ · ATP",
 "4) <b>Oxidative phosphorylation / electron transport system</b>: ถ่าย H/electron จาก reducing power ให้ O₂ พลังงานที่ปล่อยใช้สร้าง ATP"],
 an:{t:"จำง่าย ๆ",b:"<b>G-P-K-E</b> = <b>G</b>lycolysis → <b>P</b>yruvate oxidation → <b>K</b>rebs → <b>E</b>TS · เหมือนโรงงาน 4 แผนก แผนกสุดท้ายต้องมี O₂ รับของ"},
 q:[{q:"Krebs cycle เกิดที่บริเวณใด",o:["Matrix ของ mitochondria","Cytoplasm ของเซลล์","Nucleus ของเซลล์","Stroma ของ chloroplast"],a:0,e:"หน้า 54"},

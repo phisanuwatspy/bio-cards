@@ -409,7 +409,7 @@ function b3(){
   E('cl','pg','part','',1);E('cr','pg','part','',2);E('ph','pg','part','',2,{d:200});
   N('ca',380,480,'Carotene ส้ม',{s:3});N('xa',620,480,'Xanthophyll เหลือง',{s:3,d:200});E('ca','cr','part','',3);E('xa','cr','part','',3,{d:200});
   N('rf',170,560,'Rf = สาร ÷ solvent',{s:4,kind:'key'});E('rf','cl','pair','วัดแต่ละแถบ',4);
-  N('sv',860,600,'PE : acetone 9:1',{s:5,sub:'solvent'});E('sv','xa','cause','พาขึ้นไป',5);
+  N('sv',860,600,'PE : acetone 9:1',{s:5,sub:'solvent'});E('sv','ca','cause','พาไปไกลสุด',5);
 }
 const CH=[
  {tab:'กลไก',kick:'1 · Photosynthesis',build:b1,steps:[
@@ -429,7 +429,7 @@ const CH=[
   {t:'สีของแต่ละกลุ่ม',p:'carotenoid เหลือง ส้ม แดง · phycobilin น้ำเงิน แดง',c:['Carotenoid','◆','Phycobilin']},
   {t:'Carotenoid แยกได้ 2',p:'carotene ส้ม-แดง · xanthophyll เหลืองสว่าง',c:['Carotenoid','◇','Carotene + Xanthophyll']},
   {t:'Rf',p:'Rf = ระยะสาร ÷ ระยะ solvent ใช้ระบุแต่ละแถบ',c:['ระยะสาร','÷','ระยะ solvent']},
-  {t:'Solvent',p:'petroleum ether : acetone 9:1 พารงควัตถุขึ้นไปตามกระดาษ',c:['Solvent','→','แถบสี']}]},
+  {t:'Solvent',p:'petroleum ether : acetone 9:1 พารงควัตถุขึ้นไปตามกระดาษ · carotene ละลายดีจึงไปไกลสุด (ข้อมูลเสริม)',c:['Solvent','→','Carotene']}]},
  {tab:'แบบฝึก TPAT1',kick:'4 · แบบฝึก',quiz:true}
 ];
 

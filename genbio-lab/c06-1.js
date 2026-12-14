@@ -69,7 +69,7 @@ lab(host){
   const tick=()=>{const r=rate();if(Math.random()<r/60)bubs.push({y:76,x:110+Math.random()*4-2});bubs.forEach(b=>b.y-=1.3);bubs=bubs.filter(b=>b.y>44);const g=S.querySelector("#bub");if(g)g.innerHTML=bubs.map(b=>`<circle cx="${b.x}" cy="${b.y}" r="3.5" fill="#fff" stroke="#7FA6BF" stroke-width="1.5"/>`).join("");raf=requestAnimationFrame(tick);};
   const rebuild=()=>{S.innerHTML=scene();bdraw();};
   AP.seg($("#dSeg",B),[{k:15,l:"15 cm"},{k:30,l:"30 cm"},{k:45,l:"45 cm"}],k=>{dist=+k;rebuild();});
-  AP.seg($("#nSeg",B),[{k:0,l:"0"},{k:2.5,l:"2.5%"},{k:5,l:"5%"},{k:10,l:"10%"}],k=>{nah=+k;rebuild();});
+  AP.seg($("#nSeg",B),[{k:0,l:"น้ำกลั่น"},{k:2.5,l:"2.5%"},{k:5,l:"5%"},{k:10,l:"10%"}],k=>{nah=+k;rebuild();});
   cancelAnimationFrame(raf);raf=requestAnimationFrame(tick);
   // leaf starch
   const LF=$("#lfS",host);
