@@ -1,9 +1,9 @@
-/* A&P chapter kit v11 (+ หัวข้อนี้บอกอะไร · ★ สรุปกันตาย) (Bio 07–13 layout): builds hero + mode bar + Explore / Tutor views from window.CH.
+/* A&P chapter kit v12 (+ ▶ animation topics) (+ หัวข้อนี้บอกอะไร · ★ สรุปกันตาย) (Bio 07–13 layout): builds hero + mode bar + Explore / Tutor views from window.CH.
    Exam is mounted separately by exam-kit (XK.mount on #examView). */
 (function(){
 "use strict";
 const C=window.CH;if(!C)return;
-const VER="V.13 ธ.ค.";
+const VER="V.14 ธ.ค.";
 const $=(s,r)=>(r||document).querySelector(s),$$=(s,r)=>[...(r||document).querySelectorAll(s)];
 const ls={get(k){try{return localStorage.getItem(k)}catch(e){return null}},set(k,v){try{localStorage.setItem(k,v)}catch(e){}}};
 const esc=t=>String(t).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
@@ -80,20 +80,32 @@ function buildTopics(){
   let crc=null;
   if(window.CRAM&&window.CRD&&window.CRD[C.id]){crc=document.createElement("div");crc.className="card crcard";lv.appendChild(crc);
     try{CRAM.render(crc,window.CRD[C.id],{accent:C.accent,key:"ap-kt3-"+C.id});}catch(e){console.error(e);crc.remove();crc=null;}}
+  /* ▶ animation topics go first */
+  const ANC=[];
+  if(window.ANIM&&window.ANS&&window.ANS[C.id]){const first=$(":scope>.card",lv);
+    window.ANS[C.id].forEach((sc,k)=>{const c=document.createElement("div");c.className="card ancard";c.dataset.t=sc.t;c.innerHTML=`<h3>${esc(sc.t)}</h3><p class="muted" style="margin:-4px 0 0;font-size:13px">${esc(sc.s||"")}</p>`;
+      if(sc.ix){c.dataset.ix="1";const el=document.createElement("div");el.className="ix";el.setAttribute("role","note");el.style.setProperty("--ix",C.accent);el.innerHTML=`<div class="ix-r goal"><span class="ix-k">หัวข้อนี้บอกอะไร</span><p class="ix-t">${esc(sc.ix[0])}</p></div><div class="ix-r"><span class="ix-k">นึกภาพแบบนี้</span><p class="ix-t">${esc(sc.ix[1])}</p></div>${sc.ix[2]?`<div class="ix-r"><span class="ix-k">เชื่อมกับ</span><p class="ix-t">${esc(sc.ix[2])}</p></div>`:""}`;c.appendChild(el);}
+      lv.insertBefore(c,first||cxc||crc||null);
+      try{c._an=ANIM.mount(c,sc,{accent:C.accent,motion:()=>MOTION});}catch(e){console.error(e);}
+      ANC.push(c);});}
   topics=$$(":scope>.card",lv);if(!topics.length)return;
+  /* renumber card titles to match the chips */
+  topics.forEach((c,i)=>{if(c===cxc||c===crc)return;const h=$(":scope>h3",c);if(!h)return;const m=h.textContent.match(/^\s*\d+\s*·\s*/);
+    if(m){const tn=[...h.childNodes].find(n=>n.nodeType===3&&/^\s*\d+\s*·/.test(n.nodeValue));if(tn)tn.nodeValue=tn.nodeValue.replace(/^\s*\d+\s*·\s*/,(i+1)+" · ");}
+    else if(c.classList.contains("ancard"))h.textContent=(i+1)+" · "+h.textContent;});
   /* หัวข้อนี้บอกอะไร */
   const IX=window.IXD&&window.IXD[C.id];
   if(IX){if(!document.getElementById("ix-css")){const st=document.createElement("style");st.id="ix-css";st.textContent=IXCSS;document.head.appendChild(st);}
-    topics.forEach((c,i)=>{const d=IX[i];if(!d||c===cxc||c===crc||$(".ix",c))return;const el=document.createElement("div");el.className="ix";el.setAttribute("role","note");el.style.setProperty("--ix",C.accent);
+    topics.filter(c=>!ANC.includes(c)).forEach((c,i)=>{const d=IX[i];if(!d||c===cxc||c===crc||$(".ix",c))return;const el=document.createElement("div");el.className="ix";el.setAttribute("role","note");el.style.setProperty("--ix",C.accent);
       el.innerHTML=`<div class="ix-r goal"><span class="ix-k">หัวข้อนี้บอกอะไร</span><p class="ix-t">${esc(d[0])}</p></div><div class="ix-r"><span class="ix-k">นึกภาพแบบนี้</span><p class="ix-t">${esc(d[1])}</p></div>${d[2]?`<div class="ix-r"><span class="ix-k">เชื่อมกับ</span><p class="ix-t">${esc(d[2])}</p></div>`:""}`;
       const h=$(":scope>h3",c)||$(":scope>h2",c);if(h)h.insertAdjacentElement("afterend",el);else c.insertBefore(el,c.firstChild);});}
   const hname=head?($("h2",head)||head).textContent.replace(/^ลองเล่น[:：]\s*/,"").trim():"";
-  const names=topics.map((c,i)=>{const h=$("h3,h2",c);let t=h?h.textContent.replace(/^\s*\d+\s*[·.]\s*/,"").trim():"";if(!t)t=i===0&&hname?hname:"หัวข้อ "+(i+1);if(c===cxc)t="It all connected";if(c===crc)t="สรุปกันตาย";return t;});
+  const names=topics.map((c,i)=>{const h=$("h3,h2",c);let t=h?h.textContent.replace(/^\s*\d+\s*[·.]\s*/,"").trim():"";if(!t)t=i===ANC.length&&hname?hname:"หัวข้อ "+(i+1);if(c.classList.contains("ancard"))t="▶ "+c.dataset.t;if(c===cxc)t="It all connected";if(c===crc)t="สรุปกันตาย";return t;});
   labNav.innerHTML=names.map((t,i)=>`<button type="button" class="chip" role="tab" data-t="${i}" aria-selected="false"><b>${topics[i]===cxc?"∞":topics[i]===crc?"★":i+1}</b>${esc(t)}</button>`).join("");
   const pg=document.createElement("div");pg.className="lpager";lv.appendChild(pg);
   function show(i,scroll){
     tcur0=Math.max(0,Math.min(topics.length-1,i));ls.set(K+"topic",tcur0);
-    topics.forEach((c,k)=>c.hidden=k!==tcur0);
+    topics.forEach((c,k)=>{c.hidden=k!==tcur0;if(c.hidden&&c._an)c._an.stop();});
     $$(".chip",labNav).forEach((b,k)=>b.setAttribute("aria-selected",String(k===tcur0)));
     const cb=$$(".chip",labNav)[tcur0];if(cb)labNav.scrollTo({left:cb.offsetLeft-labNav.clientWidth/2+cb.offsetWidth/2,behavior:"smooth"});
     pg.innerHTML=`${tcur0>0?`<button type="button" class="btn" data-g="-1">← <span>${esc(names[tcur0-1])}</span></button>`:"<span></span>"}${tcur0<topics.length-1?`<button type="button" class="btn pri" data-g="1"><span>${esc(names[tcur0+1])}</span> →</button>`:`<button type="button" class="btn pri" data-go="tutor">ไปเรียน Tutor →</button>`}`;
