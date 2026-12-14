@@ -145,3 +145,14 @@ Organic Chemistry บท 01–08 (Intro · Nomenclature · Reactions · Alkanes 
 - It all connected: `biochem-final/learn/connect-data-bf-1.js` · Mind map `biochem-final/mm-data-bf-1.js`
 - ป้ายเวอร์ชัน: `.ver` ใน `biochem-final/index.html` และ `BF_VER` ในหน้าบท
 - ติดตั้งเป็นแอปได้ (Add to Home Screen) · แก้แล้ว bump `VERSION` ใน `biochem-final/sw.js`
+
+## A&P Final 1 · 20–25 · เรียนครบในที่เดียว
+
+Anatomy & Physiology Final 1 · Endocrine บท 20–25 (Endocrine intro · Hypothalamus & Pituitary · Thyroid · Adrenal · Pancreas & Energy · Ca²⁺ & Other glands) · 5 แท็บ ดู · Explore · Tutor · แผนที่ (TPAT1 · Mind map · Cognitive map) · สอบ (สอบจริง · ฝึกทำ · กริ๊ง)
+
+เปิดใช้งาน: https://phisanuwatspy.github.io/bio-cards/ap-final1/
+
+- หน้าบท: `ap-final1/cNN-x1.html` · เนื้อหา + ข้อสอบ + It all connected + สรุปกันตาย `ap-final1/cNN-1.js` · engine `ap-final1/apf-kit-1.js` · `gen-1.js` · `ap-3.css` · `exam-kit-9.js`
+- แผนที่: `ap-final1/maptab.html` · `ap-final1/map/pN.html` (p0 = แผนที่รวม 6 บท) · Mind map `ap-final1/mm-data-f-1.js` · Cognitive map `ap-final1/cog-data-f-1.js` · ดู `ap-final1/watch.html`
+- ป้ายเวอร์ชัน: `.ver` ใน `ap-final1/index.html` และ `VER` ใน `ap-final1/apf-kit-1.js`
+- ติดตั้งเป็นแอปได้ (Add to Home Screen) · แก้แล้ว bump `VERSION` ใน `ap-final1/sw.js`
