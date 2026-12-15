@@ -493,7 +493,7 @@ svg text{font-family:var(--font-body)}
 .slide{white-space:normal!important;font-family:var(--font-body)!important}
 a.slide{text-decoration:underline;text-decoration-style:dotted;text-underline-offset:3px;cursor:pointer}
 </style>
-<script src="kt-data-2.js"></script><script src="kt-3.js"></script><script src="connect-data-1.js"></script><script src="connect-1.js"></script>
+<script src="anx-1.js"></script><script src="anx-s06.js"></script><script src="kt-data-2.js"></script><script src="kt-3.js"></script><script src="connect-data-1.js"></script><script src="connect-1.js"></script>
 </head>
 <body>
 <div class="wrap">
@@ -552,7 +552,7 @@ function showLab(id){
   if(!LABS.some(l=>l.id===id))id=LABS[0].id;
   labCur=id;store.set(KEY+"lab",id);
   $$("#labNav [data-lab]").forEach(b=>b.setAttribute("aria-selected",String(b.dataset.lab===id)));
-  if(!built[id]){const s=document.createElement("div");s.className="view";s.dataset.lab=id;labView.appendChild(s);BUILD[id](s);
+  if(!built[id]){const s=document.createElement("div");s.className="view";s.dataset.lab=id;labView.appendChild(s);BUILD[id](s);if(window.ANX)ANX.mount(s,"s06",id,"#3D6AA8");
     const i=LABS.findIndex(l=>l.id===id);
     s.insertAdjacentHTML("beforeend",`<div class="pgnav">${i>0?`<a class="btn" href="#lab-${LABS[i-1].id}"><small>← ก่อนหน้า</small>${esc(LABS[i-1].t)}</a>`:"<span></span>"}${i<LABS.length-1?`<a class="btn pri" href="#lab-${LABS[i+1].id}"><small>ถัดไป →</small>${esc(LABS[i+1].t)}</a>`:`<a class="btn pri" href="#exam"><small>พร้อมแล้ว →</small>ไปสอบบทนี้</a>`}</div>`);
     built[id]=s;}
