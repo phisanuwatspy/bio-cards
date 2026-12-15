@@ -887,7 +887,7 @@ AN.ch9.push({title:'2-Bromobutane กับภาพในกระจก',vb:'0
   s+=`<line x1="320" y1="40" x2="320" y2="270" class="zline" data-s="1"/>`+T(320,286,'กระจก',{c:'lab',s:'1'});
   s+=STAR(470,150,{m:1,s:'1'});
   s+=T(170,268,'C2 ต่อ 4 หมู่ต่างกัน = C*',{c:'sm b acc',s:'=0'});
-  s+=T(470,40,'หมุนอย่างไรก็ซ้อนไม่ได้',{c:'sm b red',s:'2'});
+  s+=T(470,268,'หมุนอย่างไรก็ซ้อนไม่ได้',{c:'sm b red',s:'=2'});
   s+=T(170,268,'chiral · มี enantiomer 2 แบบ',{c:'sm b okc',s:'2-3'});
   s+=T(470,268,'ถ้า C2 มี CH₃ ซ้ำ → มีระนาบสมมาตร → achiral',{c:'sm b',s:'=3'});
   return s},
@@ -1104,6 +1104,282 @@ AN.ch14.push({title:'HNO₂ (NaNO₂ + HCl, 0–5 °C) กับ amine',vb:'0 0 
   return s},
  steps:[{c:'<b>1° aliphatic</b>: ได้ alkyldiazonium ที่<b>ไม่เสถียร</b>แม้เย็น สลายเป็น C⁺ + <b>ก๊าซ N₂</b>'},{c:'<b>1° aromatic</b>: ได้ <b>arenediazonium salt</b> ที่เสถียรที่ 0–10 °C · แทนที่ –N₂⁺ ด้วย Nu⁻ หรือ coupling กับ phenol/arylamine ได้ <b>azo compound</b>'},{c:'<b>2° amine</b> (aliphatic หรือ aromatic): ได้ <b>N-nitrosoamine</b> สีเหลือง'},{c:'<b>3° aromatic</b>: ⁺N=O เข้าที่วงตำแหน่ง <b>para</b> ได้ p-nitroso · (3° aliphatic → N-nitrosoamine + aldehyde/ketone)'}]});
 [['mea','aniline','acetamide'],null].forEach((m,i)=>{if(AN.ch14[i]&&m)AN.ch14[i].m3d=m});
+/* ===== Orgo kit 3 · extra step animations so every Final Explore topic has one (V.15 ธ.ค.) ===== */
+function BOX(x,y,w,h,t1,t2,o={}){return G(`<rect x="${x-w/2}" y="${y-h/2}" width="${w}" height="${h}" rx="12" class="${o.c||'ob'}"/>`+(t2?T(x,y-11,t1,{c:'sm b'})+T(x,y+12,t2,{c:'lab',fs:13}):T(x,y,t1,{c:'sm b'})),o)}
+function TUBE(cx,top,o={}){/* test tube 48 wide × 170 tall; o.liq colour, o.lv liquid top, o.lay2 {col,lv} top layer, o.ppt colour, o.mirror, o.cloud */
+  const w=24,h=170,b=top+h-24;let s='';
+  const liq=(lv,col,op)=>`<path d="M${cx-w+2} ${lv} V${b} A${w-2} ${w-2} 0 0 0 ${cx+w-2} ${b} V${lv} Z" style="fill:${col};opacity:${op||.85}"/>`;
+  if(o.liq)s+=liq(o.lv||top+70,o.liq,o.op);
+  if(o.lay2)s+=`<rect x="${cx-w+2}" y="${o.lay2.lv}" width="${2*w-4}" height="${(o.lv||top+70)-o.lay2.lv}" style="fill:${o.lay2.col};opacity:.85"/>`;
+  if(o.cloud)s+=liq(o.lv||top+70,'#F4F1EA',.78)+`<path d="M${cx-w+2} ${(o.lv||top+70)+6} V${b} A${w-2} ${w-2} 0 0 0 ${cx+w-2} ${b} V${(o.lv||top+70)+6} Z" style="fill:url(#okfog)"/>`;
+  if(o.ppt)s+=`<path d="M${cx-w+3} ${b-4} A${w-3} ${w-3} 0 0 0 ${cx+w-3} ${b-4} Q${cx} ${b-14} ${cx-w+3} ${b-4} Z" style="fill:${o.ppt}"/>`;
+  if(o.mirror)s+=`<path d="M${cx-w+1} ${(o.lv||top+70)-4} V${b} A${w-1} ${w-1} 0 0 0 ${cx+w-1} ${b} V${(o.lv||top+70)-4}" style="fill:none;stroke:#9AA3AE;stroke-width:5;opacity:.95"/>`;
+  s+=`<path d="M${cx-w} ${top} V${b} A${w} ${w} 0 0 0 ${cx+w} ${b} V${top}" class="bd" style="stroke-width:2.6"/><line x1="${cx-w-6}" y1="${top}" x2="${cx+w+6}" y2="${top}" class="bd"/>`;
+  if(o.bub)for(let k=0;k<6;k++){const x=cx-14+(k*6)%28,dl=(k*.35).toFixed(2),y0=b+8-(k%3)*6;s+=`<circle cx="${x}" cy="${y0}" r="${2.4+(k%3)}" style="fill:#fff;stroke:#7d8a96;stroke-width:1.2"><animate attributeName="cy" values="${y0};${(o.lv||top+70)+4}" dur="1.6s" begin="${dl}s" repeatCount="indefinite"/><animate attributeName="opacity" values="1;1;0" dur="1.6s" begin="${dl}s" repeatCount="indefinite"/></circle>`}
+  return G(s,o)}
+function BAR(x,base,hgt,lab,o={}){return G(`<rect x="${x-34}" y="${base-hgt}" width="68" height="${hgt}" rx="6" class="bar${o.top?' top':''}"/>`+T(x,base+20,lab,{c:'sm b'}),o)}
+(function(){const fog=document.createElementNS('http://www.w3.org/2000/svg','svg');fog.setAttribute('width','0');fog.setAttribute('height','0');fog.style.position='absolute';
+  fog.innerHTML='<defs><linearGradient id="okfog" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#E4DED3" stop-opacity=".2"/><stop offset="1" stop-color="#BDB3A3" stop-opacity=".9"/></linearGradient></defs>';
+  const add=()=>document.body&&!document.getElementById('okfogsvg')&&(fog.id='okfogsvg',document.body.appendChild(fog));if(document.body)add();else document.addEventListener('DOMContentLoaded',add)})();
+
+/* ---------- ch9 · Stereo ---------- */
+AN.ch9.push({title:'แผนผัง isomer: ต่อกันต่างกันหรือเปล่า?',vb:'0 0 640 300',
+ draw(){let s='';
+  s+=BOX(320,36,250,46,'Isomer','สูตรโมเลกุลเดียวกัน');
+  s+=L(260,59,150,104,{s:'1'})+L(380,59,470,104,{s:'2'});
+  s+=BOX(150,128,230,48,'Constitutional','อะตอมต่อกันคนละลำดับ',{s:'1',h:'=1'})+T(150,180,'CH₃CH₂OH  vs  CH₃OCH₃',{c:'sm',s:'1'})+T(150,204,'skeleton · positional · functional',{c:'lab',fs:13,s:'1'});
+  s+=BOX(470,128,250,48,'Stereoisomer','ต่อเหมือนกัน ต่างแค่ 3 มิติ',{s:'2',h:'=2'});
+  s+=L(470,152,345,212,{s:'3'})+L(470,152,470,212,{s:'3'})+L(470,152,590,212,{s:'3'});
+  s+=BOX(345,234,108,40,'cis–trans','',{s:'3'})+BOX(470,234,116,40,'enantiomer','',{s:'3',h:'=3'})+BOX(590,234,100,40,'diastereo','',{s:'3'});
+  s+=G(`<rect x="34" y="228" width="232" height="50" rx="12" class="ob" style="stroke-dasharray:5 4"/>`+T(150,244,'Conformer: หมุนพันธะเดี่ยว',{c:'sm b'})+T(150,266,'เปลี่ยนกันเองได้ → ไม่ใช่ configurational',{c:'lab',fs:12.5}),{s:'4'});
+  return s},
+ steps:[
+  {c:'<b>Isomer</b> = สารที่มี<b>สูตรโมเลกุลเดียวกัน</b> แต่เป็นคนละสาร · ถามต่อว่า "อะตอมต่อกันลำดับเดียวกันไหม?"'},
+  {c:'ต่อ<b>คนละลำดับ</b> = <b>constitutional isomer</b> เช่น C₂H₆O เป็นได้ทั้ง ethanol และ dimethyl ether'},
+  {c:'ต่อ<b>ลำดับเดียวกัน</b> แต่จัดเรียงใน 3 มิติต่างกัน = <b>stereoisomer</b>'},
+  {c:'stereoisomer แบ่งเป็น <b>cis–trans</b> (บท alkene/วง) · <b>enantiomer</b> (ภาพในกระจก) · <b>diastereomer</b> (ไม่ใช่ภาพในกระจก)'},
+  {c:'<b>Conformer</b> แค่หมุนรอบพันธะเดี่ยวก็เปลี่ยนกันได้ แยกออกจากกันไม่ได้ · ส่วน configurational isomer ต้อง<b>สลายพันธะ</b>ถึงจะเปลี่ยนกัน'}]});
+AN.ch9.push({title:'Perspective → Fischer projection: lactic acid',vb:'0 0 640 300',
+ draw(){let s='';const cx=170,cy=150;
+  s+=HW(cx,cy,cx,cy-74)+HW(cx,cy,cx,cy+74)+WG(cx,cy,cx-80,cy)+WG(cx,cy,cx+80,cy);
+  s+=T(cx,cy-94,'COOH',{c:'b',h:'=3'})+T(cx,cy+94,'CH₃',{c:'b',h:'=3'})+T(cx-104,cy,'H',{c:'b',h:'=2'})+T(cx+106,cy,'OH',{c:'b',h:'=2'})+T(cx+16,cy-16,'C*',{c:'sm b acc'});
+  s+=T(cx,284,'perspective',{c:'lab'});
+  s+=RX(300,150,360,150,{s:'1'});
+  const fx=490;
+  s+=G(L(fx-74,cy,fx+74,cy,{h:'=2'})+L(fx,cy-74,fx,cy+74,{h:'=3'})+T(fx,cy-94,'COOH',{c:'b',h:'=3'})+T(fx,cy+94,'CH₃',{c:'b',h:'=3'})+T(fx-96,cy,'H',{c:'b',h:'=2'})+T(fx+98,cy,'OH',{c:'b',h:'=2'})+T(fx,284,'Fischer',{c:'lab'}),{s:'1'});
+  s+=T(fx+34,cy+26,'C*',{c:'sm b acc',s:'=1'});
+  s+=T(fx,36,'เส้นนอน = ยื่นหาเรา',{c:'sm b acc',s:'=2'})+T(fx,36,'เส้นตั้ง = ชี้ไปหลัง',{c:'sm b acc',s:'=3'});
+  s+=T(fx,36,'1 OH → 2 COOH → 3 CH₃',{c:'sm b',s:'4'})+A(fx+74,cy-18,fx+70,cy-70,fx+22,cy-76,{s:'4'})+A(fx-22,cy-76,fx-80,cy-6,fx-22,cy+76,{s:'4'});
+  s+=T(330,268,'ทวนเข็ม แต่ H อยู่เส้นนอน → กลับ = (R)',{c:'sm b red',s:'5'});
+  return s},
+ steps:[
+  {c:'C* ของ lactic acid วาดแบบ <b>perspective</b>: wedge ทึบ (H, OH) ยื่นหาเรา · wedge ขีด (COOH, CH₃) ชี้ไปด้านหลัง'},
+  {c:'กดให้แบนเป็น <b>Fischer projection</b>: เขียนเป็นกากบาท · <b>จุดตัด = C*</b> (ไม่ต้องเขียน C)'},
+  {c:'<b>เส้นนอน</b> = หมู่ที่<b>ยื่นเข้าหาผู้ดู</b> (เหมือนกางแขนกอดเรา)'},
+  {c:'<b>เส้นตั้ง</b> = หมู่ที่<b>ชี้ไปด้านหลัง</b> · วางโซ่หลักแนวตั้ง ให้ <b>C-1 อยู่บน</b>'},
+  {c:'อ่าน R/S: priority OH (1) > COOH (2) > CH₃ (3) > H (4) · ลาก 1 → 2 → 3 ได้<b>ทวนเข็ม</b>'},
+  {c:'แต่ H (ลำดับ 4) อยู่<b>เส้นนอน</b> = ชี้เข้าหาเรา → ต้อง<b>กลับคำตอบ</b> · ทวนเข็มจึงกลายเป็น <b>R</b>'}]});
+AN.ch9.push({title:'Polarimeter: enantiomer หมุนแสงคนละทิศ',vb:'0 0 640 300',chips:['achiral','(+) dextro','(−) levo','racemic (±)'],
+ draw(){let s='';const y=130;
+  s+=`<circle cx="52" cy="${y}" r="20" style="fill:#F6D36B;stroke:var(--ink);stroke-width:1.6"/>`+T(52,y+40,'แสง',{c:'lab'});
+  [0,45,90,135].forEach(d=>{const[a,b]=pt(122,y,24,d),[c,e]=pt(122,y,24,d+180);s+=L(a,b,c,e,{c:'mute'})});
+  s+=`<rect x="160" y="${y-44}" width="14" height="88" rx="4" class="ob"/>`+T(167,y+62,'polarizer',{c:'lab',fs:13});
+  s+=L(210,y-26,210,y+26,{c:'hl'});
+  s+=`<rect x="250" y="${y-30}" width="170" height="60" rx="14" class="ob" style="fill:var(--hl)"/>`+T(335,y,'สารในหลอด',{c:'sm b'})+T(335,y+52,'l (dm) · c (g/mL)',{c:'lab',fs:13});
+  s+=`<circle cx="520" cy="${y}" r="46" class="ob"/>`+L(520,y-52,520,y+52,{c:'mute dash'});
+  s+=`<g data-k="pl" class="mv" style="transform-box:view-box;transform-origin:520px ${y}px">${L(520,y-44,520,y+44,{c:'hl'})}</g>`;
+  s+=T(520,y+70,'มองตามลำแสง',{c:'lab',fs:13});
+  s+=T(320,236,'α = 0° · optically inactive',{c:'b',s:'=0'})+T(320,236,'หมุนตามเข็ม: α = +  (d)',{c:'b okc',s:'=1'})+T(320,236,'หมุนทวนเข็ม: α = −  (l)',{c:'b red',s:'=2'})+T(320,236,'(+) กับ (−) 1 : 1 หักล้างกัน → α = 0°',{c:'b',s:'=3'});
+  s+=T(320,274,'[α] = α / (l × c)',{c:'sm b acc'});
+  return s},
+ steps:[
+  {c:'แสงผ่าน <b>polarizer</b> เหลือระนาบเดียว · ถ้าสารใน tube เป็น <b>achiral</b> ระนาบไม่หมุน → <b>optically inactive</b>',set:{pl:'rotate(0deg)'}},
+  {c:'enantiomer ตัวหนึ่งหมุนระนาบ<b>ตามเข็ม</b> = <b>dextrorotatory (+)</b> หรือ d · ค่าที่ได้คือ observed rotation α',set:{pl:'rotate(38deg)'}},
+  {c:'อีกตัวหมุน<b>เท่ากันแต่ทวนเข็ม</b> = <b>levorotatory (−)</b> หรือ l · <b>(+)/(−) ไม่เกี่ยวกับ R/S</b> ต้องวัดเอง',set:{pl:'rotate(-38deg)'}},
+  {c:'<b>racemic mixture (±)</b> = (+) กับ (−) อย่างละครึ่ง หักล้างกันหมด → inactive · <b>[α] = α / (l × c)</b> ใช้เทียบสารต่างหลอดกัน',set:{pl:'rotate(0deg)'}}]});
+
+/* ---------- ch10 · Alkyl halides ---------- */
+AN.ch10.push({title:'R–X ในน้ำ: ไม่ละลาย และจม',vb:'0 0 640 300',
+ draw(){let s='';
+  s+=G(T(90,70,'C',{c:'big'})+L(106,70,170,70)+T(190,70,'Br',{c:'big'})+T(90,40,'δ⁺',{c:'b red'})+T(190,40,'δ⁻',{c:'b red'})+A(100,100,140,118,182,100)+T(140,136,'C–X มีขั้ว',{c:'sm b'}),{s:'0'});
+  const W=(x,y)=>T(x,y,'H₂O',{c:'sm'});
+  s+=G(W(70,200)+W(150,182)+W(110,252)+W(190,240)+L(92,196,128,186,{c:'dash mute'})+L(126,246,140,196,{c:'dash mute'})+L(170,190,180,226,{c:'dash mute'})+T(130,282,'น้ำจับกันด้วย H-bond',{c:'lab',fs:13}),{s:'1'});
+  s+=T(330,150,'R–X แทรก H-bond ของน้ำไม่ได้',{c:'sm b',s:'2'})+T(330,176,'→ แยกเป็น 2 ชั้น',{c:'sm b acc',s:'2'});
+  s+=TUBE(500,60,{liq:'#F3D9A8',lv:178,lay2:{col:'#CFE3F2',lv:110},s:'2'});
+  s+=T(560,138,'น้ำ',{c:'sm b start',s:'2'})+T(560,206,'CH₂Cl₂',{c:'sm b start',s:'3'})+T(560,228,'X ≥ 2 → จม',{c:'lab start',fs:13,s:'3'});
+  return s},
+ steps:[
+  {c:'พันธะ C–X <b>มีขั้ว</b> (C δ⁺ · X δ⁻) · แรงระหว่างโมเลกุล = Van der Waals + dipole–dipole'},
+  {c:'โมเลกุลน้ำยึดกันแน่นด้วย <b>H-bond</b>'},
+  {c:'R–X <b>สร้าง H-bond กับน้ำไม่ได้</b> → <b>ไม่ละลายน้ำ</b> แยกเป็น 2 ชั้น · แต่ละลายใน organic solvent ขั้วต่ำ'},
+  {c:'R–X หนาแน่นกว่า alkane MW ใกล้กัน · ถ้ามี <b>X ≥ 2 อะตอม</b> เช่น CH₂Cl₂ จะ<b>หนาแน่นกว่าน้ำ → อยู่ชั้นล่าง</b>'}]});
+AN.ch10.push({title:'R–X เตรียมจากอะไร และเปลี่ยนเป็นอะไรได้',vb:'0 0 640 280',chips:['ROH + HX','Grignard','Reduction','ต่อบท 11'],
+ draw(){let s='';
+  const row=(i,a,rg,b,note)=>G(T(120,120,a,{c:'big'})+RX(230,120,400,120)+T(315,96,rg,{c:'sm b acc'})+T(510,120,b,{c:'big okc'})+T(320,200,note,{c:'sm b'}),{s:'='+i});
+  s+=row(0,'(CH₃)₃C–OH','HBr','(CH₃)₃C–Br','alcohol + HCl / HBr / HI · 3° เร็วที่สุด');
+  s+=row(1,'CH₃CH₂–Br','Mg · ether','CH₃CH₂–MgBr','Grignard reagent · ต้องแห้ง ห้ามมีน้ำ');
+  s+=row(2,'CH₃CH₂–Br','Zn · HCl','CH₃CH₃','reduction: X ถูกแทนด้วย H');
+  s+=row(3,'R–MgBr','C=O','alcohol','Grignard เติมที่ C=O ได้ alcohol (ดูบท 11)');
+  return s},
+ steps:[{c:'<b>เตรียม R–X</b> จาก alcohol + HX · 3° alcohol เร็วที่สุด (ผ่าน C⁺) · 1° และ 2° ต้องให้ความร้อนมากกว่า'},
+  {c:'<b>Grignard</b>: R–X + Mg ใน <b>ether</b> → R–MgX · C ที่ต่อ Mg มีประจุลบบางส่วน จึงเป็น Nu แรง'},
+  {c:'<b>Reduction</b>: R–X + Zn, HCl → R–H (ได้ alkane)'},
+  {c:'R–MgX เติมเข้า C=O ของ aldehyde/ketone แล้วได้ <b>alcohol</b> ที่โซ่ยาวขึ้น · รายละเอียดอยู่ในบท 11'}]});
+
+/* ---------- ch11 · Alcohols ---------- */
+AN.ch11.push({title:'นับ C ที่ติดกับ C–OH: 1° · 2° · 3°',vb:'0 0 640 280',chips:['ethanol','2-propanol','t-butanol','phenol','ether'],
+ draw(){let s='';const Cs=(x,y,n)=>`<circle cx="${x}" cy="${y}" r="20" style="fill:var(--hl);stroke:var(--acc);stroke-width:2"/>`+T(x,y,'C',{c:'b'})+T(x+26,y-24,n,{c:'sm b acc'});
+  s+=G(T(200,130,'CH₃',{c:'big'})+L(226,130,286,130)+Cs(310,130,'')+L(332,130,392,130)+T(414,130,'OH',{c:'big red'})+T(310,96,'H₂',{c:'sm'})+T(320,220,'C–OH ติด C 1 ตัว → 1° alcohol',{c:'b acc'}),{s:'=0'});
+  s+=G(T(200,130,'CH₃',{c:'big'})+L(226,130,286,130)+Cs(310,130,'')+L(334,130,394,130)+T(420,130,'CH₃',{c:'big'})+L(310,152,310,198)+T(310,214,'OH',{c:'big red'})+T(320,256,'ติด C 2 ตัว → 2° alcohol',{c:'b acc'}),{s:'=1'});
+  s+=G(`<circle cx="320" cy="130" r="20" style="fill:var(--hl);stroke:var(--acc);stroke-width:2"/>`+TBU(320,130)+L(336,130,396,130)+T(420,130,'OH',{c:'big red'})+T(320,256,'ติด C 3 ตัว → 3° alcohol',{c:'b acc'}),{s:'=2'});
+  const hex=(cx,cy,r0)=>{let d='';for(let k=0;k<6;k++){const[x,y]=pt(cx,cy,r0,90+60*k);d+=(k?'L':'M')+x+' '+y}return P(d+'Z')+`<circle cx="${cx}" cy="${cy}" r="${r0*.55}" class="bd"/>`};
+  s+=G(hex(280,140,52)+L(325,114,380,90)+T(404,84,'OH',{c:'big red'})+T(320,250,'OH บน C sp² ของวง = phenol (ไม่ใช่ alcohol)',{c:'b acc'}),{s:'=3'});
+  s+=G(T(230,130,'CH₃',{c:'big'})+L(256,130,300,130)+T(320,130,'O',{c:'big red'})+L(340,130,384,130)+T(410,130,'CH₃',{c:'big'})+T(320,220,'ไม่มี O–H · R–O–R′ = ether',{c:'b acc'}),{s:'=4'});
+  return s},
+ steps:[{c:'<b>1°</b>: C ที่ถือ –OH ต่อกับ C อื่น <b>1 ตัว</b> · ethanol CH₃CH₂OH'},
+  {c:'<b>2°</b>: C ที่ถือ –OH ต่อกับ C อื่น <b>2 ตัว</b> · 2-propanol (isopropyl alcohol)'},
+  {c:'<b>3°</b>: ต่อกับ C อื่น <b>3 ตัว</b> · t-butanol (CH₃)₃COH · ไม่มี H บน C–OH เลย (สำคัญตอน oxidation)'},
+  {c:'<b>Phenol</b>: –OH ติดวง aromatic (C sp²) · เป็นกรดแรงกว่า alcohol'},
+  {c:'<b>Ether</b>: O อยู่ระหว่าง C 2 ตัว ไม่มี O–H · ชื่อ common: dimethyl ether · IUPAC: methoxymethane'}]});
+AN.ch11.push({title:'H-bond: ทำไม alcohol เดือดสูงกว่า ether',vb:'0 0 640 300',
+ draw(){let s='';
+  const et=(x,y)=>T(x-34,y,'Et',{c:'sm b'})+L(x-20,y,x-6,y)+T(x+6,y,'O',{c:'b red'})+L(x+16,y+6,x+28,y+16)+T(x+36,y+24,'H',{c:'b'});
+  s+=G(et(90,70)+et(150,140)+et(90,210),{s:'0'});
+  s+=G(L(126,94,148,128,{c:'dash hl'})+L(186,164,104,200,{c:'dash hl'}),{s:'1'})+T(170,262,'O–H ··· O  H-bond',{c:'sm b acc',s:'1'});
+  const ee=(x,y)=>T(x-30,y,'CH₃',{c:'sm'})+L(x-14,y,x-4,y)+T(x+6,y,'O',{c:'b red'})+L(x+16,y,x+26,y)+T(x+42,y,'CH₃',{c:'sm'});
+  s+=G(ee(330,70)+ee(330,140)+ee(330,210)+T(334,262,'ไม่มี H บน O',{c:'sm b',s:'2'}),{s:'2'});
+  s+=G(T(312,104,'H₂O',{c:'sm b okc'})+L(320,96,336,82,{c:'dash hl'}),{s:'3'});
+  s+=G(BAR(470,250,150,'alcohol',{top:1})+BAR(540,250,90,'ether')+BAR(610,250,55,'alkane')+T(540,56,'bp (MW เท่ากัน)',{c:'sm b'}),{s:'4'});
+  return s},
+ steps:[{c:'ethanol มี <b>O–H</b> · O ดึง e⁻ แรง H จึงเป็น δ⁺'},
+  {c:'H ของโมเลกุลหนึ่งดึงดูด O ของอีกโมเลกุล = <b>H-bond</b> · ต้องใช้พลังงานมากกว่าจะแยกเป็นไอ → <b>bp สูง</b> และละลายน้ำได้ดี'},
+  {c:'dimethyl ether สูตรเดียวกัน (C₂H₆O) แต่<b>ไม่มี H บน O</b> → H-bond กันเองไม่ได้'},
+  {c:'แต่ O ของ ether <b>รับ H-bond จากน้ำได้</b> → ether ตัวเล็กละลายน้ำได้พอควร'},
+  {c:'สรุป bp ที่ MW ใกล้กัน: <b>alcohol > ether > alkane</b> · alcohol ยังสูงกว่า alkene และ R–X ด้วย'}]});
+AN.ch11.push({title:'Lucas test (HCl + ZnCl₂): ขุ่นเร็วแค่ไหน',vb:'0 0 640 300',chips:['3° alcohol','2° alcohol','1° alcohol'],
+ draw(){let s='';
+  const X=[150,320,490],lab=['3°','2°','1°'],res=['ขุ่นทันที','5–10 นาที','> 15 นาที'];
+  X.forEach((x,i)=>{s+=TUBE(x,50,{liq:'#EEF3F6',lv:120});s+=T(x,30,lab[i]+' alcohol',{c:'sm b',h:'='+i})});
+  s+=TUBE(150,50,{cloud:1,lv:120,s:'0'})+TUBE(320,50,{cloud:1,lv:120,s:'1'});
+  X.forEach((x,i)=>s+=T(x,262,res[i],{c:'sm b '+(i<2?'okc':'bad'),s:''+i}));
+  s+=T(490,150,'ยังใส',{c:'sm b',s:'2'});
+  return s},
+ steps:[{c:'เติม Lucas reagent (HCl + ZnCl₂) · <b>3° alcohol</b> เกิด SN1 ผ่าน C⁺ ที่เสถียร → R–Cl ไม่ละลาย → <b>ขุ่นทันที</b>'},
+  {c:'<b>2° alcohol</b> ขุ่นภายใน <b>5–10 นาที</b> (C⁺ เสถียรน้อยกว่า)'},
+  {c:'<b>1° alcohol</b> ไม่ขุ่นที่อุณหภูมิห้อง (> 15 นาที หรือต้องให้ความร้อน) · ใช้แยกชนิด alcohol ได้'}]});
+AN.ch11.push({title:'Ether เฉื่อย จึงเป็น solvent ที่ดี',vb:'0 0 640 300',
+ draw(){let s='';
+  s+=G(T(150,60,'CH₃CH₂–O–CH₂CH₃',{c:'big'})+T(150,92,'diethyl ether · ไม่มี O–H',{c:'lab'}),{s:'0'});
+  s+=G(T(150,150,'+ Na',{c:'b'})+T(150,178,'✗ ไม่มีฟอง H₂',{c:'sm b bad'})+T(460,150,'ethanol + Na',{c:'b'})+T(460,178,'✓ ได้ H₂ + C₂H₅O⁻Na⁺',{c:'sm b okc'}),{s:'1'});
+  s+=G(T(150,230,'+ KMnO₄ / LiAlH₄',{c:'b'})+T(150,258,'✗ ไม่ถูก oxidize / reduce',{c:'sm b bad'}),{s:'2'});
+  const thf=(cx,cy)=>{let d='';for(let k=0;k<5;k++){const[x,y]=pt(cx,cy,34,90+72*k);d+=(k?'L':'M')+x+' '+y}const[ox,oy]=pt(cx,cy,34,90);return P(d+'Z')+`<circle cx="${ox}" cy="${oy}" r="12" style="fill:var(--panel)"/>`+T(ox,oy,'O',{c:'b red'})};
+  s+=G(thf(460,240)+T(540,240,'THF',{c:'b acc start'}),{s:'3'});
+  return s},
+ steps:[{c:'ether: O อยู่ระหว่าง C 2 ตัว <b>ไม่มี H บน O</b>'},
+  {c:'ไม่มี H ที่เป็นกรด → <b>ไม่ทำปฏิกิริยากับ Na</b> (alcohol ทำปฏิกิริยาได้ H₂)'},
+  {c:'ไม่ทำปฏิกิริยากับ <b>oxidizing / reducing agent</b> และกรดเบสที่ไม่ร้อน'},
+  {c:'เพราะเฉื่อยและละลายสารอินทรีย์ได้ดี จึงใช้เป็น <b>solvent</b>: diethyl ether · <b>THF</b> (tetrahydrofuran) · เป็น solvent ของ Grignard ด้วย'}]});
+
+/* ---------- ch12 · Aldehydes & Ketones ---------- */
+AN.ch12.push({title:'C=O มีขั้ว: ใครโจมตีตรงไหน',vb:'0 0 640 300',
+ draw(){let s='';const cx=300,cy=150;
+  s+=L(cx-60,cy-40,cx,cy)+L(cx-60,cy+40,cx,cy)+T(cx-82,cy-50,'R',{c:'b'})+T(cx-82,cy+50,'R′',{c:'b'})+B2(cx+4,cy,cx+76,cy)+T(cx,cy,'C',{c:'big'})+T(cx+96,cy,'O',{c:'big red'});
+  s+=T(cx-2,cy-34,'δ⁺',{c:'b red',s:'1'})+T(cx+96,cy-34,'δ⁻',{c:'b red',s:'1'});
+  s+=T(110,190,'Nu⁻',{c:'big acc',s:'2'})+A(132,180,200,200,276,166,{s:'2'})+T(160,240,'C = Lewis acid',{c:'sm b',s:'2'});
+  s+=T(500,70,'H⁺ / E⁺',{c:'big acc',s:'3'})+A(478,84,440,110,412,138,{s:'3'})+T(500,230,'O = Lewis base',{c:'sm b',s:'3'});
+  s+=G(`<rect x="0" y="0" width="640" height="300" style="fill:var(--panel)"/>`+BAR(180,240,160,'alcohol',{top:1})+BAR(320,240,105,'C=O')+BAR(460,240,60,'alkane')+T(320,42,'bp (MW ใกล้กัน): dipole แต่ไม่มี H-bond กันเอง',{c:'sm b'}),{s:'4'});
+  return s},
+ steps:[{c:'carbonyl C เป็น sp² · มุม 120° · พันธะ <b>C=O</b>'},
+  {c:'O ดึง e⁻ แรงกว่า → <b>C δ⁺ · O δ⁻</b> (มีขั้ว)'},
+  {c:'<b>Nu⁻</b> วิ่งเข้าหา <b>C</b> ที่ขาด e⁻ → C ทำหน้าที่เป็น Lewis acid'},
+  {c:'<b>H⁺ หรือ E⁺</b> จับที่ <b>O</b> ที่มี lone pair → O ทำหน้าที่เป็น Lewis base'},
+  {c:'bp: <b>alcohol > aldehyde/ketone > alkane</b> · C=O มี dipole แต่ไม่มี O–H จึง H-bond กันเองไม่ได้ · O รับ H-bond จากน้ำได้ ตัวเล็กจึงละลายน้ำ'}]});
+AN.ch12.push({title:'CH₃CHO + reagent: ได้อะไร',vb:'0 0 640 280',chips:['HCN','NaBH₄','CH₃MgBr','NaHSO₃'],
+ draw(){let s='';
+  s+=T(100,110,'CH₃CHO',{c:'big'})+T(100,140,'acetaldehyde',{c:'lab'});
+  const row=(i,rg,p,nm,note)=>G(RX(180,110,330,110)+T(255,86,rg,{c:'sm b acc'})+T(470,110,p,{c:'big okc'})+T(470,142,nm,{c:'sm b'})+T(320,214,note,{c:'sm'}),{s:'='+i});
+  s+=row(0,'HCN','CH₃CH(OH)CN','cyanohydrin','CN⁻ เข้าที่ C · O รับ H⁺ → มีทั้ง –OH และ –CN บน C เดียวกัน');
+  s+=row(1,'NaBH₄ / LiAlH₄','CH₃CH₂OH','1° alcohol','H⁻ เข้าที่ C · aldehyde → 1° · ketone → 2° alcohol');
+  s+=row(2,'1) CH₃MgBr  2) H₃O⁺','CH₃CH(OH)CH₃','2° alcohol','HCHO → 1° · aldehyde อื่น → 2° · ketone → 3° alcohol');
+  s+=row(3,'NaHSO₃','CH₃CH(OH)SO₃⁻Na⁺','bisulfite adduct','ละลายน้ำ → ใช้แยก aldehyde/ketone · เติม Na₂CO₃ + ร้อน ได้คืน');
+  return s},
+ steps:[{c:'<b>+ HCN</b> → <b>cyanohydrin</b> · Nu = CN⁻'},
+  {c:'<b>Hydride</b> (NaBH₄, LiAlH₄) หรือ H₂/Ni → aldehyde ได้ <b>1° alcohol</b> · ketone ได้ <b>2° alcohol</b>'},
+  {c:'<b>Grignard</b> R–MgX ตามด้วย H₃O⁺ → alcohol ที่<b>โซ่ยาวขึ้น</b> · HCHO → 1° · aldehyde → 2° · ketone → 3°'},
+  {c:'<b>+ NaHSO₃</b> → bisulfite adduct ที่<b>ละลายน้ำ</b> จึงแยกออกจากสารอื่นได้ แล้วค่อยเติมเบส + ความร้อนเอาคืน'}]});
+AN.ch12.push({title:'C=O + amine: imine หรือ enamine',vb:'0 0 640 300',
+ draw(){let s='';
+  s+=G(T(110,80,'(CH₃)₂C=O',{c:'big'})+T(250,80,'+  H₂N–R',{c:'big acc'}),{s:'0-1'});
+  s+=A(230,100,190,130,150,100,{s:'=1'})+T(320,150,'N (lone pair) เข้าที่ C',{c:'sm b',s:'=1'});
+  s+=G(T(140,80,'(CH₃)₂C(OH)–NHR',{c:'big'})+T(140,112,'carbinolamine',{c:'lab'}),{s:'2'});
+  s+=G(RX(280,80,380,80)+T(330,58,'– H₂O',{c:'sm b red'})+T(500,80,'(CH₃)₂C=N–R',{c:'big okc'})+T(500,112,'imine (1° amine)',{c:'sm b'}),{s:'3'});
+  s+=G(T(140,200,'+ R₂NH (2°)',{c:'b acc'})+RX(250,200,350,200)+T(300,178,'– H₂O',{c:'sm b red'})+T(490,200,'CH₂=C(CH₃)–NR₂',{c:'big okc'})+T(490,232,'enamine: N ไม่มี H → เสีย H จาก α-C',{c:'sm b'}),{s:'4'});
+  s+=T(320,276,'NH₂OH → oxime · NH₂NH₂ → hydrazone · 2,4-DNP → 2,4-dinitrophenylhydrazone',{c:'lab',fs:13,s:'5'});
+  return s},
+ steps:[{c:'ketone + <b>1° amine</b> (H₂N–R) · N มี lone pair เป็น Nu'},
+  {c:'N เข้าที่ <b>C ของ C=O</b> (nucleophilic addition)'},
+  {c:'ได้ <b>carbinolamine</b> ที่มีทั้ง –OH และ –NHR บน C เดียวกัน'},
+  {c:'เสียน้ำ (–H₂O) → <b>imine</b> (C=N–R) · N ยังมี H ให้เสียได้'},
+  {c:'ถ้าเป็น <b>2° amine</b> (R₂NH): หลังเติมแล้ว N ไม่มี H เหลือ → เสีย H จาก <b>α-C</b> แทน → <b>enamine</b> (C=C–NR₂)'},
+  {c:'อนุพันธ์ของ NH₃ ทำแบบเดียวกัน: <b>NH₂OH → oxime</b> · NH₂NH₂ → hydrazone · 2,4-DNP → 2,4-dinitrophenylhydrazone · semicarbazide → semicarbazone'}]});
+
+/* ---------- ch13 · Carboxylic acids & derivatives ---------- */
+AN.ch13.push({title:'อ่านชื่อ ester และ amide',vb:'0 0 640 300',
+ draw(){let s='';
+  s+=G(T(150,100,'CH₃–C',{c:'big'})+B2(180,82,180,40)+T(180,28,'O',{c:'big red'})+T(226,100,'–O–',{c:'big red'}),{h:'=1',s:'0'});
+  s+=G(T(310,100,'CH₂CH₃',{c:'big'}),{h:'=2',s:'0'});
+  s+=T(165,150,'มาจาก acetic acid → acetate',{c:'sm b acc',s:'1'})+T(330,150,'หมู่บน O = ethyl',{c:'sm b acc',s:'2'});
+  s+=T(500,100,'ethyl acetate',{c:'big okc',s:'3'})+T(500,130,'(หมู่บน O ก่อน + -ate)',{c:'lab',s:'3'});
+  s+=G(T(150,224,'CH₃–C(=O)–N(CH₂CH₃)₂',{c:'big'})+RX(330,224,380,224)+T(500,224,'N,N-diethylacetamide',{c:'b okc'})+T(320,270,'-ic acid → -amide · หมู่บน N ใส่ N- · amide วง = lactam · ester วง = lactone',{c:'lab',fs:13}),{s:'4'});
+  return s},
+ steps:[{c:'ester = RCO–O–R′ แบ่งเป็น 2 ส่วนที่ O'},
+  {c:'ส่วน acyl มาจากกรด: acetic acid → เปลี่ยน -ic acid เป็น <b>-ate</b> = acetate'},
+  {c:'ส่วนที่ต่อกับ O คือหมู่ alkyl R′ = <b>ethyl</b>'},
+  {c:'อ่าน<b>หมู่บน O ก่อน</b> แล้วตามด้วยชื่อกรด: <b>ethyl acetate</b> (ไม่ใช่ acetyl ethane)'},
+  {c:'amide: -ic acid → <b>-amide</b> · หมู่บน N เขียน <b>N-</b> นำหน้า เช่น N,N-diethylacetamide'}]});
+AN.ch13.push({title:'NaHCO₃ บอกความเป็นกรด',vb:'0 0 640 300',chips:['CH₃COOH','phenol','ethanol','Cl ช่วยดึง e⁻'],
+ draw(){let s='';
+  s+=TUBE(130,50,{liq:'#EAF1F5',lv:110,bub:1,s:'=0'})+TUBE(130,50,{liq:'#EAF1F5',lv:110,s:'1-2'});
+  s+=T(130,30,'+ NaHCO₃',{c:'sm b',s:'0-2'});
+  s+=G(T(400,90,'CH₃COOH + NaHCO₃',{c:'b'})+T(400,124,'→ CH₃COO⁻Na⁺ + CO₂ ↑ + H₂O',{c:'sm b okc'})+T(400,170,'ฟองก๊าซ CO₂ ✓',{c:'big okc'}),{s:'=0'});
+  s+=G(T(400,90,'phenol + NaHCO₃',{c:'b'})+T(400,170,'ไม่มีฟอง ✗',{c:'big bad'})+T(400,206,'phenol กรดไม่พอ (ข้อมูลเสริม)',{c:'lab'}),{s:'=1'});
+  s+=G(T(400,90,'ethanol + NaHCO₃',{c:'b'})+T(400,170,'ไม่มีฟอง ✗',{c:'big bad'})+T(400,206,'alcohol เป็นกรดอ่อนมาก',{c:'lab'}),{s:'=2'});
+  s+=G(T(200,110,'CH₃–COO⁻',{c:'big'})+T(200,150,'กรดอ่อนกว่า',{c:'sm b'})+T(450,110,'Cl–CH₂–COO⁻',{c:'big'})+A(452,80,420,56,394,84)+T(450,150,'Cl ดึง e⁻ → ไอออนเสถียร → กรดแรงกว่า',{c:'sm b okc'})+T(320,230,'หมู่ดึง e⁻ ยิ่งใกล้ C=O ยิ่งเพิ่มความเป็นกรด (Ka มากขึ้น)',{c:'sm'}),{s:'=3'});
+  return s},
+ steps:[{c:'<b>carboxylic acid</b> + NaHCO₃ → เกลือ + <b>CO₂ (ฟอง)</b> + น้ำ · ใช้ทดสอบหมู่ –COOH'},
+  {c:'<b>phenol</b> เป็นกรดแรงกว่า alcohol แต่<b>อ่อนเกินกว่า</b>จะไล่ CO₂ จาก NaHCO₃ (ข้อมูลเสริม)'},
+  {c:'<b>alcohol</b> ไม่ให้ฟอง'},
+  {c:'<b>Substituent effect</b>: Cl (ดึง e⁻) ใกล้ C=O ช่วยกระจายประจุลบของ carboxylate → <b>กรดแรงขึ้น</b>'}]});
+AN.ch13.push({title:'บันไดความว่องไว: ลงได้ ขึ้นไม่ได้',vb:'0 0 640 300',
+ draw(){let s='';const st=[['acyl chloride','RCOCl',60],['anhydride','(RCO)₂O',120],['ester ≈ acid','RCOOR′',180],['amide','RCONH₂',240]];
+  st.forEach(([n,f,y],i)=>{const x=110+i*120;s+=G(`<rect x="${x-70}" y="${y-24}" width="140" height="48" rx="10" class="ob"/>`+T(x,y-9,n,{c:'sm b'})+T(x,y+12,f,{c:'lab',fs:13}),{h:'='+i})});
+  s+=T(110,102,'ว่องไวสุด',{c:'sm b red'})+T(590,240,'เสถียรสุด',{c:'sm b okc'});
+  s+=A(182,58,262,56,282,92,{s:'1'})+A(182,50,392,34,404,152,{s:'1'})+A(182,42,540,26,526,212,{s:'1'});
+  s+=A(302,116,376,112,388,152,{s:'2'})+A(302,124,488,116,504,212,{s:'2'});
+  s+=T(420,284,'+ H₂O → acid · + ROH → ester · + NH₃ → amide',{c:'sm b',s:'3'});
+  return s},
+ steps:[{c:'ลำดับความว่องไว: <b>acyl halide > anhydride > ester ≈ acid > amide</b> · leaving group ดีสุดคือ Cl⁻'},
+  {c:'<b>acyl chloride</b> แปลงลงเป็นได้ทุกตัว: + carboxylate → anhydride · + ROH → ester · + NH₃ → amide'},
+  {c:'<b>anhydride</b> + alcohol → ester · + amine → amide'},
+  {c:'ชื่อปฏิกิริยา: <b>hydrolysis</b> (+ น้ำ → กรด) · <b>alcoholysis</b> (→ ester) · <b>aminolysis</b> (→ amide) · amide อยู่ล่างสุด ไม่ทำปฏิกิริยากับน้ำหรือ alcohol'}]});
+
+/* ---------- ch14 · Amines ---------- */
+AN.ch14.push({title:'นับหมู่บน N: 1° · 2° · 3° · 4°',vb:'0 0 640 280',chips:['1°','2°','3°','4°','กับดัก'],
+ draw(){let s='';const n=(i,txt,note)=>G(T(320,110,txt,{c:'big'})+T(320,200,note,{c:'b acc'}),{s:'='+i});
+  s+=n(0,'CH₃–NH₂','N ต่อ C 1 หมู่ → 1° amine (methylamine)');
+  s+=n(1,'CH₃–NH–CH₃','N ต่อ C 2 หมู่ → 2° (dimethylamine)');
+  s+=n(2,'(CH₃)₃N','N ต่อ C 3 หมู่ → 3° (trimethylamine)');
+  s+=n(3,'(CH₃)₄N⁺ Cl⁻','N 4 หมู่ ไม่มี H → quaternary ammonium salt');
+  s+=G(T(320,110,'(CH₃)₃C–NH₂',{c:'big'})+T(320,170,'C เป็น 3° แต่ N ต่อ C แค่ 1 หมู่',{c:'sm b'})+T(320,206,'→ 1° amine (ต่างจาก alcohol!)',{c:'b red'}),{s:'=4'});
+  return s},
+ steps:[{c:'<b>1°</b> RNH₂ · นับจำนวนหมู่ C ที่ต่อกับ <b>N</b>'},{c:'<b>2°</b> R₂NH'},{c:'<b>3°</b> R₃N · ไม่มี H บน N'},{c:'<b>4°</b> = N มี 4 พันธะและประจุ + ไม่มี H → quaternary ammonium salt · ชื่อ: tetramethylammonium chloride'},
+  {c:'กับดัก: t-butylamine มี C ที่เป็น 3° แต่<b>นับที่ N</b> → เป็น <b>1° amine</b> · alcohol นับที่ C ที่ถือ OH'}]});
+AN.ch14.push({title:'H บน N = H-bond ที่ให้ได้',vb:'0 0 640 300',chips:['1° · 2 H','2° · 1 H','3° · 0 H','เทียบ bp'],
+ draw(){let s='';
+  const am=(i,hs,lab)=>{let g=T(200,130,'N',{c:'big red'})+L(184,140,140,170)+T(124,184,'R',{c:'b'});
+    const pos=[[260,100],[260,170]];pos.forEach(([x,y],k)=>{if(k<hs){g+=L(216,130,x-12,y)+T(x,y,'H',{c:'b'})+L(x+12,y,x+60,y,{c:'dash hl'})+T(x+82,y,'O',{c:'sm b'})}else{g+=L(216,130,x-14,y)+T(x,y,'R',{c:'b'})}});
+    g+=T(330,250,lab,{c:'b acc'});return G(g,{s:'='+i})};
+  s+=am(0,2,'ให้ H-bond ได้ 2 จุด');
+  s+=am(1,1,'ให้ H-bond ได้ 1 จุด');
+  s+=am(2,0,'3° ให้ H-bond ไม่ได้ · แต่ lone pair รับ H จากน้ำได้');
+  s+=G(`<rect x="0" y="0" width="640" height="300" style="fill:var(--panel)"/>`+BAR(150,240,170,'alcohol',{top:1})+BAR(260,240,120,'amine')+BAR(370,240,70,'ether')+T(260,40,'bp (MW เท่ากัน)',{c:'sm b'})+T(520,120,'1° > 2° > 3°',{c:'big acc'})+T(520,156,'เมื่อ MW เท่ากัน',{c:'lab'}),{s:'=3'});
+  return s},
+ steps:[{c:'<b>1° amine</b> มี H บน N <b>2 ตัว</b> → ให้ H-bond ได้มากสุด'},{c:'<b>2° amine</b> มี H บน N 1 ตัว'},
+  {c:'<b>3° amine</b> ไม่มี H บน N → ไม่มี H-bond กันเอง · แต่ทุกชนิด<b>รับ</b> H-bond จากน้ำได้ด้วย lone pair จึงละลายน้ำ'},
+  {c:'bp: <b>alcohol > amine > ether</b> (N–H อ่อนกว่า O–H) · ในกลุ่ม amine: <b>1° > 2° > 3°</b>'}]});
+AN.ch14.push({title:'Hinsberg test: แยก 1° · 2° · 3° amine',vb:'0 0 640 300',chips:['1° amine','2° amine','3° amine'],
+ draw(){let s='';
+  s+=T(320,30,'+ C₆H₅SO₂Cl (benzenesulfonyl chloride) + NaOH(aq)',{c:'sm b'});
+  s+=TUBE(130,60,{liq:'#EEF3F6',lv:130,s:'=0'})+TUBE(130,60,{liq:'#EEF3F6',lv:130,ppt:'#E8E0CE',s:'=1'})+TUBE(130,60,{liq:'#EEF3F6',lv:130,lay2:{col:'#F2E3B8',lv:104},s:'=2'});
+  const r=(i,a,b,c)=>G(T(400,100,a,{c:'b'})+T(400,140,b,{c:'sm b '+(i<2?'okc':'bad')})+T(400,190,c,{c:'sm'}),{s:'='+i});
+  s+=r(0,'RNH₂ → C₆H₅SO₂NHR','sulfonamide ละลายในเบส ✓','สารละลายใส (N ยังมี H ที่เป็นกรด)');
+  s+=r(1,'R₂NH → C₆H₅SO₂NR₂','sulfonamide ไม่ละลาย','เห็นตะกอน / ชั้นแยก (N ไม่มี H แล้ว)');
+  s+=r(2,'R₃N + C₆H₅SO₂Cl','✗ ไม่เกิดปฏิกิริยา','ไม่มี H บน N · amine ยังแยกชั้นอยู่');
+  return s},
+ steps:[{c:'<b>1°</b>: ได้ sulfonamide ที่ N ยังมี H 1 ตัว (เป็นกรด) → <b>ละลายในสารละลายเบส</b>'},
+  {c:'<b>2°</b>: ได้ sulfonamide ที่ N ไม่มี H → <b>ไม่ละลาย</b> เห็นแยกออกมา'},
+  {c:'<b>3°</b>: ไม่มี H บน N → <b>ไม่เกิดปฏิกิริยา</b> (เหมือน acylation ที่ 3° ไม่เกิด)'}]});
+
 
 
 

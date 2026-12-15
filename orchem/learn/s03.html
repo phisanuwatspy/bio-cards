@@ -672,10 +672,11 @@ new MutationObserver(ms=>{const seen=new Set();ms.forEach(m=>{const t=m.target.n
   if(t.classList&&t.classList.contains("info")){const now=performance.now();if(!t._fl||now-t._fl>600){t._fl=now;restart(t,"flash");}}
   if(t.id==="sortq"||t.id==="tMain"&&t.firstElementChild)restart(t.id==="tMain"?t.firstElementChild:t,"fxin");
 });}).observe(document.body,{childList:true,subtree:true});
-const IO=("IntersectionObserver" in window)?new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add("in");IO.unobserve(e.target);}}),{rootMargin:"0px 0px -6% 0px",threshold:.04}):null;
+let IO_OK=0;addEventListener("scroll",()=>{document.querySelectorAll(".reveal:not(.in)").forEach(c=>{if(c.getBoundingClientRect().top<innerHeight)c.classList.add("in")})},{passive:true});
+const IO=("IntersectionObserver" in window)?new IntersectionObserver(es=>{IO_OK=1;es.forEach(e=>{if(e.isIntersecting){e.target.classList.add("in");IO.unobserve(e.target);}})},{rootMargin:"0px 0px -6% 0px",threshold:.04}):null;
 const _show=showLab,revealed=new Set();
 window.M12.showLab=function(id){_show(id);const el=built[labCur];if(!el)return;restart(el,"fxin");
-  if(!revealed.has(labCur)&&IO&&MOTION){revealed.add(labCur);[...el.children].forEach((c,i)=>{if(i===0)return;c.classList.add("reveal");c.style.transitionDelay=Math.min(i,4)*40+"ms";IO.observe(c);});}
+  if(!revealed.has(labCur)&&IO&&MOTION){revealed.add(labCur);[...el.children].forEach((c,i)=>{if(i===0)return;c.classList.add("reveal");c.style.transitionDelay=Math.min(i,4)*40+"ms";IO.observe(c);});setTimeout(()=>{if(!IO_OK)el.querySelectorAll(".reveal").forEach(c=>c.classList.add("in"))},1200);}
   if(!MOTION)pauseSVGs(el);};
 applyMotion();
 

@@ -1,6 +1,6 @@
 // Offline cache for Orchem 01–08. Bump VERSION on every change.
 // Lecture PDFs and slide images (docs/) are cached as you open them, not up front.
-const VERSION = "orchem-v4";
+const VERSION = "orchem-v5";
 const PREFIX = "orchem-";
 const FILES = ["cog-data-1.js", "cog-data-2.js", "cog.html", "docs.html", "index.html", "learn/connect-1.js", "learn/connect-data-1.js", "learn/exam-kit-10.js", "learn/hl-kit-3.js", "learn/orgo-kit-1.js", "learn/orgo-kit-2.js", "learn/s01.html", "learn/s02.html", "learn/s03.html", "learn/s04.html", "learn/s05.html", "learn/s06.html", "learn/s07.html", "learn/s08.html", "learn/xk2-bank-s01.js", "learn/xk2-bank-s02.js", "learn/xk2-bank-s03.js", "learn/xk2-bank-s04.js", "learn/xk2-bank-s05.js", "learn/xk2-bank-s06.js", "learn/xk2-bank-s07.js", "learn/xk2-bank-s08.js", "manifest.webmanifest", "map/p0.html", "map/p1.html", "map/p2.html", "map/p3.html", "map/p4.html", "map/p5.html", "map/p6.html", "map/p7.html", "map/p8.html", "map/theme.css", "maptab.html", "mind.html", "mm-data-1.js", "oc-icon-192.png", "oc-icon-512.png", "oc-icon-maskable-512.png", "oc-touch-180.png", "watch.html", "learn/kt-3.js", "learn/kt-data-2.js"];
 self.addEventListener("install", e => {
