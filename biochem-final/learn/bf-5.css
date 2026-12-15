@@ -269,3 +269,13 @@ body.examlock .tabs,body.examlock .hero,body.examlock .foot{display:none!importa
 .cram.quiz .cram-g .ck:not(.open) .sp{color:transparent}
 .cram.quiz .cram-g .ck:not(.open){color:transparent;cursor:pointer;border-bottom-color:transparent;background:repeating-linear-gradient(135deg,#E2DCD2 0 6px,#F2EEE7 6px 12px)}
 @media (max-width:600px){.cram-b{padding:12px 12px 14px}.cram-h{padding:12px 14px}.cram-k ul{padding:2px 12px 6px}.cram-k h3{padding:9px 12px}}
+
+/* ▶ Animation */
+.anim{display:grid;gap:12px;background:var(--surface);border:1px solid var(--line);border-radius:18px;padding:14px 16px}
+.anim-h{display:flex;flex-wrap:wrap;align-items:center;gap:6px 10px}
+.anim-tag{font:700 12px/1 var(--font);color:#fff;background:var(--a);border-radius:999px;padding:6px 10px;white-space:nowrap}
+.anim-h h3{margin:0;font-size:17px;line-height:1.35;flex:1 1 220px}
+.anim-an{margin:0;font-size:14.5px;line-height:1.6;color:var(--ink);background:var(--sunk);border-radius:12px;padding:9px 12px}
+.anim-an b{color:var(--a)}
+.chip .an{color:var(--a);margin-left:6px;font-size:11px}
+@media (max-width:480px){.anim{padding:12px 8px}.anim-h,.anim-an{margin:0 4px}}

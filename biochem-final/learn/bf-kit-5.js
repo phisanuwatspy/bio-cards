@@ -4,7 +4,7 @@
 (function(){
 "use strict";
 const CH=window.CH;if(!CH)return;
-if(window.HLK)window.HLK.skip=(window.HLK.skip?window.HLK.skip+",":"")+".cram";
+if(window.HLK)window.HLK.skip=(window.HLK.skip?window.HLK.skip+",":"")+".cram,.anim";
 const ID=CH.id,P="bf-"+ID+"-";
 const $=(s,r=document)=>r.querySelector(s),$$=(s,r=document)=>[...r.querySelectorAll(s)];
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
@@ -20,6 +20,8 @@ document.title="บท "+CH.no+" · "+CH.title;
 
 /* ---------- page shell ---------- */
 const topics=CH.topics.slice();
+const ANL=(window.ANS&&window.ANS[ID])||[];let MOUNTED=[];
+const MOTION=()=>{try{return !matchMedia("(prefers-reduced-motion: reduce)").matches}catch(e){return true}};
 const CR=(window.CRAM||[]).find(c=>c.id===ID);
 if(CR)topics.push({id:"cram",t:"สรุปกันตาย",n:"⚡",cram:true});
 if(window.CXD&&window.CXD[ID])topics.push({id:"conn",t:"It all connected",n:"∞",conn:true});
@@ -54,11 +56,12 @@ $$(".modebar button").forEach(b=>b.onclick=()=>setMode(b.dataset.modeGo));
 let cur=0;
 const nav=$("#labNav");
 topics.forEach((t,i)=>{const b=document.createElement("button");b.type="button";b.className="chip";b.setAttribute("role","tab");b.dataset.i=i;
-  b.innerHTML='<b>'+(t.n||i+1)+'</b>'+esc(t.t);b.onclick=()=>openTopic(i);nav.appendChild(b);});
+  b.innerHTML='<b>'+(t.n||i+1)+'</b>'+esc(t.t)+(ANL.some(x=>x.at===t.id)?'<span class="an" aria-label="มี animation">▶</span>':'');b.onclick=()=>openTopic(i);nav.appendChild(b);});
 function openTopic(i,noScroll){
   cur=Math.max(0,Math.min(topics.length-1,i));store.set("topic",topics[cur].id);
   $$(".chip",nav).forEach(c=>c.setAttribute("aria-selected",String(+c.dataset.i===cur)));
   const c=$$(".chip",nav)[cur];if(c&&c.scrollIntoView)try{c.scrollIntoView({block:"nearest",inline:"center"})}catch(e){}
+  MOUNTED.forEach(m=>{try{m.stop()}catch(e){}});MOUNTED=[];
   const v=$("#labView"),t=topics[cur];v.innerHTML="";
   if(t.cram){v.appendChild(cram(CR));}
   else if(t.conn){const h=document.createElement("div");v.appendChild(h);
@@ -66,6 +69,10 @@ function openTopic(i,noScroll){
   else{
     const head=document.createElement("div");head.className="vh fxin";
     head.innerHTML='<h2>'+esc(t.h||t.t)+'</h2>'+(t.lede?'<p class="lede">'+rt(t.lede)+'</p>':'');v.appendChild(head);
+    ANL.filter(sc=>sc.at===t.id).forEach(sc=>{const box=document.createElement("div");box.className="blk anim fxin";
+      box.innerHTML='<div class="anim-h"><span class="anim-tag">▶ Animation</span><h3>'+esc(sc.t)+'</h3>'+SL(sc.s)+'</div>';v.appendChild(box);
+      if(window.ANIM){try{MOUNTED.push(ANIM.mount(box,sc,{accent:CH.accent,motion:MOTION}));}catch(e){console.error(e)}}
+      if(sc.an){const p=document.createElement("p");p.className="anim-an";p.innerHTML='<b>💡 เปรียบเทียบ</b> '+esc(sc.an);box.appendChild(p);}});
     (t.b||[]).forEach(bk=>{const el=block(bk);if(el){el.classList.add("fxin");v.appendChild(el);}});
   }
   const pg=document.createElement("div");pg.className="pager";
