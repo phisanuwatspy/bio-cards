@@ -1,0 +1,574 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>A&amp;P Final 2 · ดู</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Thai:wght@400;500;600&family=Mitr:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{
+  /* One visual world: night-blue "inside the body" stage with a sunny accent. Stage left, story card right; stacked on phones. */
+  --bg:#0e1530;
+  --panel:#172048;
+  --line:#2a3566;
+  --ink:#f4f1ff;
+  --muted:#aab2da;
+  --accent:#ffcf4a;
+  --display:'Mitr','IBM Plex Sans Thai','Loma',system-ui,sans-serif;
+  --body:'IBM Plex Sans Thai','Sukhumvit Set','Thonburi','Loma',system-ui,sans-serif;
+  color-scheme:dark;
+}
+html,body{height:100%;margin:0}
+body{background:var(--bg);color:var(--ink);font-family:var(--body);-webkit-font-smoothing:antialiased;overflow:hidden}
+.app{height:100%;box-sizing:border-box;display:grid;grid-template-columns:minmax(0,1fr) 360px;grid-template-rows:auto minmax(0,1fr) auto;grid-template-areas:"top top" "stage card" "ctl card";gap:12px 18px;padding:14px 18px}
+.top{grid-area:top;display:flex;align-items:center;justify-content:space-between;gap:12px}
+.brand{font-family:var(--display);font-weight:500;font-size:20px}
+.brand b{color:var(--accent);font-weight:500}
+.count{font-family:var(--display);color:var(--muted);font-variant-numeric:tabular-nums;font-size:15px}
+.stage-wrap{grid-area:stage;display:flex;align-items:center;justify-content:center;min-height:0;min-width:0}
+.stage{position:relative;aspect-ratio:8/5;width:100%;border-radius:20px;overflow:hidden;background:radial-gradient(120% 90% at 30% 20%,#22306a 0%,#141d44 55%,#0b1129 100%);box-shadow:0 0 0 1px var(--line) inset;cursor:pointer}
+.scene{position:absolute;inset:0}
+.scene svg{width:100%;height:100%;display:block}
+.card{grid-area:card;background:var(--panel);border:1px solid var(--line);border-radius:20px;padding:22px 22px 18px;overflow-y:auto;min-height:0}
+.tag{display:inline-block;font-family:var(--display);font-size:13px;color:#141a36;background:var(--c,var(--accent));padding:4px 12px;border-radius:999px}
+.card h2{font-family:var(--display);font-weight:500;font-size:28px;line-height:1.25;margin:12px 0 4px;text-wrap:balance}
+.card .sub{color:var(--muted);font-size:15.5px;margin:0 0 12px;line-height:1.5}
+.facts{margin:0}
+.facts .f{border-top:1px solid var(--line);padding:10px 0}
+.facts dt{font-family:var(--display);font-size:14px;color:var(--c,var(--accent))}
+.facts dd{margin:3px 0 0;font-size:16.5px;line-height:1.55}
+.controls{grid-area:ctl;display:flex;flex-direction:column;gap:10px}
+.bar{height:6px;background:var(--line);border-radius:3px;overflow:hidden}
+.bar i{display:block;height:100%;background:var(--accent);transform-origin:left center;transform:scaleX(0)}
+.row{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+.btn{width:46px;height:46px;border-radius:50%;border:1px solid var(--line);background:var(--panel);color:var(--ink);display:grid;place-items:center;cursor:pointer;padding:0}
+.btn:hover{border-color:var(--accent)}
+.btn.main{background:var(--accent);color:#141a36;border-color:var(--accent);width:54px;height:54px}
+.btn svg{width:22px;height:22px}
+.btn:focus-visible,.dot:focus-visible,.stage:focus-visible{outline:3px solid var(--accent);outline-offset:3px}
+.dots{display:flex;gap:6px;flex-wrap:wrap;margin-left:auto}
+.kw{color:var(--ink);font-weight:600;background:rgba(255,255,255,.1);background:color-mix(in srgb,var(--c) 28%,transparent);border-radius:5px;padding:0 4px;-webkit-box-decoration-break:clone;box-decoration-break:clone}
+.ez{color:#7ad7f0;font-weight:600;border-bottom:2px dotted #7ad7f0}
+.num{color:#ffcf4a;font-weight:600}
+.use,.gain{font-weight:600;border-radius:5px;padding:0 4px;-webkit-box-decoration-break:clone;box-decoration-break:clone}
+.use{color:#ff8a73;background:rgba(255,138,115,.16)}
+.gain{color:#3ddc97;background:rgba(61,220,151,.16)}
+.subs{margin:4px 0 14px;padding-bottom:12px;border-bottom:1px solid var(--line)}
+.subs-h{font-family:var(--display);font-size:13px;color:var(--muted);margin-bottom:8px}
+.subs-h b{color:var(--c,var(--accent));font-weight:600}
+.subs-l{display:flex;flex-wrap:wrap;gap:6px}
+.tp{font-family:var(--body);font-size:12.5px;line-height:1.35;text-align:left;padding:5px 9px;border-radius:10px;border:1px solid var(--line);background:#1f2a5c;color:var(--muted);cursor:pointer;display:inline-flex;gap:6px;align-items:baseline}
+.tp:hover{border-color:var(--c,var(--accent));color:var(--ink)}
+.tp .sn{font-family:var(--display);color:var(--c,var(--accent));font-weight:600}
+.tp[aria-current="true"]{background:var(--c,var(--accent));color:#141a36;border-color:var(--c,var(--accent))}
+.tp[aria-current="true"] .sn{color:#141a36}
+.tp:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
+.legend{display:flex;flex-wrap:wrap;gap:6px 12px;margin-top:12px;padding-top:10px;border-top:1px solid var(--line);font-size:13px;color:var(--muted);line-height:1.8}
+.chap{font-family:var(--display);font-size:13px;color:var(--muted);margin-bottom:8px}
+.chap-b{font-family:var(--display);font-size:13px;padding:6px 11px;border-radius:999px;border:1px solid var(--line);background:var(--panel);color:var(--muted);cursor:pointer}
+.chap-b[aria-current="true"]{background:var(--accent);color:#141a36;border-color:var(--accent)}
+.chap-b b{color:var(--lc,var(--accent));font-weight:700}
+.chap-b[aria-current="true"] b{color:#141a36}
+.chap-b[aria-current="true"]{background:var(--lc,var(--accent));border-color:var(--lc,var(--accent))}
+.chap{font-size:14px}.chap b{font-weight:700}
+.grp{flex-basis:100%;font-family:var(--display);font-size:12px;color:var(--c,var(--accent));margin:6px 0 0;font-weight:600}
+.chap-b:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
+.pt{font-family:var(--display);fill:#f4f1ff;font-size:16px}
+.pt2{font-family:var(--body);fill:#aab2da;font-size:14px}
+.chip .ban-r{fill:#24336e;stroke:#4a5fb0;stroke-width:2}
+.chip .ban-t{fill:#f4f1ff;font-size:15px}
+.chip.on .ban-r{fill:var(--accent);stroke:#141a36}
+.chip.on .ban-t{fill:#141a36}
+.dot{width:12px;height:12px;border-radius:6px;border:0;background:#3a4785;padding:0;cursor:pointer;transition:width .3s,background .3s}
+.dot[aria-current="true"]{background:var(--accent);width:28px}
+#full{position:fixed;inset:0;z-index:50;background:#070b1c;display:none;align-items:center;justify-content:center;overflow:hidden}
+body.expanded #full{display:flex}
+body.expanded{overflow:hidden}
+.full-in{display:flex;flex-direction:column;align-items:center;gap:10px;transform-origin:center center}
+.full-in.rot{transform:rotate(90deg)}
+.mini{display:flex;gap:10px;align-items:center}
+.mini .btn{width:44px;height:44px;background:rgba(23,32,72,.9)}
+.mini .btn.main{width:50px;height:50px;background:var(--accent);color:#141a36}
+/* SVG text */
+.lbl{font-family:var(--display);fill:#f4f1ff;paint-order:stroke;stroke:#0e1530;stroke-width:5px;stroke-linejoin:round;font-weight:500}
+.ttl{font-family:var(--display);fill:var(--accent);font-weight:600;paint-order:stroke;stroke:#0e1530;stroke-width:6px}
+.ban-t{font-family:var(--display);fill:#141a36;font-weight:500;font-size:23px}
+.ban-r{fill:var(--accent);stroke:#141a36;stroke-width:3}
+.ban.warn .ban-r{fill:#ff8a73}
+@media (orientation:landscape) and (max-height:540px){
+  .top{display:none}
+  .app{grid-template-columns:minmax(0,1fr) 290px;grid-template-rows:minmax(0,1fr) auto;grid-template-areas:"stage card" "ctl card";padding:8px 12px;gap:8px 12px}
+  .btn{width:40px;height:40px}.btn.main{width:46px;height:46px}
+  .card{padding:16px}.card h2{font-size:22px}.facts dd{font-size:15px}
+}
+@media (max-width:600px), (orientation:portrait){
+  body{overflow:auto}
+  .app{height:auto;min-height:100%;grid-template-columns:minmax(0,1fr);grid-template-rows:auto auto auto auto;grid-template-areas:"top" "stage" "ctl" "card";padding:12px 14px 22px}
+  .card{overflow:visible}
+  .card h2{font-size:25px}
+  .brand{font-size:18px}
+}
+html.embed .top,html.embed .dots,html.embed .card>.chap{display:none!important}
+html.embed .app{grid-template-rows:minmax(0,1fr) auto;grid-template-areas:"stage card" "ctl card";padding-top:12px}
+@media (max-width:600px),(orientation:portrait){html.embed .app{grid-template-rows:auto auto auto;grid-template-areas:"stage" "ctl" "card"}}
+</style>
+</head>
+<body>
+<div class="app">
+  <header class="top">
+    <div class="brand">A&amp;P <b>Squad</b></div>
+    <div class="count" id="count">ฉาก 1</div>
+  </header>
+  <div class="stage-wrap" id="wrap">
+    <div class="stage" id="stage" tabindex="0" role="img" aria-label="ภาพเคลื่อนไหวตัวละครยา"></div>
+  </div>
+  <aside class="card" id="card" aria-live="polite"></aside>
+  <nav class="controls" aria-label="ควบคุมการเล่น">
+    <div class="bar"><i id="prog"></i></div>
+    <div class="row">
+      <button class="btn" id="prev" aria-label="ฉากก่อนหน้า"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M15 5l-7 7 7 7"/></svg></button>
+      <button class="btn main" id="play" aria-label="หยุดชั่วคราว"></button>
+      <button class="btn" id="next" aria-label="ฉากถัดไป"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M9 5l7 7-7 7"/></svg></button>
+      <button class="btn" id="replay" aria-label="เล่นฉากนี้ใหม่"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12a8 8 0 1 0 2.4-5.7"/><path d="M4 4v4h4"/></svg></button>
+      <button class="btn" id="expand" aria-label="ขยายภาพเต็มจอ"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5"/></svg></button>
+      <div class="dots" id="dots"></div>
+    </div>
+  </nav>
+</div>
+<div id="full" role="dialog" aria-label="ภาพขยาย">
+  <div class="full-in" id="fullIn">
+    <div id="fullSlot"></div>
+    <div class="mini">
+      <button class="btn" id="fprev" aria-label="ฉากก่อนหน้า"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M15 5l-7 7 7 7"/></svg></button>
+      <button class="btn main" id="fplay" aria-label="หยุดชั่วคราว"></button>
+      <button class="btn" id="fnext" aria-label="ฉากถัดไป"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M9 5l7 7-7 7"/></svg></button>
+      <button class="btn" id="fclose" aria-label="ย่อกลับ"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M9 4v5H4M15 4v5h5M9 20v-5H4M15 20v-5h5"/></svg></button>
+    </div>
+  </div>
+</div>
+<script>
+(()=>{
+const K='#141a36';
+const S=`stroke="${K}" stroke-width="3" stroke-linejoin="round"`;
+const f1=n=>Math.round(n*10)/10;
+const P=(x,y,inner,cls='',extra='')=>`<g transform="translate(${x},${y})${extra}"><g class="${cls}">${inner}</g></g>`;
+const label=(x,y,t,size=20,anchor='middle',fill)=>`<text class="lbl" x="${x}" y="${y}" font-size="${Math.round(size*1.12)}" text-anchor="${anchor}"${fill?` style="fill:${fill}"`:''}>${t}</text>`;
+const banner=(x,y,t,cls='',warn=false)=>P(x,y,`<rect class="ban-r" rx="14"/><text class="ban-t" text-anchor="middle" y="7">${t}</text>`,`ban ${warn?'warn ':''}${cls}`);
+
+function rng(seed){return()=>{seed|=0;seed=seed+0x6D2B79F5|0;let t=Math.imul(seed^seed>>>15,1|seed);t=t+Math.imul(t^t>>>7,61|t)^t;return((t^t>>>14)>>>0)/4294967296}}
+function blob(r,n=12,amp=.08,seed=1){
+  const R=rng(seed),pts=[];
+  for(let i=0;i<n;i++){const a=i/n*Math.PI*2,rr=r*(1+(R()*2-1)*amp);pts.push([rr*Math.cos(a),rr*Math.sin(a)])}
+  const mid=(p,q)=>[f1((p[0]+q[0])/2),f1((p[1]+q[1])/2)];
+  let m=mid(pts[n-1],pts[0]),d=`M${m}`;
+  for(let i=0;i<n;i++){const q=mid(pts[i],pts[(i+1)%n]);d+=` Q${f1(pts[i][0])},${f1(pts[i][1])} ${q}`}
+  return d+'Z';
+}
+const star=(r,c,cls='')=>`<path class="${cls}" d="M0 ${-r} L${r*.22} ${-r*.22} L${r} 0 L${r*.22} ${r*.22} L0 ${r} L${-r*.22} ${r*.22} L${-r} 0 L${-r*.22} ${-r*.22}Z" fill="${c}"/>`;
+function burst(r,c){let d='';for(let i=0;i<16;i++){const a=i/16*Math.PI*2,rr=i%2?r*.5:r;d+=(i?'L':'M')+f1(rr*Math.cos(a))+' '+f1(rr*Math.sin(a))}return `<path d="${d}Z" fill="${c}" ${S}/>`}
+
+/* ---------- faces ---------- */
+const MOUTH={
+  smile:`<path d="M-9 8 Q0 16 9 8" fill="none" stroke="${K}" stroke-width="3" stroke-linecap="round"/>`,
+  grin:`<path d="M-11 6 Q0 21 11 6 Z" fill="${K}" stroke="${K}" stroke-width="2" stroke-linejoin="round"/><path d="M-6 12.5 Q0 16.5 6 12.5" fill="#ff7a8a"/>`,
+  sad:`<path d="M-8 14 Q0 7 8 14" fill="none" stroke="${K}" stroke-width="3" stroke-linecap="round"/>`,
+  o:`<ellipse cx="0" cy="11" rx="4.5" ry="5.5" fill="${K}"/>`,
+  flat:`<path d="M-7 11 H7" stroke="${K}" stroke-width="3" stroke-linecap="round"/>`,
+  evil:`<path d="M-11 5 Q-2 15 11 3" fill="none" stroke="${K}" stroke-width="3" stroke-linecap="round"/>`,
+  firm:`<path d="M-8 10 Q0 13 8 10" fill="none" stroke="${K}" stroke-width="3" stroke-linecap="round"/>`
+};
+const BROW={
+  angry:`<path d="M-18 -16 L-5 -11 M18 -16 L5 -11" stroke="${K}" stroke-width="3" stroke-linecap="round"/>`,
+  worried:`<path d="M-17 -11 L-6 -16 M17 -11 L6 -16" stroke="${K}" stroke-width="3" stroke-linecap="round"/>`,
+  firm:`<path d="M-17 -15 L-5 -13 M17 -15 L5 -13" stroke="${K}" stroke-width="3" stroke-linecap="round"/>`
+};
+function face(x,y,s=1,o={}){
+  let h=`<g transform="translate(${x},${y}) scale(${s})">`;
+  if(o.cheek!==false)h+=`<circle cx="-19" cy="7" r="4.5" fill="#ff8fa3" opacity=".65"/><circle cx="19" cy="7" r="4.5" fill="#ff8fa3" opacity=".65"/>`;
+  h+=`<g class="eyes"><circle cx="-11" cy="-4" r="7" fill="#fff" stroke="${K}" stroke-width="2.5"/><circle cx="11" cy="-4" r="7" fill="#fff" stroke="${K}" stroke-width="2.5"/><g class="pupils"><circle cx="-10" cy="-3" r="3.6" fill="${K}"/><circle cx="12" cy="-3" r="3.6" fill="${K}"/></g></g>`;
+  if(o.lid)h+=`<g class="lid"><path d="M-18.5 -4 A7.5 7.5 0 0 1 -3.5 -4 Z M3.5 -4 A7.5 7.5 0 0 1 18.5 -4 Z" fill="${o.lid}" stroke="${K}" stroke-width="2.5"/></g>`;
+  if(o.brow)h+=`<g class="b-a">${BROW[o.brow]}</g>`;
+  if(o.toBrow)h+=`<g class="b-b" style="opacity:0">${BROW[o.toBrow]}</g>`;
+  h+=`<g class="m-a">${MOUTH[o.m||'smile']}</g>`;
+  if(o.to)h+=`<g class="m-b" style="opacity:0">${MOUTH[o.to]}</g>`;
+  return h+'</g>';
+}
+
+/* ---------- characters ---------- */
+function capsule(c1,c2,o={}){
+  const sign=o.sign?`<g class="stop"><line x1="52" y1="-24" x2="52" y2="-78" stroke="${K}" stroke-width="5" stroke-linecap="round"/><g transform="translate(52,-104)"><path d="M-12 -29 H12 L29 -12 V12 L12 29 H-12 L-29 12 V-12Z" fill="#ff4d5e" ${S}/><text y="6" text-anchor="middle" font-size="15" font-family="Mitr, Loma, sans-serif" font-weight="600" fill="#fff">STOP</text></g></g>`:'';
+  return `<path d="M-12 58 L-15 80 M12 58 L15 80" stroke="${K}" stroke-width="5" stroke-linecap="round"/><ellipse cx="-17" cy="82" rx="10" ry="5" fill="${K}"/><ellipse cx="17" cy="82" rx="10" ry="5" fill="${K}"/>
+  <path d="M-29 8 Q-48 22 -46 44" stroke="${K}" stroke-width="5" fill="none" stroke-linecap="round"/>
+  <path d="M29 6 Q46 0 52 -22" stroke="${K}" stroke-width="5" fill="none" stroke-linecap="round"/>
+  ${sign}
+  <rect x="-30" y="-60" width="60" height="120" rx="30" fill="${c2}"/><path d="M-30 0 V-30 A30 30 0 0 1 30 -30 V0 Z" fill="${c1}"/>
+  <rect x="-30" y="-60" width="60" height="120" rx="30" fill="none" ${S}/><line x1="-30" y1="0" x2="30" y2="0" ${S}/>
+  <path d="M-18 -42 Q-12 -50 -3 -52" stroke="#fff" stroke-opacity=".55" stroke-width="4" fill="none" stroke-linecap="round"/>
+  ${face(0,-22,.85,o)}`;
+}
+function antibody(c,ang=0,o={}){
+  const arm=r=>`<g transform="rotate(${r})"><rect x="-10" y="-82" width="20" height="66" rx="10" fill="${c}" ${S}/><rect x="-6" y="-78" width="12" height="18" rx="6" fill="#fff" fill-opacity=".35"/></g>`;
+  const extra=o.bomb?`<g class="bomb"><path d="M0 52 Q-30 60 -44 46" stroke="${K}" stroke-width="3" fill="none"/><circle cx="-56" cy="60" r="21" fill="#2b2f4a" ${S}/><path d="M-50 40 q4 -10 12 -10" stroke="#ffcf4a" stroke-width="3" fill="none"/><text x="-56" y="65" text-anchor="middle" font-size="13" font-family="Mitr, Loma, sans-serif" font-weight="600" fill="#fff">DM1</text></g>`:'';
+  return `<g transform="rotate(${ang})"><rect x="-10" y="12" width="20" height="70" rx="10" fill="${c}" ${S}/>${arm(-38)}${arm(38)}${extra}</g><circle r="28" fill="${c}" ${S}/>${face(0,2,.8,o)}`;
+}
+function tablet(c,name,o={}){
+  return `<ellipse cx="-12" cy="33" rx="9" ry="5" fill="${K}"/><ellipse cx="12" cy="33" rx="9" ry="5" fill="${K}"/>${o.cape?`<path d="M-20 -18 Q-58 10 -46 44 Q-20 30 0 34 Z" fill="#ff4d6d" ${S}/>`:''}<circle r="30" fill="${c}" ${S}/><path d="M-21 -17 Q-14 -25 -4 -26" stroke="#fff" stroke-opacity=".6" stroke-width="4" fill="none" stroke-linecap="round"/>${o.badge?`<circle cx="22" cy="-22" r="11" fill="#ffcf4a" ${S}/><text x="22" y="-17" text-anchor="middle" font-size="13" font-family="Mitr, Loma, sans-serif" font-weight="600" fill="${K}">${o.badge}</text>`:''}${face(0,4,.72,o)}${name?label(0,58,name,17):''}`;
+}
+const ANT='#ffffff';
+function ambient(seed){
+  const R=rng(seed);let h='';
+  for(let i=0;i<9;i++){h+=P(f1(R()*800),f1(R()*500),`<circle r="${f1(4+R()*14)}" fill="${ANT}" fill-opacity="${f1(.03+R()*.05)}"/>`,'amb')}
+  return h;
+}
+
+/* ---------- scenes ---------- */
+
+const arrow=(x1,y1,x2,y2,cls='',c='#aab2da')=>{const a=Math.atan2(y2-y1,x2-x1),h=12;const p1=[x2-h*Math.cos(a-.45),y2-h*Math.sin(a-.45)],p2=[x2-h*Math.cos(a+.45),y2-h*Math.sin(a+.45)];return `<g class="${cls}"><line x1="${x1}" y1="${y1}" x2="${x2}" y2="${y2}" stroke="${c}" stroke-width="4" stroke-linecap="round"/><path d="M${f1(p1[0])} ${f1(p1[1])} L${x2} ${y2} L${f1(p2[0])} ${f1(p2[1])}" fill="none" stroke="${c}" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/></g>`};
+const chip=(x,y,t,cls='')=>P(x,y,`<rect class="ban-r" rx="12"/><text class="ban-t" text-anchor="middle" y="5">${t}</text>`,`ban chip ${cls}`);
+const ptext=(x,y,t,cls='pt',anchor='start')=>`<text class="${cls}" x="${x}" y="${y}" text-anchor="${anchor}">${t}</text>`;
+function arm(th,c,L,W,cap){return `<g transform="rotate(${th})"><rect x="${-W/2}" y="${-L}" width="${W}" height="${L}" rx="${W/2}" fill="${c}" stroke="${K}" stroke-width="2.5"/>${cap?`<rect class="cap" x="${-W/2+1}" y="${-L-7}" width="${W-2}" height="12" rx="${(W-2)/2}" fill="#ffcf4a" stroke="${K}" stroke-width="2.5"/>`:''}</g>`}
+function chromX(c1,c2,L=24,W=10,o={}){
+  return `<g class="chL">${arm(-16,c1,L,W,o.cap)}${arm(196,c1,L,W,o.cap)}</g><g class="chR">${arm(16,c2,L,W,o.cap)}${arm(164,c2,L,W,o.cap)}</g>`+(o.face?face(0,0,o.face,{cheek:false,m:o.m||'smile',to:o.to}):`<circle r="${f1(W*.55)}" fill="#ffcf4a" stroke="${K}" stroke-width="2"/>`);
+}
+function rodsIn(n,y,thin){let h='';const cs=['#5aa9ff','#ff7eb6'],L=[22,22,15,15];for(let i=0;i<n;i++){const x=(i-(n-1)/2)*11;h+=`<rect x="${x-3.5}" y="${y-L[i%4]/2}" width="7" height="${L[i%4]}" rx="3.5" fill="${cs[i%2]}" stroke="${K}" stroke-width="1.8"/>`}return h}
+function cellR(r,c,n,o={}){return `<circle r="${r}" fill="${c}" ${S}/>${face(0,-r*.3,r/62,o)}${rodsIn(n,r*.42)}`}
+function tile(x,y,w,t,c,cls,fs=16,icon=''){return P(x,y,`<rect x="${-w/2}" y="-26" width="${w}" height="52" rx="14" fill="#1f2a5c" stroke="${c}" stroke-width="3"/><circle cx="${-w/2+26}" cy="0" r="16" fill="${c}" stroke="${K}" stroke-width="2.5"/><g transform="translate(${-w/2+26},0)">${icon}</g>${t.includes('|')?`<text class="pt" x="${-w/2+50}" y="-3" style="font-size:${fs}px"><tspan x="${-w/2+50}">${t.split('|')[0]}</tspan><tspan x="${-w/2+50}" dy="17">${t.split('|')[1]}</tspan></text>`:`<text class="pt" x="${-w/2+50}" y="6" style="font-size:${fs}px">${t}</text>`}`,cls)}
+function cop(){return `<circle r="55" fill="#5aa9ff" ${S}/><path d="M-46 -30 Q0 -78 46 -30 Z" fill="#24336e" ${S}/><rect x="-50" y="-34" width="100" height="12" rx="6" fill="#141a36"/><circle cx="0" cy="-48" r="8" fill="#ffcf4a" ${S}/>${face(0,-2,1,{brow:'firm',m:'firm',to:'sad',toBrow:'worried'})}<rect x="-20" y="24" width="40" height="20" rx="6" fill="#ffcf4a" ${S}/><text y="39" text-anchor="middle" font-family="Mitr, Loma, sans-serif" font-size="14" font-weight="600" fill="${K}">p53</text>`}
+const IC={
+  scalpel:`<path d="M-8 7 L7 -7" stroke="${K}" stroke-width="3.5" stroke-linecap="round"/>`,
+  rad:`<circle r="3" fill="${K}"/><path d="M0 -4 L-5 -12 A13 13 0 0 1 5 -12Z M3.5 2 L12 1 A13 13 0 0 1 7 10Z M-3.5 2 L-7 10 A13 13 0 0 1 -12 1Z" fill="${K}"/>`,
+  drop:`<path d="M0 -10 C5 -3 8 1 8 5 A8 8 0 0 1 -8 5 C-8 1 -5 -3 0 -10Z" fill="#fff"/>`,
+  target:`<circle r="9" fill="none" stroke="${K}" stroke-width="2.5"/><circle r="3.5" fill="${K}"/>`,
+  flame:`<path d="M0 -11 C7 -3 9 3 6 8 A7 7 0 0 1 -6 8 C-8 3 -4 -2 0 -11Z" fill="#fff3b0"/>`,
+  y:`<path d="M0 10 V0 L-7 -9 M0 0 L7 -9" stroke="${K}" stroke-width="3" fill="none" stroke-linecap="round"/>`,
+  star:`<path d="M0 -10 L3 -3 L10 0 L3 3 L0 10 L-3 3 L-10 0 L-3 -3Z" fill="#fff"/>`
+};
+
+const rowsP=(rows,x=640,y0=88,dy=88,w=300)=>rows.map(([a,b,c],i)=>P(x,y0+i*dy,`<rect x="${-w/2}" y="-34" width="${w}" height="68" rx="14" fill="#1f2a5c" stroke="${c}" stroke-width="2.5"/><rect x="${-w/2+8}" y="-22" width="6" height="44" rx="3" fill="${c}"/>${ptext(-w/2+24,b?-5:6,a,'pt')}${b?ptext(-w/2+24,19,b,'pt2'):''}`,`row r${i}`)).join('');
+const showRows=(H,ts)=>ts.forEach((t,i)=>H.A(`.r${i}`,[{transform:'translateX(40px)',opacity:0},{transform:'translateX(0px)',opacity:1}],{t,d:500,e:'cubic-bezier(.2,.8,.3,1)'}));
+const tx=(x,y,t,size=16,anchor='start',fill='#f4f1ff',w=500)=>`<text x="${x}" y="${y}" text-anchor="${anchor}" style="font-family:var(--display);font-size:${size}px;fill:${fill};font-weight:${w}">${t}</text>`;
+const sup=(b,s)=>`${b}<tspan dy="-7" style="font-size:70%">${s}</tspan><tspan dy="7"></tspan>`;
+const chipC=(x,y,t,c,cls='')=>P(x,y,`<rect class="ban-r" rx="12" style="fill:${c};stroke:#141a36;stroke-width:2.5"/><text class="ban-t" text-anchor="middle" y="5" style="fill:#141a36;font-size:15px">${t}</text>`,`ban chip ${cls}`);
+const tok=(t,c,cls='')=>{const w=Math.max(34,t.length*8.5+16);return `<g class="${cls}"><rect x="${-w/2}" y="-13" width="${w}" height="26" rx="13" fill="${c}" stroke="${K}" stroke-width="2.5"/><text y="5" text-anchor="middle" style="font-family:var(--display);font-size:13px;font-weight:600;fill:#141a36">${t}</text></g>`};
+const fblob=(r,c,o={},seed=3)=>`<path d="${blob(r,11,o.amp||.06,seed)}" fill="${c}" ${S}/>${face(0,o.fy||0,o.fs||r/45,o)}`;
+const hexC=(r,c,o={})=>{let d='';for(let i=0;i<6;i++){const a=(i/6)*Math.PI*2-Math.PI/2;d+=(i?'L':'M')+f1(r*Math.cos(a))+' '+f1(r*Math.sin(a))}return `<path d="${d}Z" fill="${c}" ${S}/>${o.face===false?'':face(0,2,r/40,o)}`};
+const rbcD=(r=16,c='#e63950')=>`<ellipse rx="${r}" ry="${f1(r*.8)}" fill="${c}" stroke="${K}" stroke-width="2"/><ellipse rx="${f1(r*.45)}" ry="${f1(r*.3)}" fill="#b52a3d"/>`;
+/* ===================== A&P scenes ===================== */
+const L={};
+const W='#f4f1ff',MU='#aab2da',Y='#ffcf4a',OR='#ff9f43',PK='#ff7eb6',BL='#5aa9ff',GR='#3ddc97',PU='#c86bff',RD='#ff6b6b',TE='#7ad7f0';
+const ions=(n,x,y,c,t,cls,spread=40,seed=9)=>{const R=rng(seed);let h='';for(let i=0;i<n;i++)h+=P(f1(x+(R()-.5)*spread*2),f1(y+(R()-.5)*spread),`<circle r="11" fill="${c}" stroke="${K}" stroke-width="2"/><text y="4" text-anchor="middle" style="font-family:var(--display);font-size:10px;font-weight:600;fill:#141a36">${t}</text>`,cls);return h};
+const ion=(x,y,c,t,cls='',r=12)=>P(x,y,`<circle r="${r}" fill="${c}" stroke="${K}" stroke-width="2"/><text y="4" text-anchor="middle" style="font-family:var(--display);font-size:${r>12?12:10}px;font-weight:600;fill:#141a36">${t}</text>`,cls);
+const memb=(y,x0=0,x1=800,h=56,cls='')=>{let g=`<rect x="${x0}" y="${y}" width="${x1-x0}" height="${h}" fill="#2a3570"/>`;for(let x=x0+10;x<x1;x+=20){g+=`<circle cx="${x}" cy="${y+7}" r="7" fill="#ff9f43" stroke="${K}" stroke-width="1.5"/><circle cx="${x}" cy="${y+h-7}" r="7" fill="#ff9f43" stroke="${K}" stroke-width="1.5"/>`}return `<g class="${cls}">${g}</g>`};
+const hero=(k,c,x=200,y=270,s=1,o={})=>P(x,y,`<g transform="scale(${s})">${k==='cap'?capsule(c,W,o):k==='ab'?antibody(c,0,o):k==='tab'?tablet(c,'',o):fblob(52,c,o)}</g>`,'hero');
+function rowsS(o){return {ch:o.ch,tag:o.tag,color:o.color,dur:o.dur||13000,title:o.title,sub:o.sub,facts:o.facts,
+  svg(){const n=o.rows.length,dy=n>4?80:92,y0=250-(n-1)*dy/2;return `${ambient(o.seed||11)}${o.hero||hero('cap',o.color)}${o.cap?`<g class="hc">${tx(200,440,o.cap,18,'middle',Y,600)}</g>`:''}${rowsP(o.rows,575,y0,dy,410)}`},
+  play(H){H.pop('.hero',200);H.bob('.hero',900,6,1300);H.fade('.hc',700);showRows(H,o.rows.map((_,i)=>1100+i*900));o.extra&&o.extra(H)}}}
+function flowS(o){return {ch:o.ch,tag:o.tag,color:o.color,dur:o.dur||14000,title:o.title,sub:o.sub,facts:o.facts,
+  svg(){const n=o.steps.length,dy=n>5?70:82,y0=250-(n-1)*dy/2,x=o.x||250;let g='';o.steps.forEach(([t,c],i)=>{const y=y0+i*dy;g+=tile(x,y,o.w||330,t,c,`st s${i}`,o.fs||16);if(i<n-1)g+=`<g class="ar a${i}">${arrow(x,y+28,x,y+dy-28)}</g>`});
+    return `${ambient(o.seed||21)}${g}${o.right||''}`},
+  play(H){o.steps.forEach((_,i)=>{H.A(`.s${i}`,[{transform:'translateX(-30px)',opacity:0},{transform:'translateX(0px)',opacity:1}],{t:400+i*1100,d:500,e:'cubic-bezier(.2,.8,.3,1)'});H.fade(`.a${i}`,900+i*1100,300)});o.extra&&o.extra(H)}}}
+
+/* ---------- start ---------- */
+/* ---------- start ---------- */
+/* ================= 26 Skeletal ================= */
+const BONE=(c='#f3ead7',o={})=>`<path d="M-70 -14 C-92 -40 -60 -58 -46 -34 L46 -34 C60 -58 92 -40 70 -14 C92 0 92 6 70 14 C92 40 60 58 46 34 L-46 34 C-60 58 -92 40 -70 14 C-92 6 -92 0 -70 -14Z" fill="${c}" ${S}/>${face(0,-2,.95,o)}`;
+const RBCF=(c='#e63950',o={})=>`<ellipse rx="62" ry="50" fill="${c}" ${S}/><ellipse rx="30" ry="22" fill="#b52a3d" opacity=".55"/>${face(0,-8,.95,o)}`;
+const PLT=(c='#c86bff',o={})=>`<path d="${blob(34,9,.18,7)}" fill="${c}" ${S}/>${face(0,-4,.6,o)}`;
+const heroB=(k,c,o={})=>P(200,270,k==='bone'?BONE(c,o):k==='rbc'?RBCF(c,o):PLT(c,o),'hero');
+L.e26a=rowsS({ch:1,tag:'26 · Bone cells',color:Y,title:'ทีมก่อสร้างกระดูก',sub:'สร้าง · ดูแล · รื้อ',hero:heroB('bone','#f3ead7',{m:'grin'}),
+facts:[['Osteoblast','ตัวอ่อน สร้าง osteoid · periosteum, endosteum'],['Osteocyte','เต็มวัย ใน lacunae · คุยกันทาง canaliculi'],['Osteoclast','หลาย nucleus จาก monocyte · ปั๊ม H⁺ → resorption'],['Matrix','collagen 30% (เหนียว) + hydroxyapatite 70% (แข็ง)']],
+rows:[['Osteoblast = ช่างปูน','สร้าง osteoid',GR],['Osteocyte = คนเฝ้ากำแพง','ใน lacunae',BL],['Osteoclast = ทีมรื้อ','HCl pH 4',RD],['Collagen + mineral','เหนียว + แข็ง',Y]],cap:'คอนกรีตเสริมเหล็ก'});
+L.e26b={ch:1,tag:'26 · Osteon',color:Y,dur:14000,title:'ท่อนไม้มีวงปี',sub:'Haversian system ของ compact bone',
+facts:[['Haversian canal','ช่องกลาง · blood vessel + nerve'],["Volkmann's canal",'ตั้งฉาก เชื่อม periosteum'],['Concentric lamellae','collagen สลับทิศ → ทนแรงบิด'],['Lacunae · canaliculi','บ้าน osteocyte + สายโทรศัพท์'],['Spongy bone','ไม่มี osteon · เลือดจาก endosteum']],
+svg(){let r='';for(let i=5;i>=1;i--)r+=`<circle class="ring g${i}" cx="300" cy="250" r="${i*36}" fill="${i%2?'#efe3c8':'#e2d2ad'}" ${S}/>`;
+ let d='';for(let i=0;i<10;i++){const a=i/10*Math.PI*2,rr=90+(i%2)*50;d+=`<g class="lac"><ellipse cx="${f1(300+rr*Math.cos(a))}" cy="${f1(250+rr*Math.sin(a))}" rx="7" ry="4" fill="#6b4a2a"/></g>`}
+ return `${ambient(26)}${r}<circle class="hc" cx="300" cy="250" r="22" fill="#e85a6b" ${S}/><rect class="vk" x="300" y="238" width="250" height="24" rx="10" fill="#e85a6b" ${S}/>${d}
+ ${chip(645,420,'Haversian canal','c1')}${chip(645,250,"Volkmann's canal",'c2')}${chip(645,110,'Lamellae สลับทิศ','c3')}${chip(645,335,'Lacunae','c4')}`},
+play(H){[5,4,3,2,1].forEach((i,k)=>H.pop('.g'+i,200+k*180));H.pop('.hc',1300);H.A('.vk',[{transform:'scaleX(0)'},{transform:'scaleX(1)'}],{t:1900,d:700,o:'left center'});H.pop('.lac',2600,{st:90});
+ ['.c1','.c2','.c3','.c4'].forEach((c,i)=>H.pop(c,1500+i*1200));H.A('.g3',[{transform:'rotate(0deg)'},{transform:'rotate(8deg)'}],{t:4000,d:1600,i:Infinity,dir:'alternate',c:'add',f:'none'})}};
+L.e26c=flowS({ch:2,tag:'26 · Ossification',color:Y,title:'เทปูนแทนหุ่นดินน้ำมัน',sub:'endochondral ossification',
+facts:[['ก่อนสัปดาห์ 8','membrane + hyaline cartilage'],['Intramembranous','mesenchyme → flat bones (skull, clavicle)'],['Endochondral','hyaline model → long bones'],['Primary center','diaphysis ก่อนคลอด'],['Secondary center','epiphysis หลังคลอด → epiphyseal plate']],
+steps:[['Hyaline cartilage model',TE],['Chondrocyte hypertrophy · calcify',BL],['Bone collar · periosteum',GR],['Primary center (diaphysis)',Y],['Secondary center (epiphysis)',OR],['Epiphyseal plate',PK]],right:heroB('bone','#f3ead7',{m:'smile'}).replace('translate(200,270)','translate(620,260)')});
+L.e26d=flowS({ch:2,tag:'26 · Fracture repair',color:Y,title:'ซ่อมถนนที่พัง',sub:'4 ระยะของกระดูกหัก',
+facts:[['Stage 1','hematoma · clot · บวม ปวด'],['Stage 2','fibrocartilaginous callus'],['Stage 3','bony callus · 6–8 สัปดาห์'],['Stage 4','remodeling → compact bone · หลายเดือน'],['ปัจจัย','เลือดที่มาเลี้ยง + เซลล์ที่รอด']],
+steps:[['Hematoma',RD],['Fibrocartilaginous callus',TE],['Bony callus · 6–8 wk',Y],['Remodeling · months',GR]],right:heroB('bone','#f3ead7',{m:'sad',to:'grin'}).replace('translate(200,270)','translate(620,260)'),extra(H){H.shake('.hero',600);H.mood('.hero',5200)}});
+L.e26e=rowsS({ch:2,tag:'26 · Ca²⁺ bank',color:Y,title:'ธนาคาร Ca²⁺',sub:'PTH ถอน · calcitonin ฝาก',hero:heroB('bone','#f3ead7',{m:'grin'}),
+facts:[['PTH','Ca²⁺ ต่ำ → +osteoclast −osteoblast · ไตดูดกลับ Ca²⁺ · ↑calcitriol'],['Calcitonin','Ca²⁺ สูง → +osteoblast −osteoclast'],['Calcitriol','ดูดซึม Ca²⁺ ที่ duodenum'],["Wolff's law",'กระดูกปรับตามแรง · นักบินอวกาศ → atrophy'],['Estrogen','ปิด plate เร็ว · หมดประจำเดือน → osteoporosis']],
+rows:[['PTH = ถอนเงิน','Ca²⁺ ต่ำ → resorption',RD],['Calcitonin = ฝากเงิน','Ca²⁺ สูง → formation',GR],['Calcitriol','ด่านลำไส้',Y],["Wolff's law",'ใช้มาก กระดูกหนา',BL]],cap:'กระดูก = บัญชีออมทรัพย์'});
+/* ================= 27 Joints ================= */
+L.e27a=rowsS({ch:3,tag:'27 · Cartilage',color:GR,title:'กระดูกอ่อน 3 รุ่น',sub:'ลื่น · เด้ง · ทน',hero:hero('blob',TE,200,270,1,{m:'smile'}),
+facts:[['Hyaline','articular cartilage · ลดเสียดทาน'],['Elastic','elastin มาก · auricle, epiglottis'],['Fibrocartilage','แข็งแรงสุด · IV disc, pubic symphysis, meniscus'],['Mobility vs stability','more mobile = less stable']],
+rows:[['Hyaline = กระจกฝ้า','articular cartilage',TE],['Elastic = ยางลบ','ใบหู · epiglottis',PK],['Fibro = ยางรถยนต์','IV disc · meniscus',OR],['ขยับมาก = หลุดง่าย','shoulder',RD]],cap:'เลือกวัสดุให้ถูกงาน'});
+L.e27b=rowsS({ch:3,tag:'27 · Classification',color:GR,title:'3 ตระกูลข้อต่อ',sub:'fibrous · cartilaginous · synovial',hero:heroB('bone','#f3ead7',{m:'smile'}),
+facts:[['Suture','กะโหลก → synostosis · plane/squamous/serrate'],['Gomphosis','ฟันใน alveolus · periodontal ligament'],['Syndesmosis','tibia–fibula · interosseous · ขยับนิดหน่อย'],['Symphysis','fibrocartilage กลางลำตัว'],['Synchondrosis','hyaline · epiphyseal plate']],
+rows:[['Suture = ซิป','synarthrosis',Y],['Gomphosis = เสาเข็ม','ฟันในเบ้า',PK],['Symphysis','pubic · vertebral bodies',OR],['Synovial','diarthrosis · มีน้ำไขข้อ',BL]],cap:'ยิ่งแน่นยิ่งขยับน้อย'});
+L.e27c=rowsS({ch:4,tag:'27 · Synovial 6 แบบ',color:GR,title:'สวนสนุกข้อต่อ',sub:'mono · bi · multiaxial',hero:hero('cap',GR,200,270,1,{m:'grin'}),dur:15000,
+facts:[['Hinge','flexion/extension · elbow, knee'],['Pivot','rotation · atlantoaxial, radioulnar'],['Condyloid','biaxial · MCP, atlantooccipital'],['Saddle','opposition · CMC นิ้วโป้ง'],['Ball & socket','multiaxial · hip, shoulder'],['Planar','gliding · carpals, tarsals']],
+rows:[['Hinge · Pivot','mono',BL],['Condyloid · Saddle','bi',PU],['Ball & socket','multi',RD],['Planar','gliding',TE],['Saddle = opposition','นิ้วโป้งเท่านั้น',Y]],cap:'บานพับ · ลูกบิด · จอยสติ๊ก'});
+L.e27d=rowsS({ch:4,tag:'27 · Major joints',color:GR,title:'ข้อใหญ่และข้อเสื่อม',sub:'knee · TMJ · osteoarthritis',hero:heroB('bone','#f3ead7',{m:'sad'}),
+facts:[['Knee','hinge · meniscus · cruciate · medial collateral'],['TMJ','articular disc · บน gliding ล่าง hinge'],['Hip · shoulder','ball & socket'],['Osteoarthritis','cartilage loss · joint space แคบ · bone spurs']],
+rows:[['Knee','meniscus + cruciate',BL],['TMJ','gliding + hinge',PK],['Hip / shoulder','ball & socket',GR],['Osteoarthritis','cartilage สึก',RD]],cap:'ใช้นานแล้วยางสึก'});
+/* ================= 28 Muscle ================= */
+L.e28a=flowS({ch:5,tag:'28 · NMJ',color:RD,title:'สวิตช์จากไขสันหลัง',sub:'excitation ที่ neuromuscular junction',
+facts:[['AP ถึงปลายประสาท','Ca²⁺ เข้า synaptic knob'],['ACh','exocytosis → nicotinic receptor'],['EPP','Na⁺ เข้า → threshold'],['AChE','ย่อย ACh · neostigmine ยับยั้ง'],['Curare','nicotinic antagonist']],
+steps:[['AP ถึงปลายประสาท',Y],['Ca²⁺ เข้า knob',PU],['ACh จับ nicotinic',GR],['EPP (Na⁺ เข้า)',BL],['AP บน sarcolemma',RD]],right:hero('cap',RD,620,260,.9,{m:'firm'})});
+L.e28b={ch:5,tag:'28 · Sliding filament',color:RD,dur:15000,title:'Sarcomere หดตัว',sub:'A คงที่ · H และ I สั้นลง',
+facts:[['Ca²⁺ + Tn-C','tropomyosin เลื่อนเปิด binding site'],['Power stroke','ปล่อย ADP-Pi ดึง actin'],['ATP ใหม่','myosin หลุด'],['A-band','ความยาว thick · คงที่'],['H-zone · I-band','สั้นลง']],
+svg(){const y=230;let th='';for(let k=0;k<3;k++){const yy=y-40+k*40;th+=`<rect x="290" y="${yy-6}" width="220" height="12" rx="6" fill="#5aa9ff" ${S}/>`;for(let j=0;j<7;j++){th+=`<circle class="hd" cx="${300+j*33}" cy="${yy-11}" r="5" fill="#ffcf4a" stroke="${K}" stroke-width="1.5"/>`}}
+ const thin=(x,dir,cls)=>{let g='';for(let k=0;k<4;k++){const yy=y-60+k*40;g+=`<rect x="${dir>0?x:x-170}" y="${yy-4}" width="170" height="8" rx="4" fill="#ff6b6b" stroke="${K}" stroke-width="1.5"/>`}return `<g class="${cls}"><rect x="${x-6}" y="${y-90}" width="12" height="180" rx="5" fill="#f4f1ff" ${S}/>${g}</g>`};
+ return `${ambient(28)}${thin(140,1,'zl')}${thin(660,-1,'zr')}<g class="thk">${th}</g>
+ <g class="lb1">${tx(400,350,'A-band คงที่',18,'middle',Y,700)}</g><g class="lb2">${tx(400,385,'H-zone ↓ · I-band ↓ · Z–Z ↓',16,'middle','#f4f1ff',600)}</g>
+ ${ion(400,110,PU,'Ca','ca',16)}${chip(400,440,'ATP → ง้างหัว · ปล่อย ADP-Pi = power stroke','c1')}`},
+play(H){H.pop('.ca',400);H.A('.ca',[{transform:'translateY(0px)'},{transform:'translateY(60px)',opacity:0}],{t:1200,d:900,f:'forwards',c:'add'});
+ H.A('.hd',[{transform:'rotate(0deg)'},{transform:'rotate(-35deg)'},{transform:'rotate(0deg)'}],{t:2000,d:700,i:6,st:40,c:'add',f:'none'});
+ H.to('.zl',[[0,0],[70,0]],2200,4200,'cubic-bezier(.4,0,.2,1)');H.to('.zr',[[0,0],[-70,0]],2200,4200,'cubic-bezier(.4,0,.2,1)');
+ H.fade('.lb1',4000);H.fade('.lb2',5200);H.pop('.c1',6400)}};
+L.e28c=rowsS({ch:5,tag:'28 · Cross-bridge',color:RD,title:'ทีมชักเย่อ',sub:'Ca²⁺ = นกหวีด · ATP = ปล่อยมือ',hero:hero('cap',RD,200,270,1,{m:'grin'}),
+facts:[['ATP สลาย','ง้างหัว myosin'],['จับ actin','เมื่อ binding site เปิด'],['Power stroke','ปล่อย ADP-Pi'],['ATP ใหม่','myosin หลุด'],['Rigor mortis','ไม่มี ATP → ค้าง']],
+rows:[['ง้าง (ATP สลาย)','myosin-ADP-Pi',Y],['จับ actin','Ca²⁺ เปิดทาง',PU],['ดึง = power stroke','ปล่อย ADP-Pi',RD],['ปล่อย (ATP ใหม่)','วนรอบใหม่',GR]],cap:'ไม่มี ATP = มือค้าง'});
+L.e28d=rowsS({ch:6,tag:'28 · Summation',color:RD,title:'จาก twitch ถึง tetanus',sub:'เพิ่มคน หรือ เข็นถี่ขึ้น',hero:hero('cap',RD,200,270,1,{m:'firm'}),
+facts:[['Twitch','latent → contraction → relaxation'],['Recruitment','เพิ่มความแรง → unit เพิ่ม'],['Frequency','กระตุ้นถี่ → incomplete → complete tetanus'],['Length-tension','แรงสูงสุดที่ resting length'],['Isometric / isotonic','ยาวเท่าเดิม / ยาวเปลี่ยน']],
+rows:[['Twitch','1 กระตุ้น',TE],['Recruitment','เพิ่มจำนวน unit',BL],['Complete tetanus','หดอย่างเดียว',RD],['Isometric','ดันกำแพง',Y],['Isotonic','ยกดัมเบล',GR]],cap:'ปรับแรงได้ 2 ทาง'});
+L.e28e=rowsS({ch:6,tag:'28 · Energy',color:RD,title:'3 ถังพลังงาน',sub:'CP · glycolysis · aerobic',hero:hero('tab',Y,200,270,1,{m:'grin'}),
+facts:[['Creatine phosphate','1 ATP · ~15 วินาที'],['Glycolysis','2 ATP + lactate · 30–60 วินาที'],['Aerobic','36 ATP · ชั่วโมง'],['Type I','slow red ล้าช้า'],['Type IIb','fast white ล้าเร็ว']],
+rows:[['CP = พาวเวอร์แบงก์','~15 s',Y],['Glycolysis','2 ATP · 30–60 s',OR],['Aerobic','36 ATP · hours',GR],['Type I vs IIb','อึด vs เร็ว',PK]],cap:'sprint vs มาราธอน'});
+L.e28f=rowsS({ch:6,tag:'28 · Smooth & cardiac',color:RD,title:'สามพี่น้องกล้ามเนื้อ',sub:'คนละสวิตช์ Ca²⁺',hero:hero('ab',PK,200,270,1,{m:'smile'}),
+facts:[['Smooth','calmodulin → MLCK · ไม่มี troponin'],['β2 ใน smooth','cAMP–PKA → คลาย'],['Cardiac','Ca²⁺-induced Ca²⁺ release'],['Cardiac refractory','~250 ms → ไม่มี tetanus'],['Sympathetic','β1 → phospholamban → แรงขึ้น']],
+rows:[['Skeletal','troponin-C · triad',RD],['Smooth','calmodulin–MLCK',PU],['Cardiac','CICR · dyad',PK],['หัวใจไม่ tetanus','refractory ยาว',Y]],cap:'Ca²⁺ คือกุญแจทุกดอก'});
+/* ================= 29 Blood ================= */
+L.e29a=rowsS({ch:7,tag:'29 · Composition',color:PK,title:'หยดเลือดหนึ่งหยด',sub:'plasma · buffy coat · hematocrit',hero:heroB('rbc','#e63950',{m:'grin'}),
+facts:[['ปริมาตร ⭐','80–85 mL/kg'],['pH ⭐','7.35–7.45'],['Plasma protein','albumin 60 · globulin 36 · fibrinogen 4'],['ไตวาย / ตับวาย','urea ↑ / ammonia ↑'],['Serum','ไม่มี clotting proteins']],
+rows:[['Plasma ~55%','น้ำ 92% + protein',Y],['Buffy coat <1%','WBC + platelets',W],['Hematocrit ~45%','RBC',RD],['Albumin','รถเมล์ขน bilirubin, Ca²⁺',BL]],cap:'ชาไทยแยกชั้น'});
+L.e29b=flowS({ch:7,tag:'29 · Hemopoiesis',color:PK,title:'โรงงานย้ายที่',sub:'yolk sac → liver → bone marrow',
+facts:[['Mesoblastic','0–2 เดือน · yolk sac'],['Hepatic','2–7 เดือน · liver, spleen'],['Medullary','5–9 เดือน · red marrow'],['EPO','ไต · PO₂ ต่ำ'],['TPO','ตับ + ไต']],
+steps:[['Yolk sac · 0–2 เดือน',Y],['Liver · spleen · 2–7 เดือน',OR],['Red marrow · 5–9 เดือน',RD],['ผู้ใหญ่ · flat bones',PK],['EPO (ไต) → RBC',BL]],right:heroB('rbc','#e63950',{m:'smile'}).replace('translate(200,270)','translate(620,260)')});
+L.e29c=rowsS({ch:7,tag:'29 · Hemoglobin',color:PK,title:'รถตู้ 4 ที่นั่ง',sub:'2α + 2β · Fe²⁺ จับ O₂ ได้ 4',hero:heroB('rbc','#e63950',{m:'grin'}),
+facts:[['RBC','biconcave 7.5 µm · spectrin · anaerobic'],['HbF','α₂γ₂ · affinity สูงสุด'],['Methemoglobin','Fe³⁺ ปล่อย O₂ ยาก'],['Venous blood ⭐','~75% sat ไม่ถึง 0%'],['ทำลาย','spleen → bilirubin (albumin)']],
+rows:[['HbA','α₂β₂ ~97%',RD],['HbF','α₂γ₂ · O₂ affinity สูงสุด',Y],['Methemoglobin','Fe³⁺',PU],['Spleen','สุสาน RBC 120 วัน',TE]],cap:'โดนัทไม่มีรู'});
+L.e29d=rowsS({ch:8,tag:'29 · Blood group',color:PK,title:'ป้ายชื่อกับตำรวจ',sub:'ABO · Bombay · Rh',hero:hero('ab',BL,200,270,1,{m:'firm'}),
+facts:[['A','antigen A + anti-B'],['O','universal donor'],['AB','universal recipient'],['Bombay','ไม่มี H → รับได้แค่ Bombay'],['HDN','แม่ Rh⁻ ลูก Rh⁺ · anti-D IgG ข้ามรก']],
+rows:[['กรุ๊ป A','มี anti-B',RD],['กรุ๊ป O','ให้ทุกกรุ๊ป',GR],['Bombay','ไม่มี H',PU],['HDN','anti-D ข้ามรก',Y]],cap:'ป้ายไม่ตรง = โดนจับ'});
+L.e29e=rowsS({ch:8,tag:'29 · Immunity',color:PK,title:'หน่วย รปภ. 5 ทีม',sub:'WBC · antibody · active vs passive',hero:hero('ab',GR,200,270,1,{m:'grin'}),
+facts:[['Neutrophil','60–70% · PMN'],['Eosinophil / basophil','parasite / histamine + heparin'],['IgG','มากสุด · ข้ามรก'],['IgM','primary · pentamer'],['Passive','RIG · antivenom']],
+rows:[['Neutrophil','มากที่สุด',BL],['Monocyte','→ macrophage',TE],['IgG','ข้ามรก',GR],['Passive','antivenom',Y]],cap:'Never Let Monkeys Eat Bananas'});
+L.e29f=flowS({ch:8,tag:'29 · Hemostasis',color:PK,title:'อุดรูท่อแตก',sub:'spasm → plug → clot',
+facts:[['Vascular spasm','pain receptor + serotonin'],['Adhesion','collagen–vWF–GPIb'],['Activation','ADP · TXA2 · serotonin'],['Aggregation','GPIIb–IIIa + fibrinogen'],['Positive feedback','platelet เรียกเพื่อน']],
+steps:[['Vascular spasm',RD],['vWF ติด collagen',Y],['ADP · TXA2 เรียกเพื่อน',PU],['GPIIb–IIIa + fibrinogen',BL],['Coagulation → fibrin',GR]],right:P(620,260,PLT('#c86bff',{m:'grin'}),'hero')});
+L.e29g=flowS({ch:8,tag:'29 · Coagulation',color:PK,title:'ทางลัดกับทางหลวง',sub:'extrinsic · intrinsic · common',
+facts:[['Extrinsic ⭐','factor III + Ca²⁺ → VII → X (เร็ว)'],['Intrinsic ⭐','platelets → XII → XI → IX → VIII → X'],['Common ⭐','X+V+III+Ca+PF3 → prothrombin activator'],['Thrombin','fibrinogen → fibrin · positive feedback'],['Factor IV','Ca²⁺']],
+steps:[['III → VII (extrinsic)',OR],['XII → XI → IX → VIII',BL],['Factor X',Y],['Prothrombin → thrombin',RD],['Fibrinogen → fibrin',GR],['XIII → polymer',PU]],right:P(620,260,PLT('#c86bff',{m:'firm'}),'hero')});
+L.e29h=rowsS({ch:8,tag:'29 · Drugs',color:PK,title:'กดเบรกคนละจุด',sub:'fibrinolysis · anticoagulant · antiplatelet',hero:hero('tab',PK,200,270,1,{m:'smile'}),
+facts:[['Warfarin ⭐','vit K reductase → II, VII, IX, X · ติดตาม PT/INR'],['Heparin','+AT III → thrombin, Xa'],['DOAC','dabigatran (IIa) · -xaban (Xa)'],['Aspirin ⭐','antiplatelet ≠ anticoagulant'],['tPA','plasminogen → plasmin → FDP']],
+rows:[['Warfarin','2 · 7 · 9 · 10',RD],['Heparin','AT III',BL],['Aspirin','antiplatelet',Y],['tPA → plasmin','สลายลิ่ม',GR]],cap:'จำ 2-7-9-10'});
+/* ---------- start / end ---------- */
+L.start={ch:0,tag:'เริ่มต้น',color:Y,dur:8500,title:'Body Builders',sub:'A&P Final 2 · บท 26–29 · หนังสั้นตัวละคร',
+facts:[['26','Skeletal · bone cells · ossification · Ca²⁺ bank'],['27','Joints · cartilage · 6 synovial types'],['28','Muscle · NMJ · sarcomere · energy'],['29','Blood · Hb · blood group · coagulation']],
+svg(){return `${ambient(1)}<text class="big" x="400" y="180" text-anchor="middle" style="font-family:var(--display);font-size:80px;font-weight:700;fill:${Y}">BODY BUILDERS</text><g class="st">${tx(400,230,'Anatomy &amp; Physiology · Final 2',26,'middle',W,600)}${tx(400,262,'กด 🔊 เปิดเสียงบรรยาย · หรือดูต่อไปเรื่อย ๆ',16,'middle',MU,400)}</g>${P(130,380,`<g transform="scale(.7)">${BONE('#f3ead7',{m:'grin'})}</g>`,'cv')}${P(330,390,`<g transform="scale(.7)">${capsule(RD,W,{m:'grin'})}</g>`,'cv')}${P(510,390,`<g transform="scale(.7)">${RBCF('#e63950',{m:'grin'})}</g>`,'cv')}${P(680,385,`<g transform="scale(.9)">${PLT('#c86bff',{m:'grin'})}</g>`,'cv')}`},
+play(H){H.pop('.big',200);H.fade('.st',800);H.pop('.cv',900,{st:220});H.hop('.cv',2200,3)}};
+L.end={ch:9,tag:'จบ',color:Y,dur:9000,title:'ครบ 4 บท',sub:'ไปลอง Sim และสู้ Boss ต่อ',
+facts:[['เชื่อมกัน','กระดูกสร้างเลือด · กล้ามขยับข้อ · Ca²⁺ ใช้ทั้งหดตัวและแข็งตัว'],['ต่อไป','แท็บ Sim ลองเล่นเอง · แท็บ Boss ตอบให้ถูกเพื่อปราบบอส']],
+svg(){return `${ambient(99)}<text class="big" x="400" y="210" text-anchor="middle" style="font-family:var(--display);font-size:96px;font-weight:700;fill:${Y}">THE END</text>${P(220,380,`<g transform="scale(.75)">${BONE('#f3ead7',{m:'grin'})}</g>`,'cv')}${P(400,385,`<g transform="scale(.75)">${capsule(RD,W,{m:'grin'})}</g>`,'cv')}${P(580,380,`<g transform="scale(.75)">${RBCF('#e63950',{m:'grin'})}</g>`,'cv')}`},
+play(H){H.pop('.big',200);H.pop('.cv',700,{st:200});H.hop('.cv',1400,3)}};
+
+const SC=[L.start,L.e26a,L.e26b,L.e26c,L.e26d,L.e26e,L.e27a,L.e27b,L.e27c,L.e27d,L.e28a,L.e28b,L.e28c,L.e28d,L.e28e,L.e28f,L.e29a,L.e29b,L.e29c,L.e29d,L.e29e,L.e29f,L.e29g,L.e29h,L.end];
+const CHN=['เริ่ม','Bone cells · osteon','Ossification · Ca²⁺ bank','Cartilage · ตระกูลข้อต่อ','Synovial 6 แบบ · ข้อใหญ่','NMJ · sarcomere','Mechanics · energy · smooth/cardiac','Plasma · hemopoiesis · Hb','Blood group · immunity · hemostasis','จบ'];
+const CHF=CHN;
+const LEC=[[0],[1,2],[3,4],[5,6],[7,8],[9]];
+const LN=['เริ่ม','26','27','28','29','จบ'];
+const LS=['','Skeletal','Joints','Muscle','Blood',''];
+const LT=['','The Skeletal System','Joint and Articulations','Muscular Physiology','Blood & Coagulation',''];
+const LC=['#ffcf4a','#ffcf4a','#3ddc97','#ff6b6b','#ff7eb6','#ffcf4a'];
+const lecOf=c=>LEC.findIndex(a=>a.includes(c));
+for(let l=LN.length-2;l>=1;l--){
+  const k=SC.findIndex(x=>lecOf(x.ch)===l);if(k<0)continue;
+  const topics=LEC[l].map(c=>[CHN[c],SC.filter(x=>x.ch===c).length]);
+  const n=topics.reduce((a,t)=>a+t[1],0);
+  SC.splice(k,0,{ch:LEC[l][0],cover:true,tag:`บท ${LN[l]}`,color:LC[l],dur:6500,title:`บท ${LN[l]} · ${LS[l]}`,sub:LT[l],
+   facts:[['บทนี้มี',`${n} ฉาก แบ่งเป็น ${topics.length} หัวข้อ`],...topics.map(([t,c])=>[t,`${c} ฉาก`])],
+   svg(){
+     return `${ambient(600+l)}
+     <text x="400" y="150" text-anchor="middle" style="font-family:var(--display);font-size:120px;font-weight:700;fill:${LC[l]}" class="big">${LN[l]}</text>
+     <g class="st">${tx(400,200,LS[l],30,'middle','#f4f1ff',600)}</g>
+     ${topics.map(([t,c],j)=>chip(400,262+j*54,`${t} · ${c} ฉาก`,`tc`)).join('')}
+     ${P(110,380,`<g transform="scale(.7)">${capsule(LC[l],'#f4f1ff',{m:'grin'})}</g>`,'cv')}
+     ${P(690,380,`<g transform="scale(.75)">${antibody(LC[l],0,{m:'grin'})}</g>`,'cv')}`;
+   },
+   play(H){H.A('.big',[{transform:'scale(.4)',opacity:0},{transform:'scale(1.08)',opacity:1,offset:.7},{transform:'scale(1)',opacity:1}],{t:200,d:700,e:'ease-out'});
+     H.fade('.st',800,500);H.A('.tc',[{transform:'translateY(16px)',opacity:0},{transform:'translateY(0px)',opacity:1}],{t:1300,d:450,st:250});
+     H.pop('.cv',600,{st:200});H.bob('.cv',1600,8,1200);}});
+}
+/* ---------- app embed: one lecture only ---------- */
+{const q=new URLSearchParams(location.search),l=+q.get('lec');
+ if(l>=1&&l<=LN.length-2){const keep=SC.filter(x=>lecOf(x.ch)===l);SC.length=0;SC.push(...keep);document.documentElement.classList.add('embed');}}
+
+/* ---------- engine ---------- */
+const stage=document.getElementById('stage'),wrap=document.getElementById('wrap'),card=document.getElementById('card');
+const prog=document.getElementById('prog'),playBtn=document.getElementById('play'),dots=document.getElementById('dots'),count=document.getElementById('count');
+const reduce=false; // the viewer asked for motion: play even when the device has Reduce Motion on
+const ICON_PAUSE='<svg viewBox="0 0 24 24" fill="currentColor"><rect x="6" y="5" width="4" height="14" rx="1.5"/><rect x="14" y="5" width="4" height="14" rx="1.5"/></svg>';
+const ICON_PLAY='<svg viewBox="0 0 24 24" fill="currentColor"><path d="M8 5.5v13a1 1 0 0 0 1.5.86l10.5-6.5a1 1 0 0 0 0-1.72L9.5 4.64A1 1 0 0 0 8 5.5z"/></svg>';
+let cur=0,anims=[],progA=null,playing=!reduce,curEl=null;
+
+const ADD_OK=(()=>{try{const d=document.createElement('div');const a=d.animate([{opacity:0},{opacity:1}],{duration:1,composite:'add'});const ok=a.effect&&a.effect.composite==='add';a.cancel();return ok}catch(e){return false}})();
+function helpers(root,list,seed){
+  const R=rng(seed);
+  const q=s=>typeof s==='string'?[...root.querySelectorAll(s)]:(s instanceof Element?[s]:[...s]);
+  const A=(s,kf,o={})=>{q(s).forEach((el,i)=>{if(o.o!==false){el.style.transformBox='fill-box';el.style.transformOrigin=o.o||'center'}
+    const opt={duration:o.d||600,delay:(o.t||0)+(o.st||0)*i,easing:o.e||'ease',iterations:o.i||1,fill:o.f||'both',direction:o.dir||'normal'};
+    if(o.c==='add'&&!ADD_OK)return;
+    if(o.c)opt.composite=o.c;
+    try{const a=el.animate(kf,opt);list.push(a)}catch(e){}})};
+  const H={A,
+    each:(s,fn)=>q(s).forEach((el,i)=>fn(el,i,R)),
+    pop:(s,t,o={})=>A(s,[{transform:'scale(0)',opacity:0},{transform:'scale(1.12)',opacity:1,offset:.7},{transform:'scale(1)',opacity:1}],{t,d:o.d||520,e:'ease-out',st:o.st,o:o.o}),
+    fade:(s,t,d=500,out=false)=>A(s,out?[{opacity:1},{opacity:0}]:[{opacity:0},{opacity:1}],{t,d,f:out?'forwards':'both'}),
+    from:(s,dx,dy,t,d,e)=>A(s,[{transform:`translate(${dx}px,${dy}px)`},{transform:'translate(0px,0px)'}],{t,d,e:e||'cubic-bezier(.2,.8,.3,1)'}),
+    to:(s,pts,t,d,e,f='forwards')=>A(s,pts.map(p=>{const k={transform:`translate(${p[0]}px,${p[1]}px)${p[3]!=null?` scale(${p[3]})`:''}`};if(p[2]!=null)k.offset=p[2];return k}),{t,d,e:e||'ease-in-out',f}),
+    bob:(s,t=0,amp=6,d=1400)=>A(s,[{transform:'translateY(0px)'},{transform:`translateY(${-amp}px)`}],{t,d,i:Infinity,dir:'alternate',e:'ease-in-out',c:'add',f:'none'}),
+    shake:(s,t,d=700)=>A(s,[0,-9,9,-7,7,-3,0].map(x=>({transform:`translateX(${x}px)`})),{t,d,c:'add',f:'none'}),
+    hop:(s,t,n=3,h=14)=>A(s,[{transform:'translateY(0px)'},{transform:`translateY(${-h}px)`,offset:.5},{transform:'translateY(0px)'}],{t,d:420,i:n,c:'add',f:'none',e:'ease-in-out'}),
+    dash:(s,a,b,t,d)=>A(s,[{strokeDashoffset:a},{strokeDashoffset:b}],{t,d,e:'ease-out'}),
+    mood:(s,t,back=false)=>q(s).forEach(el=>{
+      const ma=el.querySelectorAll('.m-a,.b-a'),mb=el.querySelectorAll('.m-b,.b-b');
+      A(ma,back?[{opacity:0},{opacity:1}]:[{opacity:1},{opacity:0}],{t,d:200,f:'forwards'});
+      A(mb,back?[{opacity:1},{opacity:0}]:[{opacity:0},{opacity:1}],{t,d:200,f:'forwards'});
+    })};
+  return H;
+}
+function fitBanners(root){
+  root.querySelectorAll('.ban').forEach(g=>{const t=g.querySelector('.ban-t'),r=g.querySelector('.ban-r');try{const b=t.getBBox();r.setAttribute('x',f1(b.x-18));r.setAttribute('y',f1(b.y-9));r.setAttribute('width',f1(b.width+36));r.setAttribute('height',f1(b.height+18))}catch(e){}});
+}
+const TRANS=[
+  {in:[{clipPath:'circle(0% at 50% 50%)'},{clipPath:'circle(75% at 50% 50%)'}],out:[{opacity:1},{opacity:.4}]},
+  {in:[{transform:'translateX(100%)'},{transform:'translateX(0)'}],out:[{transform:'translateX(0)',opacity:1},{transform:'translateX(-35%)',opacity:0}]},
+  {in:[{transform:'scale(1.35)',opacity:0},{transform:'scale(1)',opacity:1}],out:[{transform:'scale(1)',opacity:1},{transform:'scale(.82)',opacity:0}]},
+  {in:[{clipPath:'inset(0 100% 0 0 round 20px)'},{clipPath:'inset(0 0 0 0 round 20px)'}],out:[{opacity:1},{opacity:.5}]},
+  {in:[{transform:'translateY(100%)'},{transform:'translateY(0)'}],out:[{transform:'translateY(0)',opacity:1},{transform:'translateY(-25%)',opacity:0}]}
+];
+const GL=['homeostasis','set point','negative feedback','positive feedback','ICF','ECF','interstitial fluid','plasma','baroreceptors','oxytocin','Thromboxane A₂','phospholipid','cholesterol','glycolipid','tight junction','mitochondria','lysosome','peroxisome','catalase','Golgi','rough ER','ribosome','microtubule','kinesin','dynein','actin','ethanol','osmolarity','isotonic','hypertonic','hypotonic','channel','transporter','Transporter','symport','antiport','SGLT1','GLUT1','GLUT2','GLUT3','GLUT4','GLUT5','Km','Vmax','competitive','Competitive','Non-competitive','GPCR','Gαs','Gαi','Gαq','Gαt','GTP','GDP','cAMP','cGMP','PKA','PKC','PDE','IP₃','DAG','PIP₂','calmodulin','troponin C','JAK','STAT','Ras','MAP kinase','Grb2','SOS','NO','ANP','BNP','RXR','RMP','Nernst','GHK','Donnan','Hyperkalemia','Hypokalemia','depolarization','hyperpolarization','repolarization','overshoot','threshold','axon hillock','myelin','node of Ranvier','local current','EPSP','IPSP','PSP','EPP','ACh','nicotinic','muscarinic','synaptotagmin','SNARE','botulinum','d-tubocurarine','physostigmine','tetrodotoxin','CNS','PNS','Dura mater','Arachnoid','Pia mater','CSF','Broca','Wernicke','striatum','thalamus','Thalamus','hypothalamus','Hypothalamus','melatonin','Purkinje','ICA','MCA','ACA','PCA','Circle of Willis','choroid plexus','arachnoid granulation','OVLT','Area postrema','BBB'];
+const NOTENZ=/^(phase|disease|release|base|increase|decrease|database|case|purchase|vase)$/i;
+const escR=t=>t.replace(/[.*+?^${}()|[\]\\]/g,'\\$&');
+const HLRX=new RegExp('(^|[^A-Za-z0-9])(?:'+
+  '(ใช้(?:ไป)?\\s?\\d*\\s?ATP)'+
+  '|(ได้\\s?\\d*\\s?(?:ATP|NADH|FADH2|GTP|CO2))'+
+  '|(\\d{2},\\s?X+Y*(?:,\\s?\\+\\d+)?)'+
+  '|((?:[A-Za-z0-9-]+ )?[A-Za-z0-9-]{3,}ase)'+
+  '|('+GL.slice().sort((a,b)=>b.length-a.length).map(escR).join('|')+')'+
+  '|(\\d+(?:[.,]\\d+)?(?:\\s?[:/×–-]\\s?\\d+(?:[.,]\\d+)?)*(?:\\s?(?:kcal\\/mol|kJ\\/mol|nm|ng\\/dL|%|°C|CFU\\/ml|ซม\\.|คู่|แท่ง|molecule|ชนิด|ขั้นตอน|วัน|ปี|พันธะ|ATP|NADH|FADH2|CO2|GTP|H\\+))?)'+
+  ')(?![A-Za-z0-9])','gi');
+const GLRX=new RegExp('(^|[^A-Za-z0-9])('+GL.slice().sort((a,b)=>b.length-a.length).map(escR).join('|')+')(?![A-Za-z0-9])','gi');
+const glo1=t=>t.replace(GLRX,(m,pre,g)=>pre+`<span class="kw">${g}</span>`);
+function hl(t){return t.replace(HLRX,(m,pre,use,gain,kar,enz,glo,num)=>{
+  if(use)return pre+`<span class="use">${use}</span>`;
+  if(gain)return pre+`<span class="gain">${gain}</span>`;
+  if(kar)return pre+`<span class="num">${kar}</span>`;
+  if(glo)return pre+`<span class="kw">${glo}</span>`;
+  if(enz){const last=enz.split(' ').pop();return NOTENZ.test(last)||/phase$/i.test(last)?pre+glo1(enz):pre+`<span class="ez">${enz}</span>`}
+  if(num)return pre+`<span class="num">${num}</span>`;
+  return m;})}
+function renderCard(s,dir){
+  card.style.setProperty('--c',s.color);
+  const lec=lecOf(s.ch),sib=SC.map((x,k)=>lecOf(x.ch)===lec?k:-1).filter(k=>k>=0),pos=sib.indexOf(cur)+1;
+  let lastC=-1,items='';sib.forEach((k,j)=>{const c=SC[k].ch;if(LEC[lec].length>1&&c!==lastC&&!SC[k].cover){items+=`<div class="grp">${CHN[c]}</div>`}lastC=SC[k].cover?-1:c;items+=`<button class="tp" data-k="${k}" aria-current="${k===cur}"><span class="sn">${SC[k].cover?'★':j}</span>${SC[k].cover?'ภาพรวมบท':SC[k].title}</button>`});
+  const subs=sib.length>1?`<div class="subs"><div class="subs-h">หัวข้อย่อยในบท ${LN[lec]} <b>${pos} / ${sib.length}</b></div><div class="subs-l">${items}</div></div>`:'';
+  card.innerHTML=`${lec>0&&lec<LN.length-1?`<div class="chap"><b style="color:${LC[lec]}">บท ${LN[lec]}</b> · ${LT[lec]}</div>`:''}${subs}<span class="tag">${s.tag}</span><h2>${s.title}</h2><p class="sub">${s.sub}</p><dl class="facts">${s.facts.map(([a,b])=>`<div class="f"><dt>${a}</dt><dd>${hl(b)}</dd></div>`).join('')}</dl><div class="legend"><span class="kw">คำสำคัญ</span><span class="ez">enzyme</span><span class="num">ตัวเลข/สัดส่วน</span><span class="use">ใช้ไป</span><span class="gain">ได้</span></div>`;
+  if(!reduce){
+    card.querySelector('h2').animate([{transform:`translateY(14px)`,opacity:0},{transform:'none',opacity:1}],{duration:500,easing:'cubic-bezier(.2,.8,.3,1)',fill:'both'});
+    card.querySelectorAll('.f').forEach((f,i)=>f.animate([{transform:'translateX(18px)',opacity:0},{transform:'none',opacity:1}],{duration:450,delay:250+i*140,easing:'ease-out',fill:'both'}));
+  }
+}
+function setPlayIcon(){[playBtn,document.getElementById('fplay')].forEach(b=>{b.innerHTML=playing?ICON_PAUSE:ICON_PLAY;b.setAttribute('aria-label',playing?'หยุดชั่วคราว':'เล่น')})}
+function show(i,dir=1){
+  i=(i+SC.length)%SC.length;cur=i;
+  const oldAnims=anims;oldAnims.forEach(a=>{try{a.pause()}catch(e){}});anims=[];
+  if(progA){progA.onfinish=null;progA.cancel()}
+  const s=SC[i],old=curEl;
+  const el=document.createElement('div');el.className='scene';
+  el.innerHTML=`<svg viewBox="0 0 800 500" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">${s.svg()}</svg>`;
+  stage.appendChild(el);curEl=el;
+  fitBanners(el);
+  const H=helpers(el,anims,i*31+7);
+  // life: blinking + glancing + ambient drift
+  el.querySelectorAll('.eyes').forEach(e=>H.A(e,[{transform:'scaleY(1)'},{transform:'scaleY(1)',offset:.92},{transform:'scaleY(.1)',offset:.96},{transform:'scaleY(1)'}],{d:2600+Math.random()*2200,t:Math.random()*1200,i:Infinity,f:'none'}));
+  el.querySelectorAll('.pupils').forEach(p=>H.A(p,[{transform:'translateX(0px)'},{transform:'translateX(1.8px)',offset:.3},{transform:'translateX(-1.8px)',offset:.7},{transform:'translateX(0px)'}],{d:4200+Math.random()*1500,t:Math.random()*2000,i:Infinity,f:'none'}));
+  el.querySelectorAll('.amb').forEach((a,k)=>H.A(a,[{transform:'translate(0px,0px)'},{transform:`translate(${(k%2?1:-1)*14}px,-18px)`}],{d:3000+k*400,i:Infinity,dir:'alternate',e:'ease-in-out',f:'none'}));
+  s.play(H);
+  if(old){
+    const t=TRANS[i%TRANS.length];
+    const kill=()=>{oldAnims.forEach(a=>{try{a.cancel()}catch(e){}});old.remove()};
+    if(reduce){kill()}else{
+      const ao=old.animate(t.out,{duration:650,easing:'cubic-bezier(.6,0,.4,1)',fill:'forwards'});ao.onfinish=kill;
+      el.animate(t.in,{duration:800,easing:'cubic-bezier(.2,.8,.2,1)',fill:'backwards'});
+    }
+  }
+  if(reduce){anims.forEach(a=>{const it=a.effect.getTiming().iterations;if(it===Infinity)a.cancel();else a.finish()})}
+  window.__dbg={finish:()=>anims.forEach(a=>{try{a.effect.getTiming().iterations===Infinity?a.cancel():a.finish()}catch(e){}})};
+  const _dur=Math.max(s.dur,(window.__cineDur&&window.__cineDur(s))||0);progA=prog.animate([{transform:'scaleX(0)'},{transform:'scaleX(1)'}],{duration:_dur,fill:'forwards'});
+  progA.onfinish=()=>{if(!playing)return;if(cur<SC.length-1)show(cur+1);else{playing=false;setPlayIcon()}};
+  if(reduce)progA.finish();
+  if(!playing&&!reduce){anims.forEach(a=>a.pause());progA.pause()}
+  renderCard(s,dir);try{window.dispatchEvent(new CustomEvent('scene',{detail:{i,s,n:SC.length,playing}}))}catch(e){}
+  count.textContent=`ฉาก ${i+1} / ${SC.length}`;
+  [...dots.children].forEach(d=>d.setAttribute('aria-current',+d.dataset.l===lecOf(s.ch)?'true':'false'));
+  stage.setAttribute('aria-label',`ฉาก ${i+1}: ${s.title}`);
+}
+function setPlaying(p){
+  playing=p;setPlayIcon();try{window.dispatchEvent(new CustomEvent('playstate',{detail:p}))}catch(e){}
+  if(reduce)return;
+  if(p){
+    if(progA&&progA.playState==='finished'){show(cur<SC.length-1?cur+1:0);return}
+    anims.forEach(a=>{if(a.playState==='paused')a.play()});if(progA&&progA.playState==='paused')progA.play();
+  }else{anims.forEach(a=>{if(a.playState==='running')a.pause()});if(progA&&progA.playState==='running')progA.pause()}
+}
+card.addEventListener('click',e=>{const b=e.target.closest('.tp');if(!b)return;const k=+b.dataset.k;if(k===cur)return;if(!reduce){playing=true;setPlayIcon()}show(k,k>cur?1:-1)});
+LN.forEach((n,l)=>{const k=SC.findIndex(x=>lecOf(x.ch)===l);if(k<0)return;const cnt=SC.filter(x=>lecOf(x.ch)===l).length;const b=document.createElement('button');b.className='chap-b';b.dataset.l=l;b.style.setProperty('--lc',LC[l]);b.innerHTML=LS[l]?`<b>${n}</b> ${LS[l]} · ${cnt}`:n;b.setAttribute('aria-label',`ไปบท ${n} ${LS[l]}`);b.onclick=()=>{if(!reduce){playing=true;setPlayIcon()}show(k,k>cur?1:-1)};dots.appendChild(b)});
+document.getElementById('prev').onclick=()=>{if(!reduce){playing=true;setPlayIcon()}show(cur-1,-1)};
+document.getElementById('next').onclick=()=>{if(!reduce){playing=true;setPlayIcon()}show(cur+1,1)};
+document.getElementById('replay').onclick=()=>{if(!reduce){playing=true;setPlayIcon()}show(cur,1)};
+playBtn.onclick=()=>setPlaying(!playing);
+stage.onclick=()=>setPlaying(!playing);
+document.addEventListener('keydown',e=>{if(e.key==='ArrowRight'){e.preventDefault();document.getElementById('next').click()}else if(e.key==='ArrowLeft'){e.preventDefault();document.getElementById('prev').click()}else if(e.key===' '&&(e.target===document.body||e.target===stage)){e.preventDefault();setPlaying(!playing)}});
+let expanded=false;
+const fullIn=document.getElementById('fullIn'),fullSlot=document.getElementById('fullSlot');
+function fitFull(){
+  const W=innerWidth,H=innerHeight,rot=H>W*1.15;
+  fullIn.classList.toggle('rot',rot);
+  const aw=(rot?H:W)*.97,ah=(rot?W:H)*.97-64;
+  const w=Math.max(200,Math.min(aw,ah*1.6));
+  stage.style.width=w+'px';stage.style.borderRadius='14px';
+}
+function setExpanded(on){
+  expanded=on;document.body.classList.toggle('expanded',on);
+  if(on){fullSlot.appendChild(stage);fitFull();
+    const de=document.documentElement;try{const r=de.requestFullscreen&&de.requestFullscreen();if(r&&r.catch)r.catch(()=>{})}catch(e){}
+  }else{wrap.appendChild(stage);stage.style.borderRadius='';
+    try{if(document.fullscreenElement){const r=document.exitFullscreen();if(r&&r.catch)r.catch(()=>{})}}catch(e){}
+    fit();
+  }
+}
+document.getElementById('expand').onclick=()=>setExpanded(true);
+document.getElementById('fclose').onclick=()=>setExpanded(false);
+document.getElementById('fprev').onclick=()=>document.getElementById('prev').click();
+document.getElementById('fnext').onclick=()=>document.getElementById('next').click();
+document.getElementById('fplay').onclick=()=>setPlaying(!playing);
+document.addEventListener('fullscreenchange',()=>{if(expanded)fitFull()});
+document.addEventListener('keydown',e=>{if(e.key==='Escape'&&expanded)setExpanded(false)});
+function fit(){
+  if(expanded){fitFull();return}
+  const portrait=matchMedia('(max-width:600px), (orientation:portrait)').matches;
+  if(portrait){stage.style.width='100%';return}
+  const w=wrap.clientWidth,h=wrap.clientHeight;stage.style.width=Math.min(w,h*1.6)+'px';
+}
+addEventListener('resize',fit);fit();
+setPlayIcon();
+window.__pause=()=>{if(playing)setPlaying(false)};
+const start=()=>{const m=/^#scene-(\d+)$/.exec(location.hash);show(m?Math.min(SC.length-1,Math.max(0,+m[1]-1)):0)};
+start();
+if(document.fonts&&document.fonts.ready)document.fonts.ready.then(()=>{if(curEl)fitBanners(curEl)});
+})();
+</script>
+<script src="cine-1.js"></script>
+</body>
+</html>

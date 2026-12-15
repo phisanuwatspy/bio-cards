@@ -157,3 +157,15 @@ Anatomy & Physiology Final 1 · Endocrine บท 20–25 (Endocrine intro · Hyp
 - แผนที่: `ap-final1/maptab.html` · `ap-final1/map/pN.html` (p0 = แผนที่รวม 6 บท) · Mind map `ap-final1/mm-data-f-1.js` · Cognitive map `ap-final1/cog-data-f-1.js` · ดู `ap-final1/watch.html`
 - ป้ายเวอร์ชัน: `.ver` ใน `ap-final1/index.html` และ `VER` ใน `ap-final1/apf-kit-1.js`
 - ติดตั้งเป็นแอปได้ (Add to Home Screen) · แก้แล้ว bump `VERSION` ใน `ap-final1/sw.js`
+
+## A&P Final 2 · 26–29 · เรียนครบในที่เดียว
+
+Anatomy & Physiology Final 2 · บท 26–29 (Skeletal · Joints · Muscle · Blood & Coagulation) · 7 แท็บ ดู (โหมดหนังสั้น + เสียงบรรยาย) · Explore · Tutor · แผนที่ (TPAT1 · Mind map · Cognitive map) · สอบ (สอบจริง · ฝึกทำ · กริ๊ง) · Sim · Boss · ระบบ XP / เลเวล / streak / badge
+
+เปิดใช้งาน: https://phisanuwatspy.github.io/bio-cards/ap-final2/
+
+- หน้าบท: `ap-final2/cNN-x1.html` · เนื้อหา + ข้อสอบ `ap-final2/cNN-1.js` · engine `ap-final2/ap2-kit-1.js` · `gen-1.js` · `ap-3.css` · `exam-kit-9.js`
+- แผนที่: `ap-final2/maptab.html` · `ap-final2/map/pN.html` (p0 = แผนที่รวม 4 บท) · Mind map `mm-data-f2-1.js` · Cognitive map `cog-data-f2-1.js` · ดู `watch.html` + `cine-1.js`
+- Simulator `ap-final2/sim.html?c=cNN` · Boss fight `ap-final2/boss.html?c=cNN`
+- ป้ายเวอร์ชัน: `.ver` ใน `ap-final2/index.html`, `sim.html`, `boss.html` และ `VER` ใน `ap-final2/ap2-kit-1.js`
+- ติดตั้งเป็นแอปได้ (Add to Home Screen) · แก้แล้ว bump `VERSION` ใน `ap-final2/sw.js`
