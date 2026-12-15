@@ -3,15 +3,15 @@
 (function(){
 "use strict";
 const C=window.CH;if(!C)return;
-const VER="V.14 ธ.ค. 17:20";
+const VER="V.15 ธ.ค.";
 const $=(s,r)=>(r||document).querySelector(s),$$=(s,r)=>[...(r||document).querySelectorAll(s)];
 const ls={get(k){try{return localStorage.getItem(k)}catch(e){return null}},set(k,v){try{localStorage.setItem(k,v)}catch(e){}}};
 const esc=t=>String(t).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
-const SRCF={c01:"01_กล้องจุลทรรศน์ 69",c04:"บท04 การแพร่และออสโมซิส 69",c05:"บทที่05 เอนไซม์ 69",c06:"บทที่06 การสังเคราะห์แสงของพืช 69",c07:"บทที่07 การหายใจของเซลล์ 69",c08:"บทที่08 สารพันธุกรรม 69"};
+const SRCF={c01:"01_กล้องจุลทรรศน์ 69",c04:"บท04 การแพร่และออสโมซิส 69",c05:"บทที่05 เอนไซม์ 69",c06:"บทที่06 การสังเคราะห์แสงของพืช 69",c07:"บทที่07 การหายใจของเซลล์ 69",c08:"บทที่08 สารพันธุกรรม 69",c09:"บทที่09 การแบ่งเซลล์ 69"};
 const SRC_FILE=SRCF[C.id]||"";window.SRC_FILE=SRC_FILE;
 const hasF=s=>Object.values(SRCF).some(f=>String(s).includes(f));
 (C.lessons||[]).forEach(l=>{if(l.s&&!hasF(l.s))l.s=l.s+" · "+SRC_FILE;});
-C.accent=({c01:"#8B4A2B",c04:"#2C6E8A",c05:"#A0461F",c06:"#3F7A2A",c07:"#9B3B52",c08:"#5E4BA3"})[C.id]||C.accent||"#8B4A2B";document.documentElement.style.setProperty("--a",C.accent);
+C.accent=({c01:"#8B4A2B",c04:"#2C6E8A",c05:"#A0461F",c06:"#3F7A2A",c07:"#9B3B52",c08:"#5E4BA3",c09:"#2F6F5E"})[C.id]||C.accent||"#8B4A2B";document.documentElement.style.setProperty("--a",C.accent);
 
 const wrap=document.createElement("div");wrap.className="wrap";
 wrap.innerHTML=`

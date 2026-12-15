@@ -57,7 +57,7 @@ svg{display:block;margin:auto}
 <div class="app">
   <div class="top">
     <div class="ttl"><small id="kick">MIND MAP</small><b id="ttl">Mind map</b></div>
-    <div class="seg" role="group" aria-label="ขอบเขต"><button type="button" id="vCh" aria-pressed="true">บทนี้</button><button type="button" id="vAll" aria-pressed="false">รวม 6 บท</button></div>
+    <div class="seg" role="group" aria-label="ขอบเขต"><button type="button" id="vCh" aria-pressed="true">บทนี้</button><button type="button" id="vAll" aria-pressed="false">รวม 7 บท</button></div>
     <div class="tools">
       <button type="button" class="btn" id="bBlank" aria-pressed="false">Blank-Sheet</button>
       <button type="button" class="btn" id="bNote" aria-pressed="false">แสดงคำอธิบาย</button>
@@ -70,11 +70,11 @@ svg{display:block;margin:auto}
   <div class="wrap" id="wrap"><svg id="svg" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Mind map"></svg><div class="hint" id="hint">แตะกิ่งเพื่อกาง/หุบ · แตะคำเพื่อดูคำอธิบาย</div></div>
 </div>
 <div class="panel" id="panel" hidden role="dialog" aria-live="polite"><button class="x" id="px" aria-label="ปิด">×</button><div id="pb"></div></div>
-<script src="mm-data-gb2.js?v=2"></script>
+<script src="mm-data-gb2.js?v=3"></script>
 <script>
 (function(){
-const CHS=[["c01", "01", "Microscope", "#8B4A2B"], ["c04", "04", "Diffusion & Osmosis", "#2C6E8A"], ["c05", "05", "Enzyme", "#A0461F"], ["c06", "06", "Photosynthesis", "#3F7A2A"], ["c07", "07", "Cellular Respiration", "#9B3B52"], ["c08", "08", "Genetic Material", "#5E4BA3"]];
-const SRCF={c01:"01_กล้องจุลทรรศน์ 69",c04:"บท04 การแพร่และออสโมซิส 69",c05:"บทที่05 เอนไซม์ 69",c06:"บทที่06 การสังเคราะห์แสงของพืช 69",c07:"บทที่07 การหายใจของเซลล์ 69",c08:"บทที่08 สารพันธุกรรม 69"};
+const CHS=[["c01", "01", "Microscope", "#8B4A2B"], ["c04", "04", "Diffusion & Osmosis", "#2C6E8A"], ["c05", "05", "Enzyme", "#A0461F"], ["c06", "06", "Photosynthesis", "#3F7A2A"], ["c07", "07", "Cellular Respiration", "#9B3B52"], ["c08", "08", "Genetic Material", "#5E4BA3"], ["c09", "09", "Cell Division", "#2F6F5E"]];
+const SRCF={c01:"01_กล้องจุลทรรศน์ 69",c04:"บท04 การแพร่และออสโมซิส 69",c05:"บทที่05 เอนไซม์ 69",c06:"บทที่06 การสังเคราะห์แสงของพืช 69",c07:"บทที่07 การหายใจของเซลล์ 69",c08:"บทที่08 สารพันธุกรรม 69",c09:"บทที่09 การแบ่งเซลล์ 69"};
 /* branch colours: dark enough for text on white (contrast ≥ 4.5) */
 const BC=["#2B5A9A","#A83A5E","#327566","#86660F","#6748AE","#A85A1B","#5A7A2A","#894587","#B0412D","#2E6F8E"];
 const qs=new URLSearchParams(location.search);
@@ -103,7 +103,7 @@ function el(n,a,p){const e=document.createElementNS(NS,n);for(const k in a)e.set
 /* ---------- data model ---------- */
 function model(){
   if(view==="all"){
-    return {root:"General Biology Lab",sub:"6 บท",color:"#8B4A2B",b:CHS.map((c,i)=>{const m=MM[c[0]];return {id:c[0],label:c[1]+" · "+c[2],color:c[3],ch:c[0],kids:m.b.map(x=>({label:x[0],note:x[2].map(l=>l[0]).slice(0,3).join(" · "),ch:c[0],li:x[1]}))}})};
+    return {root:"General Biology Lab",sub:"7 บท",color:"#8B4A2B",b:CHS.map((c,i)=>{const m=MM[c[0]];return {id:c[0],label:c[1]+" · "+c[2],color:c[3],ch:c[0],kids:m.b.map(x=>({label:x[0],note:x[2].map(l=>l[0]).slice(0,3).join(" · "),ch:c[0],li:x[1]}))}})};
   }
   const m=MM[chId];
   return {root:m.root,sub:"บท "+ch[1],color:ch[3],b:m.b.map((x,i)=>({id:chId+"-"+i,label:x[0],li:x[1],color:BC[i%BC.length],ch:chId,kids:x[2].map(l=>({label:l[0],note:l[1],ch:chId,li:x[1]}))}))};
@@ -224,7 +224,7 @@ function paint(){
   $("vCh").setAttribute("aria-pressed",String(view==="ch"));$("vAll").setAttribute("aria-pressed",String(view==="all"));
   $("bNote").setAttribute("aria-pressed",String(showNote));$("bNote").textContent=showNote?"ซ่อนคำอธิบาย":"แสดงคำอธิบาย";
   $("kick").textContent=view==="all"?"MIND MAP · ภาพรวม":"MIND MAP · บท "+ch[1];
-  $("ttl").textContent=view==="all"?"Genbio Lab · 6 บท":ch[2];
+  $("ttl").textContent=view==="all"?"Genbio Lab · 7 บท":ch[2];
   document.documentElement.style.setProperty("--a",view==="all"?"#2B5A9A":ch[3]);
   if($("hint"))$("hint").textContent=view==="all"?"แตะชื่อบทเพื่อดูหัวข้อ · แตะวงกลมเพื่อกาง/หุบ":"แตะกิ่งเพื่อกาง/หุบ · แตะคำเพื่อดูคำอธิบาย";
 }

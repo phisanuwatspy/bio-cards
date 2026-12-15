@@ -111,3 +111,14 @@ c08:{
  aha:"DNA คือ<b>สูตรอาหารต้นฉบับ</b> · mRNA = สำเนา · ribosome + tRNA = ครัวที่อ่านทีละ 3 ตัวอักษร · ยีนแต่ละคู่แยกลงลูกคนละครึ่ง (Mendel) ลักษณะจึงถูกส่งต่อแบบทำนายได้"
 }
 };
+window.CXD.c09={title:"DNA เพิ่ม 2 เท่าใน interphase → แบ่งให้ลูกเท่ากัน (mitosis) หรือลดลงครึ่งหนึ่ง (meiosis)",
+map:[[["Interphase · S","t1"],["DNA ×2","t1"],["Mitosis","t2"],["Cytokinesis","t3"]],[["Prophase I","t4"],["Crossing over","t4"],["Anaphase I","t5"],["4 เซลล์ (n)","t5"]],[["ปลายรากหอม","t6"],["Squash + Giemsa","t6"],["อับเรณูกุยช่าย","t7"],["Metaphase","t7"]]],
+steps:[{f:"เซลล์แบ่งเพื่อ<b>เจริญเติบโตและซ่อมแซม</b> (mitosis) หรือเพื่อ<b>สร้าง gamete</b> (meiosis)",go:[["t0","การแบ่ง 2 แบบ"]],src:"หน้า 70",why:"ก่อนแบ่งต้องมีของพอแจกให้ลูก"},
+{f:"<b>Interphase</b>: G1 สร้างโปรตีน · <b>S สร้าง DNA ให้เป็น 2 เท่า</b> · G2 เตรียมโปรตีนสำหรับ spindle",go:[["t1","Cell cycle"]],src:"หน้า 73",why:"DNA 2 ชุดต้องถูกดึงแยกอย่างแม่นยำ"},
+{f:"<b>Mitosis</b>: prophase ขดเป็นแท่ง → metaphase เรียงกลาง → anaphase sister chromatid แยก (รูป J, V) → telophase 2 นิวเคลียส",go:[["t2","Mitosis"]],src:"หน้า 70–71",why:"แบ่งนิวเคลียสแล้ว ยังต้องแบ่ง cytoplasm"},
+{f:"<b>Cytokinesis</b> ใน telophase · สัตว์ = คอดเว้า · พืช = <b>cell plate</b> เพราะมี cell wall",go:[["t3","Cytokinesis"]],src:"หน้า 71",why:"ถ้าจะสร้าง gamete ต้องลดโครโมโซมลงครึ่งหนึ่ง"},
+{f:"<b>Prophase I</b>: homologous เข้าคู่เป็น tetrad · <b>crossing over ที่ pachytene</b> · เห็น chiasmata ที่ diplotene",go:[["t4","Prophase I"]],src:"หน้า 72",why:"คู่ homologous ต้องถูกแยกออกจากกัน"},
+{f:"<b>Anaphase I</b> แยก homologous (2n → n) · meiosis II แยก sister chromatid · ได้ <b>4 เซลล์ (n)</b>",go:[["t5","Meiosis I · II"]],src:"หน้า 72–73",why:"ในแลปต้องเลือกเนื้อเยื่อที่กำลังแบ่ง"},
+{f:"<b>ปลายรากหอมแดง</b> (mitosis): fix aceto-ethanol → 5N HCl → Giemsa → squash · <b>อับเรณูกุยช่าย</b> (meiosis): HCl → aceto-orcein",go:[["t6","ปลายราก"],["t7","อับเรณู"]],src:"หน้า 74–77",why:"ระยะไหนเห็นโครโมโซมชัดที่สุด"},
+{f:"<b>Metaphase</b> เหมาะศึกษาโครโมโซมที่สุด เพราะหดสั้นสุดและเรียงกลางเซลล์ · centromere = จุดที่ spindle จับ",go:[["t7","Metaphase"]],src:"หน้า 80"}],
+aha:"<b>อ๋อ!</b> Mitosis = <b>ถ่ายเอกสาร</b> ได้สำเนาเหมือนต้นฉบับ · Meiosis = <b>สับไพ่แล้วแบ่งครึ่ง</b> ได้ 4 ชุดที่ไม่เหมือนกัน · ในแลปเราแค่ “กดหยุดภาพ” (fix) แล้ว “แผ่ภาพให้บาง” (squash) เพื่อดูช่วงที่เซลล์กำลังแบ่ง"};
