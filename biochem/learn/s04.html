@@ -548,11 +548,12 @@ canvas.kin{display:block;width:100%;margin-top:10px;background:var(--surface);bo
 </style>
 <script src="connect-data-1.js?v=1"></script><script src="connect-1.js"></script>
 <script src="kt-data-2.js"></script><script src="kt-2.js"></script>
+<script src="anim-1.js"></script><script src="anim-data-1.js"></script>
 </head>
 <body>
 <div class="wrap">
   <header class="hero">
-    <p class="eyebrow">Biochemistry · บท 4</p><span class="pver">V.13 ธ.ค. 22:40</span><script>if(window.parent!==window)document.currentScript.previousElementSibling.remove();</script>
+    <p class="eyebrow">Biochemistry · บท 4</p><span class="pver">V.17 ธ.ค.</span><script>if(window.parent!==window)document.currentScript.previousElementSibling.remove();</script>
     <h1>Amino acid &amp; <span>Protein</span></h1>
     <p class="sub">กรดอะมิโนและโปรตีน · zwitterion · ปฏิกิริยาทดสอบ · โครงสร้าง 4 ระดับ · การเสียสภาพ</p>
     <p class="srcline">ที่มา: ไฟล์ ชีวเคมี · กรดอะมิโนและโปรตีน (Amino acid & Protein) · เลขสไลด์ = เลขหน้าในไฟล์ PDF (54 หน้า)</p>
@@ -808,7 +809,7 @@ function showLab(id){
   if(!LABS.some(l=>l.id===id))id=LABS[0].id;
   labCur=id;store.set("bc4-lab",id);
   $$("#labNav [data-lab]").forEach(b=>b.setAttribute("aria-selected",String(b.dataset.lab===id)));
-  if(!built[id]){const s=document.createElement("div");s.className="view";s.dataset.lab=id;labView.appendChild(s);BUILD[id](s);
+  if(!built[id]){const s=document.createElement("div");s.className="view";s.dataset.lab=id;labView.appendChild(s);BUILD[id](s);if(window.ANM&&window.ANMD&&ANMD["s04"]&&ANMD["s04"][id])try{ANM.mount(s.querySelector(".vh")||s.firstElementChild,ANMD["s04"][id],"#7A52B3");}catch(e){console.error(e)}
     const i=LABS.findIndex(l=>l.id===id);
     s.insertAdjacentHTML("beforeend",`<div class="pgnav">${i>0?`<a class="btn" href="#lab-${LABS[i-1].id}"><small>← ก่อนหน้า</small>${esc(LABS[i-1].t)}</a>`:"<span></span>"}${i<LABS.length-1?`<a class="btn pri" href="#lab-${LABS[i+1].id}"><small>ถัดไป →</small>${esc(LABS[i+1].t)}</a>`:`<a class="btn pri" href="#exam"><small>จบบทแล้ว →</small>ไปสอบบทนี้</a>`}</div>`);
     built[id]=s;}
