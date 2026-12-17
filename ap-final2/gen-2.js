@@ -13,6 +13,7 @@ const CSS=`
 .ix{display:grid;gap:0;margin:2px 0 14px;border:1px solid color-mix(in srgb,var(--a) 28%,var(--line));border-radius:14px;overflow:hidden;background:color-mix(in srgb,var(--a) 5%,#fff)}
 .ix>div{display:grid;grid-template-columns:132px minmax(0,1fr);gap:10px;padding:9px 14px;border-top:1px dashed color-mix(in srgb,var(--a) 22%,var(--line));font-size:15px;line-height:1.55}
 .ix>div:first-child{border-top:0}
+.anbox{margin:0 0 18px}
 .ix>div>b{color:color-mix(in srgb,var(--a) 82%,#000);font-size:13.5px;padding-top:1px}
 @media (max-width:560px){.ix>div{grid-template-columns:1fr;gap:2px}}
 .gb{margin-top:16px}
@@ -86,9 +87,15 @@ const R={
 };
 C.lab=function(host){
   host.innerHTML=`<div class="lab-h"><h2>ลองเล่น: ${C.labTitle||C.title}</h2><p>${C.labSub||"เลือกหัวข้อด้านบน แต่ละหัวข้อมีของให้แตะ เรียง จับคู่ หรือกดดูทีละขั้น"}</p></div>`+
-    C.topics.map((t,i)=>`<div class="card" id="${t.id}"><h3 style="font-size:19px;margin-bottom:10px">${i+1} · ${t.t}</h3>${t.ix?`<div class="ix"><div><b>หัวข้อนี้บอกอะไร</b><span>${t.ix[0]}</span></div><div><b>นึกภาพแบบนี้</b><span>${t.ix[1]}</span></div><div><b>เชื่อมกับ</b><span>${t.ix[2]}</span></div></div>`:""}<div data-bk></div>${t.src?`<p class="muted" style="font-size:12.5px;margin-top:12px">${esc(t.src)}</p>`:""}</div>`).join("");
+    C.topics.map((t,i)=>`<div class="card" id="${t.id}"><h3 style="font-size:19px;margin-bottom:10px">${i+1} · ${t.t}</h3>${t.ix?`<div class="ix"><div><b>หัวข้อนี้บอกอะไร</b><span>${t.ix[0]}</span></div><div><b>นึกภาพแบบนี้</b><span>${t.ix[1]}</span></div><div><b>เชื่อมกับ</b><span>${t.ix[2]}</span></div></div>`:""}<div class="anbox" data-an="${t.id}"></div><div data-bk></div>${t.src?`<p class="muted" style="font-size:12.5px;margin-top:12px">${esc(t.src)}</p>`:""}</div>`).join("");
   C.topics.forEach(t=>{const box=host.querySelector(`#${t.id} [data-bk]`);
     (t.b||[]).forEach(b=>{const w=document.createElement("div");w.className="gb";if(b.t&&!["warn","an"].includes(b.k))w.innerHTML=`<h4>${b.t}</h4>`;const el=document.createElement("div");w.appendChild(el);box.appendChild(w);
       try{(R[b.k]||R.p)(el,b);}catch(e){console.error(e);}});});
+  /* ▶ one step-by-step animation per topic (anim-kit-2 + ANS) */
+  const ANL=(window.ANS&&window.ANS[C.id])||[];
+  const mot=()=>{let v=null;try{v=localStorage.getItem("ap2-motion")}catch(e){}return v==null?!matchMedia("(prefers-reduced-motion: reduce)").matches:v==="1";};
+  host.querySelectorAll(".anbox[data-an]").forEach(bx=>{const sc=ANL.find(x=>x.tp===bx.dataset.an);if(!sc||!window.ANIM){bx.remove();return;}
+    const tt=C.topics.find(x=>x.id===sc.tp);if(!sc.s&&tt&&tt.src)sc.s=String(tt.src).replace(/^ที่มา:\s*/,"");
+    try{bx._an=ANIM.mount(bx,sc,{accent:C.accent,motion:mot});}catch(e){console.error(e);bx.remove();}});
 };
 })();

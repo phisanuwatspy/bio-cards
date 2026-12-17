@@ -175,7 +175,7 @@ main iframe[hidden]{display:none}
 </head>
 <body>
 <section id="home" hidden>
-  <header class="hero"><canvas id="fx" aria-hidden="true"></canvas><span class="ver">V.15 ธ.ค.</span>
+  <header class="hero"><canvas id="fx" aria-hidden="true"></canvas><span class="ver">V.17 ธ.ค.</span>
     <div class="hin">
       <div class="kick">Anatomy &amp; Physiology · Final 2</div>
       <h1>Bone · Joint · Muscle · <em>Blood</em></h1>
@@ -351,7 +351,7 @@ document.addEventListener("keydown",e=>{
 let cur=null,tab=null,frames={},examLock=false;
 const MODE={};T.forEach(t=>MODE[t.id]={sel:".modebar button[data-mode-go]",m:e=>e.dataset.modeGo});
 const kind=k=>LEARN[k]?"learn":k;
-const FILE=id=>id+"-x1.html";
+const FILE=id=>id+"-x2.html";
 function srcFor(k,t){return k==="learn"?FILE(t.id):k==="watch"?"watch.html?v=1&lec="+t.lec:k==="sim"?"sim.html?v=1&c="+t.id:k==="boss"?"boss.html?v=1&c="+t.id:"maptab.html?v=1&c="+t.id+"&lec="+t.lec;}
 function frame(k){
   if(frames[k])return frames[k];
