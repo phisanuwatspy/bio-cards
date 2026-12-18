@@ -1,0 +1,519 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Drug Stems · ดู</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Thai:wght@400;500;600&family=Mitr:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{
+  /* One visual world: night-blue "inside the body" stage with a sunny accent. Stage left, story card right; stacked on phones. */
+  --bg:#0e1530;
+  --panel:#172048;
+  --line:#2a3566;
+  --ink:#f4f1ff;
+  --muted:#aab2da;
+  --accent:#ffcf4a;
+  --display:'Mitr','IBM Plex Sans Thai','Loma',system-ui,sans-serif;
+  --body:'IBM Plex Sans Thai','Sukhumvit Set','Thonburi','Loma',system-ui,sans-serif;
+  color-scheme:dark;
+}
+html,body{height:100%;margin:0}
+body{background:var(--bg);color:var(--ink);font-family:var(--body);-webkit-font-smoothing:antialiased;overflow:hidden}
+.app{height:100%;box-sizing:border-box;display:grid;grid-template-columns:minmax(0,1fr) 360px;grid-template-rows:auto minmax(0,1fr) auto;grid-template-areas:"top top" "stage card" "ctl card";gap:12px 18px;padding:14px 18px}
+.top{grid-area:top;display:flex;align-items:center;justify-content:space-between;gap:12px}
+.brand{font-family:var(--display);font-weight:500;font-size:20px}
+.brand b{color:var(--accent);font-weight:500}
+.count{font-family:var(--display);color:var(--muted);font-variant-numeric:tabular-nums;font-size:15px}
+.stage-wrap{grid-area:stage;display:flex;align-items:center;justify-content:center;min-height:0;min-width:0}
+.stage{position:relative;aspect-ratio:8/5;width:100%;border-radius:20px;overflow:hidden;background:radial-gradient(120% 90% at 30% 20%,#22306a 0%,#141d44 55%,#0b1129 100%);box-shadow:0 0 0 1px var(--line) inset;cursor:pointer}
+.scene{position:absolute;inset:0}
+.scene svg{width:100%;height:100%;display:block}
+.card{grid-area:card;background:var(--panel);border:1px solid var(--line);border-radius:20px;padding:22px 22px 18px;overflow-y:auto;min-height:0}
+.tag{display:inline-block;font-family:var(--display);font-size:13px;color:#141a36;background:var(--c,var(--accent));padding:4px 12px;border-radius:999px}
+.card h2{font-family:var(--display);font-weight:500;font-size:28px;line-height:1.25;margin:12px 0 4px;text-wrap:balance}
+.card .sub{color:var(--muted);font-size:15.5px;margin:0 0 12px;line-height:1.5}
+.facts{margin:0}
+.facts .f{border-top:1px solid var(--line);padding:10px 0}
+.facts dt{font-family:var(--display);font-size:14px;color:var(--c,var(--accent))}
+.facts dd{margin:3px 0 0;font-size:16.5px;line-height:1.55}
+.controls{grid-area:ctl;display:flex;flex-direction:column;gap:10px}
+.bar{height:6px;background:var(--line);border-radius:3px;overflow:hidden}
+.bar i{display:block;height:100%;background:var(--accent);transform-origin:left center;transform:scaleX(0)}
+.row{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+.btn{width:46px;height:46px;border-radius:50%;border:1px solid var(--line);background:var(--panel);color:var(--ink);display:grid;place-items:center;cursor:pointer;padding:0}
+.btn:hover{border-color:var(--accent)}
+.btn.main{background:var(--accent);color:#141a36;border-color:var(--accent);width:54px;height:54px}
+.btn svg{width:22px;height:22px}
+.btn:focus-visible,.dot:focus-visible,.stage:focus-visible{outline:3px solid var(--accent);outline-offset:3px}
+.dots{display:flex;gap:6px;flex-wrap:wrap;margin-left:auto}
+.kw{color:var(--ink);font-weight:600;background:rgba(255,255,255,.1);background:color-mix(in srgb,var(--c) 28%,transparent);border-radius:5px;padding:0 4px;-webkit-box-decoration-break:clone;box-decoration-break:clone}
+.ez{color:#7ad7f0;font-weight:600;border-bottom:2px dotted #7ad7f0}
+.num{color:#ffcf4a;font-weight:600}
+.use,.gain{font-weight:600;border-radius:5px;padding:0 4px;-webkit-box-decoration-break:clone;box-decoration-break:clone}
+.use{color:#ff8a73;background:rgba(255,138,115,.16)}
+.gain{color:#3ddc97;background:rgba(61,220,151,.16)}
+.subs{margin:4px 0 14px;padding-bottom:12px;border-bottom:1px solid var(--line)}
+.subs-h{font-family:var(--display);font-size:13px;color:var(--muted);margin-bottom:8px}
+.subs-h b{color:var(--c,var(--accent));font-weight:600}
+.subs-l{display:flex;flex-wrap:wrap;gap:6px}
+.tp{font-family:var(--body);font-size:12.5px;line-height:1.35;text-align:left;padding:5px 9px;border-radius:10px;border:1px solid var(--line);background:#1f2a5c;color:var(--muted);cursor:pointer;display:inline-flex;gap:6px;align-items:baseline}
+.tp:hover{border-color:var(--c,var(--accent));color:var(--ink)}
+.tp .sn{font-family:var(--display);color:var(--c,var(--accent));font-weight:600}
+.tp[aria-current="true"]{background:var(--c,var(--accent));color:#141a36;border-color:var(--c,var(--accent))}
+.tp[aria-current="true"] .sn{color:#141a36}
+.tp:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
+.legend{display:flex;flex-wrap:wrap;gap:6px 12px;margin-top:12px;padding-top:10px;border-top:1px solid var(--line);font-size:13px;color:var(--muted);line-height:1.8}
+.chap{font-family:var(--display);font-size:13px;color:var(--muted);margin-bottom:8px}
+.chap-b{font-family:var(--display);font-size:13px;padding:6px 11px;border-radius:999px;border:1px solid var(--line);background:var(--panel);color:var(--muted);cursor:pointer}
+.chap-b[aria-current="true"]{background:var(--accent);color:#141a36;border-color:var(--accent)}
+.chap-b b{color:var(--lc,var(--accent));font-weight:700}
+.chap-b[aria-current="true"] b{color:#141a36}
+.chap-b[aria-current="true"]{background:var(--lc,var(--accent));border-color:var(--lc,var(--accent))}
+.chap{font-size:14px}.chap b{font-weight:700}
+.grp{flex-basis:100%;font-family:var(--display);font-size:12px;color:var(--c,var(--accent));margin:6px 0 0;font-weight:600}
+.chap-b:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
+.pt{font-family:var(--display);fill:#f4f1ff;font-size:16px}
+.pt2{font-family:var(--body);fill:#aab2da;font-size:14px}
+.chip .ban-r{fill:#24336e;stroke:#4a5fb0;stroke-width:2}
+.chip .ban-t{fill:#f4f1ff;font-size:15px}
+.chip.on .ban-r{fill:var(--accent);stroke:#141a36}
+.chip.on .ban-t{fill:#141a36}
+.dot{width:12px;height:12px;border-radius:6px;border:0;background:#3a4785;padding:0;cursor:pointer;transition:width .3s,background .3s}
+.dot[aria-current="true"]{background:var(--accent);width:28px}
+#full{position:fixed;inset:0;z-index:50;background:#070b1c;display:none;align-items:center;justify-content:center;overflow:hidden}
+body.expanded #full{display:flex}
+body.expanded{overflow:hidden}
+.full-in{display:flex;flex-direction:column;align-items:center;gap:10px;transform-origin:center center}
+.full-in.rot{transform:rotate(90deg)}
+.mini{display:flex;gap:10px;align-items:center}
+.mini .btn{width:44px;height:44px;background:rgba(23,32,72,.9)}
+.mini .btn.main{width:50px;height:50px;background:var(--accent);color:#141a36}
+/* SVG text */
+.lbl{font-family:var(--display);fill:#f4f1ff;paint-order:stroke;stroke:#0e1530;stroke-width:5px;stroke-linejoin:round;font-weight:500}
+.ttl{font-family:var(--display);fill:var(--accent);font-weight:600;paint-order:stroke;stroke:#0e1530;stroke-width:6px}
+.ban-t{font-family:var(--display);fill:#141a36;font-weight:500;font-size:23px}
+.ban-r{fill:var(--accent);stroke:#141a36;stroke-width:3}
+.ban.warn .ban-r{fill:#ff8a73}
+@media (orientation:landscape) and (max-height:540px){
+  .top{display:none}
+  .app{grid-template-columns:minmax(0,1fr) 290px;grid-template-rows:minmax(0,1fr) auto;grid-template-areas:"stage card" "ctl card";padding:8px 12px;gap:8px 12px}
+  .btn{width:40px;height:40px}.btn.main{width:46px;height:46px}
+  .card{padding:16px}.card h2{font-size:22px}.facts dd{font-size:15px}
+}
+@media (max-width:600px), (orientation:portrait){
+  body{overflow:auto}
+  .app{height:auto;min-height:100%;grid-template-columns:minmax(0,1fr);grid-template-rows:auto auto auto auto;grid-template-areas:"top" "stage" "ctl" "card";padding:12px 14px 22px}
+  .card{overflow:visible}
+  .card h2{font-size:25px}
+  .brand{font-size:18px}
+}
+html.embed .top,html.embed .dots,html.embed .card>.chap{display:none!important}
+html.embed .app{grid-template-rows:minmax(0,1fr) auto;grid-template-areas:"stage card" "ctl card";padding-top:12px}
+@media (max-width:600px),(orientation:portrait){html.embed .app{grid-template-rows:auto auto auto;grid-template-areas:"stage" "ctl" "card"}}
+</style>
+</head>
+<body>
+<div class="app">
+  <header class="top">
+    <div class="brand">A&amp;P <b>Squad</b></div>
+    <div class="count" id="count">ฉาก 1</div>
+  </header>
+  <div class="stage-wrap" id="wrap">
+    <div class="stage" id="stage" tabindex="0" role="img" aria-label="ภาพเคลื่อนไหวตัวละครยา"></div>
+  </div>
+  <aside class="card" id="card" aria-live="polite"></aside>
+  <nav class="controls" aria-label="ควบคุมการเล่น">
+    <div class="bar"><i id="prog"></i></div>
+    <div class="row">
+      <button class="btn" id="prev" aria-label="ฉากก่อนหน้า"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M15 5l-7 7 7 7"/></svg></button>
+      <button class="btn main" id="play" aria-label="หยุดชั่วคราว"></button>
+      <button class="btn" id="next" aria-label="ฉากถัดไป"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M9 5l7 7-7 7"/></svg></button>
+      <button class="btn" id="replay" aria-label="เล่นฉากนี้ใหม่"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12a8 8 0 1 0 2.4-5.7"/><path d="M4 4v4h4"/></svg></button>
+      <button class="btn" id="expand" aria-label="ขยายภาพเต็มจอ"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5"/></svg></button>
+      <div class="dots" id="dots"></div>
+    </div>
+  </nav>
+</div>
+<div id="full" role="dialog" aria-label="ภาพขยาย">
+  <div class="full-in" id="fullIn">
+    <div id="fullSlot"></div>
+    <div class="mini">
+      <button class="btn" id="fprev" aria-label="ฉากก่อนหน้า"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M15 5l-7 7 7 7"/></svg></button>
+      <button class="btn main" id="fplay" aria-label="หยุดชั่วคราว"></button>
+      <button class="btn" id="fnext" aria-label="ฉากถัดไป"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M9 5l7 7-7 7"/></svg></button>
+      <button class="btn" id="fclose" aria-label="ย่อกลับ"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M9 4v5H4M15 4v5h5M9 20v-5H4M15 20v-5h5"/></svg></button>
+    </div>
+  </div>
+</div>
+<script>
+(()=>{
+const K='#141a36';
+const S=`stroke="${K}" stroke-width="3" stroke-linejoin="round"`;
+const f1=n=>Math.round(n*10)/10;
+const P=(x,y,inner,cls='',extra='')=>`<g transform="translate(${x},${y})${extra}"><g class="${cls}">${inner}</g></g>`;
+const label=(x,y,t,size=20,anchor='middle',fill)=>`<text class="lbl" x="${x}" y="${y}" font-size="${Math.round(size*1.12)}" text-anchor="${anchor}"${fill?` style="fill:${fill}"`:''}>${t}</text>`;
+const banner=(x,y,t,cls='',warn=false)=>P(x,y,`<rect class="ban-r" rx="14"/><text class="ban-t" text-anchor="middle" y="7">${t}</text>`,`ban ${warn?'warn ':''}${cls}`);
+
+function rng(seed){return()=>{seed|=0;seed=seed+0x6D2B79F5|0;let t=Math.imul(seed^seed>>>15,1|seed);t=t+Math.imul(t^t>>>7,61|t)^t;return((t^t>>>14)>>>0)/4294967296}}
+function blob(r,n=12,amp=.08,seed=1){
+  const R=rng(seed),pts=[];
+  for(let i=0;i<n;i++){const a=i/n*Math.PI*2,rr=r*(1+(R()*2-1)*amp);pts.push([rr*Math.cos(a),rr*Math.sin(a)])}
+  const mid=(p,q)=>[f1((p[0]+q[0])/2),f1((p[1]+q[1])/2)];
+  let m=mid(pts[n-1],pts[0]),d=`M${m}`;
+  for(let i=0;i<n;i++){const q=mid(pts[i],pts[(i+1)%n]);d+=` Q${f1(pts[i][0])},${f1(pts[i][1])} ${q}`}
+  return d+'Z';
+}
+const star=(r,c,cls='')=>`<path class="${cls}" d="M0 ${-r} L${r*.22} ${-r*.22} L${r} 0 L${r*.22} ${r*.22} L0 ${r} L${-r*.22} ${r*.22} L${-r} 0 L${-r*.22} ${-r*.22}Z" fill="${c}"/>`;
+function burst(r,c){let d='';for(let i=0;i<16;i++){const a=i/16*Math.PI*2,rr=i%2?r*.5:r;d+=(i?'L':'M')+f1(rr*Math.cos(a))+' '+f1(rr*Math.sin(a))}return `<path d="${d}Z" fill="${c}" ${S}/>`}
+
+/* ---------- faces ---------- */
+const MOUTH={
+  smile:`<path d="M-9 8 Q0 16 9 8" fill="none" stroke="${K}" stroke-width="3" stroke-linecap="round"/>`,
+  grin:`<path d="M-11 6 Q0 21 11 6 Z" fill="${K}" stroke="${K}" stroke-width="2" stroke-linejoin="round"/><path d="M-6 12.5 Q0 16.5 6 12.5" fill="#ff7a8a"/>`,
+  sad:`<path d="M-8 14 Q0 7 8 14" fill="none" stroke="${K}" stroke-width="3" stroke-linecap="round"/>`,
+  o:`<ellipse cx="0" cy="11" rx="4.5" ry="5.5" fill="${K}"/>`,
+  flat:`<path d="M-7 11 H7" stroke="${K}" stroke-width="3" stroke-linecap="round"/>`,
+  evil:`<path d="M-11 5 Q-2 15 11 3" fill="none" stroke="${K}" stroke-width="3" stroke-linecap="round"/>`,
+  firm:`<path d="M-8 10 Q0 13 8 10" fill="none" stroke="${K}" stroke-width="3" stroke-linecap="round"/>`
+};
+const BROW={
+  angry:`<path d="M-18 -16 L-5 -11 M18 -16 L5 -11" stroke="${K}" stroke-width="3" stroke-linecap="round"/>`,
+  worried:`<path d="M-17 -11 L-6 -16 M17 -11 L6 -16" stroke="${K}" stroke-width="3" stroke-linecap="round"/>`,
+  firm:`<path d="M-17 -15 L-5 -13 M17 -15 L5 -13" stroke="${K}" stroke-width="3" stroke-linecap="round"/>`
+};
+function face(x,y,s=1,o={}){
+  let h=`<g transform="translate(${x},${y}) scale(${s})">`;
+  if(o.cheek!==false)h+=`<circle cx="-19" cy="7" r="4.5" fill="#ff8fa3" opacity=".65"/><circle cx="19" cy="7" r="4.5" fill="#ff8fa3" opacity=".65"/>`;
+  h+=`<g class="eyes"><circle cx="-11" cy="-4" r="7" fill="#fff" stroke="${K}" stroke-width="2.5"/><circle cx="11" cy="-4" r="7" fill="#fff" stroke="${K}" stroke-width="2.5"/><g class="pupils"><circle cx="-10" cy="-3" r="3.6" fill="${K}"/><circle cx="12" cy="-3" r="3.6" fill="${K}"/></g></g>`;
+  if(o.lid)h+=`<g class="lid"><path d="M-18.5 -4 A7.5 7.5 0 0 1 -3.5 -4 Z M3.5 -4 A7.5 7.5 0 0 1 18.5 -4 Z" fill="${o.lid}" stroke="${K}" stroke-width="2.5"/></g>`;
+  if(o.brow)h+=`<g class="b-a">${BROW[o.brow]}</g>`;
+  if(o.toBrow)h+=`<g class="b-b" style="opacity:0">${BROW[o.toBrow]}</g>`;
+  h+=`<g class="m-a">${MOUTH[o.m||'smile']}</g>`;
+  if(o.to)h+=`<g class="m-b" style="opacity:0">${MOUTH[o.to]}</g>`;
+  return h+'</g>';
+}
+
+/* ---------- characters ---------- */
+function capsule(c1,c2,o={}){
+  const sign=o.sign?`<g class="stop"><line x1="52" y1="-24" x2="52" y2="-78" stroke="${K}" stroke-width="5" stroke-linecap="round"/><g transform="translate(52,-104)"><path d="M-12 -29 H12 L29 -12 V12 L12 29 H-12 L-29 12 V-12Z" fill="#ff4d5e" ${S}/><text y="6" text-anchor="middle" font-size="15" font-family="Mitr, Loma, sans-serif" font-weight="600" fill="#fff">STOP</text></g></g>`:'';
+  return `<path d="M-12 58 L-15 80 M12 58 L15 80" stroke="${K}" stroke-width="5" stroke-linecap="round"/><ellipse cx="-17" cy="82" rx="10" ry="5" fill="${K}"/><ellipse cx="17" cy="82" rx="10" ry="5" fill="${K}"/>
+  <path d="M-29 8 Q-48 22 -46 44" stroke="${K}" stroke-width="5" fill="none" stroke-linecap="round"/>
+  <path d="M29 6 Q46 0 52 -22" stroke="${K}" stroke-width="5" fill="none" stroke-linecap="round"/>
+  ${sign}
+  <rect x="-30" y="-60" width="60" height="120" rx="30" fill="${c2}"/><path d="M-30 0 V-30 A30 30 0 0 1 30 -30 V0 Z" fill="${c1}"/>
+  <rect x="-30" y="-60" width="60" height="120" rx="30" fill="none" ${S}/><line x1="-30" y1="0" x2="30" y2="0" ${S}/>
+  <path d="M-18 -42 Q-12 -50 -3 -52" stroke="#fff" stroke-opacity=".55" stroke-width="4" fill="none" stroke-linecap="round"/>
+  ${face(0,-22,.85,o)}`;
+}
+function antibody(c,ang=0,o={}){
+  const arm=r=>`<g transform="rotate(${r})"><rect x="-10" y="-82" width="20" height="66" rx="10" fill="${c}" ${S}/><rect x="-6" y="-78" width="12" height="18" rx="6" fill="#fff" fill-opacity=".35"/></g>`;
+  const extra=o.bomb?`<g class="bomb"><path d="M0 52 Q-30 60 -44 46" stroke="${K}" stroke-width="3" fill="none"/><circle cx="-56" cy="60" r="21" fill="#2b2f4a" ${S}/><path d="M-50 40 q4 -10 12 -10" stroke="#ffcf4a" stroke-width="3" fill="none"/><text x="-56" y="65" text-anchor="middle" font-size="13" font-family="Mitr, Loma, sans-serif" font-weight="600" fill="#fff">DM1</text></g>`:'';
+  return `<g transform="rotate(${ang})"><rect x="-10" y="12" width="20" height="70" rx="10" fill="${c}" ${S}/>${arm(-38)}${arm(38)}${extra}</g><circle r="28" fill="${c}" ${S}/>${face(0,2,.8,o)}`;
+}
+function tablet(c,name,o={}){
+  return `<ellipse cx="-12" cy="33" rx="9" ry="5" fill="${K}"/><ellipse cx="12" cy="33" rx="9" ry="5" fill="${K}"/>${o.cape?`<path d="M-20 -18 Q-58 10 -46 44 Q-20 30 0 34 Z" fill="#ff4d6d" ${S}/>`:''}<circle r="30" fill="${c}" ${S}/><path d="M-21 -17 Q-14 -25 -4 -26" stroke="#fff" stroke-opacity=".6" stroke-width="4" fill="none" stroke-linecap="round"/>${o.badge?`<circle cx="22" cy="-22" r="11" fill="#ffcf4a" ${S}/><text x="22" y="-17" text-anchor="middle" font-size="13" font-family="Mitr, Loma, sans-serif" font-weight="600" fill="${K}">${o.badge}</text>`:''}${face(0,4,.72,o)}${name?label(0,58,name,17):''}`;
+}
+const ANT='#ffffff';
+function ambient(seed){
+  const R=rng(seed);let h='';
+  for(let i=0;i<9;i++){h+=P(f1(R()*800),f1(R()*500),`<circle r="${f1(4+R()*14)}" fill="${ANT}" fill-opacity="${f1(.03+R()*.05)}"/>`,'amb')}
+  return h;
+}
+
+/* ---------- scenes ---------- */
+
+const arrow=(x1,y1,x2,y2,cls='',c='#aab2da')=>{const a=Math.atan2(y2-y1,x2-x1),h=12;const p1=[x2-h*Math.cos(a-.45),y2-h*Math.sin(a-.45)],p2=[x2-h*Math.cos(a+.45),y2-h*Math.sin(a+.45)];return `<g class="${cls}"><line x1="${x1}" y1="${y1}" x2="${x2}" y2="${y2}" stroke="${c}" stroke-width="4" stroke-linecap="round"/><path d="M${f1(p1[0])} ${f1(p1[1])} L${x2} ${y2} L${f1(p2[0])} ${f1(p2[1])}" fill="none" stroke="${c}" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/></g>`};
+const chip=(x,y,t,cls='')=>P(x,y,`<rect class="ban-r" rx="12"/><text class="ban-t" text-anchor="middle" y="5">${t}</text>`,`ban chip ${cls}`);
+const ptext=(x,y,t,cls='pt',anchor='start')=>`<text class="${cls}" x="${x}" y="${y}" text-anchor="${anchor}">${t}</text>`;
+function arm(th,c,L,W,cap){return `<g transform="rotate(${th})"><rect x="${-W/2}" y="${-L}" width="${W}" height="${L}" rx="${W/2}" fill="${c}" stroke="${K}" stroke-width="2.5"/>${cap?`<rect class="cap" x="${-W/2+1}" y="${-L-7}" width="${W-2}" height="12" rx="${(W-2)/2}" fill="#ffcf4a" stroke="${K}" stroke-width="2.5"/>`:''}</g>`}
+function chromX(c1,c2,L=24,W=10,o={}){
+  return `<g class="chL">${arm(-16,c1,L,W,o.cap)}${arm(196,c1,L,W,o.cap)}</g><g class="chR">${arm(16,c2,L,W,o.cap)}${arm(164,c2,L,W,o.cap)}</g>`+(o.face?face(0,0,o.face,{cheek:false,m:o.m||'smile',to:o.to}):`<circle r="${f1(W*.55)}" fill="#ffcf4a" stroke="${K}" stroke-width="2"/>`);
+}
+function rodsIn(n,y,thin){let h='';const cs=['#5aa9ff','#ff7eb6'],L=[22,22,15,15];for(let i=0;i<n;i++){const x=(i-(n-1)/2)*11;h+=`<rect x="${x-3.5}" y="${y-L[i%4]/2}" width="7" height="${L[i%4]}" rx="3.5" fill="${cs[i%2]}" stroke="${K}" stroke-width="1.8"/>`}return h}
+function cellR(r,c,n,o={}){return `<circle r="${r}" fill="${c}" ${S}/>${face(0,-r*.3,r/62,o)}${rodsIn(n,r*.42)}`}
+function tile(x,y,w,t,c,cls,fs=16,icon=''){return P(x,y,`<rect x="${-w/2}" y="-26" width="${w}" height="52" rx="14" fill="#1f2a5c" stroke="${c}" stroke-width="3"/><circle cx="${-w/2+26}" cy="0" r="16" fill="${c}" stroke="${K}" stroke-width="2.5"/><g transform="translate(${-w/2+26},0)">${icon}</g>${t.includes('|')?`<text class="pt" x="${-w/2+50}" y="-3" style="font-size:${fs}px"><tspan x="${-w/2+50}">${t.split('|')[0]}</tspan><tspan x="${-w/2+50}" dy="17">${t.split('|')[1]}</tspan></text>`:`<text class="pt" x="${-w/2+50}" y="6" style="font-size:${fs}px">${t}</text>`}`,cls)}
+function cop(){return `<circle r="55" fill="#5aa9ff" ${S}/><path d="M-46 -30 Q0 -78 46 -30 Z" fill="#24336e" ${S}/><rect x="-50" y="-34" width="100" height="12" rx="6" fill="#141a36"/><circle cx="0" cy="-48" r="8" fill="#ffcf4a" ${S}/>${face(0,-2,1,{brow:'firm',m:'firm',to:'sad',toBrow:'worried'})}<rect x="-20" y="24" width="40" height="20" rx="6" fill="#ffcf4a" ${S}/><text y="39" text-anchor="middle" font-family="Mitr, Loma, sans-serif" font-size="14" font-weight="600" fill="${K}">p53</text>`}
+const IC={
+  scalpel:`<path d="M-8 7 L7 -7" stroke="${K}" stroke-width="3.5" stroke-linecap="round"/>`,
+  rad:`<circle r="3" fill="${K}"/><path d="M0 -4 L-5 -12 A13 13 0 0 1 5 -12Z M3.5 2 L12 1 A13 13 0 0 1 7 10Z M-3.5 2 L-7 10 A13 13 0 0 1 -12 1Z" fill="${K}"/>`,
+  drop:`<path d="M0 -10 C5 -3 8 1 8 5 A8 8 0 0 1 -8 5 C-8 1 -5 -3 0 -10Z" fill="#fff"/>`,
+  target:`<circle r="9" fill="none" stroke="${K}" stroke-width="2.5"/><circle r="3.5" fill="${K}"/>`,
+  flame:`<path d="M0 -11 C7 -3 9 3 6 8 A7 7 0 0 1 -6 8 C-8 3 -4 -2 0 -11Z" fill="#fff3b0"/>`,
+  y:`<path d="M0 10 V0 L-7 -9 M0 0 L7 -9" stroke="${K}" stroke-width="3" fill="none" stroke-linecap="round"/>`,
+  star:`<path d="M0 -10 L3 -3 L10 0 L3 3 L0 10 L-3 3 L-10 0 L-3 -3Z" fill="#fff"/>`
+};
+
+const rowsP=(rows,x=640,y0=88,dy=88,w=300)=>rows.map(([a,b,c],i)=>P(x,y0+i*dy,`<rect x="${-w/2}" y="-34" width="${w}" height="68" rx="14" fill="#1f2a5c" stroke="${c}" stroke-width="2.5"/><rect x="${-w/2+8}" y="-22" width="6" height="44" rx="3" fill="${c}"/>${ptext(-w/2+24,b?-5:6,a,'pt')}${b?ptext(-w/2+24,19,b,'pt2'):''}`,`row r${i}`)).join('');
+const showRows=(H,ts)=>ts.forEach((t,i)=>H.A(`.r${i}`,[{transform:'translateX(40px)',opacity:0},{transform:'translateX(0px)',opacity:1}],{t,d:500,e:'cubic-bezier(.2,.8,.3,1)'}));
+const tx=(x,y,t,size=16,anchor='start',fill='#f4f1ff',w=500)=>`<text x="${x}" y="${y}" text-anchor="${anchor}" style="font-family:var(--display);font-size:${size}px;fill:${fill};font-weight:${w}">${t}</text>`;
+const sup=(b,s)=>`${b}<tspan dy="-7" style="font-size:70%">${s}</tspan><tspan dy="7"></tspan>`;
+const chipC=(x,y,t,c,cls='')=>P(x,y,`<rect class="ban-r" rx="12" style="fill:${c};stroke:#141a36;stroke-width:2.5"/><text class="ban-t" text-anchor="middle" y="5" style="fill:#141a36;font-size:15px">${t}</text>`,`ban chip ${cls}`);
+const tok=(t,c,cls='')=>{const w=Math.max(34,t.length*8.5+16);return `<g class="${cls}"><rect x="${-w/2}" y="-13" width="${w}" height="26" rx="13" fill="${c}" stroke="${K}" stroke-width="2.5"/><text y="5" text-anchor="middle" style="font-family:var(--display);font-size:13px;font-weight:600;fill:#141a36">${t}</text></g>`};
+const fblob=(r,c,o={},seed=3)=>`<path d="${blob(r,11,o.amp||.06,seed)}" fill="${c}" ${S}/>${face(0,o.fy||0,o.fs||r/45,o)}`;
+const hexC=(r,c,o={})=>{let d='';for(let i=0;i<6;i++){const a=(i/6)*Math.PI*2-Math.PI/2;d+=(i?'L':'M')+f1(r*Math.cos(a))+' '+f1(r*Math.sin(a))}return `<path d="${d}Z" fill="${c}" ${S}/>${o.face===false?'':face(0,2,r/40,o)}`};
+const rbcD=(r=16,c='#e63950')=>`<ellipse rx="${r}" ry="${f1(r*.8)}" fill="${c}" stroke="${K}" stroke-width="2"/><ellipse rx="${f1(r*.45)}" ry="${f1(r*.3)}" fill="#b52a3d"/>`;
+/* ===================== scenes ===================== */
+const L={};
+const W='#f4f1ff',MU='#aab2da',Y='#ffcf4a',OR='#ff9f43',PK='#ff7eb6',BL='#5aa9ff',GR='#3ddc97',PU='#c86bff',RD='#ff6b6b',TE='#7ad7f0';
+const ions=(n,x,y,c,t,cls,spread=40,seed=9)=>{const R=rng(seed);let h='';for(let i=0;i<n;i++)h+=P(f1(x+(R()-.5)*spread*2),f1(y+(R()-.5)*spread),`<circle r="11" fill="${c}" stroke="${K}" stroke-width="2"/><text y="4" text-anchor="middle" style="font-family:var(--display);font-size:10px;font-weight:600;fill:#141a36">${t}</text>`,cls);return h};
+const ion=(x,y,c,t,cls='',r=12)=>P(x,y,`<circle r="${r}" fill="${c}" stroke="${K}" stroke-width="2"/><text y="4" text-anchor="middle" style="font-family:var(--display);font-size:${r>12?12:10}px;font-weight:600;fill:#141a36">${t}</text>`,cls);
+const memb=(y,x0=0,x1=800,h=56,cls='')=>{let g=`<rect x="${x0}" y="${y}" width="${x1-x0}" height="${h}" fill="#2a3570"/>`;for(let x=x0+10;x<x1;x+=20){g+=`<circle cx="${x}" cy="${y+7}" r="7" fill="#ff9f43" stroke="${K}" stroke-width="1.5"/><circle cx="${x}" cy="${y+h-7}" r="7" fill="#ff9f43" stroke="${K}" stroke-width="1.5"/>`}return `<g class="${cls}">${g}</g>`};
+const hero=(k,c,x=200,y=270,s=1,o={})=>P(x,y,`<g transform="scale(${s})">${k==='cap'?capsule(c,W,o):k==='ab'?antibody(c,0,o):k==='tab'?tablet(c,'',o):fblob(52,c,o)}</g>`,'hero');
+function rowsS(o){return {ch:o.ch,tag:o.tag,color:o.color,dur:o.dur||13000,title:o.title,sub:o.sub,facts:o.facts,
+  svg(){const n=o.rows.length,dy=n>4?80:92,y0=250-(n-1)*dy/2;return `${ambient(o.seed||11)}${o.hero||hero('cap',o.color)}${o.cap?`<g class="hc">${tx(200,440,o.cap,18,'middle',Y,600)}</g>`:''}${rowsP(o.rows,575,y0,dy,410)}`},
+  play(H){H.pop('.hero',200);H.bob('.hero',900,6,1300);H.fade('.hc',700);showRows(H,o.rows.map((_,i)=>1100+i*900));o.extra&&o.extra(H)}}}
+function flowS(o){return {ch:o.ch,tag:o.tag,color:o.color,dur:o.dur||14000,title:o.title,sub:o.sub,facts:o.facts,
+  svg(){const n=o.steps.length,dy=n>5?70:82,y0=250-(n-1)*dy/2,x=o.x||250;let g='';o.steps.forEach(([t,c],i)=>{const y=y0+i*dy;g+=tile(x,y,o.w||330,t,c,`st s${i}`,o.fs||16);if(i<n-1)g+=`<g class="ar a${i}">${arrow(x,y+28,x,y+dy-28)}</g>`});
+    return `${ambient(o.seed||21)}${g}${o.right||''}`},
+  play(H){o.steps.forEach((_,i)=>{H.A(`.s${i}`,[{transform:'translateX(-30px)',opacity:0},{transform:'translateX(0px)',opacity:1}],{t:400+i*1100,d:500,e:'cubic-bezier(.2,.8,.3,1)'});H.fade(`.a${i}`,900+i*1100,300)});o.extra&&o.extra(H)}}}
+
+/* ---------- start ---------- */
+/* ---------- start ---------- */
+/* ================= Drug Stems scenes (generated) ================= */
+L.s1=rowsS({ch:1,tag:"01 · RAAS",color:Y,seed:7,title:"ท่อส่งน้ำ 3 ช่วง",sub:"ปิดก๊อก · ตัดท่อ · อุดปลาย",hero:hero('tab',Y,200,270,1,{m:'grin'}),facts:[["-kiren", "Direct renin inhibitor · ยับยั้ง renin ที่ต้นทาง RAAS · ตัวอย่าง Aliskiren"], ["-pril", "ACE inhibitor · ยับยั้ง ACE → ↓Ang II ↑bradykinin · ตัวอย่าง Enalapril"], ["-sartan", "Angiotensin receptor blocker · บล็อก AT1 receptor ของ Ang II · ตัวอย่าง Losartan"], ["ระวัง", "ห้ามใช้คู่ ACEI / ARB ในผู้ป่วยเบาหวาน"]],rows:[["-kiren = คนปิดก๊อกต้นทาง","Direct renin inhibitor",GR],["-pril = คนตัดสายไฟกลางทาง","ACE inhibitor",BL],["-sartan = คนอุดเต้ารับ","Angiotensin receptor blocker",RD]],cap:"-kiren · -pril · -sartan"});
+L.s2=rowsS({ch:1,tag:"01 · Adrenergic blocker",color:Y,seed:14,title:"สวิตช์ไฟในบ้าน",sub:"β1 · β2 · α1",hero:hero('ab',Y,200,270,1,{m:'grin'}),facts:[["-olol", "β-blocker · บล็อก β1 → ↓HR ↓แรงบีบ ↓renin · ตัวอย่าง Propranolol"], ["-alol / -dilol", "α1 + β blocker · บล็อกทั้ง α1 และ β · ตัวอย่าง Labetalol"], ["-osin", "α1-blocker · บล็อก α1 → หลอดเลือดและต่อมลูกหมากคลาย · ตัวอย่าง Prazosin"], ["ระวัง", "Labetalol, Carvedilol ชื่อคล้ายกัน แต่ block ทั้ง α1 + β"]],rows:[["-olol = ยามเบรกหัวใจ","β-blocker",GR],["-alol / -dilol = ยามสองหน้าที่","α1 + β blocker",BL],["-osin = คนคลายท่อ","α1-blocker",RD]],cap:"-olol · -alol / -dilol · -osin"});
+L.s3=rowsS({ch:2,tag:"01 · Vasodilator",color:Y,seed:21,title:"ประตูกับยางลบ",sub:"-dipine ปิดประตู · -afil ซ่อนยางลบ",hero:hero('blob',Y),facts:[["-dipine", "Dihydropyridine CCB · บล็อก L-type Ca²⁺ channel ที่หลอดเลือด · ตัวอย่าง Amlodipine"], ["-afil", "PDE5 inhibitor · ยับยั้ง PDE5 → cGMP ค้างนาน · ตัวอย่าง Sildenafil"], ["ระวัง", "-apine (Clozapine, Olanzapine) = ยาจิตเวช · Verapamil, Diltiazem เป็น CCB ที่ไม่มี stem นี้"]],rows:[["-dipine = คนปิดประตู Ca²⁺","Dihydropyridine CCB",GR],["-afil = คนซ่อนยางลบ cGMP","PDE5 inhibitor",BL]],cap:"-dipine · -afil"});
+L.s4=rowsS({ch:2,tag:"01 · Diuretic",color:Y,seed:28,title:"ระบบประปาในไต",sub:"proximal · loop · distal",hero:hero('cap',Y,200,270,1,{m:'grin'}),facts:[["-zolamide", "Carbonic anhydrase inhibitor · ยับยั้ง carbonic anhydrase · ตัวอย่าง Acetazolamide"], ["-semide", "Loop diuretic · ยับยั้ง NKCC2 ที่ thick ascending limb · ตัวอย่าง Furosemide"], ["-thiazide", "Thiazide diuretic · ยับยั้ง Na⁺-Cl⁻ cotransporter ที่ distal tubule · ตัวอย่าง Hydrochlorothiazide"], ["ระวัง", "ADR: metabolic acidosis"]],rows:[["-zolamide = คนปิดโรงงานไบคาร์บอเนต","Carbonic anhydrase inhibitor",GR],["-semide = เครื่องสูบน้ำแรงสูง","Loop diuretic",BL],["-thiazide = ประตูระบายน้ำปลายทาง","Thiazide diuretic",RD]],cap:"-zolamide · -semide · -thiazide"});
+L.s5=rowsS({ch:3,tag:"02 · Lipid",color:RD,seed:35,title:"โรงงานกะดึก",sub:"-statin ปิดโรงงาน · -fibrate เปิดเตาเผา",hero:hero('tab',RD,200,270,1,{m:'grin'}),facts:[["-statin", "HMG-CoA reductase inhibitor · ยับยั้ง HMG-CoA reductase · ตัวอย่าง Atorvastatin"], ["-fibrate", "PPAR-α agonist · กระตุ้น PPAR-α → ↑lipoprotein lipase · ตัวอย่าง Fenofibrate"], ["ระวัง", "Nystatin = ยาต้านเชื้อรา (ตั้งชื่อตาม New York State) · ADR: myopathy"]],rows:[["-statin = คนปิดโรงงาน cholesterol","HMG-CoA reductase inhibitor",GR],["-fibrate = คนเปิดเครื่องเผาไขมัน","PPAR-α agonist",BL]],cap:"-statin · -fibrate"});
+L.s6=rowsS({ch:3,tag:"02 · Anticoagulant",color:RD,seed:42,title:"สายพานลิ่มเลือด",sub:"Xa → thrombin → fibrin",hero:hero('ab',RD,200,270,1,{m:'grin'}),facts:[["-parin", "Low molecular weight heparin · เสริม antithrombin → ยับยั้ง Xa มากกว่า IIa · ตัวอย่าง Enoxaparin"], ["-xaban", "Direct factor Xa inhibitor · ยับยั้ง factor Xa โดยตรง · ตัวอย่าง Rivaroxaban"], ["-gatran", "Direct thrombin inhibitor · ยับยั้ง thrombin โดยตรง · ตัวอย่าง Dabigatran"], ["ระวัง", "Heparin (UFH) ยับยั้ง Xa ≈ IIa และติดตามด้วย aPTT · ADR: HIT"]],rows:[["-parin = ผู้ช่วยตำรวจ antithrombin","Low molecular weight heparin",GR],["-xaban = คนเบรกจุด Xa","Direct factor Xa inhibitor",BL],["-gatran = คนจับกุม thrombin","Direct thrombin inhibitor",RD]],cap:"-parin · -xaban · -gatran"});
+L.s7=rowsS({ch:4,tag:"02 · Antiplatelet",color:RD,seed:49,title:"ถอดปลั๊กเกล็ดเลือด",sub:"ADP · P2Y12 · GP IIb/IIIa",hero:hero('blob',RD),facts:[["-grel", "P2Y12 inhibitor · บล็อก P2Y12 (ADP receptor) บนเกล็ดเลือด · ตัวอย่าง Clopidogrel"], ["ระวัง", "Clopidogrel เป็น prodrug ต้องผ่าน CYP2C19 · Ticagrelor จับแบบ reversible"]],rows:[["-grel = คนถอดปลั๊กเกล็ดเลือด","P2Y12 inhibitor",GR]],cap:"-grel"});
+L.s8=rowsS({ch:4,tag:"02 · Thrombolytic",color:RD,seed:56,title:"น้ำยาละลายท่อตัน",sub:"plasminogen → plasmin",hero:hero('cap',RD,200,270,1,{m:'grin'}),facts:[["-teplase", "Tissue plasminogen activator · เปลี่ยน plasminogen เป็น plasmin · ตัวอย่าง Alteplase"], ["ระวัง", "ต่างจาก anticoagulant: ละลายลิ่มที่เกิดแล้ว · ADR: เลือดออก"]],rows:[["-teplase = นักละลายลิ่ม","Tissue plasminogen activator",GR]],cap:"-teplase"});
+L.s9=rowsS({ch:5,tag:"03 · เพิ่ม insulin",color:PK,seed:63,title:"ร้านขนม β-cell",sub:"บีบตรง vs ผ่าน GLP-1",hero:hero('tab',PK,200,270,1,{m:'grin'}),facts:[["gli-", "Sulfonylurea · ปิด K⁺-ATP channel บน β-cell · ตัวอย่าง Glipizide"], ["-gliptin", "DPP-4 inhibitor · ยับยั้ง DPP-4 → incretin อยู่นานขึ้น · ตัวอย่าง Sitagliptin"], ["-glutide", "GLP-1 receptor agonist · กระตุ้น GLP-1 receptor · ตัวอย่าง Liraglutide"], ["ระวัง", "ADR: hypoglycemia, น้ำหนักขึ้น"]],rows:[["gli- = คนบีบ β-cell","Sulfonylurea",GR],["-gliptin = บอดี้การ์ดของ GLP-1","DPP-4 inhibitor",BL],["-glutide = ตัวแสดงแทน GLP-1","GLP-1 receptor agonist",RD]],cap:"gli- · -gliptin · -glutide"});
+L.s10=rowsS({ch:5,tag:"03 · จัดการ glucose",color:PK,seed:70,title:"สามด่านกันน้ำท่วม",sub:"ตับ · เซลล์ · ไต",hero:hero('ab',PK,200,270,1,{m:'grin'}),facts:[["-formin", "Biguanide · กระตุ้น AMPK → ↓gluconeogenesis ที่ตับ · ตัวอย่าง Metformin"], ["-glitazone", "PPAR-γ agonist · กระตุ้น PPAR-γ → ↑insulin sensitivity · ตัวอย่าง Pioglitazone"], ["-gliflozin", "SGLT2 inhibitor · บล็อก SGLT2 → ขับ glucose ทางปัสสาวะ · ตัวอย่าง Empagliflozin"], ["ระวัง", "ADR: lactic acidosis (ระวังไตเสื่อม), ท้องเสีย · ใช้เดี่ยวไม่ทำให้น้ำตาลต่ำ"]],rows:[["-formin = ผู้จัดการตับที่สั่งหยุดผลิตน้ำตาล","Biguanide",GR],["-glitazone = โค้ชฝึกเซลล์ให้ฟัง insulin","PPAR-γ agonist",BL],["-gliflozin = คนเจาะรูรั่วน้ำตาล","SGLT2 inhibitor",RD]],cap:"-formin · -glitazone · -gliflozin"});
+L.s11=rowsS({ch:6,tag:"03 · Corticosteroid",color:PK,seed:77,title:"หัวหน้าดับเพลิง",sub:"GR → นิวเคลียส → ต้านอักเสบ",hero:hero('blob',PK),facts:[["-sone / -olone", "Corticosteroid · จับ glucocorticoid receptor → ต้านอักเสบ · ตัวอย่าง Prednisolone"], ["ระวัง", "-sterone (Testosterone, Progesterone) = ฮอร์โมนเพศ · Spironolactone = ยาขับปัสสาวะ"]],rows:[["-sone / -olone = หัวหน้าดับเพลิงอักเสบ","Corticosteroid",GR]],cap:"-sone / -olone"});
+L.s12=rowsS({ch:6,tag:"03 · Bisphosphonate",color:PK,seed:84,title:"ขนมวางยาในกำแพง",sub:"osteoclast กินแล้วหยุดรื้อ",hero:hero('cap',PK,200,270,1,{m:'grin'}),facts:[["-dronate", "Bisphosphonate · ยับยั้ง osteoclast (farnesyl PP synthase) · ตัวอย่าง Alendronate"], ["ระวัง", "ADR: osteonecrosis of the jaw"]],rows:[["-dronate = คนวางยาทีมรื้อถอน","Bisphosphonate",GR]],cap:"-dronate"});
+L.s13=rowsS({ch:7,tag:"04 · ลดกรด",color:OR,seed:91,title:"โรงงานกรด",sub:"หูฟัง H2 · ปั๊ม H⁺/K⁺",hero:hero('tab',OR,200,270,1,{m:'grin'}),facts:[["-prazole", "Proton pump inhibitor · จับ H⁺/K⁺-ATPase แบบ irreversible · ตัวอย่าง Omeprazole"], ["-tidine", "H2 receptor antagonist · บล็อก H2 receptor ที่ parietal cell · ตัวอย่าง Famotidine"], ["ระวัง", "Aripiprazole (-piprazole) = ยาจิตเวช"]],rows:[["-prazole = คนล็อกปั๊มกรด","Proton pump inhibitor",GR],["-tidine = คนอุดหูเซลล์ผลิตกรด","H2 receptor antagonist",BL]],cap:"-prazole · -tidine"});
+L.s14=rowsS({ch:7,tag:"04 · แก้อาเจียน",color:OR,seed:98,title:"ตัดสายโทรศัพท์อาเจียน",sub:"ลำไส้ → CTZ → อาเจียน",hero:hero('ab',OR,200,270,1,{m:'grin'}),facts:[["-setron", "5-HT3 antagonist · บล็อก 5-HT3 ที่ CTZ และลำไส้ · ตัวอย่าง Ondansetron"], ["ระวัง", "ADR: QT prolongation, ท้องผูก · -triptan = 5-HT1B/1D agonist"]],rows:[["-setron = คนตัดสายสัญญาณอาเจียน","5-HT3 antagonist",GR]],cap:"-setron"});
+L.s15=rowsS({ch:8,tag:"04 · หลอดลม",color:OR,seed:105,title:"ม่านหน้าต่างหลอดลม",sub:"β2 เปิด · M3 ปิด · CysLT1 ปิด",hero:hero('blob',OR),facts:[["-terol", "β2 agonist · กระตุ้น β2 → ↑cAMP → หลอดลมคลาย · ตัวอย่าง Salmeterol"], ["-tropium", "Inhaled antimuscarinic · บล็อก M3 receptor ที่หลอดลม · ตัวอย่าง Ipratropium"], ["-lukast", "Leukotriene receptor antagonist · บล็อก CysLT1 receptor · ตัวอย่าง Montelukast"], ["ระวัง", "Salbutamol (ชื่อ INN ของ Albuterol) ไม่มี stem นี้ · ADR: มือสั่น, ↓K⁺"]],rows:[["-terol = คนเปิดม่านหลอดลม","β2 agonist",GR],["-tropium = คนปิดสวิตช์ vagus","Inhaled antimuscarinic",BL],["-lukast = คนอุดหู leukotriene","Leukotriene receptor antagonist",RD]],cap:"-terol · -tropium · -lukast"});
+L.s16=rowsS({ch:8,tag:"04 · แพ้",color:OR,seed:112,title:"สองประตู histamine",sub:"H1 แพ้ · H2 กรด",hero:hero('cap',OR,200,270,1,{m:'grin'}),facts:[["-tadine", "H1 antihistamine · บล็อก H1 receptor · ตัวอย่าง Loratadine"], ["ระวัง", "Amantadine = ยาต้านไวรัส / Parkinson · -tidine = H2"]],rows:[["-tadine = คนอุดหูเซลล์ภูมิแพ้","H1 antihistamine",GR]],cap:"-tadine"});
+L.s17=rowsS({ch:9,tag:"05 · Cell wall",color:GR,seed:119,title:"ช่างเชื่อมคานผนัง",sub:"PBP · β-lactamase",hero:hero('tab',GR,200,270,1,{m:'grin'}),facts:[["-cillin", "Penicillin · จับ PBP → ยับยั้งการสร้าง cell wall · ตัวอย่าง Amoxicillin"], ["cef- / ceph-", "Cephalosporin · β-lactam จับ PBP · ทน β-lactamase มากกว่า · ตัวอย่าง Ceftriaxone"], ["-penem", "Carbapenem · β-lactam ที่ทน β-lactamase ส่วนใหญ่ · ตัวอย่าง Meropenem"], ["ระวัง", "β-lactamase ทำลายได้ → คู่ clavulanate · แพ้ข้ามกับ cephalosporin ได้"]],rows:[["-cillin = คนตัดคานผนัง","Penicillin",GR],["cef- / ceph- = รุ่นพี่ตัดคานผนัง","Cephalosporin",BL],["-penem = หน่วยพิเศษตัดคาน","Carbapenem",RD]],cap:"-cillin · cef- / ceph- · -penem"});
+L.s18=rowsS({ch:9,tag:"05 · Ribosome",color:GR,seed:126,title:"โรงพิมพ์โปรตีน",sub:"30S อ่าน · 50S ประกอบ",hero:hero('ab',GR,200,270,1,{m:'grin'}),facts:[["-thromycin", "Macrolide · จับ ribosome 50S · ตัวอย่าง Azithromycin"], ["-micin / -kacin", "Aminoglycoside · จับ ribosome 30S → อ่านรหัสผิด · ตัวอย่าง Gentamicin"], ["-cycline", "Tetracycline · จับ ribosome 30S กัน tRNA เกาะ · ตัวอย่าง Doxycycline"], ["ระวัง", "Vancomycin = glycopeptide, Clindamycin = lincosamide แม้ลงท้าย -mycin · ADR: QT prolongation"]],rows:[["-thromycin = คนเหยียบเบรกโรงงาน 50S","Macrolide",GR],["-micin / -kacin = คนป่วนเครื่องอ่านรหัส 30S","Aminoglycoside",BL],["-cycline = คนยืนขวางที่จอด tRNA","Tetracycline",RD]],cap:"-thromycin · -micin / -kacin · -cycline"});
+L.s19=rowsS({ch:10,tag:"05 · DNA",color:GR,seed:133,title:"เชือกกับระเบิด",sub:"gyrase · free radical",hero:hero('blob',GR),facts:[["-floxacin", "Fluoroquinolone · ยับยั้ง DNA gyrase + topoisomerase IV · ตัวอย่าง Ciprofloxacin"], ["-nidazole", "Nitroimidazole · nitro ถูก reduce → free radical ทำลาย DNA · ตัวอย่าง Metronidazole"], ["ระวัง", "ADR: เอ็นอักเสบ / ขาด, QT prolongation · ห้ามกินพร้อม Ca²⁺ / Mg²⁺ / Fe (chelation)"]],rows:[["-floxacin = คนพันเกลียว DNA จนขาด","Fluoroquinolone",GR],["-nidazole = ระเบิดเวลาในที่ไร้ O₂","Nitroimidazole",BL]],cap:"-floxacin · -nidazole"});
+L.s20=rowsS({ch:10,tag:"05 · Folate",color:GR,seed:140,title:"ตัวปลอมในสายพาน",sub:"PABA → folate",hero:hero('cap',GR,200,270,1,{m:'grin'}),facts:[["sulfa-", "Sulfonamide · เลียนแบบ PABA → ยับยั้ง dihydropteroate synthase · ตัวอย่าง Sulfamethoxazole"], ["ระวัง", "ADR: SJS / TEN, แพ้ sulfa"]],rows:[["sulfa- = ตัวปลอมของ PABA","Sulfonamide",GR]],cap:"sulfa-"});
+L.s21=rowsS({ch:11,tag:"06 · Antifungal",color:BL,seed:147,title:"บ้านเชื้อรา",sub:"ergosterol · β-glucan",hero:hero('tab',BL,200,270,1,{m:'grin'}),facts:[["-conazole", "Azole antifungal · ยับยั้ง 14α-demethylase (CYP51) → ↓ergosterol · ตัวอย่าง Fluconazole"], ["-fungin", "Echinocandin · ยับยั้ง β-1,3-glucan synthase · ตัวอย่าง Caspofungin"], ["ระวัง", "Omeprazole, Metronidazole ลงท้าย -azole แต่ไม่ใช่ยาเชื้อรา"]],rows:[["-conazole = คนตัดสายผลิต ergosterol","Azole antifungal",GR],["-fungin = คนรื้อผนังเชื้อรา","Echinocandin",BL]],cap:"-conazole · -fungin"});
+L.s22=rowsS({ch:11,tag:"06 · Herpes & Flu",color:BL,seed:154,title:"โรงงานไวรัส",sub:"ผลิต DNA · ออกจากเซลล์",hero:hero('ab',BL,200,270,1,{m:'grin'}),facts:[["-ciclovir", "Anti-herpes antiviral · kinase ของไวรัสเติม phosphate → ยับยั้ง DNA polymerase + chain termination · ตัวอย่าง Acyclovir"], ["-amivir", "Neuraminidase inhibitor · ยับยั้ง neuraminidase · ตัวอย่าง Oseltamivir"], ["ระวัง", "Valacyclovir = prodrug ดูดซึมดีกว่า · Ganciclovir ใช้กับ CMV"]],rows:[["-ciclovir = อิฐปลอมที่ต่อไม่ได้","Anti-herpes antiviral",GR],["-amivir = คนทากาวที่ประตูเซลล์","Neuraminidase inhibitor",BL]],cap:"-ciclovir · -amivir"});
+L.s23=rowsS({ch:12,tag:"06 · HIV",color:BL,seed:161,title:"ร้านถ่ายเอกสาร HIV",sub:"RT · protease",hero:hero('blob',BL),facts:[["-vudine", "Nucleoside reverse transcriptase inhibitor · nucleoside ปลอม → ยับยั้ง reverse transcriptase · ตัวอย่าง Zidovudine"], ["-navir", "HIV protease inhibitor · ยับยั้ง HIV protease · ตัวอย่าง Ritonavir"], ["ระวัง", "Tenofovir, Abacavir เป็น NRTI แต่ไม่มี stem · Zidovudine: กดไขกระดูก"]],rows:[["-vudine = ตัวต่อปลอมของ RT","Nucleoside reverse transcriptase inhibitor",GR],["-navir = คนยึดกรรไกรตัดโปรตีน","HIV protease inhibitor",BL]],cap:"-vudine · -navir"});
+L.s24=rowsS({ch:12,tag:"06 · Anthelmintic",color:BL,seed:168,title:"รื้อรางรถไฟพยาธิ",sub:"β-tubulin → microtubule",hero:hero('cap',BL,200,270,1,{m:'grin'}),facts:[["-bendazole", "Benzimidazole anthelmintic · จับ β-tubulin → microtubule ไม่เกิด · ตัวอย่าง Albendazole"], ["ระวัง", "ห้ามในหญิงตั้งครรภ์ไตรมาสแรก"]],rows:[["-bendazole = คนรื้อรางรถไฟของพยาธิ","Benzimidazole anthelmintic",GR]],cap:"-bendazole"});
+L.s25=rowsS({ch:13,tag:"07 · GABA-A",color:PU,seed:175,title:"ประตูกันเสียง Cl⁻",sub:"ถี่ vs นาน",hero:hero('tab',PU,200,270,1,{m:'grin'}),facts:[["-azepam / -azolam", "Benzodiazepine · ↑ความถี่การเปิด Cl⁻ channel ของ GABA-A · ตัวอย่าง Diazepam"], ["-barbital", "Barbiturate · ↑ระยะเวลาการเปิด Cl⁻ channel · ตัวอย่าง Phenobarbital"], ["ระวัง", "Zolpidem (Z-drug) จับ BZD site แต่โครงสร้างไม่ใช่ BZD"]],rows:[["-azepam / -azolam = คนเปิดประตู Cl⁻ ถี่ขึ้น","Benzodiazepine",GR],["-barbital = คนค้างประตู Cl⁻ ให้เปิดนาน","Barbiturate",BL]],cap:"-azepam / -azolam · -barbital"});
+L.s26=rowsS({ch:13,tag:"07 · ต้านเศร้า",color:PU,seed:182,title:"รถดูดคืนสารสื่อประสาท",sub:"SERT · NET",hero:hero('ab',PU,200,270,1,{m:'grin'}),facts:[["-oxetine", "SSRI · ยับยั้ง SERT → ↑serotonin · ตัวอย่าง Fluoxetine"], ["-triptyline / -ipramine", "Tricyclic antidepressant · ยับยั้ง reuptake NE + 5-HT · block M, H1, α1 · ตัวอย่าง Amitriptyline"], ["ระวัง", "Duloxetine = SNRI, Atomoxetine = NRI (ADHD) แม้ลงท้ายเหมือนกัน · Sertraline, Citalopram เป็น SSRI ไม่มี stem"]],rows:[["-oxetine = คนกันรถดูดคืน serotonin","SSRI",GR],["-triptyline / -ipramine = คนกันรถดูดคืนสองสายที่ชนข้างทาง","Tricyclic antidepressant",BL]],cap:"-oxetine · -triptyline / -ipramine"});
+L.s27=rowsS({ch:13,tag:"07 · ต้านโรคจิต",color:PU,seed:189,title:"ดีเจเพลง dopamine",sub:"D2 · 5-HT2A",hero:hero('blob',PU),facts:[["-peridol", "Typical antipsychotic · บล็อก D2 อย่างแรง · ตัวอย่าง Haloperidol"], ["-apine", "Atypical antipsychotic · บล็อก 5-HT2A + D2 · ตัวอย่าง Clozapine"], ["ระวัง", "ADR: EPS, ↑prolactin, NMS"]],rows:[["-peridol = คนปิดเพลง dopamine ทั้งเมือง","Typical antipsychotic",GR],["-apine = ดีเจลดเสียงสองช่อง","Atypical antipsychotic",BL]],cap:"-peridol · -apine"});
+L.s28=rowsS({ch:14,tag:"07 · ไมเกรน",color:PU,seed:196,title:"บีบท่อที่บวม",sub:"5-HT1B · 5-HT1D",hero:hero('cap',PU,200,270,1,{m:'grin'}),facts:[["-triptan", "5-HT1B/1D agonist · กระตุ้น 5-HT1B/1D · ตัวอย่าง Sumatriptan"], ["ระวัง", "ห้ามในโรคหลอดเลือดหัวใจ · ใช้ตอนปวด ไม่ใช่ป้องกัน"]],rows:[["-triptan = คนบีบหลอดเลือดที่บวม","5-HT1B/1D agonist",GR]],cap:"-triptan"});
+L.s29=rowsS({ch:14,tag:"07 · Cholinergic",color:PU,seed:203,title:"ซ่อนไม้กวาด",sub:"AChE · ACh",hero:hero('tab',PU,200,270,1,{m:'grin'}),facts:[["-stigmine", "Cholinesterase inhibitor · ยับยั้ง acetylcholinesterase · ตัวอย่าง Neostigmine"], ["ระวัง", "Neostigmine (quaternary) ไม่เข้าสมอง · Physostigmine เข้าได้ → แก้พิษ anticholinergic"]],rows:[["-stigmine = คนซ่อนไม้กวาดเก็บ ACh","Cholinesterase inhibitor",GR]],cap:"-stigmine"});
+L.s30=rowsS({ch:15,tag:"08 · NSAID",color:TE,seed:210,title:"โรงงานสองสาขา",sub:"COX-1 · COX-2",hero:hero('ab',TE,200,270,1,{m:'grin'}),facts:[["-profen", "Non-selective NSAID · ยับยั้ง COX-1 + COX-2 · ตัวอย่าง Ibuprofen"], ["-coxib", "COX-2 selective inhibitor · ยับยั้ง COX-2 เป็นหลัก · ตัวอย่าง Celecoxib"], ["ระวัง", "Naproxen (-proxen) ก็กลุ่มเดียวกัน · ADR: แผลในกระเพาะ, ไตเสื่อม"]],rows:[["-profen = คนปิดโรงงาน prostaglandin ทั้งสองสาขา","Non-selective NSAID",GR],["-coxib = คนปิดเฉพาะสาขาอักเสบ","COX-2 selective inhibitor",BL]],cap:"-profen · -coxib"});
+L.s31=rowsS({ch:15,tag:"08 · ยาชา & NMB",color:TE,seed:217,title:"สายไฟกับปุ่มกด",sub:"Na⁺ channel · Nm receptor",hero:hero('blob',TE),facts:[["-caine", "Local anesthetic · บล็อก voltage-gated Na⁺ channel · ตัวอย่าง Lidocaine"], ["-curonium / -curium", "Neuromuscular blocker · แย่งจับ nicotinic (Nm) ที่ NMJ · ตัวอย่าง Rocuronium"], ["ระวัง", "Bupivacaine: พิษต่อหัวใจสูง · Lidocaine ใช้เป็น antiarrhythmic ได้ด้วย"]],rows:[["-caine = คนตัดสายไฟเส้นประสาท","Local anesthetic",GR],["-curonium / -curium = คนนั่งทับปุ่มกล้ามเนื้อ","Neuromuscular blocker",BL]],cap:"-caine · -curonium / -curium"});
+L.s32=rowsS({ch:16,tag:"08 · Chemo ที่ DNA",color:TE,seed:224,title:"ซิปกับกรรไกร",sub:"cross-link · topo I · topo II",hero:hero('cap',TE,200,270,1,{m:'grin'}),facts:[["-platin", "Platinum agent · จับ DNA เกิด cross-link · ตัวอย่าง Cisplatin"], ["-rubicin", "Anthracycline · แทรก DNA + ยับยั้ง topoisomerase II + free radical · ตัวอย่าง Doxorubicin"], ["-tecan", "Topoisomerase I inhibitor · ล็อก topoisomerase I ไว้กับ DNA · ตัวอย่าง Irinotecan"], ["ระวัง", "Oxaliplatin: ปลายประสาทชาเมื่อโดนความเย็น"]],rows:[["-platin = คนเย็บ DNA ติดกัน","Platinum agent",GR],["-rubicin = คนสีแดงแทรกแถว DNA","Anthracycline",BL],["-tecan = คนล็อกกรรไกรคลายเกลียว","Topoisomerase I inhibitor",RD]],cap:"-platin · -rubicin · -tecan"});
+L.s33=rowsS({ch:16,tag:"08 · Targeted",color:TE,seed:231,title:"ปืนกับกุญแจ",sub:"นอกเซลล์ · ในเซลล์",hero:hero('tab',TE,200,270,1,{m:'grin'}),facts:[["-mab", "Monoclonal antibody · แอนติบอดีจับเป้าหมายเฉพาะ · ตัวอย่าง Rituximab"], ["-tinib", "Tyrosine kinase inhibitor · แย่ง ATP site ของ tyrosine kinase · ตัวอย่าง Imatinib"], ["ระวัง", "เป็นโปรตีน → ต้องฉีด"]],rows:[["-mab = นักแม่นปืนนำวิถี","Monoclonal antibody",GR],["-tinib = คนถอดหัวเทียน kinase","Tyrosine kinase inhibitor",BL]],cap:"-mab · -tinib"});
+/* ---------- start / end ---------- */
+L.start={ch:0,tag:'เริ่มต้น',color:Y,dur:8500,title:'Drug Stems',sub:'แกะชื่อยา 8 บท · หนังสั้นตัวละคร',
+facts:[["01", "Cardio–Renal · RAAS · β/α blocker · CCB · diuretic"], ["02", "Blood–Lipid · statin · anticoagulant · antiplatelet · tPA"], ["03", "Endocrine · เบาหวาน · steroid · กระดูกพรุน"], ["04", "GI–Resp · PPI · H2/H1 · 5-HT3 · ยาหอบหืด"], ["05", "Antibacterial · β-lactam · ribosome · DNA · folate"], ["06", "Fungi–Virus–Worm · azole · echinocandin · antiviral · anthelmintic"], ["07", "CNS–Autonomic · GABA · ซึมเศร้า · จิตเวช · ไมเกรน · ACh"], ["08", "Pain–Onco · NSAID · ยาชา · NMB · เคมีบำบัด · targeted"]],
+svg(){return `${ambient(1)}<text class="big" x="400" y="180" text-anchor="middle" style="font-family:var(--display);font-size:80px;font-weight:700;fill:${Y}">DRUG STEMS</text><g class="st">${tx(400,230,'อ่านท้ายชื่อยา รู้กลไก',26,'middle',W,600)}${tx(400,262,'กด 🔊 เปิดเสียงบรรยาย · หรือดูต่อไปเรื่อย ๆ',16,'middle',MU,400)}</g>${P(150,385,`<g transform="scale(.7)">${capsule(RD,W,{m:'grin'})}</g>`,'cv')}${P(330,390,`<g transform="scale(.7)">${tablet(Y,'',{m:'grin'})}</g>`,'cv')}${P(510,388,`<g transform="scale(.7)">${antibody(BL,0,{m:'grin'})}</g>`,'cv')}${P(680,385,`<g transform="scale(.7)">${capsule(GR,W,{m:'grin'})}</g>`,'cv')}`},
+play(H){H.pop('.big',200);H.fade('.st',800);H.pop('.cv',900,{st:220});H.hop('.cv',2200,3)}};
+L.end={ch:17,tag:'จบ',color:Y,dur:9000,title:'ครบ 8 บท',sub:'ไปลอง Sim และสู้ Boss ต่อ',
+facts:[['เชื่อมกัน','ชื่อคล้ายคนละยา · CYP3A4 และ QT · K⁺ Ca²⁺ น้ำตาล ดูได้ในแผนที่รวม'],['ต่อไป','แท็บ Sim ลองเป็นเภสัชหน้าร้าน · แท็บ Boss ตอบให้ถูกเพื่อปราบบอส']],
+svg(){return `${ambient(99)}<text class="big" x="400" y="210" text-anchor="middle" style="font-family:var(--display);font-size:96px;font-weight:700;fill:${Y}">THE END</text>${P(220,385,`<g transform="scale(.75)">${capsule(RD,W,{m:'grin'})}</g>`,'cv')}${P(400,388,`<g transform="scale(.75)">${tablet(Y,'',{m:'grin'})}</g>`,'cv')}${P(580,385,`<g transform="scale(.75)">${antibody(BL,0,{m:'grin'})}</g>`,'cv')}`},
+play(H){H.pop('.big',200);H.pop('.cv',700,{st:200});H.hop('.cv',1400,3)}};
+
+const SC=[L.start,L.s1,L.s2,L.s3,L.s4,L.s5,L.s6,L.s7,L.s8,L.s9,L.s10,L.s11,L.s12,L.s13,L.s14,L.s15,L.s16,L.s17,L.s18,L.s19,L.s20,L.s21,L.s22,L.s23,L.s24,L.s25,L.s26,L.s27,L.s28,L.s29,L.s30,L.s31,L.s32,L.s33,L.end];
+const CHN=["เริ่ม", "RAAS · Adrenergic blocker", "Vasodilator · Diuretic", "Lipid · Anticoagulant", "Antiplatelet · Thrombolytic", "เพิ่ม insulin · จัดการ glucose", "Corticosteroid · Bisphosphonate", "ลดกรด · แก้อาเจียน", "หลอดลม · แพ้", "Cell wall · Ribosome", "DNA · Folate", "Antifungal · Herpes & Flu", "HIV · Anthelmintic", "GABA-A · ต้านเศร้า · ต้านโรคจิต", "ไมเกรน · Cholinergic", "NSAID · ยาชา & NMB", "Chemo ที่ DNA · Targeted", "จบ"];
+const CHF=CHN;
+const LEC=[[0], [1, 2], [3, 4], [5, 6], [7, 8], [9, 10], [11, 12], [13, 14], [15, 16], [17]];
+const LN=["เริ่ม", "01", "02", "03", "04", "05", "06", "07", "08", "จบ"];
+const LS=["", "Cardio–Renal", "Blood–Lipid", "Endocrine", "GI–Resp", "Antibacterial", "Fungi–Virus–Worm", "CNS–Autonomic", "Pain–Onco", ""];
+const LT=["", "Cardio–Renal Drugs", "Blood & Lipid Drugs", "Endocrine Drugs", "GI & Respiratory Drugs", "Antibacterial Drugs", "Antifungal, Antiviral & Anthelmintic", "CNS & Autonomic Drugs", "Pain, Anesthesia & Oncology", ""];
+const LC=['#ffcf4a','#ff6b6b','#ff7eb6','#ff9f43','#3ddc97','#5aa9ff','#c86bff','#7ad7f0','#3ddc97','#ffcf4a'];
+
+const lecOf=c=>LEC.findIndex(a=>a.includes(c));
+for(let l=LN.length-2;l>=1;l--){
+  const k=SC.findIndex(x=>lecOf(x.ch)===l);if(k<0)continue;
+  const topics=LEC[l].map(c=>[CHN[c],SC.filter(x=>x.ch===c).length]);
+  const n=topics.reduce((a,t)=>a+t[1],0);
+  SC.splice(k,0,{ch:LEC[l][0],cover:true,tag:`บท ${LN[l]}`,color:LC[l],dur:6500,title:`บท ${LN[l]} · ${LS[l]}`,sub:LT[l],
+   facts:[['บทนี้มี',`${n} ฉาก แบ่งเป็น ${topics.length} หัวข้อ`],...topics.map(([t,c])=>[t,`${c} ฉาก`])],
+   svg(){
+     return `${ambient(600+l)}
+     <text x="400" y="150" text-anchor="middle" style="font-family:var(--display);font-size:120px;font-weight:700;fill:${LC[l]}" class="big">${LN[l]}</text>
+     <g class="st">${tx(400,200,LS[l],30,'middle','#f4f1ff',600)}</g>
+     ${topics.map(([t,c],j)=>chip(400,262+j*54,`${t} · ${c} ฉาก`,`tc`)).join('')}
+     ${P(110,380,`<g transform="scale(.7)">${capsule(LC[l],'#f4f1ff',{m:'grin'})}</g>`,'cv')}
+     ${P(690,380,`<g transform="scale(.75)">${antibody(LC[l],0,{m:'grin'})}</g>`,'cv')}`;
+   },
+   play(H){H.A('.big',[{transform:'scale(.4)',opacity:0},{transform:'scale(1.08)',opacity:1,offset:.7},{transform:'scale(1)',opacity:1}],{t:200,d:700,e:'ease-out'});
+     H.fade('.st',800,500);H.A('.tc',[{transform:'translateY(16px)',opacity:0},{transform:'translateY(0px)',opacity:1}],{t:1300,d:450,st:250});
+     H.pop('.cv',600,{st:200});H.bob('.cv',1600,8,1200);}});
+}
+/* ---------- app embed: one lecture only ---------- */
+{const q=new URLSearchParams(location.search),l=+q.get('lec');
+ if(l>=1&&l<=LN.length-2){const keep=SC.filter(x=>lecOf(x.ch)===l);SC.length=0;SC.push(...keep);document.documentElement.classList.add('embed');}}
+
+/* ---------- engine ---------- */
+const stage=document.getElementById('stage'),wrap=document.getElementById('wrap'),card=document.getElementById('card');
+const prog=document.getElementById('prog'),playBtn=document.getElementById('play'),dots=document.getElementById('dots'),count=document.getElementById('count');
+const reduce=false; // the viewer asked for motion: play even when the device has Reduce Motion on
+const ICON_PAUSE='<svg viewBox="0 0 24 24" fill="currentColor"><rect x="6" y="5" width="4" height="14" rx="1.5"/><rect x="14" y="5" width="4" height="14" rx="1.5"/></svg>';
+const ICON_PLAY='<svg viewBox="0 0 24 24" fill="currentColor"><path d="M8 5.5v13a1 1 0 0 0 1.5.86l10.5-6.5a1 1 0 0 0 0-1.72L9.5 4.64A1 1 0 0 0 8 5.5z"/></svg>';
+let cur=0,anims=[],progA=null,playing=!reduce,curEl=null;
+
+const ADD_OK=(()=>{try{const d=document.createElement('div');const a=d.animate([{opacity:0},{opacity:1}],{duration:1,composite:'add'});const ok=a.effect&&a.effect.composite==='add';a.cancel();return ok}catch(e){return false}})();
+function helpers(root,list,seed){
+  const R=rng(seed);
+  const q=s=>typeof s==='string'?[...root.querySelectorAll(s)]:(s instanceof Element?[s]:[...s]);
+  const A=(s,kf,o={})=>{q(s).forEach((el,i)=>{if(o.o!==false){el.style.transformBox='fill-box';el.style.transformOrigin=o.o||'center'}
+    const opt={duration:o.d||600,delay:(o.t||0)+(o.st||0)*i,easing:o.e||'ease',iterations:o.i||1,fill:o.f||'both',direction:o.dir||'normal'};
+    if(o.c==='add'&&!ADD_OK)return;
+    if(o.c)opt.composite=o.c;
+    try{const a=el.animate(kf,opt);list.push(a)}catch(e){}})};
+  const H={A,
+    each:(s,fn)=>q(s).forEach((el,i)=>fn(el,i,R)),
+    pop:(s,t,o={})=>A(s,[{transform:'scale(0)',opacity:0},{transform:'scale(1.12)',opacity:1,offset:.7},{transform:'scale(1)',opacity:1}],{t,d:o.d||520,e:'ease-out',st:o.st,o:o.o}),
+    fade:(s,t,d=500,out=false)=>A(s,out?[{opacity:1},{opacity:0}]:[{opacity:0},{opacity:1}],{t,d,f:out?'forwards':'both'}),
+    from:(s,dx,dy,t,d,e)=>A(s,[{transform:`translate(${dx}px,${dy}px)`},{transform:'translate(0px,0px)'}],{t,d,e:e||'cubic-bezier(.2,.8,.3,1)'}),
+    to:(s,pts,t,d,e,f='forwards')=>A(s,pts.map(p=>{const k={transform:`translate(${p[0]}px,${p[1]}px)${p[3]!=null?` scale(${p[3]})`:''}`};if(p[2]!=null)k.offset=p[2];return k}),{t,d,e:e||'ease-in-out',f}),
+    bob:(s,t=0,amp=6,d=1400)=>A(s,[{transform:'translateY(0px)'},{transform:`translateY(${-amp}px)`}],{t,d,i:Infinity,dir:'alternate',e:'ease-in-out',c:'add',f:'none'}),
+    shake:(s,t,d=700)=>A(s,[0,-9,9,-7,7,-3,0].map(x=>({transform:`translateX(${x}px)`})),{t,d,c:'add',f:'none'}),
+    hop:(s,t,n=3,h=14)=>A(s,[{transform:'translateY(0px)'},{transform:`translateY(${-h}px)`,offset:.5},{transform:'translateY(0px)'}],{t,d:420,i:n,c:'add',f:'none',e:'ease-in-out'}),
+    dash:(s,a,b,t,d)=>A(s,[{strokeDashoffset:a},{strokeDashoffset:b}],{t,d,e:'ease-out'}),
+    mood:(s,t,back=false)=>q(s).forEach(el=>{
+      const ma=el.querySelectorAll('.m-a,.b-a'),mb=el.querySelectorAll('.m-b,.b-b');
+      A(ma,back?[{opacity:0},{opacity:1}]:[{opacity:1},{opacity:0}],{t,d:200,f:'forwards'});
+      A(mb,back?[{opacity:1},{opacity:0}]:[{opacity:0},{opacity:1}],{t,d:200,f:'forwards'});
+    })};
+  return H;
+}
+function fitBanners(root){
+  root.querySelectorAll('.ban').forEach(g=>{const t=g.querySelector('.ban-t'),r=g.querySelector('.ban-r');try{const b=t.getBBox();r.setAttribute('x',f1(b.x-18));r.setAttribute('y',f1(b.y-9));r.setAttribute('width',f1(b.width+36));r.setAttribute('height',f1(b.height+18))}catch(e){}});
+}
+const TRANS=[
+  {in:[{clipPath:'circle(0% at 50% 50%)'},{clipPath:'circle(75% at 50% 50%)'}],out:[{opacity:1},{opacity:.4}]},
+  {in:[{transform:'translateX(100%)'},{transform:'translateX(0)'}],out:[{transform:'translateX(0)',opacity:1},{transform:'translateX(-35%)',opacity:0}]},
+  {in:[{transform:'scale(1.35)',opacity:0},{transform:'scale(1)',opacity:1}],out:[{transform:'scale(1)',opacity:1},{transform:'scale(.82)',opacity:0}]},
+  {in:[{clipPath:'inset(0 100% 0 0 round 20px)'},{clipPath:'inset(0 0 0 0 round 20px)'}],out:[{opacity:1},{opacity:.5}]},
+  {in:[{transform:'translateY(100%)'},{transform:'translateY(0)'}],out:[{transform:'translateY(0)',opacity:1},{transform:'translateY(-25%)',opacity:0}]}
+];
+const GL=['homeostasis','set point','negative feedback','positive feedback','ICF','ECF','interstitial fluid','plasma','baroreceptors','oxytocin','Thromboxane A₂','phospholipid','cholesterol','glycolipid','tight junction','mitochondria','lysosome','peroxisome','catalase','Golgi','rough ER','ribosome','microtubule','kinesin','dynein','actin','ethanol','osmolarity','isotonic','hypertonic','hypotonic','channel','transporter','Transporter','symport','antiport','SGLT1','GLUT1','GLUT2','GLUT3','GLUT4','GLUT5','Km','Vmax','competitive','Competitive','Non-competitive','GPCR','Gαs','Gαi','Gαq','Gαt','GTP','GDP','cAMP','cGMP','PKA','PKC','PDE','IP₃','DAG','PIP₂','calmodulin','troponin C','JAK','STAT','Ras','MAP kinase','Grb2','SOS','NO','ANP','BNP','RXR','RMP','Nernst','GHK','Donnan','Hyperkalemia','Hypokalemia','depolarization','hyperpolarization','repolarization','overshoot','threshold','axon hillock','myelin','node of Ranvier','local current','EPSP','IPSP','PSP','EPP','ACh','nicotinic','muscarinic','synaptotagmin','SNARE','botulinum','d-tubocurarine','physostigmine','tetrodotoxin','CNS','PNS','Dura mater','Arachnoid','Pia mater','CSF','Broca','Wernicke','striatum','thalamus','Thalamus','hypothalamus','Hypothalamus','melatonin','Purkinje','ICA','MCA','ACA','PCA','Circle of Willis','choroid plexus','arachnoid granulation','OVLT','Area postrema','BBB'];
+const NOTENZ=/^(phase|disease|release|base|increase|decrease|database|case|purchase|vase)$/i;
+const escR=t=>t.replace(/[.*+?^${}()|[\]\\]/g,'\\$&');
+const HLRX=new RegExp('(^|[^A-Za-z0-9])(?:'+
+  '(ใช้(?:ไป)?\\s?\\d*\\s?ATP)'+
+  '|(ได้\\s?\\d*\\s?(?:ATP|NADH|FADH2|GTP|CO2))'+
+  '|(\\d{2},\\s?X+Y*(?:,\\s?\\+\\d+)?)'+
+  '|((?:[A-Za-z0-9-]+ )?[A-Za-z0-9-]{3,}ase)'+
+  '|('+GL.slice().sort((a,b)=>b.length-a.length).map(escR).join('|')+')'+
+  '|(\\d+(?:[.,]\\d+)?(?:\\s?[:/×–-]\\s?\\d+(?:[.,]\\d+)?)*(?:\\s?(?:kcal\\/mol|kJ\\/mol|nm|ng\\/dL|%|°C|CFU\\/ml|ซม\\.|คู่|แท่ง|molecule|ชนิด|ขั้นตอน|วัน|ปี|พันธะ|ATP|NADH|FADH2|CO2|GTP|H\\+))?)'+
+  ')(?![A-Za-z0-9])','gi');
+const GLRX=new RegExp('(^|[^A-Za-z0-9])('+GL.slice().sort((a,b)=>b.length-a.length).map(escR).join('|')+')(?![A-Za-z0-9])','gi');
+const glo1=t=>t.replace(GLRX,(m,pre,g)=>pre+`<span class="kw">${g}</span>`);
+function hl(t){return t.replace(HLRX,(m,pre,use,gain,kar,enz,glo,num)=>{
+  if(use)return pre+`<span class="use">${use}</span>`;
+  if(gain)return pre+`<span class="gain">${gain}</span>`;
+  if(kar)return pre+`<span class="num">${kar}</span>`;
+  if(glo)return pre+`<span class="kw">${glo}</span>`;
+  if(enz){const last=enz.split(' ').pop();return NOTENZ.test(last)||/phase$/i.test(last)?pre+glo1(enz):pre+`<span class="ez">${enz}</span>`}
+  if(num)return pre+`<span class="num">${num}</span>`;
+  return m;})}
+function renderCard(s,dir){
+  card.style.setProperty('--c',s.color);
+  const lec=lecOf(s.ch),sib=SC.map((x,k)=>lecOf(x.ch)===lec?k:-1).filter(k=>k>=0),pos=sib.indexOf(cur)+1;
+  let lastC=-1,items='';sib.forEach((k,j)=>{const c=SC[k].ch;if(LEC[lec].length>1&&c!==lastC&&!SC[k].cover){items+=`<div class="grp">${CHN[c]}</div>`}lastC=SC[k].cover?-1:c;items+=`<button class="tp" data-k="${k}" aria-current="${k===cur}"><span class="sn">${SC[k].cover?'★':j}</span>${SC[k].cover?'ภาพรวมบท':SC[k].title}</button>`});
+  const subs=sib.length>1?`<div class="subs"><div class="subs-h">หัวข้อย่อยในบท ${LN[lec]} <b>${pos} / ${sib.length}</b></div><div class="subs-l">${items}</div></div>`:'';
+  card.innerHTML=`${lec>0&&lec<LN.length-1?`<div class="chap"><b style="color:${LC[lec]}">บท ${LN[lec]}</b> · ${LT[lec]}</div>`:''}${subs}<span class="tag">${s.tag}</span><h2>${s.title}</h2><p class="sub">${s.sub}</p><dl class="facts">${s.facts.map(([a,b])=>`<div class="f"><dt>${a}</dt><dd>${hl(b)}</dd></div>`).join('')}</dl><div class="legend"><span class="kw">คำสำคัญ</span><span class="ez">enzyme</span><span class="num">ตัวเลข/สัดส่วน</span><span class="use">ใช้ไป</span><span class="gain">ได้</span></div>`;
+  if(!reduce){
+    card.querySelector('h2').animate([{transform:`translateY(14px)`,opacity:0},{transform:'none',opacity:1}],{duration:500,easing:'cubic-bezier(.2,.8,.3,1)',fill:'both'});
+    card.querySelectorAll('.f').forEach((f,i)=>f.animate([{transform:'translateX(18px)',opacity:0},{transform:'none',opacity:1}],{duration:450,delay:250+i*140,easing:'ease-out',fill:'both'}));
+  }
+}
+function setPlayIcon(){[playBtn,document.getElementById('fplay')].forEach(b=>{b.innerHTML=playing?ICON_PAUSE:ICON_PLAY;b.setAttribute('aria-label',playing?'หยุดชั่วคราว':'เล่น')})}
+function show(i,dir=1){
+  i=(i+SC.length)%SC.length;cur=i;
+  const oldAnims=anims;oldAnims.forEach(a=>{try{a.pause()}catch(e){}});anims=[];
+  if(progA){progA.onfinish=null;progA.cancel()}
+  const s=SC[i],old=curEl;
+  const el=document.createElement('div');el.className='scene';
+  el.innerHTML=`<svg viewBox="0 0 800 500" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">${s.svg()}</svg>`;
+  stage.appendChild(el);curEl=el;
+  fitBanners(el);
+  const H=helpers(el,anims,i*31+7);
+  // life: blinking + glancing + ambient drift
+  el.querySelectorAll('.eyes').forEach(e=>H.A(e,[{transform:'scaleY(1)'},{transform:'scaleY(1)',offset:.92},{transform:'scaleY(.1)',offset:.96},{transform:'scaleY(1)'}],{d:2600+Math.random()*2200,t:Math.random()*1200,i:Infinity,f:'none'}));
+  el.querySelectorAll('.pupils').forEach(p=>H.A(p,[{transform:'translateX(0px)'},{transform:'translateX(1.8px)',offset:.3},{transform:'translateX(-1.8px)',offset:.7},{transform:'translateX(0px)'}],{d:4200+Math.random()*1500,t:Math.random()*2000,i:Infinity,f:'none'}));
+  el.querySelectorAll('.amb').forEach((a,k)=>H.A(a,[{transform:'translate(0px,0px)'},{transform:`translate(${(k%2?1:-1)*14}px,-18px)`}],{d:3000+k*400,i:Infinity,dir:'alternate',e:'ease-in-out',f:'none'}));
+  s.play(H);
+  if(old){
+    const t=TRANS[i%TRANS.length];
+    const kill=()=>{oldAnims.forEach(a=>{try{a.cancel()}catch(e){}});old.remove()};
+    if(reduce){kill()}else{
+      const ao=old.animate(t.out,{duration:650,easing:'cubic-bezier(.6,0,.4,1)',fill:'forwards'});ao.onfinish=kill;
+      el.animate(t.in,{duration:800,easing:'cubic-bezier(.2,.8,.2,1)',fill:'backwards'});
+    }
+  }
+  if(reduce){anims.forEach(a=>{const it=a.effect.getTiming().iterations;if(it===Infinity)a.cancel();else a.finish()})}
+  window.__dbg={finish:()=>anims.forEach(a=>{try{a.effect.getTiming().iterations===Infinity?a.cancel():a.finish()}catch(e){}})};
+  const _dur=Math.max(s.dur,(window.__cineDur&&window.__cineDur(s))||0);progA=prog.animate([{transform:'scaleX(0)'},{transform:'scaleX(1)'}],{duration:_dur,fill:'forwards'});
+  progA.onfinish=()=>{if(!playing)return;if(cur<SC.length-1)show(cur+1);else{playing=false;setPlayIcon()}};
+  if(reduce)progA.finish();
+  if(!playing&&!reduce){anims.forEach(a=>a.pause());progA.pause()}
+  renderCard(s,dir);try{window.dispatchEvent(new CustomEvent('scene',{detail:{i,s,n:SC.length,playing}}))}catch(e){}
+  count.textContent=`ฉาก ${i+1} / ${SC.length}`;
+  [...dots.children].forEach(d=>d.setAttribute('aria-current',+d.dataset.l===lecOf(s.ch)?'true':'false'));
+  stage.setAttribute('aria-label',`ฉาก ${i+1}: ${s.title}`);
+}
+function setPlaying(p){
+  playing=p;setPlayIcon();try{window.dispatchEvent(new CustomEvent('playstate',{detail:p}))}catch(e){}
+  if(reduce)return;
+  if(p){
+    if(progA&&progA.playState==='finished'){show(cur<SC.length-1?cur+1:0);return}
+    anims.forEach(a=>{if(a.playState==='paused')a.play()});if(progA&&progA.playState==='paused')progA.play();
+  }else{anims.forEach(a=>{if(a.playState==='running')a.pause()});if(progA&&progA.playState==='running')progA.pause()}
+}
+card.addEventListener('click',e=>{const b=e.target.closest('.tp');if(!b)return;const k=+b.dataset.k;if(k===cur)return;if(!reduce){playing=true;setPlayIcon()}show(k,k>cur?1:-1)});
+LN.forEach((n,l)=>{const k=SC.findIndex(x=>lecOf(x.ch)===l);if(k<0)return;const cnt=SC.filter(x=>lecOf(x.ch)===l).length;const b=document.createElement('button');b.className='chap-b';b.dataset.l=l;b.style.setProperty('--lc',LC[l]);b.innerHTML=LS[l]?`<b>${n}</b> ${LS[l]} · ${cnt}`:n;b.setAttribute('aria-label',`ไปบท ${n} ${LS[l]}`);b.onclick=()=>{if(!reduce){playing=true;setPlayIcon()}show(k,k>cur?1:-1)};dots.appendChild(b)});
+document.getElementById('prev').onclick=()=>{if(!reduce){playing=true;setPlayIcon()}show(cur-1,-1)};
+document.getElementById('next').onclick=()=>{if(!reduce){playing=true;setPlayIcon()}show(cur+1,1)};
+document.getElementById('replay').onclick=()=>{if(!reduce){playing=true;setPlayIcon()}show(cur,1)};
+playBtn.onclick=()=>setPlaying(!playing);
+stage.onclick=()=>setPlaying(!playing);
+document.addEventListener('keydown',e=>{if(e.key==='ArrowRight'){e.preventDefault();document.getElementById('next').click()}else if(e.key==='ArrowLeft'){e.preventDefault();document.getElementById('prev').click()}else if(e.key===' '&&(e.target===document.body||e.target===stage)){e.preventDefault();setPlaying(!playing)}});
+let expanded=false;
+const fullIn=document.getElementById('fullIn'),fullSlot=document.getElementById('fullSlot');
+function fitFull(){
+  const W=innerWidth,H=innerHeight,rot=H>W*1.15;
+  fullIn.classList.toggle('rot',rot);
+  const aw=(rot?H:W)*.97,ah=(rot?W:H)*.97-64;
+  const w=Math.max(200,Math.min(aw,ah*1.6));
+  stage.style.width=w+'px';stage.style.borderRadius='14px';
+}
+function setExpanded(on){
+  expanded=on;document.body.classList.toggle('expanded',on);
+  if(on){fullSlot.appendChild(stage);fitFull();
+    const de=document.documentElement;try{const r=de.requestFullscreen&&de.requestFullscreen();if(r&&r.catch)r.catch(()=>{})}catch(e){}
+  }else{wrap.appendChild(stage);stage.style.borderRadius='';
+    try{if(document.fullscreenElement){const r=document.exitFullscreen();if(r&&r.catch)r.catch(()=>{})}}catch(e){}
+    fit();
+  }
+}
+document.getElementById('expand').onclick=()=>setExpanded(true);
+document.getElementById('fclose').onclick=()=>setExpanded(false);
+document.getElementById('fprev').onclick=()=>document.getElementById('prev').click();
+document.getElementById('fnext').onclick=()=>document.getElementById('next').click();
+document.getElementById('fplay').onclick=()=>setPlaying(!playing);
+document.addEventListener('fullscreenchange',()=>{if(expanded)fitFull()});
+document.addEventListener('keydown',e=>{if(e.key==='Escape'&&expanded)setExpanded(false)});
+function fit(){
+  if(expanded){fitFull();return}
+  const portrait=matchMedia('(max-width:600px), (orientation:portrait)').matches;
+  if(portrait){stage.style.width='100%';return}
+  const w=wrap.clientWidth,h=wrap.clientHeight;stage.style.width=Math.min(w,h*1.6)+'px';
+}
+addEventListener('resize',fit);fit();
+setPlayIcon();
+window.__pause=()=>{if(playing)setPlaying(false)};
+const start=()=>{const m=/^#scene-(\d+)$/.exec(location.hash);show(m?Math.min(SC.length-1,Math.max(0,+m[1]-1)):0)};
+start();
+if(document.fonts&&document.fonts.ready)document.fonts.ready.then(()=>{if(curEl)fitBanners(curEl)});
+})();
+</script>
+<script src="cine-1.js"></script>
+</body>
+</html>

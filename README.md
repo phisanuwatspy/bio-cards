@@ -170,3 +170,9 @@ Anatomy & Physiology Final 2 · บท 26–29 (Skeletal · Joints · Muscle · 
 - หน้าหมวด: `drug-city/c01-x1.html` · เนื้อหา + ข้อสอบ `drug-city/c01-1.js` · การ์ดยา `c01-drugs-1.js` · ตัวละครยา `c01-art-1.js` · engine `dc-kit-1.js` · `gen-3.js` · animation `anim-c01-1.js`
 - แผนที่: `drug-city/maptab.html` · TPAT1 `map/p1.html` · Mind map `mm-data-dc-1.js` · Cognitive map `cog-data-dc-1.js`
 - ป้ายเวอร์ชัน: `.ver` ใน `index.html`, `sim.html`, `boss.html` และ `VER` ใน `dc-kit-1.js` · แก้แล้ว bump `VERSION` ใน `drug-city/sw.js`
+
+## Drug Stems 01–08 (slide-study-hub)
+
+hub 8 บทที่สร้างจาก Drug Detective (66 stem) + ข้อมูลเสริมเภสัชวิทยา · 7 แท็บ (ดู · Explore · Tutor · แผนที่ · สอบ · Sim · Boss) พร้อม XP/level
+
+เปิดใช้งาน: https://phisanuwatspy.github.io/bio-cards/drug-hub/
