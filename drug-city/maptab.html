@@ -36,12 +36,12 @@ iframe[hidden]{display:none}
 </div>
 <script>
 (function(){
-const PAL={"c01":"#B0480F","c02":"#0F766E","c03":"#6B4FA0","c04":"#9A5B12","c05":"#2F62AE"};
+const PAL={"c01":"#B0480F","c02":"#0F766E","c03":"#6B4FA0","c04":"#9A5B12","c05":"#2F62AE","c06":"#B03A6A"};
 const q=new URLSearchParams(location.search);
 const c=(q.get("c")||"c01").toLowerCase(),lec=+(q.get("lec")||(+c.slice(1)));
 document.documentElement.style.setProperty("--a",PAL[c]||"#1E2A5A");
 const ls={get(k){try{return localStorage.getItem(k)}catch(e){return null}},set(k,v){try{localStorage.setItem(k,v)}catch(e){}}};
-const SRC={tpat:"map/p"+lec+".html?v=5",mind:"mind.html?v=5&c="+c,cog:"cog.html?v=5&c="+c};
+const SRC={tpat:"map/p"+lec+".html?v=6",mind:"mind.html?v=6&c="+c,cog:"cog.html?v=6&c="+c};
 const frames={},stage=document.getElementById("stage"),btns=[...document.querySelectorAll(".seg button")];
 let sub=q.get("s")||ls.get("dcity-map-sub")||"tpat";if(!SRC[sub])sub="tpat";
 function show(s){sub=s;ls.set("dcity-map-sub",s);

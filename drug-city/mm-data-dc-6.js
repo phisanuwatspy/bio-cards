@@ -217,3 +217,45 @@ MM.c05={root:"Respiratory drugs",b:[
 ["ชื่อยา","01–20",[
  ["Stem",[["-terol","β₂ agonist"],["-tropium","antimuscarinic"],["-sonide","ICS"],["-lukast","LTRA"],["-phylline","xanthine"]]],
  ["กับดัก",[["Dextromethorphan","ไม่ใช่ opioid"],["Codeine","opioid prodrug"]]]]]]};
+MM.c06={root:"Cardiovascular drugs",b:[
+["ความดันเลือด","01–20",[
+ ["สามส่วน",[["BP","CO × SVR"],["ปั๊ม","β-blocker · verapamil"],["ท่อ","amlodipine · nifedipine"],["ปริมาตร","diuretic"]]],
+ ["RAAS",[["ACE","ACEi ปิด"],["AT₁","ARB ปิด"],["Aldosterone","spironolactone ปิด"],["ห้าม","ACEi + ARB"]]]]],
+["Aspirin","01",[
+ ["กลไก",[["COX-1","acetylate ถาวร"],["TXA₂","หยุด 7–10 วัน"],["เกล็ดเลือด","ไม่มี nucleus"]]],
+ ["ใช้",[["Secondary prevention","75–100 mg"],["ACS","เคี้ยว 150–300 mg"]]],
+ ["ระวัง",[["GI bleed","ADR หลัก"],["เด็ก < 16 ปี","Reye's"],["Ibuprofen","บังฤทธิ์"]]]]],
+["Statin","02",[
+ ["กลไก",[["HMG-CoA reductase","ปิด"],["LDL receptor","เพิ่ม"],["LDL","ลด 30–50%"]]],
+ ["ADR",[["Myalgia","→ rhabdomyolysis"],["CK","ตรวจเมื่อปวด"],["ALT","สูงได้"]]],
+ ["ยาตีกัน",[["Clarithromycin","CYP3A4"],["Gemfibrozil","ห้ามคู่"]]]]],
+["Loop diuretic","03",[
+ ["กลไก",[["NKCC2","thick ascending limb"],["แรงที่สุด","Na⁺ ~25%"]]],
+ ["ADR",[["K⁺ Mg²⁺","ต่ำ"],["หู","IV เร็ว"],["Ca²⁺","เสีย"]]],
+ ["ใช้",[["Pulmonary edema","40–80 mg IV"],["HF","ลดบวม"]]]]],
+["Thiazide","04–05",[
+ ["กลไก",[["NCC","distal tubule"],["Ca²⁺","เก็บคืน"]]],
+ ["Hyper",[["Glucose","↑"],["Uric acid","↑ gout"],["Lipid","↑"]]],
+ ["Hypo",[["K⁺","↓"],["Na⁺","↓"],["Chlorthalidone","t½ 40–60 h · K⁺ ↓ มากกว่า"]]]]],
+["Spironolactone","06",[
+ ["กลไก",[["Aldosterone","ปิด receptor"],["K⁺","เก็บ"]]],
+ ["ใช้",[["HFrEF","RALES"],["Ascites","ตับแข็ง"]]],
+ ["ระวัง",[["K⁺ > 5","ห้ามเริ่ม"],["eGFR < 30","ห้าม"],["เต้านมโต","eplerenone แทน"]]]]],
+["ACEi","07–09",[
+ ["กลไก",[["ACE","ปิด"],["Bradykinin","สะสม"]]],
+ ["ADR",[["ไอแห้ง","เปลี่ยนเป็น ARB"],["Angioedema","ห้ามใช้อีก"],["Creatinine","ขึ้นได้ ≤ 30%"]]],
+ ["ตัวยา",[["Enalapril","prodrug"],["Lisinopril","ออกฤทธิ์เอง"],["Ramipril","HOPE"]]]]],
+["ARB","10–12",[
+ ["กลไก",[["AT₁","ปิดโดยตรง"],["Bradykinin","ปกติ → ไม่ไอ"]]],
+ ["ตัวยา",[["Losartan","ลด uric acid"],["Valsartan","ARNI"],["Telmisartan","t½ 24 h"]]],
+ ["ระวัง",[["ตั้งครรภ์","ห้าม"],["ARNI","เว้น 36 h จาก ACEi"]]]]],
+["β-blocker","13–16",[
+ ["ตัวยา",[["Atenolol","ขับไต"],["Metoprolol","CYP2D6"],["Bisoprolol","β₁ สูงสุด"],["Carvedilol","β + α₁"]]],
+ ["HFrEF",[["พิสูจน์แล้ว","bisoprolol · carvedilol"],["Metoprolol","ชนิด succinate"],["วิธีเพิ่ม","เท่าตัวทุก 2 สัปดาห์"]]],
+ ["ระวัง",[["หยุดทันที","rebound"],["+ verapamil","heart block"],["เบาหวาน","บังอาการ"]]]]],
+["CCB","17–20",[
+ ["DHP",[["Amlodipine","ข้อเท้าบวม"],["Nifedipine IR","ห้ามอมใต้ลิ้น"]]],
+ ["Non-DHP",[["Diltiazem","คุมอัตรา AF"],["Verapamil","ท้องผูก · digoxin ↑"],["HFrEF","ห้าม"]]]]],
+["ชื่อยา","01–20",[
+ ["Stem",[["-pril","ACEi"],["-sartan","ARB"],["-olol","β-blocker"],["-dipine","DHP CCB"],["-vastatin","statin"]]],
+ ["กับดัก",[["Verapamil","CCB ไม่ลงท้าย -dipine"],["Chlorthalidone","thiazide-like"]]]]]]};
