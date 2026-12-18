@@ -1,0 +1,191 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>DRUG CITY · Sim Lab</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Thai+Looped:wght@400;500;600;700&family=IBM+Plex+Mono:wght@500;600&display=swap">
+<style>
+:root{--bg:#F4F2EE;--surface:#FFFFFF;--ink:#1B2233;--muted:#5E6678;--line:#E2DED6;--soft:#EFECE6;--a:#9A5B12;--ok:#1C7F46;--okBg:#E3F3E9;--bad:#B4322A;--badBg:#FBE6E4;--ease:cubic-bezier(.22,1,.36,1);--mono:"IBM Plex Mono",ui-monospace,Menlo,monospace}
+*{box-sizing:border-box}
+html,body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.5 "IBM Plex Sans Thai Looped",system-ui,sans-serif;-webkit-text-size-adjust:100%}
+button{font:inherit;color:inherit}
+[hidden]{display:none!important}
+.wrap{max-width:1180px;margin:0 auto;padding:16px 16px 40px;position:relative}
+.ver{position:absolute;top:8px;right:16px;font-size:11px;color:var(--muted);opacity:.75}
+.hd{display:flex;flex-wrap:wrap;align-items:flex-end;gap:10px 18px;margin:6px 0 14px}
+.hd .eb{font:600 11.5px/1 var(--mono);letter-spacing:.12em;text-transform:uppercase;color:var(--a)}
+.hd h1{margin:4px 0 0;font-size:clamp(21px,3vw,28px);line-height:1.2}
+.hd p{margin:2px 0 0;color:var(--muted);font-size:14px}
+.seg{display:inline-flex;gap:4px;padding:4px;border-radius:14px;background:var(--soft);margin-left:auto;max-width:100%;overflow-x:auto}
+.seg button{border:0;background:transparent;padding:8px 14px;border-radius:10px;font-weight:600;color:var(--muted);cursor:pointer;white-space:nowrap}
+.seg button[aria-selected=true]{background:var(--surface);color:var(--a);box-shadow:0 1px 4px rgba(0,0,0,.08)}
+.lab{display:grid;grid-template-columns:minmax(0,1.55fr) minmax(280px,1fr);gap:14px;align-items:start}
+@media (max-width:860px){.lab{grid-template-columns:1fr}.seg{margin-left:0}}
+.card{background:var(--surface);border:1px solid var(--line);border-radius:20px;padding:14px;box-shadow:0 18px 40px -34px rgba(27,34,51,.5)}
+.stage{position:relative;border-radius:16px;overflow:hidden;background:radial-gradient(120% 120% at 20% 10%,#1d2750 0%,#121836 60%,#0b1026 100%);aspect-ratio:16/10;touch-action:none;user-select:none;-webkit-user-select:none}
+.stage svg,.stage canvas{position:absolute;inset:0;width:100%;height:100%;display:block}
+.stage .tag{position:absolute;right:12px;top:10px;font:600 11px/1 var(--mono);letter-spacing:.1em;color:#cdd3f5;background:rgba(255,255,255,.08);padding:6px 9px;border-radius:8px}
+.big{display:flex;flex-wrap:wrap;gap:6px;margin-top:10px;min-height:30px}
+.pill{display:inline-flex;align-items:center;gap:6px;padding:5px 10px;border-radius:999px;background:rgba(10,14,34,.72);color:#fff;font-size:13px;backdrop-filter:blur(4px)}
+.pill b{font-family:var(--mono);font-weight:600}
+.pill.ok{background:rgba(28,127,70,.85)}.pill.bad{background:rgba(180,50,42,.88)}.pill.warn{background:rgba(200,130,10,.9)}
+.side{display:grid;gap:12px}
+.ctl h3,.mis h3,.why h3{margin:0 0 8px;font-size:15px}
+.row{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.sl{display:grid;grid-template-columns:118px minmax(0,1fr) 46px;gap:8px;align-items:center;margin:6px 0;font-size:14px}
+.sl label{font-weight:600}
+.sl output{font:600 13px var(--mono);text-align:right;color:var(--a)}
+input[type=range]{width:100%;accent-color:var(--a);height:28px}
+.btn{border:1.5px solid var(--line);background:var(--surface);border-radius:12px;padding:8px 12px;font-weight:600;cursor:pointer;transition:border-color .2s,background .2s,transform .12s;min-height:40px}
+.btn:hover{border-color:var(--a)}.btn:active{transform:scale(.97)}
+.btn.pri{background:var(--a);border-color:var(--a);color:#fff}
+.btn[aria-pressed=true]{background:color-mix(in srgb,var(--a) 14%,#fff);border-color:var(--a);color:color-mix(in srgb,var(--a) 85%,#000)}
+.btn:focus-visible,.seg button:focus-visible{outline:2px solid var(--a);outline-offset:2px}
+.chips{display:flex;flex-wrap:wrap;gap:6px}
+.chip{border:1.5px solid var(--line);background:#fff;border-radius:999px;padding:6px 12px;font-size:13.5px;font-weight:600;cursor:pointer}
+.chip[aria-pressed=true]{border-color:var(--a);background:color-mix(in srgb,var(--a) 12%,#fff);color:color-mix(in srgb,var(--a) 85%,#000)}
+.mis ol{margin:0;padding:0;list-style:none;display:grid;gap:6px}
+.mis li{display:flex;gap:10px;align-items:flex-start;padding:8px 10px;border-radius:12px;background:var(--soft);font-size:14px;line-height:1.45;transition:background .3s}
+.mis li i{flex:none;display:grid;place-items:center;width:24px;height:24px;border-radius:50%;border:2px solid var(--line);font-style:normal;font-size:13px;background:#fff}
+.mis li.done{background:var(--okBg)}.mis li.done i{background:var(--ok);border-color:var(--ok);color:#fff}
+.mis .xp{margin-top:8px;font-size:13px;color:var(--muted)}
+.why{font-size:14px;line-height:1.6}
+.why p{margin:0 0 6px}.why .src{font-size:12px;color:var(--muted)}
+.fb{min-height:24px;font-size:14px;margin-top:6px}
+.fb.ok{color:var(--ok)}.fb.bad{color:var(--bad)}
+.shake{animation:shk .45s}
+@keyframes shk{20%{transform:translateX(-6px)}40%{transform:translateX(6px)}60%{transform:translateX(-4px)}80%{transform:translateX(4px)}}
+.burst{position:fixed;inset:0;pointer-events:none;z-index:50}
+.toastx{position:fixed;left:50%;bottom:24px;transform:translateX(-50%);z-index:60;background:#1B2233;color:#fff;padding:10px 16px;border-radius:14px;font-size:14px;box-shadow:0 16px 30px -12px rgba(0,0,0,.45);animation:tin .35s var(--ease)}
+@keyframes tin{from{opacity:0;transform:translate(-50%,10px)}}
+.wells{display:grid;grid-template-columns:repeat(4,1fr);gap:8px}
+.reagent{display:grid;gap:4px;justify-items:center;padding:8px 4px;border-radius:12px;border:1.5px dashed var(--line);background:#fff;cursor:pointer;font-size:13px;font-weight:600}
+.reagent[disabled]{opacity:.5;cursor:default}
+.legend{font-size:12.5px;color:var(--muted)}
+@media (prefers-reduced-motion:reduce){*{animation-duration:.01ms!important;transition-duration:.01ms!important}}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <span class="ver" id="ver">V.18 ธ.ค.</span>
+  <div class="hd">
+    <div><div class="eb" id="eb">SIM LAB</div><h1 id="h1"></h1><p id="hp"></p></div>
+    <div class="seg" id="seg" role="tablist" aria-label="เลือก simulator"></div>
+  </div>
+  <div class="lab">
+    <div class="card"><div class="stage" id="stage"></div><div id="pillbox"></div><div class="fb" id="fb" aria-live="polite"></div></div>
+    <div class="side">
+      <div class="card ctl" id="ctl"></div>
+      <div class="card mis"><h3>🎯 ภารกิจ</h3><ol id="mis"></ol><div class="xp" id="xp"></div></div>
+      <div class="card why" id="why"></div>
+    </div>
+  </div>
+</div>
+<script>
+(function(){
+"use strict";
+const q=new URLSearchParams(location.search);
+const CID=(q.get("c")||"c01").toLowerCase();
+const ACC={c01:"#B0480F"};
+document.documentElement.style.setProperty("--a",ACC[CID]||"#B0480F");
+const $=id=>document.getElementById(id);
+const LS={get(k,d){try{const v=localStorage.getItem(k);return v==null?d:JSON.parse(v)}catch(e){return d}},set(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}}};
+const NS="http://www.w3.org/2000/svg";
+const el=(t,a,p)=>{const e=document.createElementNS(NS,t);if(a)for(const k in a)e.setAttribute(k,a[k]);if(p)p.appendChild(e);return e;};
+const clamp=(v,a,b)=>Math.max(a,Math.min(b,v));
+const rnd=(a,b)=>a+Math.random()*(b-a);
+let raf=0,stopFns=[];
+function loop(fn){let last=performance.now();const tick=t=>{const dt=Math.min(.05,(t-last)/1000);last=t;fn(dt,t);raf=requestAnimationFrame(tick);};raf=requestAnimationFrame(tick);}
+function stop(){cancelAnimationFrame(raf);raf=0;stopFns.forEach(f=>{try{f()}catch(e){}});stopFns=[];}
+function toast(m){const t=document.createElement("div");t.className="toastx";t.textContent=m;document.body.appendChild(t);setTimeout(()=>t.remove(),2600);}
+function confetti(){if(matchMedia("(prefers-reduced-motion: reduce)").matches)return;const c=document.createElement("canvas");c.className="burst";c.width=innerWidth;c.height=innerHeight;document.body.appendChild(c);const x=c.getContext("2d");const P=[...Array(110)].map(()=>({x:innerWidth/2,y:innerHeight*.45,vx:rnd(-7,7),vy:rnd(-11,-3),r:rnd(3,6),c:["#FFCF4A","#FF7EB6","#5AA9FF","#3DDC97",ACC[CID]][Math.floor(rnd(0,5))],a:rnd(0,6)}));let n=0;(function f(){x.clearRect(0,0,c.width,c.height);P.forEach(p=>{p.x+=p.vx;p.y+=p.vy;p.vy+=.32;p.a+=.2;x.save();x.translate(p.x,p.y);x.rotate(p.a);x.fillStyle=p.c;x.fillRect(-p.r,-p.r/2,p.r*2,p.r);x.restore();});if(++n<90)requestAnimationFrame(f);else c.remove();})();}
+function beep(f=880,d=.12,type="sine",v=.06){try{const A=beep.ac||(beep.ac=new (window.AudioContext||window.webkitAudioContext)());if(A.state==="suspended")A.resume();const o=A.createOscillator(),g=A.createGain();o.type=type;o.frequency.value=f;g.gain.setValueAtTime(v,A.currentTime);g.gain.exponentialRampToValueAtTime(.0001,A.currentTime+d);o.connect(g).connect(A.destination);o.start();o.stop(A.currentTime+d);}catch(e){}}
+/* ---------- missions + XP ---------- */
+const MK="dcity-sim-"+CID;
+let MS=LS.get(MK,{});
+let curSim=null;
+function renderMissions(){const s=curSim;$("mis").innerHTML=s.missions.map((m,i)=>`<li class="${MS[s.id+"|"+i]?"done":""}"><i>${MS[s.id+"|"+i]?"✓":i+1}</i><span>${m}</span></li>`).join("");
+  const all=SIMS[CID].reduce((a,x)=>a+x.missions.length,0),done=Object.keys(MS).length;$("xp").textContent=`ทำแล้ว ${done}/${all} ภารกิจในบทนี้ · ภารกิจละ +25 XP`;}
+function complete(i){const k=curSim.id+"|"+i;if(MS[k])return;MS[k]=Date.now();LS.set(MK,MS);renderMissions();confetti();beep(660,.1);setTimeout(()=>beep(990,.18),110);toast("🎯 ภารกิจสำเร็จ! +25 XP");
+  try{const ev=LS.get("dcity-xplog",[]);ev.push({t:Date.now(),k:"sim",c:CID,x:25});LS.set("dcity-xplog",ev.slice(-400));}catch(e){}}
+function fb(m,ok){const f=$("fb");f.textContent=m||"";f.className="fb"+(ok===true?" ok":ok===false?" bad":"");}
+function why(html,src){$("why").innerHTML=`<h3>💡 สิ่งที่กำลังเห็น</h3>${html}<p class="src">${src}</p>`;}
+/* ================= SIMS ================= */
+const SIMS={c01:[]};
+/* ---------- c01 A: เลือกยาแก้ปวดตามผู้ป่วย ---------- */
+SIMS.c01.push({id:"pick",name:"เลือกยาแก้ปวด",sub:"ตั้งค่าผู้ป่วย แล้วเลือกยา ดูว่าอวัยวะไหนเสี่ยง (ตัวเลขเป็นแบบจำลองเพื่อเปรียบเทียบ)",
+missions:["ผู้ป่วยสงสัย dengue: เลือกยาที่ไม่มีคำเตือนสีแดง","เคยเป็นแผลในกระเพาะ + กิน aspirin ขนาดต่ำ: ทำให้ลดอักเสบได้ ≥ 60% และ GI risk < 35%","เปิด ACEi/ARB + diuretic + ขาดน้ำ แล้วเลือก NSAID ให้เห็นคำเตือน triple whammy"],
+mount(){const st=$("stage");st.innerHTML=`<svg viewBox="0 0 800 500" id="sv"></svg><span class="tag">PATIENT</span><div class="big" id="pills"></div>`;
+ const sv=$("sv");
+ el("path",{d:"M300 70 a50 50 0 1 1 100 0 a50 50 0 1 1 -100 0 M290 140 Q350 118 410 140 L440 300 Q350 320 260 300Z M280 300 L270 470 M420 300 L430 470 M290 150 L220 300 M410 150 L480 300",fill:"#24336e",stroke:"#4a5fb0","stroke-width":6,"stroke-linejoin":"round","stroke-linecap":"round"},sv);
+ const ORG={heart:[372,175,"หัวใจ"],stomach:[328,220,"กระเพาะ"],kidney:[386,262,"ไต"],joint:[430,440,"ข้อเข่า"],lung:[322,165,"หลอดลม"]};
+ const G={};Object.entries(ORG).forEach(([k,[x,y,l]])=>{const g=el("g",{},sv);G[k]={c:el("circle",{cx:x,cy:y,r:22,fill:"#3ddc97",stroke:"#141a36","stroke-width":3},g)};const t=el("text",{x:k==="lung"?x-34:x+34,y:y+5,fill:"#fff","font-size":24,"font-weight":600,"text-anchor":k==="lung"?"end":"start"},g);t.textContent=l;});
+ const bars=el("g",{transform:"translate(500,70)"},sv);const M=[["pain","ลดปวด","#5aa9ff"],["infl","ลดอักเสบ","#3ddc97"],["gi","GI risk","#ff6b6b"],["kid","Kidney risk","#ff9f43"],["cv","CV risk","#c86bff"]];
+ const BR={};M.forEach(([k,l,c],i)=>{const y=i*76;const t=el("text",{x:0,y:y,fill:"#cdd3f5","font-size":24,"font-weight":600},bars);t.textContent=l;el("rect",{x:0,y:y+10,width:200,height:26,rx:13,fill:"rgba(255,255,255,.1)"},bars);BR[k]=el("rect",{x:0,y:y+10,width:0,height:26,rx:13,fill:c},bars);BR[k+"t"]=el("text",{x:208,y:y+32,fill:"#fff","font-size":22,"font-weight":700},bars);});
+ const D={para:["Paracetamol",55,10,5,5,5],ibu:["Ibuprofen",70,70,45,45,30],nap:["Naproxen",75,75,55,45,20],dic:["Diclofenac",80,80,45,45,60],cel:["Celecoxib",70,70,15,40,50],eto:["Etoricoxib",75,75,15,45,55]};
+ const TG=[["gi","เคย peptic ulcer"],["asp","กิน aspirin ขนาดต่ำ"],["ppi","+ PPI"],["ckd","ACEi/ARB + diuretic + ขาดน้ำ"],["cv","เคย MI/stroke"],["htn","BP คุมไม่ได้"],["den","สงสัย dengue"],["preg","ท้อง ≥ 20 wk"]];
+ const S={d:"ibu"};TG.forEach(([k])=>S[k]=false);
+ $("ctl").innerHTML=`<h3>ผู้ป่วย</h3><div class="chips" id="tg">${TG.map(([k,l])=>`<button class="chip" data-k="${k}" aria-pressed="false">${l}</button>`).join("")}</div><h3 style="margin-top:12px">ยา</h3><div class="chips" id="dr">${Object.entries(D).map(([k,v])=>`<button class="chip" data-k="${k}" aria-pressed="${k===S.d}">${v[0]}</button>`).join("")}</div>`;
+ why(`<p><b>COX-1</b> ดูแลกระเพาะและ platelet · <b>COX-2</b> ทำอักเสบ แต่หลอดเลือดและไตก็ใช้ · ยิ่งกด COX-1 มาก กระเพาะยิ่งเสี่ยง · ยิ่งเอนไปทาง COX-2 หัวใจยิ่งเสี่ยง</p><p class="legend">ค่าเป็นแบบจำลองให้เห็นทิศทาง ไม่ใช่ตัวเลขทางคลินิก</p>`,"ที่มา: DRUG CITY Animated · 01–10");
+ function calc(){const d=D[S.d],isN=S.d!=="para",cox=S.d==="cel"||S.d==="eto";let [n,pain,infl,gi,kid,cv]=d;const W=[];
+  if(S.gi)gi*=1.6;if(S.asp){gi+=15;if(S.d==="ibu")W.push(["warn","Ibuprofen บังฤทธิ์ antiplatelet ของ aspirin → กิน aspirin ก่อน ≥ 30 นาที"]);if(cox)W.push(["warn","Coxib ไม่มีฤทธิ์ antiplatelet → ต้องกิน aspirin ต่อ"]);}
+  if(S.ppi)gi*=.5;if(S.ckd&&isN){kid=Math.min(100,kid+45);W.push(["bad","Triple whammy: NSAID + ACEi/ARB + diuretic → AKI · ตรวจ creatinine และ K⁺"]);}
+  if(S.cv){cv*=1.6;if(S.d==="dic"||cox)W.push(["bad","เคย MI/stroke: เลี่ยง "+n]);}
+  if(S.htn&&S.d==="eto")W.push(["bad","Etoricoxib ห้ามใช้ในความดันที่คุมไม่ได้"]);
+  if(S.den&&isN)W.push(["bad","สงสัย dengue: NSAID กวน platelet เสี่ยงเลือดออก → ใช้ paracetamol"]);
+  if(S.preg&&isN)W.push(["bad","ท้อง ≥ 20 wk: ห้าม NSAID (oligohydramnios · ductus ปิดก่อนเวลา)"]);
+  return {n,pain,infl,gi:Math.min(100,gi),kid,cv:Math.min(100,cv),W};}
+ function draw(){const r=calc();["pain","infl","gi","kid","cv"].forEach(k=>{BR[k].setAttribute("width",(r[k]*2).toFixed(0));BR[k+"t"].textContent=Math.round(r[k])+"%";});
+  const col=v=>v<30?"#3ddc97":v<55?"#ffcf4a":"#ff6b6b";G.stomach.c.setAttribute("fill",col(r.gi));G.kidney.c.setAttribute("fill",col(r.kid));G.heart.c.setAttribute("fill",col(r.cv));G.joint.c.setAttribute("fill",r.infl>50?"#3ddc97":"#ff9f43");G.lung.c.setAttribute("fill",S.d==="para"?"#3ddc97":"#ffcf4a");
+  const bad=r.W.filter(w=>w[0]==="bad");$("pills").innerHTML=`<span class="pill"><b>${r.n}</b></span>${r.W.length?r.W.map(w=>`<span class="pill ${w[0]}">${w[1]}</span>`).join(""):'<span class="pill ok">ไม่มีคำเตือน</span>'}`;
+  if(S.den&&!bad.length)complete(0);
+  if(S.gi&&S.asp&&r.infl>=60&&r.gi<35)complete(1);
+  if(S.ckd&&r.W.some(w=>w[1].startsWith("Triple")))complete(2);}
+ $("tg").onclick=e=>{const b=e.target.closest(".chip");if(!b)return;S[b.dataset.k]=!S[b.dataset.k];b.setAttribute("aria-pressed",String(S[b.dataset.k]));draw();};
+ $("dr").onclick=e=>{const b=e.target.closest(".chip");if(!b)return;S.d=b.dataset.k;$("dr").querySelectorAll(".chip").forEach(x=>x.setAttribute("aria-pressed",String(x===b)));draw();};
+ draw();}
+});
+/* ---------- c01 B: Gout urate lab ---------- */
+SIMS.c01.push({id:"gout",name:"ลด urate 1 ปี",sub:"ปรับ allopurinol ทีละขั้น ดู urate และ flare ตลอด 52 สัปดาห์ (แบบจำลอง)",
+missions:["ตรวจ HLA-B*58:01 ก่อนเริ่ม allopurinol","ทำให้ urate ต่ำกว่า 6 mg/dL","ผ่าน 52 สัปดาห์โดยไม่มี flare"],
+mount(){const st=$("stage");st.innerHTML=`<svg viewBox="0 0 800 500" id="sv"></svg><span class="tag">URATE · 52 WEEKS</span><div class="big" id="pills"></div>`;
+ const sv=$("sv");const X=w=>78+w*13.2,Yv=u=>440-(u-2)*42;
+ for(let u=3;u<=11;u++){el("line",{x1:78,x2:770,y1:Yv(u),y2:Yv(u),stroke:"rgba(255,255,255,.08)"},sv);const t=el("text",{x:66,y:Yv(u)+7,fill:"#aab2da","font-size":20,"text-anchor":"end"},sv);t.textContent=u;}
+ el("line",{x1:78,x2:770,y1:Yv(6),y2:Yv(6),stroke:"#3ddc97","stroke-width":2.5,"stroke-dasharray":"8 6"},sv);const tt=el("text",{x:766,y:Yv(6)-8,fill:"#3ddc97","font-size":22,"font-weight":700,"text-anchor":"end"},sv);tt.textContent="เป้า < 6 mg/dL";
+ const lab=el("text",{x:70,y:40,fill:"#cdd3f5","font-size":22},sv);lab.textContent="urate (mg/dL)";
+ [0,13,26,39,52].forEach(w=>{const t=el("text",{x:X(w),y:470,fill:"#aab2da","font-size":20,"text-anchor":"middle"},sv);t.textContent=w+" wk";});
+ const line=el("path",{d:"",stroke:"#ffcf4a","stroke-width":4,fill:"none","stroke-linejoin":"round"},sv);const fl=el("g",{},sv);
+ const S={w:0,u:9.5,dose:0,col:false,hla:null,pts:[],flares:0,run:false,ul:false,warned:false};
+ $("ctl").innerHTML=`<h3>ก่อนเริ่มยา</h3><div class="row"><button class="btn" id="hla">ตรวจ HLA-B*58:01</button></div><h3 style="margin-top:12px">Allopurinol</h3><div class="sl"><label for="ds">ขนาดต่อวัน</label><input type="range" id="ds" min="0" max="800" step="100" value="0"><output id="od">0</output></div><div class="row"><button class="btn" id="col" aria-pressed="false">Colchicine กัน flare</button><button class="btn pri" id="go">▶ เดินเวลา</button><button class="btn" id="rs">↺ เริ่มใหม่</button></div>`;
+ why(`<p>Allopurinol เริ่ม <b>100 mg</b> แล้วเพิ่มทีละ 100 mg ทุก 2–4 สัปดาห์จน urate <b>&lt; 6 mg/dL</b> · urate ลดเร็ว crystal หลุด → <b>flare</b> จึงให้ colchicine กันช่วงแรก · ต้องตรวจ <b>HLA-B*58:01</b> ก่อน</p><p class="legend">ผู้ป่วยในแบบจำลองผล HLA เป็นลบ · ความแรงต่อ mg และโอกาส flare เป็นค่าสมมติ</p>`,"ที่มา: DRUG CITY Animated · 14–15");
+ const reset=()=>{Object.assign(S,{w:0,u:9.5,dose:0,col:false,hla:null,pts:[[0,9.5]],flares:0,run:false,warned:false});$("ds").value=0;$("od").textContent=0;$("col").setAttribute("aria-pressed","false");$("go").textContent="▶ เดินเวลา";fl.innerHTML="";paint();fb("");};
+ const paint=()=>{line.setAttribute("d",S.pts.map((p,i)=>(i?"L":"M")+X(p[0]).toFixed(1)+" "+Yv(p[1]).toFixed(1)).join(" "));
+  $("pills").innerHTML=`<span class="pill">สัปดาห์ <b>${Math.floor(S.w)}</b></span><span class="pill ${S.u<6?"ok":"warn"}">urate <b>${S.u.toFixed(1)}</b></span><span class="pill">allopurinol <b>${S.dose} mg</b></span><span class="pill ${S.flares?"bad":"ok"}">flare <b>${S.flares}</b></span><span class="pill">HLA <b>${S.hla==null?"ยังไม่ตรวจ":"ลบ"}</b></span>`;};
+ $("hla").onclick=()=>{S.hla=false;fb("ผล HLA-B*58:01: ลบ → เริ่ม allopurinol ได้",true);if(!S.dose)complete(0);paint();};
+ $("ds").oninput=e=>{const v=+e.target.value;$("od").textContent=v;if(v>0&&S.hla==null&&!S.warned){S.warned=true;fb("ยังไม่ได้ตรวจ HLA-B*58:01 · คนไทยเสี่ยง SJS/TEN ต้องตรวจก่อนเริ่มยา",false);}if(v-S.dose>200)fb("เพิ่มขนาดเร็วเกินไป urate จะลดเร็วจน flare ได้ · ควรเพิ่มทีละ 100 mg",false);S.dose=v;paint();};
+ $("col").onclick=e=>{S.col=!S.col;e.currentTarget.setAttribute("aria-pressed",String(S.col));};
+ $("go").onclick=()=>{if(S.w>=52){reset();return;}S.run=!S.run;$("go").textContent=S.run?"⏸ หยุด":"▶ เดินเวลา";};
+ $("rs").onclick=reset;reset();
+ let acc=0;loop(dt=>{if(!S.run)return;acc+=dt;if(acc<.12)return;const step=acc/.12*.25;acc=0;
+  const tgt=Math.max(3,9.5-S.dose/100*0.9),prev=S.u;S.u+= (tgt-S.u)*(1-Math.exp(-step/3));S.w+=step;S.pts.push([S.w,S.u]);
+  const fall=(prev-S.u)/step;if(fall>0.05&&!S.col&&Math.random()<fall*step*0.9){S.flares++;const g=el("g",{},fl);el("circle",{cx:X(S.w),cy:Yv(S.u),r:11,fill:"#ff6b6b",stroke:"#141a36","stroke-width":2},g);const t=el("text",{x:X(S.w),y:Yv(S.u)-16,fill:"#ff9fb4","font-size":20,"font-weight":700,"text-anchor":"middle"},g);t.textContent="flare";beep(200,.2,"sawtooth");fb("Flare! urate ลดเร็วโดยไม่มียากัน",false);}
+  if(S.u<6&&S.hla===false)complete(1);
+  if(S.w>=52){S.w=52;S.run=false;$("go").textContent="↺ เริ่มใหม่";if(!S.flares&&S.u<6)complete(2);fb(S.flares?`ครบ 1 ปี flare ${S.flares} ครั้ง · ลองเปิด colchicine และเพิ่มขนาดทีละขั้น`:S.u<6?"ครบ 1 ปีไม่มี flare และ urate ถึงเป้า":"ครบ 1 ปีไม่มี flare แต่ urate ยังไม่ถึงเป้า",!S.flares&&S.u<6);}
+  paint();});}
+});
+/* ================= shell ================= */
+const sims=SIMS[CID]||SIMS.c01;
+const TT={c01:"หมวด 01 · MSK"};
+$("eb").textContent="SIM LAB · "+(TT[CID]||"");
+const seg=$("seg");seg.innerHTML=sims.map((s,i)=>`<button type="button" role="tab" data-i="${i}">${s.name}</button>`).join("");
+function open(i){stop();curSim=sims[i];LS.set("dcity-sim-last-"+CID,i);seg.querySelectorAll("button").forEach((b,k)=>b.setAttribute("aria-selected",String(k===i)));$("h1").textContent=curSim.name;$("hp").textContent=curSim.sub;fb("");$("pillbox").innerHTML="";curSim.mount();const pl=$("pills");if(pl)$("pillbox").appendChild(pl);renderMissions();
+ try{const s=LS.get("dcity-seen-"+CID,{});s.sim=1;LS.set("dcity-seen-"+CID,s);}catch(e){}}
+seg.onclick=e=>{const b=e.target.closest("button");if(b)open(+b.dataset.i);};
+open(Math.min(LS.get("dcity-sim-last-"+CID,0)||0,sims.length-1));
+})();
+</script>
+</body>
+</html>

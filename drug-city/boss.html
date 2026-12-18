@@ -1,0 +1,147 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>DRUG CITY · Boss Battle</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Thai+Looped:wght@400;500;600;700&family=IBM+Plex+Mono:wght@500;600&display=swap">
+<style>
+:root{--a:#9A5B12;--ink:#F4F1FF;--muted:#AEB4DA;--bg1:#0B1026;--bg2:#1A2350;--ok:#3DDC97;--bad:#FF6B6B;--gold:#FFCF4A;--ease:cubic-bezier(.22,1,.36,1)}
+*{box-sizing:border-box}
+html,body{margin:0;min-height:100%;background:radial-gradient(120% 90% at 50% 0%,var(--bg2) 0%,var(--bg1) 70%);color:var(--ink);font:15px/1.5 "IBM Plex Sans Thai Looped",system-ui,sans-serif;-webkit-text-size-adjust:100%}
+button{font:inherit;color:inherit}
+[hidden]{display:none!important}
+.wrap{max-width:860px;margin:0 auto;padding:14px 16px 40px;position:relative}
+.ver{position:absolute;top:8px;right:16px;font-size:11px;color:var(--muted);opacity:.75}
+.arena{position:relative;border-radius:22px;padding:14px 14px 10px;background:linear-gradient(180deg,rgba(255,255,255,.06),rgba(255,255,255,.02));border:1px solid rgba(255,255,255,.1);overflow:hidden}
+.arena::before{content:"";position:absolute;inset:-40%;background:conic-gradient(from 0deg,transparent,color-mix(in srgb,var(--a) 35%,transparent),transparent 30%);animation:spin 14s linear infinite;opacity:.35;pointer-events:none}
+@keyframes spin{to{transform:rotate(1turn)}}
+.top{position:relative;display:flex;align-items:center;gap:12px}
+.bn{font:700 18px/1.2 inherit}.bn small{display:block;font:600 11px/1 "IBM Plex Mono",monospace;letter-spacing:.14em;color:var(--muted);text-transform:uppercase;margin-bottom:4px}
+.hp{flex:1;height:16px;border-radius:999px;background:rgba(255,255,255,.12);overflow:hidden;position:relative;border:1px solid rgba(255,255,255,.15)}
+.hp i{position:absolute;inset:0;width:100%;background:linear-gradient(90deg,#ff3d6e,#ff9f43);transition:width .5s var(--ease)}
+.hp b{position:absolute;inset:0;display:grid;place-items:center;font:600 11px "IBM Plex Mono",monospace}
+.stagebox{position:relative;height:clamp(170px,32vw,250px);display:grid;place-items:center}
+.boss{width:clamp(150px,30vw,220px);height:auto;filter:drop-shadow(0 18px 30px rgba(0,0,0,.5));animation:float 3s ease-in-out infinite}
+@keyframes float{50%{transform:translateY(-10px)}}
+.boss.hit{animation:hit .45s}
+@keyframes hit{20%{transform:translateX(-14px) rotate(-6deg);filter:brightness(2.2)}50%{transform:translateX(10px) rotate(4deg)}}
+.boss.atk{animation:atk .6s}
+@keyframes atk{40%{transform:scale(1.25) translateY(20px)}}
+.boss.dead{animation:die 1.2s forwards}
+@keyframes die{to{transform:scale(.2) rotate(40deg);opacity:0;filter:blur(6px)}}
+.dmg{position:absolute;font:800 30px/1 "IBM Plex Mono",monospace;color:var(--gold);text-shadow:0 3px 0 #000;animation:dmg 1s forwards;pointer-events:none}
+.dmg.crit{color:#ff7eb6;font-size:38px}
+@keyframes dmg{from{transform:translateY(0) scale(.6);opacity:0}20%{opacity:1;transform:translateY(-14px) scale(1.15)}to{transform:translateY(-70px) scale(1);opacity:0}}
+.me{position:relative;display:flex;align-items:center;justify-content:space-between;gap:10px;margin-top:4px}
+.hearts{font-size:22px;letter-spacing:2px}
+.combo{font:700 14px "IBM Plex Mono",monospace;color:var(--gold)}
+.timer{width:44px;height:44px}
+.flash{position:fixed;inset:0;pointer-events:none;background:radial-gradient(circle,transparent 40%,rgba(255,40,60,.55));opacity:0;z-index:30}
+.flash.on{animation:fl .5s}
+@keyframes fl{30%{opacity:1}}
+.shake{animation:shk .45s}
+@keyframes shk{20%{transform:translate(-8px,3px)}40%{transform:translate(8px,-3px)}60%{transform:translate(-6px,2px)}80%{transform:translate(5px,-2px)}}
+.qcard{margin-top:12px;border-radius:20px;background:#fff;color:#1B2233;padding:16px;box-shadow:0 24px 50px -30px #000}
+.qmeta{display:flex;gap:8px;flex-wrap:wrap;font-size:12.5px;color:#5E6678;margin-bottom:6px}
+.qmeta span{padding:2px 8px;border-radius:999px;background:#EFECE6}
+.qt{font-size:17px;font-weight:600;line-height:1.5;margin:0 0 12px}
+.opts{display:grid;gap:8px}
+.opts button{all:unset;box-sizing:border-box;cursor:pointer;display:flex;gap:10px;align-items:flex-start;padding:11px 13px;border-radius:14px;border:1.5px solid #E2DED6;background:#fff;font-size:15px;line-height:1.45;transition:border-color .2s,background .2s,transform .1s}
+.opts button:hover{border-color:var(--a)}
+.opts button:active{transform:scale(.99)}
+.opts button:focus-visible{outline:2px solid var(--a);outline-offset:2px}
+.opts button b{flex:none;display:grid;place-items:center;width:26px;height:26px;border-radius:8px;background:#EFECE6;font-size:13px}
+.opts button.ok{border-color:#1C7F46;background:#E3F3E9}.opts button.ok b{background:#1C7F46;color:#fff}
+.opts button.ng{border-color:#B4322A;background:#FBE6E4}.opts button.ng b{background:#B4322A;color:#fff}
+.opts button[disabled]{cursor:default}
+.ex{margin-top:10px;padding:10px 12px;border-radius:12px;background:#F4F2EE;font-size:14px;line-height:1.55}
+.ex small{color:#5E6678}
+.next{margin-top:10px;width:100%;border:0;border-radius:14px;padding:12px;background:var(--a);color:#fff;font-weight:700;cursor:pointer;min-height:46px}
+.intro,.end{margin-top:12px;border-radius:20px;background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.12);padding:18px;text-align:center}
+.intro h2,.end h2{margin:0 0 6px;font-size:24px}
+.intro p,.end p{margin:4px 0;color:var(--muted)}
+.big{display:inline-block;margin-top:12px;border:0;border-radius:16px;padding:14px 26px;background:linear-gradient(135deg,var(--gold),#ff9f43);color:#1B2233;font-weight:800;font-size:17px;cursor:pointer;box-shadow:0 14px 30px -12px rgba(255,159,67,.8)}
+.big:focus-visible{outline:3px solid #fff;outline-offset:3px}
+.stars{font-size:40px;letter-spacing:6px;margin:6px 0}
+.rev{text-align:left;margin-top:12px;display:grid;gap:8px}
+.rev div{background:#fff;color:#1B2233;border-radius:12px;padding:10px 12px;font-size:14px}
+.rev div b{color:#1C7F46}
+.rules{display:flex;flex-wrap:wrap;justify-content:center;gap:8px;margin-top:10px}
+.rules span{padding:6px 10px;border-radius:999px;background:rgba(255,255,255,.08);font-size:13px}
+canvas.cf{position:fixed;inset:0;pointer-events:none;z-index:40}
+@media (prefers-reduced-motion:reduce){*{animation-duration:.01ms!important;transition-duration:.01ms!important}}
+</style>
+</head>
+<body>
+<div class="flash" id="flash"></div>
+<div class="wrap">
+  <span class="ver">V.18 ธ.ค.</span>
+  <div class="arena" id="arena">
+    <div class="top"><div class="bn"><small id="bk">BOSS</small><span id="bname"></span></div><div class="hp" aria-label="HP บอส"><i id="hpi"></i><b id="hpb"></b></div></div>
+    <div class="stagebox" id="sb"><svg class="boss" id="boss" viewBox="0 0 240 220" aria-hidden="true"></svg></div>
+    <div class="me"><span class="hearts" id="hearts" aria-label="หัวใจ"></span><span class="combo" id="combo"></span><svg class="timer" viewBox="0 0 44 44" aria-hidden="true"><circle cx="22" cy="22" r="18" fill="none" stroke="rgba(255,255,255,.15)" stroke-width="5"/><circle id="tc" cx="22" cy="22" r="18" fill="none" stroke="#FFCF4A" stroke-width="5" stroke-linecap="round" transform="rotate(-90 22 22)" stroke-dasharray="113.1" stroke-dashoffset="0"/><text id="tt" x="22" y="27" text-anchor="middle" font-size="13" font-weight="700" fill="#fff"></text></svg></div>
+  </div>
+  <div class="intro" id="intro"></div>
+  <div id="play" hidden></div>
+  <div class="end" id="end" hidden></div>
+</div>
+<script>window.__noKit=true;</script>
+<script id="dataS"></script>
+<script>
+(function(){
+"use strict";
+const q=new URLSearchParams(location.search),CID=(q.get("c")||"c01").toLowerCase();
+const ACC={c01:"#B0480F"};
+document.documentElement.style.setProperty("--a",ACC[CID]||"#B0480F");
+const $=id=>document.getElementById(id);
+const LS={get(k,d){try{const v=localStorage.getItem(k);return v==null?d:JSON.parse(v)}catch(e){return d}},set(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}}};
+const esc=t=>String(t).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+const BOSS={
+ c01:{n:"Prosta-Dragon",t:"มังกร prostaglandin ผู้พ่นไฟอักเสบ",svg:`<g stroke="#141a36" stroke-width="5"><path d="M40 120 L8 70 L60 92Z M200 120 L232 70 L180 92Z" fill="#ff9f43"/><path d="M70 60 L80 18 L100 52Z M170 60 L160 18 L140 52Z" fill="#ffcf4a"/></g><path d="M40 120 C40 60 80 36 120 36 C160 36 200 60 200 120 C200 176 166 206 120 206 C74 206 40 176 40 120Z" fill="#e8743b" stroke="#141a36" stroke-width="5"/><g fill="#ffb27a" opacity=".7"><circle cx="70" cy="160" r="9"/><circle cx="172" cy="150" r="7"/><circle cx="150" cy="186" r="6"/></g><path d="M100 172 Q120 196 140 172" fill="#ff5a3c" stroke="#141a36" stroke-width="4"/>`}};
+const B=BOSS[CID]||BOSS.c01;
+const face=`<g><ellipse cx="92" cy="105" rx="17" ry="20" fill="#fff" stroke="#141a36" stroke-width="4"/><ellipse cx="148" cy="105" rx="17" ry="20" fill="#fff" stroke="#141a36" stroke-width="4"/><circle id="p1" cx="96" cy="110" r="8" fill="#141a36"/><circle id="p2" cx="152" cy="110" r="8" fill="#141a36"/><path d="M76 82 L106 92M164 82 L134 92" stroke="#141a36" stroke-width="6" stroke-linecap="round"/><path id="mouth" d="M95 150 Q120 135 145 150" stroke="#141a36" stroke-width="6" fill="none" stroke-linecap="round"/></g>`;
+$("boss").innerHTML=B.svg+face;$("bname").textContent=B.n;$("bk").textContent="BOSS · หมวด "+CID.slice(1);
+const s=document.createElement("script");s.src=CID+"-1.js";s.onload=init;s.onerror=()=>{$("intro").innerHTML="<h2>โหลดข้อสอบไม่สำเร็จ</h2><p>ลองเปิดใหม่อีกครั้ง</p>";};document.body.appendChild(s);
+const N=12,TL=20,MAXHP=N*14;
+let Qs=[],qi=0,hp=MAXHP,hearts=3,combo=0,best=0,right=0,timer=0,left=TL,answered=false,miss=[],t0=0;
+const shuffle=a=>{a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]];}return a;};
+let AC=null;function snd(f,d,type="sine",v=.07,slide){try{AC=AC||new (window.AudioContext||window.webkitAudioContext)();if(AC.state==="suspended")AC.resume();const o=AC.createOscillator(),g=AC.createGain();o.type=type;o.frequency.setValueAtTime(f,AC.currentTime);if(slide)o.frequency.exponentialRampToValueAtTime(slide,AC.currentTime+d);g.gain.setValueAtTime(v,AC.currentTime);g.gain.exponentialRampToValueAtTime(.0001,AC.currentTime+d);o.connect(g).connect(AC.destination);o.start();o.stop(AC.currentTime+d);}catch(e){}}
+function paintBar(){$("hpi").style.width=Math.max(0,hp/MAXHP*100)+"%";$("hpb").textContent=Math.max(0,Math.round(hp))+" / "+MAXHP;$("hearts").textContent="❤️".repeat(hearts)+"🖤".repeat(3-hearts);$("combo").textContent=combo>1?`COMBO ×${combo}`:"";}
+function init(){const bank=(window.XK_BANK||[]).filter(x=>x.o&&x.o.length===4);
+ const rec=LS.get("dcity-boss-"+CID,{wins:0,best:0,stars:0});
+ $("intro").innerHTML=`<h2>${esc(B.n)}</h2><p>${esc(B.t)}</p><div class="rules"><span>⚔ ตอบถูก = โจมตี</span><span>⚡ ตอบเร็ว &lt; 7 วิ = คริติคอล</span><span>🔥 ตอบถูกติดกัน = combo</span><span>❤️ ผิด/หมดเวลา = เสียหัวใจ (มี 3)</span><span>⏱ ข้อละ ${TL} วินาที</span></div>${rec.wins?`<p style="margin-top:10px">ชนะแล้ว ${rec.wins} ครั้ง · ดาวสูงสุด ${"★".repeat(rec.stars)}${"☆".repeat(3-rec.stars)}</p>`:""}<button class="big" id="go">⚔ เริ่มสู้ (${N} ข้อ)</button>`;
+ $("go").onclick=()=>{const w=x=>x.t==="app"||x.t==="ana"?2:1;const pool=shuffle(bank);pool.sort((a,b)=>Math.random()*w(b)-Math.random()*w(a));Qs=pool.slice(0,N).map(x=>({...x,ord:shuffle([0,1,2,3])}));start();};
+ paintBar();}
+function start(){qi=0;hp=MAXHP;hearts=3;combo=0;best=0;right=0;miss=[];$("intro").hidden=true;$("end").hidden=true;$("play").hidden=false;$("boss").classList.remove("dead");paintBar();snd(220,.5,"sawtooth",.05,440);show();}
+function show(){answered=false;const Q=Qs[qi];left=TL;t0=performance.now();
+ $("play").innerHTML=`<div class="qcard"><div class="qmeta"><span>ข้อ ${qi+1}/${N}</span><span>${esc(Q.sec)}</span><span>${{rec:"จำ",ana:"วิเคราะห์",app:"ประยุกต์"}[Q.t]||""}</span></div><p class="qt">${esc(Q.q)}</p><div class="opts">${Q.ord.map((o,k)=>`<button type="button" data-o="${o}"><b>${"กขคง"[k]}</b><span>${esc(Q.o[o])}</span></button>`).join("")}</div><div id="ex"></div></div>`;
+ $("play").querySelectorAll(".opts button").forEach(b=>b.onclick=()=>answer(+b.dataset.o));
+ clearInterval(timer);timer=setInterval(()=>{left=TL-(performance.now()-t0)/1000;const f=Math.max(0,left/TL);$("tc").setAttribute("stroke-dashoffset",(113.1*(1-f)).toFixed(1));$("tc").setAttribute("stroke",left<6?"#FF6B6B":"#FFCF4A");$("tt").textContent=Math.max(0,Math.ceil(left));if(left<=0){clearInterval(timer);answer(-1);}},100);}
+function dmgPop(v,crit){const d=document.createElement("div");d.className="dmg"+(crit?" crit":"");d.textContent=(crit?"CRIT! −":"−")+v;const sb=$("sb");d.style.left=(40+Math.random()*20)+"%";d.style.top="30%";sb.appendChild(d);setTimeout(()=>d.remove(),1000);}
+function answer(o){if(answered)return;answered=true;clearInterval(timer);const Q=Qs[qi],ok=o===Q.a,fast=(performance.now()-t0)/1000<7;
+ $("play").querySelectorAll(".opts button").forEach(b=>{b.disabled=true;const v=+b.dataset.o;if(v===Q.a)b.classList.add("ok");else if(v===o)b.classList.add("ng");});
+ const boss=$("boss");boss.classList.remove("hit","atk");void boss.offsetWidth;
+ if(ok){right++;combo++;best=Math.max(best,combo);const v=Math.round((10+Math.min(combo,6)*2)*(fast?1.5:1));hp-=v;boss.classList.add("hit");dmgPop(v,fast);snd(fast?990:660,.15,"square",.05,fast?1500:800);$("mouth").setAttribute("d","M98 155 Q120 140 142 155");}
+ else{combo=0;hearts--;boss.classList.add("atk");$("flash").classList.remove("on");void $("flash").offsetWidth;$("flash").classList.add("on");$("arena").classList.remove("shake");void $("arena").offsetWidth;$("arena").classList.add("shake");snd(160,.4,"sawtooth",.06,70);miss.push(Q);$("mouth").setAttribute("d","M95 145 Q120 162 145 145");}
+ paintBar();
+ const last=hp<=0||hearts<=0||qi>=N-1;
+ $("ex").innerHTML=`<div class="ex">${ok?"✅ ":o<0?"⏱ หมดเวลา · ":"❌ "}<b>${esc(Q.o[Q.a])}</b><br>${esc(Q.e||"")} <small>· ${esc(Q.s||"")}</small></div><button class="next" id="nx">${last?"ดูผลการต่อสู้ →":"ข้อต่อไป →"}</button>`;
+ $("nx").onclick=()=>{if(hp<=0)return finish(true);if(hearts<=0)return finish(false);if(qi>=N-1)return finish(hp<=0);qi++;show();};$("nx").focus();}
+function confetti(){if(matchMedia("(prefers-reduced-motion: reduce)").matches)return;const c=document.createElement("canvas");c.className="cf";c.width=innerWidth;c.height=innerHeight;document.body.appendChild(c);const x=c.getContext("2d");const P=[...Array(160)].map(()=>({x:innerWidth/2,y:innerHeight*.35,vx:(Math.random()*2-1)*9,vy:-Math.random()*13-2,r:3+Math.random()*4,c:["#FFCF4A","#FF7EB6","#5AA9FF","#3DDC97","#fff"][Math.floor(Math.random()*5)],a:Math.random()*6}));let n=0;(function f(){x.clearRect(0,0,c.width,c.height);P.forEach(p=>{p.x+=p.vx;p.y+=p.vy;p.vy+=.3;p.a+=.2;x.save();x.translate(p.x,p.y);x.rotate(p.a);x.fillStyle=p.c;x.fillRect(-p.r,-p.r/2,p.r*2,p.r);x.restore();});if(++n<120)requestAnimationFrame(f);else c.remove();})();}
+function finish(win){clearInterval(timer);$("play").hidden=true;const stars=win?(hearts===3?3:hearts===2?2:1):0;const xp=40+right*8+(win?100:0)+stars*20;
+ if(win){$("boss").classList.add("dead");confetti();[523,659,784,1047].forEach((f,i)=>setTimeout(()=>snd(f,.25,"triangle",.07),i*130));}else snd(200,.8,"sawtooth",.05,60);
+ const rec=LS.get("dcity-boss-"+CID,{wins:0,best:0,stars:0});if(win)rec.wins++;rec.best=Math.max(rec.best,right);rec.stars=Math.max(rec.stars,stars);LS.set("dcity-boss-"+CID,rec);
+ const ev=LS.get("dcity-xplog",[]);ev.push({t:Date.now(),k:"boss",c:CID,x:xp,w:win?1:0});LS.set("dcity-xplog",ev.slice(-400));
+ const sn=LS.get("dcity-seen-"+CID,{});sn.boss=1;LS.set("dcity-seen-"+CID,sn);
+ $("end").hidden=false;$("end").innerHTML=`<h2>${win?"🏆 ชนะ "+esc(B.n)+"!":hp<=0?"ชนะ!":"💀 พ่ายแพ้ ลองใหม่"}</h2><div class="stars">${"★".repeat(stars)}${"☆".repeat(3-stars)}</div><p>ตอบถูก ${right}/${qi+1} ข้อ · combo สูงสุด ×${best} · ได้ <b style="color:#FFCF4A">+${xp} XP</b></p>${!win&&hp>0&&hearts>0?"<p>หมดข้อแล้วแต่บอสยังไม่ล้ม ต้องตอบเร็วขึ้นเพื่อคริติคอล</p>":""}<button class="big" id="again">${win?"สู้อีกรอบ":"แก้มือ"}</button>${miss.length?`<div class="rev"><p style="color:#AEB4DA;margin:8px 0 0">ทบทวนข้อที่พลาด</p>${miss.map(m=>`<div>${esc(m.q)}<br><b>✔ ${esc(m.o[m.a])}</b> · <small>${esc(m.s||"")}</small></div>`).join("")}</div>`:""}`;
+ $("again").onclick=()=>{const bank=(window.XK_BANK||[]).filter(x=>x.o&&x.o.length===4);Qs=shuffle(bank).slice(0,N).map(x=>({...x,ord:shuffle([0,1,2,3])}));start();};
+ try{if(window.parent!==window&&window.parent.__xpRefresh)window.parent.__xpRefresh();}catch(e){}}
+// eyes follow pointer
+addEventListener("pointermove",e=>{const r=$("boss").getBoundingClientRect();const dx=Math.max(-1,Math.min(1,(e.clientX-(r.left+r.width/2))/300)),dy=Math.max(-1,Math.min(1,(e.clientY-(r.top+r.height/2))/300));const p1=$("p1"),p2=$("p2");if(p1){p1.setAttribute("cx",92+dx*6);p1.setAttribute("cy",105+dy*6);p2.setAttribute("cx",148+dx*6);p2.setAttribute("cy",105+dy*6);}});
+})();
+</script>
+</body>
+</html>
