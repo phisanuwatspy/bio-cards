@@ -78,7 +78,7 @@ input[type=range]{width:100%;accent-color:var(--a);height:28px}
 </head>
 <body>
 <div class="wrap">
-  <span class="ver" id="ver">V.18 ธ.ค. 14:41</span>
+  <span class="ver" id="ver">V.18 ธ.ค. 19:09</span>
   <div class="hd">
     <div><div class="eb" id="eb">SIM LAB</div><h1 id="h1"></h1><p id="hp"></p></div>
     <div class="seg" id="seg" role="tablist" aria-label="เลือก simulator"></div>
@@ -94,12 +94,13 @@ input[type=range]{width:100%;accent-color:var(--a);height:28px}
 </div>
 <script src="c01-art-1.js"></script>
 <script src="c02-art-1.js"></script>
+<script src="c03-art-1.js"></script>
 <script>
 (function(){
 "use strict";
 const q=new URLSearchParams(location.search);
 const CID=(q.get("c")||"c01").toLowerCase();
-const ACC={c01:"#B0480F",c02:"#0F766E"};
+const ACC={c01:"#B0480F",c02:"#0F766E",c03:"#6B4FA0"};
 document.documentElement.style.setProperty("--a",ACC[CID]||"#B0480F");
 const $=id=>document.getElementById(id);
 const LS={get(k,d){try{const v=localStorage.getItem(k);return v==null?d:JSON.parse(v)}catch(e){return d}},set(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}}};
@@ -344,9 +345,94 @@ items:[["amox","Amoxicillin","bl","จับ PBP → ผนังแตก","ผ
 ["fluconazole","Fluconazole","ot","ยับยั้ง CYP51 → ไม่มี ergosterol","vaginal candida 150 mg ครั้งเดียว"],
 ["oseltamivir","Oseltamivir","ot","ยับยั้ง neuraminidase → ไวรัสหลุดจากเซลล์ไม่ได้","เริ่มภายใน 48 h"],
 ["inh","Isoniazid","ot","KatG กระตุ้น → ยับยั้ง InhA → ไม่มี mycolic acid","ให้ pyridoxine กัน neuropathy"]]}));
+/* ---------- c03 A: เลือกยาต้านซึมเศร้า ---------- */
+SIMS.c03=[];
+SIMS.c03.push({id:"ad",name:"เลือกยาต้านซึมเศร้า",sub:"ตั้งค่าผู้ป่วย แล้วดูว่ายาแต่ละตัวเหมาะ ระวัง หรือห้าม (ย่อเพื่อการเรียน)",
+missions:["ซึมเศร้า + นอนไม่หลับ น้ำหนักลด: เลือกยาที่ขึ้นสีเขียวเข้ม","อยากเลิกบุหรี่ + กังวล sexual dysfunction (ไม่เคยชัก): เลือกยาที่เหมาะที่สุด","แม่ให้นมบุตร: เลือก SSRI ที่เหมาะที่สุด"],
+mount(){const st=$("stage");st.innerHTML=`<svg viewBox="0 0 800 500" id="sv"></svg><div class="big" id="pills"></div>`;
+ const sv=$("sv");
+ const D=[["flu","Fluoxetine"],["ser","Sertraline"],["par","Paroxetine"],["esc","Escitalopram"],["fvx","Fluvoxamine"],["ven","Venlafaxine"],["dul","Duloxetine"],["bup","Bupropion"],["mir","Mirtazapine"],["ami","Amitriptyline"]];
+ const TG=[["insom","นอนไม่หลับ น้ำหนักลด"],["sex","กังวล sexual dysfunction"],["smoke","อยากเลิกบุหรี่"],["seiz","เคยชัก"],["bul","Bulimia"],["preg","ตั้งครรภ์"],["bf","ให้นมบุตร"],["mi","เพิ่ง MI"],["pain","ปวดเส้นประสาท"],["tam","ใช้ tamoxifen"],["qt","สูงอายุ · QT ยาว"],["ocd","OCD"],["htn","ความดันคุมไม่ได้"],["liv","ดื่มหนัก · โรคตับ"]];
+ const SSRI=["flu","ser","par","esc","fvx"];
+ /* 3 = เหมาะมาก · 1 = ระวัง · 0 = ห้าม/เลี่ยง */
+ const RU={insom:{mir:[3,"ช่วยนอน เพิ่มความอยากอาหาร"],bup:[1,"นอนไม่หลับมากขึ้น น้ำหนักลด"],flu:[1,"กระตุ้น นอนไม่หลับ"]},
+  sex:Object.assign({bup:[3,"ไม่แตะ 5-HT"],mir:[2,"sexual dysfunction น้อย"]},...SSRI.concat(["ven","dul"]).map(k=>({[k]:[1,"sexual dysfunction พบบ่อย"]}))),
+  smoke:{bup:[3,"ช่วยเลิกบุหรี่"]},seiz:{bup:[0,"ลด seizure threshold"],ami:[1,"ลด seizure threshold"]},
+  bul:{bup:[0,"bulimia เสี่ยงชัก"],flu:[3,"ใช้รักษา bulimia"]},preg:{par:[0,"หัวใจทารกพิการ"]},
+  bf:{ser:[3,"ผ่านน้ำนมน้อย"],flu:[1,"t½ ยาว สะสมในทารก"]},mi:{ser:[3,"ศึกษาแล้วปลอดภัยหลัง MI"],ami:[0,"arrhythmia หลัง MI"],ven:[1,"ความดันขึ้น"]},
+  pain:{dul:[3,"diabetic neuropathy"],ami:[3,"ขนาดต่ำก่อนนอน"],ven:[2,"ช่วยปวดได้"]},tam:{flu:[0,"CYP2D6 → tamoxifen ได้ผลลด"],par:[0,"CYP2D6 → tamoxifen ได้ผลลด"],bup:[1,"ยับยั้ง CYP2D6"],dul:[1,"ยับยั้ง CYP2D6 ปานกลาง"]},
+  qt:{esc:[1,"QT ยาว · ใช้ ≤ 10 mg"],ami:[0,"QT · anticholinergic · หกล้ม"],par:[1,"anticholinergic ในผู้สูงอายุ"]},ocd:{fvx:[3,"ยาหลักของ OCD"]},
+  htn:{ven:[0,"ความดันขึ้นตามขนาด"],dul:[1,"ความดันขึ้นได้"]},liv:{dul:[0,"ตับอักเสบ"]}};
+ const S={d:"ser"};TG.forEach(([k])=>S[k]=false);
+ const R={};D.forEach(([k,n],i)=>{const x=i%2?410:20,y=14+Math.floor(i/2)*96;const g=el("g",{},sv);R[k]={r:el("rect",{x,y,width:370,height:84,rx:16,fill:"#1b2550",stroke:"#2a3570","stroke-width":4},g),d:el("circle",{cx:x+34,cy:y+42,r:14,fill:"#5b6577"},g),n:el("text",{x:x+60,y:y+34,fill:"#fff","font-size":25,"font-weight":700},g),t:el("text",{x:x+60,y:y+70,fill:"#cdd3f5","font-size":22},g)};R[k].n.textContent=n;g.style.cursor="pointer";g.onclick=()=>{S.d=k;sync();draw();};});
+ $("ctl").innerHTML=`<h3>ผู้ป่วย</h3><div class="chips" id="tg">${TG.map(([k,l])=>`<button class="chip" data-k="${k}" aria-pressed="false">${l}</button>`).join("")}</div><h3 style="margin-top:12px">ยา</h3><div class="chips" id="dr">${D.map(([k,n])=>`<button class="chip" data-k="${k}" aria-pressed="${k===S.d}">${n}</button>`).join("")}</div>`;
+ why(`<p>ยาต้านซึมเศร้าได้ผลใกล้เคียงกัน จึง<b>เลือกจากผู้ป่วย</b>: อาการเด่น (นอนไม่หลับ ปวด) · โรคร่วม (ชัก หัวใจ ตับ) · ยาอื่นที่ใช้ (tamoxifen) · ตั้งครรภ์และให้นม</p><p class="legend">ย่อเพื่อการเรียน ไม่ใช่แนวทางการรักษา · ไม่ได้ตั้งค่า = สีเทา (ใช้ได้ทั่วไป)</p>`,"ที่มา: DRUG CITY Animated · หมวด Psychiatry 01–07 · 17–19");
+ function judge(k){let lv=-1,rs=[];TG.forEach(([f])=>{if(!S[f])return;const r=(RU[f]||{})[k];if(r){rs.push(r);}});
+  if(rs.some(r=>r[0]===0))lv=0;else if(rs.some(r=>r[0]===1))lv=1;else if(rs.some(r=>r[0]===3))lv=3;else if(rs.some(r=>r[0]===2))lv=2;return {lv,rs};}
+ const COL={"-1":"#5b6577",0:"#ff6b6b",1:"#ffcf4a",2:"#8fd9b6",3:"#3ddc97"},TXT={"-1":"ใช้ได้ทั่วไป",0:"ห้าม / เลี่ยง",1:"ระวัง",2:"ใช้ได้ดี",3:"เหมาะมาก"};
+ function sync(){$("dr").querySelectorAll(".chip").forEach(x=>x.setAttribute("aria-pressed",String(x.dataset.k===S.d)));}
+ function draw(){D.forEach(([k])=>{const j=judge(k);R[k].d.setAttribute("fill",COL[j.lv]);R[k].t.textContent=TXT[j.lv];R[k].r.setAttribute("stroke",k===S.d?"#ffcf4a":"#2a3570");});
+  const j=judge(S.d),nm=D.find(x=>x[0]===S.d)[1];
+  $("pills").innerHTML=`<span class="pill"><b>${nm}</b> · ${TXT[j.lv]}</span>`+(j.rs.length?j.rs.map(r=>`<span class="pill ${r[0]===0?"bad":r[0]===1?"warn":"ok"}">${r[1]}</span>`).join(""):"");
+  if(S.insom&&S.d==="mir"&&j.lv===3)complete(0);
+  if(S.smoke&&S.sex&&!S.seiz&&S.d==="bup"&&j.lv===3)complete(1);
+  if(S.bf&&S.d==="ser"&&j.lv===3)complete(2);}
+ $("tg").onclick=e=>{const b=e.target.closest(".chip");if(!b)return;S[b.dataset.k]=!S[b.dataset.k];b.setAttribute("aria-pressed",String(S[b.dataset.k]));draw();};
+ $("dr").onclick=e=>{const b=e.target.closest(".chip");if(!b)return;S.d=b.dataset.k;sync();draw();};
+ draw();}
+});
+/* ---------- c03 B: Lithium 28 วัน ---------- */
+SIMS.c03.push({id:"li",name:"Lithium 28 วัน",sub:"ปรับขนาด lithium แล้วดูระดับในเลือด 28 วัน เมื่อมี thiazide, NSAID หรือท้องเสีย (แบบจำลอง)",
+missions:["ไม่มียาอื่น: ให้ระดับอยู่ใน 0.6–1.0 ตั้งแต่วันที่ 7 ถึง 28","ขนาด 1,000 mg + thiazide: ดูระดับเกินเป้า 1.0","ท้องเสียวันที่ 18–21: ใช้กฎหยุดยาวันป่วย ให้ระดับสูงสุดไม่เกิน 1.2"],
+mount(){const st=$("stage");st.innerHTML=`<svg viewBox="0 0 800 500" id="sv"></svg><span class="tag">LITHIUM · 28 DAYS</span><div class="big" id="pills"></div>`;
+ const sv=$("sv");const X=d=>78+d*24.6,YM=2.2,Yv=c=>440-c/YM*380;
+ const band=el("rect",{x:78,width:692,y:Yv(1.0),height:Yv(0.6)-Yv(1.0),fill:"rgba(61,220,151,.16)"},sv);
+ el("line",{x1:78,x2:770,y1:Yv(1.5),y2:Yv(1.5),stroke:"#ff6b6b","stroke-width":2.5,"stroke-dasharray":"8 6"},sv);const tt=el("text",{x:766,y:Yv(1.5)-8,fill:"#ff6b6b","font-size":22,"font-weight":700,"text-anchor":"end"},sv);tt.textContent="พิษ > 1.5";
+ const tg=el("text",{x:766,y:Yv(0.6)+26,fill:"#3ddc97","font-size":22,"font-weight":700,"text-anchor":"end"},sv);tg.textContent="เป้า 0.6–1.0";
+ for(let v=0;v<=2;v+=0.5){el("line",{x1:78,x2:770,y1:Yv(v),y2:Yv(v),stroke:"rgba(255,255,255,.08)"},sv);const t=el("text",{x:66,y:Yv(v)+7,fill:"#aab2da","font-size":20,"text-anchor":"end"},sv);t.textContent=v.toFixed(1);}
+ [0,7,14,21,28].forEach(d=>{const t=el("text",{x:X(d),y:484,fill:"#aab2da","font-size":20,"text-anchor":"middle"},sv);t.textContent="วัน "+d;});
+ const lab=el("text",{x:70,y:40,fill:"#cdd3f5","font-size":22},sv);lab.textContent="ระดับ lithium (mmol/L)";
+ const sick=el("rect",{x:X(18),width:X(22)-X(18),y:Yv(YM),height:Yv(0)-Yv(YM),fill:"rgba(255,159,67,.12)",style:"opacity:0"},sv);
+ const line=el("path",{d:"",stroke:"#ffcf4a","stroke-width":4,fill:"none","stroke-linejoin":"round"},sv);
+ const S={dose:800,thz:false,nsaid:false,dia:false,rule:false};
+ $("ctl").innerHTML=`<div class="sl"><label for="ld">ขนาดต่อวัน</label><input type="range" id="ld" min="400" max="1600" step="200" value="800"><output id="old">800 mg</output></div>
+ <h3 style="margin-top:10px">ยาอื่นและสถานการณ์</h3><div class="chips" id="lt"><button class="chip" data-k="thz" aria-pressed="false">+ Thiazide (วันที่ 10)</button><button class="chip" data-k="nsaid" aria-pressed="false">+ Ibuprofen (วันที่ 10)</button><button class="chip" data-k="dia" aria-pressed="false">ท้องเสีย วันที่ 18–21</button><button class="chip" data-k="rule" aria-pressed="false">กฎหยุดยาวันป่วย</button></div>`;
+ why(`<p>ไตจัดการ <b>Li⁺ แบบ Na⁺</b>: เมื่อร่างกายขาดน้ำหรือได้ thiazide ไตจะดูด Na⁺ กลับและดูด Li⁺ กลับไปด้วย · NSAID ลดเลือดไปไต · <b>sick day rule</b>: ป่วยท้องเสีย อาเจียน ไข้ ให้หยุด lithium ชั่วคราวและดื่มน้ำ</p><p class="legend">ตัวเลขเป็นแบบจำลอง (t½ ประมาณ 1 วัน) ไม่ใช่การคำนวณขนาดยาจริง</p>`,"ที่มา: DRUG CITY Animated · 13 Lithium");
+ function run(){const L=[0];for(let d=0;d<28;d++){let m=1;if(d>=10&&S.thz)m*=.75;if(d>=10&&S.nsaid)m*=.8;const ill=S.dia&&d>=18&&d<=21;if(ill)m*=.5;const dose=ill&&S.rule?0:S.dose;const tgt=dose/1140/m;L.push(L[d]+(tgt-L[d])*.5);}return L;}
+ function draw(){const L=run();line.setAttribute("d",L.map((c,d)=>(d?"L":"M")+X(d).toFixed(1)+" "+Yv(Math.min(c,YM)).toFixed(1)).join(" "));sick.style.opacity=S.dia?1:0;
+  const mx=Math.max(...L.slice(7)),inT=L.slice(7).every(c=>c>=.6&&c<=1.0),end=L[28];
+  $("pills").innerHTML=`<span class="pill">${S.dose} mg/วัน</span><span class="pill ${mx>1.5?"bad":mx>1.0?"warn":"ok"}">สูงสุด <b>${mx.toFixed(2)}</b></span><span class="pill">วันที่ 28 <b>${end.toFixed(2)}</b></span>`;
+  const none=!S.thz&&!S.nsaid&&!S.dia;if(none&&inT)complete(0);if(S.thz&&mx>1.0)complete(1);if(S.dia&&S.rule&&mx<=1.2)complete(2);
+  fb(mx>1.5?"เกิน 1.5: สั่นหยาบ สับสน → หยุดยา เจาะระดับ":mx>1.0?"เกินเป้า: เริ่มเสี่ยงพิษ":inT?"อยู่ในเป้าตลอด":"ยังไม่อยู่ในเป้า ลองปรับขนาด",mx<=1.0&&L[28]>=.6);}
+ $("ld").oninput=e=>{S.dose=+e.target.value;$("old").textContent=S.dose+" mg";draw();};
+ $("lt").onclick=e=>{const b=e.target.closest(".chip");if(!b)return;S[b.dataset.k]=!S[b.dataset.k];b.setAttribute("aria-pressed",String(S[b.dataset.k]));draw();};
+ draw();}
+});
+SIMS.c03.push(sortSim({src:"หมวด Psychiatry",why:`<p>จัดกลุ่มตาม<b>เป้าในสมอง</b>: SSRI ปิด SERT · SNRI/TCA ปิด SERT + NET · antipsychotic ปิด D₂ · benzodiazepine เสริม GABA-A · คำลงท้ายช่วยได้ เช่น <b>-oxetine · -opram</b> = SSRI · <b>-zepam · -zolam</b> = BZD</p><p class="legend">กับดัก: mirtazapine ลงท้าย -zapine แต่เป็นยาต้านซึมเศร้า · aripiprazole ลงท้าย -prazole แต่เป็น antipsychotic</p>`,
+groups:[["ss","SSRI","#2F62AE","S"],["sn","SNRI · TCA","#B0480F","N"],["at","Bupropion · Mirtazapine","#0F766E","A"],["ap","Antipsychotic","#6B4FA0","P"],["ms","Mood stabilizer","#2E7D4F","M"],["bz","Benzodiazepine","#9A5B12","B"],["oa","Opioid antagonist","#B03A6A","O"]],
+items:[["fluoxetine","Fluoxetine","ss","ปิด SERT · t½ ยาวสุด","เว้น MAOI 5 สัปดาห์"],
+["sertraline","Sertraline","ss","ปิด SERT","ปลอดภัยหลัง MI และให้นมบุตร"],
+["paroxetine","Paroxetine","ss","ปิด SERT แรงสุด + anticholinergic","ถอนยาแรงสุด · ห้ามตั้งครรภ์"],
+["escitalopram","Escitalopram","ss","S-enantiomer ปิด SERT อย่างเลือกสรร","QT ยาว · ผู้สูงอายุ ≤ 10 mg"],
+["fluvoxamine","Fluvoxamine","ss","ปิด SERT","OCD · ยับยั้ง CYP1A2"],
+["venlafaxine","Venlafaxine","sn","ขนาดต่ำปิด SERT · > 150 mg ปิด NET","ความดันขึ้นตามขนาด"],
+["duloxetine","Duloxetine","sn","ปิด SERT + NET สมดุล","neuropathy · ห้ามดื่มหนัก"],
+["amitriptyline","Amitriptyline","sn","ปิด SERT + NET + M H₁ α₁ Na⁺","overdose QRS กว้าง → sodium bicarbonate"],
+["bupropion","Bupropion","at","ปิด NET + DAT","เลิกบุหรี่ · ห้ามในลมชัก"],
+["mirtazapine","Mirtazapine","at","ปิด α₂ + H₁","ง่วง หิว · ขนาดต่ำง่วงกว่า"],
+["olanzapine","Olanzapine","ap","ปิด D₂ + 5-HT₂A","metabolic มากสุด"],
+["aripiprazole","Aripiprazole","ap","partial D₂ agonist","akathisia"],
+["haloperidol","Haloperidol","ap","ปิด D₂ แรงมาก","EPS · NMS"],
+["risperidone","Risperidone","ap","ปิด D₂ + 5-HT₂A แรง","prolactin สูงสุด"],
+["quetiapine","Quetiapine","ap","ปิด D₂ หลวมและหลุดเร็ว","EPS น้อยสุด · ง่วง"],
+["lithium_c","Lithium","ms","ยับยั้ง IMPase · GSK-3β","เป้า 0.6–1.0 · thiazide NSAID ทำระดับสูง"],
+["valproate","Valproate","ms","ปิด Na⁺ · Ca²⁺ channel · เพิ่ม GABA","ห้ามหญิงวัยเจริญพันธุ์ · meropenem ทำระดับตก"],
+["lorazepam","Lorazepam","bz","เพิ่มความถี่การเปิด Cl⁻ ของ GABA-A","ไม่ผ่าน CYP · status epilepticus 4 mg IV"],
+["alprazolam","Alprazolam","bz","เพิ่มความถี่การเปิด Cl⁻ ของ GABA-A","ติดง่ายสุด · CYP3A4"],
+["naltrexone","Naltrexone","oa","ปิด μ-opioid","ปลอด opioid 7–10 วันก่อนเริ่ม"]]}));
 /* ================= shell ================= */
 const sims=SIMS[CID]||SIMS.c01;
-const TT={c01:"หมวด 01 · MSK",c02:"หมวด 02 · Infection"};
+const TT={c01:"หมวด 01 · MSK",c02:"หมวด 02 · Infection",c03:"หมวด 03 · Psychiatry"};
 $("eb").textContent="SIM LAB · "+(TT[CID]||"");
 const seg=$("seg");seg.innerHTML=sims.map((s,i)=>`<button type="button" role="tab" data-i="${i}">${s.name}</button>`).join("");
 function open(i){stop();curSim=sims[i];LS.set("dcity-sim-last-"+CID,i);seg.querySelectorAll("button").forEach((b,k)=>b.setAttribute("aria-selected",String(k===i)));$("h1").textContent=curSim.name;$("hp").textContent=curSim.sub;fb("");$("pillbox").innerHTML="";curSim.mount();const pl=$("pills");if(pl)$("pillbox").appendChild(pl);renderMissions();

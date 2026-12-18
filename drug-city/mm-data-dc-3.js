@@ -1,4 +1,4 @@
-/* Mind map data · DRUG CITY 01 MSK · 02 Infection · MM.cNN={root,b:[[topic,src,[[group,[[term,fact,note?]]]]]]} */
+/* Mind map data · DRUG CITY 01 MSK · 02 Infection · 03 Psychiatry */
 window.MM=window.MM||{};
 MM.c01={root:"Musculoskeletal drugs",b:[
 ["PG pathway","01–13",[
@@ -88,4 +88,48 @@ MM.c02={root:"Anti-infective drugs",b:[
  ["β-lactam",[["-cillin","penicillin"],["cef-","cephalosporin"],["-penem","carbapenem"]]],
  ["Ribosome",[["-thromycin","macrolide"],["-cycline","tetracycline"],["Clindamycin","-mycin แต่เป็น lincosamide"]]],
  ["อื่น ๆ",[["-floxacin","fluoroquinolone"],["-nidazole","nitroimidazole"],["-conazole · -vir","ยาต้านรา · ไวรัส"]]]]]
+]};
+MM.c03={root:"Psychiatric drugs",b:[
+["Synapse","01–20",[
+ ["Transporter",[["SERT","ดูด 5-HT กลับ · SSRI ปิด"],["NET","ดูด NE กลับ · SNRI, bupropion ปิด"],["DAT","ดูด DA กลับ · bupropion ปิด"]]],
+ ["Receptor",[["α₂ autoreceptor","เบรกการปล่อย · mirtazapine ปิด"],["5-HT1A","desensitize ใน 2–6 สัปดาห์"],["D₂","antipsychotic ปิด"],["GABA-A","benzodiazepine เสริม"]]]]],
+["SSRIs","01–05",[
+ ["กลไก",[["SERT","ปิดอย่างเดียว"],["เวลา","ได้ผลหลัง 2–6 สัปดาห์"],["ระยะ","ใช้ต่อ ≥ 6 เดือนหลังหาย"]]],
+ ["ผลข้างเคียง",[["ช่วงแรก","คลื่นไส้ นอนไม่หลับ กระวนกระวาย"],["< 25 ปี","คิดฆ่าตัวตายช่วงแรก"],["ระยะยาว","sexual dysfunction"],["ผู้สูงอายุ","Na⁺ ต่ำจาก SIADH"],["+ NSAID","เลือดออกง่าย"]]]]],
+["SSRI แต่ละตัว","01–05",[
+ ["อยู่นาน · ปลอดภัย",[["Fluoxetine","t½ ยาวสุด · เว้น MAOI 5 สัปดาห์"],["Sertraline","หลัง MI · ให้นมบุตร"]]],
+ ["ระวัง",[["Paroxetine","ถอนยาแรงสุด · ห้ามตั้งครรภ์"],["Escitalopram","QT ยาว · ผู้สูงอายุ ≤ 10 mg"],["Fluvoxamine","OCD · CYP1A2 → theophylline"]]],
+ ["CYP2D6",[["Fluoxetine · paroxetine","ยับยั้งแรง → tamoxifen ได้ผลลด"]]]]],
+["Serotonin syndrome","01–07",[
+ ["สาเหตุ",[["SSRI + MAOI","อันตรายที่สุด"],["+ Linezolid","MAOI อ่อน"],["+ Tramadol · triptan","เพิ่ม 5-HT ซ้อน"]]],
+ ["อาการ",[["สมอง","สับสน กระวนกระวาย"],["กล้ามเนื้อ","clonus reflex ไว"],["Autonomic","ไข้ เหงื่อ ใจสั่น"],["เวลา","ชั่วโมงถึง 1 วัน"]]],
+ ["แยกจาก NMS",[["NMS","ช้า · แข็งท่อตะกั่ว · CK สูง"],["รักษา SS","หยุดยา · BZD · cyproheptadine"]]]]],
+["SNRI · TCA","17–19",[
+ ["SNRI",[["Venlafaxine","> 150 mg ปิด NET → ความดันขึ้น"],["Duloxetine","neuropathy · ห้ามดื่มหนัก"],["กลไกแก้ปวด","descending inhibition"]]],
+ ["TCA",[["Amitriptyline","ขนาดต่ำแก้ปวด ไมเกรน"],["Anticholinergic","ปากแห้ง ท้องผูก ปัสสาวะคั่ง"],["H₁ · α₁","ง่วง ความดันตก"]]],
+ ["Overdose",[["QRS กว้าง","ปิด Na⁺ channel"],["แก้พิษ","sodium bicarbonate IV"]]]]],
+["ไม่ใช่ SSRI","06 · 07 · 20",[
+ ["Bupropion",[["กลไก","ปิด NET + DAT"],["ใช้","เลิกบุหรี่ · ไม่มี sexual dysfunction"],["ห้าม","ลมชัก · bulimia · ถอนสุรา"]]],
+ ["Mirtazapine",[["กลไก","ปิด α₂ · H₁ · 5-HT₂"],["เหมาะ","นอนไม่หลับ เบื่ออาหาร"],["จุดหลอก","ขนาดต่ำง่วงกว่า"]]],
+ ["Naltrexone",[["กลไก","ปิด μ-opioid"],["ใช้","alcohol use disorder"],["ก่อนเริ่ม","ปลอด opioid 7–10 วัน"]]]]],
+["Dopamine","10",[
+ ["4 เส้นทาง",[["Mesolimbic","หลงผิดลด = ผลรักษา"],["Mesocortical","เฉยชาอาจแย่ลง"],["Nigrostriatal","EPS"],["Tuberoinfundibular","prolactin สูง"]]],
+ ["EPS",[["Acute dystonia","ชั่วโมงถึงวัน · แก้ด้วย anticholinergic"],["Akathisia","กระสับกระส่าย"],["Tardive dyskinesia","เดือนถึงปี · อาจถาวร"]]],
+ ["Haloperidol",[["กลไก","ปิด D₂ แรงที่สุด"],["ใช้","agitation · delirium"],["NMS","ไข้ แข็ง CK สูง → dantrolene"],["ห้าม","Parkinson's · Lewy body"]]]]],
+["Antipsychotic รุ่น 2","08–12",[
+ ["กลไก",[["5-HT₂A","ปิดร่วม → EPS น้อยลง"],["Aripiprazole","partial D₂ agonist"]]],
+ ["จุดอ่อน",[["Olanzapine","metabolic มากสุด · ง่วง"],["Risperidone","prolactin สูงสุด"],["Quetiapine","ง่วง · ความดันตก"],["Aripiprazole","akathisia"]]],
+ ["ติดตาม",[["Metabolic","น้ำหนัก น้ำตาล ไขมัน"],["Dementia","อัตราตายเพิ่ม"],["บุหรี่","ลดระดับ olanzapine (CYP1A2)"]]]]],
+["Lithium · valproate","13–14",[
+ ["Lithium",[["กลไก","ยับยั้ง IMPase · GSK-3β"],["ระดับ","0.6–1.0 mmol/L · เจาะ 12 h"],["ระดับสูงเมื่อ","ขาดน้ำ · thiazide · ACEi · NSAID"],["พิษ","สั่นหยาบ เดินเซ สับสน"]]],
+ ["Lithium ระยะยาว",[["Nephrogenic DI","ปัสสาวะมาก"],["ไทรอยด์","hypothyroidism"],["ครรภ์","Ebstein anomaly"]]],
+ ["Valproate",[["กลไก","Na⁺ · Ca²⁺ channel · GABA"],["ห้าม","หญิงวัยเจริญพันธุ์"],["+ Meropenem","ระดับตก → ชัก"],["+ Lamotrigine","ระดับ lamotrigine สูง → SJS"]]]]],
+["Benzodiazepines","15–16",[
+ ["กลไก",[["GABA-A","จับที่ α/γ2"],["ความถี่","ประตู Cl⁻ เปิดบ่อยขึ้น"],["ต้องมี GABA","เปิดเองไม่ได้"]]],
+ ["ตัวยา",[["Lorazepam","ไม่ผ่าน CYP · ชักต่อเนื่อง"],["Alprazolam","ติดง่ายสุด · CYP3A4"]]],
+ ["อันตราย",[["+ Opioid","หยุดหายใจ"],["หยุดทันที","ชัก"],["ยาต้าน","flumazenil"]]]]],
+["ชื่อยา","01–20",[
+ ["ยาต้านซึมเศร้า",[["-oxetine","SSRI/SNRI amine"],["-opram","citalopram family"],["-faxine","SNRI"],["-triptyline","TCA"]]],
+ ["Antipsychotic · BZD",[["-apine","tricyclic antipsychotic"],["-peridol · -peridone","antipsychotic"],["-zepam · -zolam","benzodiazepine"]]],
+ ["จุดหลอก",[["Aripiprazole","-prazole แต่ไม่ใช่ PPI"],["Mirtazapine","-zapine แต่เป็นยาต้านซึมเศร้า"],["nal-","opioid antagonist"]]]]]
 ]};
