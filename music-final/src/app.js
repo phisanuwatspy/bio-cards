@@ -63,9 +63,10 @@ const CATN={S:'String',W:'Woodwind',B:'Brass',K:'Keyboard',P:'Percussion'};
 function mkGame(pre,pool){let cur=null,streak=0,lock=false;const pic=$('#'+pre+'Pic'),nm=$('#'+pre+'Inst'),fb=$('#'+pre+'Fb'),bs=$$('#'+pre+'Btns .btn');
   const nameOf=c=>CATN[c]||c;
   function next(){let n;do{n=pool[Math.floor(Math.random()*pool.length)]}while(cur&&pool.length>1&&n[0]===cur[0]);cur=n;nm.textContent=n[0];pic.classList.remove('play');
-    pic.innerHTML=n[2]?svgOf(n[2]):`<div class="nopic">ไม่มีรูป · ดูจากชื่อ</div>`;bs.forEach(b=>b.classList.remove('good','badc'));lock=false}
+    pic.innerHTML=`<div class="nopic qmark">?</div>`;bs.forEach(b=>b.classList.remove('good','badc'));lock=false}
   bs.forEach(b=>b.onclick=()=>{if(lock)return;lock=true;const ok=b.dataset.a===cur[1];
-    bs.forEach(x=>{if(x.dataset.a===cur[1])x.classList.add('good')});pic.classList.add('play');
+    bs.forEach(x=>{if(x.dataset.a===cur[1])x.classList.add('good')});
+    pic.innerHTML=`<div class="reveal">${cur[2]?svgOf(cur[2]):'<div class="nopic">ไม่มีรูปในแอป · จำจากชื่อ</div>'}</div>`;pic.classList.add('play');
     const fact=cur[2]?`<small>${INS[cur[2]].f}</small>`:(cur[3]?`<small>${cur[3]}</small>`:'');
     if(!ok){b.classList.add('badc');streak=0;fb.innerHTML=`${cur[0]} = <b>${nameOf(cur[1])}</b> · เริ่มนับใหม่${fact}`}
     else{streak++;fb.innerHTML=`ถูก ติดกัน ${streak} ข้อ${fact}`}

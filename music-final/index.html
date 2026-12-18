@@ -111,6 +111,9 @@ section.lesson.on{display:block}
 .fb{min-height:28px;font-size:15px;margin-top:10px}
 .fb small{display:block;color:var(--mute);font-size:14px;margin-top:2px}
 .nopic{display:flex;align-items:center;justify-content:center;aspect-ratio:200/140;font-size:13px;color:var(--mute)}
+.nopic.qmark{font-size:56px;font-weight:700;color:#D8C9B2}
+.reveal{animation:reveal .45s cubic-bezier(.3,1.3,.5,1)}
+@keyframes reveal{from{opacity:0;transform:scale(.85)}to{opacity:1;transform:none}}
 /* ching */
 .ching{display:flex;flex-direction:column;align-items:center;gap:12px}
 .beats{display:flex;gap:6px;flex-wrap:wrap;justify-content:center}
@@ -213,7 +216,7 @@ mark{background:#F6DFA8;color:inherit;border-radius:4px;padding:0 3px}
 </head>
 <body>
 <header>
-  <div class="top"><h1>ดนตรี Final</h1><span>สื่อการสอน · ข้อสอบจริง 60 ข้อ 30 คะแนน</span><b class="ver">V.18 ธ.ค. 13:30</b></div>
+  <div class="top"><h1>ดนตรี Final</h1><span>สื่อการสอน · ข้อสอบจริง 60 ข้อ 30 คะแนน</span><b class="ver">V.18 ธ.ค. 13:41</b></div>
   <nav id="nav">
     <button data-t="star" class="on">★ จุดเน้น</button>
     <button data-t="art">1 ศิลปะ</button>
@@ -324,7 +327,7 @@ mark{background:#F6DFA8;color:inherit;border-radius:4px;padding:0 3px}
 
   <div class="card game">
     <h2>เกมจัดหมวดเร็ว</h2>
-    <p class="sub">ดูรูปแล้วตอบ: เครื่องนี้เล่นแบบไหน?</p>
+    <p class="sub">ดูชื่อแล้วตอบ: เครื่องนี้เล่นแบบไหน? · ตอบแล้วภาพเฉลยจะขึ้น</p>
     <div class="pic" id="gPic" style="max-width:320px;margin:0 auto 6px"></div>
     <div class="inst" id="gInst">—</div>
     <div class="row" id="gBtns">
@@ -387,7 +390,7 @@ mark{background:#F6DFA8;color:inherit;border-radius:4px;padding:0 3px}
   </div>
   <div class="card game" id="wGame">
     <h2>เกมจัดหมวดเร็ว · ดนตรีสากล</h2>
-    <p class="sub">ดูรูปแล้วตอบ: เครื่องนี้อยู่กลุ่มไหน?</p>
+    <p class="sub">ดูชื่อแล้วตอบ: เครื่องนี้อยู่กลุ่มไหน? · ตอบแล้วภาพเฉลยจะขึ้น</p>
     <div class="pic" id="wPic" style="max-width:320px;margin:0 auto 6px"></div>
     <div class="inst" id="wInst">—</div>
     <div class="row" id="wBtns">
@@ -979,9 +982,10 @@ const CATN={S:'String',W:'Woodwind',B:'Brass',K:'Keyboard',P:'Percussion'};
 function mkGame(pre,pool){let cur=null,streak=0,lock=false;const pic=$('#'+pre+'Pic'),nm=$('#'+pre+'Inst'),fb=$('#'+pre+'Fb'),bs=$$('#'+pre+'Btns .btn');
   const nameOf=c=>CATN[c]||c;
   function next(){let n;do{n=pool[Math.floor(Math.random()*pool.length)]}while(cur&&pool.length>1&&n[0]===cur[0]);cur=n;nm.textContent=n[0];pic.classList.remove('play');
-    pic.innerHTML=n[2]?svgOf(n[2]):`<div class="nopic">ไม่มีรูป · ดูจากชื่อ</div>`;bs.forEach(b=>b.classList.remove('good','badc'));lock=false}
+    pic.innerHTML=`<div class="nopic qmark">?</div>`;bs.forEach(b=>b.classList.remove('good','badc'));lock=false}
   bs.forEach(b=>b.onclick=()=>{if(lock)return;lock=true;const ok=b.dataset.a===cur[1];
-    bs.forEach(x=>{if(x.dataset.a===cur[1])x.classList.add('good')});pic.classList.add('play');
+    bs.forEach(x=>{if(x.dataset.a===cur[1])x.classList.add('good')});
+    pic.innerHTML=`<div class="reveal">${cur[2]?svgOf(cur[2]):'<div class="nopic">ไม่มีรูปในแอป · จำจากชื่อ</div>'}</div>`;pic.classList.add('play');
     const fact=cur[2]?`<small>${INS[cur[2]].f}</small>`:(cur[3]?`<small>${cur[3]}</small>`:'');
     if(!ok){b.classList.add('badc');streak=0;fb.innerHTML=`${cur[0]} = <b>${nameOf(cur[1])}</b> · เริ่มนับใหม่${fact}`}
     else{streak++;fb.innerHTML=`ถูก ติดกัน ${streak} ข้อ${fact}`}
