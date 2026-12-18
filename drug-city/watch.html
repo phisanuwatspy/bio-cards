@@ -149,6 +149,7 @@ html.embed .app{grid-template-rows:minmax(0,1fr) auto;grid-template-areas:"stage
   </div>
 </div>
 <script src="c01-art-1.js"></script>
+<script src="c02-art-1.js"></script>
 <script>
 (()=>{
 const K='#141a36';
@@ -256,7 +257,7 @@ const tok=(t,c,cls='')=>{const w=Math.max(34,t.length*8.5+16);return `<g class="
 const fblob=(r,c,o={},seed=3)=>`<path d="${blob(r,11,o.amp||.06,seed)}" fill="${c}" ${S}/>${face(0,o.fy||0,o.fs||r/45,o)}`;
 const hexC=(r,c,o={})=>{let d='';for(let i=0;i<6;i++){const a=(i/6)*Math.PI*2-Math.PI/2;d+=(i?'L':'M')+f1(r*Math.cos(a))+' '+f1(r*Math.sin(a))}return `<path d="${d}Z" fill="${c}" ${S}/>${o.face===false?'':face(0,2,r/40,o)}`};
 const rbcD=(r=16,c='#e63950')=>`<ellipse rx="${r}" ry="${f1(r*.8)}" fill="${c}" stroke="${K}" stroke-width="2"/><ellipse rx="${f1(r*.45)}" ry="${f1(r*.3)}" fill="#b52a3d"/>`;
-/* ===================== DRUG CITY 01 MSK scenes ===================== */
+/* ===================== DRUG CITY scenes 01 MSK · 02 Infection ===================== */
 const L={};
 const W='#f4f1ff',MU='#aab2da',Y='#ffcf4a',OR='#ff9f43',PK='#ff7eb6',BL='#5aa9ff',GR='#3ddc97',PU='#c86bff',RD='#ff6b6b',TE='#7ad7f0';
 const ions=(n,x,y,c,t,cls,spread=40,seed=9)=>{const R=rng(seed);let h='';for(let i=0;i<n;i++)h+=P(f1(x+(R()-.5)*spread*2),f1(y+(R()-.5)*spread),`<circle r="11" fill="${c}" stroke="${K}" stroke-width="2"/><text y="4" text-anchor="middle" style="font-family:var(--display);font-size:10px;font-weight:600;fill:#141a36">${t}</text>`,cls);return h};
@@ -275,9 +276,9 @@ function flowS(o){return {ch:o.ch,tag:o.tag,color:o.color,dur:o.dur||14000,title
 const ART=window.DART||{};
 const DH=(k,x,y,s=1.4,cls='hero')=>P(x,y,`<g transform="scale(${s}) translate(0,82)">${ART[k]||''}</g>`,cls);
 const GRP=(ks,y=400,s=.8)=>ks.map((k,i)=>DH(k,400+(i-(ks.length-1)/2)*150,y,s,'cv')).join('');
-L.start={ch:0,tag:'เริ่มต้น',color:Y,dur:8500,title:'DRUG CITY · 01 MSK',sub:'ยา 20 ตัวของกระดูก ข้อ และกล้ามเนื้อ',
+L.start={ch:0,tag:'เริ่มต้น',color:Y,dur:8500,title:'DRUG CITY',sub:'ยาทีละหมวด · 01 MSK · 02 Infection',
 facts:[['แก้ปวดลดไข้','paracetamol · NSAIDs 7 ตัว · coxibs 2 ตัว'],['ปวดรุนแรงและอักเสบทั้งตัว','tramadol · morphine · prednisolone'],['เกาต์','colchicine · allopurinol · febuxostat'],['รูมาตอยด์','methotrexate · hydroxychloroquine · sulfasalazine · leflunomide']],
-svg(){return `${ambient(1)}<text class="big" x="400" y="150" text-anchor="middle" style="font-family:var(--display);font-size:84px;font-weight:700;fill:${Y}">DRUG CITY</text><g class="st">${tx(400,200,'01 · Musculoskeletal',28,'middle',W,600)}${tx(400,234,'กด 🔊 เปิดเสียงบรรยาย · หรือดูต่อไปเรื่อย ๆ',16,'middle',MU,400)}</g>${GRP(['paracetamol','ibuprofen','celecoxib','morphine','colchicine'],430,.82)}`},
+svg(){return `${ambient(1)}<text class="big" x="400" y="150" text-anchor="middle" style="font-family:var(--display);font-size:84px;font-weight:700;fill:${Y}">DRUG CITY</text><g class="st">${tx(400,200,'01 MSK · 02 Infection',28,'middle',W,600)}${tx(400,234,'กด 🔊 เปิดเสียงบรรยาย · หรือดูต่อไปเรื่อย ๆ',16,'middle',MU,400)}</g>${GRP(['paracetamol','ibuprofen','celecoxib','morphine','colchicine'],430,.82)}`},
 play(H){H.pop('.big',200);H.fade('.st',800);H.pop('.cv',900,{st:220});H.hop('.cv',2200,3)}};
 L.s1=flowS({ch:1,tag:'01 · กลไกร่วม',color:OR,title:'โรงอบขนม prostaglandin',sub:'ยาแก้ปวดลดอักเสบตัดเส้นทางเดียวกัน',
 facts:[['PLA₂','ตัด phospholipid ได้ arachidonic acid · steroid กดขั้นนี้'],['COX-1','ดูแลบ้าน: เมือกกระเพาะ · TXA₂ ใน platelet · ไต'],['COX-2','อักเสบ · PGI₂ ที่ผนังหลอดเลือด · ไต'],['NSAID','อุด COX ทั้งสองตัว · coxib อุดเฉพาะ COX-2']],
@@ -309,32 +310,66 @@ rows:[['Methotrexate','folate · weekly',GR],['Leflunomide','DHODH · pyrimidine
 L.s10=rowsS({ch:2,tag:'01 · ชื่อยา',color:Y,title:'นามสกุลบอกบ้าน',sub:'stem ในชื่อยาบอกกลุ่ม',hero:DH('febuxostat',200,250,1.5),cap:'febu · xo · stat',
 facts:[['NSAID','-profen · -fenac · -oxicam · -metacin'],['COX-2','-coxib'],['อื่น ๆ','-adol analgesic · pred- steroid · -xostat XO inhibitor'],['DMARD','-trexate folic acid analogue · -quine quinoline']],
 rows:[['-profen','propionic acid NSAID',OR],['-oxicam','t½ ยาว',RD],['-coxib','COX-2 selective',BL],['-xostat','xanthine oxidase',GR],['-trexate','folic acid analogue',Y]]});
-L.end={ch:3,tag:'จบ',color:Y,dur:9000,title:'ครบ 20 ตัว',sub:'ไปลอง Sim และสู้ Boss ต่อ',
-facts:[['เชื่อมกัน','steroid ตัดต้นทาง · NSAID ตัดที่ COX · opioid ตัดสัญญาณ · DMARD ตัดกองทัพ'],['ต่อไป','แท็บ Sim ลองให้ยาเอง · แท็บ Boss ตอบถูกเพื่อปราบบอส']],
-svg(){return `${ambient(99)}<text class="big" x="400" y="190" text-anchor="middle" style="font-family:var(--display);font-size:96px;font-weight:700;fill:${Y}">THE END</text>${GRP(['ketoprofen','tramadol','allopurinol','hcq'],430,.82)}`},
+L.s11=rowsS({ch:3,tag:'02 · เป้าของยา',color:GR,title:'หาสิ่งที่เชื้อมีแต่คนไม่มี',sub:'ยาต้านเชื้อยิงคนละเป้า',hero:DH('amox',200,250,1.5),cap:'ยิงตรงจุดต่าง',
+facts:[['ผนังเซลล์','β-lactam จับ PBP → ผนังแตก'],['Ribosome 70S','50S: macrolide · clindamycin · 30S: doxycycline · gentamicin'],['DNA','FQ ตรึง gyrase · metronidazole ทำ radical'],['Folate','SMX ปิด DHPS · TMP ปิด DHFR']],
+rows:[['ผนัง peptidoglycan','β-lactam',GR],['50S','macrolide · clinda',OR],['30S','doxy · gentamicin',Y],['DNA gyrase','fluoroquinolone',PU],['Folate','TMP-SMX',BL]]});
+L.s12=flowS({ch:3,tag:'02 · Penicillins',color:Y,title:'กาวติดมือช่างเย็บผนัง',sub:'β-lactam จับ PBP ถาวร',
+facts:[['PBP','ช่างเย็บเส้นขวางของ peptidoglycan'],['β-lactam','จับ serine ของ PBP แบบถาวร'],['ผล','autolysin ตัดต่อ ไม่มีใครเย็บ → เซลล์แตก'],['PK/PD','time-dependent → ให้ตรงเวลา']],
+steps:[['β-lactam เข้าใกล้ PBP',Y],['จับ serine ถาวร',OR],['ไม่มี cross-link ใหม่',PK],['ผนังมีรู',RD],['น้ำดันเข้า → แตก',GR]],x:240,w:340,right:DH('peng',620,250,1.5),extra(H){H.pop('.hero',300);H.bob('.hero',1200,6,1300)}});
+L.s13=rowsS({ch:3,tag:'02 · β-lactamase',color:PU,title:'กรรไกรกับตัวล่อ',sub:'เชื้อดื้อเพราะตัดวงยาได้',hero:DH('amoxclav',200,250,1.5),cap:'clavulanate ยอมโดนตัดแทน',
+facts:[['β-lactamase','ตัดวง β-lactam ก่อนถึง PBP'],['Clavulanate','suicide inhibitor · ท้องเสียเป็นผลข้างเคียงหลัก'],['Cloxacillin','side chain บัง penicillinase → MSSA'],['ESBL','ตัด ceftriaxone ได้ → ใช้ meropenem']],
+rows:[['Amoxicillin','ถูกตัด',RD],['+ Clavulanate','ล่อกรรไกร',GR],['Cloxacillin','MSSA ได้ · MRSA ไม่ได้',Y],['ESBL','ตัด cephalosporin รุ่น 3',OR],['Meropenem','ทน ESBL',BL]]});
+L.s14=rowsS({ch:3,tag:'02 · Cephalosporins',color:BL,title:'บันไดรุ่น',sub:'ยิ่งรุ่นสูงยิ่งครอบคลุม Gram-negative',hero:DH('ceftriaxone',200,250,1.5),cap:'ไม่มีขั้นไหนครอบคลุม MRSA',
+facts:[['รุ่น 1','cephalexin · Gram-positive · UTI คนท้อง'],['รุ่น 3','ceftriaxone · OD · meningitis · ห้าม Ca IV ในทารก'],['รุ่น 4','cefepime · Pseudomonas · ไตวายระวังชัก'],['Carbapenem','meropenem · ESBL · ร่วม valproate ทำให้ชัก']],
+rows:[['Cephalexin','รุ่น 1 · กิน',GR],['Ceftriaxone','รุ่น 3 · OD',BL],['Cefepime','รุ่น 4 · Pseudomonas',PU],['Meropenem','ESBL',OR],['+ Valproate','ระดับตก · ชัก',RD]]});
+L.s15=flowS({ch:3,tag:'02 · 50S',color:OR,title:'อุดอุโมงค์ และเบรกตับ',sub:'macrolide · clindamycin',
+facts:[['Macrolide','อุด exit tunnel ของ 50S · bacteriostatic'],['Azithromycin','t½ ~68 h · คอร์ส 3–5 วัน · chlamydia 1 g'],['Clarithromycin','ยับยั้ง CYP3A4 แรง · ห้ามร่วม simvastatin/colchicine'],['Clindamycin','กด toxin · เสี่ยง C. difficile']],
+steps:[['สายโปรตีนออกทาง 50S',GR],['Macrolide อุดอุโมงค์',OR],['เชื้อหยุดโต',Y],['Clarithro เบรก CYP3A4',PU],['Statin สะสม → rhabdo',RD]],x:240,w:350,right:DH('clarithro',620,250,1.5),extra(H){H.pop('.hero',300);H.bob('.hero',1200,6,1300)}});
+L.s16=rowsS({ch:3,tag:'02 · 30S',color:Y,title:'ปิดช่องรับ หรือ อ่านผิด',sub:'doxycycline กับ gentamicin',hero:DH('gentamicin',200,250,1.5),cap:'gentamicin ต้องใช้ O₂ เข้าเซลล์',
+facts:[['Doxycycline','กัน tRNA เข้า A-site · scrub typhus · leptospirosis'],['วิธีกิน','น้ำเต็มแก้ว นั่งตรง 30 นาที · แยกจาก Ca/Fe'],['Gentamicin','30S อ่านผิด · concentration-dependent · OD'],['พิษ','ไต และหูเสียถาวร · trough < 1 mg/L']],
+rows:[['Doxycycline','ปิดช่องรับ tRNA',Y],['แผลหลอดอาหาร','นั่งตรง · น้ำเต็มแก้ว',OR],['Gentamicin','อ่าน mRNA ผิด',PK],['Anaerobe','ไม่มี O₂ · ยาไม่เข้า',MU],['Trough < 1','ลดพิษไตและหู',RD]]});
+L.s17=flowS({ch:4,tag:'02 · Fluoroquinolones',color:PU,title:'ตรึงกรรไกร DNA',sub:'แรงและกินได้ แต่ผลข้างเคียงเยอะ',
+facts:[['เป้า','DNA gyrase (Gram −) · topoisomerase IV (Gram +)'],['Chelation','แยกจาก Ca/Mg/Fe/Zn: ก่อน 2 h หรือหลัง 6 h'],['Levofloxacin','respiratory FQ · CAP 750 mg'],['ADR','เอ็นขาด (ยิ่งร่วม steroid) · QT ยาว · น้ำตาลแกว่ง']],
+steps:[['Gyrase ตัด DNA',PU],['FQ ตรึงตอนตัด',Y],['DNA ขาดสองสาย',RD],['ระวัง Ca/Mg จับยา',OR],['ระวังเอ็นและ QT',PK]],x:240,w:340,right:DH('cipro',620,250,1.5),extra(H){H.pop('.hero',300);H.bob('.hero',1200,6,1300)}});
+L.s18=rowsS({ch:4,tag:'02 · Metro · TMP-SMX',color:GR,title:'ระเบิดห้องมืด กับ ด่านสองชั้น',sub:'anaerobe และ folate',hero:DH('metro',200,250,1.5),cap:'งดเหล้า 48–72 h หลังหยุดยา',
+facts:[['Metronidazole','nitro ถูก reduce ใน anaerobe → radical'],['ใช้','anaerobe · amoeba · Trichomonas 2 g ครั้งเดียว · C. diff'],['TMP-SMX','ปิด DHPS + DHFR · UTI · PJP · MRSA ผิวหนัง'],['ระวัง','INR สูงกับ warfarin · K⁺ สูง · kernicterus ใกล้คลอด']],
+rows:[['Metronidazole','radical ใน anaerobe',GR],['+ แอลกอฮอล์','disulfiram-like',RD],['SMX','ปิด DHPS',BL],['TMP','ปิด DHFR',Y],['+ Warfarin','INR สูง',OR]]});
+L.s19=rowsS({ch:4,tag:'02 · รา ไวรัส TB',color:TE,title:'เป้าเฉพาะสามแบบ',sub:'ergosterol · neuraminidase · mycolic acid',hero:DH('fluconazole',200,250,1.5),cap:'ไม่ใช่แบคทีเรีย ก็มีจุดอ่อน',
+facts:[['Fluconazole','ยับยั้ง CYP51 → ไม่มี ergosterol · vaginal candida 150 mg ครั้งเดียว'],['Oseltamivir','ยับยั้ง neuraminidase · เริ่มใน 48 h · 75 mg BID 5 วัน'],['Isoniazid','KatG → ยับยั้ง InhA → ไม่มี mycolic acid'],['ร่วม','INH ให้ pyridoxine · ตรวจตับ']],
+rows:[['Fluconazole','CYP51 · ergosterol',PU],['ไม่ครอบคลุม','Aspergillus · C. krusei',RD],['Oseltamivir','neuraminidase',BL],['Isoniazid','InhA · mycolic acid',Y],['+ Pyridoxine','กัน neuropathy',GR]]});
+L.s20=flowS({ch:4,tag:'02 · PK/PD',color:OR,title:'ฆ่าตามเวลา หรือ ตามความแรง',sub:'ให้ยาถูกตัว ต้องให้ถูกวิธีด้วย',
+facts:[['Time-dependent','β-lactam · เป้า %T > MIC · ให้ตรงเวลา หรือ extended infusion'],['Concentration-dependent','gentamicin · FQ · เป้า Cmax/MIC · ให้ OD'],['PAE','aminoglycoside กดเชื้อต่อหลังระดับยาต่ำ'],['ยาตีกัน','warfarin · statin · valproate · Ca/Mg · แอลกอฮอล์']],
+steps:[['β-lactam: อยู่เหนือ MIC นาน',GR],['Gentamicin: peak สูงครั้งเดียว',Y],['Trough ต่ำ → ไตได้พัก',BL],['เช็กยาตีกันทุกครั้ง',OR],['เลือก ให้ ติดตาม',PK]],x:240,w:360,right:DH('meropenem',620,250,1.5),extra(H){H.pop('.hero',300);H.bob('.hero',1200,6,1300)}});
+L.s21=rowsS({ch:4,tag:'02 · ชื่อยา',color:Y,title:'นามสกุลบอกบ้าน',sub:'stem ของยาต้านเชื้อ',hero:DH('azithro',200,250,1.5),cap:'azi · thro · mycin',
+facts:[['β-lactam','-cillin penicillin · cef- cephalosporin · -penem carbapenem'],['Ribosome','-thromycin macrolide · -cycline tetracycline · -micin/-mycin aminoglycoside'],['DNA และอื่น ๆ','-floxacin FQ · -nidazole · sulfa-'],['รา ไวรัส','-conazole · -vir']],
+rows:[['-cillin','penicillin',GR],['cef-','cephalosporin',BL],['-penem','carbapenem',OR],['-floxacin','fluoroquinolone',PU],['-conazole · -vir','รา · ไวรัส',Y]]});
+L.end={ch:5,tag:'จบ',color:Y,dur:9000,title:'ครบ 40 ตัว',sub:'ไปลอง Sim และสู้ Boss ต่อ',
+facts:[['01 MSK','steroid ตัดต้นทาง · NSAID ตัดที่ COX · opioid ตัดสัญญาณ · DMARD ตัดกองทัพ'],['02 Infection','ยิงสิ่งที่เชื้อมีแต่คนไม่มี: ผนัง · ribosome · DNA · folate'],['ต่อไป','แท็บ Sim ลองให้ยาเอง · แท็บ Boss ตอบถูกเพื่อปราบบอส']],
+svg(){return `${ambient(99)}<text class="big" x="400" y="190" text-anchor="middle" style="font-family:var(--display);font-size:96px;font-weight:700;fill:${Y}">THE END</text>${GRP(['ketoprofen','allopurinol','amox','cipro','fluconazole'],430,.82)}`},
 play(H){H.pop('.big',200);H.pop('.cv',700,{st:200});H.hop('.cv',1400,3)}};
 
-const SC=[L.start,L.s1,L.s2,L.s3,L.s4,L.s5,L.s6,L.s7,L.s8,L.s9,L.s10,L.end];
-const CHN=['เริ่ม','กลไกและยาแก้ปวด','Steroid · gout · DMARD','จบ'];
+const SC=[L.start,L.s1,L.s2,L.s3,L.s4,L.s5,L.s6,L.s7,L.s8,L.s9,L.s10,L.s11,L.s12,L.s13,L.s14,L.s15,L.s16,L.s17,L.s18,L.s19,L.s20,L.s21,L.end];
+const CHN=['เริ่ม','กลไกและยาแก้ปวด','Steroid · gout · DMARD','ผนังเซลล์และ ribosome','DNA · folate · รา ไวรัส TB','จบ'];
 const CHF=CHN;
-const LEC=[[0],[1,2],[3]];
-const LN=['เริ่ม','01','จบ'];
-const LS=['','MSK',''];
-const LT=['','Musculoskeletal',''];
-const LC=['#ffcf4a','#ff9f43','#ffcf4a'];
+const LEC=[[0],[1,2],[3,4],[5]];
+const LN=['เริ่ม','01','02','จบ'];
+const LS=['','MSK','Infection',''];
+const LT=['','Musculoskeletal','ยาต้านเชื้อ',''];
+const LC=['#ffcf4a','#ff9f43','#3ddc97','#ffcf4a'];
+const CVK=[[],['indomethacin','meloxicam'],['amox','cipro']];
 const lecOf=c=>LEC.findIndex(a=>a.includes(c));
 for(let l=LN.length-2;l>=1;l--){
   const k=SC.findIndex(x=>lecOf(x.ch)===l);if(k<0)continue;
   const topics=LEC[l].map(c=>[CHN[c],SC.filter(x=>x.ch===c).length]);
   const n=topics.reduce((a,t)=>a+t[1],0);
-  SC.splice(k,0,{ch:LEC[l][0],cover:true,tag:`บท ${LN[l]}`,color:LC[l],dur:6500,title:`บท ${LN[l]} · ${LS[l]}`,sub:LT[l],
+  SC.splice(k,0,{ch:LEC[l][0],cover:true,tag:`หมวด ${LN[l]}`,color:LC[l],dur:6500,title:`หมวด ${LN[l]} · ${LS[l]}`,sub:LT[l],
    facts:[['บทนี้มี',`${n} ฉาก แบ่งเป็น ${topics.length} หัวข้อ`],...topics.map(([t,c])=>[t,`${c} ฉาก`])],
    svg(){
      return `${ambient(600+l)}
      <text x="400" y="150" text-anchor="middle" style="font-family:var(--display);font-size:120px;font-weight:700;fill:${LC[l]}" class="big">${LN[l]}</text>
-     <g class="st">${tx(400,214,LS[l],30,'middle','#f4f1ff',600)}</g>
+     <g class="st">${tx(400,224,LS[l],30,'middle','#f4f1ff',600)}</g>
      ${topics.map(([t,c],j)=>chip(400,262+j*54,`${t} · ${c} ฉาก`,`tc`)).join('')}
-     ${DH('indomethacin',110,360,.8,'cv')}${DH('meloxicam',690,360,.8,'cv')}`;
+     ${DH(CVK[l][0],110,360,.8,'cv')}${DH(CVK[l][1],690,360,.8,'cv')}`;
    },
    play(H){H.A('.big',[{transform:'scale(.4)',opacity:0},{transform:'scale(1.08)',opacity:1,offset:.7},{transform:'scale(1)',opacity:1}],{t:200,d:700,e:'ease-out'});
      H.fade('.st',800,500);H.A('.tc',[{transform:'translateY(16px)',opacity:0},{transform:'translateY(0px)',opacity:1}],{t:1300,d:450,st:250});

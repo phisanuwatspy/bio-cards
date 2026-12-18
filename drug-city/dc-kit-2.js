@@ -1,24 +1,24 @@
-/* DRUG CITY Study Hub chapter kit v1 (from A&P Final 2 kit v1): hero + mode bar + Explore / Tutor views from window.CH.
+/* DRUG CITY Study Hub chapter kit v2 (from A&P Final 2 kit v1): hero + mode bar + Explore / Tutor views from window.CH.
    Exam is mounted separately by exam-kit (XK.mount on #examView). */
 (function(){
 "use strict";
 const C=window.CH;if(!C)return;
-const VER="V.18 ธ.ค.";
+const VER="V.18 ธ.ค. 14:20";
 const $=(s,r)=>(r||document).querySelector(s),$$=(s,r)=>[...(r||document).querySelectorAll(s)];
 const ls={get(k){try{return localStorage.getItem(k)}catch(e){return null}},set(k,v){try{localStorage.setItem(k,v)}catch(e){}}};
 const esc=t=>String(t).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
-const SRCF={"c01":"DRUG CITY Animated"};
+const SRCF={"c01":"DRUG CITY Animated","c02":"DRUG CITY Animated"};
 const SRC_FILE=SRCF[C.id]||"";window.SRC_FILE=SRC_FILE;
 const hasF=s=>Object.values(SRCF).some(f=>String(s).includes(f));
 (C.lessons||[]).forEach(l=>{if(l.s&&!hasF(l.s))l.s=l.s+" · "+SRC_FILE;});
-C.accent=({"c01":"#B0480F"})[C.id]||"#B0480F";document.documentElement.style.setProperty("--a",C.accent);
+C.accent=({"c01":"#B0480F","c02":"#0F766E"})[C.id]||"#B0480F";document.documentElement.style.setProperty("--a",C.accent);
 
 const wrap=document.createElement("div");wrap.className="wrap";
 wrap.innerHTML=`
 <header class="hero"><span class="ver" aria-label="เวอร์ชัน">${VER}</span>
   <p class="eyebrow">DRUG CITY · หมวด ${C.no}</p>
   <h1>${C.title}</h1><p class="sub">${C.sub||""}</p>
-  <p class="srcline">ที่มา: <a href="https://claude.ai/artifact/FbMm8nLhVzbcjyMBEpLHvF#msk-1" target="_blank" rel="noopener" style="color:inherit"><b>${SRC_FILE}</b></a> · เลขหน้าชื่อยา = ลำดับในหมวด</p>
+  <p class="srcline">ที่มา: <a href="https://claude.ai/artifact/FbMm8nLhVzbcjyMBEpLHvF#${((window.DRG||{})[C.id]||{}).code||"msk"}-1" target="_blank" rel="noopener" style="color:inherit"><b>${SRC_FILE}</b></a> · เลขหน้าชื่อยา = ลำดับในหมวด</p>
   <p class="keyline"><label class="mswitch"><input type="checkbox" id="motionOn" checked>Motion ภาพเคลื่อนไหว</label></p></header>
 <div class="rmnote" id="rmNote" hidden><span><b>ภาพเคลื่อนไหวถูกปิดอยู่</b> เพราะอุปกรณ์นี้ตั้งค่า “ลดการเคลื่อนไหว” (Reduce Motion) ไว้</span><button class="btn pri" type="button" id="rmOn">เปิดภาพเคลื่อนไหว</button></div>
 <nav class="tabs" aria-label="เมนู"><div class="modebar" role="tablist" aria-label="โหมด">

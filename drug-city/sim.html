@@ -70,7 +70,7 @@ input[type=range]{width:100%;accent-color:var(--a);height:28px}
 </head>
 <body>
 <div class="wrap">
-  <span class="ver" id="ver">V.18 ธ.ค.</span>
+  <span class="ver" id="ver">V.18 ธ.ค. 14:20</span>
   <div class="hd">
     <div><div class="eb" id="eb">SIM LAB</div><h1 id="h1"></h1><p id="hp"></p></div>
     <div class="seg" id="seg" role="tablist" aria-label="เลือก simulator"></div>
@@ -89,7 +89,7 @@ input[type=range]{width:100%;accent-color:var(--a);height:28px}
 "use strict";
 const q=new URLSearchParams(location.search);
 const CID=(q.get("c")||"c01").toLowerCase();
-const ACC={c01:"#B0480F"};
+const ACC={c01:"#B0480F",c02:"#0F766E"};
 document.documentElement.style.setProperty("--a",ACC[CID]||"#B0480F");
 const $=id=>document.getElementById(id);
 const LS={get(k,d){try{const v=localStorage.getItem(k);return v==null?d:JSON.parse(v)}catch(e){return d}},set(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}}};
@@ -176,9 +176,78 @@ mount(){const st=$("stage");st.innerHTML=`<svg viewBox="0 0 800 500" id="sv"></s
   if(S.w>=52){S.w=52;S.run=false;$("go").textContent="↺ เริ่มใหม่";if(!S.flares&&S.u<6)complete(2);fb(S.flares?`ครบ 1 ปี flare ${S.flares} ครั้ง · ลองเปิด colchicine และเพิ่มขนาดทีละขั้น`:S.u<6?"ครบ 1 ปีไม่มี flare และ urate ถึงเป้า":"ครบ 1 ปีไม่มี flare แต่ urate ยังไม่ถึงเป้า",!S.flares&&S.u<6);}
   paint();});}
 });
+/* ---------- c02 A: เลือกยาตามเชื้อ ---------- */
+SIMS.c02=[];
+SIMS.c02.push({id:"bug",name:"เลือกยาตามเชื้อ",sub:"เลือกผู้ป่วย แล้วลองยา ดูว่ายาไปถึงเป้าของเชื้อไหม (ตารางนี้ย่อเพื่อเรียน ผลจริงดูผลเพาะเชื้อ)",
+missions:["E. coli สร้าง ESBL: หายาที่ได้ผล","Cellulitis จาก MRSA: หายาที่ได้ผลให้ครบ 3 ตัว","ให้ gentamicin กับเชื้อ anaerobe แล้วดูว่าทำไมไม่ได้ผล"],
+mount(){const st=$("stage");st.innerHTML=`<svg viewBox="0 0 800 500" id="sv"></svg><span class="tag">BUG vs DRUG</span><div class="big" id="pills"></div>`;
+ const sv=$("sv");
+ const CS={esbl:["UTI · E. coli ESBL","#5aa9ff",1],mrsa:["Cellulitis · MRSA","#ffcf4a",1],myco:["Pneumonia · Mycoplasma","#c86bff",0],anae:["ฝีในช่องท้อง · anaerobe","#ff9f43",1],cand:["Vaginal candida","#ff7eb6",2]};
+ const DR={amox:["Amoxicillin","wall"],amc:["Amox-clav","wall"],cro:["Ceftriaxone","wall"],mer:["Meropenem","wall"],azi:["Azithromycin","r50"],cli:["Clindamycin","r50"],dox:["Doxycycline","r30"],gen:["Gentamicin","r30"],lev:["Levofloxacin","dna"],met:["Metronidazole","dna"],tmp:["TMP-SMX","fol"],flu:["Fluconazole","erg"]};
+ /* 2 = ได้ผล · 1 = แล้วแต่ผลเพาะเชื้อ · 0 = ไม่ได้ผล */
+ const M={esbl:{mer:[2,"ทน ESBL"],gen:[1,"บางสายพันธุ์ยังไว · ดูผลเพาะเชื้อ"],lev:[1,"ESBL มักดื้อ FQ ด้วย · ดูผลเพาะเชื้อ"],tmp:[1,"ดื้อบ่อย · ดูผลเพาะเชื้อ"],amox:[0,"ESBL ตัดวง β-lactam"],amc:[0,"clavulanate ยับยั้ง ESBL ได้ไม่พอ"],cro:[0,"ESBL ตัด cephalosporin รุ่น 3"]},
+  mrsa:{cli:[2,"จับ 50S · ไม่สน PBP2a"],tmp:[2,"ปิด folate · ไม่สน PBP2a"],dox:[2,"จับ 30S · ไม่สน PBP2a"],amox:[0,"PBP2a ไม่จับ β-lactam"],amc:[0,"PBP2a ไม่จับ β-lactam"],cro:[0,"PBP2a ไม่จับ β-lactam"],mer:[0,"meropenem ไม่ครอบคลุม MRSA"]},
+  myco:{azi:[2,"atypical · ยาเข้าเซลล์ได้ดี"],dox:[2,"atypical · ระวังในเด็กและคนท้อง"],lev:[2,"respiratory FQ"],amox:[0,"Mycoplasma ไม่มีผนัง"],amc:[0,"ไม่มีผนังให้ β-lactam จับ"],cro:[0,"ไม่มีผนังให้ β-lactam จับ"],mer:[0,"ไม่มีผนังให้ β-lactam จับ"]},
+  anae:{met:[2,"anaerobe reduce หมู่ nitro → radical"],mer:[2,"ครอบคลุม anaerobe"],amc:[2,"clavulanate กัน β-lactamase ของ B. fragilis"],cli:[1,"B. fragilis ดื้อมากขึ้น"],gen:[0,"ไม่มี O₂ → ยาเข้าเซลล์ไม่ได้"],amox:[0,"B. fragilis สร้าง β-lactamase"],cro:[0,"ครอบคลุม B. fragilis ไม่พอ"]},
+  cand:{flu:[2,"ยับยั้ง CYP51 → ไม่มี ergosterol · 150 mg ครั้งเดียว"]}};
+ const NOT={cand:"ยาต้านแบคทีเรียไม่ได้ผลกับเชื้อรา และยังทำให้ candida โตง่ายขึ้น",def:"ยานี้ไม่ใช่ตัวเลือกสำหรับเชื้อนี้"};
+ const TG={wall:[400,116,"ผนัง · PBP"],r50:[320,214,"50S"],r30:[320,284,"30S"],dna:[480,224,"DNA"],fol:[480,314,"Folate"],erg:[400,394,"Ergosterol"]};
+ const body=el("g",{},sv);const ring=el("rect",{x:230,y:116,width:340,height:278,rx:120,fill:"#1b2550",stroke:"#3ddc97","stroke-width":12},body);
+ const T={};Object.entries(TG).forEach(([k,[x,y,l]])=>{const g=el("g",{},sv);const mid=k==="wall"||k==="erg",lf=k==="r50"||k==="r30";T[k]={c:el("circle",{cx:x,cy:y,r:18,fill:"#2a3570",stroke:"#141a36","stroke-width":3},g),t:el("text",{x:mid?x:lf?x-28:x+28,y:k==="wall"?y-30:k==="erg"?y+50:y+10,fill:"#cdd3f5","font-size":28,"font-weight":600,"text-anchor":mid?"middle":lf?"end":"start"},g)};T[k].t.textContent=l;});
+ const name=el("text",{x:400,y:488,fill:"#fff","font-size":28,"font-weight":700,"text-anchor":"middle"},sv);
+ const big=el("text",{x:400,y:268,fill:"#fff","font-size":64,"font-weight":800,"text-anchor":"middle"},sv);
+ const S={c:"esbl",d:"amox",mrsa:{}};
+ $("ctl").innerHTML=`<h3>ผู้ป่วย</h3><div class="chips" id="cs">${Object.entries(CS).map(([k,v])=>`<button class="chip" data-k="${k}" aria-pressed="${k===S.c}">${v[0]}</button>`).join("")}</div><h3 style="margin-top:12px">ยา</h3><div class="chips" id="dr">${Object.entries(DR).map(([k,v])=>`<button class="chip" data-k="${k}" aria-pressed="${k===S.d}">${v[0]}</button>`).join("")}</div>`;
+ why(`<p>เลือกยาจาก<b>สิ่งที่เชื้อมี</b>: เชื้อไม่มีผนัง (Mycoplasma) → ยิง ribosome · เชื้อมีกรรไกร (ESBL) → ใช้ยาที่ทนกรรไกร · MRSA มี <b>PBP2a</b> → ใช้ยาที่ไม่ยิงผนัง · anaerobe ไม่มี O₂ → <b>gentamicin เข้าไม่ได้</b></p><p class="legend">ตารางนี้ย่อเพื่อการเรียน ไม่ใช่แนวทางการรักษา · ยาจริงเลือกตามผลเพาะเชื้อและแนวทางของโรงพยาบาล</p>`,"ที่มา: DRUG CITY Animated · หมวด Infection 01–18");
+ function draw(){const c=CS[S.c],d=DR[S.d],r=(M[S.c]||{})[S.d]||[0,S.c==="cand"?NOT.cand:NOT.def];
+  ring.setAttribute("stroke",c[2]===0?"rgba(255,255,255,.12)":"#3ddc97");ring.setAttribute("stroke-dasharray",c[2]===0?"10 12":"none");ring.setAttribute("fill",c[2]===2?"#3a1f45":"#1b2550");
+  Object.entries(T).forEach(([k,o])=>{const has=!(S.c==="myco"&&k==="wall")&&!(S.c==="cand"&&k!=="erg"&&k!=="dna")&&!(S.c!=="cand"&&k==="erg");o.c.setAttribute("fill",k===d[1]?(r[0]===2?"#3ddc97":r[0]===1?"#ffcf4a":"#ff6b6b"):has?"#2a3570":"#141a36");o.c.setAttribute("stroke-dasharray",has?"none":"4 4");o.t.setAttribute("opacity",has?1:.35);});
+  name.textContent=c[0];big.textContent=r[0]===2?"✓":r[0]===1?"?":"✗";big.setAttribute("fill",r[0]===2?"#3ddc97":r[0]===1?"#ffcf4a":"#ff6b6b");
+  $("pills").innerHTML=`<span class="pill"><b>${d[0]}</b></span><span class="pill ${r[0]===2?"ok":r[0]===1?"warn":"bad"}">${r[0]===2?"ได้ผล":r[0]===1?"แล้วแต่ผลเพาะเชื้อ":"ไม่ได้ผล"} · ${r[1]}</span>`;
+  if(S.c==="esbl"&&r[0]===2)complete(0);
+  if(S.c==="mrsa"&&r[0]===2){S.mrsa[S.d]=1;if(Object.keys(S.mrsa).length>=3)complete(1);else fb(`MRSA: เจอแล้ว ${Object.keys(S.mrsa).length}/3 ตัว`,true);}else fb("");
+  if(S.c==="anae"&&S.d==="gen")complete(2);}
+ $("cs").onclick=e=>{const b=e.target.closest(".chip");if(!b)return;S.c=b.dataset.k;$("cs").querySelectorAll(".chip").forEach(x=>x.setAttribute("aria-pressed",String(x===b)));draw();};
+ $("dr").onclick=e=>{const b=e.target.closest(".chip");if(!b)return;S.d=b.dataset.k;$("dr").querySelectorAll(".chip").forEach(x=>x.setAttribute("aria-pressed",String(x===b)));draw();};
+ draw();}
+});
+/* ---------- c02 B: PK/PD lab ---------- */
+SIMS.c02.push({id:"pkpd",name:"PK/PD lab",sub:"ปรับขนาดและช่วงเวลาให้ยา ดูระดับยา 48 ชั่วโมงเทียบกับ MIC (แบบจำลองคร่าว ๆ)",
+missions:["Amoxicillin: ทำให้ %T > MIC ≥ 50%","Amoxicillin วันละครั้ง (q24h): เห็นว่า %T > MIC ต่ำกว่า 30%","Gentamicin ในผู้ป่วยไตเสื่อม: Cmax/MIC ≥ 8 และ trough < 1 mg/L"],
+mount(){const st=$("stage");st.innerHTML=`<svg viewBox="0 0 800 500" id="sv"></svg><span class="tag">PK/PD · 48 h</span><div class="big" id="pills"></div>`;
+ const sv=$("sv");const X=t=>78+t*14.4;let YM=12;const Yv=c=>440-c/YM*380;
+ const grid=el("g",{},sv);const fillP=el("path",{d:"",fill:"rgba(61,220,151,.2)"},sv);const line=el("path",{d:"",stroke:"#ffcf4a","stroke-width":4,fill:"none","stroke-linejoin":"round"},sv);
+ const micL=el("line",{x1:78,x2:770,stroke:"#3ddc97","stroke-width":2.5,"stroke-dasharray":"8 6"},sv);const micT=el("text",{x:766,fill:"#3ddc97","font-size":22,"font-weight":700,"text-anchor":"end"},sv);micT.textContent="MIC";
+ [0,12,24,36,48].forEach(h=>{const t=el("text",{x:X(h),y:472,fill:"#aab2da","font-size":20,"text-anchor":"middle"},sv);t.textContent=h+" h";});
+ const lab=el("text",{x:70,y:40,fill:"#cdd3f5","font-size":22},sv);lab.textContent="ระดับยา (mg/L)";
+ const S={drug:"amox",d:500,tau:8,gd:5,gt:24,ckd:false};
+ $("ctl").innerHTML=`<h3>ยา</h3><div class="chips" id="dg"><button class="chip" data-k="amox" aria-pressed="true">Amoxicillin (กิน)</button><button class="chip" data-k="gen" aria-pressed="false">Gentamicin (IV)</button></div>
+ <div id="ca"><div class="sl"><label for="ad">ขนาดต่อครั้ง</label><input type="range" id="ad" min="250" max="1000" step="250" value="500"><output id="oad">500 mg</output></div><div class="sl"><label for="at">ทุก ๆ</label><input type="range" id="at" min="0" max="3" step="1" value="1"><output id="oat">8 h</output></div></div>
+ <div id="cg" hidden><div class="sl"><label for="gd">ขนาดต่อครั้ง</label><input type="range" id="gd" min="1" max="7" step="1" value="5"><output id="ogd">5 mg/kg</output></div><div class="sl"><label for="gt">ทุก ๆ</label><input type="range" id="gt" min="0" max="3" step="1" value="2"><output id="ogt">24 h</output></div><div class="row"><button class="btn" id="ckd" aria-pressed="false">ไตเสื่อม (t½ ยาวขึ้น)</button></div></div>`;
+ why(`<p><b>β-lactam</b> ฆ่าเชื้อตาม<b>เวลา</b>ที่ระดับยาอยู่เหนือ MIC (%T &gt; MIC) จึงต้องแบ่งให้ตรงเวลา · <b>Gentamicin</b> ฆ่าตาม<b>ความแรง</b> (Cmax/MIC) จึงให้ครั้งเดียวขนาดสูง แล้วปล่อยให้ trough ต่ำ ไตและหูได้พัก · ไตเสื่อมยาออกช้า ต้อง<b>ยืดช่วงให้ยา</b></p><p class="legend">ค่าคงที่ (t½, MIC, ความเข้มข้นต่อ mg) เป็นค่าสมมติเพื่อให้เห็นทิศทาง ไม่ใช่การคำนวณขนาดยาจริง</p>`,"ที่มา: DRUG CITY Animated · 01 · 15");
+ const TA=[6,8,12,24],TG=[8,12,24,48];
+ function conc(t){let c=0;if(S.drug==="amox"){const ka=1.2,ke=.693/1.3,sc=8/500;for(let k=0;k*S.tau<=t;k++){const d=t-k*S.tau;c+=S.d*sc*ka/(ka-ke)*(Math.exp(-ke*d)-Math.exp(-ka*d));}}
+  else{const ke=.693/(S.ckd?9:2.5);for(let k=0;k*S.gt<=t;k++){const d=t-k*S.gt;c+=S.gd*2.9*Math.exp(-ke*d);}}return c;}
+ function draw(){const mic=S.drug==="amox"?1:2;YM=S.drug==="amox"?12:24;
+  grid.innerHTML="";const stp=S.drug==="amox"?2:4;for(let v=0;v<=YM;v+=stp){el("line",{x1:78,x2:770,y1:Yv(v),y2:Yv(v),stroke:"rgba(255,255,255,.08)"},grid);const t=el("text",{x:66,y:Yv(v)+7,fill:"#aab2da","font-size":20,"text-anchor":"end"},grid);t.textContent=v;}
+  micL.setAttribute("y1",Yv(mic));micL.setAttribute("y2",Yv(mic));micT.setAttribute("y",Yv(mic)-8);
+  let d="",f="",above=0,n=0,cmax=0;for(let i=0;i<=480;i++){const t=i/10,c=Math.min(conc(t),YM);d+=(i?"L":"M")+X(t).toFixed(1)+" "+Yv(c).toFixed(1)+" ";f+=(i?"L":"M")+X(t).toFixed(1)+" "+Yv(Math.max(c,mic)).toFixed(1)+" ";if(t>=24){n++;if(conc(t)>mic)above++;cmax=Math.max(cmax,conc(t));}}
+  line.setAttribute("d",d);fillP.setAttribute("d",f+`L${X(48)} ${Yv(mic)} L${X(0)} ${Yv(mic)}Z`);
+  if(S.drug==="amox"){const p=Math.round(above/n*100);$("pills").innerHTML=`<span class="pill">Amoxicillin <b>${S.d} mg q${S.tau}h</b></span><span class="pill ${p>=50?"ok":p>=30?"warn":"bad"}">%T &gt; MIC <b>${p}%</b></span><span class="pill">ต่อวัน <b>${S.d*24/S.tau} mg</b></span>`;
+   if(p>=50)complete(0);if(S.tau===24&&p<30)complete(1);fb(p>=50?"เหนือ MIC นานพอ":S.tau===24?"ขนาดต่อวันอาจเท่าเดิม แต่ยาตกใต้ MIC เกือบทั้งวัน":"ยังอยู่เหนือ MIC ไม่ถึงครึ่ง",p>=50);}
+  else{let tr=conc(48-1e-6);if(S.gt===8||S.gt===12)tr=conc(48-1e-6);const r=cmax/mic;$("pills").innerHTML=`<span class="pill">Gentamicin <b>${S.gd} mg/kg q${S.gt}h</b>${S.ckd?" · ไตเสื่อม":""}</span><span class="pill ${r>=8?"ok":"warn"}">Cmax/MIC <b>${r.toFixed(1)}</b></span><span class="pill ${tr<1?"ok":"bad"}">trough <b>${tr.toFixed(1)}</b> mg/L</span>`;
+   if(S.ckd&&r>=8&&tr<1)complete(2);fb(tr>=1?"trough สูง → เสี่ยงพิษต่อไตและหู · ลองยืดช่วงให้ยา":r<8?"peak ต่ำ ฆ่าเชื้อได้น้อย":"peak สูง trough ต่ำ ตามเป้า",tr<1&&r>=8);}}
+ $("dg").onclick=e=>{const b=e.target.closest(".chip");if(!b)return;S.drug=b.dataset.k;$("dg").querySelectorAll(".chip").forEach(x=>x.setAttribute("aria-pressed",String(x===b)));$("ca").hidden=S.drug!=="amox";$("cg").hidden=S.drug!=="gen";draw();};
+ $("ad").oninput=e=>{S.d=+e.target.value;$("oad").textContent=S.d+" mg";draw();};
+ $("at").oninput=e=>{S.tau=TA[+e.target.value];$("oat").textContent=S.tau+" h";draw();};
+ $("gd").oninput=e=>{S.gd=+e.target.value;$("ogd").textContent=S.gd+" mg/kg";draw();};
+ $("gt").oninput=e=>{S.gt=TG[+e.target.value];$("ogt").textContent=S.gt+" h";draw();};
+ $("ckd").onclick=e=>{S.ckd=!S.ckd;e.currentTarget.setAttribute("aria-pressed",String(S.ckd));draw();};
+ draw();}
+});
 /* ================= shell ================= */
 const sims=SIMS[CID]||SIMS.c01;
-const TT={c01:"หมวด 01 · MSK"};
+const TT={c01:"หมวด 01 · MSK",c02:"หมวด 02 · Infection"};
 $("eb").textContent="SIM LAB · "+(TT[CID]||"");
 const seg=$("seg");seg.innerHTML=sims.map((s,i)=>`<button type="button" role="tab" data-i="${i}">${s.name}</button>`).join("");
 function open(i){stop();curSim=sims[i];LS.set("dcity-sim-last-"+CID,i);seg.querySelectorAll("button").forEach((b,k)=>b.setAttribute("aria-selected",String(k===i)));$("h1").textContent=curSim.name;$("hp").textContent=curSim.sub;fb("");$("pillbox").innerHTML="";curSim.mount();const pl=$("pills");if(pl)$("pillbox").appendChild(pl);renderMissions();

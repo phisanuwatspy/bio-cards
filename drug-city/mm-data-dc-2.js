@@ -1,4 +1,4 @@
-/* Mind map data · DRUG CITY 01 MSK · MM.cNN={root,b:[[topic,src,[[group,[[term,fact,note?]]]]]]} */
+/* Mind map data · DRUG CITY 01 MSK · 02 Infection · MM.cNN={root,b:[[topic,src,[[group,[[term,fact,note?]]]]]]} */
 window.MM=window.MM||{};
 MM.c01={root:"Musculoskeletal drugs",b:[
 ["PG pathway","01–13",[
@@ -43,4 +43,49 @@ MM.c01={root:"Musculoskeletal drugs",b:[
  ["NSAID stem",[["-profen","propionic acid NSAID"],["-fenac","phenylacetic acid NSAID"],["-oxicam","enolic acid · t½ ยาว"],["-coxib","COX-2 selective"]]],
  ["Stem อื่น",[["-adol","analgesic"],["pred-","corticosteroid"],["-xostat","xanthine oxidase inhibitor"],["-trexate","folic acid analogue"],["-quine","quinoline"]]],
  ["หมู่ฟังก์ชัน",[["–COOH","กรดอ่อน → ระคายกระเพาะ"],["SO₂NH₂","sulfonamide → แพ้ sulfa"],["Benzophenone","ดูด UV → แพ้แสง"],["Weak base","ติดใน lysosome"]]]]]
+]};
+MM.c02={root:"Anti-infective drugs",b:[
+["เป้าของยา","01–20",[
+ ["ผนังและ DNA",[["Peptidoglycan","β-lactam จับ PBP"],["DNA gyrase","fluoroquinolone ตรึงไว้"],["Folate","SMX → DHPS · TMP → DHFR"]]],
+ ["Ribosome 70S",[["50S","macrolide · clindamycin"],["30S","doxycycline · gentamicin"]]],
+ ["Cidal vs static",[["Bactericidal","β-lactam · aminoglycoside · FQ"],["Bacteriostatic","doxycycline · macrolide · clindamycin"],["Atypical","ไม่มีผนัง → β-lactam ไม่ได้ผล"]]]]],
+["Penicillins","01–04",[
+ ["กลไก",[["PBP","จับ serine แบบถาวร"],["Lysis","ผนังรับแรงดันน้ำไม่ได้"],["Time-dependent","เป้า %T > MIC"]]],
+ ["ตัวยา",[["Amoxicillin","–NH₂ ผ่าน porin · otitis 90 mg/kg/day"],["Benzathine Pen G","syphilis 2.4 MU IM · ห้าม IV"],["Cloxacillin","MSSA · ไม่ได้ MRSA"]]],
+ ["จุดจำ",[["ผื่น + EBV","amoxicillin ใน mononucleosis"],["MRSA","PBP2a ไม่จับ β-lactam"]]]]],
+["β-lactamase","03",[
+ ["กรรไกร",[["Penicillinase","ตัด amoxicillin"],["ESBL","ตัด cephalosporin รุ่น 3"]]],
+ ["ทางแก้",[["Clavulanate","suicide inhibitor"],["Amox-clav","H. influenzae · M. catarrhalis · สัตว์กัด"],["Meropenem","ทน ESBL"]]],
+ ["ADR",[["ท้องเสีย","จาก clavulanate · กินตอนเริ่มมื้อ"],["Cholestatic jaundice","เคยเป็น = ห้ามใช้ซ้ำ"]]]]],
+["Cephalosporins","05–08",[
+ ["รุ่น",[["รุ่น 1","cephalexin · Gram-positive"],["รุ่น 3","ceftriaxone · t½ 6–9 h · OD"],["รุ่น 4","cefepime · Pseudomonas"],["Carbapenem","meropenem · กว้างที่สุด"]]],
+ ["ข้อควรระวัง",[["Ceftriaxone + Ca IV","ตะกอนในทารก"],["Cefepime + ไตวาย","encephalopathy · ชัก"],["Meropenem + valproate","valproate ตก → ชัก"],["Cross-allergy","กับ penicillin < 2%"]]],
+ ["ใช้",[["Meningitis","ceftriaxone 2 g q12h"],["UTI คนท้อง","cephalexin"]]]]],
+["50S","09–10 · 16",[
+ ["Macrolide",[["กลไก","อุด exit tunnel"],["Azithromycin","t½ ~68 h · chlamydia 1 g"],["Clarithromycin","H. pylori · CYP3A4 แรง"]]],
+ ["Clindamycin",[["กลไก","จับ 50S · lincosamide"],["ใช้","MRSA ผิวหนัง · toxic shock"],["ADR","C. difficile"]]],
+ ["ระวัง",[["QT ยาว","macrolide"],["+ statin/colchicine","clarithro → พิษ"],["Motilin","ท้องเสีย ปวดบิด"]]]]],
+["30S","14–15",[
+ ["Doxycycline",[["กลไก","กัน tRNA เข้า A-site"],["ใช้","scrub typhus · leptospirosis · atypical"],["วิธีกิน","น้ำเต็มแก้ว นั่งตรง 30 นาที"],["Chelation","แยกจาก Ca · Fe · antacid"]]],
+ ["Gentamicin",[["กลไก","30S อ่าน mRNA ผิด"],["เข้าเซลล์","ใช้ O₂ → ไม่ได้ผลกับ anaerobe"],["PK/PD","Cmax/MIC · OD · PAE"],["Trough","< 1 mg/L"]]],
+ ["พิษ",[["Ototoxicity","มักถาวร · ระวัง furosemide"],["Nephrotoxicity","มักกลับคืน"],["Myasthenia gravis","neuromuscular block แย่ลง"]]]]],
+["Fluoroquinolones","11–12",[
+ ["กลไก",[["Gram −","DNA gyrase"],["Gram +","topoisomerase IV"],["ผล","DNA ขาดสองสาย · cidal"]]],
+ ["ตัวยา",[["Ciprofloxacin","UTI · typhoid · CYP1A2"],["Levofloxacin","respiratory FQ · CAP 750 mg"]]],
+ ["ADR · DDI",[["Tendon rupture","สูงอายุ · steroid"],["QT ยาว","ระวังร่วมยาอื่น"],["น้ำตาลแกว่ง","ใน sulfonylurea"],["Ca/Mg/Fe","กิน FQ ก่อน 2 h หรือหลัง 6 h"]]]]],
+["Metro · TMP-SMX","13 · 17",[
+ ["Metronidazole",[["กลไก","nitro ถูก reduce → radical"],["ใช้","anaerobe · amoeba · Trichomonas 2 g"],["+ แอลกอฮอล์","disulfiram-like · งด 48–72 h"]]],
+ ["TMP-SMX",[["SMX","ปิด DHPS · เลียน PABA"],["TMP","ปิด DHFR"],["ใช้","UTI · PJP · MRSA ผิวหนัง"]]],
+ ["ระวัง",[["+ Warfarin","INR สูง"],["+ ACEi/spironolactone","K⁺ สูง"],["ใกล้คลอด","kernicterus"]]]]],
+["รา ไวรัส TB","18–20",[
+ ["Fluconazole",[["กลไก","CYP51 → ไม่มี ergosterol"],["Vaginal candida","150 mg ครั้งเดียว"],["ไม่ครอบคลุม","Aspergillus · C. krusei"],["DDI","ยับยั้ง CYP2C9 และ CYP3A4"]]],
+ ["Oseltamivir",[["กลไก","ยับยั้ง neuraminidase"],["เวลา","เริ่มใน 48 h · กลุ่มเสี่ยงให้แม้เกิน"],["ขนาด","75 mg BID × 5 วัน"]]],
+ ["Isoniazid",[["กลไก","KatG → InhA → ไม่มี mycolic acid"],["ขนาด","5 mg/kg สูงสุด 300 mg"],["Pyridoxine","กัน neuropathy"],["ตับอักเสบ","ตาเหลือง → หยุดยา ตรวจตับ"]]]]],
+["PK/PD · DDI","01–20",[
+ ["PK/PD",[["Time-dependent","β-lactam · %T > MIC"],["Concentration-dependent","aminoglycoside · FQ · Cmax/MIC"],["PAE","aminoglycoside กดเชื้อต่อ"]]],
+ ["ยาตีกัน",[["Warfarin","ยาต้านเชื้อหลายตัวทำ INR สูง"],["CYP3A4","clarithromycin · fluconazole"],["Chelation","FQ · doxycycline"]]]]],
+["ชื่อยา","01–20",[
+ ["β-lactam",[["-cillin","penicillin"],["cef-","cephalosporin"],["-penem","carbapenem"]]],
+ ["Ribosome",[["-thromycin","macrolide"],["-cycline","tetracycline"],["Clindamycin","-mycin แต่เป็น lincosamide"]]],
+ ["อื่น ๆ",[["-floxacin","fluoroquinolone"],["-nidazole","nitroimidazole"],["-conazole · -vir","ยาต้านรา · ไวรัส"]]]]]
 ]};
