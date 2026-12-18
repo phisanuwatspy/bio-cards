@@ -1,5 +1,5 @@
 /* Drug Stems service worker · network-first so a reopen picks up new files */
-const VERSION="dh-1812-0838";const PREFIX="dh-";
+const VERSION="dh-1812-1404";const PREFIX="dh-";
 const FILES=["./", "anim-dh-1.js", "anim-kit-2.js", "ap-3.css", "boss.html", "cine-1.js", "cog-data-dh-1.js", "cog.html", "connect-1.js", "cram-7.js", "d01-1.js", "d01-x1.html", "d02-1.js", "d02-x1.html", "d03-1.js", "d03-x1.html", "d04-1.js", "d04-x1.html", "d05-1.js", "d05-x1.html", "d06-1.js", "d06-x1.html", "d07-1.js", "d07-x1.html", "d08-1.js", "d08-x1.html", "dh-icon-192.png", "dh-kit-1.js", "dh-touch-180.png", "exam-kit-9.js", "gen-2.js", "hl-kit-3.js", "icon-512.png", "icon-maskable-512.png", "index.html", "manifest.webmanifest", "map/p0.html", "map/p1.html", "map/p2.html", "map/p3.html", "map/p4.html", "map/p5.html", "map/p6.html", "map/p7.html", "map/p8.html", "map/theme-2.css", "maptab.html", "mind.html", "mm-data-dh-1.js", "sim.html", "watch.html"];
 self.addEventListener("install",e=>{self.skipWaiting();e.waitUntil(caches.open(VERSION).then(c=>c.addAll(FILES)).catch(()=>{}));});
 self.addEventListener("activate",e=>{e.waitUntil(caches.keys().then(ks=>Promise.all(ks.filter(k=>k.startsWith(PREFIX)&&k!==VERSION).map(k=>caches.delete(k)))).then(()=>self.clients.claim()));});
