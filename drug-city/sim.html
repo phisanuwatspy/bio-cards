@@ -65,12 +65,20 @@ input[type=range]{width:100%;accent-color:var(--a);height:28px}
 .reagent{display:grid;gap:4px;justify-items:center;padding:8px 4px;border-radius:12px;border:1.5px dashed var(--line);background:#fff;cursor:pointer;font-size:13px;font-weight:600}
 .reagent[disabled]{opacity:.5;cursor:default}
 .legend{font-size:12.5px;color:var(--muted)}
+.sgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:8px;margin-top:8px}
+.sbtn{display:flex;align-items:center;gap:8px;min-width:0;overflow-wrap:anywhere;min-height:52px;padding:8px 10px;border-radius:14px;border:1.5px solid var(--line);background:#fff;font-size:14.5px;font-weight:600;text-align:left;cursor:pointer;color:inherit;font-family:inherit}
+.sbtn i{flex:none;display:grid;place-items:center;width:30px;height:30px;border-radius:9px;color:#fff;font-style:normal;font-size:14px;font-weight:700;background:var(--gc)}
+.sbtn:hover{border-color:var(--gc)}.sbtn.ok{background:#E6F4EA;border-color:#1C7F46}.sbtn.no{background:#FBE9E7;border-color:#B4322A;animation:shk .35s}
+.sbtn[disabled]{cursor:default}
+.smode{display:flex;gap:6px;flex-wrap:wrap}
+.rev{margin-top:10px;display:grid;gap:6px}.rev p{margin:0;font-size:14.5px;line-height:1.55}.rev b{color:var(--a)}
+
 @media (prefers-reduced-motion:reduce){*{animation-duration:.01ms!important;transition-duration:.01ms!important}}
 </style>
 </head>
 <body>
 <div class="wrap">
-  <span class="ver" id="ver">V.18 ธ.ค. 14:20</span>
+  <span class="ver" id="ver">V.18 ธ.ค. 14:41</span>
   <div class="hd">
     <div><div class="eb" id="eb">SIM LAB</div><h1 id="h1"></h1><p id="hp"></p></div>
     <div class="seg" id="seg" role="tablist" aria-label="เลือก simulator"></div>
@@ -84,6 +92,8 @@ input[type=range]{width:100%;accent-color:var(--a);height:28px}
     </div>
   </div>
 </div>
+<script src="c01-art-1.js"></script>
+<script src="c02-art-1.js"></script>
 <script>
 (function(){
 "use strict";
@@ -245,6 +255,95 @@ mount(){const st=$("stage");st.innerHTML=`<svg viewBox="0 0 800 500" id="sv"></s
  $("ckd").onclick=e=>{S.ckd=!S.ckd;e.currentTarget.setAttribute("aria-pressed",String(S.ckd));draw();};
  draw();}
 });
+/* ---------- shared: เกมจัดหมวดเร็ว ---------- */
+function sortSim(cfg){return {id:"sort",name:"จัดหมวดเร็ว",sub:"ดูชื่อยาแล้วตอบ: ยานี้อยู่กลุ่มไหน? · ตอบแล้วตัวละครยาและเฉลยจะขึ้น",
+missions:["โหมดเล่นสบาย: ถูกติดกัน 10 ข้อ","โหมดจับเวลา 60 วินาที: ถูกอย่างน้อย 15 ข้อ","ตอบถูกครบทุกตัวในหมวด (ตัวละอย่างน้อย 1 ครั้ง)"],
+mount(){const st=$("stage");st.innerHTML=`<svg viewBox="0 0 800 500" id="sv"></svg><span class="tag">QUICK SORT</span><div class="big" id="pills"></div>`;
+ const sv=$("sv"),G=cfg.groups,GM=Object.fromEntries(G.map(g=>[g[0],g])),ART=window.DART||{};
+ const card=el("rect",{x:250,y:28,width:300,height:300,rx:28,fill:"rgba(255,255,255,.06)",stroke:"rgba(255,255,255,.18)","stroke-width":3},sv);
+ const q=el("text",{x:400,y:212,fill:"rgba(255,255,255,.35)","font-size":120,"font-weight":800,"text-anchor":"middle"},sv);q.textContent="?";
+ const hero=el("g",{},sv);
+ const nm=el("text",{id:"snm",x:400,y:392,fill:"#fff","font-size":52,"font-weight":700,"text-anchor":"middle"},sv);
+ const gt=el("text",{id:"sgt",x:400,y:470,"font-size":30,"font-weight":700,"text-anchor":"middle"},sv);
+ const stk=el("text",{x:24,y:46,fill:"#ffcf4a","font-size":30,"font-weight":700},sv);
+ const BK="dcity-sort-best-"+CID,KK="dcity-sort-known-"+CID;
+ const S={mode:"easy",streak:0,best:LS.get(BK,0),known:LS.get(KK,{}),deck:[],cur:null,ans:false,run:false,left:60,score:0,tm:0,nx:0};
+ $("ctl").innerHTML=`<div class="smode" role="tablist"><button class="btn" id="mE" aria-pressed="true">เล่นสบาย</button><button class="btn" id="mT" aria-pressed="false">จับเวลา 60 วิ</button><button class="btn pri" id="go" hidden>▶ เริ่ม</button></div>
+ <div class="sgrid" id="sg">${G.map((g,i)=>`<button type="button" class="sbtn" data-g="${g[0]}" style="--gc:${g[2]}"><i>${g[3]}</i>${g[1]}</button>`).join("")}</div>
+ <div class="row" style="margin-top:10px"><button class="btn" id="nx" hidden>ข้อต่อไป → (หรือแตะภาพ)</button></div>`;
+ why(cfg.why,"ที่มา: DRUG CITY Animated · "+cfg.src);
+ const shuffle=a=>{for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]];}return a;};
+ function next(){if(!S.deck.length)S.deck=shuffle(cfg.items.slice());let it=S.deck.pop();if(S.cur&&it[0]===S.cur[0]&&cfg.items.length>1){S.deck.unshift(it);it=S.deck.pop();}
+  S.cur=it;S.ans=false;hero.innerHTML="";q.style.opacity=1;card.setAttribute("stroke","rgba(255,255,255,.18)");nm.textContent=it[1];gt.textContent="";
+  $("sg").querySelectorAll(".sbtn").forEach(b=>{b.className="sbtn";b.disabled=false;});$("nx").hidden=true;$("rev")&&($("rev").innerHTML="");paint();}
+ function paint(){stk.textContent=S.mode==="easy"?`🔥 ถูกติดกัน ${S.streak}`:`⏱ ${Math.ceil(S.left)} วิ · ${S.score} ข้อ`;
+  const kn=Object.keys(S.known).length;$("pills").innerHTML=S.mode==="easy"?`<span class="pill">ถูกติดกัน <b>${S.streak}</b></span><span class="pill">รู้จักแล้ว <b>${kn}/${cfg.items.length}</b></span>`:`<span class="pill ${S.left<10?"bad":""}">เวลา <b>${Math.ceil(S.left)}</b> วิ</span><span class="pill ok">ถูก <b>${S.score}</b></span><span class="pill">สถิติ <b>${S.best}</b></span>`;}
+ function answer(g){if(S.ans||!S.cur||(S.mode==="time"&&!S.run))return;S.ans=true;const it=S.cur,ok=g===it[2],cg=GM[it[2]];
+  $("sg").querySelectorAll(".sbtn").forEach(b=>{b.disabled=true;if(b.dataset.g===it[2])b.classList.add("ok");else if(b.dataset.g===g)b.classList.add("no");});
+  q.style.opacity=0;hero.innerHTML=`<g transform="translate(400,312) scale(1.62)">${ART[it[0]]||""}</g>`;card.setAttribute("stroke",ok?"#3ddc97":"#ff6b6b");
+  gt.textContent=(ok?"✓ ":"✗ ")+cg[1];gt.setAttribute("fill",ok?"#3ddc97":"#ff8f8f");
+  $("fb").innerHTML=`<div class="rev" id="rev"><p><b>กลไก</b> ${it[3]}</p><p><b>จุดจำ</b> ${it[4]}</p></div>`;$("fb").className="fb";
+  if(ok){S.known[it[0]]=1;LS.set(KK,S.known);beep(880,.08);if(Object.keys(S.known).length>=cfg.items.length)complete(2);}else beep(220,.14,"square");
+  if(S.mode==="easy"){S.streak=ok?S.streak+1:0;if(S.streak>=10)complete(0);$("nx").hidden=false;}
+  else{if(ok)S.score++;clearTimeout(S.nx);S.nx=setTimeout(()=>{if(S.run)next();},ok?650:1300);}
+  paint();}
+ function setMode(m){S.mode=m;$("mE").setAttribute("aria-pressed",String(m==="easy"));$("mT").setAttribute("aria-pressed",String(m==="time"));$("go").hidden=m!=="time";endRun(false);S.streak=0;
+  if(m==="time"){S.left=60;S.score=0;S.cur=null;nm.textContent="กด ▶ เริ่ม";gt.textContent="";hero.innerHTML="";q.style.opacity=1;$("fb").innerHTML="";$("sg").querySelectorAll(".sbtn").forEach(b=>{b.className="sbtn";b.disabled=true;});paint();}else next();}
+ function endRun(show){S.run=false;clearInterval(S.tm);clearTimeout(S.nx);$("go").textContent="▶ เริ่ม";
+  if(show){$("sg").querySelectorAll(".sbtn").forEach(b=>b.disabled=true);if(S.score>S.best){S.best=S.score;LS.set(BK,S.best);}if(S.score>=15)complete(1);
+   nm.textContent=`หมดเวลา · ${S.score} ข้อ`;gt.textContent=`สถิติ ${S.best} ข้อ`;gt.setAttribute("fill","#ffcf4a");fb(S.score>=15?"เร็วและแม่น ผ่านภารกิจ":"ยังไม่ถึง 15 ข้อ ลองอีกรอบ",S.score>=15);paint();}}
+ $("mE").onclick=()=>setMode("easy");$("mT").onclick=()=>setMode("time");
+ $("go").onclick=()=>{if(S.run){endRun(false);setMode("time");return;}S.run=true;S.left=60;S.score=0;S.deck=[];$("go").textContent="■ หยุด";fb("");next();
+  let last=performance.now();S.tm=setInterval(()=>{const t=performance.now();S.left-=(t-last)/1000;last=t;if(S.left<=0){S.left=0;endRun(true);}else paint();},200);};
+ $("sg").onclick=e=>{const b=e.target.closest(".sbtn");if(b)answer(b.dataset.g);};
+ $("nx").onclick=next;
+ sv.onclick=()=>{if(S.mode==="easy"&&S.ans)next();};
+ stopFns.push(()=>{clearInterval(S.tm);clearTimeout(S.nx);});
+ next();}};}
+SIMS.c01.push(sortSim({src:"หมวด MSK",why:`<p>เหมือนแยกเครื่องดนตรีเป็นกลุ่ม: รู้ <b>กลุ่ม</b> ก่อน แล้วกลไกและผลข้างเคียงจะตามมาเอง · ดูคำลงท้ายช่วย เช่น <b>-profen · -oxicam</b> = NSAID · <b>-coxib</b> = COX-2</p><p class="legend">ตอบผิดก็ได้เห็นเฉลย ตัวที่ตอบถูกแล้วจะนับเป็น "รู้จักแล้ว"</p>`,
+groups:[["an","Paracetamol","#2F62AE","A"],["ns","NSAID","#B0480F","N"],["cx","Coxib","#0F766E","C"],["op","Opioid","#6B4FA0","O"],["st","Steroid","#9A5B12","S"],["go","Gout","#2E7D4F","G"],["dm","csDMARD","#B03A6A","D"]],
+items:[["paracetamol","Paracetamol","an","กด COX ใน CNS ที่ peroxide ต่ำ → ลดไข้ ลดปวด","ไม่ลดบวม · เกินขนาด → NAPQI ทำลายตับ แก้ด้วย NAC"],
+["ibuprofen","Ibuprofen","ns","อุด COX-1 + COX-2 แบบ reversible","t½ ~2 h · กินทุก 6–8 h"],
+["ketoprofen","Ketoprofen","ns","อุด COX-1 + COX-2","gel ทำให้แพ้แสง · เลี่ยงแดด 2 สัปดาห์"],
+["naproxen","Naproxen","ns","อุด COX-1 + COX-2 · t½ 12–17 h","ความเสี่ยงหัวใจต่ำสุดในกลุ่ม"],
+["diclofenac","Diclofenac","ns","อุด COX-1 + COX-2 ค่อนไปทาง COX-2","เสี่ยง MI/stroke สูง"],
+["indomethacin","Indomethacin","ns","อุด COX แรง","ใช้ปิด PDA ในทารก · ปวดศีรษะบ่อย"],
+["piroxicam","Piroxicam","ns","อุด COX · t½ ~50 h","GI bleeding สูง"],
+["meloxicam","Meloxicam","ns","อุด COX ค่อนไปทาง COX-2 (preferential)","t½ ~20 h · วันละครั้ง · ยังนับเป็น NSAID"],
+["celecoxib","Celecoxib","cx","sulfonyl เข้า side pocket ของ COX-2","มี sulfonamide · ระวังแพ้ sulfa"],
+["etoricoxib","Etoricoxib","cx","เลือกยับยั้ง COX-2","ห้ามในความดันที่คุมไม่ได้"],
+["tramadol","Tramadol","op","μ อ่อน (ผ่าน M1 · CYP2D6) + ยับยั้งเก็บกลับ 5-HT/NE","ร่วม SSRI → serotonin syndrome · ชัก"],
+["morphine","Morphine","op","full agonist ที่ μ receptor","กดการหายใจ · ท้องผูก · แก้พิษด้วย naloxone"],
+["prednisolone","Prednisolone","st","จับ GR → ปิด NF-κB · เปิด annexin-1","ใช้เกิน 3 สัปดาห์ต้อง taper"],
+["colchicine","Colchicine","go","จับ tubulin → neutrophil เดินเข้าข้อไม่ได้","ท้องเสียคือพิษแรก · ห้ามร่วม clarithromycin"],
+["allopurinol","Allopurinol","go","oxypurinol ปิด xanthine oxidase","ตรวจ HLA-B*58:01 ก่อน · ห้ามร่วม azathioprine"],
+["febuxostat","Febuxostat","go","ยับยั้ง xanthine oxidase แบบ non-purine","มีคำเตือน CV death"],
+["mtx","Methotrexate","dm","ยับยั้ง DHFR + ปล่อย adenosine","สัปดาห์ละครั้ง + folic acid คนละวัน"],
+["hcq","Hydroxychloroquine","dm","เพิ่ม pH ของ lysosome → TLR7/9 ทำงานลด","ตรวจจอตา"],
+["ssz","Sulfasalazine","dm","azo ถูกแบคทีเรียใน colon ตัด → sulfapyridine + 5-ASA","ปัสสาวะสีส้ม · ตรวจ CBC ช่วงแรก"],
+["leflunomide","Leflunomide","dm","ยับยั้ง DHODH → ไม่มี pyrimidine ให้ T-cell","ก่อนตั้งครรภ์ washout ด้วย cholestyramine"]]}));
+SIMS.c02.push(sortSim({src:"หมวด Infection",why:`<p>จัดกลุ่มตาม<b>เป้าที่ยายิง</b>: ผนัง (β-lactam) · ribosome <b>50S</b> หรือ <b>30S</b> · <b>DNA</b> · <b>folate</b> · และเป้าเฉพาะของรา ไวรัส วัณโรค · คำลงท้ายช่วยได้ เช่น <b>-cillin · cef- · -penem</b> = β-lactam · <b>-floxacin</b> = DNA</p><p class="legend">กับดัก: clindamycin ลงท้าย -mycin แต่อยู่ 50S แบบ lincosamide · gentamicin อยู่ 30S</p>`,
+groups:[["bl","β-lactam","#2F62AE","β"],["r5","50S","#B0480F","50"],["r3","30S","#9A5B12","30"],["dn","DNA","#6B4FA0","D"],["fo","Folate","#2E7D4F","F"],["ot","รา · ไวรัส · TB","#B03A6A","R"]],
+items:[["amox","Amoxicillin","bl","จับ PBP → ผนังแตก","ผื่นเมื่อมี EBV (mononucleosis)"],
+["peng","Penicillin G / V","bl","จับ PBP · ถูก penicillinase ตัดได้","benzathine 2.4 MU IM ใน syphilis · ห้ามฉีด IV"],
+["amoxclav","Amoxicillin-clavulanate","bl","amoxicillin + clavulanate ล่อ β-lactamase","ท้องเสีย · กินตอนเริ่มมื้ออาหาร"],
+["clox","Cloxacillin","bl","side chain บัง penicillinase","ได้ MSSA · ไม่ได้ MRSA"],
+["ceftriaxone","Ceftriaxone","bl","cephalosporin รุ่น 3 · t½ 6–9 h","ห้ามร่วม calcium IV ในทารก"],
+["cefepime","Cefepime","bl","cephalosporin รุ่น 4 · ครอบคลุม Pseudomonas","ไตวายแล้วไม่ลดขนาด → ชัก"],
+["cephalexin","Cephalexin","bl","cephalosporin รุ่น 1 · Gram-positive","UTI ในคนท้อง"],
+["meropenem","Meropenem","bl","carbapenem ทน ESBL","ร่วม valproate → ชัก · ไม่ครอบคลุม MRSA"],
+["azithro","Azithromycin","r5","อุด exit tunnel ของ 50S","t½ ~68 h · chlamydia 1 g ครั้งเดียว"],
+["clarithro","Clarithromycin","r5","อุด exit tunnel ของ 50S","ยับยั้ง CYP3A4 แรง · ห้ามร่วม simvastatin"],
+["clinda","Clindamycin","r5","จับ 50S (lincosamide ไม่ใช่ macrolide)","เสี่ยง C. difficile"],
+["doxy","Doxycycline","r3","กัน tRNA เข้า A-site ของ 30S","น้ำเต็มแก้ว นั่งตรง · แยกจาก Ca/Fe"],
+["gentamicin","Gentamicin","r3","ทำให้ 30S อ่าน mRNA ผิด","หูเสียถาวร · trough < 1 mg/L"],
+["cipro","Ciprofloxacin","dn","ตรึง DNA gyrase","แยกจาก antacid · ยับยั้ง CYP1A2"],
+["levo","Levofloxacin","dn","ตรึง gyrase และ topoisomerase IV","respiratory FQ · เอ็นขาด (ยิ่งร่วม steroid)"],
+["metro","Metronidazole","dn","nitro ถูก reduce ใน anaerobe → radical ทำลาย DNA","งดแอลกอฮอล์ 48–72 h หลังหยุดยา"],
+["tmpsmx","TMP-SMX","fo","SMX ปิด DHPS · TMP ปิด DHFR","INR สูงกับ warfarin · K⁺ สูง"],
+["fluconazole","Fluconazole","ot","ยับยั้ง CYP51 → ไม่มี ergosterol","vaginal candida 150 mg ครั้งเดียว"],
+["oseltamivir","Oseltamivir","ot","ยับยั้ง neuraminidase → ไวรัสหลุดจากเซลล์ไม่ได้","เริ่มภายใน 48 h"],
+["inh","Isoniazid","ot","KatG กระตุ้น → ยับยั้ง InhA → ไม่มี mycolic acid","ให้ pyridoxine กัน neuropathy"]]}));
 /* ================= shell ================= */
 const sims=SIMS[CID]||SIMS.c01;
 const TT={c01:"หมวด 01 · MSK",c02:"หมวด 02 · Infection"};

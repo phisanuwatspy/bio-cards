@@ -3,7 +3,7 @@
 (function(){
 "use strict";
 const C=window.CH;if(!C)return;
-const VER="V.18 ธ.ค. 14:20";
+const VER="V.18 ธ.ค. 14:41";
 const $=(s,r)=>(r||document).querySelector(s),$$=(s,r)=>[...(r||document).querySelectorAll(s)];
 const ls={get(k){try{return localStorage.getItem(k)}catch(e){return null}},set(k,v){try{localStorage.setItem(k,v)}catch(e){}}};
 const esc=t=>String(t).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
