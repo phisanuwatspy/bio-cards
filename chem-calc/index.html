@@ -19,7 +19,7 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bai+Jamjuree:wght@600;700&family=IBM+Plex+Sans+Thai:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap">
 <style>
-/* Layout: lab "well plate" board of 100 problems on the left, one worked problem card on the right; stacks on phones */
+/* Layout: chapter pills on top; desktop = sticky problem board (left) + one problem card; phone = card + fixed bottom bar, board as a bottom sheet; formula explainer opens as a modal */
 :root{
   --bg:#F6F5F9; --surface:#FFFFFF; --ink:#1C1726; --muted:#5E566C; --line:#DDD8E6;
   --accent:#6B2A86; --accent-soft:#EFE5F4; --on-accent:#FFFFFF; --mathbg:#F2EEF7; --water:#D2E5F3; --water-line:#3F7FB0;
@@ -38,129 +38,188 @@
   --ok:#62D29B; --ok-soft:#173429; --warn:#E8B352; --warn-soft:#3A2D13; --bad:#F28B83; --bad-soft:#3E1C1A; color-scheme:dark }
 
 *{box-sizing:border-box}
-body{background:var(--bg);color:var(--ink);font-family:var(--f-body);font-size:17px;line-height:1.6;
-  padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px));padding-block:20px 48px}
-sub{font-size:.72em;line-height:0}
-button{font:inherit;color:inherit;cursor:pointer}
-button:focus-visible,input:focus-visible,summary:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
+html{-webkit-text-size-adjust:100%}
+body{background:var(--bg);color:var(--ink);font-family:var(--f-body);font-size:18px;line-height:1.65;
+  padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px));padding-block:16px 40px}
+body.noscroll{overflow:hidden}
+sub{font-size:.72em;line-height:0} sup{line-height:0}
+button{font:inherit;color:inherit;cursor:pointer;-webkit-tap-highlight-color:transparent}
+button:focus-visible,input:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
+button:disabled{opacity:.4;cursor:default}
 
-.wrap{max-width:1180px;margin:0 auto;display:flex;flex-direction:column;gap:18px}
-header.top{display:flex;flex-wrap:wrap;align-items:end;justify-content:space-between;gap:12px 24px}
-.eyebrow{font-size:13px;letter-spacing:.08em;text-transform:uppercase;color:var(--accent);font-weight:600}
-h1{font-family:var(--f-display);font-size:clamp(26px,4vw,36px);line-height:1.15;margin:2px 0 0;text-wrap:balance}
-.score{display:flex;flex-direction:column;gap:6px;min-width:220px;flex:0 1 320px}
-.score .nums{display:flex;justify-content:space-between;font-size:15px;color:var(--muted);font-variant-numeric:tabular-nums}
-.score .nums b{color:var(--ink);font-size:20px;font-family:var(--f-display)}
-.bar{height:10px;border-radius:5px;background:var(--line);overflow:hidden;display:flex}
-.bar i{display:block;height:100%}
-.bar .b-ok{background:var(--ok)} .bar .b-seen{background:var(--warn)}
+.wrap{max-width:1180px;margin:0 auto;display:flex;flex-direction:column;gap:14px}
+header.top{display:flex;align-items:flex-start;justify-content:space-between;gap:12px}
+.eyebrow{font-size:13px;letter-spacing:.05em;color:var(--accent);font-weight:600}
+h1{font-family:var(--f-display);font-size:clamp(26px,4.5vw,36px);line-height:1.15;margin:2px 0 0;text-wrap:balance}
+.topr{display:flex;flex-direction:column;align-items:flex-end;gap:8px;flex:0 0 auto}
+.ver{font-family:var(--f-math);font-size:12px;color:var(--muted);border:1px solid var(--line);border-radius:6px;padding:2px 8px}
+.prog{display:flex;align-items:center;gap:10px;font-size:15px;color:var(--muted);font-variant-numeric:tabular-nums}
+.prog b{color:var(--ink);font-family:var(--f-display);font-size:20px}
+.bar{width:clamp(80px,22vw,200px);height:10px;border-radius:5px;background:var(--line);overflow:hidden;display:flex}
+.bar i{display:block;height:100%;transition:width .5s ease}
+.b-ok{background:var(--ok)} .b-seen{background:var(--warn)}
 
-.app{display:grid;grid-template-columns:310px minmax(0,1fr);gap:22px;align-items:start}
-@media (max-width:880px){.app{grid-template-columns:minmax(0,1fr)}}
+.chs{display:flex;gap:8px;overflow-x:auto;padding:2px 2px 6px;scroll-snap-type:x proximity}
+.ch{flex:0 0 auto;display:flex;align-items:center;gap:8px;min-height:46px;border:1.5px solid var(--line);background:var(--surface);border-radius:999px;padding:6px 16px;scroll-snap-align:start;font-family:var(--f-display);font-size:16px;font-weight:600}
+.ch small{font-family:var(--f-math);font-size:12.5px;font-weight:500;color:var(--muted);background:var(--mathbg);border-radius:999px;padding:1px 8px}
+.ch[aria-current="true"]{background:var(--accent);border-color:var(--accent);color:var(--on-accent)}
+.ch[aria-current="true"] small{background:var(--on-accent);color:var(--accent)}
 
-/* board */
-.board{background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:4px 16px 16px}
-.board summary{list-style:none;display:flex;justify-content:space-between;align-items:center;padding:12px 0;font-family:var(--f-display);font-size:18px;cursor:pointer}
-.board summary::-webkit-details-marker{display:none}
-.board summary .chev{font-size:14px;color:var(--muted);font-family:var(--f-body)}
-.howto{font-size:14px;color:var(--muted);margin:0 0 12px;line-height:1.55}
-.legend{display:flex;flex-wrap:wrap;gap:6px 14px;font-size:13px;color:var(--muted);margin-bottom:12px}
+.app{display:grid;grid-template-columns:290px minmax(0,1fr);gap:20px;align-items:start}
+
+/* problem board */
+.board{background:var(--surface);border:1px solid var(--line);border-radius:18px;padding:14px 16px 16px;position:sticky;top:calc(12px + env(safe-area-inset-top,0px));max-height:calc(100vh - 24px);overflow:auto;display:flex;flex-direction:column;gap:10px}
+.bhead{display:flex;align-items:center;justify-content:space-between;gap:8px}
+.bhead h2{font-family:var(--f-display);font-size:19px;margin:0}
+.todo{border:1.5px solid var(--accent);color:var(--accent);background:transparent;border-radius:10px;min-height:40px;padding:0 12px;font-size:14.5px;font-weight:600}
+.legend{display:flex;flex-wrap:wrap;gap:4px 12px;font-size:13px;color:var(--muted)}
 .legend span{display:inline-flex;align-items:center;gap:6px}
-.sec{display:flex;flex-direction:column;gap:6px;padding:10px 0;border-top:1px solid var(--line)}
-.sec h3{margin:0;font-size:14.5px;font-weight:600;display:flex;justify-content:space-between;gap:8px}
-.sec h3 small{color:var(--muted);font-weight:400;font-variant-numeric:tabular-nums}
-.wells{display:flex;flex-wrap:wrap;gap:5px}
-.well{width:30px;height:30px;border-radius:50%;border:1.5px solid var(--line);background:var(--surface);
-  font-size:11.5px;font-family:var(--f-math);display:grid;place-items:center;padding:0;color:var(--muted);font-variant-numeric:tabular-nums}
+.legend i{width:13px;height:13px;border-radius:50%;border:1.5px solid var(--line);display:inline-block}
+.legend .lo{background:var(--ok);border-color:var(--ok)} .legend .ls{background:var(--warn);border-color:var(--warn)} .legend .lt{border-color:var(--bad);border-width:2px} .legend .lp{border-style:dashed}
+.sec{display:flex;flex-direction:column;gap:6px;padding-top:10px;border-top:1px solid var(--line)}
+.sec h3{margin:0;font-size:14.5px;font-weight:600;display:flex;justify-content:space-between;gap:8px;line-height:1.4}
+.sec h3 small{color:var(--muted);font-weight:500;font-variant-numeric:tabular-nums}
+.wells{display:flex;flex-wrap:wrap;gap:6px}
+.well{width:38px;height:38px;border-radius:50%;border:1.5px solid var(--line);background:var(--surface);font-size:13px;font-family:var(--f-math);display:grid;place-items:center;padding:0;color:var(--muted);font-variant-numeric:tabular-nums}
 .well:hover{border-color:var(--accent);color:var(--accent)}
 .well.ok{background:var(--ok);border-color:var(--ok);color:var(--surface)}
 .well.seen{background:var(--warn);border-color:var(--warn);color:var(--surface)}
 .well.try{border-color:var(--bad);color:var(--bad);border-width:2px}
-.well.cur{box-shadow:0 0 0 3px var(--accent-soft),0 0 0 5px var(--accent)}
 .well.slide{border-style:dashed}
 .well.ok.slide,.well.seen.slide{border-style:solid}
-.reset{margin-top:12px;background:none;border:1px solid var(--line);border-radius:8px;padding:6px 12px;font-size:13.5px;color:var(--muted)}
+.well.cur{box-shadow:0 0 0 3px var(--surface),0 0 0 5px var(--accent)}
+.reset{align-self:flex-start;margin-top:6px;background:none;border:1px solid var(--line);border-radius:8px;padding:6px 12px;font-size:13.5px;color:var(--muted)}
 .reset.armed{border-color:var(--bad);color:var(--bad)}
+.x{width:44px;height:44px;flex:0 0 auto;border-radius:50%;border:1.5px solid var(--line);background:var(--surface);font-size:22px;line-height:1;display:grid;place-items:center}
+.bclose{display:none}
 
 /* card */
-.card{background:var(--surface);border:1px solid var(--line);border-radius:16px;padding:clamp(18px,3vw,30px);display:flex;flex-direction:column;gap:20px;min-width:0}
-.meta{display:flex;flex-wrap:wrap;gap:8px 12px;align-items:center;font-size:14px}
-.qno{font-family:var(--f-display);font-size:15px;color:var(--muted);font-variant-numeric:tabular-nums}
-.tag{padding:3px 10px;border-radius:999px;background:var(--accent-soft);color:var(--accent);font-weight:600;font-size:13.5px}
+.card{background:var(--surface);border:1px solid var(--line);border-radius:20px;padding:clamp(18px,3vw,30px);display:flex;flex-direction:column;gap:18px;min-width:0}
+.guide{display:flex;flex-wrap:wrap;align-items:center;gap:10px 14px;background:var(--accent-soft);border-radius:14px;padding:12px 14px}
+.guide ol{list-style:none;margin:0;padding:0;display:flex;flex-wrap:wrap;gap:8px 18px;flex:1 1 300px}
+.guide li{display:flex;align-items:center;gap:8px;font-size:15.5px;font-weight:500;line-height:1.4}
+.guide li i{font-style:normal;width:26px;height:26px;flex:0 0 auto;border-radius:50%;background:var(--accent);color:var(--on-accent);display:grid;place-items:center;font-family:var(--f-display);font-size:14px}
+.guide button{min-height:42px;border-radius:10px;border:1.5px solid var(--accent);background:transparent;color:var(--accent);font-weight:600;padding:0 16px;font-size:15px}
+.qhead{display:flex;flex-wrap:wrap;align-items:center;gap:8px 10px}
+.qno{font-family:var(--f-display);font-size:19px;font-weight:700;color:var(--accent);font-variant-numeric:tabular-nums}
+.qno small{color:var(--muted);font-size:14px;font-weight:600}
+.tag{padding:3px 12px;border-radius:999px;background:var(--accent-soft);color:var(--accent);font-weight:600;font-size:13.5px;line-height:1.6}
 .tag.src{background:transparent;border:1px dashed var(--accent)}
-.tag.extra{background:transparent;border:1px solid var(--line);color:var(--muted);font-weight:500}
-.q{font-size:clamp(19px,2.3vw,22px);line-height:1.65;margin:0;font-weight:500;max-width:62ch}
-.formulas{display:flex;flex-wrap:wrap;gap:8px}
-.formulas code{font-family:var(--f-math);font-size:14.5px;background:var(--mathbg);border-radius:8px;padding:6px 10px;color:var(--ink)}
-.formulas .lab{font-size:13px;color:var(--muted);align-self:center;margin-right:2px}
+.tag.done{background:var(--ok-soft);color:var(--ok)}
+.q{font-size:clamp(20px,2.4vw,23px);line-height:1.7;margin:0;font-weight:500;max-width:60ch}
+.fbar{display:flex;flex-wrap:wrap;align-items:center;gap:8px;padding:10px 12px;border-radius:14px;border:1.5px dashed var(--line)}
+.fbar .flab{font-size:13px;font-weight:600;color:var(--muted);margin-right:2px}
+.fbar code{font-family:var(--f-math);font-size:14.5px;background:var(--mathbg);border-radius:8px;padding:5px 10px;line-height:1.5}
+.why-btn{margin-left:auto;min-height:44px;border-radius:12px;border:1.5px solid var(--accent);background:var(--accent-soft);color:var(--accent);font-weight:600;font-size:15.5px;padding:0 16px;display:inline-flex;align-items:center;gap:8px}
+.why-btn svg{width:18px;height:18px;fill:currentColor}
 
-.answers{display:flex;flex-direction:column;gap:12px;padding:16px;border-radius:12px;background:var(--mathbg)}
-.field{display:grid;grid-template-columns:minmax(120px,190px) minmax(0,1fr);gap:6px 12px;align-items:center}
-@media (max-width:520px){.field{grid-template-columns:minmax(0,1fr)}}
-.field label,.field .flab{font-size:15px;font-weight:500}
+.answers{display:flex;flex-direction:column;gap:14px;padding:16px;border-radius:16px;background:var(--mathbg)}
+.field{display:grid;grid-template-columns:minmax(130px,210px) minmax(0,1fr);gap:6px 12px;align-items:center}
+@media (max-width:560px){.field{grid-template-columns:minmax(0,1fr)}}
+.field label,.field .flab{font-size:16px;font-weight:600;line-height:1.45}
 .inrow{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
-.inrow input{font-family:var(--f-math);font-size:19px;width:min(180px,100%);padding:8px 12px;border-radius:9px;border:1.5px solid var(--line);background:var(--surface);color:var(--ink);font-variant-numeric:tabular-nums}
-.inrow .unit{color:var(--muted);font-size:15px}
-.field.ok input,.field.ok .chips{outline:2px solid var(--ok);outline-offset:1px;border-radius:9px}
-.field.bad input,.field.bad .chips{outline:2px solid var(--bad);outline-offset:1px;border-radius:9px}
-.chips{display:flex;flex-wrap:wrap;gap:6px}
-.chips button{border:1.5px solid var(--line);background:var(--surface);border-radius:999px;padding:6px 14px;font-size:15px}
+.inrow input{font-family:var(--f-math);font-size:21px;min-height:54px;width:min(210px,100%);padding:8px 14px;border-radius:12px;border:2px solid var(--line);background:var(--surface);color:var(--ink);font-variant-numeric:tabular-nums}
+.inrow input:focus{border-color:var(--accent);outline:none;box-shadow:0 0 0 3px var(--accent-soft)}
+.inrow .unit{color:var(--muted);font-size:16px}
+.field.ok input,.field.ok .chips{box-shadow:0 0 0 3px var(--ok);border-radius:12px}
+.field.bad input,.field.bad .chips{box-shadow:0 0 0 3px var(--bad);border-radius:12px}
+.answers.sh .field.bad{animation:shake .4s}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chips button{min-height:48px;border:2px solid var(--line);background:var(--surface);border-radius:999px;padding:6px 18px;font-size:16.5px}
 .chips button[aria-pressed="true"]{background:var(--accent);border-color:var(--accent);color:var(--on-accent)}
-.tol{font-size:13px;color:var(--muted)}
+.tipbtn{align-self:flex-start;border:none;background:none;color:var(--muted);font-size:14.5px;text-decoration:underline;text-underline-offset:3px;padding:4px 0}
+.tip{font-size:14.5px;color:var(--muted);margin:-6px 0 0;line-height:1.55}
 
-.actions{display:flex;flex-wrap:wrap;gap:10px}
-.btn{border-radius:10px;padding:10px 18px;font-size:16px;font-weight:600;border:1.5px solid var(--line);background:var(--surface)}
+.actions{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:10px}
+.btn{min-height:52px;border-radius:12px;padding:8px 18px;font-size:17px;font-weight:600;border:1.5px solid var(--line);background:var(--surface);display:inline-flex;align-items:center;justify-content:center;gap:8px}
 .btn.primary{background:var(--accent);border-color:var(--accent);color:var(--on-accent)}
-.btn.ghost{background:transparent}
-.btn:disabled{opacity:.45;cursor:default}
+.btn.soft{background:var(--accent-soft);border-color:var(--accent-soft);color:var(--accent)}
+.btn.sm{min-height:42px;font-size:15px;padding:6px 14px}
 
-.fb{padding:12px 16px;border-radius:10px;font-weight:500}
-.fb.ok{background:var(--ok-soft);color:var(--ok)}
-.fb.bad{background:var(--bad-soft);color:var(--bad)}
-.fb.info{background:var(--warn-soft);color:var(--warn)}
-
-.steps{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:12px;counter-reset:st}
-.steps li{display:grid;grid-template-columns:34px minmax(0,1fr);gap:4px 12px;counter-increment:st;animation:in .25s ease-out}
-.steps li::before{content:counter(st);grid-row:span 2;width:30px;height:30px;border-radius:50%;background:var(--accent-soft);color:var(--accent);
-  font-family:var(--f-display);display:grid;place-items:center;font-size:15px}
-.steps .t{font-size:16px}
-.steps .m{font-family:var(--f-math);font-size:16.5px;background:var(--mathbg);padding:8px 12px;border-radius:8px;overflow-x:auto;white-space:pre-wrap;word-break:break-word}
-@keyframes in{from{transform:translateY(4px);opacity:.3}to{transform:none;opacity:1}}
-@media (prefers-reduced-motion:reduce){.steps li{animation:none}}
-.final{border:2px solid var(--ok);border-radius:12px;padding:12px 16px;display:flex;flex-wrap:wrap;gap:6px 18px;align-items:baseline}
-.final b{font-family:var(--f-display);color:var(--ok);font-size:15px}
-.final span{font-family:var(--f-math);font-size:18px}
-.note{border-left:4px solid var(--warn);background:var(--warn-soft);padding:10px 14px;border-radius:0 10px 10px 0;font-size:15.5px}
+.fb{display:flex;align-items:center;gap:12px;padding:14px 16px;border-radius:14px;font-weight:600;font-size:16.5px;line-height:1.5}
+.fb .ic{width:32px;height:32px;flex:0 0 auto;border-radius:50%;display:grid;place-items:center;font-size:17px;color:var(--surface)}
+.fb.ok{background:var(--ok-soft);color:var(--ok)} .fb.ok .ic{background:var(--ok)}
+.fb.bad{background:var(--bad-soft);color:var(--bad)} .fb.bad .ic{background:var(--bad)}
+.fb.info{background:var(--warn-soft);color:var(--warn)} .fb.info .ic{background:var(--warn)}
+.fb.new{animation:pop .45s cubic-bezier(.2,1.4,.4,1)}
+.fb.new.ok .ic{animation:spin .6s ease-out}
+.hint{font-size:17px;padding:14px 16px;border-radius:14px;border:2px dashed var(--accent);line-height:1.6;animation:rise .35s ease-out}
+.hint b{color:var(--accent);margin-right:6px}
+.note{border-left:5px solid var(--warn);background:var(--warn-soft);padding:12px 16px;border-radius:0 12px 12px 0;font-size:16px;line-height:1.6}
 .note strong{color:var(--warn)}
 .nav{display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap;border-top:1px solid var(--line);padding-top:16px}
-.hint{font-size:16px;padding:12px 16px;border-radius:10px;border:1.5px dashed var(--accent);color:var(--ink)}
-.hint b{color:var(--accent)}
 
-/* chapters + version */
-.verrow{display:flex;justify-content:flex-end;margin-bottom:-10px}
-.ver{font-family:var(--f-math);font-size:12px;color:var(--muted);border:1px solid var(--line);border-radius:6px;padding:2px 8px}
-.chs{display:flex;gap:8px;overflow-x:auto;padding:2px 2px 8px;scroll-snap-type:x proximity}
-.ch{flex:0 0 auto;display:flex;flex-direction:column;align-items:flex-start;gap:1px;border:1.5px solid var(--line);background:var(--surface);border-radius:12px;padding:8px 14px;text-align:left;scroll-snap-align:start}
-.ch b{font-family:var(--f-display);font-size:15.5px;font-weight:600}
-.ch .en{font-size:12px;color:var(--muted)}
-.ch small{font-size:12.5px;color:var(--muted);font-variant-numeric:tabular-nums}
-.ch[aria-current="true"]{border-color:var(--accent);background:var(--accent-soft)}
-.ch[aria-current="true"] b{color:var(--accent)}
-.why svg .bt{font-size:15.5px;font-weight:600}
-.why svg .mu2{fill:var(--muted);font-size:13.5px}
-.why svg .lb{fill:var(--muted);font-size:13.5px;font-weight:600}
-.why svg .op{fill:var(--muted);font-size:26px}
-.why svg .pis{fill:var(--muted)}
-.why svg .gl{stroke:var(--line);stroke-width:1}
-.why svg .cv{fill:none;stroke:var(--accent);stroke-width:3}
-.why svg .cv2{fill:none;stroke:var(--water-line);stroke-width:3}
-/* formula-origin panel */
-.why-btn{border-color:var(--accent);color:var(--accent);background:transparent;padding:6px 14px;font-size:15px}
-.why-btn[aria-expanded="true"]{background:var(--accent-soft)}
-.why{border:1.5px solid var(--accent);border-radius:14px;padding:18px;display:flex;flex-direction:column;gap:14px}
-.why h3{margin:0;font-family:var(--f-display);font-size:20px;color:var(--accent);text-wrap:balance}
-.why .fig{background:var(--mathbg);border-radius:10px;padding:10px;overflow-x:auto}
-.why svg{display:block;width:100%;min-width:520px;max-width:640px;height:auto;margin:0 auto}
+/* step-by-step player */
+.player{border:2px solid var(--accent);border-radius:18px;overflow:hidden;animation:rise .35s ease-out}
+.phead{display:flex;align-items:center;gap:10px;padding:10px 16px;background:var(--accent-soft)}
+.phead b{font-family:var(--f-display);font-size:18px;color:var(--accent)}
+.phead .cnt{font-family:var(--f-math);font-size:14px;color:var(--muted)}
+.lnk{margin-left:auto;border:none;background:none;color:var(--accent);font-size:14.5px;font-weight:600;text-decoration:underline;text-underline-offset:3px;padding:6px 0}
+.pdots{display:flex;gap:6px;padding:14px 16px 0}
+.pdots button{flex:1;height:8px;min-width:10px;border:none;border-radius:4px;background:var(--line);padding:0;transition:background .3s}
+.pdots button.on{background:var(--accent);opacity:.45}
+.pdots button.cur{background:var(--accent);opacity:1}
+.pdots button:disabled{opacity:1;cursor:default}
+.stage{padding:16px;display:flex;flex-direction:column;gap:12px;min-height:150px}
+.st-t{display:flex;align-items:flex-start;gap:10px;font-size:16px;color:var(--muted);font-weight:500;line-height:1.5}
+.st-n{width:30px;height:30px;flex:0 0 auto;border-radius:50%;background:var(--accent);color:var(--on-accent);display:grid;place-items:center;font-family:var(--f-display);font-size:15px;margin-top:-2px}
+.st-m{font-family:var(--f-math);font-size:clamp(18px,2.2vw,21px);line-height:1.75;background:var(--mathbg);padding:14px 16px;border-radius:12px;white-space:pre-wrap;word-break:break-word;overflow-x:auto}
+.tk{display:inline-block;animation:tk .38s ease-out both;animation-delay:calc(var(--i) * var(--sp,60ms))}
+.tk.res{color:var(--accent);font-weight:600;animation-name:tkres;animation-duration:.5s}
+.fade{animation:rise .4s ease-out both}
+.pctl{display:grid;grid-template-columns:56px minmax(0,1fr) minmax(0,1.3fr);gap:8px;padding:0 16px 14px}
+.pctl .btn{padding:8px 10px;white-space:nowrap}
+@media (max-width:600px){.why svg{min-width:460px}}
+.skip{display:block;margin:0 auto 14px;border:none;background:none;color:var(--muted);font-size:14.5px;text-decoration:underline;text-underline-offset:3px;padding:4px 8px}
+.final{margin:0 16px 14px;border:2px solid var(--ok);background:var(--ok-soft);border-radius:14px;padding:12px 16px;display:flex;flex-wrap:wrap;gap:4px 18px;align-items:baseline;animation:pop .5s cubic-bezier(.2,1.4,.4,1)}
+.final b{font-family:var(--f-display);color:var(--ok);font-size:16px;width:100%}
+.final span{font-family:var(--f-math);font-size:18.5px}
+.player .note{margin:0 16px 14px}
+.slist{list-style:none;margin:0;padding:14px 16px;display:flex;flex-direction:column;gap:12px;counter-reset:st}
+.slist li{display:grid;grid-template-columns:30px minmax(0,1fr);gap:4px 10px;counter-increment:st}
+.slist li::before{content:counter(st);grid-row:span 2;width:28px;height:28px;border-radius:50%;background:var(--accent-soft);color:var(--accent);display:grid;place-items:center;font-family:var(--f-display);font-size:14px}
+.slist .t{font-size:15px;color:var(--muted)}
+.slist .m{font-family:var(--f-math);font-size:17px;background:var(--mathbg);padding:8px 12px;border-radius:10px;white-space:pre-wrap;word-break:break-word;overflow-x:auto}
+
+/* phone: bottom bar + board sheet */
+.scrim{position:fixed;inset:0;z-index:35;background:rgba(12,8,18,.5)}
+.bbar{display:none}
+@media (max-width:880px){
+  body{padding-bottom:calc(96px + env(safe-area-inset-bottom,0px))}
+  .app{grid-template-columns:minmax(0,1fr)}
+  .board{position:fixed;left:0;right:0;bottom:0;top:auto;z-index:40;max-height:80vh;border-radius:22px 22px 0 0;transform:translateY(105%);visibility:hidden;transition:transform .28s ease,visibility 0s .28s;
+    padding:16px max(16px,env(safe-area-inset-right,0px)) calc(20px + env(safe-area-inset-bottom,0px)) max(16px,env(safe-area-inset-left,0px))}
+  .board.open{transform:none;visibility:visible;transition:transform .28s ease}
+  .bclose{display:grid}
+  .card .nav{display:none}
+  .bbar{display:flex;gap:8px;position:fixed;left:0;right:0;bottom:0;z-index:30;background:var(--surface);border-top:1px solid var(--line);
+    padding:10px max(12px,env(safe-area-inset-right,0px)) calc(10px + env(safe-area-inset-bottom,0px)) max(12px,env(safe-area-inset-left,0px))}
+  .bbar button{min-height:54px;border-radius:14px;border:1.5px solid var(--line);background:var(--surface);font-weight:600;font-size:17px;padding:0 16px}
+  .bbar .mid{flex:1;min-width:0;font-size:16px}
+  .bbar .nx{background:var(--accent);border-color:var(--accent);color:var(--on-accent)}
+}
+
+/* formula explainer modal */
+.modal{position:fixed;inset:0;z-index:50;display:grid;place-items:center;padding:16px;background:rgba(12,8,18,.55)}
+.mbox{background:var(--surface);color:var(--ink);border-radius:22px;width:min(780px,100%);max-height:calc(100vh - 32px);overflow:auto;display:flex;flex-direction:column;gap:14px;padding:20px;animation:pop .32s ease-out}
+@media (max-width:600px){.modal{padding:0;place-items:end stretch}.mbox{border-radius:22px 22px 0 0;max-height:94vh;padding:18px max(16px,env(safe-area-inset-right,0px)) calc(20px + env(safe-area-inset-bottom,0px)) max(16px,env(safe-area-inset-left,0px))}}
+.mhead{display:flex;align-items:flex-start;gap:12px}
+.mhead h3{flex:1;margin:0;font-family:var(--f-display);font-size:21px;color:var(--accent);line-height:1.35;text-wrap:balance}
+.why .fig{background:var(--mathbg);border-radius:14px;padding:10px;overflow-x:auto}
+.figbar{display:flex;flex-wrap:wrap;align-items:center;gap:8px 12px}
+.figbar .rp{margin-left:auto}
+.slider{display:flex;flex-wrap:wrap;align-items:center;gap:8px 12px;font-size:16px;flex:1 1 320px}
+.slider input{flex:1 1 160px;accent-color:var(--accent);min-height:36px}
+.slider output{font-family:var(--f-math);font-weight:600;min-width:4.5em;color:var(--accent)}
+.whyp{margin:0;padding-left:1.3em;display:flex;flex-direction:column;gap:10px;font-size:17px;line-height:1.65}
+.whyp li::marker{color:var(--accent);font-weight:700}
+.why .small{margin:0;font-size:14px;color:var(--muted)}
+.why .sum{display:flex;flex-wrap:wrap;gap:8px 12px;align-items:center}
+.why .sum span{font-size:14px;color:var(--muted);font-weight:600}
+.why .sum code{font-family:var(--f-math);font-size:16.5px;background:var(--accent-soft);color:var(--accent);padding:8px 14px;border-radius:10px}
+
+/* diagram drawing */
+.why svg{display:block;width:100%;min-width:520px;max-width:660px;height:auto;margin:0 auto}
 .why svg text{fill:var(--ink);font-family:var(--f-body);font-size:17px}
 .why svg .mu{fill:var(--muted);font-size:15px}
 .why svg .b{font-weight:600}
@@ -173,6 +232,7 @@ h1{font-family:var(--f-display);font-size:clamp(26px,4vw,36px);line-height:1.15;
 .why svg .w{fill:var(--water)}
 .why svg .d{fill:var(--accent)}
 .why svg .d2{fill:var(--water-line)}
+.why svg .el{fill:var(--warn)}
 .why svg .sl{fill:var(--accent);opacity:.85}
 .why svg .bx{fill:var(--surface);stroke:var(--line);stroke-width:2}
 .why svg .bx.hl{stroke:var(--accent)}
@@ -181,47 +241,72 @@ h1{font-family:var(--f-display);font-size:clamp(26px,4vw,36px);line-height:1.15;
 .why svg .dash{stroke:var(--muted);stroke-width:2;stroke-dasharray:6 5;fill:none}
 .why svg .dl{stroke:var(--accent);stroke-width:2;stroke-dasharray:6 5;fill:none}
 .why svg .z1{fill:var(--bad-soft)} .why svg .z2{fill:var(--warn-soft)} .why svg .z3{fill:var(--ok-soft)}
-.whyp{margin:0;padding-left:1.3em;display:flex;flex-direction:column;gap:8px;font-size:16.5px;max-width:68ch}
-.why .small{margin:0;font-size:13.5px;color:var(--muted)}
-.why .sum{display:flex;flex-wrap:wrap;gap:8px 12px;align-items:center}
-.why .sum span{font-size:14px;color:var(--muted);font-weight:600}
-.why .sum code{font-family:var(--f-math);font-size:16px;background:var(--accent-soft);color:var(--accent);padding:6px 12px;border-radius:8px}
-.slider{display:flex;flex-wrap:wrap;align-items:center;gap:8px 12px;font-size:15.5px}
-.slider input{flex:1 1 180px;accent-color:var(--accent)}
-.slider output{font-family:var(--f-math);font-weight:500;min-width:4.5em}
+.why svg .bt{font-size:15.5px;font-weight:600}
+.why svg .mu2{fill:var(--muted);font-size:13.5px}
+.why svg .lb{fill:var(--muted);font-size:13.5px;font-weight:600}
+.why svg .op{fill:var(--muted);font-size:26px}
+.why svg .pis{fill:var(--muted)}
+.why svg .gl{stroke:var(--line);stroke-width:1}
+.why svg .cv{fill:none;stroke:var(--accent);stroke-width:3}
+.why svg .cv2{fill:none;stroke:var(--water-line);stroke-width:3}
+.anim:not(.quick) svg > *{animation:fin .45s ease-out both;animation-delay:var(--d,0ms)}
+.anim svg > circle.d,.anim svg > circle.d2{transform-box:fill-box;transform-origin:center;
+  animation-name:fo,jig;animation-duration:.4s,var(--jd,2.6s);animation-timing-function:ease-out,ease-in-out;animation-delay:var(--d,0ms),var(--jl,0s);
+  animation-iteration-count:1,infinite;animation-direction:normal,alternate;animation-fill-mode:both,none}
+.anim.quick svg > circle.d,.anim.quick svg > circle.d2{animation-name:jig;animation-duration:var(--jd,2.6s);animation-delay:var(--jl,0s);animation-iteration-count:infinite;animation-direction:alternate;animation-fill-mode:none}
+.anim:not(.quick) svg > .drw{animation:draw .9s ease-out both;animation-delay:var(--d,0ms)}
+.anim:not(.quick) svg > rect.gy{transform-box:fill-box;transform-origin:bottom;animation:gy .7s ease-out both;animation-delay:var(--d,0ms)}
+.anim:not(.quick) svg > rect.gx{transform-box:fill-box;transform-origin:left;animation:gx .7s ease-out both;animation-delay:var(--d,0ms)}
+.anim svg > circle.esc{transform-box:fill-box;animation:esc 2.4s ease-in infinite;animation-delay:var(--el,0s)}
+
+@keyframes fin{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
+@keyframes fo{from{opacity:0}to{opacity:1}}
+@keyframes jig{0%{transform:translate(0,0)}33%{transform:translate(1.6px,-1.3px)}66%{transform:translate(-1.3px,1.4px)}100%{transform:translate(1.1px,1.7px)}}
+@keyframes draw{to{stroke-dashoffset:0}}
+@keyframes gy{from{transform:scaleY(0)}to{transform:none}}
+@keyframes gx{from{transform:scaleX(0)}to{transform:none}}
+@keyframes esc{0%{opacity:0;transform:translateY(46px)}25%{opacity:1}80%{opacity:1}100%{opacity:0;transform:translateY(-8px)}}
+@keyframes tk{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
+@keyframes tkres{0%{opacity:0;transform:scale(.5)}65%{opacity:1;transform:scale(1.18)}100%{transform:none}}
+@keyframes pop{0%{opacity:0;transform:scale(.94)}100%{opacity:1;transform:none}}
+@keyframes rise{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+@keyframes spin{from{transform:rotate(-120deg) scale(.4)}to{transform:none}}
+@keyframes shake{0%,100%{transform:none}20%{transform:translateX(-6px)}40%{transform:translateX(6px)}60%{transform:translateX(-4px)}80%{transform:translateX(3px)}}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
 </style>
 
 <div class="wrap">
-  <div class="verrow"><span class="ver">V.5 ธ.ค.</span></div>
   <header class="top">
     <div>
       <div class="eyebrow" id="eyebrow">ติวคำนวณเคมี</div>
       <h1 id="h1">ติวคำนวณเคมี</h1>
     </div>
-    <div class="score" aria-live="polite">
-      <div class="nums"><span>ทำถูกแล้ว <b id="nOk">0</b> / <span id="nTot">0</span></span><span id="nSeen">ดูเฉลย 0</span></div>
-      <div class="bar"><i class="b-ok" id="barOk"></i><i class="b-seen" id="barSeen"></i></div>
+    <div class="topr">
+      <span class="ver">V.18 ธ.ค.</span>
+      <div class="prog" aria-live="polite"><span>ถูก <b id="nOk">0</b>/<span id="nTot">0</span></span><div class="bar"><i class="b-ok" id="barOk"></i><i class="b-seen" id="barSeen"></i></div></div>
     </div>
   </header>
   <nav class="chs" id="chs" aria-label="เลือกบท"></nav>
 
   <div class="app">
-    <details class="board" id="board">
-      <summary><span id="bdTitle">แผงโจทย์</span> <span class="chev">แตะเพื่อเปิด/ปิด</span></summary>
-      <p class="howto">ลองคิดเองก่อน แล้วกรอกคำตอบกด “ตรวจคำตอบ” ถ้าติด ให้เปิดคำใบ้ หรือดูวิธีทำทีละขั้นจนเห็นทางไปต่อเอง</p>
+    <aside class="board" id="board" aria-label="เลือกข้อ">
+      <div class="bhead"><h2 id="bdTitle">เลือกข้อ</h2><button class="todo" id="bTodo2" type="button">ไปข้อที่ยังไม่ถูก</button><button class="x bclose" id="bClose" type="button" aria-label="ปิด">×</button></div>
       <div class="legend">
-        <span id="lgSlide"><i class="well" style="width:14px;height:14px;border-style:dashed"></i>โจทย์จากสไลด์</span>
-        <span><i class="well ok" style="width:14px;height:14px"></i>ทำถูก</span>
-        <span><i class="well seen" style="width:14px;height:14px"></i>ดูเฉลยก่อน</span>
-        <span><i class="well try" style="width:14px;height:14px"></i>ยังผิด</span>
+        <span><i class="lo"></i>ทำถูก</span><span><i class="ls"></i>ดูเฉลยก่อน</span><span><i class="lt"></i>ยังผิด</span><span id="lgSlide"><i class="lp"></i>จากสไลด์</span>
       </div>
       <div id="secs"></div>
       <button class="reset" id="reset" type="button">ล้างความคืบหน้าบทนี้</button>
-    </details>
-
-    <main class="card" id="card" aria-live="polite"></main>
+    </aside>
+    <main class="card" id="card"></main>
   </div>
 </div>
+<div class="scrim" id="scrim" hidden></div>
+<div class="bbar" id="bbar">
+  <button type="button" id="bbPrev" aria-label="ข้อก่อน">‹</button>
+  <button type="button" class="mid" id="bbMid">เลือกข้อ</button>
+  <button type="button" class="nx" id="bbNext">ถัดไป ›</button>
+</div>
+<div class="modal" id="whyModal" hidden><div class="mbox why" id="whyBox" role="dialog" aria-modal="true" aria-labelledby="whyTitle"></div></div>
 
 <script>
 //DATA-START
@@ -1459,7 +1544,7 @@ const WHY2={
   pts:['ที่อุณหภูมิเดียวกัน โมเลกุลทุกชนิดมีพลังงานจลน์เฉลี่ยเท่ากัน (½mv² เท่ากัน) ตัวที่เบาจึงต้องวิ่งเร็วกว่า','จาก ½m₁v₁² = ½m₂v₂² ได้ v₁/v₂ = √(m₂/m₁) → r₁/r₂ = √(M₂/M₁)','เวลาแพร่กลับกัน: วิ่งเร็วกว่าใช้เวลาน้อยกว่า t₁/t₂ = √(M₁/M₂)'],sum:'r₁/r₂ = √(M₂/M₁)'},
  ga_st:{title:'ปริมาณสารสัมพันธ์ที่ได้แก๊ส',fig:()=>wFlow([[['g สาร A'],'÷ MW',['mol A'],'× สัมประสิทธิ์',['mol แก๊ส'],'nRT ÷ P',['V แก๊ส','L',1]]],'จากมวลไปเป็นปริมาตรแก๊ส'),
   pts:['เหมือนบทปริมาณสารสัมพันธ์ทุกอย่าง ต่างแค่ขั้นสุดท้ายเปลี่ยน mol แก๊สเป็นปริมาตร','ถ้าเป็น STP ใช้ 22.4 L/mol ได้เลย ถ้าไม่ใช่ STP ต้องใช้ V = nRT/P','ตัวอย่างใกล้ตัว: ถุงลมนิรภัยใช้ NaN₃ ไม่ถึง 100 g ก็ได้แก๊ส N₂ หลายสิบลิตรในเสี้ยววินาที'],sum:'V = n × 22.4 (STP) หรือ nRT ÷ P'},
- co_vp:{title:'ทำไมความดันไอลดลง',fig:()=>{const bk=(x,list,k,l1,l2)=>{let o=wBeaker(x,80,180,130,.8,list,7,x);for(let i=0;i<k;i++){const ax=x+30+i*50;o+=wArrow(ax,100,ax,48)+`<circle class="d2" cx="${ax}" cy="34" r="7"/>`;}return o+wT(x+90,240,l1,'b')+wT(x+90,266,l2,'mu');};
+ co_vp:{title:'ทำไมความดันไอลดลง',fig:()=>{const bk=(x,list,k,l1,l2)=>{let o=wBeaker(x,80,180,130,.8,list,7,x);for(let i=0;i<k;i++){const ax=x+30+i*50;o+=wArrow(ax,100,ax,48)+`<circle class="d2 esc" cx="${ax}" cy="34" r="7"/>`;}return o+wT(x+90,240,l1,'b')+wT(x+90,266,l2,'mu');};
   return wSvg(282,bk(50,rep('d2',15),3,'ตัวทำละลายบริสุทธิ์','ระเหยได้มาก · P° สูง')+bk(370,Array.from({length:15},(_,i)=>i%3===0?'d':'d2'),1,'สารละลาย','ตัวถูกละลายบังผิวหน้า · P ต่ำลง'),'ตัวถูกละลายบังผิวหน้า');},
   pts:['สมบัติคอลลิเกทีฟ (colligative properties) ขึ้นกับ “จำนวนอนุภาค” ของตัวถูกละลาย ไม่ขึ้นกับชนิด','ตัวถูกละลายที่ไม่ระเหยไปแย่งที่ผิวหน้า โมเลกุลตัวทำละลายจึงหลุดเป็นไอได้น้อยลงตามสัดส่วน','เหมือนประตูทางออก ถ้ามีคนยืนขวางประตู 10% คนก็ออกได้น้อยลง 10% → P = X_ตัวทำละลาย × P° (กฎของราอูลต์, Raoult’s law)'],sum:'P = X_ตัวทำละลาย × P°'},
  co_bp:{title:'ทำไมจุดเดือดสูงขึ้น',fig:()=>wFlow([[['mol ตัวถูกละลาย'],'÷ kg ตัวทำละลาย',['m','mol/kg']],[['m'],'× i × Kb',['ΔTb','°C'],'+ จุดเดือดเดิม',['จุดเดือดใหม่','',1]]],'ขั้นตอนหาจุดเดือด'),
@@ -1528,7 +1613,7 @@ const WHY2={
  ec_ox:{title:'เลขออกซิเดชัน: ทำบัญชีประจุ',fig:()=>wFlow([[['K','+1'],'!+',['Mn','x',1],'!+',['O × 4','4(−2) = −8'],'!=',['รวม','0 (เป็นกลาง)']]],'ตัวอย่าง KMnO4'),
   pts:['เลขออกซิเดชัน (oxidation number) = “ประจุสมมติ” ถ้าคิดว่าอิเล็กตรอนในพันธะถูกยกให้อะตอมที่ดึงแรงกว่าทั้งหมด','เหมือนทำบัญชีรายรับรายจ่าย: รวมทุกอะตอมแล้วต้องเท่ากับประจุสุทธิของสาร (โมเลกุลเป็นกลาง = 0, ไอออนเท่ากับประจุ)','ตัวอย่าง KMnO₄: +1 + x + 4(−2) = 0 → x = +7','ข้อยกเว้น: O ในเปอร์ออกไซด์ (H₂O₂) = −1, H ในไฮไดรด์โลหะ = −1'],sum:'ผลรวมเลขออกซิเดชัน = ประจุของสาร'},
  ec_cell:{title:'เซลล์กัลวานิก: อิเล็กตรอนไหลจากแอโนดไปแคโทด',fig:()=>{const bk=(x,cls)=>`<rect class="w" x="${x}" y="110" width="150" height="110"/><path class="o" d="M${x} 90 V220 H${x+150} V90"/><rect class="${cls}" x="${x+55}" y="60" width="40" height="130"/>`;
-  return wSvg(320,bk(50,'pis')+bk(400,'sl')+`<path class="o" d="M125 60 V30 H475 V60"/><circle class="bx" cx="300" cy="30" r="20"/>`+wT(300,36,'V','b')+wArrow(170,30,270,30)+wT(220,20,'e⁻','ac')+`<path class="dash" d="M180 140 V96 H420 V140"/>`+wT(300,90,'สะพานเกลือ (salt bridge)','mu')+wT(125,250,'แอโนด (−): Zn','b')+wT(125,274,'Zn → Zn²⁺ + 2e⁻','mu')+wT(475,250,'แคโทด (+): Cu','b')+wT(475,274,'Cu²⁺ + 2e⁻ → Cu','mu')+wT(300,310,'E°cell = 0.34 − (−0.76) = 1.10 V','ac'),'เซลล์ Zn–Cu');},
+  return wSvg(320,bk(50,'pis')+bk(400,'sl')+`<path class="o" d="M125 60 V30 H475 V60"/><circle class="bx" cx="300" cy="30" r="20"/>`+wT(300,36,'V','b')+wArrow(170,30,270,30)+wT(220,20,'e⁻','ac')+`<path class="dash" d="M180 140 V96 H420 V140"/>`+wT(300,90,'สะพานเกลือ (salt bridge)','mu')+wT(125,250,'แอโนด (−): Zn','b')+wT(125,274,'Zn → Zn²⁺ + 2e⁻','mu')+wT(475,250,'แคโทด (+): Cu','b')+wT(475,274,'Cu²⁺ + 2e⁻ → Cu','mu')+wT(300,310,'E°cell = 0.34 − (−0.76) = 1.10 V','ac')+[0,.7,1.4,2.1].map(b=>`<circle class="el" r="6"><animateMotion dur="2.8s" begin="${b}s" repeatCount="indefinite" path="M125 60 V30 H475 V60"/></circle>`).join(''),'เซลล์ Zn–Cu');},
   pts:['OIL RIG: Oxidation Is Loss, Reduction Is Gain ออกซิเดชันเกิดที่แอโนด (anode) รีดักชันเกิดที่แคโทด (cathode) จำว่า “An Ox, Red Cat”','E° (reduction potential) บอกว่าสารอยากรับอิเล็กตรอนแค่ไหน ตัวที่ E° สูงกว่าได้เป็นแคโทด','E°cell = E°cathode − E°anode ใช้ค่ารีดักชันทั้งคู่ และไม่ต้องคูณสัมประสิทธิ์ เพราะ E° ไม่ขึ้นกับปริมาณ (intensive)','เหมือนน้ำตก: ความต่างระดับ (E°cell) ยิ่งมาก แรงขับอิเล็กตรอนยิ่งมาก'],sum:'E°cell = E°cathode − E°anode'},
  ec_dg:{title:'E°, ΔG° และ K บอกเรื่องเดียวกัน',fig:()=>wFlow([[['E°cell','V'],'× (−nF)',['ΔG°','J/mol'],'= −RT ln K',['K','',1]]],'ความสัมพันธ์ E ΔG และ K'),
   pts:['งานไฟฟ้าที่เซลล์ทำได้ = ประจุ × ความต่างศักย์ = nF × E° จึงได้ ΔG° = −nFE°','E° > 0 ↔ ΔG° < 0 ↔ K > 1 ทั้งสามค่าบอกว่าปฏิกิริยาเกิดได้เองเหมือนกัน','รวม ΔG° = −RT ln K กับ ΔG° = −nFE° ที่ 25°C ได้ log K = nE° ÷ 0.0592','E° แค่ 1 V ก็ทำให้ K ใหญ่มากระดับ 10³⁷ ปฏิกิริยาจึงเกิดเกือบสมบูรณ์'],sum:'ΔG° = −nFE° · log K = nE° ÷ 0.0592'},
@@ -1540,98 +1625,179 @@ const WHY2={
 const softW=36;
 Object.assign(WHY,WHY2);
 
-function whyHTML(sid,v){const w=WHY[sid],dv=v.dilV||30;
- return `<section class="why" aria-label="ที่มาของสูตร"><h3>${w.title}</h3><div class="fig" id="whyFig">${sid==='dil'?dilFig(dv):w.fig()}</div>
- ${sid==='dil'?`<div class="slider"><label for="dilV">เติมน้ำจนปริมาตรรวม V₂ =</label><input type="range" id="dilV" min="10" max="50" step="5" value="${dv}"><output id="dilO">${dv} mL</output></div>`:''}
+// ---------- interactive diagrams with sliders ----------
+function boyleFig(V){const P=4/V,py=230-45*V,x=200;return wSvg(290,
+ `<rect class="w" x="${x}" y="${py}" width="200" height="${230-py}"/>`+wDots(x+10,py+8,180,222-py-8,rep('d2',12),6,5)+
+ `<path class="o" d="M${x} 24 V230 H${x+200} V24"/><rect class="pis" x="${x+3}" y="${py-14}" width="194" height="14"/><line class="o" x1="${x+100}" y1="${py-14}" x2="${x+100}" y2="6"/>`+
+ wT(100,112,`V = ${n(V)} L`,'b')+wT(100,140,'ปริมาตร','mu')+wT(500,112,`P = ${n(P)} atm`,'ac')+wT(500,140,'ความดัน','mu')+wT(300,270,`P × V = ${n(P)} × ${n(V)} = 4`,'b'),'ลูกสูบอัดแก๊ส');}
+const SL={
+ dil:{fig:dilFig,min:10,max:50,step:5,val:30,lab:'เติมน้ำจนปริมาตรรวม V₂ =',unit:'mL'},
+ ga_boyle:{fig:boyleFig,min:1,max:4,step:.25,val:4,lab:'ดันลูกสูบให้ปริมาตร V =',unit:'L'},
+};
+const figOf=(sid,v)=>SL[sid]?SL[sid].fig((v.sl||{})[sid]??SL[sid].val):WHY[sid].fig();
+function whyHTML(sid,v){const w=WHY[sid],s=SL[sid],val=(v.sl||{})[sid]??(s&&s.val);
+ return `<div class="mhead"><h3 id="whyTitle">${w.title}</h3><button class="x" type="button" data-close aria-label="ปิด">×</button></div>
+ <div class="fig anim" id="whyFig">${figOf(sid,v)}</div>
+ <div class="figbar">${s?`<div class="slider"><label for="slV">${s.lab}</label><input type="range" id="slV" min="${s.min}" max="${s.max}" step="${s.step}" value="${val}"><output id="slO">${n(+val)} ${s.unit}</output></div><button class="btn sm soft" type="button" id="slPlay">▶ เลื่อนให้ดู</button>`:''}<button class="btn sm rp" type="button" id="fReplay">↻ เล่นภาพอีกครั้ง</button></div>
  <ol class="whyp">${w.pts.map(p=>`<li>${p}</li>`).join('')}</ol>${w.small?`<p class="small">${w.small}</p>`:''}
- <div class="sum"><span>สรุปเป็นสูตร</span><code>${w.sum}</code></div></section>`;}
+ <div class="sum"><span>สรุปเป็นสูตร</span><code>${w.sum}</code></div>`;}
+const RM=matchMedia('(prefers-reduced-motion:reduce)');
+function animFig(el,sid,quick){const svg=el.querySelector('svg');if(!svg)return;el.classList.toggle('quick',!!quick);if(RM.matches)return;
+ const noGrow=['eq_ice','ab_ph'].includes(sid);let i=0;
+ [...svg.children].forEach(c=>{const tag=c.tagName.toLowerCase(),cl=c.classList;
+  if(tag==='circle'&&(cl.contains('d')||cl.contains('d2'))){c.style.setProperty('--jd',(2+Math.random()*1.6).toFixed(2)+'s');c.style.setProperty('--jl',(-Math.random()*3).toFixed(2)+'s');}
+  if(cl.contains('esc'))c.style.setProperty('--el',(Math.random()*2.4).toFixed(2)+'s');
+  if(!quick){c.style.setProperty('--d',Math.min(i*26,1500)+'ms');
+   if(c.matches('.cv,.cv2,.ar,path.o')&&typeof c.getTotalLength==='function'){try{const L=c.getTotalLength();if(L>0){c.style.strokeDasharray=L;c.style.strokeDashoffset=L;cl.add('drw');}}catch(e){}}
+   if(tag==='rect'&&!noGrow&&(cl.contains('sl')||cl.contains('w'))){const w=+c.getAttribute('width'),h=+c.getAttribute('height');cl.add(h>w?'gy':'gx');}}
+  i++;});}
 
-const KEY='chem-tutor-v2',KEY_OLD='chem7-solution-tutor-v1';
+// ---------- state ----------
+const KEY='chem-tutor-v2',KEY_OLD='chem7-solution-tutor-v1',GKEY='chem-guide-ok';
 let st={ch:{},curCh:null};
 try{const s2=JSON.parse(localStorage.getItem(KEY)||'null');if(s2&&s2.ch)st=s2;else{const s1=JSON.parse(localStorage.getItem(KEY_OLD)||'null');if(s1&&s1.s){st.ch.liq={s:s1.s,cur:Number.isInteger(s1.cur)?s1.cur:0};st.curCh='liq';}}}catch(e){}
 CHAPTERS.forEach(c=>{if(!st.ch[c.id]||!st.ch[c.id].s)st.ch[c.id]={s:{},cur:0};});
 let CH=CHAPTERS.find(c=>c.id===st.curCh)||CHAPTERS[0],SECS=CH.secs,P=CH.P;st.s=st.ch[CH.id].s;let cur=Math.min(st.ch[CH.id].cur||0,P.length-1);
-const view={};// per chapter+problem: {shown, hint, choice:{}, vals:{}, fb}
+let guideOk=false;try{guideOk=localStorage.getItem(GKEY)==='1';}catch(e){}
+const view={};// per chapter+problem: {shown,pos,hint,choice,vals,fb,fieldRes,list,tip,sl}
 const save=()=>{st.ch[CH.id].cur=cur;try{localStorage.setItem(KEY,JSON.stringify({ch:st.ch,curCh:CH.id}))}catch(e){}};
-const V=i=>{const k=CH.id+':'+i;return view[k]||(view[k]={shown:0,hint:false,choice:{},vals:{},fb:null,fieldRes:{}});};
-function setCh(id){save();CH=CHAPTERS.find(c=>c.id===id);SECS=CH.secs;P=CH.P;st.s=st.ch[CH.id].s;cur=Math.min(st.ch[CH.id].cur||0,P.length-1);save();render();board();window.scrollTo({top:0});}
+const V=i=>{const k=CH.id+':'+i;return view[k]||(view[k]={shown:0,pos:0,hint:false,choice:{},vals:{},fb:null,fieldRes:{}});};
 const qText=(pr,r)=>fmtQ(pr.q).replace(/\$(\w+)/g,(m,k)=>r.vars&&r.vars[k]!=null?r.vars[k]:m).replace(/\[\[(\w+)\]\]/g,(m,k)=>pr.p[k]?eqHTML(pr.p[k]):m);
 const secOf=id=>SECS.find(s=>s.id===id);
+const $=id=>document.getElementById(id);
+const isPhone=()=>matchMedia('(max-width:880px)').matches;
+const esc=s=>String(s??'').replace(/[&"<>]/g,c=>({'&':'&amp;','"':'&quot;','<':'&lt;','>':'&gt;'})[c]);
 
+function setCh(id){save();stopPlay();CH=CHAPTERS.find(c=>c.id===id);SECS=CH.secs;P=CH.P;st.s=st.ch[CH.id].s;cur=Math.min(st.ch[CH.id].cur||0,P.length-1);save();render();board();window.scrollTo({top:0});}
+
+// ---------- board ----------
 function board(){
-  const chs=document.getElementById('chs');chs.innerHTML=CHAPTERS.map(c=>{const ok=Object.values(st.ch[c.id].s).filter(x=>x==='ok').length;return `<button type="button" class="ch" data-ch="${c.id}" aria-current="${c.id===CH.id}"><b>${c.name}</b><span class="en">${c.en}</span><small>ถูก ${ok}/${c.P.length}</small></button>`;}).join('');
+  const chs=$('chs');chs.innerHTML=CHAPTERS.map(c=>{const ok=Object.values(st.ch[c.id].s).filter(x=>x==='ok').length;return `<button type="button" class="ch" data-ch="${c.id}" title="${c.en}" aria-current="${c.id===CH.id}">${c.name}<small>${ok}/${c.P.length}</small></button>`;}).join('');
   chs.querySelectorAll('.ch').forEach(b=>b.onclick=()=>{if(b.dataset.ch!==CH.id)setCh(b.dataset.ch);});
-  document.getElementById('eyebrow').textContent=`ติวคำนวณเคมี · ${CH.en}`;document.getElementById('h1').textContent=CH.name;
-  document.getElementById('nTot').textContent=P.length;document.getElementById('bdTitle').textContent=`แผงโจทย์ ${P.length} ข้อ`;
-  document.getElementById('lgSlide').hidden=!P.some(p=>p.pg);
-  const el=document.getElementById('secs');el.innerHTML='';
+  const curPill=chs.querySelector('[aria-current="true"]');if(curPill&&chs.scrollWidth>chs.clientWidth)chs.scrollLeft=Math.max(0,curPill.offsetLeft-chs.clientWidth/2+curPill.offsetWidth/2);
+  $('eyebrow').textContent=`ติวคำนวณเคมี · ${CH.en}`;$('h1').textContent=CH.name;
+  $('nTot').textContent=P.length;$('bdTitle').textContent=`เลือกข้อ (${P.length})`;
+  $('lgSlide').hidden=!P.some(p=>p.pg);
+  const el=$('secs');el.innerHTML='';
   SECS.forEach(s=>{
-    const idx=P.map((p,i)=>p.s===s.id?i:-1).filter(i=>i>=0);
-    const ok=idx.filter(i=>st.s[i]==='ok').length;
+    const idx=P.map((p,i)=>p.s===s.id?i:-1).filter(i=>i>=0),ok=idx.filter(i=>st.s[i]==='ok').length;
     const d=document.createElement('div');d.className='sec';
     d.innerHTML=`<h3>${s.name}<small>${ok}/${idx.length}</small></h3><div class="wells"></div>`;
     const w=d.querySelector('.wells');
     idx.forEach(i=>{const b=document.createElement('button');b.type='button';
       b.className='well'+(P[i].pg?' slide':'')+(st.s[i]?' '+st.s[i]:'')+(i===cur?' cur':'');
-      b.textContent=i+1;b.setAttribute('aria-label',`ข้อ ${i+1}${P[i].pg?' จากสไลด์':''}`);
-      b.onclick=()=>{go(i);if(matchMedia('(max-width:880px)').matches)document.getElementById('board').open=false;};w.appendChild(b);});
+      b.textContent=i+1;b.setAttribute('aria-label',`ข้อ ${i+1}${P[i].pg?' จากสไลด์':''}`);if(i===cur)b.setAttribute('aria-current','true');
+      b.onclick=()=>{closeBoard();go(i);};w.appendChild(b);});
     el.appendChild(d);
   });
   const nOk=Object.values(st.s).filter(x=>x==='ok').length,nSeen=Object.values(st.s).filter(x=>x==='seen').length;
-  document.getElementById('nOk').textContent=nOk;document.getElementById('nSeen').textContent=`ดูเฉลยก่อน ${nSeen}`;
-  document.getElementById('barOk').style.width=(nOk/P.length*100)+'%';document.getElementById('barSeen').style.width=(nSeen/P.length*100)+'%';
+  $('nOk').textContent=nOk;
+  $('barOk').style.width=(nOk/P.length*100)+'%';$('barSeen').style.width=(nSeen/P.length*100)+'%';
+  $('bbMid').textContent=`ข้อ ${cur+1}/${P.length} · เลือกข้อ`;
+  $('bbPrev').disabled=cur===0;$('bbNext').disabled=cur===P.length-1;
 }
+function openBoard(){$('board').classList.add('open');$('scrim').hidden=false;document.body.classList.add('noscroll');const c=$('board').querySelector('.well.cur');if(c)setTimeout(()=>c.scrollIntoView({block:'center'}),60);}
+function closeBoard(){if(!$('board').classList.contains('open'))return;$('board').classList.remove('open');$('scrim').hidden=true;document.body.classList.remove('noscroll');}
+function nextTodo(){for(let d=1;d<=P.length;d++){const j=(cur+d)%P.length;if(st.s[j]!=='ok'){closeBoard();go(j);return;}}V(cur).fb={c:'ok',t:`ทำถูกครบทั้ง ${P.length} ข้อในบทนี้แล้ว`};V(cur).fbNew=true;closeBoard();render();}
 
-function go(i){cur=Math.max(0,Math.min(P.length-1,i));save();render();board();
-  document.getElementById('card').scrollIntoView({behavior:matchMedia('(prefers-reduced-motion:reduce)').matches?'auto':'smooth',block:'start'});}
+function go(i){stopPlay();cur=Math.max(0,Math.min(P.length-1,i));save();render();board();
+  const top=$('card').getBoundingClientRect().top+window.scrollY-12;if(window.scrollY>top)window.scrollTo({top,behavior:RM.matches?'auto':'smooth'});}
 
+// ---------- problem card ----------
+const PLAY_ICON='<svg viewBox="0 0 20 20" aria-hidden="true"><path d="M5 3.5v13l11-6.5z"/></svg>';
 function render(){
-  const pr=P[cur],r=solve(cur),v=V(cur),sec=secOf(pr.s),card=document.getElementById('card');
-  const total=r.steps.length,all=v.shown>=total;
+  stopPlay();
+  const pr=P[cur],r=solve(cur),v=V(cur),sec=secOf(pr.s),card=$('card');
+  const help=!v.hint?'ติด? ดูคำใบ้':(v.shown===0?'ดูวิธีทำขั้นแรก':'');
   card.innerHTML=`
-  <div class="meta"><span class="qno">ข้อ ${cur+1} / ${P.length}</span><span class="tag">${sec.name}</span>
-   ${pr.pg?`<span class="tag src">จากสไลด์หน้า ${pr.pg}</span>`:`<span class="tag extra">${CH.id==='liq'?'โจทย์เพิ่มเติม':'โจทย์ฝึก'}</span>`}</div>
+  ${guideOk?'':`<div class="guide" id="guide"><ol><li><i>1</i>อ่านโจทย์</li><li><i>2</i>กรอกคำตอบ แล้วกด “ตรวจคำตอบ”</li><li><i>3</i>ติด? กดปุ่ม “ติด?” ระบบช่วยทีละขั้น</li></ol><button type="button" id="gOk">เข้าใจแล้ว</button></div>`}
+  <div class="qhead"><span class="qno">ข้อ ${cur+1} <small>/ ${P.length}</small></span><span class="tag">${sec.name}</span>${pr.pg?`<span class="tag src">สไลด์หน้า ${pr.pg}</span>`:''}${st.s[cur]==='ok'?'<span class="tag done">✓ ทำถูกแล้ว</span>':''}</div>
   <p class="q">${qText(pr,r)}</p>
-  <div class="formulas"><span class="lab">สูตรหมวดนี้</span>${sec.f.map(f=>`<code>${f}</code>`).join('')}<button class="btn why-btn" type="button" id="bWhy" aria-expanded="${!!v.why}">${v.why?'ซ่อนที่มาของสูตร':'ที่มาของสูตร (ดูเป็นภาพ)'}</button></div>
-  ${v.why?whyHTML(pr.s,v):''}
-  <form class="answers" id="ansForm" autocomplete="off">
-    ${r.ans.map((a,k)=>{const fr=v.fieldRes[k];const cls=fr==null?'':(fr?' ok':' bad');
-      if(a.choice)return `<div class="field${cls}"><span class="flab">${a.label}</span><div class="chips" role="group" aria-label="${a.label}">${a.choice.map(c=>`<button type="button" data-k="${k}" data-c="${c}" aria-pressed="${v.choice[k]===c}">${chem(c)}</button>`).join('')}</div></div>`;
-      return `<div class="field${cls}"><label for="a${cur}_${k}">${a.label}</label><div class="inrow"><input id="a${cur}_${k}" inputmode="decimal" placeholder="?" value="${String(v.vals[k]??'').replace(/[&"<>]/g,c=>({'&':'&amp;','"':'&quot;','<':'&lt;','>':'&gt;'})[c])}"><span class="unit">${a.unit}</span></div></div>`}).join('')}
-    <span class="tol">กรอกเป็นตัวเลข (เลขยกกำลังพิมพ์แบบ 1.8e-5 หรือ 1.8x10^-5) ระบบยอมรับคำตอบที่ต่างไม่เกิน ±1% หรือปัดเศษถูกต้องตามจำนวนทศนิยมที่กรอก (อย่างน้อย 2 ตัวเลขนัยสำคัญ)</span>
+  <div class="fbar"><span class="flab">สูตร</span>${sec.f.map(f=>`<code>${f}</code>`).join('')}<button class="why-btn" type="button" id="bWhy">${PLAY_ICON}ที่มาของสูตร</button></div>
+  <form class="answers${v.fbNew&&v.fb&&v.fb.c==='bad'?' sh':''}" id="ansForm" autocomplete="off">
+    ${r.ans.map((a,k)=>{const fr=v.fieldRes[k],cls=fr==null?'':(fr?' ok':' bad');
+      if(a.choice)return `<div class="field${cls}"><span class="flab">${a.label}</span><div class="chips" role="group" aria-label="${esc(a.label.replace(/<[^>]+>/g,''))}">${a.choice.map(c=>`<button type="button" data-k="${k}" data-c="${esc(c)}" aria-pressed="${v.choice[k]===c}">${chem(c)}</button>`).join('')}</div></div>`;
+      return `<div class="field${cls}"><label for="a${cur}_${k}">${a.label}</label><div class="inrow"><input id="a${cur}_${k}" inputmode="decimal" enterkeyhint="done" placeholder="?" value="${esc(v.vals[k])}"><span class="unit">${a.unit}</span></div></div>`}).join('')}
+    <button type="button" class="tipbtn" id="bTip" aria-expanded="${!!v.tip}">วิธีกรอกตัวเลข</button>
+    ${v.tip?`<p class="tip">กรอกเป็นตัวเลข เลขยกกำลังพิมพ์แบบ 1.8e-5 หรือ 1.8x10^-5 ระบบรับคำตอบที่ต่างไม่เกิน ±1% หรือที่ปัดเศษถูกต้อง (อย่างน้อย 2 ตัวเลขนัยสำคัญ)</p>`:''}
   </form>
-  <div class="actions">
-    <button class="btn primary" type="submit" form="ansForm">ตรวจคำตอบ</button>
-    <button class="btn" type="button" id="bHint" ${v.hint?'disabled':''}>คำใบ้</button>
-    <button class="btn" type="button" id="bStep" ${all?'disabled':''}>${all?'แสดงครบทุกขั้นแล้ว':`ดูขั้นถัดไป (${v.shown+1}/${total})`}</button>
-    <button class="btn ghost" type="button" id="bAll" ${all?'disabled':''}>เฉลยทั้งหมด</button>
-  </div>
-  ${v.fb?`<div class="fb ${v.fb.c}">${v.fb.t}</div>`:''}
-  ${v.hint?`<div class="hint"><b>คำใบ้ ·</b> ${r.hint}</div>`:''}
-  ${v.shown?`<ol class="steps">${r.steps.slice(0,v.shown).map(s=>`<li><span class="t">${s.t}</span><div class="m">${s.m}</div></li>`).join('')}</ol>`:''}
-  ${all?`<div class="final"><b>คำตอบ</b>${r.ans.map(a=>`<span>${a.label}: ${a.choice?chem(a.v):n(a.v)+' '+a.unit}</span>`).join('')}</div>`:''}
-  ${(all||v.fb?.c==='ok')&&r.note?`<div class="note"><strong>จุดที่ควรจำ ·</strong> ${fmtQ(r.note)}</div>`:''}
+  <div class="actions"><button class="btn primary" type="submit" form="ansForm">ตรวจคำตอบ</button>${help?`<button class="btn soft" type="button" id="bHelp">${help}</button>`:''}</div>
+  ${v.fb?`<div class="fb ${v.fb.c}${v.fbNew?' new':''}" role="status"><span class="ic" aria-hidden="true">${v.fb.c==='ok'?'✓':v.fb.c==='bad'?'✕':'!'}</span><span>${v.fb.t}</span></div>`:''}
+  ${v.hint?`<div class="hint"><b>คำใบ้</b>${r.hint}</div>`:''}
+  ${v.fb&&v.fb.c==='ok'&&r.note&&!v.shown?`<div class="note"><strong>จุดที่ควรจำ ·</strong> ${fmtQ(r.note)}</div>`:''}
+  <div id="player"></div>
   <nav class="nav">
-    <button class="btn ghost" type="button" id="bPrev" ${cur===0?'disabled':''}>← ข้อก่อน</button>
-    <button class="btn ghost" type="button" id="bTodo">ข้อถัดไปที่ยังไม่ถูก</button>
-    <button class="btn" type="button" id="bNext" ${cur===P.length-1?'disabled':''}>ข้อถัดไป →</button>
+    <button class="btn" type="button" id="bPrev" ${cur===0?'disabled':''}>‹ ข้อก่อน</button>
+    <button class="btn" type="button" id="bTodo">ไปข้อที่ยังไม่ถูก</button>
+    <button class="btn primary" type="button" id="bNext" ${cur===P.length-1?'disabled':''}>ข้อถัดไป ›</button>
   </nav>`;
-
-  card.querySelectorAll('input').forEach((inp,k)=>inp.addEventListener('input',()=>{const key=inp.id.split('_')[1];v.vals[key]=inp.value;}));
+  v.fbNew=false;
+  card.querySelectorAll('input').forEach(inp=>inp.addEventListener('input',()=>{v.vals[inp.id.split('_')[1]]=inp.value;}));
   card.querySelectorAll('.chips button').forEach(b=>b.onclick=()=>{v.choice[b.dataset.k]=b.dataset.c;render();});
-  card.querySelector('#ansForm').onsubmit=e=>{e.preventDefault();check();};
-  card.querySelector('#bHint').onclick=()=>{v.hint=true;render();};
-  card.querySelector('#bWhy').onclick=()=>{v.why=!v.why;render();};
-  const dz=card.querySelector('#dilV');if(dz)dz.oninput=()=>{v.dilV=+dz.value;card.querySelector('#whyFig').innerHTML=dilFig(v.dilV);card.querySelector('#dilO').textContent=v.dilV+' mL';};
-  card.querySelector('#bStep').onclick=()=>{v.shown=Math.min(total,v.shown+1);if(v.shown>=total)markSeen();render();};
-  card.querySelector('#bAll').onclick=()=>{v.shown=total;markSeen();render();};
-  card.querySelector('#bPrev').onclick=()=>go(cur-1);
-  card.querySelector('#bNext').onclick=()=>go(cur+1);
-  card.querySelector('#bTodo').onclick=()=>{for(let d=1;d<=P.length;d++){const j=(cur+d)%P.length;if(st.s[j]!=='ok'){go(j);return;}}V(cur).fb={c:'ok',t:`ทำถูกครบทั้ง ${P.length} ข้อในบทนี้แล้ว`};render();};
+  $('ansForm').onsubmit=e=>{e.preventDefault();check();};
+  $('bTip').onclick=()=>{v.tip=!v.tip;render();};
+  $('bWhy').onclick=openWhy;
+  const g=$('gOk');if(g)g.onclick=dismissGuide;
+  const h=$('bHelp');if(h)h.onclick=()=>{if(!v.hint){v.hint=true;render();}else{v.shown=1;v.pos=1;render();$('player').scrollIntoView({behavior:RM.matches?'auto':'smooth',block:'nearest'});}};
+  $('bPrev').onclick=()=>go(cur-1);$('bNext').onclick=()=>go(cur+1);$('bTodo').onclick=nextTodo;
+  renderPlayer(true);
 }
+function dismissGuide(){guideOk=true;try{localStorage.setItem(GKEY,'1')}catch(e){}const g=$('guide');if(g)g.remove();}
 
+// ---------- step-by-step player ----------
+let ptimer=null;
+function stopPlay(){if(ptimer){clearTimeout(ptimer);ptimer=null;}for(const k in view)view[k].play=false;}
+function animMath(h){
+  if(RM.matches||/<[a-z]+\s[^>]*>/i.test(h))return {html:`<span class="fade">${h}</span>`,ms:400};
+  const parts=h.split(/(\s+)/),cnt=parts.filter(p=>p&&!/^\s+$/.test(p)).length,sp=Math.round(Math.max(18,Math.min(70,1500/Math.max(1,cnt))));
+  let lastEq=-1;parts.forEach((p,i)=>{if(p==='='||p==='→')lastEq=i;});
+  let k=0;const html=`<span style="--sp:${sp}ms">`+parts.map((p,i)=>{if(!p||/^\s+$/.test(p))return p;return `<span class="tk${lastEq>=0&&i>lastEq?' res':''}" style="--i:${k++}">${p}</span>`;}).join('')+'</span>';
+  return {html,ms:cnt*sp+500};}
+function renderPlayer(anim){
+  const el=$('player'),v=V(cur);if(!el)return 0;
+  if(!v.shown){el.innerHTML='';return 0;}
+  const r=solve(cur),T=r.steps.length,pos=Math.min(v.pos||v.shown,v.shown),s=r.steps[pos-1],end=pos===T&&v.shown===T,am=anim?animMath(s.m):{html:s.m,ms:0};
+  el.innerHTML=`<section class="player" aria-label="วิธีทำทีละขั้น">
+   <div class="phead"><b>วิธีทำ</b><span class="cnt">ขั้น ${pos} / ${T}</span><button class="lnk" id="pList" type="button">${v.list?'ดูทีละขั้น':'ดูทุกขั้นที่เปิดแล้ว'}</button></div>
+   ${v.list?`<ol class="slist">${r.steps.slice(0,v.shown).map(x=>`<li><span class="t">${x.t}</span><div class="m">${x.m}</div></li>`).join('')}</ol>`:
+   `<div class="pdots">${r.steps.map((x,i)=>`<button type="button" data-i="${i+1}" class="${i+1===pos?'cur':i<v.shown?'on':''}" ${i<v.shown?'':'disabled'} aria-label="ขั้น ${i+1}"></button>`).join('')}</div>
+    <div class="stage" aria-live="polite"><div class="st-t"><span class="st-n">${pos}</span><span>${s.t}</span></div><div class="st-m">${am.html}</div></div>`}
+   ${end?`<div class="final"><b>คำตอบ</b>${r.ans.map(a=>`<span>${a.label}: ${a.choice?chem(a.v):n(a.v)+' '+a.unit}</span>`).join('')}</div>${r.note?`<div class="note"><strong>จุดที่ควรจำ ·</strong> ${fmtQ(r.note)}</div>`:''}`:''}
+   ${v.list?'':`<div class="pctl"><button class="btn" type="button" id="pPrev" ${pos<=1?'disabled':''} aria-label="ขั้นก่อนหน้า">‹</button><button class="btn" type="button" id="pPlay" ${end?'disabled':''}>${v.play?'❚❚ หยุด':'▶ เล่นต่อ'}</button><button class="btn primary" type="button" id="pNext" ${end?'disabled':''}>${end?'ครบแล้ว':'ขั้นถัดไป ›'}</button></div>`}
+   ${v.shown<T?`<button class="skip" id="pSkip" type="button">ข้ามไปดูคำตอบเลย</button>`:''}
+  </section>`;
+  const b=id=>el.querySelector('#'+id);
+  b('pList').onclick=()=>{stopPlay();v.list=!v.list;renderPlayer(false);};
+  el.querySelectorAll('.pdots button').forEach(d=>d.onclick=()=>{stopPlay();v.pos=+d.dataset.i;renderPlayer(true);});
+  if(b('pPrev'))b('pPrev').onclick=()=>{stopPlay();v.pos=pos-1;renderPlayer(true);};
+  if(b('pNext'))b('pNext').onclick=()=>{stopPlay();nextStep();};
+  if(b('pPlay'))b('pPlay').onclick=()=>{if(v.play){stopPlay();renderPlayer(false);}else{v.play=true;renderPlayer(false);ptimer=setTimeout(tick,500);}};
+  if(b('pSkip'))b('pSkip').onclick=()=>{stopPlay();v.shown=T;v.pos=T;v.list=false;markSeen();renderPlayer(true);};
+  return am.ms;
+}
+function nextStep(){const v=V(cur),T=solve(cur).steps.length,pos=Math.min(v.pos||v.shown,v.shown);
+  if(pos<v.shown)v.pos=pos+1;else if(v.shown<T){v.shown++;v.pos=v.shown;if(v.shown===T)markSeen();}else return -1;
+  v.list=false;return renderPlayer(true);}
+function tick(){const v=V(cur);if(!v.play)return;const ms=nextStep();if(ms<0){v.play=false;renderPlayer(false);return;}
+  const T=solve(cur).steps.length;if(v.pos===T&&v.shown===T){v.play=false;return;}ptimer=setTimeout(tick,ms+1900);}
 function markSeen(){if(st.s[cur]!=='ok'){st.s[cur]='seen';save();board();}}
 
+// ---------- formula explainer ----------
+let sweep=null;
+function openWhy(){const sid=P[cur].s,v=V(cur),box=$('whyBox');box.innerHTML=whyHTML(sid,v);$('whyModal').hidden=false;document.body.classList.add('noscroll');
+  const fig=$('whyFig');animFig(fig,sid,false);if(fig.scrollWidth>fig.clientWidth)fig.scrollLeft=(fig.scrollWidth-fig.clientWidth)/2;
+  box.querySelector('[data-close]').onclick=closeWhy;box.querySelector('[data-close]').focus();
+  $('fReplay').onclick=()=>{fig.innerHTML=figOf(sid,v);animFig(fig,sid,false);};
+  const s=SL[sid],sl=$('slV');if(s&&sl){const setV=x=>{v.sl=v.sl||{};v.sl[sid]=x;sl.value=x;$('slO').textContent=`${n(+x)} ${s.unit}`;fig.innerHTML=s.fig(+x);animFig(fig,sid,true);};
+    sl.oninput=()=>{stopSweep();setV(+sl.value);};
+    $('slPlay').onclick=()=>{stopSweep();if(RM.matches){setV(s.min);return;}const seq=[];for(let x=s.max;x>=s.min-1e-9;x-=s.step)seq.push(+x.toFixed(2));for(let x=s.min+s.step;x<=s.max+1e-9;x+=s.step)seq.push(+x.toFixed(2));let i=0;sweep=setInterval(()=>{setV(seq[i++]);if(i>=seq.length)stopSweep();},260);};}
+}
+function stopSweep(){if(sweep){clearInterval(sweep);sweep=null;}}
+function closeWhy(){stopSweep();$('whyModal').hidden=true;document.body.classList.remove('noscroll');const b=$('bWhy');if(b)b.focus();}
+$('whyModal').addEventListener('click',e=>{if(e.target.id==='whyModal')closeWhy();});
+document.addEventListener('keydown',e=>{if(e.key==='Escape'){if(!$('whyModal').hidden)closeWhy();else closeBoard();}});
+
+// ---------- checking ----------
 function accept(raw,v){const x=parseFloat(raw);if(!isFinite(x))return false;
   if(Math.abs(x-v)<=Math.abs(v)*0.01)return true;
   if(!/^-?\d*\.?\d+$/.test(raw))return false;
@@ -1644,20 +1810,21 @@ function check(){
     else{const raw=String(v.vals[k]??'').replace(/[,\s]/g,'').replace(/[−–]/g,'-').replace(/[×xX*]10\^?\(?([-+]?\d+)\)?/,'e$1').replace(/^10\^\(?([-+]?\d+)\)?$/,'1e$1');if(raw===''){empty=true;ok=false}
       else ok=accept(raw,a.v);}
     v.fieldRes[k]=ok;if(!ok)okAll=false;});
-  if(empty&&!okAll){v.fb={c:'info',t:'ยังมีช่องที่ยังไม่ได้กรอก กรอกให้ครบทุกช่องแล้วกดตรวจอีกครั้ง'};}
-  else if(okAll){const wasSeen=st.s[cur]==='seen';v.fb={c:'ok',t:wasSeen?'คำตอบถูกต้อง ข้อนี้ดูเฉลยมาก่อน ลองทำข้อถัดไปในหมวดเดียวกันโดยไม่ดูวิธีทำ':'ถูกต้อง! ทำได้ด้วยตัวเอง ไปข้อถัดไปได้เลย'};
-    if(!wasSeen)st.s[cur]='ok';}
+  if(empty&&!okAll){v.fb={c:'info',t:'ยังมีช่องที่ยังไม่ได้กรอก กรอกให้ครบแล้วกดตรวจอีกครั้ง'};}
+  else if(okAll){const wasSeen=st.s[cur]==='seen';v.fb={c:'ok',t:wasSeen?'ถูกต้อง! ข้อนี้ดูเฉลยมาก่อน ลองข้อถัดไปโดยไม่เปิดวิธีทำ':'ถูกต้อง! ทำได้ด้วยตัวเอง'};
+    if(!wasSeen)st.s[cur]='ok';if(!guideOk)dismissGuide();}
   else{const nb=Object.values(v.fieldRes).filter(x=>x===false).length;
-    v.fb={c:'bad',t:`ยังไม่ถูก ${r.ans.length>1?`(ผิด ${nb} ช่อง) `:''}ลองเช็กหน่วยและตัวส่วนอีกครั้ง หรือเปิดดูขั้นแรกเพื่อหาทางไปต่อ`};
+    v.fb={c:'bad',t:`ยังไม่ถูก${r.ans.length>1?` (ผิด ${nb} ช่อง)`:''} เช็กหน่วยกับตัวส่วนอีกครั้ง หรือกด “ติด?”`};
     if(!st.s[cur])st.s[cur]='try';}
-  save();render();board();
+  v.fbNew=true;save();render();board();
 }
 
-const rs=document.getElementById('reset');let armed=false;
+// ---------- wiring ----------
+const rs=$('reset');let armed=false;
 rs.onclick=()=>{if(!armed){armed=true;rs.classList.add('armed');rs.textContent='กดอีกครั้งเพื่อยืนยันการล้าง';setTimeout(()=>{armed=false;rs.classList.remove('armed');rs.textContent='ล้างความคืบหน้าบทนี้';},4000);return;}
   st.s=st.ch[CH.id].s={};for(const k in view)if(k.startsWith(CH.id+':'))delete view[k];armed=false;rs.classList.remove('armed');rs.textContent='ล้างความคืบหน้าบทนี้';cur=0;save();render();board();};
-
-if(matchMedia('(min-width:881px)').matches)document.getElementById('board').open=true;
+$('bbPrev').onclick=()=>go(cur-1);$('bbNext').onclick=()=>go(cur+1);$('bbMid').onclick=openBoard;
+$('bClose').onclick=closeBoard;$('scrim').onclick=closeBoard;$('bTodo2').onclick=nextTodo;
 render();board();
 </script>
 <script>try{if('serviceWorker' in navigator&&/github\.io$/.test(location.hostname))navigator.serviceWorker.register('sw.js')}catch(e){}</script>
