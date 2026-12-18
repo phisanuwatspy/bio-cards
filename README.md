@@ -26,7 +26,8 @@
 
 เปิดใช้งาน: https://phisanuwatspy.github.io/bio-cards/music-final/
 
-- แก้เนื้อหาที่ `music-final/index.html` (ไฟล์เดียว) แล้ว bump `VERSION` ใน `music-final/sw.js`
+- ไฟล์ต้นฉบับอยู่ใน `music-final/src/`: `page.html` (CSS + หน้าเว็บ) · `inst.js` (ภาพเครื่องดนตรี 41 ชิ้น) · `data.js` (คลังข้อสอบ 100 ข้อ) · `app.js` (บทเรียน) · `quiz.js` (ฝึกทำ + สอบจริง 60 ข้อจับเวลา)
+- Build: `python3 music-final/src/build.py` แล้ว bump `VERSION` ใน `music-final/sw.js`
 
 ## Drug Detective
 
