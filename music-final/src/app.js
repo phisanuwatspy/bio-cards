@@ -62,11 +62,11 @@ $('#thGrid').innerHTML=THK.map(icard).join('');
 const CATN={S:'String',W:'Woodwind',B:'Brass',K:'Keyboard',P:'Percussion'};
 function mkGame(pre,pool){let cur=null,streak=0,lock=false;const pic=$('#'+pre+'Pic'),nm=$('#'+pre+'Inst'),fb=$('#'+pre+'Fb'),bs=$$('#'+pre+'Btns .btn');
   const nameOf=c=>CATN[c]||c;
-  function next(){let n;do{n=pool[Math.floor(Math.random()*pool.length)]}while(cur&&pool.length>1&&n[0]===cur[0]);cur=n;nm.textContent=n[0];pic.classList.remove('play');
-    pic.innerHTML=`<div class="nopic qmark">?</div>`;bs.forEach(b=>b.classList.remove('good','badc'));lock=false}
+  function next(){let n;do{n=pool[Math.floor(Math.random()*pool.length)]}while(cur&&pool.length>1&&n[0]===cur[0]);cur=n;nm.textContent=n[0];
+    if(pic){pic.classList.remove('play');pic.innerHTML=`<div class="nopic qmark">?</div>`}bs.forEach(b=>b.classList.remove('good','badc'));lock=false}
   bs.forEach(b=>b.onclick=()=>{if(lock)return;lock=true;const ok=b.dataset.a===cur[1];
     bs.forEach(x=>{if(x.dataset.a===cur[1])x.classList.add('good')});
-    pic.innerHTML=`<div class="reveal">${cur[2]?svgOf(cur[2]):'<div class="nopic">ไม่มีรูปในแอป · จำจากชื่อ</div>'}</div>`;pic.classList.add('play');
+    if(pic){pic.innerHTML=`<div class="reveal">${cur[2]?svgOf(cur[2]):'<div class="nopic">ไม่มีรูปในแอป · จำจากชื่อ</div>'}</div>`;pic.classList.add('play')}
     const fact=cur[2]?`<small>${INS[cur[2]].f}</small>`:(cur[3]?`<small>${cur[3]}</small>`:'');
     if(!ok){b.classList.add('badc');streak=0;fb.innerHTML=`${cur[0]} = <b>${nameOf(cur[1])}</b> · เริ่มนับใหม่${fact}`}
     else{streak++;fb.innerHTML=`ถูก ติดกัน ${streak} ข้อ${fact}`}
@@ -171,6 +171,61 @@ $$('.node').forEach(n=>n.addEventListener('click',()=>setEra(+n.dataset.e)));set
 // [topic, question, correct, wrong1, wrong2, wrong3, explanation]
 /*Q_HERE*/
 /*QUIZ*/
+
+/* ---------- quick-sort games: art · sculpture · bands · eras ---------- */
+mkGame('a',[
+ ['ภาพรามเกียรติ์ ระเบียงคด วัดพระแก้ว','จิตรกรรม',null,'จิตรกรรมไทยประเพณี · เรื่องจากวรรณคดี'],
+ ['ภาพพุทธประวัติบนผนังโบสถ์','จิตรกรรม',null,'จิตรกรรมไทยประเพณี · เรื่องพุทธประวัติ'],
+ ['ภาพชาดกบนผนังวิหาร','จิตรกรรม',null,'จิตรกรรมไทยประเพณี · เรื่องชาดก'],
+ ['ภาพวาดสีน้ำมันของศิลปินยุคปัจจุบัน','จิตรกรรม',null,'จิตรกรรมร่วมสมัย'],
+ ['รูปปั้นพระวิษณุกรรม','ประติมากรรม',null,'ประติมากรรมลอยตัว · ดูได้รอบด้าน'],
+ ['ลายนูนบนเหรียญ','ประติมากรรม',null,'ประติมากรรมนูนต่ำ'],
+ ['พระพุทธรูปตั้งบนแท่น','ประติมากรรม',null,'ประติมากรรมลอยตัว'],
+ ['ภาพสลักนูนบนผนังปราสาทหิน','ประติมากรรม',null,'งานแกะสลักนูน = ประติมากรรม · ไม่ใช่จิตรกรรม'],
+ ['บ้านทรงไทย','สถาปัตยกรรม',null,'สิ่งก่อสร้าง · บ้าน วัด วัง'],
+ ['อุโบสถวัด','สถาปัตยกรรม',null,'ตัวอาคาร = สถาปัตยกรรม · ภาพบนผนัง = จิตรกรรม'],
+ ['พระบรมมหาราชวัง','สถาปัตยกรรม',null,'วัง = สถาปัตยกรรม'],
+ ['เจดีย์','สถาปัตยกรรม',null,'สิ่งก่อสร้างทางศาสนา'],
+ ['บทกลอน','วรรณกรรม',null,'งานเขียน = วรรณกรรม'],
+ ['นวนิยาย','วรรณกรรม',null,'งานเขียน = วรรณกรรม'],
+ ['บทประพันธ์เรื่องรามเกียรติ์','วรรณกรรม',null,'กับดัก: ตัวหนังสือ = วรรณกรรม · ภาพวาด = จิตรกรรม'],
+ ['เรื่องสั้น','วรรณกรรม',null,'งานเขียน = วรรณกรรม'],
+ ['แก้วน้ำลวดลายสวย ใช้ดื่มได้','ประยุกต์ศิลป์',null,'สวย + ใช้งานได้'],
+ ['โต๊ะไม้แกะลาย','ประยุกต์ศิลป์',null,'เฟอร์นิเจอร์ = ประยุกต์ศิลป์'],
+ ['หม้อดินเผาลายสวย ใช้ใส่น้ำ','ประยุกต์ศิลป์',null,'เครื่องปั้นดินเผาใช้งาน'],
+ ['บรรจุภัณฑ์สินค้า','ประยุกต์ศิลป์',null,'ออกแบบให้สวยและใช้งาน'],
+ ['ผ้าทอลายสวย ตัดเป็นเสื้อ','ประยุกต์ศิลป์',null,'เสื้อผ้า = ประยุกต์ศิลป์']]);
+mkGame('r',[
+ ['ลายบนเหรียญ','นูนต่ำ',null,'ยื่นจากพื้นเล็กน้อย ดูได้ด้านหน้า'],
+ ['ลายแกะตื้นๆ บนแผ่นไม้','นูนต่ำ',null,'ยื่นนิดเดียว'],
+ ['ตราสัญลักษณ์นูนบนแผ่นป้าย','นูนต่ำ',null,'ยื่นนิดเดียว ติดพื้น'],
+ ['ภาพสลักยื่นออกจากผนังมาก แต่ยังติดผนัง','นูนสูง',null,'ยื่นเกินครึ่งรูปทรง แต่ยังติดพื้นหลัง'],
+ ['หน้าบันวัดที่ลวดลายยื่นออกมามาก','นูนสูง',null,'ยื่นมาก ยังติดพื้น'],
+ ['รูปปั้นพระวิษณุกรรม','ลอยตัว',null,'ดูได้รอบด้าน'],
+ ['พระพุทธรูปตั้งบนแท่น','ลอยตัว',null,'ไม่ติดพื้นหลัง'],
+ ['อนุสาวรีย์ที่เดินดูได้รอบ','ลอยตัว',null,'ดูได้ 360°']]);
+mkGame('e',[
+ ['Harpsichord','Baroque','harpsi'],['Antonio Lucio Vivaldi','Baroque',null,'The Four Seasons'],['The Four Seasons','Baroque',null,'ผลงานของ Vivaldi'],
+ ['Canon in D','Baroque',null,'ผลงานของ Johann Pachelbel'],['Johann Pachelbel','Baroque',null,'Canon in D'],['Johann Sebastian Bach','Baroque',null,'ยุค Baroque'],
+ ['เริ่มนิยมใช้ Piano','Classic','piano'],['Mozart','Classic',null,'ยุค Classic'],['Beethoven','Classic',null,'ตามสไลด์อยู่ยุค Classic'],
+ ['Form Symphony','Classic',null,'form สำคัญของยุค Classic'],['ยึดกรอบโครงสร้างและความสมดุล','Classic',null,'จุดเด่นยุค Classic'],['ดนตรีครบสมบูรณ์','Classic',null,'ยุค Classic'],
+ ['เน้นอารมณ์ ความรู้สึก','Romantic',null,'จุดเด่นยุค Romantic'],['จินตนาการส่วนบุคคล','Romantic',null,'จุดเด่นยุค Romantic'],
+ ['Chopin','Romantic',null,'ข้อมูลเสริม นอกสไลด์'],['Tchaikovsky','Romantic',null,'ข้อมูลเสริม นอกสไลด์']]);
+(function(){const ASK={ins:'เครื่องที่ใช้คืออะไร?',f:'จัดวงแบบไหน?',g:'เล่นแนวเพลงอะไร?'};
+  const FORMS=['ครึ่งวงกลม','แถวตอน','หน้ากระดาน','แบ่ง 2 กลุ่ม'],GEN=['Classic / Pop','March','Jazz','Pop'];
+  const fShort=f=>f.startsWith('แบ่ง 2')?'แบ่ง 2 กลุ่ม':f;const INSL=[...new Set(BANDS.map(b=>b.ins))];
+  let cur=null,streak=0,lock=false;const nm=$('#bgInst'),ask=$('#bgAsk'),box=$('#bgBtns'),fb=$('#bgFb');
+  function next(){let b;do{b=BANDS[Math.floor(Math.random()*BANDS.length)]}while(cur&&b===cur.b);
+    const t=['ins','f','g'][Math.floor(Math.random()*3)],ans=t==='ins'?b.ins:t==='f'?fShort(b.f):b.g;
+    const opts=t==='f'?FORMS:t==='g'?GEN:shuffle([ans,...shuffle(INSL.filter(x=>x!==ans)).slice(0,3)]);
+    cur={b,t,ans};ask.textContent=ASK[t];nm.textContent=b.n;
+    box.innerHTML=opts.map(o=>`<button class="btn" data-a="${o}">${o}</button>`).join('');lock=false;
+    box.querySelectorAll('.btn').forEach(x=>x.onclick=()=>{if(lock)return;lock=true;const ok=x.dataset.a===cur.ans;
+      box.querySelectorAll('.btn').forEach(y=>{if(y.dataset.a===cur.ans)y.classList.add('good')});
+      const sum=`<small>${b.n} = ${b.ins} · ${b.f} · ${b.g}</small>`;
+      if(!ok){x.classList.add('badc');streak=0;fb.innerHTML=`คำตอบ: <b>${cur.ans}</b> · เริ่มนับใหม่${sum}`}else{streak++;fb.innerHTML=`ถูก ติดกัน ${streak} ข้อ${sum}`}
+      setTimeout(next,ok?1700:2800)})}
+  next()})();
 
 const STARS=[
  {t:'thai',id:'s-thai',p:'krajappi',h:'กระจับปี่ = ดีด',d:'ชื่อมี "ปี่" แต่ไม่ได้เป่า · ใช้ดีดสาย',x:'ซออู้ ซอด้วง ซอสามสาย = สี'},

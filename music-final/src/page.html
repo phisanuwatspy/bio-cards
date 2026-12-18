@@ -216,7 +216,7 @@ mark{background:#F6DFA8;color:inherit;border-radius:4px;padding:0 3px}
 </head>
 <body>
 <header>
-  <div class="top"><h1>ดนตรี Final</h1><span>สื่อการสอน · ข้อสอบจริง 60 ข้อ 30 คะแนน</span><b class="ver">V.18 ธ.ค. 13:41</b></div>
+  <div class="top"><h1>ดนตรี Final</h1><span>สื่อการสอน · ข้อสอบจริง 60 ข้อ 30 คะแนน</span><b class="ver">V.18 ธ.ค. 13:49</b></div>
   <nav id="nav">
     <button data-t="star" class="on">★ จุดเน้น</button>
     <button data-t="art">1 ศิลปะ</button>
@@ -251,6 +251,14 @@ mark{background:#F6DFA8;color:inherit;border-radius:4px;padding:0 3px}
     <div id="artDetail"></div>
   </div>
 
+  <div class="card game" id="aGame">
+    <h2>เกมจัดหมวดเร็ว · แขนงศิลปะ</h2>
+    <p class="sub">ดูชื่อผลงานแล้วตอบ: เป็นศิลปะแขนงไหน?</p>
+    <div class="inst" id="aInst">—</div>
+    <div class="row" id="aBtns"><button class="btn" data-a="จิตรกรรม">จิตรกรรม</button><button class="btn" data-a="ประติมากรรม">ประติมากรรม</button><button class="btn" data-a="สถาปัตยกรรม">สถาปัตยกรรม</button><button class="btn" data-a="วรรณกรรม">วรรณกรรม</button><button class="btn" data-a="ประยุกต์ศิลป์">ประยุกต์ศิลป์</button></div>
+    <div class="fb" id="aFb">ถูกติดกัน 0 ข้อ</div>
+  </div>
+
   <div class="card relief">
     <h2>ประติมากรรม 3 แบบ</h2>
     <p class="sub">มองจากด้านข้าง — ดูว่างาน "ยื่น" ออกจากพื้นแค่ไหน</p>
@@ -271,6 +279,14 @@ mark{background:#F6DFA8;color:inherit;border-radius:4px;padding:0 3px}
       <g id="eye"><path d="M272 85 Q290 70 308 85 Q290 100 272 85Z" fill="#fff" stroke="#3A2E27" stroke-width="2"/><circle cx="290" cy="85" r="5" fill="#3A2E27"/><text x="290" y="112" font-size="10" text-anchor="middle" fill="#7A6A5E">มองด้านหน้า</text></g>
     </svg>
     <div class="detail" id="reliefTxt"></div>
+  </div>
+
+  <div class="card game" id="rGame">
+    <h2>เกมจัดหมวดเร็ว · ประติมากรรม</h2>
+    <p class="sub">ดูชื่อผลงานแล้วตอบ: เป็นประติมากรรมแบบไหน?</p>
+    <div class="inst" id="rInst">—</div>
+    <div class="row" id="rBtns"><button class="btn" data-a="นูนต่ำ">นูนต่ำ</button><button class="btn" data-a="นูนสูง">นูนสูง</button><button class="btn" data-a="ลอยตัว">ลอยตัว</button></div>
+    <div class="fb" id="rFb">ถูกติดกัน 0 ข้อ</div>
   </div>
 
   <div class="card">
@@ -423,6 +439,15 @@ mark{background:#F6DFA8;color:inherit;border-radius:4px;padding:0 3px}
     <div class="row mt" id="legend" style="font-size:13px"></div>
     <div class="info" id="bandInfo"></div>
   </div>
+  <div class="card game" id="bgGame">
+    <h2>เกมจัดหมวดเร็ว · วงดนตรีสากล</h2>
+    <p class="sub">สุ่มถาม 1 ใน 3 เรื่อง: เครื่องที่ใช้ · การจัดวง · แนวเพลง</p>
+    <div class="lbl" id="bgAsk" style="text-align:center"></div>
+    <div class="inst" id="bgInst">—</div>
+    <div class="row" id="bgBtns"></div>
+    <div class="fb" id="bgFb">ถูกติดกัน 0 ข้อ</div>
+  </div>
+
   <div class="card">
     <h2>สรุป 3 คำถามของทุกวง</h2>
     <p class="sub">1 เครื่องดนตรีที่ใช้ · 2 รูปแบบการจัดวง · 3 แนวเพลง</p>
@@ -449,6 +474,14 @@ mark{background:#F6DFA8;color:inherit;border-radius:4px;padding:0 3px}
     </svg>
     <div id="eraDetail"></div>
   </div>
+  <div class="card game" id="eGame">
+    <h2>เกมจัดหมวดเร็ว · ยุคดนตรี</h2>
+    <p class="sub">ดูชื่อแล้วตอบ: อยู่ยุคไหน?</p>
+    <div class="inst" id="eInst">—</div>
+    <div class="row" id="eBtns"><button class="btn" data-a="Baroque">Baroque</button><button class="btn" data-a="Classic">Classic</button><button class="btn" data-a="Romantic">Romantic</button></div>
+    <div class="fb" id="eFb">ถูกติดกัน 0 ข้อ</div>
+  </div>
+
   <div class="card">
     <h2>รูปแบบวงที่ควรรู้</h2>
     <div class="row"><span class="chip">String Quartet</span><span class="chip">String Orchestra</span></div>
