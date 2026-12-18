@@ -178,3 +178,42 @@ MM.c04={root:"Endocrine drugs",b:[
  ["อื่น ๆ",[["-dronate","bisphosphonate"],["-reotide","somatostatin analog"],["-goline","D₂ agonist"]]],
  ["จุดหลอก",[["Methimazole","-azole แต่เป็น thionamide"],["Gliclazide","ไม่ใช่ -gliptin"]]]]]
 ]};
+MM.c05={root:"Respiratory drugs",b:[
+["หลอดลมตีบเพราะอะไร","01–20",[
+ ["สวิตช์",[["β₂","Gs → cAMP ↑ → คลาย"],["M₃","ACh จาก vagus → บีบ"],["อักเสบ","บวม · เมือก · eosinophil"]]],
+ ["โรค",[["หอบหืด","Th2 · ตีบกลับคืนได้ · ICS หลัก"],["COPD","ควันบุหรี่ · LAMA ± LABA หลัก"]]],
+ ["บทบาทยา",[["Reliever","SABA · ICS-formoterol"],["Controller","ICS · LABA · LAMA · LTRA"],["SABA > 2 ครั้ง/สัปดาห์","คุมไม่ได้"]]]]],
+["β₂ agonist","01–04",[
+ ["SABA",[["Salbutamol","< 5 นาที · 4–6 h"],["Terbutaline","tocolysis ≤ 48–72 h"]]],
+ ["LABA",[["Salmeterol","ขึ้นช้า · ไม่ใช่ reliever"],["Formoterol","เร็ว + 12 h → MART"],["ห้าม","ใช้เดี่ยวในหอบหืด"]]],
+ ["ADR",[["K⁺","ต่ำ (ใช้รักษา K⁺ สูงได้)"],["มือสั่น","ใจสั่น"],["Propranolol","ปิด β₂ → ตีบ"]]]]],
+["Antimuscarinic","05–06",[
+ ["ตัวยา",[["Ipratropium","SAMA q6–8h · เสริม SABA"],["Tiotropium","LAMA OD · ยาหลัก COPD"],["ร่วมกัน","ห้าม"]]],
+ ["ADR",[["ปาก","แห้ง"],["ตา","ละอองเข้าตา → ต้อหิน"],["ปัสสาวะ","คั่งในต่อมลูกหมากโต"]]]]],
+["ICS","07–09",[
+ ["กลไก",[["GR","ปิด NF-κB"],["ผล","eosinophil ↓ · β₂ receptor ↑"],["เวลา","เต็มที่หลายสัปดาห์"]]],
+ ["ตัวยา",[["Budesonide","เลือกในหญิงตั้งครรภ์ · MART"],["Fluticasone","+ ritonavir → Cushing's"],["Beclomethasone","prodrug → 17-BMP"]]],
+ ["ADR",[["เชื้อราในปาก","บ้วนปาก · spacer"],["เสียงแหบ","dysphonia"],["ขนาดสูง","เด็กโตช้า · กระดูกบาง"]]]]],
+["MART","12",[
+ ["หลักการ",[["Budesonide-formoterol","พ่นเมื่อมีอาการ"],["ICS ตามอาการ","กำเริบรุนแรงลด"]]],
+ ["วิธีใช้",[["Maintenance","1 สูด BID"],["สูงสุด","12 สูด/วัน"],["ใช้ไม่ได้","salmeterol/fluticasone"]]]]],
+["Steroid ทั้งร่างกาย","10–11",[
+ ["ขนาด",[["หอบหืดกำเริบ","pred 40–50 mg × 5 วัน"],["COPD กำเริบ","pred 40 mg × 5 วัน"],["Pulse","methylpred 500–1,000 mg × 3 วัน"]]],
+ ["ข้อควรรู้",[["Taper","ไม่ต้องถ้า < 2–3 สัปดาห์"],["น้ำตาล","สูง → เจาะถี่"],["Methylpred","mineralocorticoid ต่ำ"]]]]],
+["LTRA","13–14",[
+ ["กลไก",[["CysLT1","ปิด → ไม่ตีบ"],["Aspirin","ปิด COX → leukotriene ↑"]]],
+ ["ตัวยา",[["Montelukast","10 mg ตอนเย็น · ฝันร้าย คิดฆ่าตัวตาย"],["Zafirlukast","ท้องว่าง BID · ตับ · warfarin INR ↑"]]]]],
+["Theophylline","15",[
+ ["กลไก",[["PDE","ยับยั้ง → cAMP ↑"],["Adenosine","ปิด → ใจสั่น ชัก"]]],
+ ["ระดับ",[["เป้า","10–20 mg/L"],["> 20","คลื่นไส้ หัวใจเร็ว"],["สูงมาก","ชัก · arrhythmia"]]],
+ ["CYP1A2",[["Cipro · fluvoxamine","ระดับ ↑"],["สูบบุหรี่","ระดับ ↓"],["เลิกบุหรี่","ระดับ ↑"]]]]],
+["ยาแก้ไอ","16–19",[
+ ["ไอแห้ง",[["Codeine","CYP2D6 → morphine"],["ห้าม","< 12 ปี · ให้นมบุตร"],["Dextromethorphan","NMDA · + SSRI/MAOI อันตราย"]]],
+ ["ไอมีเสมหะ",[["Ambroxol","เสมหะใส · surfactant"],["Carbocisteine","ห้ามแผลกระเพาะ"],["หลัก","อย่ากดไอ"]]]]],
+["Anaphylaxis","20",[
+ ["Epinephrine",[["α₁","หลอดเลือดหด"],["β₁","หัวใจแรง"],["β₂","หลอดลมเปิด · mast cell หยุด"]]],
+ ["ขนาด",[["ผู้ใหญ่","0.5 mg IM ต้นขา"],["เด็ก","0.01 mg/kg"],["ซ้ำ","ทุก 5 นาที"]]],
+ ["ระวัง",[["β-blocker","ดื้อยา → glucagon"],["Antihistamine","ไม่ใช่ยาตัวแรก"]]]]],
+["ชื่อยา","01–20",[
+ ["Stem",[["-terol","β₂ agonist"],["-tropium","antimuscarinic"],["-sonide","ICS"],["-lukast","LTRA"],["-phylline","xanthine"]]],
+ ["กับดัก",[["Dextromethorphan","ไม่ใช่ opioid"],["Codeine","opioid prodrug"]]]]]]};

@@ -78,7 +78,7 @@ input[type=range]{width:100%;accent-color:var(--a);height:28px}
 </head>
 <body>
 <div class="wrap">
-  <span class="ver" id="ver">V.18 ธ.ค. 19:43</span>
+  <span class="ver" id="ver">V.18 ธ.ค. 20:08</span>
   <div class="hd">
     <div><div class="eb" id="eb">SIM LAB</div><h1 id="h1"></h1><p id="hp"></p></div>
     <div class="seg" id="seg" role="tablist" aria-label="เลือก simulator"></div>
@@ -96,12 +96,13 @@ input[type=range]{width:100%;accent-color:var(--a);height:28px}
 <script src="c02-art-1.js"></script>
 <script src="c03-art-1.js"></script>
 <script src="c04-art-1.js"></script>
+<script src="c05-art-1.js"></script>
 <script>
 (function(){
 "use strict";
 const q=new URLSearchParams(location.search);
 const CID=(q.get("c")||"c01").toLowerCase();
-const ACC={c01:"#B0480F",c02:"#0F766E",c03:"#6B4FA0",c04:"#9A5B12"};
+const ACC={c01:"#B0480F",c02:"#0F766E",c03:"#6B4FA0",c04:"#9A5B12",c05:"#2F62AE"};
 document.documentElement.style.setProperty("--a",ACC[CID]||"#B0480F");
 const $=id=>document.getElementById(id);
 const LS={get(k,d){try{const v=localStorage.getItem(k);return v==null?d:JSON.parse(v)}catch(e){return d}},set(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}}};
@@ -503,9 +504,83 @@ items:[["metformin","Metformin","bg","ยับยั้ง complex I → AMPK �
 ["alendronate","Alendronate","bo","ปิด FPP synthase → osteoclast ตาย","นั่งตรง 30 นาที · ONJ"],["teriparatide","Teriparatide","bo","PTH เป็นจังหวะ → osteoblast","ฉีดวันละครั้ง"],["cinacalcet","Cinacalcet","bo","CaSR ไวขึ้น → PTH ลด","Ca ต่ำ · CYP2D6"],
 ["octreotide","Octreotide","pi","somatostatin analog","นิ่วถุงน้ำดี · variceal bleed"],["cabergoline","Cabergoline","pi","D₂ agonist → prolactin ลด","ลิ้นหัวใจ fibrosis"],
 ["gliclazide","Gliclazide","su","ปิด K-ATP ผ่าน SUR1","metabolite ไม่มีฤทธิ์ · ผู้สูงอายุ"],["glimepiride","Glimepiride","su","ปิด K-ATP ผ่าน SUR1","งดมื้อเช้าต้องงดยา"]]}));
+/* ---------- c05 A: Theophylline + CYP1A2 ---------- */
+SIMS.c05=[];
+SIMS.c05.push({id:"theo",name:"ระดับ theophylline",sub:"ปรับขนาดยา แล้วเปิดปิดบุหรี่และยาที่ตีกันผ่าน CYP1A2 (แบบจำลอง)",
+missions:["ผู้ป่วยสูบบุหรี่: ปรับขนาดให้ระดับอยู่ 10–20 mg/L","ระดับอยู่ในเป้าแล้วเพิ่ม fluvoxamine: ดูระดับเกิน 20","ผู้ป่วยสูบบุหรี่ระดับ 13–20 แล้วเลิกบุหรี่: ดูระดับเกิน 20"],
+mount(){const st=$("stage");st.innerHTML=`<svg viewBox="0 0 800 500" id="sv"></svg><span class="tag">CYP1A2</span><div class="big" id="pills"></div>`;
+ const sv=$("sv");const X=v=>60+Math.min(40,v)*17;
+ const Z=[[0,10,"#5b6577"],[10,20,"#3ddc97"],[20,30,"#ffb84d"],[30,40,"#ff6b6b"]];
+ Z.forEach(([a,b,c])=>el("rect",{x:X(a),y:330,width:X(b)-X(a),height:46,fill:c,opacity:.8},sv));
+ [0,10,20,30,40].forEach(v=>{const t=el("text",{x:X(v),y:410,fill:"#aab2da","font-size":22,"text-anchor":"middle"},sv);t.textContent=v;});
+ const ut=el("text",{x:740,y:316,fill:"#aab2da","font-size":20,"text-anchor":"end"},sv);ut.textContent="mg/L";
+ const mk=el("path",{d:"M0 0 l-14 -24 h28z",fill:"#fff"},sv);
+ const big=el("text",{x:400,y:132,fill:"#fff","font-size":72,"font-weight":700,"text-anchor":"middle"},sv);
+ const sub=el("text",{x:400,y:212,fill:"#cdd3f5","font-size":26,"text-anchor":"middle"},sv);
+ const pt=el("text",{x:60,y:262,fill:"#cdd3f5","font-size":22},sv);pt.textContent="ท่อระบาย CYP1A2";
+ el("rect",{x:300,y:240,width:440,height:30,rx:15,fill:"rgba(255,255,255,.08)"},sv);const pipe=el("rect",{x:300,y:240,width:200,height:30,rx:15,fill:"#7FB8FF"},sv);
+ const S={d:400,sm:false,ci:false,fv:false,rf:false};let lastOkSm=false;
+ $("ctl").innerHTML=`<div class="sl"><label for="dz">ขนาดต่อวัน</label><input type="range" id="dz" min="100" max="1000" step="50" value="400"><output id="odz">400 mg</output></div>
+ <h3 style="margin-top:10px">ปัจจัย</h3><div class="chips" id="fx"><button class="chip" data-k="sm" aria-pressed="false">สูบบุหรี่</button><button class="chip" data-k="ci" aria-pressed="false">+ Ciprofloxacin</button><button class="chip" data-k="fv" aria-pressed="false">+ Fluvoxamine</button><button class="chip" data-k="rf" aria-pressed="false">+ Rifampicin</button></div>`;
+ why(`<p>Theophylline ถูกทำลายผ่าน <b>CYP1A2</b> · ควันบุหรี่<b>เหนี่ยวนำ</b> (ท่อกว้าง ระดับต่ำ) · <b>ciprofloxacin · fluvoxamine</b> ยับยั้ง (ท่อแคบ ระดับสูง) · <b>เลิกบุหรี่</b> = ท่อกลับมาแคบ ระดับขึ้น</p><p class="legend">ตัวคูณเป็นแบบจำลองเพื่อเห็นทิศทาง ไม่ใช่การคำนวณขนาดจริง · จริงต้องตรวจระดับยา</p>`,"ที่มา: DRUG CITY Animated · หมวด Respiratory 15");
+ function lvl(){let cl=1;if(S.sm)cl*=1.6;if(S.ci)cl*=0.7;if(S.fv)cl*=0.35;if(S.rf)cl*=1.8;return {v:S.d/33.3/cl,cl};}
+ function draw(){const {v,cl}=lvl();mk.setAttribute("transform",`translate(${X(v)},330)`);big.textContent=v.toFixed(1)+" mg/L";
+  const z=v<10?["ต่ำกว่าเป้า","warn"]:v<=20?["ช่วงเป้าหมาย","ok"]:v<=30?["คลื่นไส้ อาเจียน หัวใจเร็ว","warn"]:["เสี่ยงชักและ arrhythmia","bad"];
+  sub.textContent=z[0];big.setAttribute("fill",v<10?"#cdd3f5":v<=20?"#3ddc97":v<=30?"#ffb84d":"#ff6b6b");pipe.setAttribute("width",Math.max(30,Math.min(440,200*cl)));
+  $("pills").innerHTML=`<span class="pill ${z[1]}">ระดับ <b>${v.toFixed(1)}</b> mg/L</span><span class="pill">clearance × <b>${cl.toFixed(2)}</b></span>`;
+  if(S.sm&&!S.ci&&!S.fv&&!S.rf&&v>=10&&v<=20)complete(0);
+  fb(z[0],v>=10&&v<=20);return v;}
+ let v=draw();
+ $("dz").oninput=e=>{S.d=+e.target.value;$("odz").textContent=S.d+" mg";v=draw();lastOkSm=S.sm&&!S.ci&&!S.fv&&!S.rf&&v>=10&&v<=20;};
+ $("fx").onclick=e=>{const b=e.target.closest(".chip");if(!b)return;const k=b.dataset.k,prevOk=v>=10&&v<=20,prevSm=lastOkSm;S[k]=!S[k];b.setAttribute("aria-pressed",String(S[k]));v=draw();
+  if(k==="fv"&&S.fv&&prevOk&&v>20)complete(1);if(k==="sm"&&!S.sm&&prevSm&&v>20)complete(2);lastOkSm=S.sm&&!S.ci&&!S.fv&&!S.rf&&v>=10&&v<=20;};
+}});
+/* ---------- c05 B: Anaphylaxis ---------- */
+SIMS.c05.push({id:"ana",name:"ห้องฉุกเฉิน anaphylaxis",sub:"ผู้ป่วยแพ้กุ้ง ความดันตก หายใจมีเสียงวี้ด · เลือกยาทีละตัว แล้วดูผล (ย่อเพื่อการเรียน)",
+missions:["ให้ยาตัวแรกที่ถูกต้องจนความดันขึ้นเกิน 100","ให้ antihistamine ก่อน แล้วดูว่าความดันยังไม่ขึ้น","ผู้ป่วยใช้ propranolol: แก้ให้ความดันเกิน 100"],
+mount(){const st=$("stage");st.innerHTML=`<svg viewBox="0 0 800 500" id="sv"></svg><span class="tag">ER · ANAPHYLAXIS</span><div class="big" id="pills"></div>`;
+ const sv=$("sv");
+ const t1=el("text",{x:60,y:70,fill:"#cdd3f5","font-size":24},sv);t1.textContent="ความดันตัวบน (mmHg)";
+ el("rect",{x:60,y:90,width:680,height:44,rx:22,fill:"rgba(255,255,255,.08)"},sv);const bp=el("rect",{x:60,y:90,width:200,height:44,rx:22,fill:"#ff6b6b"},sv);
+ el("line",{x1:60+100/160*680,x2:60+100/160*680,y1:82,y2:142,stroke:"#fff","stroke-width":3,"stroke-dasharray":"6 5"},sv);const t100=el("text",{x:60+100/160*680,y:166,fill:"#fff","font-size":20,"text-anchor":"middle"},sv);t100.textContent="100";
+ const t2=el("text",{x:60,y:230,fill:"#cdd3f5","font-size":24},sv);t2.textContent="หลอดลม";
+ el("rect",{x:60,y:250,width:680,height:120,rx:30,fill:"#6B3A3A"},sv);const lum=el("rect",{x:60,y:290,width:680,height:40,fill:"#0F1E33"},sv);
+ const lg=el("text",{x:400,y:430,fill:"#fff","font-size":28,"font-weight":700,"text-anchor":"middle"},sv);
+ const A=[["epi","Epinephrine 0.5 mg IM"],["cpm","Chlorpheniramine"],["pred","Prednisolone"],["sal","Salbutamol พ่น"],["flu","สารน้ำ IV"],["glu","Glucagon IV"]];
+ const S={bb:false};let P;function reset(){P={bp:72,wz:3,log:[],first:null};}reset();
+ $("ctl").innerHTML=`<div class="chips" id="bbx"><button class="chip" data-k="bb" aria-pressed="false">ผู้ป่วยใช้ propranolol</button><button class="chip" data-k="rs" aria-pressed="false">เริ่มใหม่</button></div><h3 style="margin-top:10px">ให้ยา</h3><div class="chips" id="ac">${A.map(([k,n])=>`<button class="chip" data-k="${k}" aria-pressed="false">${n}</button>`).join("")}</div>`;
+ why(`<p><b>Epinephrine IM ก่อนทุกอย่าง</b>: α₁ หดหลอดเลือด · β₂ เปิดหลอดลม · หยุด mast cell · antihistamine และ steroid <b>ไม่แก้ความดันตก</b> · ผู้ใช้ <b>β-blocker</b> ตอบสนองน้อย → <b>glucagon</b></p><p class="legend">ตัวเลขเป็นแบบจำลองเพื่อเห็นทิศทาง ไม่ใช่แนวทางการรักษาจริง</p>`,"ที่มา: DRUG CITY Animated · หมวด Respiratory 20");
+ function give(k){const bb=S.bb;if(!P.first)P.first=k;
+  if(k==="epi"){P.bp+=bb?6:32;P.wz=Math.max(0,P.wz-(bb?0:2));}
+  if(k==="sal"){P.wz=Math.max(0,P.wz-(bb?0:1));}
+  if(k==="flu"){P.bp+=8;}
+  if(k==="glu"){P.bp+=bb?30:4;P.wz=Math.max(0,P.wz-(bb?1:0));}
+  P.bp=Math.min(140,P.bp);P.log.push(k);draw(k);}
+ function draw(k){bp.setAttribute("width",Math.max(30,Math.min(680,P.bp/160*680)));bp.setAttribute("fill",P.bp>=100?"#3ddc97":P.bp>=85?"#ffb84d":"#ff6b6b");
+  const h=[110,80,55,30][P.wz];lum.setAttribute("height",h);lum.setAttribute("y",310-h/2);
+  lg.textContent=`BP ${Math.round(P.bp)} · `+["หายใจโล่ง","วี้ดเล็กน้อย","วี้ดชัด","หลอดลมตีบมาก"][P.wz];
+  $("pills").innerHTML=`<span class="pill ${P.bp>=100?"ok":"bad"}">ความดัน <b>${Math.round(P.bp)}</b></span><span class="pill ${P.wz<=1?"ok":"warn"}">wheeze <b>${P.wz}</b>/3</span>`+(P.log.length?`<span class="pill">ให้แล้ว ${P.log.length} ครั้ง</span>`:"");
+  const msg={epi:S.bb?"β-blocker บัง β receptor: ความดันขึ้นน้อย":"Epinephrine: ความดันขึ้น หลอดลมเปิด",cpm:"Antihistamine: ผื่นคันดีขึ้น แต่ความดันไม่ขึ้น",pred:"Steroid: ป้องกันอาการรอบสอง ไม่ได้ผลทันที",sal:S.bb?"β₂ ถูกบัง: หลอดลมไม่เปิด":"Salbutamol: หลอดลมเปิดขึ้นบ้าง",flu:"สารน้ำ: ช่วยความดันเล็กน้อย",glu:S.bb?"Glucagon เพิ่ม cAMP โดยไม่ผ่าน β: ความดันขึ้น":"ไม่ได้ใช้ β-blocker จึงยังไม่จำเป็น"}[k];
+  fb(k?msg:"เลือกยาด้านล่าง",P.bp>=100?true:k?false:undefined);
+  if(!S.bb&&P.first==="epi"&&P.bp>=100)complete(0);if(P.first==="cpm"&&k==="cpm"&&P.bp<100)complete(1);if(S.bb&&P.bp>=100&&P.log.includes("glu"))complete(2);}
+ $("ac").onclick=e=>{const b=e.target.closest(".chip");if(b)give(b.dataset.k);};
+ $("bbx").onclick=e=>{const b=e.target.closest(".chip");if(!b)return;if(b.dataset.k==="bb"){S.bb=!S.bb;b.setAttribute("aria-pressed",String(S.bb));}reset();draw();};
+ draw();}
+});
+SIMS.c05.push(sortSim({src:"หมวด Respiratory",why:`<p>จัดกลุ่มตาม<b>จุดที่ยาทำงาน</b>: β₂ (SABA · LABA) · M₃ (antimuscarinic) · GR (ICS · steroid ทั้งร่างกาย) · CysLT1 (LTRA) · PDE (xanthine) · ศูนย์ไอ · เสมหะ · ฉุกเฉิน · คำลงท้ายช่วยได้ เช่น <b>-terol</b> = β₂ · <b>-tropium</b> = antimuscarinic · <b>-sonide</b> = ICS</p><p class="legend">กับดัก: formoterol เป็น LABA แต่ใช้บรรเทาอาการได้เมื่อคู่ budesonide · dextromethorphan ไม่ใช่ opioid</p>`,
+groups:[["sa","SABA","#2F62AE","S"],["la","LABA","#0F766E","L"],["am","Antimuscarinic","#6B4FA0","M"],["ic","ICS / ICS-LABA","#2E7D4F","I"],["sy","Steroid ทั้งร่างกาย","#9A5B12","P"],["lt","LTRA","#B03A6A","T"],["xn","Methylxanthine","#B0480F","X"],["co","ยาแก้ไอ / เสมหะ","#3D5A80","C"],["em","ฉุกเฉิน","#C0392B","E"]],
+items:[["salbutamol","Salbutamol","sa","β₂ agonist · onset < 5 นาที","ใช้ > 2 ครั้ง/สัปดาห์ = คุมไม่ได้"],["terbutaline","Terbutaline","sa","β₂ agonist · หลอดลมและมดลูก","tocolysis ≤ 48–72 h"],
+["salmeterol","Salmeterol","la","หางไขมันยาว อยู่ 12 h","ห้ามใช้เดี่ยว · ไม่ใช่ reliever"],["formoterol","Formoterol","la","เร็วแบบ SABA นานแบบ LABA","ใช้ใน MART"],
+["ipratropium","Ipratropium","am","ปิด M₃ · SAMA","ละอองเข้าตา → ต้อหิน"],["tiotropium","Tiotropium","am","LAMA หลุดจาก M₃ ช้า","ยาหลัก COPD · OD"],
+["budesonide","Budesonide","ic","จับ GR ปิดยีนอักเสบ","เลือกในหญิงตั้งครรภ์"],["fluticasone","Fluticasone","ic","ICS ไขมันสูง F ~1%","+ ritonavir → Cushing's"],["beclomethasone","Beclomethasone","ic","prodrug → 17-BMP","เลือกเมื่อใช้ ritonavir"],["budform","Budesonide/Formoterol","ic","ICS + formoterol ในเครื่องเดียว","MART ≤ 12 สูด/วัน"],
+["prednisolone","Prednisolone","sy","glucocorticoid ทั้งร่างกาย","40–50 mg × 5 วัน ไม่ต้อง taper"],["methylpred","Methylprednisolone","sy","mineralocorticoid ต่ำ","pulse 500–1,000 mg × 3 วัน"],
+["montelukast","Montelukast","lt","ปิด CysLT1","ตอนเย็น · ฝันร้าย คิดฆ่าตัวตาย"],["zafirlukast","Zafirlukast","lt","ปิด CysLT1 · ยับยั้ง CYP2C9","ตับ · warfarin INR ↑"],
+["theophylline","Theophylline","xn","ยับยั้ง PDE · ปิด adenosine","10–20 mg/L · CYP1A2"],
+["codeine","Codeine","co","CYP2D6 → morphine","ห้าม < 12 ปี · ให้นมบุตร"],["dxm","Dextromethorphan","co","NMDA antagonist · ยับยั้ง SERT","+ SSRI/MAOI → serotonin syndrome"],["ambroxol","Ambroxol","co","เสมหะใส · เพิ่ม surfactant","ผื่นแพ้รุนแรง (พบน้อย)"],["carbocisteine","Carbocisteine","co","ปรับ mucin ใน goblet cell","ห้ามแผลกระเพาะ"],
+["epinephrine","Epinephrine","em","α₁ · β₁ · β₂","0.5 mg IM ต้นขา · β-blocker → glucagon"]]}));
 /* ================= shell ================= */
 const sims=SIMS[CID]||SIMS.c01;
-const TT={c01:"หมวด 01 · MSK",c02:"หมวด 02 · Infection",c03:"หมวด 03 · Psychiatry",c04:"หมวด 04 · Endocrine"};
+const TT={c01:"หมวด 01 · MSK",c02:"หมวด 02 · Infection",c03:"หมวด 03 · Psychiatry",c04:"หมวด 04 · Endocrine",c05:"หมวด 05 · Respiratory"};
 $("eb").textContent="SIM LAB · "+(TT[CID]||"");
 const seg=$("seg");seg.innerHTML=sims.map((s,i)=>`<button type="button" role="tab" data-i="${i}">${s.name}</button>`).join("");
 function open(i){stop();curSim=sims[i];LS.set("dcity-sim-last-"+CID,i);seg.querySelectorAll("button").forEach((b,k)=>b.setAttribute("aria-selected",String(k===i)));$("h1").textContent=curSim.name;$("hp").textContent=curSim.sub;fb("");$("pillbox").innerHTML="";curSim.mount();const pl=$("pills");if(pl)$("pillbox").appendChild(pl);renderMissions();

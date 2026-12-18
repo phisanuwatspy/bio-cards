@@ -279,7 +279,7 @@ button,.chip,.tab{transition:filter .12s,background .25s,border-color .25s,color
 <div class="wrap">
   <header class="top">
     <div>
-      <p class="eyebrow">แผนที่รวม · หมวด 01–04</p>
+      <p class="eyebrow">แผนที่รวม · หมวด 01–05</p>
       <h1>ยาข้ามหมวดที่เกี่ยวกัน <em>TPAT1 เชื่อมโยง</em></h1>
     </div>
     <ul class="legend" aria-label="ความหมายของสัญลักษณ์"><li class="lg cause"><svg class="ico cause" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M12 5l7 7-7 7"/></svg><b>ทำให้เกิด</b></li><li class="lg part"><svg class="ico part" viewBox="0 0 24 24" aria-hidden="true"><path d="M2 12h3.5M8 12h3.5M17.5 12m-3.6 0a3.6 3.6 0 1 0 7.2 0a3.6 3.6 0 1 0-7.2 0"/></svg><b>ประกอบด้วย</b></li><li class="lg inhib"><svg class="ico inhib" viewBox="0 0 24 24" aria-hidden="true"><path d="M2 12a10 10 0 1 0 20 0a10 10 0 1 0-20 0M4.9 4.9l14.2 14.2"/></svg><b>ยับยั้ง</b></li><li class="lg pair"><svg class="ico pair" viewBox="0 0 24 24" aria-hidden="true"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"/></svg><b>จับคู่กับ</b></li></ul>
@@ -400,7 +400,7 @@ function b1(){
   E("c9","su","cause","สะสม",2,{"d":500});
   N("fv",150,540,"Cipro · fluvoxamine",{"s":3,"sub":"02 · 03"});
   N("c1",480,540,"CYP1A2 ↓",{"s":3,"kind":"key","d":200});
-  N("du",830,540,"Duloxetine · olanzapine",{"s":3,"sub":"03 · ระดับสูง","d":400});
+  N("du",830,540,"Theophylline · olanzapine",{"s":3,"sub":"05 · 03 · ระดับสูง","d":400});
   E("fv","c1","inhib","",3,{"d":300});
   E("c1","du","cause","สะสม",3,{"d":500});
 }
@@ -423,7 +423,7 @@ function b3(){
   N("ht",480,330,"5-HT ล้น",{"s":1,"kind":"key"});
   N("ss",150,540,"SSRI · SNRI",{"s":1,"sub":"03"});
   E("ss","ht","cause","",1,{"d":200});
-  N("tr",150,110,"Tramadol",{"s":2,"sub":"01"});
+  N("tr",150,110,"Tramadol · DXM",{"s":2,"sub":"01 · 05"});
   N("lz",150,330,"Linezolid",{"s":2,"sub":"02 · MAOI อ่อน","d":200});
   E("tr","ht","cause","",2,{"d":300});
   E("lz","ht","cause","",2,{"d":400});
@@ -464,12 +464,29 @@ function b5(){
   E("pp","bl","inhib","",5,{"d":200});
 }
 
+function b6(){
+  N("ast",480,330,"หลอดลมตีบ",{"s":1,"kind":"key"});
+  N("ns",150,110,"NSAID · aspirin",{"s":1,"sub":"01 · leukotriene ↑"});
+  E("ns","ast","cause","",1,{"d":200});
+  N("mo",150,330,"Montelukast",{"s":2,"sub":"05 · CysLT1"});
+  E("mo","ast","inhib","",2,{"d":200});
+  N("sb",480,110,"Salbutamol",{"s":3,"sub":"05 · β₂"});
+  N("k",830,110,"K⁺ ต่ำ",{"s":3,"kind":"key","d":200});
+  E("sb","ast","inhib","",3,{"d":300});
+  E("sb","k","cause","",3,{"d":400});
+  N("in",830,330,"Insulin",{"s":4,"sub":"04"});
+  E("in","k","cause","",4,{"d":200});
+  N("pd",480,540,"Prednisolone",{"s":5,"sub":"05 · กำเริบ 5 วัน"});
+  N("gl",830,540,"น้ำตาลสูง",{"s":5,"sub":"04 · เจาะถี่ขึ้น","d":200});
+  E("pd","gl","cause","",5,{"d":300});
+}
+
 
 const CH=[
  {tab:"CYP ข้ามหมวด",kick:"1 · ยาตีกันผ่านตับ",build:b1,steps:[
   {t:"CYP3A4",p:"clarithromycin (หมวด 02) ยับยั้ง CYP3A4 → colchicine และ simvastatin (หมวด 01) สะสมเป็นพิษ",c:["Clarithromycin","⊣","CYP3A4 ↓","→","Colchicine · statin"]},
   {t:"CYP2C9",p:"fluconazole (02) ยับยั้ง CYP2C9 → sulfonylurea (04) สะสม น้ำตาลต่ำ",c:["Fluconazole","⊣","CYP2C9 ↓","→","Sulfonylurea"]},
-  {t:"CYP1A2",p:"ciprofloxacin (02) และ fluvoxamine (03) ยับยั้ง CYP1A2 → duloxetine และ olanzapine (03) ระดับสูง",c:["Cipro · fluvoxamine","⊣","CYP1A2 ↓","→","Duloxetine · olanzapine"]}]},
+  {t:"CYP1A2",p:"ciprofloxacin (02) และ fluvoxamine (03) ยับยั้ง CYP1A2 → theophylline (05) และ olanzapine (03) ระดับสูง",c:["Cipro · fluvoxamine","⊣","CYP1A2 ↓","→","Theophylline · olanzapine"]}]},
  {tab:"ไต",kick:"2 · เกลือ น้ำ และ GFR",build:b2,steps:[
   {t:"ขาดน้ำ",p:"ไตเก็บ Na⁺ และ GFR ลด",c:["ขาดน้ำ · ท้องเสีย","→","ไตเก็บ Na⁺ · GFR ↓"]},
   {t:"Lithium",p:"Li⁺ ถูกเก็บตาม Na⁺ → พิษ (03)",c:["ไตเก็บ Na⁺ · GFR ↓","→","Lithium ↑"]},
@@ -479,7 +496,7 @@ const CH=[
   {t:"SGLT2i",p:"ขับน้ำและเกลือ → ขาดน้ำได้ (04) · วันป่วยให้หยุด",c:["SGLT2i","→","ขาดน้ำ · ท้องเสีย"]}]},
  {tab:"5-HT · D₂",kick:"3 · สารสื่อประสาทข้ามหมวด",build:b3,steps:[
   {t:"SSRI",p:"SSRI/SNRI (03) เพิ่ม 5-HT",c:["SSRI · SNRI","→","5-HT ล้น"]},
-  {t:"ยาจากหมวดอื่น",p:"tramadol (01) และ linezolid (02) เพิ่ม 5-HT ด้วย",c:["Tramadol","→","5-HT ล้น","◆","Linezolid","→","5-HT ล้น"]},
+  {t:"ยาจากหมวดอื่น",p:"tramadol (01) dextromethorphan (05) และ linezolid (02) เพิ่ม 5-HT ด้วย",c:["Tramadol · DXM","→","5-HT ล้น","◆","Linezolid","→","5-HT ล้น"]},
   {t:"Serotonin syndrome",p:"สับสน clonus ไข้",c:["5-HT ล้น","→","Serotonin syndrome"]},
   {t:"D₂ กับ prolactin",p:"antipsychotic (03) ปิด D₂ → prolactin สูง",c:["Antipsychotic","→","Prolactin ↑"]},
   {t:"ฤทธิ์ตรงข้าม",p:"cabergoline (04) กระตุ้น D₂ → prolactin ลด · ใช้ร่วมกับ antipsychotic ฤทธิ์หักล้างกัน",c:["Cabergoline","⊣","Prolactin ↑"]}]},
@@ -494,7 +511,13 @@ const CH=[
   {t:"Fluconazole",p:"ยับยั้ง CYP2C9 → warfarin INR สูง (02)",c:["Fluconazole","→","เลือดออก"]},
   {t:"NSAID",p:"กด COX-1 → กระเพาะและ platelet (01)",c:["NSAID","→","เลือดออก"]},
   {t:"SSRI",p:"platelet ใช้ 5-HT ช่วยเกาะ → เลือดออกง่าย (03) · ร่วม NSAID ยิ่งเสี่ยง",c:["SSRI","→","เลือดออก"]},
-  {t:"ป้องกัน",p:"ให้ PPI เมื่อจำเป็นต้องใช้ NSAID ร่วม SSRI หรือ anticoagulant",c:["PPI","⊣","เลือดออก"]}]}];
+  {t:"ป้องกัน",p:"ให้ PPI เมื่อจำเป็นต้องใช้ NSAID ร่วม SSRI หรือ anticoagulant",c:["PPI","⊣","เลือดออก"]}]},
+ {tab:"หายใจ × หมวดอื่น",kick:"6 · หมวด 05 กับ 01 และ 04",build:b6,steps:[
+  {t:"NSAID",p:"NSAID และ aspirin (01) ปิด COX → leukotriene เพิ่ม → หอบในบางคน",c:["NSAID · aspirin","→","หลอดลมตีบ"]},
+  {t:"Montelukast",p:"ปิด CysLT1 (05) · เด่นใน aspirin-exacerbated asthma",c:["Montelukast","⊣","หลอดลมตีบ"]},
+  {t:"Salbutamol",p:"เปิดหลอดลม และพา K⁺ เข้าเซลล์ → K⁺ ต่ำ (05)",c:["Salbutamol","⊣","หลอดลมตีบ","◆","Salbutamol","→","K⁺ ต่ำ"]},
+  {t:"Insulin",p:"insulin (04) พา K⁺ เข้าเซลล์เหมือนกัน · ทั้งคู่ใช้รักษา K⁺ สูง",c:["Insulin","→","K⁺ ต่ำ"]},
+  {t:"Steroid",p:"prednisolone ช่วงหอบกำเริบ (05) ทำให้น้ำตาลสูง → ผู้ป่วยเบาหวาน (04) เจาะถี่ขึ้น",c:["Prednisolone","→","น้ำตาลสูง"]}]}];
 
 
 /* ---------- player ---------- */
@@ -595,7 +618,7 @@ const PA=[
  ["Fluconazole", "Sulfonylurea สะสม", 0, "ผ่าน CYP2C9"],
  ["ขาดน้ำ", "Lithium ↑", 0, "ไตเก็บ Na⁺ และ Li⁺"],
  ["Meropenem", "Valproate", 2, "ทำให้ระดับตก"],
- ["Tramadol", "5-HT ล้น", 0, "ยับยั้งการเก็บกลับ 5-HT"],
+ ["Dextromethorphan", "5-HT ล้น", 0, "ยับยั้ง SERT"],
  ["Cabergoline", "Prolactin ↑", 2, "D₂ agonist"],
  ["PPI", "GI bleeding", 2, "ป้องกัน"],
  ["Levothyroxine", "Gentamicin", 4, "ไม่เกี่ยวกันโดยตรง"]];
@@ -604,7 +627,8 @@ const PB=[
  ["ยาหมวด 02 ตัวใดทำให้ valproate (หมวด 03) ตกจนชัก", ["Meropenem", "Ceftriaxone", "Azithromycin", "Cephalexin"], 0, "carbapenem"],
  ["ยาหมวด 01 ตัวใดทำให้ lithium (หมวด 03) สูง", ["Ibuprofen", "Paracetamol", "Tramadol", "Prednisolone"], 0, "NSAID"],
  ["ยาหมวด 02 ตัวใดทำให้ gliclazide (หมวด 04) สะสม", ["Fluconazole", "Amoxicillin", "Cephalexin", "Azithromycin"], 0, "CYP2C9"],
- ["ยาหมวด 01 ตัวใดทำให้เกิด serotonin syndrome กับ SSRI", ["Tramadol", "Paracetamol", "Celecoxib", "Colchicine"], 0, "ยับยั้ง SERT ด้วย"]];
+ ["ยาหมวด 01 ตัวใดทำให้เกิด serotonin syndrome กับ SSRI", ["Tramadol", "Paracetamol", "Celecoxib", "Colchicine"], 0, "ยับยั้ง SERT ด้วย"],
+ ["ยาหมวด 02 ตัวใดทำให้ theophylline (หมวด 05) เป็นพิษ", ["Ciprofloxacin", "Amoxicillin", "Cephalexin", "Metronidazole"], 0, "CYP1A2"]];
 const KEY=['ก','ข','ค','ง'];PA.forEach(q=>{if(q[2]===1)[q[0],q[1]]=[q[1],q[0]];});
 const sc={a:0,an:0,b:0,bn:0};
 function buildQuiz(){
