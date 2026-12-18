@@ -372,6 +372,7 @@ facts:[['เชื่อมกัน','กระดูกสร้างเล�
 svg(){return `${ambient(99)}<text class="big" x="400" y="210" text-anchor="middle" style="font-family:var(--display);font-size:96px;font-weight:700;fill:${Y}">THE END</text>${P(220,380,`<g transform="scale(.75)">${BONE('#f3ead7',{m:'grin'})}</g>`,'cv')}${P(400,385,`<g transform="scale(.75)">${capsule(RD,W,{m:'grin'})}</g>`,'cv')}${P(580,380,`<g transform="scale(.75)">${RBCF('#e63950',{m:'grin'})}</g>`,'cv')}`},
 play(H){H.pop('.big',200);H.pop('.cv',700,{st:200});H.hop('.cv',1400,3)}};
 
+for(const k in L)L[k].key=k;
 const SC=[L.start,L.e26a,L.e26b,L.e26c,L.e26d,L.e26e,L.e27a,L.e27b,L.e27c,L.e27d,L.e28a,L.e28b,L.e28c,L.e28d,L.e28e,L.e28f,L.e29a,L.e29b,L.e29c,L.e29d,L.e29e,L.e29f,L.e29g,L.e29h,L.end];
 const CHN=['เริ่ม','Bone cells · osteon','Ossification · Ca²⁺ bank','Cartilage · ตระกูลข้อต่อ','Synovial 6 แบบ · ข้อใหญ่','NMJ · sarcomere','Mechanics · energy · smooth/cardiac','Plasma · hemopoiesis · Hb','Blood group · immunity · hemostasis','จบ'];
 const CHF=CHN;
@@ -385,7 +386,7 @@ for(let l=LN.length-2;l>=1;l--){
   const k=SC.findIndex(x=>lecOf(x.ch)===l);if(k<0)continue;
   const topics=LEC[l].map(c=>[CHN[c],SC.filter(x=>x.ch===c).length]);
   const n=topics.reduce((a,t)=>a+t[1],0);
-  SC.splice(k,0,{ch:LEC[l][0],cover:true,tag:`บท ${LN[l]}`,color:LC[l],dur:6500,title:`บท ${LN[l]} · ${LS[l]}`,sub:LT[l],
+  SC.splice(k,0,{ch:LEC[l][0],cover:true,key:'cover'+l,lec:l,tag:`บท ${LN[l]}`,color:LC[l],dur:6500,title:`บท ${LN[l]} · ${LS[l]}`,sub:LT[l],
    facts:[['บทนี้มี',`${n} ฉาก แบ่งเป็น ${topics.length} หัวข้อ`],...topics.map(([t,c])=>[t,`${c} ฉาก`])],
    svg(){
      return `${ambient(600+l)}
@@ -506,10 +507,10 @@ function show(i,dir=1){
   if(reduce){anims.forEach(a=>{const it=a.effect.getTiming().iterations;if(it===Infinity)a.cancel();else a.finish()})}
   window.__dbg={finish:()=>anims.forEach(a=>{try{a.effect.getTiming().iterations===Infinity?a.cancel():a.finish()}catch(e){}})};
   const _dur=Math.max(s.dur,(window.__cineDur&&window.__cineDur(s))||0);progA=prog.animate([{transform:'scaleX(0)'},{transform:'scaleX(1)'}],{duration:_dur,fill:'forwards'});
-  progA.onfinish=()=>{if(!playing)return;if(cur<SC.length-1)show(cur+1);else{playing=false;setPlayIcon()}};
+  progA.onfinish=()=>{if(!playing)return;const adv=()=>{if(!playing)return;if(cur<SC.length-1)show(cur+1);else{playing=false;setPlayIcon()}};if(window.__cineHold&&window.__cineHold(adv))return;adv();};
   if(reduce)progA.finish();
   if(!playing&&!reduce){anims.forEach(a=>a.pause());progA.pause()}
-  renderCard(s,dir);try{window.dispatchEvent(new CustomEvent('scene',{detail:{i,s,n:SC.length,playing}}))}catch(e){}
+  renderCard(s,dir);window.__curScene={i,s,n:SC.length,playing};try{window.dispatchEvent(new CustomEvent('scene',{detail:window.__curScene}))}catch(e){}
   count.textContent=`ฉาก ${i+1} / ${SC.length}`;
   [...dots.children].forEach(d=>d.setAttribute('aria-current',+d.dataset.l===lecOf(s.ch)?'true':'false'));
   stage.setAttribute('aria-label',`ฉาก ${i+1}: ${s.title}`);
@@ -518,7 +519,7 @@ function setPlaying(p){
   playing=p;setPlayIcon();try{window.dispatchEvent(new CustomEvent('playstate',{detail:p}))}catch(e){}
   if(reduce)return;
   if(p){
-    if(progA&&progA.playState==='finished'){show(cur<SC.length-1?cur+1:0);return}
+    if(progA&&progA.playState==='finished'){const adv=()=>show(cur<SC.length-1?cur+1:0);if(window.__cineHold&&window.__cineHold(adv))return;adv();return}
     anims.forEach(a=>{if(a.playState==='paused')a.play()});if(progA&&progA.playState==='paused')progA.play();
   }else{anims.forEach(a=>{if(a.playState==='running')a.pause()});if(progA&&progA.playState==='running')progA.pause()}
 }
@@ -569,6 +570,6 @@ start();
 if(document.fonts&&document.fonts.ready)document.fonts.ready.then(()=>{if(curEl)fitBanners(curEl)});
 })();
 </script>
-<script src="cine-1.js"></script>
+<script src="narr-f2-1.js"></script><script src="say-th-1.js"></script><script src="cine-2.js"></script>
 </body>
 </html>
