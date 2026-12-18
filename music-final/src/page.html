@@ -216,7 +216,7 @@ mark{background:#F6DFA8;color:inherit;border-radius:4px;padding:0 3px}
 </head>
 <body>
 <header>
-  <div class="top"><h1>ดนตรี Final</h1><span>สื่อการสอน · ข้อสอบจริง 60 ข้อ 30 คะแนน</span><b class="ver">V.18 ธ.ค. 13:49</b></div>
+  <div class="top"><h1>ดนตรี Final</h1><span>สื่อการสอน · ข้อสอบจริง 60 ข้อ 30 คะแนน</span><b class="ver">V.18 ธ.ค. 19:27</b></div>
   <nav id="nav">
     <button data-t="star" class="on">★ จุดเน้น</button>
     <button data-t="art">1 ศิลปะ</button>
@@ -231,6 +231,23 @@ mark{background:#F6DFA8;color:inherit;border-radius:4px;padding:0 3px}
 
 <!-- ================= STAR ================= -->
 <section class="lesson on" id="star">
+  <div class="card" style="background:var(--ink);color:#fff;border-color:var(--ink)">
+    <div style="font-size:13px;opacity:.8">ศิลปะและดนตรีเพื่อสุนทรียภาพแห่งชีวิต · ข้อสอบปลายภาค</div>
+    <div style="font-size:19px;font-weight:700">เสาร์ 19 ธ.ค. 2569 · 13:30–16:30 · 60 ข้อ ปรนัย</div>
+    <div id="cdown" style="font-size:14px;opacity:.9"></div>
+  </div>
+  <div class="card hl">
+    <span class="star">สรุปเข้ม 7 ข้อ · จากสไลด์</span>
+    <div class="grid g2 mt">
+      <div class="tile"><b>01 วิจิตรศิลป์</b>เน้นคุณค่าความงาม สุนทรียภาพ และการแสดงออกทางอารมณ์ ความคิด จินตนาการของศิลปิน</div>
+      <div class="tile"><b>02 ประติมากรรม</b>นูนต่ำ · นูนสูง · ลอยตัว · ประกอบขึ้นรูป</div>
+      <div class="tile"><b>03 ดนตรีไทย</b>ดีด · สี · เป่า · ตี</div>
+      <div class="tile"><b>04 วงดนตรีไทย</b>มโหรี = เครื่องสาย + ปี่พาทย์</div>
+      <div class="tile"><b>05 สูตรวงสากล</b>Orchestra = S+W+B+P · Military = W+B+P · Big Band = R+W+B · Shadow = Gt+Bs+Kb/Pn+Dr</div>
+      <div class="tile"><b>06 ด้นสด</b>Big Band / Jazz = ด้นสด Improvisation · Rhythm = Guitar+Bass+Piano+Drum</div>
+      <div class="tile"><b>07 ยุคดนตรี</b>Baroque = Harpsichord · Classic = Piano</div>
+    </div>
+  </div>
   <div class="card hl">
     <h2>★ จุดเน้น</h2>
     <p class="sub">อ่านหน้านี้ก่อน · แตะ "ไปที่บทเรียน" เพื่อดูแอนิเมชัน</p>
@@ -249,13 +266,23 @@ mark{background:#F6DFA8;color:inherit;border-radius:4px;padding:0 3px}
     <div class="lbl mt">ประยุกต์ศิลป์ · Applied Arts — เน้นประโยชน์ใช้สอย</div>
     <div class="grid g4 mt" id="artTiles2"></div>
     <div id="artDetail"></div>
+    <div class="tip">จำด้วยคำถาม: <b>เน้นคุณค่าความงาม</b> → วิจิตรศิลป์ · <b>เน้นการใช้งาน</b> → ประยุกต์ศิลป์</div>
+  </div>
+
+  <div class="card">
+    <h2>แนวคิดและคุณค่าของศิลปะ</h2>
+    <p class="sub">สุนทรียศาสตร์ Aesthetics = การศึกษาเรื่องความงาม การรับรู้ และคุณค่าทางศิลปะ</p>
+    <div class="grid g2">
+      <div class="tile"><b>ระดับบุคคล</b>ถ่ายทอดความรู้สึก ความทรงจำ และมุมมองของผู้สร้าง</div>
+      <div class="tile"><b>ระดับสังคม · ศิลปะคือหลักฐานของสังคม</b>รามเกียรติ์ใช้สัญลักษณ์สื่อคติ · หัตถกรรมเชื่อมฝีมือกับวิถีชีวิต · สถาปัตยกรรมวัดสะท้อนศรัทธา อำนาจ และวัฒนธรรม · งานร่วมสมัยตั้งคำถามต่อสังคม</div>
+    </div>
   </div>
 
   <div class="card game" id="aGame">
     <h2>เกมจัดหมวดเร็ว · แขนงศิลปะ</h2>
     <p class="sub">ดูชื่อผลงานแล้วตอบ: เป็นศิลปะแขนงไหน?</p>
     <div class="inst" id="aInst">—</div>
-    <div class="row" id="aBtns"><button class="btn" data-a="จิตรกรรม">จิตรกรรม</button><button class="btn" data-a="ประติมากรรม">ประติมากรรม</button><button class="btn" data-a="สถาปัตยกรรม">สถาปัตยกรรม</button><button class="btn" data-a="วรรณกรรม">วรรณกรรม</button><button class="btn" data-a="ประยุกต์ศิลป์">ประยุกต์ศิลป์</button></div>
+    <div class="row" id="aBtns"><button class="btn" data-a="จิตรกรรม">จิตรกรรม</button><button class="btn" data-a="ประติมากรรม">ประติมากรรม</button><button class="btn" data-a="สถาปัตยกรรม">สถาปัตยกรรม</button><button class="btn" data-a="วรรณกรรม">วรรณกรรม</button><button class="btn" data-a="นาฏศิลป์">นาฏศิลป์</button><button class="btn" data-a="คีตศิลป์">คีตศิลป์ ดนตรี</button><button class="btn" data-a="ประยุกต์ศิลป์">ประยุกต์ศิลป์</button></div>
     <div class="fb" id="aFb">ถูกติดกัน 0 ข้อ</div>
   </div>
 
@@ -313,22 +340,22 @@ mark{background:#F6DFA8;color:inherit;border-radius:4px;padding:0 3px}
         <span class="star">★ เน้น</span>
         <div class="pic play" data-ins="krajappi"></div>
         <b>ดีด</b><small>ใช้นิ้ว/ไม้ดีดสาย</small>
-        <div class="mt"><mark>กระจับปี่</mark> · จะเข้ · พิณน้ำเต้า · ซึง · พิณ</div>
+        <div class="mt"><mark>กระจับปี่</mark> · พิณน้ำเต้า · พิณอีสาน · ซึง · จะเข้</div><small>ใช้ไม้ดีดสาย</small>
       </div>
       <div class="tile act">
         <div class="pic play" data-ins="sodueng"></div>
         <b>สี</b><small>ใช้คันชักสีสาย</small>
-        <div class="mt">ซอด้วง · ซออู้ · ซอสามสาย · สะล้อ</div>
+        <div class="mt">ซออู้ · ซอด้วง · ซอสามสาย · สะล้อ</div><small>คันชักเสียดสีสาย</small>
       </div>
       <div class="tile act">
         <div class="pic play" data-ins="ranat"></div>
         <b>ตี</b><small>ใช้ไม้/มือตี</small>
-        <div class="mt">ระนาดเอก · ฆ้องวงใหญ่ · ขิม · ฉิ่ง · ตะโพน · กลอง</div>
+        <div class="mt">ฉิ่ง · ฉาบ · กลอง · ระนาดเอก/ทุ้ม · ฆ้องวงใหญ่/เล็ก · กลองสะบัดชัย · ขิม</div><small>กระทบให้เกิดเสียง</small>
       </div>
       <div class="tile act">
         <div class="pic play" data-ins="khlui"></div>
         <b>เป่า</b><small>ใช้ลมเป่า</small>
-        <div class="mt">ปี่ · ขลุ่ย · แคน · โหวด</div>
+        <div class="mt">ขลุ่ย · ปี่ · โหวด · แคน</div><small>ลมสั่นในท่อ/ลิ้น</small>
       </div>
     </div>
     <div class="trap">กับดัก: <b>ขิม = ตี</b> ถึงมีสายแต่ใช้ไม้ตี · <b>กระจับปี่ = ดีด</b> ชื่อมี "ปี่" แต่ไม่ได้เป่า · <b>สะล้อ = สี</b> · <b>โหวด = เป่า</b></div>
@@ -367,29 +394,42 @@ mark{background:#F6DFA8;color:inherit;border-radius:4px;padding:0 3px}
       </div>
       <div class="rate" id="rateTxt">เลือกอัตราจังหวะ</div>
     </div>
+    <div class="detail"><b>จังหวะฉิ่งปกติ</b><ul><li>ตีฉิ่ง-ฉับสม่ำเสมอ สมดุลตลอดทั้งเพลง</li><li>ช้าเร็วต่างกันแล้วแต่อัตรา: สามชั้น · สองชั้น · ชั้นเดียว</li></ul>
+      <table style="width:100%;border-collapse:collapse;font-size:13.5px;text-align:center">
+        <tr><td style="text-align:left;padding:3px 6px">สามชั้น</td><td>–</td><td>ฉิ่ง</td><td>–</td><td>ฉับ</td><td>–</td><td>ฉิ่ง</td><td>–</td><td>ฉับ</td></tr>
+        <tr style="background:#fff"><td style="text-align:left;padding:3px 6px">สองชั้น</td><td>ฉิ่ง</td><td>ฉับ</td><td>ฉิ่ง</td><td>ฉับ</td><td>ฉิ่ง</td><td>ฉับ</td><td>ฉิ่ง</td><td>ฉับ</td></tr>
+        <tr><td style="text-align:left;padding:3px 6px">ชั้นเดียว</td><td colspan="8">ฉิ่งฉับ ×2 ในทุกช่อง · ถี่ที่สุด</td></tr>
+      </table></div>
     <div class="tip">จำง่าย: ชั้นยิ่ง <b>มาก</b> ยิ่ง <b>ช้า</b> — เหมือนบันได 3 ชั้นเดินนานกว่า 1 ชั้น</div>
   </div>
 
   <div class="card">
-    <h2>จังหวะหน้าทับ</h2>
-    <p class="sub">ควบคุมด้วยเสียงกลองประเภทต่างๆ</p>
+    <h2>จังหวะในดนตรีไทย · 2 ประเภท</h2>
+    <p class="sub">1 จังหวะฉิ่ง: ฉิ่งปกติ · ฉิ่งพิเศษ &nbsp;|&nbsp; 2 จังหวะหน้าทับ: ควบคุมด้วยเสียงกลองประเภทต่างๆ</p>
+    <div class="lbl">หน้าทับ 4 แบบ</div>
+    <div class="row"><span class="chip">หน้าทับเฉพาะเพลง</span><span class="chip">หน้าทับเฉพาะประเภท</span><span class="chip">หน้าทับภาษา</span><span class="chip">หน้าทับสามัญ เช่น ปรบไก่ · สองไม้</span></div>
+    <div class="lbl mt">กลองที่ตีหน้าทับ</div>
     <div class="row"><span class="chip">ตะโพน</span><span class="chip">กลองทัด</span><span class="chip">กลองแขก</span><span class="chip">โทน-รำมะนา</span></div>
     <div class="tip">จำง่าย: ฉิ่ง = นาฬิกาบอกความเร็ว · หน้าทับ = แพทเทิร์นกลองประจำเพลง เหมือน drum beat ในเพลงป๊อป</div>
   </div>
 
-  <div class="card">
-    <h2>ผู้นำวง / ผู้ขึ้นเพลง</h2>
-    <p class="sub">สีส้ม = นำวง · สีเหลือง = หลักของวง</p>
+  <div class="card" id="s-ens">
+    <h2>วงดนตรีไทย · ฟังสีเสียงให้เป็น</h2>
+    <p class="sub">สีส้ม = ผู้นำวง · ตามสไลด์</p>
     <div class="grid g2" id="ensWrap"></div>
-    <div class="tip">ยึดตามที่อาจารย์สอนเป็นหลัก ถ้าในชีทระบุต่างจากนี้</div>
+    <div class="tip">จำ: มโหรี = <b>"ผสม"</b> คือหัวใจ · เครื่องสาย = อ่อนโยน · ปี่พาทย์ = ดัง หนัก<br>กลองสะบัดชัย = ภาคเหนือ</div>
   </div>
 
   <div class="card">
-    <h2>ประวัติดนตรีไทย (ย่อ)</h2>
+    <h2>ไทม์ไลน์ประวัติดนตรีไทย</h2>
+    <p class="sub">การสืบทอด + การรับอิทธิพล + การสร้างใหม่</p>
     <div class="grid g2">
-      <div class="tile"><b>สุโขทัย</b><small>วงขับไม้</small><div>คนขับลำนำ + บัณเฑาะว์ + ซอสามสาย</div></div>
-      <div class="tile"><b>อยุธยา</b><small>มโหรีเครื่องสี่</small><div>เพิ่ม กระจับปี่ เข้าวงขับไม้</div></div>
-      <div class="tile"><b>รัตนโกสินทร์</b><small>ปี่พาทย์เครื่องใหญ่</small><div>ร.4 เพิ่ม ระนาดเอกเหล็ก ระนาดทุ้มเหล็ก</div></div>
+      <div class="tile"><b>ต้นรัตนโกสินทร์</b><div>สืบทอดราชสำนัก</div></div>
+      <div class="tile"><b>ร.2 · เพลงพระราชนิพนธ์</b><div>บุหลันลอยเลื่อน · ซอสามสาย "ซอสายฟ้าฟาด"</div></div>
+      <div class="tile"><b>ร.5 · วงแบบใหม่</b><div>ปี่พาทย์ดึกดำบรรพ์ · รับอิทธิพลตะวันตก: ละครดึกดำบรรพ์ ละครร้อง ละครพูด</div></div>
+      <div class="tile"><b>ร.5–6 · ยกย่องนักดนตรี</b><div>ดนตรีไทยเจริญรุ่งเรือง · พระราชทานบรรดาศักดิ์ให้นักดนตรี</div></div>
+      <div class="tile"><b>ร.7</b><div>เพลงราตรีประดับดาว · เพลงเขมรลออองค์ เถา · เพลงโหมโรงคลื่นกระทบฝั่ง สามชั้น</div></div>
+      <div class="tile"><b>ร.9 · ร่วมสมัย</b><div>ผสมตะวันตก · เรียบเรียงเสียงประสาน · การเทียบเสียง</div></div>
     </div>
   </div>
 </section>
@@ -459,6 +499,21 @@ mark{background:#F6DFA8;color:inherit;border-radius:4px;padding:0 3px}
     </div>
     <div class="trap">กับดัก: Military = <b>W+B+P</b> มีเครื่องลมไม้ · Brass Band = <b>B+P</b> ไม่มี W · Orchestra = <b>S+W+B+P</b> ครบเครื่องสาย</div>
   </div>
+  <div class="card">
+    <h2>วงดนตรีสากล 8 ประเภท · รายละเอียด</h2>
+    <p class="sub">จำแนกจากขนาดวง · กลุ่มเครื่องดนตรี · หน้าที่และลักษณะการบรรเลง</p>
+    <div class="grid g2">
+      <div class="tile"><b>1 Symphony Orchestra</b><small>ซิมโฟนีออร์เคสตรา</small>ครบทุกกลุ่ม S+W+B+P · เล็ก 40–60 · กลาง 60–80 · ใหญ่ 80–110+ คน · ขนาดขึ้นกับเครื่องสาย · มีวาทยกร · เฉพาะเครื่องสาย = String Orchestra</div>
+      <div class="tile"><b>2 Military Band</b><small>โยธวาทิต</small>W+B+P ไม่มีเครื่องสาย · เดินแถว ปลุกใจทหาร · โรมัน → หลุยส์ที่ 14 → นโปเลียน · สมบูรณ์เมื่อมี Saxophone และตระกูล Saxhorn ของ Adolphe Sax</div>
+      <div class="tile"><b>3 Brass Band</b><small>แตรวง</small>B+P · กลางแจ้ง ขบวนแห่ เช่น แห่นาค แห่เทียนพรรษา · มาตรฐานอังกฤษ 26 ชิ้น</div>
+      <div class="tile"><b>4 Chamber Music</b><small>แชมเบอร์มิวสิก</small>วงเล็กในห้องโถง ทุกคนสำคัญเท่ากัน · 2–9 คน · Duo 2 · Trio 3 · Quartet 4 · Quintet 5 · Sextet 6 · Septet 7 · Octet 8 · Nonet 9</div>
+      <div class="tile"><b>5 Jazz</b><small>แจ๊ซซ์</small>Clarinet · Saxophone · Cornet · Trumpet · Trombone · Banjo · Piano · Guitar · Bass · Drumset · จุดเด่น <b>Improvisation การด้นสด</b></div>
+      <div class="tile"><b>6 Popular Music</b><small>ปอปปูลามิวสิก</small>วงลีลาศงานรื่นเริง · Saxophone + ทองเหลือง + จังหวะ · 4×4 = 12 · 5×5 = 14 · 5×7 = 16 ชิ้น · ใช้ Bass guitar แทน Double bass · Organ แทน Piano ได้</div>
+      <div class="tile"><b>7 Combo Band</b><small>วงคอมโบ</small>Small band 3–10 ชิ้น · Rhythm หลัก: Drumset · Bass · Piano/Organ · อาจผสมลมไม้หรือทองเหลือง · งานรื่นเริง เพลง Light music</div>
+      <div class="tile"><b>8 Shadow</b><small>วงชาโดว์</small>วงเล็ก · เช่น The Beatles · 4 ชิ้น: Guitar เมโลดี้/โซโล + Guitar คอร์ด + Bass guitar + Drumset</div>
+    </div>
+    <div class="tip">R = Rhythm section = Guitar · Bass · Keyboard/Piano · Drumset<br>จำ: Orchestra ครบ 4 กลุ่ม · Military ไม่มี Strings · Big Band = Woodwind + Brass + Rhythm</div>
+  </div>
 </section>
 
 <!-- ================= 5 HISTORY ================= -->
@@ -467,10 +522,11 @@ mark{background:#F6DFA8;color:inherit;border-radius:4px;padding:0 3px}
     <h2>ประวัติดนตรีตะวันตก</h2>
     <p class="sub">แตะจุดบนเส้นเวลา</p>
     <svg viewBox="0 0 340 110">
-      <line class="tlline" x1="30" y1="55" x2="310" y2="55" stroke="#D9A441" stroke-width="4" stroke-linecap="round"/>
-      <g class="node" data-e="0"><circle cx="50" cy="55" r="12" fill="#8A6E58"/><text x="50" y="30" font-size="12" text-anchor="middle" fill="#3A2E27" font-weight="700">Baroque</text><text x="50" y="88" font-size="10" text-anchor="middle" fill="#7A6A5E">~1600–1750</text></g>
-      <g class="node" data-e="1"><circle cx="170" cy="55" r="12" fill="#C0623A"/><text x="170" y="30" font-size="12" text-anchor="middle" fill="#3A2E27" font-weight="700">Classic</text><text x="170" y="88" font-size="10" text-anchor="middle" fill="#7A6A5E">~1750–1820</text></g>
-      <g class="node" data-e="2"><circle cx="290" cy="55" r="12" fill="#5E7FA0"/><text x="290" y="30" font-size="12" text-anchor="middle" fill="#3A2E27" font-weight="700">Romantic</text><text x="290" y="88" font-size="10" text-anchor="middle" fill="#7A6A5E">~1820–1900</text></g>
+      <line class="tlline" x1="18" y1="55" x2="322" y2="55" stroke="#D9A441" stroke-width="4" stroke-linecap="round"/>
+      <g class="node" data-e="0"><circle cx="40" cy="55" r="12" fill="#8A6E58"/><text x="40" y="30" font-size="12" text-anchor="middle" fill="#3A2E27" font-weight="700">Baroque</text><text x="40" y="88" font-size="10" text-anchor="middle" fill="#7A6A5E">~1600–1750</text></g>
+      <g class="node" data-e="1"><circle cx="127" cy="55" r="12" fill="#C0623A"/><text x="127" y="30" font-size="12" text-anchor="middle" fill="#3A2E27" font-weight="700">Classic</text><text x="127" y="88" font-size="10" text-anchor="middle" fill="#7A6A5E">~1750–1820</text></g>
+      <g class="node" data-e="2"><circle cx="213" cy="55" r="12" fill="#5E7FA0"/><text x="213" y="30" font-size="12" text-anchor="middle" fill="#3A2E27" font-weight="700">Romantic</text><text x="213" y="88" font-size="10" text-anchor="middle" fill="#7A6A5E">~1820–1900</text></g>
+      <g class="node" data-e="3"><circle cx="300" cy="55" r="12" fill="#6F8A4F"/><text x="300" y="30" font-size="12" text-anchor="middle" fill="#3A2E27" font-weight="700">Jazz</text><text x="300" y="88" font-size="10" text-anchor="middle" fill="#7A6A5E">ศตวรรษที่ 20</text></g>
     </svg>
     <div id="eraDetail"></div>
   </div>
@@ -478,14 +534,14 @@ mark{background:#F6DFA8;color:inherit;border-radius:4px;padding:0 3px}
     <h2>เกมจัดหมวดเร็ว · ยุคดนตรี</h2>
     <p class="sub">ดูชื่อแล้วตอบ: อยู่ยุคไหน?</p>
     <div class="inst" id="eInst">—</div>
-    <div class="row" id="eBtns"><button class="btn" data-a="Baroque">Baroque</button><button class="btn" data-a="Classic">Classic</button><button class="btn" data-a="Romantic">Romantic</button></div>
+    <div class="row" id="eBtns"><button class="btn" data-a="Baroque">Baroque</button><button class="btn" data-a="Classic">Classic</button><button class="btn" data-a="Romantic">Romantic</button><button class="btn" data-a="Jazz">Jazz</button></div>
     <div class="fb" id="eFb">ถูกติดกัน 0 ข้อ</div>
   </div>
 
   <div class="card">
     <h2>รูปแบบวงที่ควรรู้</h2>
-    <div class="row"><span class="chip">String Quartet</span><span class="chip">String Orchestra</span></div>
-    <div class="mt" style="font-size:15px">String Quartet = Violin 1 · Violin 2 · Viola · Cello</div>
+    <div class="row"><span class="chip">String Quartet</span><span class="chip">String Octet</span><span class="chip">วง Shadow</span></div>
+    <div class="mt" style="font-size:15px">String Quartet = Violin 2 + Viola 1 + Cello 1<br>String Octet = เครื่องสาย 8 ชิ้น · Woodwind Octet = เครื่องเป่าลมไม้ 8 ชิ้น<br>Shadow = Gt เมโลดี้/โซโล + Gt คอร์ด + Bass + Drumset · เช่น The Beatles</div>
   </div>
 </section>
 

@@ -1,6 +1,6 @@
 const STARRE=/กระจับปี่|ฉิ่ง|ชั้น|Harpsichord|Quartet|Quintet|Octet|คันชัก|Euphonium|Oboe|Bassoon|English horn|Cor anglais/;
 const TOP=['ศิลปะ','ดนตรีไทย','เครื่องดนตรีสากล','วงดนตรีสากล','ประวัติดนตรีตะวันตก'];
-const ALLOC={'ศิลปะ':8,'ดนตรีไทย':10,'เครื่องดนตรีสากล':18,'วงดนตรีสากล':16,'ประวัติดนตรีตะวันตก':8};
+const ALLOC={'ศิลปะ':12,'ดนตรีไทย':10,'เครื่องดนตรีสากล':14,'วงดนตรีสากล':14,'ประวัติดนตรีตะวันตก':10};
 const hid=s=>{let x=0;for(const c of s)x=(x*31+c.codePointAt(0))|0;return (x>>>0).toString(36)};
 Q.forEach(q=>{q.star=STARRE.test(q.slice(1,7).join(' '));q.id=hid(q[1]+'|'+q[2]+'|'+(q[7]||''))});
 const QS=Q.filter(q=>q.star),QBY=Object.fromEntries(Q.map(q=>[q.id,q]));
@@ -28,6 +28,9 @@ function qHome(){clearInterval(tick);
     <div class="sub" style="margin:0">เป้าหมาย: ตอบถูก ≥ 90 ข้อ และสอบจริงได้ ≥ 85%</div>
     <span class="ready ${rs[0]}">${rs[1]}</span></div>
   ${ex?`<div class="card hl center"><b>มีข้อสอบที่ทำค้างไว้</b><div class="sub">ตอบแล้ว ${ex.ans.filter(a=>a!==null).length}/${ex.ids.length} · เหลือเวลา ${fmt(ex.end-Date.now())}</div><button class="btn dark" id="exResume">ทำต่อ</button> <button class="btn" id="exDrop">ทิ้งข้อสอบนี้</button></div>`:''}
+  <div class="card"><h2>เทคนิคทำข้อสอบปรนัย · จากสไลด์</h2><div class="grid g2">
+    <div class="tile"><b>1 จับคำหลัก</b>ชื่อยุค · กิริยาเล่น · สีเสียง</div><div class="tile"><b>2 ระบุหมวด</b>ศิลปะ / ดนตรีไทย / ตะวันตก</div>
+    <div class="tile"><b>3 ตัดตัวลวง</b>คำตอบที่ผิดบริบทหรือคนละกลุ่ม</div><div class="tile"><b>4 ตรวจเหตุผล</b>ตอบได้ว่า "เพราะอะไร"</div></div></div>
   <div class="card"><span class="star">โหมดสอบจริง</span><h2>สอบจริง 60 ข้อ · จับเวลา</h2>
     <p class="sub">สุ่มตามสัดส่วนข้อสอบ · ไม่เฉลยระหว่างทำ · ย้อนกลับแก้ได้ · ตรวจทีเดียวตอนส่ง · 1 ข้อ = 0.5 คะแนน</p>
     <div class="lbl">สัดส่วนข้อสอบ</div><div class="row">${TOP.map(t=>`<span class="chip">${t} ${ALLOC[t]}</span>`).join('')}</div>

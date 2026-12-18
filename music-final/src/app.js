@@ -28,21 +28,23 @@ $$('#nav button').forEach(b=>b.onclick=()=>show(b.dataset.t));
 
 /* ---------- 1 art ---------- */
 const ART=[
- {k:'จิตรกรรม',s:'Painting · ภาพเขียน ภาพวาด',d:'<b>จิตรกรรมไทยประเพณี</b><ul><li>เรื่องที่นิยม: พุทธประวัติ · ชาดก · วรรณคดี</li><li>ตัวอย่าง: ภาพรามเกียรติ์ ระเบียงคด วัดพระแก้ว (วรรณคดี)</li></ul><b>จิตรกรรมร่วมสมัย</b><ul><li>งานยุคใหม่ ตามความคิดของศิลปิน ไม่ยึดแบบแผนโบราณ</li></ul>'},
- {k:'ประติมากรรม',s:'Sculpture · งานปั้น แกะสลัก',d:'3 แบบ: <b>นูนต่ำ · นูนสูง · ลอยตัว</b><ul><li>ลอยตัว ดูได้รอบด้าน เช่น พระวิษณุกรรม</li></ul>ดูแอนิเมชันด้านล่าง'},
- {k:'สถาปัตยกรรม',s:'Architecture · สิ่งก่อสร้าง',d:'<b>บ้าน · วัด · วัง</b><ul><li>สิ่งก่อสร้างที่คนใช้งานได้ และมีความงาม</li></ul>'},
+ {k:'จิตรกรรม',s:'Painting · ภาพเขียน ภาพวาด',d:'<b>จิตรกรรมไทยประเพณี</b><ul><li>เรื่องที่นิยม: พุทธประวัติ · ชาดก · วรรณคดี</li><li>ตัวอย่าง: ภาพรามเกียรติ์ วัดพระแก้ว · ใช้สัญลักษณ์สื่อคติ</li></ul><b>จิตรกรรมร่วมสมัย</b><ul><li>งานยุคใหม่ตามความคิดศิลปิน · ตั้งคำถามต่อสังคม</li></ul>'},
+ {k:'ประติมากรรม',s:'Sculpture · งานปั้น แกะสลัก',d:'<b>นูนต่ำ · นูนสูง · ลอยตัว · ประกอบขึ้นรูป</b><ul><li>ลอยตัว ดูได้รอบทิศ เช่น พระวิษณุกรรม</li></ul>ดูแอนิเมชันด้านล่าง'},
+ {k:'สถาปัตยกรรม',s:'Architecture · สิ่งก่อสร้าง',d:'<b>บ้าน · วัด · วัง</b><ul><li>สถาปัตยกรรมวัดสะท้อนศรัทธา อำนาจ และวัฒนธรรม</li></ul>'},
  {k:'วรรณกรรม',s:'Literature · งานเขียน',d:'<b>งานเขียน</b><ul><li>บทกวี · นวนิยาย · เรื่องสั้น · วรรณคดี</li></ul>'},
- {k:'ดนตรี-นาฏศิลป์',s:'Music & Dance',d:'งานศิลปะที่รับรู้ทางเสียงและการเคลื่อนไหว'}
+ {k:'นาฏศิลป์',s:'Dance · การร่ายรำ',d:'<b>นาฏศิลป์ = การร่ายรำ</b><ul><li>เช่น รำไทย · โขน</li></ul>'},
+ {k:'คีตศิลป์ · ดนตรี',s:'Music · รับรู้ด้วยหู',d:'<b>คีตศิลป์ = ดนตรี</b><ul><li>ศิลปะที่รับรู้ด้วยหู</li></ul>'}
 ];
-const ART2=[{k:'ประยุกต์ศิลป์',s:'Applied Arts · ศิลปะประโยชน์ใช้สอย',d:'<b>ศิลปะที่ใช้งานได้จริง</b><ul><li>เช่น เฟอร์นิเจอร์ · เครื่องปั้นดินเผา · บรรจุภัณฑ์ · เสื้อผ้า</li></ul>จำง่าย: แก้วกาแฟสวยๆ = สวย + ใช้ได้'}];
+const ART2=[{k:'ประยุกต์ศิลป์',s:'Applied Arts · ประโยชน์ใช้สอย',d:'<b>เป้าหมาย: งาม + ใช้ได้</b><ul><li><b>มัณฑนศิลป์</b> ตกแต่ง · <b>อุตสาหกรรมศิลป์</b> ออกแบบผลิตภัณฑ์ · <b>พาณิชย์ศิลป์</b> โฆษณา บรรจุภัณฑ์ · <b>หัตถกรรม</b> งานฝีมือ</li><li>หัตถกรรมเชื่อมฝีมือกับวิถีชีวิต</li></ul>จำง่าย: แก้วกาแฟสวยๆ = สวย + ใช้ได้'},
+ {k:'แขนงร่วมสมัย · สื่อใหม่',s:'New media',d:'<b>สื่อผสม · ศิลปะดิจิทัล · งานโต้ตอบ</b><ul><li>เทคโนโลยีเปลี่ยนวิธีสร้างและรับชม</li></ul>'}];
 function mkTiles(el,arr){arr.forEach(a=>{const b=document.createElement('button');b.className='tile';b.innerHTML=`<b>${a.k}</b><small>${a.s}</small>`;b.onclick=()=>{$$('#art .tile').forEach(x=>x.classList.remove('on'));b.classList.add('on');$('#artDetail').innerHTML=`<div class="detail">${a.d}</div>`};el.appendChild(b)})}
 mkTiles($('#artTiles'),ART);mkTiles($('#artTiles2'),ART2);
 $('#artTiles').firstChild.click();
 
 const REL=[
- {sx:.18,t:'<b>นูนต่ำ</b> · ยื่นจากพื้นเล็กน้อย ดูได้ด้านหน้าด้านเดียว<br>จำง่าย: ลายบนเหรียญ'},
- {sx:.62,t:'<b>นูนสูง</b> · ยื่นจากพื้นมาก (เกินครึ่งของรูปทรง) แต่ยังติดพื้นหลัง<br>จำง่าย: หน้าบันวัด'},
- {sx:0,t:'<b>ลอยตัว</b> · ไม่ติดพื้นหลัง ดูได้รอบด้าน 360°<br>ตัวอย่าง: พระวิษณุกรรม'}
+ {sx:.18,t:'<b>นูนต่ำ</b> · แกะ/ปั้นตื้น ยื่นจากพื้นเพียงเล็กน้อย · <b>มองได้ด้านเดียว</b><br>พบในภาพเล่าเรื่องพุทธประวัติ · จำง่าย: ลายบนเหรียญ'},
+ {sx:.62,t:'<b>นูนสูง</b> · ยื่นเด่น แต่ยังติดพื้น · <b>มองได้ 3 ด้าน</b><br>พบในภาพเล่าเรื่องพุทธประวัติ'},
+ {sx:0,t:'<b>ลอยตัว</b> · แยกจากพื้น · <b>มองได้รอบทิศ 360°</b><br>ตัวอย่าง: พระวิษณุกรรม · พิจารณามวล รูปทรง และพื้นที่รอบงาน'}
 ];
 function setRel(i){
   $$('#reliefBtns .btn').forEach((b,j)=>b.classList.toggle('on',i===j));
@@ -72,7 +74,7 @@ function mkGame(pre,pool){let cur=null,streak=0,lock=false;const pic=$('#'+pre+'
     else{streak++;fb.innerHTML=`ถูก ติดกัน ${streak} ข้อ${fact}`}
     setTimeout(next,ok?1500:2600)});
   next()}
-mkGame('g',THK.map(k=>[INS[k].th,INS[k].cat,k]));
+mkGame('g',[...THK.map(k=>[INS[k].th,INS[k].cat,k]),['พิณอีสาน','ดีด',null,'เครื่องดีดพื้นบ้านอีสาน'],['ซึง','ดีด',null,'เครื่องดีดพื้นบ้านภาคเหนือ'],['ฉาบ','ตี',null,'กระทบให้เกิดเสียง'],['ระนาดทุ้ม','ตี',null,'คู่กับระนาดเอก'],['ฆ้องวงเล็ก','ตี',null,'คู่กับฆ้องวงใหญ่'],['กลองสะบัดชัย','ตี',null,'กลองของภาคเหนือ']]);
 
 const bw=$('#beats');for(let i=0;i<8;i++){const d=document.createElement('div');d.className='beat';d.textContent=i%2?'ฉับ':'ฉิ่ง';bw.appendChild(d)}
 let timer=null,bi=0,actx=null;
@@ -87,32 +89,32 @@ $$('#rateBtns .btn').forEach(b=>b.onclick=()=>{stopChing();const ms=+b.dataset.m
   tick();timer=setInterval(tick,ms)});
 
 const ENS=[
- {n:'วงปี่พาทย์',k:'ranat',s:'เครื่องตีเป็นหลัก',i:[['ระนาดเอก','lead'],['ฆ้องวงใหญ่','core'],['ปี่ใน'],['ระนาดทุ้ม'],['ตะโพน'],['กลองทัด'],['ฉิ่ง']],t:'ระนาดเอก นำวง · ฆ้องวงใหญ่ เป็นหลักทำนอง'},
- {n:'วงเครื่องสาย',k:'sodueng',s:'เครื่องสายเป็นหลัก',i:[['ซอด้วง','lead'],['ซออู้'],['จะเข้'],['ขลุ่ย'],['โทน-รำมะนา'],['ฉิ่ง']],t:'ซอด้วง นำวง'},
- {n:'วงมโหรี',k:'sosamsai',s:'ปี่พาทย์ + เครื่องสาย',i:[['ซอด้วง','lead'],['ซอสามสาย','core'],['ซออู้'],['จะเข้'],['ระนาดเอก'],['ฆ้องวง'],['ขลุ่ย'],['ฉิ่ง']],t:'ซอด้วง นำวง · ซอสามสาย เป็นหลักของวง'}
+ {n:'วงปี่พาทย์',k:'ranat',s:'เสียงดัง หนัก',i:[['ระนาดเอก','lead'],['ปี่ใน','lead'],['ฆ้องวงใหญ่'],['ระนาดทุ้ม'],['ตะโพน'],['กลองทัด'],['ฉิ่ง']],t:'ระนาดเอก / ปี่ ผู้นำวง · ใช้ในงานมงคลและอวมงคล · มีปี่พาทย์มอญ ปี่พาทย์นางหงส์'},
+ {n:'วงเครื่องสาย',k:'sodueng',s:'เสียงเบา นุ่มนวล ละเอียด',i:[['ซอด้วง','lead'],['ขลุ่ย','lead'],['ซออู้'],['จะเข้'],['โทน-รำมะนา'],['ฉิ่ง']],t:'ซอด้วง / ขลุ่ย ผู้นำวง · ไม่ใช้ระนาดเอก เพราะเสียงดังและคม อาจกลบเครื่องสาย · ใช้ในงานมงคล'},
+ {n:'วงมโหรี',k:'sosamsai',s:'เครื่องสาย + ปี่พาทย์',i:[['ซอสามสาย','lead'],['ซอด้วง'],['ซออู้'],['จะเข้'],['ระนาดเอก'],['ฆ้องวง'],['ขลุ่ย'],['ฉิ่ง']],t:'ซอสามสาย ผู้นำวง · สีเสียงหลากหลาย เหมาะกับการขับร้องและบรรเลง'}
 ];
 ENS.forEach(e=>{const d=document.createElement('div');d.className='ens';d.innerHTML=`<b>${e.n}</b> <small style="color:var(--mute)">${e.s}</small><div class="pic play mt">${svgOf(e.k)}</div><div class="lbl" style="text-align:center">${INS[e.k].th}</div><div class="mt">${e.i.map(x=>`<span class="inst2" data-c="${x[1]||''}">${x[0]}</span>`).join('')}</div><div class="mt" style="font-size:14.5px">${e.t}</div><button class="btn mt">ใครนำวง?</button>`;
   d.querySelector('button').onclick=()=>d.querySelectorAll('.inst2').forEach(s=>{if(s.dataset.c)s.classList.toggle(s.dataset.c)});$('#ensWrap').appendChild(d)});
 
 /* ---------- 3 instruments ---------- */
 const FAM={
- S:{n:'String',th:'เครื่องสาย',g:[['★ สี · ใช้คันชัก','<mark>Violin · Viola · Cello · Double bass</mark>'],['ดีด','Guitar · Harp · Mandolin · Ukulele']],tr:'Marimba ไม่ใช่ String — อยู่ Percussion'},
+ S:{n:'String',th:'เครื่องสาย',g:[['★ สี · ใช้คันชัก','<mark>Violin</mark> · Viola · Cello · Double bass'],['ดีด','<mark>Harp · Lute · Banjo · Mandolin</mark> · Guitar · Ukulele']],tr:'★ ในสไลด์เน้น Banjo · Mandolin · Violin · Lute · Harp<br>ตัวอย่างข้อสอบ: Lute อยู่กลุ่มใด → String'},
  W:{n:'Woodwind',th:'เครื่องลมไม้',g:[['ไม่มีลิ้น','Flute · Piccolo · Recorder'],['ลิ้นเดี่ยว · Single reed','Clarinet · Saxophone'],['★ ลิ้นคู่ · Double reed','<u class="red">Oboe · Bassoon · English horn / Cor anglais</u>']],tr:'★ Oboe · Bassoon · English horn = ลิ้นคู่ · Cor anglais คือชื่อเดียวกับ English horn<br>Saxophone และ Flute ทำจากโลหะ แต่เป็น <b>Woodwind</b> — ดูที่วิธีทำให้เกิดเสียง ไม่ใช่วัสดุ'},
- B:{n:'Brass',th:'เครื่องลมทองเหลือง',g:[['เป่าผ่านปากเป่า · Mouthpiece','<u class="red">Euphonium ★</u> · Trumpet · Cornet · Trombone · Tuba · Sousaphone · Bugle · French horn']],tr:'★ Euphonium = Brass รูปร่างคล้าย Tuba ขนาดเล็ก · อย่าสับสนกับ Woodwind'},
- K:{n:'Keyboard',th:'เครื่องลิ่มนิ้ว',g:[['','<mark>Harpsichord ★</mark> · Organ · Piano · Accordion · Harmonica']],tr:'★ Harpsichord = Keyboard ยุค Baroque ใช้กลไก "ดีด" สาย · Piano ใช้ค้อน "ตี" สาย'},
- P:{n:'Percussion',th:'เครื่องกระทบ',g:[['มีระดับเสียง','Marimba · Xylophone · Tubular bell · Timpani'],['ไม่มีระดับเสียง','Bongo · Drumset · Cymbal · Snare drum']],tr:'Marimba มีลิ่มไม้ แต่ใช้ไม้ตี → Percussion'}
+ B:{n:'Brass',th:'เครื่องลมทองเหลือง',g:[['เป่าผ่านปากเป่า · Mouthpiece','<u class="red">Euphonium ★</u> · <mark>Sousaphone</mark> · Bugle · Trombone · Trumpet · Cornet · Flugelhorn · Tuba · French horn']],tr:'★ Euphonium · Sousaphone = Brass · อย่าสับสนกับ Woodwind'},
+ K:{n:'Keyboard',th:'เครื่องลิ่มนิ้ว',g:[['','<mark>Harpsichord ★</mark> · Clavichord · Organ · Piano · Accordion · Harmonica']],tr:'★ Harpsichord = Keyboard ยุค Baroque ใช้กลไก "ดีด" สาย · Piano ใช้ค้อน "ตี" สาย'},
+ P:{n:'Percussion',th:'เครื่องกระทบ',g:[['มีระดับเสียง','<mark>Xylophone</mark> · Vibraphone · Marimba · Tubular bell · Timpani'],['ไม่มีระดับเสียง','<mark>Shaker</mark> · Tambourine · Conga · Bongo · Drumset']],tr:'★ ในสไลด์เน้น Shaker · Xylophone · Marimba มีลิ่มไม้ แต่ใช้ไม้ตี → Percussion'}
 };
 Object.keys(FAM).forEach((k,i)=>{const b=document.createElement('button');b.className='btn';b.dataset.f=k;b.innerHTML=`<span class="fam f${k}">${k}</span>${FAM[k].n}`;b.onclick=()=>{
   $$('#famBtns .btn').forEach(x=>x.classList.remove('on'));b.classList.add('on');const f=FAM[k];
   $('#famDetail').innerHTML=`<div class="detail"><b>${f.n} · ${f.th}</b>${f.g.map((g,j)=>`<div class="mt" style="animation:fade .4s ${j*.15}s both">${g[0]?`<div class="lbl">${g[0]}</div>`:''}${g[1]}</div>`).join('')}<div class="trap">${f.tr}</div><div class="igrid mt">${Object.keys(INS).filter(x=>INS[x].cat===k).map(icard).join('')}</div></div>`};
   $('#famBtns').appendChild(b);if(!i)setTimeout(()=>b.click())});
 
-const WEXTRA=[['Viola','S','String แบบสี · ใหญ่กว่า Violin เล็กน้อย'],['Double bass','S','String แบบสี · ใหญ่สุด เสียงต่ำสุด'],['Mandolin','S','String แบบดีด'],['Ukulele','S','String แบบดีด'],
+const WEXTRA=[['Lute','S','String แบบดีด · ตัวอย่างข้อสอบในสไลด์'],['Banjo','S','String แบบดีด · อยู่ในวง Jazz'],['Flugelhorn','B','Brass · ญาติของ Trumpet'],['Vibraphone','P','Percussion · ลิ่มโลหะใช้ไม้ตี'],['Shaker','P','Percussion · เขย่า'],['Tambourine','P','Percussion · แทมบูรีน'],['Conga','P','Percussion · กลองใช้มือตี'],['Clavichord','K','Keyboard ยุคเก่า'],['Viola','S','String แบบสี · ใหญ่กว่า Violin เล็กน้อย'],['Double bass','S','String แบบสี · ใหญ่สุด เสียงต่ำสุด'],['Mandolin','S','String แบบดีด'],['Ukulele','S','String แบบดีด'],
  ['Piccolo','W','Woodwind · Flute ขนาดเล็ก ไม่มีลิ้น'],['Recorder','W','Woodwind · ไม่มีลิ้น'],['Cornet','B','Brass · คล้าย Trumpet ตัวสั้น'],['Tuba','B','Brass · เสียงต่ำสุดของกลุ่ม'],['Bugle','B','Brass · แตรเดี่ยวไม่มีลูกสูบ'],
  ['Xylophone','P','Percussion · ลิ่มไม้ใช้ไม้ตี'],['Cymbal','P','Percussion · ฉาบสากล'],['Snare drum','P','Percussion · กลองสแนร์']];
 mkGame('w',[...Object.keys(INS).filter(k=>CATN[INS[k].cat]).map(k=>[INS[k].th,INS[k].cat,k]),...WEXTRA.map(x=>[x[0],x[1],null,x[2]])]);
-const CH={2:'Duet',3:'Trio',4:'Quartet',5:'Quintet',6:'Sextet',7:'Septet',8:'Octet',9:'Nonet'};
-const CHN={5:'Quintet = 5 คน',8:'Octet = 8 คน',4:'เช่น String Quartet = Violin 1 · Violin 2 · Viola · Cello',2:'Chamber เริ่มที่ 2 คน',9:'Chamber สูงสุด 9 คน'};
+const CH={2:'Duo',3:'Trio',4:'Quartet',5:'Quintet',6:'Sextet',7:'Septet',8:'Octet',9:'Nonet'};
+const CHN={5:'Quintet = 5 คน',8:'Octet = 8 คน · Woodwind Octet = เครื่องเป่าลมไม้ 8 ชิ้น',4:'String Quartet = Violin 2 + Viola 1 + Cello 1',2:'Chamber เริ่มที่ 2 คน',9:'Chamber สูงสุด 9 คน'};
 for(let n=2;n<=9;n++){const b=document.createElement('button');b.className='btn';b.dataset.n=n;b.textContent=[4,5,8].includes(n)?n+'★':n;b.onclick=()=>{
   $$('#chBtns .btn').forEach(x=>x.classList.remove('on'));b.classList.add('on');
   $('#chDots').innerHTML=Array.from({length:n},(_,i)=>`<span class="cd" style="animation-delay:${i*.06}s"></span>`).join('');
@@ -130,9 +132,9 @@ const BANDS=[
  {n:'Combo Band',ins:'W + B + R',f:'หน้ากระดาน',g:'Jazz',lay:'line',d:[['W','W'],['B','B'],['R','R'],['R','R'],['R','R']]},
  {n:'Big Band',ins:'W + B + R',f:'แบ่ง 2 กลุ่ม: เครื่องเป่า | Rhythm',g:'Jazz',lay:'two',d:[...rep('W',5),...rep('B',6),...rep('R',4)]},
  {n:'Shadow',ins:'Gt + Bs + Kb + Dr',f:'หน้ากระดาน',g:'Pop',lay:'line',d:[['S','Gt'],['S','Gt'],['S','Bs'],['K','Kb'],['P','Dr']]},
- {n:'Popular',ins:'Gt + Bs + Kb + Dr',f:'หน้ากระดาน',g:'Pop',lay:'line',d:[['S','Gt'],['S','Bs'],['K','Kb'],['P','Dr']]}
+ {n:'Popular',ins:'Sax + B + R',f:'หน้ากระดาน',g:'Pop',lay:'line',d:[['W','Sx'],['W','Sx'],['B','Tp'],['B','Tb'],['R','Gt'],['R','Bs'],['R','Pn'],['R','Dr']]}
 ];
-const ABBR={Dr:'Drum',Bs:'Bass',Pn:'Piano',Tp:'Trumpet',Tb:'Trombone',Cl:'Clarinet',Gt:'Guitar',Kb:'Keyboard',R:'Rhythm section'};
+const ABBR={Sx:'Saxophone',Dr:'Drum',Bs:'Bass',Pn:'Piano',Tp:'Trumpet',Tb:'Trombone',Cl:'Clarinet',Gt:'Guitar',Kb:'Keyboard',R:'Rhythm section'};
 function layout(type,d){const n=d.length,p=[];
   if(type==='semi'){const R=n<8?[34]:[24,42];const tot=R.reduce((a,b)=>a+b,0);let left=n;
     R.forEach((r,ri)=>{const k=ri===R.length-1?left:Math.round(n*r/tot);left-=k;
@@ -159,9 +161,10 @@ function setBand(i){curBand=i;const b=BANDS[i];$$('#bandBtns .btn').forEach((x,j
 
 /* ---------- 5 history ---------- */
 const ERA=[
- {n:'Baroque',k:'harpsi',y:'~1600–1750',l:['<mark>★ Harpsichord</mark> เป็นเครื่องหลัก','Antonio Lucio Vivaldi — The Four Seasons','Johann Pachelbel — Canon in D','Johann Sebastian Bach'],a:'จำง่าย: Baroque = ลวดลายวิจิตร ประดับเยอะ เหมือนโบสถ์ยุโรปเก่า'},
- {n:'Classic',k:'piano',y:'~1750–1820',l:['เริ่มนิยมใช้ Piano','Mozart · Beethoven','ดนตรีครบสมบูรณ์','Form สำคัญ: Symphony','ยึดกรอบโครงสร้างและความสมดุล'],a:'จำง่าย: Classic = บ้านสมมาตร สร้างตามแปลนเป๊ะ'},
- {n:'Romantic',y:'~1820–1900',l:['ให้ความสำคัญกับอารมณ์ ความรู้สึก','จินตนาการส่วนบุคคล'],a:'จำง่าย: Romantic = เขียนไดอารี่ระบายใจ'}
+ {n:'Baroque',k:'harpsi',y:'~1600–1750',l:['ลวดลายซับซ้อน','<mark>★ Harpsichord</mark> เป็นเครื่องหลัก','Antonio Lucio Vivaldi — The Four Seasons','Johann Pachelbel — Canon in D','Johann Sebastian Bach'],a:'จำง่าย: Baroque = ลวดลายวิจิตร ประดับเยอะ เหมือนโบสถ์ยุโรปเก่า'},
+ {n:'Classic',k:'piano',y:'~1750–1820',l:['สมดุล ชัดเจน','เริ่มนิยมใช้ Piano','Mozart · Beethoven','ดนตรีครบสมบูรณ์','Form สำคัญ: Symphony','ยึดกรอบโครงสร้างและความสมดุล'],a:'จำง่าย: Classic = บ้านสมมาตร สร้างตามแปลนเป๊ะ · Beethoven = สะพานจาก Classic → Romantic'},
+ {n:'Romantic',y:'~1820–1900',l:['อารมณ์และวงใหญ่','ให้ความสำคัญกับอารมณ์ ความรู้สึก','จินตนาการส่วนบุคคล'],a:'จำง่าย: Romantic = เขียนไดอารี่ระบายใจ'},
+ {n:'Jazz',k:'drumset',y:'ศตวรรษที่ 20',l:['จังหวะ · การด้นสด Improvisation','Big Band'],a:'จำง่าย: Jazz = แจมสด ไม่มีโน้ตตายตัว'}
 ];
 function setEra(i){$$('.node circle').forEach((c,j)=>c.setAttribute('r',i===j?16:12));const e=ERA[i];
   $('#eraDetail').innerHTML=`<div class="detail"><b>${e.n}</b> <small style="color:var(--mute)">${e.y}</small>${e.k?`<div class="pic play mt" style="max-width:340px">${svgOf(e.k)}</div><div class="lbl">${INS[e.k].th}</div>`:''}<ul>${e.l.map((x,j)=>`<li style="animation:fade .4s ${j*.12}s both">${x}</li>`).join('')}</ul><div class="tip">${e.a}</div></div>`}
@@ -194,7 +197,10 @@ mkGame('a',[
  ['โต๊ะไม้แกะลาย','ประยุกต์ศิลป์',null,'เฟอร์นิเจอร์ = ประยุกต์ศิลป์'],
  ['หม้อดินเผาลายสวย ใช้ใส่น้ำ','ประยุกต์ศิลป์',null,'เครื่องปั้นดินเผาใช้งาน'],
  ['บรรจุภัณฑ์สินค้า','ประยุกต์ศิลป์',null,'ออกแบบให้สวยและใช้งาน'],
- ['ผ้าทอลายสวย ตัดเป็นเสื้อ','ประยุกต์ศิลป์',null,'เสื้อผ้า = ประยุกต์ศิลป์']]);
+ ['ผ้าทอลายสวย ตัดเป็นเสื้อ','ประยุกต์ศิลป์',null,'เสื้อผ้า = ประยุกต์ศิลป์'],
+ ['การตกแต่งภายในห้อง','ประยุกต์ศิลป์',null,'มัณฑนศิลป์'],['โปสเตอร์โฆษณาสินค้า','ประยุกต์ศิลป์',null,'พาณิชย์ศิลป์'],['เครื่องจักสานไม้ไผ่','ประยุกต์ศิลป์',null,'หัตถกรรม · เชื่อมฝีมือกับวิถีชีวิต'],['การออกแบบเก้าอี้ผลิตในโรงงาน','ประยุกต์ศิลป์',null,'อุตสาหกรรมศิลป์'],
+ ['รำไทย','นาฏศิลป์',null,'นาฏศิลป์ = การร่ายรำ'],['การแสดงโขน','นาฏศิลป์',null,'นาฏศิลป์ = การร่ายรำ'],['ฟ้อนเล็บ','นาฏศิลป์',null,'นาฏศิลป์ = การร่ายรำ'],
+ ['การบรรเลงวงปี่พาทย์','คีตศิลป์',null,'คีตศิลป์ = ดนตรี รับรู้ด้วยหู'],['เพลงบุหลันลอยเลื่อน','คีตศิลป์',null,'คีตศิลป์ = ดนตรี'],['การขับร้องเพลงไทยเดิม','คีตศิลป์',null,'คีตศิลป์ = ดนตรี']]);
 mkGame('r',[
  ['ลายบนเหรียญ','นูนต่ำ',null,'ยื่นจากพื้นเล็กน้อย ดูได้ด้านหน้า'],
  ['ลายแกะตื้นๆ บนแผ่นไม้','นูนต่ำ',null,'ยื่นนิดเดียว'],
@@ -209,8 +215,9 @@ mkGame('e',[
  ['Canon in D','Baroque',null,'ผลงานของ Johann Pachelbel'],['Johann Pachelbel','Baroque',null,'Canon in D'],['Johann Sebastian Bach','Baroque',null,'ยุค Baroque'],
  ['เริ่มนิยมใช้ Piano','Classic','piano'],['Mozart','Classic',null,'ยุค Classic'],['Beethoven','Classic',null,'ตามสไลด์อยู่ยุค Classic'],
  ['Form Symphony','Classic',null,'form สำคัญของยุค Classic'],['ยึดกรอบโครงสร้างและความสมดุล','Classic',null,'จุดเด่นยุค Classic'],['ดนตรีครบสมบูรณ์','Classic',null,'ยุค Classic'],
- ['เน้นอารมณ์ ความรู้สึก','Romantic',null,'จุดเด่นยุค Romantic'],['จินตนาการส่วนบุคคล','Romantic',null,'จุดเด่นยุค Romantic'],
- ['Chopin','Romantic',null,'ข้อมูลเสริม นอกสไลด์'],['Tchaikovsky','Romantic',null,'ข้อมูลเสริม นอกสไลด์']]);
+ ['เน้นอารมณ์ ความรู้สึก','Romantic',null,'จุดเด่นยุค Romantic'],['จินตนาการส่วนบุคคล','Romantic',null,'จุดเด่นยุค Romantic'],['อารมณ์และวงใหญ่','Romantic',null,'Romantic'],
+ ['ลวดลายซับซ้อน','Baroque',null,'Baroque'],['สมดุล ชัดเจน','Classic',null,'Classic'],
+ ['การด้นสด Improvisation','Jazz','drumset','Jazz · Big Band'],['Big Band','Jazz',null,'Jazz = จังหวะ การด้นสด'],['เน้นจังหวะและการด้นสด','Jazz',null,'Jazz']]);
 (function(){const ASK={ins:'เครื่องที่ใช้คืออะไร?',f:'จัดวงแบบไหน?',g:'เล่นแนวเพลงอะไร?'};
   const FORMS=['ครึ่งวงกลม','แถวตอน','หน้ากระดาน','แบ่ง 2 กลุ่ม'],GEN=['Classic / Pop','March','Jazz','Pop'];
   const fShort=f=>f.startsWith('แบ่ง 2')?'แบ่ง 2 กลุ่ม':f;const INSL=[...new Set(BANDS.map(b=>b.ins))];
@@ -235,14 +242,20 @@ const STARS=[
  {t:'inst',id:'s-fam',f:'K',p:'harpsi',h:'Harpsichord',d:'Keyboard ยุค Baroque · กลไก "ดีด" สาย',x:'Piano ใช้ค้อน "ตี" สาย → นิยมยุค Classic'},
  {t:'inst',id:'s-fam',f:'W',p:'oboe',h:'ลิ้นคู่ Double reed',d:'Oboe · Bassoon · English horn = Woodwind',x:'English horn ชื่อเรียกอีกชื่อ = Cor anglais',r:1},
  {t:'inst',id:'s-fam',f:'B',p:'euph',h:'Euphonium',d:'อยู่กลุ่ม Brass เป่าผ่าน Mouthpiece',x:'หน้าตาเหมือน Tuba ตัวเล็ก',r:1},
- {t:'inst',id:'s-chamber',n:4,h:'Quartet · Quintet · Octet',d:'Quartet 4 คน · Quintet 5 คน · Octet 8 คน',x:'Quarter = 1/4 · Octopus 8 ขา'}
+ {t:'inst',id:'s-chamber',n:4,h:'Quartet · Quintet · Octet',d:'Quartet 4 คน · Quintet 5 คน · Octet 8 คน',x:'String Quartet = Violin 2 + Viola 1 + Cello 1'},
+ {t:'thai',id:'s-ens',p:'sosamsai',h:'ผู้นำวงไทย',d:'มโหรี → ซอสามสาย · เครื่องสาย → ซอด้วง/ขลุ่ย · ปี่พาทย์ → ระนาดเอก/ปี่',x:'มโหรี = เครื่องสาย + ปี่พาทย์'},
+ {t:'inst',id:'s-fam',f:'S',p:'harp',h:'Lute · Banjo · Mandolin · Harp',d:'= String แบบดีด',x:'สไลด์ถามตรง: Lute อยู่กลุ่มใด → String'},
+ {t:'inst',id:'s-fam',f:'P',p:'marimba',h:'Shaker · Xylophone',d:'= Percussion',x:'Marimba ก็ Percussion'},
+ {t:'band',id:'stage',p:'drumset',h:'Guitar Bass Keyboard Drum = Shadow',d:'R = Rhythm · Big Band = W+B+R · Jazz/Big Band = ด้นสด',x:'Shadow ตัวอย่าง The Beatles'}
 ];
 STARS.forEach((s,i)=>{const d=document.createElement('div');d.className='scard';d.style.animationDelay=(i*.07)+'s';
   d.innerHTML=`${s.p?`<div class="pic play">${svgOf(s.p)}</div>`:''}<span class="big">★ ${s.h}</span><span>${s.d}</span><span style="color:var(--mute);font-size:14.5px">${s.x}</span><button class="go">ไปที่บทเรียน ›</button>`;
   d.querySelector('.go').onclick=()=>{show(s.t);if(s.f)$(`#famBtns [data-f="${s.f}"]`).click();if(s.n)$(`#chBtns [data-n="${s.n}"]`).click();
-    const el=document.getElementById(s.id);setTimeout(()=>{const y=el.getBoundingClientRect().top+scrollY-110;window.scrollTo({top:y,behavior:'smooth'});el.classList.remove('flash');void el.offsetWidth;el.classList.add('flash')},60)};
+    const el=document.getElementById(s.id)||document.body;setTimeout(()=>{const y=el.getBoundingClientRect().top+scrollY-110;window.scrollTo({top:y,behavior:'smooth'});el.classList.remove('flash');void el.offsetWidth;el.classList.add('flash')},60)};
   $('#starGrid').appendChild(d)});
 $('#starQuiz').onclick=()=>{show('quiz');pStart(QS)};
+(function cd(){const el=$('#cdown');if(!el)return;const ms=new Date('2026-12-19T13:30:00+07:00')-Date.now();
+  el.textContent=ms>0?`อีก ${Math.floor(ms/3600000)} ชั่วโมง ${Math.floor(ms%3600000/60000)} นาที`:ms>-3*3600000?'กำลังสอบอยู่ · สู้ๆ':'สอบเสร็จแล้ว';setTimeout(cd,30000)})();
 try{if('serviceWorker' in navigator&&/github\.io$/.test(location.hostname))navigator.serviceWorker.register('sw.js')}catch(e){}
 let saved=null;try{saved=localStorage.getItem('mf_tab')}catch(e){}
 if(saved&&document.getElementById(saved))show(saved);
