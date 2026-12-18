@@ -109,6 +109,8 @@ section.lesson.on{display:block}
 .btn.good{background:var(--ok);color:#fff;border-color:var(--ok)}
 .btn.badc{background:var(--bad);color:#fff;border-color:var(--bad)}
 .fb{min-height:28px;font-size:15px;margin-top:10px}
+.fb small{display:block;color:var(--mute);font-size:14px;margin-top:2px}
+.nopic{display:flex;align-items:center;justify-content:center;aspect-ratio:200/140;font-size:13px;color:var(--mute)}
 /* ching */
 .ching{display:flex;flex-direction:column;align-items:center;gap:12px}
 .beats{display:flex;gap:6px;flex-wrap:wrap;justify-content:center}
@@ -211,7 +213,7 @@ mark{background:#F6DFA8;color:inherit;border-radius:4px;padding:0 3px}
 </head>
 <body>
 <header>
-  <div class="top"><h1>ดนตรี Final</h1><span>สื่อการสอน · ข้อสอบจริง 60 ข้อ 30 คะแนน</span><b class="ver">V.18 ธ.ค.</b></div>
+  <div class="top"><h1>ดนตรี Final</h1><span>สื่อการสอน · ข้อสอบจริง 60 ข้อ 30 คะแนน</span><b class="ver">V.18 ธ.ค. 13:30</b></div>
   <nav id="nav">
     <button data-t="star" class="on">★ จุดเน้น</button>
     <button data-t="art">1 ศิลปะ</button>
@@ -383,6 +385,19 @@ mark{background:#F6DFA8;color:inherit;border-radius:4px;padding:0 3px}
     <div id="famDetail"></div>
     <div class="tip">ตัวย่อในตารางวง: S String · W Woodwind · B Brass · K Keyboard · P Percussion · R Rhythm section</div>
   </div>
+  <div class="card game" id="wGame">
+    <h2>เกมจัดหมวดเร็ว · ดนตรีสากล</h2>
+    <p class="sub">ดูรูปแล้วตอบ: เครื่องนี้อยู่กลุ่มไหน?</p>
+    <div class="pic" id="wPic" style="max-width:320px;margin:0 auto 6px"></div>
+    <div class="inst" id="wInst">—</div>
+    <div class="row" id="wBtns">
+      <button class="btn" data-a="S"><span class="fam fS">S</span>String</button><button class="btn" data-a="W"><span class="fam fW">W</span>Woodwind</button>
+      <button class="btn" data-a="B"><span class="fam fB">B</span>Brass</button><button class="btn" data-a="K"><span class="fam fK">K</span>Keyboard</button>
+      <button class="btn" data-a="P"><span class="fam fP">P</span>Percussion</button>
+    </div>
+    <div class="fb" id="wFb">ถูกติดกัน 0 ข้อ</div>
+  </div>
+
   <div class="card hl" id="s-chamber">
     <span class="star">★ เน้น · Quartet Quintet Octet</span>
     <h2>วงเล็ก Chamber · นับคน</h2>

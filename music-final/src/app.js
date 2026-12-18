@@ -59,16 +59,19 @@ $('#formulaBtn').onclick=()=>{const f=$('#formula');f.classList.remove('go');voi
 const THK=Object.keys(INS).filter(k=>['ดีด','สี','ตี','เป่า'].includes(INS[k].cat));
 const thF=$('#thFilter');['ทั้งหมด','ดีด','สี','ตี','เป่า'].forEach((c,i)=>{const b=document.createElement('button');b.className='btn'+(i?'':' on');b.textContent=c;b.onclick=()=>{$$('#thFilter .btn').forEach(x=>x.classList.remove('on'));b.classList.add('on');$('#thGrid').innerHTML=THK.filter(k=>!i||INS[k].cat===c).map(icard).join('')};thF.appendChild(b)});
 $('#thGrid').innerHTML=THK.map(icard).join('');
-const TI=THK.map(k=>[INS[k].th,INS[k].cat,k]);
-let gCur=null,streak=0,gLock=false;
-function gNext(){let n;do{n=TI[Math.floor(Math.random()*TI.length)]}while(gCur&&n[0]===gCur[0]);gCur=n;$('#gInst').textContent=n[0];$('#gPic').classList.remove('play');$('#gPic').innerHTML=svgOf(n[2]);$$('#gBtns .btn').forEach(b=>b.className='btn');gLock=false}
-$$('#gBtns .btn').forEach(b=>b.onclick=()=>{if(gLock)return;gLock=true;const ok=b.dataset.a===gCur[1];
-  $$('#gBtns .btn').forEach(x=>{if(x.dataset.a===gCur[1])x.classList.add('good')});
-  $('#gPic').classList.add('play');
-  if(!ok){b.classList.add('badc');streak=0;$('#gFb').innerHTML=`${gCur[0]} = <b>${gCur[1]}</b> · เริ่มนับใหม่`}
-  else{streak++;$('#gFb').textContent=`ถูก ติดกัน ${streak} ข้อ`}
-  setTimeout(gNext,ok?1300:2200)});
-gNext();
+const CATN={S:'String',W:'Woodwind',B:'Brass',K:'Keyboard',P:'Percussion'};
+function mkGame(pre,pool){let cur=null,streak=0,lock=false;const pic=$('#'+pre+'Pic'),nm=$('#'+pre+'Inst'),fb=$('#'+pre+'Fb'),bs=$$('#'+pre+'Btns .btn');
+  const nameOf=c=>CATN[c]||c;
+  function next(){let n;do{n=pool[Math.floor(Math.random()*pool.length)]}while(cur&&pool.length>1&&n[0]===cur[0]);cur=n;nm.textContent=n[0];pic.classList.remove('play');
+    pic.innerHTML=n[2]?svgOf(n[2]):`<div class="nopic">ไม่มีรูป · ดูจากชื่อ</div>`;bs.forEach(b=>b.classList.remove('good','badc'));lock=false}
+  bs.forEach(b=>b.onclick=()=>{if(lock)return;lock=true;const ok=b.dataset.a===cur[1];
+    bs.forEach(x=>{if(x.dataset.a===cur[1])x.classList.add('good')});pic.classList.add('play');
+    const fact=cur[2]?`<small>${INS[cur[2]].f}</small>`:(cur[3]?`<small>${cur[3]}</small>`:'');
+    if(!ok){b.classList.add('badc');streak=0;fb.innerHTML=`${cur[0]} = <b>${nameOf(cur[1])}</b> · เริ่มนับใหม่${fact}`}
+    else{streak++;fb.innerHTML=`ถูก ติดกัน ${streak} ข้อ${fact}`}
+    setTimeout(next,ok?1500:2600)});
+  next()}
+mkGame('g',THK.map(k=>[INS[k].th,INS[k].cat,k]));
 
 const bw=$('#beats');for(let i=0;i<8;i++){const d=document.createElement('div');d.className='beat';d.textContent=i%2?'ฉับ':'ฉิ่ง';bw.appendChild(d)}
 let timer=null,bi=0,actx=null;
@@ -103,6 +106,10 @@ Object.keys(FAM).forEach((k,i)=>{const b=document.createElement('button');b.clas
   $('#famDetail').innerHTML=`<div class="detail"><b>${f.n} · ${f.th}</b>${f.g.map((g,j)=>`<div class="mt" style="animation:fade .4s ${j*.15}s both">${g[0]?`<div class="lbl">${g[0]}</div>`:''}${g[1]}</div>`).join('')}<div class="trap">${f.tr}</div><div class="igrid mt">${Object.keys(INS).filter(x=>INS[x].cat===k).map(icard).join('')}</div></div>`};
   $('#famBtns').appendChild(b);if(!i)setTimeout(()=>b.click())});
 
+const WEXTRA=[['Viola','S','String แบบสี · ใหญ่กว่า Violin เล็กน้อย'],['Double bass','S','String แบบสี · ใหญ่สุด เสียงต่ำสุด'],['Mandolin','S','String แบบดีด'],['Ukulele','S','String แบบดีด'],
+ ['Piccolo','W','Woodwind · Flute ขนาดเล็ก ไม่มีลิ้น'],['Recorder','W','Woodwind · ไม่มีลิ้น'],['Cornet','B','Brass · คล้าย Trumpet ตัวสั้น'],['Tuba','B','Brass · เสียงต่ำสุดของกลุ่ม'],['Bugle','B','Brass · แตรเดี่ยวไม่มีลูกสูบ'],
+ ['Xylophone','P','Percussion · ลิ่มไม้ใช้ไม้ตี'],['Cymbal','P','Percussion · ฉาบสากล'],['Snare drum','P','Percussion · กลองสแนร์']];
+mkGame('w',[...Object.keys(INS).filter(k=>CATN[INS[k].cat]).map(k=>[INS[k].th,INS[k].cat,k]),...WEXTRA.map(x=>[x[0],x[1],null,x[2]])]);
 const CH={2:'Duet',3:'Trio',4:'Quartet',5:'Quintet',6:'Sextet',7:'Septet',8:'Octet',9:'Nonet'};
 const CHN={5:'Quintet = 5 คน',8:'Octet = 8 คน',4:'เช่น String Quartet = Violin 1 · Violin 2 · Viola · Cello',2:'Chamber เริ่มที่ 2 คน',9:'Chamber สูงสุด 9 คน'};
 for(let n=2;n<=9;n++){const b=document.createElement('button');b.className='btn';b.dataset.n=n;b.textContent=[4,5,8].includes(n)?n+'★':n;b.onclick=()=>{
