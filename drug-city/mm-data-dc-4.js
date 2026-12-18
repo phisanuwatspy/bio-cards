@@ -1,4 +1,4 @@
-/* Mind map data · DRUG CITY 01 MSK · 02 Infection · 03 Psychiatry */
+/* Mind map data · DRUG CITY 01–04 */
 window.MM=window.MM||{};
 MM.c01={root:"Musculoskeletal drugs",b:[
 ["PG pathway","01–13",[
@@ -132,4 +132,49 @@ MM.c03={root:"Psychiatric drugs",b:[
  ["ยาต้านซึมเศร้า",[["-oxetine","SSRI/SNRI amine"],["-opram","citalopram family"],["-faxine","SNRI"],["-triptyline","TCA"]]],
  ["Antipsychotic · BZD",[["-apine","tricyclic antipsychotic"],["-peridol · -peridone","antipsychotic"],["-zepam · -zolam","benzodiazepine"]]],
  ["จุดหลอก",[["Aripiprazole","-prazole แต่ไม่ใช่ PPI"],["Mirtazapine","-zapine แต่เป็นยาต้านซึมเศร้า"],["nal-","opioid antagonist"]]]]]
+]};
+MM.c04={root:"Endocrine drugs",b:[
+["น้ำตาลและ insulin","01–20",[
+ ["β-cell",[["GLUT2","น้ำตาลเข้า β-cell"],["K-ATP","ปิดเมื่อ ATP สูง → insulin ออก"],["Insulin","เปิด GLUT4 · K⁺ เข้าเซลล์"]]],
+ ["ยาตามอวัยวะ",[["ตับ","metformin"],["ไต","SGLT2i"],["ตับอ่อน","SU · DPP-4i"],["ไขมัน","pioglitazone"]]],
+ ["น้ำตาลต่ำเองได้",[["ได้","SU · insulin"],["แทบไม่","metformin · SGLT2i · DPP-4i · TZD"]]]]],
+["Metformin","01",[
+ ["กลไก",[["Complex I","ยับยั้งในไมโทคอนเดรียตับ"],["AMPK","ทำงาน → gluconeogenesis ลด"],["ผล","HbA1c ลด 1–1.5% · น้ำหนักไม่ขึ้น"]]],
+ ["ADR",[["GI","ท้องเสีย คลื่นไส้ · เริ่มต่ำ"],["B12","ต่ำเมื่อใช้นาน"],["Lactic acidosis","พบน้อย"]]],
+ ["ไต",[["eGFR 30–45","max 1,000 mg"],["eGFR < 30","หยุด"],["สารทึบรังสี","หยุดก่อน"]]]]],
+["SGLT2i","02–04",[
+ ["กลไก",[["SGLT2","ปิดที่ proximal tubule"],["กลูโคส","ออก ~70 g/วัน"],["Na⁺","ขับออก · ปกป้องหัวใจไต"]]],
+ ["ตัวยา",[["Empagliflozin","HF"],["Dapagliflozin","CKD แม้ไม่มีเบาหวาน"],["Canagliflozin","ตัดเท้า · digoxin สูง"]]],
+ ["ระวัง",[["เชื้อรา","อวัยวะเพศ"],["Euglycemic DKA","น้ำตาลไม่สูง"],["ผ่าตัด","หยุด 3 วันก่อน"]]]]],
+["DPP-4i","05–06",[
+ ["กลไก",[["DPP-4","ตัด GLP-1 ทิ้ง"],["Gliptin","GLP-1 อยู่นาน"],["Insulin","เพิ่มเฉพาะตอนน้ำตาลสูง"]]],
+ ["ตัวยา",[["Sitagliptin","ปรับตามไต 100 → 50 → 25"],["Vildagliptin","ตรวจตับ · ACEi → angioedema"]]],
+ ["ADR",[["ตับอ่อนอักเสบ","ปวดท้องร้าวหลัง"],["ปวดข้อ","bullous pemphigoid"]]]]],
+["Sulfonylurea","19–20",[
+ ["กลไก",[["SUR1","ปิด K-ATP"],["Insulin","ออกตลอดไม่ขึ้นกับน้ำตาล"]]],
+ ["ตัวยา",[["Gliclazide","metabolite ไม่มีฤทธิ์ · ผู้สูงอายุ"],["Glimepiride","งดมื้อเช้าต้องงดยา"]]],
+ ["น้ำตาลต่ำ",[["Fluconazole","CYP2C9 → SU สะสม"],["β-blocker","บังอาการใจสั่น"],["แก้ไข","น้ำตาล 15 g วัดซ้ำ 15 นาที"]]]]],
+["Pioglitazone","07",[
+ ["กลไก",[["PPAR-γ","nuclear receptor"],["เวลา","ได้ผล 6–12 สัปดาห์"]]],
+ ["ADR",[["บวมน้ำ","HF แย่ลง"],["กระดูก","หักง่ายในหญิง"],["Bladder cancer","ห้ามในผู้ที่เป็น"]]],
+ ["ยาตีกัน",[["Gemfibrozil","CYP2C8 → ระดับสูง"],["+ Insulin","บวมมากขึ้น"]]]]],
+["Insulin","11–13",[
+ ["ชนิด",[["Aspart","onset 10–20 นาที"],["Regular","onset 30 นาที · IV ได้"],["Glargine","ราบเรียบ 24 h"]]],
+ ["ใช้เฉพาะ",[["DKA","regular 0.1 unit/kg/h IV"],["K⁺ สูง","regular 10 units + glucose"]]],
+ ["ระวัง",[["น้ำตาลต่ำ","ฉีดแล้วต้องกิน"],["K⁺ ต่ำ","insulin พา K⁺ เข้าเซลล์"],["Glargine","ห้ามผสม"]]]]],
+["Thyroid","08–10",[
+ ["Levothyroxine",[["วิธีกิน","ท้องว่าง 30–60 นาทีก่อนอาหาร"],["t½","~7 วัน · ตรวจ TSH 6–8 wk"],["แยก","Ca · Fe · PPI 4 h"]]],
+ ["Thionamide",[["Methimazole","ปิด TPO"],["Carbimazole","prodrug 10 mg ≈ 6 mg"],["เวลา","ได้ผล 4–6 สัปดาห์"]]],
+ ["ห้ามพลาด",[["Agranulocytosis","เจ็บคอ ไข้ → CBC"],["ไตรมาสแรก","ใช้ PTU"],["ผู้สูงอายุ","เริ่ม levothyroxine 12.5–25 µg"]]]]],
+["Bone","14–16",[
+ ["Alendronate",[["กลไก","FPP synthase → osteoclast ตาย"],["วิธีกิน","นั่งตรง 30 นาที"],["ADR","หลอดอาหาร · ONJ"]]],
+ ["Teriparatide",[["กลไก","PTH เป็นจังหวะ → osteoblast"],["ใช้","osteoporosis รุนแรง"]]],
+ ["Cinacalcet",[["กลไก","CaSR ไวขึ้น → PTH ลด"],["ADR","Ca ต่ำ"],["DDI","ยับยั้ง CYP2D6"]]]]],
+["Pituitary","17–18",[
+ ["Octreotide",[["กลไก","somatostatin analog"],["ใช้","acromegaly · carcinoid · variceal bleed"],["ADR","นิ่วถุงน้ำดี"]]],
+ ["Cabergoline",[["กลไก","D₂ agonist"],["ใช้","prolactinoma"],["ADR","ลิ้นหัวใจ fibrosis"]]]]],
+["ชื่อยา","01–20",[
+ ["เบาหวาน",[["-gliflozin","SGLT2i"],["-gliptin","DPP-4i"],["-glitazone","TZD"],["gli- ... -ide","sulfonylurea"]]],
+ ["อื่น ๆ",[["-dronate","bisphosphonate"],["-reotide","somatostatin analog"],["-goline","D₂ agonist"]]],
+ ["จุดหลอก",[["Methimazole","-azole แต่เป็น thionamide"],["Gliclazide","ไม่ใช่ -gliptin"]]]]]
 ]};

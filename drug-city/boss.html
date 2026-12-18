@@ -78,7 +78,7 @@ canvas.cf{position:fixed;inset:0;pointer-events:none;z-index:40}
 <body>
 <div class="flash" id="flash"></div>
 <div class="wrap">
-  <span class="ver">V.18 ธ.ค. 19:09</span>
+  <span class="ver">V.18 ธ.ค. 19:43</span>
   <div class="arena" id="arena">
     <div class="top"><div class="bn"><small id="bk">BOSS</small><span id="bname"></span></div><div class="hp" aria-label="HP บอส"><i id="hpi"></i><b id="hpb"></b></div></div>
     <div class="stagebox" id="sb"><svg class="boss" id="boss" viewBox="0 0 240 220" aria-hidden="true"></svg></div>
@@ -94,7 +94,7 @@ canvas.cf{position:fixed;inset:0;pointer-events:none;z-index:40}
 (function(){
 "use strict";
 const q=new URLSearchParams(location.search),CID=(q.get("c")||"c01").toLowerCase();
-const ACC={c01:"#B0480F",c02:"#0F766E",c03:"#6B4FA0"};
+const ACC={c01:"#B0480F",c02:"#0F766E",c03:"#6B4FA0",c04:"#9A5B12"};
 document.documentElement.style.setProperty("--a",ACC[CID]||"#B0480F");
 const $=id=>document.getElementById(id);
 const LS={get(k,d){try{const v=localStorage.getItem(k);return v==null?d:JSON.parse(v)}catch(e){return d}},set(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}}};
@@ -106,7 +106,10 @@ const BOSS={
 <g fill="#8a6bd1" stroke="#141a36" stroke-width="4"><circle cx="46" cy="62" r="16"/><circle cx="96" cy="40" r="16"/><circle cx="146" cy="40" r="16"/><circle cx="194" cy="62" r="16"/></g>
 <g fill="#fff"><circle cx="41" cy="58" r="4"/><circle cx="91" cy="36" r="4"/><circle cx="141" cy="36" r="4"/><circle cx="189" cy="58" r="4"/></g>
 <path d="M60 160 C60 120 180 120 180 160 C180 200 160 214 120 214 C80 214 60 200 60 160Z" fill="#6B4FA0" stroke="#141a36" stroke-width="5"/>
-<g fill="#ffcf4a" opacity=".85"><circle cx="96" cy="176" r="7"/><circle cx="124" cy="190" r="6"/><circle cx="148" cy="170" r="7"/></g>`}};
+<g fill="#ffcf4a" opacity=".85"><circle cx="96" cy="176" r="7"/><circle cx="124" cy="190" r="6"/><circle cx="148" cy="170" r="7"/></g>`},
+ c04:{n:"Sugar Golem",t:"ยักษ์ก้อนน้ำตาลที่ไม่ยอมเข้าเซลล์",svg:`<g fill="#f6e7b0" stroke="#141a36" stroke-width="5" stroke-linejoin="round"><rect x="70" y="40" width="100" height="70" rx="10"/><rect x="50" y="112" width="140" height="92" rx="12"/><rect x="30" y="120" width="26" height="64" rx="8"/><rect x="184" y="120" width="26" height="64" rx="8"/></g>
+<g fill="#fff" stroke="#141a36" stroke-width="2"><rect x="62" y="122" width="22" height="22" rx="3"/><rect x="150" y="160" width="22" height="22" rx="3"/><rect x="110" y="182" width="18" height="18" rx="3"/></g>
+<circle cx="100" cy="74" r="8" fill="#9A5B12"/><circle cx="140" cy="74" r="8" fill="#9A5B12"/><path d="M98 94 Q120 104 142 94" stroke="#141a36" stroke-width="4" fill="none"/>`}};
 const B=BOSS[CID]||BOSS.c01;
 const face=`<g><ellipse cx="92" cy="105" rx="17" ry="20" fill="#fff" stroke="#141a36" stroke-width="4"/><ellipse cx="148" cy="105" rx="17" ry="20" fill="#fff" stroke="#141a36" stroke-width="4"/><circle id="p1" cx="96" cy="110" r="8" fill="#141a36"/><circle id="p2" cx="152" cy="110" r="8" fill="#141a36"/><path d="M76 82 L106 92M164 82 L134 92" stroke="#141a36" stroke-width="6" stroke-linecap="round"/><path id="mouth" d="M95 150 Q120 135 145 150" stroke="#141a36" stroke-width="6" fill="none" stroke-linecap="round"/></g>`;
 $("boss").innerHTML=B.svg+face;$("bname").textContent=B.n;$("bk").textContent="BOSS · หมวด "+CID.slice(1);

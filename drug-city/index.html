@@ -11,8 +11,8 @@
 <link rel="apple-touch-icon" sizes="180x180" href="dc-touch-180.png">
 <link rel="icon" type="image/png" sizes="192x192" href="dc-icon-192.png">
 <link rel="manifest" href="manifest.webmanifest">
-<title>DRUG CITY · 01–03 · เรียนครบในที่เดียว</title>
-<meta name="claude:search" content="A study hub for pharmacy students built from DRUG CITY Animated, categories 01 Musculoskeletal (paracetamol, NSAIDs, coxibs, opioids, prednisolone, gout drugs, csDMARDs) 02 Infection (penicillins, cephalosporins, carbapenem, macrolides, doxycycline, gentamicin, fluoroquinolones, metronidazole, TMP-SMX, fluconazole, oseltamivir, isoniazid) and 03 Psychiatry (SSRIs, SNRIs, TCA, bupropion, mirtazapine, antipsychotics, lithium, valproate, benzodiazepines, naltrexone), 20 drugs each. Each topic has animated story scenes with optional Thai narration, step-by-step interactive animations, drug cards, a tutor, concept maps, timed exams, simulators (choosing a pain reliever by patient risk, titrating allopurinol, matching antibiotics to bugs, a PK/PD dosing lab) and a boss quiz, with XP, levels and badges. Written in Thai with English terms.">
+<title>DRUG CITY · 01–04 · เรียนครบในที่เดียว</title>
+<meta name="claude:search" content="A study hub for pharmacy students built from DRUG CITY Animated, categories 01 Musculoskeletal (paracetamol, NSAIDs, coxibs, opioids, prednisolone, gout drugs, csDMARDs) 02 Infection (penicillins, cephalosporins, carbapenem, macrolides, doxycycline, gentamicin, fluoroquinolones, metronidazole, TMP-SMX, fluconazole, oseltamivir, isoniazid) and 03 Psychiatry (SSRIs, SNRIs, TCA, bupropion, mirtazapine, antipsychotics, lithium, valproate, benzodiazepines, naltrexone) and 04 Endocrine (metformin, SGLT2 inhibitors, DPP-4 inhibitors, sulfonylureas, pioglitazone, insulins, thyroid, bone and pituitary drugs), 20 drugs each. Each topic has animated story scenes with optional Thai narration, step-by-step interactive animations, drug cards, a tutor, concept maps, timed exams, simulators (choosing a pain reliever by patient risk, titrating allopurinol, matching antibiotics to bugs, a PK/PD dosing lab) and a boss quiz, with XP, levels and badges. Written in Thai with English terms.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Thai+Looped:wght@400;500;600;700&family=IBM+Plex+Mono:wght@500;600&display=swap">
@@ -23,6 +23,7 @@
   --c01:#B0480F;
   --c02:#0F766E;
   --c03:#6B4FA0;
+  --c04:#9A5B12;
   --st:env(safe-area-inset-top,0px); --sb:env(safe-area-inset-bottom,0px); --sl:env(safe-area-inset-left,0px); --sr:env(safe-area-inset-right,0px);
   --ease:cubic-bezier(.22,1,.36,1); --mono:"IBM Plex Mono",ui-monospace,Menlo,monospace;
   color-scheme:light;
@@ -177,22 +178,23 @@ main iframe[hidden]{display:none}
 </head>
 <body>
 <section id="home" hidden>
-  <header class="hero"><canvas id="fx" aria-hidden="true"></canvas><span class="ver">V.18 ธ.ค. 19:09</span>
+  <header class="hero"><canvas id="fx" aria-hidden="true"></canvas><span class="ver">V.18 ธ.ค. 19:43</span>
     <div class="hin">
       <div class="kick">DRUG CITY · Study Hub</div>
       <h1>เมืองยา <em>ทีละหมวด</em></h1>
-      <p class="lead">หมวด 01 MSK · 02 Infection · 03 Psychiatry จาก DRUG CITY Animated · ดูหนังสั้นมีเสียงบรรยาย · Explore · Tutor · แผนที่ · สอบ · ลองเล่น Simulator แล้วไปปราบ Boss เก็บ XP</p>
+      <p class="lead">หมวด 01–04 จาก DRUG CITY Animated · ดูหนังสั้นมีเสียงบรรยาย · Explore · Tutor · แผนที่ · สอบ · ลองเล่น Simulator แล้วไปปราบ Boss เก็บ XP</p>
       <div class="stats" id="stats"></div>
     </div>
   </header>
   <div class="main">
     <button type="button" class="resume" id="resume" hidden></button>
         <div class="grid" id="grid"></div>
+    <button type="button" class="resume" id="ovbtn" onclick="location.hash='#overview'">🗺️ <b>แผนที่รวมทุกหมวด</b> · ยาข้ามหมวดที่ตีกันผ่าน CYP ไต 5-HT การชัก และเลือดออก</button>
     <div class="duo">
       <div class="panel"><h3>🎯 ภารกิจวันนี้</h3><div class="quest" id="quest"></div></div>
       <div class="panel"><h3>🏅 เหรียญ</h3><div class="badges" id="badges"></div></div>
     </div>
-    <p class="tip">กดเลข 1–7 บนคีย์บอร์ดเพื่อสลับโหมด · ความคืบหน้าและ XP เก็บในอุปกรณ์นี้ · ที่มา: <a href="https://claude.ai/artifact/FbMm8nLhVzbcjyMBEpLHvF" target="_blank" rel="noopener">DRUG CITY Animated</a> หมวด MSK · Infection · Psychiatry · ขนาดยาจริงให้ยึดฉลากและแหล่งอ้างอิงทางคลินิก</p>
+    <p class="tip">กดเลข 1–7 บนคีย์บอร์ดเพื่อสลับโหมด · ความคืบหน้าและ XP เก็บในอุปกรณ์นี้ · ที่มา: <a href="https://claude.ai/artifact/FbMm8nLhVzbcjyMBEpLHvF" target="_blank" rel="noopener">DRUG CITY Animated</a> หมวด MSK · Infection · Psychiatry · Endocrine · ขนาดยาจริงให้ยึดฉลากและแหล่งอ้างอิงทางคลินิก</p>
   </div>
 </section>
 
@@ -217,7 +219,8 @@ main iframe[hidden]{display:none}
 const T=[
   {id:"c01",no:"01",lec:1,c:"--c01",e:"💊",sh:"Musculoskeletal",th:"NSAIDs · coxibs · opioids · steroid · gout · csDMARDs"},
   {id:"c02",no:"02",lec:2,c:"--c02",e:"🦠",sh:"Infection",th:"β-lactam · macrolide · FQ · TMP-SMX · รา ไวรัส TB"},
-  {id:"c03",no:"03",lec:3,c:"--c03",e:"🧠",sh:"Psychiatry",th:"SSRI · SNRI · antipsychotic · lithium · benzodiazepine"}
+  {id:"c03",no:"03",lec:3,c:"--c03",e:"🧠",sh:"Psychiatry",th:"SSRI · SNRI · antipsychotic · lithium · benzodiazepine"},
+  {id:"c04",no:"04",lec:4,c:"--c04",e:"🩸",sh:"Endocrine",th:"metformin · SGLT2i · DPP-4i · insulin · thyroid · bone"}
 ];
 const IC={
   watch:'<circle cx="12" cy="12" r="9"/><path d="M10 8.5v7l6-3.5z"/>',
@@ -352,7 +355,7 @@ let cur=null,tab=null,frames={},examLock=false;
 const MODE={};T.forEach(t=>MODE[t.id]={sel:".modebar button[data-mode-go]",m:e=>e.dataset.modeGo});
 const kind=k=>LEARN[k]?"learn":k;
 const FILE=id=>id+"-x1.html";
-function srcFor(k,t){return k==="learn"?FILE(t.id):k==="watch"?"watch.html?v=3&lec="+t.lec:k==="sim"?"sim.html?v=4&c="+t.id:k==="boss"?"boss.html?v=3&c="+t.id:"maptab.html?v=3&c="+t.id+"&lec="+t.lec;}
+function srcFor(k,t){return k==="learn"?FILE(t.id):k==="watch"?"watch.html?v=4&lec="+t.lec:k==="sim"?"sim.html?v=5&c="+t.id:k==="boss"?"boss.html?v=4&c="+t.id:"maptab.html?v=4&c="+t.id+"&lec="+t.lec;}
 function frame(k){
   if(frames[k])return frames[k];
   const t=byId(cur),f=document.createElement("iframe");
@@ -420,7 +423,7 @@ function showOverview(){
   chapBtn.style.display="none";tabsEl.style.display="none";$("ovt").hidden=false;
   const f=document.createElement("iframe");f.className="ld";f.title="แผนที่รวม";f.setAttribute("allow","fullscreen");
   f.addEventListener("load",()=>{f.classList.remove("ld");loading.hidden=true;});
-  f.src="map/p0.html?v=1";stage.appendChild(f);frames.over=f;loading.hidden=false;
+  f.src="map/p0.html?v=2";stage.appendChild(f);frames.over=f;loading.hidden=false;
   document.title="แผนที่รวม · DRUG CITY";
 }
 function showHome(){dropFrames();cur=null;tab=null;study.hidden=true;home.hidden=false;renderHome();document.title="DRUG CITY · เรียนครบในที่เดียว";}

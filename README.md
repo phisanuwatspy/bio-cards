@@ -165,12 +165,12 @@ Anatomy & Physiology Final 2 · บท 26–29 (Skeletal · Joints · Muscle · 
 - ป้ายเวอร์ชัน: `.ver` ใน `ap-final2/index.html`, `sim.html`, `boss.html` และ `VER` ใน `ap-final2/ap2-kit-1.js`
 - ติดตั้งเป็นแอปได้ (Add to Home Screen) · แก้แล้ว bump `VERSION` ใน `ap-final2/sw.js`
 
-## DRUG CITY · 01–03 · เรียนครบในที่เดียว
+## DRUG CITY · 01–04 · เรียนครบในที่เดียว
 เปิดใช้งาน: https://phisanuwatspy.github.io/bio-cards/drug-city/
-- เนื้อหาย่อและแปลจาก DRUG CITY Animated ทีละหมวด (หมวดละ 20 ตัว): 01 Musculoskeletal · 02 Infection · 03 Psychiatry · 7 แท็บ: ดู · Explore · Tutor · แผนที่ · สอบ · Sim · Boss
-- หน้าหมวด: `drug-city/cNN-x1.html` · เนื้อหา + ข้อสอบ `cNN-1.js` · การ์ดยา `cNN-drugs-1.js` · ตัวละครยา `cNN-art-1.js` · engine `dc-kit-3.js` · `gen-3.js` · animation `anim-cNN-1.js`
-- แผนที่: `drug-city/maptab.html` · TPAT1 `map/pN.html` · Mind map `mm-data-dc-3.js` · Cognitive map `cog-data-dc-3.js`
-- ป้ายเวอร์ชัน: `.ver` ใน `index.html`, `sim.html`, `boss.html` และ `VER` ใน `dc-kit-3.js` · แก้แล้ว bump `VERSION` ใน `drug-city/sw.js`
+- เนื้อหาย่อและแปลจาก DRUG CITY Animated ทีละหมวด (หมวดละ 20 ตัว): 01 Musculoskeletal · 02 Infection · 03 Psychiatry · 04 Endocrine · 7 แท็บ: ดู · Explore · Tutor · แผนที่ · สอบ · Sim · Boss
+- หน้าหมวด: `drug-city/cNN-x1.html` · เนื้อหา + ข้อสอบ `cNN-1.js` · การ์ดยา `cNN-drugs-1.js` · ตัวละครยา `cNN-art-1.js` · engine `dc-kit-*.js` · `gen-3.js` · animation `anim-cNN-1.js`
+- แผนที่: `drug-city/maptab.html` · TPAT1 `map/pN.html` · Mind map `mm-data-dc-*.js` · Cognitive map `cog-data-dc-*.js`
+- ป้ายเวอร์ชัน: `.ver` ใน `index.html`, `sim.html`, `boss.html` และ `VER` ใน `dc-kit-*.js` · แก้แล้ว bump `VERSION` ใน `drug-city/sw.js`
 
 ## Drug Stems 01–08 (slide-study-hub)
 
