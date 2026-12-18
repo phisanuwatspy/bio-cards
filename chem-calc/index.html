@@ -259,6 +259,12 @@ h1{font-family:var(--f-display);font-size:clamp(26px,4.5vw,36px);line-height:1.1
 .anim:not(.quick) svg > rect.gx{transform-box:fill-box;transform-origin:left;animation:gx .7s ease-out both;animation-delay:var(--d,0ms)}
 .anim svg > circle.esc{transform-box:fill-box;animation:esc 2.4s ease-in infinite;animation-delay:var(--el,0s)}
 
+.fr{display:inline-flex;flex-direction:column;align-items:center;vertical-align:middle;margin:.1em .2em;line-height:1.3;text-align:center}
+.fr>.nu{padding:0 .3em .12em;border-bottom:2px solid currentColor;white-space:nowrap}
+.fr>.de{padding:.12em .3em 0;white-space:nowrap}
+.fr .fr{font-size:.92em}
+.st-t .fr,.hint .fr,.slist .t .fr{line-height:1.2}
+.fbar code{display:inline-flex;align-items:center;flex-wrap:wrap;gap:0 .2em}
 @keyframes fin{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
 @keyframes fo{from{opacity:0}to{opacity:1}}
 @keyframes jig{0%{transform:translate(0,0)}33%{transform:translate(1.6px,-1.3px)}66%{transform:translate(-1.3px,1.4px)}100%{transform:translate(1.1px,1.7px)}}
@@ -282,7 +288,7 @@ h1{font-family:var(--f-display);font-size:clamp(26px,4.5vw,36px);line-height:1.1
       <h1 id="h1">ติวคำนวณเคมี</h1>
     </div>
     <div class="topr">
-      <span class="ver">V.18 ธ.ค.</span>
+      <span class="ver">V.18 ธ.ค. 13:29</span>
       <div class="prog" aria-live="polite"><span>ถูก <b id="nOk">0</b>/<span id="nTot">0</span></span><div class="bar"><i class="b-ok" id="barOk"></i><i class="b-seen" id="barSeen"></i></div></div>
     </div>
   </header>
@@ -982,7 +988,7 @@ const ST_SECS=[
  {id:'st_pct',name:'ร้อยละองค์ประกอบ (Percent composition)',f:['%ธาตุ = (จำนวนอะตอม × มวลอะตอม ÷ MW) × 100']},
  {id:'st_emp',name:'สูตรเอมพิริคัลและสูตรโมเลกุล',f:['สมมติ 100 g → % = g','mol = g ÷ มวลอะตอม → ÷ ค่าน้อยสุด','n = MW ÷ มวลสูตรเอมพิริคัล']},
  {id:'st_eq',name:'คำนวณจากสมการเคมี',f:['g → mol → × (สัมประสิทธิ์ที่ถาม ÷ ที่ให้) → mol → g']},
- {id:'st_lim',name:'สารกำหนดปริมาณ (Limiting reagent)',f:['mol ÷ สัมประสิทธิ์ ค่าที่น้อยกว่า = limiting','ส่วนเกินที่เหลือ = mol ที่มี − mol ที่ใช้']},
+ {id:'st_lim',name:'สารกำหนดปริมาณ (Limiting reagent)',f:['limiting = สารที่ (mol ÷ สัมประสิทธิ์) น้อยกว่า','ส่วนเกินที่เหลือ = mol ที่มี − mol ที่ใช้']},
  {id:'st_yld',name:'ร้อยละผลได้ (% yield)',f:['%yield = (ผลได้จริง ÷ ผลได้ทางทฤษฎี) × 100']},
 ];
 const ST_P=[
@@ -1045,7 +1051,7 @@ const GA_SECS=[
  {id:'ga_dens',name:'ความหนาแน่นและมวลโมเลกุลของแก๊ส',f:['d = PM ÷ RT','M = mRT ÷ PV = dRT ÷ P']},
  {id:'ga_dalton',name:'ความดันย่อยของดาลตัน',f:['P_รวม = P₁ + P₂ + …','P_i = X_i × P_รวม']},
  {id:'ga_graham',name:'กฎการแพร่ของเกรแฮม',f:['r₁/r₂ = √(M₂/M₁)','t₁/t₂ = √(M₁/M₂)']},
- {id:'ga_st',name:'ปริมาณสารสัมพันธ์ของแก๊ส',f:['g → mol → เทียบสัมประสิทธิ์ → mol แก๊ส','V = nRT ÷ P หรือ 22.4 L/mol ที่ STP']},
+ {id:'ga_st',name:'ปริมาณสารสัมพันธ์ของแก๊ส',f:['g → mol → เทียบสัมประสิทธิ์ → mol แก๊ส','V = nRT ÷ P (หรือ 22.4 L/mol ที่ STP)']},
 ];
 const GA_P=[
 {s:'ga_boyle',q:'แก๊สปริมาตร 4.0 L ความดัน 1.0 atm ถูกอัดจนความดันเป็น 2.5 atm (อุณหภูมิคงที่) ปริมาตรใหม่เป็นเท่าไร',g:'glaw',p:{law:'boyle',P1:1,V1:4,P2:2.5,find:'V2'}},
@@ -1640,7 +1646,7 @@ function whyHTML(sid,v){const w=WHY[sid],s=SL[sid],val=(v.sl||{})[sid]??(s&&s.va
  <div class="fig anim" id="whyFig">${figOf(sid,v)}</div>
  <div class="figbar">${s?`<div class="slider"><label for="slV">${s.lab}</label><input type="range" id="slV" min="${s.min}" max="${s.max}" step="${s.step}" value="${val}"><output id="slO">${n(+val)} ${s.unit}</output></div><button class="btn sm soft" type="button" id="slPlay">▶ เลื่อนให้ดู</button>`:''}<button class="btn sm rp" type="button" id="fReplay">↻ เล่นภาพอีกครั้ง</button></div>
  <ol class="whyp">${w.pts.map(p=>`<li>${p}</li>`).join('')}</ol>${w.small?`<p class="small">${w.small}</p>`:''}
- <div class="sum"><span>สรุปเป็นสูตร</span><code>${w.sum}</code></div>`;}
+ <div class="sum"><span>สรุปเป็นสูตร</span><code>${fracify(w.sum)}</code></div>`;}
 const RM=matchMedia('(prefers-reduced-motion:reduce)');
 function animFig(el,sid,quick){const svg=el.querySelector('svg');if(!svg)return;el.classList.toggle('quick',!!quick);if(RM.matches)return;
  const noGrow=['eq_ice','ab_ph'].includes(sid);let i=0;
@@ -1651,6 +1657,36 @@ function animFig(el,sid,quick){const svg=el.querySelector('svg');if(!svg)return;
    if(c.matches('.cv,.cv2,.ar,path.o')&&typeof c.getTotalLength==='function'){try{const L=c.getTotalLength();if(L>0){c.style.strokeDasharray=L;c.style.strokeDashoffset=L;cl.add('drw');}}catch(e){}}
    if(tag==='rect'&&!noGrow&&(cl.contains('sl')||cl.contains('w'))){const w=+c.getAttribute('width'),h=+c.getAttribute('height');cl.add(h>w?'gy':'gx');}}
   i++;});}
+
+// ---------- "a ÷ b" → stacked fraction ----------
+const FR_D=[' = ',' + ',' − ',' × ',' → ',' ≈ ',': ','   ,   ',' | ','\n',' ÷ ','  '];
+const visLen=s=>s.replace(/<[^>]+>/g,'').replace(/[\u0001\u0002]\d+[\u0001\u0002]/g,'xx').length;
+function stripWrap(x){x=x.trim();const o=x[0],c=o==='('?')':o==='['?']':null;if(!c||x[x.length-1]!==c)return x;let d=0;
+  for(let i=0;i<x.length;i++){if(x[i]==='('||x[i]==='[')d++;else if(x[i]===')'||x[i]===']'){d--;if(d===0&&i<x.length-1)return x;}}return x.slice(1,-1).trim();}
+function fracParts(h){
+  const sci=[],fr=[];h=String(h).replace(/(\d(?:\.\d+)?) × 10<sup>([^<]*)<\/sup>/g,m=>{sci.push(m);return '\u0001'+(sci.length-1)+'\u0001';});
+  let idx,guard=0;
+  while((idx=h.indexOf(' ÷ '))>=0&&guard++<30){
+    let s0=0,d=0;
+    back:for(let i=idx-1;i>=0;i--){const c=h[i];
+      if(c===')'||c===']')d++;
+      else if(c==='('||c==='['){if(d===0){s0=i+1;break;}d--;}
+      if(d===0)for(const t of FR_D){if(i-t.length+1>=0&&h.slice(i-t.length+1,i+1)===t){s0=i+1;break back;}}}
+    let e=h.length;d=0;
+    fwd:for(let j=idx+3;j<h.length;j++){const c=h[j];
+      if(c==='('||c==='[')d++;
+      else if(c===')'||c===']'){if(d===0){e=j;break;}d--;}
+      if(d===0&&j>idx+3){for(const t of FR_D){if(h.startsWith(t,j)){e=j;break fwd;}}
+        if(c===' '){const nx=h[j+1]||'';if(nx==='('){e=j;break;}if(/[\u0E00-\u0E7F]/.test(nx)&&!/^[A-Za-zΔ%]{1,4}$/.test(h.slice(idx+3,j))){e=j;break;}}}}
+    const nu=h.slice(s0,idx),de=h.slice(idx+3,e);
+    if(!nu.trim()||!de.trim()||visLen(nu)>42||visLen(de)>42||idx===0||'([→=+×−≈:'.includes(h[idx-1])){h=h.slice(0,idx)+' \u0003 '+h.slice(idx+3);continue;}
+    fr.push({n:stripWrap(nu),d:stripWrap(de)});
+    h=h.slice(0,s0)+'\u0002'+(fr.length-1)+'\u0002'+h.slice(e);
+    h=h.replace(/(^|[^A-Za-z\u0E00-\u0E7F\u0002\d])\((\u0002\d+\u0002)\)(?![²³⁴ⁿ<\u0002])/g,'$1$2');
+  }
+  const fin=x=>String(x).replace(/\u0002(\d+)\u0002/g,(m,k)=>`<span class="fr"><span class="nu">${fin(fr[k].n)}</span><span class="de">${fin(fr[k].d)}</span></span>`).replace(/\u0001(\d+)\u0001/g,(m,k)=>sci[k]).replace(/\u0003/g,'÷');
+  return {h,fin};}
+const fracify=h=>{const p=fracParts(h);return p.fin(p.h);};
 
 // ---------- state ----------
 const KEY='chem-tutor-v2',KEY_OLD='chem7-solution-tutor-v1',GKEY='chem-guide-ok';
@@ -1713,7 +1749,7 @@ function render(){
   ${guideOk?'':`<div class="guide" id="guide"><ol><li><i>1</i>อ่านโจทย์</li><li><i>2</i>กรอกคำตอบ แล้วกด “ตรวจคำตอบ”</li><li><i>3</i>ติด? กดปุ่ม “ติด?” ระบบช่วยทีละขั้น</li></ol><button type="button" id="gOk">เข้าใจแล้ว</button></div>`}
   <div class="qhead"><span class="qno">ข้อ ${cur+1} <small>/ ${P.length}</small></span><span class="tag">${sec.name}</span>${pr.pg?`<span class="tag src">สไลด์หน้า ${pr.pg}</span>`:''}${st.s[cur]==='ok'?'<span class="tag done">✓ ทำถูกแล้ว</span>':''}</div>
   <p class="q">${qText(pr,r)}</p>
-  <div class="fbar"><span class="flab">สูตร</span>${sec.f.map(f=>`<code>${f}</code>`).join('')}<button class="why-btn" type="button" id="bWhy">${PLAY_ICON}ที่มาของสูตร</button></div>
+  <div class="fbar"><span class="flab">สูตร</span>${sec.f.map(f=>`<code>${fracify(f)}</code>`).join('')}<button class="why-btn" type="button" id="bWhy">${PLAY_ICON}ที่มาของสูตร</button></div>
   <form class="answers${v.fbNew&&v.fb&&v.fb.c==='bad'?' sh':''}" id="ansForm" autocomplete="off">
     ${r.ans.map((a,k)=>{const fr=v.fieldRes[k],cls=fr==null?'':(fr?' ok':' bad');
       if(a.choice)return `<div class="field${cls}"><span class="flab">${a.label}</span><div class="chips" role="group" aria-label="${esc(a.label.replace(/<[^>]+>/g,''))}">${a.choice.map(c=>`<button type="button" data-k="${k}" data-c="${esc(c)}" aria-pressed="${v.choice[k]===c}">${chem(c)}</button>`).join('')}</div></div>`;
@@ -1747,21 +1783,22 @@ function dismissGuide(){guideOk=true;try{localStorage.setItem(GKEY,'1')}catch(e)
 // ---------- step-by-step player ----------
 let ptimer=null;
 function stopPlay(){if(ptimer){clearTimeout(ptimer);ptimer=null;}for(const k in view)view[k].play=false;}
-function animMath(h){
-  if(RM.matches||/<[a-z]+\s[^>]*>/i.test(h))return {html:`<span class="fade">${h}</span>`,ms:400};
+function animMath(h0){
+  const fp=fracParts(h0),h=fp.h;
+  if(RM.matches||/<[a-z]+\s[^>]*>/i.test(h))return {html:`<span class="fade">${fp.fin(h)}</span>`,ms:400};
   const parts=h.split(/(\s+)/),cnt=parts.filter(p=>p&&!/^\s+$/.test(p)).length,sp=Math.round(Math.max(18,Math.min(70,1500/Math.max(1,cnt))));
   let lastEq=-1;parts.forEach((p,i)=>{if(p==='='||p==='→')lastEq=i;});
-  let k=0;const html=`<span style="--sp:${sp}ms">`+parts.map((p,i)=>{if(!p||/^\s+$/.test(p))return p;return `<span class="tk${lastEq>=0&&i>lastEq?' res':''}" style="--i:${k++}">${p}</span>`;}).join('')+'</span>';
+  let k=0;const html=`<span style="--sp:${sp}ms">`+parts.map((p,i)=>{if(!p||/^\s+$/.test(p))return p;return `<span class="tk${lastEq>=0&&i>lastEq?' res':''}" style="--i:${k++}">${fp.fin(p)}</span>`;}).join('')+'</span>';
   return {html,ms:cnt*sp+500};}
 function renderPlayer(anim){
   const el=$('player'),v=V(cur);if(!el)return 0;
   if(!v.shown){el.innerHTML='';return 0;}
-  const r=solve(cur),T=r.steps.length,pos=Math.min(v.pos||v.shown,v.shown),s=r.steps[pos-1],end=pos===T&&v.shown===T,am=anim?animMath(s.m):{html:s.m,ms:0};
+  const r=solve(cur),T=r.steps.length,pos=Math.min(v.pos||v.shown,v.shown),s=r.steps[pos-1],end=pos===T&&v.shown===T,am=anim?animMath(s.m):{html:fracify(s.m),ms:0};
   el.innerHTML=`<section class="player" aria-label="วิธีทำทีละขั้น">
    <div class="phead"><b>วิธีทำ</b><span class="cnt">ขั้น ${pos} / ${T}</span><button class="lnk" id="pList" type="button">${v.list?'ดูทีละขั้น':'ดูทุกขั้นที่เปิดแล้ว'}</button></div>
-   ${v.list?`<ol class="slist">${r.steps.slice(0,v.shown).map(x=>`<li><span class="t">${x.t}</span><div class="m">${x.m}</div></li>`).join('')}</ol>`:
+   ${v.list?`<ol class="slist">${r.steps.slice(0,v.shown).map(x=>`<li><span class="t">${fracify(x.t)}</span><div class="m">${fracify(x.m)}</div></li>`).join('')}</ol>`:
    `<div class="pdots">${r.steps.map((x,i)=>`<button type="button" data-i="${i+1}" class="${i+1===pos?'cur':i<v.shown?'on':''}" ${i<v.shown?'':'disabled'} aria-label="ขั้น ${i+1}"></button>`).join('')}</div>
-    <div class="stage" aria-live="polite"><div class="st-t"><span class="st-n">${pos}</span><span>${s.t}</span></div><div class="st-m">${am.html}</div></div>`}
+    <div class="stage" aria-live="polite"><div class="st-t"><span class="st-n">${pos}</span><span>${fracify(s.t)}</span></div><div class="st-m">${am.html}</div></div>`}
    ${end?`<div class="final"><b>คำตอบ</b>${r.ans.map(a=>`<span>${a.label}: ${a.choice?chem(a.v):n(a.v)+' '+a.unit}</span>`).join('')}</div>${r.note?`<div class="note"><strong>จุดที่ควรจำ ·</strong> ${fmtQ(r.note)}</div>`:''}`:''}
    ${v.list?'':`<div class="pctl"><button class="btn" type="button" id="pPrev" ${pos<=1?'disabled':''} aria-label="ขั้นก่อนหน้า">‹</button><button class="btn" type="button" id="pPlay" ${end?'disabled':''}>${v.play?'❚❚ หยุด':'▶ เล่นต่อ'}</button><button class="btn primary" type="button" id="pNext" ${end?'disabled':''}>${end?'ครบแล้ว':'ขั้นถัดไป ›'}</button></div>`}
    ${v.shown<T?`<button class="skip" id="pSkip" type="button">ข้ามไปดูคำตอบเลย</button>`:''}

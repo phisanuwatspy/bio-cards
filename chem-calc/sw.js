@@ -1,5 +1,5 @@
 // Offline cache for ติวคำนวณเคมี. Bump VERSION when index.html changes.
-const VERSION = "chemcalc-v2";
+const VERSION = "chemcalc-v3";
 const SHELL = ["./", "index.html", "manifest.webmanifest", "icon-192.png", "icon-512.png", "apple-touch-icon.png"];
 
 self.addEventListener("install", e => {
