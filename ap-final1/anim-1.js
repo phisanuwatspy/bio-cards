@@ -23,7 +23,7 @@ const css=`
 .an2 .ae.hl>.sh{stroke-width:3.2;filter:drop-shadow(0 0 5px color-mix(in srgb,var(--glow,#f5b400) 70%,transparent))}
 .an2 .ae.hl{animation:anPulse 1.6s ease-in-out infinite}
 @keyframes anPulse{50%{filter:brightness(1.06)}}
-.an2 .ae.tp{cursor:pointer}
+.an2 .ae.tp{cursor:pointer}.an2.tapm .ae:not(.tp){pointer-events:none}
 .an2 .ae.tp:focus{outline:none}.an2 .ae.tp:focus-visible>.sh{stroke-dasharray:4 3}
 .an2 .ae.tp.cue>.sh{animation:anCue 1.8s ease-in-out infinite}
 @keyframes anCue{50%{stroke-width:3}}
@@ -91,7 +91,8 @@ function fit(svg){ /* widen boxes to their text, place arrow label backgrounds *
   svg.querySelectorAll(".ae").forEach(g=>{
     if(g._rc&&(g._lab||g._sub)&&g._d.k!=="cell"&&g._d.k!=="band"){[g._lab,g._sub].forEach(t=>{if(t&&t.dataset.fs)t.setAttribute("font-size",t.dataset.fs)});let tw=0;[g._lab,g._sub].forEach(t=>{if(t)try{tw=Math.max(tw,t.getBBox().width)}catch(e){}});
       const VW=svg.viewBox.baseVal.width||400,cx=g._d.x||0,mx=Math.max(40,2*Math.min(cx-3,VW-3-cx));let w=Math.max(g._w,tw+16);
-      if(w>mx&&tw>0){const f=Math.max(.72,(mx-12)/tw);[g._lab,g._sub].forEach(t=>{if(t){const b=+(t.dataset.fs||t.getAttribute("font-size"));t.dataset.fs=b;t.setAttribute("font-size",(b*f).toFixed(2));}});w=mx;}
+      if(w>mx&&tw+16>mx){const f=Math.min(1,Math.max(.72,(mx-12)/tw));[g._lab,g._sub].forEach(t=>{if(t){const b=+(t.dataset.fs||t.getAttribute("font-size"));t.dataset.fs=b;t.setAttribute("font-size",(b*f).toFixed(2));}});}
+      if(w>mx)w=mx;
       g._rc.setAttribute("x",-w/2);g._rc.setAttribute("width",w);}
     if(g._tbg){try{const b=g._tbg[1].getBBox();g._tbg[0].setAttribute("x",b.x-3);g._tbg[0].setAttribute("y",b.y-1);g._tbg[0].setAttribute("width",b.width+6);g._tbg[0].setAttribute("height",b.height+2);}catch(e){}}
   });
@@ -152,7 +153,7 @@ function mount(host,A){
     const upd=()=>{const v=+inp.value;go(merge(base,S0.f(v)));cap.innerHTML=S0.cap(v);};
     inp.addEventListener("input",upd);upd();
   }else{
-    const T=A.tap;const keep=!!A.keep;let acc={};
+    const T=A.tap;const keep=!!A.keep;let acc={};box.classList.add("tapm");
     const hint=document.createElement("div");hint.className="an2-hint";hint.textContent=A.hint||"แตะกล่องในภาพเพื่อดูคำอธิบาย";box.appendChild(hint);
     svg.querySelectorAll(".ae").forEach(g=>{const id=g.dataset.id;if(!T[id])return;g.classList.add("tp","cue");g.setAttribute("tabindex","0");g.setAttribute("role","button");g.setAttribute("aria-label",(g._d.l||id));
       const fire=()=>{svg.querySelectorAll(".tp").forEach(x=>x.classList.remove("cue"));const t=T[id];acc=keep?merge(acc,t.s||{}):(t.s||{});
