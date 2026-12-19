@@ -547,3 +547,45 @@ MM.c13={root:"13 Urology",b:[
  ["NAC",[["Neobladder","เมือกมาก"],["กลไก","ตัด disulfide"]]]]],
 ["ชื่อยา","01–20",[
  ["Stem",[["-osin","α₁ blocker"],["-steride","5ARI"],["-afil","PDE5 inhibitor"],["-fenacin","antimuscarinic"],["-begron","β₃ agonist"]]]]]]};
+MM.c14={root:"14 Nutrition",b:[
+["Vitamin A D E","01–03",[
+ ["Vitamin A",[["Rhodopsin","มองในที่มืด"],["หัดในเด็ก","ลดการตาย"],["พิษ","ความดันในกะโหลก"],["ตั้งครรภ์","> 10,000 IU ก่อวิรูป"]]],
+ ["Vitamin D",[["ตับ","25-OH-D (วัดระดับ)"],["ไต","calcitriol"],["คงที่","800–2,000 IU/วัน"],["ขาด","50,000 IU/สัปดาห์ × 8"],["พิษ","Ca²⁺ สูง"]]],
+ ["Vitamin E",[["บทบาท","antioxidant เยื่อหุ้มเซลล์"],["ขนาดสูง","เลือดออก"],["หัวใจ","ไม่ป้องกัน"]]]]],
+["Vitamin K1","04",[
+ ["กลไก",[["Cofactor","γ-glutamyl carboxylase"],["Factor","II VII IX X"],["Warfarin","ปิด VKORC1"]]],
+ ["ขนาด",[["INR 4.5–10","1–2.5 mg กิน"],["INR > 10","2.5–5 mg กิน"],["เลือดออกรุนแรง","5–10 mg IV + PCC"],["ทารก","1 mg IM"]]],
+ ["ระวัง",[["IV เร็ว","anaphylactoid"],["ขนาดสูง","ดื้อ warfarin หลายวัน"]]]]],
+["B1 · B6","05–06",[
+ ["Thiamine",[["รูปทำงาน","thiamine pyrophosphate"],["Wernicke's","500 mg IV TID × 3 วัน"],["ผู้ติดสุรา","ก่อน glucose"],["Refeeding","ป้องกัน"]]],
+ ["Pyridoxine",[["คู่ isoniazid","10–50 mg/วัน"],["> 100 mg/วัน","sensory neuropathy"],["Levodopa เดี่ยว","ฤทธิ์ลด"],["ตั้งครรภ์","+ doxylamine"]]]]],
+["B12 · folate","07–08",[
+ ["B12",[["ดูดซึม","intrinsic factor"],["ขาด","megaloblastic + neuropathy"],["Pernicious","1,000 µg IM"],["ยาที่ทำขาด","metformin PPI"],["ช่วงแรก","K⁺ ต่ำ"]]],
+ ["Folic acid",[["ก่อนตั้งครรภ์","0.4 mg ≥ 1 เดือน"],["เสี่ยง NTD","5 mg"],["เดี่ยว","บังการขาด B12"],["Methotrexate","ลดพิษ"]]]]],
+["Calcium","10–11",[
+ ["Carbonate",[["Elemental","40%"],["กิน","พร้อมอาหาร"],["ADR","ท้องผูก ท้องอืด"],["อื่น","phosphate binder · antacid"]]],
+ ["Citrate",[["Elemental","21%"],["กรด","ไม่ต้องอาศัย"],["เหมาะ","ผู้ใช้ PPI ผู้สูงอายุ"]]],
+ ["หลักใช้",[["ต่อครั้ง","≤ 500 mg elemental"],["คู่","vitamin D"],["เว้น","levothyroxine FQ 4 h"]]]]],
+["Mg · K","12–13",[
+ ["Magnesium oxide",[["Mg²⁺ ต่ำจาก","PPI diuretic"],["ขนาดสูง","ยาระบาย"],["ระวัง","CKD"]]],
+ ["KCl",[["กิน","20–40 mmol พร้อมอาหาร"],["IV ส่วนปลาย","≤ 10 mmol/h"],["IV push","ห้ามเด็ดขาด"],["คู่ ACEi spironolactone","K⁺ สูง"]]],
+ ["หลัก",[["K⁺ ต่ำดื้อ","แก้ Mg²⁺ ก่อน"]]]]],
+["ธาตุเหล็ก","09 · 14–16",[
+ ["ดูดซึม",[["DMT1","duodenum"],["Hepcidin","ปิดประตู"],["วันเว้นวัน","อาจดีกว่า"],["ท้องว่าง","+ vitamin C"]]],
+ ["เกลือ",[["Sulfate","20% elemental"],["Fumarate","33% elemental"],["Polysaccharide","ระคายน้อย"]]],
+ ["ข้อควรรู้",[["อุจจาระดำ","ปกติ"],["ระยะเวลา","3 เดือนหลัง Hb ปกติ"],["เด็กกินเกิน","ถึงตาย"],["Vitamin C สูง","นิ่ว oxalate"]]]]],
+["Zinc · probiotic","17 · 19",[
+ ["Zinc",[["ท้องเสียเด็ก","+ ORS 10–14 วัน"],["< 6 เดือน","10 mg"],["≥ 6 เดือน","20 mg"],["ระยะยาว","ขาดทองแดง"]]],
+ ["Probiotic",[["ข้อบ่งใช้","ท้องเสียจากยาฆ่าเชื้อ"],["ผล","ขึ้นกับสายพันธุ์"],["เว้น","ยาฆ่าเชื้อ 2 h"],["ระวัง","ภูมิคุ้มกันต่ำ central line"]]]]],
+["Omega-3 · CoQ10","18 · 20",[
+ ["Omega-3",[["ขนาด","2–4 g/วัน"],["ข้อบ่งใช้","TG > 500 mg/dL"],["ADR","AF · เรอกลิ่นปลา"]]],
+ ["CoQ10",[["บทบาท","ตัวพา electron"],["Statin","ลดการสร้าง"],["Myalgia","หลักฐานอ่อน"],["Warfarin","INR ลด"]]]]],
+["Chelation","10–17",[
+ ["ตัวจับ",[["Ca²⁺ Fe²⁺","จับยา"],["Mg²⁺ Zn²⁺ Al³⁺","จับยา"]]],
+ ["ยาที่โดน",[["Levothyroxine","เว้น ≥ 4 h"],["Ciprofloxacin","ก่อน 2 h หลัง 6 h"],["Tetracycline","2–3 h"],["Bisphosphonate","ก่อน ≥ 30 นาที"]]],
+ ["คู่แร่ธาตุ",[["เหล็ก + Ca","แยกมื้อ"],["PPI","ลดเหล็กและ carbonate"]]]]],
+["หน่วยและชื่อ","01–20",[
+ ["หน่วย",[["Elemental","ธาตุจริงในเกลือ"],["IU","vitamin A D E"],["Vitamin D","40 IU = 1 µg"]]],
+ ["ชื่อ",[["B1","thiamine"],["B6","pyridoxine"],["B12","cobalamin"],["K1","phytonadione"],["D3","cholecalciferol"]]],
+ ["กับดัก",[["Folinic acid","leucovorin rescue"],["Calcitriol","รูปออกฤทธิ์"]]]]]
+]};
