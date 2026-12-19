@@ -297,3 +297,42 @@ MM.c07={root:"Gastrointestinal drugs",b:[
 ["ชื่อยา","01–20",[
  ["Stem",[["-prazole","PPI"],["-tidine","H₂"],["-setron","5-HT₃"],["-prost-","prostaglandin"]]],
  ["กับดัก",[["Aripiprazole","ไม่ใช่ PPI"],["es-","S-isomer"]]]]]]};
+MM.c08={root:"Reproductive drugs",b:[
+["แกน HPO","01–12",[
+ ["ฮอร์โมน",[["GnRH","hypothalamus"],["FSH","follicle โต"],["LH surge","ตกไข่"],["Progesterone","corpus luteum"]]],
+ ["หลักยา",[["ยาคุม","feedback กดตลอด"],["กระตุ้น","ตัด feedback → FSH ↑"]]]]],
+["COC","01 · 05–06",[
+ ["กลไก",[["EE","กด FSH"],["Progestin","กด LH · มูกข้น"]]],
+ ["ห้าม",[["ไมเกรนมี aura","stroke"],["สูบบุหรี่ ≥ 35 ปี","VTE MI"],["เคย VTE","ลิ่มเลือดซ้ำ"]]],
+ ["ใช้จริง",[["ลืม 1 เม็ด","กินทันที"],["ลืม ≥ 2","ถุงยาง 7 วัน"],["Rifampicin","ล้มเหลว"],["Lamotrigine","ระดับลด"]]]]],
+["Progestin","02–04",[
+ ["ตัวยา",[["LNG POP","สายได้ ≤ 3 h"],["LNG-IUD","ประจำเดือนมามาก"],["Norethisterone","เลื่อนประจำเดือน"]]],
+ ["DMPA",[["ระยะ","12 สัปดาห์"],["ADR","มวลกระดูกลด"],["หลังหยุด","มีบุตรช้า ≤ 10 เดือน"]]]]],
+["ยาคุมฉุกเฉิน","07–08",[
+ ["LNG",[["ขนาด","1.5 mg"],["เวลา","≤ 72 h"],["Enzyme inducer","3 mg"]]],
+ ["Ulipristal",[["ขนาด","30 mg"],["เวลา","≤ 120 h"],["หลังใช้","รอ 5 วันก่อนยาคุม"]]],
+ ["ทั่วไป",[["กลไก","เลื่อนการตกไข่"],["ไม่ใช่","ยาทำแท้ง"],["ดีที่สุด","copper IUD"]]]]],
+["ตกไข่ · IVF","09–12",[
+ ["ยากิน",[["Clomiphene","ปิด ER hypothalamus"],["Letrozole","aromatase ↓ · ดีกว่าใน PCOS"]]],
+ ["ยาฉีด",[["Follitropin","FSH"],["hCG","trigger · ~36 h"]]],
+ ["ADR",[["OHSS","ครรภ์แฝด"],["Clomiphene","ตาพร่า → หยุด"],["hCG","ตรวจครรภ์บวกลวง"]]]]],
+["Testosterone","13",[
+ ["กลไก",[["Androgen receptor","โดยตรง + DHT"],["Aromatase","→ estradiol"]]],
+ ["ADR",[["Hct","สูง · ห้าม > 54%"],["อสุจิ","ลด"],["ต่อมลูกหมาก","โต"]]]]],
+["5α-reductase","14–15",[
+ ["ตัวยา",[["Finasteride","type II · 5 mg BPH"],["Dutasteride","I + II · t½ 5 สัปดาห์"]]],
+ ["ข้อควรรู้",[["PSA","ลดครึ่ง → × 2"],["เห็นผล","6–12 เดือน"],["หญิงตั้งครรภ์","ห้ามจับเม็ดหัก"]]]]],
+["Desmopressin","16",[
+ ["กลไก",[["V₂","aquaporin-2"],["IV","factor VIII · vWF"]]],
+ ["ใช้",[["Central DI","ขาด ADH"],["Enuresis","ก่อนนอน"]]],
+ ["ระวัง",[["Na⁺ ต่ำ","ชัก"],["งดน้ำ","1 h ก่อน – 8 h หลัง"],["SSRI · NSAID","เสริม Na⁺ ต่ำ"]]]]],
+["PPH","17–19",[
+ ["ตัวยา",[["Oxytocin","10 IU IM · ตัวแรก"],["Ergometrine","บีบค้าง"],["Carboprost","PGF₂α"]]],
+ ["ห้าม",[["Ergometrine","pre-eclampsia · ก่อนทารกคลอด"],["Carboprost","หอบหืด"]]],
+ ["ADR",[["Oxytocin","water intoxication"],["Ergometrine + macrolide","ergotism"]]]]],
+["Prolactin","20",[
+ ["กลไก",[["Dopamine","เบรก prolactin"],["Bromocriptine","D₂ agonist"]]],
+ ["ใช้จริง",[["Prolactinoma","ตกไข่กลับมา"],["วางแผนตั้งครรภ์","เลือกตัวนี้"],["ห้าม","หยุดน้ำนมหลังคลอด"]]]]],
+["ชื่อยา","01–20",[
+ ["Stem",[["-gestrel","progestin"],["-trozole","aromatase inhibitor"],["-steride","5α-reductase"],["-pressin","vasopressin"],["-prost","prostaglandin"]]],
+ ["กับดัก",[["Bromocriptine","ergot ไม่ขึ้นต้น ergo-"],["Clomiphene","SERM ไม่ใช่ estrogen"]]]]]]};

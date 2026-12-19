@@ -78,7 +78,7 @@ input[type=range]{width:100%;accent-color:var(--a);height:28px}
 </head>
 <body>
 <div class="wrap">
-  <span class="ver" id="ver">V.19 ธ.ค. 15:05</span>
+  <span class="ver" id="ver">V.19 ธ.ค. 15:40</span>
   <div class="hd">
     <div><div class="eb" id="eb">SIM LAB</div><h1 id="h1"></h1><p id="hp"></p></div>
     <div class="seg" id="seg" role="tablist" aria-label="เลือก simulator"></div>
@@ -99,12 +99,13 @@ input[type=range]{width:100%;accent-color:var(--a);height:28px}
 <script src="c05-art-1.js"></script>
 <script src="c06-art-1.js"></script>
 <script src="c07-art-1.js"></script>
+<script src="c08-art-1.js"></script>
 <script>
 (function(){
 "use strict";
 const q=new URLSearchParams(location.search);
 const CID=(q.get("c")||"c01").toLowerCase();
-const ACC={c01:"#B0480F",c02:"#0F766E",c03:"#6B4FA0",c04:"#9A5B12",c05:"#2F62AE",c06:"#B03A6A",c07:"#2E7D4F"};
+const ACC={c01:"#B0480F",c02:"#0F766E",c03:"#6B4FA0",c04:"#9A5B12",c05:"#2F62AE",c06:"#B03A6A",c07:"#2E7D4F",c08:"#8B3A8B"};
 document.documentElement.style.setProperty("--a",ACC[CID]||"#B0480F");
 const $=id=>document.getElementById(id);
 const LS={get(k,d){try{const v=localStorage.getItem(k);return v==null?d:JSON.parse(v)}catch(e){return d}},set(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}}};
@@ -722,9 +723,83 @@ items:[["omeprazole","Omeprazole","pp","ล็อก H⁺/K⁺-ATPase","ก่�
 ["ondansetron","Ondansetron","ae","ปิด 5-HT₃","ท้องผูก · QT"],["loperamide","Loperamide","ad","μ agonist ในลำไส้","ห้ามถ่ายเป็นเลือดมีไข้"],["racecadotril","Racecadotril","ad","ปกป้อง enkephalin","ลดน้ำหลั่ง"],
 ["bisacodyl","Bisacodyl","lx","กระตุ้น myenteric plexus","ห้ามพร้อมนม"],["senna","Senna","lx","rhein anthrone","opioid constipation"],["lactulose","Lactulose","lx","osmotic · NH₃ → NH₄⁺","HE"],["macrogol","Macrogol","lx","PEG อุ้มน้ำ","แก๊สน้อย"],
 ["mesalazine","Mesalazine","ib","5-ASA เฉพาะที่","interstitial nephritis"]]}));
+/* ---------- c08 A: เลือกวิธีคุมกำเนิด ---------- */
+SIMS.c08=[];
+SIMS.c08.push({id:"contra",name:"เลือกวิธีคุมกำเนิด",sub:"ตั้งค่าผู้ใช้ แล้วดูว่าวิธีแต่ละแบบเหมาะ ระวัง หรือห้าม (ย่อเพื่อการเรียน)",
+missions:["ไมเกรนมี aura: เลือกวิธีที่ขึ้นสีเขียวเข้ม","ประจำเดือนมามาก: เลือกวิธีที่เหมาะมาก","มีเพศสัมพันธ์ไม่ป้องกันเมื่อ 4 วันก่อน: เปิดดูยาฉุกเฉินที่เลยเวลา"],
+mount(){const st=$("stage");st.innerHTML=`<svg viewBox="0 0 800 500" id="sv"></svg><div class="big" id="pills"></div>`;
+ const sv=$("sv");
+ const D=[["coc","COC (EE + LNG)"],["cocd","COC drospirenone"],["pop","POP (LNG)"],["dmpa","DMPA ฉีด"],["lngiud","LNG-IUD"],["cuiud","Copper IUD"],["lngec","LNG ฉุกเฉิน"],["upa","Ulipristal"]];
+ const TG=[["mig","ไมเกรนมี aura"],["smk","สูบบุหรี่ อายุ 38"],["vte","เคย DVT"],["pp","คลอด 3 สัปดาห์ ให้นม"],["rif","ใช้ rifampicin"],["acne","สิว PCOS"],["hmb","ประจำเดือนมามาก"],["soon","อยากมีบุตรใน 6 เดือน"],["acei","ใช้ enalapril"],["ec4","มีเพศสัมพันธ์ 4 วันก่อน"]];
+ const RU={mig:{coc:[0,"เสี่ยง stroke"],cocd:[0,"เสี่ยง stroke"],pop:[2,"ไม่มี estrogen"],dmpa:[2,"ไม่มี estrogen"],lngiud:[3,"ไม่มี estrogen ทั้งร่างกาย"],cuiud:[3,"ไม่มีฮอร์โมน"]},
+  smk:{coc:[0,"VTE MI"],cocd:[0,"VTE MI"],pop:[2,"ใช้ได้"],lngiud:[3,"ใช้ได้ดี"],cuiud:[3,"ใช้ได้ดี"]},
+  vte:{coc:[0,"VTE ซ้ำ"],cocd:[0,"VTE ซ้ำ"],cuiud:[3,"ไม่มีฮอร์โมน"],dmpa:[1,"ระวัง"]},
+  pp:{coc:[0,"< 6 สัปดาห์ให้นม"],cocd:[0,"< 6 สัปดาห์ให้นม"],pop:[3,"ใช้ได้ขณะให้นม"]},
+  rif:{coc:[0,"ล้มเหลว"],cocd:[0,"ล้มเหลว"],pop:[0,"ล้มเหลว"],dmpa:[2,"ได้ผลอยู่"],cuiud:[3,"ไม่ถูกรบกวน"],lngiud:[2,"ได้ผลอยู่"],lngec:[1,"ต้องใช้ 3 mg"]},
+  acne:{cocd:[3,"ต้าน androgen"],coc:[2,"ช่วยได้"],dmpa:[1,"อาจสิวมากขึ้น"]},
+  hmb:{lngiud:[3,"ตัวเลือกแรก"],coc:[2,"ลดเลือด"],cuiud:[1,"อาจมามากขึ้น"]},
+  soon:{dmpa:[0,"มีบุตรช้าถึง 10 เดือน"],coc:[2,"กลับเร็ว"],cuiud:[2,"กลับทันที"]},
+  acei:{cocd:[1,"K⁺ สูง"]},
+  ec4:{lngec:[0,"เกิน 72 h"],upa:[3,"≤ 120 h"],cuiud:[3,"ใส่ได้ ≤ 5 วัน"]}};
+ const S={d:"coc"};TG.forEach(([k])=>S[k]=false);
+ const R={};D.forEach(([k,n],i)=>{const x=i%2?410:20,y=10+Math.floor(i/2)*120;const g=el("g",{},sv);R[k]={r:el("rect",{x,y,width:370,height:104,rx:16,fill:"#1b2550",stroke:"#2a3570","stroke-width":4},g),d:el("circle",{cx:x+34,cy:y+52,r:14,fill:"#5b6577"},g),n:el("text",{x:x+60,y:y+44,fill:"#fff","font-size":24,"font-weight":700},g),t:el("text",{x:x+60,y:y+80,fill:"#cdd3f5","font-size":22},g)};R[k].n.textContent=n;g.style.cursor="pointer";g.onclick=()=>{S.d=k;sync();draw();};});
+ $("ctl").innerHTML=`<h3>ผู้ใช้</h3><div class="chips" id="tg">${TG.map(([k,l])=>`<button class="chip" data-k="${k}" aria-pressed="false">${l}</button>`).join("")}</div><h3 style="margin-top:12px">วิธี</h3><div class="chips" id="dr">${D.map(([k,n])=>`<button class="chip" data-k="${k}" aria-pressed="${k===S.d}">${n}</button>`).join("")}</div>`;
+ why(`<p><b>ห้าม estrogen</b>: ไมเกรนมี aura · สูบบุหรี่ ≥ 35 · เคย VTE · หลังคลอดให้นม < 6 สัปดาห์ → progestin หรือ IUD · <b>Rifampicin</b> → ยาเม็ดล้มเหลว · <b>ประจำเดือนมามาก</b> → LNG-IUD · <b>อยากมีบุตรเร็ว</b> → เลี่ยง DMPA</p><p class="legend">ย่อเพื่อการเรียน ไม่ใช่แนวทางการรักษา · ไม่ได้ตั้งค่า = สีเทา</p>`,"ที่มา: DRUG CITY Animated · หมวด Reproductive 01–08");
+ function judge(k){const rs=[];TG.forEach(([f])=>{if(!S[f])return;const r=(RU[f]||{})[k];if(r)rs.push(r);});let lv=-1;
+  if(rs.some(r=>r[0]===0))lv=0;else if(rs.some(r=>r[0]===1))lv=1;else if(rs.some(r=>r[0]===3))lv=3;else if(rs.some(r=>r[0]===2))lv=2;return {lv,rs};}
+ const COL={"-1":"#5b6577",0:"#ff6b6b",1:"#ffcf4a",2:"#8fd9b6",3:"#3ddc97"},TXT={"-1":"ใช้ได้ทั่วไป",0:"ห้าม / เลี่ยง",1:"ระวัง",2:"ใช้ได้ดี",3:"เหมาะมาก"};
+ function sync(){$("dr").querySelectorAll(".chip").forEach(x=>x.setAttribute("aria-pressed",String(x.dataset.k===S.d)));}
+ function draw(){D.forEach(([k])=>{const j=judge(k);R[k].d.setAttribute("fill",COL[j.lv]);R[k].t.textContent=TXT[j.lv];R[k].r.setAttribute("stroke",k===S.d?"#ffcf4a":"#2a3570");});
+  const j=judge(S.d),nm=D.find(x=>x[0]===S.d)[1];
+  $("pills").innerHTML=`<span class="pill"><b>${nm}</b> · ${TXT[j.lv]}</span>`+j.rs.map(r=>`<span class="pill ${r[0]===0?"bad":r[0]===1?"warn":"ok"}">${r[1]}</span>`).join("");
+  if(S.mig&&j.lv===3)complete(0);if(S.hmb&&S.d==="lngiud"&&j.lv===3)complete(1);if(S.ec4&&S.d==="lngec"&&j.lv===0)complete(2);}
+ $("tg").onclick=e=>{const b=e.target.closest(".chip");if(!b)return;S[b.dataset.k]=!S[b.dataset.k];b.setAttribute("aria-pressed",String(S[b.dataset.k]));draw();};
+ $("dr").onclick=e=>{const b=e.target.closest(".chip");if(!b)return;S.d=b.dataset.k;sync();draw();};
+ draw();}
+});
+/* ---------- c08 B: PPH ห้องคลอด ---------- */
+SIMS.c08.push({id:"pph",name:"ห้องคลอด: ตกเลือดหลังคลอด",sub:"เลือกโรคของแม่ แล้วให้ยาทีละตัวจนเลือดหยุด (ย่อเพื่อการเรียน)",
+missions:["ไม่มีโรคร่วม: ให้ oxytocin เป็นตัวแรกจนเลือดหยุด","Pre-eclampsia: หยุดเลือดโดยไม่ใช้ ergometrine","หอบหืด: ให้ carboprost แล้วดูคำเตือน"],
+mount(){const st=$("stage");st.innerHTML=`<svg viewBox="0 0 800 500" id="sv"></svg><span class="tag">PPH</span><div class="big" id="pills"></div>`;
+ const sv=$("sv");
+ const t1=el("text",{x:60,y:70,fill:"#cdd3f5","font-size":24},sv);t1.textContent="อัตราเลือดออก";
+ el("rect",{x:60,y:90,width:680,height:44,rx:22,fill:"rgba(255,255,255,.08)"},sv);const bb=el("rect",{x:60,y:90,width:680,height:44,rx:22,fill:"#ff6b6b"},sv);
+ const ut=el("ellipse",{cx:400,cy:290,rx:150,ry:100,fill:"#5A2230",stroke:"#ff8fa3","stroke-width":5},sv);
+ const lg=el("text",{x:400,y:450,fill:"#fff","font-size":28,"font-weight":700,"text-anchor":"middle"},sv);
+ const A=[["oxy","Oxytocin"],["erg","Ergometrine"],["carb","Carboprost"],["miso","Misoprostol"]];
+ const S={c:"none"};let P;function reset(){P={r:100,log:[],warn:""};}reset();
+ $("ctl").innerHTML=`<h3>แม่</h3><div class="chips" id="mc"><button class="chip" data-k="none" aria-pressed="true">ไม่มีโรคร่วม</button><button class="chip" data-k="pe" aria-pressed="false">Pre-eclampsia</button><button class="chip" data-k="as" aria-pressed="false">หอบหืด</button></div><h3 style="margin-top:10px">ให้ยา</h3><div class="chips" id="pa">${A.map(([k,n])=>`<button class="chip" data-k="${k}" aria-pressed="false">${n}</button>`).join("")}<button class="chip" data-k="rs" aria-pressed="false">เริ่มใหม่</button></div>`;
+ why(`<p><b>Oxytocin 10 IU IM</b> คือยาตัวแรก · <b>ergometrine</b> หดหลอดเลือด → ห้ามใน pre-eclampsia ความดันสูง · <b>carboprost</b> (PGF₂α) หดหลอดลม → ห้ามในหอบหืด · misoprostol เป็นทางเลือกเสริม (หมวด 07)</p><p class="legend">ตัวเลขเป็นแบบจำลองเพื่อเห็นลำดับ ไม่ใช่แนวทางการรักษาจริง</p>`,"ที่มา: DRUG CITY Animated · หมวด Reproductive 17–19");
+ function give(k){const used=P.log.filter(x=>x===k).length;
+  if(k==="oxy")P.r-=used?15:50;
+  if(k==="erg"){P.r-=used?10:35;if(S.c==="pe")P.warn="ความดันพุ่ง 190/120 · ห้าม ergometrine";}
+  if(k==="carb"){P.r-=used?10:35;if(S.c==="as")P.warn="หลอดลมตีบ · ห้าม carboprost ในหอบหืด";}
+  if(k==="miso")P.r-=used?5:20;
+  P.r=Math.max(0,P.r);P.log.push(k);draw(k);}
+ function draw(k){bb.setAttribute("width",Math.max(20,P.r/100*680));bb.setAttribute("fill",P.r<=10?"#3ddc97":P.r<=40?"#ffb84d":"#ff6b6b");
+  ut.setAttribute("rx",150-0.8*(100-P.r));ut.setAttribute("ry",100-0.5*(100-P.r));
+  lg.textContent=P.r<=10?"เลือดหยุด · มดลูกหดตัวดี":`เลือดยังออก ${Math.round(P.r)}%`;
+  $("pills").innerHTML=`<span class="pill ${P.r<=10?"ok":"bad"}">เลือดออก <b>${Math.round(P.r)}%</b></span>`+(P.log.length?`<span class="pill">ให้แล้ว ${P.log.map(x=>A.find(a=>a[0]===x)[1]).join(" → ")}</span>`:"")+(P.warn?`<span class="pill bad">${P.warn}</span>`:"");
+  fb(P.warn||(P.r<=10?"เลือดหยุดแล้ว":"เลือกยาถัดไป"),P.warn?false:P.r<=10?true:undefined);
+  if(S.c==="none"&&P.log[0]==="oxy"&&P.r<=10&&!P.warn)complete(0);
+  if(S.c==="pe"&&P.r<=10&&!P.log.includes("erg"))complete(1);
+  if(S.c==="as"&&k==="carb")complete(2);}
+ $("pa").onclick=e=>{const b=e.target.closest(".chip");if(!b)return;if(b.dataset.k==="rs"){reset();draw();return;}give(b.dataset.k);};
+ $("mc").onclick=e=>{const b=e.target.closest(".chip");if(!b)return;S.c=b.dataset.k;$("mc").querySelectorAll(".chip").forEach(x=>x.setAttribute("aria-pressed",String(x===b)));reset();draw();};
+ draw();}
+});
+SIMS.c08.push(sortSim({src:"หมวด Reproductive",why:`<p>จัดกลุ่มตาม<b>ตำแหน่งบนแกน HPO</b>: คุมกำเนิด (estrogen · progestin · ฉุกเฉิน) · กระตุ้นการตกไข่ · ผู้ชาย (testosterone · 5α-reductase) · ต่อมใต้สมองส่วนหลัง (desmopressin · oxytocin) · มดลูกหลังคลอด · prolactin · คำลงท้ายช่วยได้ เช่น <b>-gestrel</b> = progestin · <b>-trozole</b> = aromatase inhibitor · <b>-steride</b> = 5α-reductase</p><p class="legend">กับดัก: letrozole ใช้ทั้งมะเร็งเต้านมและกระตุ้นการตกไข่ · bromocriptine เป็น ergot แม้ไม่ขึ้นต้น ergo-</p>`,
+groups:[["es","Estrogen · COC","#B03A6A","E"],["pg","Progestin","#6B4FA0","P"],["ec","ยาคุมฉุกเฉิน","#9A5B12","C"],["ov","กระตุ้นการตกไข่","#2E7D4F","O"],["ma","ผู้ชาย","#2F62AE","M"],["pp","ต่อมใต้สมองส่วนหลัง","#0F766E","V"],["ut","บีบมดลูก","#C0392B","U"],["pr","Prolactin","#3D5A80","R"]],
+items:[["ethinylestradiol","Ethinylestradiol","es","กด FSH","VTE"],["coc","Combined OC","es","EE + progestin","ลืม ≥ 2 เม็ด ถุงยาง 7 วัน"],["drospirenone","Drospirenone","pg","progestin จาก spironolactone","K⁺ สูง"],
+["levonorgestrel","Levonorgestrel","pg","มูกข้น กั้น LH","LNG-IUD ประจำเดือนมามาก"],["norethisterone","Norethisterone","pg","19-nor progestin","เลื่อนประจำเดือน"],["medroxyprogesterone","Medroxyprogesterone","pg","depot progestin","มวลกระดูกลด"],
+["lng_ec","LNG ฉุกเฉิน","ec","เลื่อน LH surge","≤ 72 h"],["ulipristal","Ulipristal","ec","SPRM","≤ 120 h · รอ 5 วัน"],
+["clomiphene","Clomiphene","ov","ปิด ER ที่ hypothalamus","ตาพร่าหยุดยา"],["letrozole","Letrozole","ov","aromatase inhibitor","ดีกว่าใน PCOS"],["hcg","hCG","ov","แทน LH surge","ตรวจครรภ์บวกลวง"],["follitropin","Follitropin alfa","ov","FSH สังเคราะห์","OHSS"],
+["testosterone","Testosterone","ma","androgen receptor","Hct สูง · อสุจิลด"],["finasteride","Finasteride","ma","5α-reductase type II","PSA × 2"],["dutasteride","Dutasteride","ma","5α-reductase I + II","รอ 6 เดือนก่อนบริจาคเลือด"],
+["desmopressin","Desmopressin","pp","V₂ agonist","Na⁺ ต่ำ"],["oxytocin","Oxytocin","ut","มดลูกบีบ","ยาตัวแรก PPH"],["ergometrine","Ergometrine","ut","ergot · หลอดเลือดหด","ห้าม pre-eclampsia"],["carboprost","Carboprost","ut","PGF₂α","ห้ามหอบหืด"],
+["bromocriptine","Bromocriptine","pr","D₂ agonist","ห้ามหยุดน้ำนม"]]}));
 /* ================= shell ================= */
 const sims=SIMS[CID]||SIMS.c01;
-const TT={c01:"หมวด 01 · MSK",c02:"หมวด 02 · Infection",c03:"หมวด 03 · Psychiatry",c04:"หมวด 04 · Endocrine",c05:"หมวด 05 · Respiratory",c06:"หมวด 06 · Cardiovascular",c07:"หมวด 07 · Gastrointestinal"};
+const TT={c01:"หมวด 01 · MSK",c02:"หมวด 02 · Infection",c03:"หมวด 03 · Psychiatry",c04:"หมวด 04 · Endocrine",c05:"หมวด 05 · Respiratory",c06:"หมวด 06 · Cardiovascular",c07:"หมวด 07 · Gastrointestinal",c08:"หมวด 08 · Reproductive"};
 $("eb").textContent="SIM LAB · "+(TT[CID]||"");
 const seg=$("seg");seg.innerHTML=sims.map((s,i)=>`<button type="button" role="tab" data-i="${i}">${s.name}</button>`).join("");
 function open(i){stop();curSim=sims[i];LS.set("dcity-sim-last-"+CID,i);seg.querySelectorAll("button").forEach((b,k)=>b.setAttribute("aria-selected",String(k===i)));$("h1").textContent=curSim.name;$("hp").textContent=curSim.sub;fb("");$("pillbox").innerHTML="";curSim.mount();const pl=$("pills");if(pl)$("pillbox").appendChild(pl);renderMissions();
