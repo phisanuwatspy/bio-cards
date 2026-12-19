@@ -78,7 +78,7 @@ input[type=range]{width:100%;accent-color:var(--a);height:28px}
 </head>
 <body>
 <div class="wrap">
-  <span class="ver" id="ver">V.19 ธ.ค. 17:06</span>
+  <span class="ver" id="ver">V.19 ธ.ค. 17:22</span>
   <div class="hd">
     <div><div class="eb" id="eb">SIM LAB</div><h1 id="h1"></h1><p id="hp"></p></div>
     <div class="seg" id="seg" role="tablist" aria-label="เลือก simulator"></div>
@@ -104,12 +104,13 @@ input[type=range]{width:100%;accent-color:var(--a);height:28px}
 <script src="c10-art-1.js"></script>
 <script src="c11-art-1.js"></script>
 <script src="c12-art-1.js"></script>
+<script src="c13-art-1.js"></script>
 <script>
 (function(){
 "use strict";
 const q=new URLSearchParams(location.search);
 const CID=(q.get("c")||"c01").toLowerCase();
-const ACC={c01:"#B0480F",c02:"#0F766E",c03:"#6B4FA0",c04:"#9A5B12",c05:"#2F62AE",c06:"#B03A6A",c07:"#2E7D4F",c08:"#8B3A8B",c09:"#7A5C00",c10:"#1F6F8B",c11:"#3E5C76",c12:"#B4232F"};
+const ACC={c01:"#B0480F",c02:"#0F766E",c03:"#6B4FA0",c04:"#9A5B12",c05:"#2F62AE",c06:"#B03A6A",c07:"#2E7D4F",c08:"#8B3A8B",c09:"#7A5C00",c10:"#1F6F8B",c11:"#3E5C76",c12:"#B4232F",c13:"#5A6B1E"};
 document.documentElement.style.setProperty("--a",ACC[CID]||"#B0480F");
 const $=id=>document.getElementById(id);
 const LS={get(k,d){try{const v=localStorage.getItem(k);return v==null?d:JSON.parse(v)}catch(e){return d}},set(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}}};
@@ -1084,9 +1085,76 @@ items:[["epinephrine","Epinephrine","ca","α + β","arrest 1 mg IV"],["norepinep
 ["nac","N-acetylcysteine","tx","glutathione","ภายใน 8 h"],["fomepizole","Fomepizole","tx","ยับยั้ง ADH","methanol"],["ethanol_c","Ethanol","tx","แย่งจับ ADH","ห้ามคู่ metronidazole"],
 ["mgso4","Magnesium sulfate","el","Ca²⁺ antagonist","eclampsia"],["ca_gluconate","Calcium gluconate","el","ปกป้องหัวใจ","ไม่ลด K⁺"],["nahco3","Sodium bicarbonate","el","บัฟเฟอร์ Na⁺","TCA QRS กว้าง"],
 ["insulin_dex","Insulin-dextrose","kg","Na⁺/K⁺-ATPase","น้ำตาลต่ำ"],["salbutamol","Salbutamol","kg","β₂","10–20 mg พ่น"],["dextrose50","Dextrose 50%","kg","glucose","thiamine ก่อน"]]}));
+SIMS.c13=[];
+SIMS.c13.push({id:"uro",name:"เลือกยาระบบปัสสาวะตามผู้ป่วย",sub:"ตั้งค่าผู้ป่วย แล้วดูว่ายาแต่ละตัวเหมาะ ระวัง หรือห้าม (ย่อเพื่อการเรียน)",
+missions:["BPH + ED: เลือกยาที่ขึ้นสีเขียวเข้ม","ใช้ nitrate + ED: เปิดดูว่า tadalafil ถูกห้าม","อายุ 82 สมองเสื่อม มี OAB: เลือกยาที่ขึ้นสีเขียวเข้ม"],
+mount(){const st=$("stage");st.innerHTML=`<svg viewBox="0 0 800 500" id="sv"></svg><div class="big" id="pills"></div>`;
+ const sv=$("sv");
+ const D=[["tam","Tamsulosin"],["sil","Silodosin"],["dox","Doxazosin"],["fin","Finasteride"],["tad","Tadalafil 5 mg"],["oxy","Oxybutynin"],["mir","Mirabegron"],["des","Desmopressin"]];
+ const TG=[["htn","ความดันสูง"],["orth","ความดันตกเมื่อลุก"],["cat","จะผ่าตัดต้อกระจก"],["big","ต่อมใหญ่ 60 mL"],["ed","ED ร่วม"],["nitr","ใช้ nitrate"],["eld","อายุ 82 สมองเสื่อม"],["glau","ต้อหินมุมปิด"],["uhtn","ความดัน 185/115 ไม่คุม"],["ret","ปัสสาวะคั่ง"],["noc","ปัสสาวะกลางคืนมาก"],["na","Na⁺ 131"]];
+ const RU={htn:{dox:[3,"ลดความดันด้วย"],tam:[2,"ใช้ได้"],sil:[2,"ใช้ได้"]},
+  orth:{dox:[0,"หน้ามืดล้ม"],sil:[3,"ความดันลดน้อยสุด"],tam:[1,"ระวัง"],tad:[1,"ระวัง"]},
+  cat:{tam:[1,"IFIS แจ้งจักษุแพทย์"],sil:[1,"IFIS"],dox:[1,"IFIS"]},
+  big:{fin:[3,"ลดขนาดต่อม"],tam:[2,"คู่ 5ARI"]},
+  ed:{tad:[3,"ช่วยทั้ง BPH และ ED"],fin:[1,"ED แย่ลง"],sil:[1,"หลั่งผิดปกติ"]},
+  nitr:{tad:[0,"ความดันตกรุนแรง"]},
+  eld:{oxy:[0,"สับสน"],mir:[3,"ไม่สับสน"],des:[1,"Na⁺ ต่ำ"]},
+  glau:{oxy:[0,"ต้อหินกำเริบ"],mir:[2,"ใช้ได้"]},
+  uhtn:{mir:[0,"ความดันขึ้นอีก"],dox:[2,"ช่วยความดัน"]},
+  ret:{oxy:[0,"คั่งมากขึ้น"],mir:[1,"ระวัง"],tam:[2,"ช่วยปัสสาวะออก"]},
+  noc:{des:[3,"ลดปัสสาวะกลางคืน"]},na:{des:[0,"Na⁺ ต่ำลงอีก"]}};
+ const S={d:"tam"};TG.forEach(([k])=>S[k]=false);
+ const R={};D.forEach(([k,n],i)=>{const x=i%2?410:20,y=10+Math.floor(i/2)*120;const g=el("g",{},sv);R[k]={r:el("rect",{x,y,width:370,height:104,rx:16,fill:"#1b2550",stroke:"#2a3570","stroke-width":4},g),d:el("circle",{cx:x+34,cy:y+52,r:14,fill:"#5b6577"},g),n:el("text",{x:x+60,y:y+44,fill:"#fff","font-size":24,"font-weight":700},g),t:el("text",{x:x+60,y:y+80,fill:"#cdd3f5","font-size":22},g)};R[k].n.textContent=n;g.style.cursor="pointer";g.onclick=()=>{S.d=k;sync();draw();};});
+ $("ctl").innerHTML=`<h3>ผู้ป่วย</h3><div class="chips" id="tg">${TG.map(([k,l])=>`<button class="chip" data-k="${k}" aria-pressed="false">${l}</button>`).join("")}</div><h3 style="margin-top:12px">ยา</h3><div class="chips" id="dr">${D.map(([k,n])=>`<button class="chip" data-k="${k}" aria-pressed="${k===S.d}">${n}</button>`).join("")}</div>`;
+ why(`<p><b>BPH + ความดันสูง</b> → doxazosin · <b>ความดันตกเมื่อลุก</b> → silodosin · <b>ต่อมใหญ่</b> → + 5ARI · <b>BPH + ED</b> → tadalafil 5 mg (ห้ามคู่ nitrate) · <b>OAB ผู้สูงอายุ</b> → β₃ agonist · <b>ความดันไม่คุม</b> → เลี่ยง mirabegron · <b>Na⁺ ต่ำ</b> → ห้าม desmopressin</p><p class="legend">ย่อเพื่อการเรียน ไม่ใช่แนวทางการรักษา · ไม่ได้ตั้งค่า = สีเทา</p>`,"ที่มา: DRUG CITY Animated · หมวด Urology 01–17");
+ function judge(k){const rs=[];TG.forEach(([f])=>{if(!S[f])return;const r=(RU[f]||{})[k];if(r)rs.push(r);});let lv=-1;
+  if(rs.some(r=>r[0]===0))lv=0;else if(rs.some(r=>r[0]===1))lv=1;else if(rs.some(r=>r[0]===3))lv=3;else if(rs.some(r=>r[0]===2))lv=2;return {lv,rs};}
+ const COL={"-1":"#5b6577",0:"#ff6b6b",1:"#ffcf4a",2:"#8fd9b6",3:"#3ddc97"},TXT={"-1":"ใช้ได้ทั่วไป",0:"ห้าม / เลี่ยง",1:"ระวัง",2:"ใช้ได้ดี",3:"เหมาะมาก"};
+ function sync(){$("dr").querySelectorAll(".chip").forEach(x=>x.setAttribute("aria-pressed",String(x.dataset.k===S.d)));}
+ function draw(){D.forEach(([k])=>{const j=judge(k);R[k].d.setAttribute("fill",COL[j.lv]);R[k].t.textContent=TXT[j.lv];R[k].r.setAttribute("stroke",k===S.d?"#ffcf4a":"#2a3570");});
+  const j=judge(S.d),nm=D.find(x=>x[0]===S.d)[1];
+  $("pills").innerHTML=`<span class="pill"><b>${nm}</b> · ${TXT[j.lv]}</span>`+j.rs.map(r=>`<span class="pill ${r[0]===0?"bad":r[0]===1?"warn":"ok"}">${r[1]}</span>`).join("");
+  if(S.ed&&S.d==="tad"&&j.lv===3)complete(0);if(S.nitr&&S.ed&&S.d==="tad"&&j.lv===0)complete(1);if(S.eld&&S.d==="mir"&&j.lv===3)complete(2);}
+ $("tg").onclick=e=>{const b=e.target.closest(".chip");if(!b)return;S[b.dataset.k]=!S[b.dataset.k];b.setAttribute("aria-pressed",String(S[b.dataset.k]));draw();};
+ $("dr").onclick=e=>{const b=e.target.closest(".chip");if(!b)return;S.d=b.dataset.k;sync();draw();};
+ draw();}
+});
+/* ---------- c13 B: BPH 12 months ---------- */
+SIMS.c13.push({id:"bph",name:"12 เดือนของ BPH",sub:"เลือก α-blocker และหรือ 5ARI แล้วดูคะแนนอาการและขนาดต่อมตลอด 12 เดือน (แบบจำลอง)",
+missions:["α-blocker เดี่ยว: ดูว่าที่ 12 เดือนต่อมยังใหญ่เท่าเดิม","5ARI เดี่ยว: ดูว่าที่ 1 เดือนอาการแทบไม่เปลี่ยน","ใช้คู่กัน: ที่ 12 เดือน คะแนน ≤ 12 และต่อม ≤ 80%"],
+mount(){const st=$("stage");st.innerHTML=`<svg viewBox="0 0 800 500" id="sv"></svg><span class="tag">IPSS</span><div class="big" id="pills"></div>`;
+ const sv=$("sv"),X0=80,X1=740,Y0=330,Y1=60,xs=m=>X0+m/12*(X1-X0),ys=v=>Y0-v/30*(Y0-Y1);
+ const tt=el("text",{x:X0,y:40,fill:"#cdd3f5","font-size":20},sv);tt.textContent="คะแนนอาการ (IPSS · ยิ่งต่ำยิ่งดี)";
+ el("line",{x1:X0,y1:Y0,x2:X1,y2:Y0,stroke:"rgba(255,255,255,.35)","stroke-width":2},sv);for(let m=0;m<=12;m+=3){const t=el("text",{x:xs(m),y:Y0+28,fill:"#cdd3f5","font-size":18,"text-anchor":"middle"},sv);t.textContent=m+" ด.";}
+ [8,20].forEach(v=>{el("line",{x1:X0,y1:ys(v),x2:X1,y2:ys(v),stroke:"rgba(255,255,255,.2)","stroke-dasharray":"6 6"},sv);const t=el("text",{x:X0-8,y:ys(v)+6,fill:"#cdd3f5","font-size":16,"text-anchor":"end"},sv);t.textContent=v;});
+ const line=el("path",{d:"",stroke:"#ffcf4a","stroke-width":4,fill:"none"},sv),dot=el("circle",{cx:X0,cy:Y0,r:10,fill:"#3ddc97",stroke:"#0F1E33","stroke-width":3},sv);
+ const vt=el("text",{x:X0,y:400,fill:"#cdd3f5","font-size":20},sv);vt.textContent="ขนาดต่อม";el("rect",{x:200,y:382,width:540,height:28,rx:14,fill:"rgba(255,255,255,.08)"},sv);const vb=el("rect",{x:200,y:382,width:540,height:28,rx:14,fill:"#c97ba0"},sv);
+ const S={a:false,f:false,m:6};
+ $("ctl").innerHTML=`<h3>ยา</h3><div class="chips" id="dr"><button class="chip" data-k="a" aria-pressed="false">α-blocker (tamsulosin)</button><button class="chip" data-k="f" aria-pressed="false">5ARI (dutasteride)</button></div><div class="sl"><label for="mo">ดูที่เดือน</label><input type="range" id="mo" min="0" max="12" step="1" value="6"><output id="mov"></output></div>`;
+ why(`<p><b>α-blocker</b> คลายกล้ามเรียบ → อาการดีขึ้นในไม่กี่วัน แต่<b>ต่อมไม่เล็กลง</b> · <b>5ARI</b> ลด DHT → ต่อมเล็กลง 20–30% แต่<b>ต้องรอ 6–12 เดือน</b> · ต่อมใหญ่ใช้<b>คู่กัน</b></p><p class="legend">แบบจำลองเพื่อเห็นแนวโน้ม · ตัวเลขโดยประมาณ</p>`,"ที่มา: DRUG CITY Animated · หมวด Urology 01 · 07–08");
+ const sc=m=>22-(S.a&&m>0?6:0)-(S.f?5*Math.min(1,m/9):0),vol=m=>100-(S.f?25*Math.min(1,m/9):0);
+ function draw(){$("mov").textContent=S.m+" เดือน";let d="";for(let m=0;m<=12.001;m+=0.25)d+=(m?"L":"M")+xs(m).toFixed(1)+" "+ys(sc(m)).toFixed(1);line.setAttribute("d",d);
+  dot.setAttribute("cx",xs(S.m));dot.setAttribute("cy",ys(sc(S.m)));const v=vol(S.m);vb.setAttribute("width",540*v/100);
+  $("pills").innerHTML=`<span class="pill">คะแนน <b>${sc(S.m).toFixed(1)}</b></span><span class="pill">ต่อม <b>${Math.round(v)}%</b></span><span class="pill">${S.a&&S.f?"ใช้คู่กัน":S.a?"α-blocker เดี่ยว":S.f?"5ARI เดี่ยว":"ยังไม่รักษา"}</span>`;
+  fb(S.f&&!S.a&&S.m<6?"5ARI ยังไม่ออกฤทธิ์เต็ม":S.a&&!S.f&&S.m>=6?"อาการดีขึ้น แต่ต่อมไม่เล็กลง":"ดูแนวโน้มตามเดือน");
+  if(S.a&&!S.f&&S.m===12&&vol(12)===100)complete(0);if(S.f&&!S.a&&S.m===1&&22-sc(1)<3)complete(1);if(S.a&&S.f&&S.m===12&&sc(12)<=12&&vol(12)<=80)complete(2);}
+ $("dr").onclick=e=>{const b=e.target.closest(".chip");if(!b)return;S[b.dataset.k]=!S[b.dataset.k];b.setAttribute("aria-pressed",String(S[b.dataset.k]));draw();};
+ $("mo").oninput=e=>{S.m=+e.target.value;draw();};
+ draw();}
+});
+SIMS.c13.push(sortSim({src:"หมวด Urology",why:`<p>จัดกลุ่มตาม<b>ปัญหาที่แก้</b>: α₁A blocker · α₁ ไม่เลือก · 5ARI · ED · antimuscarinic · β₃ · ปัสสาวะกลางคืน · นิ่วและเมือก · คำลงท้ายช่วยได้ เช่น <b>-osin</b> = α₁ blocker · <b>-steride</b> = 5ARI · <b>-afil</b> = PDE5 · <b>-begron</b> = β₃</p><p class="legend">กับดัก: tamsulosin ใช้ทั้ง BPH และนิ่ว · tadalafil ใช้ทั้ง ED และ BPH</p>`,
+groups:[["as","α₁A blocker","#2F62AE","S"],["an","α₁ ไม่เลือก","#6B4FA0","N"],["ar","5ARI","#9A5B12","R"],["ed","ED","#B03A6A","E"],["am","Antimuscarinic","#B4232F","M"],["b3","β₃ agonist","#2E7D4F","B"],["nc","ปัสสาวะกลางคืน","#0F766E","D"],["st","นิ่ว · เมือก","#5A6B1E","K"]],
+items:[["tamsulosin","Tamsulosin","as","α₁A","IFIS"],["tamsulosin_stone","Tamsulosin (นิ่ว)","as","คลายท่อไต","5–10 mm"],["silodosin","Silodosin","as","α₁A ~160 เท่า","ไม่มีน้ำอสุจิ"],["alfuzosin","Alfuzosin","as","สะสมในต่อม","ลองถอดสาย"],
+["doxazosin","Doxazosin","an","α₁ ทั้งตัว","เป็นลมขนาดแรก"],["terazosin","Terazosin","an","quinazoline","ขาดยาไต่ใหม่"],
+["finasteride","Finasteride","ar","type II","PSA × 2"],["dutasteride","Dutasteride","ar","type I + II","หญิงตั้งครรภ์ห้ามจับ"],
+["sildenafil","Sildenafil","ed","PDE5","มองสีฟ้า"],["tadalafil","Tadalafil","ed","PDE5 ยาว","nitrate 48 h"],["alprostadil","Alprostadil","ed","PGE₁ → cAMP","priapism"],
+["oxybutynin","Oxybutynin","am","M₃ ผ่าน BBB","สับสน"],["solifenacin","Solifenacin","am","M₃","วันละครั้ง"],["tolterodine","Tolterodine","am","CYP2D6","5-HMT"],["fesoterodine","Fesoterodine","am","esterase","5-HMT"],
+["mirabegron","Mirabegron","b3","β₃","ความดันขึ้น"],["vibegron","Vibegron","b3","β₃","75 mg"],
+["desmopressin","Desmopressin","nc","V₂","Na⁺ ต่ำ"],
+["k_citrate","Potassium citrate","st","จับ Ca²⁺","K⁺ สูง"],["nac_bladder","NAC ล้างกระเพาะ","st","ตัด disulfide","neobladder"]]}));
 /* ================= shell ================= */
 const sims=SIMS[CID]||SIMS.c01;
-const TT={c01:"หมวด 01 · MSK",c02:"หมวด 02 · Infection",c03:"หมวด 03 · Psychiatry",c04:"หมวด 04 · Endocrine",c05:"หมวด 05 · Respiratory",c06:"หมวด 06 · Cardiovascular",c07:"หมวด 07 · Gastrointestinal",c08:"หมวด 08 · Reproductive",c09:"หมวด 09 · Steroids",c10:"หมวด 10 · Neurology",c11:"หมวด 11 · Eye",c12:"หมวด 12 · Emergency"};
+const TT={c01:"หมวด 01 · MSK",c02:"หมวด 02 · Infection",c03:"หมวด 03 · Psychiatry",c04:"หมวด 04 · Endocrine",c05:"หมวด 05 · Respiratory",c06:"หมวด 06 · Cardiovascular",c07:"หมวด 07 · Gastrointestinal",c08:"หมวด 08 · Reproductive",c09:"หมวด 09 · Steroids",c10:"หมวด 10 · Neurology",c11:"หมวด 11 · Eye",c12:"หมวด 12 · Emergency",c13:"หมวด 13 · Urology"};
 $("eb").textContent="SIM LAB · "+(TT[CID]||"");
 const seg=$("seg");seg.innerHTML=sims.map((s,i)=>`<button type="button" role="tab" data-i="${i}">${s.name}</button>`).join("");
 function open(i){stop();curSim=sims[i];LS.set("dcity-sim-last-"+CID,i);seg.querySelectorAll("button").forEach((b,k)=>b.setAttribute("aria-selected",String(k===i)));$("h1").textContent=curSim.name;$("hp").textContent=curSim.sub;fb("");$("pillbox").innerHTML="";curSim.mount();const pl=$("pills");if(pl)$("pillbox").appendChild(pl);renderMissions();

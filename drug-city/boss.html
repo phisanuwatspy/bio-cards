@@ -78,7 +78,7 @@ canvas.cf{position:fixed;inset:0;pointer-events:none;z-index:40}
 <body>
 <div class="flash" id="flash"></div>
 <div class="wrap">
-  <span class="ver">V.19 ธ.ค. 17:06</span>
+  <span class="ver">V.19 ธ.ค. 17:22</span>
   <div class="arena" id="arena">
     <div class="top"><div class="bn"><small id="bk">BOSS</small><span id="bname"></span></div><div class="hp" aria-label="HP บอส"><i id="hpi"></i><b id="hpb"></b></div></div>
     <div class="stagebox" id="sb"><svg class="boss" id="boss" viewBox="0 0 240 220" aria-hidden="true"></svg></div>
@@ -94,7 +94,7 @@ canvas.cf{position:fixed;inset:0;pointer-events:none;z-index:40}
 (function(){
 "use strict";
 const q=new URLSearchParams(location.search),CID=(q.get("c")||"c01").toLowerCase();
-const ACC={c01:"#B0480F",c02:"#0F766E",c03:"#6B4FA0",c04:"#9A5B12",c05:"#2F62AE",c06:"#B03A6A",c07:"#2E7D4F",c08:"#8B3A8B",c09:"#7A5C00",c10:"#1F6F8B",c11:"#3E5C76",c12:"#B4232F"};
+const ACC={c01:"#B0480F",c02:"#0F766E",c03:"#6B4FA0",c04:"#9A5B12",c05:"#2F62AE",c06:"#B03A6A",c07:"#2E7D4F",c08:"#8B3A8B",c09:"#7A5C00",c10:"#1F6F8B",c11:"#3E5C76",c12:"#B4232F",c13:"#5A6B1E"};
 document.documentElement.style.setProperty("--a",ACC[CID]||"#B0480F");
 const $=id=>document.getElementById(id);
 const LS={get(k,d){try{const v=localStorage.getItem(k);return v==null?d:JSON.parse(v)}catch(e){return d}},set(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}}};
@@ -131,7 +131,10 @@ c11:{n:"Pressure Cyclops",t:"ยักษ์ตาเดียวที่คว
 c12:{n:"Code Red Golem",t:"ยักษ์สัญญาณเตือนที่ทำให้หัวใจทุกดวงหยุดเต้น",svg:`<g stroke="#141a36" stroke-width="5" stroke-linejoin="round"><rect x="50" y="130" width="140" height="90" rx="18" fill="#ff8a8a"/><rect x="60" y="30" width="120" height="104" rx="22" fill="#ffb3b3"/></g>
 <path d="M70 82 h22 l8 -18 l10 34 l8 -16 h32" fill="none" stroke="#B4232F" stroke-width="5" stroke-linejoin="round"/>
 <circle cx="95" cy="58" r="7" fill="#141a36"/><circle cx="145" cy="58" r="7" fill="#141a36"/><path d="M100 112 Q120 102 140 112" stroke="#141a36" stroke-width="4" fill="none"/>
-<g fill="#fff" stroke="#141a36" stroke-width="3"><rect x="105" y="150" width="30" height="50" rx="6"/></g><path d="M120 160v30M105 175h30" stroke="#B4232F" stroke-width="6"/>`}};
+<g fill="#fff" stroke="#141a36" stroke-width="3"><rect x="105" y="150" width="30" height="50" rx="6"/></g><path d="M120 160v30M105 175h30" stroke="#B4232F" stroke-width="6"/>`},
+c13:{n:"Bladder Blob",t:"ก้อนวุ้นลูกโป่งที่บีบเองไม่หยุด",svg:`<g stroke="#141a36" stroke-width="5" stroke-linejoin="round"><path d="M40 160 Q30 60 120 50 Q210 60 200 160 Q190 220 120 220 Q50 220 40 160 Z" fill="#c8dc6e"/><path d="M105 218 v20 h30 v-20" fill="#9fb34a"/></g>
+<circle cx="95" cy="120" r="9" fill="#141a36"/><circle cx="145" cy="120" r="9" fill="#141a36"/><path d="M98 160 Q120 148 142 160" stroke="#141a36" stroke-width="4" fill="none"/>
+<g fill="#7fb8ff" stroke="#141a36" stroke-width="3"><path d="M60 40 q8 -16 16 0 q-8 12 -16 0z"/><path d="M168 36 q8 -16 16 0 q-8 12 -16 0z"/><path d="M200 90 q8 -16 16 0 q-8 12 -16 0z"/></g>`}};
 const B=BOSS[CID]||BOSS.c01;
 const face=`<g><ellipse cx="92" cy="105" rx="17" ry="20" fill="#fff" stroke="#141a36" stroke-width="4"/><ellipse cx="148" cy="105" rx="17" ry="20" fill="#fff" stroke="#141a36" stroke-width="4"/><circle id="p1" cx="96" cy="110" r="8" fill="#141a36"/><circle id="p2" cx="152" cy="110" r="8" fill="#141a36"/><path d="M76 82 L106 92M164 82 L134 92" stroke="#141a36" stroke-width="6" stroke-linecap="round"/><path id="mouth" d="M95 150 Q120 135 145 150" stroke="#141a36" stroke-width="6" fill="none" stroke-linecap="round"/></g>`;
 $("boss").innerHTML=B.svg+face;$("bname").textContent=B.n;$("bk").textContent="BOSS · หมวด "+CID.slice(1);

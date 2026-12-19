@@ -279,7 +279,7 @@ button,.chip,.tab{transition:filter .12s,background .25s,border-color .25s,color
 <div class="wrap">
   <header class="top">
     <div>
-      <p class="eyebrow">แผนที่รวม · หมวด 01–12</p>
+      <p class="eyebrow">แผนที่รวม · หมวด 01–13</p>
       <h1>ยาข้ามหมวดที่เกี่ยวกัน <em>TPAT1 เชื่อมโยง</em></h1>
     </div>
     <ul class="legend" aria-label="ความหมายของสัญลักษณ์"><li class="lg cause"><svg class="ico cause" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M12 5l7 7-7 7"/></svg><b>ทำให้เกิด</b></li><li class="lg part"><svg class="ico part" viewBox="0 0 24 24" aria-hidden="true"><path d="M2 12h3.5M8 12h3.5M17.5 12m-3.6 0a3.6 3.6 0 1 0 7.2 0a3.6 3.6 0 1 0-7.2 0"/></svg><b>ประกอบด้วย</b></li><li class="lg inhib"><svg class="ico inhib" viewBox="0 0 24 24" aria-hidden="true"><path d="M2 12a10 10 0 1 0 20 0a10 10 0 1 0-20 0M4.9 4.9l14.2 14.2"/></svg><b>ยับยั้ง</b></li><li class="lg pair"><svg class="ico pair" viewBox="0 0 24 24" aria-hidden="true"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"/></svg><b>จับคู่กับ</b></li></ul>
@@ -601,6 +601,24 @@ function b13(){
   E("nac","nq","inhib","",3,{"d":350});
 }
 
+function b14(){
+  N("bp",480,330,"ความดันตกรุนแรง",{"s":1,"kind":"key"});
+  N("si",150,330,"Sildenafil · tadalafil",{"s":1,"sub":"13","d":150});
+  N("nt",830,330,"Nitrate",{"s":1,"sub":"06","d":250});
+  E("si","bp","cause","",1,{"d":300});
+  E("nt","bp","cause","",1,{"d":350});
+  N("tm",830,540,"Tamsulosin",{"s":2,"sub":"13"});
+  E("tm","bp","cause","เสริม",2,{"d":200});
+  N("na",480,110,"Na⁺ ต่ำ",{"s":3,"kind":"key"});
+  N("dm",150,110,"Desmopressin",{"s":3,"sub":"13","d":150});
+  N("ss",830,110,"SSRI",{"s":3,"sub":"03","d":250});
+  E("dm","na","cause","",3,{"d":300});
+  E("ss","na","cause","",3,{"d":350});
+  N("ox",150,540,"Oxybutynin",{"s":4,"sub":"13"});
+  N("dn",480,540,"Donepezil",{"s":4,"sub":"10","d":150});
+  E("ox","dn","inhib","หักล้าง",4,{"d":250});
+}
+
 
 const CH=[
  {tab:"CYP ข้ามหมวด",kick:"1 · ยาตีกันผ่านตับ",build:b1,steps:[
@@ -670,7 +688,12 @@ const CH=[
  {tab:"ฉุกเฉิน × หมวดอื่น",kick:"13 · หมวด 12 กับ 01 06",build:b13,steps:[
   {t:"Opioid",p:"morphine tramadol (01) กดการหายใจ · naloxone แก้",c:["Morphine · tramadol","→","กดการหายใจ","◆","Naloxone","⊣","กดการหายใจ"]},
   {t:"Amiodarone",p:"เพิ่ม warfarin และ digoxin (06) → ลดครึ่ง",c:["Amiodarone","→","Warfarin","◆","Amiodarone","→","Digoxin"]},
-  {t:"Paracetamol",p:"paracetamol (01) เกินขนาด → NAPQI · NAC แก้",c:["Paracetamol เกินขนาด","→","NAPQI ทำลายตับ","◆","NAC","⊣","NAPQI ทำลายตับ"]}]}];
+  {t:"Paracetamol",p:"paracetamol (01) เกินขนาด → NAPQI · NAC แก้",c:["Paracetamol เกินขนาด","→","NAPQI ทำลายตับ","◆","NAC","⊣","NAPQI ทำลายตับ"]}]},
+ {tab:"ปัสสาวะ × หมวดอื่น",kick:"14 · หมวด 13 กับ 03 06 10",build:b14,steps:[
+  {t:"Nitrate",p:"PDE5 inhibitor (13) + nitrate (06) → ความดันตกรุนแรง",c:["Sildenafil · tadalafil","→","ความดันตกรุนแรง","◆","Nitrate","→","ความดันตกรุนแรง"]},
+  {t:"α-blocker",p:"tamsulosin เสริมความดันตก",c:["Tamsulosin","→","ความดันตกรุนแรง"]},
+  {t:"Na⁺",p:"desmopressin (13) + SSRI (03) → Na⁺ ต่ำ",c:["Desmopressin","→","Na⁺ ต่ำ","◆","SSRI","→","Na⁺ ต่ำ"]},
+  {t:"Anticholinergic",p:"oxybutynin หักล้าง donepezil (10)",c:["Oxybutynin","⊣","Donepezil"]}]}];
 
 
 /* ---------- player ---------- */
@@ -781,7 +804,8 @@ const PA=[
  ["Ritonavir", "Cushing's", 0, "+ fluticasone"],
  ["Metoclopramide", "Levodopa", 2, "ปิด D₂"],
  ["Topiramate", "Angle-closure", 0, "ADR ตา"],
- ["Amiodarone", "Warfarin", 0, "INR สูง"]];
+ ["Amiodarone", "Warfarin", 0, "INR สูง"],
+ ["Oxybutynin", "Donepezil", 2, "หักล้าง"]];
 const PB=[
  ["ยาหมวด 02 ตัวใดทำให้ colchicine (หมวด 01) เป็นพิษ", ["Clarithromycin", "Amoxicillin", "Doxycycline", "Metronidazole"], 0, "CYP3A4"],
  ["ยาหมวด 02 ตัวใดทำให้ valproate (หมวด 03) ตกจนชัก", ["Meropenem", "Ceftriaxone", "Azithromycin", "Cephalexin"], 0, "carbapenem"],
@@ -793,7 +817,8 @@ const PB=[
  ["ยาหมวด 02 ตัวใดทำให้ fluticasone (หมวด 09) เกิด Cushing's", ["Ritonavir", "Amoxicillin", "Rifampicin", "Cephalexin"], 0, "CYP3A4 ↓"],
  ["ยาหมวด 01 ตัวใดห้ามใช้ร่วม selegiline (หมวด 10)", ["Pethidine", "Paracetamol", "Ibuprofen", "Celecoxib"], 0, "serotonin syndrome"],
  ["ยาหมวด 10 ตัวใดกระตุ้น angle-closure (หมวด 11)", ["Topiramate", "Levetiracetam", "Gabapentin", "Donepezil"], 0, "ปวดตาตามัว"],
- ["เริ่ม amiodarone (หมวด 12) ในผู้ใช้ digoxin (หมวด 06) ควรทำอย่างไร", ["ลด digoxin ครึ่งหนึ่ง", "เพิ่ม digoxin 2 เท่า", "หยุด digoxin ถาวร", "ไม่ต้องปรับ"], 0, "P-gp"]];
+ ["เริ่ม amiodarone (หมวด 12) ในผู้ใช้ digoxin (หมวด 06) ควรทำอย่างไร", ["ลด digoxin ครึ่งหนึ่ง", "เพิ่ม digoxin 2 เท่า", "หยุด digoxin ถาวร", "ไม่ต้องปรับ"], 0, "P-gp"],
+ ["ยาหมวด 06 ตัวใดห้ามใช้ร่วม sildenafil (หมวด 13)", ["Isosorbide mononitrate", "Amlodipine", "Atorvastatin", "Metformin"], 0, "nitrate"]];
 const KEY=['ก','ข','ค','ง'];PA.forEach(q=>{if(q[2]===1)[q[0],q[1]]=[q[1],q[0]];});
 const sc={a:0,an:0,b:0,bn:0};
 function buildQuiz(){

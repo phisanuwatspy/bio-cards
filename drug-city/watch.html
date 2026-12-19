@@ -160,6 +160,7 @@ html.embed .app{grid-template-rows:minmax(0,1fr) auto;grid-template-areas:"stage
 <script src="c10-art-1.js"></script>
 <script src="c11-art-1.js"></script>
 <script src="c12-art-1.js"></script>
+<script src="c13-art-1.js"></script>
 <script>
 (()=>{
 const K='#141a36';
@@ -288,7 +289,7 @@ const DH=(k,x,y,s=1.4,cls='hero')=>P(x,y,`<g transform="scale(${s}) translate(0,
 const GRP=(ks,y=400,s=.8)=>ks.map((k,i)=>DH(k,400+(i-(ks.length-1)/2)*150,y,s,'cv')).join('');
 L.start={ch:0,tag:'เริ่มต้น',color:Y,dur:8500,title:'DRUG CITY',sub:'ยาทีละหมวด · 01 MSK · 02 Infection · 03 Psychiatry · 04 Endocrine',
 facts:[['แก้ปวดลดไข้','paracetamol · NSAIDs 7 ตัว · coxibs 2 ตัว'],['ปวดรุนแรงและอักเสบทั้งตัว','tramadol · morphine · prednisolone'],['เกาต์','colchicine · allopurinol · febuxostat'],['รูมาตอยด์','methotrexate · hydroxychloroquine · sulfasalazine · leflunomide']],
-svg(){return `${ambient(1)}<text class="big" x="400" y="150" text-anchor="middle" style="font-family:var(--display);font-size:84px;font-weight:700;fill:${Y}">DRUG CITY</text><g class="st">${tx(400,200,'ยา 240 ตัว · 12 หมวด · 01 MSK → 12 Emergency',22,'middle',W,600)}${tx(400,234,'กด 🔊 เปิดเสียงบรรยาย · หรือดูต่อไปเรื่อย ๆ',16,'middle',MU,400)}</g>${GRP(['paracetamol','ibuprofen','celecoxib','morphine','colchicine'],430,.82)}`},
+svg(){return `${ambient(1)}<text class="big" x="400" y="150" text-anchor="middle" style="font-family:var(--display);font-size:84px;font-weight:700;fill:${Y}">DRUG CITY</text><g class="st">${tx(400,200,'ยา 260 ตัว · 13 หมวด · 01 MSK → 13 Urology',22,'middle',W,600)}${tx(400,234,'กด 🔊 เปิดเสียงบรรยาย · หรือดูต่อไปเรื่อย ๆ',16,'middle',MU,400)}</g>${GRP(['paracetamol','ibuprofen','celecoxib','morphine','colchicine'],430,.82)}`},
 play(H){H.pop('.big',200);H.fade('.st',800);H.pop('.cv',900,{st:220});H.hop('.cv',2200,3)}};
 L.s1=flowS({ch:1,tag:'01 · กลไกร่วม',color:OR,title:'โรงอบขนม prostaglandin',sub:'ยาแก้ปวดลดอักเสบตัดเส้นทางเดียวกัน',
 facts:[['PLA₂','ตัด phospholipid ได้ arachidonic acid · steroid กดขั้นนี้'],['COX-1','ดูแลบ้าน: เมือกกระเพาะ · TXA₂ ใน platelet · ไต'],['COX-2','อักเสบ · PGI₂ ที่ผนังหลอดเลือด · ไต'],['NSAID','อุด COX ทั้งสองตัว · coxib อุดเฉพาะ COX-2']],
@@ -683,20 +684,53 @@ steps:[['ECG เปลี่ยน',RD],['Calcium ปกป้อง',Y],['Insul
 L.s131=rowsS({ch:24,tag:'12 · ชื่อยา',color:Y,title:'ป้ายบนรถพยาบาล',sub:'ชื่อและความเข้มข้นของยาฉุกเฉิน',hero:DH('lidocaine',200,250,1.5),cap:'1:1,000 = 1 mg/mL',
 facts:[['-ephrine','catecholamine'],['-arone','class III'],['-caine','ยาชา'],['-loxone','opioid antagonist']],
 rows:[['Epinephrine','arrest · anaphylaxis',RD],['Amiodarone','VF',BL],['Lidocaine','ยาชา',GR],['Naloxone','opioid',PU],['Vasopressin','V₁',OR]]});
-L.end={ch:25,tag:'จบ',color:Y,dur:9000,title:'ครบ 240 ตัว',sub:'ไปลอง Sim และสู้ Boss ต่อ',
-facts:[['ครบแล้ว','01 MSK → 12 Emergency · 12 หมวด 240 ตัว'],['หลักคิดเดียว','ยาเติม เลียนแบบ หรือปิดสัญญาณที่จุดใดจุดหนึ่ง'],['ทวนไว','แท็บ Explore ▶ แอนิเมชัน · ★ สรุปกันตาย'],['ข้ามหมวด','แผนที่รวมบนหน้าแรก']],
+L.s132=rowsS({ch:25,tag:'13 · α₁A blocker',color:BL,title:'คลายมือที่บีบสายยาง',sub:'tamsulosin silodosin alfuzosin',hero:DH('tamsulosin',200,250,1.5),cap:'แจ้งจักษุแพทย์ (IFIS)',
+facts:[['Tamsulosin','0.4 mg หลังมื้อเดิม'],['Silodosin','ไม่มีน้ำอสุจิบ่อย'],['Alfuzosin','ลองถอดสายสวน'],['ระวัง','PDE5 → ความดันตก']],
+rows:[['Tamsulosin','ห้ามบด',BL],['Silodosin','ความดันลดน้อยสุด',GR],['Alfuzosin','หลั่งปกติกว่า',PU],['IFIS','ผ่าตัดต้อกระจก',RD],['ได้ผล','ในไม่กี่วัน',Y]]});
+L.s133=flowS({ch:25,tag:'13 · Doxazosin',color:PU,title:'คลายมือทุกมือในเมือง',sub:'doxazosin และ terazosin',
+facts:[['เหมาะ','BPH + ความดันสูง'],['เริ่ม','1 mg ก่อนนอน'],['ADR','first-dose syncope'],['ขาดยา','เริ่มไต่ใหม่']],
+steps:[['ปิด α₁ หลอดเลือด',PU],['ขนาดแรกความดันตก',RD],['เริ่ม 1 mg ก่อนนอน',BL],['เพิ่มเท่าตัวทุก 1–2 สัปดาห์',Y],['4–8 mg',GR]],x:240,w:340,right:DH('doxazosin',620,250,1.5),extra(H){H.pop('.hero',300);H.bob('.hero',1200,6,1300)}});
+L.s134=rowsS({ch:25,tag:'13 · 5ARI',color:OR,title:'ปิดโรงงานปุ๋ย DHT',sub:'finasteride และ dutasteride',hero:DH('finasteride',200,250,1.5),cap:'PSA × 2',
+facts:[['Finasteride','5 mg · type II'],['Dutasteride','0.5 mg · I + II'],['ได้ผล','6–12 เดือน'],['ห้าม','หญิงตั้งครรภ์จับ']],
+rows:[['DHT','ลด',OR],['ต่อม','เล็กลง 20–30%',GR],['PSA','ลดครึ่ง',BL],['ED','ADR',PK],['คู่ α-blocker','เร็ว + ยาว',Y]]});
+L.s135=flowS({ch:25,tag:'13 · นิ่ว',color:Y,title:'น้ำมันในท่อกับน้ำยากันตะกรัน',sub:'MET และ potassium citrate',
+facts:[['MET','นิ่ว 5–10 mm'],['ระยะ','≤ 4 สัปดาห์'],['K citrate','uric acid · Ca oxalate'],['ฉุกเฉิน','ไข้ + อุดตัน']],
+steps:[['นิ่วท่อไตส่วนปลาย',Y],['Tamsulosin + NSAID',BL],['นิ่วหลุด',GR],['K citrate กันซ้ำ',PU],['ไข้ → ระบายด่วน',RD]],x:240,w:320,right:DH('k_citrate',620,250,1.5),extra(H){H.pop('.hero',300);H.bob('.hero',1200,6,1300)}});
+L.s136=rowsS({ch:25,tag:'13 · PDE5',color:GR,title:'อุดรูรั่วยางรถ',sub:'sildenafil และ tadalafil',hero:DH('sildenafil',200,250,1.5),cap:'ห้ามคู่ nitrate',
+facts:[['กลไก','cGMP อยู่นาน'],['Sildenafil','เว้น nitrate 24 h'],['Tadalafil','เว้น 48 h · BPH 5 mg'],['ฉุกเฉิน','แข็งตัว > 4 h']],
+rows:[['Sildenafil','มองสีฟ้า',BL],['Tadalafil','ปวดหลัง',OR],['Nitrate','ความดันตก',RD],['α-blocker','ระวัง',Y],['การกระตุ้น','จำเป็น',GR]]});
+L.s137=flowS({ch:25,tag:'13 · Alprostadil',color:PK,title:'ปั๊มน้ำอีกสายหนึ่ง',sub:'alprostadil เมื่อ PDE5 ไม่ได้ผล',
+facts:[['กลไก','PGE₁ → cAMP'],['ขนาด','2.5–20 µg ฉีด'],['ความถี่','≤ 3 ครั้ง/สัปดาห์'],['ห้าม','sickle cell']],
+steps:[['ทาง NO เสีย',RD],['PDE5 ไม่ได้ผล',OR],['Alprostadil → cAMP',GR],['แข็งตัว',BL],['> 4 h ฉุกเฉิน',PK]],x:240,w:320,right:DH('alprostadil',620,250,1.5),extra(H){H.pop('.hero',300);H.bob('.hero',1200,6,1300)}});
+L.s138=rowsS({ch:26,tag:'13 · Antimuscarinic',color:PU,title:'ตัดสายสั่งบีบลูกโป่ง',sub:'antimuscarinic ใน OAB',hero:DH('oxybutynin',200,250,1.5),cap:'ผู้สูงอายุ: เลี่ยง oxybutynin',
+facts:[['เป้า','M₃ detrusor'],['Oxybutynin','สับสนในผู้สูงอายุ'],['Solifenacin','วันละครั้ง'],['ห้าม','ปัสสาวะคั่ง ต้อหินมุมปิด']],
+rows:[['Oxybutynin','ผ่าน BBB',RD],['Solifenacin','M₃',BL],['Tolterodine','CYP2D6',OR],['Fesoterodine','esterase',GR],['Donepezil','หักล้าง',PK]]});
+L.s139=flowS({ch:26,tag:'13 · β₃',color:GR,title:'สั่งลูกโป่งผ่อนคลาย',sub:'mirabegron และ vibegron',
+facts:[['กลไก','β₃ คลาย detrusor'],['ข้อดี','ไม่ปากแห้ง ไม่สับสน'],['Mirabegron','ความดันขึ้น · CYP2D6'],['Vibegron','75 mg']],
+steps:[['β₃ agonist',GR],['Detrusor คลาย',BL],['จุมากขึ้น',PU],['วัดความดัน',OR],['ระวัง metoprolol',Y]],x:240,w:320,right:DH('mirabegron',620,250,1.5),extra(H){H.pop('.hero',300);H.bob('.hero',1200,6,1300)}});
+L.s140=rowsS({ch:26,tag:'13 · Nocturia',color:BL,title:'ปิดก๊อกน้ำทิ้งตอนกลางคืน',sub:'desmopressin',hero:DH('desmopressin',200,250,1.5),cap:'ตรวจ Na⁺',
+facts:[['กลไก','V₂ → aquaporin-2'],['ขนาด','SL 25–50 µg'],['งดน้ำ','1 h ก่อน – 8 h หลัง'],['ADR','Na⁺ ต่ำ']],
+rows:[['> 65 ปี','ระวัง',OR],['NSAID SSRI','Na⁺ ต่ำเสริม',RD],['หัวใจล้มเหลว','ห้าม',PK],['ตรวจ Na⁺','1 สัปดาห์ 1 เดือน',Y],['เด็ก','ปัสสาวะรดที่นอน',GR]]});
+L.s141=flowS({ch:26,tag:'13 · ยาร่วม',color:OR,title:'ทีมช่างหลายคน',sub:'ยาร่วมกันและ NAC ล้างกระเพาะ',
+facts:[['α-blocker + 5ARI','เร็ว + ยาว'],['Antimuscarinic + β₃','OAB ดื้อ'],['α-blocker + PDE5','ความดันตก'],['NAC','เมือก neobladder']],
+steps:[['ทันที: α-blocker',BL],['ระยะยาว: 5ARI',OR],['OAB: antimuscarinic + β₃',PU],['ระวัง anticholinergic burden',RD],['Neobladder: NAC',GR]],x:240,w:340,right:DH('nac_bladder',620,250,1.5),extra(H){H.pop('.hero',300);H.bob('.hero',1200,6,1300)}});
+L.s142=rowsS({ch:26,tag:'13 · ชื่อยา',color:Y,title:'ป้ายห้องในห้องน้ำ',sub:'คำลงท้ายชื่อยาระบบปัสสาวะ',hero:DH('solifenacin',200,250,1.5),cap:'-osin คลาย · -steride ลด',
+facts:[['-osin','α₁ blocker'],['-steride','5ARI'],['-afil','PDE5 inhibitor'],['-begron','β₃ agonist']],
+rows:[['-osin','tamsulosin',BL],['-steride','finasteride',OR],['-afil','tadalafil',GR],['-fenacin','solifenacin',PU],['-begron','mirabegron',Y]]});
+L.end={ch:27,tag:'จบ',color:Y,dur:9000,title:'ครบ 260 ตัว',sub:'ไปลอง Sim และสู้ Boss ต่อ',
+facts:[['ครบแล้ว','01 MSK → 13 Urology · 13 หมวด 260 ตัว'],['หลักคิดเดียว','ยาเติม เลียนแบบ หรือปิดสัญญาณที่จุดใดจุดหนึ่ง'],['ทวนไว','แท็บ Explore ▶ แอนิเมชัน · ★ สรุปกันตาย'],['ข้ามหมวด','แผนที่รวมบนหน้าแรก']],
 svg(){return `${ambient(99)}<text class="big" x="400" y="190" text-anchor="middle" style="font-family:var(--display);font-size:96px;font-weight:700;fill:${Y}">THE END</text>${GRP(['ketoprofen','amox','sertraline','metformin','salbutamol','amlodipine','epinephrine'],430,.68)}`},
 play(H){H.pop('.big',200);H.pop('.cv',700,{st:200});H.hop('.cv',1400,3)}};
 
-const SC=[L.start,L.s1,L.s2,L.s3,L.s4,L.s5,L.s6,L.s7,L.s8,L.s9,L.s10,L.s11,L.s12,L.s13,L.s14,L.s15,L.s16,L.s17,L.s18,L.s19,L.s20,L.s21,L.s22,L.s23,L.s24,L.s25,L.s26,L.s27,L.s28,L.s29,L.s30,L.s31,L.s32,L.s33,L.s34,L.s35,L.s36,L.s37,L.s38,L.s39,L.s40,L.s41,L.s42,L.s43,L.s44,L.s45,L.s46,L.s47,L.s48,L.s49,L.s50,L.s51,L.s52,L.s53,L.s54,L.s55,L.s56,L.s57,L.s58,L.s59,L.s60,L.s61,L.s62,L.s63,L.s64,L.s65,L.s66,L.s67,L.s68,L.s69,L.s70,L.s71,L.s72,L.s73,L.s74,L.s75,L.s76,L.s77,L.s78,L.s79,L.s80,L.s81,L.s82,L.s83,L.s84,L.s85,L.s86,L.s87,L.s88,L.s89,L.s90,L.s91,L.s92,L.s93,L.s94,L.s95,L.s96,L.s97,L.s98,L.s99,L.s100,L.s101,L.s102,L.s103,L.s104,L.s105,L.s106,L.s107,L.s108,L.s109,L.s110,L.s111,L.s112,L.s113,L.s114,L.s115,L.s116,L.s117,L.s118,L.s119,L.s120,L.s121,L.s122,L.s123,L.s124,L.s125,L.s126,L.s127,L.s128,L.s129,L.s130,L.s131,L.end];
-const CHN=['เริ่ม','กลไกและยาแก้ปวด','Steroid · gout · DMARD','ผนังเซลล์และ ribosome','DNA · folate · รา ไวรัส TB','ยาต้านซึมเศร้า','Antipsychotic · mood · BZD','ยาเบาหวาน','Insulin · thyroid · bone','ยาเปิดหลอดลมและ ICS','LTRA · ไอ · anaphylaxis','ความดัน · aspirin · diuretic','RAAS · β-blocker · CCB','กรด · prokinetic · อาเจียน','ท้องเสีย · ยาระบาย · UC','HPO · ยาคุม · IVF','BPH · desmopressin · PPH','ความแรง · crisis · ADR','ทา · ICS · mineralocorticoid','Alzheimer\'s · Parkinson\'s · migraine','ปวดเส้นประสาท · ยากันชัก','ยาต้อหิน · angle-closure','ขยายม่านตา · ยาฆ่าเชื้อ · steroid ตา','arrest · shock · arrhythmia','antidote · K⁺ สูง','จบ'];
+const SC=[L.start,L.s1,L.s2,L.s3,L.s4,L.s5,L.s6,L.s7,L.s8,L.s9,L.s10,L.s11,L.s12,L.s13,L.s14,L.s15,L.s16,L.s17,L.s18,L.s19,L.s20,L.s21,L.s22,L.s23,L.s24,L.s25,L.s26,L.s27,L.s28,L.s29,L.s30,L.s31,L.s32,L.s33,L.s34,L.s35,L.s36,L.s37,L.s38,L.s39,L.s40,L.s41,L.s42,L.s43,L.s44,L.s45,L.s46,L.s47,L.s48,L.s49,L.s50,L.s51,L.s52,L.s53,L.s54,L.s55,L.s56,L.s57,L.s58,L.s59,L.s60,L.s61,L.s62,L.s63,L.s64,L.s65,L.s66,L.s67,L.s68,L.s69,L.s70,L.s71,L.s72,L.s73,L.s74,L.s75,L.s76,L.s77,L.s78,L.s79,L.s80,L.s81,L.s82,L.s83,L.s84,L.s85,L.s86,L.s87,L.s88,L.s89,L.s90,L.s91,L.s92,L.s93,L.s94,L.s95,L.s96,L.s97,L.s98,L.s99,L.s100,L.s101,L.s102,L.s103,L.s104,L.s105,L.s106,L.s107,L.s108,L.s109,L.s110,L.s111,L.s112,L.s113,L.s114,L.s115,L.s116,L.s117,L.s118,L.s119,L.s120,L.s121,L.s122,L.s123,L.s124,L.s125,L.s126,L.s127,L.s128,L.s129,L.s130,L.s131,L.s132,L.s133,L.s134,L.s135,L.s136,L.s137,L.s138,L.s139,L.s140,L.s141,L.s142,L.end];
+const CHN=['เริ่ม','กลไกและยาแก้ปวด','Steroid · gout · DMARD','ผนังเซลล์และ ribosome','DNA · folate · รา ไวรัส TB','ยาต้านซึมเศร้า','Antipsychotic · mood · BZD','ยาเบาหวาน','Insulin · thyroid · bone','ยาเปิดหลอดลมและ ICS','LTRA · ไอ · anaphylaxis','ความดัน · aspirin · diuretic','RAAS · β-blocker · CCB','กรด · prokinetic · อาเจียน','ท้องเสีย · ยาระบาย · UC','HPO · ยาคุม · IVF','BPH · desmopressin · PPH','ความแรง · crisis · ADR','ทา · ICS · mineralocorticoid','Alzheimer\'s · Parkinson\'s · migraine','ปวดเส้นประสาท · ยากันชัก','ยาต้อหิน · angle-closure','ขยายม่านตา · ยาฆ่าเชื้อ · steroid ตา','arrest · shock · arrhythmia','antidote · K⁺ สูง','BPH · นิ่ว · ED','OAB · nocturia · ยาร่วม','จบ'];
 const CHF=CHN;
-const LEC=[[0],[1,2],[3,4],[5,6],[7,8],[9,10],[11,12],[13,14],[15,16],[17,18],[19,20],[21,22],[23,24],[25]];
-const LN=['เริ่ม','01','02','03','04','05','06','07','08','09','10','11','12','จบ'];
-const LS=['','MSK','Infection','Psychiatry','Endocrine','Respiratory','Cardiovascular','Gastrointestinal','Reproductive','Steroids','Neurology','Eye','Emergency',''];
-const LT=['','Musculoskeletal','ยาต้านเชื้อ','ยาจิตเวช','ยาต่อมไร้ท่อ','ยาระบบหายใจ','ยาหัวใจและหลอดเลือด','ยาทางเดินอาหาร','ยาระบบสืบพันธุ์','ยาสเตียรอยด์','ยาระบบประสาท','ยาตา','ยาฉุกเฉิน',''];
-const LC=['#ffcf4a','#ff9f43','#3ddc97','#c86bff','#ffb84d','#6fb6ff','#ff6b8a','#7be08a','#f08ce0','#ffd27a','#6fd6e8','#9fc3e6','#ff8a8a','#ffcf4a'];
-const CVK=[[],['indomethacin','meloxicam'],['amox','cipro'],['sertraline','quetiapine'],['metformin','glargine'],['salbutamol','budesonide'],['amlodipine','bisoprolol'],['omeprazole','loperamide'],['coc','oxytocin'],['hydrocortisone','dexamethasone'],['levodopa','carbamazepine'],['latanoprost','timolol'],['epinephrine','naloxone']];
+const LEC=[[0],[1,2],[3,4],[5,6],[7,8],[9,10],[11,12],[13,14],[15,16],[17,18],[19,20],[21,22],[23,24],[25,26],[27]];
+const LN=['เริ่ม','01','02','03','04','05','06','07','08','09','10','11','12','13','จบ'];
+const LS=['','MSK','Infection','Psychiatry','Endocrine','Respiratory','Cardiovascular','Gastrointestinal','Reproductive','Steroids','Neurology','Eye','Emergency','Urology',''];
+const LT=['','Musculoskeletal','ยาต้านเชื้อ','ยาจิตเวช','ยาต่อมไร้ท่อ','ยาระบบหายใจ','ยาหัวใจและหลอดเลือด','ยาทางเดินอาหาร','ยาระบบสืบพันธุ์','ยาสเตียรอยด์','ยาระบบประสาท','ยาตา','ยาฉุกเฉิน','ยาระบบปัสสาวะ',''];
+const LC=['#ffcf4a','#ff9f43','#3ddc97','#c86bff','#ffb84d','#6fb6ff','#ff6b8a','#7be08a','#f08ce0','#ffd27a','#6fd6e8','#9fc3e6','#ff8a8a','#c8dc6e','#ffcf4a'];
+const CVK=[[],['indomethacin','meloxicam'],['amox','cipro'],['sertraline','quetiapine'],['metformin','glargine'],['salbutamol','budesonide'],['amlodipine','bisoprolol'],['omeprazole','loperamide'],['coc','oxytocin'],['hydrocortisone','dexamethasone'],['levodopa','carbamazepine'],['latanoprost','timolol'],['epinephrine','naloxone'],['tamsulosin','sildenafil']];
 const lecOf=c=>LEC.findIndex(a=>a.includes(c));
 for(let l=LN.length-2;l>=1;l--){
   const k=SC.findIndex(x=>lecOf(x.ch)===l);if(k<0)continue;
