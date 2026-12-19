@@ -78,7 +78,7 @@ input[type=range]{width:100%;accent-color:var(--a);height:28px}
 </head>
 <body>
 <div class="wrap">
-  <span class="ver" id="ver">V.20 ธ.ค. 02:20</span>
+  <span class="ver" id="ver">V.20 ธ.ค. 02:36</span>
   <div class="hd">
     <div><div class="eb" id="eb">SIM LAB</div><h1 id="h1"></h1><p id="hp"></p></div>
     <div class="seg" id="seg" role="tablist" aria-label="เลือก simulator"></div>
@@ -107,12 +107,13 @@ input[type=range]{width:100%;accent-color:var(--a);height:28px}
 <script src="c13-art-1.js"></script>
 <script src="c14-art-1.js"></script>
 <script src="c15-art-1.js"></script>
+<script src="c16-art-1.js"></script>
 <script>
 (function(){
 "use strict";
 const q=new URLSearchParams(location.search);
 const CID=(q.get("c")||"c01").toLowerCase();
-const ACC={c01:"#B0480F",c02:"#0F766E",c03:"#6B4FA0",c04:"#9A5B12",c05:"#2F62AE",c06:"#B03A6A",c07:"#2E7D4F",c08:"#8B3A8B",c09:"#7A5C00",c10:"#1F6F8B",c11:"#3E5C76",c12:"#B4232F",c13:"#5A6B1E",c14:"#44489A",c15:"#8E4A3A"};
+const ACC={c01:"#B0480F",c02:"#0F766E",c03:"#6B4FA0",c04:"#9A5B12",c05:"#2F62AE",c06:"#B03A6A",c07:"#2E7D4F",c08:"#8B3A8B",c09:"#7A5C00",c10:"#1F6F8B",c11:"#3E5C76",c12:"#B4232F",c13:"#5A6B1E",c14:"#44489A",c15:"#8E4A3A",c16:"#7B2E52"};
 document.documentElement.style.setProperty("--a",ACC[CID]||"#B0480F");
 const $=id=>document.getElementById(id);
 const LS={get(k,d){try{const v=localStorage.getItem(k);return v==null?d:JSON.parse(v)}catch(e){return d}},set(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}}};
@@ -1293,9 +1294,72 @@ items:[["hc_cream","Hydrocortisone","st","อ่อน","ทารก หน้�
 ["keto_top","Ketoconazole ทา","fg","CYP51","รังแค"],["terbinafine","Terbinafine","fg","squalene epoxidase","ตรวจ LFT"]]}));
 
 
+SIMS.c16=[];
+SIMS.c16.push({id:"onco",name:"เลือกยามะเร็งตามผู้ป่วย",sub:"ตั้งค่าผู้ป่วย แล้วดูว่ายาแต่ละตัวเหมาะ ระวัง หรือห้าม (ย่อเพื่อการเรียน)",
+missions:["CrCl 25 + หูเสื่อม: เลือก platinum ที่ยังใช้ได้ (สีเขียว)","ขาด DPD: เปิดดูว่า capecitabine ถูกห้าม","เต้านม HER2+ + LVEF 40%: เปิดดูว่า trastuzumab ถูกห้าม"],
+mount(){const st=$("stage");st.innerHTML=`<svg viewBox="0 0 800 500" id="sv"></svg><div class="big" id="pills"></div>`;
+ const sv=$("sv");
+ const D=[["cis","Cisplatin"],["carbo","Carboplatin"],["dox","Doxorubicin"],["pac","Paclitaxel"],["vcr","Vincristine"],["cap","Capecitabine"],["mtx","HD-MTX"],["tz","Trastuzumab"]];
+ const TG=[["lvef","LVEF 40%"],["ckd","CrCl 25"],["hear","หูเสื่อม"],["neuro","Neuropathy เดิม"],["dpd","ขาด DPD"],["war","ใช้ warfarin"],["asc","มีน้ำในช่องท้อง"],["azole","ใช้ itraconazole"],["her2","มะเร็งเต้านม HER2+"],["cumul","doxorubicin สะสม 500"],["neut","Neutrophil 900"],["nsaid","ใช้ naproxen ประจำ"]];
+ const RU={lvef:{dox:[0,"หัวใจล้มเหลว"],tz:[0,"LVEF < 50%"],cap:[1,"ระวังหัวใจ"]},ckd:{cis:[0,"ไตเสีย"],carbo:[2,"ปรับตาม Calvert"],cap:[0,"CrCl < 30"],mtx:[0,"MTX ค้าง"]},
+  hear:{cis:[0,"หูตึง"],carbo:[2,"หูเสียน้อยกว่า"]},neuro:{vcr:[0,"neuropathy แย่ลง"],pac:[1,"neuropathy"],cis:[1,"neuropathy"]},dpd:{cap:[0,"พิษถึงตาย"]},
+  war:{cap:[1,"INR สูง"]},asc:{mtx:[0,"ค้างใน third space"]},azole:{vcr:[0,"พิษเพิ่ม"],pac:[1,"CYP ตีกัน"]},her2:{tz:[3,"เป้า HER2"],pac:[2,"คู่ trastuzumab"]},
+  cumul:{dox:[0,"ถึงขีดสะสม"],tz:[1,"หัวใจ"]},neut:{pac:[0,"< 1,500"],dox:[1,"กดไขกระดูก"],carbo:[1,"กดไขกระดูก"]},nsaid:{mtx:[0,"ขับลด"],cis:[1,"ไต"]}};
+ const S={d:"carbo"};TG.forEach(([k])=>S[k]=false);
+ const R={};D.forEach(([k,n],i)=>{const x=i%2?410:20,y=10+Math.floor(i/2)*120;const g=el("g",{},sv);R[k]={r:el("rect",{x,y,width:370,height:104,rx:16,fill:"#1b2550",stroke:"#2a3570","stroke-width":4},g),d:el("circle",{cx:x+34,cy:y+52,r:14,fill:"#5b6577"},g),n:el("text",{x:x+60,y:y+44,fill:"#fff","font-size":24,"font-weight":700},g),t:el("text",{x:x+60,y:y+80,fill:"#cdd3f5","font-size":22},g)};R[k].n.textContent=n;g.style.cursor="pointer";g.onclick=()=>{S.d=k;sync();draw();};});
+ $("ctl").innerHTML=`<h3>ผู้ป่วย</h3><div class="chips" id="tg">${TG.map(([k,l])=>`<button class="chip" data-k="${k}" aria-pressed="false">${l}</button>`).join("")}</div><h3 style="margin-top:12px">ยา</h3><div class="chips" id="dr">${D.map(([k,n])=>`<button class="chip" data-k="${k}" aria-pressed="${k===S.d}">${n}</button>`).join("")}</div>`;
+ why(`<p><b>LVEF ต่ำ</b> → เลี่ยง anthracycline trastuzumab · <b>ไตเสีย หูเสื่อม</b> → carboplatin แทน cisplatin · <b>ขาด DPD</b> → ห้าม capecitabine · <b>itraconazole</b> → เลี่ยง vincristine · <b>น้ำในช่องท้อง NSAID</b> → MTX ค้าง · <b>neutrophil &lt; 1,500</b> → ห้าม taxane</p><p class="legend">ย่อเพื่อการเรียน ไม่ใช่แนวทางการรักษา · ไม่ได้ตั้งค่า = สีเทา</p>`,"ที่มา: DRUG CITY Animated · หมวด Oncology 01–20");
+ function judge(k){const rs=[];TG.forEach(([f])=>{if(!S[f])return;const r=(RU[f]||{})[k];if(r)rs.push(r);});let lv=-1;
+  if(rs.some(r=>r[0]===0))lv=0;else if(rs.some(r=>r[0]===1))lv=1;else if(rs.some(r=>r[0]===3))lv=3;else if(rs.some(r=>r[0]===2))lv=2;return {lv,rs};}
+ const COL={"-1":"#5b6577",0:"#ff6b6b",1:"#ffcf4a",2:"#8fd9b6",3:"#3ddc97"},TXT={"-1":"ใช้ได้ทั่วไป",0:"ห้าม / เลี่ยง",1:"ระวัง",2:"ใช้ได้ดี",3:"เหมาะมาก"};
+ function sync(){$("dr").querySelectorAll(".chip").forEach(x=>x.setAttribute("aria-pressed",String(x.dataset.k===S.d)));}
+ function draw(){D.forEach(([k])=>{const j=judge(k);R[k].d.setAttribute("fill",COL[j.lv]);R[k].t.textContent=TXT[j.lv];R[k].r.setAttribute("stroke",k===S.d?"#ffcf4a":"#2a3570");});
+  const j=judge(S.d),nm=D.find(x=>x[0]===S.d)[1];
+  $("pills").innerHTML=`<span class="pill"><b>${nm}</b> · ${TXT[j.lv]}</span>`+j.rs.map(r=>`<span class="pill ${r[0]===0?"bad":r[0]===1?"warn":"ok"}">${r[1]}</span>`).join("");
+  if(S.ckd&&S.hear&&S.d==="carbo"&&j.lv>=2)complete(0);if(S.dpd&&S.d==="cap"&&j.lv===0)complete(1);if(S.her2&&S.lvef&&S.d==="tz"&&j.lv===0)complete(2);}
+ $("tg").onclick=e=>{const b=e.target.closest(".chip");if(!b)return;S[b.dataset.k]=!S[b.dataset.k];b.setAttribute("aria-pressed",String(S[b.dataset.k]));draw();};
+ $("dr").onclick=e=>{const b=e.target.closest(".chip");if(!b)return;S.d=b.dataset.k;sync();draw();};
+ draw();}
+});
+/* ---------- c16 B: neutrophil nadir over one 21-day cycle ---------- */
+SIMS.c16.push({id:"nadir",name:"21 วันของรอบเคมีบำบัด",sub:"เลือกสูตรยาและ G-CSF แล้วดู neutrophil ตกต่ำสุดและฟื้นตัว (แบบจำลอง)",
+missions:["AC ไม่มี G-CSF: ดูวันที่ 10–14 ว่า neutrophil ต่ำกว่า 500","AC + G-CSF: ดูว่าทั้งรอบไม่ต่ำกว่า 500","วันที่ 21: neutrophil ≥ 1,500 พร้อมรอบถัดไป"],
+mount(){const st=$("stage");st.innerHTML=`<svg viewBox="0 0 800 500" id="sv"></svg><span class="tag">ANC</span><div class="big" id="pills"></div>`;
+ const sv=$("sv"),X0=90,X1=740,Y0=380,Y1=70,xs=d=>X0+d/21*(X1-X0),ys=v=>Y0-v/5000*(Y0-Y1);
+ const tt=el("text",{x:X0,y:44,fill:"#cdd3f5","font-size":20},sv);tt.textContent="Neutrophil (ANC /µL)";
+ el("line",{x1:X0,y1:Y0,x2:X1,y2:Y0,stroke:"rgba(255,255,255,.35)","stroke-width":2},sv);for(let d=0;d<=21;d+=7){const t=el("text",{x:xs(d),y:Y0+28,fill:"#cdd3f5","font-size":18,"text-anchor":"middle"},sv);t.textContent="วัน "+d;}
+ [[500,"#ff6b6b"],[1500,"#ffcf4a"]].forEach(([v,c])=>{el("line",{x1:X0,y1:ys(v),x2:X1,y2:ys(v),stroke:c,"stroke-opacity":.5,"stroke-dasharray":"6 6"},sv);const t=el("text",{x:X0-8,y:ys(v)+6,fill:"#cdd3f5","font-size":16,"text-anchor":"end"},sv);t.textContent=v;});
+ const line=el("path",{d:"",stroke:"#6fd6e8","stroke-width":4,fill:"none"},sv),dot=el("circle",{cx:X0,cy:Y0,r:10,fill:"#3ddc97",stroke:"#0F1E33","stroke-width":3},sv);
+ const RG={pac:["Paclitaxel ทุก 3 สัปดาห์",.8,10,4],ac:["AC (doxorubicin + cyclophosphamide)",.95,11,4.5],car:["Carboplatin AUC 6",.7,14,5]};
+ const S={r:"ac",g:false,d:12};
+ $("ctl").innerHTML=`<h3>สูตรยา</h3><div class="chips" id="rg">${Object.entries(RG).map(([k,v])=>`<button class="chip" data-k="${k}" aria-pressed="${k===S.r}">${v[0]}</button>`).join("")}</div><h3 style="margin-top:12px">ป้องกัน</h3><div class="chips" id="gc"><button class="chip" data-k="g" aria-pressed="false">G-CSF หลังให้ยา</button></div><div class="sl"><label for="cd">ดูที่วัน</label><input type="range" id="cd" min="0" max="21" step="1" value="12"><output id="cdv"></output></div>`;
+ why(`<p>ยาเคมีบำบัดตีเซลล์ที่แบ่งตัวเร็วในไขกระดูก → neutrophil <b>ต่ำสุด (nadir) ราววันที่ 7–14</b> แล้วฟื้น · ต่ำกว่า <b>500</b> + ไข้ = <b>febrile neutropenia</b> ฉุกเฉิน · <b>G-CSF</b> ลดความลึกและย่นเวลา · เริ่มรอบใหม่เมื่อ ANC <b>≥ 1,500</b> · carboplatin ทำ<b>เกล็ดเลือด</b>ต่ำเด่นกว่า</p><p class="legend">แบบจำลองเพื่อเห็นแนวโน้ม · ตัวเลขโดยประมาณ</p>`,"ที่มา: DRUG CITY Animated · หมวด Oncology 01 · 04 · 06 · 09");
+ const anc=t=>{const c=RG[S.r];let dep=c[1],w=c[3];if(S.g){dep*=.55;w*=.8;}return 4000*(1-dep*Math.exp(-Math.pow((t-c[2])/w,2)));};
+ function draw(){$("cdv").textContent="วันที่ "+S.d;let p="",mn=1e9;for(let t=0;t<=21.001;t+=0.25){const v=anc(t);mn=Math.min(mn,v);p+=(t?"L":"M")+xs(t).toFixed(1)+" "+ys(v).toFixed(1);}line.setAttribute("d",p);
+  const v=anc(S.d);dot.setAttribute("cx",xs(S.d));dot.setAttribute("cy",ys(v));dot.setAttribute("fill",v<500?"#ff6b6b":v<1500?"#ffcf4a":"#3ddc97");
+  $("pills").innerHTML=`<span class="pill">ANC <b>${Math.round(v).toLocaleString()}</b></span><span class="pill">ต่ำสุด <b>${Math.round(mn).toLocaleString()}</b></span><span class="pill">${S.g?"มี G-CSF":"ไม่มี G-CSF"}</span>`;
+  fb(v<500?"เสี่ยง febrile neutropenia":S.d===21&&v>=1500?"พร้อมรอบถัดไป":"ดูแนวโน้มตามวัน");
+  if(S.r==="ac"&&!S.g&&S.d>=10&&S.d<=14&&v<500)complete(0);if(S.r==="ac"&&S.g&&mn>=500&&S.d>=10)complete(1);if(S.d===21&&v>=1500)complete(2);}
+ $("rg").onclick=e=>{const b=e.target.closest(".chip");if(!b)return;S.r=b.dataset.k;$("rg").querySelectorAll(".chip").forEach(x=>x.setAttribute("aria-pressed",String(x===b)));draw();};
+ $("gc").onclick=e=>{const b=e.target.closest(".chip");if(!b)return;S.g=!S.g;b.setAttribute("aria-pressed",String(S.g));draw();};
+ $("cd").oninput=e=>{S.d=+e.target.value;draw();};
+ draw();}
+});
+SIMS.c16.push(sortSim({src:"หมวด Oncology",why:`<p>จัดกลุ่มตาม<b>จุดที่ยาตี</b>: alkylating · platinum · anthracycline · taxane · vinca · topoisomerase · antimetabolite · ยาเป้าหมาย · คำลงท้ายช่วยได้ เช่น <b>-platin</b> · <b>-rubicin</b> · <b>-taxel</b> · <b>-tecan</b> · <b>-citabine</b> · <b>-tinib</b> · <b>-mab</b></p><p class="legend">กับดัก: anthracycline ก็ปิด topo II แต่จัดแยกกลุ่ม · capecitabine เป็น prodrug ของ 5-FU</p>`,
+groups:[["al","Alkylating","#9A5B12","A"],["pt","Platinum","#2F62AE","P"],["an","Anthracycline","#B4232F","R"],["tx","Taxane","#6B4FA0","T"],["vi","Vinca","#2E7D4F","V"],["tp","Topoisomerase","#0F766E","O"],["am","Antimetabolite","#7A5C00","M"],["tg","ยาเป้าหมาย","#B03A6A","G"]],
+items:[["cyclophosphamide","Cyclophosphamide","al","cross-link","mesna"],["ifosfamide","Ifosfamide","al","cross-link","methylene blue"],
+["cisplatin","Cisplatin","pt","guanine adduct","ไต หู"],["carboplatin","Carboplatin","pt","Calvert","เกล็ดเลือด"],["oxaliplatin","Oxaliplatin","pt","DACH","ชาเมื่อเย็น"],
+["doxorubicin","Doxorubicin","an","แทรก DNA","≤ 450–550"],["epirubicin","Epirubicin","an","epimer","≤ 900"],["daunorubicin","Daunorubicin","an","AML","7+3"],
+["paclitaxel","Paclitaxel","tx","เสถียรเกิน","Cremophor"],["docetaxel","Docetaxel","tx","เสถียรเกิน","บวมน้ำ"],
+["vincristine","Vincristine","vi","ประกอบไม่ได้","IV เท่านั้น"],["vinblastine","Vinblastine","vi","ประกอบไม่ได้","ไขกระดูก"],
+["etoposide","Etoposide","tp","topo II","หยดช้า"],["irinotecan","Irinotecan","tp","topo I","ท้องเสีย"],
+["fu5","5-FU","am","TS","DPYD"],["capecitabine","Capecitabine","am","prodrug 5-FU","hand-foot"],["gemcitabine","Gemcitabine","am","RNR","ตับอ่อน"],["mtx_hd","HD-MTX","am","DHFR","leucovorin"],
+["imatinib","Imatinib","tg","BCR-ABL","CML"],["trastuzumab","Trastuzumab","tg","HER2","LVEF"]]}));
+
+
 /* ================= shell ================= */
 const sims=SIMS[CID]||SIMS.c01;
-const TT={c01:"หมวด 01 · MSK",c02:"หมวด 02 · Infection",c03:"หมวด 03 · Psychiatry",c04:"หมวด 04 · Endocrine",c05:"หมวด 05 · Respiratory",c06:"หมวด 06 · Cardiovascular",c07:"หมวด 07 · Gastrointestinal",c08:"หมวด 08 · Reproductive",c09:"หมวด 09 · Steroids",c10:"หมวด 10 · Neurology",c11:"หมวด 11 · Eye",c12:"หมวด 12 · Emergency",c13:"หมวด 13 · Urology",c14:"หมวด 14 · Nutrition",c15:"หมวด 15 · Dermatology"};
+const TT={c01:"หมวด 01 · MSK",c02:"หมวด 02 · Infection",c03:"หมวด 03 · Psychiatry",c04:"หมวด 04 · Endocrine",c05:"หมวด 05 · Respiratory",c06:"หมวด 06 · Cardiovascular",c07:"หมวด 07 · Gastrointestinal",c08:"หมวด 08 · Reproductive",c09:"หมวด 09 · Steroids",c10:"หมวด 10 · Neurology",c11:"หมวด 11 · Eye",c12:"หมวด 12 · Emergency",c13:"หมวด 13 · Urology",c14:"หมวด 14 · Nutrition",c15:"หมวด 15 · Dermatology",c16:"หมวด 16 · Oncology"};
 $("eb").textContent="SIM LAB · "+(TT[CID]||"");
 const seg=$("seg");seg.innerHTML=sims.map((s,i)=>`<button type="button" role="tab" data-i="${i}">${s.name}</button>`).join("");
 function open(i){stop();curSim=sims[i];LS.set("dcity-sim-last-"+CID,i);seg.querySelectorAll("button").forEach((b,k)=>b.setAttribute("aria-selected",String(k===i)));$("h1").textContent=curSim.name;$("hp").textContent=curSim.sub;fb("");$("pillbox").innerHTML="";curSim.mount();const pl=$("pills");if(pl)$("pillbox").appendChild(pl);renderMissions();

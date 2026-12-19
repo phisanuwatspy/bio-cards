@@ -78,7 +78,7 @@ canvas.cf{position:fixed;inset:0;pointer-events:none;z-index:40}
 <body>
 <div class="flash" id="flash"></div>
 <div class="wrap">
-  <span class="ver">V.20 ธ.ค. 02:20</span>
+  <span class="ver">V.20 ธ.ค. 02:36</span>
   <div class="arena" id="arena">
     <div class="top"><div class="bn"><small id="bk">BOSS</small><span id="bname"></span></div><div class="hp" aria-label="HP บอส"><i id="hpi"></i><b id="hpb"></b></div></div>
     <div class="stagebox" id="sb"><svg class="boss" id="boss" viewBox="0 0 240 220" aria-hidden="true"></svg></div>
@@ -94,7 +94,7 @@ canvas.cf{position:fixed;inset:0;pointer-events:none;z-index:40}
 (function(){
 "use strict";
 const q=new URLSearchParams(location.search),CID=(q.get("c")||"c01").toLowerCase();
-const ACC={c01:"#B0480F",c02:"#0F766E",c03:"#6B4FA0",c04:"#9A5B12",c05:"#2F62AE",c06:"#B03A6A",c07:"#2E7D4F",c08:"#8B3A8B",c09:"#7A5C00",c10:"#1F6F8B",c11:"#3E5C76",c12:"#B4232F",c13:"#5A6B1E",c14:"#44489A",c15:"#8E4A3A"};
+const ACC={c01:"#B0480F",c02:"#0F766E",c03:"#6B4FA0",c04:"#9A5B12",c05:"#2F62AE",c06:"#B03A6A",c07:"#2E7D4F",c08:"#8B3A8B",c09:"#7A5C00",c10:"#1F6F8B",c11:"#3E5C76",c12:"#B4232F",c13:"#5A6B1E",c14:"#44489A",c15:"#8E4A3A",c16:"#7B2E52"};
 document.documentElement.style.setProperty("--a",ACC[CID]||"#B0480F");
 const $=id=>document.getElementById(id);
 const LS={get(k,d){try{const v=localStorage.getItem(k);return v==null?d:JSON.parse(v)}catch(e){return d}},set(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}}};
@@ -142,7 +142,11 @@ c14:{n:"Mega Capsule",t:"แคปซูลยักษ์ที่สะสม�
 c15:{n:"Mite King",t:"ราชาตัวไรที่ทำให้คันทั้งบ้าน",svg:`<g stroke="#141a36" stroke-width="5" stroke-linejoin="round"><ellipse cx="120" cy="140" rx="90" ry="72" fill="#f0a898"/><path d="M60 82 L80 40 L100 74 L120 34 L140 74 L160 40 L180 82 Z" fill="#ffcf4a"/></g>
 <g stroke="#141a36" stroke-width="6" stroke-linecap="round" fill="none"><path d="M40 120 L10 100 M36 150 L6 150 M40 178 L12 200 M200 120 L230 100 M204 150 L234 150 M200 178 L228 200"/></g>
 <circle cx="95" cy="130" r="10" fill="#141a36"/><circle cx="145" cy="130" r="10" fill="#141a36"/><path d="M95 168 Q120 152 145 168" stroke="#141a36" stroke-width="4" fill="none"/>
-<g fill="#fff" stroke="#141a36" stroke-width="3"><ellipse cx="60" cy="230" rx="9" ry="6"/><ellipse cx="90" cy="236" rx="9" ry="6"/><ellipse cx="180" cy="232" rx="9" ry="6"/></g>`}};
+<g fill="#fff" stroke="#141a36" stroke-width="3"><ellipse cx="60" cy="230" rx="9" ry="6"/><ellipse cx="90" cy="236" rx="9" ry="6"/><ellipse cx="180" cy="232" rx="9" ry="6"/></g>`},
+c16:{n:"Tumor Titan",t:"เซลล์มะเร็งยักษ์ที่แบ่งตัวไม่หยุด",svg:`<g stroke="#141a36" stroke-width="5" stroke-linejoin="round"><path d="M120 30 Q160 40 175 70 Q215 80 205 125 Q230 160 195 190 Q190 230 145 222 Q120 245 92 222 Q48 230 45 190 Q10 160 35 125 Q25 80 65 70 Q80 40 120 30 Z" fill="#e89ac0"/></g>
+<circle cx="120" cy="130" r="34" fill="#b4568a" stroke="#141a36" stroke-width="4"/><circle cx="108" cy="124" r="8" fill="#141a36"/><circle cx="134" cy="124" r="8" fill="#141a36"/><path d="M104 146 Q120 136 136 146" stroke="#141a36" stroke-width="4" fill="none"/>
+<g fill="#ffcf4a" stroke="#141a36" stroke-width="3"><circle cx="58" cy="100" r="10"/><circle cx="185" cy="96" r="9"/><circle cx="70" cy="190" r="9"/><circle cx="178" cy="180" r="11"/></g>
+<path d="M95 70 L110 88 M145 70 L130 88" stroke="#141a36" stroke-width="5" stroke-linecap="round"/>`}};
 const B=BOSS[CID]||BOSS.c01;
 const face=`<g><ellipse cx="92" cy="105" rx="17" ry="20" fill="#fff" stroke="#141a36" stroke-width="4"/><ellipse cx="148" cy="105" rx="17" ry="20" fill="#fff" stroke="#141a36" stroke-width="4"/><circle id="p1" cx="96" cy="110" r="8" fill="#141a36"/><circle id="p2" cx="152" cy="110" r="8" fill="#141a36"/><path d="M76 82 L106 92M164 82 L134 92" stroke="#141a36" stroke-width="6" stroke-linecap="round"/><path id="mouth" d="M95 150 Q120 135 145 150" stroke="#141a36" stroke-width="6" fill="none" stroke-linecap="round"/></g>`;
 $("boss").innerHTML=B.svg+face;$("bname").textContent=B.n;$("bk").textContent="BOSS · หมวด "+CID.slice(1);

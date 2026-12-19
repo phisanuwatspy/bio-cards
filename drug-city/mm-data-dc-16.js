@@ -626,3 +626,42 @@ MM.c15={root:"15 Dermatology",b:[
 ["ชื่อยา","01–20",[
  ["คำลงท้าย",[["-sone · -olone","corticosteroid"],["-limus","calcineurin inhibitor"],["calci-","vitamin D analog"],["-arotene","retinoid"],["-thrin","pyrethroid"],["-afine","allylamine"]]]]]
 ]};
+MM.c16={root:"16 Oncology",b:[
+["Alkylating","01–02",[
+ ["กลไก",[["Prodrug","CYP2B6 · CYP3A4"],["Cross-link","guanine N7"],["วงจรเซลล์","ไม่เจาะจง"]]],
+ ["Cyclophosphamide",[["ใช้","AC · CHOP · lupus nephritis"],["Acrolein","hemorrhagic cystitis"],["ป้องกัน","mesna + น้ำ 2–3 L"]]],
+ ["Ifosfamide",[["Mesna","ต้องให้เสมอ"],["Encephalopathy","methylene blue"],["ไต","Fanconi syndrome"]]]]],
+["Platinum","03–05",[
+ ["Cisplatin",[["พิษ","ไต หู neuropathy"],["อาเจียน","มากที่สุด"],["ป้องกัน","NSS + Mg"],["หายขาด","มะเร็งอัณฑะ"]]],
+ ["Carboplatin",[["ขนาด","AUC × (GFR + 25)"],["พิษจำกัด","เกล็ดเลือดต่ำ"]]],
+ ["Oxaliplatin",[["ใช้","FOLFOX CAPOX"],["ADR","ชาเมื่อเย็น"],["ผสม","D5W เท่านั้น"]]]]],
+["Anthracycline","06–08",[
+ ["กลไก",[["แทรก DNA","ดัก topo II"],["Free radical","ผ่านเหล็ก"]]],
+ ["ขนาดสะสม",[["Doxorubicin","≤ 450–550 mg/m²"],["Epirubicin","≤ 900 mg/m²"],["Daunorubicin","≤ 550 mg/m²"]]],
+ ["ระวัง",[["ก่อนให้","ตรวจ LVEF"],["ป้องกัน","dexrazoxane"],["Vesicant","รั่วเนื้อตาย"],["ปัสสาวะแดง","ไม่อันตราย"]]]]],
+["Taxane","09–10",[
+ ["กลไก",[["β-tubulin","microtubule เสถียรเกิน"],["ระยะ","M-phase"]]],
+ ["Paclitaxel",[["แพ้","Cremophor"],["Premed","dexa + H₁ + H₂"],["CYP","2C8"]]],
+ ["Docetaxel",[["ADR","บวมน้ำ"],["ใช้","ต่อมลูกหมาก + prednisone"],["ห้าม","bilirubin > ULN"]]]]],
+["Vinca","11–12",[
+ ["Vincristine",[["พิษจำกัด","neuropathy ท้องผูก"],["สูงสุด","2 mg/ครั้ง"],["ทาง","IV เท่านั้น"],["ตีกัน","itraconazole"]]],
+ ["Vinblastine",[["พิษจำกัด","กดไขกระดูก"],["สูตร","ABVD"]]]]],
+["Topoisomerase","13–14",[
+ ["Etoposide",[["เป้า","topo II"],["หยด","≥ 30–60 นาที"],["ใช้","SCLC · BEP"],["ระยะยาว","AML ทุติยภูมิ"]]],
+ ["Irinotecan",[["เป้า","topo I (SN-38)"],["UGT1A1*28","neutropenia"],["ท้องเสียระยะแรก","atropine"],["ระยะหลัง","loperamide ทันที"]]]]],
+["Pyrimidine analog","15–17",[
+ ["5-FU",[["เป้า","thymidylate synthase"],["DPD","ทำลาย 80% · ตรวจ DPYD"],["Leucovorin","ฤทธิ์เพิ่ม"],["หัวใจ","หลอดเลือดหดเกร็ง"]]],
+ ["Capecitabine",[["รูปแบบ","5-FU ชนิดกิน"],["กิน","30 นาทีหลังอาหาร"],["ADR","hand-foot syndrome"],["ห้ามคู่","brivudine"]]],
+ ["Gemcitabine",[["ใช้","มะเร็งตับอ่อน"],["หยด","30 นาที"],["ADR","ไข้คล้ายไข้หวัด"]]]]],
+["HD-MTX","18",[
+ ["หลักให้",[["ขนาด","1–12 g/m²"],["ปัสสาวะ","pH ≥ 7"],["Rescue","leucovorin 24 h"],["ตรวจระดับ","24 48 72 h"]]],
+ ["ระวัง",[["ขับลด","NSAID PPI penicillin"],["ค้าง","น้ำในช่องปอด ท้องมาน"],["ไตวาย","glucarpidase"]]]]],
+["Targeted","19–20",[
+ ["Imatinib",[["เป้า","BCR-ABL · KIT"],["ใช้","CML · GIST"],["กิน","พร้อมอาหาร"],["ADR","บวมน้ำ ตะคริว"]]],
+ ["Trastuzumab",[["เป้า","HER2"],["ระยะ","adjuvant 1 ปี"],["หัวใจ","LVEF ทุก 3 เดือน"],["ห้ามพร้อม","anthracycline"]]]]],
+["วงจรเซลล์ · ป้องกันพิษ","01–20",[
+ ["วงจรเซลล์",[["ไม่เจาะจง","alkylating platinum anthracycline"],["S-phase","antimetabolite"],["M-phase","taxane vinca"]]],
+ ["คู่ป้องกัน",[["Mesna","acrolein"],["Dexrazoxane","หัวใจ"],["Leucovorin","HD-MTX"],["Glucarpidase","MTX + ไตวาย"]]]]],
+["ชื่อยา","01–20",[
+ ["คำลงท้าย",[["-platin","platinum"],["-rubicin","anthracycline"],["-taxel","taxane"],["-tecan","topo I"],["-tinib","kinase inhibitor"],["-mab","antibody"]]]]]
+]};
