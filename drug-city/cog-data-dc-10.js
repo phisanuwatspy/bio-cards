@@ -170,3 +170,22 @@ COG.c09=[
  ["shield","ด่านตับ","ทำลายยาที่ผ่าน",[["Budesonide","ยามในลำไส้ที่ถูกด่านเก็บ ~90%","Crohn's"],["Ritonavir","คนปิดด่าน","ยาทะลักทั้งร่างกาย"]]],
  ["drop","ท่อรวมไต","แลก Na⁺ กับ K⁺",[["Fludrocortisone","พนักงานแลกเหรียญขยัน","K⁺ ต่ำ"],["Spironolactone","คนล็อกตู้แลกเหรียญ","K⁺ สูง"]]]]}
 ];
+COG.c10=[
+{t:"palace",n:"เดินทางของ levodopa",s:"03–06",why:"levodopa ผ่านหลายด่านตามลำดับ จึงเดินเป็นจุด",intro:"เม็ดยา levodopa-carbidopa เดินทางจากปากถึง striatum",stops:[
+ ["door","ประตูปาก","เม็ดยาสองพี่น้อง","levodopa + carbidopa"],
+ ["truck","ลำไส้","รถโปรตีนแย่งที่นั่ง","มื้อโปรตีนสูงลดการดูดซึม"],
+ ["shield","ถนนในเลือด","ยาม carbidopa กันคนแปลงทิ้ง","ยับยั้ง DDC นอกสมอง"],
+ ["lock","ด่าน BBB","ประตู LAT1 เปิดให้ levodopa","dopamine เองผ่านไม่ได้"],
+ ["factory","โรงงานในสมอง","DDC ประกอบเป็น dopamine","→ striatum"],
+ ["trash","เครื่องทำลาย","COMT และ MAO-B","entacapone selegiline ปิดเครื่อง"]]},
+{t:"canvas",n:"Carbamazepine เทียบ valproate",s:"13 · 17",why:"สองยากันชักที่ต่างกันหลายมุม จึงวางบน 4 มุมที่ความหมายตายตัว",q:[
+ [["Carbamazepine","ปิด Na⁺ channel"],["Valproate","Na⁺ · T-type Ca²⁺ · GABA"]],
+ [["Carbamazepine","ชักเฉพาะที่ · trigeminal"],["Valproate","ชักทั้งสมอง · absence"]],
+ [["Carbamazepine","enzyme inducer · auto-induction"],["Valproate","enzyme inhibitor · UGT"]],
+ [["Carbamazepine","HLA-B*15:02 → SJS"],["Valproate","ก่อวิรูป · ตับ"]]]},
+{t:"world",n:"เมืองเส้นประสาท",s:"07–12",why:"กลไกความปวดมองไม่เห็น จึงให้ตัวละครเล่นแทน",setting:"เมืองที่สัญญาณปวดวิ่งจากเส้นประสาทขึ้นสมอง",places:[
+ ["bell","หอไซเรน","เส้นประสาทเสียที่ดังเอง",[["Gabapentin","ช่างถอดแบตไซเรนที่ถอดได้จำกัด","ดูดซึมอิ่มตัว"],["Pregabalin","ช่างที่ถอดได้แม่นยำทุกครั้ง","ติดยาได้"]]],
+ ["gate","ประตูไขสันหลัง","ยามคัดสัญญาณปวด",[["Duloxetine","ยามที่ได้กาแฟ 5-HT และ NE","ระวังตับ"],["Amitriptyline","ยามง่วง ๆ ที่ยังเฝ้าได้","ขนาดต่ำก่อนนอน"]]],
+ ["river","คลองหลอดเลือดเยื่อหุ้มสมอง","ท่อที่พองตอน migraine",[["Sumatriptan","ช่างประปารัดท่อปิดก๊อก CGRP","ห้ามโรคหัวใจ"]]],
+ ["bolt","สถานีไฟฟ้า","พายุไฟฟ้าตอนชัก",[["Carbamazepine","คนค้างประตูหมุน","ตรวจ HLA-B*15:02"],["Levetiracetam","คนคุมหัวจ่ายถุง","หงุดหงิดได้"]]]]}
+];

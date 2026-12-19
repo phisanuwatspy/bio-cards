@@ -376,3 +376,48 @@ MM.c09={root:"09 Steroids",b:[
 ["ชื่อยา","01–20",[
  ["Stem",[["-olone","รูปออกฤทธิ์"],["-sone","corticosteroid"],["-sonide","ICS · acetal"],["-pristone","antagonist"]]],
  ["ดัดแปลง",[["fluoro","แรงขึ้น"],["methyl","Na⁺ น้อยลง"],["11-keto","prednisone ต้องผ่านตับ"]]]]]]};
+MM.c10={root:"10 Neurology",b:[
+["Alzheimer's","01–02",[
+ ["Donepezil",[["กลไก","ยับยั้ง AChE ในสมอง"],["ขนาด","5 → 10 mg ก่อนนอน"],["ฝันชัด","ย้ายไปตอนเช้า"],["ADR","หัวใจเต้นช้า เป็นลม"]]],
+ ["Memantine",[["กลไก","ปิด NMDA หลุดเร็ว"],["ใช้","ปานกลางถึงรุนแรง"],["CKD","CrCl < 30 สูงสุด 10 mg"]]],
+ ["ระวัง",[["β-blocker digoxin","หัวใจช้าเสริม"],["Anticholinergic","หักล้างฤทธิ์"]]]]],
+["Levodopa","03",[
+ ["กลไก",[["Levodopa","ผ่าน BBB ทาง LAT1"],["Carbidopa","ยับยั้ง DDC นอกสมอง"],["DDC ในสมอง","→ dopamine"]]],
+ ["ระวัง",[["โปรตีนสูง","แย่ง LAT1"],["ธาตุเหล็ก","ดูดซึมลด"],["Metoclopramide","ปิด D₂"],["หยุดทันที","คล้าย NMS"]]],
+ ["ใช้นาน",[["Wearing-off","หมดฤทธิ์ก่อนมื้อถัดไป"],["Dyskinesia","เคลื่อนไหวเกิน"]]]]],
+["ยาเสริม PD","04–06",[
+ ["Pramipexole",[["D₂/D₃","agonist โดยตรง"],["ใช้","PD ระยะแรก · restless legs"],["ADR","พนัน · หลับกะทันหัน"]]],
+ ["Selegiline",[["MAO-B","ไม่ผันกลับ"],["เวลา","ตอนเช้า"],["ห้าม","pethidine tramadol"]]],
+ ["Entacapone",[["COMT","นอกสมอง"],["ใช้","พร้อม levodopa ทุกครั้ง"],["ADR","ปัสสาวะสีส้ม"]]]]],
+["Triptan","07",[
+ ["กลไก",[["5-HT₁B","หดหลอดเลือด"],["5-HT₁D","ปิด CGRP"]]],
+ ["ใช้",[["เวลา","เมื่อเริ่มปวด"],["ขนาด","50–100 mg ซ้ำหลัง 2 h"],["SC","6 mg cluster headache"]]],
+ ["ห้าม",[["หลอดเลือด","CAD stroke PAD"],["Ergotamine","เว้น 24 h"],["ใช้บ่อย","≥ 10 วัน/เดือน → MOH"]]]]],
+["ป้องกัน migraine","08–09 · 18",[
+ ["ตัวยา",[["Propranolol","ละลายไขมัน เข้าสมอง"],["Amitriptyline","10 mg ก่อนนอน"],["Topiramate","25 → 50 mg BID"]]],
+ ["ADR",[["Propranolol","หลอดลมเกร็ง · บังน้ำตาลต่ำ"],["Amitriptyline","ง่วง ปากแห้ง"],["Topiramate","คิดช้า · นิ่ว"]]],
+ ["เลือกตามโรคร่วม",[["หอบหืด","เลี่ยง propranolol"],["หญิงวัยเจริญพันธุ์","เลี่ยง valproate"]]]]],
+["Neuropathic pain","09–12",[
+ ["Gabapentinoid",[["α₂δ-1","Ca²⁺ channel"],["Gabapentin","ดูดซึมอิ่มตัว · TID"],["Pregabalin","เส้นตรง · BID"]]],
+ ["Descending",[["Duloxetine","SNRI 60 mg"],["Amitriptyline","TCA ขนาดต่ำ"]]],
+ ["ระวัง",[["+ opioid","กดการหายใจ"],["CKD","ปรับตาม CrCl"],["Duloxetine","ตับ · ciprofloxacin"]]]]],
+["Carbamazepine","13–14",[
+ ["กลไก",[["Na⁺ channel","ค้าง inactivated"],["ใช้","ชักเฉพาะที่ · trigeminal"]]],
+ ["PK",[["Auto-induction","t½ สั้นลง"],["ระดับ","4–12 mg/L"],["Inducer","ยาคุม warfarin ลด"]]],
+ ["ADR",[["HLA-B*15:02","SJS/TEN"],["Na⁺ ต่ำ","SIADH"],["เลือด","aplastic anemia"]]],
+ ["Oxcarbazepine",[["MHD","ไม่มี epoxide"],["Na⁺ ต่ำ","มากกว่า CBZ"]]]]],
+["Phenytoin","15",[
+ ["PK",[["Zero-order","เพิ่มนิดเดียว ระดับพุ่ง"],["ระดับ","10–20 mg/L"],["Albumin ต่ำ","แก้ค่า"]]],
+ ["พิษ",[["> 20","nystagmus"],["> 30","เดินเซ"],["> 40","สับสน"]]],
+ ["ระวัง",[["IV","≤ 50 mg/นาที"],["ระยะยาว","เหงือกบวม ขนดก"],["ตั้งครรภ์","fetal hydantoin"]]]]],
+["LTG · valproate","16–17",[
+ ["Valproate",[["ใช้","ชักทั้งสมอง · absence"],["ก่อวิรูป","neural tube defect"],["ADR","ตับ ตับอ่อน ผมร่วง"],["ระดับ","50–100 mg/L"]]],
+ ["Lamotrigine",[["ไต่ช้า","25 mg × 2 สัปดาห์"],["ADR","SJS/TEN"],["หญิง","ตัวเลือกที่ดี"]]],
+ ["ยาตีกัน",[["+ valproate","ลดครึ่ง"],["+ estrogen","ระดับลด"],["Meropenem","valproate ตก"]]]]],
+["SV2A · topiramate","18–20",[
+ ["Levetiracetam",[["SV2A","ลดการปล่อยเป็นชุด"],["PK","ไม่ผ่าน CYP"],["ADR","หงุดหงิด ก้าวร้าว"],["Status","60 mg/kg IV"]]],
+ ["Brivaracetam",[["SV2A","แรงกว่า 15–30 เท่า"],["ห้าม","คู่ levetiracetam"]]],
+ ["Topiramate",[["CA inhibitor","นิ่ว acidosis"],["ตา","angle-closure"],["ตั้งครรภ์","ปากแหว่ง"]]]]],
+["ชื่อยา","01–20",[
+ ["Stem",[["-pezil","AChE inhibitor"],["-pexole","dopamine agonist"],["-giline","MAO-B inhibitor"],["-capone","COMT inhibitor"],["-racetam","SV2A ligand"]]],
+ ["กับดัก",[["Gabapentin","ไม่ใช่ GABA"],["Oxcarbazepine","Na⁺ ต่ำมากกว่า"]]]]]]};

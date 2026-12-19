@@ -78,7 +78,7 @@ input[type=range]{width:100%;accent-color:var(--a);height:28px}
 </head>
 <body>
 <div class="wrap">
-  <span class="ver" id="ver">V.19 ธ.ค. 16:02</span>
+  <span class="ver" id="ver">V.19 ธ.ค. 16:31</span>
   <div class="hd">
     <div><div class="eb" id="eb">SIM LAB</div><h1 id="h1"></h1><p id="hp"></p></div>
     <div class="seg" id="seg" role="tablist" aria-label="เลือก simulator"></div>
@@ -101,12 +101,13 @@ input[type=range]{width:100%;accent-color:var(--a);height:28px}
 <script src="c07-art-1.js"></script>
 <script src="c08-art-1.js"></script>
 <script src="c09-art-1.js"></script>
+<script src="c10-art-1.js"></script>
 <script>
 (function(){
 "use strict";
 const q=new URLSearchParams(location.search);
 const CID=(q.get("c")||"c01").toLowerCase();
-const ACC={c01:"#B0480F",c02:"#0F766E",c03:"#6B4FA0",c04:"#9A5B12",c05:"#2F62AE",c06:"#B03A6A",c07:"#2E7D4F",c08:"#8B3A8B",c09:"#7A5C00"};
+const ACC={c01:"#B0480F",c02:"#0F766E",c03:"#6B4FA0",c04:"#9A5B12",c05:"#2F62AE",c06:"#B03A6A",c07:"#2E7D4F",c08:"#8B3A8B",c09:"#7A5C00",c10:"#1F6F8B"};
 document.documentElement.style.setProperty("--a",ACC[CID]||"#B0480F");
 const $=id=>document.getElementById(id);
 const LS={get(k,d){try{const v=localStorage.getItem(k);return v==null?d:JSON.parse(v)}catch(e){return d}},set(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}}};
@@ -871,9 +872,89 @@ items:[["hydrocortisone","Hydrocortisone","sh","= cortisol","crisis 100 mg IV"],
 ["fluticasone","Fluticasone","ic","ICS แรง","+ ritonavir → Cushing's"],["beclomethasone","Beclomethasone","ic","prodrug → 17-BMP","เลือกเมื่อใช้ ritonavir"],["ciclesonide","Ciclesonide","ic","esterase ในปอด","เชื้อราในปากน้อย"],["mometasone","Mometasone","ic","พ่นจมูก","วันละครั้ง"],
 ["fludrocortisone","Fludrocortisone","mr","MR agonist","K⁺ ต่ำ"],["spironolactone","Spironolactone","mr","MR antagonist","K⁺ สูง"],
 ["mifepristone","Mifepristone","an","ปิด PR","+ misoprostol"],["mitotane","Mitotane","an","adrenolytic","ให้ hydrocortisone"]]}));
+SIMS.c10=[];
+SIMS.c10.push({id:"aed",name:"เลือกยากันชักตามผู้ป่วย",sub:"ตั้งค่าผู้ป่วย แล้วดูว่ายาแต่ละตัวเหมาะ ระวัง หรือห้าม (ย่อเพื่อการเรียน)",
+missions:["ผู้ป่วย HLA บวก + trigeminal neuralgia: เปิดดูว่า carbamazepine ถูกห้าม","หญิงวางแผนมีบุตร: เลือกยาที่ขึ้นสีเขียวเข้ม","Status epilepticus: เลือกยาที่ขึ้นสีเขียวเข้ม"],
+mount(){const st=$("stage");st.innerHTML=`<svg viewBox="0 0 800 500" id="sv"></svg><div class="big" id="pills"></div>`;
+ const sv=$("sv");
+ const D=[["cbz","Carbamazepine"],["oxc","Oxcarbazepine"],["pht","Phenytoin"],["ltg","Lamotrigine"],["vpa","Valproate"],["top","Topiramate"],["lev","Levetiracetam"],["brv","Brivaracetam"]];
+ const TG=[["hla","HLA-B*15:02 บวก"],["preg","หญิงวางแผนมีบุตร"],["abs","Absence seizure"],["trig","Trigeminal neuralgia"],["stat","Status epilepticus"],["ocp","ใช้ยาคุมกำเนิด"],["mero","ได้ meropenem"],["mood","ซึมเศร้า หงุดหงิดง่าย"],["stone","เคยเป็นนิ่วในไต"],["liver","โรคตับ"],["warf","ใช้ warfarin"]];
+ const RU={hla:{cbz:[0,"SJS/TEN"],oxc:[1,"ระวัง SJS"],pht:[1,"ระวัง SJS"]},
+  preg:{vpa:[0,"neural tube defect"],top:[0,"ปากแหว่ง"],pht:[1,"fetal hydantoin"],cbz:[1,"ก่อวิรูปบ้าง"],ltg:[3,"เสี่ยงต่ำ"],lev:[3,"เสี่ยงต่ำ"]},
+  abs:{vpa:[3,"ได้ผลดี"],ltg:[2,"ใช้ได้"],cbz:[0,"อาจทำให้แย่ลง"],oxc:[0,"อาจทำให้แย่ลง"],pht:[0,"อาจทำให้แย่ลง"]},
+  trig:{cbz:[3,"ยาแรก"],oxc:[2,"ทางเลือก"]},
+  stat:{lev:[3,"60 mg/kg IV"],pht:[2,"IV ≤ 50 mg/นาที"],vpa:[2,"IV ได้"],cbz:[0,"ไม่มี IV"],ltg:[0,"ต้องไต่ช้า"],top:[0,"ไม่มี IV"]},
+  ocp:{cbz:[1,"ยาคุมล้มเหลว"],pht:[1,"ยาคุมล้มเหลว"],oxc:[1,"ยาคุมได้ผลลด"],top:[1,"> 200 mg ยาคุมลด"],ltg:[1,"estrogen ลดระดับยา"],lev:[2,"ไม่รบกวนยาคุม"]},
+  mero:{vpa:[0,"ระดับตก ชัก"]},
+  mood:{lev:[1,"ก้าวร้าว ซึมเศร้า"],brv:[2,"พฤติกรรมน้อยกว่า"],ltg:[2,"ช่วย bipolar depression"]},
+  stone:{top:[0,"นิ่วซ้ำ"]},
+  liver:{vpa:[0,"พิษต่อตับ"],lev:[3,"ขับทางไต"]},
+  warf:{cbz:[1,"INR ลด"],pht:[1,"INR เปลี่ยน"],lev:[2,"ไม่รบกวน"]}};
+ const S={d:"lev"};TG.forEach(([k])=>S[k]=false);
+ const R={};D.forEach(([k,n],i)=>{const x=i%2?410:20,y=10+Math.floor(i/2)*120;const g=el("g",{},sv);R[k]={r:el("rect",{x,y,width:370,height:104,rx:16,fill:"#1b2550",stroke:"#2a3570","stroke-width":4},g),d:el("circle",{cx:x+34,cy:y+52,r:14,fill:"#5b6577"},g),n:el("text",{x:x+60,y:y+44,fill:"#fff","font-size":24,"font-weight":700},g),t:el("text",{x:x+60,y:y+80,fill:"#cdd3f5","font-size":22},g)};R[k].n.textContent=n;g.style.cursor="pointer";g.onclick=()=>{S.d=k;sync();draw();};});
+ $("ctl").innerHTML=`<h3>ผู้ป่วย</h3><div class="chips" id="tg">${TG.map(([k,l])=>`<button class="chip" data-k="${k}" aria-pressed="false">${l}</button>`).join("")}</div><h3 style="margin-top:12px">ยา</h3><div class="chips" id="dr">${D.map(([k,n])=>`<button class="chip" data-k="${k}" aria-pressed="${k===S.d}">${n}</button>`).join("")}</div>`;
+ why(`<p><b>HLA-B*15:02</b> → ห้าม carbamazepine · <b>วางแผนมีบุตร</b> → lamotrigine levetiracetam · <b>absence</b> → valproate · <b>trigeminal</b> → carbamazepine · <b>status</b> → levetiracetam phenytoin valproate IV · <b>ยาคุม</b> ถูก inducer รบกวน · <b>meropenem</b> ทำให้ valproate ตก</p><p class="legend">ย่อเพื่อการเรียน ไม่ใช่แนวทางการรักษา · ข้อมูลเสริม: Na⁺ channel blocker อาจทำให้ absence แย่ลง · ไม่ได้ตั้งค่า = สีเทา</p>`,"ที่มา: DRUG CITY Animated · หมวด Neurology 13–20");
+ function judge(k){const rs=[];TG.forEach(([f])=>{if(!S[f])return;const r=(RU[f]||{})[k];if(r)rs.push(r);});let lv=-1;
+  if(rs.some(r=>r[0]===0))lv=0;else if(rs.some(r=>r[0]===1))lv=1;else if(rs.some(r=>r[0]===3))lv=3;else if(rs.some(r=>r[0]===2))lv=2;return {lv,rs};}
+ const COL={"-1":"#5b6577",0:"#ff6b6b",1:"#ffcf4a",2:"#8fd9b6",3:"#3ddc97"},TXT={"-1":"ใช้ได้ทั่วไป",0:"ห้าม / เลี่ยง",1:"ระวัง",2:"ใช้ได้ดี",3:"เหมาะมาก"};
+ function sync(){$("dr").querySelectorAll(".chip").forEach(x=>x.setAttribute("aria-pressed",String(x.dataset.k===S.d)));}
+ function draw(){D.forEach(([k])=>{const j=judge(k);R[k].d.setAttribute("fill",COL[j.lv]);R[k].t.textContent=TXT[j.lv];R[k].r.setAttribute("stroke",k===S.d?"#ffcf4a":"#2a3570");});
+  const j=judge(S.d),nm=D.find(x=>x[0]===S.d)[1];
+  $("pills").innerHTML=`<span class="pill"><b>${nm}</b> · ${TXT[j.lv]}</span>`+j.rs.map(r=>`<span class="pill ${r[0]===0?"bad":r[0]===1?"warn":"ok"}">${r[1]}</span>`).join("");
+  if(S.hla&&S.trig&&S.d==="cbz"&&j.lv===0)complete(0);if(S.preg&&(S.d==="ltg"||S.d==="lev")&&j.lv===3)complete(1);if(S.stat&&S.d==="lev"&&j.lv===3)complete(2);}
+ $("tg").onclick=e=>{const b=e.target.closest(".chip");if(!b)return;S[b.dataset.k]=!S[b.dataset.k];b.setAttribute("aria-pressed",String(S[b.dataset.k]));draw();};
+ $("dr").onclick=e=>{const b=e.target.closest(".chip");if(!b)return;S.d=b.dataset.k;sync();draw();};
+ draw();}
+});
+/* ---------- c10 B: levodopa day ---------- */
+SIMS.c10.push({id:"ldopa",name:"หนึ่งวันของ levodopa",sub:"ปรับขนาด ความถี่ และยาเสริม ดูช่วง ON OFF และ dyskinesia ตลอดวัน (แบบจำลอง)",
+missions:["ใช้มานาน วันละ 3 ครั้ง: ดู wearing-off (OFF ≥ 2 ชั่วโมง)","ใช้มานาน: ปรับจน OFF < 1 ชั่วโมงโดยไม่มี dyskinesia","เปิดมื้อโปรตีนสูงพร้อมยามื้อกลางวัน แล้วดู OFF ช่วงบ่าย"],
+mount(){const st=$("stage");st.innerHTML=`<svg viewBox="0 0 800 500" id="sv"></svg><span class="tag">ON · OFF</span><div class="big" id="pills"></div>`;
+ const sv=$("sv"),X0=70,X1=760,Y0=400,Y1=70,T0=7,T1=22,CM=2;
+ const xs=t=>X0+(t-T0)/(T1-T0)*(X1-X0),ys=c=>Y0-Math.min(c,CM)/CM*(Y0-Y1);
+ const offR=el("rect",{x:X0,y:0,width:X1-X0,height:0,fill:"rgba(255,107,107,.16)"},sv),dkR=el("rect",{x:X0,y:Y1,width:X1-X0,height:0,fill:"rgba(183,156,242,.2)"},sv);
+ const offT=el("text",{x:X1-8,y:0,fill:"#ff8f8f","font-size":20,"text-anchor":"end"},sv);offT.textContent="OFF";const dkT=el("text",{x:X1-8,y:Y1+24,fill:"#c9b6ff","font-size":20,"text-anchor":"end"},sv);dkT.textContent="dyskinesia";
+ el("line",{x1:X0,y1:Y0,x2:X1,y2:Y0,stroke:"rgba(255,255,255,.35)","stroke-width":2},sv);
+ for(let h=8;h<=22;h+=2){const t=el("text",{x:xs(h),y:Y0+30,fill:"#cdd3f5","font-size":18,"text-anchor":"middle"},sv);t.textContent=h+":00";}
+ const line=el("path",{d:"",stroke:"#ffcf4a","stroke-width":4,fill:"none"},sv);const mk=el("g",{},sv);
+ const ttl=el("text",{x:X0,y:44,fill:"#cdd3f5","font-size":20},sv);ttl.textContent="ระดับ levodopa ในเลือดตลอดวัน";
+ const S={dose:100,freq:3,ent:false,prot:false,adv:true};
+ $("ctl").innerHTML=`<div class="sl"><label for="ds">ขนาดต่อครั้ง</label><input type="range" id="ds" min="50" max="200" step="25" value="100"><output id="dsv"></output></div>
+ <h3 style="margin-top:10px">ความถี่</h3><div class="chips" id="fq"><button class="chip" data-k="3" aria-pressed="true">วันละ 3 ครั้ง</button><button class="chip" data-k="4" aria-pressed="false">วันละ 4 ครั้ง</button></div>
+ <h3 style="margin-top:10px">ปรับเพิ่ม</h3><div class="chips" id="op"><button class="chip" data-k="ent" aria-pressed="false">+ entacapone</button><button class="chip" data-k="prot" aria-pressed="false">มื้อโปรตีนสูงตอนกลางวัน</button><button class="chip" data-k="adv" aria-pressed="true">ใช้มาแล้ว 10 ปี</button></div>`;
+ why(`<p>ระยะแรก สมองยังเก็บ dopamine ได้ → ช่วงยาออกฤทธิ์กว้าง · ใช้มานาน → <b>wearing-off</b> (OFF ก่อนมื้อถัดไป) และ <b>dyskinesia</b> เมื่อระดับสูง · แก้โดย<b>แบ่งถี่ขึ้น</b> หรือเพิ่ม <b>entacapone</b> (ยืด t½) · <b>มื้อโปรตีนสูง</b>แย่ง LAT1</p><p class="legend">แบบจำลองเพื่อเห็นแนวโน้ม · t½ ~1.5 h · entacapone ยืดราว 1.5 เท่า · นับ 08:00–22:00 · ตัวเลขโดยประมาณ ไม่ใช่ตารางยาจริง</p>`,"ที่มา: DRUG CITY Animated · หมวด Neurology 03–06");
+ function times(){return S.freq===3?[7,13,19]:[7,11,15,19];}
+ function run(){const ke=Math.LN2/1.5*(S.ent?0.67:1),ka=2,A=S.dose/100*1.6,ts=times(),pts=[];const on=S.adv?0.3:0.08,dk=S.adv?1.4:2.2;let off=0,dys=0,offPM=0;
+  for(let t=T0;t<=T1+1e-9;t+=0.1){let c=0;ts.forEach((d,i)=>{if(t<d)return;const f=S.prot&&(d===13||d===11||d===15)?0.5:1,dt=t-d;c+=A*f*(Math.exp(-ke*dt)-Math.exp(-ka*dt));});pts.push([t,c]);
+   if(t>=8){if(c<on){off+=0.1;if(t>=13)offPM+=0.1;}if(c>dk)dys+=0.1;}}
+  return {pts,on,dk,off,dys,offPM};}
+ function draw(){$("dsv").textContent=S.dose+" mg";const r=run();
+  offR.setAttribute("y",ys(r.on));offR.setAttribute("height",Y0-ys(r.on));offT.setAttribute("y",Y0-10);
+  dkR.setAttribute("height",ys(r.dk)-Y1);dkT.setAttribute("y",Y1+24);
+  line.setAttribute("d",r.pts.map((p,i)=>(i?"L":"M")+xs(p[0]).toFixed(1)+" "+ys(p[1]).toFixed(1)).join(""));
+  mk.innerHTML="";times().forEach(t=>{const p=el("path",{d:`M${xs(t)} ${Y0+4} l-8 14 h16z`,fill:"#3ddc97"},mk);});
+  const off=Math.round(r.off*10)/10,dys=Math.round(r.dys*10)/10;
+  $("pills").innerHTML=`<span class="pill ${off>=1?"bad":"ok"}">OFF <b>${off.toFixed(1)} ชม.</b></span><span class="pill ${dys>0.4?"warn":"ok"}">dyskinesia <b>${dys.toFixed(1)} ชม.</b></span><span class="pill">${S.freq} ครั้ง × ${S.dose} mg${S.ent?" + entacapone":""}</span>`;
+  fb(off>=1?"มีช่วง OFF: ยาหมดฤทธิ์ก่อนมื้อถัดไป":dys>0.4?"ระดับสูงเกิน: dyskinesia":"ช่วง ON ครอบคลุมดี",off>=1||dys>0.4?false:true);
+  if(S.adv&&S.freq===3&&!S.ent&&!S.prot&&off>=2)complete(0);if(S.adv&&off<1&&dys<=0.4&&!S.prot)complete(1);if(S.prot&&r.offPM>0.5)complete(2);}
+ $("ds").oninput=e=>{S.dose=+e.target.value;draw();};
+ $("fq").onclick=e=>{const b=e.target.closest(".chip");if(!b)return;S.freq=+b.dataset.k;$("fq").querySelectorAll(".chip").forEach(x=>x.setAttribute("aria-pressed",String(x===b)));draw();};
+ $("op").onclick=e=>{const b=e.target.closest(".chip");if(!b)return;S[b.dataset.k]=!S[b.dataset.k];b.setAttribute("aria-pressed",String(S[b.dataset.k]));draw();};
+ draw();}
+});
+SIMS.c10.push(sortSim({src:"หมวด Neurology",why:`<p>จัดกลุ่มตาม<b>โรคและกลไก</b>: Alzheimer's · เติม dopamine · ชะลอการทำลาย dopamine · migraine · ปวดเส้นประสาท · Na⁺ channel blocker · ยากันชักหลายกลไก · SV2A · คำลงท้ายช่วยได้ เช่น <b>-pexole</b> = dopamine agonist · <b>-capone</b> = COMT · <b>-racetam</b> = SV2A</p><p class="legend">กับดัก: amitriptyline เป็น TCA แต่ใช้ปวดเส้นประสาท · gabapentin ไม่ได้ทำงานที่ GABA · topiramate ใช้ป้องกัน migraine ด้วย</p>`,
+groups:[["al","Alzheimer's","#2E7D4F","A"],["da","เติม dopamine","#9A5B12","D"],["br","ชะลอการทำลาย","#B0480F","B"],["mg","Migraine","#2F62AE","M"],["np","ปวดเส้นประสาท","#B03A6A","P"],["na","Na⁺ channel","#C0392B","N"],["bs","หลายกลไก","#6B4FA0","W"],["sv","SV2A","#0F766E","S"]],
+items:[["donepezil","Donepezil","al","AChE inhibitor","หัวใจเต้นช้า"],["memantine","Memantine","al","NMDA antagonist","CKD ≤ 10 mg"],
+["levodopa","Levodopa-carbidopa","da","precursor + DDC inhibitor","ห้าม metoclopramide"],["pramipexole","Pramipexole","da","D₂/D₃ agonist","พนัน"],
+["selegiline","Selegiline","br","MAO-B inhibitor","ห้าม pethidine"],["entacapone","Entacapone","br","COMT inhibitor","ปัสสาวะส้ม"],
+["sumatriptan","Sumatriptan","mg","5-HT₁B/₁D agonist","ห้ามโรคหัวใจ"],["propranolol","Propranolol","mg","β-blocker เข้าสมอง","ห้ามหอบหืด"],
+["amitriptyline","Amitriptyline","np","TCA ขนาดต่ำ","ง่วง ปากแห้ง"],["gabapentin","Gabapentin","np","α₂δ ligand","ดูดซึมอิ่มตัว"],["pregabalin","Pregabalin","np","α₂δ ligand","ติดยาได้"],["duloxetine","Duloxetine","np","SNRI","ระวังตับ"],
+["carbamazepine","Carbamazepine","na","Na⁺ inactivated","ตรวจ HLA ก่อน"],["oxcarbazepine","Oxcarbazepine","na","MHD","Na⁺ ต่ำ"],["phenytoin","Phenytoin","na","zero-order","nystagmus"],["lamotrigine","Lamotrigine","na","ไต่ช้า","SJS"],
+["valproate","Valproate","bs","Na⁺ Ca²⁺ GABA","ก่อวิรูป"],["topiramate","Topiramate","bs","CA inhibitor ด้วย","นิ่ว"],
+["levetiracetam","Levetiracetam","sv","SV2A","ก้าวร้าว"],["brivaracetam","Brivaracetam","sv","SV2A แรงกว่า","ห้ามคู่ levetiracetam"]]}));
 /* ================= shell ================= */
 const sims=SIMS[CID]||SIMS.c01;
-const TT={c01:"หมวด 01 · MSK",c02:"หมวด 02 · Infection",c03:"หมวด 03 · Psychiatry",c04:"หมวด 04 · Endocrine",c05:"หมวด 05 · Respiratory",c06:"หมวด 06 · Cardiovascular",c07:"หมวด 07 · Gastrointestinal",c08:"หมวด 08 · Reproductive",c09:"หมวด 09 · Steroids"};
+const TT={c01:"หมวด 01 · MSK",c02:"หมวด 02 · Infection",c03:"หมวด 03 · Psychiatry",c04:"หมวด 04 · Endocrine",c05:"หมวด 05 · Respiratory",c06:"หมวด 06 · Cardiovascular",c07:"หมวด 07 · Gastrointestinal",c08:"หมวด 08 · Reproductive",c09:"หมวด 09 · Steroids",c10:"หมวด 10 · Neurology"};
 $("eb").textContent="SIM LAB · "+(TT[CID]||"");
 const seg=$("seg");seg.innerHTML=sims.map((s,i)=>`<button type="button" role="tab" data-i="${i}">${s.name}</button>`).join("");
 function open(i){stop();curSim=sims[i];LS.set("dcity-sim-last-"+CID,i);seg.querySelectorAll("button").forEach((b,k)=>b.setAttribute("aria-selected",String(k===i)));$("h1").textContent=curSim.name;$("hp").textContent=curSim.sub;fb("");$("pillbox").innerHTML="";curSim.mount();const pl=$("pills");if(pl)$("pillbox").appendChild(pl);renderMissions();
