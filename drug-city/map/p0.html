@@ -279,7 +279,7 @@ button,.chip,.tab{transition:filter .12s,background .25s,border-color .25s,color
 <div class="wrap">
   <header class="top">
     <div>
-      <p class="eyebrow">แผนที่รวม · หมวด 01–06</p>
+      <p class="eyebrow">แผนที่รวม · หมวด 01–07</p>
       <h1>ยาข้ามหมวดที่เกี่ยวกัน <em>TPAT1 เชื่อมโยง</em></h1>
     </div>
     <ul class="legend" aria-label="ความหมายของสัญลักษณ์"><li class="lg cause"><svg class="ico cause" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M12 5l7 7-7 7"/></svg><b>ทำให้เกิด</b></li><li class="lg part"><svg class="ico part" viewBox="0 0 24 24" aria-hidden="true"><path d="M2 12h3.5M8 12h3.5M17.5 12m-3.6 0a3.6 3.6 0 1 0 7.2 0a3.6 3.6 0 1 0-7.2 0"/></svg><b>ประกอบด้วย</b></li><li class="lg inhib"><svg class="ico inhib" viewBox="0 0 24 24" aria-hidden="true"><path d="M2 12a10 10 0 1 0 20 0a10 10 0 1 0-20 0M4.9 4.9l14.2 14.2"/></svg><b>ยับยั้ง</b></li><li class="lg pair"><svg class="ico pair" viewBox="0 0 24 24" aria-hidden="true"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"/></svg><b>จับคู่กับ</b></li></ul>
@@ -501,6 +501,24 @@ function b7(){
   E("cv","br","cause","",4,{"d":250});
 }
 
+function b8(){
+  N("ul",480,330,"แผลกระเพาะ",{"s":1,"kind":"key"});
+  N("ns",150,330,"NSAID",{"s":1,"sub":"01 · COX-1"});
+  E("ns","ul","cause","",1,{"d":200});
+  N("pp",150,110,"PPI · misoprostol",{"s":2,"sub":"07"});
+  E("pp","ul","inhib","",2,{"d":200});
+  N("an",830,110,"Antacid · sucralfate",{"s":3,"sub":"07"});
+  N("cf",830,330,"Cipro · doxycycline",{"s":3,"sub":"02 · ดูดซึมลด","d":150});
+  E("an","cf","inhib","chelation",3,{"d":250});
+  N("lv",480,110,"Levothyroxine",{"s":4,"sub":"04 · ดูดซึมลด"});
+  E("an","lv","inhib","",4,{"d":200});
+  N("mc",150,540,"Metoclopramide",{"s":5,"sub":"07"});
+  N("ep",480,540,"EPS",{"s":5,"kind":"key","d":150});
+  N("ap",830,540,"Antipsychotic",{"s":5,"sub":"03","d":250});
+  E("mc","ep","cause","",5,{"d":300});
+  E("ap","ep","cause","",5,{"d":350});
+}
+
 
 const CH=[
  {tab:"CYP ข้ามหมวด",kick:"1 · ยาตีกันผ่านตับ",build:b1,steps:[
@@ -543,7 +561,13 @@ const CH=[
   {t:"NSAID",p:"NSAID (01) ลด prostaglandin ที่ขยายหลอดเลือดเข้าไต",c:["NSAID","→","AKI"]},
   {t:"Triple whammy",p:"ACEi/ARB + diuretic (06) + NSAID → ไตขาดแรงกรอง",c:["ACEi · ARB","→","AKI","◆","Diuretic","→","AKI"]},
   {t:"CYP2D6",p:"paroxetine fluoxetine (03) ยับยั้ง CYP2D6 → metoprolol สูง หัวใจช้า",c:["Paroxetine · fluoxetine","⊣","CYP2D6 ↓","→","Metoprolol ↑"]},
-  {t:"β₂",p:"carvedilol ปิด β₂ ด้วย → หลอดลมตีบในผู้ป่วยหอบหืด (05)",c:["Carvedilol","→","หลอดลมตีบ"]}]}];
+  {t:"β₂",p:"carvedilol ปิด β₂ ด้วย → หลอดลมตีบในผู้ป่วยหอบหืด (05)",c:["Carvedilol","→","หลอดลมตีบ"]}]},
+ {tab:"ท้อง × หมวดอื่น",kick:"8 · หมวด 07 กับ 01 02 03 04",build:b8,steps:[
+  {t:"NSAID",p:"NSAID (01) ลด prostaglandin → แผล",c:["NSAID","→","แผลกระเพาะ"]},
+  {t:"ป้องกัน",p:"PPI หรือ misoprostol (07) ป้องกันแผลจาก NSAID",c:["PPI · misoprostol","⊣","แผลกระเพาะ"]},
+  {t:"Chelation",p:"Al Mg sucralfate (07) จับ ciprofloxacin doxycycline (02) → ดูดซึมลด",c:["Antacid · sucralfate","⊣","Cipro · doxycycline"]},
+  {t:"Levothyroxine",p:"ยาลดกรดลดการดูดซึม levothyroxine (04) → แยก 4 h",c:["Antacid · sucralfate","⊣","Levothyroxine"]},
+  {t:"EPS ซ้อน",p:"metoclopramide (07) + antipsychotic (03) ปิด D₂ ซ้ำ → EPS",c:["Metoclopramide","→","EPS","◆","Antipsychotic","→","EPS"]}]}];
 
 
 /* ---------- player ---------- */
@@ -648,7 +672,8 @@ const PA=[
  ["Cabergoline", "Prolactin ↑", 2, "D₂ agonist"],
  ["PPI", "GI bleeding", 2, "ป้องกัน"],
  ["Levothyroxine", "Gentamicin", 4, "ไม่เกี่ยวกันโดยตรง"],
- ["Paroxetine", "CYP2D6 ↓", 2, "metoprolol ↑"]];
+ ["Paroxetine", "CYP2D6 ↓", 2, "metoprolol ↑"],
+ ["Antacid", "Ciprofloxacin", 2, "chelation"]];
 const PB=[
  ["ยาหมวด 02 ตัวใดทำให้ colchicine (หมวด 01) เป็นพิษ", ["Clarithromycin", "Amoxicillin", "Doxycycline", "Metronidazole"], 0, "CYP3A4"],
  ["ยาหมวด 02 ตัวใดทำให้ valproate (หมวด 03) ตกจนชัก", ["Meropenem", "Ceftriaxone", "Azithromycin", "Cephalexin"], 0, "carbapenem"],

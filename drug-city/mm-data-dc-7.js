@@ -259,3 +259,41 @@ MM.c06={root:"Cardiovascular drugs",b:[
 ["ชื่อยา","01–20",[
  ["Stem",[["-pril","ACEi"],["-sartan","ARB"],["-olol","β-blocker"],["-dipine","DHP CCB"],["-vastatin","statin"]]],
  ["กับดัก",[["Verapamil","CCB ไม่ลงท้าย -dipine"],["Chlorthalidone","thiazide-like"]]]]]]};
+MM.c07={root:"Gastrointestinal drugs",b:[
+["กรดในกระเพาะ","01–09",[
+ ["กริ่ง",[["H₂","histamine"],["Gastrin","CCK₂"],["M₃","ACh"]]],
+ ["ปลายทาง",[["Proton pump","H⁺/K⁺-ATPase"],["PPI","ล็อกปั๊ม"]]],
+ ["เกราะ",[["Prostaglandin","เมือก · bicarbonate"],["NSAID","ลด PG → แผล"]]]]],
+["PPI","01–04",[
+ ["กลไก",[["Prodrug","กรดกระตุ้น"],["Covalent","ฤทธิ์ > 24 h"],["เวลา","ก่อนอาหารเช้า 30–60 นาที"]]],
+ ["ตัวยา",[["Esomeprazole","S-isomer · UGIB IV"],["Pantoprazole","clopidogrel"],["Rabeprazole","CYP2C19 น้อย"]]],
+ ["ใช้นาน",[["C. difficile","ติดเชื้อง่าย"],["Mg²⁺ · B12","ต่ำ"],["กระดูก","หักง่าย"]]]]],
+["H₂ · antacid","05–07",[
+ ["Famotidine",[["H₂","แย่งจับ"],["ไต","CrCl < 50 ลดขนาด"],["CYP","ไม่ยับยั้ง"]]],
+ ["Antacid",[["Aluminum","ท้องผูก · จับ phosphate"],["Magnesium","ท้องเสีย"],["Chelation","เว้น FQ 2–4 h"]]]]],
+["ปกป้องผนัง","08–09",[
+ ["Sucralfate",[["กรด","จำเป็นต่อการทำงาน"],["วิธีกิน","ท้องว่าง QID"],["ยาตีกัน","เว้น FQ digoxin 2 h"]]],
+ ["Misoprostol",[["PGE₁","แทน PG"],["ADR","ท้องเสีย"],["ห้าม","ตั้งครรภ์"]]]]],
+["Prokinetic","10–12",[
+ ["Metoclopramide",[["กลไก","D₂ ↓ · 5-HT₄ ↑"],["ADR","EPS · dystonia"],["จำกัด","≤ 5 วัน"]]],
+ ["Domperidone",[["นอกสมอง","ไม่มี EPS"],["ADR","QT ยาว"],["Parkinson's","เลือกตัวนี้"]]],
+ ["Erythromycin",[["Motilin","agonist"],["ข้อจำกัด","ดื้อในไม่กี่วัน"]]]]],
+["แก้อาเจียน","13",[
+ ["Ondansetron",[["5-HT₃","ปิด"],["ใช้","เคมีบำบัด · หลังผ่าตัด"],["ADR","ท้องผูก · QT"]]],
+ ["เลือกตามสาเหตุ",[["เคมีบำบัด","5-HT₃"],["กระเพาะไม่บีบ","D₂"]]]]],
+["ท้องเสีย","14–15",[
+ ["Loperamide",[["μ ในลำไส้","P-gp กันสมอง"],["ขนาด","4 → 2 mg · max 16"],["ห้าม","เลือด · ไข้ · < 2 ปี"]]],
+ ["Racecadotril",[["Enkephalin","ปกป้อง"],["ผล","ลดน้ำหลั่ง"],["ระวัง","ACEi"]]]]],
+["Stimulant","16–17",[
+ ["Bisacodyl",[["กิน","6–12 h"],["เหน็บ","15–60 นาที"],["ห้าม","กินพร้อมนม"]]],
+ ["Senna",[["Rhein anthrone","จากแบคทีเรีย"],["Opioid","ป้องกันท้องผูก"]]]]],
+["Osmotic","18–19",[
+ ["Lactulose",[["HE","NH₃ → NH₄⁺"],["ADR","ท้องอืด"],["ห้าม","galactosemia"]]],
+ ["Macrogol",[["แก๊สน้อย","ไม่ถูกหมัก"],["เด็ก","ตัวแรก"]]]]],
+["Mesalazine","20",[
+ ["กลไก",[["5-ASA","เฉพาะที่ลำไส้ใหญ่"],["รูปแบบ","ปล่อยตาม pH"]]],
+ ["ใช้",[["UC","นำ 2.4–4.8 g"],["คงโรค","1.2–2.4 g"]]],
+ ["ADR",[["ไต","interstitial nephritis"],["Azathioprine","กดไขกระดูก"]]]]],
+["ชื่อยา","01–20",[
+ ["Stem",[["-prazole","PPI"],["-tidine","H₂"],["-setron","5-HT₃"],["-prost-","prostaglandin"]]],
+ ["กับดัก",[["Aripiprazole","ไม่ใช่ PPI"],["es-","S-isomer"]]]]]]};

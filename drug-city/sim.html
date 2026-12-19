@@ -78,7 +78,7 @@ input[type=range]{width:100%;accent-color:var(--a);height:28px}
 </head>
 <body>
 <div class="wrap">
-  <span class="ver" id="ver">V.18 ธ.ค. 20:27</span>
+  <span class="ver" id="ver">V.19 ธ.ค. 15:05</span>
   <div class="hd">
     <div><div class="eb" id="eb">SIM LAB</div><h1 id="h1"></h1><p id="hp"></p></div>
     <div class="seg" id="seg" role="tablist" aria-label="เลือก simulator"></div>
@@ -98,12 +98,13 @@ input[type=range]{width:100%;accent-color:var(--a);height:28px}
 <script src="c04-art-1.js"></script>
 <script src="c05-art-1.js"></script>
 <script src="c06-art-1.js"></script>
+<script src="c07-art-1.js"></script>
 <script>
 (function(){
 "use strict";
 const q=new URLSearchParams(location.search);
 const CID=(q.get("c")||"c01").toLowerCase();
-const ACC={c01:"#B0480F",c02:"#0F766E",c03:"#6B4FA0",c04:"#9A5B12",c05:"#2F62AE",c06:"#B03A6A"};
+const ACC={c01:"#B0480F",c02:"#0F766E",c03:"#6B4FA0",c04:"#9A5B12",c05:"#2F62AE",c06:"#B03A6A",c07:"#2E7D4F"};
 document.documentElement.style.setProperty("--a",ACC[CID]||"#B0480F");
 const $=id=>document.getElementById(id);
 const LS={get(k,d){try{const v=localStorage.getItem(k);return v==null?d:JSON.parse(v)}catch(e){return d}},set(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}}};
@@ -652,9 +653,78 @@ items:[["aspirin_c","Aspirin","ap","acetylate COX-1 ถาวร","75–100 mg �
 ["losartan","Losartan","ar","ปิด AT₁","ลด uric acid"],["valsartan","Valsartan","ar","ปิด AT₁","ARNI · เว้น 36 h"],["telmisartan","Telmisartan","ar","ปิด AT₁ · t½ 24 h","ห้ามท่อน้ำดีอุดตัน"],
 ["atenolol","Atenolol","bb","β₁ ละลายน้ำ","ขับไต"],["metoprolol","Metoprolol","bb","β₁ · CYP2D6","succinate ใน HFrEF"],["bisoprolol","Bisoprolol","bb","β₁ สูงสุด","HFrEF · COPD"],["carvedilol","Carvedilol","bb","β + α₁","ห้ามหอบหืด"],
 ["amlodipine","Amlodipine","cc","DHP · หลอดเลือดแดง","ข้อเท้าบวม"],["nifedipine","Nifedipine","cc","DHP ออกฤทธิ์สั้น (IR)","ห้ามอมใต้ลิ้น"],["diltiazem","Diltiazem","cc","non-DHP benzothiazepine","ห้ามใน HFrEF"],["verapamil","Verapamil","cc","non-DHP · AV node","ท้องผูก · digoxin ↑"]]}));
+/* ---------- c07 A: เลือกยาทางเดินอาหาร ---------- */
+SIMS.c07=[];
+SIMS.c07.push({id:"gi",name:"เลือกยาตามผู้ป่วย",sub:"ตั้งค่าผู้ป่วย แล้วดูว่ายาแต่ละตัวเหมาะ ระวัง หรือห้าม (ย่อเพื่อการเรียน)",
+missions:["ผู้ป่วยใช้ clopidogrel: เลือก PPI ที่ขึ้นสีเขียวเข้ม","Parkinson's มีคลื่นไส้: เลือกยาแก้อาเจียนที่เหมาะมาก","ถ่ายเป็นเลือดมีไข้: เปิดดูยาที่ห้ามใช้"],
+mount(){const st=$("stage");st.innerHTML=`<svg viewBox="0 0 800 500" id="sv"></svg><div class="big" id="pills"></div>`;
+ const sv=$("sv");
+ const D=[["ome","Omeprazole"],["pan","Pantoprazole"],["fam","Famotidine"],["ant","Antacid Al/Mg"],["suc","Sucralfate"],["mis","Misoprostol"],["met","Metoclopramide"],["dom","Domperidone"],["ond","Ondansetron"],["lop","Loperamide"]];
+ const TG=[["clop","ใช้ clopidogrel"],["preg","ตั้งครรภ์"],["park","Parkinson's"],["dys","ถ่ายเป็นเลือด มีไข้"],["ckd","CKD ระยะ 4"],["chemo","คลื่นไส้จากเคมีบำบัด"],["keto","ใช้ ketoconazole"],["cipro","ใช้ ciprofloxacin"],["nsaid","ใช้ NSAID ประจำ"],["kid","เด็กอายุ 1 ปี"],["young","หญิงอายุ 19 ปีคลื่นไส้"]];
+ const RU={clop:{pan:[3,"ตีกันน้อยที่สุด"],ome:[1,"ลดการกระตุ้น clopidogrel"]},
+  preg:{mis:[0,"บีบมดลูก · แท้ง"],ant:[2,"ใช้ได้ระยะสั้น"]},
+  park:{met:[0,"ปิด D₂ ในสมอง แย่ลง"],dom:[3,"ไม่เข้าสมอง"],ond:[2,"ใช้ได้"]},
+  dys:{lop:[0,"เชื้อค้างในลำไส้"]},
+  ckd:{ant:[1,"Al Mg สะสม"],suc:[1,"Al สะสม"],fam:[1,"ลดขนาด"],met:[1,"ลดขนาด"]},
+  chemo:{ond:[3,"ปิด 5-HT₃"],met:[2,"เสริมได้"]},
+  keto:{dom:[0,"QT ยาว"],ome:[1,"ketoconazole ดูดซึมลด"],pan:[1,"ketoconazole ดูดซึมลด"],fam:[1,"ketoconazole ดูดซึมลด"]},
+  cipro:{ant:[1,"chelation เว้น 2–4 h"],suc:[1,"เว้น 2 h"]},
+  nsaid:{ome:[3,"ป้องกันแผล"],pan:[3,"ป้องกันแผล"],mis:[2,"ป้องกันแผล · ท้องเสีย"]},
+  kid:{lop:[0,"ห้าม < 2 ปี"],met:[1,"EPS ในเด็ก"]},
+  young:{met:[1,"acute dystonia"],ond:[2,"ใช้ได้"]}};
+ const S={d:"ome"};TG.forEach(([k])=>S[k]=false);
+ const R={};D.forEach(([k,n],i)=>{const x=i%2?410:20,y=10+Math.floor(i/2)*96;const g=el("g",{},sv);R[k]={r:el("rect",{x,y,width:370,height:84,rx:16,fill:"#1b2550",stroke:"#2a3570","stroke-width":4},g),d:el("circle",{cx:x+34,cy:y+42,r:14,fill:"#5b6577"},g),n:el("text",{x:x+60,y:y+34,fill:"#fff","font-size":24,"font-weight":700},g),t:el("text",{x:x+60,y:y+70,fill:"#cdd3f5","font-size":22},g)};R[k].n.textContent=n;g.style.cursor="pointer";g.onclick=()=>{S.d=k;sync();draw();};});
+ $("ctl").innerHTML=`<h3>ผู้ป่วย</h3><div class="chips" id="tg">${TG.map(([k,l])=>`<button class="chip" data-k="${k}" aria-pressed="false">${l}</button>`).join("")}</div><h3 style="margin-top:12px">ยา</h3><div class="chips" id="dr">${D.map(([k,n])=>`<button class="chip" data-k="${k}" aria-pressed="${k===S.d}">${n}</button>`).join("")}</div>`;
+ why(`<p><b>Clopidogrel</b> → pantoprazole · <b>Parkinson's</b> → domperidone ไม่ใช่ metoclopramide · <b>ตั้งครรภ์</b> → ห้าม misoprostol · <b>ถ่ายเป็นเลือดมีไข้</b> หรือ<b>เด็ก < 2 ปี</b> → ห้าม loperamide · <b>CKD</b> → ระวัง Al Mg</p><p class="legend">ย่อเพื่อการเรียน ไม่ใช่แนวทางการรักษา · ไม่ได้ตั้งค่า = สีเทา</p>`,"ที่มา: DRUG CITY Animated · หมวด Gastrointestinal 01–14");
+ function judge(k){const rs=[];TG.forEach(([f])=>{if(!S[f])return;const r=(RU[f]||{})[k];if(r)rs.push(r);});let lv=-1;
+  if(rs.some(r=>r[0]===0))lv=0;else if(rs.some(r=>r[0]===1))lv=1;else if(rs.some(r=>r[0]===3))lv=3;else if(rs.some(r=>r[0]===2))lv=2;return {lv,rs};}
+ const COL={"-1":"#5b6577",0:"#ff6b6b",1:"#ffcf4a",2:"#8fd9b6",3:"#3ddc97"},TXT={"-1":"ใช้ได้ทั่วไป",0:"ห้าม / เลี่ยง",1:"ระวัง",2:"ใช้ได้ดี",3:"เหมาะมาก"};
+ function sync(){$("dr").querySelectorAll(".chip").forEach(x=>x.setAttribute("aria-pressed",String(x.dataset.k===S.d)));}
+ function draw(){D.forEach(([k])=>{const j=judge(k);R[k].d.setAttribute("fill",COL[j.lv]);R[k].t.textContent=TXT[j.lv];R[k].r.setAttribute("stroke",k===S.d?"#ffcf4a":"#2a3570");});
+  const j=judge(S.d),nm=D.find(x=>x[0]===S.d)[1];
+  $("pills").innerHTML=`<span class="pill"><b>${nm}</b> · ${TXT[j.lv]}</span>`+j.rs.map(r=>`<span class="pill ${r[0]===0?"bad":r[0]===1?"warn":"ok"}">${r[1]}</span>`).join("");
+  if(S.clop&&S.d==="pan"&&j.lv===3)complete(0);if(S.park&&S.d==="dom"&&j.lv===3)complete(1);if(S.dys&&S.d==="lop"&&j.lv===0)complete(2);}
+ $("tg").onclick=e=>{const b=e.target.closest(".chip");if(!b)return;S[b.dataset.k]=!S[b.dataset.k];b.setAttribute("aria-pressed",String(S[b.dataset.k]));draw();};
+ $("dr").onclick=e=>{const b=e.target.closest(".chip");if(!b)return;S.d=b.dataset.k;sync();draw();};
+ draw();}
+});
+/* ---------- c07 B: Lactulose ใน HE ---------- */
+SIMS.c07.push({id:"he",name:"Lactulose ใน hepatic encephalopathy",sub:"ปรับขนาด lactulose ต่อวัน แล้วดูจำนวนครั้งที่ถ่ายและแอมโมเนีย (แบบจำลอง)",
+missions:["ปรับให้ถ่ายนุ่ม 2–3 ครั้งต่อวัน","มีเลือดออกในทางเดินอาหาร: ปรับให้ NH₃ ต่ำกว่า 80 โดยถ่ายไม่เกิน 4 ครั้ง","ปรับขนาดสูงจนถ่ายเกิน 5 ครั้ง: ดูคำเตือนขาดน้ำ"],
+mount(){const st=$("stage");st.innerHTML=`<svg viewBox="0 0 800 500" id="sv"></svg><span class="tag">HE · LACTULOSE</span><div class="big" id="pills"></div>`;
+ const sv=$("sv");
+ const t1=el("text",{x:60,y:70,fill:"#cdd3f5","font-size":24},sv);t1.textContent="NH₃ ในเลือด (µmol/L)";
+ el("rect",{x:60,y:90,width:680,height:44,rx:22,fill:"rgba(255,255,255,.08)"},sv);const nb=el("rect",{x:60,y:90,width:300,height:44,rx:22,fill:"#ff6b6b"},sv);
+ el("line",{x1:60+80/200*680,x2:60+80/200*680,y1:82,y2:142,stroke:"#fff","stroke-width":3,"stroke-dasharray":"6 5"},sv);const t80=el("text",{x:60+80/200*680,y:166,fill:"#fff","font-size":20,"text-anchor":"middle"},sv);t80.textContent="80";
+ const t2=el("text",{x:60,y:230,fill:"#cdd3f5","font-size":24},sv);t2.textContent="ถ่ายต่อวัน";
+ const ic=[];for(let i=0;i<8;i++){ic.push(el("rect",{x:60+i*84,y:250,width:66,height:66,rx:14,fill:"rgba(255,255,255,.08)"},sv));}
+ const lg=el("text",{x:400,y:420,fill:"#fff","font-size":28,"font-weight":700,"text-anchor":"middle"},sv);
+ const S={d:30,bl:false};
+ $("ctl").innerHTML=`<div class="sl"><label for="ld">Lactulose ต่อวัน</label><input type="range" id="ld" min="0" max="180" step="15" value="30"><output id="old">30 mL</output></div><div class="chips" id="lc"><button class="chip" data-k="bl" aria-pressed="false">เลือดออกในทางเดินอาหาร</button></div>`;
+ why(`<p>Lactulose ถูกแบคทีเรียหมักเป็นกรด → <b>NH₃ → NH₄⁺</b> ติดในลำไส้แล้วถูกขับ · เป้าหมายคือ<b>ถ่ายนุ่ม 2–3 ครั้งต่อวัน</b> · มากเกินไป → <b>ขาดน้ำ Na⁺ สูง</b> ซึ่งทำให้ HE แย่ลงได้ · เลือดออกในทางเดินอาหารเป็นตัวกระตุ้น HE</p><p class="legend">ตัวเลขเป็นแบบจำลองเพื่อเห็นทิศทาง ไม่ใช่การคำนวณขนาดจริง</p>`,"ที่มา: DRUG CITY Animated · หมวด Gastrointestinal 18");
+ function draw(){const st=Math.min(8,Math.round((1+S.d/40)*10)/10),nh=Math.max(35,(S.bl?135:110)-0.55*S.d);
+  nb.setAttribute("width",Math.min(680,nh/200*680));nb.setAttribute("fill",nh<80?"#3ddc97":"#ff6b6b");
+  ic.forEach((r,i)=>r.setAttribute("fill",i<Math.floor(st)?(st>5?"#ffb84d":"#3ddc97"):"rgba(255,255,255,.08)"));
+  lg.textContent=`ถ่าย ~${st.toFixed(1)} ครั้ง/วัน · NH₃ ~${Math.round(nh)}`;
+  $("pills").innerHTML=`<span class="pill ${nh<80?"ok":"bad"}">NH₃ <b>${Math.round(nh)}</b></span><span class="pill ${st>=2&&st<=3?"ok":st>5?"bad":"warn"}">ถ่าย <b>${st.toFixed(1)}</b> ครั้ง</span>`+(st>5?`<span class="pill bad">เสี่ยงขาดน้ำ Na⁺ สูง</span>`:"");
+  if(st>=2&&st<=3)complete(0);if(S.bl&&nh<80&&st<=4)complete(1);if(st>5)complete(2);
+  fb(st>5?"ถ่ายมากเกิน: ขาดน้ำทำให้ HE แย่ลง ลดขนาด":st<2?"ยังถ่ายน้อย เพิ่มขนาด":nh>=80?"แอมโมเนียยังสูง":"อยู่ในเป้า",st>=2&&st<=3&&nh<80);}
+ $("ld").oninput=e=>{S.d=+e.target.value;$("old").textContent=S.d+" mL";draw();};
+ $("lc").onclick=e=>{const b=e.target.closest(".chip");if(!b)return;S.bl=!S.bl;b.setAttribute("aria-pressed",String(S.bl));draw();};
+ draw();}
+});
+SIMS.c07.push(sortSim({src:"หมวด Gastrointestinal",why:`<p>จัดกลุ่มตาม<b>จุดในทางเดินอาหาร</b>: ปั๊มกรด (PPI) · กริ่ง H₂ · ดับกรด (antacid) · ผนัง (sucralfate misoprostol) · สายพาน (prokinetic) · กริ่งอาเจียน · ท้องเสีย · ยาระบาย · ลำไส้ใหญ่อักเสบ · คำลงท้ายช่วยได้ เช่น <b>-prazole</b> = PPI · <b>-tidine</b> = H₂ · <b>-setron</b> = 5-HT₃</p><p class="legend">กับดัก: erythromycin เป็นยาฆ่าเชื้อแต่ใช้เป็น prokinetic ได้ · Mg hydroxide เป็นทั้ง antacid และยาระบาย</p>`,
+groups:[["pp","PPI","#2F62AE","P"],["h2","H₂ · Antacid","#0F766E","H"],["mp","ปกป้องผนัง","#2E7D4F","M"],["pk","Prokinetic","#6B4FA0","K"],["ae","แก้อาเจียน","#B03A6A","E"],["ad","แก้ท้องเสีย","#9A5B12","D"],["lx","ยาระบาย","#B0480F","L"],["ib","UC","#3D5A80","U"]],
+items:[["omeprazole","Omeprazole","pp","ล็อก H⁺/K⁺-ATPase","ก่อนอาหารเช้า"],["esomeprazole","Esomeprazole","pp","S-isomer","UGIB IV"],["pantoprazole","Pantoprazole","pp","PPI CYP น้อย","คู่ clopidogrel ได้"],["rabeprazole","Rabeprazole","pp","PPI กระตุ้นเร็ว","CYP2C19 น้อย"],
+["famotidine","Famotidine","h2","แย่งจับ H₂","ลดขนาดในไตเสื่อม"],["alhydroxide","Aluminum hydroxide","h2","ทำให้กรดเป็นกลาง","ท้องผูก"],["mghydroxide","Magnesium hydroxide","lx","ดึงน้ำเข้าลำไส้","Mg²⁺ สะสมใน CKD"],
+["sucralfate","Sucralfate","mp","แป้งเหนียวแปะแผล","ต้องใช้กรด"],["misoprostol","Misoprostol","mp","PGE₁ analog","ห้ามตั้งครรภ์"],
+["metoclopramide","Metoclopramide","pk","D₂ ↓ · 5-HT₄ ↑","EPS · ≤ 5 วัน"],["domperidone","Domperidone","pk","D₂ ↓ นอกสมอง","QT"],["erythromycin","Erythromycin","pk","motilin agonist","ดื้อเร็ว"],
+["ondansetron","Ondansetron","ae","ปิด 5-HT₃","ท้องผูก · QT"],["loperamide","Loperamide","ad","μ agonist ในลำไส้","ห้ามถ่ายเป็นเลือดมีไข้"],["racecadotril","Racecadotril","ad","ปกป้อง enkephalin","ลดน้ำหลั่ง"],
+["bisacodyl","Bisacodyl","lx","กระตุ้น myenteric plexus","ห้ามพร้อมนม"],["senna","Senna","lx","rhein anthrone","opioid constipation"],["lactulose","Lactulose","lx","osmotic · NH₃ → NH₄⁺","HE"],["macrogol","Macrogol","lx","PEG อุ้มน้ำ","แก๊สน้อย"],
+["mesalazine","Mesalazine","ib","5-ASA เฉพาะที่","interstitial nephritis"]]}));
 /* ================= shell ================= */
 const sims=SIMS[CID]||SIMS.c01;
-const TT={c01:"หมวด 01 · MSK",c02:"หมวด 02 · Infection",c03:"หมวด 03 · Psychiatry",c04:"หมวด 04 · Endocrine",c05:"หมวด 05 · Respiratory",c06:"หมวด 06 · Cardiovascular"};
+const TT={c01:"หมวด 01 · MSK",c02:"หมวด 02 · Infection",c03:"หมวด 03 · Psychiatry",c04:"หมวด 04 · Endocrine",c05:"หมวด 05 · Respiratory",c06:"หมวด 06 · Cardiovascular",c07:"หมวด 07 · Gastrointestinal"};
 $("eb").textContent="SIM LAB · "+(TT[CID]||"");
 const seg=$("seg");seg.innerHTML=sims.map((s,i)=>`<button type="button" role="tab" data-i="${i}">${s.name}</button>`).join("");
 function open(i){stop();curSim=sims[i];LS.set("dcity-sim-last-"+CID,i);seg.querySelectorAll("button").forEach((b,k)=>b.setAttribute("aria-selected",String(k===i)));$("h1").textContent=curSim.name;$("hp").textContent=curSim.sub;fb("");$("pillbox").innerHTML="";curSim.mount();const pl=$("pills");if(pl)$("pillbox").appendChild(pl);renderMissions();
