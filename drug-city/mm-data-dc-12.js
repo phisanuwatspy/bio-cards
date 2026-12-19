@@ -462,3 +462,47 @@ MM.c11={root:"11 Eye",b:[
 ["ชื่อยา · เทคนิค","01–20",[
  ["Stem",[["-olol","β-blocker"],["-prost","PG analog"],["-zolamide","CAI"],["-nidine","α₂ agonist"],["-rolac","NSAID"]]],
  ["เทคนิค",[["กดหัวตา","1–2 นาที"],["เว้น","5 นาที"],["Suspension","เขย่า"],["ขี้ผึ้ง","หลังสุด"],["คอนแทคเลนส์","ใส่คืน 15 นาที"]]]]]]};
+MM.c12={root:"12 Emergency",b:[
+["Epinephrine","01",[
+ ["ขนาด",[["Arrest","1 mg IV q3–5 นาที"],["Anaphylaxis","0.5 mg IM ต้นขา"],["หยด","0.05–0.5 µg/kg/min"]]],
+ ["ความเข้มข้น",[["1:1,000","1 mg/mL · IM"],["1:10,000","0.1 mg/mL · IV"]]],
+ ["กลไก",[["α₁","เลือดเลี้ยงหัวใจขณะ CPR"],["β₁","บีบหัวใจ"],["β₂","ขยายหลอดลม"]]]]],
+["Shock","02–04 · 20",[
+ ["Septic shock",[["ก่อน","สารน้ำ"],["ตัวแรก","norepinephrine"],["เป้า","MAP ≥ 65"]]],
+ ["ตัวเสริม",[["Vasopressin","0.03 U/min · V₁"],["Hydrocortisone","200 mg/วัน"]]],
+ ["ระวัง",[["Dopamine","arrhythmia มากกว่า"],["ยารั่ว","phentolamine"],["Vasopressin","ลำไส้ นิ้วขาดเลือด"]]]]],
+["Atropine","05",[
+ ["หัวใจช้า",[["ขนาด","1 mg IV q3–5 นาที"],["สูงสุด","3 mg"]]],
+ ["Organophosphate",[["ขนาด","เพิ่มเท่าตัวทุก 5 นาที"],["เป้า","ปอดแห้ง"],["ไม่แก้","อาการ nicotinic"]]],
+ ["ADR",[["ผู้สูงอายุ","สับสน"],["ผิว","ร้อน แห้ง แดง"]]]]],
+["Adenosine","06",[
+ ["ใช้",[["SVT","AVNRT AVRT"],["ขนาด","6 → 12 → 12 mg"],["วิธี","push เร็ว + flush"]]],
+ ["ADR",[["หัวใจหยุด","ไม่กี่วินาที"],["หลอดลมเกร็ง","ห้ามหอบหืดรุนแรง"]]],
+ ["ยาตีกัน",[["Dipyridamole","ลดเป็น 3 mg"],["Theophylline caffeine","ฤทธิ์ลด"],["WPW-AF","ห้าม"]]]]],
+["Antiarrhythmic","07–08",[
+ ["Amiodarone",[["VF ดื้อ","300 mg → 150 mg"],["t½","40–55 วัน"],["ADR","ปอด ไทรอยด์ ตับ ผิว"]]],
+ ["ยาตีกัน",[["Warfarin","ลดครึ่ง"],["Digoxin","ลดครึ่ง"],["Simvastatin","myopathy"]]],
+ ["Lidocaine",[["VF","1–1.5 mg/kg"],["ยาชาสูงสุด","4.5 mg/kg · 7 mg/kg ผสม adrenaline"],["LAST","20% lipid emulsion"]]]]],
+["MgSO₄","09",[
+ ["ขนาด",[["Eclampsia","4–6 g → 1–2 g/h"],["Torsades","2 g IV"],["หอบหืด","2 g IV"]]],
+ ["พิษ",[["แรก","reflex หาย"],["ต่อมา","หายใจช้า หยุดหายใจ"],["แก้","calcium gluconate"]]],
+ ["ห้าม",[["Myasthenia gravis","กล้ามอ่อนแรง"],["ไตวาย","ลดขนาด"]]]]],
+["Naloxone · flumazenil","10–11",[
+ ["Naloxone",[["ขนาด","0.4 mg IV/IM · 4 mg IN"],["t½","~1 h สั้นกว่า opioid"],["ผู้ติดยา","ไต่ 0.04 mg"]]],
+ ["Flumazenil",[["ใช้","BZD จากหัตถการ"],["ขนาด","0.2 mg IV"],["ห้าม","overdose ไม่ทราบชนิด · TCA"]]]]],
+["NAC","12",[
+ ["กลไก",[["NAPQI","พิษ paracetamol"],["NAC","เติม glutathione"]]],
+ ["ใช้",[["เวลา","ภายใน 8 h"],["IV 21 h","150 → 50 → 100 mg/kg"],["SNAP","12 h"]]],
+ ["ADR",[["Anaphylactoid","หยุดแล้วให้ช้าลง"],["พ่น","หลอดลมเกร็ง"]]]]],
+["Toxic alcohol · TCA","13–14 · 19",[
+ ["Toxic alcohol",[["Methanol","ตาบอด"],["Ethylene glycol","ไตวาย"],["Fomepizole","ยับยั้ง ADH"],["Ethanol","100–150 mg/dL"]]],
+ ["ระวัง",[["Ethanol","ห้ามคู่ metronidazole"],["รายรุนแรง","ฟอกเลือด"]]],
+ ["NaHCO₃",[["TCA","QRS > 100 ms"],["Salicylate","ปัสสาวะด่าง"],["ห้ามผสม","calcium"]]]]],
+["K⁺ สูง · น้ำตาลต่ำ","15–18",[
+ ["ปกป้อง",[["Calcium gluconate","10% 10–30 mL"],["ไม่ได้","ลด K⁺"]]],
+ ["ย้าย",[["Insulin-dextrose","10 U + 25 g"],["Salbutamol","10–20 mg พ่น"]]],
+ ["ขับ",[["ทางเลือก","binder diuretic ฟอกเลือด"]]],
+ ["น้ำตาลต่ำ",[["D50","25–50 mL IV"],["ผู้ติดสุรา","thiamine ก่อน"]]]]],
+["ชื่อยา","01–20",[
+ ["Stem",[["-ephrine","catecholamine"],["-arone","class III"],["-caine","ยาชา"],["-loxone","opioid antagonist"],["-pressin","vasopressin analog"]]],
+ ["กับดัก",[["Calcium","ไม่ลด K⁺"],["Insulin","ย้าย ไม่ขับ"]]]]]]};
