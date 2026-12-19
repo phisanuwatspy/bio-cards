@@ -117,7 +117,7 @@ ANS.c14=[
 
 {tp:"chel",t:"แม่เหล็กในลำไส้",
  svg:`${N("h1",120,50,190,"Levothyroxine",{s:BL,fs:12,ht:28})}${N("h2",360,50,190,"Calcium · เหล็ก",{s:OR,fs:12,ht:28})}
- ${meter("hm",110,"Levothyroxine ที่ดูดซึม",GR)}${N("hq",240,176,360,"",{s:MU,fs:12.5,ht:30,tid:"hqt"})}${LAB("h")}`,
+ ${meter("hm",110,"ยาที่ดูดซึม",GR)}${N("hq",240,176,360,"",{s:MU,fs:12.5,ht:30,tid:"hqt"})}${LAB("h")}`,
  steps:[
  {c:"Ca²⁺ Fe²⁺ Mg²⁺ Zn²⁺ <b>จับ</b> levothyroxine FQ tetracycline bisphosphonate ในลำไส้",run:A=>{SAY(A,"h","แม่เหล็ก","");}},
  {c:"ลองเอง: ลากชั่วโมงที่เว้นระหว่างยา (แบบจำลอง)",run:A=>{SAY(A,"h","ลากแถบด้านล่าง","");}}],

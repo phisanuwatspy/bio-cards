@@ -78,7 +78,7 @@ input[type=range]{width:100%;accent-color:var(--a);height:28px}
 </head>
 <body>
 <div class="wrap">
-  <span class="ver" id="ver">V.20 ธ.ค.</span>
+  <span class="ver" id="ver">V.20 ธ.ค. 02:20</span>
   <div class="hd">
     <div><div class="eb" id="eb">SIM LAB</div><h1 id="h1"></h1><p id="hp"></p></div>
     <div class="seg" id="seg" role="tablist" aria-label="เลือก simulator"></div>
@@ -106,12 +106,13 @@ input[type=range]{width:100%;accent-color:var(--a);height:28px}
 <script src="c12-art-1.js"></script>
 <script src="c13-art-1.js"></script>
 <script src="c14-art-1.js"></script>
+<script src="c15-art-1.js"></script>
 <script>
 (function(){
 "use strict";
 const q=new URLSearchParams(location.search);
 const CID=(q.get("c")||"c01").toLowerCase();
-const ACC={c01:"#B0480F",c02:"#0F766E",c03:"#6B4FA0",c04:"#9A5B12",c05:"#2F62AE",c06:"#B03A6A",c07:"#2E7D4F",c08:"#8B3A8B",c09:"#7A5C00",c10:"#1F6F8B",c11:"#3E5C76",c12:"#B4232F",c13:"#5A6B1E",c14:"#44489A"};
+const ACC={c01:"#B0480F",c02:"#0F766E",c03:"#6B4FA0",c04:"#9A5B12",c05:"#2F62AE",c06:"#B03A6A",c07:"#2E7D4F",c08:"#8B3A8B",c09:"#7A5C00",c10:"#1F6F8B",c11:"#3E5C76",c12:"#B4232F",c13:"#5A6B1E",c14:"#44489A",c15:"#8E4A3A"};
 document.documentElement.style.setProperty("--a",ACC[CID]||"#B0480F");
 const $=id=>document.getElementById(id);
 const LS={get(k,d){try{const v=localStorage.getItem(k);return v==null?d:JSON.parse(v)}catch(e){return d}},set(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}}};
@@ -1224,9 +1225,77 @@ items:[["vit_a","Vitamin A","fs","rhodopsin","ก่อวิรูป"],["vit_d
 ["zinc","Zinc sulfate","sp","ซ่อมเยื่อบุ","+ ORS"],["omega3","Omega-3","sp","ลด TG","2–4 g"],["probiotic","Probiotics","sp","แย่งที่เกาะ","สายพันธุ์"],["coq10","CoQ10","sp","ตัวพา electron","INR ลด"]]}));
 
 
+SIMS.c15=[];
+SIMS.c15.push({id:"derm",name:"เลือกยาผิวหนังตามผู้ป่วย",sub:"ตั้งค่าผู้ป่วย แล้วดูว่ายาแต่ละตัวเหมาะ ระวัง หรือห้าม (ย่อเพื่อการเรียน)",
+missions:["ผื่นที่หน้า + atopic dermatitis: เลือกยาที่ขึ้นสีเขียวเข้ม","Rosacea ตุ่มแดง: เปิดดูว่า hydrocortisone ถูกห้าม","เชื้อราเล็บเท้า + โรคตับ: เปิดดูว่า terbinafine ถูกห้าม"],
+mount(){const st=$("stage");st.innerHTML=`<svg viewBox="0 0 800 500" id="sv"></svg><div class="big" id="pills"></div>`;
+ const sv=$("sv");
+ const D=[["hc","Hydrocortisone 1%"],["clo","Clobetasol"],["tac","Tacrolimus"],["cal","Calcipotriol"],["taz","Tazarotene"],["ada","Adapalene + BPO"],["ivm","Ivermectin cream"],["ter","Terbinafine กิน"]];
+ const TG=[["face","ผื่นที่หน้า เปลือกตา"],["ecz","Atopic dermatitis"],["infant","ทารก 8 เดือน"],["child","เด็ก 9 ปี"],["plaque","Plaque psoriasis หนา"],["preg","ตั้งครรภ์"],["acne","สิวอุดตันและอักเสบ"],["ros","Rosacea ตุ่มแดง"],["liver","โรคตับ"],["meto","ใช้ metoprolol"],["nail","เชื้อราเล็บเท้า"],["hca","Ca²⁺ สูง"]];
+ const RU={face:{clo:[0,"ผิวฝ่อ"],hc:[2,"ระยะสั้น"],tac:[3,"ผิวไม่ฝ่อ"],cal:[1,"ระคาย"]},ecz:{tac:[3,"คงสภาพ"],hc:[2,"ผื่นเล็กน้อย"]},
+  infant:{clo:[0,"ห้าม"],hc:[3,"อ่อนสุด"],tac:[0,"อายุ < 2 ปี"]},child:{clo:[0,"อายุ < 12 ปี"],tac:[2,"0.03%"]},
+  plaque:{clo:[3,"แรงสุด"],cal:[3,"ชะลอผิว"],taz:[2,"ใช้ได้"],hc:[1,"อ่อนเกิน"]},preg:{taz:[0,"Category X"],ada:[1,"เลี่ยง"],ter:[1,"เลี่ยง"]},
+  acne:{ada:[3,"retinoid + BPO"],taz:[2,"ใช้ได้"],clo:[0,"สิวแย่ลง"]},ros:{ivm:[3,"ฆ่า Demodex"],clo:[0,"แย่ลง"],hc:[0,"steroid หน้า"]},
+  liver:{ter:[0,"ตับอักเสบ"]},meto:{ter:[1,"CYP2D6 ↓"]},nail:{ter:[3,"12 สัปดาห์"]},hca:{cal:[0,"Ca²⁺ สูงขึ้น"]}};
+ const S={d:"tac"};TG.forEach(([k])=>S[k]=false);
+ const R={};D.forEach(([k,n],i)=>{const x=i%2?410:20,y=10+Math.floor(i/2)*120;const g=el("g",{},sv);R[k]={r:el("rect",{x,y,width:370,height:104,rx:16,fill:"#1b2550",stroke:"#2a3570","stroke-width":4},g),d:el("circle",{cx:x+34,cy:y+52,r:14,fill:"#5b6577"},g),n:el("text",{x:x+60,y:y+44,fill:"#fff","font-size":24,"font-weight":700},g),t:el("text",{x:x+60,y:y+80,fill:"#cdd3f5","font-size":22},g)};R[k].n.textContent=n;g.style.cursor="pointer";g.onclick=()=>{S.d=k;sync();draw();};});
+ $("ctl").innerHTML=`<h3>ผู้ป่วย</h3><div class="chips" id="tg">${TG.map(([k,l])=>`<button class="chip" data-k="${k}" aria-pressed="false">${l}</button>`).join("")}</div><h3 style="margin-top:12px">ยา</h3><div class="chips" id="dr">${D.map(([k,n])=>`<button class="chip" data-k="${k}" aria-pressed="${k===S.d}">${n}</button>`).join("")}</div>`;
+ why(`<p><b>หน้า เปลือกตา</b> → tacrolimus · <b>ทารก</b> → hydrocortisone · <b>เด็ก &lt; 12</b> → ห้าม clobetasol · <b>plaque หนา</b> → clobetasol หรือ calcipotriol · <b>ตั้งครรภ์</b> → ห้าม tazarotene · <b>rosacea</b> → ivermectin ห้าม steroid หน้า · <b>โรคตับ</b> → ห้าม terbinafine กิน</p><p class="legend">ย่อเพื่อการเรียน ไม่ใช่แนวทางการรักษา · ไม่ได้ตั้งค่า = สีเทา</p>`,"ที่มา: DRUG CITY Animated · หมวด Dermatology 01–20");
+ function judge(k){const rs=[];TG.forEach(([f])=>{if(!S[f])return;const r=(RU[f]||{})[k];if(r)rs.push(r);});let lv=-1;
+  if(rs.some(r=>r[0]===0))lv=0;else if(rs.some(r=>r[0]===1))lv=1;else if(rs.some(r=>r[0]===3))lv=3;else if(rs.some(r=>r[0]===2))lv=2;return {lv,rs};}
+ const COL={"-1":"#5b6577",0:"#ff6b6b",1:"#ffcf4a",2:"#8fd9b6",3:"#3ddc97"},TXT={"-1":"ใช้ได้ทั่วไป",0:"ห้าม / เลี่ยง",1:"ระวัง",2:"ใช้ได้ดี",3:"เหมาะมาก"};
+ function sync(){$("dr").querySelectorAll(".chip").forEach(x=>x.setAttribute("aria-pressed",String(x.dataset.k===S.d)));}
+ function draw(){D.forEach(([k])=>{const j=judge(k);R[k].d.setAttribute("fill",COL[j.lv]);R[k].t.textContent=TXT[j.lv];R[k].r.setAttribute("stroke",k===S.d?"#ffcf4a":"#2a3570");});
+  const j=judge(S.d),nm=D.find(x=>x[0]===S.d)[1];
+  $("pills").innerHTML=`<span class="pill"><b>${nm}</b> · ${TXT[j.lv]}</span>`+j.rs.map(r=>`<span class="pill ${r[0]===0?"bad":r[0]===1?"warn":"ok"}">${r[1]}</span>`).join("");
+  if(S.face&&S.ecz&&S.d==="tac"&&j.lv===3)complete(0);if(S.ros&&S.d==="hc"&&j.lv===0)complete(1);if(S.nail&&S.liver&&S.d==="ter"&&j.lv===0)complete(2);}
+ $("tg").onclick=e=>{const b=e.target.closest(".chip");if(!b)return;S[b.dataset.k]=!S[b.dataset.k];b.setAttribute("aria-pressed",String(S[b.dataset.k]));draw();};
+ $("dr").onclick=e=>{const b=e.target.closest(".chip");if(!b)return;S.d=b.dataset.k;sync();draw();};
+ draw();}
+});
+/* ---------- c15 B: scabies 35 days ---------- */
+SIMS.c15.push({id:"scab",name:"35 วันของการรักษาหิด",sub:"เลือกว่าทำครบแค่ไหน แล้วดูจำนวนตัวไรและอาการคัน (แบบจำลอง)",
+missions:["ทาครั้งเดียว: ดูว่าวันที่ 21 ตัวไรกลับมาเกิน 50","ทำครบ 3 อย่าง: ดูว่าวันที่ 14 ไรเกือบหมด แต่ยังคันอยู่","ทาซ้ำแต่คนในบ้านไม่ทา: ดูว่าวันที่ 28 ไรกลับมาเกิน 20"],
+mount(){const st=$("stage");st.innerHTML=`<svg viewBox="0 0 800 500" id="sv"></svg><span class="tag">ตัวไร</span><div class="big" id="pills"></div>`;
+ const sv=$("sv"),X0=80,X1=740,Y0=380,Y1=70,xs=d=>X0+d/35*(X1-X0),ys=v=>Y0-v/100*(Y0-Y1);
+ const tt=el("text",{x:X0,y:44,fill:"#cdd3f5","font-size":20},sv);tt.textContent="ตัวไร (เส้นทึบ) · อาการคัน (เส้นประ)";
+ el("line",{x1:X0,y1:Y0,x2:X1,y2:Y0,stroke:"rgba(255,255,255,.35)","stroke-width":2},sv);for(let d=0;d<=35;d+=7){const t=el("text",{x:xs(d),y:Y0+28,fill:"#cdd3f5","font-size":18,"text-anchor":"middle"},sv);t.textContent="วัน "+d;}
+ [0,7].forEach(d=>{const l=el("line",{x1:xs(d),y1:Y1,x2:xs(d),y2:Y0,stroke:"rgba(255,207,74,.35)","stroke-dasharray":"4 6"},sv);l.dataset.d=d;});
+ const lm=el("path",{d:"",stroke:"#ff8a8a","stroke-width":4,fill:"none"},sv),li=el("path",{d:"",stroke:"#ffcf4a","stroke-width":3,"stroke-dasharray":"8 6",fill:"none"},sv),dot=el("circle",{cx:X0,cy:Y0,r:10,fill:"#3ddc97",stroke:"#0F1E33","stroke-width":3},sv);
+ const S={rep:false,house:false,laun:false,d:14};
+ $("ctl").innerHTML=`<h3>ทาครั้งแรกวันที่ 0 แล้ว…</h3><div class="chips" id="op"><button class="chip" data-k="rep" aria-pressed="false">ทาซ้ำวันที่ 7</button><button class="chip" data-k="house" aria-pressed="false">รักษาทั้งบ้าน</button><button class="chip" data-k="laun" aria-pressed="false">ซักผ้าน้ำร้อน</button></div><div class="sl"><label for="dy">ดูที่วัน</label><input type="range" id="dy" min="0" max="35" step="1" value="14"><output id="dyv"></output></div>`;
+ why(`<p>Permethrin ฆ่าตัวไร แต่<b>ไข่</b>ยังฟักใน 3–6 วัน → ต้อง<b>ทาซ้ำวันที่ 7</b> · คนในบ้านที่ไม่ทาจะ<b>ส่งกลับมา</b> · ผ้าที่ไม่ซักเป็นแหล่งติดซ้ำ · หลังไรหมด<b>ยังคันได้ 2–4 สัปดาห์</b></p><p class="legend">แบบจำลองเพื่อเห็นแนวโน้ม · ตัวเลขโดยประมาณ</p>`,"ที่มา: DRUG CITY Animated · หมวด Dermatology 18");
+ function sim(){const M=[],I=[];let m=100,r=0;for(let d=0;d<=35;d++){if(d===0)m*=0.05;
+   if(d>=3&&d<=6)m+=10;if(!S.laun&&d>=1&&d<=4)m+=2;
+   if(d>0){if(S.rep&&d>7)m*=0.7;else m*=1.12;}
+   if(S.rep&&d===7)m*=0.02;
+   if(!S.house&&d>=10){r=r*1.12+6;}
+   const tot=Math.min(100,m+r);M.push(tot);I.push(Math.min(100,Math.max(tot,d===0?90:70*Math.max(0,1-d/24))));}
+  return [M,I];}
+ function draw(){$("dyv").textContent="วันที่ "+S.d;const [M,I]=sim();let a="",b="";for(let d=0;d<=35;d++){a+=(d?"L":"M")+xs(d).toFixed(1)+" "+ys(M[d]).toFixed(1);b+=(d?"L":"M")+xs(d).toFixed(1)+" "+ys(I[d]).toFixed(1);}
+  lm.setAttribute("d",a);li.setAttribute("d",b);dot.setAttribute("cx",xs(S.d));dot.setAttribute("cy",ys(M[S.d]));
+  $("pills").innerHTML=`<span class="pill">ตัวไร <b>${Math.round(M[S.d])}</b></span><span class="pill">คัน <b>${Math.round(I[S.d])}</b></span><span class="pill">${[S.rep?"ทาซ้ำ":"ครั้งเดียว",S.house?"ทั้งบ้าน":"คนเดียว"].join(" · ")}</span>`;
+  fb(M[S.d]<5&&I[S.d]>20?"ไรหมดแล้ว แต่ยังคันได้":M[S.d]>50?"ไรกลับมา":"ดูแนวโน้มตามวัน");
+  if(!S.rep&&S.d>=21&&M[21]>50)complete(0);if(S.rep&&S.house&&S.laun&&S.d===14&&M[14]<5&&I[14]>20)complete(1);if(S.rep&&!S.house&&S.d>=28&&M[28]>20)complete(2);}
+ $("op").onclick=e=>{const b=e.target.closest(".chip");if(!b)return;S[b.dataset.k]=!S[b.dataset.k];b.setAttribute("aria-pressed",String(S[b.dataset.k]));draw();};
+ $("dy").oninput=e=>{S.d=+e.target.value;draw();};
+ draw();}
+});
+SIMS.c15.push(sortSim({src:"หมวด Dermatology",why:`<p>จัดกลุ่มตาม<b>ปัญหาที่แก้</b>: steroid ทา · calcineurin inhibitor · vitamin D analog · retinoid · ฆ่าเชื้อสิว · rosacea · หิด · เชื้อรา · คำลงท้ายช่วยได้ เช่น <b>-limus</b> = calcineurin · <b>calci-</b> = vitamin D · <b>-afine</b> = allylamine</p><p class="legend">กับดัก: สูตรผสม calcipotriol-betamethasone จัดไว้กลุ่ม vitamin D analog · pimecrolimus ไม่ใช่ steroid</p>`,
+groups:[["st","Steroid ทา","#B4232F","S"],["tc","Calcineurin inhibitor","#2E7D4F","T"],["vd","Vitamin D analog","#2F62AE","D"],["rt","Retinoid","#6B4FA0","R"],["ab","ฆ่าเชื้อสิว","#9A5B12","A"],["ro","Rosacea","#B03A6A","O"],["sc","หิด","#0F766E","P"],["fg","เชื้อรา","#5A6B1E","F"]],
+items:[["hc_cream","Hydrocortisone","st","อ่อน","ทารก หน้า"],["triamcinolone","Triamcinolone","st","ปานกลาง","keloid ฉีด"],["bmv","Betamethasone valerate","st","แรง","≤ 4 สัปดาห์"],["clobetasol","Clobetasol","st","แรงสุด","≤ 50 g"],["mometasone","Mometasone","st","แรง","วันละครั้ง"],
+["tacrolimus_oint","Tacrolimus","tc","FKBP-12","แสบช่วงแรก"],["pimecrolimus","Pimecrolimus","tc","calcineurin","1% cream"],
+["calcipotriol","Calcipotriol","vd","VDR","≤ 100 g"],["calci_beta","Calcipotriol-betamethasone","vd","VDR + GR","วันละครั้ง"],
+["tazarotene","Tazarotene","rt","RAR-β/γ","Category X"],["adapalene","Adapalene","rt","RAR","คู่ BPO ได้"],["tretinoin","Tretinoin","rt","all-trans RA","ทาก่อนนอน"],
+["bpo","Benzoyl peroxide","ab","ROS","กัดสีผ้า"],["clinda_top","Clindamycin ทา","ab","50S","คู่ BPO"],["erythro_top","Erythromycin ทา","ab","50S","ดื้อสูง"],
+["metro_gel","Metronidazole gel","ro","ลด ROS","ไม่ช่วยหน้าแดง"],["ivermectin_cream","Ivermectin cream","ro","Cl⁻ ไร","Demodex"],
+["permethrin","Permethrin","sc","Na⁺ ไร","ซ้ำ 7 วัน"],
+["keto_top","Ketoconazole ทา","fg","CYP51","รังแค"],["terbinafine","Terbinafine","fg","squalene epoxidase","ตรวจ LFT"]]}));
+
+
 /* ================= shell ================= */
 const sims=SIMS[CID]||SIMS.c01;
-const TT={c01:"หมวด 01 · MSK",c02:"หมวด 02 · Infection",c03:"หมวด 03 · Psychiatry",c04:"หมวด 04 · Endocrine",c05:"หมวด 05 · Respiratory",c06:"หมวด 06 · Cardiovascular",c07:"หมวด 07 · Gastrointestinal",c08:"หมวด 08 · Reproductive",c09:"หมวด 09 · Steroids",c10:"หมวด 10 · Neurology",c11:"หมวด 11 · Eye",c12:"หมวด 12 · Emergency",c13:"หมวด 13 · Urology",c14:"หมวด 14 · Nutrition"};
+const TT={c01:"หมวด 01 · MSK",c02:"หมวด 02 · Infection",c03:"หมวด 03 · Psychiatry",c04:"หมวด 04 · Endocrine",c05:"หมวด 05 · Respiratory",c06:"หมวด 06 · Cardiovascular",c07:"หมวด 07 · Gastrointestinal",c08:"หมวด 08 · Reproductive",c09:"หมวด 09 · Steroids",c10:"หมวด 10 · Neurology",c11:"หมวด 11 · Eye",c12:"หมวด 12 · Emergency",c13:"หมวด 13 · Urology",c14:"หมวด 14 · Nutrition",c15:"หมวด 15 · Dermatology"};
 $("eb").textContent="SIM LAB · "+(TT[CID]||"");
 const seg=$("seg");seg.innerHTML=sims.map((s,i)=>`<button type="button" role="tab" data-i="${i}">${s.name}</button>`).join("");
 function open(i){stop();curSim=sims[i];LS.set("dcity-sim-last-"+CID,i);seg.querySelectorAll("button").forEach((b,k)=>b.setAttribute("aria-selected",String(k===i)));$("h1").textContent=curSim.name;$("hp").textContent=curSim.sub;fb("");$("pillbox").innerHTML="";curSim.mount();const pl=$("pills");if(pl)$("pillbox").appendChild(pl);renderMissions();
