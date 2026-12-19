@@ -78,7 +78,7 @@ canvas.cf{position:fixed;inset:0;pointer-events:none;z-index:40}
 <body>
 <div class="flash" id="flash"></div>
 <div class="wrap">
-  <span class="ver">V.19 ธ.ค. 16:31</span>
+  <span class="ver">V.19 ธ.ค. 16:48</span>
   <div class="arena" id="arena">
     <div class="top"><div class="bn"><small id="bk">BOSS</small><span id="bname"></span></div><div class="hp" aria-label="HP บอส"><i id="hpi"></i><b id="hpb"></b></div></div>
     <div class="stagebox" id="sb"><svg class="boss" id="boss" viewBox="0 0 240 220" aria-hidden="true"></svg></div>
@@ -94,7 +94,7 @@ canvas.cf{position:fixed;inset:0;pointer-events:none;z-index:40}
 (function(){
 "use strict";
 const q=new URLSearchParams(location.search),CID=(q.get("c")||"c01").toLowerCase();
-const ACC={c01:"#B0480F",c02:"#0F766E",c03:"#6B4FA0",c04:"#9A5B12",c05:"#2F62AE",c06:"#B03A6A",c07:"#2E7D4F",c08:"#8B3A8B",c09:"#7A5C00",c10:"#1F6F8B"};
+const ACC={c01:"#B0480F",c02:"#0F766E",c03:"#6B4FA0",c04:"#9A5B12",c05:"#2F62AE",c06:"#B03A6A",c07:"#2E7D4F",c08:"#8B3A8B",c09:"#7A5C00",c10:"#1F6F8B",c11:"#3E5C76"};
 document.documentElement.style.setProperty("--a",ACC[CID]||"#B0480F");
 const $=id=>document.getElementById(id);
 const LS={get(k,d){try{const v=localStorage.getItem(k);return v==null?d:JSON.parse(v)}catch(e){return d}},set(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}}};
@@ -124,7 +124,10 @@ c09:{n:"Moon Face Titan",t:"ยักษ์หน้ากลมที่กิ�
 <g fill="#fff" stroke="#141a36" stroke-width="3"><rect x="96" y="160" width="48" height="22" rx="11"/><path d="M120 160v22"/></g>`},
 c10:{n:"Storm Neuron",t:"เซลล์ประสาทยักษ์ที่ปล่อยพายุไฟฟ้าไม่หยุด",svg:`<g stroke="#141a36" stroke-width="5" stroke-linejoin="round" stroke-linecap="round"><path d="M120 120 L40 60 M120 120 L200 50 M120 120 L30 170 M120 120 L210 180 M120 120 L120 225" fill="none" stroke="#6fd6e8" stroke-width="12"/><circle cx="120" cy="120" r="56" fill="#6fd6e8"/></g>
 <path d="M150 20 L132 58 L150 58 L134 96" fill="none" stroke="#ffd36a" stroke-width="7" stroke-linejoin="round"/><path d="M60 22 L46 50 L60 50 L48 78" fill="none" stroke="#ffd36a" stroke-width="6" stroke-linejoin="round"/>
-<circle cx="102" cy="112" r="9" fill="#141a36"/><circle cx="140" cy="112" r="9" fill="#141a36"/><path d="M100 140 Q120 128 140 140" stroke="#141a36" stroke-width="4" fill="none"/>`}};
+<circle cx="102" cy="112" r="9" fill="#141a36"/><circle cx="140" cy="112" r="9" fill="#141a36"/><path d="M100 140 Q120 128 140 140" stroke="#141a36" stroke-width="4" fill="none"/>`},
+c11:{n:"Pressure Cyclops",t:"ยักษ์ตาเดียวที่ความดันตาพุ่งจนตาโปน",svg:`<g stroke="#141a36" stroke-width="5" stroke-linejoin="round"><path d="M50 215 Q40 140 120 130 Q200 140 190 215 Z" fill="#9fc3e6"/><circle cx="120" cy="92" r="66" fill="#9fc3e6"/></g>
+<circle cx="120" cy="88" r="40" fill="#fff" stroke="#141a36" stroke-width="5"/><circle cx="120" cy="88" r="20" fill="#3E5C76"/><circle cx="120" cy="88" r="9" fill="#141a36"/><circle cx="112" cy="80" r="4" fill="#fff"/>
+<path d="M96 146 Q120 136 144 146" stroke="#141a36" stroke-width="4" fill="none"/><g fill="#ff6b6b"><path d="M70 40 l8 -18 l8 18 z"/><path d="M154 40 l8 -18 l8 18 z"/></g>`}};
 const B=BOSS[CID]||BOSS.c01;
 const face=`<g><ellipse cx="92" cy="105" rx="17" ry="20" fill="#fff" stroke="#141a36" stroke-width="4"/><ellipse cx="148" cy="105" rx="17" ry="20" fill="#fff" stroke="#141a36" stroke-width="4"/><circle id="p1" cx="96" cy="110" r="8" fill="#141a36"/><circle id="p2" cx="152" cy="110" r="8" fill="#141a36"/><path d="M76 82 L106 92M164 82 L134 92" stroke="#141a36" stroke-width="6" stroke-linecap="round"/><path id="mouth" d="M95 150 Q120 135 145 150" stroke="#141a36" stroke-width="6" fill="none" stroke-linecap="round"/></g>`;
 $("boss").innerHTML=B.svg+face;$("bname").textContent=B.n;$("bk").textContent="BOSS · หมวด "+CID.slice(1);

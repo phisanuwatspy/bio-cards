@@ -421,3 +421,44 @@ MM.c10={root:"10 Neurology",b:[
 ["ชื่อยา","01–20",[
  ["Stem",[["-pezil","AChE inhibitor"],["-pexole","dopamine agonist"],["-giline","MAO-B inhibitor"],["-capone","COMT inhibitor"],["-racetam","SV2A ligand"]]],
  ["กับดัก",[["Gabapentin","ไม่ใช่ GABA"],["Oxcarbazepine","Na⁺ ต่ำมากกว่า"]]]]]]};
+MM.c11={root:"11 Eye",b:[
+["Aqueous · glaucoma","01–11",[
+ ["ทางเดิน",[["สร้าง","ciliary epithelium"],["ออกหลัก","trabecular meshwork"],["ออกรอง","uveoscleral"]]],
+ ["โรค",[["Open-angle","ไม่มีอาการ ลานสายตาแคบ"],["Angle-closure","ปวดตา รัศมีรอบไฟ"],["Optic nerve","เสียถาวร"]]],
+ ["ยา 2 ทาง",[["ลดการสร้าง","timolol · CAI · α₂"],["เพิ่มการไหลออก","PG analog · pilocarpine"]]]]],
+["Timolol","01",[
+ ["ใช้",[["ขนาด","0.25–0.5% BID"],["Gel","วันละครั้ง"]]],
+ ["ทั้งร่างกาย",[["ท่อน้ำตา","→ จมูก → เลือด"],["ADR","หลอดลมเกร็ง หัวใจช้า"],["ห้าม","หอบหืด · AV block"]]],
+ ["เทคนิค",[["กดหัวตา","1–2 นาที"],["Verapamil","หัวใจช้าเสริม"]]]]],
+["PG analog","02–04",[
+ ["กลไก",[["FP receptor","uveoscleral outflow"],["Bimatoprost","+ trabecular"]]],
+ ["ใช้",[["ยาแรก","open-angle"],["เวลา","วันละครั้งก่อนนอน"],["Latanoprost","เก็บตู้เย็นก่อนเปิด"]]],
+ ["ADR",[["ม่านตา","เข้มถาวร"],["ขนตา","ยาวขึ้น"],["ตาแดง","bimatoprost มากสุด"]]]]],
+["CAI","05–07",[
+ ["หยอด",[["Dorzolamide","2% TID · ขม แสบ"],["Brinzolamide","suspension · แสบน้อย"]]],
+ ["Acetazolamide",[["Angle-closure","500 mg → 250 mg q6h"],["แพ้ที่สูง","125 mg BID"],["ADR","acidosis K⁺ ต่ำ ชา นิ่ว"]]],
+ ["ห้าม",[["Sulfonamide","แพ้"],["หยอด + กิน","ฤทธิ์เสริม"]]]]],
+["α₂ agonist","08–09",[
+ ["Brimonidine",[["กลไก","ลดการสร้าง aqueous"],["ทารก","ผ่าน BBB หยุดหายใจ"],["ห้าม","เด็ก < 2 ปี"]]],
+ ["Apraclonidine",[["ใช้","รอบเลเซอร์"],["ใช้นาน","แพ้ · tachyphylaxis"],["BBB","ไม่ผ่าน"]]]]],
+["Angle-closure","07 · 10–11",[
+ ["รักษา",[["Acetazolamide","IV หรือกิน"],["Pilocarpine","บีบ sphincter เปิดมุม"],["Mannitol","1–2 g/kg IV"],["หายขาด","laser iridotomy"]]],
+ ["ระวัง",[["Mannitol","หัวใจล้มเหลว · ไม่มีปัสสาวะ"],["Pilocarpine","ปวดคิ้ว มองมืด"]]],
+ ["ตัวกระตุ้น",[["Antimuscarinic","ขยายม่านตา"],["ยาแก้แพ้รุ่นแรก","anticholinergic"]]]]],
+["Mydriatic","12–14",[
+ ["ตัวยา",[["Tropicamide","สั้น 4–6 h"],["Cyclopentolate","cycloplegia แรง"],["Phenylephrine","α₁ ไม่มี cycloplegia"]]],
+ ["ใช้",[["ตรวจจอตา","tropicamide + phenylephrine"],["วัดสายตาเด็ก","cyclopentolate"]]],
+ ["ระวัง",[["มุมตาแคบ","angle-closure"],["เด็ก","พิษ CNS"],["Phenylephrine 10%","ความดันสูง"]]]]],
+["Atropine ตา","15",[
+ ["ใช้",[["1% uveitis","กัน synechiae"],["1% ตาขี้เกียจ","penalization"],["0.01%","ชะลอสายตาสั้น"]]],
+ ["ระวัง",[["ระยะ","7–14 วัน"],["เด็ก","ร้อน แห้ง แดง สับสน"],["ห้าม","มุมปิด"]]]]],
+["ยาฆ่าเชื้อตา","16–18",[
+ ["ตัวยา",[["Tobramycin","Pseudomonas · Gram-negative"],["FQ","แผลกระจกตา · คอนแทคเลนส์"],["Erythromycin","ทารก · blepharitis"]]],
+ ["ความถี่",[["Keratitis","q15–30 นาที → q1h"],["Conjunctivitis","QID 5–7 วัน"]]],
+ ["ADR",[["Cipro","ตะกอนขาว"],["Tobramycin นาน","punctate keratitis"]]]]],
+["Steroid · NSAID ตา","19–20",[
+ ["Pred acetate",[["ใช้","anterior uveitis · หลังผ่าตัด"],["ADR","IOP สูง · ต้อกระจก"],["ห้าม","herpes keratitis"]]],
+ ["Ketorolac",[["ใช้","หลังผ่าตัดต้อกระจก"],["ป้องกัน","cystoid macular edema"],["ADR","กระจกตาละลาย"]]]]],
+["ชื่อยา · เทคนิค","01–20",[
+ ["Stem",[["-olol","β-blocker"],["-prost","PG analog"],["-zolamide","CAI"],["-nidine","α₂ agonist"],["-rolac","NSAID"]]],
+ ["เทคนิค",[["กดหัวตา","1–2 นาที"],["เว้น","5 นาที"],["Suspension","เขย่า"],["ขี้ผึ้ง","หลังสุด"],["คอนแทคเลนส์","ใส่คืน 15 นาที"]]]]]]};
