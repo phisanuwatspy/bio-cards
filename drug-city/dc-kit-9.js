@@ -3,15 +3,15 @@
 (function(){
 "use strict";
 const C=window.CH;if(!C)return;
-const VER="V.19 ธ.ค. 15:40";
+const VER="V.19 ธ.ค. 16:02";
 const $=(s,r)=>(r||document).querySelector(s),$$=(s,r)=>[...(r||document).querySelectorAll(s)];
 const ls={get(k){try{return localStorage.getItem(k)}catch(e){return null}},set(k,v){try{localStorage.setItem(k,v)}catch(e){}}};
 const esc=t=>String(t).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
-const SRCF={"c01":"DRUG CITY Animated","c02":"DRUG CITY Animated","c03":"DRUG CITY Animated","c04":"DRUG CITY Animated","c05":"DRUG CITY Animated","c06":"DRUG CITY Animated","c07":"DRUG CITY Animated","c08":"DRUG CITY Animated"};
+const SRCF={"c01":"DRUG CITY Animated","c02":"DRUG CITY Animated","c03":"DRUG CITY Animated","c04":"DRUG CITY Animated","c05":"DRUG CITY Animated","c06":"DRUG CITY Animated","c07":"DRUG CITY Animated","c08":"DRUG CITY Animated","c09":"DRUG CITY Animated"};
 const SRC_FILE=SRCF[C.id]||"";window.SRC_FILE=SRC_FILE;
 const hasF=s=>Object.values(SRCF).some(f=>String(s).includes(f));
 (C.lessons||[]).forEach(l=>{if(l.s&&!hasF(l.s))l.s=l.s+" · "+SRC_FILE;});
-C.accent=({"c01":"#B0480F","c02":"#0F766E","c03":"#6B4FA0","c04":"#9A5B12","c05":"#2F62AE","c06":"#B03A6A","c07":"#2E7D4F","c08":"#8B3A8B"})[C.id]||"#B0480F";document.documentElement.style.setProperty("--a",C.accent);
+C.accent=({"c01":"#B0480F","c02":"#0F766E","c03":"#6B4FA0","c04":"#9A5B12","c05":"#2F62AE","c06":"#B03A6A","c07":"#2E7D4F","c08":"#8B3A8B","c09":"#7A5C00"})[C.id]||"#B0480F";document.documentElement.style.setProperty("--a",C.accent);
 
 const wrap=document.createElement("div");wrap.className="wrap";
 wrap.innerHTML=`

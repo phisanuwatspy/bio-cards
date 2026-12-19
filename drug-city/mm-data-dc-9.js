@@ -1,4 +1,4 @@
-/* Mind map data · DRUG CITY 01–04 */
+/* Mind map data · DRUG CITY 01–09 */
 window.MM=window.MM||{};
 MM.c01={root:"Musculoskeletal drugs",b:[
 ["PG pathway","01–13",[
@@ -336,3 +336,43 @@ MM.c08={root:"Reproductive drugs",b:[
 ["ชื่อยา","01–20",[
  ["Stem",[["-gestrel","progestin"],["-trozole","aromatase inhibitor"],["-steride","5α-reductase"],["-pressin","vasopressin"],["-prost","prostaglandin"]]],
  ["กับดัก",[["Bromocriptine","ergot ไม่ขึ้นต้น ergo-"],["Clomiphene","SERM ไม่ใช่ estrogen"]]]]]]};
+MM.c09={root:"09 Steroids",b:[
+["Cortisol · GR","01–02",[
+ ["กลไก",[["GR","receptor ในไซโทพลาซึม"],["Transrepression","ปิด NF-κB · AP-1"],["Lipocortin","ยับยั้ง PLA₂"]]],
+ ["ความแรง",[["Hydrocortisone","แรง 1 · Na⁺ 1"],["Prednisolone","แรง 4"],["Methylpred","แรง 5 · Na⁺ น้อย"],["Dexamethasone","แรง 25–30 · ไม่มี Na⁺"]]],
+ ["ระยะ",[["สั้น","hydrocortisone 8–12 h"],["กลาง","prednisolone 12–36 h"],["ยาว","dexamethasone 36–72 h"]]]]],
+["Hydrocortisone","01–02",[
+ ["ใช้",[["Addison's","15–25 mg/วัน แบ่ง 2–3 ครั้ง"],["Adrenal crisis","100 mg IV → 200 mg/24 h"],["Sick day","มีไข้ เพิ่ม 2 เท่า"]]],
+ ["ระวัง",[["Rifampicin","เร่งทำลาย"],["อาเจียน","ต้องฉีด"],["บัตรประจำตัว","บอกว่าใช้ steroid"]]]]],
+["Prednisolone","03–05",[
+ ["ตัวยา",[["Prednisolone","ม้างาน · ตอนเช้า"],["Prednisone","prodrug · 11β-HSD1 ที่ตับ"],["Methylpred","pulse 500–1,000 mg IV"],["Deflazacort","Duchenne"]]],
+ ["จุดสังเกต",[["ตับวาย","เลือก prednisolone"],["Pulse","หยด ≥ 30 นาที"],["Deflazacort","CYP3A4 inhibitor ลด ⅔"]]]]],
+["Dexamethasone","05–06",[
+ ["ใช้",[["สมองบวม","10 mg IV → 4 mg q6h"],["Croup","0.15–0.6 mg/kg ครั้งเดียว"],["COVID ต้องใช้ O₂","6 mg × 10 วัน"],["คลื่นไส้จากเคมีบำบัด","ร่วม 5-HT₃"]]],
+ ["Betamethasone",[["ปอดทารก","12 mg IM × 2 ห่าง 24 h"],["อายุครรภ์","24–34 สัปดาห์"]]],
+ ["ระวัง",[["น้ำตาลแม่","สูง"],["ทารกแรกเกิด","น้ำตาลต่ำ"]]]]],
+["ADR · taper","01–06",[
+ ["ระยะยาว",[["กระดูกพรุน","Ca + vit D ± bisphosphonate"],["เบาหวาน","เจาะน้ำตาล"],["ตา","ต้อกระจก · ต้อหิน"],["ติดเชื้อ","ห้ามวัคซีนเชื้อเป็น"]]],
+ ["HPA",[["Taper","ใช้ ≥ 3 สัปดาห์"],["หยุดทันที","adrenal crisis"],["กินตอนเช้า","ตามจังหวะ cortisol"]]],
+ ["คู่ยา",[["NSAID","แผลกระเพาะ"],["Diuretic","K⁺ ต่ำ"]]]]],
+["Topical","07–10",[
+ ["ความแรง",[["Hydrocortisone 1%","อ่อน"],["Betamethasone valerate","แรง"],["Clobetasol","แรงมาก"]]],
+ ["ตำแหน่ง",[["หน้า ซอกพับ ทารก","อ่อนเท่านั้น"],["ฝ่ามือ ฝ่าเท้า","แรงมาก"],["ขี้ผึ้ง","แรงกว่าครีม"]]],
+ ["ระวัง",[["FTU","1 FTU ≈ 2 ฝ่ามือ"],["Clobetasol","≤ 50 g/สัปดาห์"],["ใช้นาน","ผิวบาง · steroid rosacea"]]]]],
+["ฉีด · first-pass","11 · 14",[
+ ["Triamcinolone",[["ฉีดข้อ","≤ 3–4 ครั้ง/ปี"],["ห้าม","ข้อติดเชื้อ"],["Keloid","ฉีดในแผล"]]],
+ ["Budesonide กิน",[["First-pass","~90%"],["Crohn's","9 mg × 8 สัปดาห์"],["ตับแข็ง","ด่านพัง"]]],
+ ["Ritonavir",[["CYP3A4 ↓","Cushing's"],["ยาที่โดน","ICS · budesonide · ฉีดข้อ"]]]]],
+["ICS · nasal","14–18",[
+ ["ตัวยา",[["Fluticasone","F ~1% · แรง"],["Beclomethasone","prodrug → 17-BMP"],["Ciclesonide","esterase ในปอดกระตุ้น"],["Mometasone","พ่นจมูกวันละครั้ง"]]],
+ ["ADR",[["เชื้อราในปาก","บ้วนปากหลังพ่น"],["เสียงแหบ","ใช้ spacer"]]],
+ ["คู่ยา",[["+ ritonavir","เลือก beclomethasone"]]]]],
+["Mineralocorticoid","12–13",[
+ ["Fludrocortisone",[["MR","Na⁺ ~125 เท่า"],["Addison's","คู่ hydrocortisone"],["ADR","ความดันสูง K⁺ ต่ำ"]]],
+ ["Spironolactone",[["ปิด MR","Na⁺ ออก K⁺ คั่ง"],["ใช้","Conn's · HFrEF · ขนดก"],["ADR","K⁺ สูง · เต้านมโต"]]]]],
+["ยาต้านฮอร์โมน","19–20",[
+ ["Mifepristone",[["ปิด PR","ครรภ์คงอยู่ไม่ได้"],["ร่วม","misoprostol 24–48 h"],["ห้าม","ครรภ์นอกมดลูก"]]],
+ ["Mitotane",[["Adrenolytic","มะเร็ง adrenal"],["ต้องให้","hydrocortisone ขนาดสูง"],["ห้ามร่วม","spironolactone"]]]]],
+["ชื่อยา","01–20",[
+ ["Stem",[["-olone","รูปออกฤทธิ์"],["-sone","corticosteroid"],["-sonide","ICS · acetal"],["-pristone","antagonist"]]],
+ ["ดัดแปลง",[["fluoro","แรงขึ้น"],["methyl","Na⁺ น้อยลง"],["11-keto","prednisone ต้องผ่านตับ"]]]]]]};

@@ -78,7 +78,7 @@ input[type=range]{width:100%;accent-color:var(--a);height:28px}
 </head>
 <body>
 <div class="wrap">
-  <span class="ver" id="ver">V.19 ธ.ค. 15:40</span>
+  <span class="ver" id="ver">V.19 ธ.ค. 16:02</span>
   <div class="hd">
     <div><div class="eb" id="eb">SIM LAB</div><h1 id="h1"></h1><p id="hp"></p></div>
     <div class="seg" id="seg" role="tablist" aria-label="เลือก simulator"></div>
@@ -100,12 +100,13 @@ input[type=range]{width:100%;accent-color:var(--a);height:28px}
 <script src="c06-art-1.js"></script>
 <script src="c07-art-1.js"></script>
 <script src="c08-art-1.js"></script>
+<script src="c09-art-1.js"></script>
 <script>
 (function(){
 "use strict";
 const q=new URLSearchParams(location.search);
 const CID=(q.get("c")||"c01").toLowerCase();
-const ACC={c01:"#B0480F",c02:"#0F766E",c03:"#6B4FA0",c04:"#9A5B12",c05:"#2F62AE",c06:"#B03A6A",c07:"#2E7D4F",c08:"#8B3A8B"};
+const ACC={c01:"#B0480F",c02:"#0F766E",c03:"#6B4FA0",c04:"#9A5B12",c05:"#2F62AE",c06:"#B03A6A",c07:"#2E7D4F",c08:"#8B3A8B",c09:"#7A5C00"};
 document.documentElement.style.setProperty("--a",ACC[CID]||"#B0480F");
 const $=id=>document.getElementById(id);
 const LS={get(k,d){try{const v=localStorage.getItem(k);return v==null?d:JSON.parse(v)}catch(e){return d}},set(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}}};
@@ -797,9 +798,82 @@ items:[["ethinylestradiol","Ethinylestradiol","es","กด FSH","VTE"],["coc","C
 ["testosterone","Testosterone","ma","androgen receptor","Hct สูง · อสุจิลด"],["finasteride","Finasteride","ma","5α-reductase type II","PSA × 2"],["dutasteride","Dutasteride","ma","5α-reductase I + II","รอ 6 เดือนก่อนบริจาคเลือด"],
 ["desmopressin","Desmopressin","pp","V₂ agonist","Na⁺ ต่ำ"],["oxytocin","Oxytocin","ut","มดลูกบีบ","ยาตัวแรก PPH"],["ergometrine","Ergometrine","ut","ergot · หลอดเลือดหด","ห้าม pre-eclampsia"],["carboprost","Carboprost","ut","PGF₂α","ห้ามหอบหืด"],
 ["bromocriptine","Bromocriptine","pr","D₂ agonist","ห้ามหยุดน้ำนม"]]}));
+SIMS.c09=[];
+SIMS.c09.push({id:"pick",name:"เลือก steroid ตามผู้ป่วย",sub:"ตั้งค่าผู้ป่วย แล้วดูว่า steroid แต่ละตัวเหมาะ ระวัง หรือห้าม (ย่อเพื่อการเรียน)",
+missions:["ตับวาย: เลือก steroid ที่ขึ้นสีเขียวเข้ม","สมองบวมจากเนื้องอก: เลือกตัวที่ไม่ทำให้บวมน้ำ","Crohn's + ใช้ ritonavir: เปิดดูว่า budesonide ถูกห้าม"],
+mount(){const st=$("stage");st.innerHTML=`<svg viewBox="0 0 800 500" id="sv"></svg><div class="big" id="pills"></div>`;
+ const sv=$("sv");
+ const D=[["hc","Hydrocortisone"],["pl","Prednisolone"],["pn","Prednisone"],["mp","Methylpred IV pulse"],["dx","Dexamethasone"],["bt","Betamethasone IM"],["fl","Fludrocortisone"],["bu","Budesonide กิน"]];
+ const TG=[["addi","Addison's ทดแทน"],["cris","Adrenal crisis"],["liver","ตับวาย"],["brain","สมองบวมจากเนื้องอก"],["pre","คลอดก่อนกำหนด 30 สัปดาห์"],["crohn","Crohn's ที่ ileum"],["rito","ใช้ ritonavir"],["sle","ไตอักเสบ SLE รุนแรง"],["dm","เบาหวาน"]];
+ const RU={addi:{hc:[3,"ทดแทนตรงที่สุด"],fl:[2,"คู่ hydrocortisone"],pl:[1,"ไม่ใช่ตัวแรก"],dx:[1,"ไม่มีฤทธิ์เก็บ Na⁺"]},
+  cris:{hc:[3,"100 mg IV ทันที"],dx:[1,"ไม่มีฤทธิ์เก็บ Na⁺"],pn:[0,"ต้องกิน · ต้องผ่านตับ"],fl:[1,"hydrocortisone ขนาดสูงครอบคลุมแล้ว"],bu:[0,"ไม่ถึงทั้งร่างกาย"]},
+  liver:{pl:[3,"ไม่ต้องผ่านตับ"],pn:[1,"เปลี่ยนรูปได้น้อย"],bu:[1,"first-pass เสีย"]},
+  brain:{dx:[3,"แรง ไม่บวมน้ำ"],hc:[1,"เก็บ Na⁺ น้ำ"],fl:[0,"เก็บ Na⁺ น้ำมาก"]},
+  pre:{bt:[3,"12 mg IM × 2"],dx:[2,"ผ่านรก"],pl:[0,"รกทำลาย ไปถึงทารกน้อย"],hc:[0,"รกทำลาย"]},
+  crohn:{bu:[3,"ทำงานที่ ileum · first-pass"],pl:[2,"ได้ผล แต่ผลทั้งร่างกายมาก"]},
+  rito:{bu:[0,"Cushing's"],dx:[1,"ระดับยาสูงขึ้น"],pl:[2,"ผลกระทบน้อยกว่า"]},
+  sle:{mp:[3,"500–1,000 mg × 3 วัน"],pl:[2,"ต่อหลัง pulse"]},
+  dm:{hc:[1,"น้ำตาลสูง"],pl:[1,"น้ำตาลสูง"],pn:[1,"น้ำตาลสูง"],mp:[1,"น้ำตาลสูงมาก"],dx:[1,"น้ำตาลสูง"],bt:[1,"น้ำตาลสูง"],bu:[2,"ผลทั้งร่างกายน้อย"]}};
+ const S={d:"pl"};TG.forEach(([k])=>S[k]=false);
+ const R={};D.forEach(([k,n],i)=>{const x=i%2?410:20,y=10+Math.floor(i/2)*120;const g=el("g",{},sv);R[k]={r:el("rect",{x,y,width:370,height:104,rx:16,fill:"#1b2550",stroke:"#2a3570","stroke-width":4},g),d:el("circle",{cx:x+34,cy:y+52,r:14,fill:"#5b6577"},g),n:el("text",{x:x+60,y:y+44,fill:"#fff","font-size":24,"font-weight":700},g),t:el("text",{x:x+60,y:y+80,fill:"#cdd3f5","font-size":22},g)};R[k].n.textContent=n;g.style.cursor="pointer";g.onclick=()=>{S.d=k;sync();draw();};});
+ $("ctl").innerHTML=`<h3>ผู้ป่วย</h3><div class="chips" id="tg">${TG.map(([k,l])=>`<button class="chip" data-k="${k}" aria-pressed="false">${l}</button>`).join("")}</div><h3 style="margin-top:12px">Steroid</h3><div class="chips" id="dr">${D.map(([k,n])=>`<button class="chip" data-k="${k}" aria-pressed="${k===S.d}">${n}</button>`).join("")}</div>`;
+ why(`<p><b>Crisis</b> → hydrocortisone 100 mg IV · <b>ตับวาย</b> → prednisolone (prednisone ต้องผ่านตับ) · <b>สมองบวม</b> → dexamethasone (ไม่เก็บ Na⁺) · <b>ปอดทารก</b> → betamethasone หรือ dexamethasone ซึ่งผ่านรก · <b>Crohn's</b> → budesonide แต่ห้ามคู่ ritonavir · <b>pulse</b> → methylprednisolone</p><p class="legend">ย่อเพื่อการเรียน ไม่ใช่แนวทางการรักษา · ข้อมูลเสริม: รกมี 11β-HSD2 ทำลาย hydrocortisone และ prednisolone · ไม่ได้ตั้งค่า = สีเทา</p>`,"ที่มา: DRUG CITY Animated · หมวด Steroids 01–14");
+ function judge(k){const rs=[];TG.forEach(([f])=>{if(!S[f])return;const r=(RU[f]||{})[k];if(r)rs.push(r);});let lv=-1;
+  if(rs.some(r=>r[0]===0))lv=0;else if(rs.some(r=>r[0]===1))lv=1;else if(rs.some(r=>r[0]===3))lv=3;else if(rs.some(r=>r[0]===2))lv=2;return {lv,rs};}
+ const COL={"-1":"#5b6577",0:"#ff6b6b",1:"#ffcf4a",2:"#8fd9b6",3:"#3ddc97"},TXT={"-1":"ใช้ได้ทั่วไป",0:"ห้าม / เลี่ยง",1:"ระวัง",2:"ใช้ได้ดี",3:"เหมาะมาก"};
+ function sync(){$("dr").querySelectorAll(".chip").forEach(x=>x.setAttribute("aria-pressed",String(x.dataset.k===S.d)));}
+ function draw(){D.forEach(([k])=>{const j=judge(k);R[k].d.setAttribute("fill",COL[j.lv]);R[k].t.textContent=TXT[j.lv];R[k].r.setAttribute("stroke",k===S.d?"#ffcf4a":"#2a3570");});
+  const j=judge(S.d),nm=D.find(x=>x[0]===S.d)[1];
+  $("pills").innerHTML=`<span class="pill"><b>${nm}</b> · ${TXT[j.lv]}</span>`+j.rs.map(r=>`<span class="pill ${r[0]===0?"bad":r[0]===1?"warn":"ok"}">${r[1]}</span>`).join("");
+  if(S.liver&&S.d==="pl"&&j.lv===3)complete(0);if(S.brain&&S.d==="dx"&&j.lv===3)complete(1);if(S.crohn&&S.rito&&S.d==="bu"&&j.lv===0)complete(2);}
+ $("tg").onclick=e=>{const b=e.target.closest(".chip");if(!b)return;S[b.dataset.k]=!S[b.dataset.k];b.setAttribute("aria-pressed",String(S[b.dataset.k]));draw();};
+ $("dr").onclick=e=>{const b=e.target.closest(".chip");if(!b)return;S.d=b.dataset.k;sync();draw();};
+ draw();}
+});
+/* ---------- c09 B: taper ---------- */
+SIMS.c09.push({id:"taper",name:"หยุดหรือค่อย ๆ ลด steroid",sub:"ตั้งระยะเวลาและขนาด prednisolone แล้วเลือกวิธีหยุด ดู cortisol ต่อสัปดาห์ (แบบจำลอง)",
+missions:["ใช้ ≥ 3 สัปดาห์ ขนาด ≥ 20 mg: หยุดทันทีแล้วดูสัปดาห์สีแดง","ค่าเดิม: ค่อย ๆ ลดจนไม่มีสัปดาห์สีแดง","มีไข้ระหว่างลด: เปิดกฎวันป่วยจนไม่มีสีแดง"],
+mount(){const st=$("stage");st.innerHTML=`<svg viewBox="0 0 800 500" id="sv"></svg><span class="tag">HPA</span><div class="big" id="pills"></div>`;
+ const sv=$("sv"),W=14,X0=70,BW=42,GAP=8,Y0=400,K=120;
+ const tt=el("text",{x:X0,y:40,fill:"#cdd3f5","font-size":22},sv);tt.textContent="cortisol ที่ได้ต่อสัปดาห์ (เท่าของความต้องการ)";
+ el("line",{x1:X0-10,y1:Y0,x2:X0+W*(BW+GAP),y2:Y0,stroke:"rgba(255,255,255,.35)","stroke-width":2},sv);
+ const need=el("path",{d:"",stroke:"#ffcf4a","stroke-width":3,"stroke-dasharray":"8 6",fill:"none"},sv);
+ const B=[];for(let i=0;i<W;i++){const x=X0+i*(BW+GAP);B.push({x,e:el("rect",{x,y:Y0,width:BW,height:0,rx:6,fill:"#ff9f43"},sv),n:el("rect",{x,y:Y0,width:BW,height:0,rx:6,fill:"#3ddc97"},sv),o:el("rect",{x:x-3,y:Y0,width:BW+6,height:0,rx:8,fill:"none",stroke:"#ff6b6b","stroke-width":4,opacity:0},sv)});const l=el("text",{x:x+BW/2,y:Y0+28,fill:"#cdd3f5","font-size":18,"text-anchor":"middle"},sv);l.textContent=i+1;}
+ const lx=el("text",{x:X0,y:Y0+60,fill:"#cdd3f5","font-size":20},sv);lx.textContent="สัปดาห์หลังเริ่มหยุด · ส้ม = ยา · เขียว = ต่อมหมวกไตสร้างเอง";
+ const S={wk:8,dose:20,act:"stop",fev:false,sick:false};
+ $("ctl").innerHTML=`<div class="sl"><label for="wk">ใช้มาแล้ว</label><input type="range" id="wk" min="1" max="16" step="1" value="8"><output id="wkv"></output></div><div class="sl"><label for="ds">ขนาด prednisolone</label><input type="range" id="ds" min="5" max="40" step="5" value="20"><output id="dsv"></output></div>
+ <h3 style="margin-top:10px">วิธีหยุด</h3><div class="chips" id="ac"><button class="chip" data-k="stop" aria-pressed="true">หยุดทันที</button><button class="chip" data-k="taper" aria-pressed="false">ค่อย ๆ ลด</button></div>
+ <h3 style="margin-top:10px">ระหว่างทาง</h3><div class="chips" id="ev"><button class="chip" data-k="fev" aria-pressed="false">มีไข้สัปดาห์ 5–6</button><button class="chip" data-k="sick" aria-pressed="false">กฎวันป่วย: เพิ่มยา 2 เท่า</button></div>`;
+ why(`<p>Steroid จากภายนอกกด <b>HPA axis</b> · ใช้ <b>≥ 3 สัปดาห์</b> → หยุดทันทีเสี่ยง <b>adrenal crisis</b> · <b>ค่อย ๆ ลด</b>ให้ต่อมหมวกไตฟื้น · ป่วยมีไข้ร่างกายต้องการ cortisol มากขึ้น → <b>เพิ่มยา 2 เท่า</b></p><p class="legend">แบบจำลองเพื่อเห็นแนวโน้ม · ตัวเลขโดยประมาณ ไม่ใช่ตารางลดยาจริง · ลดทีละ 5 mg/สัปดาห์ถึง 5 mg แล้วทีละ 1 mg</p>`,"ที่มา: DRUG CITY Animated · หมวด Steroids 01–06");
+ function plan(){const d=[];let x=S.dose;for(let t=0;t<W;t++){if(S.act==="stop"){d.push(0);continue;}d.push(x);x=x>5?x-5:Math.max(0,x-1);}return d;}
+ function run(){const s=S.wk<3?0.1:Math.min(1,S.wk/8)*Math.min(1,S.dose/20),Rr=2+6*s,d=plan();let c=1-s;const out=[];
+  for(let t=0;t<W;t++){const fv=S.fev&&(t===4||t===5),nd=fv?2:1,ex=d[t]/5*(fv&&S.sick?2:1);out.push({ex,c,nd,bad:ex+c<0.6*nd});c=Math.min(1,c+(d[t]<=7.5?1/Rr:0.3/Rr));}return out;}
+ function draw(){$("wkv").textContent=S.wk+" สัปดาห์";$("dsv").textContent=S.dose+" mg/วัน";const o=run();let p="";
+  o.forEach((r,i)=>{const b=B[i],he=Math.min(2.6,r.ex)*K,hn=Math.min(2.6-Math.min(2.6,r.ex),r.c)*K;b.e.setAttribute("y",Y0-he);b.e.setAttribute("height",he);b.n.setAttribute("y",Y0-he-hn);b.n.setAttribute("height",hn);
+   b.o.setAttribute("y",Y0-Math.max(he+hn,0.6*r.nd*K)-3);b.o.setAttribute("height",Math.max(he+hn,0.6*r.nd*K)+6);b.o.setAttribute("opacity",r.bad?1:0);
+   const y=Y0-r.nd*K;p+=(i?"L":"M")+b.x+" "+y+" H"+(b.x+BW+GAP);});
+  need.setAttribute("d",p);const bad=o.filter(r=>r.bad).length;
+  $("pills").innerHTML=`<span class="pill ${bad?"bad":"ok"}">สัปดาห์เสี่ยง crisis <b>${bad}</b></span><span class="pill">HPA ถูกกด <b>${S.wk<3?"น้อย":"มาก"}</b></span><span class="pill">${S.act==="stop"?"หยุดทันที":"ค่อย ๆ ลด"}</span>`;
+  fb(bad?"มีสัปดาห์ที่ cortisol ต่ำเกิน: เสี่ยง adrenal crisis":"cortisol พอทุกสัปดาห์",bad?false:true);
+  const big=S.wk>=3&&S.dose>=20;
+  if(big&&S.act==="stop"&&bad)complete(0);if(big&&S.act==="taper"&&!S.fev&&!bad)complete(1);if(big&&S.act==="taper"&&S.fev&&S.sick&&!bad)complete(2);}
+ $("wk").oninput=e=>{S.wk=+e.target.value;draw();};$("ds").oninput=e=>{S.dose=+e.target.value;draw();};
+ $("ac").onclick=e=>{const b=e.target.closest(".chip");if(!b)return;S.act=b.dataset.k;$("ac").querySelectorAll(".chip").forEach(x=>x.setAttribute("aria-pressed",String(x===b)));draw();};
+ $("ev").onclick=e=>{const b=e.target.closest(".chip");if(!b)return;S[b.dataset.k]=!S[b.dataset.k];b.setAttribute("aria-pressed",String(S[b.dataset.k]));draw();};
+ draw();}
+});
+SIMS.c09.push(sortSim({src:"หมวด Steroids",why:`<p>จัดกลุ่มตาม<b>ที่ใช้และความแรง</b>: ทดแทนฤทธิ์สั้น · ฤทธิ์กลาง (ม้างาน) · ฤทธิ์ยาวแรงสูง · ทาผิวหนัง · ลดผลทั้งร่างกาย (ฉีดเฉพาะที่ · first-pass) · สูดพ่น · mineralocorticoid · ยาต้าน · คำลงท้ายช่วยได้ เช่น <b>-olone</b> = รูปออกฤทธิ์ · <b>-sonide</b> = ICS · <b>-pristone</b> = antagonist</p><p class="legend">กับดัก: betamethasone valerate เป็นยาทา ส่วน betamethasone ฉีดใช้เร่งปอดทารก · spironolactone เป็น steroid ที่ปิด MR</p>`,
+groups:[["sh","ทดแทน ฤทธิ์สั้น","#9A5B12","S"],["md","ฤทธิ์กลาง","#B0480F","M"],["lg","ฤทธิ์ยาว แรงสูง","#2F62AE","L"],["tp","ทาผิวหนัง","#2E7D4F","T"],["lc","ฉีดเฉพาะที่ · first-pass","#6B4FA0","F"],["ic","สูด · พ่นจมูก","#0F766E","I"],["mr","Mineralocorticoid","#B03A6A","N"],["an","ยาต้าน","#3D5A80","A"]],
+items:[["hydrocortisone","Hydrocortisone","sh","= cortisol","crisis 100 mg IV"],["prednisolone","Prednisolone","md","แรง 4","ตับวายใช้ได้"],["prednisone","Prednisone","md","prodrug","ต้องผ่านตับ"],["methylpred","Methylprednisolone","md","แรง 5","pulse 1 g"],["deflazacort","Deflazacort","md","oxazoline prodrug","Duchenne"],
+["dexamethasone","Dexamethasone","lg","แรง 25–30","สมองบวม"],["betamethasone","Betamethasone","lg","ผ่านรก","ปอดทารก"],
+["hc_cream","Hydrocortisone cream","tp","ทาอ่อน","หน้า ซอกพับ"],["bmv","Betamethasone valerate","tp","ทาแรง","แขน ลำตัว"],["clobetasol","Clobetasol","tp","ทาแรงมาก","≤ 50 g/สัปดาห์"],
+["triamcinolone","Triamcinolone","lc","ฉีดข้อ","ห้ามข้อติดเชื้อ"],["budesonide","Budesonide กิน","lc","first-pass ~90%","Crohn's"],
+["fluticasone","Fluticasone","ic","ICS แรง","+ ritonavir → Cushing's"],["beclomethasone","Beclomethasone","ic","prodrug → 17-BMP","เลือกเมื่อใช้ ritonavir"],["ciclesonide","Ciclesonide","ic","esterase ในปอด","เชื้อราในปากน้อย"],["mometasone","Mometasone","ic","พ่นจมูก","วันละครั้ง"],
+["fludrocortisone","Fludrocortisone","mr","MR agonist","K⁺ ต่ำ"],["spironolactone","Spironolactone","mr","MR antagonist","K⁺ สูง"],
+["mifepristone","Mifepristone","an","ปิด PR","+ misoprostol"],["mitotane","Mitotane","an","adrenolytic","ให้ hydrocortisone"]]}));
 /* ================= shell ================= */
 const sims=SIMS[CID]||SIMS.c01;
-const TT={c01:"หมวด 01 · MSK",c02:"หมวด 02 · Infection",c03:"หมวด 03 · Psychiatry",c04:"หมวด 04 · Endocrine",c05:"หมวด 05 · Respiratory",c06:"หมวด 06 · Cardiovascular",c07:"หมวด 07 · Gastrointestinal",c08:"หมวด 08 · Reproductive"};
+const TT={c01:"หมวด 01 · MSK",c02:"หมวด 02 · Infection",c03:"หมวด 03 · Psychiatry",c04:"หมวด 04 · Endocrine",c05:"หมวด 05 · Respiratory",c06:"หมวด 06 · Cardiovascular",c07:"หมวด 07 · Gastrointestinal",c08:"หมวด 08 · Reproductive",c09:"หมวด 09 · Steroids"};
 $("eb").textContent="SIM LAB · "+(TT[CID]||"");
 const seg=$("seg");seg.innerHTML=sims.map((s,i)=>`<button type="button" role="tab" data-i="${i}">${s.name}</button>`).join("");
 function open(i){stop();curSim=sims[i];LS.set("dcity-sim-last-"+CID,i);seg.querySelectorAll("button").forEach((b,k)=>b.setAttribute("aria-selected",String(k===i)));$("h1").textContent=curSim.name;$("hp").textContent=curSim.sub;fb("");$("pillbox").innerHTML="";curSim.mount();const pl=$("pills");if(pl)$("pillbox").appendChild(pl);renderMissions();

@@ -78,7 +78,7 @@ canvas.cf{position:fixed;inset:0;pointer-events:none;z-index:40}
 <body>
 <div class="flash" id="flash"></div>
 <div class="wrap">
-  <span class="ver">V.19 ธ.ค. 15:40</span>
+  <span class="ver">V.19 ธ.ค. 16:02</span>
   <div class="arena" id="arena">
     <div class="top"><div class="bn"><small id="bk">BOSS</small><span id="bname"></span></div><div class="hp" aria-label="HP บอส"><i id="hpi"></i><b id="hpb"></b></div></div>
     <div class="stagebox" id="sb"><svg class="boss" id="boss" viewBox="0 0 240 220" aria-hidden="true"></svg></div>
@@ -94,7 +94,7 @@ canvas.cf{position:fixed;inset:0;pointer-events:none;z-index:40}
 (function(){
 "use strict";
 const q=new URLSearchParams(location.search),CID=(q.get("c")||"c01").toLowerCase();
-const ACC={c01:"#B0480F",c02:"#0F766E",c03:"#6B4FA0",c04:"#9A5B12",c05:"#2F62AE",c06:"#B03A6A",c07:"#2E7D4F",c08:"#8B3A8B"};
+const ACC={c01:"#B0480F",c02:"#0F766E",c03:"#6B4FA0",c04:"#9A5B12",c05:"#2F62AE",c06:"#B03A6A",c07:"#2E7D4F",c08:"#8B3A8B",c09:"#7A5C00"};
 document.documentElement.style.setProperty("--a",ACC[CID]||"#B0480F");
 const $=id=>document.getElementById(id);
 const LS={get(k,d){try{const v=localStorage.getItem(k);return v==null?d:JSON.parse(v)}catch(e){return d}},set(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}}};
@@ -117,7 +117,11 @@ c06:{n:"Plaque Titan",t:"ก้อนไขมันยักษ์ที่อ�
 c07:{n:"Acid Slime King",t:"ราชาเมือกกรดที่กัดผนังกระเพาะ",svg:`<g stroke="#141a36" stroke-width="5" stroke-linejoin="round"><path d="M30 200 Q24 120 70 80 Q120 30 170 80 Q216 120 210 200 Q190 214 170 200 Q150 222 120 204 Q92 222 70 200 Q50 214 30 200 Z" fill="#8fe39a"/><path d="M70 60 L80 34 L98 56 L120 26 L142 56 L160 34 L170 60 Z" fill="#ffd36a"/></g>
 <g fill="#5bc26b"><circle cx="60" cy="170" r="9"/><circle cx="182" cy="160" r="7"/><circle cx="150" cy="190" r="6"/></g>`},
 c08:{n:"Cycle Sphinx",t:"สฟิงซ์ที่ถามปริศนาฮอร์โมนทุกวันของรอบเดือน",svg:`<g stroke="#141a36" stroke-width="5" stroke-linejoin="round"><path d="M40 210 L40 120 Q40 60 120 50 Q200 60 200 120 L200 210 Z" fill="#d9a6e8"/><path d="M60 70 L40 30 L90 52 Z M180 70 L200 30 L150 52 Z" fill="#b57cc8"/></g>
-<g fill="#ffd36a" stroke="#141a36" stroke-width="3"><circle cx="120" cy="170" r="16"/><circle cx="70" cy="190" r="7"/><circle cx="170" cy="190" r="7"/></g>`}};
+<g fill="#ffd36a" stroke="#141a36" stroke-width="3"><circle cx="120" cy="170" r="16"/><circle cx="70" cy="190" r="7"/><circle cx="170" cy="190" r="7"/></g>`},
+c09:{n:"Moon Face Titan",t:"ยักษ์หน้ากลมที่กินสเตียรอยด์ไม่ยอมหยุด",svg:`<g stroke="#141a36" stroke-width="5" stroke-linejoin="round"><path d="M50 215 Q40 150 80 135 L160 135 Q200 150 190 215 Z" fill="#e8c26a"/><circle cx="120" cy="88" r="62" fill="#ffd27a"/><path d="M78 40 Q120 18 162 40" fill="none"/></g>
+<g fill="#ff9f9f" opacity=".7"><circle cx="82" cy="104" r="12"/><circle cx="158" cy="104" r="12"/></g>
+<circle cx="98" cy="80" r="8" fill="#141a36"/><circle cx="142" cy="80" r="8" fill="#141a36"/><path d="M100 116 Q120 106 140 116" stroke="#141a36" stroke-width="4" fill="none"/>
+<g fill="#fff" stroke="#141a36" stroke-width="3"><rect x="96" y="160" width="48" height="22" rx="11"/><path d="M120 160v22"/></g>`}};
 const B=BOSS[CID]||BOSS.c01;
 const face=`<g><ellipse cx="92" cy="105" rx="17" ry="20" fill="#fff" stroke="#141a36" stroke-width="4"/><ellipse cx="148" cy="105" rx="17" ry="20" fill="#fff" stroke="#141a36" stroke-width="4"/><circle id="p1" cx="96" cy="110" r="8" fill="#141a36"/><circle id="p2" cx="152" cy="110" r="8" fill="#141a36"/><path d="M76 82 L106 92M164 82 L134 92" stroke="#141a36" stroke-width="6" stroke-linecap="round"/><path id="mouth" d="M95 150 Q120 135 145 150" stroke="#141a36" stroke-width="6" fill="none" stroke-linecap="round"/></g>`;
 $("boss").innerHTML=B.svg+face;$("bname").textContent=B.n;$("bk").textContent="BOSS · หมวด "+CID.slice(1);
