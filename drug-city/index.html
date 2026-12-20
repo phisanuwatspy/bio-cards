@@ -190,7 +190,7 @@ main iframe[hidden]{display:none}
 </head>
 <body>
 <section id="home" hidden>
-  <header class="hero"><canvas id="fx" aria-hidden="true"></canvas><span class="ver">V.20 ธ.ค. 14:19</span>
+  <header class="hero"><canvas id="fx" aria-hidden="true"></canvas><span class="ver">V.20 ธ.ค. 16:10</span>
     <div class="hin">
       <div class="kick">DRUG CITY · Study Hub</div>
       <h1>เมืองยา <em>ทีละหมวด</em></h1>
@@ -379,7 +379,7 @@ let cur=null,tab=null,frames={},examLock=false;
 const MODE={};T.forEach(t=>MODE[t.id]={sel:".modebar button[data-mode-go]",m:e=>e.dataset.modeGo});
 const kind=k=>LEARN[k]?"learn":k;
 const FILE=id=>id+"-x1.html";
-function srcFor(k,t){return k==="learn"?FILE(t.id):k==="watch"?"watch.html?v=16&lec="+t.lec:k==="sim"?"sim.html?v=17&c="+t.id:k==="boss"?"boss.html?v=16&c="+t.id:"maptab.html?v=16&c="+t.id+"&lec="+t.lec;}
+function srcFor(k,t){return k==="learn"?FILE(t.id):k==="watch"?"watch.html?v=17&lec="+t.lec:k==="sim"?"sim.html?v=17&c="+t.id:k==="boss"?"boss.html?v=16&c="+t.id:"maptab.html?v=16&c="+t.id+"&lec="+t.lec;}
 function frame(k){
   if(frames[k])return frames[k];
   const t=byId(cur),f=document.createElement("iframe");
