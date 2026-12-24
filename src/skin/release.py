@@ -11,7 +11,7 @@ def wr(p,s): open(p,'w',encoding='utf-8',newline='').write(s)
 for a in APPS:
     d=f'{R}/{a}/';c=0
     for p in glob.glob(d+'**/*.html',recursive=True)+glob.glob(d+'*.js')+glob.glob(d+'learn/*.js'):
-        s=rd(p);t=re.sub(r'V\.\d{1,2} (?:ธ\.ค\.)(?: \d\d:\d\d)?',lab,s)
+        s=rd(p);t=re.sub(r'V\.\d{1,2} (?:'+'|'.join(map(re.escape,MON))+r')(?: \d\d:\d\d)?',lab,s)
         if t!=s: wr(p,t);c+=1
     p=d+'index.html';s=rd(p);i=s.index('function srcFor');j=s.index('\n',i);l=s[i:j]
     l=re.sub(r'(learn/"\+t\.id\+"\.html|maptab\.html|sim\.html|boss\.html|mind\.html)\?[vr]=[^"&]*',rf'\1?v={key}',l)
