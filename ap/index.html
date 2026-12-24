@@ -254,7 +254,7 @@ let cur=null,tab=null,frames={},examLock=false;
 const MODE={};T.forEach(t=>MODE[t.id]={sel:".modebar button[data-mode-go]",m:e=>e.dataset.modeGo});
 const kind=k=>LEARN[k]?"learn":k;
 const FILE=id=>id+"-x12.html"; // bump the number each content update so devices skip cached copies
-function srcFor(k,t){return k==="learn"?FILE(t.id):k==="watch"?"watch.html?v=3&lec="+t.lec:"maptab.html?v=4&c="+t.id+"&lec="+t.lec;}
+function srcFor(k,t){return k==="learn"?FILE(t.id):k==="watch"?"watch.html?v=4&lec="+t.lec:"maptab.html?v=4&c="+t.id+"&lec="+t.lec;}
 function frame(k){
   if(frames[k])return frames[k];
   const t=byId(cur),f=document.createElement("iframe");

@@ -553,7 +553,11 @@ function fit(){
 }
 addEventListener('resize',fit);fit();
 setPlayIcon();
-window.__pause=()=>{if(playing)setPlaying(false)};window.__replayScene=()=>{fit();show(cur,1)};
+window.__pause=()=>{if(playing)setPlaying(false)};
+/* เลื่อนภาพทั้งฉากให้ตรงเวลา ms (cine-3.js เรียกเมื่อเสียงเริ่มช้าหรือสะดุด) */
+window.__syncScene=ms=>{if(reduce||!progA||!playing)return;const c=progA.currentTime;if(c==null||Math.abs(c-ms)<180||(progA.playState==='finished'&&c<=ms))return;
+  anims.concat(progA).forEach(a=>{try{const e=a.effect.getComputedTiming().endTime;if(e===Infinity||(a.playState==='finished'&&e<=ms)||(c>ms&&a!==progA&&a.effect.getTiming().delay<=a.currentTime))return; /* แถวที่โผล่แล้วไม่ย้อนกลับ */a.currentTime=Math.min(ms,e)}catch(x){}});};
+window.__replayScene=()=>{fit();show(cur,1)};
 const start=()=>{const m=/^#scene-(\d+)$/.exec(location.hash);show(m?Math.min(SC.length-1,Math.max(0,+m[1]-1)):0)};
 start();
 if(document.fonts&&document.fonts.ready)document.fonts.ready.then(()=>{if(curEl)fitBanners(curEl)});

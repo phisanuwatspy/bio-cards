@@ -70,7 +70,7 @@ function load(k){if(!k||!N[k])return Promise.reject(new Error('no voice'));
   return blobs.get(k);}
 /* นาฬิกาของฉาก: ใช้เวลาของไฟล์เสียง ถ้าไม่มีเสียงใช้เวลาจริง */
 let key='',cue=null,playing=true,sid=0,raf=0,mode='',vt=0,last=0,done=true,pending=null,blocked=false,lead=0,curL=-2,curP=-1,eatClick=false;
-const spd=()=>cfg.voice?cfg.spd:1;
+const spd=()=>cfg.voice?cfg.spd:1;let spd0=1;   // ความเร็วตอนเริ่มฉาก (เวลาแถวในภาพคิดจากค่านี้)
 const keyOf=s=>s&&s.key||'';
 window.__cineDur=s=>{const c=N[keyOf(s)];if(!c||(!cfg.voice&&!cfg.film))return 0;return Math.round((c.d/spd()+LEAD+.7)*1000);};
 window.__cineRows=k=>{const c=N[k];if(!c||!c.r||(!cfg.voice&&!cfg.film))return null;return c.r.map(t=>Math.max(200,Math.round((LEAD+t/spd()-.15)*1000)));};
@@ -89,6 +89,7 @@ function at(t){if(!cue)return;let i=-1;for(let j=0;j<cue.l.length;j++)if(t>=cue.
 function finish(){done=true;const my=sid;setTimeout(()=>{if(my!==sid)return;paintSub(-1);if(pending&&playing){const p=pending;pending=null;p();}},450);}
 function tick(ts){raf=requestAnimationFrame(tick);const dt=Math.min(.25,(ts-last)/1000);last=ts;if(!playing||!cue||done)return;
   if(lead>0){lead-=dt;if(lead<=0)begin();return;}
+  if(mode==='wait'||mode==='audio')window.__syncScene&&window.__syncScene((LEAD+(mode==='audio'?aud.currentTime:vt)/spd0)*1000);
   if(mode==='audio'){at(aud.currentTime);}else if(mode==='clock'){vt+=dt;at(vt);if(vt>=cue.d)finish();}}
 function begin(){const my=sid;if(!cfg.voice||blocked){mode='clock';return;}
   mode='wait';load(key).then(u=>{if(my!==sid||mode!=='wait')return;if(aud.src!==u)aud.src=u;aud.defaultPlaybackRate=aud.playbackRate=cfg.spd;try{aud.currentTime=vt}catch(e){}
@@ -100,7 +101,7 @@ function begin(){const my=sid;if(!cfg.voice||blocked){mode='clock';return;}
 aud.addEventListener('ended',()=>{if(mode==='audio'&&!done){at(cue.d);finish();}});
 function reset(){sid++;pending=null;mode='';vt=0;curL=-2;curP=-1;try{aud.pause()}catch(e){}}
 addEventListener('scene',e=>{const {s,nx}=e.detail;reset();key=keyOf(s);cue=N[key]||null;playing=e.detail.playing!==false;paintSub(-1);
-  done=!cue||(!cfg.voice&&!cfg.film);lead=LEAD;
+  done=!cue||(!cfg.voice&&!cfg.film);lead=LEAD;spd0=spd();
   clearTimeout(barT);[bt,bb].forEach(x=>x.classList.toggle('in',!!cfg.film));barT=setTimeout(()=>[bt,bb].forEach(x=>x.classList.remove('in')),2000); /* แถบดำขึ้นเฉพาะตอนโชว์ชื่อฉาก ไม่บังตัวหนังสือขอบภาพ */
   if(cfg.film){ttl.style.setProperty('--tc',s.color||'#ffcf4a');ttl.querySelector('small').textContent=s.tag||'';ttl.querySelector('b').textContent=s.title||'';ttl.classList.remove('show');void ttl.offsetWidth;ttl.classList.add('show');}
   whoosh();if(!cfg.voice&&(s.cover||/เริ่ม|จบ/.test(s.tag||'')))chime();
