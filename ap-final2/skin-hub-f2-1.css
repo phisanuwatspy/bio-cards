@@ -1,0 +1,65 @@
+/* ธีมหน้าแรก + แถบแท็บ ของ A&P Final 2 (มี XP · ภารกิจ · เหรียญ) · ชุดเดียวกับ skin-hub-1.css
+   ต้นฉบับ: src/skin/ (คัดลอกด้วย src/skin/apply.py) */
+:root{
+  --deep:color-mix(in srgb,var(--brand) 92%,#0C1222);
+  --lift:0 1px 2px color-mix(in srgb,var(--ink) 7%,transparent),0 10px 26px -16px color-mix(in srgb,var(--ink) 34%,transparent);
+}
+/* หัวเรื่อง: สีพื้นเรียบ ลายลอยจางลงไม่กวนตัวหนังสือ */
+.hero{background:var(--deep);padding-bottom:84px}
+.hero::after{display:none}
+.hero canvas{opacity:.3}
+.hero .hin{max-width:1000px}.main{max-width:1040px}
+.lvl small{bottom:-10px}
+.kick{letter-spacing:.04em;text-transform:none;font:600 13.5px/1.3 "IBM Plex Sans Thai Looped",sans-serif}
+.hero h1{font-size:clamp(28px,4.6vw,44px);line-height:1.22;text-wrap:balance}
+.hero h1 em{background:none;color:var(--gold)}
+.hero p.lead{color:rgba(255,255,255,.88);font-size:15.5px;line-height:1.65;max-width:74ch}
+.hero .ver{color:rgba(255,255,255,.9)}
+.stats{background:color-mix(in srgb,#fff 10%,var(--deep));border-color:transparent;backdrop-filter:none;-webkit-backdrop-filter:none}
+.xpt span,.streak span{color:rgba(255,255,255,.86)}
+.xpbar i{background:var(--gold)}
+.streak{border-color:transparent;background:rgba(255,207,74,.16)}
+/* การ์ด */
+.main{margin-top:-52px}
+.resume{background:var(--surface);color:var(--ink);box-shadow:var(--lift)}
+.resume small{color:var(--muted);opacity:1}
+.resume .no,.resume .go{background:var(--c,var(--brand));color:#fff}
+#home .card{padding:18px;gap:12px;background:var(--surface);border-color:color-mix(in srgb,var(--c) 14%,var(--line));box-shadow:var(--lift)}
+#home .card::before{display:none}
+#home .card:hover{border-color:color-mix(in srgb,var(--c) 55%,var(--line));background:color-mix(in srgb,var(--c) 4%,var(--surface))}
+#home .card .no{box-shadow:none}
+#home .card .emo{filter:none}
+#home .card span.th{font-size:14px;line-height:1.55}
+#home .card .bar i{background:var(--c)}
+.panel{border-color:var(--line);box-shadow:var(--lift);padding:18px}
+.bdg.on{background:#FFF1C9}
+/* แถบบน + แท็บ */
+.bar-top{border-bottom-color:transparent;box-shadow:0 1px 0 var(--line),0 8px 20px -18px color-mix(in srgb,var(--ink) 60%,transparent)}
+.bar-top::after{display:none}
+.ib,.chap{border-color:transparent;background:var(--soft);color:var(--ink)}
+.ib:hover:not(:disabled),.chap:hover:not(:disabled){border-color:transparent;background:color-mix(in srgb,var(--brand) 12%,var(--surface));color:var(--ink)}
+.chap .nm{color:var(--ink)}
+.tab{color:color-mix(in srgb,var(--ink) 76%,var(--soft))}
+.menu{border-color:transparent;border-radius:22px;padding:10px;box-shadow:0 0 0 1px var(--line),0 26px 50px -20px color-mix(in srgb,var(--ink) 45%,transparent)}
+.menu button{min-height:50px;border-radius:14px}
+main,main iframe{background:var(--bg)}
+@media (min-width:1041px){
+  .tabs{border-radius:999px}
+  .tabs .ind{display:none}
+  .tab{border-radius:999px;padding:0 13px;transition:background .2s,color .2s}
+  .tab:hover:not(:disabled):not([aria-selected="true"]){color:var(--ink)}
+  .tab[aria-selected="true"]{background:var(--brand)}
+  .tab[aria-selected="true"],.tab[aria-selected="true"] svg{color:#fff}
+}
+@media (max-width:1040px){
+  .tabs{border-top-color:transparent;box-shadow:0 -1px 0 var(--line),0 -10px 24px -20px color-mix(in srgb,var(--ink) 60%,transparent)}
+  .tab[aria-selected="true"]{background:transparent;color:var(--c,var(--brand))}
+  .tab svg.i{box-sizing:content-box;padding:3px 10px;border-radius:999px;transition:background .2s}
+  .tab[aria-selected="true"] svg.i{background:color-mix(in srgb,var(--c,var(--brand)) 15%,var(--surface))}
+}
+@media (max-width:560px){
+  #home .card{padding:14px;border-radius:20px}
+  #home .card b.t{font-size:16px;overflow-wrap:break-word}
+  #home .card span.th{font-size:13px}
+}
+#home .card .pill{color:color-mix(in srgb,var(--ink) 80%,var(--surface))}

@@ -1,7 +1,7 @@
 // Offline cache for Biochem 1–5. Bump VERSION on every change.
-const VERSION = "biochem-v8";
+const VERSION = "biochem-25120317";
 const PREFIX = "biochem-";
-const FILES = ["bc-icon-192.png", "bc-touch-180.png", "cog-data-1.js", "cog.html", "icon-512.png", "icon-maskable-512.png", "index.html", "learn/connect-1.js", "learn/connect-data-1.js", "learn/exam-kit-8.js", "learn/hl-kit-3.js", "learn/kt-2.js", "learn/kt-data-2.js", "learn/anim-1.js", "learn/anim-data-1.js", "learn/mol3d-1.js", "learn/s01.html", "learn/s02.html", "learn/s03.html", "learn/s04.html", "learn/s05.html", "learn/xk2-bank-s01.js", "learn/xk2-bank-s02.js", "learn/xk2-bank-s03.js", "learn/xk2-bank-s04.js", "learn/xk2-bank-s05.js", "manifest.webmanifest", "map/p0.html", "map/p1.html", "map/p2.html", "map/p3.html", "map/p4.html", "map/p5.html", "map/theme.css", "maptab.html", "mind.html", "mm-data-1.js", "watch.html", "cine-3.js", "narr-1.js"];
+const FILES = ["skin-hub-1.css", "skin-page-1.css", "bc-icon-192.png", "bc-touch-180.png", "cog-data-1.js", "cog.html", "icon-512.png", "icon-maskable-512.png", "index.html", "learn/connect-1.js", "learn/connect-data-1.js", "learn/exam-kit-8.js", "learn/hl-kit-3.js", "learn/kt-2.js", "learn/kt-data-2.js", "learn/anim-1.js", "learn/anim-data-1.js", "learn/mol3d-1.js", "learn/s01.html", "learn/s02.html", "learn/s03.html", "learn/s04.html", "learn/s05.html", "learn/xk2-bank-s01.js", "learn/xk2-bank-s02.js", "learn/xk2-bank-s03.js", "learn/xk2-bank-s04.js", "learn/xk2-bank-s05.js", "manifest.webmanifest", "map/p0.html", "map/p1.html", "map/p2.html", "map/p3.html", "map/p4.html", "map/p5.html", "map/theme.css", "maptab.html", "mind.html", "mm-data-1.js", "watch.html", "cine-3.js", "narr-1.js"];
 self.addEventListener("install", e => {
   e.waitUntil(caches.open(VERSION).then(c => c.addAll(["./", ...FILES])).then(() => self.skipWaiting()));
 });

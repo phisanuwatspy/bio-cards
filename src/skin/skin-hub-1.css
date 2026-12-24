@@ -1,0 +1,60 @@
+/* ธีมหน้าแรก + แถบแท็บ · ซ้อนทับสไตล์เดิม ใช้ร่วมกัน 7 วิชา · สีมาจาก --brand และสีประจำบทของแต่ละแอป
+   ต้นฉบับ: src/skin/ (คัดลอกลงแต่ละแอปด้วย src/skin/apply.py) */
+:root{
+  --deep:color-mix(in srgb,var(--brand) 88%,#0C1222);
+  --lift:0 1px 2px color-mix(in srgb,var(--ink) 7%,transparent),0 10px 26px -16px color-mix(in srgb,var(--ink) 34%,transparent);
+}
+/* หน้าแรก: แถบสีเต็มความกว้างหลังหัวเรื่อง การ์ดแถวแรกลอยทับขอบล่าง */
+#home{overflow-x:clip}
+#home .hin{max-width:1040px;gap:18px}
+#home .hd{position:relative;padding:14px 0 10px;color:#fff;background:var(--deep);box-shadow:0 0 0 100vmax var(--deep);clip-path:inset(-120px -100vmax -72px)}
+#home .hd h1{font-size:clamp(27px,4.2vw,40px);line-height:1.22;color:#fff;text-wrap:balance}
+#home .hd p{margin-top:8px;max-width:74ch;font-size:15.5px;line-height:1.65;color:rgba(255,255,255,.88)}
+#home .ver,body:has(>#home:not([hidden]))>.ver{color:#fff;opacity:.9;background:none}
+#home .resume,#home .grid{position:relative;z-index:1}
+#home .resume{background:var(--surface);color:var(--ink);border-radius:22px;padding:15px 16px;box-shadow:var(--lift)}
+#home .resume small{color:var(--muted);opacity:1}
+#home .resume .no{background:var(--brand);color:#fff}
+#home .resume .go{background:var(--brand);color:#fff}
+#home .grid{gap:14px;grid-template-columns:repeat(auto-fill,minmax(228px,1fr))}
+#home .card{padding:18px;border-radius:22px;border-color:color-mix(in srgb,var(--c) 14%,var(--line));background:var(--surface);box-shadow:var(--lift);grid-template-rows:auto 1fr;gap:12px}
+#home .card:hover{border-color:color-mix(in srgb,var(--c) 55%,var(--line));background:color-mix(in srgb,var(--c) 4%,var(--surface))}
+#home .card .no{width:auto;min-width:44px;padding:0 9px;height:44px;white-space:nowrap;border-radius:14px;font-size:16px;background:var(--c);color:#fff}
+#home .card b{font-size:18px;line-height:1.35}
+#home .card span.th{margin-top:3px;font-size:14px;line-height:1.55}
+#home .card .bar{height:6px;border-radius:6px;background:color-mix(in srgb,var(--c) 14%,var(--surface))}
+#home .card .bar i{border-radius:6px}
+/* แถบบน + แท็บ */
+.bar-top{border-bottom-color:transparent;box-shadow:0 1px 0 var(--line),0 8px 20px -18px color-mix(in srgb,var(--ink) 60%,transparent)}
+.ib,.chap{border-color:transparent;background:var(--soft);color:var(--ink)}
+.ib:hover:not(:disabled),.chap:hover:not(:disabled){border-color:transparent;background:color-mix(in srgb,var(--brand) 14%,var(--surface));color:var(--ink)}
+.chap .no{border-radius:10px}
+.chap .nm{color:var(--ink)}
+.tab{color:color-mix(in srgb,var(--ink) 74%,var(--soft))}
+.menu{border-color:transparent;border-radius:22px;padding:10px;box-shadow:0 0 0 1px var(--line),0 26px 50px -20px color-mix(in srgb,var(--ink) 45%,transparent)}
+.menu button{min-height:50px;border-radius:14px}
+main,main iframe{background:var(--bg)}
+@media (min-width:821px){
+  .tabs{border-radius:999px}
+  .tabs .ind{display:none}
+  .tab{border-radius:999px;padding:0 16px;transition:background .2s,color .2s}
+  .tab:hover:not(:disabled):not([aria-selected="true"]){color:var(--ink)}
+  .tab[aria-selected="true"]{background:var(--brand)}
+  .tab[aria-selected="true"],.tab[aria-selected="true"] svg{color:#fff}
+}
+@media (max-width:820px){
+  .tabs{border-top-color:transparent;box-shadow:0 -1px 0 var(--line),0 -10px 24px -20px color-mix(in srgb,var(--ink) 60%,transparent)}
+  .tab{font-size:12.5px}
+  .tab[aria-selected="true"]{background:transparent;color:var(--c,var(--brand))}
+  .tab svg.i{box-sizing:content-box;padding:3px 13px;border-radius:999px;transition:background .2s}
+  .tab[aria-selected="true"] svg.i{background:color-mix(in srgb,var(--c,var(--brand)) 15%,var(--surface))}
+}
+@media (max-width:560px){
+  #home .grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:11px}
+  #home .card{padding:14px;border-radius:20px}
+  #home .card b{font-size:16px;overflow-wrap:break-word}
+  #home .card span.th{font-size:13px}
+  #home .card .no{min-width:40px;height:40px}
+}
+/* ป้ายเวอร์ชันมีเวลาต่อท้าย: เว้นที่ให้ไม่ชนแถบแท็บ (เฉพาะแอปที่ป้ายอยู่แนวเดียวกับแท็บ) */
+@media (min-width:821px){body[data-verside] .tabs{margin-right:28px}}

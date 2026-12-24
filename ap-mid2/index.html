@@ -138,9 +138,10 @@ main iframe[hidden]{display:none}
 @media (max-width:420px){.chap .nm{font-size:14px}.hd h1{font-size:24px}}
 @media (prefers-reduced-motion:reduce){*{animation-duration:.01ms!important;transition-duration:.01ms!important}}
 </style>
+<link rel="stylesheet" href="skin-hub-1.css?v=25120330">
 </head>
 <body>
-<section id="home" hidden><span class="ver">V.25 ธ.ค.</span>
+<section id="home" hidden><span class="ver">V.25 ธ.ค. 03:30</span>
   <div class="hin">
     <div class="hd"><h1>Anatomy &amp; Physiology · Mid 2</h1><p>บท 10–19 · เลือกบทครั้งเดียว แล้วสลับ ดู · Explore · Tutor · สอบ ได้ทันที · ท้าย Explore ทุกบทมี ∞ It all connected และ ★ สรุปกันตาย</p></div>
     <button type="button" class="resume" id="resume" hidden></button>
@@ -243,7 +244,7 @@ let cur=null,tab=null,frames={},examLock=false;
 const MODE={};T.forEach(t=>MODE[t.id]={sel:".modebar button[data-mode-go]",m:e=>e.dataset.modeGo});
 const kind=k=>LEARN[k]?"learn":k;
 const FILE=id=>id+"-x5.html"; // bump the number each content update so devices skip cached copies
-function srcFor(k,t){return k==="watch"?"watch.html?v=1&lec="+(T.indexOf(t)+1):FILE(t.id);}
+function srcFor(k,t){return k==="watch"?"watch.html?v=1&lec="+(T.indexOf(t)+1):FILE(t.id)+"?v=25120330";}
 function frame(k){
   if(frames[k])return frames[k];
   const t=byId(cur),f=document.createElement("iframe");

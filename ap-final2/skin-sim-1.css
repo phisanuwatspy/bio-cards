@@ -1,0 +1,8 @@
+/* หน้า Sim ของ A&P Final 2 · โหลดต่อจาก skin-page-1.css */
+html body .chip[aria-pressed="true"]{border-color:var(--sk);background:var(--sk-soft);color:color-mix(in srgb,var(--sk) 82%,#000);box-shadow:none}
+html body .seg button[aria-selected="true"]{background:var(--sk);color:#fff;box-shadow:none}
+html body .hd .eb{letter-spacing:.04em;text-transform:none;font:600 13px/1.3 "IBM Plex Sans Thai Looped",sans-serif}
+html body .mis li,html body .reagent{border-radius:14px}
+html body .pill.ok{background:#1C7F46}
+html body .pill.bad{background:#B4322A}
+html body .pill.warn{background:#8F5A00}

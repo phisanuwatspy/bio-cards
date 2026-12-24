@@ -1,0 +1,64 @@
+/* ธีมหน้าเรียน (Explore · Tutor · สอบ · แผนที่) · ซ้อนทับสไตล์เดิม ใช้ร่วมกัน 7 วิชา
+   ต้นฉบับ: src/skin/ (คัดลอกลงแต่ละแอปด้วย src/skin/apply.py) */
+:root{
+  --sk:var(--a,var(--hema,var(--brand)));
+  --sk-soft:color-mix(in srgb,var(--sk) 9%,var(--surface));
+  --sk-line:color-mix(in srgb,var(--line) 78%,var(--surface));
+  --sk-lift:0 1px 2px color-mix(in srgb,var(--ink) 6%,transparent),0 12px 30px -20px color-mix(in srgb,var(--ink) 32%,transparent);
+}
+/* หัวข้อย่อย */
+html body .subnav{gap:7px;padding:3px 2px 5px}
+html body .chip{border-color:transparent;box-shadow:0 0 0 1px var(--sk-line);color:color-mix(in srgb,var(--ink) 78%,var(--surface));padding:11px 16px}
+html body .chip:hover:not([aria-selected="true"]){background:var(--sk-soft);color:var(--ink)}
+html body .chip[aria-selected="true"]{background:var(--sk);color:#fff;border-color:transparent;box-shadow:none}
+html body .chip[aria-selected="true"] b,html body .chip[aria-selected="true"] .an{color:#fff;opacity:.9}
+html body .chip[aria-selected="true"] .tg{background:rgba(255,255,255,.2);color:#fff}
+html body .chip:focus-visible{outline:3px solid color-mix(in srgb,var(--sk) 45%,var(--surface));outline-offset:2px}
+/* การ์ดและกล่อง */
+html body .card,html body .player,html body .stage:not(#stage),html body .scope,html body .xk .xk-card,html body .quad,html body .why:has(.badge){border-color:var(--sk-line);border-radius:22px;box-shadow:var(--sk-lift)}
+html body .card .card,html body .player .card,html body .card .stage,html body .card .scope{box-shadow:none;border-radius:16px}
+html body .phead{padding:20px 24px 16px;border-bottom-color:var(--sk-line)}
+html body .pbar,html body .chcards .bar{height:7px;border-radius:7px}
+html body .pbar i,html body .chcards .bar i{border-radius:7px}
+html body .pbody{padding:24px}
+html body .pfoot{padding:14px 24px;border-top-color:var(--sk-line)}
+html body .bubble{border-radius:6px 20px 20px 20px;padding:15px 18px;background:var(--sk-soft)}
+/* ปุ่ม */
+html body .btn,html body .xk .xk-btn{border-radius:14px;transition:background .18s,border-color .18s,transform .12s}
+html body .btn:hover:not(:disabled):not(.pri){background:var(--sk-soft)}
+html body .btn.pri,html body .xk-pri{box-shadow:0 10px 20px -14px var(--sk)}
+/* ตัวเลือกคำตอบ */
+html body .opts button,html body .cq .os button,html body .choices button{border-radius:16px;padding:13px 16px;transition:background .15s,border-color .15s}
+html body .opts button:hover:not(:disabled):not(.ok):not(.ng),html body .cq .os button:hover:not([disabled]):not(.ok):not(.ng),html body .choices button:hover:not(:disabled):not(.ok):not(.ng){background:var(--sk-soft)}
+html body .xk .xk-c{border-radius:14px}
+html body .xk .xk-pick{border-radius:20px;border-color:var(--sk-line);box-shadow:var(--sk-lift)}
+/* Tutor: สารบัญ + การ์ดบทเรียน */
+html body aside.index button{border-radius:14px;padding:10px 12px}
+html body aside.index button[aria-current="true"]{border-color:transparent;background:var(--sk-soft);box-shadow:none}
+html body aside.index button[aria-current="true"] .ti{color:color-mix(in srgb,var(--sk) 88%,#000)}
+html body .chcards{gap:12px}
+html body .chcards button{border-color:transparent;border-radius:18px;padding:16px;align-content:start;background:var(--sk-soft);transition:background .18s,transform .2s}
+html body .chcards button:hover{background:color-mix(in srgb,var(--sk) 15%,var(--surface));transform:translateY(-2px)}
+html body .chcards .bar{background:color-mix(in srgb,var(--sk) 16%,var(--surface))}
+html body .chcards button .n,html body aside.index button[aria-current="true"] .dot{color:color-mix(in srgb,var(--sk) 74%,#000)}
+/* ตัวหนังสือสีให้เข้มพอ (คอนทราสต์ ≥ 4.5) */
+html body .anbox b{color:color-mix(in srgb,var(--sk) 82%,#000)}
+html body .extra{color:color-mix(in srgb,var(--warn,#8A5A00) 82%,#000)}
+html body .fl-n .tg.gain{color:color-mix(in srgb,var(--ok,#1C7F57) 82%,#000)}
+html body .xk .xk-hchip span{color:color-mix(in srgb,var(--sk) 78%,#000)}
+/* แผนที่: ปุ่มสลับชนิด · Mind map · Cognitive map */
+html body .seg,html body .mode{border-radius:999px;padding:4px}
+html body .bar .seg,html body .top .seg,html body .head .mode{background:var(--sk-soft)}
+html body .seg button,html body .mode button{border-radius:999px}
+html body .bar .seg button[aria-selected="true"],html body .top .seg button[aria-pressed="true"],html body .mode button[aria-pressed="true"]{background:var(--sk);color:#fff;box-shadow:none}
+html body .panel{border-color:var(--sk-line);border-radius:22px}
+@media (max-width:860px){
+  html body aside.index button{border-color:var(--sk-line)}
+  html body aside.index button[aria-current="true"]{border-color:var(--sk)}
+}
+@media (max-width:480px){
+  html body .phead{padding:16px 18px 14px}
+  html body .pbody{padding:18px}
+  html body .pfoot{padding:13px 18px}
+}
+@media (prefers-reduced-motion:reduce){html body *{transition-duration:.01ms!important}}
