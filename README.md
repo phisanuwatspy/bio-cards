@@ -137,14 +137,24 @@ Organic Chemistry บท 01–08 (Intro · Nomenclature · Reactions · Alkanes 
 
 ## Biochem Final 6–14 · เรียนครบในที่เดียว
 
-ชีวเคมี Final บท 6–14 (Nucleic acid · DNA/RNA/Protein synthesis + Operon · Metabolism · CHO · Lipid · Amino acid · Nucleotide metabolism · Nutrition) · 4 แท็บ Explore · Tutor · Mind map · สอบ (สอบจริง · ฝึกทำ · กริ๊ง) · ⭐ ตามแนวข้อสอบปลายภาค
+ชีวเคมี Final บท 6–14 (Nucleic acid · DNA/RNA/Protein synthesis + Operon · Metabolism · CHO · Lipid · Amino acid · Nucleotide metabolism · Nutrition) · 5 แท็บ ดู · Explore · Tutor · Mind map · สอบ (สอบจริง · ฝึกทำ · กริ๊ง) · ⭐ ตามแนวข้อสอบปลายภาค
 
 เปิดใช้งาน: https://phisanuwatspy.github.io/bio-cards/biochem-final/
 
 - หน้าบท: `biochem-final/learn/bfNN.html` · เนื้อหา `bfNN-1.js` · ข้อสอบ `bank-bfNN-1.js` · engine `bf-kit-1.js` · `bf-1.css` · `exam-kit-8.js`
 - It all connected: `biochem-final/learn/connect-data-bf-1.js` · Mind map `biochem-final/mm-data-bf-1.js`
+- ▶ ดู พร้อมเสียงพากย์: `biochem-final/watch.html` + `biochem-final/cine-3.js` · คิวเวลา `biochem-final/narr-1.js` · เสียง `biochem-final/voice/*.mp3` (PyThaiTTS เสียง Paradee, Apache-2.0) · แก้บทที่ `src/narration/biochem-final.txt` · คำอ่าน `src/narration/say.py` · สร้างใหม่ `python src/narration/build.py biochem-final`
 - ป้ายเวอร์ชัน: `.ver` ใน `biochem-final/index.html` และ `BF_VER` ในหน้าบท
 - ติดตั้งเป็นแอปได้ (Add to Home Screen) · แก้แล้ว bump `VERSION` ใน `biochem-final/sw.js`
+
+## A&P Mid 2 · 10–19 · เรียนครบในที่เดียว
+
+Anatomy & Physiology Mid 2 บท 10–19 (ประสาทอัตโนมัติ · reflex · การนอน · cortex · limbic · sensory · motor · หู · กลิ่นและรส · ตา) · 4 แท็บ ดู · Explore · Tutor · สอบ
+
+เปิดใช้งาน: https://phisanuwatspy.github.io/bio-cards/ap-mid2/
+
+- ▶ ดู พร้อมเสียงพากย์: `ap-mid2/watch.html` + `ap-mid2/cine-3.js` · คิวเวลา `ap-mid2/narr-1.js` · เสียง `ap-mid2/voice/*.mp3` (PyThaiTTS เสียง Paradee, Apache-2.0) · แก้บทที่ `src/narration/ap-mid2.txt` · คำอ่าน `src/narration/say.py` · สร้างใหม่ `python src/narration/build.py ap-mid2`
+- แก้แล้ว bump `VERSION` ใน `ap-mid2/sw.js`
 
 ## A&P Final 1 · 20–25 · เรียนครบในที่เดียว
 

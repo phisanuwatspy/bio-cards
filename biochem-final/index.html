@@ -146,10 +146,10 @@ main iframe[hidden]{display:none}
 </style>
 </head>
 <body>
-<div class="ver" aria-label="เวอร์ชัน">V.15 ธ.ค.</div>
+<div class="ver" aria-label="เวอร์ชัน">V.25 ธ.ค.</div>
 <section id="home" hidden>
   <div class="hin">
-    <div class="hd"><h1>ชีวเคมี Final · บท 6–14</h1><p>เลือกบทครั้งเดียว แล้วสลับ Explore · Tutor · Mind map · สอบ ได้ทันที</p></div>
+    <div class="hd"><h1>ชีวเคมี Final · บท 6–14</h1><p>เลือกบทครั้งเดียว แล้วสลับ ดู · Explore · Tutor · Mind map · สอบ ได้ทันที</p></div>
     <button type="button" class="resume" id="resume" hidden></button>
     <div class="grid" id="grid"></div>
     <details class="xs"><summary>⭐ โครงสร้างข้อสอบ Final (จากแนวข้อสอบปลายภาค)</summary>
@@ -196,13 +196,13 @@ const IC={
   map:'<circle cx="6" cy="6.5" r="2.3"/><circle cx="18" cy="8" r="2.3"/><circle cx="10" cy="18" r="2.3"/><path d="M8.2 7l7.5.7M7 8.6l2.2 7.2M16.6 10l-5 6.3"/>',
   exam:'<rect x="4" y="3.5" width="16" height="17" rx="2.5"/><path d="m8 12 2.6 2.6L16 9"/>'
 };
-const TABS=[["lab","Explore"],["tutor","Tutor"],["map","Mind map"],["exam","สอบ"]];
+const TABS=[["watch","ดู"],["lab","Explore"],["tutor","Tutor"],["map","Mind map"],["exam","สอบ"]];
 const LEARN={lab:1,tutor:1,exam:1};
 const $=id=>document.getElementById(id);
 const ls={get(k){try{return localStorage.getItem("bf-"+k)}catch(e){return null}},set(k,v){try{localStorage.setItem("bf-"+k,v)}catch(e){}}};
 const raw=k=>{try{return localStorage.getItem(k)}catch(e){return null}};
 const byId=id=>T.find(t=>t.id===id);
-const lastTab=id=>{const m=ls.get("app-tab-"+id);return TABS.some(t=>t[0]===m)?m:"lab"};
+const lastTab=id=>{const m=ls.get("app-tab-"+id);return TABS.some(t=>t[0]===m)?m:"watch"};
 const best=id=>{try{const h=JSON.parse(raw("xk-"+id+"-hist")||"[]");return h.length?Math.max(...h.map(x=>x.p)):null}catch(e){return null}};
 const seen=id=>{try{return JSON.parse(ls.get("app-seen-"+id)||"{}")}catch(e){return {}}};
 const ico=k=>'<svg class="i" viewBox="0 0 24 24" aria-hidden="true">'+IC[k]+'</svg>';
@@ -219,7 +219,7 @@ function renderHome(){
     const el=document.createElement("button");el.type="button";el.className="card";el.style.setProperty("--c","var("+t.c+")");el.style.setProperty("--k",k);
     el.innerHTML='<div class="top"><span class="no">'+t.no+'</span>'+(b!=null?'<span class="meta"><span class="pill">สอบสูงสุด '+b+'%</span></span>':'')+'</div>'+
       '<div><b>'+t.sh+(t.st?' <span title="มีจุดที่ออกข้อเขียน">⭐</span>':'')+'</b><span class="th">'+t.th+'</span></div>'+
-      '<div class="bar" title="เปิดแล้ว '+n+'/4 โหมด"><i style="--p:'+(n/4*100)+'%"></i></div>';
+      '<div class="bar" title="เปิดแล้ว '+n+'/5 โหมด"><i style="--p:'+(n/5*100)+'%"></i></div>';
     el.onclick=()=>go(t.id,lastTab(t.id));
     g.appendChild(el);
   });
@@ -266,14 +266,14 @@ $("homeBtn").onclick=()=>{location.hash="home";};
 document.addEventListener("keydown",e=>{
   if(e.key==="Escape"&&!menu.hidden){openMenu(false);chapBtn.focus();return;}
   if(study.hidden||!cur||e.altKey||e.ctrlKey||e.metaKey)return;
-  const n=+e.key;if(n>=1&&n<=4&&!/INPUT|TEXTAREA/.test((document.activeElement||{}).tagName||""))setTab(TABS[n-1][0]);
+  const n=+e.key;if(n>=1&&n<=5&&!/INPUT|TEXTAREA/.test((document.activeElement||{}).tagName||""))setTab(TABS[n-1][0]);
 });
 
 /* ---------- frames ---------- */
 let cur=null,tab=null,frames={},examLock=false;
 const MODE={};T.forEach(t=>MODE[t.id]={sel:".modebar button[data-mode-go]",m:e=>e.dataset.modeGo});
 const kind=k=>LEARN[k]?"learn":k;
-function srcFor(k,t){return k==="learn"?"learn/"+t.id+".html?r=1":"mind.html?r=1&c="+t.id;}
+function srcFor(k,t){return k==="watch"?"watch.html?v=1&lec="+(T.indexOf(t)+1):k==="learn"?"learn/"+t.id+".html?r=1":"mind.html?r=1&c="+t.id;}
 function frame(k){
   if(frames[k])return frames[k];
   const t=byId(cur),f=document.createElement("iframe");
@@ -321,6 +321,7 @@ function setTab(k){
   const kd=kind(k),f=frame(kd);
   Object.entries(frames).forEach(([x,fr])=>fr.hidden=x!==kd);
   loading.hidden=!f.classList.contains("ld");
+  if(prev==="watch"&&k!=="watch"&&frames.watch){try{frames.watch.contentWindow.__pause&&frames.watch.contentWindow.__pause()}catch(e){}}
   if(kd==="learn"){pendingMode=k;applyPending();}
   remember();
 }
