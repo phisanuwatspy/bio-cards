@@ -90,6 +90,8 @@ def syl(s):
     return (c(a) or "ʔ") + vv + c(z) + tone
 
 IPA = {k: " ".join(".".join(map(syl, w.split("."))) for w in v.split("_")) for k, v in L.items()}
+from terms_msk import IPA as MSK
+IPA.update({k: v for k, v in MSK.items() if k not in D and k not in IPA})   # คำเดิมไม่เปลี่ยน
 ALL = {**D, **IPA}
 RX = re.compile(r"(?<![A-Za-z0-9])(" + "|".join(sorted(map(re.escape, ALL), key=len, reverse=True)) + r")(?![A-Za-z0-9²³⁺⁻])")
 G = {"α": "แอลฟา", "β": "เบต้า", "γ": "แกมมา", "δ": "เดลต้า", "π": "พาย", "σ": "ซิกมา"}
@@ -102,6 +104,9 @@ def norm(t):
         t = t.replace(a, f" {b} ")
     return re.sub(r"\s+", " ", t).strip()
 
+shown = lambda t: re.sub(r"\{([^=}]*)=[^}]*\}", r"\1", t)    # ข้อความบนซับ
+spoken = lambda t: re.sub(r"\{[^=}]*=([^}]*)\}", r"\1", t)   # ข้อความที่อ่าน
+
 def parts(t):
     """[(ข้อความ | None, หน่วยเสียง | None)]"""
     out, i = [], 0
@@ -112,4 +117,4 @@ def parts(t):
     return [p for p in out if p[0] or p[1]]
 
 def phonemes(m, t):
-    return " ".join(p or m._text_to_phonemes(x) for x, p in parts(t))
+    return " ".join(p or m._text_to_phonemes(x) for x, p in parts(spoken(t)))

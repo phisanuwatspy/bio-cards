@@ -5,10 +5,12 @@ from concurrent.futures import ThreadPoolExecutor
 warnings.filterwarnings("ignore")
 import numpy as np, lameenc
 from parse import load, HERE
-from say import phonemes
+from say import phonemes, shown
 from pythaitts.pretrained.makham.paradee_tts import MakHamTTSParadee
-SR, HEAD, PH, LN, TAIL = 24000, .25, .10, .38, .35
+SR, HEAD, TAIL = 24000, .25, .35
 ROOT = HERE.parent.parent
+JS = {"ap-final2": "narr-f2-3.js"}             # แอปที่ชื่อไฟล์คิวต่างจาก narr-1.js
+PACE = {"ap-final2": (.88, .26, .55)}          # (ความเร็ว, หยุดระหว่างวลี, หยุดระหว่างประโยค)
 
 def trim(a, th=.012, pad=.03):
     i = np.flatnonzero(np.abs(a) > th)
@@ -16,6 +18,7 @@ def trim(a, th=.012, pad=.03):
     return a[max(0, i[0] - p): i[-1] + p] if len(i) else a
 
 def main(app):
+    spd, PH, LN = PACE.get(app, (1.0, .10, .38))
     m, out, dropped = MakHamTTSParadee(intra_op_threads=1), {}, set()
     vd = ROOT / app / "voice"; vd.mkdir(exist_ok=True)
     sil = lambda s: np.zeros(int(s * SR), np.float32)
@@ -30,9 +33,9 @@ def main(app):
                 ph = phonemes(m, cap)
                 dropped.update(c for c in ph if c not in m._vocab)
                 ids = [0] + [m._vocab[c] for c in ph if c in m._vocab] + [0]
-                a = trim(m._session.run(None, {"input_ids": np.array([ids], np.int64), "speed": np.array([1.0], np.float32)})[0].ravel())
+                a = trim(m._session.run(None, {"input_ids": np.array([ids], np.int64), "speed": np.array([spd], np.float32)})[0].ravel())
                 assert len(a) > SR * .15, (app, key, cap)
-                ps.append([round(t, 2), cap])
+                ps.append([round(t, 2), shown(cap)])
                 for k in marks: R[k] = round(t, 2)
                 buf.append(a); t += len(a) / SR
             L.append([row, ps[0][0], ps])
@@ -51,7 +54,7 @@ def main(app):
     js = ("/* บทพากย์ · NARR.<scene>={d:ความยาว(วินาที), l:[[แถวการ์ด|null, เริ่ม, [[เริ่ม, ข้อความ],…]],…], r:[เวลาที่แถวในภาพโผล่]} · "
           "สร้างจาก src/narration/%s.txt ด้วย src/narration/build.py */\nwindow.NARR={\n" % app
           + ",\n".join(json.dumps(k) + ":" + json.dumps(v, ensure_ascii=False, separators=(",", ":")) for k, v in out.items()) + "\n};\n")
-    (ROOT / app / "narr-1.js").write_text(js, "utf8")
+    (ROOT / app / JS.get(app, "narr-1.js")).write_text(js, "utf8")
     ds = [v["d"] for v in out.values()]
     print(app, len(ds), "clips", round(sum(ds) / 60, 1), "min", "max", max(ds), max(out, key=lambda k: out[k]["d"]), "MB", round(sum(f.stat().st_size for f in vd.glob("*.mp3")) / 1e6, 1), "dropped", dropped)
 

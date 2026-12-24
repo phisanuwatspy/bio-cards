@@ -78,7 +78,7 @@ Study Hub 4 บท (Domain 1–4) · ดู · Explore · Tutor · แผนท�
 - แผนที่: `biochem/maptab.html` · `biochem/map/pN.html` · Mind map `biochem/mm-data-1.js` · Cognitive map `biochem/cog-data-1.js`
 - ป้ายเวอร์ชัน: `.ver` ใน `biochem/index.html` และ `.pver` ในหน้าบท
 - ติดตั้งเป็นแอปได้ (Add to Home Screen) · แก้แล้ว bump `VERSION` ใน `biochem/sw.js`
-- ▶ ดู พร้อมเสียงพากย์: `biochem/watch.html` + `biochem/cine-3.js` · คิวเวลา `biochem/narr-1.js` · เสียง `biochem/voice/*.mp3` (PyThaiTTS เสียง Paradee, Apache-2.0 · เครื่องมืออัดเสียง `ap-final2/tools/voice/`) · แก้บทที่ `src/narration/biochem.txt` · คำอ่าน `src/narration/say.py` · สร้างใหม่ `python src/narration/build.py biochem`
+- ▶ ดู พร้อมเสียงพากย์: `biochem/watch.html` + `biochem/cine-3.js` · คิวเวลา `biochem/narr-1.js` · เสียง `biochem/voice/*.mp3` (PyThaiTTS เสียง Paradee, Apache-2.0) · แก้บทที่ `src/narration/biochem.txt` · คำอ่าน `src/narration/say.py` · สร้างใหม่ `python src/narration/build.py biochem`
 
 ## A&P 01–09 · เรียนครบในที่เดียว
 
@@ -93,7 +93,7 @@ Anatomy & Physiology บท 1–9 (Homeostasis · Cell Structure · Membrane Tra
 - ★ สรุปกันตาย (หัวข้อสุดท้าย): `ap/cram-data-ap-1.js` · `ap/cram-3.js` · กล่อง หัวข้อนี้บอกอะไร: `ap/intro-data-ap-1.js`
 - ป้ายเวอร์ชัน: `.ver` ใน `ap/index.html` และ `VER` ใน `ap/ap-kit-12.js`
 - ติดตั้งเป็นแอปได้ (Add to Home Screen) · แก้แล้ว bump `VERSION` ใน `ap/sw.js`
-- ▶ ดู พร้อมเสียงพากย์: `ap/watch.html` + `ap/cine-3.js` · คิวเวลา `ap/narr-1.js` · เสียง `ap/voice/*.mp3` (PyThaiTTS เสียง Paradee, Apache-2.0 · เครื่องมืออัดเสียง `ap-final2/tools/voice/`) · แก้บทที่ `src/narration/ap.txt` · คำอ่าน `src/narration/say.py` · สร้างใหม่ `python src/narration/build.py ap`
+- ▶ ดู พร้อมเสียงพากย์: `ap/watch.html` + `ap/cine-3.js` · คิวเวลา `ap/narr-1.js` · เสียง `ap/voice/*.mp3` (PyThaiTTS เสียง Paradee, Apache-2.0) · แก้บทที่ `src/narration/ap.txt` · คำอ่าน `src/narration/say.py` · สร้างใหม่ `python src/narration/build.py ap`
 
 ## Orchem 01–07 · เรียนครบในที่เดียว
 
@@ -106,7 +106,7 @@ Organic Chemistry บท 01–08 (Intro · Nomenclature · Reactions · Alkanes 
 - แผนที่: `orchem/maptab.html` · `orchem/map/pN.html` · Mind map `orchem/mm-data-1.js` · Cognitive map `orchem/cog-data-*.js`
 - ป้ายเวอร์ชัน: ใน `orchem/index.html`
 - ติดตั้งเป็นแอปได้ (Add to Home Screen) · แก้แล้ว bump `VERSION` ใน `orchem/sw.js`
-- ▶ ดู พร้อมเสียงพากย์: `orchem/watch.html` + `orchem/cine-3.js` · คิวเวลา `orchem/narr-1.js` · เสียง `orchem/voice/*.mp3` (PyThaiTTS เสียง Paradee, Apache-2.0 · เครื่องมืออัดเสียง `ap-final2/tools/voice/`) · แก้บทที่ `src/narration/orchem.txt` · คำอ่าน `src/narration/say.py` · สร้างใหม่ `python src/narration/build.py orchem`
+- ▶ ดู พร้อมเสียงพากย์: `orchem/watch.html` + `orchem/cine-3.js` · คิวเวลา `orchem/narr-1.js` · เสียง `orchem/voice/*.mp3` (PyThaiTTS เสียง Paradee, Apache-2.0) · แก้บทที่ `src/narration/orchem.txt` · คำอ่าน `src/narration/say.py` · สร้างใหม่ `python src/narration/build.py orchem`
 
 ## Orchem Mid (เลิกใช้แล้ว)
 
@@ -122,7 +122,7 @@ Organic Chemistry บท 01–08 (Intro · Nomenclature · Reactions · Alkanes 
 - It all connected: `orchem-final/learn/connect-data-2.js` · Mind map `orchem-final/mm-data-2.js` · Cognitive map `orchem-final/cog-data-3.js`
 - ป้ายเวอร์ชัน: ใน `orchem-final/index.html`
 - ติดตั้งเป็นแอปได้ (Add to Home Screen) · แก้แล้ว bump `VERSION` ใน `orchem-final/sw.js` (cache prefix `ocf-`)
-- ▶ ดู พร้อมเสียงพากย์: `orchem-final/watch.html` + `orchem-final/cine-3.js` · คิวเวลา `orchem-final/narr-1.js` · เสียง `orchem-final/voice/*.mp3` (PyThaiTTS เสียง Paradee, Apache-2.0 · เครื่องมืออัดเสียง `ap-final2/tools/voice/`) · แก้บทที่ `src/narration/orchem-final.txt` · คำอ่าน `src/narration/say.py` · สร้างใหม่ `python src/narration/build.py orchem-final`
+- ▶ ดู พร้อมเสียงพากย์: `orchem-final/watch.html` + `orchem-final/cine-3.js` · คิวเวลา `orchem-final/narr-1.js` · เสียง `orchem-final/voice/*.mp3` (PyThaiTTS เสียง Paradee, Apache-2.0) · แก้บทที่ `src/narration/orchem-final.txt` · คำอ่าน `src/narration/say.py` · สร้างใหม่ `python src/narration/build.py orchem-final`
 
 ## Genbio Lab · เรียนครบในที่เดียว
 
@@ -143,7 +143,7 @@ Organic Chemistry บท 01–08 (Intro · Nomenclature · Reactions · Alkanes 
 
 - หน้าบท: `biochem-final/learn/bfNN.html` · เนื้อหา `bfNN-1.js` · ข้อสอบ `bank-bfNN-1.js` · engine `bf-kit-1.js` · `bf-1.css` · `exam-kit-8.js`
 - It all connected: `biochem-final/learn/connect-data-bf-1.js` · Mind map `biochem-final/mm-data-bf-1.js`
-- ▶ ดู พร้อมเสียงพากย์: `biochem-final/watch.html` + `biochem-final/cine-3.js` · คิวเวลา `biochem-final/narr-1.js` · เสียง `biochem-final/voice/*.mp3` (PyThaiTTS เสียง Paradee, Apache-2.0 · เครื่องมืออัดเสียง `ap-final2/tools/voice/`) · แก้บทที่ `src/narration/biochem-final.txt` · คำอ่าน `src/narration/say.py` · สร้างใหม่ `python src/narration/build.py biochem-final`
+- ▶ ดู พร้อมเสียงพากย์: `biochem-final/watch.html` + `biochem-final/cine-3.js` · คิวเวลา `biochem-final/narr-1.js` · เสียง `biochem-final/voice/*.mp3` (PyThaiTTS เสียง Paradee, Apache-2.0) · แก้บทที่ `src/narration/biochem-final.txt` · คำอ่าน `src/narration/say.py` · สร้างใหม่ `python src/narration/build.py biochem-final`
 - ป้ายเวอร์ชัน: `.ver` ใน `biochem-final/index.html` และ `BF_VER` ในหน้าบท
 - ติดตั้งเป็นแอปได้ (Add to Home Screen) · แก้แล้ว bump `VERSION` ใน `biochem-final/sw.js`
 
@@ -153,7 +153,7 @@ Anatomy & Physiology Mid 2 บท 10–19 (ประสาทอัตโนม�
 
 เปิดใช้งาน: https://phisanuwatspy.github.io/bio-cards/ap-mid2/
 
-- ▶ ดู พร้อมเสียงพากย์: `ap-mid2/watch.html` + `ap-mid2/cine-3.js` · คิวเวลา `ap-mid2/narr-1.js` · เสียง `ap-mid2/voice/*.mp3` (PyThaiTTS เสียง Paradee, Apache-2.0 · เครื่องมืออัดเสียง `ap-final2/tools/voice/`) · แก้บทที่ `src/narration/ap-mid2.txt` · คำอ่าน `src/narration/say.py` · สร้างใหม่ `python src/narration/build.py ap-mid2`
+- ▶ ดู พร้อมเสียงพากย์: `ap-mid2/watch.html` + `ap-mid2/cine-3.js` · คิวเวลา `ap-mid2/narr-1.js` · เสียง `ap-mid2/voice/*.mp3` (PyThaiTTS เสียง Paradee, Apache-2.0) · แก้บทที่ `src/narration/ap-mid2.txt` · คำอ่าน `src/narration/say.py` · สร้างใหม่ `python src/narration/build.py ap-mid2`
 - แก้แล้ว bump `VERSION` ใน `ap-mid2/sw.js`
 
 ## A&P Final 1 · 20–25 · เรียนครบในที่เดียว
@@ -166,7 +166,7 @@ Anatomy & Physiology Final 1 · Endocrine บท 20–25 (Endocrine intro · Hyp
 - แผนที่: `ap-final1/maptab.html` · `ap-final1/map/pN.html` (p0 = แผนที่รวม 6 บท) · Mind map `ap-final1/mm-data-f-1.js` · Cognitive map `ap-final1/cog-data-f-1.js` · ดู `ap-final1/watch.html`
 - ป้ายเวอร์ชัน: `.ver` ใน `ap-final1/index.html` และ `VER` ใน `ap-final1/apf-kit-1.js`
 - ติดตั้งเป็นแอปได้ (Add to Home Screen) · แก้แล้ว bump `VERSION` ใน `ap-final1/sw.js`
-- ▶ ดู พร้อมเสียงพากย์: `ap-final1/watch.html` + `ap-final1/cine-3.js` · คิวเวลา `ap-final1/narr-1.js` · เสียง `ap-final1/voice/*.mp3` (PyThaiTTS เสียง Paradee, Apache-2.0 · เครื่องมืออัดเสียง `ap-final2/tools/voice/`) · แก้บทที่ `src/narration/ap-final1.txt` · คำอ่าน `src/narration/say.py` · สร้างใหม่ `python src/narration/build.py ap-final1`
+- ▶ ดู พร้อมเสียงพากย์: `ap-final1/watch.html` + `ap-final1/cine-3.js` · คิวเวลา `ap-final1/narr-1.js` · เสียง `ap-final1/voice/*.mp3` (PyThaiTTS เสียง Paradee, Apache-2.0) · แก้บทที่ `src/narration/ap-final1.txt` · คำอ่าน `src/narration/say.py` · สร้างใหม่ `python src/narration/build.py ap-final1`
 
 ## A&P Final 2 · 26–29 · เรียนครบในที่เดียว
 
@@ -175,10 +175,12 @@ Anatomy & Physiology Final 2 · บท 26–29 (Skeletal · Joints · Muscle · 
 เปิดใช้งาน: https://phisanuwatspy.github.io/bio-cards/ap-final2/
 
 - หน้าบท: `ap-final2/cNN-x2.html` · เนื้อหา + ข้อสอบ `ap-final2/cNN-1.js` · engine `ap-final2/ap2-kit-1.js` · `gen-2.js` · animation ใน Explore `anim-kit-2.js` + `anim-f2-1.js` (บท 26–27) · `anim-f2-2.js` (บท 28–29) · `ap-3.css` · `exam-kit-9.js`
-- แผนที่: `ap-final2/maptab.html` · `ap-final2/map/pN.html` (p0 = แผนที่รวม 4 บท) · Mind map `mm-data-f2-1.js` · Cognitive map `cog-data-f2-1.js` · ดู `watch.html` + `cine-3.js` (บทพากย์ + คิวเวลา `narr-f2-3.js` · ไฟล์เสียง `voice/*.mp3` สร้างด้วย PyThaiTTS เสียง Paradee, Apache-2.0 · เครื่องมืออัดเสียง `ap-final2/tools/voice/`)
+- แผนที่: `ap-final2/maptab.html` · `ap-final2/map/pN.html` (p0 = แผนที่รวม 4 บท) · Mind map `mm-data-f2-1.js` · Cognitive map `cog-data-f2-1.js` · ดู `watch.html` + `cine-3.js` (คิวเวลา `narr-f2-3.js` · ไฟล์เสียง `voice/*.mp3` สร้างด้วย PyThaiTTS เสียง Paradee, Apache-2.0)
 - Simulator `ap-final2/sim.html?c=cNN` · Boss fight `ap-final2/boss.html?c=cNN`
 - ป้ายเวอร์ชัน: `.ver` ใน `ap-final2/index.html`, `sim.html`, `boss.html` และ `VER` ใน `ap-final2/ap2-kit-1.js`
 - ติดตั้งเป็นแอปได้ (Add to Home Screen) · แก้แล้ว bump `VERSION` ใน `ap-final2/sw.js`
+- แก้บทพากย์: `src/narration/ap-final2.txt` · คำอ่าน `src/narration/say.py` + `terms_msk.py` (กระดูก/กล้ามเนื้อ/เลือด) · อัดใหม่ `python src/narration/build.py ap-final2` · ตรวจเสียง `python src/narration/check.py ap-final2`
+
 
 ## DRUG CITY · 01–16 · เรียนครบในที่เดียว
 เปิดใช้งาน: https://phisanuwatspy.github.io/bio-cards/drug-city/

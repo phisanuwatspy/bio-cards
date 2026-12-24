@@ -172,11 +172,11 @@ main iframe[hidden]{display:none}
 @media (max-width:380px){.tab{font-size:10px}.tab svg.i{width:19px;height:19px}}
 @media (prefers-reduced-motion:reduce){*{animation-duration:.01ms!important;transition-duration:.01ms!important}}
 </style>
-<link rel="stylesheet" href="skin-hub-f2-1.css?v=25120325">
+<link rel="stylesheet" href="skin-hub-f2-1.css?v=25120339">
 </head>
 <body>
 <section id="home" hidden>
-  <header class="hero"><canvas id="fx" aria-hidden="true"></canvas><span class="ver">V.25 ธ.ค. 03:25</span>
+  <header class="hero"><canvas id="fx" aria-hidden="true"></canvas><span class="ver">V.25 ธ.ค. 03:39</span>
     <div class="hin">
       <div class="kick">Anatomy &amp; Physiology · Final 2</div>
       <h1>Bone · Joint · Muscle · <em>Blood</em></h1>
@@ -353,7 +353,7 @@ let cur=null,tab=null,frames={},examLock=false;
 const MODE={};T.forEach(t=>MODE[t.id]={sel:".modebar button[data-mode-go]",m:e=>e.dataset.modeGo});
 const kind=k=>LEARN[k]?"learn":k;
 const FILE=id=>id+"-x2.html";
-function srcFor(k,t){return k==="learn"?FILE(t.id)+"?v=25120325":k==="watch"?"watch.html?v=3&lec="+t.lec:k==="sim"?"sim.html?v=25120325&c="+t.id:k==="boss"?"boss.html?v=25120325&c="+t.id:"maptab.html?v=25120325&c="+t.id+"&lec="+t.lec;}
+function srcFor(k,t){return k==="learn"?FILE(t.id)+"?v=25120339":k==="watch"?"watch.html?v=4&lec="+t.lec:k==="sim"?"sim.html?v=25120339&c="+t.id:k==="boss"?"boss.html?v=25120339&c="+t.id:"maptab.html?v=25120339&c="+t.id+"&lec="+t.lec;}
 function frame(k){
   if(frames[k])return frames[k];
   const t=byId(cur),f=document.createElement("iframe");
