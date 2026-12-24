@@ -1,0 +1,55 @@
+"""สร้าง voice/*.mp3 + narr-1.js ของแต่ละวิชา: python build.py <app>
+ต้องมี: pip install pythaitts lameenc (เสียง MakHamTTS Paradee, Apache-2.0)"""
+import sys, json, pathlib, warnings
+warnings.filterwarnings("ignore")
+import numpy as np, lameenc
+from parse import load, HERE
+from say import phonemes
+from pythaitts.pretrained.makham.paradee_tts import MakHamTTSParadee
+SR, HEAD, PH, LN, TAIL = 24000, .25, .10, .38, .35
+ROOT = HERE.parent.parent
+
+def trim(a, th=.012, pad=.03):
+    i = np.flatnonzero(np.abs(a) > th)
+    p = int(pad * SR)
+    return a[max(0, i[0] - p): i[-1] + p] if len(i) else a
+
+def main(app):
+    m, out, dropped = MakHamTTSParadee(intra_op_threads=1), {}, set()
+    vd = ROOT / app / "voice"; vd.mkdir(exist_ok=True)
+    sil = lambda s: np.zeros(int(s * SR), np.float32)
+    for key, lines in load(app).items():
+        buf, t, L, R = [sil(HEAD)], HEAD, [], {}
+        for li, (row, phs) in enumerate(lines):
+            ps = []
+            for pi, (cap, marks) in enumerate(phs):
+                if li or pi:
+                    g = PH if pi else LN; buf.append(sil(g)); t += g
+                ph = phonemes(m, cap)
+                dropped |= {c for c in ph if c not in m._vocab}
+                ids = [0] + [m._vocab[c] for c in ph if c in m._vocab] + [0]
+                a = trim(m._session.run(None, {"input_ids": np.array([ids], np.int64), "speed": np.array([1.0], np.float32)})[0].ravel())
+                assert len(a) > SR * .15, (app, key, cap)
+                ps.append([round(t, 2), cap])
+                for k in marks: R[k] = round(t, 2)
+                buf.append(a); t += len(a) / SR
+            L.append([row, ps[0][0], ps])
+        buf.append(sil(TAIL)); x = np.concatenate(buf)
+        x = np.clip(x * min(1.6, .89 / max(1e-6, np.abs(x).max())), -1, 1)
+        e = lameenc.Encoder(); e.set_bit_rate(56); e.set_in_sample_rate(SR); e.set_channels(1); e.set_quality(2); e.silence()
+        (vd / f"{key}.mp3").write_bytes(bytes(e.encode((x * 32767).astype("<i2").tobytes()) + e.flush()))
+        out[key] = {"d": round(len(x) / SR, 2), "l": L}
+        if not R:  # ไม่ได้ใส่ @n: แถวในภาพโผล่ตอนพูดถึงแถวการ์ดเดียวกันครั้งแรก
+            for r0, st, _ in L:
+                if r0 is not None: R.setdefault(r0, st)
+        if sorted(R) != list(range(len(R))): R = {}
+        if R: out[key]["r"] = [R[i] for i in range(len(R))]
+    js = ("/* บทพากย์ · NARR.<scene>={d:ความยาว(วินาที), l:[[แถวการ์ด|null, เริ่ม, [[เริ่ม, ข้อความ],…]],…], r:[เวลาที่แถวในภาพโผล่]} · "
+          "สร้างจาก src/narration/%s.txt ด้วย src/narration/build.py */\nwindow.NARR={\n" % app
+          + ",\n".join(json.dumps(k) + ":" + json.dumps(v, ensure_ascii=False, separators=(",", ":")) for k, v in out.items()) + "\n};\n")
+    (ROOT / app / "narr-1.js").write_text(js, "utf8")
+    ds = [v["d"] for v in out.values()]
+    print(app, len(ds), "clips", round(sum(ds) / 60, 1), "min", "max", max(ds), max(out, key=lambda k: out[k]["d"]), "MB", round(sum(f.stat().st_size for f in vd.glob("*.mp3")) / 1e6, 1), "dropped", dropped)
+
+if __name__ == "__main__":
+    main(sys.argv[1])

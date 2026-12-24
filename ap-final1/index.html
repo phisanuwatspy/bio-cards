@@ -138,7 +138,7 @@ main iframe[hidden]{display:none}
 </style>
 </head>
 <body>
-<section id="home" hidden><span class="ver">V.18 ธ.ค.</span>
+<section id="home" hidden><span class="ver">V.24 ธ.ค.</span>
   <div class="hin">
     <div class="hd"><h1>Anatomy &amp; Physiology · Final 1</h1><p>Endocrine บท 20–25 · เลือกบทครั้งเดียว แล้วสลับ ดู · Explore · Tutor · แผนที่ (TPAT1 · Mind map · Cognitive map) · สอบ ได้ทันที · ท้าย Explore ทุกบทมี ∞ It all connected และ ★ สรุปกันตาย</p></div>
     <button type="button" class="resume" id="resume" hidden></button>
@@ -252,7 +252,7 @@ let cur=null,tab=null,frames={},examLock=false;
 const MODE={};T.forEach(t=>MODE[t.id]={sel:".modebar button[data-mode-go]",m:e=>e.dataset.modeGo});
 const kind=k=>LEARN[k]?"learn":k;
 const FILE=id=>id+"-x1.html"; // bump the number each content update so devices skip cached copies
-function srcFor(k,t){return k==="learn"?FILE(t.id):k==="watch"?"watch.html?v=1&lec="+t.lec:"maptab.html?v=1&c="+t.id+"&lec="+t.lec;}
+function srcFor(k,t){return k==="learn"?FILE(t.id):k==="watch"?"watch.html?v=2&lec="+t.lec:"maptab.html?v=1&c="+t.id+"&lec="+t.lec;}
 function frame(k){
   if(frames[k])return frames[k];
   const t=byId(cur),f=document.createElement("iframe");
