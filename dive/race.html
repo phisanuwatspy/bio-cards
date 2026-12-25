@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <html lang="th">
 <head><script>(function(){try{var P=Storage.prototype,L=window.localStorage;if(P.__dive)return;P.__dive=1;["getItem","setItem","removeItem"].forEach(function(m){var o=P[m];P[m]=function(k,v){if(this===L)k="dive:"+k;return m==="setItem"?o.call(this,k,v):o.call(this,k)}})}catch(e){}})()</script>
-<script>try{if(window.parent!==window&&parent.HUBGO){document.documentElement.classList.add("emb");if(!window.claude&&parent.claude)window.claude=parent.claude}}catch(e){}</script>
+<script>window.RC_PAGE=1;try{if(window.parent!==window&&parent.HUBGO){document.documentElement.classList.add("emb");if(!window.claude&&parent.claude)window.claude=parent.claude}}catch(e){}</script>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Dive · เภสัช 6 วิชา</title>
@@ -23,7 +23,21 @@ b{font-weight:600;color:#fff}h1,h2,p{margin:0}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
 </style>
 <link rel="stylesheet" href="read.css">
-<style>.emb #app:not(.racing):not(.home){margin-top:-52px;height:calc(100% + 52px);background:#0c0a0b}@media(max-width:800px){.emb #app:not(.racing):not(.home){margin-top:-46px;height:calc(100% + 46px)}}.emb #torace{display:none}.lk3{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin:12px 0 18px}.lk3 span{font-size:15px;color:var(--mute)}.lk3 .btn{min-height:40px;padding:6px 14px;font-size:15px;line-height:1.35;text-align:left}.orb .tp3{font-size:13px;color:#9fd8ff;margin-top:2px}.emb header{display:none!important}.emb .lt.racing{--bg:#F5F7FB!important;--pane:#fff!important;--card:#fff!important;--line:#E3E8F0!important;--ink:#0F1B2D!important;--mute:#52607A!important;--pill:#EBF0F7!important;--bone:#0B4F86!important;--bn:#0B4F86!important}.emb,.emb body{background:#F5F7FB}.emb .lt.racing .cd{border:0;border-radius:20px;box-shadow:0 0 0 1px rgba(15,27,45,.045),0 1px 2px rgba(15,27,45,.05),0 14px 30px -22px rgba(15,27,45,.36);transition:transform .18s}.emb .lt.racing .cd:hover{transform:translateY(-2px)}.emb .lt.racing .rl.nx{border:0;display:grid;gap:10px}.emb .lt.racing .rl.nx li{border:0}.emb .lt.racing .rl.nx li>button{border:0;border-radius:18px;background:#fff;padding:14px 18px;box-shadow:0 0 0 1px rgba(15,27,45,.045),0 14px 30px -22px rgba(15,27,45,.36)}.emb .home#app{grid-template:minmax(0,1fr)/minmax(0,1fr)!important;grid-template-areas:"stage"!important}</style></head>
+<script>window.RC=window.RC||(function(){
+"use strict";
+const ls={g(k,d){try{const v=localStorage.getItem(k);return v==null?d:JSON.parse(v)}catch(e){return d}},s(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}}};
+const day=()=>Math.floor((Date.now()-new Date().getTimezoneOffset()*6e4)/864e5),IV=[1,3,7,14,30],K="dive-srs";
+const strip=t=>String(t==null?"":t).replace(/<[^>]+>/g,"").replace(/&amp;/g,"&").replace(/&lt;/g,"<").replace(/&gt;/g,">").replace(/\s+/g," ").trim();
+const ch=()=>{try{const m=/^#([a-z]{2}\d\d)-/.exec(parent.location.hash);if(m)return m[1]}catch(e){}return window.CID||""};
+const key=(c,q)=>c+"|"+strip(q).slice(0,70);
+/* r: 0 ลืม · 1 เกือบ · 2 นึกออก */
+function mark(q,a,r,c){c=c||ch();if(!c||!q||!a)return;const S=ls.g(K,{}),k=key(c,q),x=S[k]||{b:-1,n:0};x.c=c;x.q=strip(q).slice(0,260);x.a=strip(a).slice(0,420);x.n++;const t=day();
+  if(r===0){x.b=0;x.d=t+1;x.l=(x.l||0)+1;}else if(r===1){x.b=0;x.d=t+1;}else{if(x.d==null||x.d<=t||x.b<0)x.b=Math.min(4,x.b+1);x.d=t+IV[x.b];}
+  S[k]=x;const ks=Object.keys(S);if(ks.length>1400)ks.sort((p,q)=>S[q].d-S[p].d).slice(0,ks.length-1300).forEach(p=>delete S[p]);ls.s(K,S);try{parent.__rcRefresh&&parent.__rcRefresh()}catch(e){}}
+const all=()=>ls.g(K,{}),due=c=>{const S=all(),t=day();return Object.values(S).filter(x=>x.d<=t&&(!c||x.c===c)).sort((a,b)=>a.b-b.b||a.d-b.d)};
+return {ls,day,strip,ch,key,mark,all,due};
+})();</script>
+<style>.qz #rail{display:none}.qz#app{grid-template-columns:0 minmax(0,1fr) 430px}@media(max-width:1080px){.qz#app{grid-template-columns:0 minmax(0,1fr) 370px}}@media(max-width:800px){.qz#app{grid-template:46px 32dvh auto minmax(0,1fr)/minmax(0,1fr);grid-template-areas:"top" "stage" "strip" "pane"}}.qs{margin:20px 0 6px;font-size:15px;color:var(--mute)}.qs b{display:inline-grid;place-items:center;width:24px;height:24px;margin-right:6px;border-radius:50%;background:var(--bone);color:#1b1210;font-size:14px}.qz .opts button{border-color:#55494a}.qz .opts .pk{border-color:var(--bone);background:#3a2f2f;color:#fff}.qz .opts .ok{border-color:#5fd3a0;background:#17382c;color:#dff7ea}.qz .opts .no{border-color:#ff9a86;background:#43211d;color:#ffe3dc}.qz #pane sub{font-size:.72em;line-height:0}.emb #app:not(.racing):not(.home){margin-top:-52px;height:calc(100% + 52px);background:#0c0a0b}@media(max-width:800px){.emb #app:not(.racing):not(.home){margin-top:-46px;height:calc(100% + 46px)}}.emb #torace{display:none}.lk3{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin:12px 0 18px}.lk3 span{font-size:15px;color:var(--mute)}.lk3 .btn{min-height:40px;padding:6px 14px;font-size:15px;line-height:1.35;text-align:left}.orb .tp3{font-size:13px;color:#9fd8ff;margin-top:2px}.emb header{display:none!important}.emb .lt.racing{--bg:#F5F7FB!important;--pane:#fff!important;--card:#fff!important;--line:#E3E8F0!important;--ink:#0F1B2D!important;--mute:#52607A!important;--pill:#EBF0F7!important;--bone:#0B4F86!important;--bn:#0B4F86!important}.emb,.emb body{background:#F5F7FB}.emb .lt.racing .cd{border:0;border-radius:20px;box-shadow:0 0 0 1px rgba(15,27,45,.045),0 1px 2px rgba(15,27,45,.05),0 14px 30px -22px rgba(15,27,45,.36);transition:transform .18s}.emb .lt.racing .cd:hover{transform:translateY(-2px)}.emb .lt.racing .rl.nx{border:0;display:grid;gap:10px}.emb .lt.racing .rl.nx li{border:0}.emb .lt.racing .rl.nx li>button{border:0;border-radius:18px;background:#fff;padding:14px 18px;box-shadow:0 0 0 1px rgba(15,27,45,.045),0 14px 30px -22px rgba(15,27,45,.36)}.emb .home#app{grid-template:minmax(0,1fr)/minmax(0,1fr)!important;grid-template-areas:"stage"!important}</style></head>
 <body>
 <style>
 #app{height:100%;display:grid;grid-template:52px minmax(0,1fr) auto/84px minmax(0,1fr) 430px;grid-template-areas:"top top top" "rail stage pane" "rail strip pane"}
@@ -44,7 +58,7 @@ claude-share{--claude-height:32px;--claude-background:#2a2122;--claude-color:#f5
 #sub b,#sub i{font:inherit;color:inherit}#rope text.k{paint-order:stroke;stroke:#151112;stroke-width:4px;stroke-linejoin:round}
 </style>
 <div id="app" class="home">
-<header><button id="logo" aria-label="กลับหน้าแรก">Dive</button><p id="sub"></p><span class="sp"></span><claude-share></claude-share><span id="ver">V.25 ธ.ค. 21:18</span></header>
+<header><button id="logo" aria-label="กลับหน้าแรก">Dive</button><p id="sub"></p><span class="sp"></span><claude-share></claude-share><span id="ver">V.25 ธ.ค. 21:58</span></header>
 <nav id="rail" aria-label="สถานี"></nav>
 
 <style>

@@ -230,6 +230,7 @@ aside.index .ts{display:block;font-size:12.5px;color:var(--muted);line-height:1.
 @media (max-width:480px){.pbody{padding:16px}.phead{padding:14px 16px}.pfoot{padding:12px 16px}}
 .lab{grid-template-columns:minmax(0,1fr)}.lab>*{min-width:0}
 </style>
+<script>(function(){var F={"ม้ามมีหน้าที่ใด":[["กรองเลือดและทำลายเม็ดเลือดแดงเก่า","กรองเลือดและทำลายเม็ดเลือดแดงเก่า","กรองน้ำเหลืองและสร้าง lymphocyte ที่ขาหนีบ","สร้างและคัดเลือก T cell ให้เจริญเต็มที่","สร้าง bile และกำจัดยาในเลือด"]]};window.FXA=function(B){window.__B=B;(B||[]).forEach(function(b){if(!b||!b.o)return;var q=String(b.q).replace(/<[^>]+>/g,'');if(!F[q])return;var N=function(s){return String(s).replace(/<[^>]+>/g,'').replace(/\s*\([^)]*\)/g,'').replace(/\s+/g,'')},c=b.o[b.a||0],f=F[q].filter(function(f){return c===f[0]||c===f[1]})[0]||F[q].filter(function(f){return N(c)===N(f[0])})[0];if(!f)return;var d=f.slice(2,5),a=b.a||0;b.o=b.o.map(function(x,i){return i===a?f[1]:d.shift()});if(f[5])b.e=f[5]})};})();</script>
 <script src="../skin.js"></script>
 </head>
 <body>
@@ -747,7 +748,7 @@ C.lab=function(host){
 (function(){
 "use strict";
 const C=window.CH;if(!C)return;
-const VER="V.25 ธ.ค. 21:18";
+const VER="V.25 ธ.ค. 21:58";
 const $=(s,r)=>(r||document).querySelector(s),$$=(s,r)=>[...(r||document).querySelectorAll(s)];
 const ls={get(k){try{return localStorage.getItem(k)}catch(e){return null}},set(k,v){try{localStorage.setItem(k,v)}catch(e){}}};
 const esc=t=>String(t).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));

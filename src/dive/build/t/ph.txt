@@ -83,8 +83,15 @@ Type A=ขึ้นกับขนาด|คาดเดาได้|type B ค�
 Synergism=1 + 1 > 2|แปลว่า|additive คือเท่ากับ 2 พอดี
 Potentiation=0 + 1 > 1|แปลว่า|ตัวหนึ่งไม่มีฤทธิ์เอง
 Isotretinoin · warfarin · valproate>ทารกพิการ|เสี่ยง|รวม thalidomide และ ACEI ด้วย
-~1 ยาจับ receptor แล้วสัญญาณมี 4 แบบ เร็วช้าต่างกัน|ใช้นานๆ ยังเหมือนเดิมไหม?
-~2 ไม่ receptor ปรับจำนวน และเกิด ADR ได้ 2 แบบ|ให้ยาคู่กันล่ะ?
+4|Potency, efficacy และ antagonist|EC₅₀ บอกว่าใช้ยาน้อยแค่ไหน Emax บอกว่าได้ผลสูงสุดแค่ไหน|เปิดก๊อกนิดเดียวน้ำก็ไหลคือ potency น้ำแรงสุดได้แค่ไหนคือ efficacy|ใช้ตอบ naloxone, buprenorphine และ β-blocker
+EC₅₀ ต่ำ>Potency สูง||ใช้ยาน้อยกว่าได้ผลเท่ากัน
+Emax สูง>Efficacy สูง||ได้ผลสูงสุดมากกว่า
+Competitive antagonist>EC₅₀ เพิ่ม||Emax เท่าเดิม เพิ่ม agonist ก็ชนะได้
+Noncompetitive antagonist x>Emax|ลด|เพิ่ม agonist เท่าไรก็ไม่ถึงเดิม
+Therapeutic index แคบ>ต้องตรวจระดับยา||warfarin, digoxin, lithium
+~1 ยาจับ receptor แล้วสัญญาณมี 4 แบบ เร็วช้าต่างกัน|จับแล้วได้ผลแค่ไหน?
+~4 ดู EC₅₀ กับ Emax และดูว่ามี antagonist มาแย่งไหม|ใช้นานๆ ยังเหมือนเดิมไหม?
+~2 ไม่เหมือนเดิม receptor ปรับจำนวน และเกิด ADR ได้ 2 แบบ|ให้ยาคู่กันล่ะ?
 ~3 อาจเสริม บวก หรือเพิ่มฤทธิ์กัน|แก่น?
 !จำว่า receptor <b>ปรับตัวสวนทางกับยาเสมอ</b>
 =ph06

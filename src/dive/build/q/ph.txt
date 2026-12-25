@@ -62,10 +62,10 @@
 =ph05
 1|Insulin receptor ส่งสัญญาณแบบใด|Tyrosine kinase|G protein|Ligand-gated channel|Nuclear receptor|เติม phosphate ที่ tyrosine ของตัวเองก่อน
 1|Benzodiazepine ออกฤทธิ์ที่ GABA-A อย่างไร|เพิ่มความถี่ของการเปิด channel|เพิ่มระยะเวลาเปิด channel|เปิด channel แทน GABA|ปิด Cl⁻ channel|barbiturate เพิ่มระยะเวลาเปิด จึงอันตรายกว่า
-1|Partial agonist ให้พร้อม full agonist จะเกิดอะไรขึ้น|ฤทธิ์รวมลดลง|ฤทธิ์รวมเพิ่มเป็นสองเท่า|ไม่มีผลต่อกัน|receptor ถูกทำลาย|แย่งที่จับแต่กระตุ้นได้ไม่เต็มที่ เช่น buprenorphine
-1|Competitive antagonist ทำให้กราฟ dose-response ของ agonist เป็นอย่างไร|เลื่อนขวา Emax เท่าเดิม|เลื่อนซ้าย Emax เท่าเดิม|Emax ลด EC₅₀ เท่าเดิม|หายไปทั้งกราฟ|เพิ่ม agonist ก็ชนะได้
-1|Noncompetitive antagonist มีผลอย่างไร|Emax ลดลง|Emax เท่าเดิม|EC₅₀ ลดลง|Potency เพิ่มขึ้น|เพิ่ม agonist เท่าไรก็ไม่ถึงเดิม
-1|ยา A มี EC₅₀ 1 mg ยา B 10 mg แต่ Emax เท่ากัน ข้อใดถูก|A มี potency สูงกว่า|A มี efficacy สูงกว่า|B มี potency สูงกว่า|B ปลอดภัยกว่าเสมอ|potency ดูที่ EC₅₀ efficacy ดูที่ Emax
+4|Partial agonist ให้พร้อม full agonist จะเกิดอะไรขึ้น|ฤทธิ์รวมลดลง|ฤทธิ์รวมเพิ่มเป็นสองเท่า|ไม่มีผลต่อกัน|receptor ถูกทำลาย|แย่งที่จับแต่กระตุ้นได้ไม่เต็มที่ เช่น buprenorphine
+4|Competitive antagonist ทำให้กราฟ dose-response ของ agonist เป็นอย่างไร|เลื่อนขวา Emax เท่าเดิม|เลื่อนซ้าย Emax เท่าเดิม|Emax ลด EC₅₀ เท่าเดิม|หายไปทั้งกราฟ|เพิ่ม agonist ก็ชนะได้
+4|Noncompetitive antagonist มีผลอย่างไร|Emax ลดลง|Emax เท่าเดิม|EC₅₀ ลดลง|Potency เพิ่มขึ้น|เพิ่ม agonist เท่าไรก็ไม่ถึงเดิม
+4|ยา A มี EC₅₀ 1 mg ยา B 10 mg แต่ Emax เท่ากัน ข้อใดถูก|A มี potency สูงกว่า|A มี efficacy สูงกว่า|B มี potency สูงกว่า|B ปลอดภัยกว่าเสมอ|potency ดูที่ EC₅₀ efficacy ดูที่ Emax
 2|ใช้ ephedrine ซ้ำในเวลาสั้นแล้วฤทธิ์หมดเร็ว เรียกว่าอะไร|Tachyphylaxis|Dependence|Idiosyncrasy|Rebound|สาร NE ที่เก็บไว้ถูกปล่อยจนหมด
 2|หยุด clonidine ทันที เสี่ยงต่ออะไร|ความดันสูงฉับพลัน|ความดันต่ำค้าง|น้ำตาลต่ำ|หลับลึก|ต้องค่อยๆ ลดขนาด
 2|ฟันเหลืองในเด็กจาก tetracycline จัดเป็น ADR ที่เกี่ยวกับอะไร|การสะสมในกระดูกและฟัน|การแพ้ผ่าน IgE|การถอนยา|การกลายพันธุ์|จับ Ca²⁺ จึงเลี่ยงในเด็กต่ำกว่า 8 ปีและหญิงตั้งครรภ์
@@ -74,6 +74,16 @@
 3|Naloxone แก้ฤทธิ์ morphine เป็น antagonism แบบใด|Pharmacologic|Chemical|Physiologic|Pharmacokinetic|แย่ง μ-receptor ตรงๆ
 3|Protamine แก้ heparin เป็น antagonism แบบใด|Chemical|Pharmacologic|Physiologic|Competitive|ประจุบวกจับประจุลบของ heparin
 3|Epinephrine แก้ฤทธิ์ histamine ในภาวะ anaphylaxis เป็นแบบใด|Physiologic antagonism|Competitive antagonism|Chemical antagonism|Inverse agonism|คนละ receptor แต่ผลตรงข้ามกัน
+4|Kd ของยาบอกอะไร|ความเข้มข้นที่ยาจับ receptor ครึ่งหนึ่ง|ความเข้มข้นที่ได้ผลครึ่งหนึ่งของ Emax|ขนาดยาที่ได้ผลในคนครึ่งหนึ่ง|ความเข้มข้นที่ยาถูกขับครึ่งหนึ่ง|Kd ดูการจับ EC₅₀ ดูผล ED₅₀ ดูในประชากร
+4|ยา C มี EC₅₀ 5 nM Emax 40% ยา D มี EC₅₀ 50 nM Emax 100% ข้อใดถูก|C มี potency สูงกว่า D มี efficacy สูงกว่า|C มี potency และ efficacy สูงกว่า|D มี potency สูงกว่า C มี efficacy สูงกว่า|D มี potency และ efficacy สูงกว่า|EC₅₀ ต่ำคือ potency สูง Emax สูงคือ efficacy สูง สองค่านี้แยกจากกัน
+4|ยาที่จับ receptor แล้วกดฤทธิ์ที่มีอยู่เองให้ต่ำลงกว่าเดิม เรียกว่าอะไร|Inverse agonist|Partial agonist|Neutral antagonist|Allosteric activator|neutral antagonist แค่กันตัวอื่น ไม่ได้กดฤทธิ์พื้นฐาน
+4|Agonist มี EC₅₀ 20 nM เมื่อให้ competitive antagonist 30 nM ที่มี K<sub>B</sub> 10 nM EC₅₀ ใหม่เป็นเท่าใด|80 nM|60 nM|50 nM|23 nM|dose ratio = 1 + 30/10 = 4 จึงได้ 20 × 4
+4|Phenoxybenzamine ใช้ก่อนผ่าตัด pheochromocytoma ได้ดีกว่า competitive antagonist เพราะอะไร|จับ α receptor ถาวร catecholamine มากก็แย่งคืนไม่ได้|จับ α receptor หลวมกว่า จึงหยุดฤทธิ์ได้เร็ว|ยับยั้งการสร้าง catecholamine ในต่อมหมวกไต|เพิ่ม EC₅₀ ของ catecholamine โดย Emax เท่าเดิม|irreversible antagonist ลด Emax ส่วน competitive แค่เลื่อนกราฟไปทางขวา
+4|เนื้อเยื่อที่มี spare receptor มาก เมื่อให้ irreversible antagonist ขนาดน้อย จะเห็นอะไรก่อน|EC₅₀ เพิ่ม โดย Emax ยังเท่าเดิม|Emax ลด โดย EC₅₀ เท่าเดิม|EC₅₀ ลด โดย Emax ยังเท่าเดิม|Emax และ EC₅₀ ลดพร้อมกัน|receptor สำรองยังชดเชยได้ จนเหลือไม่พอ Emax จึงลด
+4|ยา E มี TD₅₀ 200 mg และ ED₅₀ 40 mg therapeutic index เท่ากับเท่าใด|5|0.2|160|8|TI = TD₅₀/ED₅₀ = 200/40 ค่าน้อยแปลว่าช่วงปลอดภัยแคบ
+4|ยากลุ่มใดต่อไปนี้มี therapeutic index แคบทุกตัว|Digoxin, lithium, warfarin|Amoxicillin, digoxin, loratadine|Lithium, paracetamol, omeprazole|Warfarin, cetirizine, amoxicillin|จึงต้องตรวจระดับยาหรือ INR
+4|Flumazenil แย่งจับที่ benzodiazepine site ของ GABA-A กราฟของ benzodiazepine จะเป็นอย่างไร|เลื่อนขวา เพราะแย่งที่เดียวกันและย้อนกลับได้|เลื่อนซ้าย เพราะเพิ่ม affinity ของ GABA|Emax ลด เพราะปิด site แบบถาวร|ไม่เลื่อน เพราะจับที่ GABA site|จึงใช้แก้พิษ benzodiazepine ได้ แต่เสี่ยงชักในคนที่ใช้ประจำ
+4|Potency ของยามีผลต่อการใช้จริงในข้อใดมากที่สุด|ขนาดยาต่อเม็ดที่ต้องกิน|ผลสูงสุดที่ยาทำได้|ความรุนแรงของการแพ้ยา|โอกาสที่ยาจะผ่าน placenta|ผลสูงสุดขึ้นกับ efficacy ซึ่งสำคัญกว่าเวลาเลือกยา
 =ph06
 1|Lamivudine ออกฤทธิ์กับ HIV และไวรัสใดด้วย|HBV|HCV|HSV|Influenza|ผู้ติดเชื้อร่วมหยุดยาแล้วตับอักเสบกำเริบได้
 1|NNRTI ต่างจาก NRTI อย่างไร|ไม่ต้องถูกเติม phosphate|ต้องเข้าไปต่อในสาย DNA|ยับยั้ง protease|ออกฤทธิ์นอก cell|จับ allosteric site ของ reverse transcriptase
