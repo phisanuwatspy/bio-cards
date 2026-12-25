@@ -70,7 +70,7 @@ html.dv-l,html.dv-l body{background:#F5F7FB!important}
 .dv-l body .chcards button,.dv-l body a.chcard{border:0;border-radius:18px;background:#F5F7FB;box-shadow:none;transition:background .18s}.dv-l body .chcards button:hover{background:var(--tint)}
 .dv-l body .phead,.dv-l body .pfoot{border-color:#EDF1F7}
 /* ไฮไลต์คำ: ขีดใต้นุ่ม อ่านต่อเนื่อง */
-.dv-l body mark.hk{background:linear-gradient(transparent 62%,rgba(255,206,58,.55) 62%,rgba(255,206,58,.55) 94%,transparent 94%);border-radius:0;padding:0 .05em}
+.dv-l body mark.hk{background:linear-gradient(#FFE79A,#FFE79A) center/100% 86% no-repeat;border-radius:0;padding:0 .1em;margin:0 .03em;-webkit-box-decoration-break:clone;box-decoration-break:clone}
 /* แผนที่ */
 .dv-l body .seg,.dv-l body .mode{border-color:transparent;background:#E9EEF6;border-radius:14px;padding:4px}.dv-l body :is(.seg,.mode) button{border-radius:11px}
 /* ฉากเปิดบทมีชื่ออยู่แล้ว ไม่ต้องมีป้ายชื่อทับซ้ำ */
