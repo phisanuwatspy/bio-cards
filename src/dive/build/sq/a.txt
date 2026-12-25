@@ -1,0 +1,238 @@
+=ap01|สิ่งนี้อยู่หมวดไหน
+มากใน ICF|K⁺, phosphate และ protein อยู่ใน cell เป็นหลัก|K⁺; Phosphate; Protein⁻; Mg²⁺
+มากใน ECF|Na⁺ และ Cl⁻ อยู่นอก cell เป็นหลัก|Na⁺; Cl⁻; HCO₃⁻; Ca²⁺ แบบ free
+Negative feedback|ผลลัพธ์ย้อนกลับไปลดตัวกระตุ้น ค่าจึงกลับมาปกติ|หนาวแล้วสั่น; น้ำตาลสูงแล้ว insulin หลั่ง; Baroreceptor reflex; Ca²⁺ ต่ำแล้ว PTH หลั่ง
+Positive feedback|ผลลัพธ์ย้อนกลับไปเพิ่มตัวกระตุ้น จนเหตุการณ์จบ|มดลูกบีบตัวตอนคลอด; Blood clotting; LH surge ก่อนไข่ตก; Na⁺ เข้า cell ในขาขึ้นของ AP
+=ap02|งานนี้เป็นของ organelle ไหน
+Mitochondria|สร้าง ATP และมี DNA ของตัวเองจากแม่|สร้าง ATP; Cristae; DNA วงกลม 37 genes; Citric acid cycle
+Lysosome|ถุงย่อย pH 5.0|Acid hydrolase; Autophagy; pH ข้างใน 5.0; ย่อยเชื้อที่กลืนเข้ามา
+Peroxisome|ใช้ O₂ แต่ไม่สร้าง ATP|Catalase; สลาย H₂O₂; β-oxidation ของ very long chain FA
+Rough ER|มี ribosome เกาะ สร้าง protein ส่งออก|สร้าง secretory protein; มี ribosome เกาะผิว; ใส่ signal peptide เข้า lumen
+Smooth ER|ไม่มี ribosome สร้าง lipid และเก็บ Ca²⁺|สร้าง steroid; CYP450 เปลี่ยนแปลงยา; เก็บ Ca²⁺ ใน muscle
+Golgi|คัดแยก ติดป้าย และส่งต่อ|ติดป้าย mannose-6-phosphate; Trans face; คัดแยกและบรรจุ vesicle
+=ap03|สารนี้ผ่านเยื่อหุ้มแบบไหน
+Simple diffusion|ผ่าน bilayer เอง ไม่ใช้ protein|O₂; CO₂; Ethanol; Steroid hormone
+Facilitated diffusion|ใช้ protein แต่ไม่ใช้พลังงาน|Glucose ผ่าน GLUT1; Glucose ผ่าน GLUT4; K⁺ ผ่าน leak channel; น้ำผ่าน aquaporin
+Primary active|ใช้ ATP โดยตรง|Na⁺/K⁺ ATPase; H⁺/K⁺ ATPase; SERCA; P-glycoprotein
+Secondary active|ใช้แรงจาก gradient ของ Na⁺|Glucose ผ่าน SGLT1; Na⁺/Ca²⁺ exchanger; NKCC2; Na⁺/H⁺ exchanger
+Vesicular transport|ขนเป็นถุง|การหลั่ง neurotransmitter; LDL เข้า cell; Phagocytosis; Transcytosis ของ IgA
+=ap04|ตัวรับหรือสัญญาณนี้เป็นแบบไหน
+Ion channel|เร็วสุด เปิดช่องทันที|Nicotinic ACh; GABA-A; NMDA; 5-HT₃
+GPCR · Gs|เพิ่ม cAMP|β₁; β₂; H₂; Glucagon receptor
+GPCR · Gi|ลด cAMP|M₂; α₂; D₂; μ-opioid
+GPCR · Gq|เพิ่ม IP₃, DAG และ Ca²⁺|M₃; α₁; H₁; AT₁
+Tyrosine kinase|เติม phosphate ที่ tyrosine|Insulin receptor; EGF receptor; IGF-1 receptor
+Nuclear receptor|คุมการสร้าง mRNA จึงช้า|Cortisol; Thyroid hormone; Vitamin D; Estrogen
+=ap05|เปลี่ยนแบบนี้ Eₘ จะเป็นอย่างไร
+Depolarize|ลบน้อยลง เข้าใกล้ threshold|K⁺ นอก cell สูง; เปิด Na⁺ channel; เปิด Ca²⁺ channel; ปิด K⁺ leak channel; หยุด Na⁺/K⁺ ATPase นาน ๆ
+Hyperpolarize|ลบมากขึ้น ห่างจาก threshold|K⁺ นอก cell ต่ำ; เปิด K⁺ channel เพิ่ม; ปิดทาง Na⁺ ที่รั่ว; Cl⁻ ไหลเข้า cell
+E ของ ion|ค่าที่ ion ตัวเดียวสมดุล หาด้วย Nernst|−61.5/z · log([in]/[out]); ใช้กับ ion ทีละชนิด; ค่าที่แรงเคมีเท่ากับแรงไฟฟ้า
+Eₘ จริง|รวมทุก ion ตามที่ผ่านเยื่อได้ หาด้วย GHK|ใช้ permeability ร่วมคำนวณ; ใกล้ E_K มากที่สุดตอนพัก; คิด K⁺, Na⁺, Cl⁻ พร้อมกัน
+=ap06|เหตุการณ์นี้อยู่ช่วงไหนของ AP
+Depolarization|Na⁺ เข้า|Voltage-gated Na⁺ channel เปิด; Eₘ พุ่งเข้าหา E_Na; Positive feedback; ถูกปิดด้วย tetrodotoxin
+Repolarization|K⁺ ออก|Na⁺ channel inactivate; Voltage-gated K⁺ channel เปิดเต็มที่; Eₘ ลงจากยอด
+After-hyperpolarization|K⁺ channel ปิดช้า|Eₘ ลบกว่า RMP; Relative refractory period; K⁺ channel ยังไม่ปิดสนิท
+Local potential|ขนาดตามแรงกระตุ้น|Graded; รวมกันได้ (summation); จางลงตามระยะทาง; ไม่มี refractory period
+=ap07|สารหรือเหตุการณ์นี้อยู่ตรงไหนของ NMJ
+Presynaptic|ปลายประสาทปล่อย ACh|Voltage-gated Ca²⁺ channel; SNARE; Botulinum toxin; Lambert–Eaton syndrome
+Synaptic cleft|ช่องที่ ACh ถูกสลาย|Acetylcholinesterase; Neostigmine; Organophosphate; ACh แตกเป็น choline
+Postsynaptic|motor end plate รับ ACh|Nicotinic receptor; Curare; Myasthenia gravis; End plate potential
+=ap08|หน้าที่นี้เป็นของส่วนไหน
+Cerebrum|คิด สั่ง รับความรู้สึก|Precentral gyrus; Broca's area; Corpus callosum; Occipital lobe
+Diencephalon|thalamus และ hypothalamus|สถานีส่งต่อความรู้สึก; ศูนย์คุมอุณหภูมิ; Pineal gland; คุม pituitary
+Brainstem|คุมชีวิตพื้นฐาน|ศูนย์หายใจ; CN IX–XII; Substantia nigra; ศูนย์อาเจียน
+Cerebellum|ความแม่นและการทรงตัว|Purkinje cell; Vermis; แก้การเคลื่อนไหวให้แม่น; เสียแล้วเดินเซ
+Spinal cord|ทางผ่านและ reflex|Ventral horn; Cauda equina; Stretch reflex; 31 คู่ของเส้นประสาท
+=ap09|สิ่งนี้อยู่หมวดไหน
+MCA|เลี้ยงด้านข้างของสมอง|แขนและหน้าอ่อนแรงมากกว่าขา; Broca's area; เส้นที่ stroke บ่อยที่สุด
+ACA|เลี้ยงด้านในส่วนหน้า|ขาอ่อนแรงมากกว่าแขน; Frontal lobe ด้านใน
+PCA|เลี้ยง occipital lobe|Homonymous hemianopia; Visual cortex
+CSF|สร้างที่ choroid plexus|สร้างราว 500 mL ต่อวัน; ดูดกลับที่ arachnoid villi; ผ่าน cerebral aqueduct
+ไม่มี BBB|เป็น circumventricular organ|Area postrema; Posterior pituitary; Median eminence; Capillary แบบ fenestrated
+=ap10|receptor นี้ให้ผลแบบไหน
+Sympathetic|สู้หรือหนี|รูม่านตาขยาย; หลอดลมขยาย; HR เร็วขึ้น; เหงื่อออก; Glycogenolysis
+Parasympathetic|พักและย่อย|รูม่านตาหด; น้ำลายใสมาก; ลำไส้บีบตัว; HR ช้าลง; กระเพาะปัสสาวะบีบ
+ยับยั้งใน CNS|ทำให้ neuron ถูกกระตุ้นยาก|GABA; Glycine; เปิด Cl⁻ channel
+กระตุ้นใน CNS|ทำให้ neuron ถูกกระตุ้นง่าย|Glutamate; NMDA; AMPA; Aspartate
+=ap11|reflex นี้อยู่หมวดไหน
+Stretch reflex|ตรวจความยาว มัดเดิมหด|Muscle spindle; Ia fiber; Knee jerk; Monosynaptic
+Golgi tendon reflex|ตรวจแรงตึง มัดเดิมคลาย|Ib fiber; Autogenic inhibition; กันเอ็นขาด; มี inhibitory interneuron
+Withdrawal reflex|หนีสิ่งที่เจ็บ|เหยียบตะปูแล้วยกขา; Aδ และ C fiber; Polysynaptic; Flexor หด
+UMN lesion|เสียการคุมจากสมอง|Hyperreflexia; Spasticity; Babinski sign; Clonus
+LMN lesion|เสียเส้นที่ไปกล้ามเนื้อ|Hyporeflexia; Fasciculation; Flaccid paralysis; ลีบมากและเร็ว
+=ap12|ลักษณะนี้อยู่ช่วงไหน
+ตื่น|สมองทำงานเร็ว|Beta wave; Alpha wave ตอนหลับตา; Orexin สูง; Locus coeruleus ทำงานมาก
+NREM ตื้น|เริ่มหลับ|Sleep spindle; K complex; Theta wave; ราว 50% ของการนอน
+NREM ลึก|พักร่างกาย|Delta wave; GH หลั่งมาก; ปลุกยากที่สุด; Sleepwalking
+REM|ฝัน สมองตื่นแต่กล้ามเนื้ออ่อน|ฝันเป็นเรื่องราว; ไม่มี muscle tone; ACh ทำงาน; ตากลอกเร็ว
+=ap13|เสียแล้วเป็นแบบนี้ เสียที่ lobe ไหน
+Frontal|สั่งและวางแผน|พูดไม่คล่องแต่ฟังรู้เรื่อง; ยับยั้งชั่งใจไม่ได้; Area 4; แขนขาอ่อนแรงฝั่งตรงข้าม
+Parietal|รับสัมผัสและตำแหน่ง|Hemineglect; Astereognosis; Area 3, 1, 2; แต่งตัวเองไม่ถูกแม้มีแรง
+Temporal|ฟัง เข้าใจ จำ|พูดคล่องแต่ไม่มีความหมาย; Area 41, 42; จำเรื่องใหม่ไม่ได้; Prosopagnosia
+Occipital|มองเห็น|Area 17; Cortical blindness; เห็นภาพแต่ลานสายตาหาย
+=ap14|หน้าที่นี้เป็นของ nucleus ไหน
+Lateral hypothalamus|หิวและกระหาย|เสียแล้วไม่กินจนผอม; กระตุ้นแล้วกินไม่หยุด; Orexin neuron
+Ventromedial|อิ่ม|Satiety center; เสียแล้วกินจนอ้วน
+Supraoptic / PVN|สร้าง hormone ของ posterior pituitary|ADH; Oxytocin; เสียแล้วเป็น diabetes insipidus
+Suprachiasmatic|นาฬิกาของร่างกาย|Circadian rhythm; รับแสงจาก retina โดยตรง; เสียแล้วเวลานอนรวน
+Amygdala|กลัวและโกรธ|Fear conditioning; เสียแล้วสงบผิดปกติ; ประเมินภัย
+Hippocampus|สร้างความจำใหม่|Long-term potentiation; เสียแล้วจำเรื่องใหม่ไม่ได้; ฝ่อก่อนใน Alzheimer
+=ap15|ตัวรับหรือเส้นทางนี้อยู่หมวดไหน
+Rapidly adapting|ตอบตอนเริ่มและตอนเลิก|Pacinian corpuscle; Meissner corpuscle; Vibration; แตะเบา ๆ ที่กำลังเคลื่อน
+Slowly adapting|ตอบตลอดที่ยังกดอยู่|Merkel disk; Ruffini ending; กดค้าง; Joint position
+Dorsal column|สัมผัสละเอียด ข้ามที่ medulla|Two-point discrimination; Proprioception; Fasciculus gracilis; Aβ fiber
+Spinothalamic|ปวดและอุณหภูมิ ข้ามที่ spinal cord|Pain; Temperature; Aδ และ C fiber; Substance P
+=ap16|อาการหรือเส้นทางนี้เป็นของระบบไหน
+Pyramidal|สั่งการเคลื่อนไหวละเอียด|Corticospinal tract; ข้ามที่ medulla; นิ้วมือทำงานละเอียด; Babinski sign เมื่อเสีย
+Basal ganglia|เริ่มและคุมปริมาณการเคลื่อนไหว|Resting tremor; Chorea; Hemiballismus; Dopamine จาก substantia nigra
+Cerebellum|ความแม่นและจังหวะ|Intention tremor; Ataxia; Dysdiadochokinesia; Past-pointing
+=ap17|โครงสร้างหรืออาการนี้อยู่หมวดไหน
+Conductive hearing loss|เสียงเข้าไปไม่ถึงหูชั้นใน|ขี้หูอุด; Otosclerosis; แก้วหูทะลุ; BC > AC
+Sensorineural hearing loss|หูชั้นในหรือเส้นประสาทเสีย|Aminoglycoside; Presbycusis; เสียงดังทำลาย hair cell; Acoustic neuroma
+Semicircular canal|รับการหมุน|Cupula; Endolymph; หมุนศีรษะ; Crista ampullaris
+Utricle / saccule|รับการเอียงและเส้นตรง|Otolith; Macula; ลิฟต์ขึ้นลง; รถออกตัว
+=ap18|สิ่งนี้เป็นของการรับกลิ่นหรือรส
+กลิ่น|รับโดย bipolar neuron แท้|CN I; Golf; Cribriform plate; ไม่ผ่าน thalamus ก่อนถึง cortex
+รส · ผ่าน ion channel|ion เข้า cell โดยตรง|เค็ม; เปรี้ยว; ENaC; H⁺
+รส · ผ่าน GPCR|ใช้ gustducin และ IP₃|หวาน; ขม; Umami; T1R2/T1R3
+เส้นประสาทของรส|CN VII, IX, X|Chorda tympani; ลิ้น 2/3 หน้า; ลิ้น 1/3 หลัง; Epiglottis
+=ap19|สิ่งนี้เป็นของ rod, cone หรือสายตาแบบไหน
+Rod|เห็นในที่มืด|Rhodopsin; Scotopic vision; ขาดวิตามิน A แล้วเสียก่อน; ไม่เห็นสี
+Cone|เห็นสีและรายละเอียด|Fovea; Photopic vision; Color blindness; สีแดง เขียว น้ำเงิน
+Myopia|ภาพตกหน้า retina|ลูกตายาวเกิน; ใช้เลนส์เว้า; มองไกลไม่ชัด
+Hyperopia|ภาพตกหลัง retina|ลูกตาสั้นเกิน; ใช้เลนส์นูน; มองใกล้ไม่ชัดในคนอายุน้อย
+Presbyopia|เลนส์แข็งตามอายุ|เริ่มราวอายุ 40 ปี; Accommodation ลดลง
+=ap20|hormone นี้เป็นกลุ่มเคมีไหน
+Peptide|ละลายน้ำ จับ receptor ที่ membrane|Insulin; ADH; PTH; GH; Glucagon
+Steroid|จาก cholesterol เข้า cell ได้|Cortisol; Aldosterone; Estrogen; Testosterone
+Amine · แบบ catecholamine|จาก tyrosine จับ receptor ที่ membrane|Epinephrine; Norepinephrine; Dopamine
+Thyroid hormone|จาก tyrosine แต่จับ nuclear receptor|T₃; T₄; เก็บกับ thyroglobulin; จับ TBG ในเลือด
+=ap21|hormone นี้มาจากที่ไหน
+Hypothalamus|สั่ง anterior pituitary|TRH; CRH; GnRH; GHRH; Somatostatin
+Anterior pituitary|สร้างเองที่ต่อมใต้สมอง|ACTH; TSH; LH; Prolactin; GH
+Posterior pituitary|เก็บและหลั่ง แต่ไม่ได้สร้างเอง|ADH; Oxytocin; Herring bodies
+ปลายทาง|ต่อมหรืออวัยวะที่ถูกสั่ง|Cortisol; T₄; IGF-1; Estrogen
+=ap22|อาการหรือผลนี้เป็นของภาวะไหน
+Hyperthyroid|metabolism สูง|ใจสั่น; น้ำหนักลดแม้กินมาก; ทนร้อนไม่ได้; Graves' disease; ท้องเสีย
+Hypothyroid|metabolism ต่ำ|ทนหนาวไม่ได้; ท้องผูก; Myxedema; Hashimoto thyroiditis; น้ำหนักขึ้น
+ยับยั้งการสร้าง T₄|ปิด TPO หรือ iodide|Methimazole; PTU; Wolff–Chaikoff effect; Perchlorate
+=ap23|hormone หรือภาวะนี้เป็นของชั้นไหน
+Zona glomerulosa|เกลือ|Aldosterone; กระตุ้นโดย angiotensin II; Conn syndrome; เก็บ Na⁺ ขับ K⁺
+Zona fasciculata|น้ำตาล|Cortisol; กระตุ้นโดย ACTH; Cushing syndrome; Gluconeogenesis
+Zona reticularis|เพศ|DHEA; Androgen
+Adrenal medulla|ฉุกเฉิน|Epinephrine; Chromaffin cell; Pheochromocytoma; PNMT
+=ap24|ผลนี้เกิดจาก hormone ตัวไหน
+Insulin|เก็บ|GLUT4 ไปที่ membrane; สร้าง glycogen; K⁺ เข้า cell; β cell; ยับยั้ง hormone-sensitive lipase
+Glucagon|ปล่อย|α cell; Glycogenolysis ที่ตับ; สร้าง ketone; เพิ่ม cAMP ที่ตับ
+Somatostatin|เบรก|δ cell; กดทั้ง insulin และ glucagon
+Incretin|จากลำไส้ เสริม insulin|GLP-1; GIP; K และ L cell; ถูก DPP-4 สลาย
+=ap25|ผลนี้เกิดจาก hormone ตัวไหน
+PTH|Ca²⁺ ขึ้น PO₄ ลง|ขับ PO₄ ทางไต; Chief cell; กระตุ้น 1α-hydroxylase; สลายกระดูก
+Calcitriol|Ca²⁺ และ PO₄ ขึ้นทั้งคู่|ดูดซึมที่ลำไส้; Calbindin; ขาดแล้วเป็น rickets; VDR
+Calcitonin|Ca²⁺ ลง|C cell; ยับยั้ง osteoclast โดยตรง; หลั่งเมื่อ Ca²⁺ สูง
+=ap26|สิ่งนี้เป็นของ cell ไหน
+Osteoblast|สร้างกระดูก|สร้าง osteoid; Alkaline phosphatase; Osteocalcin; สร้าง RANKL
+Osteoclast|สลายกระดูก|Multinucleated; Cathepsin K; มาจาก monocyte; ถูกยับยั้งโดย bisphosphonate
+Osteocyte|อยู่ใน lacuna คอยรับแรง|อยู่ใน lacuna; Canaliculi; Sclerostin; รับรู้แรงกด
+Chondrocyte|กระดูกอ่อน|Growth plate; Type II collagen; อยู่ใน cartilage
+=ap27|ข้อต่อนี้เป็นชนิดไหน
+Hinge|งอเหยียดแกนเดียว|ข้อศอก; ข้อเข่า; ข้อนิ้ว (interphalangeal)
+Ball and socket|หมุนได้รอบ|ข้อไหล่; ข้อสะโพก
+Pivot|หมุนรอบแกน|Atlantoaxial; Proximal radioulnar
+Saddle|นิ้วโป้ง|CMC ของนิ้วโป้ง
+Condyloid|2 แกน|MCP; Radiocarpal
+Cartilaginous|ยึดด้วยกระดูกอ่อน|Pubic symphysis; Intervertebral disc; Epiphyseal plate
+Fibrous|แทบไม่ขยับ|Suture; Gomphosis; Syndesmosis
+=ap28|ลักษณะนี้เป็นของกล้ามเนื้อไหน
+Skeletal|สั่งได้ มี troponin|หลาย nucleus; Motor end plate; DHP receptor ดึง RyR โดยตรง; Tetanus ได้
+Cardiac|เต้นเอง มี intercalated disc|Intercalated disc; Ca²⁺-induced Ca²⁺ release; Plateau; Tetanus ไม่ได้
+Smooth|ไม่มี sarcomere|Calmodulin; MLCK; Dense body; Caveolae
+Type I fiber|แดง ช้า ทน|Mitochondria มาก; Myoglobin มาก; วิ่งมาราธอน
+Type IIb fiber|ขาว เร็ว ล้าง่าย|Glycolysis เป็นหลัก; วิ่ง 100 เมตร; Glycogen มาก
+=ap29|factor หรือยานี้อยู่ทางไหน
+Intrinsic|ดูด้วย aPTT|Factor XII; Factor XI; Factor IX; Factor VIII; Hemophilia A
+Extrinsic|ดูด้วย PT|Factor VII; Tissue factor; ใช้ติดตาม warfarin (INR)
+Common|ทางร่วม|Factor X; Factor V; Prothrombin; Fibrinogen
+Fibrinolysis|ละลายลิ่ม|Plasmin; tPA; D-dimer
+Platelet plug|เกล็ดเลือดอุดก่อน|vWF; GPIIb/IIIa; Thromboxane A₂; ADP
+=sy01|เนื้อเยื่อหรือโครงสร้างนี้อยู่หมวดไหน
+Simple epithelium|ชั้นเดียว เน้นแลกเปลี่ยนหรือดูดซึม|ถุงลมปอด; ผนังด้านในหลอดเลือด; ลำไส้เล็ก; ท่อไต
+Stratified epithelium|หลายชั้น เน้นทนการเสียดสี|ผิวหนัง; หลอดอาหาร; ช่องคลอด
+Connective tissue|ยึดและรองรับ|เอ็น; เลือด; ไขมัน; กระดูก
+Epidermis|ไม่มีหลอดเลือด|Keratinocyte; Melanocyte; Langerhans cell; Stratum corneum
+Dermis|มีหลอดเลือดและต่อม|Collagen; Sweat gland; Hair follicle; Meissner corpuscle
+=sy02|สิ่งนี้เป็นช่วงไหน
+Phase 0|depolarize|Na⁺ เข้า cell ventricle; Ca²⁺ เข้า cell ที่ node; Lidocaine ออกฤทธิ์ช่วงนี้; ความชันลดด้วย class I
+Phase 2|plateau|Ca²⁺ เข้าสมดุลกับ K⁺ ออก; ตรงกับ ST segment; ไม่มีใน SA node
+Phase 3|repolarize|K⁺ ออก; ตรงกับ T wave; Amiodarone ยืดช่วงนี้; ยาวแล้ว QT ยาว
+Phase 4|พัก หรือเต้นเองที่ node|Funny current; Pacemaker potential; β-blocker ลดความชัน
+P wave / PR|atrium และ AV node|Atrium depolarize; ยาวในหัวใจบล็อกระดับ 1; ปกติ 0.12–0.20 วินาที
+=sy03|สิ่งนี้เปลี่ยนอะไร
+Preload เพิ่ม|เลือดกลับหัวใจมากขึ้น|ให้น้ำเกลือ; นอนยกขา; ไตวายมีน้ำเกิน; HR ช้าลงเติมเลือดได้นาน
+Preload ลด|เลือดกลับหัวใจน้อยลง|Nitroglycerin; เสียเลือด; Furosemide; ยืนนาน
+Afterload เพิ่ม|บีบสู้แรงมากขึ้น|Aortic stenosis; ความดันสูง; Phenylephrine
+Contractility เพิ่ม|บีบแรงขึ้นที่ปริมาตรเดิม|Digoxin; Dobutamine; Sympathetic กระตุ้น β₁
+Contractility ลด|บีบอ่อนลง|กล้ามเนื้อหัวใจตาย; Verapamil; β-blocker
+=sy04|ผู้ป่วยหรือสารนี้อยู่หมวดไหน
+Vasoconstrictor|หลอดเลือดหด|Endothelin-1; Angiotensin II; Norepinephrine ที่ α₁; Thromboxane A₂
+Vasodilator|หลอดเลือดขยาย|Nitric oxide; Prostacyclin; Bradykinin; ANP
+Hypovolemic shock|ปริมาตรลด|เสียเลือดมาก; ไฟไหม้รุนแรง; ท้องเสียหนัก
+Cardiogenic shock|ปั๊มพัง|MI ขนาดใหญ่; Myocarditis
+Distributive shock|หลอดเลือดขยาย|Sepsis; Anaphylaxis; บาดเจ็บไขสันหลัง
+Obstructive shock|มีของขวาง|Cardiac tamponade; Tension pneumothorax; Massive PE
+=sy05|โรคหรือค่านี้อยู่หมวดไหน
+Obstructive|ลมออกยาก FEV₁/FVC ต่ำ|Asthma; COPD; FEV₁/FVC < 0.7; Emphysema
+Restrictive|ปอดขยายยาก TLC ต่ำ|Pulmonary fibrosis; โรคอ้วนมาก; Scoliosis; TLC ลด
+หายใจเข้า|ใช้แรงเสมอ|Diaphragm หด; External intercostal; Intrapleural pressure ลบมากขึ้น
+หายใจออกแรง|ใช้กล้ามเนื้อช่วย|Internal intercostal; Abdominal muscle; ไอ
+วัดด้วย spirometer ไม่ได้|มี RV รวมอยู่|RV; FRC; TLC
+=sy06|เปลี่ยนแบบนี้ เส้นโค้ง Hb–O₂ จะเป็นอย่างไร
+เลื่อนขวา|ปล่อย O₂ ง่าย|CO₂ สูง; H⁺ สูง; ไข้; 2,3-BPG สูง; กล้ามเนื้อออกกำลัง
+เลื่อนซ้าย|จับ O₂ แน่น|Carbon monoxide; HbF; อุณหภูมิต่ำ; Alkalosis
+Central chemoreceptor|รับ H⁺ จาก CO₂ ที่ผ่านเข้าสมอง|อยู่ที่ medulla; ตอบต่อ CO₂ เป็นหลัก; H⁺ ใน CSF
+Peripheral chemoreceptor|รับ O₂ ต่ำ|Carotid body; Aortic body; PaO₂ ต่ำกว่า 60 mmHg
+=sy07|สิ่งนี้อยู่หมวดไหน
+Peristalsis|ดันไปข้างหน้า|บีบหลังก้อนอาหาร คลายด้านหน้า; Myenteric plexus คุมเป็นหลัก; กลืนแล้วไล่ลงหลอดอาหาร
+Segmentation|คลุกอยู่กับที่|บีบเป็นปล้อง; เพิ่มการสัมผัสผนังลำไส้
+MMC|ทำความสะอาดตอนท้องว่าง|Motilin; เกิดทุก 90–120 นาทีตอนอดอาหาร; Erythromycin กระตุ้น
+Achalasia|LES ไม่ยอมคลาย|Inhibitory neuron หาย; Bird's beak; กลืนลำบากทั้งน้ำและอาหาร
+GERD|LES หลวม|แสบกลางอก; Barrett's esophagus; แย่ลงเมื่อนอนราบ
+=sy08|สารนี้มาจาก cell หรืออวัยวะไหน
+Parietal cell|กรดและ intrinsic factor|HCl; Intrinsic factor; H⁺/K⁺ ATPase
+Chief cell|pepsinogen|Pepsinogen; Gastric lipase
+Enteroendocrine cell|hormone ของทางเดินอาหาร|Gastrin; CCK; Secretin; GIP
+ตับอ่อน|น้ำย่อยและด่าง|Trypsinogen; Pancreatic lipase; HCO₃⁻; Amylase ในลำไส้เล็ก
+Brush border|ย่อยขั้นสุดท้าย|Lactase; Sucrase; Enterokinase; Maltase
+=sy09|ผลเลือดหรือภาวะนี้เป็นแบบไหน
+Hepatocellular|cell ตับแตก|ALT สูงมาก; ไวรัสตับอักเสบ; Paracetamol เกินขนาด; AST สูงกว่า ALT 2 เท่าในแอลกอฮอล์
+Cholestatic|ท่อน้ำดีอุด|ALP สูง; GGT สูง; อุจจาระสีซีด; ปัสสาวะสีเข้มจาก conjugated bilirubin
+Hemolytic|RBC แตกมาก|Unconjugated bilirubin สูง; G6PD deficiency; Haptoglobin ต่ำ
+ตับสร้างไม่ไหว|หน้าที่ตับลด|Albumin ต่ำ; INR ยาว; Ammonia สูง
+=sy10|อย่างนี้ทำให้ GFR เป็นอย่างไร หรือเป็นโรคกลุ่มไหน
+GFR เพิ่ม|แรงกรองเพิ่ม|Afferent ขยาย; Efferent หดเล็กน้อย; Prostaglandin; Plasma protein ต่ำ
+GFR ลด|แรงกรองลด|NSAIDs; ACE inhibitor; Afferent หด; นิ่วอุดท่อไต
+Nephrotic|protein รั่วมาก|Protein > 3.5 g/วัน; บวมทั้งตัว; ไขมันในเลือดสูง; Foamy urine
+Nephritic|อักเสบ มีเลือด|RBC cast; ความดันสูง; ปัสสาวะสีโคล่า; Post-streptococcal
+=sy11|ยาหรือ hormone นี้ทำงานที่ส่วนไหนของท่อไต
+Proximal tubule|ดูดกลับมากที่สุด|SGLT2 inhibitor; Acetazolamide; ดูด glucose กลับ; ดูด HCO₃⁻ กลับ
+Thick ascending limb|NKCC2 ไม่ให้น้ำผ่าน|Furosemide; NKCC2; ทำให้เสีย Ca²⁺
+Distal tubule|NCC|Hydrochlorothiazide; NCC; เก็บ Ca²⁺ ไว้
+Collecting duct|ปรับละเอียด|Spironolactone; ADH; Amiloride; Aquaporin-2; Aldosterone
+=sy12|ผู้ป่วยนี้เป็นกรดด่างแบบไหน
+Metabolic acidosis · gap กว้าง|มีกรดเพิ่ม|DKA; Lactic acidosis; Methanol; Salicylate ระยะหลัง; ไตวายระยะท้าย
+Metabolic acidosis · gap ปกติ|เสีย HCO₃⁻|ท้องเสีย; Renal tubular acidosis; Acetazolamide
+Metabolic alkalosis|เสียกรด|อาเจียนมาก; Furosemide; Conn syndrome
+Respiratory acidosis|CO₂ คั่ง|Opioid เกินขนาด; COPD กำเริบ; Myasthenic crisis
+Respiratory alkalosis|หายใจเร็ว CO₂ ออกมาก|Panic attack; ขึ้นที่สูง; PE ระยะแรก
+=sy13|สิ่งนี้เป็นของ cell หรือต่อมไหน
+Leydig cell|LH สั่ง|Testosterone; รับ LH; อยู่นอก seminiferous tubule
+Sertoli cell|FSH สั่ง|Inhibin; ABP; Blood–testis barrier; รับ FSH
+Seminal vesicle|น้ำเลี้ยงส่วนใหญ่|Fructose; ราว 60–70% ของ semen; Prostaglandin
+Prostate|น้ำหล่อเลี้ยงสีขาว|PSA; DHT ทำให้โต; Citrate และ zinc
+Epididymis|เก็บและฝึกว่าย|อสุจิสุกและเริ่มว่ายได้; ที่เก็บอสุจิ
+=sy14|เหตุการณ์นี้อยู่ช่วงไหน
+Follicular phase|ก่อนไข่ตก|Estrogen ค่อย ๆ สูง; เยื่อบุมดลูกหนาขึ้น (proliferative); ความยาวไม่แน่นอน; FSH เลือก follicle
+Ovulation|ไข่ตก|LH surge; Estrogen สูงนานเกิด positive feedback; มูกใสยืดได้มาก
+Luteal phase|หลังไข่ตก|Corpus luteum; Progesterone สูง; อุณหภูมิกายขึ้นราว 0.5 °C; คงที่ 14 วัน
+Pregnancy|รกทำงาน|hCG; Syncytiotrophoblast; hPL; Estriol
+Lactation|ให้นม|Prolactin สร้างน้ำนม; Oxytocin บีบน้ำนม; Bromocriptine ยับยั้ง

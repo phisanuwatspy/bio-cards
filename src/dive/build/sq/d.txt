@@ -1,0 +1,204 @@
+=bt01|cell หรือสารนี้อยู่หมวดไหน
+Parenchyma|มีชีวิต ผนังบาง|ผนังบาง; เก็บแป้ง; สังเคราะห์แสงใน mesophyll
+Collenchyma|มีชีวิต ผนังหนาไม่เท่ากัน|ผนังหนาที่มุม; พยุงก้านใบอ่อน; เส้นเหนียวของขึ้นฉ่าย
+Sclerenchyma|ตายแล้ว มี lignin|Fiber; Stone cell; เปลือกแข็งของเมล็ด
+Xylem|ลำเลียงน้ำขึ้น|Vessel; Tracheid; ลำเลียงน้ำและแร่ธาตุ
+Phloem|ลำเลียงอาหาร|Sieve tube; Companion cell; ลำเลียง sucrose
+=bt02|พืชหรือลักษณะนี้อยู่หมวดไหน
+Rhizome|ลำต้นใต้ดินทอดนอน|ขิง; ขมิ้น; ไพล; ข่า
+Tuber|ลำต้นสะสมอาหาร มีตา|มันฝรั่ง
+Bulb|ใบซ้อนเก็บอาหาร|หอมแดง; กระเทียม
+Corm|ลำต้นตั้งตรงเก็บอาหาร|เผือก; แห้ว
+ราก|ไม่มีข้อและตา|มันเทศ; มันสำปะหลัง; แคร์รอต; โสม
+Monocot|ใบเลี้ยงเดี่ยว|เส้นใบขนาน; Vascular bundle กระจาย; รากฝอย
+=bt03|พืชนี้อยู่วงศ์ไหน
+Zingiberaceae|เหง้ามีน้ำมันหอมระเหย|ขิง; ขมิ้นชัน; กระวาน; ไพล
+Lamiaceae|ลำต้นเหลี่ยม ใบตรงข้าม|กะเพรา; โหระพา; สะระแหน่; หญ้าหนวดแมว
+Apiaceae|ช่อดอกแบบร่ม|ยี่หร่า; ผักชี; เทียนข้าวเปลือก; บัวบก
+Solanaceae|มี tropane หรือ capsaicin|พริก; ลำโพง; ยาสูบ; มะเขือเทศ
+Fabaceae|ผลเป็นฝัก|มะขามแขก; ชะเอมเทศ; ชุมเห็ดเทศ; ถั่วเหลือง
+Rutaceae|ใบมีต่อมน้ำมัน|มะกรูด; มะนาว; ส้ม
+=bt05|วิธีหรือสารนี้อยู่หมวดไหน
+สกัดแบบไม่ใช้ความร้อน|กับสารที่ไม่ทนร้อน|Maceration; Percolation; Supercritical CO₂
+สกัดแบบใช้ความร้อน|กับสารที่ทนร้อน|Soxhlet; Decoction; Reflux
+Shikimic acid pathway|ให้วงแหวน aromatic|Phenylpropanoid; Tryptophan; Coumarin; Lignin
+Acetate pathway|จาก acetyl-CoA|Anthraquinone; Fatty acid
+Mevalonate / MEP|ให้หน่วย isoprene|Terpenoid; Steroid; Artemisinin
+=bt06|พืชหรือลักษณะนี้เป็น glycoside กลุ่มไหน
+Cardiac glycoside|บีบหัวใจ|Digitalis; Oleandrin จากยี่โถ; Keller–Kiliani; ปิด Na⁺/K⁺ ATPase
+Anthraquinone|ระบาย|มะขามแขก; Aloin; Borntrager test; ชุมเห็ดเทศ
+Saponin|เป็นฟอง|โสม; ชะเอมเทศ; Hemolysis; เขย่าแล้วเป็นฟอง
+Cyanogenic|ปล่อย HCN|Amygdalin; มันสำปะหลังดิบ; Picrate paper
+Glucosinolate|กลิ่นฉุน|มัสตาร์ด; Sinigrin
+=bt07|สารหรือพืชนี้อยู่กลุ่มไหน
+Flavonoid|C6–C3–C6|Quercetin; Rutin; Silymarin; Shinoda test
+Tannin|จับ protein ฝาด|Gallic acid; เปลือกมังคุดฝาดสมาน; ทำให้ gelatin ตกตะกอน; FeCl₃ น้ำเงินดำ
+Coumarin|lactone เรืองแสง|Psoralen; Dicoumarol; เรืองแสงใต้ UV
+Curcuminoid|สีเหลืองส้ม|ขมิ้นชัน; เปลี่ยนเป็นสีแดงในด่าง
+Lignan|C6–C3 สองหน่วย|Podophyllotoxin; Sesamin จากงา
+=bt08|alkaloid นี้อยู่กลุ่มไหน
+Tropane|ornithine|Atropine; Scopolamine; Cocaine; Vitali–Morin
+Isoquinoline|tyrosine|Morphine; Berberine; Codeine; Papaverine
+Indole|tryptophan|Vincristine; Reserpine; Strychnine; Physostigmine
+Quinoline|ต้านมาลาเรียและมะเร็ง|Quinine; Quinidine; Camptothecin
+Purine|xanthine|Caffeine; Theophylline; Theobromine
+Protoalkaloid|N ไม่อยู่ในวงแหวน|Ephedrine; Mescaline
+=bt09|สิ่งนี้อยู่กลุ่มไหน
+Monoterpene|C10 ระเหยง่าย|Menthol; Limonene; Camphor; 1,8-Cineole
+Sesquiterpene|C15|Artemisinin; Zingiberene; Bisabolol
+Phenylpropanoid|มีวงแหวน aromatic|Eugenol จากกานพลู; Cinnamaldehyde จากอบเชย; Anethole จากโป๊ยกั๊ก
+Diterpene / resin|C20 ไม่ระเหย|Andrographolide; Paclitaxel; Rosin จากยางสน
+Oleo-gum-resin|น้ำมัน + gum + resin|มดยอบ; มหาหิงคุ์
+=bt10|สารนี้อยู่กลุ่มไหน
+Gum|ไหลออกเมื่อพืชบาดเจ็บ|Acacia; Tragacanth; Karaya
+Mucilage|เมือกปกติของพืช|เม็ดแมงลัก; Psyllium; กระเจี๊ยบเขียว
+Seaweed polysaccharide|จากสาหร่าย|Agar; Carrageenan; Alginate
+Fixed oil|เหลวที่อุณหภูมิห้อง ไม่ระเหย|น้ำมันมะกอก; น้ำมันละหุ่ง; น้ำมันงา
+Fat|แข็งที่อุณหภูมิห้อง|Theobroma oil; Lard
+Wax|ester ของ alcohol สายยาว|Beeswax; Carnauba wax; Spermaceti
+=bt04|การตรวจหรือการปลอมปนนี้อยู่หมวดไหน
+ตรวจความสะอาด|ดิน ทราย สิ่งแปลกปลอม|Acid-insoluble ash; Foreign matter; Total ash
+ตรวจความชื้น|กันขึ้นรา|Loss on drying; Karl Fischer; Azeotropic distillation
+ตรวจคุณสมบัติของสาร|บอกคุณภาพ|Swelling index; Foaming index; Bitterness value; Extractive value
+การปลอมปน|ของไม่แท้|Substitution; Admixture; Sophistication
+=bt16|เทคนิคหรือสารนี้อยู่หมวดไหน
+หาโครงสร้าง|บอกว่าอะตอมต่อกันอย่างไร|HSQC; COSY; DEPT-135; HMBC
+หา 3 มิติ|รูปร่างในอวกาศ|X-ray crystallography; NOESY
+ยาจากทะเล|สัตว์และจุลินทรีย์ทะเล|Ziconotide; Trabectedin; Eribulin; Cytarabine
+มาตรฐาน GxP|ระบบคุณภาพ|GAP; GMP; GLP; GCP
+=bt12|ยานี้มีต้นทางจากไหน
+พืช|สมุนไพรต้นแบบ|Digoxin; Morphine; Quinine; Paclitaxel; Artemisinin; Metformin
+รา|เชื้อราสร้าง|Penicillin G; Lovastatin; Cyclosporine
+Streptomyces|แบคทีเรียในดิน|Streptomycin; Doxorubicin; Tetracycline; Amphotericin B
+สัตว์|พิษและ hormone|Captopril จากพิษงู; Exenatide จาก Gila monster; Hirudin จากปลิง
+=bt11|สมุนไพรนี้ใช้กับอาการไหน
+ทางเดินหายใจ|หวัด เจ็บคอ ไอ|ฟ้าทะลายโจร; มะขามป้อม; มะแว้ง
+ท้องอืด คลื่นไส้|ขับลม|ขมิ้นชัน; ขิง; กะเพรา
+ท้องผูก|anthraquinone|มะขามแขก; ชุมเห็ดเทศ
+ทาปวดเมื่อย|ใช้ภายนอก|ไพล; พริก
+ผิวหนังและแผล|ใช้ภายนอก|พญายอ; บัวบก; ว่านหางจระเข้
+ขับปัสสาวะ|ระวัง K⁺ สูง|หญ้าหนวดแมว; กระเจี๊ยบแดง
+=bt13|สิ่งนี้อยู่หมวดไหน
+ตรีผลา|ผล 3 อย่าง|สมอไทย; สมอพิเภก; มะขามป้อม
+ตรีกฏุก|รสร้อน 3 อย่าง|พริกไทย; ดีปลี; ขิงแห้ง
+เบญจโลกวิเชียร|ราก 5 อย่าง แก้ไข้|ชิงชี่; ย่านาง; คนทา; ท้าวยายม่อม; มะเดื่อชุมพร
+รสยา 9|รสและสรรพคุณ|ฝาด ชอบสมาน; หวาน ซึมซาบไปตามเนื้อ; หอมเย็น บำรุงหัวใจ
+รสยาประธาน|3 รส|เย็น แก้ไข้; ร้อน แก้ลม; สุขุม แก้โลหิต
+=bt14|ตำรับนี้ใช้กับอาการไหน
+ท้องอืด จุกเสียด|ขับลมในท้อง|ยาธาตุอบเชย; ยาธาตุบรรจบ; ยาประสะกะเพรา
+ลมวิงเวียน|ยาหอม|ยาหอมนวโกฐ; ยาหอมเทพจิตร
+ไข้|เลี่ยงเมื่อสงสัยไข้เลือดออก|ยาจันทน์ลีลา; ยาห้าราก; ยาเขียวหอม
+สตรี|ระดูและหลังคลอด|ยาประสะไพล; ยาปลูกไฟธาตุ
+ปวดเมื่อย|กล้ามเนื้อ|ยาสหัศธารา; เถาวัลย์เปรียง
+ไอ|ขับเสมหะ|ยาอำมฤควาที; ยาประสะมะแว้ง
+=bt15|ลักษณะนี้เป็นของสารไหน
+THC|จับ CB₁ ในสมอง|ทำให้เมา; ลดคลื่นไส้จากเคมีบำบัด; เพิ่มความอยากอาหาร
+CBD|ไม่เมา|ใช้ในโรคลมชักบางชนิด; ปิด CYP2C19; ทำให้ระดับ clobazam สูง
+Mitragynine|กระท่อม|Partial agonist ที่ μ-opioid; Rubiaceae; ขนาดต่ำกระตุ้น ขนาดสูงกด
+Psilocybin|เห็ด|กระตุ้น 5-HT₂A; เห็ดขี้ควาย
+Cocaine|ใบ coca|ปิดการเก็บกลับ DA และ NE; เป็นยาชาได้ด้วย
+=an02|หน่วยหรือสูตรนี้คืออะไร
+Molarity|mol ต่อ L ของสารละลาย|mol/L; เปลี่ยนตามอุณหภูมิ; เตรียมด้วย volumetric flask
+Molality|mol ต่อ kg ของตัวทำละลาย|mol/kg; ไม่เปลี่ยนตามอุณหภูมิ; ใช้กับ colligative property
+Normality|equivalent ต่อ L|eq/L; H₂SO₄ 1 M ได้ค่า 2; KMnO₄ 1 M ในกรดได้ค่า 5
+ppm|ส่วนในล้านส่วน|mg/L ในน้ำ; µg/g; ใช้กับโลหะหนัก
+% w/v|g ต่อ 100 mL|NaCl 0.9 g ใน 100 mL; Dextrose 5 g ใน 100 mL
+=an03|สารหรือสถานการณ์นี้อยู่หมวดไหน
+Primary standard สำหรับกรด|ใช้หาความเข้มข้นของกรด|Na₂CO₃; Tris (THAM)
+Primary standard สำหรับด่าง|ใช้หาความเข้มข้นของด่าง|KHP; Benzoic acid
+pH ที่ equivalence > 7|กรดอ่อนกับด่างแก่|Acetic acid กับ NaOH; ใช้ phenolphthalein
+pH ที่ equivalence < 7|ด่างอ่อนกับกรดแก่|NH₃ กับ HCl; ใช้ methyl red
+Back titration|เติมเกินแล้วไทเทรตที่เหลือ|Aspirin; ZnO; สารที่ละลายช้า
+Nonaqueous titration|ใช้ตัวทำละลายไม่ใช่น้ำ|Perchloric acid; Glacial acetic acid; Mercuric acetate
+=an04|สิ่งนี้อยู่ titration แบบไหน
+Complexometry|EDTA จับโลหะ|EDTA; Eriochrome black T; หา Ca²⁺ และ Mg²⁺; pH 10 buffer
+Permanganometry|KMnO₄ เป็น self-indicator|KMnO₄; สีชมพูจาง ๆ ที่จุดยุติ; ทำในกรด H₂SO₄
+Iodometry / iodimetry|ใช้ I₂ และน้ำแป้ง|Sodium thiosulfate; Starch; หา vitamin C
+Argentometry|AgNO₃ ตกตะกอน|Volhard; Fajans; Mohr; หา Cl⁻
+Diazotization|primary aromatic amine|NaNO₂ ในกรดเย็น; Sulfonamide; Starch-iodide paper; Procaine
+=an14|สิ่งนี้ทำให้ละลายมากขึ้นหรือน้อยลง
+ละลายมากขึ้น|Ksp เท่าเดิม แต่ ion ถูกดึงออก|เกิด complex กับ ion; ยากรดอ่อนใน pH สูง; ยาด่างอ่อนใน pH ต่ำ; ลดขนาดอนุภาคแล้วละลายเร็วขึ้น
+ละลายน้อยลง|ion ร่วมมากขึ้น|Common ion effect; ยากรดอ่อนใน pH ต่ำ; เติม AgNO₃ ลงใน AgCl
+ตกตะกอน|Q เกิน Ksp|Q > Ksp; ผสม Ca²⁺ กับ PO₄³⁻ เข้มข้น; ผสม ceftriaxone กับ Ca²⁺
+ขั้นของ SPE|เรียงตามลำดับ|Condition; Load; Wash; Elute
+=an13|electrode หรือเทคนิคนี้อยู่หมวดไหน
+Reference electrode|ศักย์คงที่|Ag/AgCl; SCE; SHE
+Indicator electrode|ศักย์เปลี่ยนตาม ion|Glass electrode; Ion-selective electrode; Pt electrode
+วัดศักย์|กระแสเกือบเป็นศูนย์|Potentiometry; pH meter; Nernst equation
+วัดกระแส|คุมศักย์|Voltammetry; Amperometry; Karl Fischer แบบ dead-stop
+วัดประจุหรือการนำ|ประจุรวมหรือความนำ|Coulometry; Conductometry
+=an05|การตรวจนี้ตอบคำถามไหน
+Identification|เป็นตัวไหน|IR เทียบ reference; Rf ตรงกับ standard; Retention time ตรงกัน
+Assay|มีเท่าไร|HPLC หาปริมาณ; Titration; 90.0–110.0% ของฉลาก
+Limit test|ปนได้ไม่เกินเท่าไร|AgNO₃ กับ chloride; Gutzeit กับ arsenic; Heavy metal กับ sulfide
+Performance test|ยาออกจากเม็ดได้ดีไหม|Dissolution; Disintegration; Content uniformity
+Residual solvent|ตัวทำละลายตกค้าง|Benzene; Ethanol; Headspace GC
+=an06|สิ่งนี้อยู่หมวดไหน
+Red shift (bathochromic)|λmax ยาวขึ้น|เพิ่มพันธะคู่สลับ; เติม OH ที่วง aromatic; Phenol ในด่าง
+Blue shift (hypsochromic)|λmax สั้นลง|ตัด conjugation; Aniline ในกรด
+แหล่งแสง|ให้แสง|Deuterium lamp; Tungsten lamp; Xenon lamp
+Cuvette ช่วง UV|ไม่ดูด UV|Quartz
+ผิดจาก Beer's law|กราฟไม่ตรง|ความเข้มข้นสูงเกิน; Stray light; สารรวมตัวกันเอง
+=an07|ยอด IR นี้อยู่ช่วงไหน
+3,700–2,500 cm⁻¹|พันธะกับ H|O–H ของ alcohol; N–H ของ amine; C–H; O–H ของ COOH ที่กว้างมาก
+2,300–2,100 cm⁻¹|พันธะสาม|C≡N; C≡C
+1,800–1,650 cm⁻¹|C=O|Ester; Ketone; Amide; Aldehyde
+1,650–1,450 cm⁻¹|C=C|วง aromatic; Alkene
+ต่ำกว่า 1,500 cm⁻¹|fingerprint|ใช้เทียบเหมือนลายนิ้วมือ; C–O; C–Cl
+=an08|สิ่งนี้เป็นของ NMR หรือ MS
+¹H-NMR|ดูไฮโดรเจน|Chemical shift; Integration; Splitting n+1; D₂O exchange
+¹³C-NMR|ดูคาร์บอน|DEPT; ช่วง 0–220 ppm; C=O ที่ราว 170–210 ppm
+MS · แตกมาก|hard ionization|EI; Base peak; ใช้ต่อกับ GC
+MS · แตกน้อย|soft ionization|ESI; MALDI; ใช้ต่อกับ LC; ใช้กับ protein
+แปลผล MS|อ่านมวล|Nitrogen rule; M+2 ของ Cl อัตรา 3:1; Molecular ion
+=an09|สิ่งนี้เป็นของเทคนิคไหน
+Fluorescence|ดูดแล้วคายแสง|Quenching; Quinine; Inner filter effect; ตรวจที่มุม 90°
+AAS|อะตอมสถานะพื้นดูดแสง|Hollow cathode lamp; Graphite furnace; หา Pb และ Cd
+Flame photometry|อะตอมคายแสง|Na⁺ และ K⁺ ในเลือด; Lithium; ไม่ต้องใช้ lamp
+Polarimetry|บิดระนาบแสง|Specific rotation; Sucrose; สาร chiral
+Refractometry|ดัชนีหักเห|น้ำมัน; องศา Brix; ขึ้นกับอุณหภูมิ
+=an10|สิ่งนี้อยู่ chromatography แบบไหน
+Normal phase|เฟสอยู่กับที่มีขั้ว|Silica; Hexane; สารไม่มีขั้วออกก่อน
+Reversed phase|เฟสอยู่กับที่ไม่มีขั้ว|C18; Methanol กับน้ำ; สารมีขั้วออกก่อน
+Size exclusion|แยกตามขนาด|โมเลกุลใหญ่ออกก่อน; Sephadex
+Ion exchange|แยกตามประจุ|Sulfonic acid resin; ปรับ pH หรือเกลือเพื่อชะ
+Affinity|จับจำเพาะ|Protein A จับ IgG; His-tag กับ Ni²⁺
+=an11|detector หรือเทคนิค GC นี้เหมาะกับอะไร
+FID|สารที่มี C–H|Hydrocarbon; ใช้ H₂ กับอากาศ; ไม่เห็นน้ำ
+TCD|ได้ทุกสารแต่ไวน้อย|วัดความนำความร้อน; ไม่ทำลายสาร; แก๊ส เช่น N₂ และ CO₂
+ECD|สารที่มี halogen|ยาฆ่าแมลงกลุ่ม organochlorine; มี ⁶³Ni
+NPD|N และ P|Organophosphate; ยาที่มี N
+แก้ปัญหาตัวอย่าง|เตรียมก่อนฉีด|Headspace; Derivatization; Splitless
+=an12|สิ่งนี้แก้หรือบอกเรื่องไหน
+k|สารค้างนานแค่ไหน|(tR − t₀)/t₀; ปรับ % organic; ค่าที่ดี 1–10
+N|ประสิทธิภาพ column|16(tR/W)²; อนุภาคเล็กลง; Column ยาวขึ้น
+Rs|แยกขาดไหม|2ΔtR/(W₁ + W₂); ≥ 1.5 คือแยกถึงฐาน
+Tailing|ยอดหางยาว|Silanol; End-capped column; Triethylamine
+Detector|มองเห็นสาร|PDA; ELSD; Refractive index; Fluorescence
+=an17|สิ่งนี้เป็นของเทคนิคไหน
+SDS-PAGE|แยกตามขนาด|SDS ให้ประจุลบเท่ากัน; บอก MW ของ protein
+Isoelectric focusing|แยกตาม pI|หยุดเมื่อประจุรวมเป็นศูนย์; pH gradient
+Capillary electrophoresis|ประจุต่อขนาด|EOF; ใช้ตัวอย่างระดับ nL
+DSC|ความร้อน|Melting เป็น endothermic; Crystallization เป็น exothermic; Tg
+TGA|น้ำหนักหาย|บอกจำนวนน้ำใน hydrate; Solvent ที่ค้าง
+PXRD|โครงผลึก|Amorphous ให้เนินกว้าง; แยก polymorph
+=an01|คำนี้เป็นหัวข้อ validation ไหน
+Accuracy|ใกล้ค่าจริง|%Recovery; เติมสารรู้ปริมาณ (spike); 98–102%
+Precision|ใกล้กันเอง|%RSD; Repeatability; ทำซ้ำต่างวัน ต่างผู้วิเคราะห์
+Specificity|แยกจากสิ่งรบกวน|Forced degradation; Placebo ไม่รบกวน; Peak purity
+Sensitivity|ต่ำสุดเท่าไร|3.3σ/S; 10σ/S; Signal-to-noise 3:1
+Linearity|เป็นเส้นตรง|≥ 5 ความเข้มข้น; r²
+Robustness|เปลี่ยนนิดหน่อยแล้วยังได้ผลเดิม|ปรับ flow rate ± เล็กน้อย; เปลี่ยน pH ± 0.2
+=an15|สถานการณ์นี้ใช้หรือเรียกว่าอะไร
+t-test|เทียบค่าเฉลี่ย 2 กลุ่ม|วิธีใหม่เทียบวิธีเดิม; ก่อนและหลังในคนเดิม
+F-test|เทียบความแปรปรวน|s₁²/s₂²; เทียบ precision ของ 2 วิธี
+ANOVA|3 กลุ่มขึ้นไป|เทียบค่าเฉลี่ย 4 โรงงาน; ตามด้วย post hoc
+Q-test|ตัดค่าผิดปกติ|gap ÷ range; มี 1 ค่าห่างจากพวก
+Type I error|บอกว่าต่าง ทั้งที่ไม่ต่าง|α; False positive
+Type II error|บอกว่าไม่ต่าง ทั้งที่ต่าง|β; False negative; ตัวอย่างน้อยเกินไป
+=an16|ยานี้สลายแบบไหน หรือกันด้วยอะไร
+Hydrolysis|โดนน้ำ|Aspirin; Penicillin; Procaine; ทำเป็นผงแห้งผสมก่อนใช้
+Oxidation|โดน O₂|Vitamin C; Epinephrine; เติม N₂ แทนอากาศ; EDTA จับโลหะ
+Photolysis|โดนแสง|Nifedipine; Nitroprusside; ขวดสีชา
+Zero order|สลายคงที่|Suspension; t₉₀ = 0.1C₀/k; C = C₀ − kt
+First order|สลายเป็นสัดส่วน|t₉₀ = 0.105/k; t½ = 0.693/k; สารละลายใส

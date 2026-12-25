@@ -1,0 +1,130 @@
+=bc01|สิ่งนี้เป็นพันธะหรือสารแบบไหน
+กรดแก่|แตกตัวหมด|HCl; H₂SO₄; HNO₃
+กรดอ่อน|แตกตัวบางส่วน มี pKa|Acetic acid; H₂CO₃; H₂PO₄⁻; Lactic acid
+Structural isomer|ต่อกันคนละแบบ|Butane กับ isobutane; Ethanol กับ dimethyl ether; Glucose กับ fructose
+Stereoisomer|ต่อเหมือนกัน แต่จัดตัวต่างกัน|D- กับ L-glucose; cis- กับ trans-fat; R- กับ S-warfarin
+แรงอ่อน|แตกง่าย ไม่ใช่ covalent|Hydrogen bond; van der Waals; Hydrophobic interaction; Ionic interaction ในน้ำ
+=bc02|carbohydrate นี้อยู่กลุ่มไหน
+Monosaccharide|หน่วยเดียว|Glucose; Fructose; Galactose; Ribose
+Reducing disaccharide|ยังมี anomeric carbon ว่าง|Maltose; Lactose; Cellobiose
+Non-reducing disaccharide|anomeric carbon ถูกใช้หมด|Sucrose; Trehalose
+Storage polysaccharide|เก็บพลังงาน|Starch; Glycogen; Amylopectin; Inulin
+Structural polysaccharide|โครงสร้าง|Cellulose; Chitin; Peptidoglycan
+=bc03|lipid นี้อยู่กลุ่มไหน
+Saturated FA|ไม่มีพันธะคู่|Palmitic acid; Stearic acid; Lauric acid
+Omega-3|พันธะคู่ตัวแรกที่ C3 จากปลาย|α-Linolenic acid; EPA; DHA
+Omega-6|พันธะคู่ตัวแรกที่ C6 จากปลาย|Linoleic acid; Arachidonic acid
+Phospholipid|ส่วนประกอบเยื่อหุ้ม|Lecithin; Phosphatidylserine; Sphingomyelin; Cardiolipin
+Steroid|วงแหวน 4 วง|Cholesterol; Cortisol; Bile acid; Ergosterol
+=bc04|amino acid นี้อยู่กลุ่มไหน
+Nonpolar|ไม่ชอบน้ำ|Valine; Leucine; Isoleucine; Alanine
+Aromatic|มีวงแหวน ดูด UV 280 nm|Tryptophan; Tyrosine; Phenylalanine
+Basic|ประจุบวก|Lysine; Arginine; Histidine
+Acidic|ประจุลบ|Aspartate; Glutamate
+Polar ไม่มีประจุ|มี OH หรือ amide|Serine; Threonine; Asparagine; Glutamine
+=bc05|ลักษณะนี้เป็นของ inhibitor แบบไหน
+Competitive|แย่ง active site|Km เพิ่ม Vmax เท่าเดิม; Statin กับ HMG-CoA; Methanol กับ fomepizole; เพิ่ม [S] แล้วชนะได้
+Noncompetitive|จับคนละที่ได้ทั้งมีและไม่มี S|Km เท่าเดิม Vmax ลด; เส้น LB ตัดแกน x จุดเดิม; จับ allosteric site
+Uncompetitive|จับเฉพาะ ES|Km ลด Vmax ลด; เส้น LB ขนานกัน; จับ ES complex เท่านั้น
+Irreversible|จับ covalent|Aspirin กับ COX; Organophosphate กับ AChE; Penicillin กับ transpeptidase; Omeprazole
+=bc06|สิ่งนี้เป็นของ DNA หรือ RNA ชนิดไหน
+DNA|เก็บข้อมูล|Thymine; Deoxyribose; B-form double helix; ทนด่างได้ดีกว่า
+mRNA|ข้อความที่ไปแปล|5′ cap; Poly(A) tail; Codon
+tRNA|ขน amino acid|Anticodon; CCA ที่ปลาย 3′; Cloverleaf
+rRNA|โครงของ ribosome|มีมากที่สุดใน cell; Peptidyl transferase; 28S และ 18S
+miRNA / siRNA|ปิดการแปล|RISC; ยาว 21–23 nt; Dicer
+=bc08|คำนี้เป็นของ catabolism หรือ anabolism
+Catabolism|สลายได้พลังงาน|Glycolysis; β-oxidation; Glycogenolysis; ได้ NADH และ FADH₂
+Anabolism|สร้างใช้พลังงาน|Gluconeogenesis; Fatty acid synthesis; Glycogenesis; ใช้ NADPH
+Amphibolic|ใช้ทั้งสองทาง|Citric acid cycle
+ตัวพา electron|รับส่ง electron|NAD⁺; FAD; Coenzyme Q; Cytochrome c
+ตัวพาหมู่|ย้ายหมู่เคมี|Coenzyme A; Biotin; SAM; THF
+=bi07|ขั้นนี้เกิดที่ไหน
+Cytoplasm|นอก mitochondria|Glycolysis; Lactic fermentation; ได้ 2 pyruvate; สุทธิ 2 ATP
+Mitochondrial matrix|ข้างในสุด|Krebs cycle; Pyruvate oxidation; ปล่อย CO₂ ส่วนใหญ่; β-Oxidation
+Inner membrane|ขนส่ง electron|ETC; ATP synthase; Complex I; Cytochrome c oxidase
+Intermembrane space|ที่กักเก็บ H⁺|H⁺ เข้มข้นสูง; Cytochrome c; pH ต่ำกว่า matrix
+=bc09|enzyme นี้อยู่ทางไหน
+Glycolysis|glucose → pyruvate|Hexokinase; PFK-1; Pyruvate kinase; Aldolase
+Gluconeogenesis|สร้าง glucose ใหม่|Pyruvate carboxylase; PEPCK; Fructose-1,6-bisphosphatase; Glucose-6-phosphatase
+Glycogen synthesis|เก็บ|UDP-glucose; Branching enzyme; Glycogenin
+Glycogenolysis|ปล่อย|Glycogen phosphorylase; Debranching enzyme
+Pentose phosphate|ได้ NADPH|G6PD; Transketolase; ได้ ribose-5-phosphate
+=bc11|enzyme หรือสารนี้อยู่ทางไหน
+β-Oxidation|สลาย FA ใน mitochondria|Carnitine shuttle; CPT-1; Acyl-CoA dehydrogenase; ได้ acetyl-CoA
+FA synthesis|สร้าง FA ใน cytosol|Acetyl-CoA carboxylase; Malonyl-CoA; Fatty acid synthase; Citrate shuttle
+Ketogenesis|ตับสร้าง ketone|HMG-CoA lyase; β-Hydroxybutyrate; เกิดตอนอดอาหารนาน
+Cholesterol synthesis|เป้าของ statin|HMG-CoA reductase; Mevalonate; Squalene
+Lipoprotein|ขนไขมันในเลือด|ApoB-100; Chylomicron; LCAT; LDL
+=bc12|amino acid หรือสารนี้อยู่หมวดไหน
+Urea cycle|กำจัด NH₃|Carbamoyl phosphate synthetase I; Ornithine; Citrulline; Argininosuccinate
+Ketogenic ล้วน|สลายเป็น ketone อย่างเดียว|Leucine; Lysine
+ทั้ง glucogenic และ ketogenic|ได้ทั้งสองทาง|Phenylalanine; Tyrosine; Tryptophan; Isoleucine
+Glucogenic ล้วน|สร้าง glucose ได้|Alanine; Glutamine; Aspartate; Valine
+Transamination|ย้าย amino|ALT; AST; ใช้ PLP; α-Ketoglutarate รับ amino
+=bc13|สารหรือยานี้อยู่หมวดไหน
+Purine|2 วง|Adenine; Guanine; Hypoxanthine; สลายได้ uric acid
+Pyrimidine|1 วง|Cytosine; Uracil; Thymine; สลายได้ β-alanine
+ยับยั้งการสร้าง purine|กด purine|6-MP; Mycophenolate; Azathioprine
+ยับยั้งการสร้าง pyrimidine|กด pyrimidine|5-FU; Leflunomide
+ลด uric acid|รักษาเกาต์|Allopurinol; Febuxostat; Probenecid; Rasburicase
+=gx01|เหตุการณ์นี้เกิดตอนไหน
+อิ่ม|insulin นำ|Glycogenesis; Lipogenesis; สร้าง protein; GLUT4 ทำงาน; Glycolysis ที่ตับ
+อด 4–16 ชั่วโมง|glucagon เริ่มนำ|Glycogenolysis ที่ตับเป็นหลัก; Gluconeogenesis เริ่มเพิ่ม
+อดหลายวัน|ใช้ไขมัน|สมองใช้ ketone; Gluconeogenesis ที่ไตเพิ่ม; ประหยัด protein; β-Oxidation เป็นหลัก
+=gx02|โรคนี้อยู่กลุ่มไหน
+Glycogen storage|เก็บหรือปล่อย glycogen ผิด|Von Gierke; Pompe; McArdle; Cori disease
+Amino acid|สลาย amino acid ผิด|PKU; Alkaptonuria; Homocystinuria; Maple syrup urine disease
+Lysosomal lipid|sphingolipid สะสม|Tay–Sachs; Gaucher; Niemann–Pick; Fabry
+Heme|สร้างหรือสลาย heme ผิด|Porphyria; พิษตะกั่ว; Gilbert syndrome; Crigler–Najjar
+=bc14|ขาดแล้วเป็นแบบนี้ ขาดวิตามินหรือแร่ธาตุตัวไหน
+Vitamin A|มองเห็น|Night blindness; Xerophthalmia; Bitot spot
+Vitamin B₁|TPP|Beriberi; Wernicke encephalopathy
+Vitamin B₃|NAD⁺|Pellagra; Diarrhea, dermatitis, dementia
+Vitamin C|สร้าง collagen|Scurvy; เลือดออกตามไรฟัน; แผลหายช้า
+Vitamin D|ดูดซึม Ca²⁺|Rickets; Osteomalacia
+Vitamin K|factor II, VII, IX, X|เลือดออกในทารกแรกเกิด; PT ยาว
+Iodine|thyroid|Goiter; Cretinism
+=bc07|สิ่งนี้อยู่ขั้นไหน
+Replication|DNA → DNA|Helicase; Okazaki fragment; Primase; DNA ligase
+Transcription|DNA → RNA|RNA polymerase II; Promoter; TATA box; Sigma factor
+RNA processing|แต่ง mRNA|Spliceosome; 5′ cap; Poly(A) tail; ตัด intron
+Translation|RNA → protein|Ribosome; Anticodon; Release factor; AUG
+DNA repair|ซ่อม|แก้เบสที่จับคู่ผิดหลังจำลอง; Photolyase; Nucleotide excision
+=bi08|ยาหรือสารนี้ขัดขวางขั้นไหน
+Replication|DNA|Ciprofloxacin; Acyclovir; Doxorubicin
+Transcription|สร้าง RNA|Rifampicin; α-Amanitin; Actinomycin D
+Translation 30S|ribosome เล็ก|Doxycycline; Gentamicin
+Translation 50S|ribosome ใหญ่|Azithromycin; Chloramphenicol; Clindamycin; Linezolid
+=bi09|ความผิดปกติหรือคำนี้อยู่หมวดไหน
+จำนวน chromosome ผิด|เกินหรือขาดทั้งแท่ง|Down syndrome; Turner syndrome; Klinefelter syndrome; Patau syndrome
+โครงสร้าง chromosome ผิด|ขาด สลับ หรือซ้ำบางส่วน|Cri du chat; Philadelphia chromosome; Inversion; Translocation
+ส่วนของ operon|คุมการเปิดปิด|Operator; Promoter; Repressor; lacZ
+ตำแหน่ง centromere|รูปร่างแท่ง|Metacentric; Acrocentric; Telocentric
+=bi10|โรคนี้ถ่ายทอดแบบไหน
+Autosomal dominant|มี allele เดียวก็เป็น|Huntington disease; Achondroplasia; Marfan syndrome; Familial hypercholesterolemia
+Autosomal recessive|ต้องมี 2 allele|Thalassemia; Sickle cell disease; Cystic fibrosis; PKU
+X-linked recessive|ชายเป็นมากกว่า|Hemophilia A; G6PD deficiency; Duchenne muscular dystrophy; ตาบอดสีแดง-เขียว
+Mitochondrial|แม่สู่ลูกทุกคน|MELAS; Leber optic neuropathy; MERRF
+Codominant / multiple allele|แสดงออกทั้งคู่|หมู่เลือด AB
+=bi11|gene หรือยานี้อยู่หมวดไหน
+Oncogene|คันเร่ง เสีย allele เดียวพอ|RAS; MYC; HER2; BCR-ABL
+Tumor suppressor|เบรก ต้องเสีย 2 allele|TP53; RB; BRCA1; APC
+ยาที่ออกฤทธิ์ M phase|จับ microtubule|Vincristine; Paclitaxel; Colchicine
+ยาที่ออกฤทธิ์ S phase|ขัดการสร้าง DNA|Methotrexate; 5-FU; Cytarabine; 6-MP
+ไม่เลือก phase|ทำลาย DNA ได้ทุกช่วง|Cyclophosphamide; Cisplatin
+=bi12|เหตุการณ์นี้อยู่ระยะไหน
+Meiosis I|แยก homologous chromosome|Crossing over; Synapsis; Tetrad; Independent assortment; ลดจำนวนเป็น n
+Meiosis II|แยก sister chromatid คล้าย mitosis|เริ่มจาก cell ที่เป็น n; ไข่หยุดรอที่ metaphase จนปฏิสนธิ
+Mitosis|ได้ cell เหมือนเดิม 2 cell|ซ่อมแซมแผล; ได้ 2 cell เหมือนเดิม; 2n → 2n
+=gx03|เครื่องมือนี้ใช้ทำอะไร
+ตัดหรือต่อ DNA|กรรไกรและกาว|EcoRI; DNA ligase; Cas9
+เพิ่มจำนวน DNA|ถ่ายเอกสาร|PCR; Taq polymerase; Primer
+ตรวจ DNA|ดู DNA|Southern blot; Sanger sequencing
+ตรวจ RNA|ดู RNA|Northern blot; RT-qPCR
+ตรวจ protein|ดู protein|Western blot; ELISA; SDS-PAGE
+=gx04|gene นี้ต้องระวังเรื่องไหน
+แพ้ยารุนแรง|HLA|HLA-B*15:02 กับ carbamazepine; HLA-B*58:01 กับ allopurinol; HLA-B*57:01 กับ abacavir
+ยาไม่ถูกเปลี่ยนให้ออกฤทธิ์|prodrug|CYP2C19 กับ clopidogrel; CYP2D6 กับ codeine; CYP2D6 กับ tamoxifen
+ยาสะสมจนเป็นพิษ|ทำลายยาช้า|TPMT กับ azathioprine; DPYD กับ 5-FU; UGT1A1*28 กับ irinotecan; NAT2 กับ isoniazid
+เม็ดเลือดแดงแตก|กัน oxidant ไม่ไหว|G6PD กับ primaquine; G6PD กับ dapsone

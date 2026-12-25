@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="th">
+<head><script>(function(){try{var P=Storage.prototype,L=window.localStorage;if(P.__dive)return;P.__dive=1;["getItem","setItem","removeItem"].forEach(function(m){var o=P[m];P[m]=function(k,v){if(this===L)k="dive:"+k;return m==="setItem"?o.call(this,k,v):o.call(this,k)}})}catch(e){}})()</script>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>จัดหมวดเร็ว</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Thai+Looped:wght@400;500;600;700&display=swap">
+<style>
+:root{--a:var(--cc,#2360AE);--ink:#0F1B2D;--mu:#52607A;--ok:#1E6B3A;--no:#A32E1C}
+*{box-sizing:border-box}body{margin:0;background:#F5F7FB;color:var(--ink);font:16px/1.6 "IBM Plex Sans Thai Looped",sans-serif;-webkit-text-size-adjust:100%}
+button{font:inherit;color:inherit}[hidden]{display:none!important}
+.w{max-width:900px;margin:0 auto;padding:14px 16px 32px;position:relative}.ver{position:absolute;top:8px;right:16px;font-size:11.5px;color:var(--mu)}
+h1{font-size:23px;line-height:1.4;margin:6px 0 0;padding-right:120px}.lead{margin:2px 0 12px;color:var(--mu)}
+.st{display:flex;flex-wrap:wrap;gap:4px 18px;font-size:15px;color:var(--mu);margin-bottom:8px}.st b{color:var(--ink);font-variant-numeric:tabular-nums}
+.pg{height:6px;border-radius:9px;background:#E3E8F0;overflow:hidden;margin-bottom:12px}.pg i{display:block;height:100%;width:0;background:var(--a);transition:width .25s}
+.sg{min-height:236px;border-radius:22px;padding:20px 18px;display:grid;align-content:center;justify-items:center;gap:6px;text-align:center;color:#fff;background:radial-gradient(90% 120% at 20% 0,#22386B,transparent 60%),#0E1733;box-shadow:inset 0 0 0 0 transparent;transition:box-shadow .15s}
+.sg.ok{box-shadow:inset 0 0 0 4px #4FC58A}.sg.no{box-shadow:inset 0 0 0 4px #FF9A86}
+.nm{font-size:clamp(26px,5.4vw,44px);font-weight:700;line-height:1.35;overflow-wrap:anywhere}.nm mark{background:none;color:#FFD36A;text-decoration:underline 3px;text-underline-offset:6px}
+.sg small{font-size:15.5px;color:#C5CEEA}.rs{font-size:16px;font-weight:700}.ok .rs{color:#7BE3AD}.no .rs{color:#FFB3A3}.ct{font-size:19px;font-weight:700}.wy{font-size:16.5px;color:#E3E9FA;max-width:620px}.tr{font-size:15px;color:#FFD9A0;max-width:620px}
+.gd{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:9px;margin-top:12px}
+.gd button{display:flex;align-items:center;gap:10px;min-height:58px;padding:8px 12px;border:1.5px solid #D5DCE8;border-radius:16px;background:#fff;text-align:left;font-weight:600;line-height:1.35;cursor:pointer;min-width:0}
+.gd span{min-width:0;overflow-wrap:anywhere}.gd b{flex:none;width:30px;height:30px;border-radius:9px;display:grid;place-items:center;background:var(--c);color:#fff;font-size:14px}
+.gd button:hover:enabled{border-color:var(--c)}.gd button:active{transform:scale(.98)}.gd button:disabled{cursor:default}.gd .y{border-color:var(--ok);background:#E4F4EA}.gd .x{border-color:var(--no);background:#FBE7E3}
+:is(.gd button,.bt):focus-visible{outline:3px solid var(--a);outline-offset:2px}
+.ft{display:flex;flex-wrap:wrap;align-items:center;gap:10px 18px;margin-top:14px;min-height:50px}.ft label{display:flex;gap:8px;align-items:center;font-size:15px;color:var(--mu);cursor:pointer}.ft input{width:20px;height:20px;accent-color:var(--a)}
+.bt{min-height:48px;padding:8px 22px;border-radius:14px;border:1.5px solid #D5DCE8;background:#fff;font-weight:700;cursor:pointer}.bt.p{background:var(--a);border-color:var(--a);color:#fff}
+.en{background:#fff;border-radius:22px;padding:22px;box-shadow:0 0 0 1px rgba(15,27,45,.05)}.en h2{margin:0 0 12px;font-size:22px}.nb{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-bottom:18px}.nb div{background:#F5F7FB;border-radius:14px;padding:12px;color:var(--mu);font-size:14.5px;line-height:1.4}.nb b{display:block;font-size:24px;color:var(--ink)}
+.ms{list-style:none;margin:6px 0 18px;padding:0}.ms li{padding:10px 0;border-bottom:1px solid #E3E8F0}.ms b{display:block}
+@media(max-width:640px){.w{padding:8px 12px 20px}h1{display:none}.lead{margin:16px 0 6px;font-size:15px}.sg{min-height:228px;padding:16px 14px}.gd{grid-template-columns:repeat(2,minmax(0,1fr));gap:7px}.gd button{min-height:50px;padding:6px 9px;gap:8px;font-size:15px;border-radius:14px}.gd b{width:26px;height:26px;font-size:13px}.wy{font-size:15.5px}.ct{font-size:17.5px}.en{padding:18px 14px}.nb b{font-size:20px}}
+</style>
+<script src="skin.js"></script>
+</head>
+<body>
+<div class="w"><span class="ver">V.26 ธ.ค.</span><div id="m"></div></div>
+<script>window.RC_PAGE=1;window.CID=(/[?&]c=([a-z]{2}\d\d)/.exec(location.search)||[])[1]||"";</script><script src="rec.js"></script>
+<script>
+(function(){
+const C=window.CID,m=document.getElementById("m"),K="ASDFGHJKLQ",COL=["#2F62AE","#0F766E","#6B4FA0","#8F5210","#2E7D4F","#A8325F","#3D5A80","#7A6200","#9A3412","#4B5563"],MAX=20;
+const esc=t=>String(t).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c])),sh=a=>{a=a.slice();for(let i=a.length;i>1;){const j=Math.random()*i--|0;[a[i],a[j]]=[a[j],a[i]];}return a;};
+const G=(k,d)=>{try{const v=JSON.parse(localStorage.getItem(k));return v==null?d:v}catch(e){return d}},S=(k,v)=>{try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}};
+const SK="dive-sort-"+C,AK="dive-sort-auto";let D,Q,cur,ans=null,run,best,miss,n0,ok1,done,t0,tt,tn,auto=G(AK,1),tm=0;
+/* สุ่มให้ทุกหมวดได้ออกใกล้เคียงกัน */
+function deal(){const P=D.c.map((c,k)=>sh(c.i.map(n=>({n,k})).concat((c.v||[]).map(n=>({n,k,v:1}))))),o=[];for(let r=0;o.length<MAX&&P.some(p=>p[r]);r++)sh(P.map((p,i)=>i)).forEach(i=>{if(P[i][r]&&o.length<MAX)o.push(P[i][r]);});return sh(o);}
+function start(){Q=deal();n0=Q.length;run=ok1=done=tt=tn=0;miss=[];best=(G(SK,{}).best)||0;m.innerHTML='<h1>จัดหมวดเร็ว</h1><p class="lead">'+esc(D.q)+' กดให้ไวที่สุด ปุ่มอยู่ที่เดิมทุกข้อ</p><div class="st"><span>ข้อ <b id="c1"></b></span><span>ถูกติดกัน <b id="c2"></b></span><span>สถิติ <b id="c3"></b></span></div><div class="pg"><i id="pg"></i></div><div class="sg" id="sg" aria-live="polite"></div><div class="gd" id="gd">'+D.c.map((c,k)=>'<button type="button" data-k="'+k+'" style="--c:'+COL[k]+'"><b aria-hidden="true">'+K[k]+'</b><span>'+esc(c.n)+'</span></button>').join("")+'</div><div class="ft"><button type="button" class="bt p" id="nx" hidden>ข้อถัดไป</button><label><input type="checkbox" id="au"'+(auto?" checked":"")+'>ตอบถูกแล้วไปข้อถัดไปเอง</label></div>';
+ m.querySelectorAll("#gd button").forEach(b=>b.onclick=()=>pick(+b.dataset.k));m.querySelector("#nx").onclick=next;m.querySelector("#sg").onclick=()=>{if(ans!==null)next();};m.querySelector("#au").onchange=e=>{auto=e.target.checked?1:0;S(AK,auto);if(!auto)clearTimeout(tm);};next();}
+const $=i=>document.getElementById(i),st=()=>{$("c1").textContent=Math.min(done+1,n0)+"/"+n0;$("c2").textContent=run;$("c3").textContent=best;$("pg").style.width=done/n0*100+"%";};
+function next(){clearTimeout(tm);scrollTo(0,0);if(!Q.length)return end();cur=Q.shift();ans=null;const g=$("sg");g.className="sg";g.innerHTML='<div class="nm">'+esc(cur.n)+"</div><small>อยู่หมวดไหน</small>";m.querySelectorAll("#gd button").forEach(b=>{b.disabled=false;b.className="";});$("nx").hidden=true;st();t0=performance.now();}
+function hl(n,c){if(!c.m)return esc(n);const l=n.toLowerCase();let b=null;c.m.forEach(p=>{const i=c.p?(l.startsWith(p)?0:-1):l.lastIndexOf(p);if(i>=0&&(!b||p.length>b[1]))b=[i,p.length];});return b?esc(n.slice(0,b[0]))+"<mark>"+esc(n.slice(b[0],b[0]+b[1]))+"</mark>"+esc(n.slice(b[0]+b[1])):esc(n);}
+function beep(f){try{const A=beep.a||(beep.a=new (window.AudioContext||window.webkitAudioContext)()),o=A.createOscillator(),g=A.createGain();o.frequency.value=f;g.gain.setValueAtTime(.04,A.currentTime);g.gain.exponentialRampToValueAtTime(.0001,A.currentTime+.13);o.connect(g).connect(A.destination);o.start();o.stop(A.currentTime+.14);}catch(e){}}
+function pick(k){if(ans!==null)return;ans=k;const c=D.c[cur.k],ok=k===cur.k,dt=(performance.now()-t0)/1000;
+ if(ok){run++;done++;if(!cur.r)ok1++;tt+=Math.min(dt,20);tn++;if(run>best){best=run;const o=G(SK,{});o.best=best;S(SK,o);}}else{run=0;if(!cur.r){miss.push(cur);if(window.RC)RC.mark(D.q+": "+cur.n,c.n+" · "+c.w,0,C);}Q.splice(Math.min(3,Q.length),0,Object.assign({},cur,{r:1}));}
+ beep(ok?880:220);const g=$("sg");g.className="sg "+(ok?"ok":"no");g.innerHTML='<div class="rs">'+(ok?"ถูก":"ยังไม่ใช่ ข้อนี้จะกลับมาอีก")+'</div><div class="nm">'+hl(cur.n,c)+'</div><div class="ct">'+esc(c.n)+(c.s?" ("+esc(c.s)+")":"")+'</div><div class="wy">'+esc(c.w)+"</div>"+(!ok&&c.x?'<div class="tr">ระวัง: '+esc(c.x)+"</div>":"");
+ m.querySelectorAll("#gd button").forEach((b,i)=>{b.disabled=true;if(i===cur.k)b.className="y";else if(i===k)b.className="x";});$("nx").hidden=false;st();if(ok&&auto)tm=setTimeout(next,1500);else {$("nx").focus({preventScroll:true});$("nx").scrollIntoView({block:"nearest"});}}
+function end(){cur=null;const a=Math.round(ok1/n0*100),v=tn?tt/tn:0,o=G(SK,{}),nb=!o.t||a>(o.a||0)||(a===o.a&&v<o.t);if(nb){o.a=a;o.t=+v.toFixed(1);}o.best=best;S(SK,o);
+ m.innerHTML='<div class="en"><h2>'+(a===100?"ถูกหมดตั้งแต่ครั้งแรก":"จบรอบแล้ว")+'</h2><div class="nb"><div><b>'+ok1+"/"+n0+'</b>ถูกตั้งแต่ครั้งแรก</div><div><b>'+v.toFixed(1)+' วิ</b>เฉลี่ยต่อข้อ</div><div><b>'+best+'</b>ถูกติดกันสูงสุด</div></div>'+(miss.length?'<b>ข้อที่พลาด เก็บไว้ใน “ทวนวันนี้” แล้ว</b><ul class="ms">'+miss.map(x=>"<li><b>"+esc(x.n)+"</b>"+esc(D.c[x.k].n)+": "+esc(D.c[x.k].w)+"</li>").join("")+"</ul>":"")+'<button type="button" class="bt p" id="ag">เล่นอีกรอบ</button></div>';$("ag").onclick=start;$("ag").focus({preventScroll:true});scrollTo(0,0);}
+addEventListener("keydown",e=>{if(e.metaKey||e.ctrlKey||e.altKey||!cur)return;if(ans!==null){if((e.key==="Enter"||e.key===" ")&&e.target.id!=="au"){e.preventDefault();next();}return;}const i=/^Key([A-Z])$/.exec(e.code||""),k=K.indexOf(i?i[1]:e.key.toUpperCase());if(k>=0&&k<D.c.length){e.preventDefault();pick(k);}});
+const s=({ap:1,sy:1,bc:2,bi:2,gx:2,mi:3,ph:4,dc:4,bt:5,an:6})[C.slice(0,2)]||1;
+const load=x=>fetch("sq"+x+".json").then(r=>r.json());(async()=>{for(const x of [s,1,2,3,4,5,6])try{const j=await load(x);if(j[C]){D=j[C];break;}}catch(e){}if(D){start();try{focus()}catch(e){}}else m.innerHTML="<p>เปิดบทนี้ไม่ได้ ลองโหลดหน้าใหม่</p>";})();
+})();
+</script>
+<script src="rec.js"></script></body>
+</html>

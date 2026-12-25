@@ -4,7 +4,7 @@
 import os, re, sys, shutil, json, datetime, pathlib
 SRC = pathlib.Path(sys.argv[1]).resolve(); HERE = pathlib.Path(__file__).resolve().parent; OUT = HERE.parent.parent / "dive"
 MON = "ม.ค. ก.พ. มี.ค. เม.ย. พ.ค. มิ.ย. ก.ค. ส.ค. ก.ย. ต.ค. พ.ย. ธ.ค.".split()
-n = datetime.datetime.now(datetime.timezone(datetime.timedelta(hours=7))); LAB = f"V.{n.day} {MON[n.month-1]} {n:%H:%M}"; KEY = f"dive-{n:%d%m%y%H%M}"
+n = datetime.datetime.now(datetime.timezone(datetime.timedelta(hours=7))); LAB = f"V.{n.day} {MON[n.month-1]} {n:%H:%M}"; KEY = f"dive-{n:%d%m%y%H%M}"; LAB = os.environ.get("DIVE_LAB") or LAB
 VER = re.compile(r"V\.\d{1,2} (?:" + "|".join(map(re.escape, MON)) + r")(?: \d\d:\d\d)?")
 SHIM = '<script>(function(){try{var P=Storage.prototype,L=window.localStorage;if(P.__dive)return;P.__dive=1;["getItem","setItem","removeItem"].forEach(function(m){var o=P[m];P[m]=function(k,v){if(this===L)k="dive:"+k;return m==="setItem"?o.call(this,k,v):o.call(this,k)}})}catch(e){}})()</script>'
 HEAD = """<meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-status-bar-style" content="default"><meta name="apple-mobile-web-app-title" content="Dive">

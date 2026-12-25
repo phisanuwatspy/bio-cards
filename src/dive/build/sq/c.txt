@@ -1,0 +1,284 @@
+=mi01|โครงสร้างนี้อยู่หมวดไหน
+Gram-positive เท่านั้น|ผนังหนา ไม่มี outer membrane|Teichoic acid; Peptidoglycan หนา; ย้อมติดสีม่วง; Endospore ของ Bacillus
+Gram-negative เท่านั้น|ผนังบาง มี outer membrane|LPS; Lipid A; Porin; Outer membrane; ย้อมติดสีแดง
+ช่วยเกาะและหนี|virulence|Capsule; Fimbriae; Biofilm
+ไม่มีผนังหรือย้อมไม่ติด|ใช้ Gram stain ไม่ได้|Mycoplasma; Mycobacterium; Chlamydia
+=mi02|คำนี้อยู่หมวดไหน
+Transformation|รับ DNA เปล่าจากภายนอก|DNA ลอยอยู่นอก cell; Competent cell; การทดลองของ Griffith
+Transduction|virus เป็นพาหะ|Bacteriophage; Phage หยิบ DNA ไปผิด
+Conjugation|cell แตะ cell|Sex pilus; F plasmid; ส่ง plasmid ดื้อยา
+Selective medium|ยอมให้บางเชื้อโต|MacConkey กันแกรมบวก; Mannitol salt ที่มี NaCl 7.5%; Thayer–Martin
+Enriched medium|เติมอาหารให้เชื้อที่เลี้ยงยาก|Chocolate agar; Blood agar
+=mi03|โรคหรือจุดเด่นนี้เป็นของเชื้อไหน
+Staphylococcus aureus|coagulase + เป็นพวง|Coagulase +; ฝี; TSST-1; Food poisoning ใน 1–6 ชั่วโมง
+Streptococcus pyogenes|group A|Rheumatic fever; Scarlet fever; Bacitracin ไว; M protein
+Streptococcus pneumoniae|คู่ มี capsule|Lobar pneumonia; Optochin ไว; Quellung reaction
+Clostridium|anaerobe สร้าง spore|Tetanospasmin; Botulinum toxin; Pseudomembranous colitis; Gas gangrene
+Bacillus|aerobe สร้าง spore|Anthrax; ข้าวผัดค้างคืน
+Listeria|โตในตู้เย็น|Cold growth ที่ 4 °C; Soft cheese ในหญิงตั้งครรภ์
+=mi04|จุดเด่นนี้เป็นของเชื้อไหน
+Escherichia coli|UTI อันดับ 1|UTI ที่พบบ่อยที่สุด; EHEC O157:H7; Hemolytic uremic syndrome; Traveler's diarrhea
+Salmonella / Shigella|ไม่หมัก lactose|Typhoid fever; ถ่ายเป็นมูกเลือดด้วยเชื้อเพียง 10–100 ตัว; Rose spots
+Vibrio cholerae|ท้องเสียเป็นน้ำ|Rice-water stool; เพิ่ม cAMP ในลำไส้; รูปแท่งโค้งในน้ำเค็ม
+Pseudomonas aeruginosa|ฉวยโอกาส ดื้อยาง่าย|Pyocyanin สีเขียว; Ecthyma gangrenosum; ติดแผลไฟไหม้; กลิ่นคล้ายองุ่น
+Neisseria|diplococci|Oxidase + diplococci; Waterhouse–Friderichsen; หนองในแท้
+Helicobacter pylori|กระเพาะ|Urease +; Peptic ulcer; MALT lymphoma
+=mi05|จุดเด่นนี้เป็นของเชื้อไหน
+Mycobacterium tuberculosis|acid-fast|Cord factor; Caseating granuloma; RIPE; Lowenstein–Jensen
+Treponema pallidum|ซิฟิลิส|Chancre ไม่เจ็บ; Gumma; VDRL; ผื่นที่ฝ่ามือฝ่าเท้า
+Leptospira|ฉี่หนู|ลุยน้ำท่วม; Weil disease; ปวดน่องมาก
+Chlamydia|อยู่ใน cell|Elementary body; Trachoma; หนองในเทียมที่พบบ่อยสุด
+Rickettsia / Orientia|แมลงเป็นพาหะ|Scrub typhus; Eschar; ไรอ่อน
+=mi06|virus นี้อยู่กลุ่มไหน
+DNA virus|สารพันธุกรรมเป็น DNA|Herpes simplex; Hepatitis B; HPV; Adenovirus; Smallpox
+RNA สายบวก|แปลเป็น protein ได้ทันที|Dengue; Hepatitis C; SARS-CoV-2; Poliovirus
+RNA สายลบ|ต้องพก RNA polymerase มาเอง|Influenza; Rabies; Measles; Ebola
+Retrovirus|มี reverse transcriptase|HIV; HTLV-1
+=mi16|อาการหรือโรคนี้เกิดจาก virus ไหน
+Herpesviridae|ซ่อนตัวได้ตลอดชีวิต|งูสวัด; Infectious mononucleosis; เริมที่ปาก; Kaposi sarcoma
+Enterovirus|ติดทางอุจจาระ-ปาก|มือ เท้า ปาก; โปลิโอ; Herpangina
+Paramyxovirus|ทางหายใจ|Koplik spots; คางทูม; หัด
+Flavivirus|มียุงเป็นพาหะ|ไข้เลือดออก; Zika; Japanese encephalitis
+Hepatitis เรื้อรัง|เสี่ยงมะเร็งตับ|HBsAg บวกเกิน 6 เดือน; HCV
+ท้องเสียในเด็ก|ลำไส้อักเสบ|Rotavirus; Norovirus
+=mi07|เชื้อนี้อยู่กลุ่มไหน
+Yeast|cell เดียว|Candida albicans; Cryptococcus neoformans; Malassezia
+Mold|เป็นสาย|Aspergillus; Mucor; Trichophyton
+Dimorphic|ในดินเป็นรา ในคนเป็นยีสต์|Histoplasma; Talaromyces marneffei; Sporothrix
+Protozoa|สัตว์ cell เดียว|Plasmodium; Entamoeba histolytica; Giardia; Toxoplasma
+Helminth|หนอน|Opisthorchis viverrini; Taenia; Ascaris; Strongyloides
+=mi08|ของหรือข้อมูลนี้ใช้วิธีไหน
+Autoclave|ไอน้ำ 121 °C 15 นาที|อาหารเลี้ยงเชื้อ; Geobacillus stearothermophilus; น้ำเกลือบรรจุขวดแก้ว; ผ้าก๊อซ
+Dry heat|ความร้อนแห้ง|ทำลาย pyrogen; น้ำมันและผง; Bacillus atrophaeus; เครื่องแก้วที่ 250 °C 30 นาที
+Filtration|0.22 µm|Protein และ mAb; สารละลายที่ไม่ทนร้อน; Brevundimonas diminuta; HEPA สำหรับอากาศ
+Ethylene oxide / radiation|ของที่โดนร้อนไม่ได้|พลาสติก syringe; Gamma ray; Bacillus pumilus
+=mi17|คำนี้อยู่หมวดไหน
+Sterility test|ยาไร้เชื้อ|FTM; SCDM; บ่ม 14 วัน; ใช้กับยาฉีด
+Microbial limit test|ยาไม่ไร้เชื้อ|TAMC; TYMC; ยากินห้ามมี E. coli
+ดื้อยา · ทำลายยา|enzyme|β-Lactamase; ESBL; Aminoglycoside-modifying enzyme
+ดื้อยา · เปลี่ยนเป้า|จับไม่ติด|PBP2a; D-Ala-D-Lac; Methylated 23S rRNA
+Concentration-dependent|ดู Cmax/MIC|Gentamicin; Levofloxacin; Daptomycin
+Time-dependent|ดู T > MIC|Amoxicillin; Meropenem; Ceftriaxone
+=mi13|เชื้อหรือสิ่งนี้อยู่หมวดไหน
+Archaea|อยู่ในที่สุดขั้ว|Halobacterium; Methanogen; Sulfolobus; ไม่มี peptidoglycan
+Fungi|ผนัง chitin|Penicillium; Saccharomyces; Rhizopus; Aspergillus flavus
+Protozoa|ไม่มีผนัง เคลื่อนที่ได้|Amoeba; Paramecium; Plasmodium
+Algae|สังเคราะห์แสง|Chlorella; Diatom; สาหร่ายสีแดงที่ให้ agar
+Cyanobacteria|bacteria ที่สังเคราะห์แสง|Spirulina; Heterocyst; Nostoc
+Lactic acid bacteria|หมักได้ lactic acid|Lactobacillus; โยเกิร์ต; Streptococcus thermophilus
+=mi09|สิ่งนี้เป็นของด่านไหน
+กำแพงด่านแรก|กันไม่ให้เข้า|ผิวหนัง; Lysozyme ในน้ำตา; กรดในกระเพาะ; Mucus และ cilia
+Cell แต่กำเนิด|มาเร็ว ไม่จำ|Neutrophil; NK cell; Macrophage; Eosinophil
+Complement|protein ในเลือด|C3b; Membrane attack complex; C5a; Alternative pathway
+ตัวรับรูปแบบ|จำรูปแบบของเชื้อ|TLR4; NOD; Mannose receptor
+Cytokine|ข้อความเรียกพวก|TNF-α; IL-6; IFN-α; IL-1
+=mi10|สิ่งนี้เป็นของ T cell แบบไหน
+Cytotoxic T (CD8)|ฆ่า cell ติดเชื้อ|MHC I; Perforin; Granzyme; ฆ่า cell ที่ติดไวรัส
+Th1|สู้เชื้อใน cell|IFN-γ; IL-12; กระตุ้น macrophage
+Th2|พยาธิและภูมิแพ้|IL-4; IL-5; ช่วยสร้าง IgE; Eosinophil
+Th17|เรียก neutrophil|IL-17; สู้เชื้อราและแบคทีเรียนอก cell
+Treg|เบรก|FOXP3; IL-10; TGF-β
+=mi11|ลักษณะนี้เป็นของ antibody ตัวไหน
+IgG|มากสุดในเลือด|ข้ามรก; มากที่สุดในเลือด; Secondary response; t½ ราว 21 วัน
+IgM|มาก่อน|Pentamer; Primary response; กระตุ้น complement แรงที่สุด; Anti-A และ anti-B
+IgA|เยื่อบุ|น้ำนม; Dimer; น้ำลายและน้ำตา
+IgE|แพ้และพยาธิ|จับ mast cell; Anaphylaxis; พยาธิ; Omalizumab
+IgD|บนผิว B cell|อยู่บน naive B cell
+=mi12|โรคหรือวัคซีนนี้อยู่ชนิดไหน
+Type I|IgE เร็ว|Anaphylaxis; Allergic rhinitis; แพ้ penicillin ทันที; Atopic asthma
+Type II|antibody จับ cell|ให้เลือดผิดหมู่; Myasthenia gravis; Graves' disease; Hemolytic disease of newborn
+Type III|immune complex|SLE; Serum sickness; Arthus reaction
+Type IV|T cell ช้า 48–72 ชั่วโมง|Tuberculin test; Contact dermatitis; Stevens–Johnson syndrome
+Live attenuated|เชื้อเป็นที่อ่อนฤทธิ์|MMR; BCG; Varicella; Oral polio
+Toxoid|พิษที่หมดฤทธิ์|Tetanus; Diphtheria
+=mi15|โรคหรือยานี้อยู่หมวดไหน
+Autoimmune|ทำลายตัวเอง|Hashimoto; Rheumatoid arthritis; Type 1 DM; Celiac disease
+Primary immunodeficiency|เป็นแต่กำเนิด|Bruton; DiGeorge; SCID; Chronic granulomatous disease
+Hyperacute rejection|นาทีถึงชั่วโมง|มี antibody อยู่ก่อนแล้ว; อวัยวะดำทันทีบนโต๊ะผ่าตัด
+Acute rejection|สัปดาห์ถึงเดือน|T cell ของผู้รับ; รักษาด้วย steroid ขนาดสูง
+GVHD|graft ทำร้าย host|หลังปลูกถ่ายไขกระดูก; ผื่น ท้องเสีย ดีซ่าน; T cell ของผู้ให้
+ยากดภูมิ|กันปฏิเสธอวัยวะ|Tacrolimus; Mycophenolate; Basiliximab
+=mi14|ภูมินี้ได้มาแบบไหน
+Natural active|ติดเชื้อเอง สร้างเอง|หายจากอีสุกอีใส; หายจากหัด
+Artificial active|ฉีดให้สร้างเอง|วัคซีนไข้หวัดใหญ่; Tetanus toxoid; วัคซีน HPV
+Natural passive|รับจากแม่|IgG ผ่านรก; IgA ในน้ำนม
+Artificial passive|ฉีด antibody สำเร็จ|Rabies immunoglobulin; Antivenom; HBIG
+=ph01|ยานี้หรือปัจจัยนี้อยู่หมวดไหน
+เลี่ยง first-pass|ไม่ผ่านตับก่อน|อมใต้ลิ้น; แผ่นแปะ; IV; สูดพ่น
+ผ่าน first-pass|ถึงตับก่อนเข้าเลือด|กินแบบเม็ดธรรมดา; Propranolol แบบกิน; Morphine แบบกิน
+ดูดซึมดีขึ้น|F เพิ่ม|ไม่มีประจุ; ละลายไขมันได้พอดี; พื้นที่ผิวลำไส้มาก; ปิด P-glycoprotein
+ดูดซึมแย่ลง|F ลด|มีประจุ; จับกับ Ca²⁺ ในนม; P-glycoprotein ปั๊มกลับ; ท้องเสียมาก
+=ph02|ยานี้หรือลักษณะนี้อยู่หมวดไหน
+Vd ต่ำ|อยู่ในเลือด|Warfarin; Heparin; จับ albumin แน่น; Monoclonal antibody
+Vd สูง|อยู่ในเนื้อเยื่อ|Digoxin; Chloroquine; Amiodarone; TCA
+จับ albumin|ยากรดเป็นหลัก|Phenytoin; NSAIDs; Sulfonylurea
+จับ α₁-acid glycoprotein|ยาด่างเป็นหลัก|Lidocaine; Propranolol; Quinidine
+=ph03|ยานี้ทำอะไรกับ CYP3A4 หรือเป็น metabolism แบบไหน
+CYP3A4 inhibitor|ระดับยาอื่นสูงขึ้น|Clarithromycin; Ketoconazole; Ritonavir; Grapefruit juice
+CYP3A4 inducer|ระดับยาอื่นต่ำลง|Rifampicin; Carbamazepine; Phenytoin; St. John's wort
+Phase I|เพิ่มหมู่ให้มีขั้ว|Oxidation; Reduction; Hydrolysis
+Phase II|ต่อหมู่ใหญ่ให้ขับง่าย|Glucuronidation; Sulfation; Acetylation; Glutathione conjugation
+Prodrug|ต้องเปลี่ยนก่อนออกฤทธิ์|Enalapril; Clopidogrel; Codeine; Valacyclovir
+=ph04|ยานี้หรือลักษณะนี้อยู่หมวดไหน
+First-order|สัดส่วนคงที่|t½ คงที่; ยาส่วนใหญ่ที่ขนาดรักษา; ถึง steady state ใน 4–5 t½
+Zero-order|ปริมาณคงที่|Ethanol; Phenytoin ขนาดสูง; Aspirin เกินขนาด; Enzyme เต็ม
+ขับทางไตเป็นหลัก|ต้องปรับตาม CrCl|Gentamicin; Lithium; Metformin; Vancomycin
+ผ่านตับเป็นหลัก|ระวังในโรคตับ|Warfarin; Atorvastatin; Clindamycin; Morphine
+=ph05|คำหรือยานี้อยู่หมวดไหน
+Potency|ใช้ยาน้อยแค่ไหน|EC₅₀; กราฟเลื่อนซ้าย; เทียบ mg ต่อ mg
+Efficacy|ได้ผลสูงสุดแค่ไหน|Emax; ความสูงของกราฟ
+Competitive antagonist|แย่งที่เดียวกัน ย้อนกลับได้|Naloxone; Propranolol; Flumazenil; กราฟเลื่อนขวา
+Irreversible antagonist|จับถาวร|Phenoxybenzamine; เพิ่ม agonist ก็ไม่ถึง Emax เดิม
+Partial agonist|จับเต็มแต่ได้ไม่เต็ม|Buprenorphine; Aripiprazole; Varenicline
+ADR type A|ตามฤทธิ์ คาดเดาได้|Insulin แล้วน้ำตาลต่ำ; Warfarin แล้วเลือดออก
+ADR type B|คาดเดาไม่ได้|Anaphylaxis จาก penicillin; SJS จาก allopurinol
+=dc01|ยานี้อยู่กลุ่มไหน
+@d08.0
+@d08.1
+@d03.7
+Opioid|จับ μ-receptor|Morphine; Tramadol; Fentanyl; Codeine
+ยาเกาต์|ลด uric acid หรือลดอักเสบจากผลึก|Allopurinol; Febuxostat; Colchicine; Probenecid
+คลายกล้ามเนื้อ|ลดเกร็งของกล้ามเนื้อลาย|Tolperisone; Orphenadrine; Baclofen; Eperisone
+=dc06|ยานี้อยู่กลุ่มไหน
+@d01.1
+@d01.2
+@d01.3
+@d01.6
+@d02.0
+ยาขับปัสสาวะ|ขับ Na⁺ และน้ำทางไต|Furosemide; Hydrochlorothiazide; Spironolactone; Indapamide
+ต้านเกล็ดเลือด|กันลิ่มเลือดแดง|Aspirin; Clopidogrel; Ticagrelor; Prasugrel
+Nitrate|ปล่อย NO เพิ่ม cGMP|Nitroglycerin; Isosorbide dinitrate; Isosorbide mononitrate
+=dc05|ยานี้อยู่กลุ่มไหน
+β₂ agonist ออกฤทธิ์สั้น|reliever|Salbutamol; Terbutaline; Fenoterol
+β₂ agonist ออกฤทธิ์ยาว|controller ใช้คู่ ICS ในหอบหืด|Salmeterol; Formoterol; Indacaterol; Vilanterol
+@d04.4
+ICS|ลดอักเสบในหลอดลม|Budesonide; Fluticasone; Beclomethasone
+@d04.5
+ละลายเสมหะ|ลดความเหนียวของเสมหะ|N-acetylcysteine; Bromhexine; Ambroxol; Carbocisteine
+กดไอ|กดศูนย์ไอที่ medulla|Dextromethorphan; Codeine
+=dc07|ยานี้อยู่กลุ่มไหน
+@d04.0
+@d04.1
+@d04.2
+Prokinetic|ปิด D₂ เพิ่มการบีบตัว|Metoclopramide; Domperidone; Itopride
+ปกป้องเยื่อบุ|เคลือบหรือเพิ่มเมือก|Sucralfate; Misoprostol; Bismuth subsalicylate; Rebamipide
+ยาระบาย|เพิ่มน้ำหรือการบีบตัว|Bisacodyl; Lactulose; Senna; Polyethylene glycol
+แก้ท้องเสีย|ลดการบีบตัวหรือการหลั่งน้ำ|Loperamide; Racecadotril; Diosmectite
+=dc13|ยานี้อยู่กลุ่มไหน
+@d01.5
+5α-Reductase inhibitor|ลด DHT ต่อมลูกหมากเล็กลง|Finasteride; Dutasteride
+@d01.7
+Antimuscarinic|ลดการบีบของกระเพาะปัสสาวะ|Oxybutynin; Solifenacin; Tolterodine; Trospium
+β₃ agonist|กระเพาะปัสสาวะคลาย|Mirabegron; Vibegron
+=dc10|ยานี้อยู่กลุ่มไหน
+กันชัก · ปิด Na⁺ channel|ลดการยิงซ้ำของ neuron|Phenytoin; Carbamazepine; Oxcarbazepine; Lamotrigine
+กันชัก · จับ α₂δ|ลด Ca²⁺ เข้าปลายประสาท|Gabapentin; Pregabalin
+@d07.6
+AChE inhibitor|เพิ่ม ACh ใน Alzheimer|Donepezil; Rivastigmine; Galantamine
+Dopamine agonist|เลียนแบบ dopamine|Pramipexole; Ropinirole; Rotigotine
+MAO-B inhibitor|ลดการสลาย dopamine|Selegiline; Rasagiline; Safinamide
+=dc03|ยานี้อยู่กลุ่มไหน
+@d07.0
+SSRI|ปิด SERT|Fluoxetine; Sertraline; Escitalopram; Paroxetine; Fluvoxamine
+SNRI|ปิด SERT และ NET|Venlafaxine; Duloxetine; Desvenlafaxine
+@d07.3
+Antipsychotic รุ่นแรก|ปิด D₂ แรง EPS มาก|Haloperidol; Chlorpromazine; Perphenazine; Fluphenazine
+Antipsychotic รุ่นสอง|ปิด 5-HT₂A และ D₂|Risperidone; Clozapine; Quetiapine; Olanzapine
+Mood stabilizer|ใช้ใน bipolar|Lithium; Valproate
+=dc04|ยานี้อยู่กลุ่มไหน
+@d03.0
+@d03.1
+@d03.2
+@d03.4
+@d03.5
+Rapid-acting insulin|ฉีดก่อนอาหาร|Lispro; Aspart; Glulisine
+Basal insulin|คุมทั้งวัน|Glargine; Detemir; Degludec
+ยาต้านไทรอยด์|ปิด TPO|Methimazole; Propylthiouracil; Carbimazole
+=dc09|steroid นี้อยู่กลุ่มไหน
+ออกฤทธิ์สั้น|8–12 ชั่วโมง เก็บ Na⁺ มาก|Hydrocortisone; Cortisone
+ออกฤทธิ์ปานกลาง|12–36 ชั่วโมง|Prednisolone; Methylprednisolone; Triamcinolone; Prednisone
+ออกฤทธิ์ยาว|36–72 ชั่วโมง แทบไม่เก็บ Na⁺|Dexamethasone; Betamethasone
+Mineralocorticoid|เก็บ Na⁺ เป็นหลัก|Fludrocortisone; Aldosterone
+แบบสูดหรือพ่นจมูก|ออกฤทธิ์เฉพาะที่|Budesonide; Fluticasone; Ciclesonide; Mometasone
+=dc08|ยานี้อยู่กลุ่มไหน
+Progestin|กันไข่ตก ทำมูกข้น|Levonorgestrel; Norethisterone; Desogestrel; Medroxyprogesterone; Drospirenone
+Estrogen|กด FSH คุมรอบเลือด|Ethinylestradiol; Estradiol valerate; Estriol
+ปรับ progesterone receptor|SPRM|Ulipristal; Mifepristone
+กระตุ้นไข่ตก|เพิ่ม FSH|Clomiphene; Letrozole; Gonadotropin
+บีบมดลูก|ใช้หลังคลอดหรือเร่งคลอด|Oxytocin; Methylergometrine; Carboprost; Carbetocin
+=dc11|ยานี้ลด IOP หรือออกฤทธิ์ที่ตาแบบไหน
+Prostaglandin analog|เพิ่ม uveoscleral outflow|Latanoprost; Travoprost; Bimatoprost; Tafluprost
+β-Blocker|ลดการสร้าง aqueous humor|Timolol; Betaxolol; Levobunolol
+@d01.8
+α₂ Agonist|ลดการสร้างและเพิ่มการระบาย|Brimonidine; Apraclonidine
+Antimuscarinic|ขยายม่านตา|Tropicamide; Cyclopentolate; Homatropine
+Miotic|หดม่านตา เปิดทางระบาย|Pilocarpine; Carbachol
+=dc15|ยานี้อยู่กลุ่มไหน
+Retinoid|ปรับการผลัดเซลล์|Tretinoin; Isotretinoin; Adapalene; Tazarotene
+Topical steroid|ลดอักเสบ|Clobetasol; Mometasone; Triamcinolone; Desonide
+Antifungal|ขัด ergosterol|Clotrimazole; Terbinafine; Ketoconazole
+Antibacterial|แบคทีเรียที่ผิวหนัง|Mupirocin; Fusidic acid; Silver sulfadiazine
+Calcineurin inhibitor|ลด T cell ไม่ทำผิวบาง|Tacrolimus; Pimecrolimus
+หิดและเหา|ฆ่าปรสิต|Permethrin; Benzyl benzoate; Ivermectin
+Keratolytic|ลอกผิวหนา|Salicylic acid; Urea เข้มข้นสูง; Lactic acid
+=dc02|ยานี้อยู่กลุ่มไหน
+@d05.0
+@d05.1
+@d05.2
+@d05.3
+@d05.4
+@d05.5
+@d05.6
+@d05.7
+=ph06|ยานี้อยู่กลุ่มไหน
+NRTI|ต่อสาย DNA ไม่ได้|Tenofovir; Lamivudine; Abacavir; Emtricitabine; Zidovudine
+NNRTI|จับ RT ที่อื่น|Efavirenz; Rilpivirine; Nevirapine; Doravirine
+INSTI|กันการแทรกเข้า DNA คน|Dolutegravir; Bictegravir; Raltegravir; Cabotegravir
+@d06.5
+HCV NS5A|ลงท้าย -asvir|Ledipasvir; Velpatasvir; Daclatasvir
+HCV protease|ลงท้าย -previr|Grazoprevir; Glecaprevir; Voxilaprevir
+HCV polymerase|ลงท้าย -buvir|Sofosbuvir; Dasabuvir
+=dc16|ยานี้อยู่กลุ่มไหน
+@d08.4
+@d08.5
+@d08.6
+@d08.7
+@d08.8
+Antimetabolite|เลียนแบบวัตถุดิบของ DNA|Methotrexate; 5-Fluorouracil; Capecitabine; Gemcitabine
+Vinca alkaloid|กัน microtubule ประกอบ|Vincristine; Vinblastine; Vinorelbine
+Taxane|กัน microtubule สลาย|Paclitaxel; Docetaxel; Cabazitaxel
+Hormone therapy|ใช้ในมะเร็งที่พึ่ง hormone|Tamoxifen; Anastrozole; Letrozole; Bicalutamide
+=ph07|ยานี้อยู่กลุ่มไหน
+ยาชา amide|ทำลายที่ตับ แพ้น้อย|Lidocaine; Bupivacaine; Ropivacaine; Mepivacaine
+ยาชา ester|ทำลายด้วย esterase แพ้ง่ายกว่า|Procaine; Tetracaine; Benzocaine; Chloroprocaine
+ยาสลบแบบสูดดม|ดูความแรงด้วย MAC|Sevoflurane; Desflurane; Isoflurane; Nitrous oxide
+ยาสลบแบบ IV|ใช้นำสลบ|Propofol; Ketamine; Etomidate; Thiopental
+คลายกล้ามเนื้อ non-depolarizing|แย่ง Nm receptor|Rocuronium; Vecuronium; Cisatracurium
+แก้ฤทธิ์คลายกล้ามเนื้อ|ใช้หลังผ่าตัด|Sugammadex; Neostigmine
+=ph08|ยานี้อยู่กลุ่มไหน
+H₁ รุ่นแรก|ง่วง ปากแห้ง|Chlorpheniramine; Diphenhydramine; Hydroxyzine; Brompheniramine
+H₁ รุ่นสอง|ง่วงน้อย|Loratadine; Cetirizine; Fexofenadine; Bilastine
+Decongestant|หด blood vessel ในจมูก|Pseudoephedrine; Oxymetazoline; Phenylephrine
+Calcineurin inhibitor|ลด IL-2|Cyclosporine; Tacrolimus
+กดการแบ่ง cell|ลด purine ใน lymphocyte|Azathioprine; Mycophenolate
+Anti-TNF-α|ต้องตรวจ TB ก่อน|Infliximab; Adalimumab; Etanercept; Golimumab
+=ph09|ยานี้อยู่กลุ่มไหน
+@d02.2
+@d02.3
+@d02.6
+แก้โลหิตจาง|เพิ่ม RBC|Ferrous fumarate; Folic acid; Cyanocobalamin; Epoetin alfa
+ยาต้านมาลาเรีย|ฆ่า Plasmodium|Artesunate; Chloroquine; Primaquine; Mefloquine
+ยาถ่ายพยาธิ|ฆ่าหนอน|Albendazole; Ivermectin; Praziquantel; Mebendazole
+=dc14|หน้าที่หรืออาการนี้เป็นของตัวไหน
+ละลายในไขมัน|สะสมได้ เกินแล้วเป็นพิษ|Retinol; Cholecalciferol; Tocopherol; Phylloquinone
+ละลายในน้ำ|ขับทางไต ต้องกินสม่ำเสมอ|Thiamine; Ascorbic acid; Folic acid; Pyridoxine; Cobalamin
+แร่ธาตุหลัก|ต้องการมากกว่า 100 mg ต่อวัน|Calcium; Magnesium; Phosphorus; Potassium
+แร่ธาตุรอง|ต้องการน้อย|Iron; Zinc; Iodine; Selenium; Copper
+=dc12|ใช้ในเหตุการณ์ไหน
+Cardiac arrest|หัวใจหยุดเต้น|Epinephrine 1 mg IV ทุก 3–5 นาที; Amiodarone 300 mg IV
+Anaphylaxis|แพ้รุนแรง|Epinephrine 0.5 mg IM ที่ต้นขา; ให้นอนราบยกขา
+Hyperkalemia|K⁺ สูง|Calcium gluconate IV; Insulin กับ glucose; Salbutamol พ่นขนาดสูง
+Opioid เกินขนาด|หายใจช้า ม่านตาเล็ก|Naloxone
+Paracetamol เกินขนาด|ตับพัง|N-acetylcysteine; Rumack–Matthew nomogram
+Organophosphate|cholinergic crisis|Atropine จนเสมหะแห้ง; Pralidoxime
+Warfarin เกิน|เลือดออก INR สูง|Vitamin K; Prothrombin complex concentrate
