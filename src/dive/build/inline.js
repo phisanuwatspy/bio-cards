@@ -5,6 +5,8 @@ let warn=0;for(const k of fs.readdirSync(O)){if(k==='x'||!fs.statSync(O+k).isDir
   h=h.replace(/<link rel="stylesheet" href="([^":]+)"[^>]*>/g,(m,s)=>{const p=P.join(dir,s.split('?')[0]);if(!fs.existsSync(p)){console.log('?css',k,f,s);return m;}used.add(p);return '<style>'+fs.readFileSync(p,'utf8')+'</style>';});fs.writeFileSync(D+f,h);});
  used.forEach(p=>{const n=P.basename(p);if((k==='dc'||k==='ap4'||k==='n')&&/^c\d\d-1\.js$/.test(n))return;fs.unlinkSync(p);});
  const L=walk(D);L.filter(f=>/\.(js|css)$/.test(f)&&!/^c\d\d-1\.js$/.test(f)).forEach(f=>console.log('ไม่ถูกใช้',k,f));}
+/* ธีมกลาง */
+{fs.copyFileSync(__dirname+'/src/skin.js',O+'skin.js');let n=0;walk(O).filter(f=>/\.html$/.test(f)).forEach(f=>{let h=fs.readFileSync(O+f,'utf8');if(/^h\/bi\//.test(f)||/\/h\/bi\//.test(O+f)||/^bi\//.test(f))h=h.replace(/prefers-color-scheme:\s*dark/g,'max-width:0px');const lab=(process.argv[2]||fs.readFileSync(__dirname+'/out/index.html','utf8').match(/V\.\d{1,2} [ก-๙.]+(?: \d\d:\d\d)?/)[0]);h=h.replace(/V\.\d{1,2} (?:ม\.ค\.|ก\.พ\.|มี\.ค\.|พ\.ย\.|ธ\.ค\.)(?: \d\d:\d\d)?/g,lab);const i=h.indexOf('</head>');if(i<0)return;h=h.slice(0,i)+'<script src="'+'../'.repeat(f.split('/').length-1)+'skin.js"></script>\n'+h.slice(i);fs.writeFileSync(O+f,h);n++;});console.log('skin',n);}
 /* rec.js ใช้ร่วมกันไฟล์เดียว */
 {let n=0;walk(O).filter(f=>/\.html$/.test(f)&&!/(map|mind|cog|boss|sim|recall)[^/]*\.html$|\/map\//.test(f)).forEach(f=>{let h=fs.readFileSync(O+f,'utf8');const s='<script src="'+'../'.repeat(f.split('/').length-1)+'rec.js"></script>';const i=h.lastIndexOf('</body>');h=i<0?h+s:h.slice(0,i)+s+h.slice(i);fs.writeFileSync(O+f,h);n++;});console.log('rec',n);}
 console.log(walk(O).length);

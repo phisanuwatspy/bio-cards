@@ -506,7 +506,8 @@ s13:{
   if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',init);else init();
 })();
 
-</script></head><body>
+</script><script src="../../skin.js"></script>
+</head><body>
 <title>Gene &amp; Chromosome</title>
 <meta name="claude:viewport-fit-sides" content="cover">
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -529,7 +530,7 @@ s13:{
   --f-body:"IBM Plex Sans Thai","Noto Sans Thai","Leelawadee UI",system-ui,sans-serif;
   --f-mono:"IBM Plex Mono",ui-monospace,Menlo,Consolas,monospace;
 }
-@media (prefers-color-scheme: dark){:root:not([data-theme="light"]){
+@media (max-width:0px){:root:not([data-theme="light"]){
   --bg:#0E131B; --surface:#161D28; --ink:#E6EBF3; --muted:#9BA6B9; --line:#2A3446; --soft:#222B39;
   --accent:#A99CF5; --accent-ink:#14111F; --accent-soft:#2C2650;
   --tab-track:#1C1A27; --tab-line:#2E2A40; --tab-off:#A39EB8;
@@ -948,7 +949,7 @@ html.lock .fab{display:none!important}
   --f-display:"Anuphan","IBM Plex Sans Thai",system-ui,sans-serif;
   --f-body:"IBM Plex Sans Thai",system-ui,sans-serif;
   --f-mono:"IBM Plex Mono",ui-monospace,monospace;}
-@media (prefers-color-scheme: dark){:root:not([data-theme="light"]) #labView{--bg:#11181E; --surface:#18222B; --ink:#E2E9EE; --muted:#9AA9B4; --line:#26323C; --dna:#5F7180;
+@media (max-width:0px){:root:not([data-theme="light"]) #labView{--bg:#11181E; --surface:#18222B; --ink:#E2E9EE; --muted:#9AA9B4; --line:#26323C; --dna:#5F7180;
   --rep:#E8665B; --on-rep:#2A0805; --cap:#E9BE52; --on-cap:#2E2003; --camp:#62A8E6;
   --pol:#8FA9BD; --on-pol:#0F1A22; --mrna:#EC7BA2; --ind:#8CC560; --glc:#F09A5C;
   --reg-fill:#29254A; --reg-ink:#CBC3FA; --gene-fill:#123733; --gene-ink:#9EE5D8; --i-fill:#222D36; --i-ink:#C2CDD5;

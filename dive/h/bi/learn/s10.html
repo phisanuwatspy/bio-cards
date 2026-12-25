@@ -711,7 +711,8 @@ s13:{
   if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',init);else init();
 })();
 
-</script></head><body>
+</script><script src="../../skin.js"></script>
+</head><body>
 <title>Gene Disorder Studio</title>
 <meta name="claude:viewport-fit-sides" content="cover">
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -730,7 +731,7 @@ s13:{
   --f-body:"IBM Plex Sans Thai","Noto Sans Thai","Leelawadee UI",system-ui,sans-serif;
   --f-mono:"IBM Plex Mono",ui-monospace,Menlo,Consolas,monospace;
 }
-@media (prefers-color-scheme: dark){:root:not([data-theme="light"]){
+@media (max-width:0px){:root:not([data-theme="light"]){
   --bg:#0E131B; --surface:#161D28; --ink:#E6EBF3; --muted:#9BA6B9; --line:#2A3446;
   --accent:#86A2FF; --accent-ink:#0E131B; --rec:#F2A452; --alt:#4CC9A2;
   --aff:#F2697E; --affbg:#4C1F2A; --norm:#222B39; --ok:#4CC9A2; --ox:#FF8A3D;
@@ -1140,7 +1141,7 @@ html.calm #m-lab #rhsvg .sp,html.calm #m-lab .plt,html.calm #m-lab .fib,html.cal
   --f-body:"IBM Plex Sans Thai","Noto Sans Thai","Leelawadee UI",system-ui,sans-serif;
   --f-mono:"IBM Plex Mono",ui-monospace,Menlo,Consolas,monospace;
 }
-@media (prefers-color-scheme: dark){:root:not([data-theme="light"]){
+@media (max-width:0px){:root:not([data-theme="light"]){
   --bg:#0E131B; --surface:#161D28; --ink:#E6EBF3; --muted:#9BA6B9; --line:#2A3446; --soft:#222B39;
   --accent:#86A2FF; --accent-ink:#0E131B; --accent-soft:#233661;
   --rec:#F2A452; --alt:#4CC9A2; --ok:#4CC9A2; --ok-soft:#1D4535; --bad:#F2697E; --bad-soft:#4C1F2A; --warn-soft:#4A3418;
@@ -1444,7 +1445,7 @@ html.calm .tscope .step,html.calm .tscope .hintbox,html.calm .tscope .fb,html.ca
 .tscope .zl{font:600 12px var(--f-mono);min-width:34px;text-align:center;color:var(--accent)}
 /* ===== shell: header + mode switch ===== */
 :root{--seg-track:#E7EAF2;--seg-on:#26389A;--seg-on-ink:#FFFFFF}
-@media (prefers-color-scheme: dark){:root:not([data-theme="light"]){--seg-track:#1A2130;--seg-on:#86A2FF;--seg-on-ink:#0E131B}}
+@media (max-width:0px){:root:not([data-theme="light"]){--seg-track:#1A2130;--seg-on:#86A2FF;--seg-on-ink:#0E131B}}
 :root[data-theme="dark"]{--seg-track:#1A2130;--seg-on:#86A2FF;--seg-on-ink:#0E131B}
 body{background:var(--bg);color:var(--ink);font-family:var(--f-body);-webkit-font-smoothing:antialiased}
 .gd-in{max-width:1180px;margin:0 auto;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px));padding-block:18px 14px;display:grid;gap:14px}
@@ -2845,7 +2846,7 @@ document.addEventListener("keydown",e=>{if(e.key==="Escape"&&zoomed)zoom(zoomed,
   function start(){cancelAnimationFrame(raf);if(reduce||!visible||document.hidden){draw();return;}raf=requestAnimationFrame(loop);}
   size();readCols();start();
   window.addEventListener("resize",()=>{size();draw();});
-  if(window.matchMedia)matchMedia("(prefers-color-scheme: dark)").addEventListener("change",()=>{readCols();draw();});
+  if(window.matchMedia)matchMedia("(max-width:0px)").addEventListener("change",()=>{readCols();draw();});
   new MutationObserver(()=>{readCols();draw();}).observe(document.documentElement,{attributes:true,attributeFilter:["data-theme"]});
   document.addEventListener("visibilitychange",start);
   window.addEventListener("motionchange",start);

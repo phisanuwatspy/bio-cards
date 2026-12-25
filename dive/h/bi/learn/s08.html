@@ -711,7 +711,8 @@ s13:{
   if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',init);else init();
 })();
 
-</script></head><body>
+</script><script src="../../skin.js"></script>
+</head><body>
 <title>DNA Lab ครบชุด</title>
 <meta name="claude:viewport-fit-sides" content="cover">
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -724,7 +725,7 @@ s13:{
   --fs:17px; --shellH:72px;
   --seg-bg:#efedf4; --seg-line:#dedae8; --seg-muted:#6b6580; --seg-fg:#2a2540; --seg-on:#46358c; --seg-on-fg:#ffffff; --seg-shadow:rgba(70,53,140,.45);
 }
-@media (prefers-color-scheme: dark){:root:not([data-theme="light"]){
+@media (max-width:0px){:root:not([data-theme="light"]){
   --sh-bg:#111c2a; --sh-panel:#1a2a3e; --sh-line:#2e4563; --sh-fg:#dde6f1; --sh-muted:#a3b3c7; --sh-accent:#8ccaf2; --sh-on:#0d1b2a; --sh-warm:#f1c372; --seg-bg:#1f1c2e; --seg-line:#353048; --seg-muted:#a7a1bd; --seg-fg:#ece9f5; --seg-on:#6f5cd6; --seg-on-fg:#ffffff; --seg-shadow:rgba(0,0,0,.5); color-scheme:dark}}
 :root[data-theme="dark"]{
   --sh-bg:#111c2a; --sh-panel:#1a2a3e; --sh-line:#2e4563; --sh-fg:#dde6f1; --sh-muted:#a3b3c7; --sh-accent:#8ccaf2; --sh-on:#0d1b2a; --sh-warm:#f1c372; --seg-bg:#1f1c2e; --seg-line:#353048; --seg-muted:#a7a1bd; --seg-fg:#ece9f5; --seg-on:#6f5cd6; --seg-on-fg:#ffffff; --seg-shadow:rgba(0,0,0,.5); color-scheme:dark}
@@ -757,7 +758,7 @@ html.lock .shell{display:none}
   --f-mono:"JetBrains Mono",ui-monospace,Menlo,Consolas,monospace;
   --fs:17px;
 }
-@media (prefers-color-scheme: dark){:root:not([data-theme="light"]) #pane-lab{
+@media (max-width:0px){:root:not([data-theme="light"]) #pane-lab{
   --bg:#111c2a; --bg2:#162334; --panel:#1a2a3e; --panel2:#213550; --line:#2e4563;
   --fg:#dde6f1; --muted:#a3b3c7; --accent:#8ccaf2; --on-accent:#0d1b2a; --warm:#f1c372; --warm-fill:#f1c372; --ink:#0f1c2c;
   --A:#f08a7c; --T:#e9b450; --G:#4cc3d0; --C:#a796f5; --U:#f095c9;
@@ -958,7 +959,7 @@ html #pane-lab{font-size:var(--fs)}
  --f-body:"IBM Plex Sans Thai","Noto Sans Thai","Leelawadee UI",system-ui,sans-serif;
  --f-mono:"IBM Plex Mono",ui-monospace,Menlo,Consolas,monospace;
 }
-@media (prefers-color-scheme: dark){:root:not([data-theme="light"]) #pane-tutor{
+@media (max-width:0px){:root:not([data-theme="light"]) #pane-tutor{
  --bg:#0E131B; --surface:#161D28; --ink:#E6EBF3; --muted:#9BA6B9; --line:#2A3446; --soft:#222B39;
  --accent:#86A2FF; --accent-ink:#0E131B; --accent-soft:#233661;
  --rec:#F2A452; --alt:#4CC9A2; --ok:#4CC9A2; --ok-soft:#1D4535; --bad:#F2697E; --bad-soft:#4C1F2A; --warn-soft:#4A3418;
@@ -1250,7 +1251,7 @@ html.calm #pane-tutor .step, html.calm #pane-tutor .hintbox, html.calm #pane-tut
  --s1:#2F55C9; --s2:#14806A; --new:#C2364B; --primer:#E07A1F; --sugar:#3E9A55; --phos:#E2B23A;
  --eTopo:#14806A; --eHeli:#7A4ED4; --eSsb:#8C94A8; --ePrim:#0F8796; --ePol:#D99A12; --eLig:#6E7F14;
 }
-@media (prefers-color-scheme: dark){:root:not([data-theme="light"]) #pane-tutor{
+@media (max-width:0px){:root:not([data-theme="light"]) #pane-tutor{
  --bA:#F08A7C; --bT:#E9B450; --bG:#4CC3D0; --bC:#A796F5; --bU:#F095C9;
  --s1:#86A2FF; --s2:#4CC9A2; --new:#F2697E; --primer:#F2A452; --sugar:#6CC98E; --phos:#E8CF86;
  --eTopo:#4CC9A2; --eHeli:#B892FF; --eSsb:#9BA6B9; --ePrim:#4CC3D0; --ePol:#F2C14E; --eLig:#C9D46A;
@@ -1316,7 +1317,7 @@ html.calm #pane-tutor .gstep, html.calm #pane-tutor .worked li{animation:none!im
   --f-mono:"JetBrains Mono",ui-monospace,Menlo,Consolas,monospace;
   --fs:17px;
 }
-@media (prefers-color-scheme: dark){:root:not([data-theme="light"]) #pane-exam{
+@media (max-width:0px){:root:not([data-theme="light"]) #pane-exam{
   --bg:#111c2a; --bg2:#162334; --panel:#1a2a3e; --panel2:#213550; --line:#2e4563; --line2:#3d5a7d;
   --fg:#dde6f1; --muted:#a3b3c7; --accent:#8ccaf2; --on-accent:#0d1b2a; --warm:#f1c372; --warm-fill:#f1c372; --ink:#0f1c2c;
   --good:#6cc98e; --mid:#ecb757; --bad:#f07f78;
@@ -2720,7 +2721,7 @@ $$('[data-theme-set]').forEach(b=>b.onclick=()=>setTheme(b.dataset.themeSet));
 $$('[data-size]').forEach(b=>b.onclick=()=>setSize(b.dataset.size));
 const savedT=store.get('dnalab-theme');if(savedT&&savedT!=='auto')setTheme(savedT);else $$('[data-theme-set]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.themeSet==='auto'));
 setSize(store.get('dnalab-size')||'n');
-matchMedia('(prefers-color-scheme: dark)').addEventListener('change',repaint);
+matchMedia('(max-width:0px)').addEventListener('change',repaint);
 new MutationObserver(repaint).observe(root,{attributes:true,attributeFilter:['data-theme']});
 
 /* ---------- Griffith ---------- */
@@ -3201,7 +3202,7 @@ $$('[data-theme-set]').forEach(b=>b.onclick=()=>setTheme(b.dataset.themeSet));
 $$('[data-size]').forEach(b=>b.onclick=()=>setSize(b.dataset.size));
 const savedT=store.get('dnalab-theme');if(savedT&&savedT!=='auto')setTheme(savedT);else $$('[data-theme-set]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.themeSet==='auto'));
 setSize(store.get('dnalab-size')||'n');
-matchMedia('(prefers-color-scheme: dark)').addEventListener('change',repaint);
+matchMedia('(max-width:0px)').addEventListener('change',repaint);
 new MutationObserver(repaint).observe(root,{attributes:true,attributeFilter:['data-theme']});
 
 /* ---------- Griffith ---------- */
