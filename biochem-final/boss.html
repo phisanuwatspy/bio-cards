@@ -74,11 +74,12 @@ button{font:inherit;color:inherit}
 canvas.cf{position:fixed;inset:0;pointer-events:none;z-index:40}
 @media (prefers-reduced-motion:reduce){*{animation-duration:.01ms!important;transition-duration:.01ms!important}}
 </style>
+<link rel="stylesheet" href="skin-dark-1.css?v=25122050">
 </head>
 <body>
 <div class="flash" id="flash"></div>
 <div class="wrap">
-  <span class="ver">V.25 ธ.ค. 19:08</span>
+  <span class="ver">V.25 ธ.ค. 20:50</span>
   <div class="arena" id="arena">
     <div class="top"><div class="bn"><small id="bk">BOSS</small><span id="bname"></span></div><div class="hp" aria-label="HP บอส"><i id="hpi"></i><b id="hpb"></b></div></div>
     <div class="stagebox" id="sb"><svg class="boss" id="boss" viewBox="0 0 240 220" aria-hidden="true"></svg></div>
@@ -95,7 +96,7 @@ canvas.cf{position:fixed;inset:0;pointer-events:none;z-index:40}
 (function(){
 "use strict";
 const q=new URLSearchParams(location.search),CID=(q.get("c")||"bf06").toLowerCase();
-const CHS={"bf06": {"no": "6", "c": "#1B6E78", "n": "Double Helix Hydra", "t": "สองสายพันกันแน่นด้วย G≡C", "b": "helix", "f": ["learn/bank-bf06-1.js?v=25121908"]}, "bf07": {"no": "7", "c": "#13606E", "n": "Codon Caster", "t": "อ่านทีละสามตัวแล้วร่ายโปรตีน", "b": "ring", "f": ["learn/bank-bf07-1.js?v=25121908"]}, "bf08": {"no": "8", "c": "#2A7A70", "n": "ATP Archon", "t": "ผู้ถือพลังงานทั้งเซลล์", "b": "crystal", "f": ["learn/bank-bf08-1.js?v=25121908"]}, "bf09": {"no": "9–10", "c": "#0F6B57", "n": "Glycolysis Gorgon", "t": "สลาย glucose สิบขั้นรวด", "b": "hex", "f": ["learn/bank-bf09-1.js?v=25121908"]}, "bf11": {"no": "11", "c": "#3A6F63", "n": "Ketone Kraken", "t": "ตัด fatty acid ทีละสองคาร์บอน", "b": "kraken", "f": ["learn/bank-bf11-1.js?v=25121908"]}, "bf12": {"no": "12", "c": "#1D5F5A", "n": "Urea Usurper", "t": "ปล่อยแอมโมเนียใส่คุณ", "b": "virus", "f": ["learn/bank-bf12-1.js?v=25121908"]}, "bf13": {"no": "13", "c": "#286A86", "n": "Uric Urchin", "t": "ผลึก uric acid แหลมคม", "b": "crystal", "f": ["learn/bank-bf13-1.js?v=25121908"]}, "bf14": {"no": "14", "c": "#40703F", "n": "Vitamin Vampire", "t": "ดูดวิตามินจนขาด", "b": "titan", "f": ["learn/bank-bf14-1.js?v=25121908"]}},CX=CHS[CID]||CHS["bf06"],ACC={[CID]:CX.c};
+const CHS={"bf06": {"no": "6", "c": "#1B6E78", "n": "Double Helix Hydra", "t": "สองสายพันกันแน่นด้วย G≡C", "b": "helix", "f": ["learn/bank-bf06-1.js?v=25122050"]}, "bf07": {"no": "7", "c": "#13606E", "n": "Codon Caster", "t": "อ่านทีละสามตัวแล้วร่ายโปรตีน", "b": "ring", "f": ["learn/bank-bf07-1.js?v=25122050"]}, "bf08": {"no": "8", "c": "#2A7A70", "n": "ATP Archon", "t": "ผู้ถือพลังงานทั้งเซลล์", "b": "crystal", "f": ["learn/bank-bf08-1.js?v=25122050"]}, "bf09": {"no": "9–10", "c": "#0F6B57", "n": "Glycolysis Gorgon", "t": "สลาย glucose สิบขั้นรวด", "b": "hex", "f": ["learn/bank-bf09-1.js?v=25122050"]}, "bf11": {"no": "11", "c": "#3A6F63", "n": "Ketone Kraken", "t": "ตัด fatty acid ทีละสองคาร์บอน", "b": "kraken", "f": ["learn/bank-bf11-1.js?v=25122050"]}, "bf12": {"no": "12", "c": "#1D5F5A", "n": "Urea Usurper", "t": "ปล่อยแอมโมเนียใส่คุณ", "b": "virus", "f": ["learn/bank-bf12-1.js?v=25122050"]}, "bf13": {"no": "13", "c": "#286A86", "n": "Uric Urchin", "t": "ผลึก uric acid แหลมคม", "b": "crystal", "f": ["learn/bank-bf13-1.js?v=25122050"]}, "bf14": {"no": "14", "c": "#40703F", "n": "Vitamin Vampire", "t": "ดูดวิตามินจนขาด", "b": "titan", "f": ["learn/bank-bf14-1.js?v=25122050"]}},CX=CHS[CID]||CHS["bf06"],ACC={[CID]:CX.c};
 document.documentElement.style.setProperty("--a",ACC[CID]||"#9A5B12");
 const $=id=>document.getElementById(id);
 const LS={get(k,d){try{const v=localStorage.getItem(k);return v==null?d:JSON.parse(v)}catch(e){return d}},set(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}}};

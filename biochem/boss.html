@@ -74,11 +74,12 @@ button{font:inherit;color:inherit}
 canvas.cf{position:fixed;inset:0;pointer-events:none;z-index:40}
 @media (prefers-reduced-motion:reduce){*{animation-duration:.01ms!important;transition-duration:.01ms!important}}
 </style>
+<link rel="stylesheet" href="skin-dark-1.css?v=25122050">
 </head>
 <body>
 <div class="flash" id="flash"></div>
 <div class="wrap">
-  <span class="ver">V.25 ธ.ค. 19:08</span>
+  <span class="ver">V.25 ธ.ค. 20:50</span>
   <div class="arena" id="arena">
     <div class="top"><div class="bn"><small id="bk">BOSS</small><span id="bname"></span></div><div class="hp" aria-label="HP บอส"><i id="hpi"></i><b id="hpb"></b></div></div>
     <div class="stagebox" id="sb"><svg class="boss" id="boss" viewBox="0 0 240 220" aria-hidden="true"></svg></div>
@@ -95,7 +96,7 @@ canvas.cf{position:fixed;inset:0;pointer-events:none;z-index:40}
 (function(){
 "use strict";
 const q=new URLSearchParams(location.search),CID=(q.get("c")||"s01").toLowerCase();
-const CHS={"s01": {"no": "1", "c": "#2F6FA8", "n": "Buffer Blob", "t": "ก้อนบัฟเฟอร์ที่ pH ไม่ขยับ", "b": "drop", "f": ["learn/xk2-bank-s01.js?v=25121908"]}, "s02": {"no": "2", "c": "#94650F", "n": "Sugar Sphinx", "t": "ถามปริศนา anomer ทุกครั้ง", "b": "hex", "f": ["learn/xk2-bank-s02.js?v=25121908"]}, "s03": {"no": "3", "c": "#B04A30", "n": "Lipid Leviathan", "t": "ลื่นและไม่ละลายน้ำ", "b": "kraken", "f": ["learn/xk2-bank-s03.js?v=25121908"]}, "s04": {"no": "4", "c": "#7A52B3", "n": "Prion Prince", "t": "ม้วนผิดแล้วชวนคนอื่นม้วนตาม", "b": "helix", "f": ["learn/xk2-bank-s04.js?v=25121908"]}, "s05": {"no": "5", "c": "#2B7A3E", "n": "Lock-Jaw", "t": "แม่กุญแจที่กิน substrate", "b": "golem", "f": ["learn/xk2-bank-s05.js?v=25121908"]}},CX=CHS[CID]||CHS["s01"],ACC={[CID]:CX.c};
+const CHS={"s01": {"no": "1", "c": "#2F6FA8", "n": "Buffer Blob", "t": "ก้อนบัฟเฟอร์ที่ pH ไม่ขยับ", "b": "drop", "f": ["learn/xk2-bank-s01.js?v=25122050"]}, "s02": {"no": "2", "c": "#94650F", "n": "Sugar Sphinx", "t": "ถามปริศนา anomer ทุกครั้ง", "b": "hex", "f": ["learn/xk2-bank-s02.js?v=25122050"]}, "s03": {"no": "3", "c": "#B04A30", "n": "Lipid Leviathan", "t": "ลื่นและไม่ละลายน้ำ", "b": "kraken", "f": ["learn/xk2-bank-s03.js?v=25122050"]}, "s04": {"no": "4", "c": "#7A52B3", "n": "Prion Prince", "t": "ม้วนผิดแล้วชวนคนอื่นม้วนตาม", "b": "helix", "f": ["learn/xk2-bank-s04.js?v=25122050"]}, "s05": {"no": "5", "c": "#2B7A3E", "n": "Lock-Jaw", "t": "แม่กุญแจที่กิน substrate", "b": "golem", "f": ["learn/xk2-bank-s05.js?v=25122050"]}},CX=CHS[CID]||CHS["s01"],ACC={[CID]:CX.c};
 document.documentElement.style.setProperty("--a",ACC[CID]||"#9A5B12");
 const $=id=>document.getElementById(id);
 const LS={get(k,d){try{const v=localStorage.getItem(k);return v==null?d:JSON.parse(v)}catch(e){return d}},set(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}}};

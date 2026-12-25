@@ -1,0 +1,44 @@
+/* ธีมหน้ามืด (ดู · Boss) · ต้นฉบับ: src/skin/ */
+/* ---- ดู: ปุ่มเล่นชุดเดียว + สวิตช์มีชื่อกำกับ ---- */
+.app .card,.app .controls,.cine-title,.cine-sub{--display:"IBM Plex Sans Thai Looped",sans-serif;--body:"IBM Plex Sans Thai Looped",sans-serif;font-family:var(--body)}
+.app .stage,.app .card{border-radius:22px}
+.app .card{border-color:transparent}
+.app .card h2{font-weight:700;font-size:25px}
+.app .tp{padding:7px 12px;border-radius:99px;border-color:transparent;font-size:13.5px;color:#D3D8F2}
+.app .tp[aria-current="true"],.app .tp[aria-current="true"] .sn{font-weight:600;color:#141A36}
+.app .subs-h,.app .subs-h b{font-size:14px}
+.app .grp{font-size:13px}
+.app .btn{border-color:transparent}
+.app .btn:hover{background:#24306A}
+.app .btn.main:hover{background:#FFDB78}
+.app .cine-sub.out{border-color:transparent;border-radius:16px;background:#0A0F2A}
+.cine-ctl .lb{display:none}
+.cine-ctl svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round}
+.app .cine-ctl.in{gap:2px;margin-left:auto;padding:4px;border-radius:18px;background:var(--panel)}
+.app .cine-ctl.in button{box-sizing:border-box;width:auto;min-width:58px;height:46px;padding:4px 8px;border:0;border-radius:14px;background:none;color:#AAB2DA;align-content:center;justify-items:center;gap:3px;backdrop-filter:none;-webkit-backdrop-filter:none}
+.app .cine-ctl.in .lb{display:block;font:500 12px/1.3 var(--body);white-space:nowrap}
+.app .cine-ctl.in button[aria-pressed=true]{background:#2A3672;color:#FFDB78}
+.app .cine-ctl.in button[aria-pressed=false] svg{opacity:.65}
+.app .cine-ctl.in button.spd{font:700 14px/20px var(--body);color:#F4F1FF}
+@media (max-width:600px),(orientation:portrait){
+  .app .controls .row{justify-content:center;gap:12px}
+  .app .cine-ctl.in{margin:2px 0 0;flex:1 0 100%;box-sizing:border-box}
+  .app .cine-ctl.in button{flex:1 1 0;min-width:0;height:50px;padding:4px 2px}
+}
+@media (max-width:380px){.app .cine-ctl.in .lb{font-size:11.5px}}
+@media (orientation:landscape) and (max-height:540px){.app .cine-ctl.in .lb{display:none}.app .cine-ctl.in button{min-width:40px;height:38px}}
+/* ---- Boss ---- */
+.arena{margin-top:16px;border-radius:24px}
+.arena,.intro,.end{border-color:transparent}
+.bn small,.hp b,.dmg,.combo{font-family:"IBM Plex Sans Thai Looped",sans-serif;font-variant-numeric:tabular-nums;letter-spacing:0;text-transform:none}
+.bn{font-weight:700;font-size:17px}.bn small{font-size:12.5px}
+.wrap>.ver{opacity:1}
+.hp{height:20px}.hp i{background:#D92B55}.hp b{font-size:12px;color:#fff}
+.qcard{border-radius:24px;padding:20px}
+.wrap .opts button{border-radius:16px;padding:13px 14px;align-items:center}
+.wrap .opts button b{width:30px;height:30px;border-radius:50%}
+.wrap .next,.wrap .big{border-radius:16px}
+.wrap .big{background:var(--gold);box-shadow:none}
+.wrap .big:hover{background:#FFDB78}
+.rules{gap:8px;margin-top:14px}
+.rules span{border-radius:14px;padding:10px 12px;line-height:1.45}

@@ -14,14 +14,14 @@ for a in APPS:
         s=rd(p);t=re.sub(r'V\.\d{1,2} (?:'+'|'.join(map(re.escape,MON))+r')(?: \d\d:\d\d)?',lab,s)
         if t!=s: wr(p,t);c+=1
     p=d+'index.html';s=rd(p);i=s.index('function srcFor');j=s.index('\n',i);l=s[i:j]
-    l=re.sub(r'(learn/"\+t\.id\+"\.html|maptab\.html|sim\.html|boss\.html|mind\.html)\?[vr]=[^"&]*',rf'\1?v={key}',l)
+    l=re.sub(r'(learn/"\+t\.id\+"\.html|maptab\.html|sim\.html|boss\.html|mind\.html|watch\.html)\?[vr]=[^"&]*',rf'\1?v={key}',l)
     l=re.sub(r'FILE\(t\.id\)(?:\+"\?v=\d+")?',f'FILE(t.id)+"?v={key}"',l)
     s=s[:i]+l+s[j:]
     s=re.sub(r'(skin-hub-[a-z0-9-]+\.css)(?:\?v=\d+)?"',rf'\1?v={key}"',s);wr(p,s)
     if os.path.exists(d+'maptab.html'):
         s=rd(d+'maptab.html');wr(d+'maptab.html',re.sub(r'(mind|cog)\.html\?v=\d+',rf'\1.html?v={key}',s))
     for p in glob.glob(d+'**/*.html',recursive=True):
-        s=rd(p);t=re.sub(r'(skin-(?:page|sim)-1\.css)(?:\?v=\d+)?"',rf'\1?v={key}"',s)
+        s=rd(p);t=re.sub(r'(skin-(?:page|sim|dark)-1\.css|cine-4\.js)(?:\?v=\d+)?"',rf'\1?v={key}"',s)
         if t!=s: wr(p,t)
     for p in glob.glob(d+'**/*.html',recursive=True):  # คลังข้อสอบ: ชื่อไฟล์เดิม จึงต้องเปลี่ยนเลขกันแคช
         s=rd(p);t=re.sub(r'((?<![\w-])(?:(?:xk2-)?bank-[a-z]+\d+(?:-\d)?|c\d\d-(?:\d|add\d*))\.js)(?:\?v=\d+)?"',rf'\1?v={key}"',s)

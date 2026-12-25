@@ -74,11 +74,12 @@ button{font:inherit;color:inherit}
 canvas.cf{position:fixed;inset:0;pointer-events:none;z-index:40}
 @media (prefers-reduced-motion:reduce){*{animation-duration:.01ms!important;transition-duration:.01ms!important}}
 </style>
+<link rel="stylesheet" href="skin-dark-1.css?v=25122050">
 </head>
 <body>
 <div class="flash" id="flash"></div>
 <div class="wrap">
-  <span class="ver">V.25 ธ.ค. 19:08</span>
+  <span class="ver">V.25 ธ.ค. 20:50</span>
   <div class="arena" id="arena">
     <div class="top"><div class="bn"><small id="bk">BOSS</small><span id="bname"></span></div><div class="hp" aria-label="HP บอส"><i id="hpi"></i><b id="hpb"></b></div></div>
     <div class="stagebox" id="sb"><svg class="boss" id="boss" viewBox="0 0 240 220" aria-hidden="true"></svg></div>
@@ -95,7 +96,7 @@ canvas.cf{position:fixed;inset:0;pointer-events:none;z-index:40}
 (function(){
 "use strict";
 const q=new URLSearchParams(location.search),CID=(q.get("c")||"c20").toLowerCase();
-const CHS={"c20": {"no": "20", "c": "#B0412D", "n": "Hormone Hydra", "t": "ตัดหนึ่งหัว feedback งอกใหม่", "b": "hydra", "f": ["c20-1.js?v=25121908"]}, "c21": {"no": "21", "c": "#A3561A", "n": "Master Gland", "t": "ต่อมใต้สมองผู้สั่งทุกต่อม", "b": "titan", "f": ["c21-1.js?v=25121908"]}, "c22": {"no": "22", "c": "#7F6410", "n": "Goiter Goliath", "t": "ยักษ์คอพอกที่หิว iodine", "b": "cell", "f": ["c22-1.js?v=25121908"]}, "c23": {"no": "23", "c": "#2E7566", "n": "Cortisol Crusher", "t": "ความเครียดที่เดินได้", "b": "golem", "f": ["c23-1.js?v=25121908"]}, "c24": {"no": "24", "c": "#2B5A9A", "n": "Glucose Glutton", "t": "กินน้ำตาลจนเลือดหวาน", "b": "drop", "f": ["c24-1.js?v=25121908"]}, "c25": {"no": "25", "c": "#894587", "n": "Calcium Crab", "t": "ก้ามขูด Ca²⁺ ออกจากกระดูก", "b": "crystal", "f": ["c25-1.js?v=25121908"]}},CX=CHS[CID]||CHS["c20"],ACC={[CID]:CX.c};
+const CHS={"c20": {"no": "20", "c": "#B0412D", "n": "Hormone Hydra", "t": "ตัดหนึ่งหัว feedback งอกใหม่", "b": "hydra", "f": ["c20-1.js?v=25122050"]}, "c21": {"no": "21", "c": "#A3561A", "n": "Master Gland", "t": "ต่อมใต้สมองผู้สั่งทุกต่อม", "b": "titan", "f": ["c21-1.js?v=25122050"]}, "c22": {"no": "22", "c": "#7F6410", "n": "Goiter Goliath", "t": "ยักษ์คอพอกที่หิว iodine", "b": "cell", "f": ["c22-1.js?v=25122050"]}, "c23": {"no": "23", "c": "#2E7566", "n": "Cortisol Crusher", "t": "ความเครียดที่เดินได้", "b": "golem", "f": ["c23-1.js?v=25122050"]}, "c24": {"no": "24", "c": "#2B5A9A", "n": "Glucose Glutton", "t": "กินน้ำตาลจนเลือดหวาน", "b": "drop", "f": ["c24-1.js?v=25122050"]}, "c25": {"no": "25", "c": "#894587", "n": "Calcium Crab", "t": "ก้ามขูด Ca²⁺ ออกจากกระดูก", "b": "crystal", "f": ["c25-1.js?v=25122050"]}},CX=CHS[CID]||CHS["c20"],ACC={[CID]:CX.c};
 document.documentElement.style.setProperty("--a",ACC[CID]||"#9A5B12");
 const $=id=>document.getElementById(id);
 const LS={get(k,d){try{const v=localStorage.getItem(k);return v==null?d:JSON.parse(v)}catch(e){return d}},set(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}}};

@@ -12,7 +12,7 @@ html body .chip{border-color:transparent;box-shadow:0 0 0 1px var(--sk-line);col
 html body .chip:hover:not([aria-selected="true"]){background:var(--sk-soft);color:var(--ink)}
 html body .chip[aria-selected="true"]{background:var(--sk);color:#fff;border-color:transparent;box-shadow:none}
 html body .chip[aria-selected="true"] b,html body .chip[aria-selected="true"] .an{color:#fff;opacity:.9}
-html body .chip[aria-selected="true"] .tg{background:rgba(255,255,255,.2);color:#fff}
+html body .chip[aria-selected="true"] .tg{background:rgba(0,0,0,.2);color:#fff}
 html body .chip:focus-visible{outline:3px solid color-mix(in srgb,var(--sk) 45%,var(--surface));outline-offset:2px}
 /* การ์ดและกล่อง */
 html body .card,html body .player,html body .stage:not(#stage),html body .scope,html body .xk .xk-card,html body .quad,html body .why:has(.badge){border-color:var(--sk-line);border-radius:22px;box-shadow:var(--sk-lift)}
@@ -62,3 +62,77 @@ html body .panel{border-color:var(--sk-line);border-radius:22px}
   html body .pfoot{padding:13px 18px}
 }
 @media (prefers-reduced-motion:reduce){html body *{transition-duration:.01ms!important}}
+
+/* ===== รอบ 2 · หัวหน้าเรียนสั้นลง · เลิกแถบสีข้าง · ฟอนต์เดียวทั้งหน้า ===== */
+:root{--font-mono:"IBM Plex Sans Thai Looped",sans-serif;--mono:"IBM Plex Sans Thai Looped",sans-serif}
+html.embedded .hero{padding:14px 0 6px;gap:4px;min-height:0}
+html.embedded .hero .eyebrow,html.embedded .hero h1,html.embedded .hero .srcline{display:none}
+html.embedded .hero .sub{color:var(--ink);font-size:15.5px;line-height:1.55;padding-right:96px}
+html.embedded .hero .keyline{font:500 13px/1.6 var(--font-body,inherit);color:color-mix(in srgb,var(--muted) 90%,#000);gap:4px 16px}
+html.embedded .hero .keyline .x{font-style:normal}
+html body .ver{font:500 11.5px/1 "IBM Plex Sans Thai Looped",sans-serif;opacity:1;color:color-mix(in srgb,var(--muted) 90%,#000)}
+/* สวิตช์ Motion */
+html body .mswitch{gap:9px;font-size:14px;min-height:32px}
+html body .mswitch input{appearance:none;-webkit-appearance:none;flex:none;position:relative;width:38px;height:22px;border-radius:99px;margin:0;background:color-mix(in srgb,var(--muted) 55%,var(--surface));cursor:pointer;transition:background .2s}
+html body .mswitch input::after{content:"";position:absolute;left:3px;top:3px;width:16px;height:16px;border-radius:50%;background:#fff;transition:transform .2s}
+html body .mswitch input:checked{background:var(--sk)}
+html body .mswitch input:checked::after{transform:translateX(16px)}
+html body .mswitch input:focus-visible{outline:3px solid color-mix(in srgb,var(--sk) 45%,var(--surface));outline-offset:2px}
+/* กล่องข้อมูล: พื้นสีอ่อน ไม่มีแถบข้าง */
+html body .ix{border:0;border-radius:18px;background:var(--sk-soft);padding:6px 0}
+html body .ix-r{border-top-color:color-mix(in srgb,var(--sk) 13%,transparent);padding:11px 18px}
+html body .ix-k{font-size:13.5px;font-weight:600}
+html body .an-cap{border:0;border-radius:16px;background:var(--sk-soft);padding:13px 16px}
+html body .anbox{border:0;border-radius:18px;background:var(--sk-soft);padding:14px 18px}
+html body .kt-grp{border:0;border-radius:20px;box-shadow:0 0 0 1px color-mix(in srgb,var(--gc) 26%,var(--line))}
+html body .ktw .kt-g{border-left:0;border-radius:14px}
+html body .ktw .kt-i{border-left:0;margin-left:0;padding-left:4px}
+html body .mu-l li{border-left:0;padding-left:14px}
+html body aside.index button[aria-current="true"]{box-shadow:none}
+html body .bubble{border-radius:20px;border:0}
+html body .slide,html body .extra{font-weight:500;border-radius:99px;padding:1px 9px;font-style:normal}
+/* หัวข้อ */
+html body .phead .k{letter-spacing:0;font-size:13.5px}
+/* สอบ */
+html body .xk{--line:var(--sk-line);--bg2:var(--sk-soft);--a2:var(--sk-soft)}
+html body .xk .xk-pick .xk-ic{display:none}
+html body .xk #xkT .xk-pick{grid-template-columns:minmax(0,1fr)}
+html body .xk .xk-pick{border:0;border-radius:18px;box-shadow:0 0 0 1px var(--line);transition:box-shadow .15s,background .15s}
+html body .xk .xk-pick:hover:not([aria-disabled="true"]):not([aria-pressed="true"]){background:var(--sk-soft)}
+html body .xk .xk-pick[aria-pressed="true"]{border:0;background:var(--sk-soft);box-shadow:0 0 0 2.5px var(--sk)}
+html body .xk .xk-pick[aria-pressed="true"] b{color:color-mix(in srgb,var(--sk) 84%,#000)!important}
+html body .xk .xk-lab{margin:8px 2px -6px;color:var(--ink);font-size:15.5px}
+html body .xk .xk-eb,html body .xk .xk-time,html body .xk .xk-prog,html body .xk .xk-meta,html body .xk .xk-qm,html body .xk .xk-c .xk-L{font-family:"IBM Plex Sans Thai Looped",sans-serif;font-variant-numeric:tabular-nums;letter-spacing:0;text-transform:none}
+html body .xk .xk-c{align-items:center;border-radius:16px}
+html body .xk .xk-c .xk-L{display:grid;place-items:center;width:30px;height:30px;border-radius:50%;background:var(--sk-soft);line-height:1;color:color-mix(in srgb,var(--sk) 80%,#000)}
+html body .xk .xk-c.xk-sel .xk-L{background:var(--sk);color:#fff}
+html body .xk .xk-c.xk-ok .xk-L{background:#1C7F46;color:#fff}
+html body .xk .xk-c.xk-ng .xk-L{background:#B4322A;color:#fff}
+html body .xk .xk-qm{border-radius:12px}
+html body .foot{font-size:13px;line-height:1.6}
+@media (max-width:860px){
+  html body aside.index{align-items:center;gap:8px;scrollbar-width:none}
+  html body aside.index button{align-items:center;border-radius:99px;padding:8px 16px 8px 10px;border-color:transparent;background:var(--surface);box-shadow:0 0 0 1px var(--sk-line);max-width:none}
+  html body aside.index button[aria-current="true"]{border-color:transparent;background:var(--sk);box-shadow:none}
+  html body aside.index button[aria-current="true"] .ti{color:#fff}
+  html body aside.index .dot{margin-top:0}
+  html body aside.index button[aria-current="true"] .dot:not(.done){color:#fff!important;border-color:rgba(255,255,255,.7)!important}
+  html body aside.index .ti{white-space:nowrap}
+}
+@media (max-width:640px){
+  html body .xk .xk-pick,html body .xk .xk-pick[aria-pressed="true"]{padding:12px 8px!important;border-radius:16px}
+}
+html.embedded.hub-exam .hero .keyline,html.embedded.hub-exam .hero .sub{display:none}
+html.embedded.hub-exam .hero{min-height:26px}
+html body .xk .xk-pick span,html body .xk .xk-pick b{text-wrap:balance}
+html body .card+.anbox,html body .anbox+.anbox{margin-top:14px}
+@media (max-width:860px){html body aside.index{margin-top:6px}}
+html body .lpager .btn span{white-space:normal;overflow:visible;text-overflow:clip;overflow-wrap:break-word}
+html body .an-cap .k,html body .an-cap b.k,html body .phead .k{color:color-mix(in srgb,var(--sk) 84%,#000)}
+html body .xk .xk-c{grid-template-columns:30px minmax(0,1fr);gap:12px}
+html body .xk .xk-btn,html body .xk .xk-btn *{font-family:"IBM Plex Sans Thai Looped",sans-serif;font-variant-numeric:tabular-nums}
+html.embedded .hero .sub{padding-right:0}
+@media (max-width:640px){html.embedded .hero .sub{display:none}}
+html body b.k{color:color-mix(in srgb,var(--sk) 80%,#000)!important}
+html body .xk .xk-nav #xkMapBtn,html body .xk .xk-bar .xk-mprog,html body .xk .xk-mk,html body .xk .xk-chrow span:last-child{font-family:"IBM Plex Sans Thai Looped",sans-serif;font-variant-numeric:tabular-nums}
+@media (max-width:560px){html body .an-ctl{gap:5px}html body .an-ctl .btn{padding:8px 9px;font-size:14px;gap:4px}}

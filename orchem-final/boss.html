@@ -74,11 +74,12 @@ button{font:inherit;color:inherit}
 canvas.cf{position:fixed;inset:0;pointer-events:none;z-index:40}
 @media (prefers-reduced-motion:reduce){*{animation-duration:.01ms!important;transition-duration:.01ms!important}}
 </style>
+<link rel="stylesheet" href="skin-dark-1.css?v=25122050">
 </head>
 <body>
 <div class="flash" id="flash"></div>
 <div class="wrap">
-  <span class="ver">V.25 ธ.ค. 19:08</span>
+  <span class="ver">V.25 ธ.ค. 20:50</span>
   <div class="arena" id="arena">
     <div class="top"><div class="bn"><small id="bk">BOSS</small><span id="bname"></span></div><div class="hp" aria-label="HP บอส"><i id="hpi"></i><b id="hpb"></b></div></div>
     <div class="stagebox" id="sb"><svg class="boss" id="boss" viewBox="0 0 240 220" aria-hidden="true"></svg></div>
@@ -95,7 +96,7 @@ canvas.cf{position:fixed;inset:0;pointer-events:none;z-index:40}
 (function(){
 "use strict";
 const q=new URLSearchParams(location.search),CID=(q.get("c")||"s09").toLowerCase();
-const CHS={"s09": {"no": "08", "c": "#A3324F", "n": "Mirror Mimic", "t": "ภาพในกระจกที่ซ้อนทับกันไม่ได้", "b": "ghost", "f": ["learn/xk2-bank-s09.js?v=25121908"]}, "s10": {"no": "09", "c": "#A4461B", "n": "Backside Bandit", "t": "เข้าโจมตีจากด้านหลังเสมอ", "b": "golem", "f": ["learn/xk2-bank-s10.js?v=25121908"]}, "s11": {"no": "10", "c": "#8A5A0A", "n": "Hydroxyl Hulk", "t": "แข็งแรงเพราะ H-bond", "b": "flask", "f": ["learn/xk2-bank-s11.js?v=25121908"]}, "s12": {"no": "11", "c": "#2E6B4F", "n": "Carbonyl Cobra", "t": "C=O พร้อมฉก nucleophile", "b": "hydra", "f": ["learn/xk2-bank-s12.js?v=25121908"]}, "s13": {"no": "12", "c": "#2F5E8F", "n": "Acyl Emperor", "t": "เจ้าตระกูล acyl ว่องไวไม่เท่ากัน", "b": "hex", "f": ["learn/xk2-bank-s13.js?v=25121908"]}, "s14": {"no": "13", "c": "#5B4A9E", "n": "Diazo Demon", "t": "ปล่อย N₂ แล้วระเบิด", "b": "flame", "f": ["learn/xk2-bank-s14.js?v=25121908"]}},CX=CHS[CID]||CHS["s09"],ACC={[CID]:CX.c};
+const CHS={"s09": {"no": "08", "c": "#A3324F", "n": "Mirror Mimic", "t": "ภาพในกระจกที่ซ้อนทับกันไม่ได้", "b": "ghost", "f": ["learn/xk2-bank-s09.js?v=25122050"]}, "s10": {"no": "09", "c": "#A4461B", "n": "Backside Bandit", "t": "เข้าโจมตีจากด้านหลังเสมอ", "b": "golem", "f": ["learn/xk2-bank-s10.js?v=25122050"]}, "s11": {"no": "10", "c": "#8A5A0A", "n": "Hydroxyl Hulk", "t": "แข็งแรงเพราะ H-bond", "b": "flask", "f": ["learn/xk2-bank-s11.js?v=25122050"]}, "s12": {"no": "11", "c": "#2E6B4F", "n": "Carbonyl Cobra", "t": "C=O พร้อมฉก nucleophile", "b": "hydra", "f": ["learn/xk2-bank-s12.js?v=25122050"]}, "s13": {"no": "12", "c": "#2F5E8F", "n": "Acyl Emperor", "t": "เจ้าตระกูล acyl ว่องไวไม่เท่ากัน", "b": "hex", "f": ["learn/xk2-bank-s13.js?v=25122050"]}, "s14": {"no": "13", "c": "#5B4A9E", "n": "Diazo Demon", "t": "ปล่อย N₂ แล้วระเบิด", "b": "flame", "f": ["learn/xk2-bank-s14.js?v=25122050"]}},CX=CHS[CID]||CHS["s09"],ACC={[CID]:CX.c};
 document.documentElement.style.setProperty("--a",ACC[CID]||"#9A5B12");
 const $=id=>document.getElementById(id);
 const LS={get(k,d){try{const v=localStorage.getItem(k);return v==null?d:JSON.parse(v)}catch(e){return d}},set(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}}};
