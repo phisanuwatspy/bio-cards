@@ -41,7 +41,7 @@ const q=new URLSearchParams(location.search);
 const c=(q.get("c")||"c01").toLowerCase(),lec=+(q.get("lec")||(+c.slice(1)));
 document.documentElement.style.setProperty("--a",PAL[c]||"#1E2A5A");
 const ls={get(k){try{return localStorage.getItem(k)}catch(e){return null}},set(k,v){try{localStorage.setItem(k,v)}catch(e){}}};
-const SRC={tpat:"map/p"+lec+".html?v=16",mind:"mind.html?v=16&c="+c,cog:"cog.html?v=16&c="+c};
+const SRC={tpat:"map/p"+lec+".html?v=16",mind:"mind.html?v=17&c="+c,cog:"cog.html?v=16&c="+c};
 const frames={},stage=document.getElementById("stage"),btns=[...document.querySelectorAll(".seg button")];
 let sub=q.get("s")||ls.get("dcity-map-sub")||"tpat";if(!SRC[sub])sub="tpat";
 function show(s){sub=s;ls.set("dcity-map-sub",s);

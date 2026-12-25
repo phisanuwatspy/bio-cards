@@ -78,7 +78,7 @@ input[type=range]{width:100%;accent-color:var(--a);height:28px}
 </head>
 <body>
 <div class="wrap">
-  <span class="ver" id="ver">V.20 ธ.ค. 16:10</span>
+  <span class="ver" id="ver">V.26 ธ.ค.</span>
   <div class="hd">
     <div><div class="eb" id="eb">SIM LAB</div><h1 id="h1"></h1><p id="hp"></p></div>
     <div class="seg" id="seg" role="tablist" aria-label="เลือก simulator"></div>
@@ -86,12 +86,14 @@ input[type=range]{width:100%;accent-color:var(--a);height:28px}
   <div class="lab">
     <div class="card"><div class="stage" id="stage"></div><div id="pillbox"></div><div class="fb" id="fb" aria-live="polite"></div></div>
     <div class="side">
+      <div class="card" id="poe"></div>
       <div class="card ctl" id="ctl"></div>
       <div class="card mis"><h3>🎯 ภารกิจ</h3><ol id="mis"></ol><div class="xp" id="xp"></div></div>
       <div class="card why" id="why"></div>
     </div>
   </div>
 </div>
+<script>window.RC_PRE="dcity-";</script><script src="recall-1.js"></script><script src="recall-dc-1.js"></script>
 <script src="c01-art-1.js"></script>
 <script src="c02-art-1.js"></script>
 <script src="c03-art-1.js"></script>
@@ -133,7 +135,7 @@ let MS=LS.get(MK,{});
 let curSim=null;
 function renderMissions(){const s=curSim;$("mis").innerHTML=s.missions.map((m,i)=>`<li class="${MS[s.id+"|"+i]?"done":""}"><i>${MS[s.id+"|"+i]?"✓":i+1}</i><span>${m}</span></li>`).join("");
   const all=SIMS[CID].reduce((a,x)=>a+x.missions.length,0),done=Object.keys(MS).length;$("xp").textContent=`ทำแล้ว ${done}/${all} ภารกิจในบทนี้ · ภารกิจละ +25 XP`;}
-function complete(i){const k=curSim.id+"|"+i;if(MS[k])return;MS[k]=Date.now();LS.set(MK,MS);renderMissions();confetti();beep(660,.1);setTimeout(()=>beep(990,.18),110);toast("🎯 ภารกิจสำเร็จ! +25 XP");
+function complete(i){const k=curSim.id+"|"+i;verdict(i);if(MS[k])return;MS[k]=Date.now();LS.set(MK,MS);renderMissions();confetti();beep(660,.1);setTimeout(()=>beep(990,.18),110);toast("🎯 ภารกิจสำเร็จ! +25 XP");
   try{const ev=LS.get("dcity-xplog",[]);ev.push({t:Date.now(),k:"sim",c:CID,x:25});LS.set("dcity-xplog",ev.slice(-400));}catch(e){}}
 function fb(m,ok){const f=$("fb");f.textContent=m||"";f.className="fb"+(ok===true?" ok":ok===false?" bad":"");}
 function why(html,src){$("why").innerHTML=`<h3>💡 สิ่งที่กำลังเห็น</h3>${html}<p class="src">${src}</p>`;}
@@ -1358,11 +1360,18 @@ items:[["cyclophosphamide","Cyclophosphamide","al","cross-link","mesna"],["ifosf
 
 
 /* ================= shell ================= */
+/* ทายก่อนทดลอง แล้วให้ Sim เป็นคนเฉลย */
+let guess=null;
+function poe(){const x=((window.RQ||{}).sim||{})[CID+"-"+curSim.id],h=$("poe");guess=null;if(!x||!window.RC){h.hidden=true;return;}h.hidden=false;RC.css();const ord=RC.shuffle([0,1,2]);
+  h.innerHTML=`<div class="rc"><span class="rc-k">ทายก่อนทดลอง</span><p class="rc-q">${x.q}</p><div class="rc-o">${ord.map(i=>`<button type="button" data-i="${i}">${x.o[i]}</button>`).join("")}</div></div>`;
+  h.querySelectorAll("[data-i]").forEach(b=>b.onclick=()=>{guess=+b.dataset.i;h.innerHTML=`<div class="rc"><span class="rc-k">ทายไว้ว่า “${x.o[guess]}”</span><p class="rc-h">ลองทำภารกิจที่ ${x.m+1} ให้สำเร็จ แล้วจะรู้ว่าทายถูกไหม</p><div class="rc-b"><button type="button">ขอดูเฉลยเลย</button></div></div>`;h.querySelector("button").onclick=()=>verdict(x.m);});}
+function verdict(i){const x=((window.RQ||{}).sim||{})[CID+"-"+curSim.id],h=$("poe");if(!x||i!==x.m||guess==null)return;const ok=guess===0;RC.put({q:x.q,o:x.o,e:x.e,c:CID},ok?"ok":"no");if(ok)RC.xp(2);
+  h.innerHTML=`<div class="rc"><span class="rc-v ${ok?"y":"n"}">${ok?"ทายถูก":"ทายไว้ว่า “"+x.o[guess]+"” แต่ที่จริงคือ “"+x.o[0]+"”"}</span><div>${x.e}</div></div>`;guess=null;}
 const sims=SIMS[CID]||SIMS.c01;
 const TT={c01:"หมวด 01 · MSK",c02:"หมวด 02 · Infection",c03:"หมวด 03 · Psychiatry",c04:"หมวด 04 · Endocrine",c05:"หมวด 05 · Respiratory",c06:"หมวด 06 · Cardiovascular",c07:"หมวด 07 · Gastrointestinal",c08:"หมวด 08 · Reproductive",c09:"หมวด 09 · Steroids",c10:"หมวด 10 · Neurology",c11:"หมวด 11 · Eye",c12:"หมวด 12 · Emergency",c13:"หมวด 13 · Urology",c14:"หมวด 14 · Nutrition",c15:"หมวด 15 · Dermatology",c16:"หมวด 16 · Oncology"};
 $("eb").textContent="SIM LAB · "+(TT[CID]||"");
 const seg=$("seg");seg.innerHTML=sims.map((s,i)=>`<button type="button" role="tab" data-i="${i}">${s.name}</button>`).join("");
-function open(i){stop();curSim=sims[i];LS.set("dcity-sim-last-"+CID,i);seg.querySelectorAll("button").forEach((b,k)=>b.setAttribute("aria-selected",String(k===i)));$("h1").textContent=curSim.name;$("hp").textContent=curSim.sub;fb("");$("pillbox").innerHTML="";curSim.mount();const pl=$("pills");if(pl)$("pillbox").appendChild(pl);renderMissions();
+function open(i){stop();curSim=sims[i];LS.set("dcity-sim-last-"+CID,i);seg.querySelectorAll("button").forEach((b,k)=>b.setAttribute("aria-selected",String(k===i)));$("h1").textContent=curSim.name;$("hp").textContent=curSim.sub;fb("");$("pillbox").innerHTML="";curSim.mount();const pl=$("pills");if(pl)$("pillbox").appendChild(pl);renderMissions();poe();
  try{const s=LS.get("dcity-seen-"+CID,{});s.sim=1;LS.set("dcity-seen-"+CID,s);}catch(e){}}
 seg.onclick=e=>{const b=e.target.closest("button");if(b)open(+b.dataset.i);};
 open(Math.min(LS.get("dcity-sim-last-"+CID,0)||0,sims.length-1));

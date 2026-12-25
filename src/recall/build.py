@@ -6,7 +6,7 @@
 ใช้: python3 src/recall/build.py [app …]"""
 import re,sys,json,os
 R=os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))+'/'
-SHORT={'ap':'ap','ap-mid2':'apm','ap-final1':'apf','orchem':'oc','orchem-final':'ocf','biochem':'bc','biochem-final':'bf'}
+SHORT={'ap':'ap','ap-mid2':'apm','ap-final1':'apf','orchem':'oc','orchem-final':'ocf','biochem':'bc','biochem-final':'bf','drug-city':'dc'}
 vis=lambda t:re.sub(r'\s+',' ',re.sub(r'\{([^=}]*)=[^}]*\}',r'\1',t).replace(' / ',' ')).strip()
 def build(app):
     Q={'anim':{},'slide':{},'gate':{},'ok':{},'film':{},'sim':{}};ch=tp=None;warn=[];n=0;ok=False

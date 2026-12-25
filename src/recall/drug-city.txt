@@ -1,0 +1,715 @@
+## c01
+# aa
+1 นอกจาก COX แล้ว arachidonic acid เข้าเอนไซม์ใดได้อีก | 5-LOX | PLA₂ | CYP2E1
+2 TXA₂ จาก COX-1 ทำให้ platelet เป็นอย่างไร | เกาะกลุ่ม | แตกสลาย | หยุดสร้าง
+3 PGI₂ จาก COX-2 ที่ผนังหลอดเลือดมีผลอย่างไร | กันลิ่มเลือด | ทำให้เลือดแข็ง | หดหลอดเลือด
+4 celecoxib ตัดเส้นทางใดเป็นหลัก | COX-2 | COX-1 | 5-LOX
+# para
+1 paracetamol ส่วนน้อยผ่าน CYP2E1 แล้วได้สารใด | NAPQI | glucuronide | sulfate conjugate
+2 สารใดในตับจับ NAPQI ให้หมดพิษ | glutathione | albumin | bilirubin
+3 กินเกินขนาดมาก คลัง GSH จะเป็นอย่างไร | หมดคลัง | เพิ่มขึ้น | เท่าเดิม
+# nsaid
+1 หมู่ใดของ NSAID จับ Arg-120 ในช่อง COX | –COOH | –NH₂ | –OH
+2 NSAID ทั่วไปจับ COX แบบใด ต่างจาก aspirin | หลุดออกได้ | ปิดถาวร | ทำลายเอนไซม์
+3 NSAID ตัวใด t½ ยาวที่สุดในชุดนี้ | piroxicam | ibuprofen | indomethacin
+# coxib
+1 หมู่ใดของ coxib ทำให้เข้า COX-1 ไม่ได้ | sulfonyl | carboxyl | hydroxyl
+2 coxib เสียบหมู่ sulfonyl เข้าตำแหน่งใดของ COX-2 | side pocket | Arg-120 | ช่อง heme
+3 coxib ทำให้ตาชั่งลิ่มเลือดเอียงไปทางใด | TXA₂ ชนะ เสี่ยงลิ่มเลือด | PGI₂ ชนะ เสี่ยงเลือดออก | สมดุลเท่าเดิมทั้งสองฝั่ง
+# risk
+1 PGE₂ ช่วยเปิดหลอดเลือดขาใดของ glomerulus | ขาเข้า afferent | ขาออก efferent | ไม่มีผลทั้งสองขา
+2 ยาครบ 3 ตัวชุดใดเรียก triple whammy | NSAID diuretic ACEi | NSAID PPI statin | ACEi β-blocker CCB
+# opi
+1 μ receptor ส่งสัญญาณผ่าน G protein ชนิดใด | Gi | Gs | Gq
+2 morphine ทำอะไรกับ K⁺ channel | เปิดให้ K⁺ ไหลออก | ปิด K⁺ channel | ไม่มีผล
+3 ทำไม morphine ขนาดสูงจึงอันตราย | หายใจช้าลง | ความดันสูง | ชักเกร็ง
+4 ยาใดแย่ง μ receptor แก้พิษ morphine | naloxone | flumazenil | atropine
+# ster
+1 steroid จับตัวรับที่รออยู่ตรงไหน | cytoplasm | ผิวเซลล์ | mitochondria
+2 steroid ที่จับ GR แล้วเคลื่อนไปที่ใด | nucleus | ribosome | Golgi
+3 steroid เปิดยีนใดที่ไปกด PLA₂ | annexin-1 | NF-κB | COX-2
+4 ทำไม steroid จึงมีผลข้างเคียงทั้งตัว | GR มีแทบทุกเซลล์ | ยาสะสมในไขมัน | ขับทางไตช้า
+# gout
+1 neutrophil เดินเข้าข้อโดยใช้อะไรเป็นราง | microtubule | collagen | fibrin
+2 ยาใดลดระดับ urate ในระยะยาว | allopurinol | colchicine | prednisolone
+# dmard
+1 methotrexate ตัดเสบียงทางใด | ยับยั้ง DHFR | ยับยั้ง DHODH | ยับยั้ง COX-2
+# name
+1 ชิ้น "pro" ใน ibuprofen มาจากอะไร | propionic acid | protein | propanol
+2 ibuprofen เป็นกรดอ่อน จึงระคายอวัยวะใด | กระเพาะ | ผิวหนัง | ดวงตา
+3 ชื่อ febuxostat บอกกลไกอะไร | ยับยั้ง xanthine oxidase | ยับยั้ง COX ที่ข้ออักเสบ | เร่งขับ urate ออกทางไต
+## c02
+# tgt
+1 azithromycin ยิงเป้าใดของแบคทีเรีย | ribosome 50S | ผนังเซลล์ | DNA gyrase
+# pen
+1 วง β-lactam จับกรดอะมิโนใดของ PBP | serine | cysteine | lysine
+2 เมื่อ PBP ถูกปิด เอนไซม์ใดยังตัดผนังเก่าต่อ | autolysin | β-lactamase | DNA gyrase
+3 β-lactam ได้ผลดีตอนเชื้ออยู่ระยะใด | กำลังโต | พักตัว | สร้างสปอร์
+# blact
+1 amoxicillin เจอ β-lactamase แล้วเกิดอะไร | วงถูกตัด | ยาแรงขึ้น | เข้าเซลล์ง่ายขึ้น
+2 ยาใดยังใช้กับเชื้อ ESBL ได้ | meropenem | ceftriaxone | amoxicillin
+# ceph
+1 ยิ่ง cephalosporin รุ่นสูง ครอบคลุมเชื้อใดมากขึ้น | Gram-negative | MRSA | anaerobe
+# mac
+1 macrolide จับ ribosome ส่วนใด | 50S | 30S | 40S
+2 azithromycin t½ ยาวแค่ไหน จึงให้แค่ 3–5 วัน | ~68 ชั่วโมง | ~2 ชั่วโมง | ~8 ชั่วโมง
+3 clarithromycin ยับยั้งเอนไซม์ใดที่ตับ | CYP3A4 | CYP2D6 | CYP1A2
+# r30
+1 gentamicin ต้องใช้อะไรในการเข้าเซลล์เชื้อ | การขนส่งที่ใช้ O₂ | porin อย่างเดียว | pump ขับยา
+2 gentamicin ไม่ได้ผลกับเชื้อชนิดใด | anaerobe | aerobic Gram-negative | E. coli
+# fq
+1 FQ ทำให้ DNA ของเชื้อเป็นอย่างไร | ขาดสองสาย | ถูกเชื่อมขวาง | ถูกอ่านผิด
+2 หมู่ใดของ FQ จับโลหะในลำไส้ | COOH และ C=O | NH₂ และ OH | วง β-lactam
+3 ควรกิน cipro ก่อนยาลดกรดอย่างน้อยกี่ชั่วโมง | 2 ชั่วโมง | 10 นาที | 1 วัน
+# mtf
+1 metronidazole ได้ผลกับเชื้อชนิดใด | anaerobe | aerobe | ทุกชนิดเท่ากัน
+2 SMX ปิดเอนไซม์ใดเป็นด่านแรก | DHPS | DHFR | DNA gyrase
+3 TMP ปิดเอนไซม์ใดเป็นด่านที่สอง | DHFR | DHPS | PBP
+# oth
+1 fluconazole ปิดการสร้างสารใดของเชื้อรา | ergosterol | peptidoglycan | mycolic acid
+# pkpd
+1 gentamicin ฆ่าเชื้อแบบใด | ตามความแรงสูงสุด | ตามเวลาที่ยาเกิน MIC | ไม่ขึ้นกับระดับยา
+# name
+1 ชิ้น "-cillin" บอกว่าเป็นยากลุ่มใด | penicillin | cephalosporin | macrolide
+2 หมู่ –NH₂ ช่วย amoxicillin อย่างไร | ผ่าน porin ของ Gram-negative | ทนต่อ β-lactamase ทุกชนิด | ผ่าน BBB เข้าสมองได้ดี
+3 ชื่อขึ้นต้น cef- บอกกลุ่มใด | cephalosporin | carbapenem | fluoroquinolone
+## c03
+# syn
+1 transporter ใดดูด serotonin กลับ | SERT | NET | DAT
+2 mirtazapine ปิดอะไรเป็นหลัก | α₂ ที่ปลายประสาท | SERT ที่ปลายประสาท | DAT ที่ปลายประสาท
+# ssri
+1 ช่วง 1–2 สัปดาห์แรกของ SSRI มักเกิดอะไรก่อน | ผลข้างเคียง | อารมณ์ดีขึ้นมาก | ไม่มีอะไรเกิด
+2 ช่วง 2–6 สัปดาห์ receptor ใดลดความไว | 5-HT1A autoreceptor | D₂ postsynaptic | GABA-A receptor
+3 ควรประเมินผลของ SSRI หลังใช้กี่สัปดาห์ | 4–6 สัปดาห์ | 3 วัน | 6 เดือน
+# ssrid
+1 SSRI ตัวใด t½ ยาวที่สุด | fluoxetine | sertraline | paroxetine
+# sns
+1 ยาใดคู่ SSRI แล้วเสี่ยง serotonin syndrome มากที่สุด | MAOI | paracetamol | ไม่มียาเพิ่ม
+# snri
+1 venlafaxine ขนาดสูงจะเพิ่มการปิดอะไร | NET | DAT | α₂
+# atyp
+1 bupropion ยับยั้งการดูดกลับของอะไร | NE และ DA | 5-HT | GABA
+# da
+1 haloperidol ปิด D₂ สาย nigrostriatal แล้วเกิดอะไร | EPS | ง่วงมาก | น้ำหนักลด
+# sga
+1 antipsychotic ตัวใดเพิ่มน้ำหนักมากที่สุด | olanzapine | aripiprazole | haloperidol
+# mood
+1 ไตจัดการ lithium เหมือนไอออนใด | Na⁺ | K⁺ | Ca²⁺
+2 ระดับ lithium เท่าใดเริ่มมีพิษชัด | เกิน 1.5 mmol/L | 0.4 mmol/L | 0.8 mmol/L
+# bzd
+1 BZD ทำงานได้ต้องมีอะไรอยู่ด้วย | GABA | glutamate | dopamine
+# name
+1 ชิ้น "-oxetine" บอกกลุ่มใด | SSRI | TCA | MAOI
+2 fluoxetine ละลายในไขมันมาก t½ จึงเป็นอย่างไร | ยาว | สั้นมาก | เท่ายาอื่น
+3 ชื่อลงท้าย -triptyline บอกกลุ่มใด | TCA | SSRI | triptan
+## c04
+# gluc
+1 SGLT2i ทำงานที่อวัยวะใด | ไต | ตับ | ตับอ่อน
+# met
+1 metformin ทำให้ AMP สูงขึ้นแล้วกระตุ้นเอนไซม์ใด | AMPK | PKA | DPP-4
+2 metformin เดี่ยว ๆ ทำให้น้ำตาลต่ำไหม | ไม่ เพราะไม่กระตุ้น insulin | ใช่ เพราะกระตุ้น insulin | ใช่ ถ้ากินหลังอาหาร
+3 eGFR ต่ำกว่าเท่าใดห้ามใช้ metformin | 30 | 60 | 90
+# sglt
+1 SGLT2i ทำให้กลูโคสในปัสสาวะเป็นอย่างไร | เพิ่มขึ้น | ลดลง | หายไป
+# dpp
+1 gliptin ปิดเอนไซม์ใด | DPP-4 | SGLT2 | AMPK
+2 เมื่อน้ำตาลต่ำ insulin ที่ได้จาก DPP-4i เป็นอย่างไร | ลดลงเอง | หลั่งเท่าเดิม | หลั่งมากขึ้น
+# su
+1 SU จับโปรตีนใดเพื่อปิด K-ATP | SUR1 | GLP-1R | PPAR-γ
+2 สถานการณ์ใดเสี่ยงน้ำตาลต่ำจาก SU มากที่สุด | ข้ามมื้อ | กินข้าวปกติ | เดินเล่นสั้น ๆ
+# tzd
+1 pioglitazone ใช้เวลานานแค่ไหนจึงเห็นผลเต็มที่ | 6–12 สัปดาห์ | 1 วัน | 1 สัปดาห์
+# ins
+1 insulin ชนิดใดไม่มี peak และอยู่ราว 24 ชั่วโมง | glargine | aspart | regular
+# thy
+1 hypothyroid ปฐมภูมิ ค่า TSH เป็นอย่างไร | สูง | ต่ำ | ปกติ
+# bone
+1 alendronate ยับยั้งเซลล์ใด | osteoclast | osteoblast | chondrocyte
+# pit
+1 cabergoline ลดฮอร์โมนใด | prolactin | GH | TSH
+# name
+1 ชิ้น "-gliflozin" มาจากสารใด | phlorizin | metformin | insulin
+2 ยากลุ่ม -gliflozin ขับกลูโคสออกทางใด | ไต | ลำไส้ | ตับ
+3 ชื่อลงท้าย -gliptin บอกกลุ่มใด | DPP-4 inhibitor | SGLT2 inhibitor | sulfonylurea
+## c05
+# air
+1 β₂ agonist ทำให้ cAMP ในกล้ามเนื้อหลอดลมเป็นอย่างไร | เพิ่มขึ้น | ลดลง | ไม่เปลี่ยน
+2 นอกจากหลอดลมบีบ หอบหืดมีปัญหาอะไรอีก | ผนังอักเสบบวมและเมือกมาก | กระดูกอ่อนหลอดลมเสื่อม | ถุงลมแตกเป็นถุงใหญ่
+3 ยาใดคลายหลอดลมได้เร็วที่สุดตอนหอบ | SABA | ICS หลายสัปดาห์ | montelukast
+# b2
+1 β₂ agonist ขนาดสูงทำให้ K⁺ ในเลือดเป็นอย่างไร | ต่ำลง | สูงขึ้น | ไม่เปลี่ยน
+2 β₂ agonist ตัวใดออกฤทธิ์เร็วและนาน 12 ชั่วโมง | formoterol | salbutamol | salmeterol
+# musc
+1 ทำไม tiotropium พ่นวันละครั้งพอ | หลุดจาก M₃ ช้ามาก | ขับทางไตช้า | สะสมในไขมัน
+2 antimuscarinic ละอองเข้าตาเสี่ยงอะไร | ต้อหินเฉียบพลัน | ตาแห้งเล็กน้อย | ต้อกระจก
+3 ยาใดออกฤทธิ์สั้นกว่า ต้องพ่นวันละหลายครั้ง | ipratropium | tiotropium | budesonide
+# ics
+1 ICS–GR เข้า nucleus แล้วปิดอะไร | NF-κB | β₂ receptor | M₃ receptor
+2 ICS ต้องใช้แบบใดจึงได้ผล | ทุกวันหลายสัปดาห์ | เฉพาะตอนหอบ | สัปดาห์ละครั้ง
+3 ป้องกันเชื้อราในปากจาก ICS อย่างไร | บ้วนปากและใช้ spacer | ดื่มนมตามทุกครั้ง | กินยาฆ่าเชื้อร่วม
+# mart
+1 MART ต่างจากพ่น SABA อย่างเดียวอย่างไร | ได้ ICS ทุกครั้งที่พ่น | ไม่ต้องพ่นประจำ | ไม่มีผลข้างเคียง
+2 MART ใช้ยาสูดคู่ใด | budesonide-formoterol | salbutamol-ipratropium | fluticasone-salmeterol
+# sys
+1 steroid ทั้งร่างกายระยะสั้นทำให้น้ำตาลเป็นอย่างไร | สูงขึ้น | ต่ำลง | ไม่เปลี่ยน
+2 คอร์สใดต้องค่อย ๆ ลดยา | pred 10 mg × 6 สัปดาห์ | pred 40 mg × 5 วัน | ยาสูดครั้งเดียว
+# ltra
+1 aspirin ทำให้สารไหลไปทางใดเพิ่ม | leukotriene | prostaglandin | thromboxane
+2 montelukast ปิดตัวรับใด | CysLT1 | H₁ | β₂
+3 ผู้แพ้ aspirin แล้วหอบ ยาใดช่วยกันได้ตรงกลไก | montelukast | salmeterol | theophylline
+# theo
+1 theophylline ถูกทำลายผ่าน CYP ใด | CYP1A2 | CYP3A4 | CYP2D6
+2 ระดับ theophylline เกินเท่าใดเริ่มมีพิษ | 20 mg/L | 5 mg/L | 10 mg/L
+# cough
+1 dextromethorphan ปิดตัวรับใด | NMDA | μ opioid | H₁
+2 ผู้ป่วยแบบใดได้ morphine จาก codeine มากเกิน | ultra-rapid metabolizer | poor metabolizer | ใช้ร่วม fluoxetine
+# ana
+1 epinephrine ในภูมิแพ้รุนแรงให้ทางใด | IM ต้นขาด้านนอก | กินใต้ลิ้น | พ่นจมูก
+2 ผู้ใช้ β-blocker ไม่ตอบสนอง epinephrine ให้ยาใดเสริม | glucagon | insulin | atropine
+3 ขนาด epinephrine IM ในเด็กคิดจากอะไร | 0.01 mg/kg | 1 mg/kg | 0.1 mg ทุกคน
+# name
+1 ชิ้น "-terol" บอกว่าเป็นยากลุ่มใด | β₂ agonist | antimuscarinic | ICS
+2 หางไขมันยาวของ salmeterol ทำให้เป็นอย่างไร | ออกฤทธิ์นาน แต่ขึ้นช้า | ออกฤทธิ์เร็ว แต่สั้น | ไม่ซึมเข้าเนื้อปอดเลย
+3 ชื่อลงท้าย -tropium บอกกลุ่มใด | antimuscarinic | β₂ agonist | leukotriene antagonist
+## c06
+# cv
+1 angiotensin II ทำอะไรกับหลอดเลือด | หดตัว | ขยายตัว | ไม่มีผล
+2 hydrochlorothiazide ลดความดันผ่านส่วนใดเป็นหลัก | ปริมาตรน้ำ | ชีพจร | หัวใจบีบตัว
+# asa
+1 aspirin acetylate กรดอะมิโนใดของ COX-1 | Ser-530 | Arg-120 | Cys-813
+2 ทำไมฤทธิ์ aspirin ต่อเกล็ดเลือดอยู่นาน 7–10 วัน | เกล็ดเลือดไม่มี nucleus | ยามี t½ ยาวหลายวัน | ยาสะสมอยู่ในไขมัน
+3 หยุด aspirin กี่วันเกล็ดเลือดจึงเกือบกลับมาเหมือนเดิม | 7–10 วัน | 1 วัน | 30 วัน
+# stat
+1 statin ปิดเอนไซม์ใด | HMG-CoA reductase | ACE | lipoprotein lipase
+2 เซลล์ตับขาด cholesterol แล้วเพิ่มอะไร | LDL receptor | VLDL | HMG-CoA เอง
+3 ยาใดเพิ่มความเสี่ยงกล้ามเนื้อสลายจาก simvastatin | clarithromycin | paracetamol | amlodipine ขนาดต่ำ
+# loop
+1 diuretic ตัวใดแรงที่สุด | furosemide | hydrochlorothiazide | spironolactone
+# thz
+1 thiazide ทำให้ uric acid เป็นอย่างไร | สูงขึ้น | ต่ำลง | ไม่เปลี่ยน
+2 thiazide ทำให้ K⁺ เป็นอย่างไร ระวัง digoxin | ต่ำลง | สูงขึ้น | ไม่เปลี่ยน
+# spi
+1 spironolactone ทำให้ K⁺ เป็นอย่างไร | ค้างในร่างกาย | ถูกขับออก | ไม่เปลี่ยน
+2 คู่ใดเสี่ยง K⁺ สูงมากที่สุด | ACEi ร่วม trimethoprim | furosemide ร่วม thiazide | thiazide ร่วม amlodipine
+# acei
+1 ACEi ทำให้ aldosterone เป็นอย่างไร | ลดลง | เพิ่มขึ้น | ไม่เปลี่ยน
+2 นอกจาก angiotensin I ACE ยังทำลายสารใด | bradykinin | histamine | serotonin
+3 ผู้ป่วยไอแห้งจาก ACEi ควรเปลี่ยนเป็นอะไร | ARB | ACEi ตัวอื่น | β-blocker
+# arb
+1 ARB ต่างจาก ACEi เรื่องไออย่างไร | ไอน้อยกว่า | ไอมากกว่า | ไอเท่ากัน
+# bb
+1 β-blocker ทำให้ renin เป็นอย่างไร | ลดลง | เพิ่มขึ้น | ไม่เปลี่ยน
+2 ไต่ขนาด bisoprolol ใน HFrEF อย่างไร | เพิ่มทีละเท่าตัวทุก 2 สัปดาห์ | เริ่มขนาดเต็มตั้งแต่วันแรก | เพิ่มขนาดขึ้นทุกวัน
+# ccb
+1 CCB ตัวใดลดชีพจรได้มากที่สุด | verapamil | amlodipine | nifedipine
+# name
+1 ชิ้น "-pril" บอกกลุ่มใด | ACE inhibitor | ARB | β-blocker
+2 enalapril เป็น prodrug ที่ตับเปลี่ยนเป็นอะไร | enalaprilat | losartan | captopril
+3 ชื่อลงท้าย -olol บอกกลุ่มใด | β-blocker | ACE inhibitor | CCB
+## c07
+# acid
+1 ยาใดลดกรดได้มากที่สุด | omeprazole | famotidine | antacid
+# ppi
+1 PPI ต้องพึ่งอะไรเพื่อเปลี่ยนเป็นรูปออกฤทธิ์ | กรด | ด่าง | น้ำดี
+2 sulfenamide จับกรดอะมิโนใดของปั๊ม | cysteine | serine | arginine
+3 ควรกิน PPI เวลาใดจึงล็อกปั๊มได้มาก | ก่อนอาหารเช้า 30–60 นาที | ก่อนนอนตอนท้องว่าง | หลังอาหารเย็น
+# h2
+1 antacid ที่มี magnesium ทำให้ถ่ายเป็นอย่างไร | ท้องเสีย | ท้องผูก | ไม่มีผล
+2 ควรเว้น antacid กับ ciprofloxacin อย่างไร | 2–4 ชั่วโมง | กินพร้อมกันได้ | 10 นาที
+# prot
+1 sucralfate ควรกินตอนไหน | ท้องว่าง | พร้อมอาหาร | ก่อนนอนหลังอาหาร
+2 misoprostol เป็นสารเลียนแบบอะไร | PGE₁ | histamine | gastrin
+# prok
+1 prokinetic ตัวใดผ่านสมอง เกิด EPS ได้ | metoclopramide | domperidone | erythromycin
+# emesis
+1 อาเจียนจากเคมีบำบัด ยาใดตรงจุดที่สุด | ondansetron | metoclopramide | dimenhydrinate
+# diar
+1 ยาใดหยุดถ่ายโดยไม่ทำให้ท้องผูกตาม | racecadotril | loperamide | ไม่มียา
+# stim
+1 bisacodyl รูปแบบใดออกฤทธิ์เร็วที่สุด | เหน็บ | กิน | ไม่ต่างกัน
+# osm
+1 แบคทีเรียหมัก lactulose ได้สารใด | กรด | ด่าง | แอมโมเนีย
+2 NH₃ เข้าลำไส้ที่เป็นกรดแล้วกลายเป็นอะไร | NH₄⁺ | urea | glutamine
+# ibd
+1 mesalazine เคลือบแบบละลายที่ pH ≥ 7 จะปล่อยยาที่ใด | ลำไส้ใหญ่ส่วนปลาย | กระเพาะ | ลำไส้เล็กส่วนต้น
+# name
+1 ชิ้น "-prazole" บอกกลุ่มใด | PPI | H₂ blocker | 5-HT₃ antagonist
+2 omeprazole ต้องอาศัยกรดเปลี่ยนเป็นอะไรก่อนล็อกปั๊ม | sulfenamide | sulfonamide | sulfate
+3 ชื่อลงท้าย -setron บอกกลุ่มใด | 5-HT₃ antagonist | PPI | dopamine antagonist
+## c08
+# cyc
+1 กิน COC ทำให้ LH surge เป็นอย่างไร | ถูกกด | สูงขึ้น | เหมือนเดิม
+# coc
+1 ผู้ป่วยใดห้ามใช้ estrogen | ไมเกรนมี aura | อายุ 24 ปี สิว | ประจำเดือนปวด
+# prog
+1 progestin ทำอะไรกับมูกปากมดลูก | ข้นขึ้น | ใสขึ้น | ไม่เปลี่ยน
+2 progestin รูปแบบใดอยู่ได้นานหลายปี | ยาฝังหรือ LNG-IUD | POP กินทุกวัน | DMPA ฉีดทุก 3 เดือน
+# ec
+1 levonorgestrel ฉุกเฉินควรกินภายในกี่ชั่วโมง | 72 ชั่วโมง | 7 วัน | 12 ชั่วโมงเท่านั้น
+# ovul
+1 clomiphene เพิ่ม FSH ด้วยการปิดอะไร | estrogen receptor ที่สมอง | aromatase ที่รังไข่ | FSH receptor ที่รังไข่
+# andro
+1 testosterone ถูกเปลี่ยนเป็น DHT ด้วยเอนไซม์ใด | 5α-reductase | aromatase | CYP3A4
+2 testosterone จากภายนอกทำให้อสุจิเป็นอย่างไร | ลดลง | เพิ่มขึ้น | ไม่เปลี่ยน
+# bph
+1 finasteride ต้องใช้นานแค่ไหนจึงเห็นผล | 6–12 เดือน | 1 วัน | 1 สัปดาห์
+# ddavp
+1 desmopressin กินแล้วดื่มน้ำมากเสี่ยงอะไร | Na⁺ ต่ำ | K⁺ สูง | น้ำตาลต่ำ
+# uter
+1 แม่หอบหืดห้ามยาบีบมดลูกตัวใด | carboprost | oxytocin | misoprostol
+# prl
+1 risperidone ทำให้ prolactin เป็นอย่างไร | สูงขึ้น | ต่ำลง | ไม่เปลี่ยน
+# name
+1 ชิ้น "-gestrel" บอกกลุ่มใด | progestin | estrogen | androgen
+2 levonorgestrel มีฤทธิ์เสริมใดตามโครงสร้าง | androgen | estrogen | glucocorticoid
+3 ชื่อลงท้าย -ozole แบบ letrozole บอกกลุ่มใด | aromatase inhibitor | azole antifungal | PPI
+## c09
+# gc
+1 steroid ตัวใดเก็บ Na⁺ แรงที่สุด | fludrocortisone | dexamethasone | prednisolone
+# rep
+1 ผู้ใช้ hydrocortisone ทดแทน มีไข้ ควรปรับยาอย่างไร | เพิ่มขนาดชั่วคราว | หยุดยา | ลดขนาดลงครึ่ง
+# pred
+1 prednisone ต้องผ่านอวัยวะใดก่อนออกฤทธิ์ | ตับ | ไต | ลำไส้ใหญ่
+# dex
+1 betamethasone ในหญิงตั้งครรภ์ช่วยเร่งอะไรของทารก | surfactant ในปอด | การสร้างกระดูก | การเต้นของหัวใจ
+2 หลังแม่ได้ steroid ทารกแรกเกิดเสี่ยงอะไร | น้ำตาลต่ำ | น้ำตาลสูง | ตัวเหลืองมาก
+# adr
+1 ใช้ prednisolone ขนาดกดภูมินานกี่สัปดาห์ขึ้นไปต้องค่อย ๆ ลด | 3 สัปดาห์ | 3 วัน | 6 เดือน
+# top
+1 ผื่นที่หน้าและเปลือกตาควรใช้ steroid ความแรงใด | อ่อน | แรงสุด | แรง
+# loc
+1 ยาใดทำให้ budesonide ผ่านด่านตับไปทั้งร่างกายมากขึ้น | ritonavir | paracetamol | omeprazole
+# inh
+1 ICS ตัวใดเป็น prodrug เปิดฤทธิ์ที่ปอด | ciclesonide | fluticasone | beclomethasone ขนาดสูง
+# mr
+1 spironolactone ทำอะไรกับ mineralocorticoid receptor | ปิด | กระตุ้น | ทำลาย
+# anti
+1 หลัง mifepristone ใช้ยาใดตามเพื่อให้มดลูกบีบ | misoprostol | oxytocin | carboprost
+2 mitotane ทำลาย adrenal cortex จึงต้องให้อะไรทดแทน | hydrocortisone | fludrocortisone อย่างเดียว | ไม่ต้องให้
+# name
+1 ชิ้น "meth" ใน dexamethasone หมายถึงอะไร | หมู่ methyl | หมู่ fluoro | หมู่ hydroxyl
+2 หมู่ fluoro และ methyl ทำให้ dexamethasone เป็นอย่างไร | แรงมาก ไม่เก็บ Na⁺ | อ่อน เก็บ Na⁺ มาก | แรงเท่า hydrocortisone
+3 ชื่อลงท้าย -olone หรือ -asone บอกกลุ่มใด | corticosteroid | progestin | androgen
+## c10
+# ach
+1 donepezil ร่วมกับยาใดเสี่ยงหัวใจเต้นช้า | bisoprolol | oxybutynin | paracetamol
+# pd
+1 carbidopa ช่วย levodopa อย่างไร | กันการเปลี่ยนนอกสมอง | เพิ่มการดูดซึม | กระตุ้น D₂ เอง
+# pdx
+1 entacapone ปิดเอนไซม์ใด | COMT | MAO-B | DDC
+2 selegiline ควรกินเวลาใด | ตอนเช้า | ก่อนนอน | กลางดึก
+3 ยาใดกระตุ้น D₂ เองโดยไม่ต้องมี dopamine | pramipexole | entacapone | carbidopa
+# mig
+1 sumatriptan ผ่าน 5-HT₁D หยุดการหลั่งสารใด | CGRP | histamine | serotonin
+2 5-HT₁B ทำอะไรกับหลอดเลือดที่ขยาย | หดตัว | ขยายมากขึ้น | ไม่มีผล
+3 ทำไม triptan ห้ามในโรคหลอดเลือดหัวใจ | หดหลอดเลือดหัวใจด้วย | ทำให้ความดันต่ำ | ทำให้หัวใจเต้นช้า
+# prev
+1 ปวดศีรษะไมเกรนกี่วันต่อเดือนขึ้นไปควรใช้ยาป้องกัน | ตั้งแต่ 4 วัน | ตั้งแต่ 1 วัน | ตั้งแต่ 20 วัน
+# neu
+1 gabapentin จับโปรตีนใด | α₂δ subunit | GABA-A receptor | Na⁺ channel
+2 duloxetine เสริมระบบยับยั้งปวดที่ไขสันหลังผ่านสารใด | 5-HT และ NE | GABA | dopamine
+3 gabapentinoid ร่วม opioid เสี่ยงอะไร | กดการหายใจ | ความดันสูง | ชัก
+# na
+1 carbamazepine phenytoin ปิด Na⁺ channel ได้มากเมื่อเซลล์ยิงแบบใด | ยิงถี่ | ยิงช้า | ไม่ยิง
+# pht
+1 phenytoin ขนาดสูงระดับยาเพิ่มแบบใด | เพิ่มพรวดไม่เป็นเส้นตรง | เพิ่มเป็นเส้นตรงตามขนาด | คงที่ไม่ว่าเพิ่มเท่าใด
+# ltg
+1 ยาใดทำให้ระดับ lamotrigine สูงขึ้น ต้องไต่ช้ากว่า | valproate | carbamazepine | ยาคุม estrogen
+# new
+1 levetiracetam จับโปรตีนใด | SV2A | Na⁺ channel | GABA transaminase
+2 brivaracetam ต่างจาก levetiracetam อย่างไร | จับแรงกว่า พฤติกรรมน้อยกว่า | ผ่าน CYP มาก ยาตีกันเยอะ | ใช้ได้เฉพาะในเด็กเล็ก
+3 ADR ของ topiramate คือข้อใด | คิดช้า และนิ่ว | ผื่น SJS บ่อย | เหงือกโต
+# name
+1 ชิ้น "-pexole" บอกกลุ่มใด | dopamine agonist | AChE inhibitor | MAO-B inhibitor
+2 dopamine agonist มี ADR เด่นด้านพฤติกรรมใด | ติดพนัน | ซึมเศร้า | ลืมง่าย
+3 ชื่อลงท้าย -pezil บอกกลุ่มใด | AChE inhibitor | dopamine agonist | COMT inhibitor
+## c11
+# aq
+1 acute angle-closure ทำให้ IOP เป็นอย่างไร | สูงมาก | ต่ำมาก | ปกติ
+# bb
+1 วิธีใดลดยาหยอดตาที่เข้ากระแสเลือด | หลับตากดหัวตา | กะพริบตาแรง ๆ | หยอดซ้ำทันที
+# pg
+1 PG analog เพิ่มการไหลออกของ aqueous ทางใด | uveoscleral | trabecular อย่างเดียว | ลดการสร้าง
+2 ADR ถาวรของ PG analog คือข้อใด | ม่านตาสีเข้ม | ตาแห้ง | ต้อกระจก
+# cai
+1 CAI รูปแบบใดมีผลข้างเคียงทั้งร่างกายมากที่สุด | acetazolamide กิน | dorzolamide หยอด | brinzolamide หยอด
+# a2
+1 brimonidine ในทารกผ่านอะไรได้ | BBB | รก | ไต
+2 brimonidine ห้ามใช้ในเด็กอายุต่ำกว่าเท่าใด | 2 ปี | 12 ปี | 6 เดือน
+# acg
+1 acetazolamide ลด IOP ด้วยการลดอะไร | การสร้าง aqueous | การไหลออก | ความดันเลือด
+2 pilocarpine ทำอะไรกับ iris | บีบให้ตึง เปิดมุม | คลายให้หย่อน | ไม่มีผล
+3 mannitol ลด IOP ด้วยการดึงน้ำออกจากที่ใด | vitreous | lens | cornea
+4 การรักษาสุดท้ายของ angle-closure คืออะไร | เลเซอร์ iridotomy | ยาหยอดตลอดชีวิต | ใส่แว่น
+# myd
+1 tropicamide ทำให้ม่านตาและการมองใกล้เป็นอย่างไร | ขยาย มองใกล้ไม่ชัด | หด มองชัดขึ้น | ไม่เปลี่ยน
+# atr
+1 atropine 0.01% ใช้เพื่ออะไร | คุมสายตาสั้นในเด็ก | ขยายม่านตาผ่าตัด | รักษาต้อหิน
+# abx
+1 แผลกระจกตาจากคอนแทคเลนส์ ต้องครอบคลุมเชื้อใด | Pseudomonas | Chlamydia | herpes
+# inf
+1 steroid หยอดตาใช้นานเสี่ยงอะไร | IOP สูง | IOP ต่ำ | สายตายาว
+2 ketorolac หยอดหลังผ่าตัดช่วยกันภาวะใด | cystoid macular edema | ต้อหินมุมเปิดเรื้อรัง | ตาแห้งเรื้อรังหลังผ่าตัด
+3 ketorolac ใช้นานเสี่ยงอะไรกับกระจกตา | ละลาย | หนาขึ้น | มีเส้นเลือดงอก
+# name
+1 ชิ้น "-prost" บอกกลุ่มใด | PG analog | β-blocker | CAI
+2 latanoprost ควรหยอดเวลาใด | ก่อนนอน | ตอนเช้า | หลังอาหาร
+3 ชื่อลงท้าย -zolamide บอกกลุ่มใด | CAI | α₂ agonist | PG analog
+## c12
+# epi
+1 cardiac arrest ใช้ epinephrine ความเข้มข้นใด | 1:10,000 IV | 1:1,000 IV | 1:1,000 พ่น
+# shock
+1 norepinephrine ออกฤทธิ์ผ่านตัวรับใดเด่น | α₁ | β₂ | M₃
+# brady
+1 atropine ใน organophosphate ต้องให้แบบใด | เพิ่มเท่าตัวทุก 5 นาที | ให้ครั้งเดียวก็พอ | ให้วันละครั้ง
+# svt
+1 adenosine ต้องให้อย่างไร | IV push เร็ว + flush | หยดช้า 30 นาที | IM
+2 adenosine บล็อกอะไรชั่ววินาที | AV node | SA node ถาวร | ventricle
+3 adenosine ห้ามในภาวะใด | หอบหืดรุนแรง | ความดันสูง | เบาหวาน
+# vf
+1 หลังช็อกครั้งที่ 3 ให้ amiodarone ขนาดใด | 300 mg | 150 mg | 30 mg
+2 amiodarone ครั้งที่สองให้หลังช็อกครั้งที่เท่าใด | ครั้งที่ 5 | ครั้งที่ 1 | ครั้งที่ 10
+3 amiodarone ระยะยาวต้องลดยาใดครึ่งหนึ่ง | warfarin และ digoxin | metformin และ insulin | amlodipine และ statin
+# mg
+1 Mg²⁺ สูงเริ่มมีพิษ สัญญาณแรกคืออะไร | reflex หาย | ชัก | ความดันสูง
+# rev
+1 ให้ naloxone กับผู้ได้ methadone ต้องระวังอะไร | naloxone หมดก่อน กดหายใจกลับมา | ชักเกร็งทันทีหลังฉีดยา | แพ้ naloxone รุนแรงมาก
+# apap
+1 ควรเริ่ม NAC หลังกิน paracetamol เกินภายในกี่ชั่วโมงจึงได้ผลดีที่สุด | 8 ชั่วโมง | 24 ชั่วโมง | 72 ชั่วโมง
+# alc
+1 fomepizole ยับยั้งเอนไซม์ใด | alcohol dehydrogenase | CYP2E1 | aldehyde oxidase
+2 TCA เกินขนาดทำให้ QRS เป็นอย่างไร | กว้าง | แคบ | ปกติ
+3 ยาใดแก้ QRS กว้างจาก TCA | NaHCO₃ | calcium gluconate | adenosine
+# k
+1 K⁺ สูงมีคลื่นไฟฟ้าผิดปกติ ขั้นแรกให้อะไร | calcium gluconate | insulin เดี่ยว | furosemide
+# name
+1 ชิ้น "epi" ใน epinephrine หมายถึงอะไร | เหนือ | ใต้ | ข้าง
+2 epinephrine ขนาด anaphylaxis ผู้ใหญ่คือข้อใด | 0.5 mg IM | 1 mg IV push | 5 mg IM
+3 naloxone ต้านพิษของยากลุ่มใด | opioid | benzodiazepine | paracetamol
+## c13
+# a1
+1 α₁ blocker ตัวใดเลือก α₁A มากที่สุด | silodosin | doxazosin | alfuzosin
+# a1n
+1 ขนาดแรกของ doxazosin เสี่ยงอะไร | เป็นลมหน้ามืด | ไอแห้ง | ปัสสาวะไม่ออก
+2 ป้องกัน first-dose syncope อย่างไร | เริ่มขนาดต่ำก่อนนอน | กินตอนเช้าขนาดเต็ม | กินพร้อมนม
+# ari
+1 finasteride ใช้นานเท่าใดต่อมลูกหมากจึงเล็กลงชัด | 6–12 เดือน | 1 สัปดาห์ | 1 วัน
+# stn
+1 นิ่ว 7 mm ร่วมไข้ 39 °C ควรทำอย่างไร | ส่งต่อด่วน | ให้ tamsulosin รอ | ดื่มน้ำมาก
+# pde
+1 sildenafil ร่วมยาใดห้ามเด็ดขาด | nitrate | tamsulosin | paracetamol
+# alp
+1 alprostadil ออกฤทธิ์ผ่านสารใด | cAMP | cGMP | Ca²⁺
+2 alprostadil ใช้อย่างไร | ฉีดเข้า cavernosa | กินก่อนนอนทุกวัน | ทาที่ผิวหนังต้นขา
+3 แข็งตัวนานเกินกี่ชั่วโมงถือว่าฉุกเฉิน | 4 ชั่วโมง | 30 นาที | 24 ชั่วโมงเท่านั้น
+# am
+1 antimuscarinic ตัวใดผ่านสมองมาก ระวังผู้สูงอายุ | oxybutynin | solifenacin | mirabegron
+# b3
+1 mirabegron ไม่มีฤทธิ์ใด จึงเหมาะผู้สูงอายุ | antimuscarinic | β₃ agonist | ลดปัสสาวะ
+2 mirabegron ยับยั้ง CYP ใด | CYP2D6 | CYP3A4 | CYP1A2
+# noc
+1 desmopressin ก่อนนอนแล้วดื่มน้ำมากเสี่ยงอะไร | Na⁺ ต่ำ | K⁺ สูง | Ca²⁺ สูง
+# cmb
+1 OAB ที่ตัวเดียวไม่พอ ใช้คู่ใด | antimuscarinic + β₃ | α-blocker + PDE5 | PDE5 + nitrate
+2 α-blocker ร่วม PDE5 ต้องระวังอะไร | ความดันตก | น้ำตาลสูง | K⁺ สูง
+3 ใช้ anticholinergic หลายตัวพร้อมกันเสี่ยงอะไร | สับสน ปัสสาวะคั่ง | ท้องเสีย ถ่ายบ่อย | ไอ หลอดลมหด
+# name
+1 ชิ้น "-osin" บอกกลุ่มใด | α₁ blocker | 5α-reductase inhibitor | PDE5 inhibitor
+2 tamsulosin มี ADR เฉพาะตอนผ่าตัดตาใด | IFIS | ต้อหิน | จอตาลอก
+3 ชื่อลงท้าย -afil บอกกลุ่มใด | PDE5 inhibitor | α₁ blocker | β₃ agonist
+## c14
+# fsv
+1 ผู้ป่วย CKD ระยะ 5 ควรได้ vitamin D รูปใด | calcitriol | cholecalciferol | ergocalciferol
+# vk
+1 เลือดออกในสมองจาก warfarin ต้องให้อะไร | K1 IV ช้า ร่วม PCC | K1 กิน 1 mg | หยุด warfarin อย่างเดียว
+# b16
+1 ผู้ติดสุราได้ glucose ก่อน thiamine เสี่ยงภาวะใด | Wernicke's | ketoacidosis | ชักจากน้ำตาลต่ำ
+2 ขนาด thiamine ใน Wernicke's คือข้อใด | 500 mg IV TID | 5 mg กินวันละครั้ง | 50 mg IM สัปดาห์ละครั้ง
+# b12
+1 ขาด B12 แต่ให้ folic acid เดี่ยว เส้นประสาทเป็นอย่างไร | เสียต่อ | ดีขึ้น | ไม่เกี่ยวข้อง
+# ca
+1 ผู้ใช้ PPI ควรเลือก calcium แบบใด | citrate | carbonate ท้องว่าง | carbonate ครั้งละ 1,500 mg
+# mgk
+1 K⁺ ต่ำที่เติมแล้วไม่ขึ้น ควรแก้อะไรก่อน | Mg²⁺ | Ca²⁺ | Na⁺
+# fe
+1 การกินเหล็กแบบใดอาจดูดซึมดีที่สุด | วันเว้นวัน | วันละ 3 ครั้ง | วันละครั้งพร้อมชา
+# znp
+1 probiotic ช่วยป้องกันอะไร | ท้องเสียจากยาฆ่าเชื้อ | ท้องผูกเรื้อรัง | กรดไหลย้อน
+2 zinc ใช้ระยะยาวทำให้ขาดอะไร | ทองแดง | เหล็ก | calcium
+# om
+1 statin ลด cholesterol แล้วลดสารใดเป็นผลพลอยได้ | CoQ10 | vitamin K | omega-3
+2 omega-3 ขนาดเท่าใดใช้ลด TG สูงรุนแรง | 2–4 g/วัน | 200 mg/วัน | 20 g/วัน
+# chel
+1 ควรเว้น levothyroxine จาก calcium อย่างน้อยกี่ชั่วโมง | 4 ชั่วโมง | 30 นาที | 1 ชั่วโมง
+# name
+1 ชิ้น "calci" ใน cholecalciferol สื่อถึงอะไร | calcium | calcitonin | calculus
+2 cholecalciferol คือวิตามินใด | vitamin D3 | vitamin K1 | vitamin B12
+3 cyanocobalamin มีธาตุใดอยู่ตรงกลาง | cobalt | เหล็ก | ทองแดง
+## c15
+# pot
+1 plaque หนาที่ฝ่ามือควรใช้ steroid ความแรงใด | แรงสุด | อ่อน | ปานกลาง
+# safe
+1 clobetasol ใช้ได้ไม่เกินกี่กรัมต่อสัปดาห์ | 50 g | 5 g | 500 g
+# tci
+1 tacrolimus ทำให้ NFAT เป็นอย่างไร | เข้านิวเคลียสไม่ได้ | ทำงานแรงขึ้นกว่าเดิม | ถูกเอนไซม์ทำลาย
+2 ทำไม tacrolimus ใช้ที่เปลือกตาได้ | ผิวไม่ฝ่อ | แรงกว่า clobetasol | ไม่แสบเลย
+# vd
+1 calcipotriol ทาได้ไม่เกินกี่กรัมต่อสัปดาห์ | 100 g | 10 g | 1,000 g
+# ret
+1 retinoid จับตัวรับใด | RAR | VDR | GR
+2 ช่วงแรกของการใช้ retinoid มักเกิดอะไร | สิวเห่อ | สิวหายทันที | ผิวมันขึ้น
+# acne
+1 สูตรใดเสี่ยงเชื้อดื้อยามากที่สุด | clindamycin เดี่ยว | clindamycin + BPO | BPO เดี่ยว
+# ros
+1 ivermectin ฆ่าตัวไร Demodex ผ่านช่องไอออนใด | Cl⁻ | Na⁺ | Ca²⁺
+2 metronidazole gel ไม่ช่วยอาการใด | หน้าแดง flushing | ตุ่มแดงอักเสบ | ตุ่มหนองบนหน้า
+# scab
+1 วิธีใดรักษาหิดได้ครบ | ทา 2 ครั้ง ห่าง 7 วัน ทั้งบ้าน | ทาครั้งเดียวเฉพาะผู้ป่วย | ทาเฉพาะจุดที่คันทุกวัน
+# fung
+1 terbinafine ปิดเอนไซม์ใด | squalene epoxidase | CYP51 | β-glucan synthase
+2 ketoconazole รูปแบบใดไม่ใช้กับโรคผิวแล้ว | ชนิดกิน | shampoo | ครีม
+# name
+1 ชิ้น "-sol" ใน clobetasol บอกกลุ่มใด | corticosteroid | antifungal | retinoid
+2 clobetasol ห้ามใช้ในเด็กอายุต่ำกว่าเท่าใด | 12 ปี | 2 ปี | 18 ปี
+3 ชื่อลงท้าย -limus บอกกลุ่มใด | calcineurin inhibitor | corticosteroid | vitamin D analog
+## c16
+# alk
+1 alkylating agent ทำอะไรกับ DNA | เชื่อมขวางสองสาย | ตัดสายเดี่ยว | อ่านผิด
+2 cyclophosphamide ได้สารใดที่ทำร้ายกระเพาะปัสสาวะ | acrolein | NAPQI | SN-38
+3 ยาใดจับ acrolein ป้องกันกระเพาะปัสสาวะ | mesna | leucovorin | dexrazoxane
+# plat
+1 platinum ตัวใดทำให้อาเจียนมากที่สุด | cisplatin | carboplatin | oxaliplatin
+# anth
+1 doxorubicin สะสมเกินเท่าใดเสี่ยงหัวใจล้มเหลวชัด | 450–550 mg/m² | 50 mg/m² | 5,000 mg/m²
+# tax
+1 taxane จับโปรตีนใด | β-tubulin | topoisomerase II | DHFR
+2 taxane ทำให้เซลล์ค้างที่ระยะใด | M-phase | G1 | S-phase
+3 paclitaxel ต้องให้ยาก่อนเพราะแพ้สารใด | Cremophor | polysorbate | D5W
+# vinca
+1 vincristine มีพิษจำกัดขนาดคืออะไร | neuropathy | กดไขกระดูก | หัวใจ
+# topo
+1 irinotecan เปลี่ยนเป็น SN-38 แล้วจับเอนไซม์ใด | topoisomerase I | topoisomerase II | DHFR
+2 SN-38 ถูกทำลายด้วยเอนไซม์ใด | UGT1A1 | DPD | CYP2B6
+3 ท้องเสียระยะแรกจาก irinotecan แก้ด้วยอะไร | atropine | loperamide ขนาดสูง | mesna
+# pyr
+1 ขาด DPD สมบูรณ์ ควรทำอย่างไรกับ 5-FU | ห้ามใช้ | ใช้ขนาดเดิม | เพิ่มขนาด
+# mtx
+1 ระหว่าง HD-MTX ปัสสาวะควรมี pH เท่าใด | ตั้งแต่ 7 | ไม่เกิน 5 | ไม่ต้องคุม
+# tgt
+1 trastuzumab จับเป้าหมายใด | HER2 | BCR-ABL | EGFR
+2 พิษหัวใจของ trastuzumab ต่างจาก anthracycline อย่างไร | มักกลับคืนได้ | ไม่เคยกลับคืน | ไม่มีพิษหัวใจ
+# name
+1 ชิ้น "-platin" บอกกลุ่มใด | platinum | anthracycline | taxane
+2 cisplatin มีพิษเด่นต่ออวัยวะใด | ไตและหู | หัวใจ | ตับ
+3 ชื่อลงท้าย -tinib บอกกลุ่มใด | tyrosine kinase inhibitor | monoclonal antibody | taxane
+
+## film
+@s1 ยา NSAID ไปอุดเอนไซม์ใดในโรงอบขนม prostaglandin | อุด COX ทั้งสองตัว ส่วน coxib อุดเฉพาะ COX-2
+@s2 พิษของ paracetamol เกินขนาดแก้ด้วยยาใด และควรให้ภายในกี่ชั่วโมง | N-acetylcysteine ดีที่สุดภายใน 8 ชั่วโมง
+@s3 NSAID ตัวใดดีที่สุดเรื่องหัวใจ | naproxen
+@s4 ทำไม coxib จึงแทน aspirin ป้องกันหัวใจไม่ได้ | PGI₂ ลด แต่ TXA₂ คงเดิม เสี่ยงลิ่มเลือด
+@s5 ยาสามตัวใดรวมกันแล้วไตหยุดกรอง | diuretic NSAID และ ACEi หรือ ARB
+@s6 ยาใดแก้พิษ morphine และต้องระวังอะไร | naloxone ซึ่งหมดฤทธิ์ก่อน morphine
+@s7 ใช้ prednisolone นานเกินเท่าใดต้องค่อย ๆ ลดยา | เกิน 3 สัปดาห์
+@s8 พิษแรกของ colchicine คืออะไร | ท้องเสีย
+@s9 methotrexate กินบ่อยแค่ไหน และให้อะไรคู่ | สัปดาห์ละครั้ง คู่ folic acid คนละวัน
+@s10 คำลงท้าย -coxib บอกกลุ่มใด | COX-2 inhibitor
+@s11 ยากลุ่ม β-lactam ยิงเป้าใดของเชื้อ | ผนังเซลล์ โดยจับ PBP
+@s12 β-lactam เป็นยาฆ่าเชื้อแบบใด จึงต้องให้ตรงเวลา | time-dependent
+@s13 clavulanate ทำงานอย่างไร | เป็นตัวล่อ ยอมให้ β-lactamase ตัดแทน
+@s14 เชื้อ ESBL ควรใช้ยาใด | meropenem
+@s15 clarithromycin ห้ามใช้ร่วมยาใด | simvastatin และ colchicine
+@s16 ระดับ trough ของ gentamicin ควรต่ำกว่าเท่าใด | ต่ำกว่า 1 mg/L
+@s17 ควรเว้น fluoroquinolone กับ calcium อย่างไร | กินก่อน 2 ชั่วโมง หรือหลัง 6 ชั่วโมง
+@s18 metronidazole ได้ผลกับเชื้อชนิดใด | anaerobe
+@s19 oseltamivir ควรเริ่มภายในกี่ชั่วโมง | 48 ชั่วโมง
+@s20 gentamicin ควรให้แบบใดตามหลัก PK/PD | วันละครั้ง เพราะฆ่าตามความแรง
+@s21 คำลงท้าย -penem บอกกลุ่มใด | carbapenem
+@s22 ยาต้านซึมเศร้าต้องรอกี่สัปดาห์จึงเห็นผล | 2 ถึง 6 สัปดาห์
+@s23 หลังหายซึมเศร้า ควรใช้ SSRI ต่ออีกนานเท่าใด | อย่างน้อย 6 เดือน
+@s24 SSRI ตัวใดถอนยาแรงที่สุด | paroxetine
+@s25 serotonin syndrome ต่างจาก NMS อย่างไร | เกิดเร็ว และ reflex ไว
+@s26 TCA เกินขนาด QRS กว้าง แก้ด้วยอะไร | sodium bicarbonate
+@s27 bupropion ห้ามใช้ในผู้ป่วยกลุ่มใด | ผู้มีลมชัก bulimia หรือถอนสุรา
+@s28 การปิด D₂ ที่สาย nigrostriatal ทำให้เกิดอะไร | EPS
+@s29 antipsychotic ตัวใดมี metabolic มากที่สุด | olanzapine
+@s30 สิ่งใดทำให้ระดับ lithium สูงขึ้น | ขาดน้ำ thiazide ACEi และ NSAID
+@s31 BZD ร่วมกับยาใดเสี่ยงหยุดหายใจ | opioid
+@s32 คำลงท้าย -apine บอกกลุ่มใด | antipsychotic
+@s33 ยาเบาหวานกลุ่มใดทำงานที่ไต | SGLT2 inhibitor
+@s34 eGFR ต่ำกว่าเท่าใดต้องหยุด metformin | ต่ำกว่า 30
+@s35 ก่อนผ่าตัดควรหยุด SGLT2i กี่วัน | 3 วัน
+@s36 sitagliptin ต้องปรับขนาดตามอวัยวะใด | ไต
+@s37 sulfonylurea ตัวใดเหมาะกับผู้สูงอายุ | gliclazide
+@s38 pioglitazone ห้ามในผู้ป่วยกลุ่มใด | หัวใจล้มเหลวรุนแรง
+@s39 insulin ชนิดใดให้ทางหลอดเลือดดำได้ | regular insulin
+@s40 ผู้ใช้ methimazole เจ็บคอมีไข้ ต้องระวังอะไร | agranulocytosis
+@s41 alendronate ต้องกินอย่างไร | เช้าท้องว่าง น้ำเต็มแก้ว นั่งตรง 30 นาที
+@s42 cabergoline ลดฮอร์โมนใด | prolactin
+@s43 คำลงท้าย -dronate บอกกลุ่มใด | bisphosphonate ยากระดูก
+@s44 COPD ใช้ยาสูดกลุ่มใดเป็นหลัก | LAMA ร่วมหรือไม่ร่วม LABA
+@s45 β₂ agonist ตัวใดใช้ทำ MART ได้ | formoterol
+@s46 ละออง antimuscarinic เข้าตาเสี่ยงอะไร | ต้อหิน
+@s47 ICS ตัวใดเลือกใช้ในหญิงตั้งครรภ์ | budesonide
+@s48 MART ใช้ได้สูงสุดกี่สูดต่อวัน | 12 สูด
+@s49 prednisolone 40 mg นาน 5 วัน ต้องค่อย ๆ ลดไหม | ไม่ต้อง
+@s50 montelukast มี ADR ทางจิตใจอะไร | ฝันร้าย และคิดฆ่าตัวตาย
+@s51 เลิกบุหรี่แล้วระดับ theophylline เป็นอย่างไร | สูงขึ้น
+@s52 codeine ต้องผ่านเอนไซม์ใดจึงเป็น morphine | CYP2D6
+@s53 epinephrine ใน anaphylaxis ผู้ใหญ่ให้ขนาดเท่าใด | 0.5 mg IM ที่ต้นขา
+@s54 คำลงท้าย -tropium บอกกลุ่มใด | antimuscarinic
+@s55 ยาใดลดความดันที่ท่อหลอดเลือด | amlodipine และ nifedipine
+@s56 ยาใดบังฤทธิ์ aspirin ต่อเกล็ดเลือด | ibuprofen
+@s57 statin ขนาดสูงคือเท่าใด | 40 ถึง 80 mg
+@s58 furosemide ปิดตัวขนส่งใด | NKCC2
+@s59 thiazide ทำให้ calcium เป็นอย่างไร | สูงขึ้น
+@s60 spironolactone ห้ามใช้เมื่อ K⁺ เท่าใด | เกิน 5
+@s61 ACEi ห้ามในภาวะใด | ตั้งครรภ์
+@s62 ARB ตัวใดลด uric acid | losartan
+@s63 β-blocker ตัวใดเลือก β₁ มากที่สุด | bisoprolol
+@s64 nifedipine IR ห้ามใช้อย่างไร | ห้ามอมใต้ลิ้น
+@s65 คำลงท้าย -sartan บอกกลุ่มใด | ARB
+@s66 ยาใดดับกรดที่ออกมาแล้ว | antacid
+@s67 ผู้ใช้ clopidogrel ควรเลือก PPI ตัวใด | pantoprazole
+@s68 antacid ที่มี aluminium ทำให้ถ่ายอย่างไร | ท้องผูก
+@s69 misoprostol ห้ามในใคร | หญิงตั้งครรภ์
+@s70 ผู้ป่วย Parkinson ควรเลือก prokinetic ตัวใด | domperidone
+@s71 ondansetron ปิดตัวรับใด | 5-HT₃
+@s72 อาการใดห้ามใช้ loperamide | ถ่ายเป็นเลือดและมีไข้
+@s73 bisacodyl ห้ามกินพร้อมอะไร | นมและ antacid
+@s74 lactulose ดักแอมโมเนียในรูปใด | NH₄⁺
+@s75 ADR ต่อไตของ mesalazine คืออะไร | interstitial nephritis
+@s76 คำลงท้าย -tidine บอกกลุ่มใด | H₂ blocker
+@s77 clomiphene เพิ่ม FSH ได้อย่างไร | ตัด feedback ของ estrogen
+@s78 ลืมยาคุมตั้งแต่ 2 เม็ดขึ้นไป ต้องทำอย่างไร | ใช้ถุงยางร่วม 7 วัน
+@s79 progestin แบบใดเหมาะกับประจำเดือนมามาก | LNG-IUD
+@s80 ulipristal ใช้ได้ภายในกี่ชั่วโมง | 120 ชั่วโมง
+@s81 ยาใดดีกว่าใน PCOS เพื่อกระตุ้นการตกไข่ | letrozole
+@s82 Hct เกินเท่าใดห้ามใช้ testosterone | เกิน 54 เปอร์เซ็นต์
+@s83 finasteride ต้องใช้นานเท่าใดจึงเห็นผล | 6 ถึง 12 เดือน
+@s84 ADR ที่อันตรายของ desmopressin คืออะไร | Na⁺ ต่ำ จนชัก
+@s85 carboprost ห้ามในแม่ที่มีโรคใด | หอบหืด
+@s86 bromocriptine ห้ามใช้เพื่ออะไร | หยุดน้ำนมหลังคลอด
+@s87 คำลงท้าย -steride บอกกลุ่มใด | 5α-reductase inhibitor
+@s88 steroid ตัวใดแรงที่สุดและไม่เก็บ Na⁺ | dexamethasone
+@s89 adrenal crisis ให้ hydrocortisone ครั้งแรกเท่าใด | 100 mg IV
+@s90 prednisone ต้องถูกเปลี่ยนที่ตับด้วยเอนไซม์ใด | 11β-HSD1
+@s91 COVID-19 ใช้ dexamethasone ขนาดเท่าใด นานกี่วัน | 6 mg นาน 10 วัน
+@s92 ผู้ใช้ steroid ระยะยาวห้ามวัคซีนชนิดใด | วัคซีนเชื้อเป็น
+@s93 steroid ทาที่หน้าและซอกพับ ควรใช้ตัวใด | hydrocortisone
+@s94 ทำไม budesonide ชนิดกินจึงมีผลทั่วร่างน้อย | first-pass ที่ตับราว 90 เปอร์เซ็นต์
+@s95 fluticasone ร่วมกับ ritonavir เสี่ยงภาวะใด | Cushing's
+@s96 fludrocortisone ใช้รักษาโรคใด | Addison's
+@s97 หลัง mifepristone ต้องให้ยาใดต่อ | misoprostol ใน 24 ถึง 48 ชั่วโมง
+@s98 การเติม methyl ทำให้ steroid เปลี่ยนอย่างไร | เก็บ Na⁺ น้อยลง
+@s99 memantine ใน CKD ให้ได้สูงสุดเท่าใด | 10 mg
+@s100 ทำไมต้องให้ carbidopa คู่ levodopa | ยับยั้ง DDC นอกสมอง
+@s101 selegiline ห้ามใช้ร่วมยาใด | pethidine
+@s102 triptan ห้ามในผู้ป่วยกลุ่มใด | โรคหัวใจและ stroke
+@s103 ยาป้องกัน migraine ตัวใดห้ามในหอบหืด | propranolol
+@s104 pregabalin ต่างจาก gabapentin เรื่องดูดซึมอย่างไร | ดูดซึมเป็นเส้นตรง ไม่อิ่มตัว
+@s105 auto-induction ทำให้ carbamazepine เป็นอย่างไร | t½ สั้นลง
+@s106 phenytoin IV ฉีดได้เร็วสุดเท่าใด | 50 mg ต่อนาที
+@s107 ADR ที่ต้องระวังเมื่อไต่ lamotrigine เร็ว | SJS
+@s108 levetiracetam จับเป้าหมายใด | SV2A
+@s109 คำลงท้าย -capone บอกกลุ่มใด | COMT inhibitor
+@s110 ต้อหินชนิดใดเป็นภาวะฉุกเฉิน | angle-closure
+@s111 หยอด timolol แล้วลด ADR ทั่วร่างได้อย่างไร | กดหัวตา 1 ถึง 2 นาที
+@s112 ADR ถาวรของ PG analog คืออะไร | ม่านตาเข้มขึ้น
+@s113 CAI ห้ามในผู้ที่แพ้อะไร | sulfonamide
+@s114 brimonidine ห้ามใช้ในใคร | ทารก
+@s115 mannitol ใช้ขนาดเท่าใดใน angle-closure | 1 ถึง 2 g/kg IV
+@s116 phenylephrine ต่างจาก tropicamide อย่างไร | ขยายม่านตา แต่ไม่มี cycloplegia
+@s117 atropine 0.01% ใช้ทำอะไร | ชะลอสายตาสั้นในเด็ก
+@s118 ผู้ใส่คอนแทคเลนส์ติดเชื้อที่กระจกตาควรได้ยาใด | FQ หยอด
+@s119 steroid หยอดตาห้ามในภาวะใด | herpes keratitis
+@s120 คำลงท้าย -zolamide บอกกลุ่มใด | CAI
+@s121 epinephrine 1:10,000 มีความเข้มข้นเท่าใด | 0.1 mg/mL
+@s122 septic shock ใช้ vasopressor ตัวใดเป็นตัวแรก | norepinephrine
+@s123 ใช้ atropine ใน OP poisoning จนถึงเป้าใด | ปอดแห้ง
+@s124 adenosine ต้องฉีดอย่างไร | push เร็วตามด้วย flush
+@s125 พิษจากยาชาเฉพาะที่แก้ด้วยอะไร | 20 เปอร์เซ็นต์ lipid emulsion
+@s126 พิษ MgSO₄ แก้ด้วยยาใด | calcium gluconate
+@s127 ผู้ติด opioid ควรให้ naloxone อย่างไร | ไต่ทีละ 0.04 mg
+@s128 NAC แก้พิษ paracetamol ได้อย่างไร | เติม glutathione
+@s129 fomepizole ยับยั้งเอนไซม์ใด | ADH
+@s130 K⁺ สูง ควรให้ยาใดก่อนเพื่อปกป้องหัวใจ | calcium
+@s131 คำลงท้าย -loxone บอกกลุ่มใด | opioid antagonist
+@s132 tamsulosin ร่วมกับ PDE5 inhibitor ต้องระวังอะไร | ความดันตก
+@s133 doxazosin ควรเริ่มอย่างไร | 1 mg ก่อนนอน
+@s134 dutasteride ยับยั้ง 5α-reductase ชนิดใด | ทั้ง type I และ II
+@s135 MET ใช้กับนิ่วขนาดเท่าใด | 5 ถึง 10 mm
+@s136 tadalafil ต้องเว้นจาก nitrate กี่ชั่วโมง | 48 ชั่วโมง
+@s137 alprostadil ฉีดได้ไม่เกินกี่ครั้งต่อสัปดาห์ | 3 ครั้ง
+@s138 antimuscarinic ตัวใดทำให้ผู้สูงอายุสับสน | oxybutynin
+@s139 ข้อดีของ β₃ agonist เทียบกับ antimuscarinic | ไม่ปากแห้ง ไม่สับสน
+@s140 desmopressin ทำงานผ่านตัวรับใด | V₂
+@s141 α-blocker ร่วม 5ARI ให้ผลอย่างไร | ได้ผลเร็วและยาว
+@s142 คำลงท้าย -afil บอกกลุ่มใด | PDE5 inhibitor
+@s143 CKD รุนแรงควรใช้ vitamin D รูปใด | calcitriol
+@s144 vitamin K IV ต้องให้อย่างไร | หยดช้าอย่างน้อย 20 นาที
+@s145 ผู้ใช้ isoniazid ควรได้ B6 ขนาดเท่าใด | 10 ถึง 50 mg
+@s146 ให้ folic acid เดี่ยวในผู้ขาด B12 เสี่ยงอะไร | บังการขาด B12
+@s147 หญิงเสี่ยง NTD ควรได้ folic acid เท่าใด | 5 mg ต่อวัน
+@s148 vitamin C ขนาดสูงเสี่ยงอะไร | นิ่ว oxalate
+@s149 calcium carbonate ควรกินอย่างไร | พร้อมอาหาร
+@s150 KCl IV ให้ได้เร็วสุดเท่าใด | 10 mmol ต่อชั่วโมง
+@s151 ferrous fumarate มีเหล็ก elemental กี่เปอร์เซ็นต์ | 33 เปอร์เซ็นต์
+@s152 zinc ในเด็กท้องเสียให้นานเท่าใด | 10 ถึง 14 วัน
+@s153 ciprofloxacin ต้องเว้นจากแร่ธาตุอย่างไร | กินก่อน 2 ชั่วโมง หรือหลัง 6 ชั่วโมง
+@s154 steroid ทาตัวใดแรงที่สุด | clobetasol
+@s155 1 FTU มีปริมาณเท่าใด | ประมาณ 0.5 กรัม
+@s156 tacrolimus สำหรับเด็ก 2 ถึง 15 ปีใช้ความแรงเท่าใด | 0.03 เปอร์เซ็นต์
+@s157 calcipotriol ห้ามใช้คู่กับอะไร | salicylic acid
+@s158 retinoid ตัวใดคู่ BPO ได้ | adapalene
+@s159 ทำไม BPO ไม่ทำให้เชื้อดื้อ | ฆ่าด้วย ROS
+@s160 ivermectin ทาใน rosacea ฆ่าอะไร | Demodex
+@s161 ทายารักษาหิดแล้วต้องทิ้งไว้นานเท่าใด | 8 ถึง 14 ชั่วโมง
+@s162 terbinafine รักษาเชื้อราเล็บเท้านานเท่าใด | 12 สัปดาห์
+@s163 BPO ทาพร้อม tretinoin เกิดอะไร | tretinoin เสื่อม
+@s164 คำลงท้าย -afine บอกกลุ่มใด | allylamine
+@s165 cyclophosphamide ต้องผ่านเอนไซม์ใดจึงออกฤทธิ์ | CYP2B6
+@s166 สูตร Calvert ใช้คำนวณยาใด | carboplatin
+@s167 ยาใดป้องกันหัวใจจาก anthracycline | dexrazoxane
+@s168 docetaxel มี ADR เด่นอะไร | บวมน้ำ
+@s169 vincristine ห้ามฉีดทางใด | ห้ามฉีดเข้าไขสันหลัง
+@s170 ผู้มี UGT1A1*28 ได้ irinotecan เสี่ยงอะไร | neutropenia
+@s171 leucovorin ทำอะไรกับ 5-FU | ทำให้ล็อก thymidylate synthase แน่นขึ้น
+@s172 HD-MTX แล้วไตวาย ให้ยาใดช่วย | glucarpidase
+@s173 ผู้ใช้ trastuzumab ต้องตรวจ LVEF บ่อยแค่ไหน | ทุก 3 เดือน
+@s174 cisplatin ป้องกันพิษไตด้วยอะไร | NSS ร่วม Mg
+@s175 คำลงท้าย -tecan บอกกลุ่มใด | topoisomerase I inhibitor
+
+## sim
+& c01-pick 0 | ผู้ป่วยสงสัย dengue ควรใช้ยาแก้ปวดตัวใด | paracetamol | ibuprofen | aspirin | dengue เกล็ดเลือดต่ำ NSAID และ aspirin เพิ่มเลือดออก
+& c01-gout 0 | ก่อนเริ่ม allopurinol ควรตรวจอะไร | HLA-B*58:01 | HLA-B*15:02 | creatinine kinase | HLA-B*58:01 บวกเสี่ยง SJS/TEN จาก allopurinol
+& c02-bug 0 | E. coli ที่สร้าง ESBL ควรใช้ยาใด | meropenem | ceftriaxone | amoxicillin | ESBL ตัด cephalosporin รุ่น 3 ได้ แต่ไม่ตัด carbapenem
+& c02-pkpd 1 | amoxicillin ให้วันละครั้ง %T > MIC จะเป็นอย่างไร | ต่ำเกินเป้า | สูงเกินเป้า | เท่าเดิม | β-lactam ฆ่าตามเวลา ช่วงห่างยาวทำให้ระดับยาต่ำกว่า MIC นาน
+& c03-ad 1 | อยากเลิกบุหรี่และกังวล sexual dysfunction ควรใช้ยาใด | bupropion | sertraline | paroxetine | bupropion ใช้เลิกบุหรี่ได้ และไม่มี sexual dysfunction
+& c03-li 1 | lithium ร่วมกับ thiazide ระดับยาจะเป็นอย่างไร | สูงเกินเป้า | ต่ำกว่าเป้า | ไม่เปลี่ยน | thiazide ทำให้ไตเก็บ lithium กลับมากขึ้น
+& c04-dm 0 | ผู้ป่วยเบาหวานที่มี heart failure ควรเลือกยากลุ่มใด | SGLT2 inhibitor | pioglitazone | sulfonylurea | SGLT2i ลดการนอนโรงพยาบาลจาก HF ส่วน pioglitazone ทำให้บวมน้ำ
+& c04-ins 2 | ฉีด aspart แล้วข้ามมื้อกลางวัน จะเกิดอะไร | น้ำตาลต่ำ | น้ำตาลสูง | ไม่เปลี่ยน | aspart ออกฤทธิ์เร็ว ถ้าไม่กินอาหาร น้ำตาลจะตก
+& c05-theo 2 | ผู้ป่วยเลิกบุหรี่ ระดับ theophylline จะเป็นอย่างไร | สูงขึ้น | ต่ำลง | ไม่เปลี่ยน | บุหรี่เหนี่ยวนำ CYP1A2 พอเลิก การทำลายยาลดลง
+& c05-ana 1 | ให้ antihistamine ก่อนใน anaphylaxis ความดันจะเป็นอย่างไร | ยังไม่ขึ้น | ขึ้นทันที | ตกลงอีก | antihistamine ไม่แก้ความดันตก ยาตัวแรกคือ epinephrine IM
+& c06-htn 1 | ความดันสูงร่วม gout ควรเลือก ARB ตัวใด | losartan | valsartan | telmisartan | losartan ช่วยขับ uric acid
+& c06-kmeter 1 | spironolactone ร่วม ACEi ในไตเสื่อม K⁺ จะเป็นอย่างไร | สูงเกิน 5.5 | ต่ำกว่า 3.5 | อยู่ในเป้า | ทั้งสองตัวเก็บ K⁺ และไตขับ K⁺ ได้น้อยลง
+& c07-gi 0 | ผู้ใช้ clopidogrel ควรเลือก PPI ตัวใด | pantoprazole | omeprazole | esomeprazole | omeprazole ยับยั้ง CYP2C19 ทำให้ clopidogrel ออกฤทธิ์ได้น้อย
+& c07-he 2 | ให้ lactulose ขนาดสูงจนถ่ายเกิน 5 ครั้ง เสี่ยงอะไร | ขาดน้ำ | ท้องผูก | NH₃ สูง | ถ่ายมากเกินเสียน้ำและเกลือแร่
+& c08-contra 0 | ผู้หญิงที่มีไมเกรนแบบมี aura ควรคุมกำเนิดวิธีใด | progestin อย่างเดียว | COC | แผ่นแปะ estrogen | estrogen เพิ่มความเสี่ยง stroke ในไมเกรนที่มี aura
+& c08-pph 1 | แม่ที่มี pre-eclampsia ตกเลือดหลังคลอด ห้ามยาใด | ergometrine | oxytocin | misoprostol | ergometrine ทำให้ความดันสูงขึ้น
+& c09-pick 1 | สมองบวมจากเนื้องอกควรใช้ steroid ตัวใด | dexamethasone | hydrocortisone | fludrocortisone | dexamethasone แรงสูงและไม่เก็บ Na⁺
+& c09-taper 0 | ใช้ prednisolone 20 mg นาน 4 สัปดาห์แล้วหยุดทันที เสี่ยงอะไร | adrenal insufficiency | Cushing's | น้ำตาลสูง | HPA ถูกกด ต่อมหมวกไตสร้าง cortisol ไม่ทัน
+& c10-aed 1 | หญิงวางแผนมีบุตร ควรเลือกยากันชักตัวใด | lamotrigine | valproate | phenytoin | valproate ก่อวิรูปมาก lamotrigine ปลอดภัยกว่า
+& c10-ldopa 2 | กิน levodopa พร้อมมื้อโปรตีนสูง จะเกิดอะไร | OFF นานขึ้น | dyskinesia มากขึ้น | ไม่เปลี่ยน | กรดอะมิโนแย่งตัวขนส่ง LAT1 ยาเข้าสมองน้อยลง
+& c11-glc 0 | ผู้ป่วยต้อหินที่เป็นหอบหืด ควรเลือกยาใด | latanoprost | timolol | carteolol | timolol เป็น β-blocker ทำให้หลอดลมหด
+& c11-drop 1 | หยอดยาตาสองตัวให้ได้ผล ควรทำอย่างไร | ห่าง 5 นาทีและกดหัวตา | หยอดพร้อมกัน | หยอดตัวละ 2 หยด | ยาตัวแรกไม่ถูกล้างออก และยาเข้าเลือดน้อยลง
+& c12-er 0 | ผู้ป่วยหอบหืดห้ามใช้ยาฉุกเฉินตัวใด | adenosine | amiodarone | atropine | adenosine ทำให้หลอดลมหดเกร็ง
+& c12-hk 0 | K⁺ สูงแล้วให้ calcium อย่างเดียว K⁺ จะเป็นอย่างไร | ไม่ลดลง | ลดลงทันที | สูงขึ้นอีก | calcium ปกป้องหัวใจ แต่ไม่ได้ลด K⁺
+& c13-uro 2 | ผู้สูงอายุ 82 ปีสมองเสื่อม มี OAB ควรเลือกยาใด | mirabegron | oxybutynin | solifenacin | β₃ agonist ไม่ทำให้สับสน
+& c13-bph 1 | ใช้ 5ARI เดี่ยว 1 เดือน อาการจะเป็นอย่างไร | แทบไม่เปลี่ยน | ดีขึ้นทันที | แย่ลงมาก | 5ARI ต้องใช้ 6 ถึง 12 เดือนจึงเห็นผล
+& c14-nut 0 | ผู้ใช้ omeprazole ที่กระดูกพรุน ควรใช้ calcium แบบใด | citrate | carbonate | gluconate ฉีด | calcium citrate ไม่ต้องอาศัยกรดในการดูดซึม
+& c14-iron 2 | ข้อใดทำให้คลังเหล็กเต็มเร็วที่สุด | วันเว้นวันร่วม vitamin C | วันละ 3 ครั้ง | วันละครั้งพร้อมชา | กินวันเว้นวันลด hepcidin ส่วน vitamin C ช่วยดูดซึม
+& c15-derm 0 | ผื่น atopic ที่หน้า ควรเลือกยาใด | tacrolimus | clobetasol | betamethasone valerate | ผิวหน้าบาง TCI ไม่ทำให้ผิวฝ่อ
+& c15-scab 0 | ทายาหิดครั้งเดียว ผลวันที่ 21 เป็นอย่างไร | ไรกลับมา | ไรหายหมด | คันหายทันที | ไข่ที่รอดฟักออกมา ต้องทาซ้ำหลัง 7 วัน
+& c16-onco 0 | CrCl 25 และหูเสื่อม ควรเลือก platinum ตัวใด | carboplatin | cisplatin | ไม่มีตัวใดใช้ได้ | cisplatin มีพิษต่อไตและหู carboplatin ปรับขนาดตามไตด้วยสูตร Calvert
+& c16-nadir 0 | หลังให้ AC โดยไม่มี G-CSF neutrophil ต่ำสุดวันใด | วันที่ 10 ถึง 14 | วันที่ 1 ถึง 2 | วันที่ 21 | ช่วง nadir ของเคมีบำบัดส่วนใหญ่อยู่วันที่ 10 ถึง 14

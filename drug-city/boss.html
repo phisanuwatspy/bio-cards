@@ -78,7 +78,7 @@ canvas.cf{position:fixed;inset:0;pointer-events:none;z-index:40}
 <body>
 <div class="flash" id="flash"></div>
 <div class="wrap">
-  <span class="ver">V.20 ธ.ค. 16:10</span>
+  <span class="ver">V.26 ธ.ค.</span>
   <div class="arena" id="arena">
     <div class="top"><div class="bn"><small id="bk">BOSS</small><span id="bname"></span></div><div class="hp" aria-label="HP บอส"><i id="hpi"></i><b id="hpb"></b></div></div>
     <div class="stagebox" id="sb"><svg class="boss" id="boss" viewBox="0 0 240 220" aria-hidden="true"></svg></div>
@@ -88,7 +88,7 @@ canvas.cf{position:fixed;inset:0;pointer-events:none;z-index:40}
   <div id="play" hidden></div>
   <div class="end" id="end" hidden></div>
 </div>
-<script>window.__noKit=true;</script>
+<script>window.__noKit=true;window.RC_PRE="dcity-";</script><script src="recall-1.js"></script>
 <script id="dataS"></script>
 <script>
 (function(){
@@ -168,6 +168,7 @@ function show(){answered=false;const Q=Qs[qi];left=TL;t0=performance.now();
  clearInterval(timer);timer=setInterval(()=>{left=TL-(performance.now()-t0)/1000;const f=Math.max(0,left/TL);$("tc").setAttribute("stroke-dashoffset",(113.1*(1-f)).toFixed(1));$("tc").setAttribute("stroke",left<6?"#FF6B6B":"#FFCF4A");$("tt").textContent=Math.max(0,Math.ceil(left));if(left<=0){clearInterval(timer);answer(-1);}},100);}
 function dmgPop(v,crit){const d=document.createElement("div");d.className="dmg"+(crit?" crit":"");d.textContent=(crit?"CRIT! −":"−")+v;const sb=$("sb");d.style.left=(40+Math.random()*20)+"%";d.style.top="30%";sb.appendChild(d);setTimeout(()=>d.remove(),1000);}
 function answer(o){if(answered)return;answered=true;clearInterval(timer);const Q=Qs[qi],ok=o===Q.a,fast=(performance.now()-t0)/1000<7;
+ if(window.RC)RC.put({q:Q.q,o:[Q.o[Q.a],...Q.o.filter((_,z)=>z!==Q.a)],e:Q.e,c:CID,s:Q.s},ok?"ok":"no");
  $("play").querySelectorAll(".opts button").forEach(b=>{b.disabled=true;const v=+b.dataset.o;if(v===Q.a)b.classList.add("ok");else if(v===o)b.classList.add("ng");});
  const boss=$("boss");boss.classList.remove("hit","atk");void boss.offsetWidth;
  if(ok){right++;combo++;best=Math.max(best,combo);const v=Math.round((10+Math.min(combo,6)*2)*(fast?1.5:1));hp-=v;boss.classList.add("hit");dmgPop(v,fast);snd(fast?990:660,.15,"square",.05,fast?1500:800);$("mouth").setAttribute("d","M98 155 Q120 140 142 155");}

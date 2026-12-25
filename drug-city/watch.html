@@ -114,6 +114,23 @@ html.embed .top,html.embed .dots,html.embed .card>.chap{display:none!important}
 html.embed .app{grid-template-rows:minmax(0,1fr) auto;grid-template-areas:"stage card" "ctl card";padding-top:12px}
 @media (max-width:600px),(orientation:portrait){html.embed .app{grid-template-rows:auto auto auto;grid-template-areas:"stage" "ctl" "card"}}
 </style>
+<style>/* ปุ่มสวิตช์มีชื่อกำกับ (จาก skin-dark-1.css) */
+.cine-ctl .lb{display:none}
+.cine-ctl svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round}
+.app .cine-ctl.in{gap:2px;margin-left:auto;padding:4px;border-radius:18px;background:var(--panel)}
+.app .cine-ctl.in button{box-sizing:border-box;width:auto;min-width:58px;height:46px;padding:4px 8px;border:0;border-radius:14px;background:none;color:#AAB2DA;align-content:center;justify-items:center;gap:3px;backdrop-filter:none;-webkit-backdrop-filter:none}
+.app .cine-ctl.in .lb{display:block;font:500 12px/1.3 var(--body);white-space:nowrap}
+.app .cine-ctl.in button[aria-pressed=true]{background:#2A3672;color:#FFDB78}
+.app .cine-ctl.in button[aria-pressed=false] svg{opacity:.65}
+.app .cine-ctl.in button.spd{font:700 14px/20px var(--body);color:#F4F1FF}
+@media (max-width:600px),(orientation:portrait){
+  .app .controls .row{justify-content:center;gap:12px}
+  .app .cine-ctl.in{margin:2px 0 0;flex:1 0 100%;box-sizing:border-box}
+  .app .cine-ctl.in button{flex:1 1 0;min-width:0;height:50px;padding:4px 2px}
+}
+@media (max-width:380px){.app .cine-ctl.in .lb{font-size:11.5px}}
+@media (orientation:landscape) and (max-height:540px){.app .cine-ctl.in .lb{display:none}.app .cine-ctl.in button{min-width:40px;height:38px}}
+</style>
 </head>
 <body>
 <div class="app">
@@ -263,7 +280,7 @@ const IC={
 };
 
 const rowsP=(rows,x=640,y0=88,dy=88,w=300)=>rows.map(([a,b,c],i)=>P(x,y0+i*dy,`<rect x="${-w/2}" y="-34" width="${w}" height="68" rx="14" fill="#1f2a5c" stroke="${c}" stroke-width="2.5"/><rect x="${-w/2+8}" y="-22" width="6" height="44" rx="3" fill="${c}"/>${ptext(-w/2+24,b?-5:6,a,'pt')}${b?ptext(-w/2+24,19,b,'pt2'):''}`,`row r${i}`)).join('');
-const showRows=(H,ts)=>ts.forEach((t,i)=>H.A(`.r${i}`,[{transform:'translateX(40px)',opacity:0},{transform:'translateX(0px)',opacity:1}],{t,d:500,e:'cubic-bezier(.2,.8,.3,1)'}));
+const showRows=(H,ts,fix)=>ts.forEach((t,i)=>H.A(`.r${i}`,[{transform:'translateX(40px)',opacity:0},{transform:'translateX(0px)',opacity:1}],{t,fix,d:500,e:'cubic-bezier(.2,.8,.3,1)'}));
 const tx=(x,y,t,size=16,anchor='start',fill='#f4f1ff',w=500)=>`<text x="${x}" y="${y}" text-anchor="${anchor}" style="font-family:var(--display);font-size:${size}px;fill:${fill};font-weight:${w}">${t}</text>`;
 const sup=(b,s)=>`${b}<tspan dy="-7" style="font-size:70%">${s}</tspan><tspan dy="7"></tspan>`;
 const chipC=(x,y,t,c,cls='')=>P(x,y,`<rect class="ban-r" rx="12" style="fill:${c};stroke:#141a36;stroke-width:2.5"/><text class="ban-t" text-anchor="middle" y="5" style="fill:#141a36;font-size:15px">${t}</text>`,`ban chip ${cls}`);
@@ -280,11 +297,11 @@ const memb=(y,x0=0,x1=800,h=56,cls='')=>{let g=`<rect x="${x0}" y="${y}" width="
 const hero=(k,c,x=200,y=270,s=1,o={})=>P(x,y,`<g transform="scale(${s})">${k==='cap'?capsule(c,W,o):k==='ab'?antibody(c,0,o):k==='tab'?tablet(c,'',o):fblob(52,c,o)}</g>`,'hero');
 function rowsS(o){return {ch:o.ch,tag:o.tag,color:o.color,dur:o.dur||13000,title:o.title,sub:o.sub,facts:o.facts,
   svg(){const n=o.rows.length,dy=n>4?80:92,y0=250-(n-1)*dy/2;return `${ambient(o.seed||11)}${o.hero||hero('cap',o.color)}${o.cap?`<g class="hc">${tx(200,440,o.cap,18,'middle',Y,600)}</g>`:''}${rowsP(o.rows,575,y0,dy,410)}`},
-  play(H){H.pop('.hero',200);H.bob('.hero',900,6,1300);H.fade('.hc',700);showRows(H,o.rows.map((_,i)=>1100+i*900));o.extra&&o.extra(H)}}}
+  play(H){H.pop('.hero',200);H.bob('.hero',900,6,1300);H.fade('.hc',700);{const T=window.__cineRows&&window.__cineRows(this.key);showRows(H,T||o.rows.map((_,i)=>1100+i*900),!!T)};o.extra&&o.extra(H)}}}
 function flowS(o){return {ch:o.ch,tag:o.tag,color:o.color,dur:o.dur||14000,title:o.title,sub:o.sub,facts:o.facts,
   svg(){const n=o.steps.length,dy=n>5?70:82,y0=250-(n-1)*dy/2,x=o.x||250;let g='';o.steps.forEach(([t,c],i)=>{const y=y0+i*dy;g+=tile(x,y,o.w||330,t,c,`st s${i}`,o.fs||16);if(i<n-1)g+=`<g class="ar a${i}">${arrow(x,y+28,x,y+dy-28)}</g>`});
     return `${ambient(o.seed||21)}${g}${o.right||''}`},
-  play(H){o.steps.forEach((_,i)=>{H.A(`.s${i}`,[{transform:'translateX(-30px)',opacity:0},{transform:'translateX(0px)',opacity:1}],{t:400+i*1100,d:500,e:'cubic-bezier(.2,.8,.3,1)'});H.fade(`.a${i}`,900+i*1100,300)});o.extra&&o.extra(H)}}}
+  play(H){const T=window.__cineRows&&window.__cineRows(this.key),fix=!!T;o.steps.forEach((_,i)=>{H.A(`.s${i}`,[{transform:'translateX(-30px)',opacity:0},{transform:'translateX(0px)',opacity:1}],{t:T?T[i]:400+i*1100,fix,d:500,e:'cubic-bezier(.2,.8,.3,1)'});H.A(`.a${i}`,[{opacity:0},{opacity:1}],{t:T?(T[i+1]||T[i]+700)-250:900+i*1100,fix,d:300})});o.extra&&o.extra(H)}}}
 
 
 const ART=window.DART||{};
@@ -824,6 +841,7 @@ facts:[['ครบแล้ว','01 MSK → 16 Oncology · 16 หมวด 320 �
 svg(){return `${ambient(99)}<text class="big" x="400" y="190" text-anchor="middle" style="font-family:var(--display);font-size:96px;font-weight:700;fill:${Y}">THE END</text>${GRP(['ketoprofen','amox','sertraline','metformin','salbutamol','amlodipine','epinephrine'],430,.68)}`},
 play(H){H.pop('.big',200);H.pop('.cv',700,{st:200});H.hop('.cv',1400,3)}};
 
+for(const k in L)L[k].key=k;
 const SC=[L.start,L.s1,L.s2,L.s3,L.s4,L.s5,L.s6,L.s7,L.s8,L.s9,L.s10,L.s11,L.s12,L.s13,L.s14,L.s15,L.s16,L.s17,L.s18,L.s19,L.s20,L.s21,L.s22,L.s23,L.s24,L.s25,L.s26,L.s27,L.s28,L.s29,L.s30,L.s31,L.s32,L.s33,L.s34,L.s35,L.s36,L.s37,L.s38,L.s39,L.s40,L.s41,L.s42,L.s43,L.s44,L.s45,L.s46,L.s47,L.s48,L.s49,L.s50,L.s51,L.s52,L.s53,L.s54,L.s55,L.s56,L.s57,L.s58,L.s59,L.s60,L.s61,L.s62,L.s63,L.s64,L.s65,L.s66,L.s67,L.s68,L.s69,L.s70,L.s71,L.s72,L.s73,L.s74,L.s75,L.s76,L.s77,L.s78,L.s79,L.s80,L.s81,L.s82,L.s83,L.s84,L.s85,L.s86,L.s87,L.s88,L.s89,L.s90,L.s91,L.s92,L.s93,L.s94,L.s95,L.s96,L.s97,L.s98,L.s99,L.s100,L.s101,L.s102,L.s103,L.s104,L.s105,L.s106,L.s107,L.s108,L.s109,L.s110,L.s111,L.s112,L.s113,L.s114,L.s115,L.s116,L.s117,L.s118,L.s119,L.s120,L.s121,L.s122,L.s123,L.s124,L.s125,L.s126,L.s127,L.s128,L.s129,L.s130,L.s131,L.s132,L.s133,L.s134,L.s135,L.s136,L.s137,L.s138,L.s139,L.s140,L.s141,L.s142,L.s143,L.s144,L.s145,L.s146,L.s147,L.s148,L.s149,L.s150,L.s151,L.s152,L.s153,L.s154,L.s155,L.s156,L.s157,L.s158,L.s159,L.s160,L.s161,L.s162,L.s163,L.s164,L.s165,L.s166,L.s167,L.s168,L.s169,L.s170,L.s171,L.s172,L.s173,L.s174,L.s175,L.end];
 const CHN=['เริ่ม','กลไกและยาแก้ปวด','Steroid · gout · DMARD','ผนังเซลล์และ ribosome','DNA · folate · รา ไวรัส TB','ยาต้านซึมเศร้า','Antipsychotic · mood · BZD','ยาเบาหวาน','Insulin · thyroid · bone','ยาเปิดหลอดลมและ ICS','LTRA · ไอ · anaphylaxis','ความดัน · aspirin · diuretic','RAAS · β-blocker · CCB','กรด · prokinetic · อาเจียน','ท้องเสีย · ยาระบาย · UC','HPO · ยาคุม · IVF','BPH · desmopressin · PPH','ความแรง · crisis · ADR','ทา · ICS · mineralocorticoid','Alzheimer\'s · Parkinson\'s · migraine','ปวดเส้นประสาท · ยากันชัก','ยาต้อหิน · angle-closure','ขยายม่านตา · ยาฆ่าเชื้อ · steroid ตา','arrest · shock · arrhythmia','antidote · K⁺ สูง','BPH · นิ่ว · ED','OAB · nocturia · ยาร่วม','วิตามิน A D E K · B','แร่ธาตุ · เหล็ก · chelation','Steroid ทา · TCI · vitamin D · retinoid','สิว · rosacea · หิด · เชื้อรา','Alkylating · platinum · anthracycline · taxane · vinca','Topoisomerase · antimetabolite · targeted','จบ'];
 const CHF=CHN;
@@ -838,7 +856,7 @@ for(let l=LN.length-2;l>=1;l--){
   const k=SC.findIndex(x=>lecOf(x.ch)===l);if(k<0)continue;
   const topics=LEC[l].map(c=>[CHN[c],SC.filter(x=>x.ch===c).length]);
   const n=topics.reduce((a,t)=>a+t[1],0);
-  SC.splice(k,0,{ch:LEC[l][0],cover:true,tag:`หมวด ${LN[l]}`,color:LC[l],dur:6500,title:`หมวด ${LN[l]} · ${LS[l]}`,sub:LT[l],
+  SC.splice(k,0,{ch:LEC[l][0],cover:true,key:'cover'+l,lec:l,tag:`หมวด ${LN[l]}`,color:LC[l],dur:6500,title:`หมวด ${LN[l]} · ${LS[l]}`,sub:LT[l],
    facts:[['บทนี้มี',`${n} ฉาก แบ่งเป็น ${topics.length} หัวข้อ`],...topics.map(([t,c])=>[t,`${c} ฉาก`])],
    svg(){
      return `${ambient(600+l)}
@@ -871,7 +889,7 @@ function helpers(root,list,seed){
     const opt={duration:o.d||600,delay:(o.t||0)+(o.st||0)*i,easing:o.e||'ease',iterations:o.i||1,fill:o.f||'both',direction:o.dir||'normal'};
     if(o.c==='add'&&!ADD_OK)return;
     if(o.c)opt.composite=o.c;
-    try{const a=el.animate(kf,opt);list.push(a)}catch(e){}})};
+    try{const a=el.animate(kf,opt);if(o.fix)a.__fix=1;list.push(a)}catch(e){}})};
   const H={A,
     each:(s,fn)=>q(s).forEach((el,i)=>fn(el,i,R)),
     pop:(s,t,o={})=>A(s,[{transform:'scale(0)',opacity:0},{transform:'scale(1.12)',opacity:1,offset:.7},{transform:'scale(1)',opacity:1}],{t,d:o.d||520,e:'ease-out',st:o.st,o:o.o}),
@@ -946,7 +964,7 @@ function show(i,dir=1){
   el.querySelectorAll('.eyes').forEach(e=>H.A(e,[{transform:'scaleY(1)'},{transform:'scaleY(1)',offset:.92},{transform:'scaleY(.1)',offset:.96},{transform:'scaleY(1)'}],{d:2600+Math.random()*2200,t:Math.random()*1200,i:Infinity,f:'none'}));
   el.querySelectorAll('.pupils').forEach(p=>H.A(p,[{transform:'translateX(0px)'},{transform:'translateX(1.8px)',offset:.3},{transform:'translateX(-1.8px)',offset:.7},{transform:'translateX(0px)'}],{d:4200+Math.random()*1500,t:Math.random()*2000,i:Infinity,f:'none'}));
   el.querySelectorAll('.amb').forEach((a,k)=>H.A(a,[{transform:'translate(0px,0px)'},{transform:`translate(${(k%2?1:-1)*14}px,-18px)`}],{d:3000+k*400,i:Infinity,dir:'alternate',e:'ease-in-out',f:'none'}));
-  s.play(H);
+  const n0=anims.length;s.play(H);try{window.__cineStretch&&window.__cineStretch(s,anims.slice(n0))}catch(e){}
   if(old){
     const t=TRANS[i%TRANS.length];
     const kill=()=>{oldAnims.forEach(a=>{try{a.cancel()}catch(e){}});old.remove()};
@@ -958,10 +976,10 @@ function show(i,dir=1){
   if(reduce){anims.forEach(a=>{const it=a.effect.getTiming().iterations;if(it===Infinity)a.cancel();else a.finish()})}
   window.__dbg={finish:()=>anims.forEach(a=>{try{a.effect.getTiming().iterations===Infinity?a.cancel():a.finish()}catch(e){}})};
   const _dur=Math.max(s.dur,(window.__cineDur&&window.__cineDur(s))||0);progA=prog.animate([{transform:'scaleX(0)'},{transform:'scaleX(1)'}],{duration:_dur,fill:'forwards'});
-  progA.onfinish=()=>{if(!playing)return;if(cur<SC.length-1)show(cur+1);else{playing=false;setPlayIcon()}};
+  progA.onfinish=()=>{if(!playing)return;const adv=()=>{if(!playing)return;if(cur<SC.length-1)show(cur+1);else{playing=false;setPlayIcon()}};if(window.__cineHold&&window.__cineHold(adv))return;adv();};
   if(reduce)progA.finish();
   if(!playing&&!reduce){anims.forEach(a=>a.pause());progA.pause()}
-  renderCard(s,dir);try{window.dispatchEvent(new CustomEvent('scene',{detail:{i,s,n:SC.length,playing}}))}catch(e){}
+  renderCard(s,dir);window.__curScene={i,s,n:SC.length,playing,nx:SC[i+1]&&SC[i+1].key};try{window.dispatchEvent(new CustomEvent('scene',{detail:window.__curScene}))}catch(e){}
   count.textContent=`ฉาก ${i+1} / ${SC.length}`;
   [...dots.children].forEach(d=>d.setAttribute('aria-current',+d.dataset.l===lecOf(s.ch)?'true':'false'));
   stage.setAttribute('aria-label',`ฉาก ${i+1}: ${s.title}`);
@@ -970,7 +988,7 @@ function setPlaying(p){
   playing=p;setPlayIcon();try{window.dispatchEvent(new CustomEvent('playstate',{detail:p}))}catch(e){}
   if(reduce)return;
   if(p){
-    if(progA&&progA.playState==='finished'){show(cur<SC.length-1?cur+1:0);return}
+    if(progA&&progA.playState==='finished'){const adv=()=>show(cur<SC.length-1?cur+1:0);if(window.__cineHold&&window.__cineHold(adv))return;adv();return}
     anims.forEach(a=>{if(a.playState==='paused')a.play()});if(progA&&progA.playState==='paused')progA.play();
   }else{anims.forEach(a=>{if(a.playState==='running')a.pause()});if(progA&&progA.playState==='running')progA.pause()}
 }
@@ -987,7 +1005,7 @@ const fullIn=document.getElementById('fullIn'),fullSlot=document.getElementById(
 function fitFull(){
   const W=innerWidth,H=innerHeight,rot=H>W*1.15;
   fullIn.classList.toggle('rot',rot);
-  const aw=(rot?H:W)*.97,ah=(rot?W:H)*.97-64;
+  const aw=(rot?H:W)*.97,ah=(rot?W:H)*.97-64-(window.__subH?window.__subH():0);
   const w=Math.max(200,Math.min(aw,ah*1.6));
   stage.style.width=w+'px';stage.style.borderRadius='14px';
 }
@@ -1011,16 +1029,20 @@ function fit(){
   if(expanded){fitFull();return}
   const portrait=matchMedia('(max-width:600px), (orientation:portrait)').matches;
   if(portrait){stage.style.width='100%';return}
-  const w=wrap.clientWidth,h=wrap.clientHeight;stage.style.width=Math.min(w,h*1.6)+'px';
+  const w=wrap.clientWidth,h=wrap.clientHeight-(window.__subH?window.__subH():0);stage.style.width=Math.min(w,h*1.6)+'px';
 }
 addEventListener('resize',fit);fit();
 setPlayIcon();
 window.__pause=()=>{if(playing)setPlaying(false)};
+/* เลื่อนภาพทั้งฉากให้ตรงเวลา ms (cine-4.js เรียกเมื่อเสียงเริ่มช้าหรือสะดุด) */
+window.__syncScene=ms=>{if(reduce||!progA||!playing)return;const c=progA.currentTime;if(c==null||Math.abs(c-ms)<180||(progA.playState==='finished'&&c<=ms))return;
+  anims.concat(progA).forEach(a=>{try{const e=a.effect.getComputedTiming().endTime;if(e===Infinity||(a.playState==='finished'&&e<=ms)||(c>ms&&a!==progA&&a.effect.getTiming().delay<=a.currentTime))return; /* แถวที่โผล่แล้วไม่ย้อนกลับ */a.currentTime=Math.min(ms,e)}catch(x){}});};
+window.__replayScene=()=>{fit();show(cur,1)};
 const start=()=>{const m=/^#scene-(\d+)$/.exec(location.hash);show(m?Math.min(SC.length-1,Math.max(0,+m[1]-1)):0)};
 start();
 if(document.fonts&&document.fonts.ready)document.fonts.ready.then(()=>{if(curEl)fitBanners(curEl)});
 })();
 </script>
-<script src="cine-2.js"></script>
+<script>window.RC_PRE="dcity-";</script><script src="recall-1.js"></script><script src="recall-dc-1.js"></script><script src="narr-1.js"></script><script src="cine-4.js"></script>
 </body>
 </html>

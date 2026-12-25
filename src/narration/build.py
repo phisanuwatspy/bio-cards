@@ -11,14 +11,14 @@ from pythaitts.pretrained.makham.paradee_tts import MakHamTTSParadee
 SR, HEAD, TAIL = 24000, .25, .35
 ROOT = HERE.parent.parent
 JS = {"ap-final2": "narr-f2-3.js"}             # แอปที่ชื่อไฟล์คิวต่างจาก narr-1.js
-PACE = {"ap-final2": (.88, .26, .55)}          # (ความเร็ว, หยุดระหว่างวลี, หยุดระหว่างประโยค)
+PACE = {"ap-final2": (.88, .26, .55), "drug-city": (.88, .26, .55)}          # (ความเร็ว, หยุดระหว่างวลี, หยุดระหว่างประโยค)
 
 def trim(a, th=.012, pad=.03):
     i = np.flatnonzero(np.abs(a) > th)
     p = int(pad * SR)
     return a[max(0, i[0] - p): i[-1] + p] if len(i) else a
 
-MASTER = {"ap-final2"}                         # แอปที่ปรับเสียงให้ดังเท่ากันด้วย ffmpeg หลังอัด
+MASTER = {"ap-final2", "drug-city"}                         # แอปที่ปรับเสียงให้ดังเท่ากันด้วย ffmpeg หลังอัด
 AF = ("highpass=f=75,equalizer=f=220:t=q:w=1:g=1.5,equalizer=f=3200:t=q:w=1.2:g=1.5,deesser=i=0.3,"
       "acompressor=threshold=-20dB:ratio=2.5:attack=8:release=120:makeup=2,loudnorm=I=-16:TP=-1.5:LRA=7")
 

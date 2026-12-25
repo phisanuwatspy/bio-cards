@@ -89,6 +89,8 @@ def syl(s):
     tone = "↑" if stop else ("↓" if not z and s in ("a", "sa") else "↑" if not long and not z else "→")
     return (c(a) or "ʔ") + vv + c(z) + tone
 
+from terms_dc import DC          # DRUG CITY: ชื่อยาและศัพท์คลินิก (เติมเฉพาะคำที่ยังไม่มี)
+for _k, _v in DC.items(): D.setdefault(_k, _v)
 IPA = {k: " ".join(".".join(map(syl, w.split("."))) for w in v.split("_")) for k, v in L.items()}
 from terms_msk import IPA as MSK
 IPA.update({k: v for k, v in MSK.items() if k not in D and k not in IPA})   # คำเดิมไม่เปลี่ยน
