@@ -1,0 +1,851 @@
+<!DOCTYPE html>
+<html lang="th">
+<head><script>(function(){try{var P=Storage.prototype,L=window.localStorage;if(P.__dive)return;P.__dive=1;["getItem","setItem","removeItem"].forEach(function(m){var o=P[m];P[m]=function(k,v){if(this===L)k="dive:"+k;return m==="setItem"?o.call(this,k,v):o.call(this,k)}})}catch(e){}})()</script>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>A&amp;P Mid 2 · ดู</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Thai:wght@400;500;600&family=Mitr:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{
+  /* One visual world: night-blue "inside the body" stage with a sunny accent. Stage left, story card right; stacked on phones. */
+  --bg:#0e1530;
+  --panel:#172048;
+  --line:#2a3566;
+  --ink:#f4f1ff;
+  --muted:#aab2da;
+  --accent:#ffcf4a;
+  --display:'Mitr','IBM Plex Sans Thai','Loma',system-ui,sans-serif;
+  --body:'IBM Plex Sans Thai','Sukhumvit Set','Thonburi','Loma',system-ui,sans-serif;
+  color-scheme:dark;
+}
+html,body{height:100%;margin:0}
+body{background:var(--bg);color:var(--ink);font-family:var(--body);-webkit-font-smoothing:antialiased;overflow:hidden}
+.app{height:100%;box-sizing:border-box;display:grid;grid-template-columns:minmax(0,1fr) 360px;grid-template-rows:auto minmax(0,1fr) auto;grid-template-areas:"top top" "stage card" "ctl card";gap:12px 18px;padding:14px 18px}
+.top{grid-area:top;display:flex;align-items:center;justify-content:space-between;gap:12px}
+.brand{font-family:var(--display);font-weight:500;font-size:20px}
+.brand b{color:var(--accent);font-weight:500}
+.count{font-family:var(--display);color:var(--muted);font-variant-numeric:tabular-nums;font-size:15px}
+.stage-wrap{grid-area:stage;display:flex;align-items:center;justify-content:center;min-height:0;min-width:0}
+.stage{position:relative;aspect-ratio:8/5;width:100%;border-radius:20px;overflow:hidden;background:radial-gradient(120% 90% at 30% 20%,#22306a 0%,#141d44 55%,#0b1129 100%);box-shadow:0 0 0 1px var(--line) inset;cursor:pointer}
+.scene{position:absolute;inset:0}
+.scene svg{width:100%;height:100%;display:block}
+.card{grid-area:card;background:var(--panel);border:1px solid var(--line);border-radius:20px;padding:22px 22px 18px;overflow-y:auto;min-height:0}
+.tag{display:inline-block;font-family:var(--display);font-size:13px;color:#141a36;background:var(--c,var(--accent));padding:4px 12px;border-radius:999px}
+.card h2{font-family:var(--display);font-weight:500;font-size:28px;line-height:1.25;margin:12px 0 4px;text-wrap:balance}
+.card .sub{color:var(--muted);font-size:15.5px;margin:0 0 12px;line-height:1.5}
+.facts{margin:0}
+.facts .f{border-top:1px solid var(--line);padding:10px 0}
+.facts dt{font-family:var(--display);font-size:14px;color:var(--c,var(--accent))}
+.facts dd{margin:3px 0 0;font-size:16.5px;line-height:1.55}
+.controls{grid-area:ctl;display:flex;flex-direction:column;gap:10px}
+.bar{height:6px;background:var(--line);border-radius:3px;overflow:hidden}
+.bar i{display:block;height:100%;background:var(--accent);transform-origin:left center;transform:scaleX(0)}
+.row{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+.btn{width:46px;height:46px;border-radius:50%;border:1px solid var(--line);background:var(--panel);color:var(--ink);display:grid;place-items:center;cursor:pointer;padding:0}
+.btn:hover{border-color:var(--accent)}
+.btn.main{background:var(--accent);color:#141a36;border-color:var(--accent);width:54px;height:54px}
+.btn svg{width:22px;height:22px}
+.btn:focus-visible,.dot:focus-visible,.stage:focus-visible{outline:3px solid var(--accent);outline-offset:3px}
+.dots{display:flex;gap:6px;flex-wrap:wrap;margin-left:auto}
+.kw{color:var(--ink);font-weight:600;background:rgba(255,255,255,.1);background:color-mix(in srgb,var(--c) 28%,transparent);border-radius:5px;padding:0 4px;-webkit-box-decoration-break:clone;box-decoration-break:clone}
+.ez{color:#7ad7f0;font-weight:600;border-bottom:2px dotted #7ad7f0}
+.num{color:#ffcf4a;font-weight:600}
+.use,.gain{font-weight:600;border-radius:5px;padding:0 4px;-webkit-box-decoration-break:clone;box-decoration-break:clone}
+.use{color:#ff8a73;background:rgba(255,138,115,.16)}
+.gain{color:#3ddc97;background:rgba(61,220,151,.16)}
+.subs{margin:4px 0 14px;padding-bottom:12px;border-bottom:1px solid var(--line)}
+.subs-h{font-family:var(--display);font-size:13px;color:var(--muted);margin-bottom:8px}
+.subs-h b{color:var(--c,var(--accent));font-weight:600}
+.subs-l{display:flex;flex-wrap:wrap;gap:6px}
+.tp{font-family:var(--body);font-size:12.5px;line-height:1.35;text-align:left;padding:5px 9px;border-radius:10px;border:1px solid var(--line);background:#1f2a5c;color:var(--muted);cursor:pointer;display:inline-flex;gap:6px;align-items:baseline}
+.tp:hover{border-color:var(--c,var(--accent));color:var(--ink)}
+.tp .sn{font-family:var(--display);color:var(--c,var(--accent));font-weight:600}
+.tp[aria-current="true"]{background:var(--c,var(--accent));color:#141a36;border-color:var(--c,var(--accent))}
+.tp[aria-current="true"] .sn{color:#141a36}
+.tp:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
+.legend{display:flex;flex-wrap:wrap;gap:6px 12px;margin-top:12px;padding-top:10px;border-top:1px solid var(--line);font-size:13px;color:var(--muted);line-height:1.8}
+.chap{font-family:var(--display);font-size:13px;color:var(--muted);margin-bottom:8px}
+.chap-b{font-family:var(--display);font-size:13px;padding:6px 11px;border-radius:999px;border:1px solid var(--line);background:var(--panel);color:var(--muted);cursor:pointer}
+.chap-b[aria-current="true"]{background:var(--accent);color:#141a36;border-color:var(--accent)}
+.chap-b b{color:var(--lc,var(--accent));font-weight:700}
+.chap-b[aria-current="true"] b{color:#141a36}
+.chap-b[aria-current="true"]{background:var(--lc,var(--accent));border-color:var(--lc,var(--accent))}
+.chap{font-size:14px}.chap b{font-weight:700}
+.grp{flex-basis:100%;font-family:var(--display);font-size:12px;color:var(--c,var(--accent));margin:6px 0 0;font-weight:600}
+.chap-b:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
+.pt{font-family:var(--display);fill:#f4f1ff;font-size:16px}
+.pt2{font-family:var(--body);fill:#aab2da;font-size:14px}
+.chip .ban-r{fill:#24336e;stroke:#4a5fb0;stroke-width:2}
+.chip .ban-t{fill:#f4f1ff;font-size:15px}
+.chip.on .ban-r{fill:var(--accent);stroke:#141a36}
+.chip.on .ban-t{fill:#141a36}
+.dot{width:12px;height:12px;border-radius:6px;border:0;background:#3a4785;padding:0;cursor:pointer;transition:width .3s,background .3s}
+.dot[aria-current="true"]{background:var(--accent);width:28px}
+#full{position:fixed;inset:0;z-index:50;background:#070b1c;display:none;align-items:center;justify-content:center;overflow:hidden}
+body.expanded #full{display:flex}
+body.expanded{overflow:hidden}
+.full-in{display:flex;flex-direction:column;align-items:center;gap:10px;transform-origin:center center}
+.full-in.rot{transform:rotate(90deg)}
+.mini{display:flex;gap:10px;align-items:center}
+.mini .btn{width:44px;height:44px;background:rgba(23,32,72,.9)}
+.mini .btn.main{width:50px;height:50px;background:var(--accent);color:#141a36}
+/* SVG text */
+.lbl{font-family:var(--display);fill:#f4f1ff;paint-order:stroke;stroke:#0e1530;stroke-width:5px;stroke-linejoin:round;font-weight:500}
+.ttl{font-family:var(--display);fill:var(--accent);font-weight:600;paint-order:stroke;stroke:#0e1530;stroke-width:6px}
+.ban-t{font-family:var(--display);fill:#141a36;font-weight:500;font-size:23px}
+.ban-r{fill:var(--accent);stroke:#141a36;stroke-width:3}
+.ban.warn .ban-r{fill:#ff8a73}
+@media (orientation:landscape) and (max-height:540px){
+  .top{display:none}
+  .app{grid-template-columns:minmax(0,1fr) 290px;grid-template-rows:minmax(0,1fr) auto;grid-template-areas:"stage card" "ctl card";padding:8px 12px;gap:8px 12px}
+  .btn{width:40px;height:40px}.btn.main{width:46px;height:46px}
+  .card{padding:16px}.card h2{font-size:22px}.facts dd{font-size:15px}
+}
+@media (max-width:600px), (orientation:portrait){
+  body{overflow:auto}
+  .app{height:auto;min-height:100%;grid-template-columns:minmax(0,1fr);grid-template-rows:auto auto auto auto;grid-template-areas:"top" "stage" "ctl" "card";padding:12px 14px 22px}
+  .card{overflow:visible}
+  .card h2{font-size:25px}
+  .brand{font-size:18px}
+}
+html.embed .top,html.embed .dots,html.embed .card>.chap{display:none!important}
+html.embed .app{grid-template-rows:minmax(0,1fr) auto;grid-template-areas:"stage card" "ctl card";padding-top:12px}
+@media (max-width:600px),(orientation:portrait){html.embed .app{grid-template-rows:auto auto auto;grid-template-areas:"stage" "ctl" "card"}}
+</style>
+</head>
+<body>
+<div class="app">
+  <header class="top">
+    <div class="brand">A&amp;P <b>Squad</b></div>
+    <div class="count" id="count">ฉาก 1</div>
+  </header>
+  <div class="stage-wrap" id="wrap">
+    <div class="stage" id="stage" tabindex="0" role="img" aria-label="ภาพเคลื่อนไหวตัวละครยา"></div>
+  </div>
+  <aside class="card" id="card" aria-live="polite"></aside>
+  <nav class="controls" aria-label="ควบคุมการเล่น">
+    <div class="bar"><i id="prog"></i></div>
+    <div class="row">
+      <button class="btn" id="prev" aria-label="ฉากก่อนหน้า"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M15 5l-7 7 7 7"/></svg></button>
+      <button class="btn main" id="play" aria-label="หยุดชั่วคราว"></button>
+      <button class="btn" id="next" aria-label="ฉากถัดไป"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M9 5l7 7-7 7"/></svg></button>
+      <button class="btn" id="replay" aria-label="เล่นฉากนี้ใหม่"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12a8 8 0 1 0 2.4-5.7"/><path d="M4 4v4h4"/></svg></button>
+      <button class="btn" id="expand" aria-label="ขยายภาพเต็มจอ"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5"/></svg></button>
+      <div class="dots" id="dots"></div>
+    </div>
+  </nav>
+</div>
+<div id="full" role="dialog" aria-label="ภาพขยาย">
+  <div class="full-in" id="fullIn">
+    <div id="fullSlot"></div>
+    <div class="mini">
+      <button class="btn" id="fprev" aria-label="ฉากก่อนหน้า"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M15 5l-7 7 7 7"/></svg></button>
+      <button class="btn main" id="fplay" aria-label="หยุดชั่วคราว"></button>
+      <button class="btn" id="fnext" aria-label="ฉากถัดไป"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M9 5l7 7-7 7"/></svg></button>
+      <button class="btn" id="fclose" aria-label="ย่อกลับ"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M9 4v5H4M15 4v5h5M9 20v-5H4M15 20v-5h5"/></svg></button>
+    </div>
+  </div>
+</div>
+<script>
+(()=>{
+const K='#141a36';
+const S=`stroke="${K}" stroke-width="3" stroke-linejoin="round"`;
+const f1=n=>Math.round(n*10)/10;
+const P=(x,y,inner,cls='',extra='')=>`<g transform="translate(${x},${y})${extra}"><g class="${cls}">${inner}</g></g>`;
+const label=(x,y,t,size=20,anchor='middle',fill)=>`<text class="lbl" x="${x}" y="${y}" font-size="${Math.round(size*1.12)}" text-anchor="${anchor}"${fill?` style="fill:${fill}"`:''}>${t}</text>`;
+const banner=(x,y,t,cls='',warn=false)=>P(x,y,`<rect class="ban-r" rx="14"/><text class="ban-t" text-anchor="middle" y="7">${t}</text>`,`ban ${warn?'warn ':''}${cls}`);
+
+function rng(seed){return()=>{seed|=0;seed=seed+0x6D2B79F5|0;let t=Math.imul(seed^seed>>>15,1|seed);t=t+Math.imul(t^t>>>7,61|t)^t;return((t^t>>>14)>>>0)/4294967296}}
+function blob(r,n=12,amp=.08,seed=1){
+  const R=rng(seed),pts=[];
+  for(let i=0;i<n;i++){const a=i/n*Math.PI*2,rr=r*(1+(R()*2-1)*amp);pts.push([rr*Math.cos(a),rr*Math.sin(a)])}
+  const mid=(p,q)=>[f1((p[0]+q[0])/2),f1((p[1]+q[1])/2)];
+  let m=mid(pts[n-1],pts[0]),d=`M${m}`;
+  for(let i=0;i<n;i++){const q=mid(pts[i],pts[(i+1)%n]);d+=` Q${f1(pts[i][0])},${f1(pts[i][1])} ${q}`}
+  return d+'Z';
+}
+const star=(r,c,cls='')=>`<path class="${cls}" d="M0 ${-r} L${r*.22} ${-r*.22} L${r} 0 L${r*.22} ${r*.22} L0 ${r} L${-r*.22} ${r*.22} L${-r} 0 L${-r*.22} ${-r*.22}Z" fill="${c}"/>`;
+function burst(r,c){let d='';for(let i=0;i<16;i++){const a=i/16*Math.PI*2,rr=i%2?r*.5:r;d+=(i?'L':'M')+f1(rr*Math.cos(a))+' '+f1(rr*Math.sin(a))}return `<path d="${d}Z" fill="${c}" ${S}/>`}
+
+/* ---------- faces ---------- */
+const MOUTH={
+  smile:`<path d="M-9 8 Q0 16 9 8" fill="none" stroke="${K}" stroke-width="3" stroke-linecap="round"/>`,
+  grin:`<path d="M-11 6 Q0 21 11 6 Z" fill="${K}" stroke="${K}" stroke-width="2" stroke-linejoin="round"/><path d="M-6 12.5 Q0 16.5 6 12.5" fill="#ff7a8a"/>`,
+  sad:`<path d="M-8 14 Q0 7 8 14" fill="none" stroke="${K}" stroke-width="3" stroke-linecap="round"/>`,
+  o:`<ellipse cx="0" cy="11" rx="4.5" ry="5.5" fill="${K}"/>`,
+  flat:`<path d="M-7 11 H7" stroke="${K}" stroke-width="3" stroke-linecap="round"/>`,
+  evil:`<path d="M-11 5 Q-2 15 11 3" fill="none" stroke="${K}" stroke-width="3" stroke-linecap="round"/>`,
+  firm:`<path d="M-8 10 Q0 13 8 10" fill="none" stroke="${K}" stroke-width="3" stroke-linecap="round"/>`
+};
+const BROW={
+  angry:`<path d="M-18 -16 L-5 -11 M18 -16 L5 -11" stroke="${K}" stroke-width="3" stroke-linecap="round"/>`,
+  worried:`<path d="M-17 -11 L-6 -16 M17 -11 L6 -16" stroke="${K}" stroke-width="3" stroke-linecap="round"/>`,
+  firm:`<path d="M-17 -15 L-5 -13 M17 -15 L5 -13" stroke="${K}" stroke-width="3" stroke-linecap="round"/>`
+};
+function face(x,y,s=1,o={}){
+  let h=`<g transform="translate(${x},${y}) scale(${s})">`;
+  if(o.cheek!==false)h+=`<circle cx="-19" cy="7" r="4.5" fill="#ff8fa3" opacity=".65"/><circle cx="19" cy="7" r="4.5" fill="#ff8fa3" opacity=".65"/>`;
+  h+=`<g class="eyes"><circle cx="-11" cy="-4" r="7" fill="#fff" stroke="${K}" stroke-width="2.5"/><circle cx="11" cy="-4" r="7" fill="#fff" stroke="${K}" stroke-width="2.5"/><g class="pupils"><circle cx="-10" cy="-3" r="3.6" fill="${K}"/><circle cx="12" cy="-3" r="3.6" fill="${K}"/></g></g>`;
+  if(o.lid)h+=`<g class="lid"><path d="M-18.5 -4 A7.5 7.5 0 0 1 -3.5 -4 Z M3.5 -4 A7.5 7.5 0 0 1 18.5 -4 Z" fill="${o.lid}" stroke="${K}" stroke-width="2.5"/></g>`;
+  if(o.brow)h+=`<g class="b-a">${BROW[o.brow]}</g>`;
+  if(o.toBrow)h+=`<g class="b-b" style="opacity:0">${BROW[o.toBrow]}</g>`;
+  h+=`<g class="m-a">${MOUTH[o.m||'smile']}</g>`;
+  if(o.to)h+=`<g class="m-b" style="opacity:0">${MOUTH[o.to]}</g>`;
+  return h+'</g>';
+}
+
+/* ---------- characters ---------- */
+function capsule(c1,c2,o={}){
+  const sign=o.sign?`<g class="stop"><line x1="52" y1="-24" x2="52" y2="-78" stroke="${K}" stroke-width="5" stroke-linecap="round"/><g transform="translate(52,-104)"><path d="M-12 -29 H12 L29 -12 V12 L12 29 H-12 L-29 12 V-12Z" fill="#ff4d5e" ${S}/><text y="6" text-anchor="middle" font-size="15" font-family="Mitr, Loma, sans-serif" font-weight="600" fill="#fff">STOP</text></g></g>`:'';
+  return `<path d="M-12 58 L-15 80 M12 58 L15 80" stroke="${K}" stroke-width="5" stroke-linecap="round"/><ellipse cx="-17" cy="82" rx="10" ry="5" fill="${K}"/><ellipse cx="17" cy="82" rx="10" ry="5" fill="${K}"/>
+  <path d="M-29 8 Q-48 22 -46 44" stroke="${K}" stroke-width="5" fill="none" stroke-linecap="round"/>
+  <path d="M29 6 Q46 0 52 -22" stroke="${K}" stroke-width="5" fill="none" stroke-linecap="round"/>
+  ${sign}
+  <rect x="-30" y="-60" width="60" height="120" rx="30" fill="${c2}"/><path d="M-30 0 V-30 A30 30 0 0 1 30 -30 V0 Z" fill="${c1}"/>
+  <rect x="-30" y="-60" width="60" height="120" rx="30" fill="none" ${S}/><line x1="-30" y1="0" x2="30" y2="0" ${S}/>
+  <path d="M-18 -42 Q-12 -50 -3 -52" stroke="#fff" stroke-opacity=".55" stroke-width="4" fill="none" stroke-linecap="round"/>
+  ${face(0,-22,.85,o)}`;
+}
+function antibody(c,ang=0,o={}){
+  const arm=r=>`<g transform="rotate(${r})"><rect x="-10" y="-82" width="20" height="66" rx="10" fill="${c}" ${S}/><rect x="-6" y="-78" width="12" height="18" rx="6" fill="#fff" fill-opacity=".35"/></g>`;
+  const extra=o.bomb?`<g class="bomb"><path d="M0 52 Q-30 60 -44 46" stroke="${K}" stroke-width="3" fill="none"/><circle cx="-56" cy="60" r="21" fill="#2b2f4a" ${S}/><path d="M-50 40 q4 -10 12 -10" stroke="#ffcf4a" stroke-width="3" fill="none"/><text x="-56" y="65" text-anchor="middle" font-size="13" font-family="Mitr, Loma, sans-serif" font-weight="600" fill="#fff">DM1</text></g>`:'';
+  return `<g transform="rotate(${ang})"><rect x="-10" y="12" width="20" height="70" rx="10" fill="${c}" ${S}/>${arm(-38)}${arm(38)}${extra}</g><circle r="28" fill="${c}" ${S}/>${face(0,2,.8,o)}`;
+}
+function tablet(c,name,o={}){
+  return `<ellipse cx="-12" cy="33" rx="9" ry="5" fill="${K}"/><ellipse cx="12" cy="33" rx="9" ry="5" fill="${K}"/>${o.cape?`<path d="M-20 -18 Q-58 10 -46 44 Q-20 30 0 34 Z" fill="#ff4d6d" ${S}/>`:''}<circle r="30" fill="${c}" ${S}/><path d="M-21 -17 Q-14 -25 -4 -26" stroke="#fff" stroke-opacity=".6" stroke-width="4" fill="none" stroke-linecap="round"/>${o.badge?`<circle cx="22" cy="-22" r="11" fill="#ffcf4a" ${S}/><text x="22" y="-17" text-anchor="middle" font-size="13" font-family="Mitr, Loma, sans-serif" font-weight="600" fill="${K}">${o.badge}</text>`:''}${face(0,4,.72,o)}${name?label(0,58,name,17):''}`;
+}
+const ANT='#ffffff';
+function ambient(seed){
+  const R=rng(seed);let h='';
+  for(let i=0;i<9;i++){h+=P(f1(R()*800),f1(R()*500),`<circle r="${f1(4+R()*14)}" fill="${ANT}" fill-opacity="${f1(.03+R()*.05)}"/>`,'amb')}
+  return h;
+}
+
+/* ---------- scenes ---------- */
+
+const arrow=(x1,y1,x2,y2,cls='',c='#aab2da')=>{const a=Math.atan2(y2-y1,x2-x1),h=12;const p1=[x2-h*Math.cos(a-.45),y2-h*Math.sin(a-.45)],p2=[x2-h*Math.cos(a+.45),y2-h*Math.sin(a+.45)];return `<g class="${cls}"><line x1="${x1}" y1="${y1}" x2="${x2}" y2="${y2}" stroke="${c}" stroke-width="4" stroke-linecap="round"/><path d="M${f1(p1[0])} ${f1(p1[1])} L${x2} ${y2} L${f1(p2[0])} ${f1(p2[1])}" fill="none" stroke="${c}" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/></g>`};
+const chip=(x,y,t,cls='')=>P(x,y,`<rect class="ban-r" rx="12"/><text class="ban-t" text-anchor="middle" y="5">${t}</text>`,`ban chip ${cls}`);
+const ptext=(x,y,t,cls='pt',anchor='start')=>`<text class="${cls}" x="${x}" y="${y}" text-anchor="${anchor}">${t}</text>`;
+function arm(th,c,L,W,cap){return `<g transform="rotate(${th})"><rect x="${-W/2}" y="${-L}" width="${W}" height="${L}" rx="${W/2}" fill="${c}" stroke="${K}" stroke-width="2.5"/>${cap?`<rect class="cap" x="${-W/2+1}" y="${-L-7}" width="${W-2}" height="12" rx="${(W-2)/2}" fill="#ffcf4a" stroke="${K}" stroke-width="2.5"/>`:''}</g>`}
+function chromX(c1,c2,L=24,W=10,o={}){
+  return `<g class="chL">${arm(-16,c1,L,W,o.cap)}${arm(196,c1,L,W,o.cap)}</g><g class="chR">${arm(16,c2,L,W,o.cap)}${arm(164,c2,L,W,o.cap)}</g>`+(o.face?face(0,0,o.face,{cheek:false,m:o.m||'smile',to:o.to}):`<circle r="${f1(W*.55)}" fill="#ffcf4a" stroke="${K}" stroke-width="2"/>`);
+}
+function rodsIn(n,y,thin){let h='';const cs=['#5aa9ff','#ff7eb6'],L=[22,22,15,15];for(let i=0;i<n;i++){const x=(i-(n-1)/2)*11;h+=`<rect x="${x-3.5}" y="${y-L[i%4]/2}" width="7" height="${L[i%4]}" rx="3.5" fill="${cs[i%2]}" stroke="${K}" stroke-width="1.8"/>`}return h}
+function cellR(r,c,n,o={}){return `<circle r="${r}" fill="${c}" ${S}/>${face(0,-r*.3,r/62,o)}${rodsIn(n,r*.42)}`}
+function tile(x,y,w,t,c,cls,fs=16,icon=''){return P(x,y,`<rect x="${-w/2}" y="-26" width="${w}" height="52" rx="14" fill="#1f2a5c" stroke="${c}" stroke-width="3"/><circle cx="${-w/2+26}" cy="0" r="16" fill="${c}" stroke="${K}" stroke-width="2.5"/><g transform="translate(${-w/2+26},0)">${icon}</g>${t.includes('|')?`<text class="pt" x="${-w/2+50}" y="-3" style="font-size:${fs}px"><tspan x="${-w/2+50}">${t.split('|')[0]}</tspan><tspan x="${-w/2+50}" dy="17">${t.split('|')[1]}</tspan></text>`:`<text class="pt" x="${-w/2+50}" y="6" style="font-size:${fs}px">${t}</text>`}`,cls)}
+function cop(){return `<circle r="55" fill="#5aa9ff" ${S}/><path d="M-46 -30 Q0 -78 46 -30 Z" fill="#24336e" ${S}/><rect x="-50" y="-34" width="100" height="12" rx="6" fill="#141a36"/><circle cx="0" cy="-48" r="8" fill="#ffcf4a" ${S}/>${face(0,-2,1,{brow:'firm',m:'firm',to:'sad',toBrow:'worried'})}<rect x="-20" y="24" width="40" height="20" rx="6" fill="#ffcf4a" ${S}/><text y="39" text-anchor="middle" font-family="Mitr, Loma, sans-serif" font-size="14" font-weight="600" fill="${K}">p53</text>`}
+const IC={
+  scalpel:`<path d="M-8 7 L7 -7" stroke="${K}" stroke-width="3.5" stroke-linecap="round"/>`,
+  rad:`<circle r="3" fill="${K}"/><path d="M0 -4 L-5 -12 A13 13 0 0 1 5 -12Z M3.5 2 L12 1 A13 13 0 0 1 7 10Z M-3.5 2 L-7 10 A13 13 0 0 1 -12 1Z" fill="${K}"/>`,
+  drop:`<path d="M0 -10 C5 -3 8 1 8 5 A8 8 0 0 1 -8 5 C-8 1 -5 -3 0 -10Z" fill="#fff"/>`,
+  target:`<circle r="9" fill="none" stroke="${K}" stroke-width="2.5"/><circle r="3.5" fill="${K}"/>`,
+  flame:`<path d="M0 -11 C7 -3 9 3 6 8 A7 7 0 0 1 -6 8 C-8 3 -4 -2 0 -11Z" fill="#fff3b0"/>`,
+  y:`<path d="M0 10 V0 L-7 -9 M0 0 L7 -9" stroke="${K}" stroke-width="3" fill="none" stroke-linecap="round"/>`,
+  star:`<path d="M0 -10 L3 -3 L10 0 L3 3 L0 10 L-3 3 L-10 0 L-3 -3Z" fill="#fff"/>`
+};
+
+const rowsP=(rows,x=640,y0=88,dy=88,w=300)=>rows.map(([a,b,c],i)=>P(x,y0+i*dy,`<rect x="${-w/2}" y="-34" width="${w}" height="68" rx="14" fill="#1f2a5c" stroke="${c}" stroke-width="2.5"/><rect x="${-w/2+8}" y="-22" width="6" height="44" rx="3" fill="${c}"/>${ptext(-w/2+24,b?-5:6,a,'pt')}${b?ptext(-w/2+24,19,b,'pt2'):''}`,`row r${i}`)).join('');
+/* window.__rowT = เวลาที่แต่ละแถวถูกพูดถึงในเสียงพากย์ (cine-3.js) */
+const showRows=(H,ts)=>{const T=window.__rowT,fix=!!T&&T.length===ts.length;(fix?T:ts).forEach((t,i)=>H.A(`.r${i}`,[{transform:'translateX(40px)',opacity:0},{transform:'translateX(0px)',opacity:1}],{t,fix,d:500,e:'cubic-bezier(.2,.8,.3,1)'}))};
+const tx=(x,y,t,size=16,anchor='start',fill='#f4f1ff',w=500)=>`<text x="${x}" y="${y}" text-anchor="${anchor}" style="font-family:var(--display);font-size:${size}px;fill:${fill};font-weight:${w}">${t}</text>`;
+const sup=(b,s)=>`${b}<tspan dy="-7" style="font-size:70%">${s}</tspan><tspan dy="7"></tspan>`;
+const chipC=(x,y,t,c,cls='')=>P(x,y,`<rect class="ban-r" rx="12" style="fill:${c};stroke:#141a36;stroke-width:2.5"/><text class="ban-t" text-anchor="middle" y="5" style="fill:#141a36;font-size:15px">${t}</text>`,`ban chip ${cls}`);
+const tok=(t,c,cls='')=>{const w=Math.max(34,t.length*8.5+16);return `<g class="${cls}"><rect x="${-w/2}" y="-13" width="${w}" height="26" rx="13" fill="${c}" stroke="${K}" stroke-width="2.5"/><text y="5" text-anchor="middle" style="font-family:var(--display);font-size:13px;font-weight:600;fill:#141a36">${t}</text></g>`};
+const fblob=(r,c,o={},seed=3)=>`<path d="${blob(r,11,o.amp||.06,seed)}" fill="${c}" ${S}/>${face(0,o.fy||0,o.fs||r/45,o)}`;
+const hexC=(r,c,o={})=>{let d='';for(let i=0;i<6;i++){const a=(i/6)*Math.PI*2-Math.PI/2;d+=(i?'L':'M')+f1(r*Math.cos(a))+' '+f1(r*Math.sin(a))}return `<path d="${d}Z" fill="${c}" ${S}/>${o.face===false?'':face(0,2,r/40,o)}`};
+const rbcD=(r=16,c='#e63950')=>`<ellipse rx="${r}" ry="${f1(r*.8)}" fill="${c}" stroke="${K}" stroke-width="2"/><ellipse rx="${f1(r*.45)}" ry="${f1(r*.3)}" fill="#b52a3d"/>`;
+/* ===================== A&P scenes ===================== */
+const L={};
+const W='#f4f1ff',MU='#aab2da',Y='#ffcf4a',OR='#ff9f43',PK='#ff7eb6',BL='#5aa9ff',GR='#3ddc97',PU='#c86bff',RD='#ff6b6b',TE='#7ad7f0';
+const ions=(n,x,y,c,t,cls,spread=40,seed=9)=>{const R=rng(seed);let h='';for(let i=0;i<n;i++)h+=P(f1(x+(R()-.5)*spread*2),f1(y+(R()-.5)*spread),`<circle r="11" fill="${c}" stroke="${K}" stroke-width="2"/><text y="4" text-anchor="middle" style="font-family:var(--display);font-size:10px;font-weight:600;fill:#141a36">${t}</text>`,cls);return h};
+const ion=(x,y,c,t,cls='',r=12)=>P(x,y,`<circle r="${r}" fill="${c}" stroke="${K}" stroke-width="2"/><text y="4" text-anchor="middle" style="font-family:var(--display);font-size:${r>12?12:10}px;font-weight:600;fill:#141a36">${t}</text>`,cls);
+const memb=(y,x0=0,x1=800,h=56,cls='')=>{let g=`<rect x="${x0}" y="${y}" width="${x1-x0}" height="${h}" fill="#2a3570"/>`;for(let x=x0+10;x<x1;x+=20){g+=`<circle cx="${x}" cy="${y+7}" r="7" fill="#ff9f43" stroke="${K}" stroke-width="1.5"/><circle cx="${x}" cy="${y+h-7}" r="7" fill="#ff9f43" stroke="${K}" stroke-width="1.5"/>`}return `<g class="${cls}">${g}</g>`};
+const hero=(k,c,x=200,y=270,s=1,o={})=>P(x,y,`<g transform="scale(${s})">${k==='cap'?capsule(c,W,o):k==='ab'?antibody(c,0,o):k==='tab'?tablet(c,'',o):fblob(52,c,o)}</g>`,'hero');
+function rowsS(o){return {ch:o.ch,tag:o.tag,color:o.color,dur:o.dur||13000,title:o.title,sub:o.sub,facts:o.facts,
+  svg(){const n=o.rows.length,dy=n>4?80:92,y0=250-(n-1)*dy/2;return `${ambient(o.seed||11)}${o.hero||hero('cap',o.color)}${o.cap?`<g class="hc">${tx(200,440,o.cap,18,'middle',Y,600)}</g>`:''}${rowsP(o.rows,575,y0,dy,410)}`},
+  play(H){H.pop('.hero',200);H.bob('.hero',900,6,1300);H.fade('.hc',700);showRows(H,o.rows.map((_,i)=>1100+i*900));o.extra&&o.extra(H)}}}
+function flowS(o){return {ch:o.ch,tag:o.tag,color:o.color,dur:o.dur||14000,title:o.title,sub:o.sub,facts:o.facts,
+  svg(){const n=o.steps.length,dy=n>5?70:82,y0=250-(n-1)*dy/2,x=o.x||250;let g='';o.steps.forEach(([t,c],i)=>{const y=y0+i*dy;g+=tile(x,y,o.w||330,t,c,`st s${i}`,o.fs||16);if(i<n-1)g+=`<g class="ar a${i}">${arrow(x,y+28,x,y+dy-28)}</g>`});
+    return `${ambient(o.seed||21)}${g}${o.right||''}`},
+  play(H){const T=window.__rowT,fix=!!T;o.steps.forEach((_,i)=>{H.A(`.s${i}`,[{transform:'translateX(-30px)',opacity:0},{transform:'translateX(0px)',opacity:1}],{t:T?T[i]:400+i*1100,fix,d:500,e:'cubic-bezier(.2,.8,.3,1)'});H.A(`.a${i}`,[{opacity:0},{opacity:1}],{t:T?(T[i+1]||T[i]+700)-250:900+i*1100,fix,d:300})});o.extra&&o.extra(H)}}}
+
+/* ---------- ฉาก ---------- */
+const LN=['เริ่ม','10','11','12','13','14','15','16','17','18','19','จบ'];
+const LS=['','NT & ANS','Reflexes','RAS · Sleep','Cortex','Limbic','Sensory','Motor','Hearing','Smell · Taste','Vision',''];
+const LT=['','Neurotransmitter & Autonomic Nervous System','Reflexes','Reticular Activating System (RAS)','Cerebral Cortex and Higher Functions','Hypothalamus and Limbic System','The Sensory System','Motor System','Auditory-Vestibular system','Olfactory and Gustatory system','Visual system',''];
+const LC=[Y,'#ff8a73',OR,'#e8c547','#9bd95a','#3ddc97','#7ab8ff','#b79bff','#f08be0','#ff7e9d','#7ad7f0',Y];
+/* ---------- ภาพประกอบซ้าย/ขวาของแต่ละฉาก: I.<ชื่อ>(…)=[svg, play(H)] · จุดกลาง (0,0) กรอบ ±165 × ±150 ---------- */
+const CY=[OR,TE,GR,PK,Y,PU];
+const ln=(d,c,w=5,cls='',ex='')=>`<path class="${cls}" d="${d}" fill="none" stroke="${c}" stroke-width="${w}" stroke-linecap="round" stroke-linejoin="round" ${ex}/>`;
+const dotAt=(x,y,c,r=8,cls='')=>`<circle class="${cls}" cx="${x}" cy="${y}" r="${r}" fill="${c}" stroke="${K}" stroke-width="2"/>`;
+const go=(H,s,pts,t,d,i=Infinity)=>H.A(s,pts.map(p=>({transform:`translate(${p[0]}px,${p[1]}px)`})),{t,d,i,e:'linear',f:'none'});
+const I={
+  synapse:(c=OR,rec=TE)=>[`${ln('M0 -150 V-110',c,34)}<path d="M-95 -20 Q-110 -110 0 -112 Q110 -110 95 -20 Q0 4 -95 -20Z" fill="${c}" ${S}/>${face(0,-78,.9,{m:'grin'})}${[[-52,-42],[-18,-34],[20,-36],[54,-44]].map(p=>`<circle cx="${p[0]}" cy="${p[1]}" r="13" fill="${W}" ${S}/>`).join('')}${[-60,-28,0,28,60].map((x,i)=>dotAt(x,8+(i%2)*8,Y,6,'nt')).join('')}<path d="M-140 90 H140 V136 H-140Z" fill="#2a3570" ${S}/>${[-72,0,72].map(x=>`<path d="M${x-17} 74 V108 H${x-7} V92 H${x+7} V108 H${x+17} V74Z" fill="${rec}" ${S}/>`).join('')}`,H=>H.each('.nt',(e,i)=>H.A(e,[{transform:'translateY(0px)',opacity:0},{transform:'translateY(6px)',opacity:1,offset:.2},{transform:'translateY(56px)',opacity:1,offset:.8},{transform:'translateY(62px)',opacity:0}],{t:900+i*220,d:1900,i:Infinity,f:'none'}))],
+  neuron:(c=BL)=>[`${ln('M-110 -40 L-150 -90 M-120 0 H-160 M-108 40 L-145 88 M-80 -58 L-88 -105',c,9)}<circle cx="-85" cy="0" r="46" fill="${c}" ${S}/>${face(-85,0,.95)}${ln('M-38 0 H120',c,10)}${[-14,32,78].map(x=>`<rect x="${x}" y="-15" width="36" height="30" rx="13" fill="${W}" ${S}/>`).join('')}${ln('M120 0 L152 -34 M120 0 H160 M120 0 L152 34',c,8)}${dotAt(-38,0,Y,10,'ap')}`,H=>go(H,'.ap',[[0,0],[170,0]],900,1300)],
+  duo:(a,b,ca=RD,cb=GR)=>[`${P(-82,-10,`<circle r="62" fill="${ca}" ${S}/>${face(0,0,1.2,{brow:'firm',m:'evil'})}`,'du1')}${P(82,-10,`<circle r="62" fill="${cb}" ${S}/>${face(0,0,1.2,{m:'smile'})}`,'du2')}${tx(-82,86,a,17,'middle',ca,600)}${tx(82,86,b,17,'middle',cb,600)}`,H=>{H.hop('.du1',1400,4,12);H.bob('.du2',1400,5,1600)}],
+  muscle:()=>[`${ln('M-160 0 H-120 M120 0 H160',W,14)}<path d="M-125 0 Q0 -105 125 0 Q0 105 -125 0Z" fill="${RD}" ${S}/>${ln('M-90 -16 Q0 -72 90 -16 M-90 16 Q0 72 90 16','#b52a3d',4)}<g class="sp"><ellipse rx="54" ry="22" fill="${Y}" ${S}/>${ln('M-34 -14 Q-28 0 -34 14 M-20 -18 Q-13 0 -20 18 M-6 -20 Q1 0 -6 20 M8 -20 Q15 0 8 20 M22 -18 Q29 0 22 18',PU,4)}</g>${dotAt(134,0,BL,11)}${tx(0,-88,'spindle · Ia',16,'middle',Y,600)}${tx(118,44,'GTO · Ib',16,'middle',BL,600)}${ln('M0 -80 V-28',Y,2)}`,H=>H.A('.sp',[{transform:'scaleX(1)'},{transform:'scaleX(1.32)'}],{t:900,d:900,i:Infinity,dir:'alternate',e:'ease-in-out',f:'none'})],
+  cord:(o={})=>[`<ellipse cy="0" rx="142" ry="104" fill="${W}" ${S}/><path d="M-12 -58 Q-34 -66 -62 -72 L-74 -54 Q-44 -30 -40 -6 Q-66 22 -72 58 Q-34 70 -12 22 H12 Q34 70 72 58 Q66 22 40 -6 Q44 -30 74 -54 L62 -72 Q34 -66 12 -58Z" fill="#8f9bd6" ${S}/>${ln(o.a||'M-165 -70 L-70 -60 L-46 48 L-165 96',OR,6)}${o.b?ln(o.b,TE,6):''}${dotAt(0,0,Y,10,'ca')}${o.b?dotAt(0,0,GR,10,'cb'):''}${tx(0,-120,o.t||'spinal cord',16,'middle',Y,600)}`,H=>{go(H,'.ca',o.pa||[[-165,-70],[-70,-60],[-46,48],[-165,96]],900,2200);if(o.b)go(H,'.cb',o.pb,1300,2200)}],
+  eeg:()=>{const w=(y,n,a)=>{let d=`M-150 ${y}`;for(let i=1;i<=n;i++)d+=` Q${f1(-150+300*(i-.5)/n)} ${y+(i%2?-a:a)} ${f1(-150+300*i/n)} ${y}`;return d};return [`<rect x="-165" y="-140" width="330" height="280" rx="18" fill="#101a3e" stroke="#4a5fb0" stroke-width="3"/>${[['Beta',-100,34,9,RD],['Alpha',-35,18,17,Y],['Theta',34,10,22,GR],['Delta',104,5,44,BL]].map(([t,y,n,a,c])=>ln(w(y,n,a),c,3.5,'wv','stroke-dasharray="900"')+tx(-152,y-24,t,14,'start',c,600)).join('')}`,H=>H.dash('.wv',900,0,700,2600)]},
+  spike:()=>[`<rect x="-165" y="-120" width="330" height="240" rx="18" fill="#101a3e" stroke="#4a5fb0" stroke-width="3"/>${ln('M-150 -58 Q-135 -66 -120 -58 T-90 -58 T-60 -58 T-30 -58 T0 -58 T30 -58 T60 -58 T90 -58 T120 -58 T150 -58',GR,3.5)}${ln('M-150 58 '+[0,1,2,3,4].map(i=>`L${-146+i*60} 58 L${-138+i*60} 0 L${-130+i*60} 62 Q${-112+i*60} 14 ${-94+i*60} 58`).join(' '),RD,4,'wv','stroke-dasharray="1100"')}${tx(-150,-84,'ปกติ',15,'start',GR,600)}${tx(-150,-16,'ชัก',15,'start',RD,600)}`,H=>H.dash('.wv',1100,0,800,2600)],
+  moon:(m='smile')=>[`<path d="M40 -112 A112 112 0 1 0 98 62 A92 92 0 0 1 40 -112Z" fill="${Y}" ${S}/>${face(-46,14,1.25,{m,lid:'#e9b93a'})}${[['z',40,-20,20],['z',74,-58,27],['Z',112,-100,36]].map(([t,x,y,s])=>`<g class="zz">${tx(x,y,t,s,'middle',TE,600)}</g>`).join('')}`,H=>H.A('.zz',[{opacity:.15},{opacity:1}],{t:700,st:300,d:900,i:Infinity,dir:'alternate',f:'none'})],
+  brain:(marks=[],c=PK)=>[`<path d="M-128 26 C-150 -30 -118 -92 -62 -98 C-28 -128 38 -124 66 -98 C122 -94 150 -34 128 14 C128 52 92 66 62 60 C44 82 8 84 -10 66 C-52 92 -112 78 -128 26Z" fill="${c}" ${S}/>${ln('M-96 -40 Q-72 -62 -50 -40 M-20 -96 Q-10 -66 -34 -52 M34 -88 Q24 -58 48 -48 M86 -64 Q74 -40 96 -22 M-104 22 Q-80 8 -66 28',K,3,'','opacity=".45"')}<path d="M62 62 Q112 60 104 92 Q70 112 44 82Z" fill="#c78bd8" ${S}/><path d="M6 78 Q22 110 16 142 H42 Q46 108 40 84Z" fill="#e9a9c0" ${S}/>${marks.length?'':face(0,-8,1.35)}${marks.map(([x,y,t,cc])=>`<g class="mk">${P(x,y,tok(t,cc||Y))}</g>`).join('')}`,H=>H.pop('.mk',1100,{st:260})],
+  thermo:()=>[`<rect x="-26" y="-140" width="52" height="210" rx="26" fill="${W}" ${S}/><circle cy="92" r="46" fill="${RD}" ${S}/><rect class="hg" x="-11" y="-96" width="22" height="160" rx="11" fill="${RD}"/>${face(0,92,.95,{m:'o',brow:'worried'})}${[-90,-50,-10,30].map(y=>ln(`M34 ${y} H54`,MU,3)).join('')}${tx(66,-84,'set point ↑',16,'start',Y,600)}`,H=>H.A('.hg',[{transform:'scaleY(.35)'},{transform:'scaleY(1)'}],{t:700,d:2200,o:'center bottom',e:'ease-in-out',i:Infinity,dir:'alternate',f:'none'})],
+  skin:()=>[`<path d="M-160 -90 Q-120 -110 -80 -90 T0 -90 T80 -90 T160 -90 V-46 H-160Z" fill="#f2b48c" ${S}/><path d="M-160 -46 H160 V66 H-160Z" fill="#e08a72" ${S}/><path d="M-160 66 H160 V136 H-160Z" fill="${Y}" ${S}/><g class="rc">${ln('M-126 40 V-20 L-140 -66 M-126 -20 L-112 -66',W,4)}</g><g class="rc"><ellipse cx="-62" cy="-28" rx="13" ry="20" fill="${TE}" ${S}/></g><g class="rc"><ellipse cx="4" cy="-52" rx="22" ry="9" fill="${GR}" ${S}/></g><g class="rc"><ellipse cx="62" cy="18" rx="30" ry="11" fill="${PU}" ${S}/></g><g class="rc"><ellipse cx="116" cy="96" rx="25" ry="32" fill="${W}" ${S}/><ellipse cx="116" cy="96" rx="14" ry="20" fill="none" stroke="${K}" stroke-width="2.5"/><ellipse cx="116" cy="96" rx="5" ry="10" fill="${K}"/></g>`,H=>{H.pop('.rc',800,{st:260});H.bob('.rc',2400,3,1100)}],
+  gate:()=>[`<rect x="-150" y="-110" width="42" height="220" rx="8" fill="#8f9bd6" ${S}/><rect x="108" y="-110" width="42" height="220" rx="8" fill="#8f9bd6" ${S}/><g class="gd"><rect x="-104" y="-88" width="208" height="180" rx="10" fill="${BL}" ${S}/>${ln('M-52 -88 V92 M0 -88 V92 M52 -88 V92',K,3)}${`<circle r="40" fill="${Y}" ${S}/>`}${face(0,0,.9,{brow:'firm',m:'firm'})}</g>${tx(0,132,'SG interneuron',17,'middle',Y,600)}`,H=>H.A('.gd',[{transform:'translateY(-54px)',opacity:.55},{transform:'translateY(0px)',opacity:1}],{t:900,d:1300,i:Infinity,dir:'alternate',e:'ease-in-out',f:'none'})],
+  scale:(a,b,ca,cb)=>[`<path d="M-14 120 L0 -70 L14 120Z" fill="#8f9bd6" ${S}/><rect x="-60" y="116" width="120" height="16" rx="8" fill="#8f9bd6" ${S}/><g class="bm">${ln('M-122 -70 H122',W,10)}${ln('M-112 -70 V-20 M112 -70 V-20',W,3)}<circle cx="-112" cy="16" r="42" fill="${ca}" ${S}/><circle cx="112" cy="16" r="42" fill="${cb}" ${S}/>${tx(-112,23,a,19,'middle',K,700)}${tx(112,23,b,19,'middle',K,700)}</g>`,H=>H.A('.bm',[{transform:'rotate(-9deg)'},{transform:'rotate(9deg)'}],{t:800,d:1700,i:Infinity,dir:'alternate',e:'ease-in-out',f:'none',o:'50% 0%'})],
+  cereb:()=>[`<path d="M-140 10 Q-138 -92 -40 -86 Q0 -112 40 -86 Q138 -92 140 10 Q120 92 40 74 Q0 104 -40 74 Q-120 92 -140 10Z" fill="${PU}" ${S}/>${ln('M-128 -28 Q-78 -52 -34 -34 M-134 6 Q-80 -10 -34 0 M-122 40 Q-78 34 -36 40 M128 -28 Q78 -52 34 -34 M134 6 Q80 -10 34 0 M122 40 Q78 34 36 40',K,3,'','opacity=".4"')}<ellipse cy="-4" rx="30" ry="76" fill="#e2b3f5" ${S}/>${face(0,-10,.82,{m:'firm'})}`,H=>{}],
+  cochlea:()=>[`${ln('M-150 60 C-60 110 118 88 112 -14 C106 -96 -52 -96 -58 -8 C-62 54 60 56 58 -8 C56 -46 -6 -46 -8 -10',PU,30)}${ln('M-150 60 C-60 110 118 88 112 -14 C106 -96 -52 -96 -58 -8 C-62 54 60 56 58 -8 C56 -46 -6 -46 -8 -10','#e2b3f5',9)}${tx(-108,122,'base = เสียงสูง',16,'middle',Y,600)}${tx(56,-104,'apex = เสียงต่ำ',16,'middle',TE,600)}${dotAt(-150,60,Y,10,'sn')}`,H=>go(H,'.sn',[[0,0],[90,20],[210,14],[262,-74],[200,-126],[120,-110],[92,-68],[130,-28],[190,-44],[200,-78],[142,-70]],800,3400)],
+  canals:()=>[`${ln('M-20 40 A66 66 0 1 1 -90 -22',BL,17)}${ln('M20 34 A62 62 0 1 0 82 -34',TE,17)}${ln('M-22 -10 A52 74 0 1 1 26 -8',GR,17)}<ellipse cx="0" cy="54" rx="42" ry="32" fill="${Y}" ${S}/>${face(0,54,.75)}<g class="cp">${[[-14,104],[0,110],[14,104]].map(p=>`<rect x="${p[0]-5}" y="${p[1]-5}" width="10" height="10" rx="2" fill="${W}" stroke="${K}" stroke-width="2"/>`).join('')}</g>`,H=>H.A('.cp',[{transform:'translateX(-14px)'},{transform:'translateX(14px)'}],{t:700,d:1200,i:Infinity,dir:'alternate',e:'ease-in-out',f:'none'})],
+  nose:()=>[`<path d="M-26 -118 Q-34 -20 -74 44 Q-88 92 -30 88 Q0 112 30 88 Q88 92 74 44 Q34 -20 26 -118Z" fill="#f2b48c" ${S}/><ellipse cx="-30" cy="66" rx="16" ry="11" fill="${K}"/><ellipse cx="30" cy="66" rx="16" ry="11" fill="${K}"/>${face(0,-4,.8,{m:'grin'})}${[[-120,130,OR],[-140,84,GR],[122,128,PK],[142,80,TE]].map(([x,y,c],i)=>dotAt(x,y,c,9,'od o'+i)).join('')}`,H=>[[84,-60],[104,-18],[-86,-58],[-106,-14]].forEach((p,i)=>H.A('.o'+i,[{transform:'translate(0px,0px)',opacity:1},{transform:`translate(${p[0]}px,${p[1]}px)`,opacity:.2}],{t:800+i*250,d:1600,i:Infinity,f:'none'}))],
+  tongue:()=>[`<path d="M-92 -110 Q0 -134 92 -110 Q112 30 60 100 Q0 146 -60 100 Q-112 30 -92 -110Z" fill="${PK}" ${S}/>${ln('M0 -96 V60',K,3,'','opacity=".35"')}${[[-46,-66,Y,'ขม'],[46,-66,GR,'umami'],[-52,-4,RD,'เปรี้ยว'],[52,-4,TE,'เค็ม'],[0,72,W,'หวาน']].map(([x,y,c,t])=>`<g class="bd"><circle cx="${x}" cy="${y}" r="29" fill="${c}" ${S}/>${tx(x,y+5,t,13,'middle',K,600)}</g>`).join('')}`,H=>H.pop('.bd',700,{st:240})],
+  eye:()=>[`<path d="M-160 0 Q0 -140 160 0 Q0 140 -160 0Z" fill="${W}" ${S}/><circle r="66" fill="${BL}" ${S}/><g class="ir"><circle r="36" fill="${K}"/></g><circle cx="-18" cy="-20" r="11" fill="#fff"/>`,H=>H.A('.ir',[{transform:'scale(.45)'},{transform:'scale(1.35)'}],{t:700,d:1700,i:Infinity,dir:'alternate',e:'ease-in-out',f:'none'})],
+  rodcone:()=>[`<g class="q1"><rect x="-108" y="-120" width="44" height="118" rx="16" fill="#8f9bd6" ${S}/>${ln('M-98 -96 H-74 M-98 -76 H-74 M-98 -56 H-74 M-98 -36 H-74',K,3)}<circle cx="-86" cy="34" r="34" fill="#8f9bd6" ${S}/>${face(-86,34,.72)}${ln('M-86 68 V108',MU,8)}</g><g class="q2"><path d="M60 -120 L98 -4 H34Z" fill="${OR}" ${S}/><circle cx="66" cy="34" r="34" fill="${OR}" ${S}/>${face(66,34,.72,{m:'grin'})}${ln('M66 68 V108',MU,8)}</g>${tx(-86,136,'rod · มืด',17,'middle',TE,600)}${tx(66,136,'cone · สี',17,'middle',OR,600)}<g class="lt">${ln('M-6 -140 V-104 M-22 -132 L-14 -104 M10 -132 L2 -104',Y,4)}</g>`,H=>H.A('.lt',[{opacity:.15},{opacity:1}],{t:600,d:800,i:Infinity,dir:'alternate',f:'none'})],
+  chiasm:()=>[`<circle cx="-70" cy="-96" r="34" fill="${W}" ${S}/><circle cx="70" cy="-96" r="34" fill="${W}" ${S}/><circle cx="-70" cy="-104" r="14" fill="${K}"/><circle cx="70" cy="-104" r="14" fill="${K}"/>${ln('M-84 -62 C-88 0 -78 40 -84 104',BL,8)}${ln('M84 -62 C88 0 78 40 84 104',OR,8)}${ln('M-58 -62 C-40 0 50 10 66 104',OR,8)}${ln('M58 -62 C40 0 -50 10 -66 104',BL,8)}${tx(0,-20,'chiasm',15,'middle',Y,600)}${tx(-76,132,'LGB ซ้าย',15,'middle',BL,600)}${tx(76,132,'LGB ขวา',15,'middle',OR,600)}`,H=>{}],
+  arouse:()=>[`<circle r="82" fill="${Y}" ${S}/>${face(0,0,1.7,{m:'grin'})}${[...Array(10)].map((_,i)=>{const a=i/10*Math.PI*2;return ln(`M${f1(98*Math.cos(a))} ${f1(98*Math.sin(a))} L${f1(126*Math.cos(a))} ${f1(126*Math.sin(a))}`,OR,8,'ry')}).join('')}`,H=>H.A('.ry',[{opacity:.25},{opacity:1}],{t:600,st:90,d:600,i:Infinity,dir:'alternate',f:'none'})],
+  /* ---- biochem ---- */
+  helix:()=>{let g='';for(let i=0;i<13;i++){const y=-138+i*23,a=i*.62,x=62*Math.cos(a);const gc=i%3===0;g+=`<g class="bp">${ln(`M${f1(-x)} ${y} H${f1(x)}`,gc?Y:TE,5)}${dotAt(f1(-x),y,OR,10)}${dotAt(f1(x),y,BL,10)}</g>`}return [g,H=>{H.pop('.bp',500,{st:90,d:350});H.A('.bp',[{transform:'scaleX(1)'},{transform:'scaleX(-1)'}],{t:2200,st:110,d:2600,i:Infinity,dir:'alternate',e:'ease-in-out',f:'none',c:'replace'})}]},
+  tubes:(q=[[BL,'DNA','+ diphenylamine'],[GR,'RNA','+ orcinol'],[PU,'DNA','+ Feulgen']])=>[q.map((z,i)=>[-105+i*105,...z]).map(([x,c,t,u],i)=>`<g><path d="M${x-26} -96 V40 A26 26 0 0 0 ${x+26} 40 V-96" fill="#1f2a5c" stroke="${W}" stroke-width="4"/><path class="lq" d="M${x-23} -30 V40 A23 23 0 0 0 ${x+23} 40 V-30Z" fill="${c}"/>${face(x,24,.55,{cheek:false})}${tx(x,94,t,17,'middle',c,600)}${tx(x,116,u,12.5,'middle',MU,500)}</g>`).join(''),H=>H.A('.lq',[{transform:'scaleY(.1)'},{transform:'scaleY(1)'}],{t:700,st:350,d:900,o:'center bottom'})],
+  fork:()=>[`${ln('M-160 -34 H-50 Q-10 -34 40 -92 L128 -124',BL,8)}${ln('M-160 34 H-50 Q-10 34 40 92 L128 124',OR,8)}${[-140,-116,-92,-68].map(x=>ln(`M${x} -30 V30`,TE,4)).join('')}${ln('M128 -98 L40 -62',GR,7,'nw','stroke-dasharray="100"')}${ln('M34 60 L64 74',PK,7,'ok')}${ln('M78 80 L104 92',PK,7,'ok')}${P(-18,0,fblob(33,Y,{m:'firm'}),'hel')}${tx(-18,58,'helicase',14,'middle',Y,600)}${tx(98,-52,'leading',14,'middle',GR,600)}${tx(112,64,'Okazaki',14,'middle',PK,600)}`,H=>{H.dash('.nw',100,0,1000,1600);H.pop('.ok',1700,{st:500});H.shake('.hel',900,900)}],
+  ribo:()=>[`${ln('M-160 72 H160',OR,8)}${[...Array(11)].map((_,i)=>ln(`M${-150+i*30} 72 V84`,OR,4)).join('')}<path d="M-108 60 Q-112 24 -80 22 H80 Q112 24 108 60 Q60 72 0 70 Q-60 72 -108 60Z" fill="#8f9bd6" ${S} transform="translate(0,28)"/><path d="M-104 26 Q-128 -88 0 -98 Q128 -88 104 26 Q0 44 -104 26Z" fill="${BL}" ${S}/>${face(0,-60,1)}${[[-62,'E',MU],[0,'P',GR],[62,'A',Y]].map(([x,t,c])=>`<rect x="${x-24}" y="-28" width="48" height="50" rx="10" fill="${c}" ${S}/>${tx(x,5,t,22,'middle',K,700)}`).join('')}<g class="aa">${dotAt(-14,-112,RD,10)}${dotAt(6,-122,PK,10)}${dotAt(26,-132,GR,10)}</g>`,H=>H.pop('.aa',900,{})],
+  operon:()=>[`${ln('M-160 40 H160',W,6)}${[[-140,'P',40,Y],[-88,'O',40,RD],[-36,'Z',50,GR],[26,'Y',50,TE],[88,'A',50,PU]].map(([x,t,w,c])=>`<rect x="${x-10}" y="18" width="${w}" height="44" rx="8" fill="${c}" ${S}/>${tx(x-10+w/2,47,t,19,'middle',K,700)}`).join('')}${P(-78,-14,fblob(34,PK,{brow:'firm',m:'firm'}),'rp')}${P(20,-96,tok('allolactose',Y),'al')}${tx(-78,96,'repressor',15,'middle',PK,600)}`,H=>{H.A('.al',[{transform:'translate(0px,0px)',opacity:0},{transform:'translate(-40px,30px)',opacity:1}],{t:1600,d:900});H.A('.rp',[{transform:'translateY(0px)'},{transform:'translateY(0px)',offset:.5},{transform:'translateY(-64px)'}],{t:1200,d:2600,e:'ease-in-out'})}],
+  cycle:(names,c=OR,mid='')=>[`<circle r="98" fill="none" stroke="#4a5fb0" stroke-width="12"/><circle r="50" fill="${c}" ${S}/>${mid?tx(0,7,mid,mid.length>6?15:20,'middle',K,700):face(0,0,1)}${names.map((n,i)=>{const a=i/names.length*Math.PI*2-Math.PI/2;return `<g class="nd">${P(f1(98*Math.cos(a)),f1(98*Math.sin(a)),tok(n,CY[i%6]))}</g>`}).join('')}<g class="or"><circle r="122" fill="none"/><circle cy="-122" r="7" fill="${W}" stroke="${K}" stroke-width="2"/></g>`,H=>{H.pop('.nd',700,{st:200});H.A('.or',[{transform:'rotate(0deg)'},{transform:'rotate(360deg)'}],{t:900,d:5200,i:Infinity,e:'linear',f:'none',o:'50% 50%'})}],
+  mito:()=>[`<ellipse rx="160" ry="104" fill="${OR}" ${S}/><path d="M-138 0 Q-130 -76 -92 -76 Q-74 -72 -76 16 Q-70 34 -58 16 Q-56 -88 -26 -84 Q-8 -80 -12 18 Q-4 36 8 18 Q10 -90 40 -80 Q58 -74 54 18 Q62 34 74 18 Q78 -74 100 -64 Q136 -40 136 0 Q130 72 0 78 Q-128 72 -138 0Z" fill="#ffd29a" ${S}/>${face(0,54,.8,{m:'grin'})}${[-108,-42,24,88].map(x=>P(x,-92,`<circle r="11" fill="${Y}" stroke="${K}" stroke-width="2"/>${tx(0,4,'H⁺',10,'middle',K,700)}`,'hp')).join('')}`,H=>H.A('.hp',[{transform:'translateY(26px)',opacity:.3},{transform:'translateY(0px)',opacity:1}],{t:700,st:200,d:1100,i:Infinity,f:'none'})],
+  chain:(n=8)=>[`${[...Array(n)].map((_,i)=>`<g class="cb">${dotAt(-140+i*40,0,i%2?OR:Y,17)}${tx(-140+i*40,5,'2C',12,'middle',K,700)}</g>`).join('')}<g class="sc">${ln('M-42 -84 L-10 -22 M22 -84 L-10 -22',W,7)}<circle cx="-46" cy="-98" r="15" fill="none" stroke="${RD}" stroke-width="7"/><circle cx="26" cy="-98" r="15" fill="none" stroke="${RD}" stroke-width="7"/></g>${tx(0,66,'C16 · ตัด 7 ครั้ง ได้ 8 ชิ้น',17,'middle',Y,600)}`,H=>{H.A('.sc',[{transform:'translateX(-110px)'},{transform:'translateX(130px)'}],{t:900,d:3200,i:Infinity,dir:'alternate',f:'none',e:'steps(6)'});H.hop('.cb',1200,2,6)}],
+  battery:()=>[`<rect x="-24" y="-132" width="48" height="22" rx="6" fill="${W}" ${S}/><rect x="-66" y="-112" width="132" height="224" rx="24" fill="#1f2a5c" stroke="${W}" stroke-width="5"/><g class="fl"><rect x="-54" y="-40" width="108" height="140" rx="16" fill="${GR}"/></g>${face(0,-2,1.35,{m:'grin'})}${tx(0,82,'ATP',34,'middle',K,700)}<g class="bt"><path d="M104 -74 L78 -12 H100 L88 50 L134 -30 H110 L126 -74Z" fill="${Y}" ${S}/></g>`,H=>{H.A('.fl',[{transform:'scaleY(.2)'},{transform:'scaleY(1)'}],{t:500,d:1900,o:'center bottom'});H.A('.bt',[{opacity:.3},{opacity:1}],{t:700,d:500,i:Infinity,dir:'alternate',f:'none'})}],
+  tree:()=>[`${[[0,0,0,-60],[0,-60,-60,-100],[0,-60,60,-100],[0,0,-70,30],[-70,30,-124,-10],[-70,30,-110,84],[0,0,70,30],[70,30,124,-10],[70,30,110,84]].map(([a,b,c,d])=>ln(`M${a} ${b} L${c} ${d}`,GR,7)).join('')}${[[0,-60],[-60,-100],[60,-100],[-70,30],[-124,-10],[-110,84],[70,30],[124,-10],[110,84]].map(([x,y],i)=>`<g class="gl">${P(x,y,hexC(18,CY[i%6],{face:false}))}</g>`).join('')}<circle r="30" fill="${Y}" ${S}/>${face(0,0,.72)}`,H=>H.pop('.gl',600,{st:150})],
+  rings:()=>[`<g class="r1">${P(-88,-14,hexC(38,BL,{}))}${P(-28,-14,`<path d="M-26 -26 L12 -32 L34 0 L12 32 L-26 26Z" fill="${TE}" ${S}/>`)}${tx(-62,62,'purine',18,'middle',BL,600)}${tx(-62,86,'2 วง · A G',14,'middle',MU,500)}</g><g class="r2">${P(88,-14,hexC(40,OR,{m:'grin'}))}${tx(88,62,'pyrimidine',18,'middle',OR,600)}${tx(88,86,'1 วง · C T U',14,'middle',MU,500)}</g>`,H=>{H.bob('.r1',900,6,1300);H.bob('.r2',1200,6,1300)}],
+  gout:()=>[`<path d="M-140 -60 Q-60 -92 -6 -44 Q22 0 -6 44 Q-60 92 -140 60Z" fill="${W}" ${S}/><path d="M140 -60 Q60 -92 18 -44 Q44 0 18 44 Q60 92 140 60Z" fill="${W}" ${S}/>${[[6,-52,20],[14,-18,-15],[8,16,30],[16,46,-25],[-4,0,60]].map(([x,y,r])=>`<g class="cr"><path d="M0 -22 L6 0 L0 22 L-6 0Z" transform="translate(${x},${y}) rotate(${r})" fill="${RD}" ${S}/></g>`).join('')}${face(-78,0,1,{m:'sad',brow:'worried'})}${tx(0,116,'urate crystal',17,'middle',RD,600)}`,H=>{H.pop('.cr',800,{st:240});H.shake('.cr',2600,900)}],
+  kcal:()=>[`${ln('M-140 100 H140',MU,4)}${[[-90,80,GR,'Carb','4'],[0,80,BL,'Protein','4'],[90,180,Y,'Fat','9']].map(([x,h,c,t,n])=>`<rect class="br" x="${x-32}" y="${100-h}" width="64" height="${h}" rx="10" fill="${c}" ${S}/>${tx(x,100-h-12,n,26,'middle',c,700)}${tx(x,126,t,16,'middle',W,600)}`).join('')}${face(90,40,.95,{m:'grin'})}`,H=>H.A('.br',[{transform:'scaleY(0)'},{transform:'scaleY(1)'}],{t:600,st:300,d:800,o:'center bottom'})],
+  fruit:(c=OR)=>[`<circle cy="10" r="96" fill="${c}" ${S}/>${ln('M0 -86 Q6 -120 24 -134',GR,9)}<path d="M8 -112 Q58 -146 84 -108 Q46 -84 8 -112Z" fill="${GR}" ${S}/>${face(0,14,1.9,{m:'grin'})}<path d="M-66 -34 Q-46 -64 -14 -70" stroke="#fff" stroke-opacity=".55" stroke-width="9" fill="none" stroke-linecap="round"/>`,H=>H.hop('.hero',2200,2,12)],
+  net:(a,b,ca=OR,cb=GR)=>[`${P(-86,-20,fblob(56,ca,{m:'smile'}),'n1')}${P(92,-20,fblob(56,cb,{m:'grin'}),'n2')}${arrow(-26,-20,26,-20,'na',Y)}${tx(-86,68,a,16,'middle',ca,600)}${tx(92,68,b,16,'middle',cb,600)}`,H=>{H.A('.na',[{opacity:.2},{opacity:1}],{t:700,d:700,i:Infinity,dir:'alternate',f:'none'});H.bob('.n1',900,5,1300);H.bob('.n2',1100,5,1300)}],
+  gel:()=>[`<rect x="-120" y="-130" width="240" height="250" rx="14" fill="#1f2a5c" stroke="${W}" stroke-width="4"/>${tx(-150,-106,'−',28,'middle',BL,700)}${tx(-150,112,'+',28,'middle',RD,700)}${[-78,-26,26,78].map((x,i)=>`<rect x="${x-18}" y="-116" width="36" height="8" rx="3" fill="${K}"/>${[30,90,150].map((y,j)=>`<rect class="gb" x="${x-16}" y="${-100+y+((i*17+j*9)%26)}" width="32" height="7" rx="3" fill="${[Y,GR,PK,TE][i]}"/>`).join('')}`).join('')}${tx(0,144,'สั้นวิ่งไกล ยาวติดค้าง',15,'middle',MU,500)}`,H=>H.A('.gb',[{transform:'translateY(-90px)',opacity:0},{transform:'translateY(0px)',opacity:1}],{t:600,st:90,d:1300})]
+};
+const T1=[],TOP=[];let LCi=0;
+const topicOf=(l,g)=>{let k=TOP.findIndex(t=>t[0]===l&&t[1]===g);if(k<0){TOP.push([l,g]);k=TOP.length-1}return k+1};
+const fx=a=>a.map(s=>{const i=s.indexOf('|');return [s.slice(0,i),s.slice(i+1)]});
+/* RS = แถวข้อมูลขวา + ภาพซ้าย · FS = ขั้นตอนซ้าย + ภาพขวา */
+const RS=(k,l,g,title,sub,facts,rows,cap,ill)=>{L[k]=rowsS({ch:topicOf(l,g),tag:`${LN[l]} · ${g}`,color:LC[l],title,sub,facts:fx(facts),rows:fx(rows).map((r,i)=>[...r,CY[i%6]]),cap,seed:7+TOP.length*3,hero:P(190,232,`<g transform="scale(.93)">${ill[0]}</g>`,'hero'),extra:ill[1]})};
+const FS=(k,l,g,title,sub,facts,steps,ill)=>{L[k]=flowS({ch:topicOf(l,g),tag:`${LN[l]} · ${g}`,color:LC[l],title,sub,facts:fx(facts),steps:steps.map((s,i)=>[s,CY[i%6]]),seed:9+TOP.length*3,right:P(612,245,ill[0],'hero'),extra:H=>{H.pop('.hero',300);ill[1](H)}})};
+
+/* ===== 10 ===== */
+RS('n10a',1,'วงจร NT','ชีวิต 5 ช่วงของ NT','สร้าง เก็บ หลั่ง ออกฤทธิ์ หมดฤทธิ์',
+['Release|AP → voltage-gated Ca²⁺ channel เปิด → Ca²⁺ เข้า → exocytosis (SNARE)','Recycle|clathrin หุ้ม → dynamin ตัด vesicle กลับมาใช้','Receptor|ionotropic = channel เปิดเลย · metabotropic = second messenger','Termination|reuptake · enzyme · diffusion','Autoreceptor|อยู่บน presynaptic · เบรกไม่ให้หลั่งเกิน'],
+['Ca²⁺ เข้า → vesicle แตก|release ด้วย SNARE','Ionotropic|เร็ว · ligand-gated channel','Metabotropic|ช้ากว่า · cAMP, IP₃, DAG','หมดฤทธิ์ 3 ทาง|reuptake · enzyme · diffusion'],'ส่งของข้ามคลอง',I.synapse());
+RS('n10b',1,'ACh & catecholamine','ACh มีกุญแจ 2 แบบ','muscarinic กับ nicotinic',
+['สร้าง|choline + acetyl-CoA ด้วย choline acetyltransferase','ทำลาย|acetylcholinesterase (AChE)','Muscarinic|metabotropic · atropine ยับยั้ง · M1, M3, M5 ↑IP₃/DAG · M2, M4 ↓cAMP','Nicotinic|ionotropic Na⁺ · N1 = NMJ · N2 = ganglia','จุดหลอก|atropine ไม่ยับยั้ง nicotinic'],
+['Muscarinic|metabotropic · atropine ⊣','M1 M3 M5 / M2 M4|↑IP₃, DAG / ↓cAMP','Nicotinic N1|NMJ · tubocurarine ⊣','Nicotinic N2|autonomic ganglia'],'กุญแจเดียว ไขได้ 2 ประตู',I.synapse(GR,PK));
+FS('n10c',1,'ACh & catecholamine','สายพาน catecholamine','tyrosine → DOPA → DA → NE → E',
+['Rate-limiting|tyrosine hydroxylase (TH)','Receptor|α1 หลอดเลือดหด · α2 presynaptic · β1 หัวใจ · β2 หลอดลมขยาย · β3 ไขมัน','NE vs E|NE ชอบ α · E ชอบ β','หมดฤทธิ์|reuptake สำคัญที่สุด (ไม่ใช่ MAO)','VMA|metabolite ที่พบมากที่สุดใน urine'],
+['Tyrosine','DOPA · TH คุมความเร็ว','Dopamine','NE · ด้วย DBH','E · ด้วย PNMT'],I.neuron(OR));
+RS('n10d',1,'NT ตัวอื่น','ทีมงานสารสื่อประสาท','ตัวเร่งและตัวเบรกของสมอง',
+['Dopamine|mesolimbic มาก = psychosis · nigrostriatal น้อย = Parkinsonism','5-HT|tryptophan · raphe nucleus · 5-HT3 = ionotropic ตัวเดียว (อาเจียน)','Glutamate|NMDA: Na⁺ + Ca²⁺ · Mg²⁺ block ที่ RMP','GABA · Glycine|GABA-A = Cl⁻ (benzodiazepine) · glycine ถูก strychnine ยับยั้ง → ชัก','NO|ไม่เก็บใน vesicle · ↑cGMP · retrograde'],
+['Dopamine|มาก = psychosis · น้อย = Parkinsonism','Serotonin 5-HT|จาก tryptophan · raphe','Glutamate = เร่ง|NMDA ถูก Mg²⁺ อุดไว้','GABA, glycine = เบรก|เปิด Cl⁻ channel'],'คันเร่ง กับ เบรก',I.duo('Glutamate','GABA'));
+RS('n10e',1,'โครงสร้าง ANS','สู้หรือหนี vs พักและย่อย','sympathetic กับ parasympathetic',
+['Sympathetic|ออกจาก T1–L3 · ganglion ไกลอวัยวะ · post หลั่ง NE','Parasympathetic|CN III, VII, IX, X + S2–S4 · ganglion ใกล้อวัยวะ · post หลั่ง ACh','ที่ ganglion|preganglionic ทั้งสองระบบหลั่ง ACh → N2','Adrenal medulla|chromaffin cell · E 80% NE 20%','ข้อยกเว้น|ต่อมเหงื่อเป็น sympathetic แต่หลั่ง ACh'],
+['Sympathetic|T1–L3 · post = NE','Parasympathetic|CN III VII IX X + S2–S4 · ACh','Ganglion ทั้งสองระบบ|ACh → N2','ต่อมเหงื่อ|sympathetic ที่หลั่ง ACh'],'แขกสองคนในร่างเดียว',I.duo('สู้ / หนี','พัก / ย่อย'));
+RS('n10f',1,'ผลต่ออวัยวะ & ยา','ปุ่มไหน ได้ผลอะไร','อวัยวะและยาที่ใช้บ่อย',
+['ตา|parasympathetic → miosis · sympathetic (α1) → mydriasis','หัวใจ|M2 ↓HR · β1 ↑HR และแรงบีบ','Cholinergic|neostigmine = AChE inhibitor · atropine = muscarinic antagonist','β drug|salbutamol = β2 agonist · propranolol = β antagonist (β1)','α drug|pseudoephedrine = α1 · clonidine = α2 agonist ลดการหลั่ง NE'],
+['Atropine|ปิด muscarinic','Neostigmine|ปิด AChE · ACh อยู่นาน','Salbutamol|β2 · หลอดลมขยาย','Propranolol|ปิด β1 · หัวใจช้าลง','Clonidine|α2 · ลดการหลั่ง NE'],'รีโมตของร่างกาย',I.eye());
+/* ===== 11 ===== */
+FS('n11a',2,'Reflex arc','วงจรตอบไวไม่ต้องรอสมอง','reflex arc 5 ส่วน',
+['Reflex|ตอบสนองอัตโนมัติต่อสิ่งเร้า','Cell body|sensory = dorsal root ganglion · motor = ventral horn','α motor neuron|→ extrafusal fiber','γ motor neuron|→ intrafusal fiber (ใน spindle)','Rhythmic|เดิน วิ่ง กลืน อยู่ระหว่าง reflex กับ voluntary'],
+['Receptor','Afferent · dorsal root','Integrating center','Efferent · ventral horn','Effector'],I.cord());
+RS('n11b',2,'Receptor กล้ามเนื้อ','ตัววัดยาว กับ ตัววัดตึง','muscle spindle และ GTO',
+['Spindle|วัดความยาว · Ia · nuclear bag + nuclear chain','GTO|วัดแรงตึง · Ib · อยู่ที่เอ็นแบบอนุกรม','กระตุ้น α อย่างเดียว|extrafusal หด → spindle หย่อน ไม่ส่งสัญญาณ','α–γ coactivation|หดพร้อมกัน → spindle ยังรับรู้ได้','จุดหลอก|GTO ใช้ Ib ไม่ใช่ Ia'],
+['Muscle spindle|ความยาว · Ia','Golgi tendon organ|แรงตึง · Ib','α อย่างเดียว|spindle หย่อน เงียบ','α + γ พร้อมกัน|spindle ยังไวอยู่'],'ไม้บรรทัด กับ ตาชั่ง',I.muscle());
+RS('n11c',2,'ชนิดของ reflex','4 reflex ที่ต้องแยกให้ออก','ยืดแล้วหด · ตึงแล้วคลาย · เจ็บแล้วงอ',
+['Stretch reflex|Ia → α motor neuron · monosynaptic · มัดเดิมหด','Reciprocal|interneuron หลั่ง glycine → มัดตรงข้ามคลาย','Golgi tendon reflex|Ib → inhibitory interneuron → มัดเดิมคลาย กันเอ็นฉีก','Withdrawal|polysynaptic · ข้างเดียวกันงอ','Crossed extensor|ขาตรงข้ามเหยียดรับน้ำหนัก'],
+['Stretch|ยืด → หด · monosynaptic','Golgi tendon|ตึงมาก → คลาย','Withdrawal|เจ็บ → งอ ข้างเดียวกัน','Crossed extensor|ข้างตรงข้ามเหยียด'],'เหยียบตะปูขาเดียว',I.cord({t:'withdrawal + crossed',b:'M46 48 L165 96 M-46 48 L46 48',pb:[[-46,48],[46,48],[165,96]]}));
+RS('n11d',2,'UMN vs LMN','เสียที่หัวหน้า หรือ เสียที่ลูกน้อง','อ่านอาการหาตำแหน่ง',
+['UMN|spastic · hyperreflexia · clonus · Babinski · ลีบน้อย','LMN|flaccid · hyporeflexia · fasciculation · ลีบมาก','Spinal shock|ระยะแรก reflex หาย ต่อมากลับมาแบบ hyper','Superficial|corneal · abdominal · anal · plantar','Deep|biceps · triceps · knee · ankle'],
+['UMN lesion|เกร็ง · reflex ไว · Babinski','LMN lesion|อ่อน · reflex หาย · ลีบ','Clonus|หด คลาย วนซ้ำ = UMN','Fasciculation|กล้ามเนื้อเต้น = LMN'],'เบรกหลุด vs สายขาด',I.duo('UMN เกร็ง','LMN อ่อน',RD,BL));
+/* ===== 12 ===== */
+RS('n12a',3,'RAS','นาฬิกาปลุกในก้านสมอง','ascending reticular activating system',
+['หน้าที่|alertness · consciousness · attention','เสียหาย|coma','ACh|basal forebrain (Meynert) + PPT/LDT','NE · 5-HT|locus coeruleus · raphe','Histamine · orexin|TMN · lateral hypothalamus'],
+['ACh|basal forebrain · PPT/LDT','NE|locus coeruleus','5-HT|raphe nucleus','Histamine|TMN','Orexin|lateral hypothalamus'],'ห้าคนช่วยกันปลุก',I.arouse());
+RS('n12b',3,'EEG','อ่านคลื่นสมอง','ยิ่งตื่น คลื่นยิ่งถี่และเตี้ย',
+['Beta|> 14 Hz · ลืมตา ใช้สมาธิ','Alpha|8–13 Hz · หลับตาสบาย ๆ','Theta|4–7 Hz · NREM · เด็ก · emotional stress','Delta|< 4 Hz · คลื่นสูงสุด · หลับลึก · ดมสลบ','EEG วัด|ผลรวม dendritic potential'],
+['Beta > 14 Hz|ลืมตา ใช้สมาธิ','Alpha 8–13 Hz|หลับตาสบาย','Theta 4–7 Hz|NREM · เด็ก','Delta < 4 Hz|หลับลึก'],'',I.eeg());
+RS('n12c',3,'Sleep','คืนหนึ่งของสมอง','NREM สลับกับ REM',
+['Stage 2|sleep spindle + K complex · ~50% ของคืน','NREM 3–4|หลับลึก · หลั่ง growth hormone','REM|EEG เหมือนตื่น · ลูกตาเร็ว · ฝัน · ~20%','Muscle tone|REM ไม่มี · NREM ยังมี','จุดหลอก|นอนละเมอเกิดใน NREM'],
+['Stage 2|spindle + K complex · 50%','NREM 3–4|ซ่อมแซม · growth hormone','REM|สมองตื่น ตัวขยับไม่ได้ · 20%','นอนละเมอ|เกิดใน NREM'],'หลับลึกซ่อมกาย REM ซ่อมความจำ',I.moon());
+FS('n12d',3,'กลไกหลับ-ตื่น','สวิตช์ปิดไฟ','VLPO กดปุ่มหลับ',
+['VLPO|GABA + galanin → ยับยั้งทุกตัวที่ปลุก','Adenosine|อดนอนนาน → ง่วงและหลับลึกขึ้น','REM-off / REM-on|NE, 5-HT / ACh','Circadian|แสง → SCN · มืด → melatonin','Narcolepsy|เข้า REM ฉับพลัน เสีย muscle tone'],
+['Adenosine สะสม','VLPO ทำงาน','หลั่ง GABA + galanin','ปิด orexin TMN LC raphe','หลับ'],I.moon('flat'));
+RS('n12e',3,'Epilepsy','ไฟฟ้าลัดวงจร 4 แบบ','แยกด้วยสติและตำแหน่ง',
+['Grand mal|ชักทั้งตัว · กระตุ้นด้วย alkalosis, hyperventilation','Absence|เด็ก · หมดสติชั่วครู่ · spike and dome','Partial|บริเวณเดียว · ชักซีกตรงข้าม · มีสติ','Psychomotor|temporal lobe / limbic · rage · amnesia'],
+['Grand mal|ชักทั้งตัว','Absence|เหม่อชั่วครู่ · spike and dome','Partial|ชักบางส่วน · ยังมีสติ','Psychomotor|temporal lobe · amnesia'],'',I.spike());
+/* ===== 13 ===== */
+RS('n13a',4,'Brodmann area','แผนที่เมืองสมอง','แต่ละเขตมีเลขของตัวเอง',
+['Somatosensory|3, 1, 2 · association 5, 7','Visual|17 (จาก LGB) · association 18, 19','Auditory|41, 42 (จาก MGB) · Wernicke 22','Motor|4 · premotor 6 · frontal eye field 8 · Broca 44, 45','Prefrontal|9–12 · บุคลิกภาพ · ความคิดสร้างสรรค์'],
+['Motor 4 · premotor 6|frontal lobe','Somatosensory 3, 1, 2|parietal lobe','Visual 17|occipital lobe · จาก LGB','Auditory 41, 42|temporal lobe · จาก MGB'],'',I.brain([[-34,-74,'4',OR],[22,-76,'3 1 2',TE],[106,-8,'17',GR],[-6,34,'41 42',PK]],'#8f9bd6'));
+RS('n13b',4,'อาการเมื่อเสียหาย','เสียตรงไหน เป็นอะไร','ถามกลับจากอาการ',
+['Area 17 / 18, 19|ตาบอด / visual agnosia','Area 5, 7|astereognosis คลำไม่รู้ว่าอะไร','Area 6|apraxia','Fusiform|prosopagnosia จำหน้าไม่ได้','Area 4 / corticospinal|flaccid / spastic'],
+['Area 17|มองไม่เห็น','Area 18, 19|เห็นแต่ไม่รู้ว่าอะไร','Area 5, 7|คลำแล้วไม่รู้','Fusiform|จำหน้าคนไม่ได้','Area 4|flaccid'],'เห็น กับ เข้าใจ คนละที่',I.brain([[-34,-74,'4',OR],[40,-72,'5 7',TE],[108,-6,'17',GR],[62,38,'Fusiform',PK]],'#8f9bd6'));
+FS('n13c',4,'Language','จากได้ยิน ถึงพูดตอบ','41, 42 → 22 → 44, 45 → 4',
+['อ่านแล้วพูด|17 → 18, 19 → 39, 40 → 22 → 44, 45 → 4','Wernicke เสีย|fluent aphasia · พูดคล่องแต่ไม่รู้เรื่อง','Broca เสีย|non-fluent · เข้าใจแต่พูดยาก','Conduction aphasia|ทางเชื่อมเสีย · เรียบเรียงผิด','Dysarthria|เส้นประสาทหรือกล้ามเนื้อเสีย ไม่ใช่ปัญหาภาษา'],
+['ได้ยิน · 41, 42','เข้าใจ · Wernicke 22','เรียบเรียง · Broca 44, 45','สั่งปาก · motor 4'],I.brain([[-92,-14,'44 45',OR],[-34,-74,'4',TE],[4,32,'41 42',PK],[74,16,'22',GR]],'#8f9bd6'));
+RS('n13d',4,'Memory & LTP','เปลี่ยนเรื่องวันนี้เป็นความจำ','hippocampus กับ LTP',
+['Declarative|facts, events · hippocampus','Non-declarative|skills → striatum · emotional → amygdala · skeletal → cerebellum','LTP|กระตุ้นถี่ → NMDA ปลด Mg²⁺ → Ca²⁺ เข้า → AMPA เพิ่ม','Consolidation|rehearsal · REM sleep','Amnesia|anterograde จำใหม่ไม่ได้ · retrograde นึกเก่าไม่ออก'],
+['Declarative|เล่าได้ · facts, events','Non-declarative|ทำได้ · skills','LTP|NMDA → Ca²⁺ → AMPA เพิ่ม','Anterograde amnesia|จำเรื่องใหม่ไม่ได้'],'ทางที่เดินบ่อยจะกลายเป็นถนน',I.synapse(BL,GR));
+/* ===== 14 ===== */
+RS('n14a',5,'Hypothalamus','ห้องควบคุมกลาง','nucleus ไหน คุมอะไร',
+['Preoptic / posterior|ระบายความร้อน / สร้างความร้อน','SON / PVN|ADH / oxytocin','Lateral / VMN|หิว / อิ่ม','SCN|นาฬิกาชีวภาพ','Arcuate|releasing factor → anterior pituitary'],
+['Preoptic|ระบายความร้อน','Posterior|สร้างความร้อน','SON → ADH|PVN → oxytocin','Lateral = หิว|VMN = อิ่ม','SCN|นาฬิกาชีวภาพ'],'ห้องเดียว คุมทั้งบ้าน',I.brain([[-52,-6,'preoptic',TE],[40,-6,'posterior',OR],[-46,34,'SON',GR],[34,36,'VMN',PK]],'#8f9bd6'));
+FS('n14b',5,'ไข้ & ความหิว','ทำไมเป็นไข้แล้วหนาว','set point ถูกตั้งใหม่',
+['Cytokine|IL-1 · TNF · IL-6','PGE₂|เลื่อน set point ที่ hypothalamus ให้สูงขึ้น','Shivering|ร่างกายคิดว่าตัวเองเย็นไป','VMN เสีย|กินไม่หยุด → อ้วน','Lateral เสีย|ไม่หิว → อดตาย'],
+['ติดเชื้อ → cytokine','PGE₂ เพิ่ม','Set point สูงขึ้น','หนาวสั่น → ไข้'],I.thermo());
+RS('n14c',5,'Reward & punishment','รางวัล กับ การลงโทษ','ทำไมเราทำซ้ำหรือหลบ',
+['Reward|MFB · VMN · septum · n. accumbens','Punishment|periaqueductal gray · periventricular n. · amygdala','Lateral hypothalamus|กระตุ้นอ่อน = reward · แรง = rage','Tranquilizer|ยับยั้งทั้งสองศูนย์','การเรียนรู้|จำง่ายขึ้นเมื่อผ่าน reward หรือ punishment'],
+['Reward center|MFB · n. accumbens','Punishment center|PAG · amygdala','Lateral hypothalamus|อ่อน = พอใจ · แรง = โกรธ','Tranquilizer|กดทั้งสองศูนย์'],'ขนม กับ ไม้เรียว',I.duo('Punishment','Reward'));
+RS('n14d',5,'Limbic structures','ทีมอารมณ์และความจำ','เสียแล้วนิสัยเปลี่ยน',
+['Hippocampus|memory consolidation · depression ทำให้ atrophy','Amygdala|fear · aggression','Klüver-Bucy|amygdala เสีย 2 ข้าง · ไม่กลัว เอาของเข้าปาก','N. accumbens|motivation · addiction · dopamine','Orbitofrontal|ยับยั้ง aggression · Phineas Gage','NT|NE หรือ 5-HT ต่ำ = depression · DA สูงใน limbic = schizophrenia'],
+['Hippocampus|ความจำ','Amygdala|ความกลัว','N. accumbens|รางวัล · addiction','Orbitofrontal|เบรกความก้าวร้าว','NE, 5-HT ต่ำ|depression'],'หัวใจของอารมณ์อยู่ในสมอง',I.brain([]));
+/* ===== 15 ===== */
+FS('n15a',6,'หลักการรับรู้','จากปลายนิ้ว ถึงความรู้สึก','4 ขั้นของ sensory processing',
+['Receptor potential|graded · ไม่ all-or-none · ไม่ propagate','แรงกระตุ้นมาก|AP ถี่ขึ้น (amplitude เท่าเดิม) + ใช้ receptor มากขึ้น','RA / SA|ตอบตอนเริ่มและเปลี่ยน / ส่งตลอด','Photoreceptor|ตัวเดียวที่ hyperpolarize เมื่อถูกกระตุ้น'],
+['Transduction','Transmission','Modulation','Perception'],I.neuron(TE));
+RS('n15b',6,'หลักการรับรู้','5 เซนเซอร์ในผิวหนัง','รูปร่างต่าง หน้าที่ต่าง',
+['Free nerve ending|pain · temperature · Aδ และ C','Meissner|touch เบา · RA','Merkel|fine touch คงที่ · SA','Ruffini|ผิวถูกยืด · SA','Pacinian|vibration · deep pressure · RA','Aδ / C|เจ็บแปลบ เย็น / ปวดตื้อ ร้อน คัน'],
+['Free nerve ending|pain · temperature','Meissner|แตะเบา · RA','Merkel|กดค้าง · SA','Ruffini|ยืดผิว · SA','Pacinian|สั่น · RA'],'',I.skin());
+RS('n15c',6,'Pathways','ทางด่วนสองสาย','ข้ามฝั่งคนละที่',
+['DCML|fine touch, vibration · Aβ · ข้ามที่ medulla → VPL','Spinothalamic|pain, temperature · ข้ามที่ spinal cord → VPL','ใบหน้า|CN V → VPM','Brown-Séquard|ข้างเดียวกัน: motor + fine touch · ตรงข้าม: pain, temperature','Romberg test|หลับตาแล้วล้ม = dorsal column เสีย'],
+['DCML|fine touch · ข้ามที่ medulla','Spinothalamic|pain, temp · ข้ามที่ cord','ร่างกาย → VPL|ใบหน้า → VPM','Brown-Séquard|เสีย cord ครึ่งซีก'],'เจ็บข้ามก่อน แตะข้ามทีหลัง',I.cord({t:'ข้ามที่ไหน',a:'M-165 -84 L-24 -62 V-112',b:'M-165 -50 L-46 -30 L0 40 L60 76 V120',pa:[[-165,-84],[-24,-62],[-24,-112]],pb:[[-165,-50],[-46,-30],[0,40],[60,76],[60,120]]}));
+RS('n15d',6,'Pain','ลูบแล้วหายเจ็บ ทำไม','gate control theory',
+['Gate control|Aβ เปิด SG (GABA) → ปิดประตูความปวด','Aδ, C|ปิด SG → ความปวดผ่าน','Descending|PAG → raphe (5-HT), LC (NE) → enkephalin','NT|substance P · glutamate · CGRP','Referred pain|somatic กับ visceral มารวมที่ dorsal horn'],
+['Aβ (ลูบ)|ปิดประตู → ปวดน้อยลง','Aδ, C (เจ็บ)|เปิดประตู → ปวดผ่าน','PAG → raphe, LC|กดปวดจากสมอง','Referred pain|ปวดผิดที่'],'',I.gate());
+/* ===== 16 ===== */
+FS('n16a',7,'Pyramidal','สายตรงจากสมองถึงมือ','corticospinal tract',
+['Lateral|80% ข้ามที่ pyramid','Ventral|20% · bilateral','Area 6|premotor · วางท่าก่อนขยับ','Corticobulbar|→ cranial nerve คุมหน้า ลิ้น','Lesion|Babinski · hypertonia · hyperreflexia'],
+['Motor cortex · area 4','Internal capsule','Cerebral peduncle','Pyramid · ข้ามฝั่ง 80%','Spinal cord → กล้ามเนื้อ'],I.brain([[-34,-74,'4',OR],[28,112,'pyramid',TE]],'#8f9bd6'));
+RS('n16b',7,'Basal ganglia','คันเร่งกับเบรกการเคลื่อนไหว','direct กับ indirect pathway',
+['Striatum|caudate + putamen','Direct (D1)|กระตุ้น thalamus → เคลื่อนไหว','Indirect (D2)|ยับยั้ง thalamus → หยุด','Dopamine|กระตุ้น direct + ยับยั้ง indirect','ACh|ทำตรงข้ามกับ dopamine'],
+['Direct · D1|เร่ง → ขยับ','Indirect · D2|เบรก → หยุด','Dopamine|เร่ง direct กด indirect','ACh > DA|hypokinesia','ACh < DA|hyperkinesia'],'สมดุล DA กับ ACh',I.scale('DA','ACh',GR,OR));
+RS('n16c',7,'Basal ganglia','เสียสมดุลแล้วเป็นโรค','Parkinson กับเพื่อน',
+['Parkinson|resting tremor · rigidity · bradykinesia · postural instability','กลไก|substantia nigra เสื่อม → dopamine ต่ำ','ยา|L-dopa · DA agonist · anticholinergic','Antipsychotic|D2 antagonist → extrapyramidal side effect','Huntington|autosomal dominant · chorea + dementia','ตำแหน่ง|STN → hemiballismus · GP → athetosis'],
+['Substantia nigra|Parkinson · สั่นตอนพัก','Caudate, putamen|Huntington · chorea','Subthalamic n.|hemiballismus','Globus pallidus|athetosis'],'เบรกค้าง vs เบรกแตก',I.scale('DA ↓','ACh',MU,OR));
+RS('n16d',7,'Cerebellum','โค้ชจังหวะ','เสียแล้วเซ แต่ไม่อัมพาต',
+['Vermis|ลำตัว → fastigial','Paravermal|แขนขา → interposed','Lateral|วางแผน → dentate','Climbing / mossy|inferior olive / pons','Purkinje|GABA ยับยั้ง deep nucleus','เสียหาย|ataxia · dysmetria · intention tremor · nystagmus'],
+['Vermis|คุมกลางลำตัว','Paravermal|คุมแขนขา','Lateral|วางแผน','Purkinje cell|ส่งออกด้วย GABA','Intention tremor|สั่นตอนจะหยิบ'],'สั่นตอนพัก = Parkinson',I.cereb());
+/* ===== 17 ===== */
+FS('n17a',8,'Cochlea','คลื่นเสียงกลายเป็นไฟฟ้า','จากแก้วหูถึง hair cell',
+['Ossicles|ขยายแรงรวม 22 เท่า','Endolymph / perilymph|K⁺ สูง / Na⁺ สูง','Pitch|เสียงสูง → base · เสียงต่ำ → apex','ช่วงได้ยิน|20–20,000 Hz','Hair cell|stereocilia เอน → K⁺ เข้า → glutamate'],
+['แก้วหู → ossicles','Oval window','Basilar membrane สั่น','Stereocilia เอน · K⁺ เข้า','Ca²⁺ → glutamate'],I.cochlea());
+RS('n17b',8,'การได้ยินบกพร่อง','ส้อมเสียงบอกอะไร','Weber กับ Rinne',
+['Pathway|cochlear n. → inferior colliculus → MGB → 41, 42','Weber|conductive ดังข้างเสีย · sensorineural ดังข้างดี','Rinne|บวก: AC > BC (ปกติ/SNHL) · ลบ: BC > AC (conductive)','Conductive|ขี้หู · otitis media · แก้วหูทะลุ','Sensorineural|aminoglycoside · presbycusis · Ménière'],
+['Conductive|ทางผ่านตัน · ขี้หู','Weber: ข้างที่เสียดัง|Rinne ลบ','Sensorineural|hair cell, เส้นประสาทเสีย','Weber: ข้างที่ดีดัง|Rinne บวก'],'ท่อตัน vs เครื่องรับเสีย',I.duo('Conductive','Sensorineural',OR,PU));
+RS('n17c',8,'Vestibular','ระดับน้ำในหัว','ตรงกับหมุน คนละเซนเซอร์',
+['Utricle, saccule|linear acceleration · macula + otolith (CaCO₃)','Semicircular canal|angular acceleration · crista + cupula','VOR|ศีรษะหัน ตาสวนทาง · Doll’s eye บวก = brainstem ดี','Nystagmus|slow = vestibular · quick = brainstem','BPPV|หินปูนหลุดไปอยู่ใน canal'],
+['Utricle, saccule|เคลื่อนที่ตรง · otolith','Semicircular canal|หมุน · cupula','VOR|หันหัว ตาอยู่ที่เดิม','BPPV|หินปูนหลุดเข้า canal'],'',I.canals());
+/* ===== 18 ===== */
+FS('n18a',9,'Olfactory','กลิ่นเดินทางเข้าสมอง','olfactory transduction',
+['Olfactory neuron|bipolar neuron แท้','Golf|→ adenylyl cyclase → ↑cAMP','Mitral cell|synapse แรก ใน glomerulus','ปลายทาง|uncus · entorhinal → hippocampus','Anosmia|cribriform plate แตก'],
+['กลิ่นละลายใน mucus','Golf → ↑cAMP','Na⁺, Ca²⁺ เข้า','Mitral cell · glomerulus','Uncus · entorhinal'],I.nose());
+RS('n18b',9,'Gustatory','5 รส 5 กลไก','taste cell ไม่ใช่ neuron',
+['Taste cell|modified epithelial cell · งอกใหม่ได้','หวาน|gustducin → ↑cAMP → ปิด K⁺ channel','เค็ม เปรี้ยว|ผ่าน ion channel โดยตรง','ขม|Gq → IP₃ → Ca²⁺ จาก ER','Umami|glutamate receptor','Pathway|CN VII, IX, X → solitary n. → VPM → area 43'],
+['หวาน|gustducin · cAMP','เค็ม · เปรี้ยว|ion channel','ขม|Gq · IP₃','Umami|glutamate receptor','ทางไปสมอง|VII IX X → VPM → 43'],'',I.tongue());
+/* ===== 19 ===== */
+RS('n19a',10,'ลูกตา','กล้องที่ปรับเองได้','iris · lens · aqueous',
+['Iris|circular (para) → miosis · radial (α1) → mydriasis','มองใกล้|ciliary หด → lens นูน','Aqueous|ciliary body → pupil → trabecular → canal of Schlemm','Glaucoma|IOP สูง · เสียขอบลานสายตาก่อน · β-blocker ลดการสร้าง','สายตาสั้น / ยาว|ภาพตกก่อน / หลัง retina'],
+['แสงจ้า → miosis|circular · parasympathetic','มืด → mydriasis|radial · sympathetic α1','มองใกล้|ciliary หด · lens นูน','Aqueous ระบายไม่ออก|IOP สูง = glaucoma'],'รูรับแสงกับเลนส์',I.eye());
+RS('n19b',10,'Retina','กล้องกลางคืน กับ กล้องสี','rod และ cone',
+['Rod|scotopic · rhodopsin · ไวแสง · ขาวดำ','Cone|photopic · สี · คมชัด · 3 ชนิด','Fovea|มีแต่ cone ไม่มี rod','เมื่อเจอแสง|Na⁺ channel ปิด → hyperpolarize → glutamate ลด','ขาดวิตามิน A|night blindness'],
+['Rod : cone = 20 : 1|rod มากกว่า','Fovea|cone ล้วน · ชัดที่สุด','แสงมา|Na⁺ ปิด → hyperpolarize','ขาดวิตามิน A|ตาบอดกลางคืน'],'',I.rodcone());
+RS('n19c',10,'Pathway & reflex','สายไฟไขว้ที่ chiasm','ตัดตรงไหน มืดตรงไหน',
+['Pathway|optic n. → chiasm → optic tract → LGB → area 17','Chiasm|เฉพาะ nasal fiber ที่ข้าม','กลาง chiasm|bitemporal hemianopia (pituitary tumor)','Rt optic tract|Lt homonymous hemianopia','Light reflex|CN II → Edinger-Westphal → CN III','Accommodation|convergence + miosis + lens หนาขึ้น'],
+['Optic nerve|ตาบอดข้างเดียว','กลาง chiasm|bitemporal hemianopia','Optic tract|homonymous ฝั่งตรงข้าม','Light reflex|เข้า CN II ออก CN III'],'',I.chiasm());
+
+L.start={ch:0,tag:'เริ่มต้น',color:Y,dur:8000,title:'Neuro Squad',sub:'A&P Mid 2 · บท 10–19 เล่าด้วยตัวละครเคลื่อนไหว',facts:LN.slice(1,-1).map((x,i)=>[x,LT[i+1]]),
+svg(){return `${ambient(1)}<text class="big" x="400" y="190" text-anchor="middle" style="font-family:var(--display);font-size:84px;font-weight:700;fill:${Y}">NEURO</text><g class="st">${tx(400,240,'Anatomy &amp; Physiology · Mid 2',26,'middle',W,600)}${tx(400,272,'กดชื่อบทด้านล่าง หรือดูต่อไปเรื่อย ๆ',16,'middle',MU,400)}</g>${P(150,370,`<g transform="scale(.8)">${capsule(OR,W,{m:'grin'})}</g>`,'cv')}${P(650,370,`<g transform="scale(.8)">${antibody(BL,0,{m:'grin'})}</g>`,'cv')}${P(400,390,`<g transform="scale(.9)">${tablet(PK,'',{})}</g>`,'cv')}`},
+play(H){H.A('.big',[{transform:'scale(.4)',opacity:0},{transform:'scale(1.08)',opacity:1,offset:.7},{transform:'scale(1)',opacity:1}],{t:200,d:700});H.fade('.st',800);H.pop('.cv',900,{st:250});H.bob('.cv',1800,8,1200)}};
+L.end={ch:TOP.length+1,tag:'จบ',color:Y,dur:9000,title:'ครบ 10 บท',sub:'ทบทวนต่อด้วย Tutor และสอบ',facts:[['ทบทวน','ฉากไหนยังงง กดชื่อบทแล้วดูซ้ำได้'],['ต่อไป','ลองทำข้อสอบของแต่ละบท']],
+svg(){return `${ambient(99)}<text class="big" x="400" y="210" text-anchor="middle" style="font-family:var(--display);font-size:96px;font-weight:700;fill:${Y}">THE END</text>${P(250,380,`<g transform="scale(.8)">${capsule(OR,W,{m:'grin'})}</g>`,'cv')}${P(550,380,`<g transform="scale(.8)">${antibody(BL,0,{m:'grin'})}</g>`,'cv')}`},
+play(H){H.pop('.big',200);H.pop('.cv',700,{st:200});H.hop('.cv',1400,3)}};
+for(const k in L)L[k].key=k;
+const SC=[L.start,...Object.keys(L).filter(k=>k!=='start'&&k!=='end').map(k=>L[k]),L.end];
+const CHN=['เริ่ม',...TOP.map(t=>t[1]),'จบ'];
+const LEC=LN.map((_,l)=>l===0?[0]:l===LN.length-1?[TOP.length+1]:TOP.map((t,i)=>t[0]===l?i+1:0).filter(Boolean));
+const lecOf=c=>LEC.findIndex(a=>a.includes(c));
+for(let l=LN.length-2;l>=1;l--){
+  const k=SC.findIndex(x=>lecOf(x.ch)===l);if(k<0)continue;
+  const topics=LEC[l].map(c=>[CHN[c],SC.filter(x=>x.ch===c).length]);
+  const n=topics.reduce((a,t)=>a+t[1],0);
+  SC.splice(k,0,{ch:LEC[l][0],cover:true,key:'cover'+l,tag:`บท ${LN[l]}`,color:LC[l],dur:6500,title:`บท ${LN[l]} · ${LS[l]}`,sub:LT[l],
+   facts:[['บทนี้มี',`${n} ฉาก แบ่งเป็น ${topics.length} หัวข้อ`],...topics.map(([t,c])=>[t,`${c} ฉาก`])],
+   svg(){
+     return `${ambient(600+l)}
+     <text x="400" y="150" text-anchor="middle" style="font-family:var(--display);font-size:120px;font-weight:700;fill:${LC[l]}" class="big">${LN[l]}</text>
+     <g class="st">${tx(400,200,LS[l],30,'middle','#f4f1ff',600)}</g>
+     ${topics.map(([t,c],j)=>chip(400,262+j*54,`${t} · ${c} ฉาก`,`tc`)).join('')}
+     ${P(110,380,`<g transform="scale(.7)">${capsule(LC[l],'#f4f1ff',{m:'grin'})}</g>`,'cv')}
+     ${P(690,380,`<g transform="scale(.75)">${antibody(LC[l],0,{m:'grin'})}</g>`,'cv')}`;
+   },
+   play(H){H.A('.big',[{transform:'scale(.4)',opacity:0},{transform:'scale(1.08)',opacity:1,offset:.7},{transform:'scale(1)',opacity:1}],{t:200,d:700,e:'ease-out'});
+     H.fade('.st',800,500);H.A('.tc',[{transform:'translateY(16px)',opacity:0},{transform:'translateY(0px)',opacity:1}],{t:1300,d:450,st:250});
+     H.pop('.cv',600,{st:200});H.bob('.cv',1600,8,1200);}});
+}
+/* ---------- app embed: one lecture only ---------- */
+{const q=new URLSearchParams(location.search),l=+q.get('lec');
+ if(l>=1&&l<=LN.length-2){const keep=SC.filter(x=>lecOf(x.ch)===l);SC.length=0;SC.push(...keep);document.documentElement.classList.add('embed');}}
+
+/* ---------- engine ---------- */
+const stage=document.getElementById('stage'),wrap=document.getElementById('wrap'),card=document.getElementById('card');
+const prog=document.getElementById('prog'),playBtn=document.getElementById('play'),dots=document.getElementById('dots'),count=document.getElementById('count');
+const reduce=false; // the viewer asked for motion: play even when the device has Reduce Motion on
+const ICON_PAUSE='<svg viewBox="0 0 24 24" fill="currentColor"><rect x="6" y="5" width="4" height="14" rx="1.5"/><rect x="14" y="5" width="4" height="14" rx="1.5"/></svg>';
+const ICON_PLAY='<svg viewBox="0 0 24 24" fill="currentColor"><path d="M8 5.5v13a1 1 0 0 0 1.5.86l10.5-6.5a1 1 0 0 0 0-1.72L9.5 4.64A1 1 0 0 0 8 5.5z"/></svg>';
+let cur=0,anims=[],progA=null,playing=!reduce,curEl=null;
+
+const ADD_OK=(()=>{try{const d=document.createElement('div');const a=d.animate([{opacity:0},{opacity:1}],{duration:1,composite:'add'});const ok=a.effect&&a.effect.composite==='add';a.cancel();return ok}catch(e){return false}})();
+function helpers(root,list,seed){
+  const R=rng(seed);
+  const q=s=>typeof s==='string'?[...root.querySelectorAll(s)]:(s instanceof Element?[s]:[...s]);
+  const A=(s,kf,o={})=>{q(s).forEach((el,i)=>{if(o.o!==false){el.style.transformBox='fill-box';el.style.transformOrigin=o.o||'center'}
+    const opt={duration:o.d||600,delay:(o.t||0)+(o.st||0)*i,easing:o.e||'ease',iterations:o.i||1,fill:o.f||'both',direction:o.dir||'normal'};
+    if(o.c==='add'&&!ADD_OK)return;
+    if(o.c)opt.composite=o.c;
+    try{const a=el.animate(kf,opt);if(o.fix)a.__fix=1;list.push(a)}catch(e){}})};
+  const H={A,
+    each:(s,fn)=>q(s).forEach((el,i)=>fn(el,i,R)),
+    pop:(s,t,o={})=>A(s,[{transform:'scale(0)',opacity:0},{transform:'scale(1.12)',opacity:1,offset:.7},{transform:'scale(1)',opacity:1}],{t,d:o.d||520,e:'ease-out',st:o.st,o:o.o}),
+    fade:(s,t,d=500,out=false)=>A(s,out?[{opacity:1},{opacity:0}]:[{opacity:0},{opacity:1}],{t,d,f:out?'forwards':'both'}),
+    from:(s,dx,dy,t,d,e)=>A(s,[{transform:`translate(${dx}px,${dy}px)`},{transform:'translate(0px,0px)'}],{t,d,e:e||'cubic-bezier(.2,.8,.3,1)'}),
+    to:(s,pts,t,d,e,f='forwards')=>A(s,pts.map(p=>{const k={transform:`translate(${p[0]}px,${p[1]}px)${p[3]!=null?` scale(${p[3]})`:''}`};if(p[2]!=null)k.offset=p[2];return k}),{t,d,e:e||'ease-in-out',f}),
+    bob:(s,t=0,amp=6,d=1400)=>A(s,[{transform:'translateY(0px)'},{transform:`translateY(${-amp}px)`}],{t,d,i:Infinity,dir:'alternate',e:'ease-in-out',c:'add',f:'none'}),
+    shake:(s,t,d=700)=>A(s,[0,-9,9,-7,7,-3,0].map(x=>({transform:`translateX(${x}px)`})),{t,d,c:'add',f:'none'}),
+    hop:(s,t,n=3,h=14)=>A(s,[{transform:'translateY(0px)'},{transform:`translateY(${-h}px)`,offset:.5},{transform:'translateY(0px)'}],{t,d:420,i:n,c:'add',f:'none',e:'ease-in-out'}),
+    dash:(s,a,b,t,d)=>A(s,[{strokeDashoffset:a},{strokeDashoffset:b}],{t,d,e:'ease-out'}),
+    mood:(s,t,back=false)=>q(s).forEach(el=>{
+      const ma=el.querySelectorAll('.m-a,.b-a'),mb=el.querySelectorAll('.m-b,.b-b');
+      A(ma,back?[{opacity:0},{opacity:1}]:[{opacity:1},{opacity:0}],{t,d:200,f:'forwards'});
+      A(mb,back?[{opacity:1},{opacity:0}]:[{opacity:0},{opacity:1}],{t,d:200,f:'forwards'});
+    })};
+  return H;
+}
+function fitBanners(root){
+  root.querySelectorAll('.ban').forEach(g=>{const t=g.querySelector('.ban-t'),r=g.querySelector('.ban-r');try{const b=t.getBBox();r.setAttribute('x',f1(b.x-18));r.setAttribute('y',f1(b.y-9));r.setAttribute('width',f1(b.width+36));r.setAttribute('height',f1(b.height+18))}catch(e){}});
+}
+const TRANS=[
+  {in:[{clipPath:'circle(0% at 50% 50%)'},{clipPath:'circle(75% at 50% 50%)'}],out:[{opacity:1},{opacity:.4}]},
+  {in:[{transform:'translateX(100%)'},{transform:'translateX(0)'}],out:[{transform:'translateX(0)',opacity:1},{transform:'translateX(-35%)',opacity:0}]},
+  {in:[{transform:'scale(1.35)',opacity:0},{transform:'scale(1)',opacity:1}],out:[{transform:'scale(1)',opacity:1},{transform:'scale(.82)',opacity:0}]},
+  {in:[{clipPath:'inset(0 100% 0 0 round 20px)'},{clipPath:'inset(0 0 0 0 round 20px)'}],out:[{opacity:1},{opacity:.5}]},
+  {in:[{transform:'translateY(100%)'},{transform:'translateY(0)'}],out:[{transform:'translateY(0)',opacity:1},{transform:'translateY(-25%)',opacity:0}]}
+];
+const GL=['hippocampus','amygdala','cerebellum','dopamine','glycine','GABA','NMDA','AMPA','spindle','GTO','VPL','VPM','LGB','MGB','raphe','locus coeruleus','orexin','reuptake','atropine','glucagon','Parkinson','Purkinje cell','glutamate','melatonin','monosynaptic','miosis','mydriasis','flaccid','spastic','homeostasis','set point','negative feedback','positive feedback','ICF','ECF','interstitial fluid','plasma','baroreceptors','oxytocin','Thromboxane A₂','phospholipid','cholesterol','glycolipid','tight junction','mitochondria','lysosome','peroxisome','catalase','Golgi','rough ER','ribosome','microtubule','kinesin','dynein','actin','ethanol','osmolarity','isotonic','hypertonic','hypotonic','channel','transporter','Transporter','symport','antiport','SGLT1','GLUT1','GLUT2','GLUT3','GLUT4','GLUT5','Km','Vmax','competitive','Competitive','Non-competitive','GPCR','Gαs','Gαi','Gαq','Gαt','GTP','GDP','cAMP','cGMP','PKA','PKC','PDE','IP₃','DAG','PIP₂','calmodulin','troponin C','JAK','STAT','Ras','MAP kinase','Grb2','SOS','NO','ANP','BNP','RXR','RMP','Nernst','GHK','Donnan','Hyperkalemia','Hypokalemia','depolarization','hyperpolarization','repolarization','overshoot','threshold','axon hillock','myelin','node of Ranvier','local current','EPSP','IPSP','PSP','EPP','ACh','nicotinic','muscarinic','synaptotagmin','SNARE','botulinum','d-tubocurarine','physostigmine','tetrodotoxin','CNS','PNS','Dura mater','Arachnoid','Pia mater','CSF','Broca','Wernicke','striatum','thalamus','Thalamus','hypothalamus','Hypothalamus','melatonin','Purkinje','ICA','MCA','ACA','PCA','Circle of Willis','choroid plexus','arachnoid granulation','OVLT','Area postrema','BBB'];
+const NOTENZ=/^(phase|disease|release|base|increase|decrease|database|case|purchase|vase)$/i;
+const escR=t=>t.replace(/[.*+?^${}()|[\]\\]/g,'\\$&');
+const HLRX=new RegExp('(^|[^A-Za-z0-9])(?:'+
+  '(ใช้(?:ไป)?\\s?\\d*\\s?ATP)'+
+  '|(ได้\\s?\\d*\\s?(?:ATP|NADH|FADH2|GTP|CO2))'+
+  '|(\\d{2},\\s?X+Y*(?:,\\s?\\+\\d+)?)'+
+  '|((?:[A-Za-z0-9-]+ )?[A-Za-z0-9-]{3,}ase)'+
+  '|('+GL.slice().sort((a,b)=>b.length-a.length).map(escR).join('|')+')'+
+  '|(\\d+(?:[.,]\\d+)?(?:\\s?[:/×–-]\\s?\\d+(?:[.,]\\d+)?)*(?:\\s?(?:kcal\\/mol|kJ\\/mol|nm|ng\\/dL|%|°C|CFU\\/ml|ซม\\.|คู่|แท่ง|molecule|ชนิด|ขั้นตอน|วัน|ปี|พันธะ|ATP|NADH|FADH2|CO2|GTP|H\\+))?)'+
+  ')(?![A-Za-z0-9])','gi');
+const GLRX=new RegExp('(^|[^A-Za-z0-9])('+GL.slice().sort((a,b)=>b.length-a.length).map(escR).join('|')+')(?![A-Za-z0-9])','gi');
+const glo1=t=>t.replace(GLRX,(m,pre,g)=>pre+`<span class="kw">${g}</span>`);
+function hl(t){return t.replace(HLRX,(m,pre,use,gain,kar,enz,glo,num)=>{
+  if(use)return pre+`<span class="use">${use}</span>`;
+  if(gain)return pre+`<span class="gain">${gain}</span>`;
+  if(kar)return pre+`<span class="num">${kar}</span>`;
+  if(glo)return pre+`<span class="kw">${glo}</span>`;
+  if(enz){const last=enz.split(' ').pop();return NOTENZ.test(last)||/phase$/i.test(last)?pre+glo1(enz):pre+`<span class="ez">${enz}</span>`}
+  if(num)return pre+`<span class="num">${num}</span>`;
+  return m;})}
+function renderCard(s,dir){
+  card.style.setProperty('--c',s.color);
+  const lec=lecOf(s.ch),sib=SC.map((x,k)=>lecOf(x.ch)===lec?k:-1).filter(k=>k>=0),pos=sib.indexOf(cur)+1;
+  let lastC=-1,items='';sib.forEach((k,j)=>{const c=SC[k].ch;if(LEC[lec].length>1&&c!==lastC&&!SC[k].cover){items+=`<div class="grp">${CHN[c]}</div>`}lastC=SC[k].cover?-1:c;items+=`<button class="tp" data-k="${k}" aria-current="${k===cur}"><span class="sn">${SC[k].cover?'★':j}</span>${SC[k].cover?'ภาพรวมบท':SC[k].title}</button>`});
+  const subs=sib.length>1?`<div class="subs"><div class="subs-h">หัวข้อย่อยในบท ${LN[lec]} <b>${pos} / ${sib.length}</b></div><div class="subs-l">${items}</div></div>`:'';
+  card.innerHTML=`${lec>0&&lec<LN.length-1?`<div class="chap"><b style="color:${LC[lec]}">บท ${LN[lec]}</b> · ${LT[lec]}</div>`:''}${subs}<span class="tag">${s.tag}</span><h2>${s.title}</h2><p class="sub">${s.sub}</p><dl class="facts">${s.facts.map(([a,b])=>`<div class="f"><dt>${a}</dt><dd>${hl(b)}</dd></div>`).join('')}</dl><div class="legend"><span class="kw">คำสำคัญ</span><span class="ez">enzyme</span><span class="num">ตัวเลข/สัดส่วน</span><span class="use">ใช้ไป</span><span class="gain">ได้</span></div>`;
+  if(!reduce){
+    card.querySelector('h2').animate([{transform:`translateY(14px)`,opacity:0},{transform:'none',opacity:1}],{duration:500,easing:'cubic-bezier(.2,.8,.3,1)',fill:'both'});
+    card.querySelectorAll('.f').forEach((f,i)=>f.animate([{transform:'translateX(18px)',opacity:0},{transform:'none',opacity:1}],{duration:450,delay:250+i*140,easing:'ease-out',fill:'both'}));
+  }
+}
+function setPlayIcon(){[playBtn,document.getElementById('fplay')].forEach(b=>{b.innerHTML=playing?ICON_PAUSE:ICON_PLAY;b.setAttribute('aria-label',playing?'หยุดชั่วคราว':'เล่น')})}
+function show(i,dir=1){
+  i=(i+SC.length)%SC.length;cur=i;
+  const oldAnims=anims;oldAnims.forEach(a=>{try{a.pause()}catch(e){}});anims=[];
+  if(progA){progA.onfinish=null;progA.cancel()}
+  const s=SC[i],old=curEl;
+  const el=document.createElement('div');el.className='scene';
+  el.innerHTML=`<svg viewBox="0 0 800 500" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">${s.svg()}</svg>`;
+  stage.appendChild(el);curEl=el;
+  fitBanners(el);
+  const H=helpers(el,anims,i*31+7);
+  // life: blinking + glancing + ambient drift
+  el.querySelectorAll('.eyes').forEach(e=>H.A(e,[{transform:'scaleY(1)'},{transform:'scaleY(1)',offset:.92},{transform:'scaleY(.1)',offset:.96},{transform:'scaleY(1)'}],{d:2600+Math.random()*2200,t:Math.random()*1200,i:Infinity,f:'none'}));
+  el.querySelectorAll('.pupils').forEach(p=>H.A(p,[{transform:'translateX(0px)'},{transform:'translateX(1.8px)',offset:.3},{transform:'translateX(-1.8px)',offset:.7},{transform:'translateX(0px)'}],{d:4200+Math.random()*1500,t:Math.random()*2000,i:Infinity,f:'none'}));
+  el.querySelectorAll('.amb').forEach((a,k)=>H.A(a,[{transform:'translate(0px,0px)'},{transform:`translate(${(k%2?1:-1)*14}px,-18px)`}],{d:3000+k*400,i:Infinity,dir:'alternate',e:'ease-in-out',f:'none'}));
+  window.__rowT=window.__cineRows&&window.__cineRows(s.key);const n0=anims.length;s.play(H);try{window.__cineStretch&&window.__cineStretch(s,anims.slice(n0))}catch(e){}
+  if(old){
+    const t=TRANS[i%TRANS.length];
+    const kill=()=>{oldAnims.forEach(a=>{try{a.cancel()}catch(e){}});old.remove()};
+    if(reduce){kill()}else{
+      const ao=old.animate(t.out,{duration:650,easing:'cubic-bezier(.6,0,.4,1)',fill:'forwards'});ao.onfinish=kill;
+      el.animate(t.in,{duration:800,easing:'cubic-bezier(.2,.8,.2,1)',fill:'backwards'});
+    }
+  }
+  if(reduce){anims.forEach(a=>{const it=a.effect.getTiming().iterations;if(it===Infinity)a.cancel();else a.finish()})}
+  window.__dbg={finish:()=>anims.forEach(a=>{try{a.effect.getTiming().iterations===Infinity?a.cancel():a.finish()}catch(e){}})};
+  const _dur=Math.max(s.dur,(window.__cineDur&&window.__cineDur(s))||0);progA=prog.animate([{transform:'scaleX(0)'},{transform:'scaleX(1)'}],{duration:_dur,fill:'forwards'});
+  progA.onfinish=()=>{if(!playing)return;const adv=()=>{if(!playing)return;if(cur<SC.length-1)show(cur+1);else{playing=false;setPlayIcon()}};if(window.__cineHold&&window.__cineHold(adv))return;adv();};
+  if(reduce)progA.finish();
+  if(!playing&&!reduce){anims.forEach(a=>a.pause());progA.pause()}
+  renderCard(s,dir);window.__curScene={i,s,n:SC.length,playing,nx:SC[i+1]&&SC[i+1].key};try{window.dispatchEvent(new CustomEvent('scene',{detail:window.__curScene}))}catch(e){}
+  count.textContent=`ฉาก ${i+1} / ${SC.length}`;
+  [...dots.children].forEach(d=>d.setAttribute('aria-current',+d.dataset.l===lecOf(s.ch)?'true':'false'));
+  stage.setAttribute('aria-label',`ฉาก ${i+1}: ${s.title}`);
+}
+function setPlaying(p){try{window.dispatchEvent(new CustomEvent('playstate',{detail:p}))}catch(e){}
+  playing=p;setPlayIcon();
+  if(reduce)return;
+  if(p){
+    if(progA&&progA.playState==='finished'){const adv=()=>show(cur<SC.length-1?cur+1:0);if(window.__cineHold&&window.__cineHold(adv))return;adv();return}
+    anims.forEach(a=>{if(a.playState==='paused')a.play()});if(progA&&progA.playState==='paused')progA.play();
+  }else{anims.forEach(a=>{if(a.playState==='running')a.pause()});if(progA&&progA.playState==='running')progA.pause()}
+}
+card.addEventListener('click',e=>{const b=e.target.closest('.tp');if(!b)return;const k=+b.dataset.k;if(k===cur)return;if(!reduce){playing=true;setPlayIcon()}show(k,k>cur?1:-1)});
+LN.forEach((n,l)=>{const k=SC.findIndex(x=>lecOf(x.ch)===l);if(k<0)return;const cnt=SC.filter(x=>lecOf(x.ch)===l).length;const b=document.createElement('button');b.className='chap-b';b.dataset.l=l;b.style.setProperty('--lc',LC[l]);b.innerHTML=LS[l]?`<b>${n}</b> ${LS[l]} · ${cnt}`:n;b.setAttribute('aria-label',`ไปบท ${n} ${LS[l]}`);b.onclick=()=>{if(!reduce){playing=true;setPlayIcon()}show(k,k>cur?1:-1)};dots.appendChild(b)});
+document.getElementById('prev').onclick=()=>{if(!reduce){playing=true;setPlayIcon()}show(cur-1,-1)};
+document.getElementById('next').onclick=()=>{if(!reduce){playing=true;setPlayIcon()}show(cur+1,1)};
+document.getElementById('replay').onclick=()=>{if(!reduce){playing=true;setPlayIcon()}show(cur,1)};
+playBtn.onclick=()=>setPlaying(!playing);
+stage.onclick=()=>setPlaying(!playing);
+document.addEventListener('keydown',e=>{if(e.key==='ArrowRight'){e.preventDefault();document.getElementById('next').click()}else if(e.key==='ArrowLeft'){e.preventDefault();document.getElementById('prev').click()}else if(e.key===' '&&(e.target===document.body||e.target===stage)){e.preventDefault();setPlaying(!playing)}});
+let expanded=false;
+const fullIn=document.getElementById('fullIn'),fullSlot=document.getElementById('fullSlot');
+function fitFull(){
+  const W=innerWidth,H=innerHeight,rot=H>W*1.15;
+  fullIn.classList.toggle('rot',rot);
+  const aw=(rot?H:W)*.97,ah=(rot?W:H)*.97-64-(window.__subH?window.__subH():0);
+  const w=Math.max(200,Math.min(aw,ah*1.6));
+  stage.style.width=w+'px';stage.style.borderRadius='14px';
+}
+function setExpanded(on){
+  expanded=on;document.body.classList.toggle('expanded',on);
+  if(on){fullSlot.appendChild(stage);fitFull();
+    const de=document.documentElement;try{const r=de.requestFullscreen&&de.requestFullscreen();if(r&&r.catch)r.catch(()=>{})}catch(e){}
+  }else{wrap.appendChild(stage);stage.style.borderRadius='';
+    try{if(document.fullscreenElement){const r=document.exitFullscreen();if(r&&r.catch)r.catch(()=>{})}}catch(e){}
+    fit();
+  }
+}
+document.getElementById('expand').onclick=()=>setExpanded(true);
+document.getElementById('fclose').onclick=()=>setExpanded(false);
+document.getElementById('fprev').onclick=()=>document.getElementById('prev').click();
+document.getElementById('fnext').onclick=()=>document.getElementById('next').click();
+document.getElementById('fplay').onclick=()=>setPlaying(!playing);
+document.addEventListener('fullscreenchange',()=>{if(expanded)fitFull()});
+document.addEventListener('keydown',e=>{if(e.key==='Escape'&&expanded)setExpanded(false)});
+function fit(){
+  if(expanded){fitFull();return}
+  const portrait=matchMedia('(max-width:600px), (orientation:portrait)').matches;
+  if(portrait){stage.style.width='100%';return}
+  const w=wrap.clientWidth,h=wrap.clientHeight-(window.__subH?window.__subH():0);stage.style.width=Math.min(w,h*1.6)+'px';
+}
+addEventListener('resize',fit);fit();
+setPlayIcon();
+window.__pause=()=>{if(playing)setPlaying(false)};
+/* เลื่อนภาพทั้งฉากให้ตรงเวลา ms (cine-3.js เรียกเมื่อเสียงเริ่มช้าหรือสะดุด) */
+window.__syncScene=ms=>{if(reduce||!progA||!playing)return;const c=progA.currentTime;if(c==null||Math.abs(c-ms)<180||(progA.playState==='finished'&&c<=ms))return;
+  anims.concat(progA).forEach(a=>{try{const e=a.effect.getComputedTiming().endTime;if(e===Infinity||(a.playState==='finished'&&e<=ms)||(c>ms&&a!==progA&&a.effect.getTiming().delay<=a.currentTime))return; /* แถวที่โผล่แล้วไม่ย้อนกลับ */a.currentTime=Math.min(ms,e)}catch(x){}});};
+window.__replayScene=()=>{fit();show(cur,1)};
+const start=()=>{const m=/^#scene-(\d+)$/.exec(location.hash);show(m?Math.min(SC.length-1,Math.max(0,+m[1]-1)):0)};
+start();
+if(document.fonts&&document.fonts.ready)document.fonts.ready.then(()=>{if(curEl)fitBanners(curEl)});
+})();
+</script>
+<script>/* บทพากย์ · NARR.<scene>={d:ความยาว(วินาที), l:[[แถวการ์ด|null, เริ่ม, [[เริ่ม, ข้อความ],…]],…], r:[เวลาที่แถวในภาพโผล่]} · สร้างจาก src/narration/ap-mid2.txt ด้วย src/narration/build.py */
+window.NARR={
+"start":{"d":26.02,"l":[[null,0.25,[[0.25,"สวัสดีค่ะ"],[1.52,"วันนี้เราจะเดินทางเข้าไปในระบบประสาทด้วยกัน"]]],[0,4.76,[[4.76,"เริ่มจากสารสื่อประสาท กับระบบอัตโนมัติ"]]],[1,7.77,[[7.77,"ต่อด้วย reflex ที่เร็วกว่าความคิด"]]],[2,10.28,[[10.28,"การหลับและการตื่น"]]],[3,12.08,[[12.08,"แผนที่ของสมอง"]]],[4,13.91,[[13.91,"อารมณ์และแรงจูงใจ"]]],[5,15.94,[[15.94,"แล้วไปดูว่าเรารับความรู้สึกอย่างไร"]]],[6,18.76,[[18.76,"สั่งให้ร่างกายขยับอย่างไร"]]],[7,20.92,[[20.92,"ปิดท้ายด้วยการได้ยิน"]]],[8,22.84,[[22.84,"กลิ่นและรส"]]],[9,24.23,[[24.23,"และการมองเห็นค่ะ"]]]],"r":[4.76,7.77,10.28,12.08,13.91,15.94,18.76,20.92,22.84,24.23]},
+"cover1":{"d":8.02,"l":[[null,0.25,[[0.25,"บทที่ 10"],[1.28,"สารสื่อประสาท และระบบประสาทอัตโนมัติ"]]],[null,3.91,[[3.91,"เซลล์ประสาทไม่ได้แตะกันจริงๆ"],[6.05,"แล้วมันคุยกันอย่างไร"]]]]},
+"cover2":{"d":6.81,"l":[[null,0.25,[[0.25,"บทที่ 11"],[1.47,"reflex"]]],[null,2.72,[[2.72,"ทำไมมือถึงดึงกลับ"],[4.47,"ก่อนที่เราจะรู้ตัวว่าร้อน"]]]]},
+"cover3":{"d":7.22,"l":[[null,0.25,[[0.25,"บทที่ 12"],[1.61,"RAS และการนอนหลับ"]]],[null,3.32,[[3.32,"อะไรปลุกเราให้ตื่น"],[5.05,"และอะไรกดสวิตช์ให้เราหลับ"]]]]},
+"cover4":{"d":5.96,"l":[[null,0.25,[[0.25,"บทที่ 13"],[1.61,"cerebral cortex"]]],[null,3.33,[[3.33,"มาเปิดแผนที่เมืองสมองกันค่ะ"]]]]},
+"cover5":{"d":8.03,"l":[[null,0.25,[[0.25,"บทที่ 14"],[1.54,"hypothalamus และ limbic system"]]],[null,4.3,[[4.3,"ศูนย์กลางของความหิว ความกลัว"],[6.35,"และความพอใจ"]]]]},
+"cover6":{"d":6.58,"l":[[null,0.25,[[0.25,"บทที่ 15"],[1.57,"ระบบรับความรู้สึก"]]],[null,3.37,[[3.37,"จากปลายนิ้ว สัญญาณเดินทางไปถึงสมองได้อย่างไร"]]]]},
+"cover7":{"d":7.64,"l":[[null,0.25,[[0.25,"บทที่ 16"],[1.47,"ระบบสั่งการเคลื่อนไหว"]]],[null,3.54,[[3.54,"มีทั้งคนสั่ง คนเร่ง คนเบรก"],[5.66,"และโค้ชคุมจังหวะค่ะ"]]]]},
+"cover8":{"d":5.88,"l":[[null,0.25,[[0.25,"บทที่ 17"],[1.45,"การได้ยิน และการทรงตัว"]]],[null,3.64,[[3.64,"หูทำสองงานในที่เดียวค่ะ"]]]]},
+"cover9":{"d":5.57,"l":[[null,0.25,[[0.25,"บทที่ 18"],[1.58,"กลิ่นและรส"]]],[null,2.98,[[2.98,"สองความรู้สึก ที่เริ่มจากสารเคมี"]]]]},
+"cover10":{"d":5.53,"l":[[null,0.25,[[0.25,"บทที่ 19"],[1.66,"การมองเห็น"]]],[null,3.1,[[3.1,"แสงหนึ่งลำ กลายเป็นภาพได้อย่างไร"]]]]},
+"n10a":{"d":28.36,"l":[[null,0.25,[[0.25,"เซลล์ประสาทส่งข่าว"],[1.83,"เหมือนส่งของข้ามคลองค่ะ"]]],[0,3.92,[[3.92,"พอสัญญาณมาถึง แคลเซียมจะไหลเข้า"],[6.26,"ถุง vesicle ก็แตก ปล่อยสารออกมา"]]],[2,9.1,[[9.1,"ฝั่งรับมีสองแบบ"],[10.68,"แบบ ionotropic เป็นประตูที่เปิดทันที"]]],[2,13.8,[[13.8,"แบบ metabotropic ช้ากว่า"],[15.96,"เพราะต้องส่งต่อผ่าน cAMP หรือ IP₃"]]],[3,19.34,[[19.34,"จบงานแล้วต้องเก็บกวาด"],[21.17,"ดูดกลับ ย่อยทิ้ง หรือปล่อยให้ฟุ้งไป"]]],[4,23.86,[[23.86,"ส่วน autoreceptor คือเบรกฝั่งคนส่ง"],[26.46,"ไม่ให้หลั่งมากเกินค่ะ"]]]],"r":[3.92,10.68,13.8,19.34]},
+"n10b":{"d":27.93,"l":[[null,0.25,[[0.25,"ACh เป็นกุญแจดอกเดียว"],[2.44,"แต่ไขได้สองประตู"]]],[0,4.41,[[4.41,"สร้างจาก choline กับ acetyl-CoA"]]],[2,6.9,[[6.9,"ประตูแรกคือ muscarinic"],[8.71,"ถูก atropine ปิดได้"]]],[2,10.85,[[10.85,"M1 M3 M5 เพิ่ม IP₃"],[13.29,"ส่วน M2 M4 ลด cAMP"]]],[3,16.1,[[16.1,"ประตูที่สองคือ nicotinic"],[18.04,"N1 อยู่ที่กล้ามเนื้อ N2 อยู่ที่ปมประสาท"]]],[1,21.08,[[21.08,"เสร็จงานแล้ว AChE จะมาทำลาย"]]],[4,23.93,[[23.93,"จุดหลอกคือ atropine"],[25.68,"ไม่ได้ปิด nicotinic นะคะ"]]]],"r":[6.9,10.85,18.04,18.04]},
+"n10c":{"d":26.42,"l":[[null,0.25,[[0.25,"catecholamine ผลิตบนสายพานเส้นเดียวกันค่ะ"]]],[0,3.63,[[3.63,"เริ่มจาก tyrosine"],[5.24,"เปลี่ยนเป็น DOPA ขั้นนี้ช้าที่สุด จึงเป็นตัวคุมความเร็ว"]]],[2,8.96,[[8.96,"ได้ dopamine"],[10.24,"แล้วเป็น norepinephrine สุดท้ายเป็น epinephrine"]]],[1,13.43,[[13.43,"จำ receptor แบบนี้"],[15.2,"แอลฟาหนึ่งหลอดเลือดหด เบต้าหนึ่งหัวใจ เบต้าสองหลอดลมขยาย"]]],[3,19.39,[[19.39,"การหมดฤทธิ์ พึ่งการดูดกลับเป็นหลัก"],[21.59,"ไม่ใช่ MAO"]]],[4,23.21,[[23.21,"ส่วนที่เจอในปัสสาวะมากที่สุดคือ VMA ค่ะ"]]]],"r":[3.63,5.24,8.96,10.24,10.24]},
+"n10d":{"d":24.22,"l":[[null,0.25,[[0.25,"สมองมีทั้งคันเร่งและเบรกค่ะ"]]],[0,2.6,[[2.6,"dopamine มากไปทำให้เกิด psychosis"],[5.04,"น้อยไปทำให้เกิด Parkinson"]]],[1,7.33,[[7.33,"serotonin สร้างจาก tryptophan"],[9.58,"ที่ raphe nucleus"]]],[2,11.43,[[11.43,"คันเร่งหลักคือ glutamate"],[13.43,"แต่ NMDA มีแมกนีเซียมอุดอยู่ตอนพัก"]]],[3,16.36,[[16.36,"เบรกหลักคือ GABA กับ glycine"],[18.63,"ถ้า strychnine มาปิด glycine จะชักได้"]]],[4,21.6,[[21.6,"ส่วน NO เป็นแก๊ส เก็บในถุงไม่ได้ค่ะ"]]]],"r":[2.6,7.33,11.43,16.36]},
+"n10e":{"d":28.84,"l":[[null,0.25,[[0.25,"ในร่างเรามีแขกสองคน ที่นิสัยตรงข้ามกัน"]]],[0,3.55,[[3.55,"sympathetic คือสู้หรือหนี"],[5.61,"ออกจากไขสันหลังช่วงอกถึงเอว ปลายทางหลั่ง norepinephrine"]]],[1,9.53,[[9.53,"parasympathetic คือพักและย่อย"],[11.91,"ออกจากก้านสมองกับ sacral ปลายทางหลั่ง ACh"]]],[2,15.37,[[15.37,"แต่ที่ปมประสาท ทั้งคู่ใช้ ACh เหมือนกัน"],[18.31,"จับกับ N2"]]],[3,19.96,[[19.96,"ต่อมหมวกไตชั้นใน หลั่ง epinephrine แปดสิบเปอร์เซ็นต์"]]],[4,23.48,[[23.48,"และข้อยกเว้นที่ชอบออกคือต่อมเหงื่อ"],[25.95,"เป็น sympathetic แต่หลั่ง ACh ค่ะ"]]]],"r":[3.55,9.53,15.37,23.48]},
+"n10f":{"d":28.45,"l":[[null,0.25,[[0.25,"ยาหลายตัวคือการกดรีโมตของระบบอัตโนมัติค่ะ"]]],[0,3.9,[[3.9,"รูม่านตา parasympathetic ทำให้หด"],[6.42,"sympathetic ทำให้ขยาย"]]],[2,8.47,[[8.47,"atropine ปิด muscarinic"],[10.42,"neostigmine ปิดตัวทำลาย ACh เลยอยู่นานขึ้น"]]],[3,14.06,[[14.06,"salbutamol กดปุ่มเบต้าสอง หลอดลมขยาย"],[17.15,"propranolol ปิดเบต้าหนึ่ง หัวใจช้าลง"]]],[4,20.23,[[20.23,"clonidine กดแอลฟาสอง"],[22.1,"ทำให้หลั่ง norepinephrine น้อยลง"]]],[1,24.6,[[24.6,"จำไว้ว่าหัวใจ M2 คือเบรก เบต้าหนึ่งคือคันเร่งค่ะ"]]]],"r":[8.47,10.42,14.06,17.15,20.23]},
+"n11a":{"d":20.86,"l":[[null,0.25,[[0.25,"reflex คือการตอบสนอง ที่ไม่ต้องรอสมองสั่งค่ะ"]]],[0,3.73,[[3.73,"เริ่มที่ตัวรับ"],[5.01,"ส่งเข้าไขสันหลังทางด้านหลัง"]]],[1,7.38,[[7.38,"ตัวเซลล์รับความรู้สึก อยู่ที่ dorsal root ganglion"]]],[2,10.67,[[10.67,"ผ่านศูนย์รวมสัญญาณ"],[12.38,"แล้วออกทางด้านหน้า ผ่าน motor neuron แอลฟา"]]],[2,15.53,[[15.53,"ไปถึงกล้ามเนื้อที่ตอบสนอง"]]],[3,17.9,[[17.9,"ส่วนแกมมา ไปเลี้ยงเส้นใยใน spindle ค่ะ"]]]],"r":[3.73,5.01,10.67,12.38,15.53]},
+"n11b":{"d":23.35,"l":[[null,0.25,[[0.25,"กล้ามเนื้อมีเครื่องวัดสองตัวค่ะ"]]],[0,2.72,[[2.72,"spindle เหมือนไม้บรรทัด"],[4.27,"วัดความยาว ส่งทางเส้น Ia"]]],[1,6.77,[[6.77,"GTO เหมือนตาชั่ง"],[8.5,"วัดแรงตึง ส่งทางเส้น Ib"]]],[2,11.09,[[11.09,"ถ้ากระตุ้นแอลฟาอย่างเดียว"],[12.99,"กล้ามเนื้อหด แต่ spindle หย่อนจนเงียบ"]]],[3,15.58,[[15.58,"ร่างกายจึงสั่งแอลฟากับแกมมาพร้อมกัน"],[18.43,"spindle เลยยังไวอยู่"]]],[4,20.42,[[20.42,"จำให้แม่นว่า GTO ใช้ Ib นะคะ"]]]],"r":[2.72,6.77,11.09,15.58]},
+"n11c":{"d":22.76,"l":[[null,0.25,[[0.25,"มาแยก reflex สี่แบบให้ขาดกันค่ะ"]]],[0,3.02,[[3.02,"stretch reflex ยืดแล้วหด"],[4.91,"ผ่าน synapse เดียว จึงเร็วมาก"]]],[1,7.27,[[7.27,"พร้อมกันนั้น กล้ามเนื้อฝั่งตรงข้ามต้องคลาย"]]],[2,10.29,[[10.29,"Golgi tendon reflex ตึงมากแล้วคลาย"],[12.95,"เพื่อกันเอ็นฉีก"]]],[3,14.53,[[14.53,"เหยียบตะปู ขาข้างนั้นจะงอหนี"],[16.64,"คือ withdrawal reflex"]]],[4,18.58,[[18.58,"ส่วนขาอีกข้างเหยียดรับน้ำหนัก"],[20.55,"คือ crossed extensor ค่ะ"]]]],"r":[3.02,10.29,14.53,18.58]},
+"n11d":{"d":24.9,"l":[[null,0.25,[[0.25,"อาการบอกได้ว่า เสียที่หัวหน้าหรือลูกน้องค่ะ"]]],[0,3.42,[[3.42,"UMN คือหัวหน้า ถ้าเสีย เบรกจะหลุด"],[6.0,"กล้ามเนื้อเกร็ง reflex ไวเกิน และเจอ Babinski"]]],[1,9.41,[[9.41,"LMN คือสายไฟเส้นสุดท้าย ถ้าขาด"],[12.16,"กล้ามเนื้อจะอ่อน reflex หาย และลีบมาก"]]],[0,14.88,[[14.88,"เจอ clonus ให้นึกถึง UMN"]]],[1,17.28,[[17.28,"เจอกล้ามเนื้อเต้นพลิ้ว ให้นึกถึง LMN"]]],[2,20.23,[[20.23,"ส่วน spinal shock ช่วงแรก reflex จะหาย"],[22.74,"แล้วกลับมาแบบไวเกินค่ะ"]]]],"r":[3.42,9.41,14.88,17.28]},
+"n12a":{"d":22.74,"l":[[null,0.25,[[0.25,"ในก้านสมองมีนาฬิกาปลุก ชื่อว่า RAS ค่ะ"]]],[0,3.35,[[3.35,"หน้าที่คือทำให้เราตื่น และมีสมาธิ"]]],[1,6.18,[[6.18,"ถ้าเสียหายหนักจะ coma"]]],[2,8.4,[[8.4,"ทีมปลุกมีหลายคน"],[10.12,"ACh จาก basal forebrain และก้านสมอง"]]],[3,13.24,[[13.24,"norepinephrine จาก locus coeruleus"],[15.75,"serotonin จาก raphe"]]],[4,17.76,[[17.76,"histamine จาก TMN"],[19.62,"และ orexin จาก lateral hypothalamus ค่ะ"]]]],"r":[10.12,13.24,15.75,17.76,19.62]},
+"n12b":{"d":20.76,"l":[[null,0.25,[[0.25,"อ่านคลื่นสมอง จำหลักเดียวพอค่ะ"],[2.58,"ยิ่งตื่น คลื่นยิ่งถี่และเตี้ย"]]],[0,4.84,[[4.84,"beta เร็วสุด"],[6.09,"ตอนลืมตาและใช้ความคิด"]]],[1,8.25,[[8.25,"alpha ตอนหลับตาสบายๆ"]]],[2,10.76,[[10.76,"theta ช้าลงอีก"],[12.23,"เจอตอนเริ่มหลับ และในเด็ก"]]],[3,14.36,[[14.36,"delta ช้าและสูงที่สุด"],[16.13,"คือหลับลึก"]]],[4,17.48,[[17.48,"คลื่นที่วัดได้ คือผลรวมไฟฟ้าจาก dendrite ค่ะ"]]]],"r":[4.84,8.25,10.76,14.36]},
+"n12c":{"d":23.45,"l":[[null,0.25,[[0.25,"หนึ่งคืน สมองสลับไปมาระหว่างสองโหมดค่ะ"]]],[0,3.15,[[3.15,"stage สองกินเวลาครึ่งคืน"],[5.17,"มี sleep spindle กับ K complex"]]],[1,7.78,[[7.78,"หลับลึกคือช่วงซ่อมร่างกาย"],[9.92,"growth hormone จะหลั่งตอนนี้"]]],[2,11.95,[[11.95,"ส่วน REM คลื่นสมองเหมือนตื่น ตากลอกเร็ว และฝัน"]]],[3,15.09,[[15.09,"แต่กล้ามเนื้อไม่มีแรงเลย"],[16.96,"เราเลยไม่ลุกไปทำตามความฝัน"]]],[4,19.51,[[19.51,"จุดหลอกคือ นอนละเมอ"],[21.23,"เกิดใน NREM ไม่ใช่ REM ค่ะ"]]]],"r":[3.15,7.78,11.95,19.51]},
+"n12d":{"d":27.3,"l":[[null,0.25,[[0.25,"การหลับ ไม่ใช่แค่หมดแรง"],[2.13,"แต่มีคนกดสวิตช์ค่ะ"]]],[1,4.1,[[4.1,"ยิ่งตื่นนาน adenosine ยิ่งสะสม"]]],[0,6.7,[[6.7,"VLPO ก็เริ่มทำงาน"],[8.68,"หลั่ง GABA กับ galanin"]]],[0,10.75,[[10.75,"ไปปิดทีมปลุกทั้งหมด"],[12.45,"แล้วเราก็หลับ"]]],[2,13.94,[[13.94,"ใน REM ตัวที่ยังทำงานคือ ACh"],[16.25,"ส่วน norepinephrine กับ serotonin หยุด"]]],[3,18.8,[[18.8,"เวลาของร่างกายคุมโดย SCN"],[21.13,"ที่รับแสงจากตา"]]],[4,23.02,[[23.02,"ถ้าหลุดเข้า REM ทันทีตอนตื่นอยู่"],[25.35,"คือ narcolepsy ค่ะ"]]]],"r":[4.1,6.7,8.68,10.75,12.45]},
+"n12e":{"d":20.56,"l":[[null,0.25,[[0.25,"ลมชัก คือไฟฟ้าในสมองลัดวงจรค่ะ"]]],[0,3.4,[[3.4,"Grand mal ชักทั้งตัว"],[5.05,"หายใจเร็วเกินไปก็กระตุ้นได้"]]],[1,7.67,[[7.67,"absence เจอในเด็ก"],[9.1,"เหม่อไปชั่วครู่ คลื่นเป็น spike and dome"]]],[2,11.81,[[11.81,"partial ชักเฉพาะส่วน ฝั่งตรงข้าม"],[14.26,"และยังมีสติอยู่"]]],[3,16.06,[[16.06,"psychomotor มาจาก temporal lobe"],[18.24,"อารมณ์รุนแรงแล้วจำไม่ได้ค่ะ"]]]],"r":[3.4,7.67,11.81,16.06]},
+"n13a":{"d":23.88,"l":[[null,0.25,[[0.25,"สมองแบ่งเป็นเขต และแต่ละเขตมีเลขประจำค่ะ"]]],[3,3.46,[[3.46,"ด้านหน้าคือเขต 4 สั่งการเคลื่อนไหว"],[5.99,"และเขต 6 วางท่า"]]],[0,7.95,[[7.95,"ถัดมาคือ 3 1 2 รับความรู้สึก"]]],[1,10.66,[[10.66,"ด้านหลังสุดคือเขต 17 รับภาพ"],[13.03,"มาจาก LGB"]]],[2,14.88,[[14.88,"ด้านข้างคือ 41 42 รับเสียง"],[17.6,"มาจาก MGB"]]],[4,19.44,[[19.44,"ส่วนหน้าผาก เขต 9 ถึง 12"],[21.47,"คือบุคลิกภาพและความคิดค่ะ"]]]],"r":[3.46,7.95,10.66,14.88]},
+"n13b":{"d":25.9,"l":[[null,0.25,[[0.25,"ข้อสอบชอบถามกลับ"],[1.86,"ให้อาการ แล้วถามตำแหน่งค่ะ"]]],[0,4.11,[[4.11,"เขต 17 เสีย มองไม่เห็นเลย"],[6.24,"แต่ถ้าเขต 18 19 เสีย เห็นนะ แต่ไม่รู้ว่าคืออะไร"]]],[1,9.98,[[9.98,"เขต 5 7 เสีย"],[11.45,"คลำของในมือแล้วบอกไม่ได้"]]],[3,13.72,[[13.72,"fusiform เสีย จำหน้าคนไม่ได้"]]],[4,16.2,[[16.2,"เขต 4 เสียจะอ่อนแรงแบบนิ่มๆ"],[18.46,"แต่ถ้าเสียที่ corticospinal tract จะเกร็ง"]]],[2,21.52,[[21.52,"ส่วนเขต 6 เสีย คือ apraxia"],[23.62,"มีแรง แต่ทำท่าไม่ถูกค่ะ"]]]],"r":[4.11,6.24,9.98,13.72,16.2]},
+"n13c":{"d":24.61,"l":[[null,0.25,[[0.25,"ลองตามคำพูดหนึ่งคำ ผ่านสมองกันค่ะ"]]],[0,3.32,[[3.32,"หูได้ยิน เข้าที่เขต 41 42"],[6.11,"Wernicke แปลความหมาย"]]],[0,8.1,[[8.1,"Broca เรียบเรียงคำ"],[9.76,"แล้วเขต 4 สั่งปากให้ขยับ"]]],[1,12.04,[[12.04,"ถ้า Wernicke เสีย พูดคล่อง แต่ไม่รู้เรื่อง"]]],[2,14.96,[[14.96,"ถ้า Broca เสีย เข้าใจดี แต่พูดออกมายาก"]]],[3,18.14,[[18.14,"ถ้าทางเชื่อมเสีย จะเรียบเรียงผิด"]]],[4,20.52,[[20.52,"ส่วน dysarthria เป็นปัญหาของกล้ามเนื้อ"],[22.83,"ไม่ใช่ภาษาค่ะ"]]]],"r":[3.32,6.11,8.1,9.76]},
+"n13d":{"d":26.06,"l":[[null,0.25,[[0.25,"ความจำ เหมือนทางเดินในสวนค่ะ"],[2.15,"ยิ่งเดินบ่อย ทางยิ่งชัด"]]],[0,4.33,[[4.33,"ความจำที่เล่าได้ พึ่ง hippocampus"]]],[1,7.0,[[7.0,"ความจำที่ทำได้ เช่น ขี่จักรยาน"],[9.42,"อยู่ที่ striatum กับ cerebellum"]]],[2,12.19,[[12.19,"พอกระตุ้นถี่ๆ แมกนีเซียมจะหลุดจาก NMDA"],[15.13,"แคลเซียมเข้า แล้ว AMPA เพิ่มขึ้น"]]],[3,17.68,[[17.68,"ทบทวน และนอนให้พอ ความจำจะอยู่นาน"]]],[4,20.42,[[20.42,"ถ้า hippocampus เสีย จะจำเรื่องใหม่ไม่ได้"],[23.34,"เรียกว่า anterograde amnesia ค่ะ"]]]],"r":[4.33,7.0,12.19,20.42]},
+"n14a":{"d":21.12,"l":[[null,0.25,[[0.25,"hypothalamus เล็กนิดเดียว แต่คุมทั้งบ้านค่ะ"]]],[0,3.56,[[3.56,"preoptic ระบายความร้อน"],[5.47,"posterior สร้างความร้อน"]]],[1,7.5,[[7.5,"SON ทำ ADH"],[9.41,"ส่วน PVN ทำ oxytocin"]]],[2,11.7,[[11.7,"lateral คือหิว"],[13.21,"VMN คืออิ่ม"]]],[3,14.94,[[14.94,"SCN คือนาฬิกาของร่างกาย"]]],[4,17.56,[[17.56,"และ arcuate ส่งคำสั่งไปที่ anterior pituitary ค่ะ"]]]],"r":[3.56,5.47,7.5,11.7,14.94]},
+"n14b":{"d":22.11,"l":[[null,0.25,[[0.25,"เคยสงสัยไหมคะ"],[1.84,"ทำไมเป็นไข้แล้วกลับรู้สึกหนาว"]]],[0,4.36,[[4.36,"พอติดเชื้อ ร่างกายหลั่ง cytokine"]]],[1,7.15,[[7.15,"ทำให้ PGE₂ เพิ่มขึ้น"],[9.24,"แล้วไปเลื่อน set point ให้สูงขึ้น"]]],[2,11.7,[[11.7,"ร่างกายเลยคิดว่าตัวเองเย็นไป"],[14.05,"จึงสั่นเพื่อสร้างความร้อน"]]],[3,16.17,[[16.17,"ส่วนเรื่องหิว ถ้า VMN เสีย จะกินไม่หยุดจนอ้วน"]]],[4,19.52,[[19.52,"ถ้า lateral เสีย จะไม่หิวเลยค่ะ"]]]],"r":[4.36,7.15,9.24,11.7]},
+"n14c":{"d":25.21,"l":[[null,0.25,[[0.25,"สมองมีทั้งขนม และไม้เรียวค่ะ"]]],[0,2.62,[[2.62,"ศูนย์รางวัล เช่น MFB กับ nucleus accumbens"],[5.58,"ทำให้อยากทำซ้ำ"]]],[1,7.45,[[7.45,"ศูนย์ลงโทษ เช่น PAG กับ amygdala"],[9.97,"ทำให้อยากหลบ"]]],[2,11.47,[[11.47,"lateral hypothalamus แปลกหน่อย"],[13.89,"กระตุ้นเบาคือพอใจ กระตุ้นแรงคือโกรธ"]]],[3,16.9,[[16.9,"tranquilizer กดทั้งสองศูนย์"],[19.02,"คนไข้เลยสงบ"]]],[4,20.76,[[20.76,"อะไรที่ผ่านรางวัลหรือการลงโทษ"],[23.06,"เราจะจำได้ง่ายขึ้นค่ะ"]]]],"r":[2.62,7.45,11.47,16.9]},
+"n14d":{"d":22.43,"l":[[null,0.25,[[0.25,"มารู้จักทีมอารมณ์กันค่ะ"]]],[0,2.56,[[2.56,"hippocampus เก็บความจำ"]]],[1,4.9,[[4.9,"amygdala คือความกลัว"]]],[2,7.06,[[7.06,"ถ้าเสียทั้งสองข้าง จะไม่กลัวอะไรเลย"],[9.59,"เรียกว่า Klüver-Bucy"]]],[3,11.7,[[11.7,"nucleus accumbens คือรางวัล และการติดยา"]]],[4,14.66,[[14.66,"orbitofrontal คอยเบรกความก้าวร้าว"]]],[5,17.58,[[17.58,"ถ้า norepinephrine หรือ serotonin ต่ำ"],[20.21,"จะเกี่ยวกับ depression ค่ะ"]]]],"r":[2.56,4.9,11.7,14.66,17.58]},
+"n15a":{"d":25.15,"l":[[null,0.25,[[0.25,"ความรู้สึกหนึ่งอย่าง เดินทางสี่ขั้นค่ะ"]]],[0,3.14,[[3.14,"transduction เปลี่ยนสิ่งเร้าเป็นไฟฟ้า"],[5.61,"transmission ส่งต่อ"]]],[0,7.49,[[7.49,"modulation ปรับให้ดังหรือเบา"],[9.74,"perception คือรับรู้ที่สมอง"]]],[1,12.26,[[12.26,"กระตุ้นแรงขึ้น สัญญาณไม่ได้สูงขึ้น"],[14.74,"แต่ถี่ขึ้น"]]],[2,16.22,[[16.22,"receptor บางตัวตอบแค่ตอนเริ่ม บางตัวส่งตลอด"]]],[3,19.71,[[19.71,"และตัวรับแสงแปลกกว่าใคร"],[21.76,"พอเจอแสง กลับเกิด hyperpolarization ค่ะ"]]]],"r":[3.14,5.61,7.49,9.74]},
+"n15b":{"d":20.64,"l":[[null,0.25,[[0.25,"ในผิวหนังมีเซนเซอร์ห้าแบบค่ะ"]]],[0,2.72,[[2.72,"ปลายประสาทเปลือย รับความเจ็บและอุณหภูมิ"]]],[1,5.59,[[5.59,"Meissner รับการแตะเบาๆ"]]],[2,7.97,[[7.97,"Merkel รับการกดค้างไว้"]]],[3,10.3,[[10.3,"Ruffini รับการยืดของผิว"]]],[4,12.67,[[12.67,"Pacinian อยู่ลึกสุด รับแรงสั่น"]]],[5,15.08,[[15.08,"ความเจ็บมีสองจังหวะ"],[16.82,"แปลบก่อนทางเส้นเอเดลต้า แล้วปวดตื้อตามมาทางเส้นซี"]]]],"r":[2.72,5.59,7.97,10.3,12.67]},
+"n15c":{"d":27.61,"l":[[null,0.25,[[0.25,"ความรู้สึกขึ้นสมองได้สองทางค่ะ"],[2.56,"จุดต่างคือข้ามฝั่งตรงไหน"]]],[0,4.87,[[4.87,"DCML ส่งสัมผัสละเอียด"],[7.05,"ขึ้นไปก่อน แล้วค่อยข้ามที่ medulla"]]],[1,9.74,[[9.74,"spinothalamic ส่งความเจ็บและอุณหภูมิ"],[12.27,"ข้ามตั้งแต่ในไขสันหลัง"]]],[2,14.41,[[14.41,"จากร่างกายไปที่ VPL"],[16.48,"จากใบหน้าไปที่ VPM"]]],[3,18.69,[[18.69,"ถ้าไขสันหลังขาดครึ่งซีก"],[20.78,"ข้างเดียวกันเสียแรงกับสัมผัสละเอียด ฝั่งตรงข้ามไม่รู้สึกเจ็บ"]]],[4,24.52,[[24.52,"หลับตาแล้วล้ม คือ dorsal column มีปัญหาค่ะ"]]]],"r":[4.87,9.74,14.41,18.69]},
+"n15d":{"d":26.82,"l":[[null,0.25,[[0.25,"เดินชนโต๊ะแล้วลูบ ทำไมถึงหายเจ็บคะ"]]],[0,3.05,[[3.05,"เพราะการลูบวิ่งทางเส้นเอเบต้า"],[5.38,"ไปสั่ง SG ให้ปิดประตูความปวด"]]],[1,8.12,[[8.12,"ส่วนเส้นเอเดลต้ากับซี"],[9.94,"ทำตรงข้าม คือเปิดประตูให้ปวดผ่าน"]]],[2,12.85,[[12.85,"สมองก็ช่วยกดปวดได้"],[14.63,"PAG ส่งผ่าน raphe ลงมา ให้หลั่ง enkephalin"]]],[3,18.16,[[18.16,"สารส่งความปวดคือ substance P กับ glutamate"]]],[4,21.37,[[21.37,"และ referred pain คือปวดผิดที่"],[23.46,"เพราะสัญญาณจากอวัยวะกับผิวหนังมารวมสายกันค่ะ"]]]],"r":[3.05,8.12,12.85,21.37]},
+"n16a":{"d":25.56,"l":[[null,0.25,[[0.25,"คำสั่งขยับมือ วิ่งเป็นสายตรงจากสมองค่ะ"]]],[2,3.63,[[3.63,"เริ่มที่ motor cortex เขต 4"],[5.68,"โดยเขต 6 ช่วยวางท่าก่อน"]]],[0,7.96,[[7.96,"ผ่าน internal capsule"],[9.71,"ผ่าน cerebral peduncle"]]],[0,11.93,[[11.93,"มาถึง pyramid แปดสิบเปอร์เซ็นต์ข้ามฝั่ง"],[14.4,"แล้วลงไขสันหลังไปหากล้ามเนื้อ"]]],[1,17.12,[[17.12,"อีกยี่สิบเปอร์เซ็นต์ ลงมาแบบไม่ข้าม"]]],[3,19.68,[[19.68,"ส่วนหน้าและลิ้น ใช้สาย corticobulbar"]]],[4,22.37,[[22.37,"ถ้าสายนี้เสีย จะเกร็ง และเจอ Babinski ค่ะ"]]]],"r":[3.63,7.96,9.71,11.93,14.4]},
+"n16b":{"d":22.86,"l":[[null,0.25,[[0.25,"basal ganglia มีทั้งคันเร่งและเบรกค่ะ"]]],[1,3.19,[[3.19,"direct pathway คือคันเร่ง"],[5.17,"กระตุ้น thalamus ให้เราขยับ"]]],[2,7.44,[[7.44,"indirect pathway คือเบรก"]]],[3,9.61,[[9.61,"dopamine ช่วยสองต่อ"],[11.42,"เร่งทางตรง และกดทางอ้อม"]]],[4,13.8,[[13.8,"ส่วน ACh ทำตรงข้าม"],[15.68,"ถ้า ACh มากกว่า จะขยับน้อย ถ้าน้อยกว่า จะขยับมากเกิน"]]],[0,19.69,[[19.69,"ตัวรับงานของวงจรนี้คือ striatum ค่ะ"]]]],"r":[3.19,7.44,9.61,15.68,15.68]},
+"n16c":{"d":24.74,"l":[[null,0.25,[[0.25,"พอตาชั่งเอียง ก็เป็นโรคค่ะ"]]],[1,2.54,[[2.54,"substantia nigra เสื่อม dopamine ต่ำ คือ Parkinson"]]],[0,6.28,[[6.28,"สั่นตอนพัก ตัวแข็ง เคลื่อนไหวช้า และทรงตัวไม่ดี"]]],[2,9.65,[[9.65,"จึงรักษาด้วย L-dopa"]]],[3,11.65,[[11.65,"ยาจิตเวชที่ปิด D2 ก็ทำให้มีอาการคล้ายกันได้"]]],[4,15.15,[[15.15,"Huntington เสียที่ caudate กับ putamen"],[17.74,"ขยับเองแบบ chorea"]]],[5,19.65,[[19.65,"subthalamic nucleus เสีย แขนขาเหวี่ยง"],[22.18,"globus pallidus เสีย บิดช้าๆ ค่ะ"]]]],"r":[2.54,15.15,19.65,22.18]},
+"n16d":{"d":25.4,"l":[[null,0.25,[[0.25,"cerebellum คือโค้ชคุมจังหวะค่ะ"]]],[0,2.77,[[2.77,"ตรงกลางคุมลำตัว"]]],[1,4.82,[[4.82,"ถัดมาคุมแขนขา"]]],[2,6.82,[[6.82,"ด้านนอกสุดช่วยวางแผน"]]],[4,8.95,[[8.95,"ทางออกเดียวของเปลือกนอก คือ Purkinje cell"],[11.83,"และเป็นตัวยับยั้ง"]]],[5,13.67,[[13.67,"ถ้าเสีย จะเซ กะระยะผิด และสั่นตอนจะหยิบของ"]]],[3,16.86,[[16.86,"จำคู่ว่า climbing มาจาก inferior olive"],[19.48,"mossy มาจาก pons"]]],[null,21.38,[[21.38,"และเทียบกันไว้นะคะ"],[23.1,"สั่นตอนพักคือ Parkinson"]]]],"r":[2.77,4.82,6.82,8.95,13.67]},
+"n17a":{"d":24.78,"l":[[null,0.25,[[0.25,"มาตามคลื่นเสียงเข้าไปในหูกันค่ะ"]]],[0,2.93,[[2.93,"แก้วหูสั่น กระดูกสามชิ้นช่วยขยาย"],[5.46,"ดันเข้าที่ oval window"]]],[2,7.6,[[7.6,"basilar membrane สั่นตาม"],[9.5,"เสียงสูงอยู่ที่ฐาน เสียงต่ำอยู่ที่ปลาย"]]],[4,12.2,[[12.2,"ขนของ hair cell เอน โพแทสเซียมไหลเข้า"],[14.78,"แคลเซียมตามมา แล้วหลั่ง glutamate"]]],[1,17.28,[[17.28,"ที่โพแทสเซียมไหลเข้าได้"],[19.18,"เพราะ endolymph มีโพแทสเซียมสูง"]]],[3,21.8,[[21.8,"คนเราได้ยินตั้งแต่ยี่สิบ ถึงสองหมื่นเฮิรตซ์ค่ะ"]]]],"r":[2.93,5.46,7.6,12.2,14.78]},
+"n17b":{"d":25.21,"l":[[null,0.25,[[0.25,"หูเสียมีสองแบบ"],[1.74,"คือท่อตัน กับเครื่องรับเสีย"]]],[3,4.03,[[4.03,"conductive คือท่อตัน เช่น ขี้หู หรือหูชั้นกลางอักเสบ"]]],[1,7.77,[[7.77,"ทำ Weber จะดังข้างที่เสีย"],[9.86,"และ Rinne เป็นลบ"]]],[4,11.54,[[11.54,"sensorineural คือ hair cell หรือเส้นประสาทเสีย"],[14.53,"เช่น จากยา aminoglycoside"]]],[2,16.97,[[16.97,"Weber จะดังข้างที่ดี"],[18.79,"และ Rinne ยังเป็นบวก"]]],[0,20.73,[[20.73,"เสียงขึ้นสมองผ่าน inferior colliculus"],[23.14,"แล้วไปที่ MGB ค่ะ"]]]],"r":[4.03,7.77,11.54,16.97]},
+"n17c":{"d":23.8,"l":[[null,0.25,[[0.25,"หูยังเป็นเครื่องวัดระดับน้ำของร่างกายด้วยค่ะ"]]],[0,3.43,[[3.43,"เคลื่อนที่ตรงๆ ใช้ utricle กับ saccule"],[6.29,"มีผลึกหินปูนถ่วงอยู่"]]],[1,8.45,[[8.45,"หมุนตัว ใช้ semicircular canal"]]],[2,11.07,[[11.07,"พอหันหัว ตาจะสวนทางให้ภาพนิ่ง"],[13.46,"เรียกว่า VOR"]]],[3,15.17,[[15.17,"ตากระตุก ช่วงช้ามาจากหู ช่วงเร็วมาจากก้านสมอง"]]],[4,18.85,[[18.85,"ถ้าผลึกหลุดเข้าไปใน canal"],[20.92,"จะเวียนหัวเวลาขยับ คือ BPPV ค่ะ"]]]],"r":[3.43,8.45,11.07,18.85]},
+"n18a":{"d":23.43,"l":[[null,0.25,[[0.25,"กลิ่นเป็นความรู้สึกที่เริ่มจาก neuron แท้ๆ ค่ะ"]]],[0,3.49,[[3.49,"โมเลกุลกลิ่นละลายในเมือก"],[5.42,"แล้วจับ olfactory neuron"]]],[1,7.85,[[7.85,"เปิดทาง Golf เพิ่ม cAMP"],[10.32,"ทำให้โซเดียมกับแคลเซียมไหลเข้า"]]],[2,13.0,[[13.0,"synapse แรกอยู่ที่ mitral cell"]]],[3,15.36,[[15.36,"แล้วไปที่ uncus ใกล้กับศูนย์ความจำ"],[17.95,"กลิ่นเลยพาเรากลับไปวันเก่าได้"]]],[4,20.56,[[20.56,"ถ้า cribriform plate แตก จะไม่ได้กลิ่นค่ะ"]]]],"r":[3.49,7.85,10.32,13.0,15.36]},
+"n18b":{"d":22.39,"l":[[null,0.25,[[0.25,"ลิ้นรับได้ห้ารส ด้วยกลไกที่ต่างกันค่ะ"]]],[1,3.41,[[3.41,"หวานใช้ gustducin เพิ่ม cAMP"]]],[2,6.45,[[6.45,"เค็มกับเปรี้ยว ผ่าน ion channel ตรงๆ"]]],[3,9.17,[[9.17,"ขมใช้ IP₃"]]],[4,11.05,[[11.05,"umami ใช้ glutamate receptor"]]],[5,13.75,[[13.75,"แล้วส่งผ่านเส้นประสาทคู่ที่ 7 9 และ 10"],[16.43,"ไป VPM และเขต 43"]]],[0,18.9,[[18.9,"จุดหลอกคือ taste cell"],[20.55,"ไม่ใช่ neuron นะคะ"]]]],"r":[3.41,6.45,9.17,11.05,13.75]},
+"n19a":{"d":22.11,"l":[[null,0.25,[[0.25,"ตาคือกล้องที่ปรับเองได้ค่ะ"]]],[0,2.62,[[2.62,"แสงจ้า รูม่านตาหด"],[4.11,"มืด รูม่านตาขยาย"]]],[1,6.07,[[6.07,"มองใกล้ กล้ามเนื้อ ciliary หด"],[8.26,"lens จึงนูนขึ้น"]]],[2,10.01,[[10.01,"น้ำในตาไหลจากหลัง iris"],[12.01,"ผ่านรูม่านตา ออกที่ canal of Schlemm"]]],[3,14.74,[[14.74,"ถ้าระบายไม่ออก ความดันตาสูง คือต้อหิน"],[17.5,"จะเสียขอบภาพก่อน"]]],[4,19.36,[[19.36,"สายตาสั้น ภาพตกก่อนถึง retina ค่ะ"]]]],"r":[2.62,4.11,6.07,14.74]},
+"n19b":{"d":21.52,"l":[[null,0.25,[[0.25,"ข้างหลังตามีกล้องสองแบบค่ะ"]]],[0,2.71,[[2.71,"rod ใช้ตอนมืด เห็นขาวดำ"],[4.77,"และมีมากเป็นยี่สิบเท่าของ cone"]]],[1,7.32,[[7.32,"cone ใช้ตอนสว่าง เห็นสีและคมชัด"]]],[2,10.22,[[10.22,"ตรง fovea มีแต่ cone"]]],[3,12.4,[[12.4,"ที่แปลกคือ พอแสงมา โซเดียมปิด"],[14.64,"cell กลับเกิด hyperpolarization และหลั่ง glutamate น้อยลง"]]],[4,18.77,[[18.77,"ขาดวิตามินเอ จะตาบอดกลางคืนค่ะ"]]]],"r":[2.71,10.22,12.4,18.77]},
+"n19c":{"d":27.24,"l":[[null,0.25,[[0.25,"สายไฟจากตาไขว้กันที่ chiasm ค่ะ"],[2.85,"ตัดตรงไหน มืดตรงนั้น"]]],[0,4.87,[[4.87,"ตัดก่อนไขว้ คือตาบอดข้างเดียว"]]],[2,7.35,[[7.35,"กดตรงกลาง เช่น เนื้องอก pituitary"],[9.97,"จะเสียภาพด้านนอกทั้งสองข้าง"]]],[3,12.42,[[12.42,"ตัดหลังไขว้"],[13.69,"จะเสียภาพครึ่งซีกฝั่งตรงข้าม"]]],[1,16.32,[[16.32,"เพราะเส้นที่ข้ามไป มีแค่ฝั่งจมูก"]]],[4,18.91,[[18.91,"ส่วนรูม่านตาหด เข้าทางคู่ที่ 2 ออกทางคู่ที่ 3"]]],[5,22.43,[[22.43,"และเวลามองใกล้ ตาจะเบนเข้า"],[24.74,"รูม่านตาหด และ lens หนาขึ้นค่ะ"]]]],"r":[4.87,7.35,12.42,18.91]},
+"end":{"d":9.26,"l":[[null,0.25,[[0.25,"จบครบสิบบทแล้วค่ะ"],[2.14,"เก่งมากเลย"]]],[0,3.69,[[3.69,"ฉากไหนยังงง กลับมาดูซ้ำได้เสมอนะคะ"]]],[1,6.71,[[6.71,"แล้วไปลองทำข้อสอบกันต่อค่ะ"]]]],"r":[3.69,6.71]}
+};
+
+</script>
+<script>/* โหมดหนังสั้น v3 · เสียงพากย์ที่อัดไว้ (voice/<scene>.mp3 + คิวเวลาใน NARR) + ซับตรงกับเสียง + ไฮไลต์แถวการ์ด + letterbox + SFX
+   ฟัง event 'scene' / 'playstate' · __cineDur = ความยาวฉาก · __cineHold(adv) = รอพากย์จบก่อนเปลี่ยนฉาก · __cineRows(key) = เวลาที่แถวในภาพโผล่ */
+(function(){
+"use strict";
+const stage=document.getElementById('stage');if(!stage)return;
+const LS={get(k,d){try{const v=localStorage.getItem(k);return v==null?d:JSON.parse(v)}catch(e){return d}},set(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}}};
+let cfg=Object.assign({film:true,voice:true,sfx:true},LS.get('apm-cine',{}));const RATES=[1,1.15,1.3,.85];if(!RATES.includes(cfg.spd))cfg.spd=1;
+const css=`
+.cine-bar{position:absolute;left:0;right:0;height:0;background:#000;z-index:6;transition:height .7s cubic-bezier(.6,0,.2,1);pointer-events:none}
+.cine-bar.t{top:0}.cine-bar.b{bottom:0}
+.film .cine-bar.in{height:7.5%}
+.cine-sub{position:absolute;left:50%;bottom:9.5%;transform:translateX(-50%);z-index:7;max-width:86%;text-align:center;font:500 clamp(13px,2.1vw,19px)/1.45 var(--body,'IBM Plex Sans Thai',sans-serif);color:#fff;text-shadow:0 2px 6px #000,0 0 2px #000;background:rgba(5,8,22,.55);padding:6px 14px;border-radius:10px;opacity:0;transition:opacity .35s;pointer-events:none}
+.cine-sub.on{opacity:1}
+.cine-sub.out{position:relative;left:auto;bottom:auto;transform:none;box-sizing:border-box;width:100%;max-width:820px;margin:10px auto 0;height:64px;flex:none;display:grid;place-items:center;text-shadow:none;background:#0b1030;border:1px solid #2a3566;border-radius:12px;padding:4px 14px;font-size:clamp(15px,1.7vw,19px);line-height:1.4;opacity:1}
+@media (max-width:600px){.cine-sub.out{height:78px}}
+.cine-sub.out p{margin:0;opacity:0;transition:opacity .25s}.cine-sub.out.on p{opacity:1}
+.subout{display:flex;flex-direction:column;align-items:center!important;justify-content:center}
+.cine-title{position:absolute;inset:0;z-index:8;display:grid;place-items:center;pointer-events:none;opacity:0}
+.cine-title div{text-align:center;color:#fff;text-shadow:0 4px 18px rgba(0,0,0,.6)}
+.cine-title small{display:block;font:600 clamp(11px,1.5vw,14px)/1 var(--display,sans-serif);letter-spacing:.32em;text-transform:uppercase;color:var(--tc,#ffcf4a);margin-bottom:10px}
+.cine-title b{display:block;font:500 clamp(24px,5vw,48px)/1.15 var(--display,sans-serif)}
+.cine-title.show{animation:ctitle 2.1s cubic-bezier(.2,.8,.2,1) both}
+@keyframes ctitle{0%{opacity:0;transform:scale(1.08);filter:blur(6px)}18%{opacity:1;transform:scale(1);filter:none}75%{opacity:1}100%{opacity:0;transform:scale(.98)}}
+.cine-ctl{position:absolute;top:10px;right:10px;z-index:9;display:flex;gap:6px}
+.cine-ctl button{all:unset;cursor:pointer;display:grid;place-items:center;width:38px;height:38px;border-radius:12px;background:rgba(10,14,36,.62);color:#fff;border:1px solid rgba(255,255,255,.18);backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px);font-size:17px;transition:background .2s,transform .15s}
+.cine-ctl button:hover{background:rgba(10,14,36,.85)}.cine-ctl button:active{transform:scale(.92)}
+.cine-ctl button[aria-pressed=true]{background:#ffcf4a;color:#141a36;border-color:#ffcf4a}
+.cine-ctl button:focus-visible{outline:2px solid #ffcf4a;outline-offset:2px}
+.cine-ctl.in{position:static;margin-left:4px}
+.cine-ctl.in button{width:44px;height:44px;border-radius:999px;background:var(--panel,#172048);border-color:var(--line,#2a3566)}
+.cine-ctl.in button[aria-pressed=true]{background:#ffcf4a;color:#141a36;border-color:#ffcf4a}
+.cine-toast{position:absolute;top:56px;right:10px;z-index:9;max-width:260px;font:13px/1.45 var(--body,sans-serif);color:#fff;background:rgba(10,14,36,.85);padding:8px 12px;border-radius:10px;opacity:0;transition:opacity .3s;pointer-events:none}
+.cine-toast.on{opacity:1}
+.film .stage{box-shadow:0 0 0 1px #000 inset,0 30px 80px -30px #000}
+.cine-sub span{opacity:.5;transition:opacity .2s}.cine-sub span.sp{opacity:1}
+.facts .f{transition:background .3s,box-shadow .3s;border-radius:8px}
+.facts .f{position:relative}.facts .f.now{background:rgba(255,255,255,.07);box-shadow:0 0 0 7px rgba(255,255,255,.07)}.facts .f.now::before{content:'';position:absolute;left:-12px;top:0;bottom:0;width:4px;border-radius:4px;background:var(--c,#ffcf4a)}
+.cine-ctl button.spd{font:600 13px/1 var(--display,sans-serif)}
+`;
+const st=document.createElement('style');st.textContent=css;document.head.appendChild(st);
+const bt=document.createElement('div');bt.className='cine-bar t';const bb=document.createElement('div');bb.className='cine-bar b';
+const sub=document.createElement('div');sub.className='cine-sub';sub.setAttribute('aria-live','polite');
+const ttl=document.createElement('div');ttl.className='cine-title';ttl.innerHTML='<div><small></small><b></b></div>';
+const ctl=document.createElement('div');ctl.className='cine-ctl';
+ctl.innerHTML='<button type="button" data-k="film" title="โหมดหนังสั้น (letterbox + ซับ)" aria-label="โหมดหนังสั้น">🎬</button><button type="button" data-k="voice" title="เสียงพากย์" aria-label="เสียงพากย์">🔊</button><button type="button" data-k="sfx" title="เสียงประกอบ" aria-label="เสียงประกอบ">✨</button><button type="button" class="spd" data-k="spd" title="ความเร็วเสียงพากย์" aria-label="ความเร็วเสียงพากย์"></button>';
+const toast=document.createElement('div');toast.className='cine-toast';
+[bt,bb,sub,ttl,toast].forEach(e=>stage.appendChild(e));
+/* ซับอยู่ใต้ภาพเสมอ ไม่บังตัวหนังสือในภาพ (เต็มจอก็อยู่ใต้ภาพ) */
+function placeSub(){const wr=stage.parentNode;if(sub.parentNode!==wr||sub.previousSibling!==stage)wr.insertBefore(sub,stage.nextSibling);
+  document.querySelectorAll('.subout').forEach(e=>{if(e!==wr)e.classList.remove('subout')});wr.classList.add('subout');sub.classList.add('out');}
+placeSub();new MutationObserver(()=>{if(sub.parentNode!==stage.parentNode)placeSub()}).observe(document.body,{childList:true,subtree:true});
+window.__subH=()=>sub.offsetHeight+10;
+const row=document.querySelector('.controls .row');if(row){ctl.classList.add('in');const dots=row.querySelector('.dots');row.insertBefore(ctl,dots||null);}else stage.appendChild(ctl);
+let barT=0,tt=0;function note(m){toast.textContent=m;toast.classList.add('on');clearTimeout(tt);tt=setTimeout(()=>toast.classList.remove('on'),3200);}
+function paint(){document.documentElement.classList.toggle('film',!!cfg.film);ctl.querySelectorAll('button').forEach(b=>{if(b.dataset.k!=='spd')b.setAttribute('aria-pressed',String(!!cfg[b.dataset.k]));else b.textContent=cfg.spd+'×'});}
+paint();
+/* ---------- sound ---------- */
+let AC=null;function ac(){if(!AC){try{AC=new (window.AudioContext||window.webkitAudioContext)()}catch(e){}}if(AC&&AC.state==='suspended')AC.resume();return AC;}
+function whoosh(){const a=ac();if(!a||!cfg.sfx)return;const n=a.sampleRate*.6,buf=a.createBuffer(1,n,a.sampleRate),d=buf.getChannelData(0);for(let i=0;i<n;i++)d[i]=(Math.random()*2-1)*Math.pow(1-i/n,1.6);
+  const s=a.createBufferSource();s.buffer=buf;const f=a.createBiquadFilter();f.type='bandpass';f.Q.value=1.2;f.frequency.setValueAtTime(400,a.currentTime);f.frequency.exponentialRampToValueAtTime(2600,a.currentTime+.45);
+  const g=a.createGain();g.gain.setValueAtTime(0,a.currentTime);g.gain.linearRampToValueAtTime(.16,a.currentTime+.08);g.gain.exponentialRampToValueAtTime(.001,a.currentTime+.6);s.connect(f).connect(g).connect(a.destination);s.start();}
+function chime(){const a=ac();if(!a||!cfg.sfx)return;[[660,0],[990,.09],[1320,.18]].forEach(([fr,t])=>{const o=a.createOscillator(),g=a.createGain();o.type='sine';o.frequency.value=fr;const t0=a.currentTime+t+.25;g.gain.setValueAtTime(0,t0);g.gain.linearRampToValueAtTime(.07,t0+.02);g.gain.exponentialRampToValueAtTime(.001,t0+1.1);o.connect(g).connect(a.destination);o.start(t0);o.stop(t0+1.2);});}
+/* ---------- เสียงพากย์ ---------- */
+const N=window.NARR||{},LEAD=1.1;                     // วินาทีที่เว้นไว้ให้ชื่อฉากขึ้นก่อน
+const aud=new Audio();aud.preload='auto';aud.playsInline=true;try{aud.preservesPitch=aud.webkitPreservesPitch=true}catch(e){}
+const blobs=new Map(),VP={},VB={"start":[0,0,182616],"cover1":[0,182616,56616],"cover2":[0,239232,48048],"cover3":[0,287280,50904],"cover4":[0,338184,42168],"cover5":[0,380352,56616],"cover6":[0,436968,46536],"cover7":[0,483504,53928],"cover8":[0,537432,41496],"cover9":[0,578928,39480],"cover10":[0,618408,39144],"n10a":[0,657552,198912],"n10b":[0,856464,195888],"n10c":[0,1052352,185304],"n10d":[1,0,170016],"n10e":[1,170016,202272],"n10f":[1,372288,199584],"n11a":[1,571872,146496],"n11b":[1,718368,163968],"n11c":[1,882336,159768],"n11d":[1,1042104,174720],"n12a":[2,0,159600],"n12b":[2,159600,145656],"n12c":[2,305256,164472],"n12d":[2,469728,191520],"n12e":[2,661248,144312],"n13a":[2,805560,167496],"n13b":[2,973056,181776],"n13c":[3,0,172704],"n13d":[3,172704,182784],"n14a":[3,355488,148176],"n14b":[3,503664,155232],"n14c":[3,658896,176904],"n14d":[3,835800,157416],"n15a":[3,993216,176400],"n15b":[4,0,144816],"n15c":[4,144816,193704],"n15d":[4,338520,188160],"n16a":[4,526680,179256],"n16b":[4,705936,160440],"n16c":[4,866376,173544],"n16d":[4,1039920,178248],"n17a":[5,0,173880],"n17b":[5,173880,176904],"n17c":[5,350784,166992],"n18a":[5,517776,164472],"n18b":[5,682248,157248],"n19a":[5,839496,155232],"n19b":[5,994728,151032],"n19c":[6,0,191016],"end":[6,191016,65184]};
+function load(k){if(!k||!N[k])return Promise.reject(new Error('no voice'));
+  if(!blobs.has(k)){const vb=VB[k],f='v'+(vb?vb[0]:0)+'.bin.mp3';const p=(VP[f]=VP[f]||fetch(f).then(r=>{if(!r.ok)throw new Error(r.status);return r.arrayBuffer()}).catch(e=>{delete VP[f];throw e})).then(b=>b.slice(vb[1],vb[1]+vb[2])).then(b=>URL.createObjectURL(new Blob([b],{type:'audio/mpeg'})));blobs.set(k,p);
+    if(blobs.size>4){const o=blobs.keys().next().value;const q=blobs.get(o);blobs.delete(o);q.then(u=>setTimeout(()=>{if(aud.src!==u)URL.revokeObjectURL(u)},1000),()=>{});}}
+  return blobs.get(k);}
+/* นาฬิกาของฉาก: ใช้เวลาของไฟล์เสียง ถ้าไม่มีเสียงใช้เวลาจริง */
+let key='',cue=null,playing=true,sid=0,raf=0,mode='',vt=0,last=0,done=true,pending=null,blocked=false,lead=0,curL=-2,curP=-1,eatClick=false;
+const spd=()=>cfg.voice?cfg.spd:1;let spd0=1;   // ความเร็วตอนเริ่มฉาก (เวลาแถวในภาพคิดจากค่านี้)
+const keyOf=s=>s&&s.key||'';
+window.__cineDur=s=>{const c=N[keyOf(s)];if(!c||(!cfg.voice&&!cfg.film))return 0;return Math.round((c.d/spd()+LEAD+.7)*1000);};
+window.__cineRows=k=>{const c=N[k];if(!c||!c.r||(!cfg.voice&&!cfg.film))return null;return c.r.map(t=>Math.max(200,Math.round((LEAD+t/spd()-.15)*1000)));};
+window.__cineHold=adv=>{if(done||!cue)return false;pending=adv;return true;};
+/* ยืดจังหวะภาพให้ยาวเท่าเสียง (เลื่อนเวลาเริ่ม ไม่ทำให้ท่าทางช้าลง) */
+window.__cineStretch=(s,list)=>{const c=N[keyOf(s)];if(!c||(!cfg.voice&&!cfg.film))return;let m=0;const fin=[];
+  list.forEach(a=>{if(a.__fix)return;const t=a.effect.getTiming();if(t.iterations!==Infinity)m=Math.max(m,t.delay);fin.push([a,t.delay]);});
+  if(m<1500)return;const k=Math.min(4,Math.max(1,(c.d/spd()*.8+LEAD)*1000/m));if(k<1.05)return;
+  fin.forEach(([a,d])=>{if(d>900)a.effect.updateTiming({delay:900+(d-900)*k});});};
+function paintSub(i){if(i===curL)return;curL=i;curP=-1;const L=cue&&cue.l[i];
+  document.querySelectorAll('.facts .f').forEach((f,j)=>f.classList.toggle('now',!!L&&L[0]===j));
+  if(!L){sub.classList.remove('on');return;}
+  sub.innerHTML='<p></p>';L[2].forEach((p,j)=>{const e=document.createElement('span');e.textContent=(j?' ':'')+p[1];sub.firstChild.appendChild(e);});sub.classList.add('on');}
+function at(t){if(!cue)return;let i=-1;for(let j=0;j<cue.l.length;j++)if(t>=cue.l[j][1]-.05)i=j;paintSub(i);
+  if(i>=0){const P=cue.l[i][2];let p=0;for(let j=0;j<P.length;j++)if(t>=P[j][0]-.05)p=j;if(p!==curP){curP=p;[...sub.querySelectorAll('span')].forEach((e,j)=>e.classList.toggle('sp',j<=p));}}}
+function finish(){done=true;const my=sid;setTimeout(()=>{if(my!==sid)return;paintSub(-1);if(pending&&playing){const p=pending;pending=null;p();}},450);}
+function tick(ts){raf=requestAnimationFrame(tick);const dt=Math.min(.25,(ts-last)/1000);last=ts;if(!playing||!cue||done)return;
+  if(lead>0){lead-=dt;if(lead<=0)begin();return;}
+  if(mode==='wait'||mode==='audio')window.__syncScene&&window.__syncScene((LEAD+(mode==='audio'?aud.currentTime:vt)/spd0)*1000);
+  if(mode==='audio'){at(aud.currentTime);}else if(mode==='clock'){vt+=dt;at(vt);if(vt>=cue.d)finish();}}
+function begin(){const my=sid;if(!cfg.voice||blocked){mode='clock';return;}
+  mode='wait';load(key).then(u=>{if(my!==sid||mode!=='wait')return;if(aud.src!==u)aud.src=u;aud.defaultPlaybackRate=aud.playbackRate=cfg.spd;try{aud.currentTime=vt}catch(e){}
+    if(!playing){mode='audio';return;}
+    return aud.play().then(()=>{if(my!==sid){return;}mode='audio';if(!playing)aud.pause();});})
+  .catch(e=>{if(my!==sid)return;if(e&&e.name==='AbortError'){if(playing)setTimeout(()=>{if(my===sid&&mode==='wait')begin()},150);return;}
+    if(e&&e.name==='NotAllowedError'){blocked=true;note('แตะที่ภาพหนึ่งครั้งเพื่อเปิดเสียงพากย์');}else note('โหลดเสียงพากย์ไม่ได้ · แสดงเฉพาะซับ');
+    mode='clock';});}
+aud.addEventListener('ended',()=>{if(mode==='audio'&&!done){at(cue.d);finish();}});
+function reset(){sid++;pending=null;mode='';vt=0;curL=-2;curP=-1;try{aud.pause()}catch(e){}}
+addEventListener('scene',e=>{const {s,nx}=e.detail;reset();key=keyOf(s);cue=N[key]||null;playing=e.detail.playing!==false;paintSub(-1);
+  done=!cue||(!cfg.voice&&!cfg.film);lead=LEAD;spd0=spd();
+  clearTimeout(barT);[bt,bb].forEach(x=>x.classList.toggle('in',!!cfg.film));barT=setTimeout(()=>[bt,bb].forEach(x=>x.classList.remove('in')),2000); /* แถบดำขึ้นเฉพาะตอนโชว์ชื่อฉาก ไม่บังตัวหนังสือขอบภาพ */
+  if(cfg.film){ttl.style.setProperty('--tc',s.color||'#ffcf4a');ttl.querySelector('small').textContent=s.tag||'';ttl.querySelector('b').textContent=s.title||'';ttl.classList.remove('show');void ttl.offsetWidth;ttl.classList.add('show');}
+  whoosh();if(!cfg.voice&&(s.cover||/เริ่ม|จบ/.test(s.tag||'')))chime();
+  if(cfg.voice&&cue){load(key).catch(()=>{});if(nx)setTimeout(()=>{if(cfg.voice)load(nx).catch(()=>{})},3000);}});
+addEventListener('playstate',e=>{playing=!!e.detail;if(!cue||done){return;}
+  if(!playing){if(mode==='audio')aud.pause();}
+  else if(mode==='audio'){aud.play().catch(()=>{vt=aud.currentTime;mode='clock';});}});
+/* แตะครั้งแรกหลังเบราว์เซอร์บล็อกเสียง: เปิดเสียงต่อจากจุดเดิม ไม่ใช่หยุดภาพ */
+addEventListener('pointerdown',e=>{if(!blocked||!cfg.voice)return;if(e.target.closest&&e.target.closest('.cine-ctl'))return;blocked=false;toast.classList.remove('on');
+  if(stage.contains(e.target))eatClick=true;},true);
+addEventListener('click',e=>{if(eatClick){eatClick=false;e.stopPropagation();e.preventDefault();if(cue&&!done&&mode==='clock')begin();}
+  else if(cfg.voice&&!blocked&&cue&&!done&&mode==='clock'&&playing&&stage.contains(e.target)===false&&!(e.target.closest&&e.target.closest('.cine-ctl')))begin();},true);
+ctl.addEventListener('click',e=>{e.stopPropagation();const b=e.target.closest('button');if(!b)return;const k=b.dataset.k;ac();
+  if(k==='spd'){cfg.spd=RATES[(RATES.indexOf(cfg.spd)+1)%RATES.length];LS.set('apm-cine',cfg);paint();aud.defaultPlaybackRate=aud.playbackRate=cfg.spd;return;}
+  cfg[k]=!cfg[k];LS.set('apm-cine',cfg);paint();
+  if(k==='voice'){blocked=false;if(cfg.voice){note('เปิดเสียงพากย์แล้ว · iPhone ต้องปิดโหมดเงียบ');if(cue&&(done||mode==='clock')){if(done){done=false;vt=0;curL=-2;}lead=0;begin();}}
+    else if(mode==='audio'||mode==='wait'){vt=mode==='audio'?aud.currentTime:vt;try{aud.pause()}catch(err){}mode='clock';if(!cfg.film){done=true;paintSub(-1);if(pending&&playing){const p=pending;pending=null;p();}}}}
+  if(k==='film'&&!cfg.film&&!cfg.voice){done=true;paintSub(-1);}
+  if(k==='sfx'&&cfg.sfx)chime();});
+addEventListener('pagehide',()=>{try{aud.pause()}catch(e){}});
+document.addEventListener('visibilitychange',()=>{if(document.hidden&&window.__pause)window.__pause();});
+window.__cineDbg=()=>({key,mode,t:mode==='audio'?aud.currentTime:vt,line:curL,ph:curP,done,blocked,lead,paused:aud.paused});
+raf=requestAnimationFrame(t=>{last=t;tick(t)});
+if(window.__replayScene)setTimeout(window.__replayScene,30);
+})();
+
+</script>
+<script src="../rec.js"></script></body>
+</html>

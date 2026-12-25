@@ -1,0 +1,1 @@
+cd /home/claude/dh && node build.js "$1" 2>&1 | grep -v "ไฟล์$" | tail -5 && node voice.js | tail -3 && node inline.js | grep -v "gen-1" | tail -3; rm -f out/h/ap2/gen-1.js; pkill -f "http.server 8105"; (cd out && nohup python3 -m http.server 8105 >/dev/null 2>&1 &); sleep 1

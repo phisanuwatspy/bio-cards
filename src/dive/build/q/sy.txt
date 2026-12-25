@@ -1,0 +1,117 @@
+=sy05
+1|คนไขสันหลังขาดที่ C6 ยังหายใจเองได้เพราะอะไร|Phrenic nerve ออกเหนือจุดที่ขาด|ปอดหดและขยายได้เองทั้งหมด|ใช้กล้ามเนื้อท้องแทน diaphragm|vagus nerve สั่ง diaphragm แทน|C3–C5 ยังต่อกับสมอง แต่ไอไม่แรง
+1|กล้ามเนื้อใดช่วยหายใจเข้าแรงๆ ในคนหอบ|Sternocleidomastoid|Internal intercostal|Rectus abdominis|External oblique|เห็นคอบุ๋มขณะหายใจเข้า
+2|Pneumothorax แบบ tension อันตรายเพราะอะไร|ลมเข้าแล้วออกไม่ได้ กดหัวใจ|ปอดติดเชื้อลามเร็วมาก|เลือดออกในสมองตามมา|น้ำตาลในเลือดตกเร็ว|ต้องเจาะระบายทันที
+2|กฎใดอธิบายว่าถุงลมเล็กแฟบง่ายกว่าใหญ่|Laplace|Boyle|Dalton|Henry|P = 2T/r surfactant ช่วยลด T
+3|TV 500 IRV 3,000 ERV 1,200 RV 1,200 mL ค่า TLC เท่าใด|5,900 mL|4,700 mL|2,400 mL|4,200 mL|บวกทั้งสี่ค่า
+3|FRC วัดด้วยวิธีใดได้|Helium dilution|Spirometry|Peak flow meter|Pulse oximeter|หรือ body plethysmography
+4|Physiologic dead space คืออะไร|Anatomic รวมถุงลมที่ไม่มีเลือด|ลมใน trachea เท่านั้น|RV|ลมในกระเพาะ|เพิ่มขึ้นใน pulmonary embolism
+4|ความต้านทานทางเดินหายใจสูงสุดอยู่ที่ใด|Bronchi ขนาดกลาง|Alveoli|Terminal bronchiole|Trachea เท่านั้น|ท่อเล็กมีจำนวนมาก ความต้านรวมจึงต่ำ
+5|พ่น salbutamol แล้ว FEV₁ เพิ่ม 15% และ 300 mL สนับสนุนโรคใด|Asthma|Fibrosis|COPD ระยะท้าย|Pneumonia|กลับคืนได้
+5|DLCO ลดลงใน emphysema เพราะอะไร|พื้นที่แลกแก๊สหาย|หลอดลมหด|hemoglobin เพิ่ม|กล้ามเนื้ออ่อนแรง|asthma ค่ามักปกติ
+=sy06
+1|ความดัน O₂ ในถุงลมที่ระดับน้ำทะเลราวเท่าใด|100 mmHg|160 mmHg|40 mmHg|760 mmHg|อากาศแห้ง 160 แล้วเจือจางด้วยน้ำและ CO₂
+1|Hb 15 g/dL อิ่มตัว 100% พา O₂ ได้ราวเท่าใดต่อเลือด 100 mL|20 mL|5 mL|100 mL|1.34 mL|15 × 1.34
+2|Methemoglobin มี iron แบบใด|Fe³⁺|Fe²⁺|Fe⁴⁺|ไม่มี iron|จับ O₂ ไม่ได้ รักษาด้วย methylene blue
+2|รักษา CO poisoning ด้วยอะไร|O₂ 100%|CO₂ 5%|Methylene blue|Naloxone|ลด half-life ของ CO จาก 5 ชั่วโมงเหลือราว 1 ชั่วโมงครึ่ง
+2|เลือดธนาคารเก็บนาน 2,3-BPG ลด ผลคืออะไร|Curve เลื่อนซ้าย|Curve เลื่อนขวา|Hb แตกหมด|จับ CO₂ มากขึ้น|ปล่อย O₂ ยากช่วงแรก
+3|ให้ O₂ ใน COPD แล้ว CO₂ คั่งขึ้น เหตุหนึ่งคืออะไร|Haldane effect|Bohr effect|Chloride shift หยุด|ไตวาย|Hb ที่มี O₂ รับ CO₂ ได้น้อยลง
+4|ยอดปอดเทียบฐานปอดขณะยืน ข้อใดถูก|V/Q สูงกว่า|V/Q ต่ำกว่า|เลือดมากกว่า|ลมมากกว่า|เลือดลงฐานตามแรงโน้มถ่วงมากกว่าลม
+4|A–a gradient ปกติแต่ O₂ ต่ำ นึกถึงสาเหตุใด|หายใจน้อย|Pulmonary embolism|Pneumonia|Fibrosis|หรืออยู่ที่สูง ปอดเองยังดี
+5|Opioid เกินขนาดกดการหายใจโดยอะไร|ลดความไวต่อ CO₂ ที่ medulla|หดหลอดลมจนลมไม่เข้า|ทำลาย diaphragm โดยตรง|ลดจำนวน hemoglobin|แก้ด้วย naloxone
+6|Acute mountain sickness ใช้ยาใดป้องกัน|Acetazolamide|Furosemide|Salbutamol|Aspirin|ทำให้เลือดเป็นกรด กระตุ้นการหายใจ
+=sy07
+1|ชั้นใดฉีกใน Mallory–Weiss tear|Mucosa|Serosa|Muscularis ทั้งชั้น|Adventitia|หลังอาเจียนแรงๆ ทะลุทั้งชั้นคือ Boerhaave
+2|Loperamide ลดการบีบของลำไส้ผ่าน receptor ใด|μ-opioid|M₃|5-HT₄|D₂|ที่ myenteric plexus
+2|Metoclopramide เร่งกระเพาะโดยปิด receptor ใด|D₂|H₂|β₂|μ-opioid|ระวัง extrapyramidal symptoms
+3|กระเพาะว่างช้าสุดเมื่อกินอะไร|ไขมัน|น้ำเปล่า|Carbohydrate|เกลือแร่|CCK ชะลอ
+3|ศูนย์อาเจียนถูกกระตุ้นผ่าน CTZ ด้วย receptor ใดบ้าง|D₂ และ 5-HT₃|H₂ และ β₁|μ และ GABA|M₂ และ α₁|ondansetron ปิด 5-HT₃
+4|Barrett esophagus คือการเปลี่ยน cell จากอะไรเป็นอะไร|Squamous เป็น columnar|Columnar เป็น squamous|Cuboidal เป็น transitional|Squamous เป็น cuboidal|เสี่ยง adenocarcinoma
+5|ผ่าตัด duodenum ออก เสี่ยงขาดอะไร|Iron|B12|Bile salt|Vitamin K จากแบคทีเรีย|และ Ca²⁺
+5|Celiac disease ทำลายส่วนใด|Villi ของลำไส้เล็ก|Colon|กระเพาะ|หลอดอาหาร|แพ้ gluten anti-tTG บวก
+5|Crohn ต่างจาก ulcerative colitis อย่างไร|เป็นหย่อมและลึกทั้งผนัง|เริ่มที่ rectum ต่อเนื่อง|เฉพาะ mucosa|หายด้วยตัด colon|UC อยู่เฉพาะ colon
+6|ตรวจยืนยัน Hirschsprung ด้วยอะไร|Rectal biopsy|X-ray ปอด|ตรวจอุจจาระ|MRI สมอง|ไม่พบ ganglion cell
+=sy08
+1|ยาใดทดแทน prostaglandin ในกระเพาะ|Misoprostol|Omeprazole|Famotidine|Sucralfate|ห้ามในหญิงตั้งครรภ์
+1|NSAIDs ทำให้เกิดแผลเพราะลดอะไร|Prostaglandin|Histamine|Gastrin|Pepsin|เมือกและ HCO₃⁻ จึงลด
+2|Zollinger–Ellison syndrome มี hormone ใดสูง|Gastrin|Secretin|CCK|Motilin|แผลหลายที่ ดื้อยา
+2|PPI ควรกินเมื่อใด|30–60 นาทีก่อนอาหาร|หลังอาหารทันที|ก่อนนอนเท่านั้น|เมื่อปวดเท่านั้น|ปั๊มต้องกำลังทำงานจึงถูกปิด
+2|ใช้ PPI นานเสี่ยงอะไร|Mg²⁺ และ B12 ต่ำ|K⁺ สูง|น้ำตาลต่ำ|ความดันสูง|รวมทั้ง C. difficile และกระดูกหัก
+3|GIP และ GLP-1 หลั่งหลังกินแล้วทำอะไร|กระตุ้น insulin|กระตุ้นกรด|ลด insulin|เร่งกระเพาะ|เรียก incretin effect
+4|Cystic fibrosis ทำให้ย่อยไขมันไม่ได้เพราะอะไร|เมือกอุดท่อตับอ่อน|ไม่มีน้ำดี|ไม่มี villi|กรดมากเกิน|ให้ enzyme ทดแทนพร้อมอาหาร
+5|กินนมแล้วท้องอืดถ่ายเหลว เพราะขาดอะไร|Lactase|Sucrase|Lipase|Pepsin|lactose ค้าง แบคทีเรียหมัก
+5|ORS สูตร WHO มี osmolarity ราวเท่าใด|245 mOsm/L|500 mOsm/L|100 mOsm/L|900 mOsm/L|glucose 75 และ Na⁺ 75 mmol/L
+5|อุจจาระมันลอยน้ำ บอกว่าขาดการดูดซึมอะไร|ไขมัน|โปรตีน|น้ำตาล|น้ำ|ขาด vitamin A D E K ตามมา
+=sy09
+1|ตับสลาย NH₃ ไม่ได้ในตับแข็ง ทำให้เกิดอะไร|Hepatic encephalopathy|Gout|Diabetes insipidus|Anemia|ให้ lactulose ดัก NH₄⁺ ในลำไส้
+1|Hepatorenal syndrome คืออะไร|ไตวายเพราะตับวายรุนแรง|ตับวายเพราะไตวาย|นิ่วในไต|ติดเชื้อที่ไต|หลอดเลือดไตหดมาก
+2|Zone ใดเสียก่อนใน viral hepatitis|Zone 1|Zone 3|Zone 2|ทุก zone พร้อมกัน|ใกล้ portal triad
+2|Paracetamol ผู้ใหญ่ไม่ควรเกินวันละเท่าใด|4 g|1 g|8 g|10 g|ลดลงในคนดื่ม alcohol หรือโรคตับ
+3|ทารกตัวเหลืองรักษาด้วยแสงสีใด|น้ำเงิน|แดง|เขียว|UVB|เปลี่ยน bilirubin ให้ละลายน้ำโดยไม่ต้อง conjugate
+3|Crigler–Najjar type I ขาดอะไร|UGT1A1 ทั้งหมด|G6PD|ALT|ท่อน้ำดี|รุนแรงกว่า Gilbert มาก
+4|นิ่วในถุงน้ำดีที่พบบ่อยที่สุดเป็นชนิดใด|Cholesterol|Calcium oxalate|Uric acid|Struvite|เสี่ยงใน female, fat, forty, fertile
+4|Ursodeoxycholic acid ใช้ทำอะไร|ละลายนิ่ว cholesterol|เพิ่ม cholesterol|กระตุ้นกรด|ฆ่าเชื้อ|นิ่วเล็กที่ไม่มีแคลเซียม
+5|ALP สูงแต่ GGT ปกติ น่าจะมาจากอวัยวะใด|กระดูก|ตับ|หัวใจ|ไต|GGT ช่วยแยกตับกับกระดูก
+6|Esophageal varices ป้องกันเลือดออกด้วยยาใด|Propranolol|Salbutamol|Aspirin|Prednisolone|β-blocker ชนิดไม่เลือกลดเลือดเข้า portal
+6|สองสาเหตุหลักของ acute pancreatitis คือข้อใด|นิ่วและ alcohol|ไวรัสและเบาหวาน|เกลือและน้ำตาล|ยาคุมและ iron|จำ GET SMASHED
+=sy10
+1|Nephron ชนิดใดทำให้ปัสสาวะเข้มข้นได้มาก|Juxtamedullary|Cortical|ทั้งสองเท่ากัน|ไม่มีชนิดใด|loop ยาวลงลึกถึง medulla
+2|Microalbuminuria เป็นสัญญาณแรกของโรคใด|Diabetic nephropathy|นิ่ว|UTI|ต่อมลูกหมากโต|ให้ ACEI หรือ ARB ชะลอ
+3|Afferent หดทำให้ RPF และ GFR เป็นอย่างไร|ลดทั้งคู่|เพิ่มทั้งคู่|RPF ลด GFR เพิ่ม|RPF เพิ่ม GFR ลด|FF ใกล้เดิม
+3|Efferent หดปานกลาง ทำให้ filtration fraction เป็นอย่างไร|เพิ่มขึ้น|ลดลง|เท่าเดิม|เป็นศูนย์|GFR เพิ่ม RPF ลด
+4|Clearance ของ glucose ในคนปกติเท่าใด|0|125 mL/min|625 mL/min|60 mL/min|กรองแล้วดูดกลับหมด
+4|Clearance มากกว่า GFR แปลว่าสารถูกทำอะไร|หลั่งที่ท่อไต|ดูดกลับ|ไม่ถูกกรอง|ถูกทำลายในตับ|ต่ำกว่า GFR แปลว่าถูกดูดกลับ
+4|BUN : creatinine มากกว่า 20 นึกถึงอะไร|เลือดไปไตน้อย|โรคที่เนื้อไต|ท่อไตตาย|ตับวาย|prerenal ไตดูด urea กลับพร้อมน้ำ
+5|Renal artery stenosis ข้างเดียวทำให้ความดันสูงเพราะอะไร|Renin เพิ่ม|ADH ลด|Aldosterone ลด|EPO ลด|ไตคิดว่าเลือดน้อย
+6|เด็กบวม โปรตีนรั่วมาก ตอบสนองดีต่อ steroid คือโรคใด|Minimal change disease|PSGN|IgA nephropathy|Diabetic nephropathy|podocyte แบนลง
+6|ปัสสาวะสีโค้กหลังเจ็บคอ 2 สัปดาห์ คือโรคใด|PSGN|IgA nephropathy|นิ่ว|UTI|C3 ต่ำ ส่วน IgA เกิดใน 1–3 วัน
+=sy11
+1|ปัสสาวะมีน้ำตาลแต่น้ำตาลในเลือดปกติ เกิดจากอะไร|SGLT2 ผิดปกติ|Insulin ขาด|ADH ขาด|GFR สูง|renal glycosuria
+1|Fanconi syndrome เสียหน้าที่ส่วนใด|PCT|Loop of Henle|DCT|Collecting duct|glucose, amino acid, phosphate, HCO₃⁻ รั่ว
+2|Furosemide เร็วเกินทาง IV เสี่ยงอะไร|หูหนวก|ตาบอด|ผมร่วง|ฟันเหลือง|ระวังคู่ aminoglycoside
+2|Furosemide มีผลต่อ Ca²⁺ อย่างไร|ขับออกมากขึ้น|เก็บไว้|ไม่เปลี่ยน|เปลี่ยนเป็น Mg²⁺|loop loses calcium จึงใช้แก้ Ca²⁺ สูง
+2|Bartter syndrome เหมือนกินยาใดตลอด|Loop diuretic|Thiazide|Spironolactone|Mannitol|Gitelman เหมือน thiazide
+3|Thiazide มีผลข้างเคียงชุดใด|น้ำตาล ไขมัน กรดยูริก Ca²⁺ สูง|K⁺ และ Mg²⁺ สูงพร้อมกัน|หูหนวกและไตเป็นพิษ|Ca²⁺ ต่ำและน้ำตาลต่ำ|จำ hyperGLUC
+3|Amiloride ปิดอะไรโดยตรง|ENaC|NCC|NKCC2|Aldosterone receptor|ใช้ใน DI จาก lithium ได้
+4|Tolvaptan ออกฤทธิ์อย่างไร|ปิด V₂ receptor|กระตุ้น V₂|ปิด ENaC|กระตุ้น renin|ขับน้ำอย่างเดียว ใช้ใน SIADH
+4|Alcohol ทำให้ปัสสาวะบ่อยเพราะอะไร|ยับยั้ง ADH|เพิ่ม aldosterone|ยับยั้ง NKCC2|เพิ่ม GFR 2 เท่า|จึงขาดน้ำตอนเช้า
+5|Water deprivation test แยกอะไร|DI กับดื่มน้ำมากเอง|เบาหวานกับ DI|นิ่วกับ UTI|SIADH กับ Addison|คนดื่มมากเองปัสสาวะเข้มขึ้นได้
+5|ยาใดทำให้เกิด SIADH ได้บ่อย|Carbamazepine|Lithium|Amoxicillin|Omeprazole ทุกราย|SSRI ก็เช่นกัน
+=sy12
+2|pH 7.30 CO₂ 60 HCO₃⁻ 29 คือภาวะใด|Respiratory acidosis|Metabolic acidosis|Respiratory alkalosis|Metabolic alkalosis|CO₂ เป็นตัวการ HCO₃⁻ ขึ้นมาช่วย
+2|pH 7.50 CO₂ 48 HCO₃⁻ 36 คือภาวะใด|Metabolic alkalosis|Respiratory alkalosis|Metabolic acidosis|Respiratory acidosis|CO₂ สูงเพราะหายใจช้าลงมาช่วย
+2|HCO₃⁻ 12 ใน metabolic acidosis คาดว่า CO₂ ควรเท่าใด|26 ± 2|40 ± 2|12 ± 2|34 ± 2|1.5 × 12 + 8
+2|pH 7.40 แต่ CO₂ 60 และ HCO₃⁻ 36 แปลว่าอะไร|ผิดปกติสองอย่างหักล้างกัน|ปกติ|ชดเชยสมบูรณ์แล้ว|วัดผิดแน่นอน|การชดเชยไม่พา pH กลับมาปกติพอดี
+3|Aspirin เกินขนาดในผู้ใหญ่ทำให้เลือดเป็นแบบใด|Respiratory alkalosis ร่วม metabolic acidosis|Metabolic alkalosis อย่างเดียว|Respiratory acidosis|ไม่เปลี่ยน|กระตุ้นศูนย์หายใจและเป็นกรดเอง
+4|Na⁺ 140 Cl⁻ 100 HCO₃⁻ 10 anion gap เท่าใด|30|20|10|50|140 − 110
+4|กิน methanol รักษาด้วยอะไร|Fomepizole|Naloxone|Flumazenil|Atropine|ปิด alcohol dehydrogenase
+4|Metformin ในไตวายเสี่ยงอะไร|Lactic acidosis|Ketoacidosis|Metabolic alkalosis|RTA|gap สูง
+5|K⁺ 6.8 ECG ผิดปกติ ลำดับการรักษาแรกคืออะไร|Calcium gluconate|Insulin กับ glucose|Furosemide|ฟอกไต|กันหัวใจก่อน แล้วค่อยพา K⁺ เข้า cell
+5|ให้ insulin ลด K⁺ ต้องให้อะไรคู่|Glucose|KCl|NaHCO₃ เสมอ|Mg²⁺|กันน้ำตาลต่ำ
+5|K⁺ ต่ำแก้ไม่ขึ้น ควรตรวจอะไร|Mg²⁺|Cl⁻|Uric acid|Fe²⁺|Mg²⁺ ต่ำทำให้ไตเสีย K⁺ ตลอด
+6|Na⁺ ต่ำเรื้อรัง แก้ได้ไม่เกินเท่าใดใน 24 ชั่วโมง|8–10 mmol/L|20 mmol/L|1 mmol/L|40 mmol/L|กัน osmotic demyelination
+6|ผู้ป่วยชักจาก Na⁺ ต่ำให้น้ำเกลือใด|3% NaCl|0.45% NaCl|D5W|Ringer lactate|ให้ทีละน้อยแล้วเช็กซ้ำ
+=sy13
+1|Androgen-binding protein หลั่งจาก cell ใด|Sertoli|Leydig|Spermatogonium|Epithelium ของ prostate|FSH กระตุ้น
+1|Testosterone ในท่อสร้างอสุจิสูงกว่าในเลือดเพราะอะไร|Leydig อยู่ติดและมี ABP|เลือดในอัณฑะไหลช้ากว่า|ไตขับ testosterone เร็ว|prostate สร้างส่งกลับมา|ฉีดจากนอกจึงทดแทนไม่ได้
+2|Klinefelter syndrome มี karyotype ใด|47,XXY|45,X|47,XYY|46,XX|FSH, LH สูง testosterone ต่ำ
+2|ให้ GnRH agonist แบบต่อเนื่องแล้วเกิดอะไร|LH และ FSH ลดลง|LH และ FSH เพิ่มตลอด|ไม่มีผล|Prolactin เพิ่ม|leuprolide ใช้ในมะเร็งต่อมลูกหมาก
+2|ทารกชายสร้างอวัยวะเพศภายนอกต้องใช้ hormone ใด|DHT|AMH|Estrogen|Progesterone|ขาด 5α-reductase จึงดูคล้ายหญิงตอนเกิด
+3|Anti-Müllerian hormone จาก Sertoli ทำอะไร|กันการเกิดมดลูก|สร้างอสุจิ|เพิ่มกล้ามเนื้อ|กระตุ้น prostate|testosterone ดูแล Wolffian duct
+4|การสร้างอสุจิใช้เวลาราวเท่าใด|74 วัน|14 วัน|7 วัน|280 วัน|หยุดปัจจัยเสี่ยงแล้วต้องรอราว 3 เดือน
+4|Erection ใช้ประสาทใด|Parasympathetic|Sympathetic|Somatic เท่านั้น|Phrenic|ejaculation ใช้ sympathetic จำ Point and Shoot
+6|Tamsulosin เลือก receptor ใด|α₁A|α₂|β₁|M₃|คลายกล้ามเนื้อเรียบที่ prostate ความดันตกน้อย
+6|Finasteride ทำให้ค่า PSA เป็นอย่างไร|ลดลงราวครึ่งหนึ่ง|เพิ่ม 2 เท่า|ไม่เปลี่ยน|เป็นศูนย์|ต้องคูณ 2 ก่อนแปลผล
+=sy14
+1|เยื่อบุมดลูกชั้นใดหลุดเป็นประจำเดือน|Functional layer|Basal layer|Myometrium|Serosa|basal layer สร้างใหม่
+2|รอบเดือน 32 วัน ไข่ตกราววันที่เท่าใด|18|14|16|21|32 − 14
+2|อุณหภูมิร่างกายสูงขึ้นหลังไข่ตกเพราะอะไร|Progesterone|Estrogen|FSH|Oxytocin|เพิ่มราว 0.3–0.5 °C
+2|ไข่ตกตอนอยู่ในระยะใดของ meiosis|Metaphase II|Prophase I|Metaphase I|Telophase II|จบ meiosis II เมื่อปฏิสนธิ
+3|PCOS มีลักษณะ hormone ใด|LH สูงเทียบ FSH และ androgen สูง|FSH สูงมาก และ estrogen ต่ำ|Prolactin ต่ำ และ cortisol ต่ำ|TSH สูง และ T4 ต่ำ|ไข่ไม่ตก ดื้อ insulin
+4|Ectopic pregnancy พบบ่อยที่ใด|Ampulla ของท่อนำไข่|รังไข่|ปากมดลูก|ช่องท้อง|ปวดท้อง เลือดออก hCG ขึ้นช้า
+4|กรดโฟลิกควรเริ่มเมื่อใดเพื่อกัน neural tube defect|ก่อนตั้งครรภ์อย่างน้อย 1 เดือน|ตั้งแต่เดือนที่ 5 ของการตั้งครรภ์|หลังคลอดทันทีจนครบ 1 เดือน|เมื่อเริ่มมีอาการแพ้ท้อง|ท่อประสาทปิดใน 4 สัปดาห์แรก
+4|Hormone ใดจากรกทำให้แม่ดื้อ insulin|Human placental lactogen|Human chorionic gonadotropin|Oxytocin จากรก|Relaxin จาก corpus luteum|เบาหวานขณะตั้งครรภ์
+5|Magnesium sulfate ใช้ในหญิงตั้งครรภ์เพื่ออะไร|กันชักใน preeclampsia|ลดน้ำตาลในเลือดแม่|กระตุ้นน้ำนมหลังคลอด|เร่งคลอดเมื่อครบกำหนด|พิษคือ reflex หาย แก้ด้วย calcium gluconate
+5|Bromocriptine หยุดน้ำนมเพราะอะไร|เลียนแบบ dopamine|ปิด oxytocin|เพิ่ม TRH|เพิ่ม estrogen|dopamine เบรก prolactin
+6|Levonorgestrel คุมฉุกเฉินควรกินภายในเวลาใด|72 ชั่วโมง|7 วัน|14 วัน|1 เดือน|ยิ่งเร็วยิ่งดี กลไกหลักคือเลื่อนไข่ตก
+6|ผู้หญิงอายุเกิน 35 ที่สูบบุหรี่ไม่ควรใช้ยาคุมแบบใด|Estrogen ร่วม progestin|Progestin อย่างเดียว|ห่วงทองแดง|ถุงยาง|เสี่ยงลิ่มเลือดและ stroke

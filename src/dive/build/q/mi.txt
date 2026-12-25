@@ -1,0 +1,154 @@
+=mi01
+1|สีสุดท้ายที่ย้อม Gram-negative ให้เห็นเป็นสีแดงชมพูคือข้อใด|Safranin|Crystal violet|Iodine|Malachite green|alcohol ล้างสีม่วงออก แล้ว safranin ย้อมทับ
+1|Teichoic acid พบในเชื้อกลุ่มใด|Gram-positive|Gram-negative|Mycoplasma|Chlamydia|ช่วยเกาะและกระตุ้นภูมิคุ้มกัน
+1|Quellung reaction ใช้ดูโครงสร้างใด|Capsule|Flagella|Spore|Ribosome|capsule บวมเมื่อเจอ antibody ใช้แยก S. pneumoniae
+1|ช่อง periplasmic space ของ Gram-negative มักมีอะไรที่ทำให้ดื้อยา|β-lactamase|Mycolic acid|Teichoic acid|Dipicolinic acid|ยาถูกทำลายก่อนถึงเป้า
+2|Spore ฆ่าไม่ตายด้วยวิธีใด|Alcohol 70%|Autoclave 121 °C|Glutaraldehyde แช่นาน|รังสี gamma|จึงต้องล้างมือด้วยสบู่เมื่อเจอ C. difficile
+2|Mycoplasma มีสารใดในเยื่อหุ้มที่แบคทีเรียอื่นไม่มี|Sterol|LPS|Teichoic acid|Mycolic acid|เอามาจาก host ช่วยให้เยื่อหุ้มแข็งแรงแทนผนัง
+3|Vancomycin จับกับส่วนใดของผนัง|D-Ala-D-Ala|Lipid A|PBP2a|Ribosome 50S|เชื้อดื้อเปลี่ยนปลายเป็น D-Ala-D-Lac
+3|Aminoglycoside ออกฤทธิ์ที่หน่วยใด|30S|50S|40S|60S|macrolide และ clindamycin อยู่ที่ 50S
+=mi02
+1|เชื้อ 10³ cell โตเป็น 8 × 10³ ใน 90 นาที generation time เท่าใด|30 นาที|45 นาที|15 นาที|90 นาที|8 = 2³ คือ 3 รอบ
+1|ช่วงใดที่เริ่มสร้าง spore และ toxin รองมาก|Stationary|Lag|ต้น log|ก่อน lag|อาหารหมด ของเสียสะสม
+2|Transposon คืออะไร|ท่อน DNA ที่ย้ายตำแหน่งได้|Virus ของแบคทีเรีย|RNA ที่ไม่แปลรหัส|Enzyme ตัด DNA|พา gene ดื้อยากระโดดจาก chromosome ไป plasmid
+2|Blood agar แบบ β-hemolysis เห็นอย่างไร|ใสรอบ colony|เขียวรอบ colony|ไม่เปลี่ยน|ดำรอบ colony|แตกหมด ส่วน α แตกบางส่วนเป็นเขียว
+2|อาหารใดใช้เลือก N. gonorrhoeae จากเชื้อปนเปื้อน|Thayer–Martin agar|MacConkey agar|Sabouraud agar|Mannitol salt agar|chocolate agar ที่ใส่ antibiotic
+3|เชื้อใดเป็น microaerophile|Helicobacter pylori|Clostridium tetani|Pseudomonas aeruginosa|Mycobacterium tuberculosis|ต้องการ O₂ น้อยๆ Campylobacter ก็เช่นกัน
+3|Enzyme ใดที่ obligate anaerobe ขาด จึงทน O₂ ไม่ได้|Superoxide dismutase|Lactase|Urease|Coagulase|กำจัด superoxide ไม่ได้ มักขาด catalase ด้วย
+3|เชื้อที่ชอบเย็นและโตในตู้เย็นเรียกว่าอะไร|Psychrophile|Thermophile|Halophile|Acidophile|ส่วนเชื้อก่อโรคส่วนใหญ่เป็น mesophile
+=mi03
+1|Coagulase-negative ที่เกาะสายสวนและลิ้นหัวใจเทียมคือเชื้อใด|S. epidermidis|S. aureus|S. pyogenes|E. faecalis|สร้าง biofilm
+1|เด็กผิวลอกทั้งตัวจาก exfoliative toxin เกิดจากเชื้อใด|S. aureus|S. agalactiae|S. pneumoniae|B. anthracis|staphylococcal scalded skin syndrome
+1|Streptococcus group B สำคัญในใคร|ทารกแรกเกิด|นักกีฬา|วัยรุ่น|คนปลูกข้าว|ติดจากช่องคลอดแม่ ให้ penicillin ตอนคลอด
+1|ยารักษา MRSA ปอดอักเสบที่ใช้ได้ดีคือข้อใด|Linezolid|Daptomycin|Cefazolin|Dicloxacillin|daptomycin ถูก surfactant ทำลาย จึงใช้กับปอดไม่ได้
+2|C. perfringens ทำให้เกิดโรคใด|Gas gangrene|Tetanus|Anthrax|Diphtheria|alpha toxin ทำลายเยื่อหุ้ม cell
+2|การรักษา C. difficile ตัวแรกในปัจจุบันคือข้อใด|Fidaxomicin หรือ vancomycin แบบกิน|Vancomycin แบบฉีด|Clindamycin|Ceftriaxone|ยาต้องอยู่ในลำไส้ จึงให้แบบกิน
+2|ทารกไม่ควรกินน้ำผึ้งเพราะเสี่ยงอะไร|Botulism|Tetanus|Listeriosis|Salmonellosis|spore งอกในลำไส้ทารก
+3|Enterococcus ทนต่อสิ่งใดจนใช้แยกจาก Streptococcus|6.5% NaCl และ bile|Optochin|Bacitracin|Alcohol|พบใน UTI และ endocarditis
+3|Medusa head colony พบในเชื้อใด|B. anthracis|B. cereus|C. tetani|Listeria|ขอบ colony หยิกเหมือนผม
+=mi04
+1|Gonorrhea รักษาด้วยยาใดเป็นหลัก|Ceftriaxone|Penicillin V|Metronidazole|Fluconazole|มักให้ doxycycline ร่วมถ้ายังไม่ตัด chlamydia
+1|ผู้สัมผัสใกล้ชิดผู้ป่วย meningococcal meningitis ควรได้ยาใดป้องกัน|Rifampicin หรือ ciprofloxacin|Amoxicillin หรือ cefalexin|Acyclovir หรือ oseltamivir|Fluconazole หรือ nystatin|กำจัดเชื้อในคอหอย
+1|K1 capsule ของ E. coli สัมพันธ์กับโรคใด|Meningitis ในทารก|ท้องเสียนักเดินทาง|UTI|Pneumonia|ช่วยให้หลบภูมิและผ่าน BBB
+2|ท้องเสียเป็นมูกเลือด ใช้เชื้อน้อยก็ติดได้ คือเชื้อใด|Shigella|V. cholerae|ETEC|H. pylori|ทนกรดในกระเพาะ
+2|EHEC ไม่ควรให้ antibiotic เพราะอะไร|เสี่ยง HUS มากขึ้น|เชื้อดื้อทุกตัว|ยาไม่ถึงลำไส้|ทำให้ท้องผูก|เชื้อปล่อย Shiga toxin เพิ่ม
+2|สูตรกำจัด H. pylori ต้องมียากลุ่มใดเสมอ|PPI|Steroid|NSAIDs|Antihistamine|ร่วมกับ antibiotic อย่างน้อย 2 ตัว
+2|P. aeruginosa ควรใช้ยาใด|Piperacillin/tazobactam|Ceftriaxone|Ertapenem|Amoxicillin|ertapenem และ ceftriaxone ไม่คลุมเชื้อนี้
+3|ปอดอักเสบหลังพักโรงแรมที่มีแอร์ระบบน้ำ นึกถึงเชื้อใด|Legionella|Klebsiella|Mycoplasma|Bordetella|ตรวจ antigen ในปัสสาวะ รักษาด้วย azithromycin หรือ levofloxacin
+3|ไอเป็นชุดแล้วมีเสียงวู้ป เกิดจากเชื้อใด|Bordetella pertussis|Haemophilus influenzae|Moraxella|Legionella|toxin ทำให้ lymphocyte ในเลือดสูง
+=mi05
+1|กลไกของ isoniazid คือข้อใด|ยับยั้งการสร้าง mycolic acid|ยับยั้ง RNA polymerase|ยับยั้ง 30S|ยับยั้ง folate|ต้องถูก KatG ของเชื้อปลุกก่อน
+1|Rifampicin ออกฤทธิ์ที่ใด|RNA polymerase|DNA gyrase|Ribosome 50S|Cell wall|ปัสสาวะส้มและเหนี่ยวนำ CYP
+1|สูตรมาตรฐาน TB ปอดรายใหม่คือข้อใด|2HRZE / 4HR|6HR|2HR / 4HRZE|9HRZE|2 เดือนแรก 4 ตัว ต่อด้วย 4 เดือน 2 ตัว
+1|MDR-TB หมายถึงดื้อยาคู่ใด|Isoniazid และ rifampicin|Ethambutol และ pyrazinamide|Streptomycin และ ethambutol|ทุกตัวที่มี|สองตัวนี้แรงที่สุด
+2|หลังฉีด penicillin รักษา syphilis แล้วมีไข้หนาวสั่นใน 24 ชั่วโมง คืออะไร|Jarisch–Herxheimer reaction|Anaphylaxis|Serum sickness|ดื้อยา|เกิดจากเชื้อตายพร้อมกัน ไม่ใช่แพ้ยา
+2|ผื่นวงเป้าขยายออกหลังเห็บกัดคือโรคใด|Lyme disease|Scrub typhus|Leptospirosis|Syphilis|erythema migrans
+3|Mycoplasma pneumoniae ควรรักษาด้วยยาใด|Azithromycin|Amoxicillin|Cefalexin|Vancomycin|ไม่มีผนัง cell จึงต้องใช้ยาที่ยับยั้งโปรตีน
+3|Trachoma ที่ทำให้ตาบอดเกิดจากเชื้อใด|Chlamydia trachomatis|Treponema pallidum|Coxiella|Leptospira|serotype A–C
+=mi06
+1|Virus ที่มี envelope เทียบกับไม่มี ข้อใดถูก|ตายง่ายกว่าเมื่อโดนสบู่|ทนกรดในกระเพาะดีกว่า|อยู่บนพื้นผิวได้นานกว่า|ไม่มี capsid|norovirus ไม่มี envelope จึงต้องใช้ bleach
+1|Virus RNA สายลบต้องพา enzyme ใดมาเอง|RNA-dependent RNA polymerase|Reverse transcriptase|DNA polymerase|Integrase|cell คนไม่มี enzyme นี้
+2|Baloxavir ยับยั้งอะไรของ influenza|Cap-dependent endonuclease|Neuraminidase|M2 channel|Hemagglutinin|กินครั้งเดียว
+2|Oseltamivir ได้ผลดีที่สุดเมื่อเริ่มภายในเวลาใด|48 ชั่วโมง|7 วัน|5 วัน|2 สัปดาห์|ไวรัสเพิ่มจำนวนมากในช่วงแรก
+2|AIDS วินิจฉัยเมื่อ CD4 ต่ำกว่าเท่าใด|200 cell/µL|500 cell/µL|800 cell/µL|1,000 cell/µL|หรือมีโรคฉวยโอกาสที่กำหนด
+3|ช่วง window period ของ HBV ค่าใดบวกเพียงตัวเดียว|Anti-HBc IgM|HBsAg|Anti-HBs|HBeAg|HBsAg หายไปแล้วแต่ anti-HBs ยังไม่ขึ้น
+3|HEV อันตรายมากในคนกลุ่มใด|หญิงตั้งครรภ์|เด็กชายวัยเรียน|นักกีฬา|ผู้สูบบุหรี่|เสี่ยงตับวายเฉียบพลัน
+3|ผู้ป่วยไข้เลือดออกควรเลี่ยงยาใด|Ibuprofen|Paracetamol|ORS|Vitamin C|NSAIDs และ aspirin ทำให้เลือดออกง่าย
+=mi16
+1|ยารักษา CMV ในผู้ภูมิต่ำคือข้อใด|Ganciclovir|Acyclovir|Oseltamivir|Ribavirin|ต้องถูกเติม phosphate โดย UL97 พิษคือกดไขกระดูก
+1|ให้ amoxicillin ในผู้ป่วย EBV แล้วมักเกิดอะไร|ผื่นทั้งตัว|ตับวาย|หูหนวก|ชัก|ไม่ใช่การแพ้ penicillin จริง
+1|Bell palsy และ encephalitis ที่ temporal lobe สัมพันธ์กับไวรัสใด|HSV-1|VZV|EBV|HHV-8|รักษา encephalitis ด้วย acyclovir IV
+2|เด็กแก้มแดงเหมือนถูกตบ เกิดจากไวรัสใด|Parvovirus B19|Measles|Rubella|HHV-6|ทำให้ aplastic crisis ในคน thalassemia ได้
+2|Vitamin ใดให้เสริมในเด็กที่เป็นหัดเพื่อลดภาวะแทรกซ้อน|Vitamin A|Vitamin C|Vitamin K|Vitamin B1|ลดตาบอดและการตาย
+2|Mumps แทรกซ้อนในชายวัยรุ่นที่พบบ่อยคือข้อใด|Orchitis|Myocarditis|Nephritis|Hepatitis|ต่อมน้ำลาย parotid บวมก่อน
+3|Nirmatrelvir ให้คู่ ritonavir เพื่ออะไร|เพิ่มระดับ nirmatrelvir|ยับยั้งไวรัสอีกจุด|ลดไข้|กันดื้อยา|ritonavir ยับยั้ง CYP3A4 จึงต้องเช็ก interaction
+3|หลังถูกสุนัขกัดควรทำอะไรก่อน|ล้างแผลด้วยสบู่และน้ำ 15 นาที|รอดูอาการสุนัข 10 วัน|เย็บปิดแผลทันที|กิน antibiotic อย่างเดียว|แล้วรีบรับวัคซีน แผลเสี่ยงสูงให้ RIG ด้วย
+3|HPV vaccine ป้องกันอะไร|มะเร็งปากมดลูก|มะเร็งเต้านม|มะเร็งรังไข่|เยื่อบุมดลูกหนา|E6 ทำลาย p53 E7 ทำลาย Rb
+=mi07
+1|Terbinafine ยับยั้ง enzyme ใด|Squalene epoxidase|14α-demethylase|β-glucan synthase|Tubulin|ใช้กับเชื้อราที่เล็บ
+1|Amphotericin B ต้องติดตามอะไร|ไตและ K⁺ Mg²⁺|สายตา|การได้ยิน|น้ำตาล|รูปแบบ liposomal ลดพิษไต
+1|Griseofulvin ยับยั้งการแบ่งตัวของราที่ใด|Microtubule|Ergosterol|Chitin|DNA gyrase|สะสมใน keratin ดูดซึมดีกับไขมัน
+1|Flucytosine มักให้คู่กับยาใดรักษา cryptococcal meningitis|Amphotericin B|Terbinafine|Nystatin|Clotrimazole|ให้ตัวเดียวแล้วดื้อเร็ว
+2|Chloroquine ออกฤทธิ์ต่อ malaria อย่างไร|กันการเปลี่ยน heme เป็น hemozoin|ยับยั้งการสร้าง folate ของเชื้อ|ทำลาย hypnozoite ในตับ|ปิด Na⁺ channel ของเชื้อ|heme ที่ค้างเป็นพิษต่อเชื้อ
+2|Blackwater fever และ cerebral malaria สัมพันธ์กับชนิดใด|P. falciparum|P. vivax|P. ovale|P. malariae|เม็ดเลือดแดงติดผนังหลอดเลือดสมอง
+2|Giardia ทำให้ถ่ายเป็นแบบใด|ไขมันลอย เหม็น|มูกเลือด|น้ำซาวข้าว|สีดำ|รักษาด้วย metronidazole หรือ tinidazole
+3|คันก้นตอนกลางคืนในเด็ก ตรวจด้วยเทปใส พบพยาธิใด|Enterobius|Ascaris|Trichuris|Taenia|รักษาทั้งบ้านและซ้ำใน 2 สัปดาห์
+3|กินหมูดิบแล้วมีไข้ ตาบวม ปวดกล้ามเนื้อ eosinophil สูง คือโรคใด|Trichinosis|Cysticercosis|Ascariasis|Opisthorchiasis|ตัวอ่อนฝังในกล้ามเนื้อ
+=mi08
+1|การกำจัดเชื้อในอากาศ cleanroom ใช้อะไร|HEPA filter|Membrane 0.45 µm|Autoclave|Alcohol 70%|UV ใช้เสริมที่ผิวได้
+1|วิธีใดใช้กับพลาสติกและสายสวนแบบใช้ครั้งเดียวในโรงงาน|รังสี gamma|Dry heat 170 °C|ต้มเดือด|Autoclave 134 °C|ไม่ใช้ความร้อน ตัวชี้วัดคือ Bacillus pumilus
+1|Bubble point test ใช้ตรวจอะไร|ความสมบูรณ์ของ membrane filter|จำนวนเชื้อก่อนการกรอง|ระดับ endotoxin ในน้ำยา|ความชื้นในห้องกรอง|ทำก่อนและหลังกรอง
+2|ขีดจำกัด endotoxin ของยาฉีดเข้าหลอดเลือดทั่วไปคือเท่าใด|5 EU/kg/h|0.5 EU/kg/h|50 EU/kg/h|100 EU/kg/h|intrathecal เข้มกว่า คือ 0.2 EU/kg/h
+2|Chlorhexidine เหมาะกับอะไร|ฆ่าเชื้อที่ผิวหนัง|ทำลาย spore ในขวดแก้ว|กำจัด endotoxin|ฆ่าเชื้อในอากาศ|ออกฤทธิ์ค้างที่ผิว
+2|Sodium hypochlorite เสื่อมฤทธิ์เมื่อเจออะไร|สารอินทรีย์ เช่น เลือด|น้ำเย็นกว่า 20 °C|ภาชนะที่เป็นแก้ว|เกลือแกงเล็กน้อย|จึงต้องเช็ดเลือดออกก่อน
+3|z-value หมายถึงอะไร|อุณหภูมิที่ทำให้ D เปลี่ยน 10 เท่า|เวลาที่ลดเชื้อลง 90%|จำนวนเชื้อเริ่มต้นใน 1 กรัม|ความดันไอน้ำที่ 121 °C|เช่น z = 10 °C
+3|F₀ = 15 นาที หมายถึงอะไร|ฆ่าเชื้อเทียบเท่า 121 °C 15 นาที|ใช้ความร้อน 15 °C นาน 1 ชั่วโมง|ลดเชื้อได้ 15% ของทั้งหมด|อบแห้งต่ออีก 15 นาที|คิดที่ z = 10 °C
+=mi09
+1|Acute phase protein ที่ใช้ติดตามการอักเสบคือข้อใด|CRP|Albumin|IgE|Transferrin|ตับสร้างเมื่อได้ IL-6
+1|Cell แรกที่มาถึงบริเวณติดเชื้อแบคทีเรียคือข้อใด|Neutrophil|Lymphocyte|Eosinophil|Plasma cell|มาในไม่กี่ชั่วโมง
+1|ลำดับการออกจากหลอดเลือดของ neutrophil คือข้อใด|กลิ้ง → เกาะแน่น → ลอดผนัง|เกาะแน่น → กลิ้ง → ลอดผนัง|ลอดผนัง → กลิ้ง → เกาะแน่น|กลิ้ง → ลอดผนัง → เกาะแน่น|selectin ก่อน แล้ว integrin
+1|Inflammasome กระตุ้นการหลั่งสารใด|IL-1β|IL-10|IFN-α|IL-2|ผ่าน caspase-1 เกี่ยวกับเกาต์ด้วย
+2|Decay-accelerating factor ขาดแล้วเกิดโรคใด|Paroxysmal nocturnal hemoglobinuria|Systemic lupus erythematosus|Chronic granulomatous disease|Hereditary spherocytosis|complement ทำลาย RBC ตัวเอง
+2|ขาด C3 แล้วติดเชื้อแบบใดบ่อย|เชื้อที่มี capsule|เชื้อราที่ผิว|พยาธิ|ไวรัสหวัด|ไม่มี opsonin
+2|Eculizumab ยับยั้งอะไร|C5|C3b receptor|TNF-α|IgE|ต้องฉีดวัคซีน meningococcal ก่อน
+3|NK cell มี receptor ใดที่ทำให้ฆ่า cell ที่ antibody เกาะได้|CD16|CD4|CD8|CD19|เรียกว่า ADCC
+3|Eosinophil สู้กับอะไรเป็นหลัก|พยาธิ|แบคทีเรีย|Virus|Prion|major basic protein
+=mi10
+1|Cross-presentation คืออะไร|เสนอ antigen จากนอก cell บน MHC I|เสนอ antigen บน MHC II ให้ CD8|T cell เสนอให้ B cell|เสนอโดยไม่มี MHC|dendritic cell ทำได้ จึงกระตุ้น CD8
+1|TAP ขนส่งอะไรเข้า ER|Peptide จาก proteasome|MHC class II ที่สร้างใหม่|Cytokine จาก macrophage|Antibody ที่ผิว cell|ไวรัสบางตัวปิด TAP เพื่อหลบ CD8
+1|T cell เจอ antigen แต่ไม่มี B7 จะเกิดอะไร|Anergy|Class switching|Proliferation|Opsonization|เฉื่อยไป เป็นวิธีกันทำร้ายตัวเอง
+2|AIRE ใน thymus มีหน้าที่ใด|แสดงโปรตีนของอวัยวะต่างๆ ให้ T cell เห็น|สร้าง IL-2 ให้ T cell แบ่งตัว|ทำลาย B cell ที่หลงเข้ามาใน thymus|สร้าง antibody ให้ทารกแรกเกิด|เสียแล้วเกิด autoimmune หลายต่อม
+2|FOXP3 เป็นตัวบอกของ cell ใด|Treg|Th1|Th17|CD8|เสียแล้วเกิด IPEX syndrome
+2|IL-12 จาก macrophage ชักนำให้เป็นทีมใด|Th1|Th2|Th17|Treg|IL-4 พาไป Th2
+3|Sirolimus จับกับ FKBP แล้วยับยั้งอะไร|mTOR|Calcineurin|IMPDH|IL-2 receptor|tacrolimus จับ FKBP เหมือนกันแต่ยับยั้ง calcineurin
+3|CAR-T cell แล้วมีไข้สูง ความดันตก รักษาด้วยยาใด|Tocilizumab|Omalizumab|Rituximab|Infliximab|cytokine release syndrome จาก IL-6
+=mi11
+1|IgG ออกจากรกผ่าน receptor ใด|FcRn|FcγRIII|Poly-Ig receptor|CD40|FcRn ยังทำให้ IgG half-life ยาว
+1|Antibody ใดมี half-life ในเลือดสั้นที่สุด|IgE|IgG|IgA|IgM|ราว 2 วัน แต่เกาะ mast cell ได้นาน
+1|ส่วนใดของ antibody กำหนดหน้าที่หลังจับ antigen|Fc|Fab|Hinge|CDR|จับ complement และ Fc receptor
+2|Somatic hypermutation เกิดที่ใด|Germinal center|Thymus|ไขกระดูก|ตับ|ใช้ enzyme AID แล้วเลือกตัวที่จับแน่นขึ้น
+2|V(D)J recombination ต้องใช้ enzyme ใด|RAG|AID|Telomerase|Ligase IV อย่างเดียว|ขาดแล้วเป็น SCID
+2|Direct Coombs test ตรวจอะไร|Antibody ที่เกาะบน RBC|Antibody อิสระใน serum|Antigen ของไวรัส|Complement ใน CSF|indirect ตรวจที่อยู่ใน serum
+2|ELISA อ่าน HIV บวก ขั้นต่อไปควรทำอย่างไร|ตรวจยืนยันด้วยวิธีอื่น|เริ่มยาแล้วไม่ต้องตรวจอีก|แจ้งว่าติดเชื้อแน่นอน|ทำ ELISA เดิมซ้ำใน 1 ปี|ผลบวกลวงมีได้
+3|Trastuzumab จับอะไร|HER2|VEGF|EGFR|CD20|ระวังหัวใจทำงานลดลง
+3|Bevacizumab จับอะไร|VEGF|HER2|PD-1|TNF-α|แผลหายช้าและเลือดออก
+3|Hybridoma สร้างจาก cell คู่ใด|B cell กับ myeloma cell|T cell กับ fibroblast|B cell กับ macrophage|NK cell กับ neuron|ได้ antibody ชนิดเดียวไม่จำกัด
+=mi12
+1|Serum sickness เกิดหลังได้โปรตีนแปลกปลอมกี่วัน|7–14 วัน|10 นาที|6 ชั่วโมง|3 เดือน|type III ไข้ ผื่น ปวดข้อ
+1|Tryptase ในเลือดสูงบอกอะไร|Mast cell แตกตัว|ตับอักเสบ|กล้ามเนื้อหัวใจตาย|ไตวาย|ช่วยยืนยัน anaphylaxis
+1|ผู้ป่วย anaphylaxis ที่กิน β-blocker ไม่ตอบสนองต่อ epinephrine ควรให้อะไร|Glucagon|Atropine|Dopamine ขนาดต่ำ|Insulin|เพิ่ม cAMP โดยไม่ผ่าน β receptor
+1|Arthus reaction เกิดจากอะไร|Immune complex เฉพาะที่|IgE|T cell|Histamine จากอาหาร|บวมแดงหลังฉีดวัคซีนกระตุ้นถี่เกิน
+2|Anti-histone antibody บวก นึกถึงอะไร|Lupus จากยา|SLE ที่ไต|RA|Scleroderma|hydralazine, procainamide, isoniazid
+2|BCG ฉีดเพื่อป้องกันอะไรได้ดีที่สุด|TB รุนแรงในเด็ก|TB ปอดในผู้ใหญ่|โรคเรื้อน|ไอกรน|กันเยื่อหุ้มสมองอักเสบและ TB แพร่กระจาย
+2|วัคซีนเชื้อเป็น 2 ชนิดที่ไม่ได้ฉีดวันเดียวกันควรห่างอย่างน้อยเท่าใด|4 สัปดาห์|1 วัน|1 สัปดาห์|1 ปี|กันรบกวนการตอบสนอง
+2|Adjuvant ในวัคซีน เช่น alum มีหน้าที่ใด|เพิ่มการตอบสนองภูมิคุ้มกัน|ฆ่าเชื้อที่ปนในขวด|ลดความเจ็บตอนฉีด|ทำให้วัคซีนใสขึ้น|กระตุ้น APC
+3|SJS ต่างจาก TEN ที่อะไร|พื้นที่ผิวที่ลอก|ชนิดของยา|เพศผู้ป่วย|เวลาเกิด|SJS น้อยกว่า 10% TEN มากกว่า 30%
+3|แพ้ penicillin แบบ IgE ควรเลี่ยง cephalosporin ตัวใดเพราะ side chain เหมือน ampicillin|Cefalexin|Cefazolin|Ceftriaxone|Cefepime|การแพ้ข้ามขึ้นกับ side chain เป็นหลัก
+=mi15
+1|Wiskott–Aldrich syndrome มีลักษณะใด|เกล็ดเลือดต่ำ eczema ติดเชื้อบ่อย|Ca²⁺ ต่ำ หัวใจพิการ|ผิวเผือก|ข้ออักเสบ|จำ TIE: thrombocytopenia, infection, eczema
+1|SCID ที่พบบ่อยที่สุดเกิดจากความผิดปกติของอะไร|IL-2 receptor γ chain|NADPH oxidase|BTK|C1 inhibitor|X-linked ไม่มีทั้ง T และ B ที่ทำงานได้
+1|Sjögren syndrome มีอาการเด่นใด|ตาแห้ง ปากแห้ง|ผื่นผีเสื้อ|ข้อนิ้วเบี้ยว|หนังตาตก|anti-SSA และ anti-SSB
+1|HLA-B27 สัมพันธ์กับโรคใด|Ankylosing spondylitis|RA|SLE|Celiac disease|กระดูกสันหลังติดกัน
+2|ก่อนปลูกไต ตรวจ crossmatch เพื่อกันอะไร|Hyperacute rejection|Chronic rejection|GVHD|การติดเชื้อ|หา antibody เดิมต่อผู้บริจาค
+2|GVHD จะเกิดได้ต้องมีเงื่อนไขใด|Graft มี T cell และผู้รับภูมิต่ำ|ผู้รับมี B cell มาก|Graft มาจากฝาแฝดแท้|ผู้รับได้วัคซีนครบ|ให้เลือดฉายรังสีเพื่อฆ่า T cell
+3|Belatacept ยับยั้งสัญญาณใด|CD28–B7|TCR–MHC|IL-2 receptor|mTOR|เป็น CTLA-4 fusion
+3|Mycophenolate มีผลข้างเคียงเด่นใดเทียบกับ cyclosporine|ท้องเสียและกดไขกระดูก|พิษต่อไตและความดันสูง|ขนดกและเหงือกโต|น้ำตาลสูงและมือสั่น|และห้ามในหญิงตั้งครรภ์
+3|ผู้ป่วยปลูกถ่ายได้ co-trimoxazole ป้องกันเชื้อใด|Pneumocystis jirovecii|Cytomegalovirus|Candida albicans|Hepatitis B virus|ช่วงแรกที่กดภูมิมาก
+=mi17
+1|ทำ growth promotion test เพื่ออะไร|พิสูจน์ว่าอาหารเลี้ยงเชื้อใช้ได้|หาระดับ endotoxin ในอาหาร|ฆ่าเชื้อในอาหารก่อนใช้|ปรับ pH ของอาหารให้พอดี|ใส่เชื้อน้อยกว่า 100 CFU แล้วต้องขึ้น
+1|ยามี antibiotic ทำ sterility test ควรใช้วิธีใด|Membrane filtration แล้วล้าง|Direct inoculation|ต้มก่อน|เจือจาง 2 เท่า|ล้างยาออกไม่ให้กดเชื้อ
+2|ยากินชนิดน้ำทั่วไป TAMC ไม่ควรเกินเท่าใด|10² CFU/mL|10⁵ CFU/mL|1 CFU/L|10⁷ CFU/mL|ยาเม็ดแบบไม่มีน้ำยอมได้ 10³ CFU/g
+2|Burkholderia cepacia น่ากังวลในยาชนิดใด|ยาน้ำที่มีน้ำเป็นหลัก|ยาผงแห้ง|ยาเม็ดเคลือบ|แก๊สทางการแพทย์|ทน preservative และโตในน้ำ
+3|Media fill ทำเพื่ออะไร|จำลองการบรรจุปลอดเชื้อด้วยอาหารเลี้ยงเชื้อ|วัดปริมาตรที่บรรจุต่อขวดให้เท่ากัน|ทดสอบว่าขวดแก้วแตกง่ายหรือไม่|หาความหนืดของยาในขั้นบรรจุ|ต้องไม่พบการปนเปื้อน
+3|AmpC β-lactamase ดื้อยาใด แต่ยังไวต่อ cefepime|Cephalosporin รุ่น 3|Carbapenem|Aminoglycoside|Colistin|พบใน Enterobacter
+3|Aztreonam ใช้ได้กับเชื้อที่สร้าง enzyme ใด|Metallo-β-lactamase|ESBL แบบ CTX-M|Serine carbapenemase KPC|AmpC β-lactamase|NDM ย่อย aztreonam ไม่ได้ ถ้าไม่มี enzyme อื่นร่วม
+4|Vancomycin ดูค่า PK/PD ใดสัมพันธ์กับผลรักษา|AUC/MIC|Peak อย่างเดียว|เวลาเหนือ MIC|Vd|เป้า 400–600
+4|Post-antibiotic effect ยาวในยากลุ่มใด|Aminoglycoside|Penicillin|Cephalosporin|Monobactam|เชื้อยังหยุดโตแม้ยาต่ำกว่า MIC
+=mi14
+1|Secondary response ต่างจาก primary อย่างไร|เร็วกว่า สูงกว่า และเป็น IgG|ช้ากว่าและเป็น IgM|ไม่ใช้ memory cell|จับ antigen หลวมกว่า|memory B cell รออยู่แล้ว
+1|Plasma cell พัฒนามาจาก cell ใด|B cell|T cell|Monocyte|NK cell|โรงงานผลิต antibody
+2|ภูมิจากแม่ผ่านรกสู่ลูกเป็นแบบใด|Natural passive|Natural active|Artificial passive|Artificial active|IgG จากแม่อยู่ราว 6 เดือน
+2|หายจากอีสุกอีใสแล้วไม่เป็นซ้ำ เป็นภูมิแบบใด|Natural active|Artificial active|Natural passive|Artificial passive|สร้างเองจากการติดเชื้อจริง
+2|เซรุ่มแก้พิษงูให้ผลอย่างไร|เร็วแต่อยู่ไม่นาน|ช้าแต่อยู่ตลอดชีวิต|กระตุ้น memory cell|เร็วและอยู่ตลอดชีวิต|เป็น antibody สำเร็จรูป
+3|CD8 T cell ฆ่า cell เป้าหมายด้วยสารใด|Perforin และ granzyme|Histamine และ heparin|Lysozyme และ defensin|C3a และ C5a|ชักนำ apoptosis
+3|HIV ทำลาย helper T cell แล้วส่งผลต่ออะไร|ทั้ง antibody และ cytotoxic T cell|Antibody อย่างเดียว ไม่กระทบ T cell|Neutrophil อย่างเดียว|ไม่มีผลต่อภูมิคุ้มกันส่วนอื่น|helper T เป็นศูนย์กลาง

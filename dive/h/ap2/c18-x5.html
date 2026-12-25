@@ -1,0 +1,1527 @@
+<!DOCTYPE html>
+<html lang="th">
+<head><script>(function(){try{var P=Storage.prototype,L=window.localStorage;if(P.__dive)return;P.__dive=1;["getItem","setItem","removeItem"].forEach(function(m){var o=P[m];P[m]=function(k,v){if(this===L)k="dive:"+k;return m==="setItem"?o.call(this,k,v):o.call(this,k)}})}catch(e){}})()</script>
+<meta charset="utf-8">
+<script>try{if(window.parent!==window){document.documentElement.classList.add("embedded");if(!window.claude&&window.parent.claude)window.claude=window.parent.claude;}}catch(e){}</script>
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>A&amp;P Mid2 18 · Smell & Taste</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Thai+Looped:wght@400;500;600;700&family=IBM+Plex+Mono:wght@500;600&display=swap">
+<style>/* A&P chapter look · v3 = Bio 07–13 layout (compact hero, Motion, topic chips, Tutor home + step player) · shared by every chapter (Explore / Tutor / Exam) */
+:root{
+  --bg:#F2F5FA; --surface:#FFFFFF; --sunk:#E6EDF7; --ink:#1B2535; --muted:#5D6B80; --line:#DCE3EE;
+  --a:#2B5A9A; --a2:color-mix(in srgb,var(--a) 10%,#fff); --a3:color-mix(in srgb,var(--a) 22%,#fff);
+  --ok:#1C8F61; --ok-soft:#DCF2E7; --bad:#C9343A; --bad-soft:#FBE0E1; --star:#B86E00; --star-soft:#FDF0D9;
+  --font-display:"IBM Plex Sans Thai Looped","IBM Plex Sans Thai",system-ui,sans-serif;
+  --font-body:"IBM Plex Sans Thai Looped","IBM Plex Sans Thai",system-ui,-apple-system,sans-serif;
+  --font-mono:"IBM Plex Mono",ui-monospace,Menlo,monospace;
+  color-scheme:light;
+}
+*{box-sizing:border-box}
+[hidden]{display:none!important}
+html{scroll-padding-top:110px;-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font:400 16.5px/1.65 var(--font-body);
+  padding:0 max(16px,env(safe-area-inset-right,0px)) 110px max(16px,env(safe-area-inset-left,0px))}
+.wrap{max-width:1040px;margin:0 auto}
+h1,h2,h3,h4{font-family:var(--font-display);margin:0;line-height:1.3;text-wrap:balance}
+p{margin:0}
+button{font:inherit;color:inherit}
+b,strong{font-weight:600}
+.ver{position:absolute;top:calc(env(safe-area-inset-top,0px) + 8px);right:max(14px,env(safe-area-inset-right,0px));font:500 11px/1 var(--font-mono);color:var(--muted);opacity:.7;letter-spacing:.02em;z-index:5}
+.hero{position:relative;padding:30px 0 14px;display:grid;gap:6px}
+.eyebrow{font:600 12px/1.4 var(--font-mono);letter-spacing:.08em;text-transform:uppercase;color:var(--a)}
+.hero h1{font-size:clamp(27px,5.4vw,40px);font-weight:700;letter-spacing:-.01em}
+.hero .sub{color:var(--muted);max-width:70ch}
+html.embedded .hero{padding-top:22px}
+
+/* sticky mode bar (hidden when inside the hub) */
+.tabs{position:sticky;top:env(safe-area-inset-top,0px);z-index:20;background:var(--bg);padding:10px 0;border-bottom:1px solid var(--line);margin-bottom:22px}
+.modebar{display:grid;grid-template-columns:repeat(3,1fr);gap:4px;padding:4px;background:var(--sunk);border:1.5px solid var(--line);border-radius:18px;max-width:520px}
+.modebar button{font:600 17px/1 var(--font-display);color:var(--muted);background:transparent;border:0;border-radius:14px;padding:12px 6px;cursor:pointer;min-height:44px}
+.modebar button[aria-selected="true"]{background:var(--a);color:#fff;box-shadow:0 1px 3px rgba(0,0,0,.15)}
+.modebar button:focus-visible{outline:2px solid var(--a);outline-offset:2px}
+html.embedded .modebar{display:none}
+html.embedded .tabs.nolab{display:none}
+html.embedded .tabs{padding-top:6px}
+html.embedded body{padding-top:4px}
+
+/* generic */
+.card{background:var(--surface);border:1px solid var(--line);border-radius:20px;padding:20px 22px}
+.btn{all:unset;box-sizing:border-box;cursor:pointer;display:inline-flex;align-items:center;justify-content:center;gap:6px;min-height:44px;padding:10px 18px;border-radius:14px;border:1.5px solid var(--line);background:var(--surface);font:600 15.5px/1.2 var(--font-display);color:var(--ink);text-align:center}
+.btn:hover{border-color:var(--a);color:var(--a)}
+.btn.pri{background:var(--a);border-color:var(--a);color:#fff}
+.btn.pri:hover{filter:brightness(1.07);color:#fff}
+.btn:focus-visible{outline:3px solid var(--a3);outline-offset:2px}
+.btn[disabled]{opacity:.4;pointer-events:none}
+.row{display:flex;gap:10px;flex-wrap:wrap;align-items:center}
+.muted{color:var(--muted)}
+.en{font-family:var(--font-display);font-weight:600}
+.pill{display:inline-flex;align-items:center;gap:4px;padding:2px 10px;border-radius:999px;background:var(--a2);color:var(--a);font:600 12.5px/1.6 var(--font-body)}
+.star{display:inline-flex;align-items:center;gap:4px;padding:2px 10px;border-radius:999px;background:var(--star-soft);color:var(--star);font:600 12.5px/1.6 var(--font-body)}
+
+/* ---------- Explore ---------- */
+.lab{display:grid;gap:18px}
+.lab-h{display:grid;gap:4px}
+.lab-h h2{font-size:clamp(20px,2.6vw,24px)}
+.lab-h p{color:var(--muted)}
+.seg{display:inline-flex;flex-wrap:wrap;gap:4px;padding:4px;border-radius:14px;background:var(--sunk);border:1px solid var(--line)}
+.seg button{all:unset;cursor:pointer;padding:8px 14px;border-radius:10px;font:600 15px/1.2 var(--font-display);color:var(--muted)}
+.seg button[aria-pressed="true"]{background:var(--surface);color:var(--a);box-shadow:0 1px 3px rgba(0,0,0,.1)}
+.seg button:focus-visible{outline:2px solid var(--a)}
+.stage{background:var(--surface);border:1px solid var(--line);border-radius:20px;padding:16px;overflow:hidden}
+.stage svg{display:block;width:100%;height:auto}
+.stage svg text{font-family:var(--font-body)}
+.say{background:var(--a2);border-radius:16px;padding:14px 16px;display:grid;gap:4px;min-height:64px;align-content:start}
+.say b{font-family:var(--font-display);font-size:17px;color:var(--a)}
+.steps{display:flex;gap:6px;flex-wrap:wrap}
+.steps button{all:unset;cursor:pointer;width:34px;height:34px;border-radius:999px;display:grid;place-items:center;font:600 13px/1 var(--font-mono);background:var(--sunk);color:var(--muted)}
+.steps button[aria-current="true"]{background:var(--a);color:#fff}
+.steps button:focus-visible{outline:2px solid var(--a)}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.grid3{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}
+@media (max-width:760px){.grid2,.grid3{grid-template-columns:1fr}}
+.kv{display:grid;grid-template-columns:auto 1fr;gap:4px 12px;font-size:15px}
+.kv dt{color:var(--muted)}
+.kv dd{margin:0;font-weight:600}
+label.sl{display:grid;gap:4px;font-size:14.5px;color:var(--muted)}
+label.sl b{color:var(--ink)}
+input[type=range]{width:100%;accent-color:var(--a);height:28px}
+.tile{all:unset;box-sizing:border-box;cursor:pointer;border:1.5px solid var(--line);background:var(--surface);border-radius:14px;padding:10px 12px;display:grid;gap:2px;font-size:14.5px;line-height:1.4}
+.tile b{font-family:var(--font-display);font-size:15.5px}
+.tile:hover{border-color:var(--a)}
+.tile[aria-pressed="true"]{border-color:var(--a);background:var(--a2)}
+.tile.ok{border-color:var(--ok);background:var(--ok-soft)}
+.tile.ng{border-color:var(--bad);background:var(--bad-soft)}
+.tile:focus-visible{outline:2px solid var(--a);outline-offset:2px}
+.tbl{width:100%;border-collapse:collapse;font-size:15px}
+.tbl th,.tbl td{border-bottom:1px solid var(--line);padding:8px 10px;text-align:left;vertical-align:top}
+.tbl th{font:600 13.5px/1.4 var(--font-display);color:var(--muted);background:var(--sunk)}
+.scroll{overflow-x:auto}
+
+/* ---------- Tutor ---------- */
+.tut{display:grid;grid-template-columns:250px 1fr;gap:20px;align-items:start}
+.tix{position:sticky;top:84px;display:grid;gap:4px;max-height:calc(100vh - 100px);overflow:auto;padding-bottom:6px}
+html.embedded .tix{top:12px;max-height:calc(100vh - 24px)}
+.tix button{all:unset;box-sizing:border-box;cursor:pointer;display:grid;grid-template-columns:28px 1fr auto;gap:8px;align-items:center;padding:8px 10px;border-radius:12px;font:500 14.5px/1.35 var(--font-body);color:var(--muted)}
+.tix button:hover{background:var(--surface);color:var(--ink)}
+.tix button[aria-current="true"]{background:var(--surface);color:var(--ink);box-shadow:0 1px 3px rgba(0,0,0,.08)}
+.tix button:focus-visible{outline:2px solid var(--a)}
+.tix .n{display:grid;place-items:center;width:26px;height:26px;border-radius:999px;background:var(--sunk);font:600 12px/1 var(--font-mono)}
+.tix button[aria-current="true"] .n{background:var(--a);color:#fff}
+.tix .dn{color:var(--ok);font-size:13px}
+.tix .st{font-size:12px}
+.lesson{display:grid;gap:16px}
+.lesson-h{display:grid;gap:6px}
+.lesson-h h2{font-size:clamp(21px,2.6vw,26px)}
+.lesson-h .meta{display:flex;flex-wrap:wrap;gap:6px;align-items:center;font-size:13px;color:var(--muted)}
+.pts{margin:0;padding:0;list-style:none;display:grid;gap:10px}
+.pts li{position:relative;padding-left:22px}
+.pts li::before{content:"";position:absolute;left:4px;top:.72em;width:8px;height:8px;border-radius:3px;background:var(--a);opacity:.8}
+.pts li ul{margin:6px 0 0;padding-left:18px;display:grid;gap:4px;color:var(--muted)}
+.ana{display:grid;grid-template-columns:auto 1fr;gap:12px;align-items:start;background:var(--sunk);border-radius:16px;padding:14px 16px}
+.ana .ic{font-size:22px;line-height:1.2}
+.ana b{display:block;font-family:var(--font-display);margin-bottom:2px}
+.tip{display:grid;gap:6px;background:var(--star-soft);border:1px solid color-mix(in srgb,var(--star) 30%,#fff);border-radius:16px;padding:14px 16px}
+.tip b{font-family:var(--font-display);color:var(--star)}
+.tip ul{margin:0;padding-left:20px;display:grid;gap:4px}
+.fig{background:var(--surface);border:1px solid var(--line);border-radius:16px;padding:12px;overflow-x:auto}
+.fig svg{display:block;width:100%;height:auto;min-width:420px}
+.fig svg text{font-family:var(--font-body)}
+.chk{display:grid;gap:12px}
+.chk h3{font-size:18px}
+.cq{display:grid;gap:8px;padding:14px 16px;border:1px solid var(--line);border-radius:16px;background:var(--surface)}
+.cq .q{font-weight:600}
+.cq .os{display:grid;gap:6px}
+.cq .os button{all:unset;box-sizing:border-box;cursor:pointer;padding:10px 14px;border-radius:12px;border:1.5px solid var(--line);font-size:15.5px;line-height:1.45}
+.cq .os button:hover:not([disabled]){border-color:var(--a)}
+.cq .os button:focus-visible{outline:2px solid var(--a)}
+.cq .os button.ok{border-color:var(--ok);background:var(--ok-soft)}
+.cq .os button.ng{border-color:var(--bad);background:var(--bad-soft)}
+.cq .os button[disabled]{cursor:default}
+.cq .ex{font-size:14.5px;color:var(--muted);border-top:1px dashed var(--line);padding-top:8px}
+.tnav{display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap;border-top:1px solid var(--line);padding-top:16px}
+@media (max-width:860px){
+  .tut{grid-template-columns:1fr}
+  .tix{position:static;max-height:none;display:flex;overflow-x:auto;gap:6px;scrollbar-width:none;padding:2px}
+  .tix::-webkit-scrollbar{display:none}
+  .tix button{flex:0 0 auto;grid-template-columns:24px auto;background:var(--surface);border:1px solid var(--line);white-space:nowrap}
+  .tix .dn,.tix .st{display:none}
+}
+@media (max-width:480px){body{font-size:16px}.card{padding:16px}}
+
+/* ---------- v3 · Bio 07–13 layout ---------- */
+header.hero>.eyebrow,header.hero>h1,header.hero>.sub{display:none!important}
+.hero{padding:22px 0 10px;gap:6px}
+.hero .srcline{font-size:13px;color:var(--muted);padding-right:64px}
+.keyline{display:flex;flex-wrap:wrap;gap:6px 16px;align-items:center}
+.mswitch{display:inline-flex;align-items:center;gap:8px;font:600 13.5px var(--font-body);color:var(--muted);cursor:pointer}
+.mswitch input{width:18px;height:18px;accent-color:var(--a);margin:0}
+.rmnote{display:flex;flex-wrap:wrap;gap:8px 12px;align-items:center;background:var(--star-soft);border:1px solid #f0d29a;border-radius:14px;padding:10px 14px;font-size:14.5px;margin-bottom:12px}
+.rmnote b{color:#8a5200}
+html.calm *,html.calm *::before,html.calm *::after{animation:none!important;transition:none!important}
+.tabs{display:grid;gap:10px}
+.modebar{max-width:none}
+.subnav{display:flex;gap:8px;overflow-x:auto;scrollbar-width:none;padding:2px 2px 4px}
+.subnav::-webkit-scrollbar{display:none}
+.chip{all:unset;box-sizing:border-box;flex:0 0 auto;font:600 15px/1 var(--font-body);color:var(--muted);background:var(--surface);border:1px solid var(--line);border-radius:999px;padding:10px 14px;cursor:pointer;white-space:nowrap;transition:background .2s,color .2s,border-color .2s}
+.chip b{font-family:var(--font-mono);font-weight:600;margin-right:6px;color:var(--a)}
+.chip[aria-selected="true"]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.chip[aria-selected="true"] b{color:var(--bg);opacity:.75}
+.chip:focus-visible{outline:2px solid var(--a);outline-offset:2px}
+.lpager{display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap;border-top:1px solid var(--line);padding-top:16px}
+.lpager .btn{max-width:100%}
+.lpager .btn span{overflow:hidden;text-overflow:ellipsis;white-space:nowrap;max-width:min(60vw,320px);display:inline-block}
+.foot{margin-top:30px;color:var(--muted);font-size:13px}
+body.xk-lock .foot,body.xk-lock .rmnote{display:none!important}
+/* Tutor */
+.tlede{color:var(--muted);margin-bottom:12px}
+.tlayout{display:grid;grid-template-columns:280px minmax(0,1fr);gap:18px;align-items:start}
+aside.index{position:sticky;top:calc(env(safe-area-inset-top,0px) + 96px);display:grid;gap:4px;max-height:calc(100vh - 116px);overflow:auto;padding-bottom:8px}
+html.embedded aside.index{top:12px;max-height:calc(100vh - 24px)}
+aside.index h4{font:600 13px/1.4 var(--font-body);color:var(--muted);margin:10px 4px 2px}
+aside.index button{all:unset;box-sizing:border-box;display:grid;grid-template-columns:24px minmax(0,1fr);gap:8px;align-items:start;text-align:left;border:1px solid transparent;border-radius:12px;padding:8px 10px;cursor:pointer}
+aside.index button:hover{background:var(--surface);border-color:var(--line)}
+aside.index button[aria-current="true"]{background:var(--surface);border-color:var(--a);box-shadow:inset 3px 0 0 var(--a)}
+aside.index button:focus-visible{outline:2px solid var(--a)}
+aside.index .dot{width:22px;height:22px;border-radius:50%;border:2px solid var(--line);display:grid;place-items:center;font:700 12px/1 var(--font-mono);color:#fff;margin-top:1px;box-sizing:border-box}
+aside.index .dot.done{background:var(--ok);border-color:var(--ok)}
+aside.index .dot.home{border-color:var(--a);color:var(--a)}
+aside.index .ti{font:600 14.5px/1.35 var(--font-body)}
+aside.index .ts{display:block;font-size:12.5px;color:var(--muted);line-height:1.35}
+.player{background:var(--surface);border:1px solid var(--line);border-radius:20px;overflow:hidden;display:grid}
+.phead{padding:16px 20px;border-bottom:1px solid var(--line);display:grid;gap:4px}
+.phead .k{font:600 12.5px/1.4 var(--font-mono);color:var(--a)}
+.phead h3{font-size:22px}
+.pbar{height:5px;background:var(--sunk);border-radius:3px;overflow:hidden;margin-top:6px}
+.pbar i{display:block;height:100%;background:var(--a);transition:width .4s}
+.pbody{padding:20px;display:grid;gap:14px;min-height:280px;align-content:start}
+.pbody .meta{font-size:13px;color:var(--muted)}
+.pfoot{display:flex;justify-content:space-between;gap:10px;padding:12px 20px;border-top:1px solid var(--line);background:var(--surface);flex-wrap:wrap}
+.tutorline{display:grid;grid-template-columns:40px minmax(0,1fr);gap:12px;align-items:start}
+.tutorline .av{width:40px;height:40px;border-radius:50%;background:var(--a);display:grid;place-items:center;color:#fff}
+.bubble{background:var(--sunk);border-radius:16px;padding:12px 16px;display:grid;gap:8px}
+.chcards{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,200px),1fr));gap:10px}
+.chcards button{all:unset;box-sizing:border-box;border:1px solid var(--line);background:var(--surface);border-radius:16px;padding:14px;text-align:left;cursor:pointer;display:grid;gap:6px;align-content:start}
+.chcards button:hover{border-color:var(--a)}
+.chcards button:focus-visible{outline:2px solid var(--a)}
+.chcards .n{font:700 26px/1 var(--font-display);color:var(--a)}
+.chcards b{font-family:var(--font-display);line-height:1.35}
+.chcards .small{font-size:13px}
+.chcards .bar{height:5px;background:var(--sunk);border-radius:3px;overflow:hidden}
+.chcards .bar i{display:block;height:100%;background:var(--ok)}
+.opts{display:grid;gap:8px}
+.opts button{all:unset;box-sizing:border-box;display:grid;grid-template-columns:30px minmax(0,1fr);gap:10px;align-items:start;text-align:left;border:1.5px solid var(--line);background:var(--surface);border-radius:12px;padding:11px 14px;cursor:pointer;font:500 15.5px/1.5 var(--font-body)}
+.opts button .L{font:700 14px/1.5 var(--font-mono);color:var(--muted)}
+.opts button:hover:not(:disabled){border-color:var(--a)}
+.opts button:focus-visible{outline:2px solid var(--a)}
+.opts button.ok{border-color:var(--ok);background:var(--ok-soft)}
+.opts button.ng{border-color:var(--bad);background:var(--bad-soft)}
+.opts button:disabled{cursor:default}
+.why{font-size:15px;border-top:1px dashed var(--line);padding-top:10px}
+@media (max-width:860px){
+  .tlayout{grid-template-columns:1fr}
+  aside.index{position:static;max-height:none;display:flex;overflow-x:auto;gap:6px;padding-bottom:4px;scrollbar-width:none}
+  aside.index::-webkit-scrollbar{display:none}
+  aside.index h4,aside.index .ts{display:none}
+  aside.index button{flex:none;grid-template-columns:22px auto;max-width:260px;background:var(--surface);border-color:var(--line)}
+  aside.index .ti{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+}
+@media (max-width:480px){.pbody{padding:16px}.phead{padding:14px 16px}.pfoot{padding:12px 16px}}
+.lab{grid-template-columns:minmax(0,1fr)}.lab>*{min-width:0}
+</style>
+</head>
+<body>
+<script>window.CH={"id": "c18", "no": "18", "title": "Olfactory and Gustatory System", "sub": "ระบบรับกลิ่น (main/accessory, olfactory epithelium, mitral cell, signal transduction, pathway, anosmia) และระบบรับรส (papilla, taste cell, กลไกรับรส 5 แบบ, gustatory pathway, ageusia)", "lessons": [{"t": "Olfactory system: ส่วนประกอบ", "s": "สไลด์ 2–5", "pts": ["ตัวกระตุ้น = สารเคมี (odoriferous compounds)", "<b>Main olfactory</b>: สารระเหย (volatile, airborne) · <b>Accessory olfactory</b>: ของเหลว · <b>pheromone</b> การสืบพันธุ์ อาณาเขต", "Peripheral: olfactory epithelium + olfactory nerve · Central: olfactory bulb, tract, area", "Olfactory epithelium: <b>olfactory sensory neuron = bipolar neuron (1° order)</b> · Bowman's gland · mucus layer · lamina propria", "Pathway: olfactory receptor neurons → olfactory nerves → synapse กับ <b>mitral cell</b> (ใน <b>olfactory glomerulus</b>) → olfactory tract"], "q": [{"q": "Olfactory sensory neuron เป็น neuron ชนิดใด", "o": ["Bipolar neuron", "Multipolar neuron", "Pseudounipolar neuron", "Purkinje cell"], "a": 0, "e": "สไลด์ 5"}, {"q": "Accessory olfactory system รับตัวกระตุ้นแบบใด", "o": ["ของเหลว เช่น pheromones", "สารระเหยในอากาศ", "แสง", "เสียง"], "a": 0, "e": "สไลด์ 2"}], "an": {"t": "จำง่าย ๆ", "b": "Olfactory neuron = <b>ปลั๊กที่เสียบตรงเข้าสมอง</b>: เป็น neuron ตัวแรกเองเลย (bipolar) ไม่ต้องมี receptor cell แยก"}}, {"t": "Olfactory transduction · Pathway · Anosmia", "s": "สไลด์ 6–8", "pts": ["Transduction: odorant → receptor → <b>Golf</b> → <b>adenylyl cyclase</b> → <b>↑cAMP</b> → Na⁺/Ca²⁺ influx → <b>depolarization</b>", "Pathway: mitral cell → olfactory tract → uncus, entorhinal area, limen insulae → <b>hippocampal formation</b> → visceral response (น้ำลายไหล)", "<b>Anosmia</b>: fracture ของ <b>cribriform plate of ethmoid</b> → ทำลาย olfactory nerve → เสียการรับกลิ่น"], "q": [{"q": "G protein ที่ใช้ใน olfactory transduction คือ", "o": ["Golf", "Gustducin", "Gq", "Gi"], "a": 0, "e": "Golf → AC → cAMP"}, {"q": "Anosmia จากอุบัติเหตุมักเกิดจากการแตกของกระดูกใด", "o": ["Cribriform plate of ethmoid", "Sella turcica", "Temporal bone", "Zygomatic arch"], "a": 0, "e": "สไลด์ 8"}], "an": {"t": "จำง่าย ๆ", "b": "กลิ่นวิ่งตรงเข้า <b>hippocampal/limbic</b> = เหตุที่กลิ่นปลุกความทรงจำได้ทันที (บท 13–14)"}}, {"t": "Gustatory system: papilla · taste cell", "s": "สไลด์ 9–10", "pts": ["Papilla (ปุ่มรับรส) บรรจุ taste buds: filiform, <b>fungiform</b> ...", "Taste cell: <b>chemoreceptor</b> · <b>modified epithelial cell</b> · <b>ไม่ใช่ neuron</b> · <b>regenerate</b> ได้ · อยู่ใน taste bud ของลิ้น epiglottis และเพดาน", "เลี้ยงโดย <b>SVA</b> fiber ของ <b>CN VII, IX, X</b>"], "q": [{"q": "ข้อใดไม่ใช่คุณสมบัติของ taste cell", "o": ["เป็น neuron ชนิด bipolar", "เป็น chemoreceptor", "Regenerate ได้", "เป็น modified epithelial cell"], "a": 0, "e": "Taste cell not neuron"}, {"q": "Taste cell ถูกเลี้ยงด้วย fiber ของเส้นประสาทใด", "o": ["CN VII, IX, X", "CN V, VII, XII", "CN I, II, VIII", "CN III, IV, VI"], "a": 0, "e": "SVA ของ VII, IX, X"}], "an": {"t": "จำง่าย ๆ", "b": "Taste cell = <b>พนักงานรับสายที่เปลี่ยนกะได้</b> (regenerate) แล้วส่งต่อให้สายประสาท (CN VII, IX, X)"}}, {"t": "Taste transduction 5 รส · Pathway · Ageusia", "s": "สไลด์ 11–16", "pts": ["<b>Sweet</b>: <b>gustducin (Gs)</b> → AC → ↑cAMP → <b>ปิด K⁺ channel</b> → Ca²⁺ influx → depolarization", "<b>Salty & Sour</b>: <b>Na⁺ selective channel</b> → Ca²⁺ influx → depolarization", "<b>Bitter</b>: <b>Gαq → PLC → ↑IP₃</b> → Ca²⁺ release จาก ER · block K⁺ channel → Ca²⁺ influx", "<b>Umami</b>: metabotropic glutamate receptor <b>mGluR4</b> · ionotropic glutamate receptor (Na⁺ influx)", "Pathway: CN VII, IX, X → <b>solitary nucleus (medulla)</b> → solitary tract → <b>VPM</b> → <b>area 43</b> (gustatory cortex ของ <b>insula</b>)", "<b>Ageusia</b> = ไม่รับรส · มักจาก<b>สูบบุหรี่จัด</b> · peripheral lesion ของ CN VII (<b>Bell's palsy</b>), middle ear (<b>chorda tympani</b>), CN IX"], "q": [{"q": "รสขมใช้กลไกใด", "o": ["Gαq → PLC → ↑IP₃ → Ca²⁺ release จาก ER", "Gustducin → AC → ↑cAMP", "Na⁺ selective channel", "mGluR4"], "a": 0, "e": "สไลด์ 11"}, {"q": "Gustatory cortex คือ Brodmann area ใด", "o": ["Area 43 (insula)", "Area 41", "Area 17", "Area 3,1,2"], "a": 0, "e": "สไลด์ 14"}]}], "topics": [{"id": "olf", "t": "ระบบรับกลิ่น", "b": [{"k": "flow", "t": "จากโมเลกุลกลิ่นถึงสมอง", "s": [["Odorant ละลายใน mucus", "Bowman's gland สร้าง mucus"], ["Receptor บน olfactory neuron", "bipolar neuron (1° order)"], ["Golf → adenylyl cyclase", "↑cAMP"], ["Na⁺/Ca²⁺ influx", "depolarization"], ["Mitral cell (glomerulus)", "→ olfactory tract"], ["Uncus, entorhinal, limen insulae", "→ hippocampal formation"], ["Visceral response", "เช่น น้ำลายไหล"]]}, {"k": "cls", "t": "Main หรือ Accessory olfactory", "s": [["รับสารระเหยในอากาศ", "m"], ["รับ pheromone เกี่ยวกับการสืบพันธุ์", "a"], ["เกี่ยวกับการแบ่งอาณาเขต", "a"]], "c": [["m", "Main"], ["a", "Accessory"]], "n": "เลือกหมวดให้แต่ละข้อ"}, {"k": "warn", "b": "<b>Anosmia</b> = cribriform plate of ethmoid แตก → olfactory nerve ขาด (เช่นอุบัติเหตุศีรษะ)"}], "src": "ที่มา: สไลด์ 2–8", "ix": ["โมเลกุลกลิ่นจับ receptor บน bipolar neuron แล้วใช้ cAMP เปิด channel ส่งเข้าสมองส่วน limbic", "ปลั๊กที่เสียบตรงเข้าห้องความทรงจำ", "ต่อกับ hippocampus (บท 13–14) และ GPCR/cAMP (Mid1)"]}, {"id": "gus", "t": "ระบบรับรส", "b": [{"k": "tbl", "t": "กลไกรับรส (สไลด์ 11)", "h": ["รส", "กลไก", "ผล"], "r": [["Sweet", "gustducin (Gs) → AC → ↑cAMP → ปิด K⁺ channel", "Ca²⁺ influx → depolarization"], ["Salty", "Na⁺ selective channel", "Ca²⁺ influx → depolarization"], ["Sour", "Na⁺ selective channel (ตามสไลด์)", "Ca²⁺ influx → depolarization"], ["Bitter", "Gαq → PLC → ↑IP₃ · block K⁺ channel", "Ca²⁺ release จาก ER + influx"], ["Umami", "mGluR4 + ionotropic glutamate receptor", "Na⁺ influx"]]}, {"k": "cls", "t": "รสใดใช้กลไกนี้", "s": [["Gustducin ↑cAMP", "sw"], ["Gαq → PLC → IP₃", "bi"], ["Na⁺ selective channel", "sa"], ["mGluR4", "um"]], "c": [["sw", "Sweet"], ["sa", "Salty/Sour"], ["bi", "Bitter"], ["um", "Umami"]], "n": "เลือกหมวดให้แต่ละข้อ"}, {"k": "sort", "t": "เรียง gustatory pathway", "s": ["Taste cell (taste bud)", "CN VII, IX, X (SVA)", "Solitary nucleus (medulla)", "Solitary tract", "VPM ของ thalamus", "Area 43 (insula)"]}, {"k": "tap", "t": "Taste cell", "s": [["Chemoreceptor", "รับสารเคมี"], ["Modified epithelial cell", "ไม่ใช่ neuron"], ["Regenerate", "สร้างใหม่ได้"], ["ตำแหน่ง", "taste bud ของลิ้น epiglottis และเพดาน"], ["Innervation", "SVA ของ CN VII, IX, X"]]}, {"k": "cls", "t": "สาเหตุ ageusia ตามสไลด์", "s": [["สูบบุหรี่จัด", "y"], ["Bell's palsy (CN VII)", "y"], ["โรคหูชั้นกลางกระทบ chorda tympani", "y"], ["Cribriform plate แตก", "n", "นั่นคือ anosmia (กลิ่น)"]], "c": [["y", "ใช่"], ["n", "ไม่ใช่"]], "n": "เลือกหมวดให้แต่ละข้อ"}], "src": "ที่มา: สไลด์ 9–16", "ix": ["แต่ละรสใช้กลไกเปิด channel คนละแบบ แต่จบที่ Ca²⁺ และ depolarization แล้วส่งผ่าน CN VII, IX, X ไป insula", "ห้าประตูต่างแบบที่พาไปห้องเดียวกัน", "ต่อกับ VPM (บท 15), insula (บท 13), Gs/Gq (Mid1)"]}], "labTitle": "จมูกและลิ้นอ่านสารเคมีอย่างไร"};
+window.HLK={"en": ["olfactory epithelium", "bipolar neuron", "Bowman's gland", "mitral cell", "glomerulus", "Golf", "cAMP", "pheromone", "anosmia", "cribriform plate", "papilla", "taste bud", "taste cell", "gustducin", "umami", "mGluR4", "solitary nucleus", "VPM", "insula", "ageusia", "chorda tympani"], "th": ["รับรส"]};
+window.XK_BANK=[{"sec": "Olfactory", "q": "ตัวกระตุ้นของระบบรับกลิ่นคือ", "o": ["Odoriferous compounds", "คลื่นเสียงความถี่สูง", "แสงที่มองเห็นได้", "แรงกดบนเยื่อบุ"], "a": 0, "e": "คำตอบที่ถูก: <b>Odoriferous compounds</b>", "s": "สไลด์ 2", "t": "rec"}, {"sec": "Olfactory", "q": "Main olfactory system รับกลิ่นแบบใด", "o": ["สารระเหยในอากาศ", "ของเหลวและ pheromone", "สารละลายในน้ำลาย", "แรงสั่นสะเทือน"], "a": 0, "e": "คำตอบที่ถูก: <b>สารระเหยในอากาศ</b>", "s": "สไลด์ 2", "t": "rec"}, {"sec": "Olfactory", "q": "Pheromone มีความสำคัญต่ออะไรตามสไลด์", "o": ["การสืบพันธุ์ · อาณาเขต", "การรับรสหวาน · เค็ม", "การทรงตัว · การหมุน", "การมองในที่มืด · สี"], "a": 0, "e": "<b>การสืบพันธุ์ · อาณาเขต</b> · Accessory olfactory", "s": "สไลด์ 2", "t": "rec"}, {"sec": "Olfactory", "q": "ข้อใดเป็น central part ของระบบรับกลิ่น", "o": ["Olfactory bulb, tract, area", "Olfactory epithelium", "Olfactory nerve fibers", "Bowman's gland"], "a": 0, "e": "คำตอบที่ถูก: <b>Olfactory bulb, tract, area</b>", "s": "สไลด์ 3", "t": "rec"}, {"sec": "Olfactory", "q": "Olfactory receptor neuron ไป synapse กับเซลล์ใด", "o": ["Mitral cell", "Purkinje cell", "Bipolar cell ของ retina", "Hair cell"], "a": 0, "e": "คำตอบที่ถูก: <b>Mitral cell</b>", "s": "สไลด์ 4", "t": "rec"}, {"sec": "Olfactory", "q": "Mitral cell อยู่ในโครงสร้างใด", "o": ["Glomerulus ใน olfactory bulb", "Olfactory epithelium ในจมูก", "Taste bud บนลิ้น", "Solitary nucleus ใน medulla"], "a": 0, "e": "คำตอบที่ถูก: <b>Glomerulus ใน olfactory bulb</b>", "s": "สไลด์ 4", "t": "rec"}, {"sec": "Olfactory", "q": "ต่อมใดอยู่ใน lamina propria ของ olfactory epithelium", "o": ["Bowman's gland", "Lacrimal gland", "Parotid gland", "Meibomian gland"], "a": 0, "e": "คำตอบที่ถูก: <b>Bowman's gland</b>", "s": "สไลด์ 5", "t": "rec"}, {"sec": "Olfactory", "q": "1° order neuron ของระบบรับกลิ่นคือ", "o": ["Olfactory sensory neuron", "Mitral cell", "Hippocampal neuron", "VPM neuron"], "a": 0, "e": "คำตอบที่ถูก: <b>Olfactory sensory neuron</b>", "s": "สไลด์ 5", "t": "rec"}, {"sec": "Olfactory", "q": "Olfactory signal transduction ข้อใดถูก", "o": ["Golf → AC → ↑cAMP → Na⁺/Ca²⁺ เข้า", "Gαq → PLC → ↑IP₃ → Ca²⁺ จาก ER", "Gustducin → ↓cAMP → K⁺ ไหลออก", "Gi → ↓cAMP → Cl⁻ ไหลเข้าเซลล์"], "a": 0, "e": "คำตอบที่ถูก: <b>Golf → AC → ↑cAMP → Na⁺/Ca²⁺ เข้า</b>", "s": "สไลด์ 6", "t": "rec"}, {"sec": "Olfactory", "q": "สุดท้ายของ olfactory transduction เกิดอะไรกับ membrane", "o": ["Depolarization", "Hyperpolarization", "Repolarization ทันที", "ไม่เปลี่ยน"], "a": 0, "e": "คำตอบที่ถูก: <b>Depolarization</b>", "s": "สไลด์ 6", "t": "rec"}, {"sec": "Olfactory", "q": "สัญญาณกลิ่นถูกส่งไปยังโครงสร้างใดซึ่งอธิบายว่าทำไมกลิ่นกระตุ้นความทรงจำได้", "o": ["Hippocampal formation", "Cerebellum", "Superior colliculus", "VPL"], "a": 0, "e": "<b>Hippocampal formation</b> · Olfactory → hippocampal formation", "s": "สไลด์ 7", "t": "ana"}, {"sec": "Olfactory", "q": "ข้อใดเป็นปลายทางของ olfactory tract ตามสไลด์", "o": ["Uncus, entorhinal, limen insulae", "Area 17 และ lateral geniculate", "Area 41, 42 และ medial geniculate", "VPM ของ thalamus และ area 43"], "a": 0, "e": "คำตอบที่ถูก: <b>Uncus, entorhinal, limen insulae</b>", "s": "สไลด์ 7", "t": "rec"}, {"sec": "Olfactory", "q": "ได้กลิ่นอาหารแล้วน้ำลายไหล เป็นตัวอย่างของ", "o": ["Visceral response จากระบบรับกลิ่น", "Stretch reflex", "Vestibulo-ocular reflex", "Light reflex"], "a": 0, "e": "คำตอบที่ถูก: <b>Visceral response จากระบบรับกลิ่น</b>", "s": "สไลด์ 7", "t": "rec"}, {"sec": "Olfactory", "q": "Anosmia คือ", "o": ["การเสียการรับกลิ่น", "การเสียการรับรส", "การได้ยินลดลง", "การมองไม่เห็นสี"], "a": 0, "e": "คำตอบที่ถูก: <b>การเสียการรับกลิ่น</b>", "s": "สไลด์ 8", "t": "rec"}, {"sec": "Olfactory", "q": "ผู้ป่วยอุบัติเหตุศีรษะด้านหน้าแล้วไม่ได้กลิ่นเลย น่าจะมีการแตกของ", "o": ["Cribriform plate of ethmoid", "Mandible ส่วน condyle", "Occipital bone ด้านหลัง", "Stapes ในหูชั้นกลาง"], "a": 0, "e": "คำตอบที่ถูก: <b>Cribriform plate of ethmoid</b>", "s": "สไลด์ 8", "t": "app"}, {"sec": "Gustatory", "q": "Taste buds อยู่ในโครงสร้างใด", "o": ["Papilla", "Olfactory bulb", "Organ of Corti", "Macula"], "a": 0, "e": "คำตอบที่ถูก: <b>Papilla</b>", "s": "สไลด์ 9", "t": "rec"}, {"sec": "Gustatory", "q": "ข้อใดเป็นชนิดของ papilla ที่ปรากฏในสไลด์", "o": ["Fungiform papillae", "Crista papillae", "Mitral papillae", "Cupular papillae"], "a": 0, "e": "คำตอบที่ถูก: <b>Fungiform papillae</b>", "s": "สไลด์ 9", "t": "rec"}, {"sec": "Gustatory", "q": "Taste cell เป็นเซลล์ชนิดใด", "o": ["Modified epithelial cell", "Bipolar neuron", "Multipolar neuron", "Hair cell"], "a": 0, "e": "คำตอบที่ถูก: <b>Modified epithelial cell</b>", "s": "สไลด์ 10", "t": "rec"}, {"sec": "Gustatory", "q": "ข้อใดถูกเกี่ยวกับ taste cell", "o": ["Regenerate ได้", "สร้างใหม่ไม่ได้", "อยู่บนลิ้นเท่านั้น", "เลี้ยงด้วย CN V"], "a": 0, "e": "คำตอบที่ถูก: <b>Regenerate ได้</b>", "s": "สไลด์ 10", "t": "rec"}, {"sec": "Gustatory", "q": "Taste bud พบได้ที่ใดบ้างตามสไลด์", "o": ["ลิ้น epiglottis และเพดาน", "ลิ้นเท่านั้น", "กระพุ้งแก้มและฟัน", "จมูกและคอหอย"], "a": 0, "e": "คำตอบที่ถูก: <b>ลิ้น epiglottis และเพดาน</b>", "s": "สไลด์ 10", "t": "rec"}, {"sec": "Gustatory", "q": "Fiber ที่เลี้ยง taste cell จัดเป็นชนิดใด", "o": ["SVA", "GSE", "GVE", "SSA"], "a": 0, "e": "คำตอบที่ถูก: <b>SVA</b>", "s": "สไลด์ 10", "t": "rec"}, {"sec": "Gustatory", "q": "รสหวานใช้ G protein ใด", "o": ["Gustducin", "Golf", "Gαq", "Gi"], "a": 0, "e": "คำตอบที่ถูก: <b>Gustducin</b>", "s": "สไลด์ 11", "t": "rec"}, {"sec": "Gustatory", "q": "ในการรับรสหวาน cAMP ที่เพิ่มขึ้นมีผลต่อ channel ใด", "o": ["ปิด K⁺ channel", "เปิด Na⁺ selective channel", "เปิด Cl⁻ channel", "ปิด Ca²⁺ channel"], "a": 0, "e": "คำตอบที่ถูก: <b>ปิด K⁺ channel</b>", "s": "สไลด์ 11", "t": "rec"}, {"sec": "Gustatory", "q": "รสเค็มและเปรี้ยวใช้กลไกใดตามสไลด์", "o": ["Na⁺ selective channel", "Gustducin → cAMP", "Gαq → IP₃", "mGluR4"], "a": 0, "e": "คำตอบที่ถูก: <b>Na⁺ selective channel</b>", "s": "สไลด์ 11", "t": "rec"}, {"sec": "Gustatory", "q": "รสขมทำให้ Ca²⁺ ในเซลล์เพิ่มผ่านทางใด", "o": ["ปล่อยจาก ER ผ่าน IP₃", "เข้าผ่าน mGluR4", "เข้าผ่าน cAMP-gated channel", "ไม่เพิ่ม"], "a": 0, "e": "คำตอบที่ถูก: <b>ปล่อยจาก ER ผ่าน IP₃</b>", "s": "สไลด์ 11", "t": "rec"}, {"sec": "Gustatory", "q": "Receptor ของรส umami ได้แก่", "o": ["mGluR4 และ ionotropic glutamate receptor", "Gustducin", "Na⁺ selective channel อย่างเดียว", "Muscarinic receptor"], "a": 0, "e": "คำตอบที่ถูก: <b>mGluR4 และ ionotropic glutamate receptor</b>", "s": "สไลด์ 11", "t": "rec"}, {"sec": "Gustatory", "q": "ผงชูรส (monosodium glutamate) กระตุ้นรสใดผ่าน receptor ใด", "o": ["Umami · mGluR4", "Sweet · gustducin", "Bitter · Gαq", "Sour · Na⁺ channel"], "a": 0, "e": "<b>Umami · mGluR4</b> · Umami", "s": "สไลด์ 11", "t": "app"}, {"sec": "Gustatory", "q": "ยาที่รสขมกระตุ้น taste cell ผ่าน second messenger ใด", "o": ["IP₃", "cAMP", "cGMP", "NO"], "a": 0, "e": "Bitter = Gq/PLC/IP₃", "s": "สไลด์ 11", "t": "app"}, {"sec": "Gustatory", "q": "ทั้งหวานและขมมีจุดร่วมกันข้อใด", "o": ["Ca²⁺ ในเซลล์เพิ่ม → depolarization", "ใช้ G protein ชนิดเดียวกันทั้งคู่", "ใช้ cAMP เป็น messenger เหมือนกัน", "ใช้ Na⁺ selective channel ร่วมกัน"], "a": 0, "e": "คำตอบที่ถูก: <b>Ca²⁺ ในเซลล์เพิ่ม → depolarization</b>", "s": "สไลด์ 11", "t": "ana"}, {"sec": "Gustatory", "q": "Gustatory pathway ไปถึง nucleus ใดใน medulla ก่อน", "o": ["Solitary nucleus", "Cochlear nucleus", "Nucleus ambiguus", "Vestibular nucleus"], "a": 0, "e": "คำตอบที่ถูก: <b>Solitary nucleus</b>", "s": "สไลด์ 14", "t": "rec"}, {"sec": "Gustatory", "q": "Thalamic relay ของรสคือ", "o": ["VPM", "VPL", "LGB", "MGB"], "a": 0, "e": "คำตอบที่ถูก: <b>VPM</b>", "s": "สไลด์ 14", "t": "rec"}, {"sec": "Gustatory", "q": "Gustatory cortex อยู่ที่ lobe ใด", "o": ["Insula", "Occipital", "Frontal pole", "Parietal superior"], "a": 0, "e": "<b>Insula</b> · Area 43", "s": "สไลด์ 14", "t": "rec"}, {"sec": "Gustatory", "q": "Ageusia มักเกิดจากสาเหตุใดมากที่สุดตามสไลด์", "o": ["สูบบุหรี่จัด", "ขาดวิตามินเอ", "ได้ยิน noise ดัง", "อายุมาก"], "a": 0, "e": "คำตอบที่ถูก: <b>สูบบุหรี่จัด</b>", "s": "สไลด์ 16", "t": "rec"}, {"sec": "Gustatory", "q": "ผู้ป่วย Bell's palsy อาจมีการรับรสผิดปกติเพราะ", "o": ["CN VII ที่นำรสถูกกระทบ", "CN I ที่นำกลิ่นถูกกระทบ", "CN VIII ที่นำเสียงถูกกระทบ", "Cribriform plate แตก"], "a": 0, "e": "<b>CN VII ที่นำรสถูกกระทบ</b> · Peripheral lesion ของ CN VII", "s": "สไลด์ 16", "t": "app"}, {"sec": "Gustatory", "q": "Chorda tympani ในหูชั้นกลางเป็นแขนงของเส้นประสาทใดที่เกี่ยวกับรส", "o": ["CN VII", "CN IX", "CN X", "CN V"], "a": 0, "e": "<b>CN VII</b> · Disease of middle ear (chorda tympani)", "s": "สไลด์ 16", "t": "ana"}];
+window.CRD=window.CRD||{};window.CRD.c18={"g": [{"t": "Olfactory", "i": [["c", "Main vs Accessory", "main = <b>สารระเหย</b> · accessory = ของเหลว, <b>pheromone</b>", "สไลด์ 2"], ["n", "Olfactory sensory neuron", "<b>bipolar neuron</b> (1° order)", "สไลด์ 5"], ["n", "Bowman's gland", "สร้าง mucus ใน olfactory epithelium", "สไลด์ 5"], ["m", "Transduction", "<b>Golf → AC → ↑cAMP → Na⁺/Ca²⁺ influx</b> → depolarization", "สไลด์ 6"], ["n", "Synapse แรก", "<b>mitral cell</b> ใน olfactory glomerulus", "สไลด์ 4"], ["m", "Pathway", "olfactory tract → uncus, entorhinal, limen insulae → <b>hippocampal formation</b>", "สไลด์ 7"], ["x", "Anosmia", "<b>cribriform plate of ethmoid</b> แตก", "สไลด์ 8"]], "ic": "👃"}, {"t": "Gustatory", "i": [["n", "Taste cell", "chemoreceptor · <b>modified epithelial</b> · <b>not neuron</b> · regenerate", "สไลด์ 10"], ["n", "Innervation", "SVA ของ <b>CN VII, IX, X</b>", "สไลด์ 10"], ["m", "Sweet", "<b>gustducin</b> → AC → ↑cAMP → ปิด K⁺ → Ca²⁺", "สไลด์ 11"], ["m", "Salty & Sour", "<b>Na⁺ selective channel</b> → Ca²⁺", "สไลด์ 11"], ["m", "Bitter", "<b>Gαq → PLC → ↑IP₃</b> → Ca²⁺ จาก ER", "สไลด์ 11"], ["m", "Umami", "<b>mGluR4</b> + ionotropic glutamate", "สไลด์ 11"], ["m", "Pathway", "VII, IX, X → <b>solitary n.</b> (medulla) → <b>VPM</b> → <b>area 43</b> (insula)", "สไลด์ 14"], ["n", "Ageusia", "<b>สูบบุหรี่จัด</b> · Bell's palsy (CN VII) · chorda tympani · CN IX", "สไลด์ 16"]], "ic": "👅"}, {"t": "จุดหลอก", "i": [["x", "Taste cell เป็น neuron?", "ผิด: taste cell = <b>modified epithelial</b> · olfactory ต่างหากที่เป็น bipolar neuron", "สไลด์ 5, 10"], ["x", "Olfactory ใช้ gustducin?", "ผิด: กลิ่นใช้ <b>Golf</b> · หวานใช้ gustducin", "สไลด์ 6, 11"], ["x", "รสไปถึง VPL?", "ผิด: รส → <b>VPM</b> → area 43", "สไลด์ 14"], ["x", "Bitter ใช้ cAMP?", "ผิด: bitter = <b>IP₃</b> (Gq) · sweet = cAMP", "สไลด์ 11"]]}]};
+window.CXD=window.CXD||{};window.CXD.c18={"title": "เคมีกลายเป็นกลิ่นและรส", "map": [[["Olfactory epithelium", "t0"], ["Golf/cAMP", "t1"], ["Mitral → hippocampus", "t1"]], [["Taste cell", "t2"], ["5 รส", "t3"], ["Solitary → VPM → 43", "t3"]]], "steps": [{"f": "กลิ่น: odorant จับ bipolar neuron ใน olfactory epithelium", "go": [["t0", "Olfactory"]], "src": "สไลด์ 4–5", "why": "แล้วแปลงเป็นไฟฟ้าอย่างไร?"}, {"f": "Golf → AC → cAMP → Na⁺/Ca²⁺ เข้า → mitral cell → olfactory tract → hippocampal formation", "go": [["t1", "Transduction"]], "src": "สไลด์ 6–7", "why": "ถ้าเส้นประสาทกลิ่นขาด?"}, {"f": "Cribriform plate แตก → anosmia", "go": [["t1", "Anosmia"]], "src": "สไลด์ 8", "why": "รสใช้ neuron แบบเดียวกันไหม?"}, {"f": "Taste cell ไม่ใช่ neuron (modified epithelial, regenerate) เลี้ยงด้วย CN VII, IX, X", "go": [["t2", "Taste cell"]], "src": "สไลด์ 10", "why": "แต่ละรสเปิด channel อย่างไร?"}, {"f": "Sweet (gustducin/cAMP), salty-sour (Na⁺), bitter (Gq/IP₃), umami (mGluR4) → solitary n. → VPM → area 43", "go": [["t3", "Taste"]], "src": "สไลด์ 11–14", "why": ""}], "aha": "<b>อ๋อ!</b> กลิ่นใช้ neuron ตัวแรกเป็นตัวรับเองแล้ววิ่งเข้า limbic (เลยกระตุ้นความทรงจำ) ส่วนรสใช้ epithelial cell ที่สร้างใหม่ได้ ส่งผ่าน CN VII, IX, X ไป solitary nucleus → VPM → insula"};
+
+</script>
+<script>/* Explore animation engine v1 — click-to-step SVG scenes + optional slider mini-game.
+   window.AND[cid][topicId] = {t, h, e:[elements], s:[steps], sl?:{…}}
+   elements (viewBox 440 × h):
+     ["b",id,cx,cy,label,{w,h,c,sh:"pill"|"rect"|"circ",fs,h:1}]  box, width auto-fits label ("\n" = new line)
+     ["t",id,x,y,text,{s,a:"start|middle|end",c,w}]              text
+     ["a",id,from,to,{l,b,d,c,lo}]  arrow: from/to = box id or [x,y]; b=bend; d=dashed; l=label; lo=[dx,dy]
+     ["c",id,cx,cy,r,{f,c,l,fs}]    circle (l = label inside)
+     ["r",id,x,y,w,h,{f,c,rx}]     rect
+     ["p",id,d,{f,c,sw,d}]         path
+     ["g",id,[children],{}]        group (moves as one)
+   common opts: hid:1 start hidden · cls · op
+   steps: {t,c, show,hide,on,pulse,go,flow:[ids], mv:{id:[dx,dy]}, sc:{id:s}, op:{id:o}, fill:{id:col}, txt:{id:str}}
+     show/hide/mv/sc/op/fill/txt accumulate; on/pulse/go/flow belong to the current step only.
+   slider: {l, min, max, st, v, u, f:(v,S)=>captionHTML}   S.set(id,{tx,ty,s,op,fill,txt,r})  */
+(function(){
+"use strict";
+const NS="http://www.w3.org/2000/svg",W=440;
+const PAL={a:"var(--a)",blue:"#2F62AE",red:"#B42318",green:"#2E7D4F",amber:"#A35A10",purple:"#7A4FB0",teal:"#0F766E",pink:"#B03A6A",gray:"#5B6472",ink:"#24292F"};
+const col=c=>PAL[c]||c||PAL.a;
+const RM=window.matchMedia&&matchMedia("(prefers-reduced-motion: reduce)").matches;
+const CSS=`
+.anm{margin:4px 0 6px;border:1.5px solid color-mix(in srgb,var(--a) 30%,var(--line));border-radius:18px;background:#fff;overflow:hidden}
+.anm-h{display:flex;align-items:center;gap:10px;padding:10px 14px;background:color-mix(in srgb,var(--a) 9%,#fff);border-bottom:1px solid color-mix(in srgb,var(--a) 18%,var(--line))}
+.anm-h .ic{flex:none;width:30px;height:30px;border-radius:50%;background:var(--a);color:#fff;display:grid;place-items:center}
+.anm-h b{font-size:16.5px;line-height:1.3;color:color-mix(in srgb,var(--a) 85%,#000);flex:1;min-width:0}
+.anm-h .k{flex:none;font-size:13.5px;font-weight:700;color:color-mix(in srgb,var(--a) 80%,#000);background:#fff;border:1px solid color-mix(in srgb,var(--a) 30%,var(--line));border-radius:999px;padding:3px 10px}
+.anm-st{display:block;width:100%;max-width:600px;margin:0 auto;height:auto;font-family:inherit;user-select:none}
+.anm-st text{font-family:inherit}
+.anm-st .el{transition:opacity .45s ease,transform .7s cubic-bezier(.4,.1,.2,1);transform-box:fill-box;transform-origin:center}
+.anm-st .el.hid{opacity:0!important;pointer-events:none}
+.anm-st .bx rect,.anm-st .bx circle,.anm-st .bx ellipse{transition:fill .45s,stroke .45s,stroke-width .3s}
+.anm-st .el.on rect,.anm-st .el.on circle,.anm-st .el.on ellipse,.anm-st .el.on path.sh{stroke:var(--a)!important;stroke-width:3.2!important;filter:drop-shadow(0 0 7px color-mix(in srgb,var(--a) 55%,transparent))}
+.anm-st .ar.on path{stroke:var(--a)!important;stroke-width:3.4!important}
+.anm-st .ar.on polygon{fill:var(--a)!important}
+.anm-st text.on,.anm-st .el.on>text.tx{fill:var(--a)!important}
+.anm-st .pl{pointer-events:none}
+.anm-cap{padding:12px 16px 4px;font-size:16.5px;line-height:1.6;min-height:78px}
+.anm-cap b.h{display:block;font-size:17px;color:color-mix(in srgb,var(--a) 85%,#000);margin-bottom:2px}
+.anm-cap.fx{animation:anmIn .4s ease both}
+@keyframes anmBeat{0%,100%{transform:scale(1)}25%{transform:scale(1.16)}45%{transform:scale(.97)}}
+@keyframes anmIn{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
+.anm-ctl{display:flex;align-items:center;gap:8px;padding:8px 14px 14px;flex-wrap:wrap}
+.anm-ctl button{all:unset;box-sizing:border-box;cursor:pointer;min-height:42px;padding:8px 14px;border-radius:12px;border:1.5px solid var(--line);background:#fff;font-weight:700;font-size:15px;display:inline-flex;align-items:center;gap:6px}
+.anm-ctl button.pri{background:var(--a);border-color:var(--a);color:#fff}
+.anm-ctl button:disabled{opacity:.4;cursor:default}
+.anm-ctl button:focus-visible{outline:2px solid var(--a);outline-offset:2px}
+.anm-dots{display:flex;gap:5px;flex:1;min-width:90px;justify-content:flex-end}
+.anm-dots i{flex:1;max-width:34px;height:6px;border-radius:9px;background:var(--line);transition:background .3s}
+.anm-dots i.d{background:color-mix(in srgb,var(--a) 45%,#fff)}.anm-dots i.n{background:var(--a)}
+.anm-sl{margin:0 14px 14px;padding:12px 14px;border-radius:14px;background:color-mix(in srgb,var(--a) 6%,#fff);border:1px dashed color-mix(in srgb,var(--a) 35%,var(--line))}
+.anm-sl label{display:flex;justify-content:space-between;gap:10px;font-weight:700;font-size:15px;color:color-mix(in srgb,var(--a) 85%,#000)}
+.anm-sl input{width:100%;accent-color:var(--a);margin:10px 0 4px;height:28px}
+.anm-sl .o{font-size:16px;line-height:1.55}
+.anm-sl .gm{display:inline-block;font-size:12.5px;font-weight:800;color:#fff;background:var(--a);border-radius:6px;padding:1px 7px;margin-right:6px;vertical-align:2px}
+html.anm-notr .anm *{transition:none!important;animation:none!important}
+@media (max-width:560px){.card .anm{margin-left:-10px;margin-right:-10px}}
+@media (max-width:560px){.anm-cap{font-size:16px;padding:10px 12px 2px}.anm-ctl{padding:8px 10px 12px;gap:6px}.anm-ctl button{padding:8px 11px}.anm-ctl .tx{display:none}}
+`;
+const st=document.createElement("style");st.textContent=CSS;document.head.appendChild(st);
+const mk=(t,a,p)=>{const e=document.createElementNS(NS,t);for(const k in a)if(a[k]!=null)e.setAttribute(k,a[k]);if(p)p.appendChild(e);return e;};
+function lines(g,str,x,y,fs,anchor,fill,weight){
+  fs=Math.max(14.5,fs*1.15);
+  const L=String(str).split("\n"),lh=fs*1.22,t=mk("text",{x,y:y-(L.length-1)*lh/2,"text-anchor":anchor||"middle","dominant-baseline":"central","font-size":fs,fill:fill||PAL.ink,"font-weight":weight||600,class:"tx"},g);
+  L.forEach((s,i)=>{const sp=mk("tspan",{x,dy:i?lh:0},t);sp.textContent=s;});return t;}
+
+function build(svg,scene){
+  const E={};
+  const add=(spec,parent)=>{
+    const [k,id]=spec;let o={};
+    const g=mk("g",{class:"el",id:null},parent);g.dataset.id=id;
+    if(k==="b"){const [, ,cx,cy,label,op={}]=spec;o=op;const fs=op.fs||16,c=col(op.c);
+      g.classList.add("bx");
+      const shp=op.sh==="circ"?mk("circle",{cx,cy,r:op.r||26,fill:op.f||`color-mix(in srgb,${c} 12%,#fff)`,stroke:c,"stroke-width":2},g)
+        :mk("rect",{x:cx-40,y:cy-(op.h||34)/2,width:80,height:op.h||34,rx:op.sh==="rect"?8:(op.h||34)/2,fill:op.f||`color-mix(in srgb,${c} 12%,#fff)`,stroke:c,"stroke-width":2},g);
+      const tx=lines(g,label,cx,cy,fs,"middle",op.tc||`color-mix(in srgb,${c} 80%,#000)`,700);
+      E[id]={g,k,cx,cy,shp,tx,o:op};}
+    else if(k==="t"){const [, ,x,y,text,op={}]=spec;o=op;const tx=lines(g,text,x,y,op.s||15,op.a||"middle",op.c?col(op.c):"#3A414B",op.w||600);E[id]={g,k,tx,o:op};}
+    else if(k==="c"){const [, ,cx,cy,r,op={}]=spec;o=op;g.classList.add("bx");const c=col(op.c);
+      const shp=mk("circle",{cx,cy,r,fill:op.f?col(op.f):`color-mix(in srgb,${c} 18%,#fff)`,stroke:op.nos?"none":c,"stroke-width":op.sw||2},g);
+      if(op.l!=null)lines(g,op.l,cx,cy,op.fs||13,"middle",op.tc||(op.f&&!op.lt?"#fff":`color-mix(in srgb,${c} 80%,#000)`),700);
+      E[id]={g,k,cx,cy,r,shp,o:op};}
+    else if(k==="r"){const [, ,x,y,w,h,op={}]=spec;o=op;g.classList.add("bx");
+      const shp=mk("rect",{x,y,width:w,height:h,rx:op.rx==null?6:op.rx,fill:op.f?col(op.f):"none",stroke:op.c?col(op.c):"none","stroke-width":op.sw||2,"stroke-dasharray":op.d?"5 4":null},g);
+      E[id]={g,k,shp,cx:x+w/2,cy:y+h/2,o:op};}
+    else if(k==="p"){const [, ,d,op={}]=spec;o=op;
+      const shp=mk("path",{d,fill:op.f?col(op.f):"none",stroke:op.c===0?"none":col(op.c||"gray"),"stroke-width":op.sw||2,"stroke-dasharray":op.d?"6 5":null,"stroke-linecap":"round","stroke-linejoin":"round",class:"sh"},g);
+      E[id]={g,k,shp,o:op};}
+    else if(k==="g"){const [, ,kids,op={}]=spec;o=op;E[id]={g,k,o:op};kids.forEach(s=>add(s,g));}
+    else if(k==="a"){E[id]={g,k,spec,o:spec[4]||{}};o=E[id].o;g.classList.add("ar");}
+    if(o.hid)g.classList.add("hid");if(o.cls)g.classList.add(...o.cls.split(" "));if(o.op!=null)g.style.opacity=o.op;
+  };
+  scene.e.forEach(s=>add(s,svg));
+  return E;
+}
+function fit(E){ /* box widths follow their text */
+  for(const id in E){const x=E[id];if(x.k!=="b"||x.o.sh==="circ")continue;
+    let bb;try{bb=x.tx.getBBox();}catch(e){continue;}if(!bb.width)continue;
+    const w=Math.max(x.o.w||0,bb.width+24),L=String(x.tx.textContent?x.tx.querySelectorAll("tspan").length:1),h=x.o.h||Math.max(34,bb.height+14);
+    x.shp.setAttribute("x",x.cx-w/2);x.shp.setAttribute("width",w);x.shp.setAttribute("y",x.cy-h/2);x.shp.setAttribute("height",h);
+    if(x.o.sh!=="rect")x.shp.setAttribute("rx",Math.min(h/2,18));x.bw=w;x.bh=h;}
+}
+function edge(E,ref,toward){
+  if(Array.isArray(ref))return ref;const x=E[ref];if(!x)return [0,0];
+  const cx=x.cx,cy=x.cy;if(x.k==="c"||(x.k==="b"&&x.o.sh==="circ")){const r=(x.r||x.o.r||26)+3,dx=toward[0]-cx,dy=toward[1]-cy,L=Math.hypot(dx,dy)||1;return [cx+dx/L*r,cy+dy/L*r];}
+  const hw=(x.bw||80)/2+3,hh=(x.bh||34)/2+3,dx=toward[0]-cx,dy=toward[1]-cy;
+  const s=Math.min(Math.abs(dx)>1e-6?hw/Math.abs(dx):1e9,Math.abs(dy)>1e-6?hh/Math.abs(dy):1e9);return [cx+dx*s,cy+dy*s];
+}
+const ctr=(E,r)=>Array.isArray(r)?r:[E[r]?E[r].cx:0,E[r]?E[r].cy:0];
+function arrows(E){
+  for(const id in E){const x=E[id];if(x.k!=="a")continue;const [, ,f,t,o={}]=x.spec;
+    x.g.innerHTML="";const c=col(o.c||"gray");
+    const p0=edge(E,f,ctr(E,t)),p1=edge(E,t,ctr(E,f));
+    const mx=(p0[0]+p1[0])/2,my=(p0[1]+p1[1])/2,dx=p1[0]-p0[0],dy=p1[1]-p0[1],L=Math.hypot(dx,dy)||1,b=o.b||0;
+    const qx=mx-dy/L*b,qy=my+dx/L*b;
+    const ang=Math.atan2(p1[1]-qy,p1[0]-qx),ah=9,e1=[p1[0]-Math.cos(ang)*ah,p1[1]-Math.sin(ang)*ah];
+    const d=b?`M${p0[0]},${p0[1]} Q${qx},${qy} ${e1[0]},${e1[1]}`:`M${p0[0]},${p0[1]} L${e1[0]},${e1[1]}`;
+    x.path=mk("path",{d,fill:"none",stroke:c,"stroke-width":o.sw||2.2,"stroke-dasharray":o.d?"6 5":null,"stroke-linecap":"round"},x.g);
+    if(!o.nh){const a1=ang+Math.PI*.82,a2=ang-Math.PI*.82;
+      mk("polygon",{points:`${p1[0]},${p1[1]} ${p1[0]+Math.cos(a1)*ah},${p1[1]+Math.sin(a1)*ah} ${p1[0]+Math.cos(a2)*ah},${p1[1]+Math.sin(a2)*ah}`,fill:c},x.g);}
+    if(o.l){const lo=o.lo||[0,0],lx=(b?(p0[0]+2*qx+p1[0])/4:mx)+lo[0],ly=(b?(p0[1]+2*qy+p1[1])/4:my)+lo[1]-10;
+      lines(x.g,o.l,lx,ly,o.fs||13,"middle",o.lc?col(o.lc):`color-mix(in srgb,${c} 85%,#000)`,700);}
+  }
+}
+function travel(svg,path,color,dur,r){
+  return new Promise(res=>{if(!path||RM){res();return;}let L;try{L=path.getTotalLength();}catch(e){res();return;}
+    const dot=mk("circle",{r:r||6,fill:color,class:"pl",opacity:.95},svg);const t0=performance.now();
+    const f=now=>{const k=Math.min(1,(now-t0)/dur),p=path.getPointAtLength(L*k);dot.setAttribute("cx",p.x);dot.setAttribute("cy",p.y);
+      if(k<1&&dot.isConnected)requestAnimationFrame(f);else{dot.remove();res();}};requestAnimationFrame(f);});
+}
+function pulse(svg,x){if(RM||!x)return;let bb;try{bb=x.g.getBBox();}catch(e){return;}
+  const r=mk("circle",{cx:bb.x+bb.width/2,cy:bb.y+bb.height/2,r:Math.max(bb.width,bb.height)/2,fill:"none",stroke:"var(--a)","stroke-width":3,class:"pl"},svg);
+  r.animate([{opacity:.85,transform:"scale(1)"},{opacity:0,transform:"scale(1.5)"}],{duration:900,easing:"ease-out"}).onfinish=()=>r.remove();
+  r.style.transformBox="fill-box";r.style.transformOrigin="center";}
+
+function render(host,scene,opt){
+  opt=opt||{};const steps=scene.s||[],n=steps.length;
+  const box=document.createElement("div");box.className="anm";
+  box.innerHTML=`<div class="anm-h"><span class="ic" aria-hidden="true"><svg width="14" height="14" viewBox="0 0 14 14"><path d="M3 1.8v10.4L12 7z" fill="#fff"/></svg></span><b>${scene.t||"ดูกลไก"}</b>${n?`<span class="k">ขั้น <span data-i>1</span>/${n}</span>`:""}</div>`;
+  const svg=mk("svg",{viewBox:`0 0 ${W} ${scene.h||240}`,class:"anm-st",role:"img","aria-label":scene.t||""},box);
+  const cap=document.createElement("div");cap.className="anm-cap";cap.setAttribute("aria-live","polite");box.appendChild(cap);
+  let ctl;if(n){ctl=document.createElement("div");ctl.className="anm-ctl";
+    ctl.innerHTML=`<button type="button" data-r aria-label="เริ่มใหม่">↺</button><button type="button" data-p aria-label="ย้อน">◀</button><button type="button" class="pri" data-play><span data-pi>▶</span><span class="tx" data-pt>เล่น</span></button><button type="button" data-n>ถัดไป ▶</button><div class="anm-dots">${steps.map(()=>"<i></i>").join("")}</div>`;box.appendChild(ctl);}
+  let slw;if(scene.sl){slw=document.createElement("div");slw.className="anm-sl";const s=scene.sl;
+    slw.innerHTML=`<label><span><span class="gm">ลองเล่น</span>${s.l}</span><span data-v></span></label><input type="range" min="${s.min}" max="${s.max}" step="${s.st||1}" value="${s.v}" aria-label="${s.l}"><div class="o" aria-live="polite"></div>`;box.appendChild(slw);}
+  host.appendChild(box);
+  const E=build(svg,scene);
+  const relayout=()=>{fit(E);arrows(E);};relayout();
+  if(document.fonts&&document.fonts.ready)document.fonts.ready.then(()=>{relayout();if(n)apply(i,true);});
+  let i=0,timer=null,flowTok=0,vis=false;
+  if(window.ResizeObserver)new ResizeObserver(()=>{const w=svg.getBoundingClientRect().width>0;if(w&&!vis){relayout();if(n)apply(i,true);}vis=w;}).observe(svg);
+  const base={};
+  function state(k){const S={hid:{},mv:{},sc:{},op:{},fill:{},txt:{}};
+    for(const id in E)S.hid[id]=!!E[id].o.hid;
+    for(let j=0;j<=k;j++){const s=steps[j];(s.show||[]).forEach(id=>S.hid[id]=false);(s.hide||[]).forEach(id=>S.hid[id]=true);
+      ["mv","sc","op","fill","txt"].forEach(p=>{if(s[p])Object.assign(S[p],s[p]);});}
+    return S;}
+  function setEl(id,v){const x=E[id];if(!x)return;const g=x.g;
+    if(v.tx!=null||v.ty!=null||v.s!=null){const tx=v.tx||0,ty=v.ty||0,s=v.s==null?1:v.s;g.style.transform=`translate(${tx}px,${ty}px) scale(${s})`;}
+    if(v.op!=null)g.style.opacity=v.op;
+    if(v.fill!=null&&x.shp)x.shp.setAttribute("fill",col(v.fill));
+    if(v.r!=null&&x.shp&&x.shp.tagName==="circle")x.shp.setAttribute("r",v.r);
+    if(v.txt!=null){const t=x.tx||g.querySelector("text");if(t){const ts=t.querySelectorAll("tspan");if(ts.length){ts[0].textContent=v.txt;}else t.textContent=v.txt;}if(x.k==="b")fit({[id]:x});}
+    if(v.hid!=null)g.classList.toggle("hid",v.hid);}
+  function apply(k,quiet){
+    i=k;const S=state(k),s=steps[k];flowTok++;
+    for(const id in E){const x=E[id];x.g.classList.toggle("hid",S.hid[id]);
+      const m=S.mv[id]||[0,0],sc=S.sc[id]==null?1:S.sc[id];x.g.style.transform=(m[0]||m[1]||sc!==1)?`translate(${m[0]}px,${m[1]}px) scale(${sc})`:"";
+      x.g.style.opacity=S.op[id]!=null?S.op[id]:(x.o.op!=null?x.o.op:"");
+      if(x.shp&&x.k!=="p"){if(base[id]==null)base[id]=x.shp.getAttribute("fill");x.shp.setAttribute("fill",S.fill[id]!=null?col(S.fill[id]):base[id]);}
+      if(x.tx||x.k==="t"){const t=x.tx;if(t){if(base["t_"+id]==null)base["t_"+id]=t.querySelector("tspan").textContent;t.querySelector("tspan").textContent=S.txt[id]!=null?S.txt[id]:base["t_"+id];}}
+      x.g.classList.remove("on");}
+    fit(E);arrows(E);
+    (s.on||[]).forEach(id=>E[id]&&E[id].g.classList.add("on"));
+    cap.classList.remove("fx");void cap.offsetWidth;cap.classList.add("fx");
+    cap.innerHTML=(s.t?`<b class="h">${s.t}</b>`:"")+(s.c||"");if(window.HLK_RUN)HLK_RUN(cap);
+    box.querySelector("[data-i]").textContent=k+1;
+    [...ctl.querySelectorAll(".anm-dots i")].forEach((d,j)=>{d.className=j<k?"d":j===k?"n":"";});
+    ctl.querySelector("[data-p]").disabled=k===0;ctl.querySelector("[data-n]").textContent=k===n-1?"จบ ✓":"ถัดไป ▶";ctl.querySelector("[data-n]").disabled=k===n-1&&!timer;
+    if(box._slUp)box._slUp();
+    if(quiet)return;
+    setTimeout(()=>{(s.pulse||[]).forEach(id=>pulse(svg,E[id]));},250);
+    const tok=flowTok;
+    (async()=>{await new Promise(r=>setTimeout(r,350));for(const id of (s.go||[])){if(tok!==flowTok)return;const x=E[id];await travel(svg,x&&x.path,x&&x.o.c?col(x.o.c):"var(--a)",650);}})();
+    (s.flow||[]).forEach((id,j)=>{const x=E[id];const loop=async()=>{await new Promise(r=>setTimeout(r,j*220));while(tok===flowTok&&box.isConnected){await travel(svg,x&&x.path,x&&x.o.c?col(x.o.c):"var(--a)",900,4.5);if(RM)return;}};loop();});
+  }
+  if(n){
+    const stop=()=>{clearInterval(timer);timer=null;ctl.querySelector("[data-pi]").textContent="▶";ctl.querySelector("[data-pt]").textContent="เล่น";ctl.querySelector("[data-n]").disabled=i===n-1;};
+    const play=()=>{if(i>=n-1)apply(0);timer=setInterval(()=>{if(i>=n-1){stop();return;}apply(i+1);if(i>=n-1)stop();},3400);ctl.querySelector("[data-pi]").textContent="⏸";ctl.querySelector("[data-pt]").textContent="หยุด";};
+    ctl.querySelector("[data-play]").onclick=()=>timer?stop():play();
+    ctl.querySelector("[data-n]").onclick=()=>{stop();if(i<n-1)apply(i+1);};
+    ctl.querySelector("[data-p]").onclick=()=>{stop();if(i>0)apply(i-1);};
+    ctl.querySelector("[data-r]").onclick=()=>{stop();apply(0);};
+    apply(0,true);
+  }
+  if(slw){const s=scene.sl,inp=slw.querySelector("input"),out=slw.querySelector(".o"),vv=slw.querySelector("[data-v]");
+    const S={set:setEl,E,attr:(id,a)=>{const x=E[id];if(x&&x.shp)for(const k in a)x.shp.setAttribute(k,a[k]);},el:id=>E[id]&&E[id].g};
+    const up=()=>{const v=+inp.value;vv.textContent=(s.fmt?s.fmt(v):v)+(s.u||"");out.innerHTML=s.f(v,S)||"";if(window.HLK_RUN)HLK_RUN(out);};
+    inp.addEventListener("input",up);if(n){/* slider starts after the steps' last state */apply(n-1,true);apply(0,true);}up();
+    box._slUp=up;}
+  box._go=k=>apply(k,true);box._n=n;
+  return box;
+}
+window.AN={render,PAL};
+})();
+
+</script>
+<script>(window.AND=window.AND||{}).c18={
+olf:{t:"กลิ่น 1 โมเลกุล เดินทางเข้าสมอง",h:256,
+ e:[
+  ["t","tair",20,22,"อากาศในจมูก",{s:13,a:"start",c:"gray"}],
+  ["r","muc",14,46,412,26,{f:"color-mix(in srgb,#A35A10 14%,#fff)",rx:8}],["t","tmu",420,59,"Mucus",{s:13,a:"end",c:"amber",w:700}],
+  ["c","od",70,24,8,{f:"pink",nos:1}],
+  ["b","rn",132,108,"Olfactory neuron",{c:"blue",fs:14}],
+  ["b","g",300,108,"Golf → AC",{c:"purple",fs:14,hid:1}],["b","cp",300,152,"cAMP ↑ → Na⁺/Ca²⁺ เข้า",{c:"purple",fs:13.5,hid:1}],
+  ["a","k1","rn","g",{c:"purple",hid:1}],["a","k2","g","cp",{c:"purple",hid:1}],
+  ["p","crib","M14,180 L426,180",{c:"#9AA3AE",sw:2,d:1}],["t","tcr",20,172,"cribriform plate",{s:12,a:"start",c:"gray"}],
+  ["b","mi",132,226,"Mitral cell",{c:"teal",fs:14}],["b","lim",330,226,"Uncus · entorhinal",{c:"red",fs:14}],
+  ["a","a1","rn","mi",{c:"blue",l:"CN I",lo:[26,4]}],["a","a2","mi","lim",{c:"teal",l:"tract",lo:[0,-4]}]
+ ],
+ s:[
+  {t:"ละลายใน mucus",c:"โมเลกุลกลิ่นต้องละลายใน <b>mucus</b> ที่สร้างจาก <b>Bowman's gland</b> ก่อน",mv:{od:[0,36]},on:["muc"]},
+  {t:"จับ receptor",c:"จับ receptor บน cilia ของ <b>olfactory neuron</b> (bipolar neuron = 1st order)",mv:{od:[50,62]},on:["rn"]},
+  {t:"Golf → adenylyl cyclase → cAMP",c:"Receptor เป็น GPCR ใช้ <b>Golf</b> กระตุ้น adenylyl cyclase → <b>cAMP ↑</b>",show:["g","k1"],go:["k1"],on:["g"]},
+  {t:"Depolarization",c:"cAMP เปิด channel → <b>Na⁺/Ca²⁺ influx</b> → depolarization → AP",show:["cp","k2"],go:["k2"],on:["cp"]},
+  {t:"ลอดผ่าน cribriform plate",c:"Axon (CN I) ผ่าน <b>cribriform plate ของ ethmoid</b> ไป synapse กับ <b>mitral cell</b> ใน glomerulus · plate แตกจากอุบัติเหตุ = <b>anosmia</b>",go:["a1"],on:["mi","crib"]},
+  {t:"เข้า limbic โดยไม่ผ่าน thalamus",c:"Olfactory tract → <b>uncus, entorhinal, limen insulae</b> → hippocampal formation · เกิด visceral response เช่นน้ำลายไหล · กลิ่นจึงปลุกความทรงจำได้แรง",go:["a2"],on:["lim"]}
+ ]},
+gus:{t:"5 รส 5 กลไก แต่จบที่เดียวกัน",h:262,
+ e:[
+  ["r","cell",104,40,232,150,{f:"color-mix(in srgb,#2E7D4F 8%,#fff)",c:"green",rx:26}],["t","tcell",340,30,"Taste cell",{s:13,a:"end",c:"green",w:700}],
+  ["b","inp",56,24,"Sweet",{c:"pink",fs:15}],
+  ["t","m1",220,78,"",{s:14.5,w:700,c:"purple"}],["t","m2",220,108,"",{s:14.5,w:700,c:"purple"}],["t","m3",220,138,"",{s:14,c:"gray"}],
+  ["b","ca",220,172,"Ca²⁺ ↑ → depolarize",{c:"amber",fs:14}],
+  ["a","ain","inp",[150,60],{c:"pink"}],
+  ["b","nv",120,234,"CN VII · IX · X",{c:"blue",fs:14}],["b","ins",340,234,"NTS → VPM → insula",{c:"red",fs:13.5}],
+  ["a","o1","ca","nv",{c:"amber"}],["a","o2","nv","ins",{c:"blue"}]
+ ],
+ s:[
+  {t:"Sweet",c:"<b>Gustducin (Gs)</b> → adenylyl cyclase → <b>cAMP ↑</b> → ปิด K⁺ channel → Ca²⁺ influx",go:["ain"],on:["inp"],txt:{inp:"Sweet",m1:"Gustducin (Gs) → AC",m2:"cAMP ↑ → ปิด K⁺",m3:"Ca²⁺ influx"}},
+  {t:"Salty และ Sour",c:"ใช้ <b>Na⁺ selective channel</b> (ตามสไลด์) → depolarization → Ca²⁺ influx",go:["ain"],txt:{inp:"Salty · Sour",m1:"Na⁺ selective channel",m2:"Na⁺ เข้า",m3:"Ca²⁺ influx"}},
+  {t:"Bitter",c:"<b>Gαq → PLC → IP₃ ↑</b> ปล่อย Ca²⁺ จาก ER และ block K⁺ channel",go:["ain"],txt:{inp:"Bitter",m1:"Gαq → PLC → IP₃ ↑",m2:"Ca²⁺ จาก ER",m3:"+ block K⁺"}},
+  {t:"Umami",c:"<b>mGluR4</b> และ ionotropic glutamate receptor → Na⁺ influx",go:["ain"],txt:{inp:"Umami",m1:"mGluR4 +",m2:"ionotropic Glu-R",m3:"Na⁺ influx"}},
+  {t:"เส้นทางขึ้นสมอง",c:"Taste cell (modified epithelial cell สร้างใหม่ได้) → <b>CN VII, IX, X</b> → nucleus tractus solitarius → <b>VPM</b> ของ thalamus → <b>insula</b> (gustatory cortex)",go:["o1","o2"],on:["ca","nv","ins"],txt:{inp:"ทุกรส",m1:"",m2:"",m3:""}}
+ ]}
+};
+
+</script>
+<script>/* Explore builder v2 (v1 + animation scene per topic + moving blocks) — turns CH.topics into interactive topic cards (one card = one Explore topic).
+   topic {id, t, ix:[goal, picture, link], b:[block…]}
+   blocks: {k:"flow",t,s:[[label,body]…]}   step-by-step chain that lights up
+           {k:"tap",t,s:[[term,info]…]}     tap a tile → explanation
+           {k:"tbl",t,h:[…],r:[[…]…]}        table, cells hidden until tapped
+           {k:"cls",t,c:[[key,label]…],s:[[text,key,why]…]}   classify (instant check)
+           {k:"sort",t,s:[item…]}           tap in the right order
+           {k:"warn",b} ⚠ ข้อควรรู้ · {k:"an",b} 💡 analogy · {k:"p",b} text */
+(function(){
+"use strict";
+const C=window.CH;if(!C||!C.topics)return;
+const CSS=`
+.ix{display:grid;gap:0;margin:2px 0 14px;border:1px solid color-mix(in srgb,var(--a) 28%,var(--line));border-radius:14px;overflow:hidden;background:color-mix(in srgb,var(--a) 5%,#fff)}
+.ix>div{display:grid;grid-template-columns:132px minmax(0,1fr);gap:10px;padding:9px 14px;border-top:1px dashed color-mix(in srgb,var(--a) 22%,var(--line));font-size:15px;line-height:1.55}
+.ix>div:first-child{border-top:0}
+.ix>div>b{color:color-mix(in srgb,var(--a) 82%,#000);font-size:13.5px;padding-top:1px}
+@media (max-width:560px){.ix>div{grid-template-columns:1fr;gap:2px}}
+.gb{margin-top:16px}
+.gb>h4{font-size:16px;margin:0 0 8px;color:color-mix(in srgb,var(--a) 82%,#000)}
+.fl{display:flex;flex-wrap:wrap;align-items:center;gap:6px 4px}
+.fl .fb{border:1.5px solid var(--line);background:#fff;border-radius:12px;padding:7px 11px;font-size:14.5px;font-weight:600;line-height:1.35;transition:background .25s,border-color .25s,color .25s;max-width:100%;overflow-wrap:anywhere}
+.fl .fb.on{border-color:var(--a);background:color-mix(in srgb,var(--a) 12%,#fff);color:color-mix(in srgb,var(--a) 85%,#000)}
+.fl .fb.now{background:var(--a);color:#fff;border-color:var(--a);box-shadow:0 6px 16px -8px var(--a)}
+.fl .ar{color:var(--muted);font-weight:700}
+.tg2{display:grid;grid-template-columns:repeat(auto-fill,minmax(170px,1fr));gap:8px}
+.tg2 button{all:unset;box-sizing:border-box;cursor:pointer;border:1.5px solid var(--line);border-radius:12px;background:#fff;padding:10px 12px;font-weight:600;font-size:14.5px;line-height:1.35;overflow-wrap:anywhere}
+.tg2 button[aria-pressed=true]{border-color:var(--a);background:color-mix(in srgb,var(--a) 12%,#fff)}
+.tg2 button.seen:not([aria-pressed=true]){border-color:color-mix(in srgb,var(--a) 35%,var(--line))}
+.tg2 button:focus-visible{outline:2px solid var(--a);outline-offset:2px}
+.tinfo{margin-top:10px;padding:12px 14px;border-radius:12px;background:var(--sunk);font-size:15px;min-height:48px}
+.tinfo b.h{display:block;color:color-mix(in srgb,var(--a) 82%,#000)}
+.tcnt{font-size:13px;color:var(--muted);margin:0 0 6px}
+.rt{width:100%;border-collapse:separate;border-spacing:0;font-size:14.5px;line-height:1.45}
+.rt th{background:color-mix(in srgb,var(--a) 12%,#fff);color:color-mix(in srgb,var(--a) 85%,#000);text-align:left;padding:8px 10px;font-weight:700;border-bottom:1px solid var(--line)}
+.rt td{padding:8px 10px;border-bottom:1px solid var(--line);vertical-align:top}
+.rt td:first-child{font-weight:600}
+.rt td.hid{cursor:pointer;color:transparent;position:relative}
+.rt td.hid::after{content:"แตะ";position:absolute;inset:5px;border-radius:8px;background:var(--sunk);color:var(--muted);font-size:12.5px;display:grid;place-items:center}
+.rtw{overflow-x:auto;border:1px solid var(--line);border-radius:12px}
+.rtw .rt{min-width:520px}
+.srt{display:flex;flex-wrap:wrap;gap:8px}
+.srt button{all:unset;box-sizing:border-box;cursor:pointer;display:inline-flex;align-items:center;border:1.5px solid var(--line);border-radius:12px;background:#fff;padding:8px 12px;font-size:14.5px;font-weight:600;line-height:1.35;max-width:100%;overflow-wrap:anywhere}
+.srt button .n{flex:none;display:inline-grid;place-items:center;width:22px;height:22px;border-radius:50%;background:var(--sunk);font-size:12px;margin-right:6px}
+.srt button.ok{border-color:var(--ok);background:var(--ok-soft)}.srt button.ok .n{background:var(--ok);color:#fff}
+.srt button.ng{border-color:var(--bad);background:var(--bad-soft)}
+.srt button:focus-visible{outline:2px solid var(--a);outline-offset:2px}
+.sfb{margin-top:8px;font-size:14.5px}
+.warn{margin-top:14px;padding:11px 14px;border-radius:12px;background:var(--star-soft);border-left:4px solid var(--star);font-size:15px}
+.warn b.h{color:#8A5200}
+
+@keyframes gUp{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
+@keyframes gPop{0%{transform:scale(1)}40%{transform:scale(1.08)}100%{transform:scale(1)}}
+@keyframes gShake{0%,100%{transform:none}20%{transform:translateX(-5px)}40%{transform:translateX(5px)}60%{transform:translateX(-3px)}80%{transform:translateX(3px)}}
+@keyframes gRing{0%{box-shadow:0 0 0 0 color-mix(in srgb,var(--a) 45%,transparent)}100%{box-shadow:0 0 0 9px transparent}}
+@keyframes gFlip{from{opacity:0;transform:rotateX(70deg)}to{opacity:1;transform:none}}
+@keyframes gDash{from{background-position:0 0}to{background-position:24px 0}}
+.card [data-bk]>.gb,.card [data-anmh]{animation:gUp .45s ease both}
+.card [data-bk]>.gb:nth-child(2){animation-delay:.06s}.card [data-bk]>.gb:nth-child(3){animation-delay:.12s}.card [data-bk]>.gb:nth-child(4){animation-delay:.18s}.card [data-bk]>.gb:nth-child(n+5){animation-delay:.24s}
+.fl .fb.now{animation:gPop .45s ease}
+.fl .ar{display:inline-block;width:22px;height:4px;border-radius:4px;background:var(--line);font-size:0;position:relative;vertical-align:middle}
+.fl .ar::after{content:"";position:absolute;right:-2px;top:-4px;border:6px solid transparent;border-left:8px solid var(--line);border-right:0}
+.fl .ar.on{background:repeating-linear-gradient(90deg,var(--a) 0 7px,color-mix(in srgb,var(--a) 30%,#fff) 7px 12px);background-size:24px 4px;animation:gDash .6s linear infinite}
+.fl .ar.on::after{border-left-color:var(--a)}
+.flp{display:flex;gap:8px;margin-top:10px}
+.flp button{all:unset;cursor:pointer;box-sizing:border-box;min-height:38px;padding:6px 14px;border-radius:12px;border:1.5px solid var(--a);color:color-mix(in srgb,var(--a) 85%,#000);font-weight:700;font-size:14.5px}
+.flp button:focus-visible{outline:2px solid var(--a);outline-offset:2px}
+.tg2 button:not(.seen){animation:gRing 1.8s ease-out infinite}
+.tg2 button:not(.seen):nth-child(2n){animation-delay:.6s}.tg2 button:not(.seen):nth-child(3n){animation-delay:1.2s}
+.tinfo.fx{animation:gUp .35s ease both}
+.rt td{transition:color .3s}
+.rt td.rv{animation:gFlip .4s ease both}
+.srt button.ok{animation:gPop .4s ease}.srt button.ng{animation:gShake .45s ease}
+.cq[data-d]{animation:gPop .35s ease}.cq .ex:not([hidden]){animation:gUp .35s ease both}
+@media (prefers-reduced-motion:reduce){.card *,.anm *{animation:none!important;transition:none!important}}
+`;
+const st=document.createElement("style");st.textContent=CSS;document.head.appendChild(st);
+const esc=t=>String(t).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+const shuffle=a=>{a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]];}return a;};
+const R={
+  flow(el,b){
+    el.innerHTML=`<div class="fl">${b.s.map((x,i)=>`${i?'<span class="ar" aria-hidden="true">→</span>':""}<span class="fb" data-i="${i}">${x[0]}</span>`).join("")}</div>`;
+    const bx=[...el.querySelectorAll(".fb")],ars=[...el.querySelectorAll(".ar")];
+    let cur=0,tm=null;const go=AP.steps(el,b.s.map(x=>({t:x[0],b:x[1]})),i=>{cur=i;bx.forEach((e,k)=>{e.classList.toggle("on",k<i);e.classList.toggle("now",k===i);});ars.forEach((a,k)=>a.classList.toggle("on",k<i));});
+    const pw=document.createElement("div");pw.className="flp";pw.innerHTML='<button type="button">▶ เล่นอัตโนมัติ</button>';el.appendChild(pw);
+    const pb=pw.querySelector("button"),stop=()=>{clearInterval(tm);tm=null;pb.textContent="▶ เล่นอัตโนมัติ";};
+    pb.onclick=()=>{if(tm){stop();return;}if(cur>=b.s.length-1)go(0);pb.textContent="⏸ หยุด";tm=setInterval(()=>{if(cur>=b.s.length-1){stop();return;}go(cur+1);},2600);};
+    el.addEventListener("click",e=>{if(tm&&e.target!==pb&&e.target.closest("button"))stop();});
+  },
+  tap(el,b){
+    el.innerHTML=`<p class="tcnt">แตะทีละอัน · ดูแล้ว <b data-c>0</b>/${b.s.length}</p><div class="tg2">${b.s.map((x,i)=>`<button type="button" data-i="${i}" aria-pressed="false">${x[0]}</button>`).join("")}</div><div class="tinfo" aria-live="polite"><span class="muted">แตะหัวข้อด้านบนเพื่อดูคำอธิบาย</span></div>`;
+    const seen={},bs=[...el.querySelectorAll(".tg2 button")],inf=el.querySelector(".tinfo");
+    bs.forEach(x=>x.onclick=()=>{const i=+x.dataset.i;seen[i]=1;bs.forEach(y=>y.setAttribute("aria-pressed",String(y===x)));x.classList.add("seen");
+      inf.classList.remove("fx");void inf.offsetWidth;inf.classList.add("fx");inf.innerHTML=`<b class="h">${b.s[i][0]}</b>${b.s[i][1]}`;el.querySelector("[data-c]").textContent=Object.keys(seen).length;if(window.HLK_RUN)HLK_RUN(inf);});
+  },
+  tbl(el,b){
+    el.innerHTML=`<div class="row" style="margin-bottom:8px;gap:6px"><button type="button" class="btn" data-a="1">แสดงทั้งหมด</button><button type="button" class="btn" data-a="0">ซ่อน (ทดสอบตัวเอง)</button></div><div class="rtw"><table class="rt"><thead><tr>${b.h.map(h=>`<th>${h}</th>`).join("")}</tr></thead><tbody>${b.r.map(r=>`<tr>${r.map((c,k)=>`<td${k?' class="hid" tabindex="0"':""}>${c}</td>`).join("")}</tr>`).join("")}</tbody></table></div>`;
+    const tds=[...el.querySelectorAll("td")].filter((_,i)=>i%b.h.length);
+    const rv=(td,d)=>{if(!td.classList.contains("hid"))return;td.classList.remove("hid");td.classList.remove("rv");void td.offsetWidth;td.style.animationDelay=(d||0)+"ms";td.classList.add("rv");};
+    tds.forEach(td=>{td.onclick=()=>rv(td);td.onkeydown=e=>{if(e.key==="Enter"||e.key===" "){e.preventDefault();rv(td);}};});
+    el.querySelector('[data-a="1"]').onclick=()=>tds.forEach((t,k)=>rv(t,Math.floor(k/(b.h.length-1))*90));
+    el.querySelector('[data-a="0"]').onclick=()=>tds.forEach(t=>t.classList.add("hid"));
+  },
+  cls(el,b){AP.classify(el,b.s.map(x=>({t:x[0],k:x[1],e:x[2]||""})),b.c.map(x=>({k:x[0],l:x[1]})),b.n||"เลือกหมวดให้แต่ละข้อ");},
+  sort(el,b){
+    const go=()=>{let nx=0;const ord=shuffle(b.s.map((_,i)=>i));
+      el.innerHTML=`<p class="tcnt">แตะเรียงจากขั้นแรก → ขั้นสุดท้าย</p><div class="srt">${ord.map(i=>`<button type="button" data-i="${i}"><span class="n"></span>${b.s[i]}</button>`).join("")}</div><div class="sfb" aria-live="polite"></div><div class="row" style="margin-top:8px"><button type="button" class="btn" data-r>สุ่มใหม่</button></div>`;
+      el.querySelector("[data-r]").onclick=go;const fb=el.querySelector(".sfb");
+      el.querySelectorAll(".srt button").forEach(x=>x.onclick=()=>{if(x.classList.contains("ok"))return;const i=+x.dataset.i;
+        if(i===nx){x.classList.remove("ng");x.classList.add("ok");x.querySelector(".n").textContent=++nx;fb.innerHTML=nx===b.s.length?'<b style="color:var(--ok)">เรียงถูกครบ ✓</b>':"ถูก ต่อไป…";}
+        else{x.classList.add("ng");setTimeout(()=>x.classList.remove("ng"),600);fb.innerHTML='<span style="color:var(--bad)">ยังไม่ใช่ขั้นที่ '+(nx+1)+'</span>';}});};
+    go();
+  },
+  warn(el,b){el.className="warn";el.innerHTML=`<b class="h">⚠ ข้อควรรู้ · </b>${b.b}`;},
+  an(el,b){el.className="ana";el.innerHTML=`<span class="ic" aria-hidden="true">💡</span><div><b>${b.t||"นึกภาพแบบนี้"}</b>${b.b}</div>`;},
+  p(el,b){el.innerHTML=`<p>${b.b}</p>`;}
+};
+const AS=(window.AND&&window.AND[C.id])||{};
+C.lab=function(host){
+  host.innerHTML=`<div class="lab-h"><h2>ลองเล่น: ${C.labTitle||C.title}</h2><p>${C.labSub||"เลือกหัวข้อด้านบน แต่ละหัวข้อเริ่มด้วยฉากกลไกให้กด ▶ เล่น แล้วมีของให้แตะ เรียง จับคู่"}</p></div>`+
+    C.topics.map((t,i)=>`<div class="card" id="${t.id}"><h3 style="font-size:19px;margin-bottom:10px">${i+1} · ${t.t}</h3>${t.ix?`<div class="ix"><div><b>หัวข้อนี้บอกอะไร</b><span>${t.ix[0]}</span></div><div><b>นึกภาพแบบนี้</b><span>${t.ix[1]}</span></div><div><b>เชื่อมกับ</b><span>${t.ix[2]}</span></div></div>`:""}${AS[t.id]?'<div data-anmh></div>':""}<div data-bk></div>${t.src?`<p class="muted" style="font-size:12.5px;margin-top:12px">${esc(t.src)}</p>`:""}</div>`).join("");
+  C.topics.forEach(t=>{const ah=host.querySelector(`#${t.id} [data-anmh]`);if(ah&&window.AN)try{AN.render(ah,AS[t.id]);}catch(e){console.error(e);}});
+  C.topics.forEach(t=>{const box=host.querySelector(`#${t.id} [data-bk]`);
+    (t.b||[]).forEach(b=>{const w=document.createElement("div");w.className="gb";if(b.t&&!["warn","an"].includes(b.k))w.innerHTML=`<h4>${b.t}</h4>`;const el=document.createElement("div");w.appendChild(el);box.appendChild(w);
+      try{(R[b.k]||R.p)(el,b);}catch(e){console.error(e);}});});
+};
+})();
+
+</script>
+<script>/* ∞ It all connected — shared Explore topic: knowledge map + step-by-step causal story
+   CX.render(el, D, {accent, href(id)})
+   D = {title, sub, map:[[[label,id],...],...], steps:[{f, go:[[id,label],...], src, why}], aha} */
+(function(){
+  var CSS=`
+.cx{--cxa:var(--cx,#6a4fb3);--cxt:color-mix(in srgb,var(--cxa) 78%,currentColor);--cxs:color-mix(in srgb,var(--cxa) 9%,transparent);--cxl:color-mix(in srgb,currentColor 14%,transparent);display:grid;gap:16px;max-width:820px;margin:0 auto;padding:4px 0 8px;line-height:1.65;text-align:left}
+.cx *{box-sizing:border-box}
+.cx-h{display:flex;gap:14px;align-items:center}
+.cx-n{flex:0 0 auto;width:46px;height:46px;border-radius:50%;display:grid;place-items:center;font-size:26px;font-weight:700;color:var(--cxt);background:var(--cxs);border:1.5px solid var(--cxa)}
+.cx-e{display:block;font-size:13px;font-weight:600;letter-spacing:.04em;color:var(--cxt)}
+.cx-h h2{margin:2px 0 0;font-size:clamp(20px,3.4vw,26px);line-height:1.35;font-weight:700}
+.cx-sub{margin:0;font-size:15px;opacity:.8}
+.cx-map{display:grid;gap:10px;border:1px solid var(--cxl);border-radius:16px;padding:14px 16px;background:var(--cxs)}
+.cx-k{font-size:13px;font-weight:600;color:var(--cxt)}
+.cx-map ol{margin:0;padding:0;list-style:none;display:grid;gap:10px}
+.cx-map li{display:flex;flex-wrap:wrap;align-items:center;gap:6px}
+.cx-map a{font-size:14px;font-weight:500;color:inherit;text-decoration:none;border:1px solid var(--cxl);border-radius:999px;padding:4px 12px;white-space:normal}
+.cx-map a:hover{border-color:var(--cxa);color:var(--cxt)}
+.cx-map i{font-style:normal;opacity:.55}
+.cx-prog{display:flex;align-items:center;gap:10px;font-size:13px;font-weight:600;color:var(--cxt)}
+.cx-bar{flex:1;height:6px;border-radius:99px;background:var(--cxl);overflow:hidden}
+.cx-bar i{display:block;height:100%;width:0;background:var(--cxa);border-radius:inherit;transition:width .35s ease}
+.cx-story{margin:0;padding:0;list-style:none;display:grid}
+.cx-step{display:grid;grid-template-columns:24px minmax(0,1fr);gap:12px;position:relative;padding-bottom:16px}
+.cx-step:not(:last-child)::after{content:"";position:absolute;left:11px;top:28px;bottom:2px;width:2px;background:var(--cxl)}
+.cx-dot{width:24px;height:24px;border-radius:50%;display:grid;place-items:center;font-size:12px;font-weight:700;color:var(--cxt);background:var(--cxs);border:2px solid var(--cxa);margin-top:6px}
+.cx-body{display:grid;gap:6px;border:1px solid var(--cxl);border-radius:14px;padding:12px 14px;min-width:0}
+.cx-f{margin:0;font-size:16px;font-weight:500;overflow-wrap:anywhere}
+.cx-meta{display:flex;flex-wrap:wrap;gap:6px;align-items:center}
+.cx-meta a{font-size:13px;font-weight:600;color:var(--cxt);background:var(--cxs);border-radius:999px;padding:2px 10px;text-decoration:none}
+.cx-meta a:hover{text-decoration:underline}
+.cx-src{font-size:12.5px;opacity:.78}
+.cx-why{margin:0;font-size:14px;color:var(--cxt)}
+.cx-step.cx-last .cx-why{display:none}
+.cx-aha{border:1.5px solid var(--cxa);background:var(--cxs);border-radius:16px;padding:16px 18px;font-size:16.5px;line-height:1.75}
+.cx-aha>b:first-child{font-size:20px;color:var(--cxt);margin-right:4px}
+.cx-btns{display:flex;flex-wrap:wrap;gap:8px}
+.cx-btn{font:inherit;font-size:15px;font-weight:600;cursor:pointer;border-radius:999px;padding:10px 20px;min-height:44px;border:1.5px solid var(--cxa);background:color-mix(in srgb,var(--cxa) 88%,#000);color:#fff}
+.cx-btn.gh{background:transparent;color:var(--cxt);border-color:var(--cxl)}
+.cx-btn:disabled{opacity:.4;cursor:default}
+.cx-btn:focus-visible,.cx a:focus-visible{outline:2px solid var(--cxa);outline-offset:2px}
+@media (prefers-reduced-motion:no-preference){.cx-step.cx-in,.cx-aha.cx-in{animation:cxpop .45s cubic-bezier(.2,.8,.2,1.15)}}
+@keyframes cxpop{from{opacity:0;transform:translateY(8px) scale(.985)}to{opacity:1;transform:none}}
+@media (max-width:480px){.cx-map{padding:12px}.cx-body{padding:11px 12px}.cx-f{font-size:15.5px}}
+`;
+  function esc(t){return String(t).replace(/[&<>"]/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]})}
+  function addCss(){if(document.getElementById('cx-css'))return;var s=document.createElement('style');s.id='cx-css';s.textContent=CSS;document.head.appendChild(s)}
+  function render(el,D,o){
+    o=o||{};addCss();var href=o.href||function(id){return '#'+id};
+    var lk=function(id,label){return '<a href="'+href(id)+'">'+esc(label)+'</a>'};
+    var n=D.steps.length;
+    var h='<div class="cx"'+(o.accent?' style="--cx:'+o.accent+'"':'')+'>'+
+      '<header class="cx-h"><span class="cx-n" aria-hidden="true">∞</span><div><span class="cx-e">It all connected</span><h2>'+D.title+'</h2></div></header>'+
+      '<p class="cx-sub">'+(D.sub||'กด "ต่อไป" ทีละขั้น แต่ละขั้นเป็นเหตุให้เกิดขั้นถัดไป ลองทายก่อนกดว่าขั้นต่อไปคืออะไร')+'</p>'+
+      '<section class="cx-map" aria-label="แผนที่ความรู้"><span class="cx-k">แผนที่ความรู้ · ทั้งบทเชื่อมกันอย่างไร</span><ol>'+
+      D.map.map(function(ch){return '<li>'+ch.map(function(x){return lk(x[1],x[0])}).join('<i aria-hidden="true">→</i>')+'</li>'}).join('')+'</ol></section>'+
+      '<div class="cx-prog" aria-live="polite"><span class="cx-pt"></span><span class="cx-bar"><i></i></span></div>'+
+      '<ol class="cx-story">'+D.steps.map(function(s,i){
+        return '<li class="cx-step'+(i===n-1?' cx-last':'')+'"'+(i?' hidden':'')+'><span class="cx-dot" aria-hidden="true">'+(i+1)+'</span><div class="cx-body"><p class="cx-f">'+s.f+'</p>'+
+          '<div class="cx-meta">'+(s.go||[]).map(function(g){return lk(g[0],'→ '+g[1])}).join('')+(s.src?'<span class="cx-src">'+esc(s.src)+'</span>':'')+'</div>'+
+          (s.why?'<p class="cx-why">เพราะฉะนั้น… '+s.why+'</p>':'')+'</div></li>'}).join('')+'</ol>'+
+      '<div class="cx-aha" hidden><b>อ๋อ!</b> <span>'+D.aha+'</span></div>'+
+      '<div class="cx-btns"><button type="button" class="cx-btn" data-cx="next">ต่อไป</button><button type="button" class="cx-btn gh" data-cx="all">ดูทั้งหมด</button><button type="button" class="cx-btn gh" data-cx="reset">เริ่มใหม่</button>'+(o.after||'')+'</div></div>';
+    el.innerHTML=h;
+    var root=el.querySelector('.cx'),steps=[].slice.call(root.querySelectorAll('.cx-step')),aha=root.querySelector('.cx-aha'),
+        nb=root.querySelector('[data-cx=next]'),pt=root.querySelector('.cx-pt'),bar=root.querySelector('.cx-bar i'),shown=1;
+    function upd(anim){
+      steps.forEach(function(s,i){var on=i<shown;if(on&&s.hidden&&anim){s.classList.remove('cx-in');void s.offsetWidth;s.classList.add('cx-in')}s.hidden=!on});
+      var done=shown>n;if(done&&aha.hidden&&anim){aha.classList.remove('cx-in');void aha.offsetWidth;aha.classList.add('cx-in')}aha.hidden=!done;
+      var k=Math.min(shown,n);pt.textContent=done?'ครบ '+n+' ขั้น':'ขั้น '+k+' / '+n;bar.style.width=(done?100:k/n*100)+'%';
+      nb.disabled=done;nb.textContent=shown===n?'สรุป อ๋อ!':'ต่อไป';
+    }
+    function into(t){if(!t||!t.scrollIntoView)return;var r=t.getBoundingClientRect();if(r.bottom>innerHeight-20||r.top<0)try{t.scrollIntoView({block:'nearest',behavior:'smooth'})}catch(e){}}
+    root.addEventListener('click',function(e){var b=e.target.closest('[data-cx]');if(!b)return;var a=b.getAttribute('data-cx');
+      if(a==='next'){shown=Math.min(n+1,shown+1);upd(true);into(shown>n?nb:steps[shown-1]);}
+      else if(a==='all'){shown=n+1;upd(true);into(aha);}
+      else if(a==='reset'){shown=1;upd(false);into(root);}
+    });
+    upd(false);
+  }
+  window.CX={render:render};
+  function auto(){[].forEach.call(document.querySelectorAll('[data-cxs]'),function(el){var D=window.CXD&&window.CXD[el.getAttribute('data-cxs')];if(!D||el.firstChild)return;
+    var pre=el.getAttribute('data-cx-pre')||'';render(el,D,{accent:el.getAttribute('data-cx-accent'),href:function(id){return '#'+pre+id},after:el.getAttribute('data-cx-after')||''})})}
+  if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',auto);else auto();
+})();
+
+</script>
+<script>/* ★ สรุปกันตาย v7 — card per topic (tinted header, numbered circle), coloured type tags, keyword highlights, large ✓: thin colour rule per topic group, coloured dot jump links, muted type tags,
+   colour type tags, jump chips, hide-answers self-test, ✓ per item.
+   CRAM.render(el, D, {accent, key, pre})       D = {g:[{t, ic, i:[[tag, cue, answerHTML, src], …]}, …]}
+   CRAM.renderAll(el, [{id,no,title,color,D}], {pre})   combined page: chapter banners → groups
+   ✓ ids are "group|cue" and keys are <pre><chapter>, so ticks are shared between the two views. */
+(function(){
+  var GC=['#2F62AE','#0F766E','#7A4FB0','#A35A10','#2E7D4F','#B03A6A','#3D5A80','#8A6A0A'];
+  var TG={n:'นิยาม',m:'กลไก/ลำดับ',c:'เปรียบเทียบ',f:'ตัวเลข/สูตร',d:'ยา/ประยุกต์',x:'ระวัง'};
+  var CSS=`
+.kt{--a:#283E73;--ink:#1F2430;--muted:#6E6A66;--line:#E7E2DC;--ok:#1C8F61;--bad:#C9343A;
+  max-width:900px;margin:0 auto;padding:2px 0 8px;text-align:left;line-height:1.6;color:var(--ink)}
+.kt *{box-sizing:border-box}
+.kt-h{margin-bottom:2px}
+.kt-e{display:block;font-size:14px;font-weight:600;color:var(--muted)}
+.kt-h h2{margin:2px 0 0;font-size:clamp(24px,3.6vw,30px);line-height:1.3;font-weight:700;color:var(--ink)}
+.kt-s{color:var(--muted);font-size:15px;margin:4px 0 14px}
+.kt-bar{display:flex;flex-wrap:wrap;align-items:center;gap:6px 14px;margin-bottom:8px}
+.kt-btn{all:unset;box-sizing:border-box;cursor:pointer;min-height:38px;display:inline-flex;align-items:center;padding:4px 14px;border-radius:999px;border:1px solid var(--line);background:#fff;font-weight:600;font-size:15px;color:var(--ink)}
+.kt-btn[aria-pressed=true]{background:var(--ink);border-color:var(--ink);color:#fff}
+.kt-btn:focus-visible,.kt-nav button:focus-visible,.kt-gh:focus-visible,.kt-c:focus-visible,.kt-t:focus-visible{outline:2px solid var(--a);outline-offset:2px;border-radius:8px}
+.kt-n{margin-left:auto;font-size:15px;font-weight:600;color:var(--muted);font-variant-numeric:tabular-nums}
+.kt-prog{height:4px;border-radius:99px;background:var(--line);overflow:hidden;margin:0 0 14px}
+.kt-prog i{display:block;height:100%;width:0;background:var(--ok);transition:width .3s}
+.kt-nav{display:flex;gap:6px;overflow-x:auto;padding:2px 0 10px;scrollbar-width:none;width:0;min-width:100%}
+.kt-nav::-webkit-scrollbar{display:none}
+.kt-nav button{--gc:var(--a);all:unset;flex:none;cursor:pointer;display:inline-flex;align-items:center;gap:7px;padding:5px 12px 5px 6px;border-radius:999px;border:1px solid var(--line);background:#fff;font-size:14px;font-weight:600;color:var(--ink);white-space:nowrap}
+.kt-nav button b{display:grid;place-items:center;width:22px;height:22px;border-radius:50%;background:var(--gc);color:#fff;font-size:12px}
+.kt-nav button.x{--gc:var(--bad)}
+.kt-leg{display:none}
+.kt-grp{--gc:var(--a);--gt:color-mix(in srgb,var(--gc) 82%,#000);margin-top:16px;border:1px solid var(--line);border-radius:18px;overflow:hidden;background:#fff;scroll-margin-top:70px}
+.kt-gh{all:unset;box-sizing:border-box;display:flex;align-items:center;gap:14px;width:100%;padding:14px 20px;cursor:pointer;background:color-mix(in srgb,var(--gc) 9%,#fff)}
+.kt-gh .no{flex:none;display:grid;place-items:center;width:36px;height:36px;border-radius:50%;background:var(--gc);color:#fff;font-size:16px;font-weight:700}
+.kt-gh .ic{display:none}
+.kt-gh .tt{flex:1;min-width:0;font-weight:700;font-size:21px;line-height:1.35;color:var(--ink)}
+.kt-gh .ct{flex:none;font-size:15px;color:var(--muted);font-variant-numeric:tabular-nums}
+.kt-gh .ar{flex:none;color:var(--muted);font-size:12px;transition:transform .2s}
+.kt-grp.fold .kt-gh .ar{transform:rotate(-90deg)}
+.kt-grp.fold .kt-l{display:none}
+.kt-grp.x{--gc:var(--bad)}
+.kt-l{list-style:none;margin:0;padding:0 20px}
+.kt-i{display:flex;gap:14px;align-items:center;padding:14px 0;border-bottom:1px dashed var(--line)}
+.kt-i:last-child{border-bottom:0}
+.kt-t{flex:1;min-width:0;overflow-wrap:anywhere}
+.kt-q{display:block;font-size:18.5px;font-weight:700;color:var(--ink)}
+.kt-a{display:block;font-size:18.5px;color:var(--ink);margin-top:4px}
+.kt-a b{color:var(--gt);font-weight:700}
+.kt-p{display:block;font-size:14px!important;color:var(--muted);margin-top:4px}
+.kt-c{flex:none;width:52px;height:52px;border-radius:50%;border:1.5px solid var(--line);background:#fff;color:#8A847D;font-size:22px;cursor:pointer;display:grid;place-items:center;padding:0;transition:background .15s,border-color .15s}
+.kt-c:hover{border-color:var(--ok);color:var(--ok)}
+.kt-i.ok .kt-c{background:var(--ok);border-color:var(--ok);color:#fff}
+.kt-i.ok .kt-q{color:var(--muted)}
+.kt-ph{display:none}
+.kt.hide .kt-t{cursor:pointer}
+.kt.hide .kt-i:not(.open) .kt-a{display:none}
+.kt.hide .kt-i:not(.open) .kt-ph{display:block;margin-top:4px;color:var(--muted);font-size:15px}
+.kt .tg{display:inline-block;font-size:13px;font-weight:600;padding:1px 8px;border-radius:6px;margin-right:8px;vertical-align:2px}
+.kt .tg.n{background:#E3EEF3;color:#1F5670}.kt .tg.m{background:#F3E7DF;color:#7A3F22}.kt .tg.d{background:#DCF2E7;color:#14704B}
+.kt .tg.c{background:#ECE7F6;color:#553D8F}.kt .tg.f{background:#FDF0D9;color:#8A5200}.kt .tg.x{background:#FBE0E1;color:#A82A30}
+.kt mark.hk{padding:1px 4px;border-radius:5px}
+.kt .kt-p .hk-src,.kt .kt-p span{font-size:inherit!important;opacity:1!important;color:inherit!important}
+.kt-foot{margin:18px 0 0;font-size:13.5px;color:var(--muted)}
+.kt-ch{--cc:var(--a);margin-top:30px}
+.kt-cb{display:flex;align-items:baseline;gap:10px;padding-bottom:6px;border-bottom:1px solid var(--line)}
+.kt-cb .cn{font-weight:700;color:var(--cc)}
+.kt-cb .cx{flex:1;min-width:0}.kt-cb .cx small{display:none}.kt-cb .cx b{font-size:17px}
+.kt-cb .cp{font-size:12.5px;color:var(--muted)}.kt-cb .cp i{display:none}
+.kt-chips{display:flex;gap:6px;overflow-x:auto;padding:2px 0 8px;scrollbar-width:none;width:0;min-width:100%}
+.kt-chips button{all:unset;cursor:pointer;flex:none;font-size:13px;font-weight:600;color:var(--muted);white-space:nowrap}
+@media (max-width:480px){.kt-gh{padding:12px 14px;gap:10px}.kt-l{padding:0 14px}.kt-q,.kt-a{font-size:17px}.kt-gh .tt{font-size:18.5px}.kt-gh .no{width:32px;height:32px;font-size:15px}.kt-c{width:44px;height:44px;font-size:19px}}
+`;
+  function esc(t){return String(t).replace(/[&<>"]/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]})}
+  var LS={get:function(k){try{return JSON.parse(localStorage.getItem(k))}catch(e){return null}},set:function(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}}};
+  function addCss(){if(document.getElementById('kt7-css'))return;var s=document.createElement('style');s.id='kt7-css';s.textContent=CSS;document.head.appendChild(s)}
+  function isX(g){return g.i.every(function(x){return x[0]==='x'})}
+  function gcol(g,gi){return isX(g)?'':' style="--gc:'+(g.c||GC[gi%GC.length])+'"'}
+  function navHtml(D,pfx){return D.g.map(function(g,gi){return '<button type="button" data-gj="'+pfx+gi+'"'+(isX(g)?' class="x"':gcol(g,gi))+'><b>'+(isX(g)?'!':gi+1)+'</b>'+esc(g.t.replace(/^⚠\s*/,''))+'</button>'}).join('')}
+  function groupsHtml(D,ok,fold,pfx,used){
+    return D.g.map(function(g,gi){var x=isX(g);g.i.forEach(function(it){if(used)used[it[0]]=1});
+      return '<div class="kt-grp'+(x?' x':'')+(fold[gi]?' fold':'')+'" data-g="'+pfx+gi+'" data-gi="'+gi+'" role="group"'+gcol(g,gi)+'><button type="button" class="kt-gh" aria-expanded="'+!fold[gi]+'"><span class="no">'+(x?'!':gi+1)+'</span>'+(g.ic?'<span class="ic" aria-hidden="true">'+g.ic+'</span>':'')+'<span class="tt">'+esc(g.t.replace(/^⚠\s*/,''))+'</span><span class="ct" data-gc></span><span class="ar" aria-hidden="true">▾</span></button><ul class="kt-l">'+
+        g.i.map(function(it){var id=esc(g.t+'|'+it[1]);
+          return '<li class="kt-i'+(ok[id]?' ok':'')+'" data-i="'+id+'"><div class="kt-t" tabindex="0"><span class="kt-q"><span class="tg '+it[0]+'">'+(TG[it[0]]||'')+'</span>'+esc(it[1])+'</span><span class="kt-a">'+it[2]+'</span><span class="kt-ph">แตะเพื่อดูคำตอบ</span>'+(it[3]?'<span class="kt-p">'+esc(it[3])+'</span>':'')+'</div><button type="button" class="kt-c" aria-label="จำได้แล้ว" aria-pressed="'+!!ok[id]+'"><svg width="44%" height="44%" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="4 12.5 9.5 18 20 6"/></svg></button></li>'}).join('')+'</ul></div>'}).join('')}
+  function legend(used){return '<div class="kt-leg"><span>ป้ายประเภท:</span>'+Object.keys(TG).filter(function(t){return used[t]}).map(function(t){return '<span class="tg '+t+'">'+TG[t]+'</span>'}).join('')+'</div>'}
+  /* shared behaviour for one root holding one or many chapters ("units") */
+  function wire(root,units,hideKey){
+    var hide=!!LS.get(hideKey),todo=false;
+    function q(s){return root.querySelector(s)}
+    function unitOf(el){var c=el.closest('[data-unit]');return units[c?+c.getAttribute('data-unit'):0]}
+    function sync(){root.classList.toggle('hide',hide);var hb=q('[data-k=hide]');hb.textContent=hide?'แสดงคำตอบทั้งหมด':'ซ่อนคำตอบ (ทดสอบตัวเอง)';hb.setAttribute('aria-pressed',String(hide));
+      var all=[].slice.call(root.querySelectorAll('.kt-i')),c=all.filter(function(x){return x.classList.contains('ok')}).length;
+      q('.kt-n').textContent='จำได้ '+c+' / '+all.length;q('.kt-prog i').style.width=(all.length?c/all.length*100:0)+'%';
+      all.forEach(function(x){x.hidden=todo&&x.classList.contains('ok')});
+      [].forEach.call(root.querySelectorAll('.kt-grp'),function(g){g.hidden=todo&&!g.querySelector('.kt-i:not([hidden])');
+        var it=g.querySelectorAll('.kt-i'),k=g.querySelectorAll('.kt-i.ok').length;g.querySelector('[data-gc]').textContent=(k?'✓ '+k+'/':'')+it.length+' ข้อ'});
+      [].forEach.call(root.querySelectorAll('[data-unit]'),function(u){var it=u.querySelectorAll('.kt-i'),k=u.querySelectorAll('.kt-i.ok').length,p=u.querySelector('.cp');
+        if(p){p.firstChild.textContent='จำได้ '+k+'/'+it.length;p.querySelector('s').style.width=(it.length?k/it.length*100:0)+'%'}})}
+    root.addEventListener('click',function(e){
+      var cj=e.target.closest('[data-cj]');if(cj){var c=root.querySelector('[data-unit="'+cj.getAttribute('data-cj')+'"]');if(c){try{c.scrollIntoView({behavior:'smooth',block:'start'})}catch(_){c.scrollIntoView()}}return}
+      var nj=e.target.closest('[data-gj]');if(nj){var s=root.querySelector('.kt-grp[data-g="'+nj.getAttribute('data-gj')+'"]');if(s){var U=unitOf(s);if(s.classList.contains('fold')){s.classList.remove('fold');delete U.fold[s.getAttribute('data-gi')];LS.set(U.K+'-fold',U.fold);s.querySelector('.kt-gh').setAttribute('aria-expanded','true')}try{s.scrollIntoView({behavior:'smooth',block:'start'})}catch(_){s.scrollIntoView()}}return}
+      var gh=e.target.closest('.kt-gh');if(gh){var g=gh.parentNode,U2=unitOf(g),f=g.classList.toggle('fold');if(f)U2.fold[g.getAttribute('data-gi')]=1;else delete U2.fold[g.getAttribute('data-gi')];LS.set(U2.K+'-fold',U2.fold);gh.setAttribute('aria-expanded',String(!f));return}
+      var b=e.target.closest('[data-k]');
+      if(b){var k=b.getAttribute('data-k');
+        if(k==='hide'){hide=!hide;LS.set(hideKey,hide);[].forEach.call(root.querySelectorAll('.kt-i'),function(x){x.classList.remove('open')})}
+        else if(k==='todo'){todo=!todo;b.setAttribute('aria-pressed',String(todo))}
+        else if(k==='reset'){units.forEach(function(U){U.ok={};LS.set(U.K,U.ok)});[].forEach.call(root.querySelectorAll('.kt-i'),function(x){x.classList.remove('ok');x.querySelector('.kt-c').setAttribute('aria-pressed','false')})}
+        sync();return}
+      var li=e.target.closest('.kt-i');if(!li)return;
+      if(e.target.closest('.kt-c')){var U3=unitOf(li),id=li.getAttribute('data-i'),on=!li.classList.contains('ok');li.classList.toggle('ok',on);li.querySelector('.kt-c').setAttribute('aria-pressed',String(on));if(on)U3.ok[id]=1;else delete U3.ok[id];LS.set(U3.K,U3.ok);sync();return}
+      if(hide&&e.target.closest('.kt-t'))li.classList.toggle('open');
+    });
+    root.addEventListener('keydown',function(e){var t=e.target.closest('.kt-t');if(t&&hide&&(e.key==='Enter'||e.key===' ')){e.preventDefault();t.parentNode.classList.toggle('open')}});
+    sync();
+  }
+  var BAR='<div class="kt-bar"><button type="button" class="kt-btn" data-k="hide"></button><button type="button" class="kt-btn" data-k="todo" aria-pressed="false">เฉพาะที่ยังไม่ได้</button><button type="button" class="kt-btn" data-k="reset">ล้าง ✓</button><span class="kt-n" aria-live="polite"></span></div><div class="kt-prog"><i></i></div>';
+  function render(el,D,o){
+    o=o||{};addCss();var pre=o.pre||'apm-kt4-',K=pre+(o.key||'x');
+    var U={K:K,ok:LS.get(K)||{},fold:LS.get(K+'-fold')||{}},used={};
+    var body=groupsHtml(D,U.ok,U.fold,'',used);
+    el.innerHTML='<div class="kt" role="region" aria-label="สรุปกันตาย"'+(o.accent?' style="--a:'+o.accent+'"':'')+'>'+
+      '<header class="kt-h"><span class="kt-e">★ ก่อนสอบ · อ่าน 15 นาที</span><h2>สรุปกันตาย</h2></header>'+
+      '<p class="kt-s">แตะ ✓ ข้อที่จำได้ · แตะชื่อหัวข้อเพื่อพับ/กาง</p>'+BAR+
+      '<div class="kt-nav" role="navigation" aria-label="หัวข้อ">'+navHtml(D,'')+'</div>'+legend(used)+
+      '<div data-unit="0">'+body+'</div><p class="kt-foot">คัดจากชีทและคลังข้อสอบของบทนี้ เป็นจุดที่ออกบ่อย ไม่ใช่ข้อสอบจริง</p></div>';
+    wire(el.querySelector('.kt'),[U],pre+'hide');
+  }
+  function renderAll(el,list,o){
+    o=o||{};addCss();var pre=o.pre||'apm-kt4-',used={},units=[];
+    var chips='<div class="kt-chips" role="navigation" aria-label="บท">'+list.map(function(c,ci){return '<button type="button" data-cj="'+ci+'" style="--cc:'+c.color+'"><b>'+esc(c.no)+'</b>'+esc(c.short||c.title)+'</button>'}).join('')+'</div>';
+    var secs=list.map(function(c,ci){var K=pre+c.id,U={K:K,ok:LS.get(K)||{},fold:LS.get(K+'-fold')||{}};units.push(U);
+      return '<section class="kt-ch" data-unit="'+ci+'" style="--cc:'+c.color+'" aria-label="บท '+esc(c.no)+'"><div class="kt-cb"><span class="cn">'+esc(c.no)+'</span><span class="cx"><small>บท '+esc(c.no)+' · '+c.D.g.length+' หัวข้อ</small><b>'+esc(c.title)+'</b></span><span class="cp">จำได้ 0/0<i><s></s></i></span></div>'+
+        '<div class="kt-sub">'+'<div class="kt-nav" style="padding:0">'+navHtml(c.D,ci+'-')+'</div></div>'+groupsHtml(c.D,U.ok,U.fold,ci+'-',used)+'</section>'}).join('');
+    el.innerHTML='<aside class="kt" aria-label="สรุปกันตาย รวม">'+
+      '<header class="kt-h"><span class="kt-star" aria-hidden="true">★</span><div><span class="kt-e">'+esc(o.eyebrow||'ก่อนสอบ')+'</span><h2>'+esc(o.title||'สรุปกันตาย รวมทุกบท')+'</h2></div></header>'+
+      '<p class="kt-s">แต่ละบทมีสีประจำบท · ในบทแยกหัวข้อด้วยสีแถบ · ✓ ที่ติ๊กตรงนี้จะขึ้นในหน้า Explore ของบทนั้นด้วย</p>'+BAR+chips+legend(used)+secs+
+      '<p class="kt-foot">คัดจากชีทและคลังข้อสอบของแต่ละบท เป็นจุดที่ออกบ่อย ไม่ใช่ข้อสอบจริง</p></aside>';
+    wire(el.querySelector('.kt'),units,pre+'hide');
+  }
+  window.CRAM={render:render,renderAll:renderAll,GC:GC};
+  function auto(){[].forEach.call(document.querySelectorAll('[data-crs]'),function(el){var k=el.getAttribute('data-crs'),D=window.CRD&&window.CRD[k];if(!D||el.firstChild)return;render(el,D,{accent:el.getAttribute('data-cr-accent'),key:k})})}
+  if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',auto);else auto();
+})();
+
+</script>
+<script>/* A&P Mid2 chapter kit v1 (from A&P kit v10) (Bio 07–13 layout): builds hero + mode bar + Explore / Tutor views from window.CH.
+   Exam is mounted separately by exam-kit (XK.mount on #examView). */
+(function(){
+"use strict";
+const C=window.CH;if(!C)return;
+const VER="V.25 ธ.ค. 15:18";
+const $=(s,r)=>(r||document).querySelector(s),$$=(s,r)=>[...(r||document).querySelectorAll(s)];
+const ls={get(k){try{return localStorage.getItem(k)}catch(e){return null}},set(k,v){try{localStorage.setItem(k,v)}catch(e){}}};
+const esc=t=>String(t).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+const SRCF={"c10": "Neurotransmitter & Autonomic Nervous System", "c11": "Reflexes", "c12": "Reticular Activating System (RAS)", "c13": "Cerebral Cortex and Higher Functions", "c14": "Hypothalamus and Limbic System", "c15": "The Sensory System (ระบบรับความรู้สึก)", "c16": "Motor System (ระบบประสาทยนต์)", "c17": "Auditory-Vestibular system", "c18": "Olfactory and Gustatory system", "c19": "Visual system"};
+const SRC_FILE=SRCF[C.id]||"";window.SRC_FILE=SRC_FILE;
+const hasF=s=>Object.values(SRCF).some(f=>String(s).includes(f));
+(C.lessons||[]).forEach(l=>{if(l.s&&!hasF(l.s))l.s=l.s+" · "+SRC_FILE;});
+C.accent=({"c10": "#B0412D", "c11": "#A3561A", "c12": "#7F6410", "c13": "#4E7A2A", "c14": "#2E7566", "c15": "#2B5A9A", "c16": "#6748AE", "c17": "#894587", "c18": "#A83A5E", "c19": "#1F6A86"})[C.id]||"#283E73";document.documentElement.style.setProperty("--a",C.accent);
+
+const wrap=document.createElement("div");wrap.className="wrap";
+wrap.innerHTML=`
+<header class="hero"><span class="ver" aria-label="เวอร์ชัน">${VER}</span>
+  <p class="eyebrow">Anatomy &amp; Physiology · Mid 2 · บท ${C.no}</p>
+  <h1>${C.title}</h1><p class="sub">${C.sub||""}</p>
+  <p class="srcline">ที่มา: ไฟล์ <b>${SRC_FILE}</b> · เลขสไลด์ = เลขหน้าในไฟล์ PDF</p>
+  <p class="keyline"><label class="mswitch"><input type="checkbox" id="motionOn" checked>Motion ภาพเคลื่อนไหว</label></p></header>
+<div class="rmnote" id="rmNote" hidden><span><b>ภาพเคลื่อนไหวถูกปิดอยู่</b> เพราะอุปกรณ์นี้ตั้งค่า “ลดการเคลื่อนไหว” (Reduce Motion) ไว้</span><button class="btn pri" type="button" id="rmOn">เปิดภาพเคลื่อนไหว</button></div>
+<nav class="tabs" aria-label="เมนู"><div class="modebar" role="tablist" aria-label="โหมด">
+  <button type="button" role="tab" data-mode-go="lab" aria-selected="false">Explore</button>
+  <button type="button" role="tab" data-mode-go="tutor" aria-selected="false">Tutor</button>
+  <button type="button" role="tab" data-mode-go="exam" aria-selected="false">Exam</button></div>
+  <div class="subnav" id="labNav" role="tablist" aria-label="หัวข้อใน Explore"></div></nav>
+<main>
+  <section id="labView" class="lab" data-v="lab"></section>
+  <section id="tutorView" data-v="tutor" hidden></section>
+  <section id="examView" data-v="exam" hidden></section>
+</main>
+<p class="foot">อ้างอิงเนื้อหา: ไฟล์ ${SRC_FILE} · Anatomy &amp; Physiology บท ${C.no} · คณะเภสัชศาสตร์ มหาวิทยาลัยสยาม</p>`;
+document.body.prepend(wrap);
+const K="apm-"+C.id+"-";
+
+/* ---------- Motion ---------- */
+const RMQ=window.matchMedia?matchMedia("(prefers-reduced-motion: reduce)").matches:false;
+let MOTION=ls.get("apm-motion");MOTION=MOTION==null?!RMQ:MOTION==="1";
+const motionBox=$("#motionOn"),rmNote=$("#rmNote");
+function applyMotion(){document.documentElement.classList.toggle("calm",!MOTION);$$("svg").forEach(s=>{try{MOTION?s.unpauseAnimations():s.pauseAnimations();}catch(e){}});}
+function setMotion(v){MOTION=v;ls.set("apm-motion",v?"1":"0");motionBox.checked=v;rmNote.hidden=v||!RMQ;applyMotion();}
+motionBox.checked=MOTION;motionBox.onchange=()=>setMotion(motionBox.checked);
+rmNote.hidden=MOTION||!RMQ;$("#rmOn").onclick=()=>setMotion(true);
+applyMotion();
+
+/* ---------- modes ---------- */
+const tabsEl=$(".tabs"),labNav=$("#labNav");
+function mode(m){
+  if(document.body.classList.contains("xk-lock"))return;
+  $$(".modebar [data-mode-go]").forEach(b=>b.setAttribute("aria-selected",String(b.dataset.modeGo===m)));
+  $$("main>section").forEach(s=>s.hidden=s.dataset.v!==m);
+  ls.set(K+"mode",m);
+  if(m==="lab"&&!labDone){labDone=true;try{C.lab&&C.lab($("#labView"))}catch(e){console.error(e)}buildTopics();applyMotion();}
+  labNav.hidden=m!=="lab"||!topics.length;tabsEl.classList.toggle("nolab",m!=="lab");
+}
+let labDone=false;
+$$(".modebar [data-mode-go]").forEach(b=>b.addEventListener("click",()=>{const was=b.getAttribute("aria-selected")==="true";mode(b.dataset.modeGo);if(!was)scrollTo({top:0});}));
+
+/* ---------- Explore: one topic at a time ---------- */
+let topics=[],tcur0=0;
+function buildTopics(){
+  const lv=$("#labView"),head=$(".lab-h",lv);
+  let cxc=null;
+  if(window.CX&&window.CXD&&window.CXD[C.id]){cxc=document.createElement("div");cxc.className="card cxcard";lv.appendChild(cxc);
+    try{CX.render(cxc,window.CXD[C.id],{accent:C.accent,href:id=>"#"+id});}catch(e){console.error(e);cxc.remove();cxc=null;}
+    if(cxc)cxc.addEventListener("click",e=>{const a=e.target.closest("a[href^='#t']");if(!a)return;e.preventDefault();const i=+a.getAttribute("href").slice(2);if(!(i>=0&&i<L.length))return;
+      cur=i;si=0;ans={};ls.set(K+"les",cur);renderTutor();mode("tutor");scrollTo({top:0});});}
+  let crc=null;
+  if(window.CRAM&&window.CRD&&window.CRD[C.id]){crc=document.createElement("div");crc.className="card crcard";lv.appendChild(crc);
+    try{CRAM.render(crc,window.CRD[C.id],{accent:C.accent,key:C.id});}catch(e){console.error(e);crc.remove();crc=null;}}
+  topics=$$(":scope>.card",lv);if(!topics.length)return;
+  const hname=head?($("h2",head)||head).textContent.replace(/^ลองเล่น[:：]\s*/,"").trim():"";
+  const names=topics.map((c,i)=>{const h=$("h3,h2",c);let t=h?h.textContent.replace(/^\s*\d+\s*[·.]\s*/,"").trim():"";if(!t)t=i===0&&hname?hname:"หัวข้อ "+(i+1);if(c===cxc)t="It all connected";if(c===crc)t="สรุปกันตาย";return t;});
+  labNav.innerHTML=names.map((t,i)=>`<button type="button" class="chip" role="tab" data-t="${i}" aria-selected="false"><b>${topics[i]===cxc?"∞":topics[i]===crc?"★":i+1}</b>${esc(t)}</button>`).join("");
+  const pg=document.createElement("div");pg.className="lpager";lv.appendChild(pg);
+  function show(i,scroll){
+    tcur0=Math.max(0,Math.min(topics.length-1,i));ls.set(K+"topic",tcur0);
+    topics.forEach((c,k)=>c.hidden=k!==tcur0);
+    $$(".chip",labNav).forEach((b,k)=>b.setAttribute("aria-selected",String(k===tcur0)));
+    const cb=$$(".chip",labNav)[tcur0];if(cb)labNav.scrollTo({left:cb.offsetLeft-labNav.clientWidth/2+cb.offsetWidth/2,behavior:"smooth"});
+    pg.innerHTML=`${tcur0>0?`<button type="button" class="btn" data-g="-1">← <span>${esc(names[tcur0-1])}</span></button>`:"<span></span>"}${tcur0<topics.length-1?`<button type="button" class="btn pri" data-g="1"><span>${esc(names[tcur0+1])}</span> →</button>`:`<button type="button" class="btn pri" data-go="tutor">ไปเรียน Tutor →</button>`}`;
+    if(scroll)scrollTo({top:0});
+    window.dispatchEvent(new Event("resize"));
+  }
+  labNav.onclick=e=>{const b=e.target.closest("[data-t]");if(b)show(+b.dataset.t,true);};
+  pg.onclick=e=>{const b=e.target.closest("[data-g],[data-go]");if(!b)return;if(b.dataset.go){mode("tutor");scrollTo({top:0});}else show(tcur0+ +b.dataset.g,true);};
+  show(+(ls.get(K+"topic")||0)||0,false);
+}
+
+/* ---------- Tutor: home + step player ---------- */
+const L=C.lessons||[];
+let done={};try{done=JSON.parse(ls.get(K+"done")||"{}")}catch(e){}
+let cur=ls.get(K+"les");cur=cur==null||cur==="home"?null:Math.min(+cur||0,Math.max(0,L.length-1));
+let si=0,ans={};
+const tv=$("#tutorView");
+function shuffle(a){a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]];}return a;}
+const slideOf=l=>l.s?String(l.s).split(" · ")[0]:"";
+const stepsOf=l=>1+((l.q&&l.q.length)||0);
+function saveDone(){ls.set(K+"done",JSON.stringify(done));}
+function renderTutor(){
+  const total=L.filter((_,i)=>done[i]).length;
+  tv.innerHTML=`<p class="tlede">ผ่านแล้ว ${total} / ${L.length} บทย่อย</p>
+  <div class="tlayout"><aside class="index" aria-label="สารบัญ">
+    <button type="button" data-k="home"${cur===null?' aria-current="true"':""}><span class="dot home">⌂</span><span><span class="ti">หน้าแรก Tutor</span><span class="ts">ภาพรวมและวิธีเรียน</span></span></button>
+    <h4>บท ${C.no} · ${C.title}</h4>
+    ${L.map((l,i)=>`<button type="button" data-k="${i}"${cur===i?' aria-current="true"':""}><span class="dot ${done[i]?"done":""}">${done[i]?"✓":""}</span><span><span class="ti">${i+1}. ${l.t}${l.star&&l.star.length?" ⭐":""}</span><span class="ts">${esc(slideOf(l))}</span></span></button>`).join("")}
+  </aside><div id="tMain"></div></div>`;
+  $("aside.index",tv).onclick=e=>{const b=e.target.closest("[data-k]");if(!b)return;cur=b.dataset.k==="home"?null:+b.dataset.k;si=0;ans={};ls.set(K+"les",cur==null?"home":cur);renderTutor();topOf();};
+  if(cur===null)renderHome();else renderStep();
+  const ac=$("aside.index [aria-current]",tv);if(ac&&getComputedStyle($("aside.index",tv)).display==="flex")$("aside.index",tv).scrollLeft=ac.offsetLeft-12;
+}
+function topOf(){const r=tv.getBoundingClientRect();if(r.top<0)scrollTo({top:scrollY+r.top-90});}
+function renderHome(){
+  const nx=L.findIndex((_,i)=>!done[i]),any=Object.keys(done).length;
+  $("#tMain").innerHTML=`<div class="player"><div class="phead"><span class="k">เริ่มที่นี่</span><h3>ติวเตอร์ ${C.title}</h3></div><div class="pbody">
+    <div class="tutorline"><div class="av" aria-hidden="true">✦</div><div class="bubble"><p>สวัสดีครับ ผมจะพาเรียน บท ${C.no} ทีละบทย่อย อ่านสรุปสั้น ๆ แล้วตอบคำถามเช็กความเข้าใจ${C.sub?` · หัวข้อ: ${C.sub}`:""}</p></div></div>
+    <div class="row"><button class="btn pri" type="button" id="tStart">${nx<0?"ทบทวนตั้งแต่บทย่อยแรก":"เริ่ม "+(nx+1)+". "+L[nx].t} →</button>${any?`<button class="btn" type="button" id="tReset">ล้างความคืบหน้า</button>`:""}</div>
+    <div class="chcards">${L.map((l,i)=>`<button type="button" data-c="${i}"><span class="n">${i+1}</span><b>${l.t}${l.star&&l.star.length?" ⭐":""}</b><span class="small muted">${done[i]?"ผ่านแล้ว":esc(slideOf(l))}</span><span class="bar"><i style="width:${done[i]?100:0}%"></i></span></button>`).join("")}</div>
+  </div></div>`;
+  $("#tStart").onclick=()=>{cur=nx<0?0:nx;si=0;ans={};ls.set(K+"les",cur);renderTutor();topOf();};
+  const r=$("#tReset");if(r)r.onclick=()=>{done={};saveDone();renderTutor();};
+  $(".chcards",tv).onclick=e=>{const b=e.target.closest("[data-c]");if(!b)return;cur=+b.dataset.c;si=0;ans={};ls.set(K+"les",cur);renderTutor();topOf();};
+}
+function renderStep(){
+  const l=L[cur],n=stepsOf(l);si=Math.min(si,n-1);
+  let body="";
+  if(si===0){
+    body=`<p class="meta">${esc(l.s||"")}</p>${l.fig?`<div class="fig">${l.fig}</div>`:""}<ul class="pts">${(l.pts||[]).map(p=>`<li>${p}</li>`).join("")}</ul>
+    ${l.an?`<div class="ana"><span class="ic" aria-hidden="true">💡</span><div><b>${l.an.t||"จำง่าย ๆ"}</b>${l.an.b}</div></div>`:""}
+    ${l.star&&l.star.length?`<div class="tip"><b>⭐ จุดที่อาจารย์บอกว่าออกสอบ</b><ul>${l.star.map(x=>`<li>${x}</li>`).join("")}</ul></div>`:""}`;
+  }else{
+    const qi=si-1,q=l.q[qi];
+    if(!ans[qi])ans[qi]={ord:shuffle(q.o.map((_,k)=>k)),pick:null};
+    const A=ans[qi];
+    body=`<div class="tutorline"><div class="av" aria-hidden="true">?</div><div class="bubble"><b>เช็กความเข้าใจ ${qi+1}/${l.q.length}</b><p>${q.q}</p></div></div>
+    <div class="opts">${A.ord.map((k,j)=>`<button type="button" data-o="${k}"${A.pick!=null?" disabled":""} class="${A.pick!=null?(k===q.a?"ok":k===A.pick?"ng":""):""}"><span class="L">${"กขคง"[j]||j+1}</span><span>${q.o[k]}</span></button>`).join("")}</div>
+    ${A.pick!=null?`<div class="why">${A.pick===q.a?"<b style='color:var(--ok)'>ถูกต้อง</b> · ":"<b style='color:var(--bad)'>ยังไม่ใช่</b> · "}${q.e}</div>`:""}`;
+  }
+  const last=si===n-1;
+  $("#tMain").innerHTML=`<div class="player"><div class="phead"><span class="k">บทย่อย ${cur+1} · ขั้น ${si+1}/${n}</span><h3>${l.t}</h3><div class="pbar"><i style="width:${(si+1)/n*100}%"></i></div></div>
+  <div class="pbody">${body}</div>
+  <div class="pfoot"><button class="btn" type="button" id="tPrev"${si===0&&cur===0?" disabled":""}>← ย้อน</button><button class="btn pri" type="button" id="tNext">${last?(cur===L.length-1?"ไปทำข้อสอบ →":"บทย่อยถัดไป →"):"ถัดไป →"}</button></div></div>`;
+  $$(".opts button",tv).forEach(b=>b.onclick=()=>{const qi=si-1;ans[qi].pick=+b.dataset.o;if(Object.keys(ans).length>=l.q.length&&Object.values(ans).every(a=>a.pick!=null)){done[cur]=1;saveDone();}renderTutor();});
+  $("#tPrev").onclick=()=>{if(si>0)si--;else if(cur>0){cur--;si=stepsOf(L[cur])-1;ans={};ls.set(K+"les",cur);}renderTutor();topOf();};
+  $("#tNext").onclick=()=>{if(!last){si++;renderTutor();topOf();return;}
+    if(!(l.q&&l.q.length)){done[cur]=1;saveDone();}
+    if(cur<L.length-1){cur++;si=0;ans={};ls.set(K+"les",cur);renderTutor();topOf();}else{renderTutor();mode("exam");scrollTo({top:0});}};
+  if(window.HLK_RUN)window.HLK_RUN($("#tMain"));
+}
+if(L.length)renderTutor();
+
+/* ---------- small helpers for chapter labs ---------- */
+window.AP={$,$$,esc,shuffle,
+  steps(host,list,draw){ /* list:[{t,b}] ; draw(i) updates the picture */
+    let i=0;
+    const say=document.createElement("div");say.className="say";say.setAttribute("aria-live","polite");say.innerHTML="<b></b><span></span>";
+    const ctl=document.createElement("div");ctl.className="row";ctl.style.marginTop="10px";
+    ctl.innerHTML=`<button type="button" class="btn" data-p>← ย้อน</button><div class="steps">${list.map((_,k)=>`<button type="button" data-k="${k}" aria-label="ขั้น ${k+1}">${k+1}</button>`).join("")}</div><button type="button" class="btn pri" data-n>ถัดไป →</button>`;
+    say.style.marginTop="12px";host.appendChild(say);host.appendChild(ctl);
+    const sb=$$(".steps button",ctl);
+    const go=k=>{i=Math.max(0,Math.min(list.length-1,k));say.querySelector("b").innerHTML=list[i].t;say.querySelector("span").innerHTML=list[i].b;sb.forEach((b,j)=>b.setAttribute("aria-current",String(j===i)));draw(i);};
+    ctl.querySelector("[data-p]").onclick=()=>go(i-1);ctl.querySelector("[data-n]").onclick=()=>go(i+1>=list.length?0:i+1);
+    sb.forEach(b=>b.onclick=()=>go(+b.dataset.k));go(0);return go;
+  },
+  classify(host,items,cats,note){ /* items:[{t,k,e}] cats:[{k,l}] — tap a category per item, instant check */
+    const box=document.createElement("div");box.className="clsf";box.style.cssText="display:grid;gap:8px";
+    let score=0,ans=0;
+    box.innerHTML=`<p class="muted" style="font-size:14.5px">${note||"เลือกหมวดให้แต่ละข้อ"} · <b data-sc>0/${items.length}</b></p>`+shuffle(items.map((it,i)=>({it,i}))).map(({it,i})=>`<div class="cq" data-i="${i}" style="padding:10px 12px"><p class="q" style="font-weight:500">${it.t}</p><div class="row" style="gap:6px">${cats.map(c=>`<button type="button" class="btn" style="min-height:38px;padding:6px 12px;font-size:14.5px" data-c="${c.k}">${c.l}</button>`).join("")}</div><p class="ex" hidden></p></div>`).join("");
+    host.appendChild(box);
+    $$(".cq",box).forEach((row)=>{const it=items[+row.dataset.i];
+      $$("button",row).forEach(b=>b.onclick=()=>{if(row.dataset.d)return;row.dataset.d=1;ans++;const ok=b.dataset.c===it.k;if(ok)score++;
+        $$("button",row).forEach(x=>{x.disabled=true;if(x.dataset.c===it.k){x.style.borderColor="var(--ok)";x.style.background="var(--ok-soft)"}else if(x===b){x.style.borderColor="var(--bad)";x.style.background="var(--bad-soft)"}});
+        const ex=$(".ex",row);if(it.e){ex.hidden=false;ex.innerHTML=it.e;}
+        $("[data-sc]",box).textContent=score+"/"+items.length;});});
+    return box;
+  },
+  seg(host,opts,on){ /* opts:[{k,l}] */
+    const s=document.createElement("div");s.className="seg";s.setAttribute("role","group");
+    s.innerHTML=opts.map((o,i)=>`<button type="button" data-k="${o.k}" aria-pressed="${i===0}">${o.l}</button>`).join("");
+    host.appendChild(s);
+    $$("button",s).forEach(b=>b.onclick=()=>{$$("button",s).forEach(x=>x.setAttribute("aria-pressed",String(x===b)));on(b.dataset.k);});
+    on(opts[0].k);return s;
+  }
+};
+/* initial mode */
+const m0=ls.get(K+"mode");
+mode(["lab","tutor","exam"].includes(m0)?m0:"lab");
+})();
+
+</script>
+<script>/* Shared Exam kit for A&P 01–09 · one layout for every chapter · modes: real / prac / ring (กริ๊ง)
+   XK.mount({host, id, title, bank:[{sec,q,o,a,e,s,t,fig,fixed}], accent, hide:[selectors]}) */
+(function(){
+"use strict";
+const CSS=`
+.xk{--a:#4A3591;--a2:color-mix(in srgb,var(--a) 10%,#fff);--a3:color-mix(in srgb,var(--a) 22%,#fff);--ink:#1f1b2e;--mut:#5f5a70;--line:#dcd8e4;--bg2:#f3f1f7;--ok:#1c8f61;--oks:#dcf2e7;--ng:#c9343a;--ngs:#fbe0e1;--wa:#b86e00;--was:#fdf0d9;
+  max-width:1040px;margin:0 auto;display:grid;gap:18px;color:var(--ink);font-family:inherit;padding-bottom:40px}
+.xk *{box-sizing:border-box}
+.xk h2,.xk h3{margin:0;line-height:1.25}
+.xk p{margin:0}
+.xk .xk-eb{font:600 11.5px/1.4 ui-monospace,Menlo,monospace;letter-spacing:.08em;text-transform:uppercase;color:var(--mut)}
+.xk .xk-h{font-size:clamp(19px,2.4vw,22px)!important;line-height:1.25!important;margin-top:2px!important;font-weight:700!important;letter-spacing:0!important;color:var(--ink)!important}
+.xk .xk-lede{color:var(--mut);max-width:72ch;margin-top:4px;line-height:1.5;font-size:13.5px}
+.xk .xk-head{display:flex;flex-wrap:wrap;align-items:center;gap:8px 14px}
+.xk .xk-stats{display:flex;flex-wrap:wrap;gap:6px}
+.xk .xk-stats div{background:var(--bg2);border-radius:999px;padding:4px 11px;display:inline-flex;align-items:baseline;gap:5px;white-space:nowrap}
+.xk .xk-stats b{display:inline;font-size:14.5px;line-height:1.4;font-variant-numeric:tabular-nums}
+.xk .xk-stats span{font-size:12.5px;line-height:1.4;color:var(--mut)}
+.xk .xk-card{background:#fff;border:1px solid var(--line);border-radius:18px;padding:18px 20px}
+.xk .xk-lab{font-weight:600;color:var(--mut);margin:4px 2px -8px;font-size:15px}
+.xk .xk-opts{display:grid;gap:12px}
+.xk .xk-o3{grid-template-columns:repeat(3,minmax(0,1fr))}
+.xk .xk-o2{grid-template-columns:repeat(2,minmax(0,1fr))}
+.xk .xk-rbar{height:5px;border-radius:3px;background:var(--bg2);overflow:hidden;flex-basis:100%;order:10}
+.xk.xk-ringmode .xk-pbar{display:none}
+.xk .xk-rbar i{display:block;height:100%;width:100%;background:var(--a);transform-origin:left center;transition:transform .25s linear,background .3s}
+.xk .xk-rbar i.xk-low{background:var(--ng)}
+.xk .xk-time.xk-rt{font-variant-numeric:tabular-nums;font-weight:700}
+.xk.xk-ringmode #xkNP,.xk.xk-ringmode #xkP,.xk.xk-ringmode #xkMapBtn{visibility:hidden}
+.xk.xk-ringmode .xk-pal,.xk.xk-ringmode .xk-scrim{display:none!important}
+.xk.xk-ringmode .xk-grid{grid-template-columns:minmax(0,1fr)!important}
+.xk.xk-flash #xkQ{animation:xkFlash .6s ease-out}
+@media (max-width:640px){.xk #xkS{grid-template-columns:repeat(3,minmax(0,1fr))!important}.xk #xkS .xk-pick,.xk #xkS .xk-pick[aria-pressed="true"]{padding:8px 5px!important;min-height:0;text-align:center;justify-items:center}.xk #xkS .xk-pick b{font-size:15px!important}.xk #xkS .xk-pick span{font-size:11px!important;line-height:1.35!important}}
+@keyframes xkFlash{0%{box-shadow:0 0 0 0 var(--a3)}35%{box-shadow:0 0 0 10px var(--a3)}100%{box-shadow:0 0 0 0 transparent}}
+.xk .xk-pick{all:unset;box-sizing:border-box;cursor:pointer;background:#fff;border:1.5px solid var(--line);border-radius:16px;padding:16px 20px;display:grid;gap:4px;align-content:start;transition:border-color .15s,background .15s,transform .12s,box-shadow .2s;min-height:84px}
+.xk .xk-pick:hover:not([aria-disabled="true"]){border-color:var(--a)}
+.xk .xk-pick:active:not([aria-disabled="true"]){transform:scale(.985)}
+.xk .xk-pick:focus-visible{outline:3px solid var(--a);outline-offset:2px}
+.xk .xk-pick[aria-pressed="true"]{border:2.5px solid var(--a);background:var(--a2);padding:15px 19px}
+.xk .xk-pick[aria-disabled="true"]{opacity:.45;cursor:not-allowed}
+.xk .xk-pick b{font-size:19px!important;line-height:1.25!important;font-weight:700!important;color:var(--ink)!important}
+.xk .xk-pick span{color:var(--mut)!important;font-size:14.5px!important;line-height:1.45!important}
+.xk .xk-pick .xk-ic{font-size:24px;line-height:1}
+.xk .xk-sum{display:flex;align-items:center;justify-content:space-between;gap:14px;flex-wrap:wrap}
+.xk .xk-sum b{font-size:19px}
+.xk .xk-sum span{display:block;color:var(--mut);font-size:14px;margin-top:2px}
+.xk .xk-btn,.xk-dlg .xk-btn{all:unset;box-sizing:border-box;cursor:pointer;display:inline-flex;align-items:center;justify-content:center;gap:8px;font-weight:600;font-size:15px;line-height:1.2;border-radius:12px;border:1.5px solid var(--line);background:#fff;color:var(--ink);padding:11px 16px;min-height:44px;text-align:center;transition:transform .12s,filter .15s,border-color .15s}
+.xk .xk-btn:hover{border-color:var(--a)}
+.xk .xk-btn:active{transform:scale(.96)}
+.xk .xk-btn:focus-visible{outline:3px solid var(--a);outline-offset:2px}
+.xk .xk-btn.xk-pri{background:var(--a);border-color:var(--a);color:#fff!important}
+.xk .xk-btn.xk-pri:hover{filter:brightness(1.1)}
+.xk .xk-btn.xk-lg{padding:14px 26px;font-size:17px;border-radius:14px}
+.xk .xk-btn.xk-dan{color:var(--ng);border-color:#efc3c5}
+.xk .xk-btn.xk-dan:hover{border-color:var(--ng);background:var(--ngs)}
+.xk .xk-btn[disabled]{opacity:.45;cursor:not-allowed}
+.xk .xk-row{display:flex;flex-wrap:wrap;gap:10px;align-items:center}
+.xk .xk-ty{display:inline-block;font-size:12px;font-weight:600;line-height:1.6;border-radius:999px;padding:0 9px;vertical-align:1px;white-space:nowrap}
+.xk .ty-rec{background:var(--bg2);color:var(--mut)}.xk .ty-ana{background:#e3edfb;color:#2a5aa8}.xk .ty-app{background:#e2f4ea;color:#1c7a4f}.xk .ty-mix{background:var(--a2);color:var(--a)}
+.xk .xk-resume{border-color:var(--wa);background:var(--was)}
+.xk .xk-bar{position:sticky;top:calc(env(safe-area-inset-top,0px) + 8px);z-index:30;display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;padding:10px 14px;border-radius:16px;background:#fff;border:1px solid var(--line);box-shadow:0 8px 22px -16px rgba(0,0,0,.45)}
+.xk .xk-time{font:700 20px/1 ui-monospace,Menlo,monospace;font-variant-numeric:tabular-nums}
+.xk .xk-time.xk-low{color:var(--ng)}
+.xk .xk-prog{font:600 13px ui-monospace,Menlo,monospace;color:var(--mut)}
+.xk .xk-grid{display:grid;grid-template-columns:minmax(0,1fr) 250px;gap:16px;align-items:start}
+.xk .xk-pal{position:sticky;top:calc(env(safe-area-inset-top,0px) + 88px)}
+.xk .xk-map{display:grid;grid-template-columns:repeat(6,1fr);gap:6px;margin-top:8px}
+.xk .xk-qm{all:unset;box-sizing:border-box;position:relative;cursor:pointer;border:1.5px solid var(--line);background:#fff;border-radius:9px;padding:7px 0;font:600 13px/1 ui-monospace,Menlo,monospace;text-align:center}
+.xk .xk-qm.xk-ans{background:var(--a2);border-color:var(--a)}
+.xk .xk-qm.xk-cur{outline:2.5px solid var(--a);outline-offset:1px}
+.xk .xk-qm.xk-ok{background:var(--oks);border-color:var(--ok)}.xk .xk-qm.xk-ng{background:var(--ngs);border-color:var(--ng)}
+.xk .xk-qm.xk-flag::after{content:"";position:absolute;top:3px;right:3px;width:7px;height:7px;border-radius:50%;background:var(--wa)}
+.xk .xk-meta{font:600 13px/1.5 ui-monospace,Menlo,monospace;color:var(--mut)}
+.xk .xk-q{font-size:19px;font-weight:600;line-height:1.55;margin:8px 0 14px;white-space:pre-line}
+.xk .xk-fig{background:var(--bg2);border-radius:14px;padding:10px;margin:6px 0 10px;overflow:auto}
+.xk .xk-fig svg{max-width:100%;height:auto;max-height:280px;display:block;margin:0 auto}
+.xk .xk-fig button{display:none!important}
+.xk .xk-ch{display:grid;gap:8px}
+.xk .xk-c{all:unset;box-sizing:border-box;cursor:pointer;display:grid;grid-template-columns:30px minmax(0,1fr);gap:10px;align-items:start;border:1.5px solid var(--line);background:#fff;border-radius:12px;padding:12px 14px;font-size:15.5px;line-height:1.5;transition:border-color .15s,background .15s}
+.xk .xk-c:hover:not([aria-disabled="true"]){border-color:var(--a)}
+.xk .xk-c:focus-visible{outline:3px solid var(--a);outline-offset:2px}
+.xk .xk-c .xk-L{font:700 14px/1.5 ui-monospace,Menlo,monospace;color:var(--mut)}
+.xk .xk-c.xk-sel{border-color:var(--a);background:var(--a2)}
+.xk .xk-c.xk-ok{border-color:var(--ok);background:var(--oks);animation:xkpop .45s}
+.xk .xk-c.xk-ng{border-color:var(--ng);background:var(--ngs);animation:xkshake .45s}
+.xk .xk-c.xk-miss{border-color:var(--ok);border-style:dashed}
+.xk .xk-c[aria-disabled="true"]{cursor:default}
+.xk .xk-fb{border-radius:12px;padding:10px 14px;font-size:15px;line-height:1.6;margin-top:10px}
+.xk .xk-fb.xk-ok{background:var(--oks)}.xk .xk-fb.xk-ng{background:var(--ngs)}
+.xk mark.xk-hl{background:rgba(255,212,59,.45);color:inherit;padding:0 .18em;border-radius:4px;box-decoration-break:clone;-webkit-box-decoration-break:clone;font-weight:600}
+.xk .xk-sref{font-size:.82em;color:#8a8697}
+.xk .xk-src{display:block;margin-top:6px;font:500 12px/1.45 system-ui,sans-serif;color:#8f8b9c;letter-spacing:.01em}
+.xk .xk-why{font-size:14.5px;background:var(--bg2);border-radius:10px;padding:9px 12px;line-height:1.6}
+.xk .xk-big{font-size:clamp(42px,9vw,58px);font-weight:700;line-height:1;font-variant-numeric:tabular-nums}
+.xk .xk-chrow{display:grid;grid-template-columns:minmax(110px,38%) 1fr 54px;gap:10px;align-items:center;font-size:14px}
+.xk .xk-chrow i{display:block;height:8px;border-radius:4px;background:var(--a)}
+.xk .xk-chrow .xk-bar2{height:8px;background:var(--bg2);border-radius:4px;overflow:hidden}
+.xk .xk-chrow span:last-child{font:600 13px ui-monospace,Menlo,monospace;text-align:right}
+.xk .xk-rv{display:grid;gap:10px}
+.xk .xk-rv details{border:1px solid var(--line);border-radius:14px;background:#fff}
+.xk .xk-rv summary{display:grid;grid-template-columns:34px minmax(0,1fr);gap:10px;align-items:start;padding:12px 14px;cursor:pointer;list-style:none;font-size:15px;line-height:1.5}
+.xk .xk-rv summary::-webkit-details-marker{display:none}
+.xk .xk-mk{font:700 13px/1.6 ui-monospace,Menlo,monospace;text-align:center;border-radius:7px}
+.xk .xk-mk.xk-ok{background:var(--oks);color:var(--ok)}.xk .xk-mk.xk-ng{background:var(--ngs);color:var(--ng)}.xk .xk-mk.xk-na{background:var(--was);color:var(--wa)}
+.xk .xk-rvb{padding:0 14px 14px;display:grid;gap:6px}
+.xk .xk-seg{display:inline-flex;gap:3px;padding:3px;border-radius:12px;background:var(--bg2);border:1px solid var(--line);flex-wrap:wrap}
+.xk .xk-seg button{all:unset;cursor:pointer;border-radius:9px;padding:8px 12px;font-weight:600;font-size:14px;color:var(--mut)}
+.xk .xk-seg button[aria-pressed="true"]{background:#fff;color:var(--a);box-shadow:0 1px 3px rgba(0,0,0,.12)}
+.xk-dlg{position:fixed;inset:0;z-index:9999;background:rgba(20,14,35,.45);display:grid;place-items:center;padding:20px}
+.xk-dlg .xk-card{max-width:440px;width:100%;display:grid;gap:12px;box-shadow:0 20px 50px -20px rgba(0,0,0,.5);animation:xkin .3s both}
+.xk-dlg h3{font-size:19px}
+.xk-dlg p{color:#5f5a70;line-height:1.6}
+.xk .xk-in{animation:xkin .4s cubic-bezier(.2,.7,.2,1) both}
+@keyframes xkin{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:none}}
+@keyframes xkpop{0%{transform:scale(1)}40%{transform:scale(1.03)}100%{transform:scale(1)}}
+@keyframes xkshake{0%,100%{transform:translateX(0)}25%{transform:translateX(-6px)}50%{transform:translateX(6px)}75%{transform:translateX(-3px)}}
+html.calm .xk *,html.calm .xk-dlg *{animation:none!important;transition:none!important}
+.xk-host>:not(.xk):not(.xk-keep){display:none!important}
+.xk-host{transform:none!important;filter:none!important;will-change:auto!important;animation:none!important}
+.xk .xk-nav,.xk .xk-scrim,.xk .xk-palx,.xk .xk-tx-s,.xk .xk-mprog{display:none}
+.xk .xk-pbar{height:4px;border-radius:2px;background:var(--bg2);overflow:hidden;flex-basis:100%;order:9}
+.xk .xk-pbar i{display:block;height:100%;width:0;background:var(--a);transition:width .25s}
+.xk .xk-gostick{display:none}
+.xk.xk-setup{padding-top:12px}
+@media (max-width:860px){
+  .xk.xk-running{padding-bottom:calc(88px + env(safe-area-inset-bottom,0px))}
+  .xk .xk-nav{display:grid;grid-template-columns:1fr auto 1fr;gap:8px;position:fixed;left:0;right:0;bottom:0;z-index:40;padding:10px max(12px,env(safe-area-inset-left)) calc(10px + env(safe-area-inset-bottom,0px));background:rgba(255,255,255,.96);-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px);border-top:1px solid var(--line);box-shadow:0 -8px 20px -16px rgba(0,0,0,.4)}
+  .xk .xk-nav .xk-btn{min-height:50px;font-size:16px;border-radius:14px}
+  .xk .xk-nav #xkMapBtn{font:700 15px/1 ui-monospace,Menlo,monospace;min-width:96px;background:var(--bg2)}
+  .xk .xk-qnav{display:none!important}
+  .xk .xk-pal{position:fixed!important;left:0;right:0;bottom:0;top:auto!important;z-index:60;transform:translateY(105%);transition:transform .28s cubic-bezier(.2,.7,.2,1);max-height:72vh;overflow:auto;padding:0}
+  .xk .xk-pal.xk-open{transform:none}
+  .xk .xk-pal>.xk-card{border-radius:20px 20px 0 0;padding:16px max(16px,env(safe-area-inset-left)) calc(18px + env(safe-area-inset-bottom,0px));box-shadow:0 -12px 30px -12px rgba(0,0,0,.35)}
+  .xk .xk-palx{display:inline-flex;min-height:38px;padding:6px 14px;float:right;margin:-6px -4px 0 8px}
+  .xk .xk-map{grid-template-columns:repeat(auto-fill,minmax(46px,1fr));gap:8px;clear:both;margin-top:12px}
+  .xk .xk-qm{padding:13px 0;font-size:15px;border-radius:11px}
+  .xk .xk-scrim{position:fixed;inset:0;z-index:55;background:rgba(20,14,35,.38)}
+  .xk .xk-scrim.xk-open{display:block}
+  .xk .xk-gostick{display:flex;position:fixed;left:0;right:0;bottom:0;z-index:40;align-items:center;gap:12px;padding:10px max(14px,env(safe-area-inset-left)) calc(10px + env(safe-area-inset-bottom,0px));background:rgba(255,255,255,.96);-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px);border-top:1px solid var(--line);box-shadow:0 -8px 20px -16px rgba(0,0,0,.4)}
+  .xk .xk-gostick div{flex:1;min-width:0;font-size:15px;line-height:1.35;font-weight:600}
+  .xk .xk-gostick div span{display:block;font-weight:500;color:var(--mut);font-size:13px}
+  .xk .xk-gostick .xk-btn{min-height:50px;font-size:17px;padding:10px 20px;border-radius:14px;flex:none}
+  .xk.xk-setup{padding-bottom:calc(96px + env(safe-area-inset-bottom,0px))}
+  .xk.xk-setup .xk-sum:not(.xk-resume){display:none}
+}
+@media (max-width:640px){
+  .xk{gap:12px;padding-left:max(12px,env(safe-area-inset-left));padding-right:max(12px,env(safe-area-inset-right))}
+  .xk .xk-h{font-size:19px!important}
+  .xk .xk-lede{display:none}
+  .xk .xk-stats div{padding:3px 9px}
+  .xk .xk-stats b{font-size:13.5px}.xk .xk-stats span{font-size:12px}
+  .xk .xk-lab{font-size:14px;margin:2px 2px -4px}
+  .xk .xk-opts{gap:8px}
+  .xk #xkT .xk-pick{grid-template-columns:30px 1fr;column-gap:10px;row-gap:2px;padding:11px 14px;min-height:0}
+  .xk #xkT .xk-pick[aria-pressed="true"]{padding:10px 13px}
+  .xk #xkT .xk-pick .xk-ic{grid-row:span 2;align-self:center;font-size:24px}
+  .xk #xkT .xk-pick b{font-size:17px!important}
+  .xk #xkT .xk-pick span:not(.xk-ic){font-size:13px!important}
+  .xk #xkN{grid-template-columns:repeat(3,minmax(0,1fr))!important}
+  .xk #xkM{grid-template-columns:repeat(3,minmax(0,1fr))!important}
+  .xk #xkN .xk-pick,.xk #xkM .xk-pick{padding:10px 8px;min-height:0;text-align:center;justify-items:center}
+  .xk #xkN .xk-pick[aria-pressed="true"],.xk #xkM .xk-pick[aria-pressed="true"]{padding:9px 7px}
+  .xk #xkN .xk-pick b,.xk #xkM .xk-pick b{font-size:17px!important}
+  .xk #xkN .xk-pick span,.xk #xkM .xk-pick span{font-size:11.5px!important;line-height:1.35!important}
+  .xk .xk-bar{gap:8px;padding:8px 10px;border-radius:0 0 14px 14px;border-top:0;top:0}
+  .xk .xk-bar>.xk-row:first-child{display:none}
+  .xk .xk-bar>.xk-row:last-child{display:flex!important;flex-wrap:nowrap;width:100%;gap:6px}
+  .xk .xk-bar .xk-btn{padding:8px 10px!important;min-height:42px;font-size:15px}
+  .xk .xk-bar .xk-time{order:2;margin:0 auto 0 4px;font-size:18px}
+  .xk .xk-bar .xk-mprog{display:block;order:2;margin:0 auto 0 4px;font:700 15px ui-monospace,Menlo,monospace;color:var(--mut)}
+  .xk .xk-bar .xk-time~.xk-mprog{display:none}
+  .xk .xk-bar #xkCancel{order:1}.xk .xk-bar #xkFlag{order:3}.xk .xk-bar #xkSend{order:4;min-width:68px}
+  .xk .xk-tx-l{display:none}.xk .xk-tx-s{display:inline}
+  .xk .xk-card{padding:14px 14px;border-radius:16px}
+  .xk .xk-q{font-size:17.5px;margin:6px 0 12px}
+  .xk .xk-c{padding:12px 12px;grid-template-columns:24px minmax(0,1fr);gap:8px;font-size:15.5px;min-height:52px;align-items:center}
+}
+@media (max-width:860px){.xk .xk-grid{grid-template-columns:1fr}.xk .xk-pal{position:static}.xk .xk-map{grid-template-columns:repeat(10,1fr)}}
+@media (max-width:600px){
+  .xk .xk-o3,.xk .xk-o2{grid-template-columns:1fr}.xk .xk-pick{min-height:0;padding:13px 16px}.xk .xk-pick[aria-pressed="true"]{padding:12px 15px}.xk .xk-pick b{font-size:19px}
+  .xk .xk-map{grid-template-columns:repeat(8,1fr)}
+  .xk .xk-sum .xk-btn{width:100%}
+}
+@media (max-width:640px){
+  .xk{gap:9px!important}
+  .xk.xk-setup{padding-top:8px;padding-bottom:calc(72px + env(safe-area-inset-bottom,0px))}
+  .xk.xk-setup .xk-hist{display:none}
+  .xk .xk-h{font-size:17px!important}
+  .xk .xk-head{gap:6px 10px}
+  .xk .xk-stats{gap:5px}.xk .xk-stats div{padding:2px 8px}.xk .xk-stats b{font-size:12.5px}.xk .xk-stats span{font-size:11.5px}
+  .xk .xk-lab{font-size:12.5px;margin:0 2px -4px}
+  .xk .xk-opts{gap:6px}
+  .xk #xkT{grid-template-columns:repeat(3,minmax(0,1fr))!important}
+  .xk #xkT .xk-pick,.xk #xkT .xk-pick[aria-pressed="true"]{grid-template-columns:1fr!important;justify-items:center;text-align:center;padding:9px 5px!important;row-gap:2px}
+  .xk #xkT .xk-pick .xk-ic{grid-row:auto!important;font-size:19px}
+  .xk #xkT .xk-pick b{font-size:13.5px!important;line-height:1.3!important}
+  .xk #xkT .xk-pick span:not(.xk-ic){font-size:11px!important;line-height:1.3!important}
+  .xk #xkN .xk-pick,.xk #xkM .xk-pick,.xk #xkN .xk-pick[aria-pressed="true"],.xk #xkM .xk-pick[aria-pressed="true"]{padding:8px 5px!important}
+  .xk #xkN .xk-pick b,.xk #xkM .xk-pick b{font-size:15px!important}
+  .xk #xkN .xk-pick span,.xk #xkM .xk-pick span{font-size:11px!important}
+  .xk .xk-gostick{padding-top:8px;padding-bottom:calc(8px + env(safe-area-inset-bottom,0px))}
+  .xk .xk-gostick .xk-btn{min-height:44px;font-size:16px}
+  .xk .xk-gostick div{font-size:14px}
+  .xk.xk-running{padding-bottom:calc(66px + env(safe-area-inset-bottom,0px))}
+  .xk .xk-bar{padding:6px 8px}
+  .xk .xk-bar .xk-btn{min-height:38px;padding:6px 9px!important;font-size:14px}
+  .xk .xk-card{padding:12px}
+  .xk .xk-q{font-size:16px;margin:4px 0 10px;line-height:1.5}
+  .xk .xk-c{min-height:44px;padding:9px 11px;font-size:14.5px}
+  .xk .xk-opts2,.xk #xkQ .xk-opts{gap:6px}
+  .xk .xk-nav{padding-top:7px;padding-bottom:calc(7px + env(safe-area-inset-bottom,0px))}
+  .xk .xk-nav .xk-btn{min-height:44px;font-size:15px}
+  .xk .xk-why,.xk .xk-fb{font-size:14px}
+}
+`;
+const TY={rec:"ความจำ",ana:"วิเคราะห์",app:"ประยุกต์",mix:"ผสม"};
+const LET=["ก","ข","ค","ง","จ","ฉ"];
+const shuffle=a=>{a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]];}return a;};
+const fmt=s=>{s=Math.max(0,Math.ceil(s));return `${Math.floor(s/60)}:${String(s%60).padStart(2,"0")}`;};
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const st={get(k,d){try{const v=localStorage.getItem(k);return v?JSON.parse(v):d;}catch(e){return d;}},set(k,v){try{localStorage.setItem(k,JSON.stringify(v));}catch(e){}}};
+const tyOf=q=>q.t||"rec";
+const isMulti=q=>Array.isArray(q.a);
+const SRC=q=>q.s?`<span class="xk-src">ที่มา: ${window.SRC_FILE&&!String(q.s).includes(window.SRC_FILE)?esc(window.SRC_FILE)+" · ":""}${esc(q.s)}${q.sr?` (ทั้งหัวข้อ ${esc(q.sec)})`:""}</span>`:"";
+const same=(x,y)=>Array.isArray(x)&&Array.isArray(y)?x.length===y.length&&x.every(v=>y.includes(v)):x===y;
+function injectCSS(){if(document.getElementById("xk-css"))return;const s=document.createElement("style");s.id="xk-css";s.textContent=CSS;document.head.appendChild(s);}
+
+let AC=null;
+function audioOn(){try{AC=AC||new (window.AudioContext||window.webkitAudioContext)();if(AC.state==="suspended")AC.resume();}catch(e){}}
+function bell(){try{audioOn();if(!AC)return;const t=AC.currentTime;
+  [0,.24].forEach(d=>[[1318,.55],[1976,.28],[2637,.16],[3951,.08]].forEach(([f,g])=>{const o=AC.createOscillator(),v=AC.createGain();o.type="sine";o.frequency.value=f;
+    v.gain.setValueAtTime(0,t+d);v.gain.linearRampToValueAtTime(g*.7,t+d+.006);v.gain.exponentialRampToValueAtTime(.0001,t+d+1.1);o.connect(v);v.connect(AC.destination);o.start(t+d);o.stop(t+d+1.2);}));}catch(e){}}
+function mount(opt){
+  injectCSS();
+  const host=typeof opt.host==="string"?document.querySelector(opt.host):opt.host;
+  if(!host)return;
+  XK._ch=String(opt.id||"").replace(/^s/,"");const B=opt.bank,K="xk-"+opt.id+"-",SEC=[...new Set(B.map(q=>q.sec))];
+  const root=document.createElement("div");root.className="xk";if(opt.accent)root.style.setProperty("--a",opt.accent);
+  host.classList.add("xk-host");host.appendChild(root);
+  new MutationObserver(()=>{if(root.parentNode!==host)host.appendChild(root);}).observe(host,{childList:true});
+  let E=null,tick=null,cfg=Object.assign({type:"mix",n:30,mode:"real",sec:45},st.get(K+"cfg",{}));if(![30,45,60].includes(cfg.sec))cfg.sec=45;
+  const $=s=>root.querySelector(s),$$=s=>[...root.querySelectorAll(s)];
+  const per=t=>t==="mix"||t==="rec"?60:90;
+  const MN={real:"สอบจริง",prac:"ฝึกทำ",ring:"กริ๊ง"};
+  const mlbl=(c,mins)=>c.mode==="real"?"สอบจริง · "+mins+" นาที":c.mode==="ring"?"กริ๊ง · ข้อละ "+(c.sec||45)+" วินาที":"ฝึกทำ · ไม่จับเวลา";
+  const secOf=()=>((E&&E.cfg&&E.cfg.sec)||45)*1000;
+  const poolOf=t=>B.map((q,i)=>i).filter(i=>t==="mix"||tyOf(B[i])===t);
+  const cnt=t=>B.filter(q=>tyOf(q)===t).length;
+  const hidden=[];
+  function lock(on){
+    document.body.classList.toggle("xk-lock",on);
+    if(on){(opt.hide||[]).forEach(sel=>document.querySelectorAll(sel).forEach(el=>{if(!hidden.some(h=>h.el===el)){hidden.push({el,d:el.style.display});el.style.display="none";}}));}
+    else{hidden.splice(0).forEach(h=>h.el.style.display=h.d);}
+    if(opt.onLock)opt.onLock(on);
+  }
+  function top(){const r=root.getBoundingClientRect();if(r.top<0||r.top>innerHeight)window.scrollTo({top:Math.max(0,scrollY+r.top-16)});}
+  function dialog(t,b,acts){
+    const d=document.createElement("div");d.className="xk-dlg";d.innerHTML=`<div class="xk-card" role="dialog" aria-modal="true"><h3>${esc(t)}</h3><p>${esc(b)}</p><div class="xk-row">${acts.map((a,i)=>`<button type="button" class="xk-btn ${a.cls||""}" data-i="${i}">${esc(a.l)}</button>`).join("")}</div></div>`;
+    d.style.setProperty("--a",opt.accent||"#4A3591");
+    d.addEventListener("click",e=>{const x=e.target.closest("[data-i]");if(!x)return;d.remove();const f=acts[+x.dataset.i].f;f&&f();});
+    (document.querySelector(".xk-dlg-root")||document.body).appendChild(d);
+    // style buttons inside dialog using kit look
+    d.classList.add("xk");d.style.maxWidth="none";d.style.margin="0";d.style.padding="20px";
+    setTimeout(()=>{const p=d.querySelector(".xk-btn");if(p)p.focus();},30);
+  }
+
+  /* ---------------- setup ---------------- */
+  function setup(){
+    lock(false);root.classList.add("xk-setup");root.classList.remove("xk-running","xk-ringmode");
+    const hist=st.get(K+"hist",[]),best=hist.length?Math.max(...hist.map(h=>h.p)):null;
+    const saved=st.get(K+"run",null),resumable=saved&&!saved.done&&(!saved.end||saved.end>Date.now());
+    const pool=poolOf(cfg.type).length;
+    if(cfg.n!==0&&cfg.n>pool)cfg.n=0;
+    const n=cfg.n?Math.min(cfg.n,pool):pool,mins=Math.round(n*per(cfg.type)/60);
+    root.innerHTML=`<div class="xk-in xk-head"><h2 class="xk-h">ข้อสอบ ${esc(opt.title)}</h2><div class="xk-stats"><div><b>${B.length}</b><span>ข้อ</span></div><div><span>สูงสุด</span><b>${best==null?"–":best+"%"}</b></div><div><span>ทำแล้ว</span><b>${hist.length}</b><span>ครั้ง</span></div></div></div>
+    ${resumable?`<div class="xk-card xk-resume xk-sum"><div><b>มีข้อสอบที่ทำค้างไว้</b><span>${saved.qs.length} ข้อ · ${TY[saved.cfg.type]} · ตอบแล้ว ${Object.keys(saved.ans).length} ข้อ</span></div><div class="xk-row"><button type="button" class="xk-btn" id="xkDrop">ทิ้งชุดนี้</button><button type="button" class="xk-btn xk-pri" id="xkResume">ทำต่อ →</button></div></div>`:""}
+    <p class="xk-lab">ประเภทข้อสอบ</p>
+    <div class="xk-opts xk-o3" id="xkT">
+      <button type="button" class="xk-pick" data-t="mix" aria-pressed="${cfg.type==="mix"}"><span class="xk-ic">🎲</span><b>สุ่มข้อสอบชุดใหม่</b><span>ผสมทุกแบบ · ${B.length} ข้อ</span></button>
+      <button type="button" class="xk-pick" data-t="ana" aria-pressed="${cfg.type==="ana"}" ${cnt("ana")?"":'aria-disabled="true"'}><span class="xk-ic">🔍</span><b>ข้อสอบวิเคราะห์</b><span>คำนวณ ตีความ · ${cnt("ana")} ข้อ</span></button>
+      <button type="button" class="xk-pick" data-t="app" aria-pressed="${cfg.type==="app"}" ${cnt("app")?"":'aria-disabled="true"'}><span class="xk-ic">💊</span><b>ข้อสอบประยุกต์</b><span>สถานการณ์จริง ยา · ${cnt("app")} ข้อ</span></button>
+    </div>
+    <p class="xk-lab">จำนวนข้อ</p>
+    <div class="xk-opts xk-o3" id="xkN">
+      ${[[15,"15 ข้อ","ราว "+Math.round(15*per(cfg.type)/60)+" นาที"],[30,"30 ข้อ","ราว "+Math.round(30*per(cfg.type)/60)+" นาที"],[0,"ชุดเต็ม",`${pool} ข้อ`]].map(([v,b,s])=>{const dis=v&&v>=pool;return `<button type="button" class="xk-pick" data-n="${v}" aria-pressed="${cfg.n===v}" ${dis?'aria-disabled="true"':""}><b>${b}</b><span>${dis?`มี ${pool} ข้อ`:s}</span></button>`;}).join("")}
+    </div>
+    <p class="xk-lab">โหมด</p>
+    <div class="xk-opts xk-o3" id="xkM">
+      <button type="button" class="xk-pick" data-m="real" aria-pressed="${cfg.mode==="real"}"><b>สอบจริง</b><span>จับเวลา · เฉลยหลังส่ง</span></button>
+      <button type="button" class="xk-pick" data-m="prac" aria-pressed="${cfg.mode==="prac"}"><b>ฝึกทำ</b><span>เฉลยทันที</span></button>
+      <button type="button" class="xk-pick" data-m="ring" aria-pressed="${cfg.mode==="ring"}"><b>กริ๊ง</b><span>หมดเวลาข้ามเอง · ย้อนไม่ได้</span></button>
+    </div>
+    ${cfg.mode==="ring"?`<p class="xk-lab">เวลาต่อข้อ</p>
+    <div class="xk-opts xk-o3" id="xkS">${[[30,"ฝึกความเร็ว"],[45,"แนะนำ"],[60,"ข้อยาว · คำนวณ"]].map(([v,t])=>`<button type="button" class="xk-pick" data-s="${v}" aria-pressed="${cfg.sec===v}"><b>${v} วินาที</b><span>${t}</span></button>`).join("")}</div>
+    <div class="xk-row"><button type="button" class="xk-btn" id="xkBellT">🔔 ทดลองเสียงกริ๊ง</button><span style="font-size:12.5px;color:var(--mut)">iPhone ต้องปิดโหมดเงียบจึงจะได้ยิน</span></div>`:""}
+    <div class="xk-card xk-sum"><div><b>${n} ข้อ · ${TY[cfg.type]==="ผสม"?"ผสมทุกแบบ":TY[cfg.type]} · ${mlbl(cfg,mins)}</b></div><button type="button" class="xk-btn xk-pri xk-lg" id="xkGo">เริ่มสอบ →</button></div>
+    <div class="xk-gostick"><div>${n} ข้อ · ${TY[cfg.type]==="ผสม"?"ผสมทุกแบบ":TY[cfg.type]}<span>${mlbl(cfg,mins)}</span></div><button type="button" class="xk-btn xk-pri" id="xkGo2">เริ่มสอบ →</button></div>
+    ${hist.length?`<div class="xk-card xk-hist" style="display:grid;gap:8px"><b>ประวัติการสอบ</b>${hist.slice(0,5).map(h=>`<div class="xk-chrow"><span>${esc(h.d)} · ${esc(h.ty)}${h.m==="prac"?" · ฝึก":h.m==="ring"?" · กริ๊ง":""}</span><span class="xk-bar2"><i style="width:${h.p}%"></i></span><span>${h.s}/${h.n}</span></div>`).join("")}</div>`:""}`;
+    const pick=(id,key,attr,num)=>$(id).addEventListener("click",e=>{const b=e.target.closest(`[data-${attr}]`);if(!b||b.getAttribute("aria-disabled")==="true")return;cfg[key]=num?+b.dataset[attr]:b.dataset[attr];if(key==="type"){const p=poolOf(cfg.type).length;if(cfg.n&&cfg.n>=p)cfg.n=0;}st.set(K+"cfg",cfg);const sc=scEl(),y=sc.scrollTop;setup();sc.scrollTop=y;});
+    pick("#xkT","type","t",false);pick("#xkN","n","n",true);pick("#xkM","mode","m",false);if($("#xkS"))pick("#xkS","sec","s",true);if($("#xkBellT"))$("#xkBellT").onclick=bell;
+    $("#xkGo").onclick=$("#xkGo2").onclick=()=>{if(cfg.mode==="ring")audioOn();start(Object.assign({},cfg));};
+    if(resumable){$("#xkResume").onclick=()=>{E=saved;run();};$("#xkDrop").onclick=()=>{if(saved.seenBefore)st.set(K+"seen",saved.seenBefore);st.set(K+"run",null);setup();};}
+  }
+
+  /* ---------------- start / run ---------------- */
+  function start(c){
+    const all=poolOf(c.type);if(!all.length)return setup();
+    const n=c.n?Math.min(c.n,all.length):all.length;
+    const seen=st.get(K+"seen",[]);
+    const unseen=shuffle(all.filter(i=>!seen.includes(i)));
+    const old=all.filter(i=>seen.includes(i)).sort((x,y)=>seen.indexOf(y)-seen.indexOf(x));
+    const pick=shuffle(unseen.concat(old).slice(0,n));
+    st.set(K+"seen",pick.concat(seen.filter(i=>!pick.includes(i))).slice(0,B.length));
+    E={qs:pick.map(i=>{const q=B[i],k=q.o.map((_,j)=>j);return {i,ord:q.fixed?k:shuffle(k)};}),ans:{},chk:{},flag:{},cur:0,
+       end:c.mode==="real"?Date.now()+pick.length*per(c.type)*1000:0,ring:c.mode==="ring",qEnd:c.mode==="ring"?Date.now()+(c.sec||45)*1000:0,done:false,cfg:c,seenBefore:seen};
+    save();run();
+  }
+  function save(){st.set(K+"run",E);}
+  function run(){
+    lock(true);
+    const c=E.cfg;
+    root.innerHTML=`<div class="xk-bar"><div class="xk-row"><b>Exam · ${esc(opt.title)}</b><span class="xk-ty ty-${c.type}">${TY[c.type]==="ผสม"?"ผสมทุกแบบ":TY[c.type]}</span><span class="xk-ty ty-rec">${MN[c.mode]||"สอบจริง"}</span><span class="xk-prog" id="xkProg"></span></div>
+      <div class="xk-row">${E.end?`<span class="xk-time" id="xkTime">⏱ ${fmt((E.end-Date.now())/1000)}</span>`:""}${E.ring?`<span class="xk-time xk-rt" id="xkRT">🔔 ${fmt(Math.max(0,(E.qEnd-Date.now())/1000))}</span>`:""}<span class="xk-mprog" id="xkMProg"></span><button type="button" class="xk-btn xk-dan" id="xkCancel" aria-label="ยกเลิกสอบ"><span class="xk-tx-l">ยกเลิกสอบ</span><span class="xk-tx-s">✕ ยกเลิก</span></button><button type="button" class="xk-btn" id="xkFlag"></button><button type="button" class="xk-btn xk-pri" id="xkSend"><span class="xk-tx-l">${c.mode!=="prac"?"ส่งคำตอบ":"จบการฝึก"}</span><span class="xk-tx-s">${c.mode!=="prac"?"ส่ง":"จบ"}</span></button></div><div class="xk-pbar"><i id="xkPB"></i></div>${E.ring?'<div class="xk-rbar"><i id="xkRB"></i></div>':""}</div>
+      <div class="xk-grid"><div class="xk-card" id="xkQ"></div><div class="xk-scrim" id="xkScrim"></div><div class="xk-pal" id="xkPal"><div class="xk-card"><button type="button" class="xk-btn xk-palx" id="xkPalX">ปิด</button><b style="font-size:14px">แผนที่ข้อสอบ</b><div class="xk-map" id="xkMap"></div><p style="font-size:12.5px;color:var(--mut);margin-top:8px;line-height:1.5">สีเข้ม = ตอบแล้ว · จุดส้ม = ธง</p></div></div></div>
+      <div class="xk-nav"><button type="button" class="xk-btn" id="xkNP">← ก่อน</button><button type="button" class="xk-btn" id="xkMapBtn" aria-label="เปิดแผนที่ข้อสอบ"></button><button type="button" class="xk-btn" id="xkNX">ถัดไป →</button></div>`;
+    root.classList.add("xk-running");root.classList.remove("xk-setup");root.classList.toggle("xk-ringmode",!!E.ring);
+    const pal=$("#xkPal"),scrim=$("#xkScrim"),sheet=on=>{pal.classList.toggle("xk-open",on);scrim.classList.toggle("xk-open",on);};
+    $("#xkMapBtn").onclick=()=>sheet(!pal.classList.contains("xk-open"));scrim.onclick=$("#xkPalX").onclick=()=>sheet(false);
+    $("#xkNP").onclick=()=>go(-1);$("#xkNX").onclick=()=>go(1);
+    let sx=0,sy=0,st0=0;
+    $("#xkQ").addEventListener("touchstart",e=>{const t=e.touches[0];sx=t.clientX;sy=t.clientY;st0=Date.now();},{passive:true});
+    $("#xkQ").addEventListener("touchend",e=>{const t=e.changedTouches[0],dx=t.clientX-sx,dy=t.clientY-sy;if(Date.now()-st0<700&&Math.abs(dx)>70&&Math.abs(dx)>Math.abs(dy)*1.8){if(e.target.closest(".xk-fig"))return;go(dx<0?1:-1);}},{passive:true});
+    $("#xkFlag").onclick=()=>{E.flag[E.cur]=!E.flag[E.cur];save();paint();};
+    $("#xkSend").onclick=confirmSend;$("#xkCancel").onclick=confirmCancel;
+    $("#xkMap").onclick=e=>{const b=e.target.closest("[data-q]");if(b&&!E.ring){E.cur=+b.dataset.q;save();paint();$("#xkPal").classList.remove("xk-open");$("#xkScrim").classList.remove("xk-open");toQ();}};
+    clearInterval(tick);
+    if(E.ring)tick=setInterval(ringTick,250);
+    else if(E.end)tick=setInterval(()=>{const t=$("#xkTime");if(!t){clearInterval(tick);return;}const left=(E.end-Date.now())/1000;t.textContent="⏱ "+fmt(left);t.classList.toggle("xk-low",left<60);if(left<=0){clearInterval(tick);finish(true);}},500);
+    paint();{const r=root.getBoundingClientRect(),sc=scEl();sc.scrollBy({top:r.top-8});}
+  }
+  function scEl(){let e=root.parentElement;while(e&&e!==document.body&&e!==document.documentElement){const o=getComputedStyle(e).overflowY;if((o==="auto"||o==="scroll"||o==="overlay")&&e.scrollHeight>e.clientHeight+2)return e;e=e.parentElement;}return document.scrollingElement||document.documentElement;}
+  function scBy(dy){if(Math.abs(dy)<2)return;scEl().scrollBy({top:dy,behavior:document.documentElement.classList.contains("calm")?"auto":"smooth"});}
+  function toQ(){const q=$("#xkQ"),bar=$(".xk-bar");if(!q)return;const off=(bar?bar.getBoundingClientRect().height:0)+22,r=q.getBoundingClientRect();if(r.top<off||r.top>innerHeight*.5)scBy(r.top-off);}
+  function go(d){if(E.ring&&d<0)return;const k=E.cur+d;if(k<0||k>=E.qs.length)return;E.cur=k;if(E.ring)E.qEnd=Date.now()+secOf();save();paint();toQ();if(E.ring)ringTick();}
+  function ringTick(){
+    if(!E||E.done||!E.ring)return;
+    const left=(E.qEnd-Date.now())/1000,t=$("#xkRT"),b=$("#xkRB");
+    if(!t){clearInterval(tick);return;}
+    t.textContent="🔔 "+fmt(Math.max(0,left));t.classList.toggle("xk-low",left<10);
+    if(b){b.style.transform="scaleX("+Math.max(0,Math.min(1,left*1000/secOf()))+")";b.classList.toggle("xk-low",left<10);}
+    if(left<=0){
+      bell();root.classList.remove("xk-flash");void root.offsetWidth;root.classList.add("xk-flash");
+      const d=document.querySelector(".xk-dlg");if(d)d.remove();
+      if(E.cur>=E.qs.length-1){clearInterval(tick);finish(true);return;}
+      E.cur++;E.qEnd=Date.now()+secOf();save();paint();toQ();
+    }
+  }
+  function answered(k){const a=E.ans[k];return a!=null&&(!Array.isArray(a)||a.length>0);}
+  function paint(){
+    const it=E.qs[E.cur],q=B[it.i],n=E.qs.length,prac=E.cfg.mode==="prac",multi=isMulti(q);
+    const done=prac&&E.chk[E.cur];
+    $("#xkProg").textContent=`ตอบแล้ว ${E.qs.filter((_,k)=>answered(k)).length}/${n}`;
+    $("#xkFlag").innerHTML=E.flag[E.cur]?'<span class="xk-tx-l">เอาธงออก</span><span class="xk-tx-s">⚑ ออก</span>':'<span class="xk-tx-l">ปักธง</span><span class="xk-tx-s">⚑ ธง</span>';
+    {const na=E.qs.filter((_,k)=>answered(k)).length;$("#xkPB").style.width=(na/n*100)+"%";$("#xkMProg").textContent=`${na}/${n}`;
+     $("#xkMapBtn").textContent=`▦ ${E.cur+1}/${n}`;$("#xkNP").disabled=E.cur===0;$("#xkNX").disabled=E.cur===n-1;$("#xkNX").classList.toggle("xk-pri",!!(prac&&E.chk[E.cur])||(!prac&&answered(E.cur)&&!isMulti(q)));}
+    const a=E.ans[E.cur],sel=i=>multi?(a||[]).includes(i):a===i,cor=i=>multi?q.a.includes(i):q.a===i;
+    $("#xkQ").innerHTML=`<div class="xk-in"><p class="xk-meta">ข้อ ${E.cur+1} / ${n} · ${esc(q.sec)} <span class="xk-ty ty-${tyOf(q)}">${TY[tyOf(q)]}</span>${multi?` <span class="xk-ty ty-mix">เลือกได้หลายข้อ</span>`:""}</p>
+      ${q.fig?`<div class="xk-fig">${q.fig}</div>`:""}<div class="xk-q">${q.q}</div>
+      <div class="xk-ch">${it.ord.map((oi,j)=>{let cls=sel(oi)?"xk-sel":"";if(done)cls=cor(oi)?(sel(oi)?"xk-ok":"xk-miss"):(sel(oi)?"xk-ng":"");return `<button type="button" class="xk-c ${cls}" data-o="${oi}" ${done?'aria-disabled="true"':""}><span class="xk-L">${LET[j]}</span><span>${q.o[oi]}</span></button>`;}).join("")}</div>
+      ${prac&&multi&&!done?`<div class="xk-row" style="margin-top:10px"><button type="button" class="xk-btn xk-pri" id="xkCheck" ${answered(E.cur)?"":"disabled"}>ตรวจคำตอบ</button></div>`:""}
+      ${done?`<div class="xk-fb ${same(a,q.a)?"xk-ok":"xk-ng"}"><b>${same(a,q.a)?"ถูกต้อง":"ยังไม่ถูก"}</b> ${q.e||""}${SRC(q)}</div>`:""}
+      <div class="xk-row xk-qnav" style="justify-content:space-between;margin-top:14px"><button type="button" class="xk-btn" id="xkP" ${E.cur===0?"disabled":""}>← ข้อก่อน</button><button type="button" class="xk-btn ${done?"xk-pri":""}" id="xkX" ${E.cur===n-1?"disabled":""}>ข้อถัดไป →</button></div></div>`;
+    $$("#xkQ .xk-c").forEach(b=>b.onclick=()=>{if(done)return;const oi=+b.dataset.o;
+      if(multi){const s=new Set(E.ans[E.cur]||[]);s.has(oi)?s.delete(oi):s.add(oi);E.ans[E.cur]=[...s];}
+      else{E.ans[E.cur]=oi;if(prac)E.chk[E.cur]=true;}
+      save();paint();if(prac&&E.chk[E.cur])showFb();});
+    const ck=$("#xkCheck");if(ck)ck.onclick=()=>{E.chk[E.cur]=true;save();paint();showFb();};
+    $("#xkP").onclick=()=>go(-1);$("#xkX").onclick=()=>go(1);
+    $("#xkMap").innerHTML=E.qs.map((it2,k)=>{const q2=B[it2.i];let c=answered(k)?"xk-ans":"";if(prac&&E.chk[k])c=same(E.ans[k],q2.a)?"xk-ok":"xk-ng";return `<button type="button" class="xk-qm ${c} ${E.flag[k]?"xk-flag":""} ${k===E.cur?"xk-cur":""}" data-q="${k}" aria-label="ข้อ ${k+1}">${k+1}</button>`;}).join("");
+  }
+  function showFb(){const f=$("#xkQ .xk-fb");if(!f)return;const nav=$(".xk-nav"),nb=nav&&getComputedStyle(nav).display!=="none"?nav.getBoundingClientRect().height:0,r=f.getBoundingClientRect(),lim=innerHeight-nb-12,bar=$(".xk-bar"),off=(bar?bar.getBoundingClientRect().height:0)+22;if(r.bottom>lim)scBy(Math.min(r.bottom-lim,r.top-off));}
+  function confirmSend(){
+    const n=E.qs.length,un=n-E.qs.filter((_,k)=>answered(k)).length;
+    dialog(E.cfg.mode==="real"?"ส่งคำตอบเลยไหม":"จบการฝึกเลยไหม",un?`ยังไม่ได้ตอบ ${un} ข้อ ข้อที่ไม่ตอบจะนับเป็นผิด`:"ตอบครบทุกข้อแล้ว ส่งแล้วจะดูเฉลยได้ทันที",[{l:"กลับไปทำต่อ"},{l:E.cfg.mode==="real"?"ส่งคำตอบ":"จบการฝึก",cls:"xk-pri",f:()=>finish(false)}]);
+  }
+  function confirmCancel(){
+    const done=E.qs.filter((_,k)=>answered(k)).length;
+    dialog("ยกเลิกการสอบไหม",`ตอบไปแล้ว ${done} จาก ${E.qs.length} ข้อ ถ้ายกเลิก คำตอบชุดนี้จะไม่ถูกบันทึกและไม่นับคะแนน ข้อในชุดนี้จะกลับไปสุ่มได้อีก`,[{l:"ทำข้อสอบต่อ",cls:"xk-pri"},{l:"ยกเลิกสอบ",cls:"xk-dan",f:()=>{clearInterval(tick);if(E&&E.seenBefore)st.set(K+"seen",E.seenBefore);E=null;st.set(K+"run",null);setup();top();}}]);
+  }
+
+  /* ---------------- result ---------------- */
+  function finish(timeout){
+    clearInterval(tick);E.done=true;
+    const n=E.qs.length,c=E.cfg;let s=0;const bySec={},byTy={};
+    E.qs.forEach((it,k)=>{const q=B[it.i],ok=same(E.ans[k],q.a);if(ok)s++;
+      (bySec[q.sec]=bySec[q.sec]||[0,0])[1]++;if(ok)bySec[q.sec][0]++;const t=tyOf(q);(byTy[t]=byTy[t]||[0,0])[1]++;if(ok)byTy[t][0]++;});
+    const p=Math.round(s/n*100),d=new Date(),R0=E;
+    const hist=st.get(K+"hist",[]);try{window.RCW&&RCW(E.qs.map((it,k)=>[B[it.i],same(E.ans[k],B[it.i].a)]))}catch(e){}hist.unshift({d:`${d.getDate()}/${d.getMonth()+1} ${String(d.getHours()).padStart(2,"0")}:${String(d.getMinutes()).padStart(2,"0")}`,s,n,p,ty:TY[c.type],m:c.mode});st.set(K+"hist",hist.slice(0,30));
+    st.set(K+"run",null);lock(false);root.classList.remove("xk-running","xk-setup","xk-ringmode","xk-flash");
+    const R=E;let filt="all";
+    root.innerHTML=`<div class="xk-in"><p class="xk-eb">ผลสอบ · ${esc(opt.title)}</p><h2 class="xk-h">${R0.ring?(timeout?"กริ๊ง! ครบทุกข้อแล้ว":"ส่งคำตอบเรียบร้อย"):timeout?"หมดเวลา ระบบส่งคำตอบให้แล้ว":"ส่งคำตอบเรียบร้อย"}</h2></div>
+    <div class="xk-opts xk-o2"><div class="xk-card" style="display:grid;gap:6px"><span class="xk-big">${s}<span style="font-size:.45em;color:var(--mut)"> / ${n}</span></span><b style="font-size:18px">${p}% ${p>=60?"· ผ่านเกณฑ์ 60%":"· ยังไม่ถึงเกณฑ์ 60%"}</b><p style="color:var(--mut)">${p>=80?"ยอดเยี่ยม พร้อมสอบจริงแล้ว":p>=60?"ดี ทบทวนข้อที่ผิดอีกนิด":"ลองกลับไปเรียนหัวข้อที่คะแนนน้อยใน Tutor แล้วสอบใหม่"}</p></div>
+    <div class="xk-card" style="display:grid;gap:8px"><b>คะแนนรายหัวข้อ</b>${Object.entries(bySec).map(([k,v])=>`<div class="xk-chrow"><span>${esc(k)}</span><span class="xk-bar2"><i style="width:${v[0]/v[1]*100}%"></i></span><span>${v[0]}/${v[1]}</span></div>`).join("")}
+      ${Object.keys(byTy).length>1?`<b style="margin-top:6px">คะแนนตามประเภท</b>${Object.entries(byTy).map(([k,v])=>`<div class="xk-chrow"><span>${TY[k]}</span><span class="xk-bar2"><i style="width:${v[0]/v[1]*100}%"></i></span><span>${v[0]}/${v[1]}</span></div>`).join("")}`:""}</div></div>
+    <p class="xk-lab">ทำชุดต่อไป</p>
+    <div class="xk-opts xk-o3" id="xkNext">
+      <button type="button" class="xk-pick" data-next="again"><span class="xk-ic">🎲</span><b>สุ่มข้อสอบชุดใหม่</b><span>ตั้งค่าเดิม · เลือกข้อที่ยังไม่เคยทำก่อน</span></button>
+      <button type="button" class="xk-pick" data-next="ana" ${cnt("ana")?"":'aria-disabled="true"'}><span class="xk-ic">🔍</span><b>ข้อสอบวิเคราะห์</b><span>คำนวณ ตีความ · ${cnt("ana")} ข้อ</span></button>
+      <button type="button" class="xk-pick" data-next="app" ${cnt("app")?"":'aria-disabled="true"'}><span class="xk-ic">💊</span><b>ข้อสอบประยุกต์</b><span>สถานการณ์จริง ยา และสุขภาพ · ${cnt("app")} ข้อ</span></button>
+    </div>
+    <div class="xk-row" style="justify-content:space-between"><button type="button" class="xk-btn" id="xkSetup">← กลับไปตั้งค่า</button><div class="xk-seg" id="xkF"><button type="button" data-f="all" aria-pressed="true">ทุกข้อ</button><button type="button" data-f="ng" aria-pressed="false">เฉพาะข้อผิด</button><button type="button" data-f="fl" aria-pressed="false">ข้อที่ปักธง</button></div></div>
+    <div class="xk-rv" id="xkRv"></div>`;
+    const draw=()=>{const items=R.qs.map((it,k)=>({it,k,q:B[it.i]})).filter(x=>filt==="all"||(filt==="ng"&&!same(R.ans[x.k],x.q.a))||(filt==="fl"&&R.flag[x.k]));
+      $("#xkRv").innerHTML=items.length?items.map(({it,k,q})=>{const a=R.ans[k],ok=same(a,q.a),na=!answered.call(null,k)&&(a==null||(Array.isArray(a)&&!a.length));const isC=i=>isMulti(q)?q.a.includes(i):q.a===i,isS=i=>Array.isArray(a)?a.includes(i):a===i;
+        return `<details><summary><span class="xk-mk ${ok?"xk-ok":na?"xk-na":"xk-ng"}">${k+1}</span><span><span class="xk-ty ty-${tyOf(q)}">${TY[tyOf(q)]}</span> ${q.q}</span></summary><div class="xk-rvb">${q.fig?`<div class="xk-fig">${q.fig}</div>`:""}
+        ${it.ord.map((oi,j)=>`<div style="font-size:14.5px;line-height:1.5;${isC(oi)?"color:var(--ok);font-weight:600":isS(oi)?"color:var(--ng)":""}">${LET[j]}. ${q.o[oi]}${isC(oi)?" ✓":isS(oi)?" ✗ (ที่เลือก)":""}</div>`).join("")}
+        <p class="xk-why">${q.e||""}${SRC(q)}</p></div></details>`;}).join(""):`<p style="color:var(--mut)">ไม่มีข้อในหมวดนี้</p>`;};
+    const ansd=k=>{const a=R.ans[k];return a!=null&&(!Array.isArray(a)||a.length>0);};
+    answered=ansd;draw();
+    $("#xkF").onclick=e=>{const b=e.target.closest("[data-f]");if(!b)return;filt=b.dataset.f;$$("#xkF button").forEach(x=>x.setAttribute("aria-pressed",String(x===b)));draw();};
+    $("#xkSetup").onclick=()=>{E=null;answered=k=>{const a=E.ans[k];return a!=null&&(!Array.isArray(a)||a.length>0);};setup();top();};
+    $("#xkNext").onclick=e=>{const b=e.target.closest("[data-next]");if(!b||b.getAttribute("aria-disabled")==="true")return;const nx=b.dataset.next;
+      const c2=nx==="again"?Object.assign({},c):Object.assign({},c,{type:nx,n:poolOf(nx).length<=30?0:30});
+      E=null;answered=k=>{const a=E.ans[k];return a!=null&&(!Array.isArray(a)||a.length>0);};cfg=Object.assign(cfg,{type:c2.type,n:c2.n,mode:c2.mode,sec:c2.sec||cfg.sec});st.set(K+"cfg",cfg);if(c2.mode==="ring")audioOn();start(c2);};
+    top();
+  }
+  document.addEventListener("keydown",e=>{
+    if(!E||E.done||!document.body.classList.contains("xk-lock")||document.querySelector(".xk-dlg")||!root.offsetParent)return;
+    if(e.target.closest&&e.target.closest("input,textarea"))return;if(e.metaKey||e.ctrlKey||e.altKey)return;
+    const m={"1":0,"2":1,"3":2,"4":3}[e.key];
+    if(m!==undefined){const b=$$("#xkQ .xk-c")[m];if(b){b.click();e.preventDefault();}}
+    else if(e.key==="ArrowRight"){go(1);e.preventDefault();}
+    else if(e.key==="ArrowLeft"){go(-1);e.preventDefault();}
+  });
+  setup();
+  return {setup};
+}
+window.XK={mount};
+})();
+
+</script>
+<script>(function(){function go(){if(!window.XK||!window.XK_BANK)return;XK.mount({host:"#examView",id:"c18",title:"Smell & Taste",bank:window.XK_BANK,accent:(window.CH&&window.CH.accent)||"#A83A5E",hide:[".tabs",".hero"]});}if(document.readyState==="loading")document.addEventListener("DOMContentLoaded",go);else go();})();</script>
+<script>/* Keyword highlight + faded slide references for chapter content */
+(function(){
+  const C=window.HLK||{};const EN=C.en||[],TH=C.th||[];
+  const css=document.createElement('style');
+  css.textContent=`mark.hk{background:rgba(255,206,58,.42);color:inherit;font-weight:600;padding:0 .16em;border-radius:4px;-webkit-box-decoration-break:clone;box-decoration-break:clone}
+.hk-src{font-size:.8em;font-weight:500;opacity:.55;letter-spacing:.01em;white-space:nowrap}
+@media (max-width:860px){.hk-stk{transition:transform .24s ease,opacity .24s ease}html.hub-hide .hk-stk{transform:translateY(calc(-100% - 20px));opacity:0;pointer-events:none}}
+html .hk-h1.hk-h1{font-size:clamp(21px,2.3vw,25px)!important;line-height:1.18!important;letter-spacing:-.005em!important}
+html .hk-h2.hk-h2{font-size:clamp(18px,1.9vw,21px)!important;line-height:1.25!important;letter-spacing:0!important}
+${C.css||""}`;
+  document.head.appendChild(css);
+  const esc=t=>t.replace(/[.*+?^${}()|[\]\\]/g,'\\$&');
+  const list=[...EN.map(t=>({t,r:'(?<![A-Za-z0-9])'+esc(t)+'(?![A-Za-z0-9])'})),...TH.map(t=>({t,r:esc(t)}))].sort((a,b)=>b.t.length-a.t.length);
+  let KW=null;try{if(list.length)KW=new RegExp(list.map(o=>o.r).join('|'),'gi')}catch(e){KW=null}
+  const SR=/(?:ตาม)?(?:กราฟ|ภาพ)?(?:ใน)?สไลด์\s*\d+(?:\s*[–\-,]\s*\d+)*/g;
+  const SKIP='script,style,svg,button,nav,h1,h2,h3,h4,mark,input,textarea,select,option,label,code,pre,.xk,.hk-src,.src,[contenteditable],a,footer,.foot,aside,header,[role=tab],.slide'+(C.skip?','+C.skip:'');
+  const BLOCK='p,li,td,dd,blockquote,figcaption,summary'+(C.block?','+C.block:'');
+  const MAX=C.max||4;const seen=new WeakMap();
+  function mark(root){
+    if(!root||root.nodeType!==1||root.closest&&root.closest(SKIP))return;
+    const w=document.createTreeWalker(root,NodeFilter.SHOW_TEXT,{acceptNode:n=>{const p=n.parentElement;if(!p||!n.nodeValue.trim())return NodeFilter.FILTER_REJECT;if(p.closest(SKIP))return NodeFilter.FILTER_REJECT;return p.closest(BLOCK)?NodeFilter.FILTER_ACCEPT:NodeFilter.FILTER_REJECT}});
+    const nodes=[];while(w.nextNode())nodes.push(w.currentNode);
+    nodes.forEach(n=>{
+      const blk=n.parentElement.closest(BLOCK);
+      let set=seen.get(blk);if(!set){set=new Set();seen.set(blk,set)}
+      const txt=n.nodeValue;const hits=[];let m;
+      SR.lastIndex=0;while((m=SR.exec(txt)))hits.push({i:m.index,j:m.index+m[0].length,s:1});
+      if(KW){KW.lastIndex=0;while((m=KW.exec(txt))){const k=m[0].toLowerCase();if(set.has(k)||set.size>=MAX)continue;if(hits.some(h=>m.index<h.j&&m.index+m[0].length>h.i))continue;set.add(k);hits.push({i:m.index,j:m.index+m[0].length,s:0})}}
+      if(!hits.length)return;hits.sort((a,b)=>a.i-b.i);
+      const f=document.createDocumentFragment();let last=0;
+      hits.forEach(h=>{if(h.i<last)return;f.appendChild(document.createTextNode(txt.slice(last,h.i)));const e=document.createElement(h.s?'span':'mark');e.className=h.s?'hk-src':'hk';e.textContent=txt.slice(h.i,h.j);f.appendChild(e);last=h.j});
+      f.appendChild(document.createTextNode(txt.slice(last)));n.replaceWith(f);
+    });
+  }
+  function shrink(r){(r||document).querySelectorAll&&(r||document).querySelectorAll('h1:not(.hk-h1),h2:not(.hk-h2)').forEach(h=>{if(h.closest('svg,.xk'))return;const fs=parseFloat(getComputedStyle(h).fontSize)||0;if(h.tagName==='H1'&&fs>25)h.classList.add('hk-h1');else if(h.tagName==='H2'&&fs>21)h.classList.add('hk-h2');});}
+  function sticky(){try{document.querySelectorAll('body *').forEach(e=>{if(e.classList.contains('hk-stk')||e.closest('.xk'))return;if(getComputedStyle(e).position==='sticky')e.classList.add('hk-stk')})}catch(e){}}
+  function start(){shrink(document);sticky();setTimeout(sticky,1500);
+    const root=document.body;let q=new Set(),t=0;
+    const flush=()=>{t=0;mo.disconnect();q.forEach(e=>{mark(e);shrink(e.parentElement||e)});q.clear();mo.takeRecords();mo.observe(root,{childList:true,subtree:true})};
+    const mo=new MutationObserver(recs=>{recs.forEach(r=>r.addedNodes.forEach(n=>{const e=n.nodeType===1?n:n.parentElement;if(e&&e.isConnected)q.add(e)}));if(!t)t=requestAnimationFrame(flush)});
+    mark(root);mo.observe(root,{childList:true,subtree:true});
+  }
+  if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',start);else start();
+})();
+
+</script>
+<script src="../rec.js"></script></body>
+</html>

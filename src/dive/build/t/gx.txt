@@ -1,0 +1,74 @@
+=gx01
+1|อิ่มกับอด|Insulin คือสั่งเก็บ glucagon คือสั่งเอาออกมาใช้|เงินเดือนออกก็ฝาก ปลายเดือนก็ถอน|Glycolysis ใน Biochem 09
+Insulin>Glycogen · fat · protein|สั่งเก็บ|ตอนอิ่ม
+Glucagon>Glycogenolysis|0–24 ชม.|ใช้ glycogen ตับก่อน
+Glycogenolysis>Gluconeogenesis|glycogen หมด|สร้างจาก amino acid, lactate, glycerol
+Gluconeogenesis>Ketone body|อดนาน|ประหยัดกล้ามเนื้อ
+2|สวิตช์ phosphate และอวัยวะ|Glucagon เติม phosphate แล้ว enzyme สลายเปิด enzyme สร้างปิด|สวิตช์ตัวเดียวที่เปิดไฟห้องหนึ่งและปิดอีกห้อง|cAMP ใน A&P 04
+Glucagon>cAMP|แล้ว PKA|insulin ทำกลับกัน
+PKA>Glycogen phosphorylase|เปิด|สลาย glycogen
+PKA x>Glycogen synthase|ปิด|หยุดสร้าง
+RBC=Glucose อย่างเดียว|ใช้|ไม่มี mitochondria
+ตับ>Ketone body|สร้างแต่ใช้เองไม่ได้|ขาด thiophorase
+3|กล้ามเนื้อไม่แบ่งน้ำตาล|กล้ามเนื้อไม่มี glucose-6-phosphatase จึงเก็บไว้ใช้เอง|ตู้เซฟส่วนตัว กับธนาคารกลาง (ตับ)|McArdle และ Von Gierke ในบทถัดไป
+กล้ามเนื้อ x>Glucose สู่เลือด|ขาด G6Pase|ตับเท่านั้นที่ปล่อยได้
+Lactate>Glucose|Cori cycle ที่ตับ|จากกล้ามเนื้อและ RBC
+Acetyl-CoA x>Glucose|เปลี่ยนกลับไม่ได้|ไขมันจึงกลายเป็นน้ำตาลไม่ได้
+~1 อิ่ม insulin สั่งเก็บ อด glucagon สั่งใช้|สั่งผ่านอะไร?
+~2 ผ่าน cAMP และ PKA ที่เติม phosphate|ทุกอวัยวะช่วยกันไหม?
+~3 ไม่ กล้ามเนื้อเก็บไว้ใช้เอง ตับคือผู้จ่าย|สรุป?
+!ทุกทางมีเป้าเดียว: <b>ให้สมองและ RBC มี glucose ใช้</b>
+=gx02
+1|สร้าง heme|ขั้นแรกคุมทั้งเส้น และตะกั่วขัดสองจุด|สายพานรถยนต์ ถ้าด่านแรกหยุด รถก็ไม่ออก|Hemoglobin ใน A&P 35
+Glycine + succinyl-CoA>ALA|ALA synthase|ใช้ PLP เป็นขั้นจำกัดความเร็ว
+Protoporphyrin + Fe²⁺>Heme|ferrochelatase|ขั้นสุดท้าย
+ตะกั่ว x>ALA dehydratase|และ ferrochelatase|ซีดตัวเล็ก basophilic stippling
+2|Porphyria และ amino acid|รู้ enzyme ที่ขาด ก็รู้ว่าสารไหนคั่ง|ท่อน้ำตันตรงไหน น้ำท่วมก่อนจุดนั้น|Amino acid ใน Biochem 11
+ขาด phenylalanine hydroxylase>PKU|phenylalanine คั่ง|เลี่ยง aspartame
+Homogentisate คั่ง>ปัสสาวะดำ|alkaptonuria|ทิ้งไว้แล้วดำ
+Acute intermittent porphyria=ปวดท้อง · ประสาท|จุดจำ|cutanea tarda ผิวพองเมื่อโดนแดด
+3|โรค glycogen, lysosome และน้ำตาล|ดูว่าขาดที่ตับหรือกล้ามเนื้อ|ธนาคารกลางล่มน้ำตาลต่ำทั้งประเทศ ตู้เซฟเสียแค่กล้ามเนื้อปวด|Fed & Fasting
+ขาด G6Pase>น้ำตาลต่ำรุนแรง|Von Gierke|ตับปล่อย glucose ไม่ได้
+ขาด muscle phosphorylase>ปวดเมื่อออกแรง|McArdle|น้ำตาลในเลือดปกติ
+ขาด acid maltase>หัวใจโต|Pompe|glycogen คั่งใน lysosome
+ขาด G6PD>เม็ดเลือดแดงแตก|เจอ oxidant|เช่น primaquine, dapsone
+~1 Heme สร้างทีละขั้น ตะกั่วขัดได้สองจุด|ถ้า enzyme อื่นขาดล่ะ?
+~2 สารก่อนจุดตันจะคั่ง เช่น PKU|ในคลังพลังงานเป็นแบบเดียวกันไหม?
+~3 ใช่ ตับขาดทำให้น้ำตาลต่ำ กล้ามเนื้อขาดทำให้ปวด|สรุป?
+!ทุกโรคในบทนี้ถามคำเดียว: <b>ท่อตันตรงไหน อะไรคั่ง อะไรขาด</b>
+=gx03
+1|PCR|วนอุณหภูมิ 3 ขั้น DNA เพิ่มเป็นสองเท่าทุกรอบ|เครื่องถ่ายเอกสารที่ถ่ายสำเนาของสำเนา|Replication ใน Biochem 16
+Denature 95 °C>Anneal|แยกสาย|สายคู่หลุดจากกัน
+Anneal>Extend 72 °C|primer เกาะ|50–65 °C
+Extend 72 °C>2ⁿ|ซ้ำ n รอบ|Taq polymerase ทนร้อน
+Ct ต่ำ=เป้าหมายมาก|แปลว่า|เจอสัญญาณเร็ว
+2|ตัด ต่อ และ blot|ตัดด้วย restriction enzyme ต่อด้วย ligase แล้วใส่ vector|กรรไกร กาว และรถส่งของ|Transformation ในบท Growth & Genetics
+Restriction enzyme>Sticky end|ตัด palindrome|หรือ blunt end
+DNA ligase>DNA ลูกผสม|ต่อ|ใส่ใน vector
+Southern=DNA|ตรวจ|Northern = RNA, Western = protein (SNoW DRoP)
+3|Gel, Sanger, CRISPR และยา recombinant|ชิ้นเล็กวิ่งไกลกว่า และโปรตีนที่ต้องมีน้ำตาลใช้ cell สัตว์|หนูลอดรั้วได้เร็วกว่าช้าง|Antibody ในบท Antibody
+DNA ชิ้นเล็ก>ไปไกลกว่า|วิ่งไปขั้วบวก|เพราะ DNA มีประจุลบ
+ddNTP x>ต่อสาย DNA|หยุด|หลัก Sanger
+Guide RNA>Cas9|นำทาง|ตัด DNA ตรงจุด
+CHO cell>EPO|เติมน้ำตาลได้|E. coli ทำไม่ได้
+~1 อยากได้ DNA มาก ใช้ PCR|แล้วเอาไปทำอะไร?
+~2 ตัด ต่อ ใส่ vector แล้วตรวจด้วย blot|อ่านลำดับหรือแก้ได้ไหม?
+~3 Sanger อ่าน CRISPR แก้ CHO สร้างยา|สรุป?
+!ขั้นตอนคือ <b>เพิ่ม → ตัดต่อ → ตรวจ → ผลิต</b>
+=gx04
+1|Hardy–Weinberg|รู้อุบัติการณ์โรคก็หาพาหะได้|ลูกเต๋า 2 ลูกที่ทอยพร้อมกัน|Mendel & Inheritance ใน Biochem 19
+อุบัติการณ์>q²|เท่ากับ|autosomal recessive
+q²>Carrier 2pq|ถอดรากหา q|เช่น 1/10,000 → q = 0.01 → carrier ราว 1/50
+Mutation · selection x>สมดุล|ทำให้เสีย|ใช้ได้เมื่อประชากรใหญ่ ผสมสุ่ม
+2|HLA และ CYP|HLA บอกความเสี่ยงแพ้ CYP บอกระดับยา|HLA คือแพ้อาหารไหม CYP คือย่อยเร็วหรือช้า|Metabolism ในบท Pharmacology
+HLA-B*15:02 + carbamazepine>SJS/TEN|เสี่ยง|ตรวจก่อนให้
+HLA-B*57:01 + abacavir>แพ้รุนแรง|เสี่ยง|HLA-B*58:01 คู่กับ allopurinol
+CYP2C9 + VKORC1=Warfarin|กำหนดขนาด|CYP2C19 คู่กับ clopidogrel
+3|Enzyme ที่ขาดแล้วยาเป็นพิษ|ขาด enzyme ทำลายยา ยาขนาดปกติก็เป็นพิษ|ท่อระบายเล็ก เปิดก๊อกเท่าเดิมน้ำก็ท่วม|ยามะเร็งในบท Oncology
+TPMT ต่ำ>กดไขกระดูก|azathioprine คั่ง|NUDT15 ก็เช่นกัน พบบ่อยในเอเชีย
+DPYD ต่ำ>พิษ 5-FU|ยาคั่ง|UGT1A1*28 คู่กับ irinotecan
+NAT2 ช้า>ปลายประสาทชา|isoniazid คั่ง|hydralazine ทำให้เกิด lupus
+~1 ประชากรมี gene ต่างกัน คำนวณพาหะได้|เกี่ยวกับยาอย่างไร?
+~2 HLA บอกว่าใครแพ้ CYP บอกว่าใครได้ผล|มีตัวที่ทำให้เป็นพิษไหม?
+~3 มี เช่น TPMT, DPYD, NAT2|สรุป?
+!ตรวจ gene ก่อนให้ยาเพื่อ <b>เลือกยาและขนาดให้ถูกคน</b>

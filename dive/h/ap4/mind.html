@@ -1,0 +1,479 @@
+<!DOCTYPE html>
+<html lang="th">
+<head><script>(function(){try{var P=Storage.prototype,L=window.localStorage;if(P.__dive)return;P.__dive=1;["getItem","setItem","removeItem"].forEach(function(m){var o=P[m];P[m]=function(k,v){if(this===L)k="dive:"+k;return m==="setItem"?o.call(this,k,v):o.call(this,k)}})}catch(e){}})()</script>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Mind map</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Thai+Looped:wght@400;500;600;700&display=swap">
+<style>
+:root{--bg:#F2F5FA;--surface:#FFFFFF;--ink:#1B2535;--muted:#5D6B80;--line:#DCE3EE;--soft:#E6EDF7;--brand:#1E2A5A;--a:#1E2A5A;
+  --ff:"IBM Plex Sans Thai Looped","IBM Plex Sans Thai",-apple-system,BlinkMacSystemFont,sans-serif}
+*{box-sizing:border-box}
+html,body{margin:0;height:100%;background:var(--bg);color:var(--ink);font:15px/1.5 var(--ff);-webkit-text-size-adjust:100%;-webkit-tap-highlight-color:transparent}
+.app{display:grid;grid-template-rows:auto 1fr;height:100%}
+.top{display:flex;flex-wrap:wrap;align-items:center;gap:8px;padding:10px 14px;border-bottom:1px solid var(--line);background:var(--surface)}
+.ttl{display:flex;flex-direction:column;margin-right:auto;min-width:0}
+.ttl small{font-size:12px;color:var(--muted);letter-spacing:.02em}
+.ttl b{font-size:17px;line-height:1.25;color:var(--a)}
+.seg{display:inline-flex;background:var(--soft);border-radius:12px;padding:3px}
+.seg button,.btn{all:unset;cursor:pointer;font:500 13.5px/1 var(--ff);padding:8px 12px;border-radius:9px;color:var(--muted);white-space:nowrap}
+.seg button[aria-pressed="true"]{background:var(--surface);color:var(--ink);box-shadow:0 1px 3px rgba(27,37,53,.14)}
+.btn{background:var(--surface);border:1px solid var(--line);color:var(--ink)}
+.btn[aria-pressed="true"]{background:color-mix(in srgb,var(--a) 10%,#fff);border-color:var(--a);color:var(--a)}
+.leaf.hid rect{fill:color-mix(in srgb,var(--a) 4%,#fff);stroke-dasharray:5 4}
+.btn:focus-visible,.seg button:focus-visible{outline:2px solid var(--a);outline-offset:2px}
+.tools{display:flex;gap:6px;flex-wrap:wrap}
+.wrap{position:relative;overflow:auto;-webkit-overflow-scrolling:touch;touch-action:pan-x pan-y;display:grid}
+body.outline .wrap{display:block}
+svg{display:block;margin:auto}
+.ed{fill:none;stroke-width:2.4;stroke-linecap:round;opacity:.55}
+.nd{cursor:pointer}
+.nd rect{stroke-width:1.5}
+.nd text{font-family:var(--ff);dominant-baseline:middle}
+.nd:focus{outline:none}.nd:focus-visible rect{stroke-width:3}
+.nd.sel rect{stroke-width:3}
+.leaf rect{fill:#fff}
+.ed.lf{opacity:.4}
+.grp text{letter-spacing:.01em}
+.panel .nt{font-size:14px;color:var(--muted)}
+.tog{font:700 13px var(--ff)}
+.hint{position:fixed;left:12px;bottom:12px;transition:opacity .4s;font-size:12px;color:var(--muted);background:rgba(255,255,255,.85);padding:4px 10px;border-radius:8px;pointer-events:none}
+.panel{position:fixed;right:14px;bottom:14px;width:min(380px,calc(100vw - 28px));max-height:min(60vh,520px);overflow:auto;background:var(--surface);border:1px solid var(--line);border-radius:18px;box-shadow:0 18px 40px -20px rgba(27,37,53,.45);padding:16px 18px 14px;z-index:10}
+.panel[hidden]{display:none}
+.panel .k{font-size:12px;font-weight:600;letter-spacing:.04em;color:var(--pc,var(--a))}
+.panel h3{margin:2px 0 6px;font-size:18px;line-height:1.35}
+.panel p{margin:0 0 8px;font-size:15px}
+.panel ul{margin:6px 0 8px;padding-left:18px}
+.panel li{margin:0 0 6px;font-size:14px}
+.panel .src{font-size:12.5px;color:var(--muted)}
+.panel .x{all:unset;cursor:pointer;position:absolute;top:10px;right:10px;width:30px;height:30px;display:grid;place-items:center;border-radius:9px;color:var(--muted);font-size:20px}
+.panel .go{all:unset;cursor:pointer;display:inline-block;margin-top:6px;padding:8px 12px;border-radius:10px;background:var(--pc,var(--a));color:#fff;font-weight:600;font-size:14px}
+
+/* outline view (phones) */
+.ol{display:none;padding:14px 12px 90px;max-width:720px;margin:0 auto;width:100%}
+body.outline .ol{display:block}body.outline svg{display:none}body.outline #bOut,body.outline #bIn,body.outline #bFit{display:none}
+.ol-root{background:var(--a);color:#fff;border-radius:18px;padding:14px 16px;margin-bottom:12px}
+.ol-root b{display:block;font-size:19px;line-height:1.3}.ol-root small{font-size:12.5px;opacity:.85}
+.ol-br{background:var(--surface);border:1px solid var(--line);border-left:4px solid var(--bc);border-radius:14px;margin:0 0 10px;overflow:hidden}
+.ol-bh{all:unset;box-sizing:border-box;display:flex;align-items:center;gap:10px;width:100%;padding:12px 14px;cursor:pointer;font-weight:700;font-size:16px;color:var(--bc)}
+.ol-bh span{flex:1;min-width:0}
+.ol-bh i{font-style:normal;font-size:12.5px;font-weight:700;color:#fff;background:var(--bc);border-radius:99px;min-width:24px;height:24px;display:grid;place-items:center;padding:0 7px}
+.ol-bh:focus-visible{outline:2px solid var(--bc);outline-offset:-2px}
+.ol-bd{padding:0 14px 12px}
+.ol-gp{margin:6px 0 10px;padding-left:12px;border-left:2px solid color-mix(in srgb,var(--bc) 30%,transparent)}
+.ol-gt{font-size:13px;font-weight:700;letter-spacing:.02em;color:var(--bc);margin:0 0 4px}
+.ol-lf{display:block;padding:7px 0;border-top:1px dashed var(--line);font-size:15px;line-height:1.5;cursor:default}
+.ol-lf:first-of-type{border-top:0}
+.ol-lf b{font-weight:700;color:var(--ink);margin-right:8px}
+.ol-lf .f{color:#3A4658}
+.ol-lf .n{display:block;font-size:13px;color:var(--muted)}
+body.blank .ol-lf:not(.open) .f{color:transparent;background:color-mix(in srgb,var(--bc) 14%,transparent);border-radius:6px;cursor:pointer}
+body.blank .ol-lf{cursor:pointer}
+.ol-go{all:unset;cursor:pointer;display:inline-block;margin-top:6px;padding:7px 12px;border-radius:10px;background:var(--bc);color:#fff;font-weight:600;font-size:14px}
+@media (max-width:640px){
+  .top{padding:8px 10px}.ttl b{font-size:15.5px}
+  .seg button,.btn{padding:7px 10px;font-size:13px}
+  .panel{left:10px;right:10px;width:auto;bottom:10px;max-height:52vh}
+}
+</style>
+</head>
+<body>
+<div class="app">
+  <div class="top">
+    <div class="ttl"><small id="kick">MIND MAP</small><b id="ttl">Mind map</b></div>
+    <div class="seg" role="group" aria-label="ขอบเขต"><button type="button" id="vCh" aria-pressed="true">บทนี้</button><button type="button" id="vAll" aria-pressed="false">รวม 4 บท</button></div>
+    <div class="tools">
+      <button type="button" class="btn" id="bBlank" aria-pressed="false">Blank-Sheet</button>
+      <button type="button" class="btn" id="bNote" aria-pressed="false">แสดงหมายเหตุ</button>
+      <button type="button" class="btn" id="bAll">กางทั้งหมด</button>
+      <button type="button" class="btn" id="bOut" aria-label="ซูมออก">−</button>
+      <button type="button" class="btn" id="bFit">พอดีจอ</button>
+      <button type="button" class="btn" id="bIn" aria-label="ซูมเข้า">+</button>
+    </div>
+  </div>
+  <div class="wrap" id="wrap"><div class="ol" id="ol"></div><svg id="svg" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Mind map"></svg><div class="hint" id="hint">แตะกิ่งเพื่อกาง/หุบ · แตะคำเพื่อดูคำอธิบาย</div></div>
+</div>
+<div class="panel" id="panel" hidden role="dialog" aria-live="polite"><button class="x" id="px" aria-label="ปิด">×</button><div id="pb"></div></div>
+<script>/* Mind map data · A&P Final 2 (บท 26–29) · 3 levels
+   MM.cNN = {root, b:[[topic (= Explore topic), slideRef, [[group, [[term, fact, note?], …]], …]], …]} */
+window.MM=window.MM||{};
+
+MM.c26={root:"The Skeletal System",b:[
+["หน้าที่และองค์ประกอบ","สไลด์ 3–5",[
+ ["5 หน้าที่",[["Support","โครงพยุงและจุดยึดอวัยวะ"],["Protection","skull → สมอง · vertebrae → spinal cord · ribs → ทรวงอก"],["Movement","จุดยึดกล้ามเนื้อ ทำงานร่วมข้อต่อ"],["Storage","เก็บ Ca²⁺ และ phosphorus"],["Blood cell production","bone marrow สร้าง RBC, WBC, platelet"]]],
+ ["องค์ประกอบ",[["Cartilage","ลดเสียดสี ซับแรงกระแทก"],["Ligament","เชื่อมกระดูกกับกระดูก"],["Tendon","เชื่อมกล้ามเนื้อกับกระดูก"]]],
+ ["เคมี",[["Mineral 70%","calcium phosphate → แข็งแต่เปราะ"],["Protein 20%","collagen → เหนียว ทนแรงดึงและบิด"],["น้ำ 10%","ส่วนที่เหลือ"],["ไม่มี mineral","→ บิดงอได้ (flexibility)"],["ไม่มี collagen","→ เปราะ แตกง่าย (fragile)"]]]]],
+["Bone cells และ bone matrix","สไลด์ 11–23",[
+ ["Bone cells",[["Osteoblast","ตัวอ่อน สร้าง osteoid · periosteum, endosteum"],["Osteocyte","เต็มวัย ใน lacunae · คุมแร่ธาตุ ส่งสัญญาณ"],["Osteoclast","หลาย nucleus จาก monocyte > 50 ตัว · resorption"]]],
+ ["Matrix",[["Organic 30%","type I collagen + ground substance"],["Inorganic 70%","hydroxyapatite + calcium salts"],["Hydroxyapatite","calcium phosphate + calcium hydroxide"],["Osteoid","matrix ที่ยังไม่สะสมแร่ธาตุ"]]],
+ ["กระบวนการ",[["Mineralization","สะสม Ca²⁺ และ phosphate ใน matrix"],["Osteoblast → osteocyte","ถูกฝังใน matrix ที่ตัวเองสร้าง"]]]]],
+["Osteon · compact vs spongy","สไลด์ 6–9, 24–33",[
+ ["Osteon",[["Haversian canal","ช่องกลาง: blood vessel + nerve"],["Volkmann's canal","ตั้งฉาก เชื่อม periosteum → central canal"],["Concentric lamellae","collagen สลับทิศ → ทนแรงบิด"],["Lacunae","ที่อยู่ osteocyte"],["Canaliculi","ท่อเล็กเชื่อม lacunae"]]],
+ ["Lamellae อื่น",[["Interstitial","ระหว่าง osteon · เหลือจาก remodeling"],["Circumferential","ล้อมรอบทั้งกระดูก"]]],
+ ["Spongy bone",[["Trabeculae","โครงคล้ายเข็มสานกัน"],["ไม่มี canal","ไม่มี osteon, Haversian, Volkmann's"],["เลือด","ได้จาก endosteum โดยตรง"],["Red marrow","บรรจุในช่องระหว่าง trabeculae"]]]]],
+["ชนิดกระดูกและ long bone","สไลด์ 34–50",[
+ ["ตามตำแหน่ง",[["206 ชิ้น","กระดูกที่มีชื่อ"],["Axial","vertebral column, ribs, sternum, skull"],["Appendicular","แขนขา, scapula, clavicle, pelvis"]]],
+ ["ตามรูปร่าง",[["Long","humerus, femur, radius, ulna, tibia, fibula, phalanges"],["Short","carpals, tarsals"],["Flat","skull, scapula, sternum, ribs, pelvis"],["Irregular","vertebrae, mandible"],["Sesamoid","patella, pisiform"]]],
+ ["Long bone",[["Epiphysis","ปลาย · ส่วนใหญ่ spongy"],["Diaphysis","shaft · compact bone"],["Articular cartilage","hyaline ลดเสียดทาน"],["Periosteum","fibrous · ชั้นในมี osteoblast · Sharpey's fibers"],["Endosteum","ด้านใน · มี osteoblast และ osteoclast"],["Medullary cavity","ผู้ใหญ่ yellow · ทารก red"]]],
+ ["Flat bone · marrow",[["Diploë","spongy ตรงกลางแซนด์วิช"],["Red marrow","hematopoietic · ผู้ใหญ่ใน axial, girdles"],["Yellow marrow","ไขมัน · anemia รุนแรงกลับเป็น red ได้"]]]]],
+["Intramembranous vs Endochondral","สไลด์ 51–66",[
+ ["ภาพรวม",[["สัปดาห์ที่ 8","ก่อนนี้เป็น membrane + hyaline cartilage"],["Osteogenesis","embryo = สร้าง · เด็ก = โต · ผู้ใหญ่ = remodel/repair"]]],
+ ["Intramembranous",[["ต้นแบบ","mesenchyme ไม่ผ่าน cartilage"],["ได้","skull, face, clavicle, pelvis, scapula"],["ขั้น","ossification center → osteoid → spicules → woven bone → periosteum"]]],
+ ["Endochondral",[["ต้นแบบ","hyaline cartilage model"],["ขั้นแรก","chondrocyte hypertrophy → calcification"],["Bone collar","perichondrium → osteoblast"],["Primary center","diaphysis ก่อนคลอด"],["Secondary center","epiphysis หลังคลอด"],["Epiphyseal plate","เหลือไว้ให้กระดูกยาวขึ้น"]]]]],
+["การโตและการซ่อมกระดูกหัก","สไลด์ 67–74",[
+ ["Length",[["ฝั่ง epiphysis","cartilage แบ่งตัวเพิ่ม"],["ฝั่ง diaphysis","cartilage สลาย กระดูกเข้าแทน"],["Hormone","GH, thyroid, sex hormone"],["Epiphyseal line","plate ปิดเมื่อเป็นผู้ใหญ่"]]],
+ ["Thickness",[["Periosteum","osteoblast สร้างด้านนอก"],["Endosteum","osteoclast สลายด้านใน → medullary cavity กว้าง"]]],
+ ["Fracture repair",[["Stage 1","hematoma, blood clot, อักเสบ"],["Stage 2","fibrocartilaginous callus"],["Stage 3","bony callus · 6–8 สัปดาห์"],["Stage 4","remodeling เป็น compact · หลายเดือน"],["ปัจจัย","เลือดที่มาเลี้ยง + เซลล์ที่รอด"]]]]],
+["Remodeling และ hormone","สไลด์ 75–87",[
+ ["Remodeling",[["Wolff's law","กระดูกปรับตามแรงที่กระทำ"],["นักบินอวกาศ","→ bone atrophy"],["หลัง 30 ปี","ผู้หญิงสลายเร็วกว่าสร้าง"],["หมดประจำเดือน","สลาย > สร้าง → osteoporosis"]]],
+ ["กลไก",[["Resorption","H⁺ pump ruffled border → HCl pH 4 · acid phosphatase"],["Formation","osteoblast + seed crystals (positive feedback)"],["ดูดซึม Ca","duodenum · ต้องใช้ calcitriol"]]],
+ ["ส่งเสริมการสร้าง",[["Calcitriol","↑ดูดซึมลำไส้ ↑ดูดกลับไต"],["GH · thyroxine","↑protein synthesis · ↑osteoblast"],["Estrogen","ปิด plate เร็วกว่า androgen"],["Calcitonin","C-cells · Ca²⁺ สูง → +osteoblast −osteoclast"]]],
+ ["ส่งเสริมการสลาย",[["PTH","Ca²⁺ ต่ำ → +osteoclast −osteoblast"],["PTH ที่ไต","↑ดูดกลับ Ca²⁺ · ↑สร้าง calcitriol"]]]]]
+]};
+
+MM.c27={root:"Joint and Articulations",b:[
+["Cartilage 3 ชนิด","สไลด์ 4–5",[
+ ["Hyaline",[["ลักษณะ","ขาวนวล โปร่งแสง เรียบ"],["หน้าที่","ลดแรงเสียดทานในข้อ"],["พบ","articular cartilage, costal, หลอดลม"]]],
+ ["Elastic",[["ลักษณะ","elastin fibers มาก"],["พบ","auricle, epiglottis"]]],
+ ["Fibrocartilage",[["ลักษณะ","collagen หนาแน่น แข็งแรงที่สุด"],["พบ","intervertebral disc, pubic symphysis, meniscus"]]]]],
+["Mobility และการจำแนก","สไลด์ 6–7",[
+ ["หลัก",[["Mobility vs stability","more mobile = less stable"],["เรียงมาก → น้อย","shoulder → hip → elbow → intervertebral → suture"]]],
+ ["Functional",[["Synarthrosis","immovable"],["Amphiarthrosis","slightly movable"],["Diarthrosis","freely movable"]]],
+ ["Structural",[["Fibrous","connective tissue"],["Cartilaginous","cartilage"],["Synovial","มีน้ำไขข้อ"]]]]],
+["Fibrous joints","สไลด์ 8–13",[
+ ["ลักษณะร่วม",[["ไม่มี joint cavity","เชื่อมด้วย fibrous CT เหนียว"],["ส่วนใหญ่","ขยับไม่ได้ (ข้อตาย)"]]],
+ ["Suture",[["ตำแหน่ง","กะโหลกศีรษะ"],["ปลายทาง","กลายเป็น synostosis"],["3 แบบ","plane ตรง · squamous เฉียง · serrate หยักซิป"]]],
+ ["Gomphosis",[["ตำแหน่ง","ฟันใน alveolus ของ maxilla/mandible"],["Periodontal ligament","peri = รอบ · dontal = ฟัน"]]],
+ ["Syndesmosis",[["ตำแหน่ง","tibia–fibula · radius–ulna"],["Interosseous ligament","ขยับได้เล็กน้อย"]]]]],
+["Cartilaginous joints","สไลด์ 14–18",[
+ ["Symphysis",[["Cartilage","hyaline + fibrocartilage"],["ตำแหน่ง","กลางลำตัว: pubic, mandibular, vertebral bodies"]]],
+ ["Synchondrosis",[["Cartilage","hyaline"],["ตัวอย่าง","costochondral · epiphyseal plate"],["ปลายทาง","กลายเป็น synostosis เหลือ epiphyseal line"]]]]],
+["โครงสร้าง synovial joint","สไลด์ 20–21",[
+ ["ส่วนประกอบ",[["Joint cavity","บรรจุ synovial fluid"],["Synovial membrane","ผลิต synovial fluid"],["Articular cartilage","hyaline ลดเสียดทาน"],["Fibrous layer","ชั้นนอกของ capsule"],["Ligament","ยึดกระดูก"]]],
+ ["Synovial fluid",[["Hyaluronic acid","ทำให้เหนียวลื่น"],["Phagocytic cells","กำจัดสิ่งแปลกปลอม"]]]]],
+["Synovial joint 6 แบบ","สไลด์ 22–34",[
+ ["Monoaxial",[["Hinge","flexion/extension · elbow, knee"],["Pivot","rotation, supination, pronation · radioulnar, atlantoaxial"]]],
+ ["Biaxial",[["Condyloid","flex/ext + abd/add · MCP, atlantooccipital"],["Saddle","circumduction, opposition · CMC นิ้วโป้งเท่านั้น"]]],
+ ["Multiaxial",[["Ball & socket","อิสระที่สุด · hip, shoulder"]]],
+ ["ไถล",[["Planar","gliding · carpals, tarsals, articulating processes"],["Ligament","กันการหมุน"]]]]],
+["ข้อต่อสำคัญและ osteoarthritis","สไลด์ 35–44",[
+ ["Ball & socket",[["Hip","femur head + acetabulum · ligament แข็งแรง"],["Shoulder","humerus head + glenoid cavity · bursa"]]],
+ ["Hinge",[["Knee","meniscus, cruciate, medial/lateral collateral"],["Elbow","trochlea + ulna · fat pad, bursa"]]],
+ ["อื่น ๆ",[["Ankle","tibia, fibula, talus · talofibular ligaments"],["TMJ","articular disc · บน gliding ล่าง hinge"],["TMJ movement","depression, elevation, protraction, retraction"]]],
+ ["Osteoarthritis",[["Cartilage loss","articular cartilage สึก"],["Joint space","แคบลง"],["Bone spurs","ขอบกระดูกงอก"]]]]]
+]};
+
+MM.c28={root:"Muscular Physiology",b:[
+["3 ชนิดกล้ามเนื้อ","สไลด์ 3–9",[
+ ["คุณลักษณะ",[["Excitability","ตอบสนองและสร้างศักย์ไฟฟ้า"],["Contractility","หดตัวเมื่อถูกกระตุ้น"],["Extensibility","ยืดออกได้"],["Elasticity","คืนรูป"]]],
+ ["Histology",[["Skeletal","ทรงกระบอก · หลาย nucleus ขอบเซลล์ · มีลาย"],["Cardiac","bifurcate · intercalated disc · nucleus กลาง"],["Smooth","กระสวย · ไม่มีลาย · nucleus กลาง"]]],
+ ["ชื่อเรียก",[["Sarcolemma","plasma membrane"],["SR","endoplasmic reticulum"],["Sarcoplasm","cytoplasm"]]]]],
+["Anatomy และ sarcomere","สไลด์ 11–25",[
+ ["Connective tissue",[["Endomysium","ระหว่าง muscle fiber"],["Perimysium","หุ้ม fascicle"],["Epimysium","หุ้มทั้งมัด"]]],
+ ["Sarcomere",[["Sarcomere","Z ถึง Z ~2 µm"],["A-band","ความยาว thick ทั้งหมด · คงที่"],["I-band","thin ที่ไม่ซ้อน"],["H-zone","thick ที่ไม่ซ้อน"],["M-line","เส้นกลาง"]]],
+ ["Filament",[["Myosin","ไม้กอล์ฟ 2 อัน · ~300/thick filament"],["F-actin","2 สายพันเกลียว · มี binding site"],["Tropomyosin","ปิด binding site"],["Tn-C / I / T","Ca²⁺ / actin / tropomyosin"]]]]],
+["Triad · motor unit · NMJ","สไลด์ 26–37",[
+ ["Sarcotubular",[["T-tubule","นำ AP เข้าลึก · DHP receptor"],["Terminal cisternae","เก็บ Ca²⁺ · ryanodine receptor"],["Ca²⁺-ATPase","ปั๊ม Ca²⁺ กลับ SR"],["Triad","T-tubule + 2 cisternae ที่ A–I junction"]]],
+ ["Motor unit",[["นิยาม","motor neuron 1 + fibers ที่มันเลี้ยง"],["Unit เล็ก","3–5 fibers · งานละเอียด"],["Unit ใหญ่","fiber มาก · ออกแรงมาก"]]],
+ ["NMJ · ไฟฟ้า",[["Motor end plate","nicotinic receptor"],["RMP","−80 ถึง −90 mV"],["AP","เกิด ~−60 mV · 1–5 ms"],["ARP / RRP","ไม่ตอบสนอง / ตอบสนองถ้าแรงพอ"]]]]],
+["Excitation ถึง relaxation","สไลด์ 38–59",[
+ ["Excitation",[["Ca²⁺ เข้า knob","→ ACh exocytosis"],["ACh + nicotinic","→ Na⁺ เข้า → EPP"],["EPP ถึง threshold","→ AP บน sarcolemma"]]],
+ ["EC coupling",[["DHP receptor","→ เปิด ryanodine receptor"],["Ca²⁺ จาก SR","→ จับ Tn-C"],["Tropomyosin","→ เลื่อนเปิด site"]]],
+ ["Cross-bridge",[["ATP สลาย","ง้างหัว myosin"],["Power stroke","ปล่อย ADP-Pi ดึง actin"],["ATP ใหม่","myosin หลุดจาก actin"],["Sliding","H, I สั้นลง · A คงที่"]]],
+ ["Relaxation",[["AChE","ย่อย ACh"],["Ca²⁺-ATPase","ปั๊ม Ca²⁺ กลับ SR"],["Rigor mortis","ไม่มี ATP → หลุดไม่ได้"]]]]],
+["Twitch → tetanus · length-tension","สไลด์ 60–89",[
+ ["Twitch",[["Latent","excitation + EC coupling + ยืด SEC"],["Contraction","หดสั้น แรงสูงสุด"],["Relaxation","มี half-relaxation time"]]],
+ ["Tension",[["External","= internal − SEC"],["Total","= active + passive"],["Length-tension","แรงสูงสุดที่ resting length"]]],
+ ["ชนิดการหด",[["Isometric","tension ↑ ยาวเท่าเดิม ไม่มี work"],["Isotonic","tension คงที่ ยาวเปลี่ยน มี work"],["Velocity-stress","load ↑ → หดช้าลง"]]],
+ ["Summation",[["Recruitment","เพิ่มความแรง → เพิ่ม unit · graded"],["Frequency","กระตุ้นถี่ → incomplete → complete tetanus"],["Treppe","กระตุ้นหลังคลาย แรงค่อยเพิ่ม"],["Muscle tone","tension ขณะพัก"]]]]],
+["พลังงาน · fiber types · fatigue","สไลด์ 87–101",[
+ ["แหล่ง ATP",[["Creatine phosphate","1 ATP · ~15 วินาที"],["Glycolysis","2 ATP + lactate · 30–60 วินาที"],["Aerobic","36 ATP · หลายชั่วโมง"],["Myoglobin","เก็บ O₂ ในกล้ามเนื้อ"]]],
+ ["Fiber type",[["Type I","slow · red · ล้าช้า · เล็ก"],["Type IIa","fast · red · ล้าปานกลาง"],["Type IIb","fast · white · ล้าเร็ว · ใหญ่"],["ความเร็ว","สัมพันธ์กับ myosin ATPase"]]],
+ ["Fatigue · O₂ debt",[["Cellular","ขาด ATP, lactic acid สะสม"],["Neuromuscular","กระตุ้นถี่นาน ACh ลด"],["O₂ debt","สูงถึง 6 เท่าของ basal"]]]]],
+["ยาและความผิดปกติ","สไลด์ 102–105",[
+ ["ยาที่ NMJ",[["Curare","nicotinic antagonist"],["Nicotine, carbachol","nicotinic agonist (ตามสไลด์)"],["Neostigmine","AChE inhibitor"]]],
+ ["โรค",[["Myasthenia gravis","autoimmune ทำลาย nicotinic receptor"],["รักษา MG","AChE inhibitor"],["Atrophy","disuse หรือ degeneration"],["Hypertrophy","ใช้งานหนักประจำ"]]],
+ ["Paralysis",[["Flaccid","tone หาย · lower motor neuron"],["Spastic","หดต่อเนื่อง · upper motor neuron"],["Cramp","spasm ที่นาน ตึงและปวด"]]]]],
+["Smooth muscle","สไลด์ 106–132",[
+ ["โครงสร้าง",[["ไม่มี troponin","มี myosin, actin, tropomyosin"],["Dense body","แทน Z-line"],["Caveolae","แทน T-tubule"],["Corkscrew","filament เรียงทแยง"]]],
+ ["ชนิด",[["Single-unit","gap junction · syncytium · อวัยวะภายใน"],["Multi-unit","ไม่มี gap junction · iris, ciliary, หลอดเลือด"]]],
+ ["กลไก",[["Ca²⁺–calmodulin","→ กระตุ้น MLCK"],["MLCK","phosphorylate LC20 → จับ actin"],["Myosin phosphatase","ตัด phosphate → คลาย"]]],
+ ["ANS",[["ACh → M3","PLC → IP₃ → หด (GI)"],["NE → β2","cAMP → PKA → ยับยั้ง MLCK → คลาย"],["NE → α1","หลอดเลือดหด"],["Varicosities","diffuse junction · junctional potential"]]]]],
+["Cardiac muscle และตารางเทียบ","สไลด์ 133–146",[
+ ["โครงสร้าง",[["Intercalated disc","gap junction · syncytium"],["Dyad","T-tubule + SR ที่ Z-line"]]],
+ ["ไฟฟ้า",[["RMP","~−80 mV"],["Plateau","~200 ms"],["Refractory","~250 ms → ไม่มี tetanus"]]],
+ ["EC coupling",[["CICR","Ca²⁺ เข้า → ryanodine → Ca²⁺ จาก SR"],["กำจัด Ca²⁺","SR pump · Na/Ca exchanger · sarcolemmal pump"]]],
+ ["ควบคุม",[["Sympathetic","NE → β1 → cAMP → PKA → phospholamban"],["Parasympathetic","ACh → M2 → ลด cAMP"],["Frank-Starling","preload ↑ → แรงหด ↑"]]]]]
+]};
+
+MM.c29={root:"Blood & Coagulation",b:[
+["องค์ประกอบและหน้าที่","สไลด์ 3–10",[
+ ["ปั่นแยก",[["Plasma","~55% ด้านบน"],["Buffy coat","WBC + platelets <1%"],["Hematocrit","RBC ~45% ด้านล่าง"]]],
+ ["ค่าปกติ",[["ปริมาตร","80–85 mL/kg ⭐"],["pH","7.35–7.45 ⭐"],["Hct","หญิง 37–48 · ชาย 45–52%"],["WBC","5,000–10,000/µL"],["Platelet","130,000–360,000/µL"]]],
+ ["หน้าที่",[["Transport","O₂/CO₂, สารอาหาร, ของเสีย, hormone"],["Protection","immune, inflammation, hemostasis"],["Regulation","อุณหภูมิ, น้ำ, buffer pH"],["Serum","plasma ที่ไม่มี clotting proteins"]]]]],
+["Plasma protein และ solutes","สไลด์ 9–21",[
+ ["สัดส่วน",[["Albumin 60%","เล็กสุด มากสุด"],["Globulin 36%","α, β, γ"],["Fibrinogen 4%","factor I"]]],
+ ["Albumin",[["Oncotic pressure","ดึงน้ำไว้ในหลอดเลือด"],["H⁺","plasma buffer"],["Ca²⁺","calcium reservoir"],["Bilirubin","ขนไปตับ"]]],
+ ["Globulin",[["α","TBG, transcortin, haptoglobin, ceruloplasmin, prothrombin"],["β","transferrin, complement"],["γ","immunoglobulin จาก plasma cell"]]],
+ ["Solutes",[["Urea","ตับสร้าง ไตขับ · BUN"],["ไตวาย","urea ↑ ⭐"],["ตับวาย","ammonia ↑ → hepatic encephalopathy"],["Na⁺","135–145 mEq/L · cation หลัก"]]]]],
+["Hemopoiesis","สไลด์ 22–46",[
+ ["แหล่งสร้าง",[["Fetus","liver, spleen, thymus, bone marrow ⭐"],["Mesoblastic","0–2 เดือน · yolk sac"],["Hepatic","2–7 เดือน · liver, spleen"],["Medullary","5–9 เดือน · red marrow"],["ผู้ใหญ่","flat bones"]]],
+ ["RBC",[["EPO","จากไต · เมื่อ PO₂ ต่ำ"],["Reticulocyte","0.5–1.5% ในเลือด"],["อายุ","~120 วัน"],["สารอาหาร","Fe²⁺, B12, folate, vit C, Cu"]]],
+ ["WBC · platelet",[["CSF","G-CSF, GM-CSF, M-CSF"],["TPO","จากตับและไต"],["Megakaryocyte","100 µm · เพิ่ม DNA ไม่แบ่งเซลล์"],["Platelet","spleen เก็บ 40%"]]]]],
+["RBC และ hemoglobin","สไลด์ 33–51",[
+ ["RBC",[["รูปร่าง","biconcave Ø 7.5 µm หนา 2 µm"],["Spectrin + actin","ยืดหยุ่น"],["Anaerobic","ไม่มี mitochondria"]]],
+ ["Hemoglobin",[["Globin","2α (141) + 2β (146)"],["Heme","Fe²⁺ จับ O₂ ได้ 4 ต่อ Hb"],["Methemoglobin","Fe³⁺ ปล่อย O₂ ยาก"],["HbF","α₂γ₂ · affinity สูงสุด"],["HbA2","α₂δ₂ · 2.5%"]]],
+ ["Gas",[["Venous blood","~75% sat ไม่ถึง 0% ⭐"],["Carbaminohemoglobin","CO₂ จับ globin"],["Carbonic anhydrase","→ HCO₃⁻ + H⁺"]]],
+ ["วงจรเหล็กและการทำลาย",[["Iron","Fe²⁺ ดูดซึม · transferrin · ferritin"],["Spleen","erythrocyte graveyard"],["Bilirubin","จาก heme · จับ albumin"]]]]],
+["Blood group","สไลด์ 52–58",[
+ ["ABO",[["A","antigen A + anti-B"],["B","antigen B + anti-A"],["AB","universal recipient"],["O","universal donor"]]],
+ ["Bombay",[["hh","ไม่มี antigen H"],["รับเลือด","จาก Bombay เท่านั้น"]]],
+ ["Rh · HDN",[["Rh⁺","DD, Dd"],["Rh⁻","dd"],["HDN","แม่ Rh⁻ ลูก Rh⁺ · anti-D ข้ามรก"]]]]],
+["White blood cells","สไลด์ 60–66",[
+ ["Granulocyte",[["Neutrophil","60–70% · PMN · phagocytose bacteria"],["Eosinophil","2–4% · 2 lobes · parasite, allergen"],["Basophil","<1% · histamine, heparin"]]],
+ ["Agranulocyte",[["Monocyte","3–8% · ใหญ่สุด → macrophage"],["Lymphocyte","25–33% · T, B, NK"],["T cell","โตที่ thymus · CD4, CD8"],["B cell","สร้างและโตที่ bone marrow"]]]]],
+["Immunity","สไลด์ 67–88",[
+ ["Innate",[["Barrier","skin, mucous"],["NK cell","perforin + granzyme"],["Complement","opsonization, MAC"],["Interferon","α, β type I · γ type II"]]],
+ ["Antibody",[["IgM","primary · pentamer"],["IgG","มากสุด · ข้ามรก"],["IgA","mucous · colostrum"],["IgE","anaphylaxis · mast cell"]]],
+ ["Immunity type",[["Active","ติดเชื้อ หรือ วัคซีน"],["Passive","RIG, antivenom"],["Cell-mediated","MHC II → helper T (IL-2) → cytotoxic T"]]]]],
+["Vascular spasm และ platelet plug","สไลด์ 89–95",[
+ ["Vasospasm",[["Pain receptor","สั่ง smooth muscle หด"],["Serotonin","จาก platelet"]]],
+ ["Platelet plug",[["vWF + GPIb","ยึด collagen"],["ADP, TXA2","activation + aggregation"],["GPIIb–IIIa","จับ fibrinogen เชื่อม platelet"],["Positive feedback","เรียก platelet เพิ่ม"]]],
+ ["ความผิดปกติ",[["Glanzmann","ขาด GPIIb–IIIa"],["von Willebrand disease","ขาด vWF"]]]]],
+["Coagulation cascade","สไลด์ 96–100",[
+ ["Factor",[["I","fibrinogen"],["II","prothrombin"],["III","tissue thromboplastin"],["IV","Ca²⁺"]]],
+ ["Pathway",[["Extrinsic","tissue → III → VII → X (เร็ว)"],["Intrinsic","platelets → XII → XI → IX → VIII → X (ช้า)"],["Common","prothrombin activator → thrombin → fibrin"],["XIII","เชื่อม fibrin เป็น polymer"]]]]],
+["Fibrinolysis · anticoagulant · ยา · lab","สไลด์ 101–113",[
+ ["Fibrinolysis",[["tPA","plasminogen → plasmin"],["Plasmin","fibrin → FDP"],["PAI-1/2","ยับยั้ง tPA"],["α2-antiplasmin","ยับยั้ง plasmin"]]],
+ ["Natural anticoagulant",[["Antithrombin III","ยับยั้ง Xa + thrombin"],["Protein C + S","ยับยั้ง VIIIa, Va"],["TFPI","ยับยั้ง VIIa"]]],
+ ["ยา",[["Warfarin","vit K antagonist → II, VII, IX, X ⭐"],["Heparin, LMWH","thrombin + Xa"],["Dabigatran","thrombin"],["-xaban","factor Xa"],["Aspirin","antiplatelet ≠ anticoagulant ⭐"]]],
+ ["Lab",[["PT","extrinsic + common · 10–14 s"],["INR","(PT test/PT control)^ISI"],["aPTT","intrinsic + common · 25–35 s"]]]]]
+]};
+
+</script>
+<script>
+(function(){
+const CHS=[["c26", "26", "Skeletal System", "#9A5B12"], ["c27", "27", "Joints", "#1F7A6E"], ["c28", "28", "Muscle Physiology", "#B0364A"], ["c29", "29", "Blood & Coagulation", "#8A2B63"]];
+const SRCF={"c26": "The Skeletal System · ระบบโครงร่าง", "c27": "Joint and Articulations", "c28": "Muscular Physiology", "c29": "Blood & Coagulation · เลือดและการห้ามเลือด"};
+/* branch colours: dark enough for text on white (contrast ≥ 4.5) */
+const BC=["#2B5A9A","#A83A5E","#327566","#86660F","#6748AE","#A85A1B","#5A7A2A","#894587","#B0412D","#2E6F8E"];
+const qs=new URLSearchParams(location.search);
+let chId=(qs.get("c")||"c26").toLowerCase();if(!CHS.some(c=>c[0]===chId))chId="c26";
+let view=qs.get("v")==="all"?"all":"ch";
+const ch=CHS.find(c=>c[0]===chId);
+document.documentElement.style.setProperty("--a",ch[3]);
+const $=id=>document.getElementById(id);
+const svg=$("svg"),wrap=$("wrap"),panel=$("panel"),pb=$("pb");
+const NS="http://www.w3.org/2000/svg";
+const esc=s=>String(s).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"})[c]);
+const store={get(k){try{return localStorage.getItem(k)}catch(e){return null}},set(k,v){try{localStorage.setItem(k,v)}catch(e){}}};
+let blankMM=false,revealed=new Set();let showNote=store.get("ap2-mm-note")==="1",zoom=1,fitZoom=1,userZoomed=false;
+let collapsed=new Set();
+const ctx=document.createElement("canvas").getContext("2d");
+function tw(t,size,weight){ctx.font=(weight||500)+" "+size+"px "+getComputedStyle(document.body).fontFamily;return ctx.measureText(t).width;}
+function wrapText(t,size,weight,max){ // break into lines that fit max px (by spaces / ·)
+  if(tw(t,size,weight)<=max)return [t];
+  const parts=t.split(/(\s+)/);const out=[];let line="";
+  parts.forEach(p=>{const tryL=line+p;if(tw(tryL.trim(),size,weight)>max&&line.trim()){out.push(line.trim());line=p.trimStart();}else line=tryL;
+    while(tw(line.trim(),size,weight)>max&&line.trim().length>1){let n=line.length;while(n>1&&tw(line.slice(0,n).trim(),size,weight)>max)n--;out.push(line.slice(0,n).trim());line=line.slice(n);}});
+  if(line.trim())out.push(line.trim());
+  return out;
+}
+function el(n,a,p){const e=document.createElementNS(NS,n);for(const k in a)e.setAttribute(k,a[k]);if(p)p.appendChild(e);return e;}
+
+/* ---------- data model (v4: branch → group → leaf [term, fact, note]) ---------- */
+const BRAND="#1E2A5A";
+function model(){
+  if(view==="all"){
+    return {root:"Musculoskeletal & Blood · A&P Final 2",sub:"บท 26–29 · 4 บท",color:BRAND,b:CHS.map(c=>{const m=MM[c[0]];return {id:c[0],label:c[1]+" · "+c[2],color:c[3],ch:c[0],
+      groups:m.b.map(x=>({label:x[0],ch:c[0],li:x[1],sub:x[2].map(g=>g[0]),leaves:[]}))}})};
+  }
+  const m=MM[chId];
+  return {root:m.root,sub:"บท "+ch[1],color:ch[3],b:m.b.map((x,i)=>({id:chId+"-"+i,label:x[0],li:x[1],color:BC[i%BC.length],ch:chId,
+    groups:x[2].map(g=>({label:g[0],ch:chId,li:x[1],leaves:g[1].map(l=>({t:l[0],f:l[1]||"",n:l[2]||"",ch:chId,li:x[1],g:g[0],key:chId+"|"+l[0]}))}))}))};
+}
+function leafCount(b){return b.groups.reduce((s,g)=>s+g.leaves.length,0)||b.groups.length;}
+
+
+/* ---------- outline view for phones ---------- */
+const OUTLINE_W=700;
+function renderOutline(M){
+  const ol=$("ol");document.body.classList.toggle("blank",blankMM);
+  let h='<div class="ol-root"><b>'+esc(M.root)+'</b><small>'+esc(M.sub)+'</small></div>';
+  M.b.forEach(b=>{const open=!collapsed.has(b.id);
+    h+='<section class="ol-br" style="--bc:'+b.color+'"><button type="button" class="ol-bh" data-t="'+b.id+'" aria-expanded="'+open+'"><span>'+esc(b.label)+'</span><i>'+(open?"−":leafCount(b))+'</i></button>';
+    if(open){h+='<div class="ol-bd">';
+      if(view==="all"){h+=b.groups.map(g=>'<div class="ol-lf"><b>'+esc(g.label)+'</b><span class="f">'+esc((g.sub||[]).join(" · "))+'</span></div>').join("")+'<button type="button" class="ol-go" data-go="'+b.ch+'">เปิด mind map บทนี้</button>';}
+      else b.groups.forEach(g=>{h+='<div class="ol-gp"><p class="ol-gt">'+esc(g.label)+'</p>'+g.leaves.map(k=>'<div class="ol-lf'+(revealed.has(k.key)?' open':'')+'" data-k="'+esc(k.key)+'" tabindex="0"><b>'+esc(k.t)+'</b>'+(k.f?'<span class="f">'+esc(k.f)+'</span>':'')+(showNote&&k.n?'<span class="n">'+esc(k.n)+'</span>':'')+'</div>').join("")+'</div>';});
+      h+='</div>';}
+    h+='</section>';});
+  ol.innerHTML=h;
+  ol.querySelectorAll("[data-t]").forEach(x=>x.onclick=()=>{const id=x.dataset.t;collapsed.has(id)?collapsed.delete(id):collapsed.add(id);render();const n=ol.querySelector('[data-t="'+id+'"]');if(n&&!collapsed.has(id))n.scrollIntoView({block:"nearest",behavior:"smooth"});});
+  ol.querySelectorAll(".ol-lf[data-k]").forEach(x=>{const f=()=>{if(blankMM){x.classList.toggle("open");x.classList.contains("open")?revealed.add(x.dataset.k):revealed.delete(x.dataset.k);}};x.onclick=f;x.onkeydown=e=>{if(e.key==="Enter"||e.key===" "){e.preventDefault();f();}};});
+  pb.innerHTML="";ol.querySelectorAll("[data-go]").forEach(x=>x.onclick=()=>{const id=x.dataset.go;const i=CHS.findIndex(c=>c[0]===id);try{if(window.parent!==window&&window.parent.__mind){window.parent.__mind(i);return;}}catch(e){}location.search="?c="+id;});
+  $("bAll").textContent=M.b.some(b=>collapsed.has(b.id))?"กางทั้งหมด":"หุบทั้งหมด";
+}
+/* ---------- layout ---------- */
+let NODES=[];
+function render(){
+  const M=model();
+  const W=wrap.clientWidth||900;const twoSide=W>=1000;
+  const isOl=W<OUTLINE_W;document.body.classList.toggle("outline",isOl);
+  if(isOl){svg.innerHTML="";renderOutline(M);return;}
+  document.body.classList.remove("blank");
+  const FS=15,FSF=14.5,FSG=14,FSN=12.5,PADX=13,LH=FS*1.34,LHF=FSF*1.36;
+  const leafMax=twoSide?300:250,grMax=twoSide?170:150,brMax=twoSide?190:170;
+  svg.innerHTML="";NODES=[];
+  const gE=el("g",{},svg),gN=el("g",{},svg);
+  function leafBox(k){
+    const hid=blankMM&&k.f&&!revealed.has(k.key);const fact=hid?"?  แตะเพื่อเปิด":k.f;
+    const sep=/^→/.test(fact)?"  ":"  —  ";const wT=tw(k.t,FS,700),wS=tw(sep,FS,400),wF=fact?tw(fact,FSF,400):0;
+    let one=!fact||wT+wS+wF<=leafMax,tl,fl,w,h;
+    if(one){tl=[k.t];fl=[];w=fact?wT+wS+wF:wT;h=LH+14;}
+    else{tl=wrapText(k.t,FS,700,leafMax);fl=wrapText(fact,FSF,400,leafMax);w=Math.max(...tl.map(l=>tw(l,FS,700)),...fl.map(l=>tw(l,FSF,400)));h=tl.length*LH+fl.length*LHF+16;}
+    let nl=[];if(showNote&&k.n&&!hid){nl=wrapText(k.n,FSN,400,leafMax);w=Math.max(w,...nl.map(l=>tw(l,FSN,400)));h+=nl.length*FSN*1.4+4;}
+    return {one,tl,fl,nl,fact,hid,sep,w:Math.ceil(w)+PADX*2,h:Math.ceil(h)};}
+  function grBox(g){const lines=wrapText(g.label,FSG,700,grMax);const w=Math.max(...lines.map(l=>tw(l,FSG,700)));return {lines,w:Math.ceil(w)+PADX*2,h:Math.ceil(lines.length*FSG*1.32+16)};}
+  function brBox(b){const lines=wrapText(b.label,FS+1,700,brMax);const w=Math.max(...lines.map(l=>tw(l,FS+1,700)));return {lines,w:Math.ceil(w)+PADX*2+28,h:Math.ceil(lines.length*(FS+1)*1.32+18)};}
+  const rootLines=wrapText(M.root,20,700,220);const rootW=Math.max(...rootLines.map(l=>tw(l,20,700)),tw(M.sub,12.5,500))+40;const rootH=rootLines.length*27+38;
+  const GAPB=26,GAPG=14,GAPL=8;
+  const L=[],R=[];
+  M.b.forEach((b,i)=>{b.box=brBox(b);b.open=!collapsed.has(b.id);b.groups.forEach(g=>{g.box=grBox(g);g.leaves.forEach(k=>k.box=leafBox(k));});(twoSide&&i%2===1?L:R).push(b);});
+  if(twoSide&&L.length>R.length)R.push(L.pop());
+  const leavesH=g=>g.leaves.reduce((s,k)=>s+k.box.h,0)+GAPL*Math.max(0,g.leaves.length-1);
+  const gH=g=>Math.max(g.box.h,leavesH(g));
+  const grpsH=b=>b.groups.reduce((s,g)=>s+gH(g),0)+GAPG*Math.max(0,b.groups.length-1);
+  const bH=b=>b.open&&b.groups.length?Math.max(b.box.h,grpsH(b)):b.box.h;
+  const sideH=arr=>arr.reduce((s,b)=>s+bH(b),0)+GAPB*Math.max(0,arr.length-1);
+  const H=Math.max(sideH(L),sideH(R),rootH)+80;
+  const open=M.b.filter(b=>b.open);
+  const maxBrW=Math.max(...M.b.map(b=>b.box.w));
+  const maxGrW=Math.max(0,...open.flatMap(b=>b.groups.map(g=>g.box.w)));
+  const maxLfW=Math.max(0,...open.flatMap(b=>b.groups.flatMap(g=>g.leaves.map(k=>k.box.w))));
+  const D1=rootW/2+56,D2=D1+maxBrW+44,D3=D2+maxGrW+36;
+  const half=maxLfW?D3+maxLfW+30:(maxGrW?D2+maxGrW+30:D1+maxBrW+30);
+  const cx=twoSide?half:rootW/2+24,cy=H/2;
+  const totalW=twoSide?half*2:cx+half;
+  function place(arr,dir){
+    let y=cy-sideH(arr)/2;
+    arr.forEach(b=>{const bh=bH(b);b.x=cx+dir*D1;b.y=y+bh/2;b.dir=dir;
+      if(b.open){let gy=b.y-grpsH(b)/2;
+        b.groups.forEach(g=>{const gh=gH(g);g.x=cx+dir*D2;g.y=gy+gh/2;
+          let ly=g.y-leavesH(g)/2;g.leaves.forEach(k=>{k.x=cx+dir*D3;k.y=ly+k.box.h/2;ly+=k.box.h+GAPL;});
+          gy+=gh+GAPG;});}
+      y+=bh+GAPB;});
+  }
+  place(R,1);place(L,-1);
+  svg.setAttribute("viewBox","0 0 "+Math.ceil(totalW)+" "+Math.ceil(H));
+  svg.dataset.w=Math.ceil(totalW);svg.dataset.h=Math.ceil(H);
+  const curve=(x0,y0,x1,y1)=>{const m=(x0+x1)/2;return `M${x0},${y0} C${m},${y0} ${m},${y1} ${x1},${y1}`;};
+  M.b.forEach(b=>{el("path",{d:curve(cx+b.dir*(rootW/2-6),cy,b.x,b.y),class:"ed",stroke:b.color,"stroke-width":3.4},gE);
+    if(b.open)b.groups.forEach(g=>{el("path",{d:curve(b.x+b.dir*b.box.w,b.y,g.x,g.y),class:"ed",stroke:b.color,"stroke-width":2.4},gE);
+      g.leaves.forEach(k=>el("path",{d:curve(g.x+b.dir*g.box.w,g.y,k.x,k.y),class:"ed lf",stroke:b.color,"stroke-width":1.6},gE));});});
+  // root
+  const gr=el("g",{class:"nd",tabindex:"0",role:"button","aria-label":M.root},gN);
+  el("rect",{x:cx-rootW/2,y:cy-rootH/2,width:rootW,height:rootH,rx:20,fill:M.color,stroke:M.color},gr);
+  rootLines.forEach((l,i)=>{const t=el("text",{x:cx,y:cy-rootH/2+24+i*27,"text-anchor":"middle",fill:"#fff","font-size":20,"font-weight":700},gr);t.textContent=l;});
+  const st=el("text",{x:cx,y:cy+rootH/2-14,"text-anchor":"middle",fill:"#fff","font-size":12.5,"font-weight":500,opacity:.85},gr);st.textContent=M.sub;
+  gr.addEventListener("click",()=>openRoot(M));
+  M.b.forEach(b=>{
+    const g=el("g",{class:"nd br",tabindex:"0",role:"button","aria-expanded":String(b.open),"aria-label":b.label,"data-id":b.id},gN);
+    const x=b.dir===1?b.x:b.x-b.box.w;
+    el("rect",{x,y:b.y-b.box.h/2,width:b.box.w,height:b.box.h,rx:14,fill:mix(b.color,.12),stroke:b.color},g);
+    b.box.lines.forEach((l,i)=>{const t=el("text",{x:x+PADX,y:b.y-b.box.h/2+9+(FS+1)*0.66+i*(FS+1)*1.32,fill:b.color,"font-size":FS+1,"font-weight":700},g);t.textContent=l;});
+    const tx=x+b.box.w-PADX-5;el("circle",{cx:tx,cy:b.y,r:11,fill:b.color},g);
+    const tt=el("text",{x:tx,y:b.y+1,"text-anchor":"middle",fill:"#fff",class:"tog"},g);tt.textContent=b.open?"−":String(leafCount(b));
+    g.addEventListener("click",e=>{if(view==="all"&&!e.target.closest("circle")&&!e.target.classList.contains("tog")){openChapter(b);return;}toggle(b.id);});
+    g.addEventListener("keydown",e=>{if(e.key==="Enter"||e.key===" "){e.preventDefault();toggle(b.id);}});
+    NODES.push(g);
+    if(!b.open)return;
+    b.groups.forEach(gp=>{
+      const gg=el("g",{class:"nd grp",tabindex:"0",role:"button","aria-label":gp.label,"data-p":b.id},gN);
+      const gx=b.dir===1?gp.x:gp.x-gp.box.w;
+      el("rect",{x:gx,y:gp.y-gp.box.h/2,width:gp.box.w,height:gp.box.h,rx:10,fill:mix(b.color,.06),stroke:mix(b.color,.55)},gg);
+      gp.box.lines.forEach((l,i)=>{const t=el("text",{x:gx+PADX,y:gp.y-gp.box.h/2+8+FSG*0.66+i*FSG*1.32,fill:b.color,"font-size":FSG,"font-weight":700},gg);t.textContent=l;});
+      gg.addEventListener("click",()=>{if(view==="all")openChapter(b);else openGroup(b,gp,gg);});
+      gp.leaves.forEach(k=>{
+        const B=k.box,kg=el("g",{class:"nd leaf"+(B.hid?" hid":""),tabindex:"0",role:"button","aria-label":k.t+(k.f?" — "+k.f:""),"data-p":b.id},gN);
+        const kx=b.dir===1?k.x:k.x-B.w;
+        el("rect",{x:kx,y:k.y-B.h/2,width:B.w,height:B.h,rx:10,stroke:mix(b.color,B.hid?.7:.35),fill:"#fff"},kg);
+        let yy=k.y-B.h/2+7+FS*0.66;
+        if(B.one){const t=el("text",{x:kx+PADX,y:yy,"font-size":FS},kg);
+          const a=el("tspan",{fill:"#1B2535","font-weight":700},t);a.textContent=k.t;
+          if(B.fact){const s=el("tspan",{fill:mix(b.color,.55),"font-weight":400},t);s.textContent=B.sep;
+            const f=el("tspan",{fill:B.hid?b.color:"#3A4658","font-weight":B.hid?600:400,"font-size":FSF},t);f.textContent=B.fact;}
+          yy+=LH;}
+        else{B.tl.forEach(l=>{const t=el("text",{x:kx+PADX,y:yy,fill:"#1B2535","font-size":FS,"font-weight":700},kg);t.textContent=l;yy+=LH;});
+          yy+=2-(LH-LHF);B.fl.forEach(l=>{const t=el("text",{x:kx+PADX,y:yy,fill:B.hid?b.color:"#3A4658","font-size":FSF,"font-weight":B.hid?600:400},kg);t.textContent=l;yy+=LHF;});}
+        if(B.nl.length){yy+=2-(LH-FSN*1.4)/2;B.nl.forEach(l=>{const t=el("text",{x:kx+PADX,y:yy,fill:"#5D6B80","font-size":FSN,"font-weight":400},kg);t.textContent=l;yy+=FSN*1.4;});}
+        const act=()=>{if(B.hid){revealed.add(k.key);render();return;}openLeaf(b,k,kg);};
+        kg.addEventListener("click",act);
+        kg.addEventListener("keydown",e=>{if(e.key==="Enter"||e.key===" "){e.preventDefault();act();}});
+      });
+    });
+  });
+  $("bAll").textContent=M.b.some(b=>collapsed.has(b.id))?"กางทั้งหมด":"หุบทั้งหมด";
+  fitZoom=Math.min(1,(wrap.clientWidth-16)/totalW);
+  if(!userZoomed)zoom=Math.max(fitZoom,.9);
+  applyZoom();
+}
+function mix(hex,a){const n=parseInt(hex.slice(1),16),r=n>>16,g=n>>8&255,b=n&255;const m=c=>Math.round(c*a+255*(1-a));return "rgb("+m(r)+","+m(g)+","+m(b)+")";}
+function applyZoom(){const w=+svg.dataset.w,h=+svg.dataset.h;svg.setAttribute("width",Math.round(w*zoom));svg.setAttribute("height",Math.round(h*zoom));}
+function toggle(id){const opening=collapsed.has(id);opening?collapsed.delete(id):collapsed.add(id);render();if(opening)requestAnimationFrame(()=>reveal(id));}
+function reveal(id){const gs=[svg.querySelector('[data-id="'+id+'"]'),...svg.querySelectorAll('[data-p="'+id+'"]')].filter(Boolean);if(!gs.length)return;
+  const wb=wrap.getBoundingClientRect();let L=1e9,T=1e9,Rr=-1e9,B=-1e9;gs.forEach(g=>{const r=g.getBoundingClientRect();L=Math.min(L,r.left);T=Math.min(T,r.top);Rr=Math.max(Rr,r.right);B=Math.max(B,r.bottom);});
+  let sl=wrap.scrollLeft,st=wrap.scrollTop;
+  if(Rr-wb.left>wrap.clientWidth||L<wb.left)sl+=(Rr-L<=wrap.clientWidth)?(Rr-wb.left-wrap.clientWidth+12):(L-wb.left-8);
+  if(B-wb.top>wrap.clientHeight||T<wb.top)st+=(B-T<=wrap.clientHeight)?((T+B)/2-wb.top-wrap.clientHeight/2):(T-wb.top-8);
+  wrap.scrollTo({left:Math.max(0,sl),top:Math.max(0,st),behavior:"smooth"});}
+
+/* ---------- panel ---------- */
+function show(html,color){pb.innerHTML=html;panel.style.setProperty("--pc",color);panel.hidden=false;}
+$("px").onclick=()=>{panel.hidden=true;svg.querySelectorAll(".sel").forEach(n=>n.classList.remove("sel"));};
+function srcLine(cid,li){return '<p class="src">ที่มา: '+esc(SRCF[cid])+(li?" · "+esc(li):"")+"</p>";}
+function openLeaf(b,k,g){svg.querySelectorAll(".sel").forEach(n=>n.classList.remove("sel"));g.classList.add("sel");
+  show('<div class="k">'+esc(b.label)+' › '+esc(k.g)+'</div><h3>'+esc(k.t)+'</h3>'+(k.f?'<p>'+esc(k.f)+'</p>':'')+(k.n?'<p class="nt">'+esc(k.n)+'</p>':'')+srcLine(k.ch,k.li),b.color);}
+function openGroup(b,gp,g){svg.querySelectorAll(".sel").forEach(n=>n.classList.remove("sel"));g.classList.add("sel");
+  show('<div class="k">'+esc(b.label)+'</div><h3>'+esc(gp.label)+'</h3><ul>'+gp.leaves.map(k=>'<li><b>'+esc(k.t)+'</b>'+(k.f?' — '+esc(k.f):'')+'</li>').join("")+'</ul>'+srcLine(gp.ch,gp.li),b.color);}
+function openChapter(b){const c=CHS.find(x=>x[0]===b.ch);
+  show('<div class="k">บท '+c[1]+'</div><h3>'+esc(c[2])+'</h3><ul>'+b.groups.map(g=>'<li><b>'+esc(g.label)+'</b>'+(g.sub&&g.sub.length?' — '+esc(g.sub.join(" · ")):'')+'</li>').join("")+'</ul><p class="src">ที่มา: '+esc(SRCF[c[0]])+'</p><button class="go" data-go="'+c[0]+'">เปิด mind map บทนี้</button>',b.color);wireGo();}
+function openRoot(M){show('<div class="k">'+esc(M.sub)+'</div><h3>'+esc(M.root)+'</h3><p>มี '+M.b.length+' กิ่ง · แตะกิ่งเพื่อกาง/หุบ · แตะหัวข้อย่อยหรือคำเพื่อดูรายละเอียด</p>',M.color);}
+function wireGo(){pb.querySelectorAll("[data-go]").forEach(x=>x.onclick=()=>{const id=x.dataset.go;
+  const i=CHS.findIndex(c=>c[0]===id);
+  try{if(window.parent!==window&&window.parent.__mind){window.parent.__mind(i);return;}}catch(e){}
+  location.search="?c="+id;});}
+ /* ---------- controls ---------- */
+function paint(){
+  $("vCh").setAttribute("aria-pressed",String(view==="ch"));$("vAll").setAttribute("aria-pressed",String(view==="all"));
+  $("bNote").setAttribute("aria-pressed",String(showNote));$("bNote").textContent=showNote?"ซ่อนหมายเหตุ":"แสดงหมายเหตุ";
+  $("kick").textContent=view==="all"?"MIND MAP · ภาพรวม":"MIND MAP · บท "+ch[1];
+  $("ttl").textContent=view==="all"?"A&P Final 2":ch[2];
+  document.documentElement.style.setProperty("--a",view==="all"?"#2B5A9A":ch[3]);
+  if($("hint"))$("hint").textContent=view==="all"?"แตะชื่อบทเพื่อดูหัวข้อ · แตะวงกลมเพื่อกาง/หุบ":"แตะกิ่งเพื่อกาง/หุบ · แตะคำเพื่อดูคำอธิบาย";
+}
+$("vCh").onclick=()=>{if(view==="ch")return;view="ch";collapsed=narrow()?new Set(MM[chId].b.map((x,i)=>chId+"-"+i)):new Set();userZoomed=false;panel.hidden=true;paint();render();requestAnimationFrame(centerRoot);};
+$("vAll").onclick=()=>{if(view==="all")return;view="all";collapsed=new Set(CHS.map(c=>c[0]));userZoomed=false;panel.hidden=true;paint();render();requestAnimationFrame(centerRoot);};
+$("bBlank").onclick=()=>{blankMM=!blankMM;revealed=new Set();panel.hidden=true;$("bBlank").setAttribute("aria-pressed",String(blankMM));$("bBlank").textContent=blankMM?"เลิก Blank-Sheet":"Blank-Sheet";if($("hint"))$("hint").textContent=blankMM?"นึกใจความของแต่ละคำก่อน แล้วแตะ ? เพื่อเปิด":"";render();};
+$("bNote").onclick=()=>{showNote=!showNote;store.set("ap2-mm-note",showNote?"1":"0");paint();render();};
+$("bAll").onclick=()=>{const M=model();const anyClosed=M.b.some(b=>collapsed.has(b.id));collapsed=anyClosed?new Set():new Set(M.b.map(b=>b.id));$("bAll").textContent=anyClosed?"หุบทั้งหมด":"กางทั้งหมด";render();};
+$("bIn").onclick=()=>{zoom=Math.min(2,zoom*1.2);userZoomed=true;applyZoom();};
+$("bOut").onclick=()=>{zoom=Math.max(.3,zoom/1.2);userZoomed=true;applyZoom();};
+$("bFit").onclick=()=>{zoom=fitZoom;userZoomed=true;applyZoom();wrap.scrollTo({left:0,top:0});};
+let rt;addEventListener("resize",()=>{clearTimeout(rt);rt=setTimeout(render,150);});
+document.addEventListener("keydown",e=>{if(e.key==="Escape")$("px").click();});
+const narrow=()=>(wrap.clientWidth||innerWidth)<1000;
+if(view==="all")collapsed=new Set(CHS.map(c=>c[0]));else if(narrow())collapsed=new Set(MM[chId].b.map((x,i)=>chId+"-"+i));
+paint();
+const ready=(document.fonts&&document.fonts.ready)?document.fonts.ready:Promise.resolve();
+function centerRoot(){if(document.body.classList.contains("outline")){wrap.scrollTop=0;return;}const r=svg.querySelector(".nd rect");if(!r)return;const bb=r.getBoundingClientRect(),wb=wrap.getBoundingClientRect();
+  const twoSide=wrap.clientWidth>=1000;wrap.scrollLeft=twoSide?Math.max(0,wrap.scrollLeft+bb.left+bb.width/2-wb.left-wrap.clientWidth/2):0;
+  wrap.scrollTop=Math.max(0,wrap.scrollTop+bb.top+bb.height/2-wb.top-wrap.clientHeight/2);}
+const hint=$("hint");let hintGone=false;function hideHint(){if(hintGone)return;hintGone=true;hint.style.opacity="0";setTimeout(()=>hint.remove(),450);}
+["scroll","pointerdown","keydown"].forEach(ev=>wrap.addEventListener(ev,hideHint,{once:true,passive:true}));setTimeout(hideHint,6000);
+Promise.all([ready]).then(()=>{render();requestAnimationFrame(centerRoot);});
+})();
+</script>
+</body>
+</html>

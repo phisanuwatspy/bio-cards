@@ -1,0 +1,306 @@
+=sy05
+1|อากาศเข้าปอดได้อย่างไร|ปอดขยายก่อน แล้วอากาศจึงไหลตามเข้ามา|ดึงก้านกระบอกฉีดยา อากาศถูกดูดเข้าเอง|กล้ามเนื้อหดตัวใน A&P 28
+Diaphragm หด>ปริมาตรเพิ่ม|แบนลง|external intercostal ช่วยยกซี่โครง
+ปริมาตรเพิ่ม x>ความดันในปอด|ลด|ต่ำกว่าอากาศข้างนอก
+ความดันในปอด>อากาศเข้า|ต่ำจึงดูด|ไหลจากสูงไปต่ำ
+Phrenic nerve C3–C5>Diaphragm หด|สั่ง|ขาดเหนือ C3 หยุดหายใจ
+2|อะไรทำให้ปอดไม่แฟบ|ความดันลบดึงปอดไว้ และ surfactant กันถุงลมแฟบ|จุกยางดูดกระจก กับน้ำยาล้างจาน|คลอดก่อนกำหนดใน A&P 43
+Intrapleural ลบ>ปอดกาง|ดูดติดผนังอก|รั่วเมื่อไรคือ pneumothorax
+Type II pneumocyte>Surfactant|หลั่ง|type I บาง ใช้แลกแก๊ส
+Surfactant x>Surface tension|ลด|ไม่พอ ถุงลมแฟบ = RDS
+3|ปริมาตรปอด|RV เหลือค้างเสมอ จึงวัดด้วยการเป่าไม่ได้|บีบขวดน้ำหมดแค่ไหนก็ยังมีติดก้นขวด|โรคปอดในหัวข้อสุดท้าย
+VC=IRV + TV + ERV|รวม|สูดสุดแล้วเป่าสุด
+FRC=ERV + RV|รวม|ลมที่เหลือหลังหายใจออกปกติ
+Spirometry x>RV|วัดไม่ได้|FRC และ TLC ก็วัดไม่ได้
+4|ลมที่ใช้ได้จริง|ลมบางส่วนค้างในท่อ ไม่ได้แลกแก๊ส|น้ำที่ค้างในสายยาง ไม่ถึงต้นไม้|V/Q ใน A&P 35
+Dead space 150 mL x>Alveolar ventilation|หักออก|(500 − 150) × 12 = 4.2 L/min
+หายใจลึก ช้า>Alveolar ventilation|ได้มากกว่า|ตื้นเร็วเสียให้ dead space ทุกครั้ง
+5|โรคปอด 2 แบบ|Obstructive ออกยาก restrictive เข้ายาก|หลอดที่ถูกบีบ กับลูกโป่งยางหนา|ยาหอบหืดในวิชา Pharmacology
+Obstructive x>FEV₁/FVC|ต่ำกว่า 0.7|asthma, COPD ลมค้าง
+Restrictive x>FVC|ลด|แต่อัตราส่วนปกติหรือสูง
+Fibrosis x>Compliance|ลด|emphysema ยืดง่ายแต่หดกลับไม่ดี
+~1 Diaphragm หด ปอดขยาย อากาศเข้า|ทำไมไม่แฟบกลับ?
+~2 ความดันลบและ surfactant ช่วยไว้|เข้าได้เท่าไร?
+~3 ครั้งละ 500 mL และเหลือ RV เสมอ|ได้ใช้ทั้งหมดไหม?
+~4 ไม่ 150 mL ค้างใน dead space|ถ้าป่วยล่ะ?
+~5 ออกยากคือ obstructive เข้ายากคือ restrictive|สรุป?
+!ทุกอย่างในบทนี้คือ <b>ความดัน ปริมาตร และความต้าน</b>
+=sy06
+1|O₂ เดินทางอย่างไร|O₂ นั่งไปกับ hemoglobin แทบทั้งหมด|รถบัส 4 ที่นั่ง คนแรกขึ้นยาก คนต่อไปขึ้นง่าย|Hematology ใน A&P 29
+O₂>Hemoglobin|98%|ละลายใน plasma แค่นิดเดียว
+O₂ ตัวแรก>ตัวต่อไปจับง่าย|เปลี่ยนรูป|กราฟจึงเป็นตัว S
+PaO₂ ต่ำกว่า 60>O₂ ตกเร็ว|กราฟชัน|เส้นอันตราย
+2|กราฟเลื่อนขวาหรือซ้าย|เลื่อนขวาคือปล่อย O₂ ง่าย|คนใจกว้าง (ขวา) กับคนหวงของ (ซ้าย)|Metabolism ใน Biochem
+CO₂ · H⁺ · ร้อน · 2,3-BPG>เลื่อนขวา|เพิ่ม|ออกกำลังกายแล้วขวา
+Fetal Hb>เลื่อนซ้าย|หวง|จึงดึง O₂ จากแม่ได้
+CO x>O₂|แย่งที่ 200 เท่า|แล้วยังเลื่อนซ้าย ค่า PaO₂ ดูปกติ
+3|CO₂ เดินทางอย่างไร|CO₂ ส่วนใหญ่กลายเป็น HCO₃⁻|แปลงของเป็นตั๋วเพื่อส่งง่าย แล้วแลกคืนที่ปลายทาง|Acid–Base ใน A&P 41
+CO₂ + น้ำ>H₂CO₃|carbonic anhydrase|ใน RBC
+H₂CO₃>H⁺ + HCO₃⁻|แตกตัว|HCO₃⁻ ราว 70% ของทั้งหมด
+HCO₃⁻ ออก=Cl⁻ เข้า|แลกกัน|chloride shift
+4|V/Q|ลมกับเลือดต้องมาเจอกัน|รถเมล์กับผู้โดยสารต้องอยู่ป้ายเดียวกัน|Pulmonary embolism
+ลมไม่มา>Shunt|V/Q ใกล้ 0|ให้ O₂ ช่วยได้น้อย
+เลือดไม่มา>Dead space|V/Q สูง|pulmonary embolism
+O₂ ต่ำในถุงลม>หลอดเลือดปอดหด|ส่งเลือดไปที่อื่น|ตรงข้ามกับอวัยวะอื่น
+5|ใครสั่งให้หายใจ|คนปกติหายใจเพราะ CO₂ ไม่ใช่เพราะ O₂|เครื่องเตือนควัน (CO₂) ดังก่อนเครื่องเตือนออกซิเจน|Opioid กดการหายใจ
+CO₂>H⁺ ใน CSF|ผ่าน BBB|central chemoreceptor ที่ medulla
+H⁺ ใน CSF>หายใจเพิ่ม|กระตุ้น|แรงขับหลัก
+PaO₂ ต่ำกว่า 60>Carotid body|กระตุ้น|peripheral chemoreceptor
+หายใจเร็วเกิน x>CO₂|ไล่ออก|pH สูง มือชา
+6|ขึ้นที่สูง|ร่างกายปรับทันทีด้วยการหายใจ และปรับช้าด้วยเลือด|วันแรกหอบ สัปดาห์ต่อมาสร้างรถบัสเพิ่ม|Kidney ใน A&P 39
+O₂ น้อย>หายใจเร็วขึ้น|ทันที|
+ไต>Erythropoietin|หลายวัน|เพิ่มเม็ดเลือดแดง
+RBC>2,3-BPG|เพิ่ม|ปล่อย O₂ ง่ายขึ้น
+~1 O₂ ขึ้นรถ hemoglobin|ลงที่ไหน?
+~2 ลงที่ที่ CO₂ และความร้อนสูง|ขากลับพาอะไร?
+~3 พา CO₂ ในรูป HCO₃⁻|แล้วถ้าลมกับเลือดไม่เจอกัน?
+~4 เป็น shunt หรือ dead space|ร่างกายปรับอย่างไร?
+~5 CO₂ สั่งให้หายใจมากขึ้น|บนที่สูงล่ะ?
+~6 หอบก่อน แล้วสร้างเม็ดเลือดเพิ่ม|สรุป?
+!ปอดทำสองอย่าง: <b>รับ O₂ และคุม pH ผ่าน CO₂</b>
+=sy07
+1|ท่อเดียว 4 ชั้น|ผนังมี 4 ชั้น แต่ละชั้นทำคนละงาน|สายยางที่มีพรม สายไฟ กล้ามเนื้อ และปลอก|Tissue ใน A&P 30
+Mucosa=ดูดซึม · หลั่ง|ชั้นใน|แล้ว submucosa มีหลอดเลือด
+Muscularis>บีบตัว|ชั้นกล้ามเนื้อ|serosa อยู่นอกสุด
+2|สมองของลำไส้|ลำไส้ทำงานได้เองแม้ตัดประสาทจากภายนอก|สำนักงานสาขาที่ตัดสินใจเองได้|Neurotransmitter & ANS ใน A&P 10
+Auerbach plexus>การบีบตัว|คุม|A = แอ็กชัน
+Meissner plexus>การหลั่ง|คุม|M = เมือก
+Cell of Cajal>Slow wave|สร้างจังหวะ|pacemaker ของลำไส้
+Sympathetic x>การบีบตัว|เบรก|parasympathetic เร่ง
+3|การเคลื่อนไหวแต่ละแบบ|ดันไปข้างหน้ากับคลุกอยู่กับที่ต่างกัน|รีดหลอดยาสีฟัน นวดแป้ง และรถกวาดถนน|Erythromycin ในบท Antimicrobial
+Peristalsis>ไปข้างหน้า|ดัน|segmentation คลุกอยู่กับที่
+Motilin>MMC|กระตุ้น|กวาดตอนท้องว่าง
+Erythromycin>Motilin receptor|จับ|เร่งกระเพาะ แต่ปวดท้อง
+4|หูรูดหลอดอาหาร|ปิดไม่สนิทเป็น GERD ไม่ยอมเปิดเป็น achalasia|ประตูที่ปิดไม่ลง กับประตูที่เปิดไม่ออก|ยาลดกรดในบท GI
+LES หลวม>GERD|กรดย้อน|
+Inhibitory neuron หาย>Achalasia|LES ไม่คลาย|กลืนลำบาก
+5|แต่ละท่อนดูดซึมอะไร|จำ Iron Fist Bro|ร้านค้า 3 ร้านขายของคนละอย่าง|โลหิตจางในบท Blood
+Duodenum=Iron · Ca²⁺|ดูดซึม|I
+Jejunum=Folate · สารอาหารหลัก|ดูดซึม|F
+Terminal ileum=B12 · bile salt|ดูดซึม|B ตัดออกหรือเป็น Crohn จึงขาด B12
+Peyer's patch>IgA|M cell จับ antigen|ด่านภูมิคุ้มกัน
+6|Hirschsprung disease|ปลายลำไส้ไม่มี ganglion จึงบีบค้าง|ถนนช่วงที่ไม่มีไฟเขียวเลย|Neural crest
+Neural crest ไม่ถึง>ไม่มี ganglion|ปลายลำไส้|
+ไม่มี ganglion>บีบค้าง|ไม่คลาย|ไม่ถ่ายขี้เทาใน 48 ชั่วโมง
+~1 อาหารผ่านท่อที่มี 4 ชั้น|ใครสั่งให้บีบ?
+~2 ลำไส้สั่งเองด้วย 2 plexus|บีบแบบไหนบ้าง?
+~3 ดัน คลุก และกวาด|ประตูทางเข้าล่ะ?
+~4 LES ต้องเปิดและปิดถูกจังหวะ|ดูดซึมที่ไหน?
+~5 Iron Fist Bro ตามลำดับ|ถ้าไม่มีสมองของลำไส้ล่ะ?
+~6 ท่อนนั้นบีบค้าง คือ Hirschsprung|สรุป?
+!ลำไส้คือ <b>ท่อที่คิดเองได้</b> โรคเกิดเมื่อวงจรหรือประตูเสีย
+=sy08
+1|กระเพาะ: ใครหลั่งอะไร|แต่ละ cell มีหน้าที่เดียว|ครัวที่แบ่งคนละเตา|B12 ในบท Blood
+Parietal cell>HCl + intrinsic factor|หลั่ง|เสียแล้วขาด B12
+Chief cell>Pepsinogen|หลั่ง|กรดเปลี่ยนเป็น pepsin
+G cell>Gastrin|หลั่ง|D cell หลั่ง somatostatin เป็นเบรก
+2|กรดถูกสั่งจาก 3 ทาง|3 ทางมาจบที่ปั๊มเดียว ปิดปั๊มจึงแรงสุด|3 สวิตช์เปิดไฟดวงเดียว ถอดหลอดดีกว่าปิดทีละสวิตช์|ยาลดกรดในวิชา Pharmacology
+Gastrin>ECL cell|กระตุ้น|หลั่ง histamine อีกที
+ACh · histamine · gastrin>H⁺/K⁺ ATPase|สั่ง|M₃, H₂, CCK-B
+PPI x>H⁺/K⁺ ATPase|ปิดปลายทาง|แรงกว่า H₂ blocker
+Somatostatin x>การหลั่งกรด|เบรกรวม|octreotide เลียนแบบ
+3|Duodenum สั่งต่อ|กรดเรียก secretin ไขมันเรียก CCK|Secretin คือนักดับเพลิง CCK คือคนเปิดน้ำยาล้างจาน|นิ่วในบท Liver
+กรด>Secretin|S cell|เรียก HCO₃⁻ จากตับอ่อน
+ไขมัน · โปรตีน>CCK|I cell|
+CCK>ถุงน้ำดีบีบ|และตับอ่อนหลั่ง enzyme|คนมีนิ่วปวดหลังกินของมัน
+4|ตับอ่อนไม่ย่อยตัวเอง|Enzyme ออกมาแบบล็อกไว้ก่อน|มีดที่ใส่ปลอก ถอดปลอกเมื่อถึงครัว|Enzyme ใน Biochem
+Enterokinase>Trypsin|ปลด trypsinogen|ที่ duodenum
+Trypsin>Enzyme ตัวอื่น|ปลุกต่อ|เหมือนโดมิโน
+ปลุกก่อนเวลา>Pancreatitis|ในตับอ่อน|
+5|ดูดซึมอาหาร 3 หมู่|น้ำตาลและโปรตีนเข้า portal vein ไขมันเข้า lymph|สองคันขึ้นทางด่วนผ่านตับ อีกคันอ้อมไปทางเรือ|First-pass ในบท Absorption
+Glucose + Na⁺>SGLT1|เข้าคู่กัน|หลักของ ORS น้ำไหลตาม
+Fructose>GLUT5|เข้า|ทุกตัวออกทาง GLUT2
+Micelle>Chylomicron|ประกอบใหม่|เข้า lacteal เลี่ยงตับ
+Vitamin C>Fe²⁺|เปลี่ยน Fe³⁺|เข้าทาง DMT1
+~1 กระเพาะหลั่งกรดและ enzyme|ใครสั่ง?
+~2 3 ทางสั่ง ปั๊มเดียว|กรดเข้าลำไส้แล้วล่ะ?
+~3 Secretin แก้กรด CCK เรียกน้ำดี|ทำไมตับอ่อนไม่ย่อยตัวเอง?
+~4 Enzyme ล็อกไว้จนเจอ enterokinase|ย่อยแล้วไปไหน?
+~5 เข้า portal vein หรือ lymph|สรุป?
+!ทุกขั้นคือ <b>สัญญาณ → หลั่ง → เบรก</b> ยาปิดปลายทางแรงที่สุด
+=sy09
+1|ตับรับของก่อนใคร|เลือดจากลำไส้ผ่านตับก่อน ยาจึงโดนทำลาย|ด่านศุลกากรที่ทุกตู้ต้องผ่าน|First-pass ในบท Absorption
+Portal vein 75%>ตับ|พาอาหารและยา|hepatic artery 25% พา O₂
+ตับ>Albumin · clotting factor|สร้าง|และเปลี่ยน NH₃ เป็น urea
+Stellate cell>Collagen|เมื่อเจ็บเรื้อรัง|ตับแข็ง · Kupffer cell คือ macrophage
+2|Zone ของตับ|Zone 3 มี CYP มากและ O₂ น้อย จึงพังก่อน|ปลายสายน้ำที่ได้น้ำน้อยแต่งานหนัก|Paracetamol
+Paracetamol>NAPQI|CYP2E1|สารพิษ
+NAPQI>Zone 3 ตาย|glutathione หมด|
+N-acetylcysteine x>NAPQI|เติม glutathione|ยาแก้
+3|เส้นทาง bilirubin|ถามว่าเสียก่อนตับ ที่ตับ หรือหลังตับ|ขยะต้องใส่ถุงก่อนทิ้ง ถ้าไม่ใส่ถุงก็ทิ้งลงน้ำไม่ได้|Heme ใน Genetics
+RBC แตก>Unconjugated bilirubin|heme|เกาะ albumin ไม่ลงปัสสาวะ
+UGT1A1>Conjugated bilirubin|เติม glucuronic acid|ละลายน้ำ Gilbert มีน้อย
+ท่อน้ำดีตัน>ปัสสาวะเข้ม · อุจจาระซีด|conjugated ล้น|ไม่มีสีลงลำไส้
+4|น้ำดี|ลดน้ำดีกลับ ตับต้องใช้ cholesterol เพิ่ม|เก็บขวดคืนไม่ได้ โรงงานต้องซื้อวัตถุดิบใหม่|ยาลดไขมัน
+7α-hydroxylase>Bile acid|จาก cholesterol|ขั้นจำกัดความเร็ว
+Cholestyramine x>การดูดกลับ bile acid|จับไว้|LDL จึงลด
+5|อ่านค่าตับ|3 กลุ่มค่า ตอบ 3 คำถาม|บ้านพัง ท่อตัน หรือโรงงานหยุดผลิต|Biochemistry
+Cell ตับแตก>ALT · AST|รั่ว|AST:ALT เกิน 2 นึกถึง alcohol
+ท่อน้ำดีอุด>ALP · GGT|สูงเด่น|
+ตับสร้างไม่ได้>PT ยาว|factor VII สั้นที่สุด|albumin ลดช้ากว่า
+6|ตับแข็งและตับอ่อนอักเสบ|น้ำออกเพราะแรงดันสูง และแรงดูดกลับต่ำ|ท่อตันแล้วน้ำซึม|ยาขับปัสสาวะใน A&P 40
+Portal hypertension>Ascites|ดันน้ำออก|
+Albumin ต่ำ>Ascites|ดูดกลับไม่ได้|ใช้ spironolactone เพราะ aldosterone สูง
+Lipase สูง=Pancreatitis|จำเพาะ|ปวดลิ้นปี่ทะลุหลัง
+~1 ทุกอย่างจากลำไส้ผ่านตับ|ตรงไหนเสี่ยงสุด?
+~2 Zone 3 เพราะ CYP มาก O₂ น้อย|ขยะ bilirubin ไปไหน?
+~3 ใส่ถุง glucuronide แล้วออกทางน้ำดี|น้ำดีมาจากไหน?
+~4 จาก cholesterol และใช้ซ้ำ|รู้ได้อย่างไรว่าตับเสีย?
+~5 ดู 3 กลุ่ม: แตก ตัน หรือสร้างไม่ได้|เสียหนักเป็นอย่างไร?
+~6 Portal hypertension และ ascites|สรุป?
+!ถามว่าตับ <b>แตก ตัน หรือหมดแรง</b> แล้วอ่านค่าได้เลย
+=sy10
+1|กรองก่อนแล้วเลือกเก็บ|ไตกรอง 180 L ต่อวัน แต่ทิ้งแค่ 1–2 L|เทลิ้นชักออกมาก่อน แล้วเก็บของดีกลับ|ท่อไตใน A&P 40
+Glomerulus>PCT|กรอง|แล้วไป loop, DCT, collecting duct
+GFR=125 mL/min|ราว|180 L/วัน
+ดูดกลับ 99%>ปัสสาวะ 1–2 L|เหลือ|
+2|ตะแกรง 3 ชั้น|กันด้วยขนาดและประจุ|ตะแกรงที่มีแม่เหล็กผลักของขั้วเดียวกัน|Proteinuria
+Fenestrated endothelium>Basement membrane|ผ่านรู|ประจุลบ
+Basement membrane>Podocyte|ต่อไป|slit diaphragm
+ประจุลบ x>Albumin|ผลัก|glucose และ ion ผ่านหมด
+3|ก๊อกเข้าและก๊อกออก|ปิดก๊อกเข้ากรองลด ปิดก๊อกออกกรองเพิ่ม|สายยางที่มีก๊อกสองหัว|ยาในบท Cardio
+Prostaglandin>Afferent ขยาย|เปิดก๊อกเข้า|
+NSAIDs x>Prostaglandin|ปิด|GFR ลด
+Angiotensin II>Efferent หด|หรี่ก๊อกออก|GFR เพิ่ม
+ACE inhibitor x>Angiotensin II|ปิด|GFR ลด ใช้ร่วม NSAIDs และ diuretic ไตวายได้
+4|วัดการทำงานของไต|สารที่กรองอย่างเดียวบอก GFR ตรงที่สุด|นับคนที่ผ่านประตูเดียว ไม่แอบเข้าทางอื่น|Cockcroft–Gault ในวิชา Pharmacology
+(U × V) / P=Clearance|คำนวณ|ปริมาณ plasma ที่ถูกล้างต่อนาที
+Inulin=GFR พอดี|clearance|creatinine สูงกว่าจริงเล็กน้อย
+PAH=RPF|clearance|FF = 125/625 = 20%
+5|ไตคุมความดัน|Macula densa ชิมเกลือ ถ้าน้อยก็สั่ง renin|คนชิมน้ำแกง ถ้าจืดก็เติมเกลือ|RAAS ใน A&P 33
+NaCl ต่ำ>Macula densa|ชิมได้|
+Macula densa>Renin|สั่ง JG cell|เลือดไปไตน้อยก็กระตุ้น
+β-blocker x>Renin|ลด|ปิด β₁
+6|ตะแกรงเสีย 2 แบบ|Nephrotic รั่วโปรตีน nephritic รั่วเลือด|ตะแกรงขาดเป็นรู กับตะแกรงอักเสบบวม|Immune complex ในวิชา Immuno
+โปรตีนรั่วเกิน 3.5 g/วัน>Albumin ต่ำ|nephrotic|บวม ไขมันสูง
+Glomerulus อักเสบ>Hematuria · RBC cast|nephritic|ความดันสูง ปัสสาวะน้อย
+~1 ไตกรองทุกอย่างก่อน|อะไรผ่านได้?
+~2 ของเล็กที่ไม่มีประจุลบ|แรงกรองคุมอย่างไร?
+~3 ก๊อกเข้าและก๊อกออก|รู้ได้อย่างไรว่ากรองดี?
+~4 วัด clearance|ไตคุมความดันด้วยไหม?
+~5 ใช่ ผ่าน renin|ถ้าตะแกรงเสียล่ะ?
+~6 รั่วโปรตีนหรือรั่วเลือด|สรุป?
+!GFR ขึ้นกับ <b>แรงดัน ก๊อก และตะแกรง</b> ยาและโรคแตะคนละจุด
+=sy11
+1|PCT เก็บส่วนใหญ่กลับ|เก็บราว 65% ของ Na⁺ และน้ำ และน้ำตาลเกือบหมด|รถรับส่งมีจำกัด ผู้โดยสารเกินก็ตกค้าง|Glucose ใน Biochem
+SGLT2>Glucose กลับ|รับส่ง|เต็มเมื่อเลือดเกิน 180–200 mg/dL
+Empagliflozin x>SGLT2|ปิด|น้ำตาลออกปัสสาวะ
+Acetazolamide x>Carbonic anhydrase|ปิด|เสีย HCO₃⁻
+2|Loop of Henle|ขาขึ้นปั๊มเกลือออก ทำให้ medulla เค็ม|ทำบ่อน้ำเค็มไว้ดูดน้ำทีหลัง|ADH ในหัวข้อ 4
+ขาลง>น้ำออก|ผ่านน้ำ|ไม่ผ่านเกลือ
+NKCC2>Medulla เค็ม|ขาขึ้นปั๊มเกลือ|
+Furosemide x>NKCC2|ปิด|ขับปัสสาวะแรงที่สุด
+3|DCT และ collecting duct|ปรับละเอียดด้วย NCC และ aldosterone|จูนเสียงหลังตั้งเสียงหลัก|K⁺ ใน A&P 41
+Thiazide x>NCC|ปิด|เก็บ Ca²⁺ ใช้กันนิ่ว
+Aldosterone>ENaC|เพิ่ม|เก็บ Na⁺ ขับ K⁺
+Spironolactone x>Aldosterone|ต้าน|K⁺ สูง
+4|ADH: ก๊อกสุดท้าย|ADH เสียบท่อให้น้ำกลับ|เปิดประตูให้น้ำเดินเข้าบ่อเค็ม|Pituitary ใน A&P 21
+Osmolality สูง>ADH|หลั่ง|
+ADH>Aquaporin-2|V₂ แล้ว cAMP|เสียบที่ collecting duct
+Aquaporin-2>ปัสสาวะเข้ม|น้ำกลับ|ไม่มี ADH ปัสสาวะจาง
+5|ADH ผิดปกติ|ให้ desmopressin แล้วดีขึ้นไหม บอกต้นเหตุ|ไม่มีคนโทร กับโทรศัพท์เสีย|Na⁺ ใน A&P 41
+Desmopressin>Central DI ดีขึ้น|แทน ADH|สมองไม่สร้าง
+Lithium>Nephrogenic DI|ไตไม่ฟัง|desmopressin ไม่ช่วย
+SIADH x>Na⁺ ในเลือด|เจือจาง|เก็บน้ำมากเกิน
+~1 PCT เก็บของส่วนใหญ่กลับ|แล้วทำให้เข้มอย่างไร?
+~2 Loop สร้าง medulla ที่เค็ม|ปรับละเอียดตรงไหน?
+~3 DCT ด้วย NCC และ aldosterone|น้ำสุดท้ายล่ะ?
+~4 ADH เปิด aquaporin|ถ้า ADH ผิดล่ะ?
+~5 DI ปัสสาวะมาก SIADH Na⁺ ต่ำ|สรุป?
+!Diuretic ทุกตัวจำด้วย <b>ตำแหน่ง → ตัวขนส่ง → K⁺ และ Ca²⁺ ไปไหน</b>
+=sy12
+1|ตาชั่ง 2 ข้าง|CO₂ คือกรดที่ปอดคุม HCO₃⁻ คือด่างที่ไตคุม|กระดานหก|Gas Exchange ใน A&P 35
+CO₂=กรด · ปอด|คุมเป็นนาที|ปกติ 35–45
+HCO₃⁻=ด่าง · ไต|คุมเป็นวัน|ปกติ 22–26
+2|อ่านผลเลือด 3 ขั้น|ดู pH หาตัวการ แล้วดูการชดเชย|นักสืบ: เกิดอะไร ใครทำ ใครช่วย|ใช้ในโจทย์คนไข้
+pH ต่ำกว่า 7.35>Acidosis|ขั้นที่ 1|
+CO₂ สูง>Respiratory acidosis|ตัวการ|HCO₃⁻ ต่ำคือ metabolic
+1.5 × HCO₃⁻ + 8 ± 2=CO₂ ที่คาด|Winter's formula|เช็กว่าปอดช่วยพอไหม
+3|สาเหตุที่ถามบ่อย|หายใจน้อยเป็นกรด อาเจียนเป็นด่าง|เก็บขยะไม่ทันบ้านก็เปรี้ยว|Opioid ในวิชา Pharmacology
+Opioid · COPD>Respiratory acidosis|CO₂ คั่ง|
+ตื่นตระหนก>Respiratory alkalosis|ไล่ CO₂|aspirin ระยะแรกก็เป็น
+อาเจียน>Metabolic alkalosis|เสีย HCl|
+ท้องเสีย>Metabolic acidosis|เสีย HCO₃⁻|
+4|Anion gap|Gap สูงคือมีกรดแปลกปลอม|นับคนในห้อง ถ้าเกินคือมีคนแปลกหน้า|ยาเกินขนาด
+Na⁺ − (Cl⁻ + HCO₃⁻)=Anion gap|ปกติ 8–12|
+Ketoacid · lactate · methanol>Gap สูง|กรดเพิ่ม|รวม salicylate และไตวาย
+ท้องเสีย · RTA>Gap ปกติ|Cl⁻ ขึ้นแทน|
+5|K⁺|K⁺ อยู่ใน cell เกือบหมด เลื่อนนิดเดียวก็อันตราย|คนในสนามกีฬาออกมาพร้อมกัน ถนนก็แตก|ECG ใน A&P 31
+Insulin · β₂ agonist x>K⁺ ในเลือด|พาเข้า cell|acidosis พาออก
+K⁺ สูง>Peaked T|ECG|K⁺ ต่ำเห็น U wave
+Calcium gluconate>หัวใจ|ปกป้องก่อน|ไม่ได้ลด K⁺
+6|Na⁺ และน้ำเกลือ|Na⁺ ในเลือดบอกเรื่องน้ำ|ซุปจืดเพราะน้ำมาก ไม่ใช่เพราะเกลือน้อย|SIADH ใน A&P 40
+แก้ Na⁺ ต่ำเร็วเกิน>Osmotic demyelination|น้ำออกจากสมอง|
+แก้ Na⁺ สูงเร็วเกิน>Cerebral edema|น้ำเข้าสมอง|
+0.9% NaCl=อยู่นอก cell|ใช้แก้ shock|5% dextrose เหลือแต่น้ำ
+~1 pH คือตาชั่ง CO₂ กับ HCO₃⁻|อ่านอย่างไร?
+~2 ดู pH ตัวการ แล้วการชดเชย|เกิดจากอะไรได้บ้าง?
+~3 หายใจผิดหรือเสียกรดด่าง|แยก metabolic acidosis อย่างไร?
+~4 ดู anion gap|เกี่ยวกับ K⁺ ไหม?
+~5 Acidosis พา K⁺ ออกจาก cell|แล้ว Na⁺ ล่ะ?
+~6 Na⁺ บอกเรื่องน้ำ แก้ช้าๆ|สรุป?
+!ถามตามลำดับ <b>pH → ตัวการ → ชดเชย → gap → K⁺</b>
+=sy13
+1|อัณฑะมี 2 โรงงาน|LH ไป Leydig ส่วน FSH ไป Sertoli|L ไป L · F ไป S|Pituitary ใน A&P 21
+LH>Leydig cell|สั่ง|นอกท่อ
+Leydig cell>Testosterone|สร้าง|
+FSH>Sertoli cell|สั่ง|ในท่อ เลี้ยงอสุจิ
+2|วงจรและเบรก|ฉีด testosterone จากนอก สมองหยุดสั่ง อสุจิลด|จ้างคนนอกมาทำ คนในโรงงานเลิกมาทำงาน|Negative feedback ใน A&P 01
+GnRH>LH · FSH|hypothalamus สั่ง|
+Testosterone x>GnRH · LH|เบรก|
+Inhibin x>FSH|เบรก|จาก Sertoli
+Testosterone จากภายนอก x>อสุจิ|ลด|LH และ FSH ถูกกด อัณฑะฝ่อ
+3|Sertoli cell|เลี้ยงอสุจิและกันภูมิคุ้มกัน|พี่เลี้ยงที่ปิดประตูห้องเด็ก|Tight junction ใน A&P 30
+Sertoli cell>Inhibin · ABP|หลั่ง|ABP จับ testosterone ไว้ในท่อ
+Blood–testis barrier x>ภูมิคุ้มกัน|กั้น|ไม่ให้เห็นอสุจิเป็นของแปลก
+4|ทางเดินและน้ำอสุจิ|อสุจิโตเต็มที่ใน epididymis|โรงเรียนฝึกว่ายน้ำก่อนลงแข่ง|Prostate ในบทยา
+Seminiferous tubule>Epididymis|ส่งต่อ|โตเต็มที่ ว่ายได้
+Epididymis>Vas deferens|แล้ว|ejaculatory duct แล้ว urethra
+Seminal vesicle>Fructose|ให้ 60–70%|prostate ให้ PSA
+5|ตัวอสุจิ|หัวพาข้อมูล กลางให้พลัง หางพาไป|จรวดที่มีหัวเจาะ เครื่องยนต์ และหาง|Fertilization ใน A&P 43
+Acrosome>Zona pellucida|ย่อยเพื่อเจาะ|
+Mitochondria>พลังงาน|ท่อนกลาง|หางใช้ว่าย
+6|ยาที่เกี่ยวข้อง|ปิด enzyme คนละตัว ผลคนละอย่าง|กันไม่ให้ทำลาย กับกันไม่ให้สร้าง|NO และ cGMP ใน A&P 33
+Finasteride x>5α-reductase|ปิด|DHT ลด ต่อมลูกหมากเล็กลง
+NO>cGMP|เพิ่ม|หลอดเลือดขยาย แข็งตัว
+Sildenafil x>PDE5|ปิด|cGMP อยู่นาน
+Nitrate + sildenafil>ความดันตกมาก|ห้ามคู่กัน|
+~1 LH สั่ง Leydig FSH สั่ง Sertoli|ใครหยุด?
+~2 Testosterone และ inhibin เบรกกลับ|อสุจิถูกดูแลอย่างไร?
+~3 Sertoli เลี้ยงและกั้นภูมิ|แล้วออกไปทางไหน?
+~4 ผ่าน epididymis แล้ว vas deferens|ถึงไข่แล้วทำอะไร?
+~5 Acrosome เจาะไข่|ยาเกี่ยวตรงไหน?
+~6 Finasteride ปิด DHT sildenafil เก็บ cGMP|สรุป?
+!ทุกโจทย์เริ่มจาก <b>LH–Leydig · FSH–Sertoli และเบรกกลับ</b>
+=sy14
+1|รอบเดือนคือเตรียมห้องรอแขก|Estrogen ปูห้อง progesterone ตกแต่ง|โรงแรมปูพรมแล้วจัดดอกไม้ ถ้าไม่มีแขกก็รื้อ|Endometrium
+Estrogen>เยื่อบุหนา|proliferative|ครึ่งแรก
+Progesterone>เยื่อบุพร้อมฝังตัว|secretory|ครึ่งหลัง
+2|Hormone ตามลำดับ|Estrogen สูงนานพอจะกลับจากเบรกเป็นคันเร่ง|กดกริ่งนานพอ ประตูก็เปิด|Feedback ใน A&P 01
+FSH>Estrogen|follicle โต|
+Estrogen สูงนาน>LH surge|positive feedback|นานเกิน 2 วัน
+LH surge>ไข่ตก|ราว 36 ชม.|วันไข่ตก = รอบ − 14
+Corpus luteum>Progesterone|หลั่ง|สลายแล้วเป็นประจำเดือน
+3|รังไข่ใช้ 2 cell|Theca ทำวัตถุดิบ granulosa ทำสินค้า|ฟาร์มส่งนม โรงงานทำชีส|Steroid ใน A&P 20
+LH>Theca cell|สั่ง|สร้าง androgen
+Androgen>Estrogen|aromatase|granulosa cell โดย FSH
+Letrozole x>Aromatase|ปิด|มะเร็งเต้านม กระตุ้นไข่ตก
+4|ตั้งครรภ์|hCG พยุง corpus luteum ไม่ให้ห้องถูกรื้อ|แขกโทรมาบอกว่าถึงแล้ว อย่าเพิ่งรื้อห้อง|IgG ข้ามรกในวิชา Immuno
+Fertilization>ฝังตัว|วันที่ 6–7|พบกันที่ ampulla
+Syncytiotrophoblast>hCG|หลั่ง|ชุดตรวจครรภ์หาตัวนี้
+hCG>Corpus luteum|พยุง|ราว 8–10 สัปดาห์ รกทำเอง
+5|คลอดและให้นม|Prolactin สร้าง oxytocin ปล่อย|โรงงานนม กับคนเปิดก๊อก|Pituitary ใน A&P 21
+Prolactin>น้ำนม|สร้าง|produce
+Oxytocin>มดลูกบีบ · น้ำนมพุ่ง|out|
+Prolactin x>GnRH|กด|ให้นมจึงมักไม่มีประจำเดือน
+6|ยาคุมและวัยทอง|ยาคุมกด LH surge วัยทองไม่มีเบรก FSH|หลอกสมองว่าแขกมาแล้ว|Warfarin และยาในครรภ์
+Estrogen + progestin x>LH surge|กด|ไข่ไม่ตก มูกข้น
+Estrogen ต่ำ>FSH สูง|ไม่มีเบรก|วัยทอง
+Estrogen ต่ำ>กระดูกบาง|เสีย|และร้อนวูบวาบ
+~1 Estrogen ปูห้อง progesterone ตกแต่ง|ใครสั่งไข่ตก?
+~2 Estrogen สูงนานจน LH surge|Estrogen มาจากไหน?
+~3 Theca ส่ง androgen ให้ granulosa|ถ้ามีแขกมาล่ะ?
+~4 hCG รักษาห้องไว้|แล้วคลอดล่ะ?
+~5 Oxytocin บีบ prolactin สร้างนม|ถ้าไม่อยากให้มีแขก?
+~6 ยาคุมกด LH surge|สรุป?
+!ทั้งบทคือเรื่อง <b>ห้องรอแขก</b> ที่ hormone สั่งปู รักษา หรือรื้อ

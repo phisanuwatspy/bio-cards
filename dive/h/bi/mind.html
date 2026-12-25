@@ -1,0 +1,1152 @@
+<!DOCTYPE html>
+<html lang="th">
+<head><script>(function(){try{var P=Storage.prototype,L=window.localStorage;if(P.__dive)return;P.__dive=1;["getItem","setItem","removeItem"].forEach(function(m){var o=P[m];P[m]=function(k,v){if(this===L)k="dive:"+k;return m==="setItem"?o.call(this,k,v):o.call(this,k)}})}catch(e){}})()</script>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Mind map</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Thai+Looped:wght@400;500;600;700&display=swap">
+<style>
+:root{--bg:#F7F2EA;--surface:#FFFDF9;--ink:#2A2420;--muted:#6E6258;--line:#E7DED2;--soft:#F0E8DC;--brand:#9E4B26;--a:#9E4B26;
+  --ff:"IBM Plex Sans Thai Looped","IBM Plex Sans Thai",-apple-system,BlinkMacSystemFont,sans-serif}
+*{box-sizing:border-box}
+html,body{margin:0;height:100%;background:var(--bg);color:var(--ink);font:15px/1.5 var(--ff);-webkit-text-size-adjust:100%;-webkit-tap-highlight-color:transparent}
+.app{display:grid;grid-template-rows:auto 1fr;height:100%}
+.top{display:flex;flex-wrap:wrap;align-items:center;gap:8px;padding:10px 14px;border-bottom:1px solid var(--line);background:var(--surface)}
+.ttl{display:flex;flex-direction:column;margin-right:auto;min-width:0}
+.ttl small{font-size:12px;color:var(--muted);letter-spacing:.02em}
+.ttl b{font-size:17px;line-height:1.25;color:var(--a)}
+.seg{display:inline-flex;background:var(--soft);border-radius:12px;padding:3px}
+.seg button,.btn{all:unset;cursor:pointer;font:500 13.5px/1 var(--ff);padding:8px 12px;border-radius:9px;color:var(--muted);white-space:nowrap}
+.seg button[aria-pressed="true"]{background:var(--surface);color:var(--ink);box-shadow:0 1px 3px rgba(42,36,32,.14)}
+.btn{background:var(--surface);border:1px solid var(--line);color:var(--ink)}
+.btn[aria-pressed="true"]{background:color-mix(in srgb,var(--a) 10%,#fff);border-color:var(--a);color:var(--a)}
+.leaf.hid rect{fill:color-mix(in srgb,var(--a) 4%,#fff);stroke-dasharray:5 4}
+.btn:focus-visible,.seg button:focus-visible{outline:2px solid var(--a);outline-offset:2px}
+.tools{display:flex;gap:6px;flex-wrap:wrap}
+.wrap{position:relative;overflow:auto;-webkit-overflow-scrolling:touch;touch-action:pan-x pan-y;display:grid}
+body.outline .wrap{display:block}
+svg{display:block;margin:auto}
+.ed{fill:none;stroke-width:2.4;stroke-linecap:round;opacity:.55}
+.nd{cursor:pointer}
+.nd rect{stroke-width:1.5}
+.nd text{font-family:var(--ff);dominant-baseline:middle}
+.nd:focus{outline:none}.nd:focus-visible rect{stroke-width:3}
+.nd.sel rect{stroke-width:3}
+.leaf rect{fill:#fff}
+.ed.lf{opacity:.4}
+.grp text{letter-spacing:.01em}
+.panel .nt{font-size:14px;color:var(--muted)}
+.tog{font:700 13px var(--ff)}
+.hint{position:fixed;left:12px;bottom:12px;transition:opacity .4s;font-size:12px;color:var(--muted);background:rgba(255,255,255,.85);padding:4px 10px;border-radius:8px;pointer-events:none}
+.panel{position:fixed;right:14px;bottom:14px;width:min(380px,calc(100vw - 28px));max-height:min(60vh,520px);overflow:auto;background:var(--surface);border:1px solid var(--line);border-radius:18px;box-shadow:0 18px 40px -20px rgba(42,36,32,.45);padding:16px 18px 14px;z-index:10}
+.panel[hidden]{display:none}
+.panel .k{font-size:12px;font-weight:600;letter-spacing:.04em;color:var(--pc,var(--a))}
+.panel h3{margin:2px 0 6px;font-size:18px;line-height:1.35}
+.panel p{margin:0 0 8px;font-size:15px}
+.panel ul{margin:6px 0 8px;padding-left:18px}
+.panel li{margin:0 0 6px;font-size:14px}
+.panel .src{font-size:12.5px;color:var(--muted)}
+.panel .x{all:unset;cursor:pointer;position:absolute;top:10px;right:10px;width:30px;height:30px;display:grid;place-items:center;border-radius:9px;color:var(--muted);font-size:20px}
+.panel .go{all:unset;cursor:pointer;display:inline-block;margin-top:6px;padding:8px 12px;border-radius:10px;background:var(--pc,var(--a));color:#fff;font-weight:600;font-size:14px}
+
+/* outline view (phones) */
+.ol{display:none;padding:14px 12px 90px;max-width:720px;margin:0 auto;width:100%}
+body.outline .ol{display:block}body.outline svg{display:none}body.outline #bOut,body.outline #bIn,body.outline #bFit{display:none}
+.ol-root{background:var(--a);color:#fff;border-radius:18px;padding:14px 16px;margin-bottom:12px}
+.ol-root b{display:block;font-size:19px;line-height:1.3}.ol-root small{font-size:12.5px;opacity:.85}
+.ol-br{background:var(--surface);border:1px solid var(--line);border-left:4px solid var(--bc);border-radius:14px;margin:0 0 10px;overflow:hidden}
+.ol-bh{all:unset;box-sizing:border-box;display:flex;align-items:center;gap:10px;width:100%;padding:12px 14px;cursor:pointer;font-weight:700;font-size:16px;color:var(--bc)}
+.ol-bh span{flex:1;min-width:0}
+.ol-bh i{font-style:normal;font-size:12.5px;font-weight:700;color:#fff;background:var(--bc);border-radius:99px;min-width:24px;height:24px;display:grid;place-items:center;padding:0 7px}
+.ol-bh:focus-visible{outline:2px solid var(--bc);outline-offset:-2px}
+.ol-bd{padding:0 14px 12px}
+.ol-gp{margin:6px 0 10px;padding-left:12px;border-left:2px solid color-mix(in srgb,var(--bc) 30%,transparent)}
+.ol-gt{font-size:13px;font-weight:700;letter-spacing:.02em;color:var(--bc);margin:0 0 4px}
+.ol-lf{display:block;padding:7px 0;border-top:1px dashed var(--line);font-size:15px;line-height:1.5;cursor:default}
+.ol-lf:first-of-type{border-top:0}
+.ol-lf b{font-weight:700;color:var(--ink);margin-right:8px}
+.ol-lf .f{color:#4A3F37}
+.ol-lf .n{display:block;font-size:13px;color:var(--muted)}
+body.blank .ol-lf:not(.open) .f{color:transparent;background:color-mix(in srgb,var(--bc) 14%,transparent);border-radius:6px;cursor:pointer}
+body.blank .ol-lf{cursor:pointer}
+.ol-go{all:unset;cursor:pointer;display:inline-block;margin-top:6px;padding:7px 12px;border-radius:10px;background:var(--bc);color:#fff;font-weight:600;font-size:14px}
+@media (max-width:640px){
+  .top{padding:8px 10px}.ttl b{font-size:15.5px}
+  .seg button,.btn{padding:7px 10px;font-size:13px}
+  .panel{left:10px;right:10px;width:auto;bottom:10px;max-height:52vh}
+}
+</style>
+</head>
+<body>
+<div class="app">
+  <div class="top">
+    <div class="ttl"><small id="kick">MIND MAP</small><b id="ttl">Mind map</b></div>
+    <div class="seg" role="group" aria-label="ขอบเขต"><button type="button" id="vCh" aria-pressed="true">บทนี้</button><button type="button" id="vAll" aria-pressed="false">รวม 7 บท</button></div>
+    <div class="tools">
+      <button type="button" class="btn" id="bBlank" aria-pressed="false">Blank-Sheet</button>
+      <button type="button" class="btn" id="bNote" aria-pressed="false">แสดงหมายเหตุ</button>
+      <button type="button" class="btn" id="bAll">กางทั้งหมด</button>
+      <button type="button" class="btn" id="bOut" aria-label="ซูมออก">−</button>
+      <button type="button" class="btn" id="bFit">พอดีจอ</button>
+      <button type="button" class="btn" id="bIn" aria-label="ซูมเข้า">+</button>
+    </div>
+  </div>
+  <div class="wrap" id="wrap"><div class="ol" id="ol"></div><svg id="svg" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Mind map"></svg><div class="hint" id="hint">แตะกิ่งเพื่อกาง/หุบ · แตะคำเพื่อดูคำอธิบาย</div></div>
+</div>
+<div class="panel" id="panel" hidden role="dialog" aria-live="polite"><button class="x" id="px" aria-label="ปิด">×</button><div id="pb"></div></div>
+<script>/* Mind map data · Bio 07–13 · v4: 3 levels
+   MM.sNN = {root, b:[[topic, slideRef, [[group, [[term, fact, note?], …]], …]], …]}
+   Covers every point the chapter's exam bank asks. */
+window.MM=window.MM||{};
+
+MM.s07={root:"Cell Respiration",b:[
+["ATP & coenzyme","",[
+ ["ATP",[
+  ["โครงสร้าง","adenine + ribose + phosphate 3 หมู่"],
+  ["พันธะพลังงานสูง","phosphoanhydride bond"],
+  ["ATP → ADP + Pᵢ","ปล่อย 7.3 kcal/mol = 31 kJ/mol"],
+  ["ADP สูง","การหายใจเร็วขึ้น · ATP สูง → ช้าลง"]]],
+ ["Coenzyme ขน e⁻",[
+  ["NAD⁺","จาก vitamin B₃ (niacin) · รับ e⁻ → NADH + H⁺"],
+  ["FAD","จาก vitamin B₂ (riboflavin) · รับ e⁻ → FADH₂"],
+  ["FADH₂ ให้ ATP น้อยกว่า","เข้า ETC ที่ Complex II จึงปั๊ม H⁺ น้อยกว่า"]]]]],
+["ภาพรวม","",[
+ ["สมการ",[
+  ["Glucose + 6O₂","→ 6CO₂ + 6H₂O + ATP (cellular respiration)"]]],
+ ["เกิดที่ไหน",[
+  ["Glycolysis","cytoplasm · ทำได้แม้ไม่มี O₂"],
+  ["Pyruvate oxidation · Krebs","mitochondrial matrix"],
+  ["ETC","inner mitochondrial membrane"],
+  ["Cristae","เพิ่มพื้นที่ผิวให้ ETC และ ATP synthase"]]],
+ ["ประยุกต์",[
+  ["ETC บกพร่อง","lactate ในเลือดสูง เพราะพึ่ง glycolysis + การหมัก"]]]]],
+["Glycolysis","",[
+ ["ผลรวม",[
+  ["Glucose (6C)","→ 2 pyruvate (3C)"],
+  ["ATP","ลงทุน 2 ได้ 4 → สุทธิ 2"],
+  ["NADH","2 · เกิดที่ G3P → 1,3-DPG"],
+  ["ชื่ออื่น","EMP pathway · 10 ปฏิกิริยา"]]],
+ ["Enzyme สำคัญ",[
+  ["Hexokinase","glucose → glucose-6-phosphate"],
+  ["PFK","จุดควบคุมหลัก (rate-limiting)"],
+  ["Aldolase","ตัด F-1,6-diP → G3P + DHAP"],
+  ["Triosephosphate isomerase","DHAP → G3P"],
+  ["Enolase","2-PG → PEP (ดึง H₂O ออก)"]]],
+ ["สร้าง ATP",[
+  ["Substrate-level phosphorylation","phosphoglycerate kinase · pyruvate kinase"],
+  ["Pyruvate kinase","PEP + ADP → pyruvate + ATP"]]],
+ ["ประยุกต์",[
+  ["RBC","ไม่มี mitochondria · ใช้ glycolysis แล้วได้ lactate"]]]]],
+["Pyruvate → Acetyl-CoA","",[
+ ["ปฏิกิริยา",[
+  ["Enzyme","pyruvate dehydrogenase complex · ต้องใช้ B₁"],
+  ["ต่อ pyruvate 1","NADH 1 + CO₂ 1 · ATP 0"],
+  ["ต่อ glucose 1","NADH 2 · CO₂ 2"],
+  ["Acetyl group","2 carbon · เกิดใน matrix"]]],
+ ["ประยุกต์",[
+  ["ขาด thiamine (B₁)","pyruvate และ lactate สะสม"],
+  ["CO₂ 6 ตัวมาจาก","pyruvate oxidation 2 + Krebs 4"]]]]],
+["Krebs cycle","",[
+ ["ลำดับสาร",[
+  ["Acetyl-CoA + oxaloacetate","→ citrate (6C) ปฏิกิริยาแรก"],
+  ["α-ketoglutarate","สาร 5C"],
+  ["Succinyl-CoA → succinate","ได้ GTP"],
+  ["Succinate → fumarate","ได้ FADH₂"],
+  ["Fumarate → malate","fumarase เติม H₂O"],
+  ["ขั้นสุดท้าย","→ oxaloacetate + NADH"]]],
+ ["ผลผลิต",[
+  ["ต่อ 1 รอบ","3 NADH · 1 FADH₂ · 1 GTP · 2 CO₂"],
+  ["ต่อ glucose","2 รอบ → NADH 6 · CO₂ 4"],
+  ["CO₂ ออก 2 ขั้น","isocitrate → α-KG → succinyl-CoA"]]],
+ ["ชื่อ",[
+  ["Citric acid cycle","เกิดใน matrix"]]]]],
+["ETC & chemiosmosis","",[
+ ["ส่ง e⁻",[
+  ["NADH","เข้าที่ Complex I"],
+  ["FADH₂","เข้าที่ Complex II (ไม่ปั๊ม H⁺)"],
+  ["Mobile carrier","coenzyme Q · cytochrome c"],
+  ["O₂","final electron acceptor → H₂O"]]],
+ ["สร้าง ATP",[
+  ["ปั๊ม H⁺","ไป intermembrane space · NADH 1 = 10 H⁺"],
+  ["ATP synthase","4 H⁺ ไหลกลับ = 1 ATP"],
+  ["Chemiosmosis","ใช้ H⁺ gradient ขับ ATP synthase"],
+  ["Oxidative phosphorylation","ATP จาก ETC + ATP synthase"]]],
+ ["ถ้าถูกขัด",[
+  ["ไม่มี O₂","ETC หยุด → NAD⁺ หมด → Krebs หยุด"],
+  ["Cyanide","ยับยั้ง Complex IV · ใช้ O₂ ไม่ได้"],
+  ["DNP (uncoupler)","H⁺ รั่ว → ATP น้อย ตัวร้อนจัด"],
+  ["Oligomycin","ยับยั้ง ATP synthase · H⁺ ค้าง ETC ช้า"]]]]],
+["นับ ATP","",[
+ ["ค่าต่อตัวขน",[
+  ["ตำราเดิม","NADH = 3 · FADH₂ = 2"],
+  ["Campbell","NADH = 2.5 · FADH₂ = 1.5"],
+  ["NADH 10 + FADH₂ 2","→ 28 ATP (Campbell)"]]],
+ ["รวมต่อ glucose",[
+  ["ตับ (malate–aspartate)","38 ตำราเดิม · 32 Campbell"],
+  ["Skeletal muscle (glycerol phosphate)","36 ตำราเดิม · 30 Campbell"],
+  ["เทียบการหมัก","มากกว่า 15–19 เท่า"]]],
+ ["Shuttle",[
+  ["ทำไมต้องใช้","inner membrane ไม่ให้ NADH ผ่าน"],
+  ["Malate–aspartate","หัวใจ ตับ ไต"],
+  ["Glycerol phosphate","กล้ามเนื้อลาย สมอง"]]]]],
+["Fermentation","",[
+ ["หลักการ",[
+  ["จุดประสงค์","คืน NAD⁺ ให้ glycolysis ทำต่อ"],
+  ["ATP","2 ต่อ glucose"]]],
+ ["2 แบบ",[
+  ["Lactic acid","pyruvate → lactate (LDH)"],
+  ["Alcohol (ยีสต์)","→ ethanol + CO₂ · ผ่าน acetaldehyde"]]],
+ ["ในชีวิตจริง",[
+  ["วิ่งเต็มแรงแล้วล้า","O₂ ไม่พอ → lactate · ATP น้อย"],
+  ["โยเกิร์ต","lactic acid → pH ลด เปรี้ยว ข้น"],
+  ["ขนมปังฟู","CO₂ จาก alcoholic fermentation"]]]]],
+["สารอาหารอื่น","",[
+ ["ไขมัน",[
+  ["Fatty acid","β-oxidation → Acetyl-CoA (อดอาหารใช้ทางนี้)"],
+  ["Glycerol","เข้า glycolysis"],
+  ["ให้พลังงานมากกว่า","พันธะ C–H มาก ได้ NADH/FADH₂ มาก"]]],
+ ["โปรตีน",[
+  ["Amino acid","ดึง NH₃ ออกก่อน"],
+  ["Alanine","→ pyruvate"],
+  ["Glutamate","→ α-ketoglutarate"]]]]],
+["Probiotic","",[
+ ["นิยาม",[
+  ["Probiotic","จุลินทรีย์มีชีวิตที่มีประโยชน์"],
+  ["Prebiotic","ใยอาหารที่เป็นอาหารของ probiotic"],
+  ["Synbiotic","probiotic + prebiotic"]]],
+ ["ใช้จริง",[
+  ["ตัวอย่างเชื้อ","Lactobacillus · Bifidobacterium · S. boulardii"],
+  ["หลังกินยาปฏิชีวนะ","ช่วยฟื้นสมดุลจุลินทรีย์ในลำไส้"]]]]]]};
+
+MM.s08={root:"Nucleic Acid",b:[
+["Nucleotide","",[
+ ["ส่วนประกอบ",[
+  ["Nucleotide","phosphate + pentose sugar + base"],
+  ["Nucleoside","sugar + base (ไม่มี phosphate)"],
+  ["Base ต่อที่","carbon 1′ ของน้ำตาล"],
+  ["DNA vs RNA","ต่างที่ carbon 2′: H (deoxyribose) · OH (ribose)"]]],
+ ["Base",[
+  ["Purine","A · G (2 วงแหวน)"],
+  ["Pyrimidine","C · T · U (1 วงแหวน)"]]],
+ ["RNA และตำแหน่ง",[
+  ["RNA 3 ชนิด","mRNA · tRNA · rRNA"],
+  ["DNA พบที่","nucleus · mitochondria · chloroplast (ไม่พบที่ ribosome)"],
+  ["ปริมาณ DNA","เซลล์ร่างกายสปีชีส์เดียวกันเท่ากัน"],
+  ["Acyclovir","ยาต้านไวรัสโครงสร้างคล้าย nucleoside"]]]]],
+["Double helix","",[
+ ["โครงสร้าง",[
+  ["Watson & Crick","ใช้ข้อมูล Chargaff · Franklin · Wilkins"],
+  ["2 สาย","antiparallel (5′→3′ คู่ 3′←5′)"],
+  ["Backbone","deoxyribose + phosphate (phosphodiester)"],
+  ["ระหว่างสาย","H-bond: A = T 2 พันธะ · G ≡ C 3 พันธะ"],
+  ["Purine คู่ pyrimidine","เกลียวกว้างคงที่"]]],
+ ["ตัวเลข",[
+  ["B-DNA","10 คู่เบส = 3.4 nm"],
+  ["34 nm","100 คู่เบส · 200 คู่ = 68 nm"],
+  ["A–T 6 + G–C 4","H-bond 24 พันธะ"]]],
+ ["รูปแบบและการแยกสาย",[
+  ["Z-form","เกลือเข้มข้นสูง หรือ methylation"],
+  ["G–C มาก","แยกสายยาก"],
+  ["Cisplatin","เชื่อมเบสจนแยกสายไม่ได้"],
+  ["คู่สมของ 5′-ATGCCA-3′","3′-TACGGT-5′"]]]]],
+["ใครค้นพบ","",[
+ ["ลำดับเวลา",[
+  ["Miescher","แยกสารจาก nucleus ได้คนแรก (nuclein)"],
+  ["ลำดับการค้นพบ","Miescher → Griffith → Avery → Watson & Crick"]]],
+ ["Griffith",[
+  ["R strain มีชีวิต + S strain ตาย","หนูตาย · พบ S มีชีวิต"],
+  ["Transformation","รับ DNA ภายนอก → แสดงลักษณะใหม่"]]],
+ ["พิสูจน์ว่า DNA คือสารพันธุกรรม",[
+  ["Avery, MacLeod & McCarty (1944)","DNA ทำให้เกิด transformation · ใส่ DNase แล้วไม่เกิด"],
+  ["Hershey & Chase","phage ติด ³²P / ³⁵S · ³⁵S อยู่ใน supernatant"],
+  ["Hämmerling","สาหร่าย Acetabularia · ข้อมูลอยู่ใน nucleus"]]],
+ ["Chargaff",[
+  ["กฎ","A = T · G = C · (A + G) ÷ (T + C) = 1"],
+  ["A 30%","→ G 20%"],
+  ["T 22%","→ G 28%"]]]]],
+["DNA replication","",[
+ ["หลักการ",[
+  ["Semiconservative","สายเก่า 1 + สายใหม่ 1"],
+  ["Meselson–Stahl","¹⁵N → ¹⁴N รุ่น 1 เป็น hybrid"],
+  ["จำลอง 3 รอบ","ได้ 8 โมเลกุล"]]],
+ ["Enzyme ตามลำดับ",[
+  ["Topoisomerase","คลายปมด้านหน้าจุดแยก"],
+  ["Helicase","สลาย H-bond แยกสาย (ใช้ ATP)"],
+  ["SSB","กันสายเดี่ยวกลับมาจับคู่"],
+  ["Primase","วาง RNA primer"],
+  ["DNA polymerase","ต่อปลาย 3′ · สร้าง 5′→3′ · ตรวจแก้เบสผิด"],
+  ["DNA ligase","เชื่อม Okazaki fragment"]]],
+ ["สองสาย",[
+  ["Leading strand","สร้างต่อเนื่องเข้าหาจุดแยก"],
+  ["Lagging strand","Okazaki fragment · ทิศออกจากจุดแยก"]]],
+ ["ประยุกต์",[
+  ["AZT","ไม่มี 3′-OH ต่อสายไม่ได้ ยับยั้ง HIV"],
+  ["PCR","ใช้หลักการจำลอง DNA"]]]]],
+["Transcription","",[
+ ["กระบวนการ",[
+  ["DNA → mRNA","ใน nucleus · RNA polymerase"],
+  ["ทิศ","อ่าน template 3′→5′ · สร้าง 5′→3′"],
+  ["A บน DNA","→ U บน mRNA"],
+  ["3′-GCATTA-5′","→ 5′-CGUAAU-3′"]]],
+ ["RNA",[
+  ["mRNA","นำรหัสจาก DNA ไป ribosome"],
+  ["tRNA","ยาว 70–90 nucleotide"],
+  ["rRNA","+ protein = ribosome"]]],
+ ["ยาและพิษ",[
+  ["Rifampicin","จับ RNA polymerase ของแบคทีเรีย"],
+  ["α-amanitin (Amanita)","ยับยั้ง RNA polymerase II → ตับพัง"]]]]],
+["Translation","",[
+ ["รหัส",[
+  ["Codon","3 เบสบน mRNA = 1 amino acid"],
+  ["Start","AUG = Met"],
+  ["Stop","UAA · UAG · UGA (UGG ไม่ใช่)"],
+  ["หยุดเพราะ","ไม่มี tRNA ที่ anticodon คู่กัน"]]],
+ ["Ribosome",[
+  ["ที่เกิด","ribosome ใน cytoplasm"],
+  ["A site","รับ tRNA ใหม่"],
+  ["P site","ถือสาย peptide"],
+  ["E site","ปล่อย tRNA ว่าง"]]],
+ ["คำนวณและประยุกต์",[
+  ["Amino acid 100 ตัว","coding mRNA รวม stop = 303 nt"],
+  ["One gene one polypeptide","1 ยีน → 1 polypeptide"],
+  ["Tetracycline","ออกฤทธิ์ที่ ribosome ของแบคทีเรีย"],
+  ["วัคซีน mRNA","เซลล์แปลรหัสเป็นโปรตีน spike"]]]]],
+["ฝึกถอดรหัส","",[
+ ["วิธีแปลง",[
+  ["Template 3′ TAC","→ mRNA 5′ AUG → Met"],
+  ["Anticodon","เหมือน template แต่ T → U (AUG → UAC)"],
+  ["Codon GCU","anticodon CGA · template CGA"]]],
+ ["โจทย์ตัวอย่าง",[
+  ["3′ TAC TCG ACC TAA GCC 5′","Met–Ser–Trp–Ile–Arg"]]],
+ ["Mutation",[
+  ["Nonsense","UAC (Tyr) → UAA โปรตีนสั้นลง"],
+  ["Sickle cell","เบสเปลี่ยน 1 ตัว glutamate → valine"],
+  ["Frameshift","เบสหาย 1 ตัว เสียหายมากที่สุด"]]]]]]};
+
+MM.s09={root:"Gene Expression & Chromosome",b:[
+["Gene regulation","หน้า 3, 5",[
+ ["นิยาม",[
+  ["คุมการแสดงออกของ gene","ปริมาณและเวลาที่สร้าง RNA/protein"]]],
+ ["Prokaryote vs eukaryote",[
+  ["Prokaryote","คุมที่ transcription · lac, trp operon"],
+  ["Eukaryote","คุมหลายด่าน เพราะเซลล์แต่ละชนิดใช้ gene ต่างกัน"],
+  ["ลำดับด่าน","chromatin → transcription → RNA processing → transport → translation"],
+  ["RNA processing","ด่านเด่นของ eukaryote"]]],
+ ["ตัวอย่าง",[
+  ["เซลล์ตับ vs เซลล์ประสาท","DNA เหมือนกัน เปิด gene คนละชุด"],
+  ["Insulin gene","มีทุกเซลล์ · สร้างเฉพาะ β-cell"]]]]],
+["Enzyme synthesis","หน้า 4, 5",[
+ ["3 แบบ",[
+  ["Constitutive","สร้างตลอด เช่น enzyme ใน glycolysis, Krebs"],
+  ["Inducible","ปกติปิด เปิดเมื่อมี inducer เช่น β-galactosidase"],
+  ["Repressible","ปกติเปิด ปิดเมื่อผลผลิตมาก เช่น tryptophan"]]],
+ ["ตัวควบคุม",[
+  ["Inducer","กระตุ้นการสร้าง enzyme"],
+  ["Repressor","ยับยั้งการสร้าง enzyme"],
+  ["Corepressor","end product เช่น tryptophan"],
+  ["ระดับที่คุม","ทั้ง transcription และ translation"]]],
+ ["ประยุกต์",[
+  ["Rifampicin","เหนี่ยวนำ CYP450 → ยาคุมถูกทำลายเร็ว"]]]]],
+["Operon model","หน้า 6, 7",[
+ ["ที่มา",[
+  ["Jacob & Monod","ศึกษา lactose ใน E. coli"]]],
+ ["ส่วนประกอบ",[
+  ["Regulator gene","สร้าง repressor"],
+  ["Promoter","RNA polymerase จับ"],
+  ["Operator","repressor จับ"],
+  ["Structural genes","lacZ · lacY · lacA"]]],
+ ["2 แบบการควบคุม",[
+  ["Negative","repressor (เบรก)"],
+  ["Positive","CAP-cAMP เมื่อ glucose ขาด (คันเร่ง)"]]]]],
+["Lac operon","หน้า 8–14",[
+ ["Structural genes",[
+  ["lacZ","β-galactosidase"],
+  ["lacY","permease"],
+  ["lacA","transacetylase"]]],
+ ["เปิด–ปิด",[
+  ["ไม่มี lactose","repressor จับ operator → ปิด"],
+  ["มี lactose","allolactose ดึง repressor ออก → เปิด"],
+  ["Glucose ต่ำ","cAMP สูง → CAP-cAMP complex ช่วย RNA pol"],
+  ["Glucose สูง + lactose","ถอดรหัสน้อยมาก (catabolite repression)"],
+  ["Glucose ต่ำ + lactose","ถอดรหัสสูงมาก"]]],
+ ["Mutation",[
+  ["Operator เสีย","สร้างตลอดแม้ไม่มี lactose"],
+  ["Repressor จับ allolactose ไม่ได้","ปิดตลอด"],
+  ["lacZ เสีย","ยังสร้าง permease ได้"]]],
+ ["ประยุกต์",[
+  ["IPTG","inducer ที่แบคทีเรียย่อยไม่ได้"],
+  ["ผลิต insulin หลัง lac promoter","เติมสารคล้าย lactose เพื่อเปิด"]]]]],
+["Chromatin packing","หน้า 15–17",[
+ ["พื้นฐาน",[
+  ["Gene","ช่วงของ DNA ที่กำหนดลักษณะ"],
+  ["Prokaryote","circular DNA ชุดเดียว ไม่มี nucleus"]]],
+ ["ขั้นการขด",[
+  ["Nucleosome","DNA พัน histone · beads on a string 10 nm"],
+  ["30-nm fiber","nucleosome พับซ้อนแน่นขึ้น"],
+  ["Looped domains","→ metaphase chromosome (แน่นที่สุด)"]]],
+ ["ผลต่อการแสดงออก",[
+  ["Heterochromatin","อัดแน่น gene แสดงออกลดลง"],
+  ["HDAC inhibitor","chromatin คลาย gene ต้านมะเร็งกลับมาทำงาน"]]]]],
+["Centromere","หน้า 18",[
+ ["4 ชนิด (ตามตำแหน่ง centromere)",[
+  ["Metacentric","กลาง แขนเท่ากัน · anaphase เป็นรูปตัว V"],
+  ["Submetacentric","ค่อนไปทางปลาย แขนไม่เท่ากัน"],
+  ["Acrocentric","ใกล้ปลาย short arm เล็ก · คู่ที่ 21"],
+  ["Telocentric","ที่ปลายสุด แขนเดียว"]]]]],
+["Sex determination","หน้า 19–20",[
+ ["ระบบต่างๆ",[
+  ["XY","คน · Y (gene SRY) กำหนดเพศชาย"],
+  ["X ต่อ autosome","Drosophila (แมลงหวี่)"],
+  ["XO","ตั๊กแตน · ตัวผู้ X เดียว"],
+  ["ZW","สัตว์ปีก สัตว์เลื้อยคลาน ผีเสื้อ · ไก่ตัวเมีย ZW"],
+  ["Haploid","ผึ้งตัวผู้ (drone) จากไข่ไม่ผสม เป็น n"]]],
+ ["ในคน",[
+  ["XXY","ชาย"],
+  ["XO","หญิง"],
+  ["46,XX แต่เป็นชาย","SRY ย้ายมาอยู่บน X"]]],
+ ["ใครกำหนดเพศลูก",[
+  ["คน","พ่อ (อสุจิ 22+X หรือ 22+Y)"],
+  ["ไก่","แม่ เพราะแม่เป็น ZW"]]]]],
+["Human chromosome","หน้า 21–24",[
+ ["จำนวน",[
+  ["46 แท่ง","autosome 22 คู่ + sex chromosome 1 คู่"],
+  ["Karyotype","จัด 7 กลุ่ม A–G"]]],
+ ["ขั้นทำ karyotype",[
+  ["Lymphocyte","เซลล์จากการเจาะเลือด"],
+  ["Colchicine","ทำลาย spindle ค้างที่ metaphase"],
+  ["สารละลายเจือจาง","เซลล์พอง chromosome กระจาย"],
+  ["Giemsa","ย้อมเห็นแถบขวาง"]]],
+ ["อ่าน karyotype",[
+  ["44 autosome + X","45,X · Turner"]]]]],
+["Abnormalities","หน้า 25–33",[
+ ["Autosome",[
+  ["Down","trisomy 21 · หน้าแบน ลิ้นโต หางตาชี้ขึ้น"],
+  ["Patau","trisomy 13 · ปากแหว่ง นิ้วเกิน"],
+  ["Edwards","trisomy 18 · ข้อมือข้อเท้าบิด คางสั้น"],
+  ["Cri-du-chat","5p− · ร้องเสียงแมว ศีรษะเล็ก"]]],
+ ["Sex chromosome",[
+  ["Klinefelter syndrome","47,XXY · ชาย สูง อัณฑะเล็ก มีบุตรยาก"],
+  ["Turner","45,X · หญิง เตี้ย คอเป็นแผง"],
+  ["Triple X","47,XXX · มีบุตรได้"],
+  ["XYY","ชาย สูงกว่าปกติ"]]],
+ ["กลไก",[
+  ["Nondisjunction ใน Meiosis I","ผิดทั้ง 4 เซลล์: n+1 สอง · n−1 สอง"],
+  ["Inversion","ABCDEFG → ADCBEFG"],
+  ["Balanced translocation 14/21","พ่อแม่ปกติ ลูกเป็น Down ได้"],
+  ["แม่อายุมาก","เสี่ยง trisomy 21 สูงขึ้น"]]]]]]};
+
+MM.s10={root:"Gene Disorders",b:[
+["Law 1 · Segregation","",[
+ ["หลักการ",[
+  ["Mendel","ยีนอยู่เป็นคู่ แยกเข้า gamete เซลล์ละ 1"],
+  ["Ss","gamete S ½ · s ½"],
+  ["Genotype","homozygous SS, ss · heterozygous Ss"]]],
+ ["อัตราส่วน",[
+  ["SS × ss","F1 Ss ทั้งหมด · round seed"],
+  ["Ss × Ss","phenotypic ratio 3 : 1 · genotypic 1 : 2 : 1"],
+  ["Test cross ได้ 1 : 1","ต้นนั้นเป็น heterozygous"],
+  ["Tall 787 : short 277","≈ 3 : 1"]]],
+ ["Probability",[
+  ["ลูกลักษณะเด่นจาก Aa × Aa","heterozygous 2/3"],
+  ["Rr × Rr → rr (wrinkled)","1/4"],
+  ["Yy × yy → yy (green)","1/2"]]],
+ ["Variation",[
+  ["Continuous","ความสูง"],
+  ["Discontinuous","ห่อลิ้น ลักยิ้ม หมู่เลือด ABO"]]]]],
+["Law 2 · Independent assortment","",[
+ ["หลักการ",[
+  ["ยีนต่างคู่","รวมกลุ่มอย่างอิสระ"],
+  ["TtYy","gamete 4 แบบ (2ⁿ)"]]],
+ ["อัตราส่วนและ probability",[
+  ["TtYy × TtYy","9 : 3 : 3 : 1"],
+  ["ttyy (short, green seed)","1/16 · ด้อยทั้งคู่ใน AaBb × AaBb ก็ 1/16"],
+  ["Tall, green","3/16"],
+  ["TtYy × ttyy (AaBb × aabb)","1 : 1 : 1 : 1"],
+  ["RrYy × RRYy → RrYy","1/4"],
+  ["TTRRFf × TTRrff → ff","50%"]]]]],
+["Multiple alleles","",[
+ ["ABO blood group",[
+  ["Allele","Iᴬ = Iᴮ > i · group O = ii"],
+  ["ตำแหน่งยีน","chromosome 9"],
+  ["Iᴬi × Iᴮi","A, B, AB, O อย่างละ 1/4"],
+  ["AB × O","ลูก A หรือ B เท่านั้น"],
+  ["ลูก AB แม่ A","พ่อหมู่ O เป็นไปไม่ได้"],
+  ["ผู้ป่วยหมู่ O","รับเลือดหมู่ O เท่านั้น"]]],
+ ["Rabbit coat color",[
+  ["ลำดับข่ม","C > cᶜʰ > cʰ (Himalayan) > c (albino)"]]]]],
+["Autosomal recessive","",[
+ ["รูปแบบ",[
+  ["Aa × Aa (carrier × carrier)","affected 1/4 · carrier 1/2 ทุกครรภ์"],
+  ["Aa × aa","affected 1/2 · ลูกชายและ affected 1/4"]]],
+ ["โรค",[
+  ["Thalassemia","α: chromosome 16 · β: 11 · anemia, jaundice, ตับม้ามโต"],
+  ["Sickle cell disease","HbAHbS = carrier (trait) · RBC แข็งอุด capillary"],
+  ["Albinism (OCA1)","ขาด enzyme tyrosinase"]]],
+ ["เทียบ dominant",[
+  ["Huntington","autosomal dominant · Hh × hh → 1/2"]]]]],
+["Rh incompatibility","",[
+ ["พันธุกรรม",[
+  ["ยีน Rh","chromosome 1"],
+  ["dd × Dd","ลูก Rh⁺ 1/2"]]],
+ ["ลำดับเหตุการณ์",[
+  ["ลูกคนแรก","ปลอดภัย แม่ยังไม่มี anti-D"],
+  ["ตอนคลอด","เลือดลูกรั่วเข้าแม่ → แม่สร้าง anti-D"],
+  ["ครรภ์ถัดไป","anti-D ผ่านรกทำลาย RBC ลูก"],
+  ["แม่ Rh⁺ ลูก Rh⁻","ไม่เสี่ยง"]]],
+ ["ป้องกัน",[
+  ["RhIG (Rh immunoglobulin)","anti-D สำเร็จรูป กำจัด RBC Rh⁺ ก่อนแม่รู้จัก"]]]]],
+["Sex-influenced","",[
+ ["ศีรษะล้าน",[
+  ["ยีนอยู่บน autosome","ต่างจาก X-linked"],
+  ["Bb","ชาย bald · หญิง not bald"],
+  ["กลไก","testosterone → DHT ที่ hair follicle"],
+  ["Bb × bb → ลูกชาย bald","1/4"]]],
+ ["ยา",[
+  ["Finasteride","ยับยั้ง 5α-reductase"]]]]],
+["X-linked recessive","",[
+ ["รูปแบบ",[
+  ["XʰY","affected · ชายมี X แท่งเดียว"],
+  ["แม่พาหะ × พ่อปกติ","ลูกชาย affected 1/2 · ลูกสาวพาหะ 1/2"],
+  ["พ่อเป็น × แม่ปกติ","ลูกสาวพาหะทุกคน · ลูกชายปกติ"],
+  ["แม่พาหะ × พ่อเป็น","ลูก affected 1/2"],
+  ["แม่เป็น (XʰXʰ)","ลูกชายเป็นทุกคน"],
+  ["พ่อเป็น × แม่ normal","ลูกเป็นโรค 0"]]],
+ ["โรค",[
+  ["Hemophilia A · B","ขาด Factor VIII · IX"],
+  ["Duchenne muscular dystrophy (DMD)","dystrophin gene"],
+  ["Color blindness","ตรวจด้วย Ishihara"],
+  ["XLI","ขาด steroid sulfatase"],
+  ["XLH","PHEX → FGF23 สูง → rickets"]]],
+ ["เทียบ dominant",[
+  ["X-linked dominant","พ่อเป็น → ลูกสาวเป็นทุกคน"]]]]],
+["G6PD deficiency","",[
+ ["กลไก",[
+  ["G6PD → NADPH","→ GSH ปกป้อง RBC จาก oxidant"],
+  ["พบในชายมากกว่า","ยีนอยู่บน X"]]],
+ ["Trigger",[
+  ["ยา","Primaquine · Sulfonamides · Chloroquine"],
+  ["อาหาร","ถั่วปากอ้า"],
+  ["ไม่ใช่ trigger","Amoxicillin"]]],
+ ["อาการ",[
+  ["Acute hemolysis","ปัสสาวะสีโค้ก ตัวเหลือง"]]]]],
+["Y-linked","",[
+ ["รูปแบบ",[
+  ["พ่อ → ลูกชายทุกคน","→ หลานชายในสายผู้ชาย"],
+  ["ลูกสาว","ไม่ได้รับ Y"],
+  ["Hairy ears","ตัวอย่าง Y-linked"]]]]],
+["Mitochondrial","",[
+ ["รูปแบบ",[
+  ["mtDNA","แม่ → ลูกทุกคน"],
+  ["พ่อเป็นโรค","ลูกทุกคน normal"],
+  ["ลูกชายของแม่ที่เป็น","เป็นโรค แต่ส่งต่อไม่ได้"],
+  ["ทำไมพ่อไม่ส่ง","mitochondria ของ sperm ถูกทำลาย"]]],
+ ["โรค",[
+  ["MELAS","encephalomyopathy · lactic acidosis · stroke-like"],
+  ["MERRF","myoclonic epilepsy + ragged red fibers"],
+  ["KSS","กล้ามเนื้อตา"],
+  ["อวัยวะที่กระทบ","CNS · skeletal muscle (มากกว่า 100 แบบ)"]]]]],
+["อ่าน pedigree","",[
+ ["ดูเบาะแส",[
+  ["แม่ → ลูกทุกคน พ่อไม่ส่ง","mitochondrial"],
+  ["พ่อแม่ปกติ ลูกเป็น ชายหญิงเท่ากัน","autosomal recessive"],
+  ["ชายเป็นมาก ผ่านแม่พาหะ","X-linked recessive"],
+  ["พ่อ → ลูกชายทุกคน","Y-linked"]]],
+ ["Pharmacogenetics",[
+  ["CYP2C19 poor metabolizer","clopidogrel ได้ผลน้อย"]]]]]]};
+
+MM.s11={root:"Mitosis & Cell Aging",b:[
+["DNA → Chromosome","สไลด์ 3–6",[
+ ["การขด",[
+  ["Prokaryote","DNA วงแหวน ไม่มี nucleus"],
+  ["Nucleosome","DNA พัน histone (ลูกปัด)"],
+  ["ลำดับ","DNA → nucleosome → chromatin fiber → chromosome"],
+  ["Centromere","จุดแคบสุดที่ sister chromatids ติดกัน"]]],
+ ["ชุด chromosome",[
+  ["Somatic cell","2n (diploid) · คน 46"],
+  ["Gamete","n · คน 23 (เช่น อสุจิ)"],
+  ["จำนวน","ชนิดเดียวกันเท่ากัน ต่างชนิดต่างกัน"]]],
+ ["ทำไมต้องแบ่งเซลล์",[
+  ["การสืบพันธุ์","ต้องอาศัยการแบ่งเซลล์"]]]]],
+["Cell cycle","สไลด์ 10–12",[
+ ["Interphase (นานที่สุด)",[
+  ["G1","เซลล์โต สร้างโปรตีน enzyme"],
+  ["S","จำลอง DNA"],
+  ["G2","ตรวจ DNA · จำลอง centrosome"],
+  ["G0","ไม่ได้รับสัญญาณให้แบ่ง (ตับกลับเข้าได้)"]]],
+ ["CDK–cyclin",[
+  ["CDK (cyclin-dependent kinase)","enzyme ตัวกระตุ้น · cyclin เปิดการทำงาน"],
+  ["G1","CDK4/6–cyclin D · CDK2–cyclin E"],
+  ["เข้า M","CDK1–cyclin B"]]],
+ ["Checkpoint",[
+  ["หน้าที่","ตรวจความพร้อมก่อนเข้าระยะถัดไป"],
+  ["CDK ทำงานเกิน","แบ่งไม่หยุด → มะเร็ง"],
+  ["ยับยั้ง CDK","เซลล์หยุดที่ checkpoint"],
+  ["DNA 2 เท่าของ G1","อยู่ระยะ G2 หรือ M"]]]]],
+["Mitosis","สไลด์ 13–21",[
+ ["ระยะต่างๆ",[
+  ["Prophase","nucleolus หาย · เห็น 2 sister chromatids"],
+  ["Prometaphase","nuclear envelope แตก · microtubule จับ kinetochore"],
+  ["Metaphase","เรียงกลางเซลล์ · ดึงจากขั้วตรงข้าม"],
+  ["Anaphase","sister chromatids แยก · B: ขั้วเคลื่อนห่าง"],
+  ["Telophase","daughter nuclei 2 อัน · spindle สลาย"]]],
+ ["Cytokinesis",[
+  ["เซลล์สัตว์","cleavage furrow"],
+  ["เซลล์พืช","cell plate"],
+  ["ไม่เกิด cytokinesis","1 เซลล์ 2 nucleus"]]],
+ ["นับ chromosome",[
+  ["Metaphase (คน)","46 chromosome · 92 chromatid"],
+  ["Anaphase (คน)","92 chromosome"],
+  ["2n = 4 ที่ G2","8 chromatid"]]],
+ ["ภาพรวม",[
+  ["Karyokinesis + cytokinesis","แบ่ง nucleus + cytoplasm"],
+  ["เป้าหมาย","เพิ่มเซลล์ร่างกาย ลูกมี chromosome เท่าแม่"],
+  ["เทียบ meiosis","ได้ 4 เซลล์ chromosome ลดครึ่ง"]]]]],
+["Cell death","สไลด์ 24–25",[
+ ["Apoptosis",[
+  ["นิยาม","การตายที่โปรแกรมไว้"],
+  ["ลักษณะ","หดตัว ยังสร้าง ATP ไม่อักเสบ ไม่มีแผลเป็น"],
+  ["ตัวอย่าง","ต่อมไทมัสฝ่อ · นิ้วมือนิ้วเท้าแยก"]]],
+ ["Necrosis",[
+  ["นิยาม","ตายเฉพาะส่วน"],
+  ["ลักษณะ","บวม แตก สารรั่ว อักเสบ มีแผลเป็น"],
+  ["พลังงาน","mitochondria เสีย ขาดพลังงาน"]]],
+ ["ภาพรวม",[
+  ["การตาย 2 แบบ","การตายของเซลล์ · การตายของร่างกาย"],
+  ["สาเหตุเสื่อม","เซลล์จำศีล · อนุมูลอิสระ · telomere สั้น"],
+  ["Venetoclax","ยับยั้ง BCL-2 → apoptosis กลับมา"]]]]],
+["Cancer","สไลด์ 26–29",[
+ ["ยีนควบคุม",[
+  ["p53","หยุดแบ่งเพื่อซ่อม · ซ่อมไม่ได้ → apoptosis"],
+  ["p53 เสีย","แบ่งต่อทั้งที่ DNA เสียหาย"],
+  ["Oncogene","c-myc · bcl-2 (allele เดียวก็พอ)"],
+  ["Tumor suppressor (anti-oncogene)","TP53 · BRCA2 · PALB2 (มักต้องเสีย 2 allele)"],
+  ["bcl-2 สูง + TP53 เสีย","ดื้อเคมีบำบัด"]]],
+ ["ลักษณะมะเร็ง",[
+  ["สาเหตุ","ยีนและโปรตีนคุมเซลล์บกพร่อง"],
+  ["Benign vs malignant","ขอบเขตชัด · ลุกลามไปต่อมน้ำเหลือง"],
+  ["NK cell","เฝ้าระวังเซลล์ผิดปกติ"],
+  ["อายุ > 75 ปี","50% ของผู้ป่วย"]]],
+ ["ปัจจัยเสี่ยง",[
+  ["แอลกอฮอล์","มะเร็งหลอดอาหาร"],
+  ["ไขมันสูง","มะเร็งเต้านม ลำไส้"],
+  ["รังสี · บุหรี่","DNA เสียหาย สะสม mutation"],
+  ["ปลูกถ่ายไต","เสี่ยงมะเร็งปากมดลูก"]]],
+ ["ป้องกัน",[
+  ["ไฟเบอร์","ลดมะเร็งลำไส้"],
+  ["Folic acid · vit A, C","ลดมะเร็งปากมดลูก"],
+  ["วัคซีน HPV","ป้องกันไวรัสที่ทำให้คุม cycle เสีย"]]]]],
+["การรักษามะเร็ง","สไลด์ 30–32",[
+ ["Chemotherapy",[
+  ["กลไก","ทำลายเซลล์ที่กำลังแบ่ง"],
+  ["ผลข้างเคียง","รากผม · เยื่อบุทางเดินอาหาร · เซลล์ต้นกำเนิดเม็ดเลือด"],
+  ["Paclitaxel · vincristine","ออกฤทธิ์ที่ microtubule หยุดที่ M"]]],
+ ["Targeted therapy",[
+  ["-nib (small molecule, กิน)","osimertinib · erlotinib · gefitinib"],
+  ["-mab (monoclonal antibody, ฉีด)","จับเป้าบนผิวเซลล์"],
+  ["Trastuzumab","HER2+ · emtansine ส่งสารพิษเข้าเซลล์"],
+  ["Bevacizumab","ยับยั้งการสร้างเส้นเลือดใหม่"],
+  ["Rituximab","กระตุ้นภูมิคุ้มกัน"],
+  ["Palbociclib","CDK4/6 inhibitor · HR+ HER2− · หยุดที่ G1"]]],
+ ["วิธีอื่น",[
+  ["รักษาเฉพาะจุด","จี้ด้วยความร้อน · อุดเส้นเลือด"],
+  ["ปลูกถ่าย stem cell","สร้างเม็ดเลือดและภูมิคุ้มกันใหม่"]]]]],
+["Aging","สไลด์ 23, 33–35",[
+ ["Telomere",[
+  ["Telomere","ปลาย chromosome · TTAGGG"],
+  ["แบ่งเซลล์","telomere สั้นลงทุกครั้ง → เสี่ยงโรคเสื่อม"],
+  ["มะเร็ง","telomerase สูง แบ่งได้ไม่สิ้นสุด"]]],
+ ["ศาสตร์ชะลอวัย",[
+  ["Senolytics","quercetin · fisetin กำจัดเซลล์ senescent"],
+  ["Stem cell therapy","รักษาฟื้นฟูระดับเซลล์"],
+  ["Exosome","กระตุ้น fibroblast"],
+  ["NAD+ therapy","เวชสำอางและโภชนาการชะลอวัย"],
+  ["Fortified foods","antioxidants · NAD+ boosters · autophagy inducers"],
+  ["ครีมกันแดด","ลด UV ที่ทำลาย DNA"]]]]]]};
+
+MM.s12={root:"Meiosis & Reproduction",b:[
+["การสืบพันธุ์","สไลด์ 3–9",[
+ ["Asexual (ลูกเหมือนพ่อแม่)",[
+  ["Binary fission","bacteria · Amoeba"],
+  ["Budding","ยีสต์"],
+  ["Sporulation","เชื้อรา"],
+  ["Fragmentation","สาหร่าย · หนอนตัวแบน"],
+  ["เพาะเลี้ยงเนื้อเยื่อ","ได้ต้นเหมือนแม่จำนวนมาก"]]],
+ ["ชนิด gamete",[
+  ["Isogamete","เหมือนกันทั้งรูปร่างและขนาด · Paramecium"],
+  ["Anisogamete","รูปร่างเหมือน ขนาดต่าง"],
+  ["Oogamete","ไข่ + อสุจิ (คน)"],
+  ["Heterogamete","anisogamete + oogamete"]]],
+ ["Sexual",[
+  ["ข้อดี","ลูกผันแปร ทนโรคใหม่ได้ดีกว่าโคลน"],
+  ["ปรับปรุงพันธุ์","ผสมพันธุ์สองต้นเพื่อรวมลักษณะดี"]]]]],
+["Meiosis","สไลด์ 10–26",[
+ ["Prophase I (นานที่สุด)",[
+  ["Leptotene","chromatin เริ่มขดหนา"],
+  ["Zygotene","synapsis · bivalent = tetrad (4 chromatid)"],
+  ["Pachytene","crossing over · recombinant Ab, aB"],
+  ["Diplotene","เห็น chiasma (cohesion ยึดไว้)"],
+  ["Diakinesis","chiasma เลื่อนไปปลาย · nuclear membrane สลาย"],
+  ["Synaptonemal complex","ยึดคู่ homolog ให้แนบกัน"]]],
+ ["Meiosis I",[
+  ["Metaphase I","homolog เรียงเป็นคู่ · kinetochore microtubule จากขั้วเดียวกันจับ 2 chromatids"],
+  ["Anaphase I","homolog แยก · cohesion ตามแขนสลาย"],
+  ["Telophase I","แต่ละแท่งยังมี 2 chromatids"],
+  ["ก่อน Meiosis II","ไม่มี DNA replication"]]],
+ ["Meiosis II",[
+  ["คล้าย mitosis","anaphase II แยก sister chromatids"],
+  ["ผล","2n = 46 → 23 แท่งต่อเซลล์"]]],
+ ["นับ (2n = 8)",[
+  ["Metaphase I","4 tetrad"],
+  ["Prophase I","16 chromatid"],
+  ["เซลล์ลูก","4 แท่ง · แท่งละ 1 chromatid"],
+  ["2n = 6 ไม่มี crossing over","gamete 2³ = 8 แบบ"]]],
+ ["ประยุกต์",[
+  ["Colchicine","ยับยั้ง microtubule → ไม่เกิด spindle fiber"]]]]],
+["Mitosis vs Meiosis","สไลด์ 10–11",[
+ ["เปรียบเทียบ",[
+  ["จำนวนครั้ง","1 vs 2"],
+  ["เซลล์ลูก","2 เซลล์ 2n vs 4 เซลล์ n"],
+  ["Synapsis","มีเฉพาะ meiosis (prophase I)"],
+  ["พันธุกรรม","เหมือนแม่ vs ต่างกัน"]]],
+ ["ความแปรผัน",[
+  ["ที่มา","crossing over + homolog เรียงตัวแบบสุ่ม"],
+  ["ไม่มี crossing over","sister chromatids ใน metaphase II เหมือนกัน"]]],
+ ["Cytokinesis",[
+  ["เซลล์สัตว์","cleavage furrow"],
+  ["เซลล์พืช","cell plate จาก Golgi vesicles"]]]]],
+["Spermatogenesis","สไลด์ 28–34",[
+ ["ลำดับเซลล์",[
+  ["PGC","yolk sac → genital ridge → spermatogonium"],
+  ["ลำดับ","spermatogonium → primary → secondary → spermatid"],
+  ["Secondary spermatocyte","เป็น n แล้ว"],
+  ["1 → 4 sperm","ชีทเขียน spermatogonium 1 เซลล์ ได้ 4 ตัว"],
+  ["Primary spermatocyte 50","→ อสุจิ 200"]]],
+ ["Seminiferous tubules",[
+  ["Sustentacular cell","ค้ำจุน · tight junction = blood-testis barrier"],
+  ["DNA มากสุด","primary spermatocyte"],
+  ["ใกล้ lumen สุด","spermatozoa"]]],
+ ["โครงสร้างอสุจิ",[
+  ["Spermiogenesis","nucleus → หัว · ทิ้ง residual bodies"],
+  ["Acrosome","acrosomal granule → vesicle → cap · ใช้เจาะไข่"],
+  ["Middle piece","mitochondria · centriole 9+0"],
+  ["หาง","microtubule 9+2 · principal piece ยาวสุด ~50 µm"]]],
+ ["ท่อและต่อม",[
+  ["Rete testis","→ epididymis"],
+  ["Vas deferens","หลอดนำอสุจิ · ทำหมันไม่กระทบ testosterone"],
+  ["Seminal vesicle","สร้างน้ำเลี้ยงอสุจิ"],
+  ["Testosterone","androgen จากอัณฑะ"]]]]],
+["Oogenesis & ovulation","สไลด์ 35–39",[
+ ["การสร้างไข่",[
+  ["Oogonium","เพิ่มจำนวนด้วย mitosis"],
+  ["Primary oocyte 1","→ ไข่ 1 + polar body 3"],
+  ["Ootid","เกิดจาก Meiosis II ก่อนเป็น ovum"],
+  ["แบ่ง cytoplasm ไม่เท่ากัน","ไข่มีอาหารสะสมพอให้ตัวอ่อน"],
+  ["Primary oocyte 30","→ polar body 90"]]],
+ ["Follicle",[
+  ["Mature follicle","ระยะก่อนตกไข่ทันที"],
+  ["หลังตกไข่","corpus luteum → corpus albicans"]]]]],
+["รอบเดือน","สไลด์ 36, 39, 49",[
+ ["ไทม์ไลน์ 28 วัน",[
+  ["Menses","วันที่ 0–5"],
+  ["Ovulation","วันที่ 14 · LH พุ่งสูง"],
+  ["Luteal phase","progesterone สูง · corpus luteum"],
+  ["อุณหภูมิกาย","สูงขึ้น 0.3–0.5 °C หลังไข่ตก"]]],
+ ["ประยุกต์",[
+  ["ชุดตรวจการตกไข่","วัด LH"],
+  ["ไม่มี LH surge","ไม่ตกไข่ ไม่มี corpus luteum"],
+  ["ยาคุมรวม","กด LH surge"],
+  ["ปิดกั้นตัวรับ progesterone","เยื่อบุหลุดลอกเร็ว"]]]]],
+["ปฏิสนธิ & ฝังตัว","สไลด์ 40–42",[
+ ["ไทม์ไลน์",[
+  ["ปฏิสนธิ","อสุจิส่ง 23 แท่ง · n + n = 2n"],
+  ["36 ชั่วโมง","2 เซลล์"],
+  ["3 วัน","ยังอยู่ในท่อนำไข่"],
+  ["Morula","ก้อนคล้ายผลน้อยหน่า"],
+  ["Blastocyst","ฝังตัววันที่ 5–6"]]],
+ ["โครงสร้าง",[
+  ["Endometrium","functional + basal layer · ที่ฝังตัว"],
+  ["Blastocoel","ช่องว่างใน blastula"],
+  ["Blastopore","รูเปิดตอน gastrulation"],
+  ["Trophoblast","→ รก · สร้าง hCG"],
+  ["Germ layer","ectoderm · mesoderm · endoderm"]]],
+ ["ประยุกต์",[
+  ["ท้องนอกมดลูก","ฝังในท่อนำไข่"],
+  ["ชุดตรวจครรภ์","วัด hCG"]]]]],
+["การเจริญของทารก","สไลด์ 42–48",[
+ ["ระยะ",[
+  ["Embryo","สัปดาห์ 3–8 · สร้างอวัยวะ"],
+  ["Fetus","สัปดาห์ 8–40"]]],
+ ["อวัยวะ",[
+  ["สัปดาห์ 3","หัวใจ สมอง ไขสันหลัง"],
+  ["สัปดาห์ 6","เริ่มมีหู (5 สัปดาห์ยังไม่มี)"],
+  ["สัปดาห์ 8","อวัยวะเพศภายนอก"],
+  ["Umbilical cord","เชื่อมทารกกับรก"]]],
+ ["ประยุกต์",[
+  ["Teratogen","อันตรายที่สุดช่วง embryo"]]]]]]};
+
+MM.s13={root:"Microorganisms",b:[
+["จุลินทรีย์ & อนุกรมวิธาน","สไลด์ 2–5",[
+ ["จุลินทรีย์",[
+  ["นิยาม","สิ่งมีชีวิตเล็ก ส่วนมากมองไม่เห็นด้วยตาเปล่า"],
+  ["6 กลุ่ม","virus · rickettsia · bacteria · fungi · algae · protozoa"],
+  ["Rickettsia","เล็กกว่า bacteria ใหญ่กว่า virus"]]],
+ ["ลำดับขั้น",[
+  ["ลำดับขั้น","Kingdom → Phylum → Class → Order → Family → Genus → Species"],
+  ["Whittaker (1969)","5 อาณาจักร: Monera · Protista · Fungi · Plantae · Animalia"]]],
+ ["การตั้งชื่อ",[
+  ["Carolus Linnaeus","ระบบทวินาม: Genus + species"],
+  ["ตัวอย่าง","Bacillus subtilis"],
+  ["Penicillium sp.","รู้ genus ไม่ระบุ species"],
+  ["ชื่อสามัญ","ชื่อท้องถิ่น เช่น บักหุ่ง"]]]]],
+["Monera: Archaea","สไลด์ 6–10",[
+ ["ลักษณะ",[
+  ["Monera","Archaebacteria + Eubacteria (เช่น E. coli)"],
+  ["ผนัง","pseudopeptidoglycan (N-acetyl glucosamine + N-acetyltalosaminuronic acid) · ไม่มี peptidoglycan"],
+  ["ยาปฏิชีวนะ","ไม่ยับยั้งการเจริญ"],
+  ["RNA polymerase","10 หน่วยย่อย"]]],
+ ["กลุ่ม",[
+  ["Euryarchaeota","ทนเกลือ · สร้าง CH₄"],
+  ["Crenarchaeota","ทนร้อน · ทนกรด"],
+  ["Halobacterium","ทนเค็มจัด"],
+  ["Methanogen","ไร้ O₂ เช่น โคลน ดินก้นบ่อ"],
+  ["Pyrolobus fumarii","อยู่ได้ > 100 °C"],
+  ["Sulfolobus","ชอบกรด pH 1–2"]]],
+ ["อุตสาหกรรม",[
+  ["Cellulase ทนร้อน","สิ่งทอ"],
+  ["Protease ทนเค็ม","น้ำปลา ซีอิ๊ว (คัดเชื้อจากนาเกลือ)"]]]]],
+["รูปร่าง & Gram stain","สไลด์ 12–13",[
+ ["รูปร่าง",[
+  ["Coccus","กลม"],
+  ["Bacillus","ท่อน"],
+  ["Spirillum","เกลียว"]]],
+ ["การเรียงตัว",[
+  ["Streptococcus","กลมต่อเป็นสายโซ่"],
+  ["Staphylococcus","กลมเป็นพวงองุ่น"]]],
+ ["Gram stain",[
+  ["Gram +","crystal violet สีม่วง · ไม่มีชั้น LPS"],
+  ["Gram −","safranin O ชมพู–แดง · มีชั้น LPS หุ้ม"]]]]],
+["Eubacteria & Cyanobacteria","สไลด์ 11, 14–16",[
+ ["Eubacteria",[
+  ["Endospore","Gram + สร้าง ทนสภาพแวดล้อม"],
+  ["Streptomyces","ผลิต streptomycin"],
+  ["Rhizobium","ตรึงไนโตรเจน"],
+  ["Spirochete","โรคฉี่หนู · ซิฟิลิส"],
+  ["C. botulinum","Gram + สร้างพิษ"]]],
+ ["Cyanobacteria (Cyanophyta)",[
+  ["ลักษณะเฉพาะ","chlorophyll a · ปล่อย O₂ (Nostoc ต่างจาก E. coli)"],
+  ["Phycobilin","phycocyanin + phycoerythrin"],
+  ["Heterocyst","ตรึง N₂"],
+  ["Akinete","ผนังหนา มีอาหารสะสม ทนสภาพแวดล้อม"]]],
+ ["ประโยชน์และโทษ",[
+  ["Spirulina","แหล่งโปรตีน"],
+  ["Cyanotoxin","Microcystis · Anabaena · Oscillatoria"],
+  ["น้ำทิ้งปุ๋ยมาก","บลูม → น้ำเขียว ปลาตาย"]]]]],
+["ก่อโรคในอาหาร","สไลด์ 18",[
+ ["เชื้อสำคัญ",[
+  ["Salmonella spp.","ดีสุด 37 °C · เนื้อดิบ สัตว์ปีก ไข่"],
+  ["Staphylococcus aureus","จากผิวหนัง มือ จมูกผู้ปรุง"],
+  ["Clostridium botulinum","ไม่มี O₂ · พิษต่อระบบประสาท"],
+  ["E. coli","fecal coliform · ดัชนีสุขลักษณะ"]]],
+ ["ป้องกันและรับมือ",[
+  ["ทางเข้า","อาหารหรือน้ำ"],
+  ["หน่อไม้ปี๊บ · กระป๋องบวม","เสี่ยง botulinum ไม่ควรกิน"],
+  ["หนังตาตก กลืนลำบาก","สงสัย botulism → ส่งโรงพยาบาล"],
+  ["ลด S. aureus","ล้างมือ สวมถุงมือ"]]]]],
+["Fungi","สไลด์ 19–23",[
+ ["ลักษณะ",[
+  ["Eukaryote","ไม่มี chloroplast"],
+  ["ผนังเซลล์","chitin"],
+  ["Mycelium","เส้นใยรวมกลุ่ม (ขยุ้มรา)"],
+  ["ยีสต์","แตกหน่อ · มี nuclear membrane จึงไม่ใช่ Monera"]]],
+ ["4 division",[
+  ["Zygomycota","sporangiospore · Rhizopus"],
+  ["Ascomycota","ascospore ใน ascus · Candida"],
+  ["Basidiomycota","basidium · เห็ด"],
+  ["Deuteromycota","conidia"]]],
+ ["เชื้อสำคัญ",[
+  ["Rhizopus oligosporus","ทำเทมเป้"],
+  ["Rhizopus stolonifer","ราขนมปัง"],
+  ["Candida albicans","ทางเดินอาหาร ผิวหนัง ช่องคลอด"],
+  ["เห็ด","gills ใต้หมวก · volva ถ้วยที่โคน"]]],
+ ["ประโยชน์และโทษ",[
+  ["Penicillium","ผลิต penicillin"],
+  ["Aspergillus flavus","aflatoxin ทำลายตับ (ถั่วลิสงชื้น)"],
+  ["เห็ดระโงกหิน","มีพิษ"]]]]],
+["Protista","สไลด์ 24–30",[
+ ["Protozoa (แบ่งตามอวัยวะเคลื่อนที่)",[
+  ["Sarcodina","Amoeba · ขาเทียม · phagocytosis"],
+  ["Flagellata","Trypanosoma · แส้ · โรคเหงาหลับ"],
+  ["Ciliata","Paramecium · ขน (cilia)"],
+  ["Sporozoa","Plasmodium · ไม่มี · ยุงก้นปล่องเป็นพาหะ"]]],
+ ["Algae",[
+  ["Chlorophyta","chlorophyll a + b · Spirogyra (เทา/ไก)"],
+  ["Euglenophyta","มีแส้ · สะสม paramylum"],
+  ["Chrysophyta (ไดอะตอม)","ผนังซิลิกา"],
+  ["Pyrrophyta","red tide"],
+  ["Phaeophyta","fucoxanthin สีน้ำตาล · alginate (INS 400)"],
+  ["Rhodophyta","chlorophyll a, d · ไม่มีแส้ · floridean starch"]]],
+ ["ผลิตภัณฑ์",[
+  ["Carrageenan","INS 407 · เจลนุ่มหนึบ"],
+  ["Agar","INS 406 · เจลแข็ง"],
+  ["Haematococcus pluvialis","astaxanthin"]]]]],
+["อาหารหมัก","สไลด์ 31–43",[
+ ["แบคทีเรีย",[
+  ["Lactic acid bacteria","glucose → lactic acid · GRAS"],
+  ["โยเกิร์ต","S. thermophilus + L. bulgaricus · lactose → lactic > 90%"],
+  ["นัตโตะ","Bacillus subtilis var. natto · โซเดียมต่ำสุด"],
+  ["Acetobacter","Gram − ท่อน · ethanol → acetic acid"]]],
+ ["ยีสต์",[
+  ["หมักไม่มี O₂","CO₂ + ethyl alcohol"],
+  ["ไวน์","alcohol 10–15%"],
+  ["ขนมปัง","alcohol ระเหยตอนอบ"],
+  ["น้ำส้มสายชู","ยีสต์ก่อน แล้ว Acetobacter"]]],
+ ["รา",[
+  ["Aspergillus oryzae","โคจิ (กล้าเชื้อ) · amylase ย่อยแป้ง"],
+  ["ซีอิ๊ว","B. subtilis ช่วยไม่ขุ่น · ซอสปรุงรสใช้สารเคมี"],
+  ["เทมเป้","Rhizopus · หมัก 2–3 วัน · โปรตีน 20.29 g"],
+  ["อังคัก","Monascus สร้างสีแดง"]]],
+ ["ตาราง 100 g (สไลด์ 40)",[
+  ["ถั่วเน่า (ไทย)","โปรตีนสูงสุด"],
+  ["ทวนจัง","โซเดียมสูง"]]]]],
+["เกษตร สิ่งแวดล้อม การแพทย์","สไลด์ 44–47",[
+ ["เกษตร",[
+  ["Rhizobium","N₂ → NH₃ · ถั่วใช้ปุ๋ย N น้อย"],
+  ["Anabaena · Nostoc","ตรึง N₂ ในนาข้าว"],
+  ["PSM","phosphate solubilizing microorganism"],
+  ["EM ball","lactic acid bacteria + ยีสต์ + จุลินทรีย์สังเคราะห์แสง"]]],
+ ["สิ่งแวดล้อม",[
+  ["Aerobic","Pseudomonas · Zoogloea"],
+  ["บ่อหมักปิด","methanogen ได้ CH₄"]]],
+ ["การแพทย์",[
+  ["Probiotics","เพิ่มภูมิคุ้มกัน ปรับกรดด่างลำไส้"],
+  ["Penicillin","จาก Penicillium sp."],
+  ["พันธุวิศวกรรม","ตัดยีน → recombination → transformation"],
+  ["อินซูลิน","ใส่ยีนอินซูลินเข้าจุลินทรีย์"]]]]]]};
+
+</script>
+<script>
+(function(){
+const CHS=[["s07", "07", "Cell Respiration", "#517928"], ["s08", "08", "Nucleic Acid", "#9B610E"], ["s09", "09", "Gene Expression", "#A8592A"], ["s10", "10", "Gene Disorders", "#C2364B"], ["s11", "11", "Cell Cycle & Mitosis", "#2F6DB0"], ["s12", "12", "Meiosis", "#B8407F"], ["s13", "13", "Microorganisms", "#16735F"]];
+const SRCF={s07:"การสลายสารอาหารให้ได้พลังงาน (Metabolism of nutrients)",s08:"สารพันธุกรรม: โครงสร้าง หน้าที่ และการทำงาน",s09:"การควบคุมการแสดงออกของ gene · ความผิดปกติระดับ chromosome",s10:"ความผิดปกติระดับยีน พันธุศาสตร์และกฎของ Mendel",s11:"การแบ่งเซลล์แบบไมโทซิส และการเสื่อมของเซลล์",s12:"ไมโอซิสและการสืบพันธุ์ (Meiosis and Reproduction)",s13:"ความหลากหลายของจุลินทรีย์ (Diversity of Microorganisms)"};
+/* branch colours: dark enough for text on white (contrast ≥ 4.5) */
+const BC=["#2B5A9A","#A83A5E","#327566","#86660F","#6748AE","#A85A1B","#5A7A2A","#894587","#B0412D","#2E6F8E"];
+const qs=new URLSearchParams(location.search);
+let chId=(qs.get("c")||"s07").toLowerCase();if(!CHS.some(c=>c[0]===chId))chId="s07";
+let view=qs.get("v")==="all"?"all":"ch";
+const ch=CHS.find(c=>c[0]===chId);
+document.documentElement.style.setProperty("--a",ch[3]);
+const $=id=>document.getElementById(id);
+const svg=$("svg"),wrap=$("wrap"),panel=$("panel"),pb=$("pb");
+const NS="http://www.w3.org/2000/svg";
+const esc=s=>String(s).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"})[c]);
+const store={get(k){try{return localStorage.getItem(k)}catch(e){return null}},set(k,v){try{localStorage.setItem(k,v)}catch(e){}}};
+let blankMM=false,revealed=new Set();let showNote=store.get("bio-mm-note")==="1",zoom=1,fitZoom=1,userZoomed=false;
+let collapsed=new Set();
+const ctx=document.createElement("canvas").getContext("2d");
+function tw(t,size,weight){ctx.font=(weight||500)+" "+size+"px "+getComputedStyle(document.body).fontFamily;return ctx.measureText(t).width;}
+function wrapText(t,size,weight,max){ // break into lines that fit max px (by spaces / ·)
+  if(tw(t,size,weight)<=max)return [t];
+  const parts=t.split(/(\s+)/);const out=[];let line="";
+  parts.forEach(p=>{const tryL=line+p;if(tw(tryL.trim(),size,weight)>max&&line.trim()){out.push(line.trim());line=p.trimStart();}else line=tryL;
+    while(tw(line.trim(),size,weight)>max&&line.trim().length>1){let n=line.length;while(n>1&&tw(line.slice(0,n).trim(),size,weight)>max)n--;out.push(line.slice(0,n).trim());line=line.slice(n);}});
+  if(line.trim())out.push(line.trim());
+  return out;
+}
+function el(n,a,p){const e=document.createElementNS(NS,n);for(const k in a)e.setAttribute(k,a[k]);if(p)p.appendChild(e);return e;}
+
+/* ---------- data model (v4: branch → group → leaf [term, fact, note]) ---------- */
+const BRAND="#9E4B26";
+function model(){
+  if(view==="all"){
+    return {root:"ชีววิทยา",sub:"Slide 07–13 · 7 บท",color:BRAND,b:CHS.map(c=>{const m=MM[c[0]];return {id:c[0],label:c[1]+" · "+c[2],color:c[3],ch:c[0],
+      groups:m.b.map(x=>({label:x[0],ch:c[0],li:x[1],sub:x[2].map(g=>g[0]),leaves:[]}))}})};
+  }
+  const m=MM[chId];
+  return {root:m.root,sub:"บท "+ch[1],color:ch[3],b:m.b.map((x,i)=>({id:chId+"-"+i,label:x[0],li:x[1],color:BC[i%BC.length],ch:chId,
+    groups:x[2].map(g=>({label:g[0],ch:chId,li:x[1],leaves:g[1].map(l=>({t:l[0],f:l[1]||"",n:l[2]||"",ch:chId,li:x[1],g:g[0],key:chId+"|"+l[0]}))}))}))};
+}
+function leafCount(b){return b.groups.reduce((s,g)=>s+g.leaves.length,0)||b.groups.length;}
+
+
+/* ---------- outline view for phones ---------- */
+const OUTLINE_W=700;
+function renderOutline(M){
+  const ol=$("ol");document.body.classList.toggle("blank",blankMM);
+  let h='<div class="ol-root"><b>'+esc(M.root)+'</b><small>'+esc(M.sub)+'</small></div>';
+  M.b.forEach(b=>{const open=!collapsed.has(b.id);
+    h+='<section class="ol-br" style="--bc:'+b.color+'"><button type="button" class="ol-bh" data-t="'+b.id+'" aria-expanded="'+open+'"><span>'+esc(b.label)+'</span><i>'+(open?"−":leafCount(b))+'</i></button>';
+    if(open){h+='<div class="ol-bd">';
+      if(view==="all"){h+=b.groups.map(g=>'<div class="ol-lf"><b>'+esc(g.label)+'</b><span class="f">'+esc((g.sub||[]).join(" · "))+'</span></div>').join("")+'<button type="button" class="ol-go" data-go="'+b.ch+'">เปิด mind map บทนี้</button>';}
+      else b.groups.forEach(g=>{h+='<div class="ol-gp"><p class="ol-gt">'+esc(g.label)+'</p>'+g.leaves.map(k=>'<div class="ol-lf'+(revealed.has(k.key)?' open':'')+'" data-k="'+esc(k.key)+'" tabindex="0"><b>'+esc(k.t)+'</b>'+(k.f?'<span class="f">'+esc(k.f)+'</span>':'')+(showNote&&k.n?'<span class="n">'+esc(k.n)+'</span>':'')+'</div>').join("")+'</div>';});
+      h+='</div>';}
+    h+='</section>';});
+  ol.innerHTML=h;
+  ol.querySelectorAll("[data-t]").forEach(x=>x.onclick=()=>{const id=x.dataset.t;collapsed.has(id)?collapsed.delete(id):collapsed.add(id);render();const n=ol.querySelector('[data-t="'+id+'"]');if(n&&!collapsed.has(id))n.scrollIntoView({block:"nearest",behavior:"smooth"});});
+  ol.querySelectorAll(".ol-lf[data-k]").forEach(x=>{const f=()=>{if(blankMM){x.classList.toggle("open");x.classList.contains("open")?revealed.add(x.dataset.k):revealed.delete(x.dataset.k);}};x.onclick=f;x.onkeydown=e=>{if(e.key==="Enter"||e.key===" "){e.preventDefault();f();}};});
+  pb.innerHTML="";ol.querySelectorAll("[data-go]").forEach(x=>x.onclick=()=>{const id=x.dataset.go;const i=CHS.findIndex(c=>c[0]===id);try{if(window.parent!==window&&window.parent.__mind){window.parent.__mind(i);return;}}catch(e){}location.search="?c="+id;});
+  $("bAll").textContent=M.b.some(b=>collapsed.has(b.id))?"กางทั้งหมด":"หุบทั้งหมด";
+}
+/* ---------- layout ---------- */
+let NODES=[];
+function render(){
+  const M=model();
+  const W=wrap.clientWidth||900;const twoSide=W>=1000;
+  const isOl=W<OUTLINE_W;document.body.classList.toggle("outline",isOl);
+  if(isOl){svg.innerHTML="";renderOutline(M);return;}
+  document.body.classList.remove("blank");
+  const FS=15,FSF=14.5,FSG=14,FSN=12.5,PADX=13,LH=FS*1.34,LHF=FSF*1.36;
+  const leafMax=twoSide?300:250,grMax=twoSide?170:150,brMax=twoSide?190:170;
+  svg.innerHTML="";NODES=[];
+  const gE=el("g",{},svg),gN=el("g",{},svg);
+  function leafBox(k){
+    const hid=blankMM&&k.f&&!revealed.has(k.key);const fact=hid?"?  แตะเพื่อเปิด":k.f;
+    const sep=/^→/.test(fact)?"  ":"  —  ";const wT=tw(k.t,FS,700),wS=tw(sep,FS,400),wF=fact?tw(fact,FSF,400):0;
+    let one=!fact||wT+wS+wF<=leafMax,tl,fl,w,h;
+    if(one){tl=[k.t];fl=[];w=fact?wT+wS+wF:wT;h=LH+14;}
+    else{tl=wrapText(k.t,FS,700,leafMax);fl=wrapText(fact,FSF,400,leafMax);w=Math.max(...tl.map(l=>tw(l,FS,700)),...fl.map(l=>tw(l,FSF,400)));h=tl.length*LH+fl.length*LHF+16;}
+    let nl=[];if(showNote&&k.n&&!hid){nl=wrapText(k.n,FSN,400,leafMax);w=Math.max(w,...nl.map(l=>tw(l,FSN,400)));h+=nl.length*FSN*1.4+4;}
+    return {one,tl,fl,nl,fact,hid,sep,w:Math.ceil(w)+PADX*2,h:Math.ceil(h)};}
+  function grBox(g){const lines=wrapText(g.label,FSG,700,grMax);const w=Math.max(...lines.map(l=>tw(l,FSG,700)));return {lines,w:Math.ceil(w)+PADX*2,h:Math.ceil(lines.length*FSG*1.32+16)};}
+  function brBox(b){const lines=wrapText(b.label,FS+1,700,brMax);const w=Math.max(...lines.map(l=>tw(l,FS+1,700)));return {lines,w:Math.ceil(w)+PADX*2+28,h:Math.ceil(lines.length*(FS+1)*1.32+18)};}
+  const rootLines=wrapText(M.root,20,700,220);const rootW=Math.max(...rootLines.map(l=>tw(l,20,700)),tw(M.sub,12.5,500))+40;const rootH=rootLines.length*27+38;
+  const GAPB=26,GAPG=14,GAPL=8;
+  const L=[],R=[];
+  M.b.forEach((b,i)=>{b.box=brBox(b);b.open=!collapsed.has(b.id);b.groups.forEach(g=>{g.box=grBox(g);g.leaves.forEach(k=>k.box=leafBox(k));});(twoSide&&i%2===1?L:R).push(b);});
+  if(twoSide&&L.length>R.length)R.push(L.pop());
+  const leavesH=g=>g.leaves.reduce((s,k)=>s+k.box.h,0)+GAPL*Math.max(0,g.leaves.length-1);
+  const gH=g=>Math.max(g.box.h,leavesH(g));
+  const grpsH=b=>b.groups.reduce((s,g)=>s+gH(g),0)+GAPG*Math.max(0,b.groups.length-1);
+  const bH=b=>b.open&&b.groups.length?Math.max(b.box.h,grpsH(b)):b.box.h;
+  const sideH=arr=>arr.reduce((s,b)=>s+bH(b),0)+GAPB*Math.max(0,arr.length-1);
+  const H=Math.max(sideH(L),sideH(R),rootH)+80;
+  const open=M.b.filter(b=>b.open);
+  const maxBrW=Math.max(...M.b.map(b=>b.box.w));
+  const maxGrW=Math.max(0,...open.flatMap(b=>b.groups.map(g=>g.box.w)));
+  const maxLfW=Math.max(0,...open.flatMap(b=>b.groups.flatMap(g=>g.leaves.map(k=>k.box.w))));
+  const D1=rootW/2+56,D2=D1+maxBrW+44,D3=D2+maxGrW+36;
+  const half=maxLfW?D3+maxLfW+30:(maxGrW?D2+maxGrW+30:D1+maxBrW+30);
+  const cx=twoSide?half:rootW/2+24,cy=H/2;
+  const totalW=twoSide?half*2:cx+half;
+  function place(arr,dir){
+    let y=cy-sideH(arr)/2;
+    arr.forEach(b=>{const bh=bH(b);b.x=cx+dir*D1;b.y=y+bh/2;b.dir=dir;
+      if(b.open){let gy=b.y-grpsH(b)/2;
+        b.groups.forEach(g=>{const gh=gH(g);g.x=cx+dir*D2;g.y=gy+gh/2;
+          let ly=g.y-leavesH(g)/2;g.leaves.forEach(k=>{k.x=cx+dir*D3;k.y=ly+k.box.h/2;ly+=k.box.h+GAPL;});
+          gy+=gh+GAPG;});}
+      y+=bh+GAPB;});
+  }
+  place(R,1);place(L,-1);
+  svg.setAttribute("viewBox","0 0 "+Math.ceil(totalW)+" "+Math.ceil(H));
+  svg.dataset.w=Math.ceil(totalW);svg.dataset.h=Math.ceil(H);
+  const curve=(x0,y0,x1,y1)=>{const m=(x0+x1)/2;return `M${x0},${y0} C${m},${y0} ${m},${y1} ${x1},${y1}`;};
+  M.b.forEach(b=>{el("path",{d:curve(cx+b.dir*(rootW/2-6),cy,b.x,b.y),class:"ed",stroke:b.color,"stroke-width":3.4},gE);
+    if(b.open)b.groups.forEach(g=>{el("path",{d:curve(b.x+b.dir*b.box.w,b.y,g.x,g.y),class:"ed",stroke:b.color,"stroke-width":2.4},gE);
+      g.leaves.forEach(k=>el("path",{d:curve(g.x+b.dir*g.box.w,g.y,k.x,k.y),class:"ed lf",stroke:b.color,"stroke-width":1.6},gE));});});
+  // root
+  const gr=el("g",{class:"nd",tabindex:"0",role:"button","aria-label":M.root},gN);
+  el("rect",{x:cx-rootW/2,y:cy-rootH/2,width:rootW,height:rootH,rx:20,fill:M.color,stroke:M.color},gr);
+  rootLines.forEach((l,i)=>{const t=el("text",{x:cx,y:cy-rootH/2+24+i*27,"text-anchor":"middle",fill:"#fff","font-size":20,"font-weight":700},gr);t.textContent=l;});
+  const st=el("text",{x:cx,y:cy+rootH/2-14,"text-anchor":"middle",fill:"#fff","font-size":12.5,"font-weight":500,opacity:.85},gr);st.textContent=M.sub;
+  gr.addEventListener("click",()=>openRoot(M));
+  M.b.forEach(b=>{
+    const g=el("g",{class:"nd br",tabindex:"0",role:"button","aria-expanded":String(b.open),"aria-label":b.label,"data-id":b.id},gN);
+    const x=b.dir===1?b.x:b.x-b.box.w;
+    el("rect",{x,y:b.y-b.box.h/2,width:b.box.w,height:b.box.h,rx:14,fill:mix(b.color,.12),stroke:b.color},g);
+    b.box.lines.forEach((l,i)=>{const t=el("text",{x:x+PADX,y:b.y-b.box.h/2+9+(FS+1)*0.66+i*(FS+1)*1.32,fill:b.color,"font-size":FS+1,"font-weight":700},g);t.textContent=l;});
+    const tx=x+b.box.w-PADX-5;el("circle",{cx:tx,cy:b.y,r:11,fill:b.color},g);
+    const tt=el("text",{x:tx,y:b.y+1,"text-anchor":"middle",fill:"#fff",class:"tog"},g);tt.textContent=b.open?"−":String(leafCount(b));
+    g.addEventListener("click",e=>{if(view==="all"&&!e.target.closest("circle")&&!e.target.classList.contains("tog")){openChapter(b);return;}toggle(b.id);});
+    g.addEventListener("keydown",e=>{if(e.key==="Enter"||e.key===" "){e.preventDefault();toggle(b.id);}});
+    NODES.push(g);
+    if(!b.open)return;
+    b.groups.forEach(gp=>{
+      const gg=el("g",{class:"nd grp",tabindex:"0",role:"button","aria-label":gp.label,"data-p":b.id},gN);
+      const gx=b.dir===1?gp.x:gp.x-gp.box.w;
+      el("rect",{x:gx,y:gp.y-gp.box.h/2,width:gp.box.w,height:gp.box.h,rx:10,fill:mix(b.color,.06),stroke:mix(b.color,.55)},gg);
+      gp.box.lines.forEach((l,i)=>{const t=el("text",{x:gx+PADX,y:gp.y-gp.box.h/2+8+FSG*0.66+i*FSG*1.32,fill:b.color,"font-size":FSG,"font-weight":700},gg);t.textContent=l;});
+      gg.addEventListener("click",()=>{if(view==="all")openChapter(b);else openGroup(b,gp,gg);});
+      gp.leaves.forEach(k=>{
+        const B=k.box,kg=el("g",{class:"nd leaf"+(B.hid?" hid":""),tabindex:"0",role:"button","aria-label":k.t+(k.f?" — "+k.f:""),"data-p":b.id},gN);
+        const kx=b.dir===1?k.x:k.x-B.w;
+        el("rect",{x:kx,y:k.y-B.h/2,width:B.w,height:B.h,rx:10,stroke:mix(b.color,B.hid?.7:.35),fill:"#fff"},kg);
+        let yy=k.y-B.h/2+7+FS*0.66;
+        if(B.one){const t=el("text",{x:kx+PADX,y:yy,"font-size":FS},kg);
+          const a=el("tspan",{fill:"#2A2420","font-weight":700},t);a.textContent=k.t;
+          if(B.fact){const s=el("tspan",{fill:mix(b.color,.55),"font-weight":400},t);s.textContent=B.sep;
+            const f=el("tspan",{fill:B.hid?b.color:"#4A3F37","font-weight":B.hid?600:400,"font-size":FSF},t);f.textContent=B.fact;}
+          yy+=LH;}
+        else{B.tl.forEach(l=>{const t=el("text",{x:kx+PADX,y:yy,fill:"#2A2420","font-size":FS,"font-weight":700},kg);t.textContent=l;yy+=LH;});
+          yy+=2-(LH-LHF);B.fl.forEach(l=>{const t=el("text",{x:kx+PADX,y:yy,fill:B.hid?b.color:"#4A3F37","font-size":FSF,"font-weight":B.hid?600:400},kg);t.textContent=l;yy+=LHF;});}
+        if(B.nl.length){yy+=2-(LH-FSN*1.4)/2;B.nl.forEach(l=>{const t=el("text",{x:kx+PADX,y:yy,fill:"#6E6258","font-size":FSN,"font-weight":400},kg);t.textContent=l;yy+=FSN*1.4;});}
+        const act=()=>{if(B.hid){revealed.add(k.key);render();return;}openLeaf(b,k,kg);};
+        kg.addEventListener("click",act);
+        kg.addEventListener("keydown",e=>{if(e.key==="Enter"||e.key===" "){e.preventDefault();act();}});
+      });
+    });
+  });
+  $("bAll").textContent=M.b.some(b=>collapsed.has(b.id))?"กางทั้งหมด":"หุบทั้งหมด";
+  fitZoom=Math.min(1,(wrap.clientWidth-16)/totalW);
+  if(!userZoomed)zoom=Math.max(fitZoom,.9);
+  applyZoom();
+}
+function mix(hex,a){const n=parseInt(hex.slice(1),16),r=n>>16,g=n>>8&255,b=n&255;const m=c=>Math.round(c*a+255*(1-a));return "rgb("+m(r)+","+m(g)+","+m(b)+")";}
+function applyZoom(){const w=+svg.dataset.w,h=+svg.dataset.h;svg.setAttribute("width",Math.round(w*zoom));svg.setAttribute("height",Math.round(h*zoom));}
+function toggle(id){const opening=collapsed.has(id);opening?collapsed.delete(id):collapsed.add(id);render();if(opening)requestAnimationFrame(()=>reveal(id));}
+function reveal(id){const gs=[svg.querySelector('[data-id="'+id+'"]'),...svg.querySelectorAll('[data-p="'+id+'"]')].filter(Boolean);if(!gs.length)return;
+  const wb=wrap.getBoundingClientRect();let L=1e9,T=1e9,Rr=-1e9,B=-1e9;gs.forEach(g=>{const r=g.getBoundingClientRect();L=Math.min(L,r.left);T=Math.min(T,r.top);Rr=Math.max(Rr,r.right);B=Math.max(B,r.bottom);});
+  let sl=wrap.scrollLeft,st=wrap.scrollTop;
+  if(Rr-wb.left>wrap.clientWidth||L<wb.left)sl+=(Rr-L<=wrap.clientWidth)?(Rr-wb.left-wrap.clientWidth+12):(L-wb.left-8);
+  if(B-wb.top>wrap.clientHeight||T<wb.top)st+=(B-T<=wrap.clientHeight)?((T+B)/2-wb.top-wrap.clientHeight/2):(T-wb.top-8);
+  wrap.scrollTo({left:Math.max(0,sl),top:Math.max(0,st),behavior:"smooth"});}
+
+/* ---------- panel ---------- */
+function show(html,color){pb.innerHTML=html;panel.style.setProperty("--pc",color);panel.hidden=false;}
+$("px").onclick=()=>{panel.hidden=true;svg.querySelectorAll(".sel").forEach(n=>n.classList.remove("sel"));};
+function srcLine(cid,li){return '<p class="src">ที่มา: '+esc(SRCF[cid])+(li?" · "+esc(li):"")+"</p>";}
+function openLeaf(b,k,g){svg.querySelectorAll(".sel").forEach(n=>n.classList.remove("sel"));g.classList.add("sel");
+  show('<div class="k">'+esc(b.label)+' › '+esc(k.g)+'</div><h3>'+esc(k.t)+'</h3>'+(k.f?'<p>'+esc(k.f)+'</p>':'')+(k.n?'<p class="nt">'+esc(k.n)+'</p>':'')+srcLine(k.ch,k.li),b.color);}
+function openGroup(b,gp,g){svg.querySelectorAll(".sel").forEach(n=>n.classList.remove("sel"));g.classList.add("sel");
+  show('<div class="k">'+esc(b.label)+'</div><h3>'+esc(gp.label)+'</h3><ul>'+gp.leaves.map(k=>'<li><b>'+esc(k.t)+'</b>'+(k.f?' — '+esc(k.f):'')+'</li>').join("")+'</ul>'+srcLine(gp.ch,gp.li),b.color);}
+function openChapter(b){const c=CHS.find(x=>x[0]===b.ch);
+  show('<div class="k">บท '+c[1]+'</div><h3>'+esc(c[2])+'</h3><ul>'+b.groups.map(g=>'<li><b>'+esc(g.label)+'</b>'+(g.sub&&g.sub.length?' — '+esc(g.sub.join(" · ")):'')+'</li>').join("")+'</ul><p class="src">ที่มา: '+esc(SRCF[c[0]])+'</p><button class="go" data-go="'+c[0]+'">เปิด mind map บทนี้</button>',b.color);wireGo();}
+function openRoot(M){show('<div class="k">'+esc(M.sub)+'</div><h3>'+esc(M.root)+'</h3><p>มี '+M.b.length+' กิ่ง · แตะกิ่งเพื่อกาง/หุบ · แตะหัวข้อย่อยหรือคำเพื่อดูรายละเอียด</p>',M.color);}
+function wireGo(){pb.querySelectorAll("[data-go]").forEach(x=>x.onclick=()=>{const id=x.dataset.go;
+  const i=CHS.findIndex(c=>c[0]===id);
+  try{if(window.parent!==window&&window.parent.__mind){window.parent.__mind(i);return;}}catch(e){}
+  location.search="?c="+id;});}
+ /* ---------- controls ---------- */
+function paint(){
+  $("vCh").setAttribute("aria-pressed",String(view==="ch"));$("vAll").setAttribute("aria-pressed",String(view==="all"));
+  $("bNote").setAttribute("aria-pressed",String(showNote));$("bNote").textContent=showNote?"ซ่อนหมายเหตุ":"แสดงหมายเหตุ";
+  $("kick").textContent=view==="all"?"MIND MAP · ภาพรวม":"MIND MAP · บท "+ch[1];
+  $("ttl").textContent=view==="all"?"ชีววิทยา Slide 07–13":ch[2];
+  document.documentElement.style.setProperty("--a",view==="all"?"#9E4B26":ch[3]);
+  if($("hint"))$("hint").textContent=view==="all"?"แตะชื่อบทเพื่อดูหัวข้อ · แตะวงกลมเพื่อกาง/หุบ":"แตะกิ่งเพื่อกาง/หุบ · แตะคำเพื่อดูคำอธิบาย";
+}
+$("vCh").onclick=()=>{if(view==="ch")return;view="ch";collapsed=narrow()?new Set(MM[chId].b.map((x,i)=>chId+"-"+i)):new Set();userZoomed=false;panel.hidden=true;paint();render();requestAnimationFrame(centerRoot);};
+$("vAll").onclick=()=>{if(view==="all")return;view="all";collapsed=new Set(CHS.map(c=>c[0]));userZoomed=false;panel.hidden=true;paint();render();requestAnimationFrame(centerRoot);};
+$("bBlank").onclick=()=>{blankMM=!blankMM;revealed=new Set();panel.hidden=true;$("bBlank").setAttribute("aria-pressed",String(blankMM));$("bBlank").textContent=blankMM?"เลิก Blank-Sheet":"Blank-Sheet";if($("hint"))$("hint").textContent=blankMM?"นึกใจความของแต่ละคำก่อน แล้วแตะ ? เพื่อเปิด":"";render();};
+$("bNote").onclick=()=>{showNote=!showNote;store.set("bio-mm-note",showNote?"1":"0");paint();render();};
+$("bAll").onclick=()=>{const M=model();const anyClosed=M.b.some(b=>collapsed.has(b.id));collapsed=anyClosed?new Set():new Set(M.b.map(b=>b.id));$("bAll").textContent=anyClosed?"หุบทั้งหมด":"กางทั้งหมด";render();};
+$("bIn").onclick=()=>{zoom=Math.min(2,zoom*1.2);userZoomed=true;applyZoom();};
+$("bOut").onclick=()=>{zoom=Math.max(.3,zoom/1.2);userZoomed=true;applyZoom();};
+$("bFit").onclick=()=>{zoom=fitZoom;userZoomed=true;applyZoom();wrap.scrollTo({left:0,top:0});};
+let rt;addEventListener("resize",()=>{clearTimeout(rt);rt=setTimeout(render,150);});
+document.addEventListener("keydown",e=>{if(e.key==="Escape")$("px").click();});
+const narrow=()=>(wrap.clientWidth||innerWidth)<1000;
+if(view==="all")collapsed=new Set(CHS.map(c=>c[0]));else if(narrow())collapsed=new Set(MM[chId].b.map((x,i)=>chId+"-"+i));
+paint();
+const ready=(document.fonts&&document.fonts.ready)?document.fonts.ready:Promise.resolve();
+function centerRoot(){if(document.body.classList.contains("outline")){wrap.scrollTop=0;return;}const r=svg.querySelector(".nd rect");if(!r)return;const bb=r.getBoundingClientRect(),wb=wrap.getBoundingClientRect();
+  const twoSide=wrap.clientWidth>=1000;wrap.scrollLeft=twoSide?Math.max(0,wrap.scrollLeft+bb.left+bb.width/2-wb.left-wrap.clientWidth/2):0;
+  wrap.scrollTop=Math.max(0,wrap.scrollTop+bb.top+bb.height/2-wb.top-wrap.clientHeight/2);}
+const hint=$("hint");let hintGone=false;function hideHint(){if(hintGone)return;hintGone=true;hint.style.opacity="0";setTimeout(()=>hint.remove(),450);}
+["scroll","pointerdown","keydown"].forEach(ev=>wrap.addEventListener(ev,hideHint,{once:true,passive:true}));setTimeout(hideHint,6000);
+Promise.all([ready]).then(()=>{render();requestAnimationFrame(centerRoot);});
+})();
+</script>
+</body>
+</html>

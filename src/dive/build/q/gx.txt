@@ -1,0 +1,50 @@
+=gx01
+1|หลังกินอาหาร ตับใช้ enzyme ใดจับ glucose ที่มี Km สูง|Glucokinase|Hexokinase I|G6Pase|Lactase|ทำงานเมื่อ glucose สูงเท่านั้น จึงไม่แย่งจากสมอง
+1|Glucose เข้ากล้ามเนื้อและไขมันหลังมื้ออาหารผ่านตัวใด|GLUT4|GLUT1|GLUT2|SGLT2|insulin สั่งให้ย้ายมาที่ผิว cell
+1|Hormone ใดนอกจาก glucagon ที่เพิ่มน้ำตาลในเลือดเมื่อเครียดนาน|Cortisol|Insulin|GLP-1|Calcitonin|เพิ่ม gluconeogenesis และสลายโปรตีนกล้ามเนื้อ
+1|เวลาอดอาหาร 3 วัน glycerol สำหรับ gluconeogenesis มาจากไหน|TAG ใน adipose tissue|Glycogen กล้ามเนื้อ|DNA|Cholesterol|lipolysis ได้ glycerol กับ fatty acid
+2|Fructose 2,6-bisphosphate สูงบอกว่าตับกำลังทำอะไร|Glycolysis|Gluconeogenesis|Ketogenesis|Glycogenolysis|insulin เพิ่มสารนี้ จึงเปิด PFK-1
+2|Epinephrine ทำให้กล้ามเนื้อสลาย glycogen ผ่าน receptor ใด|β₂|α₂|M₃|Insulin receptor|glucagon receptor ไม่มีในกล้ามเนื้อ
+2|Hormone-sensitive lipase ถูกยับยั้งโดยอะไร|Insulin|Glucagon|Epinephrine|Cortisol|อิ่มแล้วไม่ต้องสลายไขมัน
+2|เหตุใดเบาหวาน type 1 ที่ขาด insulin จึงเกิด ketoacidosis|Lipolysis ไม่ถูกเบรก|Glycogen สะสมมากเกิน|กล้ามเนื้อปล่อย glucose|ไตสร้าง ketone|FA ไหลเข้าตับแล้วเป็น ketone
+3|Alanine cycle ช่วยพาอะไรจากกล้ามเนื้อไปตับ|หมู่ amino และคาร์บอน|Cholesterol และ bile acid|Glycogen ทั้งโมเลกุล|O₂ และ Fe²⁺|ตับเปลี่ยน alanine เป็น glucose และ N เป็น urea
+3|Ethanol ทำให้น้ำตาลต่ำในคนอดอาหารเพราะอะไร|NADH สูงขัดขวาง gluconeogenesis|กระตุ้น insulin โดยตรง|ยับยั้งการดูดซึม glucose|เพิ่ม glycogen|pyruvate ถูกดันไปเป็น lactate
+3|อวัยวะใดนอกจากตับที่ทำ gluconeogenesis ได้มากเมื่ออดนาน|ไต|ปอด|ม้าม|สมอง|cortex ของไตมี G6Pase
+=gx02
+1|Glucose หรือ heme มีผลอย่างไรต่อ acute intermittent porphyria|ลดการทำงานของ ALA synthase|เพิ่ม ALA synthase|ยับยั้ง ferrochelatase|เพิ่มการดูดซึมตะกั่ว|จึงใช้รักษาอาการกำเริบ
+1|ยากลุ่มใดกระตุ้นอาการ acute intermittent porphyria|Barbiturate|Penicillin|Paracetamol|Insulin|เหนี่ยวนำ CYP ใช้ heme มาก ALA synthase จึงเพิ่ม
+1|ขาด vitamin B6 ทำให้ซีดแบบใด|Microcytic sideroblastic|Macrocytic|Hemolytic|Aplastic|ALA synthase ต้องใช้ PLP isoniazid ก็ทำให้เกิดได้
+1|Bilirubin ที่ผ่าน UGT1A1 แล้วมีสมบัติอย่างไร|ละลายน้ำ ขับทางน้ำดีได้|ละลายไขมัน เข้าสมองง่าย|จับ albumin แน่น|เป็นพิษต่อ RBC|unconjugated ต่างหากที่เข้าสมองทารก
+2|Maple syrup urine disease ขาดการสลาย amino acid กลุ่มใด|Branched-chain|Aromatic|Sulfur|Basic|leucine, isoleucine, valine
+2|Homocystinuria เสี่ยงต่ออะไร|หลอดเลือดอุดตันและเลนส์ตาเคลื่อน|ปัสสาวะดำและข้อเสื่อม|น้ำตาลต่ำและตับโต|ผิวไวแสงและปวดท้อง|ให้ vitamin B6 แล้วดีขึ้นบางราย
+2|Albinism เกิดจากขาด enzyme ใด|Tyrosinase|Phenylalanine hydroxylase|Homogentisate oxidase|Arginase|สร้าง melanin ไม่ได้
+2|Tyrosine กลายเป็น amino acid จำเป็นในผู้ป่วยโรคใด|PKU|Galactosemia|Gout|McArdle|สร้างจาก phenylalanine ไม่ได้
+3|Tay–Sachs มีสารใดคั่ง|GM2 ganglioside|Glucocerebroside|Glycogen|Sphingomyelin|cherry-red spot แต่ตับไม่โต
+3|Galactosemia แบบรุนแรงขาด enzyme ใด|Galactose-1-phosphate uridyltransferase|Galactose-6-sulfatase ใน lysosome|UDP-glucose pyrophosphorylase|Glucose-6-phosphatase|ต้อกระจก ตับเสีย ปัญญาอ่อน งดนมทันที
+3|กินถั่วปากอ้าแล้วปัสสาวะเข้ม ตัวเหลือง นึกถึงอะไร|G6PD deficiency|PKU|Gaucher|Gilbert|NADPH ไม่พอ glutathione จึงกัน oxidant ไม่ได้
+3|Hereditary fructose intolerance ขาด enzyme ใด|Aldolase B|Fructokinase|Hexokinase|Sucrase|ต้องเลี่ยง fructose, sucrose และ sorbitol
+=gx03
+1|PCR 30 รอบ DNA เพิ่มราวกี่เท่า|10⁹|10³|10⁶|30|2¹⁰ ≈ 10³ จึงได้ 10⁹
+1|Primer มี G+C มาก ควรตั้งอุณหภูมิ annealing อย่างไร|สูงขึ้น|ต่ำลง|เท่ากับ 95 °C|ไม่เกี่ยว|G≡C มี 3 H-bond Tm จึงสูง
+1|ตรวจ SARS-CoV-2 ต้องใช้ PCR แบบใดเพราะไวรัสเป็น RNA|RT-PCR|PCR ธรรมดา|Southern blot|Sanger|เปลี่ยน RNA เป็น cDNA ก่อน
+2|EcoRI ตัดได้ปลายเหนียว ดีกว่าปลายทู่อย่างไร|ต่อเข้าคู่กันได้ง่าย|ไม่ต้องใช้ ligase|ตัด RNA ได้|ทนความร้อน|ปลายเข้าคู่กันเองด้วย H-bond
+2|ใส่ plasmid แล้วเลี้ยงบนอาหารที่มี ampicillin เพื่ออะไร|คัดเฉพาะเชื้อที่ได้ plasmid|เร่งให้เชื้อทุกตัวโตเร็ว|ทำให้ DNA ใน cell เพิ่ม|ฆ่าเชื้อที่มี plasmid|plasmid มี gene ดื้อ ampicillin เป็น marker
+2|Blue-white screening colony ใดมี insert|ขาว|น้ำเงิน|แดง|ทั้งสองสี|insert แทรก lacZ จึงย่อย X-gal ไม่ได้
+2|cDNA ต่างจาก genomic DNA อย่างไร|ไม่มี intron|มี promoter ครบ|เป็น RNA|ยาวกว่าเสมอ|สร้างจาก mRNA ที่ splice แล้ว
+3|SDS-PAGE ใช้แยกอะไร|Protein|DNA|Lipid|Glycogen|agarose ใช้กับ DNA
+3|mRNA vaccine ใส่ใน lipid nanoparticle เพื่ออะไร|กันถูกทำลายและพาเข้า cell|เปลี่ยน DNA ของคน|เพิ่มรส|ฆ่าเชื้อ|mRNA ไม่เข้า nucleus จึงไม่แก้ DNA
+3|siRNA ทำงานอย่างไร|ทำลาย mRNA เป้าหมาย|ตัด DNA|เพิ่มการแปลรหัส|ปิด ribosome ทุกตัว|เช่น inclisiran ลด PCSK9
+3|Insulin glargine ออกฤทธิ์ยาวเพราะอะไร|ตกตะกอนใต้ผิวหนังแล้วค่อยละลาย|จับ albumin ในเลือดตลอดวัน|ไม่จับ insulin receptor|ไตขับยาออกได้ช้าลง|pI เปลี่ยน จึงตกตะกอนที่ pH ของร่างกาย
+=gx04
+1|ผู้มี q = 0.2 สัดส่วนคนเป็นโรค recessive เท่าใด|4%|20%|32%|64%|q² = 0.04
+1|Founder effect คืออะไร|กลุ่มเล็กแยกไปตั้งประชากรใหม่|Gene ถูกคัดเลือกโดยยา|แต่งงานแบบสุ่ม|Mutation จากรังสี|allele หายากจึงพบบ่อยในกลุ่มนั้น
+1|พาหะ thalassemia ทั้งคู่ ลูกเป็นโรครุนแรงกี่เปอร์เซ็นต์ในแต่ละครรภ์|25%|50%|75%|100%|autosomal recessive: 1 ใน 4 ทุกครรภ์
+2|SJS/TEN จาก allopurinol ควรตรวจ allele ใดก่อน|HLA-B*58:01|HLA-B*57:01|HLA-B*15:02|HLA-B27|พบบ่อยในคนไทยและจีน
+2|CYP2D6 poor metabolizer ได้ tamoxifen จะเป็นอย่างไร|ฤทธิ์ต้านมะเร็งอาจลดลง|เป็นพิษต่อตับทันที|ฤทธิ์แรงขึ้น|ไม่มีผลเลย|สร้าง endoxifen ได้น้อย
+2|ผู้มี VKORC1 ชนิดไวต่อยา ใช้ warfarin อย่างไร|ขนาดต่ำลง|ขนาดสูงขึ้น|ห้ามใช้ตลอดชีวิต|ใช้คู่ vitamin K|เป้ามีน้อย ยาน้อยก็พอ
+2|CYP2C19*2 พบบ่อยในคนเอเชีย ทำให้ clopidogrel เป็นอย่างไร|ออกฤทธิ์ได้น้อยลง|ออกฤทธิ์แรงขึ้น|ขับเร็วขึ้น|แพ้ง่ายขึ้น|เลือก ticagrelor หรือ prasugrel แทนได้
+3|UGT1A1*28 ได้ irinotecan เสี่ยงอะไร|Neutropenia และท้องเสียรุนแรง|หูหนวกและเวียนศีรษะ|หัวใจเต้นช้าและความดันตก|ปลายประสาทชาและอ่อนแรง|SN-38 ไม่ถูก conjugate จึงคั่ง
+3|Capecitabine ห้ามใช้ในคนที่ขาด enzyme ใดทั้งหมด|DPD|TPMT|G6PD|NAT2|เปลี่ยนเป็น 5-FU แล้วสลายไม่ได้
+3|ยาใดควรเลี่ยงในคน G6PD deficiency|Dapsone|Amoxicillin|Paracetamol|Loratadine|เป็น oxidant เม็ดเลือดแดงแตก
+3|Succinylcholine ออกฤทธิ์นานผิดปกติในคนที่มี gene ใดผิดปกติ|BCHE|TPMT|DPYD|VKORC1|สร้าง pseudocholinesterase ไม่พอ
+3|Codeine ห้ามใช้ในเด็กหลังผ่าต่อมทอนซิลเพราะอะไร|เด็กบางคนเปลี่ยนเป็น morphine เร็วมาก|ทำให้เลือดออก|เด็กไม่มี opioid receptor|ยาไม่ถูกดูดซึม|CYP2D6 ultrarapid กดการหายใจถึงตายได้

@@ -1,0 +1,512 @@
+<!DOCTYPE html>
+<html lang="th">
+<head><script>(function(){try{var P=Storage.prototype,L=window.localStorage;if(P.__dive)return;P.__dive=1;["getItem","setItem","removeItem"].forEach(function(m){var o=P[m];P[m]=function(k,v){if(this===L)k="dive:"+k;return m==="setItem"?o.call(this,k,v):o.call(this,k)}})}catch(e){}})()</script>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Cognitive map</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Thai+Looped:wght@400;500;600;700&display=swap">
+<style>
+:root{--bg:#F2F5FA;--surface:#FFFFFF;--ink:#1B2535;--muted:#5D6B80;--line:#DCE3EE;--soft:#E6EDF7;--a:#1E2A5A;--ok:#1C7F46;--okBg:#E3F3E9;--bad:#B4322A;--badBg:#FBE6E4;
+  --q1:#2B5A9A;--q2:#327566;--q3:#86660F;--q4:#A83A5E;
+  --ff:"IBM Plex Sans Thai Looped","IBM Plex Sans Thai",-apple-system,BlinkMacSystemFont,sans-serif}
+*{box-sizing:border-box}
+html,body{margin:0;background:var(--bg);color:var(--ink);font:15.5px/1.55 var(--ff);-webkit-text-size-adjust:100%;-webkit-tap-highlight-color:transparent}
+button{font:inherit;color:inherit}
+.wrap{max-width:1080px;margin:0 auto;padding:14px 16px 90px}
+.head{display:flex;flex-wrap:wrap;align-items:flex-end;gap:10px 14px;margin-bottom:10px}
+.head .t{margin-right:auto;min-width:0}
+.head small{display:block;font-size:12px;letter-spacing:.04em;color:var(--muted)}
+.head h1{margin:0;font-size:21px;line-height:1.3;color:var(--a)}
+.mode{display:inline-flex;background:var(--soft);border-radius:12px;padding:3px}
+.mode button{all:unset;cursor:pointer;padding:8px 13px;border-radius:9px;font-weight:600;font-size:14px;color:var(--muted);white-space:nowrap}
+.mode button[aria-pressed="true"]{background:var(--surface);color:var(--a);box-shadow:0 1px 3px rgba(27,37,53,.14)}
+.chips{display:flex;gap:8px;overflow-x:auto;padding:2px 2px 10px;margin:0 -2px;scrollbar-width:none}
+.chips::-webkit-scrollbar{display:none}
+.chip{all:unset;cursor:pointer;flex:none;display:flex;align-items:center;gap:8px;padding:9px 13px;border-radius:14px;background:var(--surface);border:1px solid var(--line);font-size:14px;font-weight:600}
+.chip .tg{font-size:11.5px;font-weight:600;padding:2px 7px;border-radius:999px;background:var(--soft);color:var(--muted)}
+.chip[aria-selected="true"]{border-color:var(--a);box-shadow:0 0 0 1px var(--a) inset;color:var(--a)}
+.chip:focus-visible,.mode button:focus-visible,.btn:focus-visible,.cell:focus-visible{outline:2px solid var(--a);outline-offset:2px}
+.why{display:flex;gap:10px;align-items:flex-start;background:var(--surface);border:1px solid var(--line);border-radius:16px;padding:12px 14px;margin-bottom:14px}
+.why .badge{flex:none;font-size:12px;font-weight:700;letter-spacing:.03em;padding:4px 9px;border-radius:9px;color:#fff;background:var(--a)}
+.why p{margin:0;font-size:14px;color:var(--muted)}
+.why p b{color:var(--ink)}
+.ic{width:22px;height:22px;flex:none;fill:none;stroke:currentColor;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}
+/* hidden answers */
+.ans{transition:filter .25s,opacity .25s}
+.blank .cell:not(.open) .ans{display:none}
+.blank .cell:not(.open) .ph{display:flex}
+.ph{display:none;align-items:center;gap:8px;margin-top:6px;padding:8px 10px;border-radius:10px;border:1.5px dashed color-mix(in srgb,var(--a) 45%,var(--line));color:color-mix(in srgb,var(--a) 80%,#000);font-size:13.5px;font-weight:600;background:color-mix(in srgb,var(--a) 5%,#fff)}
+.cell{position:relative}
+.blank .cell{cursor:pointer}
+.rate{display:none;gap:6px;margin-top:8px}
+.blank .cell.open .rate{display:flex}
+.rate button{all:unset;cursor:pointer;font-size:13px;font-weight:600;padding:6px 11px;border-radius:9px;border:1px solid var(--line);background:#fff}
+.rate .y[aria-pressed="true"]{background:var(--okBg);border-color:var(--ok);color:var(--ok)}
+.rate .n[aria-pressed="true"]{background:var(--badBg);border-color:var(--bad);color:var(--bad)}
+.cell.r-y::after,.cell.r-n::after{position:absolute;top:8px;right:10px;font-size:12px;font-weight:700}
+.blank .cell.r-y::after{content:"✓";color:var(--ok)}
+.blank .cell.r-n::after{content:"✗";color:var(--bad)}
+/* palace */
+.route{position:relative;display:grid;gap:12px;padding-left:4px}
+.stop{display:grid;grid-template-columns:44px 1fr;gap:12px;align-items:start}
+.pin{position:relative;display:grid;place-items:center;width:44px;height:44px;border-radius:50%;background:var(--a);color:#fff;font-weight:700;font-size:16px;z-index:1}
+.stop:not(:last-child) .pin::after{content:"";position:absolute;left:50%;top:44px;width:0;height:calc(100% + 40px);border-left:2.5px dashed color-mix(in srgb,var(--a) 45%,#fff);transform:translateX(-50%);z-index:-1}
+.card{background:var(--surface);border:1px solid var(--line);border-radius:16px;padding:12px 14px}
+.stop .card{border-left:4px solid var(--a)}
+.place{display:flex;align-items:center;gap:8px;font-weight:700;font-size:16px;color:var(--a)}
+.img{margin:6px 0 4px;font-size:14.5px;color:#3B4659;font-style:italic}
+.fact{font-size:15px;font-weight:500}
+.stop.cur .card{box-shadow:0 0 0 2px var(--a)}
+.walk{display:flex;align-items:center;flex-wrap:wrap;gap:8px 12px;margin:0 0 12px}
+.walk .btn{white-space:nowrap}
+.walk span{flex:1 1 220px}
+.btn{all:unset;cursor:pointer;padding:9px 14px;border-radius:11px;border:1px solid var(--line);background:var(--surface);font-weight:600;font-size:14px}
+.btn.pri{background:var(--a);border-color:var(--a);color:#fff}
+/* canvas */
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.quad{border-radius:18px;padding:12px;background:var(--surface);border:1px solid var(--line);border-top:5px solid var(--qc)}
+.quad h3{display:flex;align-items:center;gap:8px;margin:0 0 8px;font-size:14px;color:var(--qc);letter-spacing:.01em}
+.quad h3 .pos{font-size:16px}
+.quad .cell{padding:9px 11px;border-radius:12px;background:color-mix(in srgb,var(--qc) 6%,#fff);margin-top:8px}
+.quad .cell:first-of-type{margin-top:0}
+.cue{font-weight:700;font-size:14.5px}
+.quad .ans{font-size:14.5px;margin-top:2px}
+.q1{--qc:var(--q1)}.q2{--qc:var(--q2)}.q3{--qc:var(--q3)}.q4{--qc:var(--q4)}
+.legend{display:flex;flex-wrap:wrap;gap:6px 14px;font-size:12.5px;color:var(--muted);margin:0 0 10px}
+.legend span b{color:var(--ink)}
+/* world */
+.setting{background:color-mix(in srgb,var(--a) 7%,#fff);border:1px solid color-mix(in srgb,var(--a) 25%,var(--line));border-radius:16px;padding:12px 14px;margin-bottom:12px;font-size:15px}
+.city{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:12px}
+.dist .head2{display:flex;align-items:center;gap:10px}
+.dist .head2 .ic{width:28px;height:28px;color:var(--a)}
+.dist b.pn{font-size:15.5px;line-height:1.35;display:block}
+.dist small{display:block;color:var(--muted);font-size:13px}
+.char{margin-top:10px;padding:9px 11px;border-radius:12px;background:var(--soft)}
+.char .nm{font-weight:700;font-size:14.5px}
+.char .ps{font-size:13px;color:var(--muted)}
+.char .ans{font-size:14.5px;margin-top:3px}
+.src{font-size:12.5px;color:var(--muted);margin-top:14px}
+/* score bar */
+.score{position:fixed;left:50%;bottom:12px;transform:translateX(-50%);display:none;align-items:center;gap:10px;padding:8px 10px 8px 14px;border-radius:16px;background:var(--surface);border:1px solid var(--line);box-shadow:0 14px 30px -18px rgba(27,37,53,.5);z-index:5;width:max-content;max-width:calc(100vw - 20px);white-space:nowrap}
+.blank~.score,.score.on{display:flex}
+.score b{font-size:15px}
+.score .btn{padding:7px 11px;font-size:13px}
+@media (max-width:700px){
+  .wrap{padding:12px 12px 120px}
+  .head h1{font-size:18.5px}
+  .grid{grid-template-columns:1fr}
+  .city{grid-template-columns:1fr}
+  .score{gap:6px;padding:7px 8px 7px 12px}.score b{font-size:14px}.score .btn{padding:7px 9px;font-size:12.5px}#sc2{display:none}
+  .stop{grid-template-columns:38px 1fr;gap:10px}.pin{width:38px;height:38px;font-size:14.5px}.stop:not(:last-child) .pin::after{top:38px}
+}
+@media (prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}}
+</style>
+</head>
+<body>
+<div class="wrap" id="app">
+  <div class="head">
+    <div class="t"><small id="kick">COGNITIVE MAP</small><h1 id="ttl">Cognitive map</h1></div>
+    <div class="mode" role="group" aria-label="โหมด"><button type="button" id="mLearn" aria-pressed="true">เรียน</button><button type="button" id="mBlank" aria-pressed="false">Blank-Sheet</button></div>
+  </div>
+  <div class="chips" id="chips" role="tablist" aria-label="ฉาก"></div>
+  <div class="why" id="why"></div>
+  <div id="body"></div>
+  <div class="src" id="src"></div>
+</div>
+<div class="score" id="score"><b id="sc">0 / 0</b><span id="sc2" style="font-size:13px;color:var(--muted)"></span><button type="button" class="btn" id="weak">ฝึกจุดที่ยังไม่ได้</button><button type="button" class="btn" id="reset">เริ่มใหม่</button></div>
+<script>/* Cognitive-map scenes · DRUG CITY 01–04 */
+window.COG=window.COG||{};
+COG.c01=[
+{t:"palace",n:"เดินตามเส้นทาง prostaglandin",s:"01–13",why:"เส้นทาง AA → PG เป็นลำดับ จึงเดินทีละจุดแล้ววางยาไว้ตรงจุดที่มันตัด",intro:"เดินในโรงงานขนมตั้งแต่โกดังแป้งจนถึงหน้าร้าน",stops:[
+ ["box","โกดังแป้ง","กำแพงโกดังพัง แป้งไหลออกมากองบนพื้น","membrane phospholipid ถูก PLA₂ ตัด → arachidonic acid"],
+ ["building","สำนักงานใหญ่","ผู้จัดการ (prednisolone) โทรสั่งปิดสายพานจากห้องประชุม","steroid ผ่าน GR ใน nucleus → PLA₂ และ COX-2 ลด"],
+ ["factory","เตาอบ 2 เตา","เตาเก่า (COX-1) อบขนมเคลือบกระเพาะทุกวัน เตาใหม่ (COX-2) เปิดเฉพาะตอนมีงานเลี้ยงอักเสบ","COX-1 constitutive · COX-2 inducible"],
+ ["lock","กุญแจล็อกเตา","NSAID เอาก้อนหินอุดปากเตาทั้งสองเตา coxib ถือกระเป๋าใหญ่เข้าได้แค่เตาใหม่","NSAID อุดทั้งคู่ · coxib เข้า side pocket ของ COX-2"],
+ ["warn","ประตูหลัง","แป้งที่เหลือไหลออกประตูหลังไปเป็นควันอุดปล่อง","5-LOX → leukotriene → bronchospasm ในคนแพ้ aspirin"],
+ ["road","หน้าร้าน","ไม่มีขนมเคลือบกระเพาะ ลูกค้าปวดท้อง ส่วนสายยางไปไตก็ตีบ","ulcer · afferent arteriole หด → AKI"]]},
+{t:"canvas",n:"NSAIDs vs Coxibs",s:"02–10",why:"ยาสองกลุ่มต้องเทียบเป็นคู่ จึงวางบนผืนผ้าใบ 4 มุมที่ความหมายตายตัว",q:[
+ [["NSAID ดั้งเดิม","อุด COX-1 + COX-2 แบบ reversible"],["Coxib","sulfonyl เข้า side pocket ของ COX-2"]],
+ [["ปวดบวม ไข้","NSAID ทุกตัว"],["คนเสี่ยง GI","celecoxib + PPI"],["คนเสี่ยง CV","naproxen"]],
+ [["Meloxicam","เลือก COX-2 เฉพาะ 7.5 mg"],["Etoricoxib","ไม่มี sulfonamide"],["Ketoprofen gel","แพ้แสง"]],
+ [["Coxib","MI/stroke · แทน aspirin ไม่ได้"],["Triple whammy","+ ACEi/ARB + diuretic → AKI"],["≥ 20 wk","ห้าม NSAID ในครรภ์"]]]},
+{t:"world",n:"เมืองข้อรูมาตอยด์",s:"14–20",why:"กลไก DMARD และยาเกาต์มองไม่เห็น จึงให้ตัวละครเล่นแทน",setting:"เมืองที่กองทัพ T-cell ยึดเยื่อบุข้อ และมีโรงงานผลิต uric acid อยู่ชานเมือง",places:[
+ ["factory","โรงงาน uric acid","ผลิตผลึกที่ทำให้ข้อพัง",[["Xanthine oxidase","หัวหน้าโรงงาน","เปลี่ยน hypoxanthine เป็น xanthine และ uric acid"],["Allopurinol","สายลับหน้าเหมือนวัตถุดิบ","แฝงเข้าไปแล้วติดอยู่ในเครื่อง ต้องตรวจ HLA-B*58:01 ก่อนส่งเข้า"],["Febuxostat","ช่างอุดท่อ","อุดช่องเครื่องโดยไม่ปลอมตัว แต่ระวังคนเป็นโรคหัวใจ"]]],
+ ["road","ถนนเข้าข้อ","ทางที่ทหารเดินเข้าไป",[["Neutrophil","ทหารวิ่งตามราง microtubule","บุกข้อเมื่อเห็นผลึก"],["Colchicine","คนรื้อราง","จับ tubulin ทหารจึงเดินไม่ได้ ถ้ากินมากเกินลำไส้พังก่อน"]]],
+ ["home","ค่ายทหาร T-cell","ที่กองทัพแบ่งตัว",[["Methotrexate","คนตัดเสบียง folate","มาเยี่ยมแค่สัปดาห์ละครั้ง และปล่อย adenosine ทำให้ทหารสงบ"],["Leflunomide","คนปิดโรงงาน pyrimidine","ปิด DHODH ทหารใหม่เกิดไม่ได้ อยู่ในเมืองนานถึง 2 ปี"],["Hydroxychloroquine","คนปิดเรดาร์","ทำให้ lysosome เป็นด่างจน TLR7/9 มองไม่เห็นศัตรู"],["Sulfasalazine","พัสดุสองชิ้นผูกเชือก","แบคทีเรียใน colon ตัดเชือก azo ปล่อย 5-ASA และ sulfapyridine"]]]]}
+];
+COG.c02=[
+{t:"palace",n:"เดินบุกป้อมแบคทีเรีย",s:"01–17",why:"เป้าของยาเรียงจากนอกเข้าใน จึงเดินจากกำแพงเข้าไปถึงห้องเก็บแผนที่ แล้ววางยาไว้ตรงจุดที่มันโจมตี",intro:"เดินบุกป้อมของแบคทีเรียตั้งแต่กำแพงนอกจนถึงห้องเก็บพิมพ์เขียว",stops:[
+ ["shield","กำแพงตาข่าย","ช่างเย็บ PBP โดนกาว β-lactam ติดมือ กำแพงมีรูแล้วระเบิด","β-lactam จับ PBP → ผนังแตก · bactericidal"],
+ ["scissors","ยามถือกรรไกร","ยาม β-lactamase ตัดทหาร amoxicillin ขาด แต่ clavulanate เดินไปให้ยามตัดแทน","β-lactamase ตัดวงยา · clavulanate = suicide inhibitor"],
+ ["factory","โรงงานโปรตีนชั้นบน","macrolide เอาจุกอุดปล่องออกของเครื่อง 50S","macrolide · clindamycin → 50S · static"],
+ ["printer","เครื่องอ่านคำสั่งชั้นล่าง","doxycycline ปิดช่องรับ tRNA · gentamicin ทำให้เครื่อง 30S อ่านคำสั่งผิด","doxy กัน A-site · gentamicin อ่านผิด → cidal"],
+ ["tool","ห้องม้วนพิมพ์เขียว","FQ เอาเหล็กหนีบตรึงกรรไกร gyrase ไว้ตอนตัดพิมพ์เขียว DNA ขาด","FQ ตรึง DNA gyrase / topo IV"],
+ ["flame","ห้องมืดไร้อากาศ","metronidazole ระเบิดเฉพาะในห้องที่ไม่มีออกซิเจน","nitro ถูก reduce ใน anaerobe → radical"],
+ ["gate","ประตูเสบียง folate 2 ชั้น","SMX ปิดประตูแรก TMP ปิดประตูที่สอง","SMX → DHPS · TMP → DHFR = sequential blockade"]]},
+{t:"canvas",n:"Gentamicin vs Amoxicillin",s:"01 · 15",why:"สองยานี้ตรงข้ามกันทั้งกลไกและวิธีให้ จึงเทียบบนผืนผ้าใบ 4 มุมที่ความหมายตายตัว",q:[
+ [["Amoxicillin","จับ PBP ที่ผนัง"],["Gentamicin","30S อ่าน mRNA ผิด · ต้องใช้ O₂ เข้าเซลล์"]],
+ [["Amoxicillin","otitis · strep · H. pylori"],["Gentamicin","Gram-negative รุนแรง · ใช้ร่วม β-lactam"]],
+ [["Amoxicillin","time-dependent → ให้ตรงเวลา q8–12h"],["Gentamicin","concentration-dependent → OD · มี PAE"]],
+ [["Amoxicillin","ผื่นใน EBV · แพ้ penicillin"],["Gentamicin","หูเสียถาวร · ไต · trough < 1 mg/L"]]]},
+{t:"world",n:"เมืองยาตีกัน",s:"08–17",why:"ยาตีกันมองไม่เห็น จึงให้ตัวละครเล่นแทน",setting:"เมืองที่มีโรงงานกำจัดยา (ตับ) และธนาคารเลือด ยาต้านเชื้อบางตัวเข้ามาก่อเรื่อง",places:[
+ ["factory","โรงงานกำจัดยา CYP3A4","ที่ทำลายยาเก่า",[["Clarithromycin","คนงานที่นั่งทับสายพาน","simvastatin และ colchicine ล้นโรงงาน → rhabdomyolysis"],["Fluconazole","ผู้ช่วยที่ทำงานช้า","sulfonylurea สะสม → น้ำตาลต่ำ"]]],
+ ["drop","ธนาคารเลือด","ที่เก็บ warfarin",[["TMP-SMX","คนแย่งที่นั่ง albumin","warfarin หลุดออกมาเพียบ → INR สูง"]]],
+ ["brain","สถานีไฟฟ้าสมอง","ที่ valproate คุมไฟ",[["Meropenem","คนดูดถังน้ำมัน valproate","ระดับยาตก → ชัก"]]],
+ ["warn","บาร์ในเมือง","ที่ขายเหล้า",[["Metronidazole","คนห้ามดื่ม","ดื่มแล้วหน้าแดง อาเจียน (disulfiram-like) · งด 48–72 h"]]]]}
+];
+COG.c03=[
+{t:"palace",n:"เดินในสนามโยนบอลของสมอง",s:"01–20",why:"ยาจิตเวชแต่ละกลุ่มไปยุ่งคนละจุดของ synapse จึงเดินจากปลายประสาทต้นทางลงไปถึงเซลล์ปลายทาง",intro:"เดินจากห้องเก็บลูกบอลของปลายประสาท ลงสนาม ไปถึงประตูของเซลล์ปลายทาง",stops:[
+ ["pump","เครื่องดูดบอลสีเหลือง","SSRI เอากุญแจล็อกเครื่องดูด SERT บอล 5-HT จึงค้างในสนาม","SSRI ปิด SERT · ได้ผลหลัง 2–6 สัปดาห์"],
+ ["gear","เครื่องดูดบอลสีส้ม","SNRI ล็อกทั้งเครื่องเหลืองและเครื่องส้ม (NET) · ยามประตูทางลงจึงกันความปวดได้ด้วย","SNRI ปิด SERT + NET · neuropathic pain"],
+ ["battery","ห้องเติมพลัง","bupropion เติมน้ำมัน NE และ DA แต่ไม่แตะบอลเหลือง","ปิด NET + DAT · ไม่มี sexual dysfunction · ห้ามในลมชัก"],
+ ["lock","เบรกบนหลังคา","mirtazapine ถอดเบรก α₂ แล้วนอนหลับบนโซฟา H₁","ปิด α₂ + H₁ · ง่วง หิว"],
+ ["train","สถานีรถไฟ 4 สาย","haloperidol ปิดทุกสถานี สายวุ่นวายหยุด แต่สายอื่นพังตาม","ปิด D₂ · EPS · prolactin สูง"],
+ ["door","ประตู Cl⁻ ของเซลล์ปลายทาง","benzodiazepine ติดสปริง ประตูเปิดบ่อยขึ้นเมื่อมี GABA","เพิ่มความถี่การเปิด · ห้ามร่วม opioid"],
+ ["scale","ตาชั่งเกลือที่ไต","lithium แอบนั่งบนตาชั่งของ Na⁺ ขาดน้ำเมื่อไรไตเก็บ lithium คืนด้วย","0.6–1.0 mmol/L · thiazide NSAID ทำระดับสูง"]]},
+{t:"canvas",n:"Serotonin syndrome vs NMS",s:"01–07 · 10",why:"สองภาวะฉุกเฉินนี้สับสนบ่อย จึงวางเทียบบนผืนผ้าใบ 4 มุมที่ความหมายตายตัว",q:[
+ [["Serotonin syndrome","5-HT ล้นจากยา serotonergic ≥ 2 ตัว"],["NMS","ปิด D₂ จาก antipsychotic"]],
+ [["Serotonin syndrome","SSRI + MAOI · linezolid · tramadol"],["NMS","haloperidol · antipsychotic ขนาดสูง"]],
+ [["Serotonin syndrome","เกิดเร็ว · clonus reflex ไว"],["NMS","เกิดช้า · แข็งท่อตะกั่ว reflex ช้า CK สูง"]],
+ [["Serotonin syndrome","หยุดยา · BZD · cyproheptadine"],["NMS","หยุดยา · ทำให้เย็น · dantrolene · bromocriptine"]]]},
+{t:"world",n:"เมืองอารมณ์",s:"08–16",why:"ผลข้างเคียงของ antipsychotic และ mood stabilizer มองไม่เห็น จึงให้ตัวละครเล่นแทน",setting:"เมืองที่มีรถไฟ dopamine โรงไฟฟ้าอารมณ์ และไตเป็นด่านเก็บเกลือ",places:[
+ ["station","สถานีรถไฟ dopamine","ที่ปิด D₂",[["Haloperidol","นายสถานีที่ปิดทุกสาย","หลงผิดลด แต่เดินแข็ง prolactin สูง"],["Quetiapine","นายสถานีที่ปิดแป๊บเดียวแล้วเปิด","EPS น้อย แต่ขี้เซา"],["Aripiprazole","นายสถานีที่ปิดครึ่งเดียว","prolactin ต่ำ แต่อยู่ไม่สุข (akathisia)"]]],
+ ["factory","โรงงานอาหาร","ที่ทำให้น้ำหนักขึ้น",[["Olanzapine","เชฟที่ทำอาหารไม่หยุด","น้ำหนัก น้ำตาล ไขมันขึ้น"],["Risperidone","คนเปิดก๊อกฮอร์โมน","prolactin สูงสุดในรุ่น 2"]]],
+ ["scale","ด่านเกลือที่ไต","ที่ไตเก็บ Na⁺",[["Lithium","ฝาแฝดเกลือที่แอบผ่านด่าน","ขาดน้ำหรือ thiazide → ถูกเก็บคืน → พิษ"]]],
+ ["warn","คลินิกฝากครรภ์","ที่ห้ามบางคนเข้า",[["Valproate","แขกต้องห้าม","neural tube defect · IQ ต่ำในทารก"],["Paroxetine","แขกต้องห้ามไตรมาสแรก","หัวใจทารกพิการ"]]]]}
+];
+COG.c04=[
+{t:"palace",n:"เดินตามน้ำตาลหนึ่งก้อน",s:"01–07 · 11–13 · 19–20",why:"ยาเบาหวานแต่ละกลุ่มทำงานคนละอวัยวะ จึงเดินตามเส้นทางของน้ำตาลจากอาหารจนออกทางปัสสาวะ",intro:"เดินตามน้ำตาลหนึ่งก้อนจากจานข้าว ผ่านลำไส้ ตับอ่อน ตับ ไขมัน จนถึงไต",stops:[
+ ["mail","ลำไส้ส่งจดหมาย","ลำไส้ส่งจดหมาย GLP-1 แต่เครื่องทำลายเอกสาร DPP-4 รออยู่ · gliptin ถอดปลั๊กเครื่อง","DPP-4i → insulin ตามระดับน้ำตาล"],
+ ["gate","ประตูน้ำที่ตับอ่อน","sulfonylurea งัดประตูน้ำ K-ATP ค้าง insulin ไหลแม้ไม่มีอาหาร","SU → น้ำตาลต่ำ · ข้ามมื้อต้องงดยา"],
+ ["factory","โรงงานน้ำตาลที่ตับ","metformin ตัดไฟบางส่วน เครื่องวัด AMPK สั่งลดการผลิต","ไม่ทำให้น้ำตาลต่ำ · eGFR < 30 หยุด"],
+ ["building","ลานจอดรถในไขมัน","pioglitazone ปรับปรุงลานจอด GLUT4 ทั้งเมือง ใช้เวลาหลายสัปดาห์ น้ำท่วมขัง","PPAR-γ · บวมน้ำ ห้ามใน HF"],
+ ["key","ตำรวจจราจร","insulin เปิดลานจอด GLUT4 · glargine เฝ้าทั้งวัน · aspart มาตอนกินข้าว","ฉีดแล้วต้องกิน · ห้ามผสม glargine"],
+ ["drop","ตะแกรงไต","SGLT2i ปิดเครื่องเก็บน้ำตาลคืน น้ำตาลไหลทิ้งพร้อมเกลือ","ปกป้องหัวใจไต · หยุด 3 วันก่อนผ่าตัด"]]},
+{t:"canvas",n:"Levothyroxine vs Methimazole",s:"08–10",why:"ยาไทรอยด์สองทิศทางตรงข้ามกัน จึงวางเทียบบนผืนผ้าใบ 4 มุมที่ความหมายตายตัว",q:[
+ [["Levothyroxine","T4 สังเคราะห์ → T3"],["Methimazole","ปิด TPO → T4 ใหม่ลด"]],
+ [["Levothyroxine","hypothyroidism"],["Methimazole","Graves' · toxic goiter"]],
+ [["Levothyroxine","t½ 7 วัน · TSH หลัง 6–8 สัปดาห์"],["Methimazole","ได้ผล 4–6 สัปดาห์ · ไตรมาสแรกใช้ PTU"]],
+ [["Levothyroxine","มากเกิน → AF · แยกจาก Ca Fe"],["Methimazole","เจ็บคอ ไข้ → agranulocytosis"]]]},
+{t:"world",n:"เมืองฮอร์โมน",s:"14–18",why:"ฮอร์โมนกระดูกและต่อมใต้สมองมองไม่เห็น จึงให้ตัวละครเล่นแทน",setting:"เมืองที่มีถนนกระดูกซ่อมตลอด และหอบังคับการที่ต่อมใต้สมอง",places:[
+ ["road","ถนนกระดูก","ที่คนขุดกับคนเทปูนทำงาน",[["Alendronate","ยามที่ไล่คนขุดกลับบ้าน","สลายลด · ต้องนั่งตรง 30 นาที"],["Teriparatide","นาฬิกาปลุกคนเทปูนวันละครั้ง","สร้างกระดูก · ฉีดเป็นจังหวะ"]]],
+ ["gauge","ห้องวัดแคลเซียม","ที่ต่อมพาราไทรอยด์ดูระดับ Ca",[["Cinacalcet","คนปรับเข็มเครื่องวัดให้ไว","PTH ลด · ระวัง Ca ต่ำ"]]],
+ ["flag","หอบังคับการต่อมใต้สมอง","ที่ hypothalamus สั่งเบรก",[["Octreotide","คนกดปุ่มปิดเสียงค้าง","GH VIP ลด · นิ่วถุงน้ำดี"],["Cabergoline","คนดึงเบรกมือ prolactin","prolactinoma ยุบ · สัปดาห์ละ 2 ครั้ง"]]]]}
+];
+COG.c05=[
+{t:"palace",n:"เดินตามลมหายใจ",s:"01–09 · 12",why:"ยาเปิดหลอดลมและลดอักเสบทำงานคนละจุดตามทางลม จึงเดินตามลมหายใจจากปากลงไปถึงถุงลม",intro:"เดินตามลมหนึ่งก้อนจากเครื่องพ่นยา ผ่านปาก หลอดลม ไปจนถึงสายไฟของ vagus",stops:[
+ ["wind","เครื่องพ่นยา","กดยาหนึ่งครั้ง สูดช้า ลึก กลั้น 10 วินาที ผ่าน spacer","เทคนิคพ่นผิด = ยาไม่ถึงปอด"],
+ ["mic","ห้องโถงปาก","ICS หกค้างในปาก เชื้อราขึ้นเป็นฝ้าขาว เสียงแหบ","บ้วนปากหลังพ่น ICS ทุกครั้ง"],
+ ["tunnel","อุโมงค์หลอดลม","มือบีบท่อสองข้าง β₂ agonist สั่งคลายมือ","SABA < 5 นาที · LABA 12 h"],
+ ["flame","กองไฟในผนังท่อ","ทีมดับไฟ ICS ทำงานเงียบ ๆ ทุกวัน eosinophil ลดลง","ICS = controller หลักของหอบหืด"],
+ ["bolt","สายไฟ vagus","tiotropium ถอดปลั๊ก M₃ แล้วเทปติดไว้ทั้งวัน","LAMA = ยาหลักของ COPD"],
+ ["pump","ปืนฉีดน้ำผสมยาดับไฟ","ทุกครั้งที่ฉีด formoterol เปิดท่อ budesonide ดับไฟ","MART ไม่เกิน 12 สูด/วัน"]]},
+{t:"canvas",n:"Codeine vs Dextromethorphan",s:"16–17",why:"ยาแก้ไอแห้งสองตัวที่สับสนบ่อย จึงวางเทียบบนผืนผ้าใบ 4 มุมที่ความหมายตายตัว",q:[
+ [["Codeine","prodrug → morphine ผ่าน CYP2D6"],["Dextromethorphan","NMDA antagonist · ยับยั้ง SERT"]],
+ [["Codeine","ไอแห้ง · ปวดคู่ paracetamol"],["Dextromethorphan","ไอแห้งไม่มีเสมหะ"]],
+ [["Codeine","poor metabolizer ไม่ได้ผล"],["Dextromethorphan","ไม่ใช่ opioid แม้ชื่อคล้าย"]],
+ [["Codeine","ห้าม < 12 ปี · ให้นมบุตร"],["Dextromethorphan","+ SSRI/MAOI → serotonin syndrome"]]]},
+{t:"world",n:"เมืองท่อลม",s:"10–11 · 13–15 · 20",why:"ยาลดอักเสบทั้งร่างกาย leukotriene และภาวะฉุกเฉินมองไม่เห็น จึงให้ตัวละครเล่นแทน",setting:"เมืองที่มีท่อลมเป็นถนน มีสถานีดับเพลิงและเสาสัญญาณเตือนภัย",places:[
+ ["building","สถานีดับเพลิงใหญ่","ที่เรียกรถใหญ่ตอนไฟลุก",[["Prednisolone","รถดับเพลิงใหญ่มา 5 วันแล้วกลับ","40–50 mg × 5 วัน ไม่ต้อง taper"],["Methylprednisolone","รถดับเพลิงหนักที่บวมน้อย","pulse 500–1,000 mg × 3 วัน"]]],
+ ["bell","เสาสัญญาณเตือนภัย","ที่ leukotriene ส่งเสียงเตือนปลอม",[["Montelukast","คนตัดสายลำโพงตอนเย็น","ระวังฝันร้าย คิดฆ่าตัวตาย"],["Aspirin","คนที่ปิดทางหนึ่งจนสัญญาณล้น","aspirin-exacerbated asthma"]]],
+ ["thermo","ร้านกาแฟเข้มข้น","ที่ท่อระบาย CYP1A2 แคบ",[["Theophylline","บาริสต้าที่ชงกาแฟแก่เกินจนลูกค้าชัก","10–20 mg/L · cipro อุดท่อ"]]],
+ ["valve","ประตูน้ำฉุกเฉิน","ที่เขื่อนแตกทุกจุดพร้อมกัน",[["Epinephrine","วิศวกรปิดประตูน้ำทุกบานในครั้งเดียว","0.5 mg IM ต้นขา · β-blocker → glucagon"]]]]}
+];
+COG.c06=[
+{t:"palace",n:"เดินตามน้ำหนึ่งหยดในท่อไต",s:"03–06",why:"diuretic แต่ละตัวทำงานคนละช่วงของท่อไต จึงเดินตามน้ำจาก glomerulus ไปจนถึงปัสสาวะ",intro:"เดินตามน้ำหนึ่งหยดที่ถูกกรองออกมา ผ่านท่อไตทีละช่วงจนออกเป็นปัสสาวะ",stops:[
+ ["drop","ประตูกรอง","น้ำและเกลือถูกกรองออกมาเป็นน้ำปัสสาวะต้นทาง","ไตดูดกลับเกือบทั้งหมด"],
+ ["valley","หุบเขา loop of Henle","เครื่องดูดยักษ์ NKCC2 ถูก furosemide ถอดปลั๊ก น้ำไหลทะลัก","แรงที่สุด · K⁺ Ca²⁺ ออก"],
+ ["road","ถนน distal tubule","เครื่องดูดเล็ก NCC ถูก thiazide ปิด แต่ Ca²⁺ ยังถูกเก็บ","hyper glucose uric Ca²⁺"],
+ ["scale","เคาน์เตอร์แลกเหรียญ","aldosterone แลก Na⁺ กับ K⁺ · spironolactone ปิดเคาน์เตอร์","K⁺ สูง · เต้านมโต"],
+ ["anchor","ท่าเรือปัสสาวะ","น้ำออกจากร่างกาย ความดันและอาการบวมลด","ตรวจ K⁺ Mg²⁺ creatinine"]]},
+{t:"canvas",n:"ACEi vs ARB",s:"07–12",why:"สองกลุ่มที่ตัด RAAS ต่างจุด สับสนบ่อย จึงวางเทียบบนผืนผ้าใบ 4 มุมที่ความหมายตายตัว",q:[
+ [["ACEi","ปิด ACE · angiotensin II ↓ bradykinin ↑"],["ARB","อุด AT₁ โดยตรง"]],
+ [["ACEi","ความดัน · HFrEF · ไตเบาหวาน"],["ARB","เมื่อไอจาก ACEi · losartan ใน gout"]],
+ [["ACEi","lisinopril ไม่ต้องผ่านตับ"],["ARB","valsartan + sacubitril = ARNI"]],
+ [["ACEi","ไอ · angioedema · ห้ามตั้งครรภ์"],["ARB","ห้ามคู่ ACEi · ห้ามตั้งครรภ์"]]]},
+{t:"world",n:"เมืองระบบประปา",s:"01–02 · 13–20",why:"กลไกที่หัวใจและหลอดเลือดมองไม่เห็น จึงให้ตัวละครเล่นแทน",setting:"เมืองที่มีปั๊มน้ำกลาง ท่อประปา และโรงงานไขมัน",places:[
+ ["pump","โรงปั๊มน้ำกลาง","หัวใจที่สูบน้ำทั้งเมือง",[["Bisoprolol","คนลดเกียร์ปั๊มอย่างช้า ๆ","HFrEF · ห้ามหยุดทันที"],["Verapamil","คนเบรกปั๊มแรงจนท้องผูก","ห้ามคู่ β-blocker · digoxin ↑"]]],
+ ["pipe","ท่อประปา","หลอดเลือดแดงที่บีบแคบ",[["Amlodipine","ช่างขยายท่อที่ทำงานช้าแต่นาน","ข้อเท้าบวม"],["Nifedipine IR","ช่างที่ขยายท่อกะทันหันจนปั๊มตกใจ","หัวใจเต้นเร็วสะท้อน"]]],
+ ["factory","โรงงานไขมันในตับ","ที่ผลิต cholesterol",[["Atorvastatin","ผู้จัดการปิดเครื่องแล้วเปิดประตูรับ LDL","ปวดกล้ามเนื้อ → ตรวจ CK"]]],
+ ["shield","ด่านเกล็ดเลือด","ที่เกล็ดเลือดรวมพลอุดท่อ",[["Aspirin","คนติดกาวรูกุญแจ COX-1","ฤทธิ์ 7–10 วัน · ห้ามเด็ก"]]]]}
+];
+COG.c07=[
+{t:"palace",n:"เดินตามอาหารหนึ่งคำ",s:"01–20",why:"ยาทางเดินอาหารเรียงตามทางเดินของอาหาร จึงเดินจากปากถึงลำไส้ใหญ่",intro:"เดินตามข้าวหนึ่งคำจากกระเพาะไปจนถึงลำไส้ใหญ่ แวะดูยาที่ทำงานแต่ละจุด",stops:[
+ ["factory","โรงงานกรดในกระเพาะ","กริ่งสามตัวสั่งปั๊ม · PPI ล็อกปั๊มตอนเช้า","ก่อนอาหารเช้า · clopidogrel ใช้ pantoprazole"],
+ ["shield","ผนังกระเพาะ","sucralfate แปะพลาสเตอร์ · misoprostol ส่งช่างซ่อมเมือก","ห้าม misoprostol ในหญิงตั้งครรภ์"],
+ ["gear","สายพานกระเพาะ","metoclopramide เร่งสายพานแต่แอบเข้าห้องสมอง","EPS · ≤ 5 วัน"],
+ ["bell","กริ่งฉุกเฉินไปสมอง","ondansetron ตัดสายกริ่ง 5-HT₃ ระหว่างเคมีบำบัด","ท้องผูก · QT"],
+ ["valve","ก๊อกน้ำลำไส้","loperamide ปิดสายพาน racecadotril ปิดก๊อก","ห้ามถ่ายเป็นเลือดมีไข้"],
+ ["drop","ฟองน้ำในลำไส้ใหญ่","lactulose อุ้มน้ำและดักแอมโมเนีย","HE ถ่าย 2–3 ครั้ง/วัน"],
+ ["flag","ปลายทางลำไส้ใหญ่","mesalazine แคปซูลเปิดเมื่อ pH ถึง ทาผิวลำไส้","UC · ตรวจ creatinine"]]},
+{t:"canvas",n:"Metoclopramide vs Domperidone",s:"10–11",why:"สองยาปิด D₂ ที่ต่างกันเรื่องการเข้าสมอง จึงวางเทียบบนผืนผ้าใบ 4 มุมที่ความหมายตายตัว",q:[
+ [["Metoclopramide","D₂ ↓ + 5-HT₄ ↑ · ผ่าน BBB"],["Domperidone","D₂ ↓ นอกสมอง"]],
+ [["Metoclopramide","คลื่นไส้ · gastroparesis"],["Domperidone","คลื่นไส้ใน Parkinson's"]],
+ [["Metoclopramide","ห้ามใน Parkinson's · ≤ 5 วัน"],["Domperidone","≤ 7 วัน · max 30 mg"]],
+ [["Metoclopramide","acute dystonia · tardive dyskinesia"],["Domperidone","QT · ห้ามคู่ ketoconazole"]]]},
+{t:"world",n:"เมืองท่อทางเดินอาหาร",s:"05–09 · 14–19",why:"กลไกในลำไส้มองไม่เห็น จึงให้ตัวละครเล่นแทน",setting:"เมืองที่มีโรงงานกรด ถนนลำไส้ และท่าเรือปลายทาง",places:[
+ ["factory","โรงงานกรด","ที่ปั๊มกรดทำงานตลอด",[["Famotidine","คนถอดกริ่งหนึ่งตัว","ลดขนาดในไตเสื่อม"],["Antacid","คนเทน้ำด่างใส่กรด","Al ผูก Mg ถ่าย · เว้น FQ"]]],
+ ["road","ถนนลำไส้","สายพานที่ขนอาหาร",[["Loperamide","ยามปิดสายพาน","max 16 mg · ห้าม dysentery"],["Senna","คนกดปุ่มเร่งตอนกลางคืน","ป้องกันท้องผูกจาก opioid"]]],
+ ["anchor","ท่าเรือลำไส้ใหญ่","ที่น้ำถูกดูดกลับ",[["Macrogol","ฟองน้ำที่ไม่มีใครกิน","แก๊สน้อย · เด็ก"],["Lactulose","ฟองน้ำที่แบคทีเรียกินแล้วกลายเป็นกับดัก","NH₃ → NH₄⁺"]]]]}
+];
+COG.c08=[
+{t:"palace",n:"เดินรอบเดือนหนึ่งรอบ",s:"01–12",why:"ยาคุมและยากระตุ้นการตกไข่ทำงานตามวันในรอบเดือน จึงเดินไปตามรอบ 28 วัน",intro:"เดินจากวันแรกของประจำเดือนไปจนถึงการตกไข่ แวะดูว่ายาแต่ละตัวเข้ามาแทรกตรงไหน",stops:[
+ ["flag","วันที่ 1 ประจำเดือนมา","เริ่ม COC วันนี้ไม่ต้องใช้ถุงยางสำรอง","เริ่มวันอื่น + ถุงยาง 7 วัน"],
+ ["gauge","วันที่ 3–7","clomiphene หรือ letrozole ปิดตาเซนเซอร์ สมองสั่ง FSH","OHSS · ครรภ์แฝด"],
+ ["sun","follicle โต","follitropin ฉีดให้หลายใบโตพร้อมกัน","ติดตาม ultrasound"],
+ ["bolt","กลางรอบ LH surge","hCG ฉีดแทน surge · ยาคุมฉุกเฉินเลื่อน surge","ตกไข่ ~36 h"],
+ ["lock","ประตูปากมดลูก","progestin ทำมูกข้นเหมือนเจล","POP สายได้ ≤ 3 h"],
+ ["clock","ช่วงหลังตกไข่","corpus luteum สร้าง progesterone · norethisterone เลื่อนประจำเดือน","เริ่ม 3 วันก่อน"]]},
+{t:"canvas",n:"LNG ฉุกเฉิน vs Ulipristal",s:"07–08",why:"ยาคุมฉุกเฉินสองตัวต่างกันที่ช่วงเวลาและการเริ่มยาคุม จึงวางเทียบบนผืนผ้าใบ 4 มุมที่ความหมายตายตัว",q:[
+ [["LNG","progestin เลื่อน LH surge"],["Ulipristal","SPRM เลื่อนการแตกของ follicle"]],
+ [["LNG","1.5 mg ≤ 72 h"],["Ulipristal","30 mg ≤ 120 h"]],
+ [["LNG","enzyme inducer ใช้ 3 mg"],["Ulipristal","ยังได้ผลใกล้ LH surge"]],
+ [["LNG","ไม่ใช่ยาทำแท้ง"],["Ulipristal","รอ 5 วันก่อนเริ่มยาคุม"]]]},
+{t:"world",n:"โรงพยาบาลคลอดบุตร",s:"13–20",why:"ฮอร์โมนในห้องคลอดและต่อมใต้สมองมองไม่เห็น จึงให้ตัวละครเล่นแทน",setting:"โรงพยาบาลที่มีห้องคลอด ห้องปัสสาวะ และคลินิกชาย",places:[
+ ["heart","ห้องคลอด","มดลูกหลังคลอดต้องบีบให้แน่น",[["Oxytocin","พยาบาลบีบเป็นจังหวะ","10 IU IM ตัวแรก"],["Ergometrine","ช่างบีบค้างที่ทำความดันพุ่ง","ห้าม pre-eclampsia"],["Carboprost","นักมวยบีบแรงสุดแต่บีบหลอดลมด้วย","ห้ามหอบหืด"]]],
+ ["drop","ห้องปัสสาวะ","ที่ไตกักหรือปล่อยน้ำ",[["Desmopressin","คนปิดหน้าต่างกักน้ำ","ดื่มมาก → Na⁺ ต่ำ"]]],
+ ["user","คลินิกชาย","ที่ testosterone และ DHT ทำงาน",[["Finasteride","คนตัดน้ำปุ๋ยต่อมลูกหมาก","PSA × 2"],["Testosterone","รถขนของสำเร็จรูปที่ทำให้โรงงานปิด","อสุจิลด · Hct สูง"]]],
+ ["gate","ประตู prolactin","ที่ dopamine เป็นเบรก",[["Bromocriptine","คนเหยียบเบรกแทน","พร้อมอาหาร · ห้ามหยุดน้ำนม"]]]]}
+];
+COG.c09=[
+{t:"palace",n:"เดินในโรงพยาบาลเมื่อเกิด adrenal crisis",s:"01–02",why:"crisis เป็นลำดับเหตุการณ์ จึงเดินเป็นจุด",intro:"ผู้ป่วย Addison's ที่มีไข้ เดินเข้าโรงพยาบาล",stops:[
+ ["home","บ้าน","แบตเตอรี่สำรองหมด","ต่อมหมวกไตสร้าง cortisol ไม่ได้"],
+ ["sun","ลานจอดรถ","ไข้ร้อนเหมือนแดดจัด","ป่วย ต้องเพิ่มยา 2 เท่า"],
+ ["drop","ห้องน้ำ","อาเจียนกินยาไม่ได้","ต้องฉีด"],
+ ["heart","ห้องฉุกเฉิน","ความดันตกเหมือนลูกโป่งแฟบ","Na⁺ ต่ำ K⁺ สูง น้ำตาลต่ำ"],
+ ["bolt","เตียง","ฉีดพลังทันที","hydrocortisone 100 mg IV"],
+ ["clock","ห้องพักฟื้น","ค่อยลดยาตามเวลา","200 mg/24 h แล้วกลับขนาดเดิม"]]},
+{t:"canvas",n:"Prednisolone เทียบ dexamethasone",s:"03–06",why:"สองตัวที่ใช้บ่อยต่างกันหลายมุม จึงวางบน 4 มุมที่ความหมายตายตัว",q:[
+ [["Prednisolone","แรง 4 · Na⁺ บ้าง"],["Dexamethasone","แรง 25–30 · ไม่มี Na⁺"]],
+ [["Prednisolone","โรคอักเสบทั่วไป"],["Dexamethasone","สมองบวม · croup · COVID"]],
+ [["Prednisolone","ไม่ต้องผ่านตับ"],["Dexamethasone","ยาว 36–72 h · กด HPA มาก"]],
+ [["Prednisolone","ใช้ ≥ 3 สัปดาห์ต้อง taper"],["Dexamethasone","ผ่านรก → ทารกน้ำตาลต่ำ"]]]},
+{t:"world",n:"เมือง steroid เฉพาะที่",s:"07–18",why:"การลดผลทั้งร่างกายมองไม่เห็น จึงให้ตัวละครเล่นแทน",setting:"เมืองที่ steroid ทำงานเฉพาะจุด ไม่ให้ทะลักออกทั้งเมือง",places:[
+ ["sun","สวนผิวหนัง","ผิวแต่ละจุดหนาไม่เท่ากัน",[["Hydrocortisone cream","คนรดน้ำอ่อน ๆ ที่หน้าและซอกพับ","ใช้บนผิวบาง"],["Clobetasol","รถดับเพลิงแรงสูงที่ฝ่ามือ","≤ 50 g/สัปดาห์"]]],
+ ["wind","สนามบินปอด","ยาสูดลงจอดที่ปอด",[["Ciclesonide","พลร่มเปิดร่มเมื่อถึงปอด","เชื้อราในปากน้อย"],["Fluticasone","นักบินเก่งที่กลัว ritonavir","Cushing's"]]],
+ ["shield","ด่านตับ","ทำลายยาที่ผ่าน",[["Budesonide","ยามในลำไส้ที่ถูกด่านเก็บ ~90%","Crohn's"],["Ritonavir","คนปิดด่าน","ยาทะลักทั้งร่างกาย"]]],
+ ["drop","ท่อรวมไต","แลก Na⁺ กับ K⁺",[["Fludrocortisone","พนักงานแลกเหรียญขยัน","K⁺ ต่ำ"],["Spironolactone","คนล็อกตู้แลกเหรียญ","K⁺ สูง"]]]]}
+];
+COG.c10=[
+{t:"palace",n:"เดินทางของ levodopa",s:"03–06",why:"levodopa ผ่านหลายด่านตามลำดับ จึงเดินเป็นจุด",intro:"เม็ดยา levodopa-carbidopa เดินทางจากปากถึง striatum",stops:[
+ ["door","ประตูปาก","เม็ดยาสองพี่น้อง","levodopa + carbidopa"],
+ ["truck","ลำไส้","รถโปรตีนแย่งที่นั่ง","มื้อโปรตีนสูงลดการดูดซึม"],
+ ["shield","ถนนในเลือด","ยาม carbidopa กันคนแปลงทิ้ง","ยับยั้ง DDC นอกสมอง"],
+ ["lock","ด่าน BBB","ประตู LAT1 เปิดให้ levodopa","dopamine เองผ่านไม่ได้"],
+ ["factory","โรงงานในสมอง","DDC ประกอบเป็น dopamine","→ striatum"],
+ ["trash","เครื่องทำลาย","COMT และ MAO-B","entacapone selegiline ปิดเครื่อง"]]},
+{t:"canvas",n:"Carbamazepine เทียบ valproate",s:"13 · 17",why:"สองยากันชักที่ต่างกันหลายมุม จึงวางบน 4 มุมที่ความหมายตายตัว",q:[
+ [["Carbamazepine","ปิด Na⁺ channel"],["Valproate","Na⁺ · T-type Ca²⁺ · GABA"]],
+ [["Carbamazepine","ชักเฉพาะที่ · trigeminal"],["Valproate","ชักทั้งสมอง · absence"]],
+ [["Carbamazepine","enzyme inducer · auto-induction"],["Valproate","enzyme inhibitor · UGT"]],
+ [["Carbamazepine","HLA-B*15:02 → SJS"],["Valproate","ก่อวิรูป · ตับ"]]]},
+{t:"world",n:"เมืองเส้นประสาท",s:"07–12",why:"กลไกความปวดมองไม่เห็น จึงให้ตัวละครเล่นแทน",setting:"เมืองที่สัญญาณปวดวิ่งจากเส้นประสาทขึ้นสมอง",places:[
+ ["bell","หอไซเรน","เส้นประสาทเสียที่ดังเอง",[["Gabapentin","ช่างถอดแบตไซเรนที่ถอดได้จำกัด","ดูดซึมอิ่มตัว"],["Pregabalin","ช่างที่ถอดได้แม่นยำทุกครั้ง","ติดยาได้"]]],
+ ["gate","ประตูไขสันหลัง","ยามคัดสัญญาณปวด",[["Duloxetine","ยามที่ได้กาแฟ 5-HT และ NE","ระวังตับ"],["Amitriptyline","ยามง่วง ๆ ที่ยังเฝ้าได้","ขนาดต่ำก่อนนอน"]]],
+ ["river","คลองหลอดเลือดเยื่อหุ้มสมอง","ท่อที่พองตอน migraine",[["Sumatriptan","ช่างประปารัดท่อปิดก๊อก CGRP","ห้ามโรคหัวใจ"]]],
+ ["bolt","สถานีไฟฟ้า","พายุไฟฟ้าตอนชัก",[["Carbamazepine","คนค้างประตูหมุน","ตรวจ HLA-B*15:02"],["Levetiracetam","คนคุมหัวจ่ายถุง","หงุดหงิดได้"]]]]}
+];
+COG.c11=[
+{t:"palace",n:"เดินในลูกตาตามทางน้ำ",s:"01–11",why:"aqueous ไหลเป็นทางเดียว จึงเดินตามจุด",intro:"หยดน้ำ aqueous หนึ่งหยดเดินจากต้นทางถึงทางออก",stops:[
+ ["factory","โรงงาน ciliary","ก๊อกที่เปิดตลอด","timolol CAI α₂ หรี่ก๊อก"],
+ ["door","ประตู pupil","ทางผ่านกลางลูกตา","ขยายม่านตาอาจปิดทาง"],
+ ["gate","ประตูหลัก trabecular","ท่อระบายหลัก","pilocarpine ดึงให้เปิด"],
+ ["tunnel","อุโมงค์ uveoscleral","ประตูหลังบ้าน","PG analog เปิดกว้าง"],
+ ["anchor","สายไฟ optic nerve","สายไฟที่ถูกน้ำดัน","IOP สูง = ตาบอดถาวร"],
+ ["drop","ห้องฉุกเฉิน","ฟองน้ำดูดน้ำ","mannitol IV"]]},
+{t:"canvas",n:"Timolol เทียบ latanoprost",s:"01–02",why:"สองยาต้อหินหลักต่างกันหลายมุม จึงวางบน 4 มุมที่ความหมายตายตัว",q:[
+ [["Timolol","β-blocker ลดการสร้าง"],["Latanoprost","FP agonist เพิ่ม uveoscleral"]],
+ [["Timolol","BID · gel วันละครั้ง"],["Latanoprost","วันละครั้งก่อนนอน · ยาแรก"]],
+ [["Timolol","ดูดซึมทั้งร่างกายทางท่อน้ำตา"],["Latanoprost","ม่านตาเข้มถาวร ขนตายาว"]],
+ [["Timolol","ห้ามหอบหืด AV block"],["Latanoprost","ห้ามใช้ PG analog 2 ตัวพร้อมกัน"]]]},
+{t:"world",n:"เมืองลูกตา",s:"12–20",why:"กล้ามม่านตาและการติดเชื้อมองไม่เห็น จึงให้ตัวละครเล่นแทน",setting:"เมืองที่มีหน้าต่างกลม (pupil) และกระจกหน้าบ้าน (cornea)",places:[
+ ["sun","หน้าต่าง pupil","หน้าต่างที่ปรับขนาดได้",[["Tropicamide","คนปลดเชือกวงแหวน","ขยาย 4–6 h"],["Phenylephrine","คนดึงซี่ล้อ","ไม่มี cycloplegia"],["Pilocarpine","คนรัดวงแหวน","ม่านตาหด"]]],
+ ["eye","ห้องเลนส์","ที่ ciliary muscle ปรับโฟกัส",[["Cyclopentolate","คนล็อกโฟกัสให้วัดสายตาเด็ก","พิษ CNS ในเด็ก"],["Atropine","คนล็อกโฟกัสทั้งสัปดาห์","0.01% ชะลอสายตาสั้น"]]],
+ ["shield","กระจกหน้าบ้าน cornea","ด่านกันเชื้อ",[["FQ หยอด","ยามไล่ Pseudomonas","คอนแทคเลนส์"],["Erythromycin","ยามอ่อนโยนของทารก","ขี้ผึ้ง"]]],
+ ["flame","ห้องดับเพลิง","ไฟอักเสบในลูกตา",[["Pred acetate","รถดับเพลิงแรงที่ทำท่อตัน","IOP สูง ปลุก herpes"],["Ketorolac","ทีมดับไฟเล็กที่กัดกระจก","กระจกตาละลาย"]]]]}
+];
+COG.c12=[
+{t:"palace",n:"เดินในห้องฉุกเฉินระหว่าง CPR",s:"01 · 07–08",why:"การกู้ชีพเป็นลำดับ จึงเดินเป็นจุด",intro:"ผู้ป่วยหมดสติ VF เข้ามาที่ห้องฉุกเฉิน",stops:[
+ ["bolt","เตียงแรก","ไฟฟ้ากระตุก 3 ครั้ง","ช็อกไฟฟ้าก่อน"],
+ ["key","รถยา","กุญแจปลุกเมือง","epinephrine 1 mg IV q3–5 นาที"],
+ ["shield","ยามประตู","ยามปิดทุกประตู","amiodarone 300 mg"],
+ ["gate","ประตูสำรอง","ยามเฝ้าห้องที่ไฟไหม้","lidocaine 1–1.5 mg/kg"],
+ ["drop","ถังน้ำมัน","ฟองน้ำซับยาชา","20% lipid emulsion"],
+ ["clock","ห้องพักฟื้น","นาฬิกาที่เดินช้า 40 วัน","amiodarone ลด warfarin digoxin ครึ่ง"]]},
+{t:"canvas",n:"Naloxone เทียบ flumazenil",s:"10–11",why:"ยาแก้ฤทธิ์สองตัวต่างกันหลายมุม จึงวางบน 4 มุมที่ความหมายตายตัว",q:[
+ [["Naloxone","แข่งจับ μ"],["Flumazenil","แข่งจับ BZD site"]],
+ [["Naloxone","opioid overdose 0.4 mg"],["Flumazenil","BZD จากหัตถการ 0.2 mg"]],
+ [["Naloxone","อยู่สั้นกว่า opioid"],["Flumazenil","ห้ามใน overdose ไม่ทราบชนิด"]],
+ [["Naloxone","ผู้ติดยา → ถอนยา"],["Flumazenil","TCA ร่วม → ชัก"]]]},
+{t:"world",n:"เมืองที่ K⁺ ล้น",s:"15–18",why:"การย้ายเกลือแร่มองไม่เห็น จึงให้ตัวละครเล่นแทน",setting:"เมืองที่ระเบิด K⁺ ลอยอยู่ในถนนเลือด",places:[
+ ["heart","โรงไฟฟ้าหัวใจ","เครื่องที่อาจระเบิด",[["Calcium gluconate","ช่างใส่เสื้อเกราะให้หัวใจ","ไม่ได้ลด K⁺"]]],
+ ["building","บ้านเซลล์","ที่เก็บ K⁺ ชั่วคราว",[["Insulin","คนเปิดประตูปั๊ม Na⁺/K⁺","น้ำตาลต่ำถึง 6 h"],["Salbutamol","คนช่วยเปิดประตู","10–20 mg พ่น"]]],
+ ["truck","รถขนออก","ทางออกจากเมือง",[["Binder ฟอกเลือด","รถขนระเบิดออกจริง","แก้ที่ต้นเหตุ"]]],
+ ["drop","ร้านน้ำตาล","ที่เติมพลังเมื่อน้ำตาลหมด",[["Dextrose 50%","คนส่งน้ำตาลด่วน","ผู้ติดสุราให้ thiamine ก่อน"]]]]}
+];
+COG.c13=[
+{t:"palace",n:"เดินตามทางปัสสาวะ",s:"01–17",why:"ทางเดินปัสสาวะเป็นลำดับจากไตถึงทางออก จึงเดินเป็นจุด",intro:"หยดปัสสาวะหนึ่งหยดเดินจากไตออกนอกร่างกาย",stops:[
+ ["river","ท่อไต","ก้อนหินขวางทาง","tamsulosin ช่วยหลุด · K citrate กันซ้ำ"],
+ ["drop","กระเพาะปัสสาวะ","ลูกโป่งที่บีบเอง","antimuscarinic · β₃"],
+ ["clock","กลางคืน","ก๊อกที่ต้องปิด","desmopressin · ระวัง Na⁺"],
+ ["gate","คอกระเพาะ","ประตูที่ถูกมือบีบ","α₁A blocker คลาย"],
+ ["factory","ต่อมลูกหมาก","โรงงานปุ๋ย DHT","5ARI ปิดโรงงาน · PSA × 2"],
+ ["eye","ห้องผ่าตัดตา","ม่านตาปวกเปียก","IFIS: แจ้งจักษุแพทย์"]]},
+{t:"canvas",n:"Antimuscarinic เทียบ β₃ agonist",s:"11–16",why:"สองกลุ่มยา OAB ต่างกันหลายมุม จึงวางบน 4 มุมที่ความหมายตายตัว",q:[
+ [["Antimuscarinic","ปิด M₃ ที่ detrusor"],["β₃ agonist","กระตุ้น β₃ ให้ detrusor คลาย"]],
+ [["Antimuscarinic","OAB ราคาถูก"],["β₃ agonist","OAB ผู้สูงอายุ สมองเสื่อม"]],
+ [["Antimuscarinic","ปากแห้ง ท้องผูก สับสน"],["β₃ agonist","mirabegron ความดันขึ้น"]],
+ [["Antimuscarinic","ห้ามปัสสาวะคั่ง ต้อหินมุมปิด"],["β₃ agonist","mirabegron ยับยั้ง CYP2D6"]]]},
+{t:"world",n:"เมืองท่อเลือดแห่งความรัก",s:"09–10 · 18",why:"กลไกการแข็งตัวมองไม่เห็น จึงให้ตัวละครเล่นแทน",setting:"เมืองที่ cavernosa เป็นอ่างเก็บน้ำ",places:[
+ ["pump","ปั๊ม NO","ปั๊มหลักที่เติม cGMP",[["Sildenafil","ช่างอุดรูรั่วชั่วคราว","24 h ห้าม nitrate"],["Tadalafil","ช่างอุดรูรั่วทั้งสุดสัปดาห์","48 h ห้าม nitrate"]]],
+ ["valve","ปั๊มสำรอง cAMP","ใช้เมื่อปั๊มหลักเสีย",[["Alprostadil","ช่างเปิดวาล์วสำรอง","priapism > 4 h"]]],
+ ["warn","ด่านความดัน","ที่ความดันตกได้",[["Nitrate","คนเปิดประตูน้ำทั้งเมือง","ห้ามคู่ PDE5"],["Tamsulosin","คนคลายประตูอีกบาน","ระวังคู่ PDE5"]]]]}
+];
+COG.c14=[
+{t:"palace",n:"เดินทางของเม็ดยาเหล็ก",s:"09 · 14–16",why:"การดูดซึมเหล็กเป็นลำดับจากปากถึงไขกระดูก จึงเดินเป็นจุด",intro:"เม็ด ferrous sulfate หนึ่งเม็ดเดินทางผ่านร่างกาย",stops:[
+ ["home","ห้องครัว","ถ้วยชากับนมวางขวางทาง","ชา กาแฟ calcium ลดการดูดซึม"],
+ ["sun","โต๊ะผลไม้","ส้มยื่นมือช่วยเปิดประตู","vitamin C ช่วยดูดซึม"],
+ ["gate","ประตูลำไส้","ยามชื่อ hepcidin ปิดประตูหลังของผ่าน","วันละครั้งหรือวันเว้นวัน"],
+ ["truck","รถขนเหล็ก","รถสาย DMT1 ที่ duodenum","Fe²⁺ ดูดซึมได้"],
+ ["factory","ไขกระดูก","โรงงานผลิตเม็ดเลือดแดง","Hb ขึ้นใน 2–4 สัปดาห์"],
+ ["building","คลังเก็บ","โกดังต้องเติมให้เต็ม","ให้ต่ออีก 3 เดือน"],
+ ["warn","ห้องเด็กเล่น","ขวดยาวางบนโต๊ะ","เด็กกินเกินถึงตาย"]]},
+{t:"canvas",n:"Calcium carbonate เทียบ citrate",s:"10–11",why:"สองเกลือต่างกันหลายมุม จึงวางบน 4 มุมที่ความหมายตายตัว",q:[
+ [["Carbonate","40% elemental · ต้องการกรด"],["Citrate","21% elemental · ไม่ต้องอาศัยกรด"]],
+ [["Carbonate","เสริม Ca · phosphate binder · antacid"],["Citrate","ผู้ใช้ PPI ผู้สูงอายุ เคยเป็นนิ่ว"]],
+ [["Carbonate","ต้องกินพร้อมอาหาร"],["Citrate","ต้องกินหลายเม็ดกว่า"]],
+ [["Carbonate","ท้องผูก · milk-alkali"],["ทั้งคู่","เว้น levothyroxine FQ 4 h"]]]},
+{t:"world",n:"โรงงานวิตามินกับกุญแจ",s:"04–08",why:"กลไกวิตามินมองไม่เห็น จึงให้ตัวละครเล่นแทน",setting:"เมืองที่ตับเป็นโรงงาน และ DNA เป็นพิมพ์เขียว",places:[
+ ["key","โรงกุญแจ","ที่สร้าง factor II VII IX X",[["Warfarin","ขโมยกุญแจสำรอง VKORC1","INR สูง"],["Vitamin K1","ผู้ส่งกุญแจใหม่เป็นกล่อง","IV ช้า"]]],
+ ["bolt","โรงไฟฟ้าสมอง","เผา glucose เป็นพลังงาน",[["Thiamine","หัวเทียน","ให้ก่อน glucose"],["Glucose","น้ำมัน","ไม่มีหัวเทียน → Wernicke's"]]],
+ ["building","อู่ต่อเรือ DNA","สร้างเม็ดเลือดใหม่",[["B12","ช่างที่ดูแลสายไฟด้วย","ขาด → neuropathy"],["Folate","ช่างต่อเรือ","เดี่ยว ๆ บัง B12"]]]]}
+];
+COG.c15=[
+{t:"palace",n:"เดินรักษาหิดทั้งบ้าน",s:"18",why:"การรักษาหิดเป็นลำดับขั้น จึงเดินเป็นจุดในบ้าน",intro:"ครอบครัวหนึ่งรักษาหิดพร้อมกันทั้งบ้าน",stops:[
+ ["door","ประตูบ้าน","ทุกคนยืนเรียงพร้อมกัน","รักษาคนในบ้านทุกคน"],
+ ["drop","ห้องน้ำ","ทาครีมจากคอลงถึงปลายเท้า","permethrin 5% ซอกนิ้ว ใต้เล็บ"],
+ ["clock","ห้องนอน","นาฬิกาปลุกตั้ง 8–14 ชั่วโมง","แล้วล้างออก"],
+ ["flame","ห้องซักผ้า","หม้อต้มผ้าปูที่นอน","ซักผ้าน้ำร้อน"],
+ ["bell","ปฏิทิน","กระดิ่งดังวันที่ 7","ทาซ้ำฆ่าตัวที่ฟัก"],
+ ["warn","โซฟา","ยังเกาหลังรักษา","คันต่อ 2–4 สัปดาห์ ไม่ใช่ล้มเหลว"]]},
+{t:"canvas",n:"Steroid ทาเทียบ calcineurin inhibitor",s:"01–07",why:"สองกลุ่มยาลดอักเสบต่างกันหลายมุม จึงวางบน 4 มุมที่ความหมายตายตัว",q:[
+ [["Steroid ทา","จับ GR กดยีนอักเสบ"],["Tacrolimus","ปิด calcineurin → ไม่มี IL-2"]],
+ [["Steroid ทา","eczema psoriasis ทุกตำแหน่งตามความแรง"],["Tacrolimus","หน้า เปลือกตา คงสภาพ"]],
+ [["Steroid ทา","ผิวฝ่อ striae tinea incognito"],["Tacrolimus","แสบช่วงแรก หน้าแดงกับสุรา"]],
+ [["Steroid ทา","clobetasol ≤ 50 g · ห้ามเด็ก < 12"],["Tacrolimus","ห้ามผิวติดเชื้อ ภูมิคุ้มกันต่ำ"]]]},
+{t:"world",n:"เมืองรูขุมขน",s:"10–17",why:"กลไกสิวและ rosacea มองไม่เห็น จึงให้ตัวละครเล่นแทน",setting:"เมืองที่รูขุมขนเป็นท่อระบายน้ำ",places:[
+ ["pump","ท่อระบาย","ท่อที่ถูกขี้ไคลอุด",[["Adapalene","ช่างทะลวงท่อใจเย็น","คู่ BPO ได้"],["Tretinoin","ช่างทะลวงท่อกลัวแสง","ทาก่อนนอน"]]],
+ ["flame","ลานแบคทีเรีย","ที่ C. acnes ชุมนุม",[["BPO","คนจุดไฟที่หลบไม่ได้","กัดสีผ้า"],["Clindamycin","ทหารที่ข้าศึกเรียนหลบ","ต้องมี BPO คุ้มกัน"]]],
+ ["eye","ตลาดบนแก้ม","ที่ Demodex มาชุมนุม",[["Ivermectin","คนเป่ายาสลบไร","1% วันละครั้ง"],["Metronidazole","คนดับไฟอักเสบ","ไม่ช่วยหน้าแดง"]]]]}
+];
+COG.c16=[
+{t:"palace",n:"เดินรอบห้องให้ยาเคมีบำบัด",s:"01–20",why:"การเตรียมให้ยาเคมีบำบัดเป็นลำดับ จึงเดินเป็นจุดในห้องให้ยา",intro:"ผู้ป่วยหนึ่งคนเดินผ่านแต่ละมุมของห้องให้ยา",stops:[
+ ["heart","ห้องตรวจ echo","จอแสดงหัวใจกำลังบีบ","ตรวจ LVEF ก่อน anthracycline trastuzumab"],
+ ["key","โต๊ะผลยีน","กุญแจชื่อ DPYD","ตรวจก่อน 5-FU capecitabine"],
+ ["drop","จุดให้น้ำเกลือ","ถุง NSS กับ Mg ห้อยอยู่","ป้องกันไตจาก cisplatin"],
+ ["shield","ชั้นยาเตรียม","โล่ชื่อ mesna dexrazoxane leucovorin","คู่ป้องกันพิษ"],
+ ["warn","ป้ายแดงหน้าตู้ยา","IV เท่านั้น","vincristine เข้าไขสันหลังถึงตาย"],
+ ["flame","จุดหยดยา","ไฟลุกที่ผิวถ้ายารั่ว","vesicant: หยุดหยดทันที"],
+ ["home","ประตูกลับบ้าน","ถุงยา loperamide","ท้องเสียระยะหลังจาก irinotecan"]]},
+{t:"canvas",n:"Taxane เทียบ vinca alkaloid",s:"09–12",why:"สองกลุ่มตี microtubule คนละทาง จึงวางบน 4 มุมที่ความหมายตายตัว",q:[
+ [["Taxane","microtubule เสถียรเกิน รื้อไม่ได้"],["Vinca","microtubule ประกอบไม่ได้"]],
+ [["Taxane","เต้านม รังไข่ ปอด ต่อมลูกหมาก"],["Vinca","ALL lymphoma Hodgkin"]],
+ [["Taxane","paclitaxel แพ้ Cremophor · docetaxel บวม"],["Vinca","vincristine ประสาท · vinblastine ไขกระดูก"]],
+ [["Taxane","neutrophil < 1,500 ห้ามให้"],["Vinca","เข้าไขสันหลังถึงตาย · azole เพิ่มพิษ"]]]},
+{t:"world",n:"เมืองโรงพิมพ์ DNA",s:"01–20",why:"กลไกยามะเร็งมองไม่เห็น จึงให้ตัวละครเล่นแทน",setting:"เมืองที่เซลล์มะเร็งเป็นโรงพิมพ์ที่พิมพ์ไม่หยุด",places:[
+ ["building","แท่นพิมพ์ DNA","ที่คัดลอกสาย DNA",[["Cyclophosphamide","ช่างเย็บกระดาษติดกัน","ทิ้งเศษลวด acrolein"],["Cisplatin","คีมหนีบที่บาดไตบาดหู","NSS + Mg"]]],
+ ["factory","โรงหมึก nucleotide","ผลิตหมึกให้แท่นพิมพ์",[["5-FU","กุญแจปลอมเสียบเครื่อง TS","DPD เป็นช่างกู้"],["HD-MTX","คนปิดก๊อก DHFR","leucovorin เป็นเรือกู้ภัย"]]],
+ ["gate","ประตูสัญญาณ","รับคำสั่งให้แบ่งตัว",[["Imatinib","คนเสียบรูกุญแจ BCR-ABL","กินพร้อมอาหาร"],["Trastuzumab","คนติดป้าย HER2","ตรวจ LVEF"]]]]}
+];
+
+</script>
+<script>
+(function(){
+const CHS={"c01":["01","Musculoskeletal","#B0480F"],"c02":["02","Infection","#0F766E"],"c03":["03","Psychiatry","#6B4FA0"],"c04":["04","Endocrine","#9A5B12"],"c05":["05","Respiratory","#2F62AE"],"c06":["06","Cardiovascular","#B03A6A"],"c07":["07","Gastrointestinal","#2E7D4F"],"c08":["08","Reproductive","#8B3A8B"],"c09":["09","Steroids","#7A5C00"],"c10":["10","Neurology","#1F6F8B"],"c11":["11","Eye","#3E5C76"],"c12":["12","Emergency","#B4232F"],"c13":["13","Urology","#5A6B1E"],"c14":["14","Nutrition","#44489A"],"c15":["15","Dermatology","#8E4A3A"],"c16":["16","Oncology","#7B2E52"]};
+const SRCF={"c01":"DRUG CITY Animated · หมวด MSK","c02":"DRUG CITY Animated · หมวด Infection","c03":"DRUG CITY Animated · หมวด Psychiatry","c04":"DRUG CITY Animated · หมวด Endocrine","c05":"DRUG CITY Animated · หมวด Respiratory","c06":"DRUG CITY Animated · หมวด Cardiovascular","c07":"DRUG CITY Animated · หมวด Gastrointestinal","c08":"DRUG CITY Animated · หมวด Reproductive","c09":"DRUG CITY Animated · หมวด Steroids","c10":"DRUG CITY Animated · หมวด Neurology","c11":"DRUG CITY Animated · หมวด Eye","c12":"DRUG CITY Animated · หมวด Emergency","c13":"DRUG CITY Animated · หมวด Urology","c14":"DRUG CITY Animated · หมวด Nutrition","c15":"DRUG CITY Animated · หมวด Dermatology","c16":"DRUG CITY Animated · หมวด Oncology"};
+const TECH={palace:["Memory Palace","ลำดับขั้น · เดินตามจุดแวะ"],canvas:["Spatial Canvas","จัดกลุ่ม · ผังพิกัด 4 มุม"],world:["World-Building","กลไกที่มองไม่เห็น · เมือง + ตัวละคร"]};
+const QH=[["↖","โครงสร้าง · กลไกหลัก"],["↗","หน้าที่ · ตัวอย่าง"],["↙","จุดสังเกต · ข้อยกเว้น"],["↘","ข้อควรระวัง · ถ้าผิดปกติ"]];
+/* minimal line icons, 24×24 */
+const IP={snow:'<path d="M12 3v18M4.2 7.5l15.6 9M4.2 16.5l15.6-9M9.5 4.5 12 7l2.5-2.5M9.5 19.5 12 17l2.5 2.5"/>',eye:'<path d="M2.5 12S6 5.5 12 5.5 21.5 12 21.5 12 18 18.5 12 18.5 2.5 12 2.5 12z"/><circle cx="12" cy="12" r="3"/>',brain:'<path d="M9 4.5a3 3 0 0 0-3 3 3 3 0 0 0-2 5 3 3 0 0 0 2 5 3 3 0 0 0 3 2V4.5zM15 4.5a3 3 0 0 1 3 3 3 3 0 0 1 2 5 3 3 0 0 1-2 5 3 3 0 0 1-3 2V4.5z"/>',bolt:'<path d="M13 2.5 5 13.5h6l-1 8 8-11h-6z"/>',flame:'<path d="M12 21c-3.5 0-6-2.4-6-5.6C6 11 11 9 10.5 3c3.5 2 7.5 6.5 7.5 12 0 3.6-2.5 6-6 6z"/><path d="M12 21c-1.5 0-2.5-1-2.5-2.5 0-2 2.5-3 2.5-5 1.5 1 2.5 3 2.5 5 0 1.5-1 2.5-2.5 2.5z"/>',home:'<path d="M3.5 11 12 4l8.5 7"/><path d="M5.5 9.5V20h13V9.5"/><path d="M10 20v-5h4v5"/>',calc:'<rect x="5" y="3" width="14" height="18" rx="2"/><path d="M8 7h8M8.5 12h.01M12 12h.01M15.5 12h.01M8.5 16h.01M12 16h.01M15.5 16h.01"/>',road:'<path d="M8 3 4 21M16 3l4 18M12 4v3M12 10.5v3M12 17v3"/>',river:'<path d="M3 8c3-2 6 2 9 0s6 2 9 0M3 13c3-2 6 2 9 0s6 2 9 0M3 18c3-2 6 2 9 0s6 2 9 0"/>',shield:'<path d="M12 3 4.5 6v6c0 4.5 3.2 7.8 7.5 9 4.3-1.2 7.5-4.5 7.5-9V6z"/>',building:'<rect x="5" y="3.5" width="14" height="17" rx="1.5"/><path d="M9 7.5h1.5M13.5 7.5H15M9 11h1.5M13.5 11H15M9 14.5h1.5M13.5 14.5H15M10.5 20.5v-3h3v3"/>',factory:'<path d="M3 20.5V10l5 3V10l5 3V10l5 3V4h3v16.5z"/><path d="M7 17h2M12 17h2"/>',drop:'<path d="M12 3s6 6.8 6 11a6 6 0 0 1-12 0c0-4.2 6-11 6-11z"/>',mail:'<rect x="3" y="5.5" width="18" height="13" rx="2"/><path d="m3.5 7 8.5 6 8.5-6"/>',trash:'<path d="M4.5 7h15M9.5 7V4.5h5V7M6.5 7l1 13.5h9l1-13.5M10 11v6M14 11v6"/>',train:'<rect x="6" y="3" width="12" height="13" rx="3"/><path d="M6 10h12M9 19.5 7.5 21M15 19.5l1.5 1.5M9 13h.01M15 13h.01"/>',gear:'<circle cx="12" cy="12" r="3"/><path d="M12 2.5v3M12 18.5v3M2.5 12h3M18.5 12h3M5.3 5.3l2.1 2.1M16.6 16.6l2.1 2.1M5.3 18.7l2.1-2.1M16.6 7.4l2.1-2.1"/>',truck:'<path d="M2.5 6h11v10h-11zM13.5 9.5h4l3 3.5v3h-7"/><circle cx="6.5" cy="17.5" r="1.8"/><circle cx="17" cy="17.5" r="1.8"/>',door:'<path d="M6 21V4h10v17M3.5 21h17"/><path d="M13 12.5h.01"/>',gate:'<path d="M4 21V5M20 21V5M4 9h16M4 15h16M9 9v6M15 9v6"/>',pump:'<circle cx="12" cy="12" r="7.5"/><path d="M12 4.5v15M4.5 12h15M8 8l8 8"/>',users:'<circle cx="9" cy="8" r="3.2"/><path d="M3 20c0-3.3 2.7-6 6-6s6 2.7 6 6"/><circle cx="17" cy="9" r="2.6"/><path d="M16 14.3c2.8.3 5 2.6 5 5.7"/>',ghost:'<path d="M5.5 20.5V10a6.5 6.5 0 0 1 13 0v10.5l-2.2-1.6-2.1 1.6-2.2-1.6-2.1 1.6-2.2-1.6z"/><path d="M9.5 10.5h.01M14.5 10.5h.01"/>',sun:'<circle cx="12" cy="12" r="4"/><path d="M12 2.5v2M12 19.5v2M2.5 12h2M19.5 12h2M5.3 5.3l1.4 1.4M17.3 17.3l1.4 1.4M5.3 18.7l1.4-1.4M17.3 6.7l1.4-1.4"/>',battery:'<rect x="3" y="7.5" width="16" height="9" rx="2"/><path d="M21 10.5v3M6.5 10.5v3M9.5 10.5v3"/>',printer:'<path d="M7 9V3.5h10V9M7 17H4.5V10.5a1.5 1.5 0 0 1 1.5-1.5h12a1.5 1.5 0 0 1 1.5 1.5V17H17"/><rect x="7" y="14" width="10" height="6.5"/>',scissors:'<circle cx="6" cy="7" r="2.6"/><circle cx="6" cy="17" r="2.6"/><path d="M8.2 8.4 20 17M8.2 15.6 20 7"/>',user:'<circle cx="12" cy="8" r="3.6"/><path d="M5 20.5c0-3.9 3.1-7 7-7s7 3.1 7 7"/>',bell:'<path d="M6 16.5V11a6 6 0 0 1 12 0v5.5l1.5 2h-15zM10 20.5a2 2 0 0 0 4 0"/>',key:'<circle cx="8" cy="12" r="4"/><path d="M12 12h9M18 12v3M21 12v2.5"/>',run:'<circle cx="14.5" cy="4.5" r="2"/><path d="m8 21 3-6 3 2.5V21M6.5 12.5 9 8.5h5l2.5 3.5 3 .5M11 15l-1.5-6.5"/>',anchor:'<circle cx="12" cy="5" r="2"/><path d="M12 7v14M5 13a7 7 0 0 0 14 0M8.5 10.5h7"/>',magnet:'<path d="M5.5 3.5v8a6.5 6.5 0 0 0 13 0v-8h-4v8a2.5 2.5 0 0 1-5 0v-8z"/><path d="M5.5 7.5h4M14.5 7.5h4"/>',slope:'<path d="M3 6l18 13H3z"/>',scale:'<path d="M12 3.5v17M7 20.5h10M4 7.5h16M4 7.5 1.5 13a3 3 0 0 0 5 0zM20 7.5 17.5 13a3 3 0 0 0 5 0z"/>',rocket:'<path d="M12 2.5c3.5 2.5 5 6.5 4.5 11.5h-9C7 9 8.5 5 12 2.5z"/><path d="M7.5 14 5 18.5l4-1M16.5 14l2.5 4.5-4-1M10 18l2 3.5 2-3.5"/><circle cx="12" cy="9" r="1.6"/>',lock:'<rect x="5" y="10.5" width="14" height="10" rx="2"/><path d="M8 10.5V7.5a4 4 0 0 1 8 0v3M12 14.5v2.5"/>',flag:'<path d="M5.5 21V3.5M5.5 4h11l-2.5 4 2.5 4h-11"/>',valley:'<path d="M2.5 6c4 0 5 12 9.5 12S17.5 6 21.5 6"/>',tunnel:'<path d="M3 20.5V12a9 9 0 0 1 18 0v8.5M3 20.5h18M8 20.5V13a4 4 0 0 1 8 0v7.5"/>',station:'<path d="M3 20.5h18M5 20.5V9.5L12 5l7 4.5v11M9.5 20.5v-5h5v5"/>',tool:'<path d="M14.5 6.5a4 4 0 0 0 5 5L12 19a2.1 2.1 0 0 1-3-3l7.5-7.5a4 4 0 0 0-2-2z"/>',box:'<path d="M3.5 7.5 12 3l8.5 4.5v9L12 21l-8.5-4.5zM3.5 7.5 12 12l8.5-4.5M12 12v9"/>',vote:'<path d="M4 13.5h16v7H4zM7.5 13.5 10 4l5 1.5-1.5 8"/><path d="m9.5 8.5 3 .5"/>',mute:'<path d="M4 9.5h3.5L12 5v14l-4.5-4.5H4z"/><path d="m16 9.5 5 5M21 9.5l-5 5"/>',clock:'<circle cx="12" cy="12" r="8.5"/><path d="M12 7v5l3.5 2"/>',gavel:'<path d="m13.5 4.5 6 6M10.5 7.5l6 6M12 6l-4 4 6 6 4-4M9.5 12.5 3 19"/><path d="M13 21h8"/>',crown:'<path d="M3.5 17.5 2.5 7l5.5 4 4-6.5 4 6.5 5.5-4-1 10.5z"/><path d="M4 20.5h16"/>',film:'<rect x="3" y="4.5" width="18" height="15" rx="2"/><path d="M7 4.5v15M17 4.5v15M3 9h4M3 15h4M17 9h4M17 15h4"/>',phone:'<path d="M5 3.5h4l1.5 4.5-2.5 1.5a11 11 0 0 0 6 6l1.5-2.5 4.5 1.5v4a2 2 0 0 1-2 2A16 16 0 0 1 3 5.5a2 2 0 0 1 2-2z"/>',thermo:'<path d="M14 14.5V5a2 2 0 0 0-4 0v9.5a4 4 0 1 0 4 0z"/><path d="M12 10v7"/>',wind:'<path d="M3 8.5h11a3 3 0 1 0-3-3M3 12.5h16a3 3 0 1 1-3 3M3 16.5h7"/>',heart:'<path d="M12 20.5s-8-4.8-8-10.5a4.5 4.5 0 0 1 8-2.8A4.5 4.5 0 0 1 20 10c0 5.7-8 10.5-8 10.5z"/>',balance:'<circle cx="12" cy="4.5" r="2"/><path d="M2.5 9.5h19M12 6.5v8M8.5 21l3.5-6.5 3.5 6.5"/>',ladder:'<path d="M7 2.5v19M17 2.5v19M7 6.5h10M7 11h10M7 15.5h10M7 20h10"/>',tent:'<path d="M2.5 20.5 12 4l9.5 16.5zM12 4v16.5M9 20.5l3-5 3 5"/>',valve:'<path d="M3 12h4M17 12h4M7 7.5v9l10-9v9z"/><path d="M12 12V5M9.5 5h5"/>',pipe:'<path d="M3 9.5h10a4 4 0 0 1 4 4v7M3 14.5h8a1.5 1.5 0 0 1 1.5 1.5v4.5M3 7.5v9M10 20.5h9"/>',circle:'<circle cx="12" cy="12" r="7"/><circle cx="12" cy="5" r="1.8"/><circle cx="12" cy="19" r="1.8"/><circle cx="5" cy="12" r="1.8"/><circle cx="19" cy="12" r="1.8"/>',gauge:'<path d="M3.5 17a8.5 8.5 0 1 1 17 0"/><path d="m12 17 4-5.5M7 17h.01M17 17h.01"/>',warn:'<path d="M12 3.5 2.5 20h19z"/><path d="M12 10v4.5M12 17.5h.01"/>',ear:'<path d="M7 9a5 5 0 0 1 10 0c0 3-3 4-3 7a3 3 0 0 1-6 0"/><path d="M10 9.5a2 2 0 0 1 4 0c0 1.5-1.5 2-1.5 3.5"/>',mic:'<rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5.5 11a6.5 6.5 0 0 0 13 0M12 17.5v3.5M8.5 21h7"/>',bridge:'<path d="M2.5 15.5h19M2.5 15.5a9.5 9.5 0 0 1 19 0M6.5 15.5V20M17.5 15.5V20M12 6v9.5"/>'};
+const ico=k=>'<svg class="ic" viewBox="0 0 24 24" aria-hidden="true">'+(IP[k]||'<circle cx="12" cy="12" r="6"/>')+'</svg>';
+const esc=s=>String(s).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"})[c]);
+const ls={get(k){try{return localStorage.getItem(k)}catch(e){return null}},set(k,v){try{localStorage.setItem(k,v)}catch(e){}}};
+const q=new URLSearchParams(location.search);
+let cid=(q.get("c")||"c01").toLowerCase();if(!CHS[cid])cid="c01";
+const ch=CHS[cid],SC=COG[cid]||[];
+document.documentElement.style.setProperty("--a",ch[2]);
+const $=id=>document.getElementById(id),app=$("app"),body=$("body");
+let si=Math.min(+(ls.get("dcity-cog-"+cid+"-s")||0),SC.length-1)||0;
+let blank=ls.get("dcity-cog-blank")==="1",weakOnly=false,walk=-1;
+const rkey=()=>"dcity-cog-"+cid+"-"+si+"-r";
+let R={};function loadR(){try{R=JSON.parse(ls.get(rkey())||"{}")}catch(e){R={}}}function saveR(){ls.set(rkey(),JSON.stringify(R));}
+
+function chips(){
+  $("chips").innerHTML=SC.map((s,i)=>'<button type="button" class="chip" role="tab" aria-selected="'+(i===si)+'" data-i="'+i+'">'+esc(s.n)+'<span class="tg">'+TECH[s.t][0]+'</span></button>').join("");
+  $("chips").querySelectorAll(".chip").forEach(b=>b.onclick=()=>{si=+b.dataset.i;ls.set("dcity-cog-"+cid+"-s",si);weakOnly=false;walk=-1;render();});
+}
+function ph(cue){return '<div class="ph" aria-hidden="true">'+ico("eye").replace('class="ic"','class="ic" style="width:18px;height:18px"')+(cue?esc(cue):"แตะเพื่อเปิด")+'</div>';}
+function rate(){return '<div class="rate"><button type="button" class="y" aria-pressed="false">✓ จำได้</button><button type="button" class="n" aria-pressed="false">✗ ยังไม่ได้</button></div>';}
+function cellAttrs(id){const r=R[id];return ' data-id="'+id+'" tabindex="'+(blank?0:-1)+'" role="'+(blank?"button":"group")+'"'+(r?' data-r="'+r+'"':'');}
+
+function renderPalace(s){
+  let h='<div class="walk"><button type="button" class="btn pri" id="wk">'+(walk<0?"▶ เดินทีละจุด":walk>=s.stops.length-1?"↺ เดินใหม่":"เดินต่อ → จุดที่ "+(walk+2))+'</button>'+(s.intro?'<span style="align-self:center;font-size:13.5px;color:var(--muted)">'+esc(s.intro)+'</span>':'')+'</div><div class="route">';
+  s.stops.forEach((p,i)=>{const id="p"+i;if(weakOnly&&R[id]==="y")return;
+    h+='<div class="stop'+(walk===i?" cur":"")+'" id="st'+i+'"><div class="pin">'+(i+1)+'</div><div class="card cell"'+cellAttrs(id)+'><div class="place">'+ico(p[0])+esc(p[1])+'</div>'+ph("นึกภาพและข้อเท็จจริงของจุดนี้")+'<div class="ans"><div class="img">'+esc(p[2])+'</div><div class="fact">'+esc(p[3])+'</div></div>'+rate()+'</div></div>';});
+  body.innerHTML=h+'</div>';
+  $("wk").onclick=()=>{walk=walk>=s.stops.length-1?0:walk+1;render();const e=$("st"+walk);if(e){e.scrollIntoView({behavior:"smooth",block:"center"});if(blank){const c=e.querySelector(".cell");if(c&&!c.classList.contains("open"))c.click();}}};
+}
+function renderCanvas(s){
+  let h='<div class="legend">'+QH.map((x,i)=>'<span>'+x[0]+' <b>'+x[1]+'</b></span>').join("")+'</div><div class="grid">';
+  s.q.forEach((items,qi)=>{h+='<section class="quad q'+(qi+1)+'"><h3><span class="pos">'+QH[qi][0]+'</span>'+QH[qi][1]+'</h3>';
+    items.forEach((it,j)=>{const id="q"+qi+"-"+j;if(weakOnly&&R[id]==="y")return;
+      h+='<div class="cell"'+cellAttrs(id)+'><div class="cue">'+esc(it[0])+'</div>'+ph()+'<div class="ans">'+esc(it[1])+'</div>'+rate()+'</div>';});
+    h+='</section>';});
+  body.innerHTML=h+'</div>';
+}
+function renderWorld(s){
+  let h='<div class="setting">'+esc(s.setting)+'</div><div class="city">';
+  s.places.forEach((p,pi)=>{let inner="";
+    p[3].forEach((c,j)=>{const id="w"+pi+"-"+j;if(weakOnly&&R[id]==="y")return;
+      inner+='<div class="char cell"'+cellAttrs(id)+'><div class="nm">'+esc(c[0])+'</div><div class="ps">'+esc(c[1])+'</div>'+ph("ตัวละครนี้ทำอะไร")+'<div class="ans">'+esc(c[2])+'</div>'+rate()+'</div>';});
+    if(!inner)return;
+    h+='<div class="card dist"><div class="head2">'+ico(p[0])+'<div><b class="pn">'+esc(p[1])+'</b><small>'+esc(p[2])+'</small></div></div>'+inner+'</div>';});
+  body.innerHTML=h+'</div>';
+}
+function wireCells(){
+  body.querySelectorAll(".cell").forEach(c=>{
+    const id=c.dataset.id;if(R[id])c.classList.add("r-"+R[id]);
+    const y=c.querySelector(".rate .y"),n=c.querySelector(".rate .n");
+    if(y){y.setAttribute("aria-pressed",String(R[id]==="y"));n.setAttribute("aria-pressed",String(R[id]==="n"));
+      y.onclick=e=>{e.stopPropagation();mark(c,"y")};n.onclick=e=>{e.stopPropagation();mark(c,"n")};}
+    c.addEventListener("click",()=>{if(!blank||c.classList.contains("open"))return;c.classList.add("open");});
+    c.addEventListener("keydown",e=>{if(blank&&(e.key==="Enter"||e.key===" ")&&e.target===c){e.preventDefault();c.classList.add("open");}});
+  });
+}
+function mark(c,v){const id=c.dataset.id;R[id]=v;saveR();c.classList.remove("r-y","r-n");c.classList.add("r-"+v);
+  c.querySelector(".rate .y").setAttribute("aria-pressed",String(v==="y"));c.querySelector(".rate .n").setAttribute("aria-pressed",String(v==="n"));score();}
+function totalIds(s){if(s.t==="palace")return s.stops.map((_,i)=>"p"+i);if(s.t==="canvas")return s.q.flatMap((it,qi)=>it.map((_,j)=>"q"+qi+"-"+j));return s.places.flatMap((p,pi)=>p[3].map((_,j)=>"w"+pi+"-"+j));}
+function score(){const s=SC[si],ids=totalIds(s),y=ids.filter(i=>R[i]==="y").length,n=ids.filter(i=>R[i]==="n").length;
+  $("sc").textContent="จำได้ "+y+" / "+ids.length;$("sc2").textContent=n?"ยังไม่ได้ "+n+" จุด":"";
+  $("weak").textContent=weakOnly?"แสดงทุกจุด":"ฝึกจุดที่ยังไม่ได้";$("weak").disabled=!weakOnly&&y===0;}
+function render(){
+  loadR();chips();const s=SC[si];if(!s){body.innerHTML="";return;}
+  app.classList.toggle("blank",blank);$("score").classList.toggle("on",blank);
+  $("mLearn").setAttribute("aria-pressed",String(!blank));$("mBlank").setAttribute("aria-pressed",String(blank));
+  $("kick").textContent="COGNITIVE MAP · หมวด "+ch[0];$("ttl").textContent=s.n;
+  $("why").innerHTML='<span class="badge">'+TECH[s.t][0]+'</span><p><b>'+TECH[s.t][1]+'</b> · '+esc(s.why)+(blank?' · <b>Blank-Sheet:</b> นึกคำตอบก่อน แล้วแตะเพื่อเปิด กด ✓ หรือ ✗':'')+'</p>';
+  ({palace:renderPalace,canvas:renderCanvas,world:renderWorld})[s.t](s);
+  if(weakOnly&&!body.querySelector(".cell"))body.innerHTML='<div class="card" style="text-align:center">จำได้ครบทุกจุดในฉากนี้แล้ว 🎉</div>';
+  wireCells();score();
+  $("src").textContent="ที่มา: "+SRCF[cid]+" · "+s.s;
+}
+$("mLearn").onclick=()=>{blank=false;ls.set("dcity-cog-blank","0");weakOnly=false;render();};
+$("mBlank").onclick=()=>{blank=true;ls.set("dcity-cog-blank","1");render();};
+$("weak").onclick=()=>{weakOnly=!weakOnly;render();};
+$("reset").onclick=()=>{R={};saveR();weakOnly=false;render();};
+render();
+})();
+</script>
+</body>
+</html>

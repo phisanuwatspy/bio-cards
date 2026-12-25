@@ -1,0 +1,1480 @@
+<!DOCTYPE html>
+<html lang="th">
+<head><script>(function(){try{var P=Storage.prototype,L=window.localStorage;if(P.__dive)return;P.__dive=1;["getItem","setItem","removeItem"].forEach(function(m){var o=P[m];P[m]=function(k,v){if(this===L)k="dive:"+k;return m==="setItem"?o.call(this,k,v):o.call(this,k)}})}catch(e){}})()</script>
+<meta charset="utf-8">
+<script>try{if(window.parent!==window){document.documentElement.classList.add("embedded");if(!window.claude&&window.parent.claude)window.claude=window.parent.claude;}}catch(e){}</script>
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>A&amp;P · 30 · Tissue &amp; Skin</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Thai+Looped:wght@400;500;600;700&family=IBM+Plex+Mono:wght@500;600&display=swap">
+<style>/* A&P chapter look · v3 = Bio 07–13 layout (compact hero, Motion, topic chips, Tutor home + step player) · shared by every chapter (Explore / Tutor / Exam) */
+:root{
+  --bg:#F2F5FA; --surface:#FFFFFF; --sunk:#E6EDF7; --ink:#1B2535; --muted:#5D6B80; --line:#DCE3EE;
+  --a:#2B5A9A; --a2:color-mix(in srgb,var(--a) 10%,#fff); --a3:color-mix(in srgb,var(--a) 22%,#fff);
+  --ok:#1C8F61; --ok-soft:#DCF2E7; --bad:#C9343A; --bad-soft:#FBE0E1; --star:#B86E00; --star-soft:#FDF0D9;
+  --font-display:"IBM Plex Sans Thai Looped","IBM Plex Sans Thai",system-ui,sans-serif;
+  --font-body:"IBM Plex Sans Thai Looped","IBM Plex Sans Thai",system-ui,-apple-system,sans-serif;
+  --font-mono:"IBM Plex Mono",ui-monospace,Menlo,monospace;
+  color-scheme:light;
+}
+*{box-sizing:border-box}
+[hidden]{display:none!important}
+html{scroll-padding-top:110px;-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font:400 16.5px/1.65 var(--font-body);
+  padding:0 max(16px,env(safe-area-inset-right,0px)) 110px max(16px,env(safe-area-inset-left,0px))}
+.wrap{max-width:1040px;margin:0 auto}
+h1,h2,h3,h4{font-family:var(--font-display);margin:0;line-height:1.3;text-wrap:balance}
+p{margin:0}
+button{font:inherit;color:inherit}
+b,strong{font-weight:600}
+.ver{position:absolute;top:calc(env(safe-area-inset-top,0px) + 8px);right:max(14px,env(safe-area-inset-right,0px));font:500 11px/1 var(--font-mono);color:var(--muted);opacity:.7;letter-spacing:.02em;z-index:5}
+.hero{position:relative;padding:30px 0 14px;display:grid;gap:6px}
+.eyebrow{font:600 12px/1.4 var(--font-mono);letter-spacing:.08em;text-transform:uppercase;color:var(--a)}
+.hero h1{font-size:clamp(27px,5.4vw,40px);font-weight:700;letter-spacing:-.01em}
+.hero .sub{color:var(--muted);max-width:70ch}
+html.embedded .hero{padding-top:22px}
+
+/* sticky mode bar (hidden when inside the hub) */
+.tabs{position:sticky;top:env(safe-area-inset-top,0px);z-index:20;background:var(--bg);padding:10px 0;border-bottom:1px solid var(--line);margin-bottom:22px}
+.modebar{display:grid;grid-template-columns:repeat(3,1fr);gap:4px;padding:4px;background:var(--sunk);border:1.5px solid var(--line);border-radius:18px;max-width:520px}
+.modebar button{font:600 17px/1 var(--font-display);color:var(--muted);background:transparent;border:0;border-radius:14px;padding:12px 6px;cursor:pointer;min-height:44px}
+.modebar button[aria-selected="true"]{background:var(--a);color:#fff;box-shadow:0 1px 3px rgba(0,0,0,.15)}
+.modebar button:focus-visible{outline:2px solid var(--a);outline-offset:2px}
+html.embedded .modebar{display:none}
+html.embedded .tabs.nolab{display:none}
+html.embedded .tabs{padding-top:6px}
+html.embedded body{padding-top:4px}
+
+/* generic */
+.card{background:var(--surface);border:1px solid var(--line);border-radius:20px;padding:20px 22px}
+.btn{all:unset;box-sizing:border-box;cursor:pointer;display:inline-flex;align-items:center;justify-content:center;gap:6px;min-height:44px;padding:10px 18px;border-radius:14px;border:1.5px solid var(--line);background:var(--surface);font:600 15.5px/1.2 var(--font-display);color:var(--ink);text-align:center}
+.btn:hover{border-color:var(--a);color:var(--a)}
+.btn.pri{background:var(--a);border-color:var(--a);color:#fff}
+.btn.pri:hover{filter:brightness(1.07);color:#fff}
+.btn:focus-visible{outline:3px solid var(--a3);outline-offset:2px}
+.btn[disabled]{opacity:.4;pointer-events:none}
+.row{display:flex;gap:10px;flex-wrap:wrap;align-items:center}
+.muted{color:var(--muted)}
+.en{font-family:var(--font-display);font-weight:600}
+.pill{display:inline-flex;align-items:center;gap:4px;padding:2px 10px;border-radius:999px;background:var(--a2);color:var(--a);font:600 12.5px/1.6 var(--font-body)}
+.star{display:inline-flex;align-items:center;gap:4px;padding:2px 10px;border-radius:999px;background:var(--star-soft);color:var(--star);font:600 12.5px/1.6 var(--font-body)}
+
+/* ---------- Explore ---------- */
+.lab{display:grid;gap:18px}
+.lab-h{display:grid;gap:4px}
+.lab-h h2{font-size:clamp(20px,2.6vw,24px)}
+.lab-h p{color:var(--muted)}
+.seg{display:inline-flex;flex-wrap:wrap;gap:4px;padding:4px;border-radius:14px;background:var(--sunk);border:1px solid var(--line)}
+.seg button{all:unset;cursor:pointer;padding:8px 14px;border-radius:10px;font:600 15px/1.2 var(--font-display);color:var(--muted)}
+.seg button[aria-pressed="true"]{background:var(--surface);color:var(--a);box-shadow:0 1px 3px rgba(0,0,0,.1)}
+.seg button:focus-visible{outline:2px solid var(--a)}
+.stage{background:var(--surface);border:1px solid var(--line);border-radius:20px;padding:16px;overflow:hidden}
+.stage svg{display:block;width:100%;height:auto}
+.stage svg text{font-family:var(--font-body)}
+.say{background:var(--a2);border-radius:16px;padding:14px 16px;display:grid;gap:4px;min-height:64px;align-content:start}
+.say b{font-family:var(--font-display);font-size:17px;color:var(--a)}
+.steps{display:flex;gap:6px;flex-wrap:wrap}
+.steps button{all:unset;cursor:pointer;width:34px;height:34px;border-radius:999px;display:grid;place-items:center;font:600 13px/1 var(--font-mono);background:var(--sunk);color:var(--muted)}
+.steps button[aria-current="true"]{background:var(--a);color:#fff}
+.steps button:focus-visible{outline:2px solid var(--a)}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.grid3{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}
+@media (max-width:760px){.grid2,.grid3{grid-template-columns:1fr}}
+.kv{display:grid;grid-template-columns:auto 1fr;gap:4px 12px;font-size:15px}
+.kv dt{color:var(--muted)}
+.kv dd{margin:0;font-weight:600}
+label.sl{display:grid;gap:4px;font-size:14.5px;color:var(--muted)}
+label.sl b{color:var(--ink)}
+input[type=range]{width:100%;accent-color:var(--a);height:28px}
+.tile{all:unset;box-sizing:border-box;cursor:pointer;border:1.5px solid var(--line);background:var(--surface);border-radius:14px;padding:10px 12px;display:grid;gap:2px;font-size:14.5px;line-height:1.4}
+.tile b{font-family:var(--font-display);font-size:15.5px}
+.tile:hover{border-color:var(--a)}
+.tile[aria-pressed="true"]{border-color:var(--a);background:var(--a2)}
+.tile.ok{border-color:var(--ok);background:var(--ok-soft)}
+.tile.ng{border-color:var(--bad);background:var(--bad-soft)}
+.tile:focus-visible{outline:2px solid var(--a);outline-offset:2px}
+.tbl{width:100%;border-collapse:collapse;font-size:15px}
+.tbl th,.tbl td{border-bottom:1px solid var(--line);padding:8px 10px;text-align:left;vertical-align:top}
+.tbl th{font:600 13.5px/1.4 var(--font-display);color:var(--muted);background:var(--sunk)}
+.scroll{overflow-x:auto}
+
+/* ---------- Tutor ---------- */
+.tut{display:grid;grid-template-columns:250px 1fr;gap:20px;align-items:start}
+.tix{position:sticky;top:84px;display:grid;gap:4px;max-height:calc(100vh - 100px);overflow:auto;padding-bottom:6px}
+html.embedded .tix{top:12px;max-height:calc(100vh - 24px)}
+.tix button{all:unset;box-sizing:border-box;cursor:pointer;display:grid;grid-template-columns:28px 1fr auto;gap:8px;align-items:center;padding:8px 10px;border-radius:12px;font:500 14.5px/1.35 var(--font-body);color:var(--muted)}
+.tix button:hover{background:var(--surface);color:var(--ink)}
+.tix button[aria-current="true"]{background:var(--surface);color:var(--ink);box-shadow:0 1px 3px rgba(0,0,0,.08)}
+.tix button:focus-visible{outline:2px solid var(--a)}
+.tix .n{display:grid;place-items:center;width:26px;height:26px;border-radius:999px;background:var(--sunk);font:600 12px/1 var(--font-mono)}
+.tix button[aria-current="true"] .n{background:var(--a);color:#fff}
+.tix .dn{color:var(--ok);font-size:13px}
+.tix .st{font-size:12px}
+.lesson{display:grid;gap:16px}
+.lesson-h{display:grid;gap:6px}
+.lesson-h h2{font-size:clamp(21px,2.6vw,26px)}
+.lesson-h .meta{display:flex;flex-wrap:wrap;gap:6px;align-items:center;font-size:13px;color:var(--muted)}
+.pts{margin:0;padding:0;list-style:none;display:grid;gap:10px}
+.pts li{position:relative;padding-left:22px}
+.pts li::before{content:"";position:absolute;left:4px;top:.72em;width:8px;height:8px;border-radius:3px;background:var(--a);opacity:.8}
+.pts li ul{margin:6px 0 0;padding-left:18px;display:grid;gap:4px;color:var(--muted)}
+.ana{display:grid;grid-template-columns:auto 1fr;gap:12px;align-items:start;background:var(--sunk);border-radius:16px;padding:14px 16px}
+.ana .ic{font-size:22px;line-height:1.2}
+.ana b{display:block;font-family:var(--font-display);margin-bottom:2px}
+.tip{display:grid;gap:6px;background:var(--star-soft);border:1px solid color-mix(in srgb,var(--star) 30%,#fff);border-radius:16px;padding:14px 16px}
+.tip b{font-family:var(--font-display);color:var(--star)}
+.tip ul{margin:0;padding-left:20px;display:grid;gap:4px}
+.fig{background:var(--surface);border:1px solid var(--line);border-radius:16px;padding:12px;overflow-x:auto}
+.fig svg{display:block;width:100%;height:auto;min-width:420px}
+.fig svg text{font-family:var(--font-body)}
+.chk{display:grid;gap:12px}
+.chk h3{font-size:18px}
+.cq{display:grid;gap:8px;padding:14px 16px;border:1px solid var(--line);border-radius:16px;background:var(--surface)}
+.cq .q{font-weight:600}
+.cq .os{display:grid;gap:6px}
+.cq .os button{all:unset;box-sizing:border-box;cursor:pointer;padding:10px 14px;border-radius:12px;border:1.5px solid var(--line);font-size:15.5px;line-height:1.45}
+.cq .os button:hover:not([disabled]){border-color:var(--a)}
+.cq .os button:focus-visible{outline:2px solid var(--a)}
+.cq .os button.ok{border-color:var(--ok);background:var(--ok-soft)}
+.cq .os button.ng{border-color:var(--bad);background:var(--bad-soft)}
+.cq .os button[disabled]{cursor:default}
+.cq .ex{font-size:14.5px;color:var(--muted);border-top:1px dashed var(--line);padding-top:8px}
+.tnav{display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap;border-top:1px solid var(--line);padding-top:16px}
+@media (max-width:860px){
+  .tut{grid-template-columns:1fr}
+  .tix{position:static;max-height:none;display:flex;overflow-x:auto;gap:6px;scrollbar-width:none;padding:2px}
+  .tix::-webkit-scrollbar{display:none}
+  .tix button{flex:0 0 auto;grid-template-columns:24px auto;background:var(--surface);border:1px solid var(--line);white-space:nowrap}
+  .tix .dn,.tix .st{display:none}
+}
+@media (max-width:480px){body{font-size:16px}.card{padding:16px}}
+
+/* ---------- v3 · Bio 07–13 layout ---------- */
+header.hero>.eyebrow,header.hero>h1,header.hero>.sub{display:none!important}
+.hero{padding:22px 0 10px;gap:6px}
+.hero .srcline{font-size:13px;color:var(--muted);padding-right:64px}
+.keyline{display:flex;flex-wrap:wrap;gap:6px 16px;align-items:center}
+.mswitch{display:inline-flex;align-items:center;gap:8px;font:600 13.5px var(--font-body);color:var(--muted);cursor:pointer}
+.mswitch input{width:18px;height:18px;accent-color:var(--a);margin:0}
+.rmnote{display:flex;flex-wrap:wrap;gap:8px 12px;align-items:center;background:var(--star-soft);border:1px solid #f0d29a;border-radius:14px;padding:10px 14px;font-size:14.5px;margin-bottom:12px}
+.rmnote b{color:#8a5200}
+html.calm *,html.calm *::before,html.calm *::after{animation:none!important;transition:none!important}
+.tabs{display:grid;gap:10px}
+.modebar{max-width:none}
+.subnav{display:flex;gap:8px;overflow-x:auto;scrollbar-width:none;padding:2px 2px 4px}
+.subnav::-webkit-scrollbar{display:none}
+.chip{all:unset;box-sizing:border-box;flex:0 0 auto;font:600 15px/1 var(--font-body);color:var(--muted);background:var(--surface);border:1px solid var(--line);border-radius:999px;padding:10px 14px;cursor:pointer;white-space:nowrap;transition:background .2s,color .2s,border-color .2s}
+.chip b{font-family:var(--font-mono);font-weight:600;margin-right:6px;color:var(--a)}
+.chip[aria-selected="true"]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.chip[aria-selected="true"] b{color:var(--bg);opacity:.75}
+.chip:focus-visible{outline:2px solid var(--a);outline-offset:2px}
+.lpager{display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap;border-top:1px solid var(--line);padding-top:16px}
+.lpager .btn{max-width:100%}
+.lpager .btn span{overflow:hidden;text-overflow:ellipsis;white-space:nowrap;max-width:min(60vw,320px);display:inline-block}
+.foot{margin-top:30px;color:var(--muted);font-size:13px}
+body.xk-lock .foot,body.xk-lock .rmnote{display:none!important}
+/* Tutor */
+.tlede{color:var(--muted);margin-bottom:12px}
+.tlayout{display:grid;grid-template-columns:280px minmax(0,1fr);gap:18px;align-items:start}
+aside.index{position:sticky;top:calc(env(safe-area-inset-top,0px) + 96px);display:grid;gap:4px;max-height:calc(100vh - 116px);overflow:auto;padding-bottom:8px}
+html.embedded aside.index{top:12px;max-height:calc(100vh - 24px)}
+aside.index h4{font:600 13px/1.4 var(--font-body);color:var(--muted);margin:10px 4px 2px}
+aside.index button{all:unset;box-sizing:border-box;display:grid;grid-template-columns:24px minmax(0,1fr);gap:8px;align-items:start;text-align:left;border:1px solid transparent;border-radius:12px;padding:8px 10px;cursor:pointer}
+aside.index button:hover{background:var(--surface);border-color:var(--line)}
+aside.index button[aria-current="true"]{background:var(--surface);border-color:var(--a);box-shadow:inset 3px 0 0 var(--a)}
+aside.index button:focus-visible{outline:2px solid var(--a)}
+aside.index .dot{width:22px;height:22px;border-radius:50%;border:2px solid var(--line);display:grid;place-items:center;font:700 12px/1 var(--font-mono);color:#fff;margin-top:1px;box-sizing:border-box}
+aside.index .dot.done{background:var(--ok);border-color:var(--ok)}
+aside.index .dot.home{border-color:var(--a);color:var(--a)}
+aside.index .ti{font:600 14.5px/1.35 var(--font-body)}
+aside.index .ts{display:block;font-size:12.5px;color:var(--muted);line-height:1.35}
+.player{background:var(--surface);border:1px solid var(--line);border-radius:20px;overflow:hidden;display:grid}
+.phead{padding:16px 20px;border-bottom:1px solid var(--line);display:grid;gap:4px}
+.phead .k{font:600 12.5px/1.4 var(--font-mono);color:var(--a)}
+.phead h3{font-size:22px}
+.pbar{height:5px;background:var(--sunk);border-radius:3px;overflow:hidden;margin-top:6px}
+.pbar i{display:block;height:100%;background:var(--a);transition:width .4s}
+.pbody{padding:20px;display:grid;gap:14px;min-height:280px;align-content:start}
+.pbody .meta{font-size:13px;color:var(--muted)}
+.pfoot{display:flex;justify-content:space-between;gap:10px;padding:12px 20px;border-top:1px solid var(--line);background:var(--surface);flex-wrap:wrap}
+.tutorline{display:grid;grid-template-columns:40px minmax(0,1fr);gap:12px;align-items:start}
+.tutorline .av{width:40px;height:40px;border-radius:50%;background:var(--a);display:grid;place-items:center;color:#fff}
+.bubble{background:var(--sunk);border-radius:16px;padding:12px 16px;display:grid;gap:8px}
+.chcards{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,200px),1fr));gap:10px}
+.chcards button{all:unset;box-sizing:border-box;border:1px solid var(--line);background:var(--surface);border-radius:16px;padding:14px;text-align:left;cursor:pointer;display:grid;gap:6px;align-content:start}
+.chcards button:hover{border-color:var(--a)}
+.chcards button:focus-visible{outline:2px solid var(--a)}
+.chcards .n{font:700 26px/1 var(--font-display);color:var(--a)}
+.chcards b{font-family:var(--font-display);line-height:1.35}
+.chcards .small{font-size:13px}
+.chcards .bar{height:5px;background:var(--sunk);border-radius:3px;overflow:hidden}
+.chcards .bar i{display:block;height:100%;background:var(--ok)}
+.opts{display:grid;gap:8px}
+.opts button{all:unset;box-sizing:border-box;display:grid;grid-template-columns:30px minmax(0,1fr);gap:10px;align-items:start;text-align:left;border:1.5px solid var(--line);background:var(--surface);border-radius:12px;padding:11px 14px;cursor:pointer;font:500 15.5px/1.5 var(--font-body)}
+.opts button .L{font:700 14px/1.5 var(--font-mono);color:var(--muted)}
+.opts button:hover:not(:disabled){border-color:var(--a)}
+.opts button:focus-visible{outline:2px solid var(--a)}
+.opts button.ok{border-color:var(--ok);background:var(--ok-soft)}
+.opts button.ng{border-color:var(--bad);background:var(--bad-soft)}
+.opts button:disabled{cursor:default}
+.why{font-size:15px;border-top:1px dashed var(--line);padding-top:10px}
+@media (max-width:860px){
+  .tlayout{grid-template-columns:1fr}
+  aside.index{position:static;max-height:none;display:flex;overflow-x:auto;gap:6px;padding-bottom:4px;scrollbar-width:none}
+  aside.index::-webkit-scrollbar{display:none}
+  aside.index h4,aside.index .ts{display:none}
+  aside.index button{flex:none;grid-template-columns:22px auto;max-width:260px;background:var(--surface);border-color:var(--line)}
+  aside.index .ti{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+}
+@media (max-width:480px){.pbody{padding:16px}.phead{padding:14px 16px}.pfoot{padding:12px 16px}}
+.lab{grid-template-columns:minmax(0,1fr)}.lab>*{min-width:0}
+</style>
+</head>
+<body>
+<script>/* บท 30 · Tissue & Skin */
+window.CH={"id":"c30","no":"30","title":"Tissue & Skin","sub":"เนื้อเยื่อ 4 ชนิด · epithelium · junction · ผิวหนัง · แผลไหม้","labTitle":"Tissue & Skin","lessons":[{"t":"เริ่มจากภาพรวม","s":"","pts":["ร่างกายสร้างจากเนื้อเยื่อแค่ 4 ชนิด: <b>epithelium</b> คลุมผิว · <b>connective tissue</b> ยึดและรองรับ · <b>muscle</b> หดตัว · <b>nervous tissue</b> ส่งสัญญาณ","เปรียบกับบ้าน: epithelium = กระเบื้องปูผิว · connective tissue = ปูนและเหล็กเส้น · muscle = มอเตอร์ · nervous = สายไฟ"],"q":[{"q":"ขาด vitamin C แผลหายช้าเพราะอะไร","o":["Collagen ไม่แข็งแรง","Keratin สร้างไม่ได้","Platelet ไม่เกาะกลุ่ม","Fibrin ไม่เกิด"],"a":0,"e":"proline และ lysine ไม่ถูก hydroxylate"},{"q":"Collagen ชนิดใดเป็นส่วนหลักของ basement membrane","o":["Type IV","Type I","Type II","Type III"],"a":0,"e":"type I อยู่ในกระดูก type II อยู่ใน cartilage"},{"q":"Cell ชนิดใดสร้าง collagen ในผิวหนัง","o":["Fibroblast","Keratinocyte","Melanocyte","Mast cell"],"a":0,"e":"อยู่ใน dermis"}],"an":{"t":"นึกภาพแบบนี้","b":"บ้าน 1 หลัง: กระเบื้องปูผิว (epithelium) ปูนและเหล็ก (connective) มอเตอร์ (muscle) สายไฟ (nervous)"}},{"t":"Epithelium: ดูรูปร่างแล้วเดาหน้าที่ได้","s":"","pts":["ชื่อบอกสองอย่าง คือจำนวนชั้น (<b>simple</b> ชั้นเดียว / <b>stratified</b> หลายชั้น) และรูปร่าง (<b>squamous</b> แบน / <b>cuboidal</b> ลูกเต๋า / <b>columnar</b> ทรงสูง)","ที่ไหนต้องแพร่เร็ว ต้องบาง → <b>simple squamous</b> ที่ alveoli และผนังหลอดเลือด","ที่ไหนต้องดูดซึมหรือหลั่ง ต้องมีที่เก็บเครื่องมือใน cell → <b>simple cuboidal</b> ที่ท่อไต และ <b>simple columnar</b> ที่ลำไส้","ที่ไหนถูกเสียดสี ต้องหนาหลายชั้น → <b>stratified squamous</b> ที่ผิวหนังและหลอดอาหาร","ที่ไหนต้องยืด → <b>transitional epithelium</b> (urothelium) ที่กระเพาะปัสสาวะ","ที่ไหนต้องกวาดฝุ่น → <b>pseudostratified ciliated columnar</b> ที่ trachea มี goblet cell สร้างเมือก แล้ว cilia พัดเมือกขึ้นไปทิ้ง"],"q":[{"q":"Epithelium ชนิดใดบุ alveoli เพื่อให้แก๊สแพร่ได้เร็ว","o":["Simple squamous","Simple columnar","Stratified squamous","Transitional"],"a":0,"e":"บางเพียงชั้นเดียว ระยะแพร่จึงสั้น"},{"q":"กระเพาะปัสสาวะบุด้วย epithelium ชนิดใดจึงยืดได้มาก","o":["Transitional","Simple cuboidal","Pseudostratified","Stratified squamous"],"a":0,"e":"เรียกอีกชื่อว่า urothelium"},{"q":"Trachea บุด้วย epithelium ชนิดใด","o":["Pseudostratified ciliated columnar","Simple squamous non-ciliated","Stratified squamous keratinized","Simple cuboidal with microvilli"],"a":0,"e":"มี goblet cell สร้างเมือก และ cilia พัดเมือกออก"}],"an":{"t":"นึกภาพแบบนี้","b":"เลือกผนัง: มุ้งลวดให้ลมผ่าน กำแพงหนากันชน ลูกโป่งที่ยืดได้"}},{"t":"Cell ยึดกันด้วยอะไร","s":"","pts":["<b>Tight junction</b> = ซิปล็อก กันของรั่วระหว่าง cell","<b>Desmosome</b> = กระดุมแป๊ก ยึดให้ทนแรงดึง","<b>Gap junction</b> = ท่อเชื่อมห้อง สร้างจาก connexin ให้ ion และโมเลกุลเล็กผ่าน กล้ามเนื้อหัวใจจึงเต้นพร้อมกัน"],"q":[{"q":"Desmosome เชื่อมกับเส้นใยใดภายใน cell เยื่อบุ","o":["Keratin","Actin","Tubulin","Myosin"],"a":0,"e":"intermediate filament"},{"q":"กล้ามเนื้อหัวใจบีบพร้อมกันได้เพราะ junction ใด","o":["Gap junction","Tight junction","Hemidesmosome","Adherens junction"],"a":0,"e":"ion ผ่านจาก cell สู่ cell"},{"q":"Junction ใดให้ ion และโมเลกุลเล็กผ่านระหว่าง cell","o":["Gap junction","Tight junction","Desmosome","Hemidesmosome"],"a":0,"e":"สร้างจาก connexin พบในกล้ามเนื้อหัวใจ"}],"an":{"t":"นึกภาพแบบนี้","b":"ซิปล็อกถุงแกง กระดุมแป๊กเสื้อ และประตูเชื่อมห้องข้างๆ"}},{"t":"ผิวหนังชั้นนอก (epidermis)","s":"","pts":["Cell เกิดที่ชั้นล่างสุดแล้วถูกดันขึ้น ระหว่างทางสะสม keratin จนตาย เหมือนสายพานโรงงาน","ลำดับจากลึกไปตื้น: <b>basale</b> แบ่งตัว → <b>spinosum</b> → <b>granulosum</b> → <b>lucidum</b> (มีเฉพาะฝ่ามือฝ่าเท้า) → <b>corneum</b> ชั้น cell ตาย","<b>Stratum corneum</b> เรียงแบบอิฐกับปูน: cell ที่เต็มด้วย keratin = อิฐ · lipid = ปูน จึงเป็นด่านหลักที่ขวางยาทา ยาที่ซึมได้ต้องละลายไขมันพอสมควรและโมเลกุลเล็ก","<b>Melanocyte</b> สร้าง melanin กัน UV · <b>Langerhans cell</b> จับและเสนอ antigen · <b>Merkel cell</b> รับสัมผัสเบา","แสง <b>UVB</b> เปลี่ยน 7-dehydrocholesterol ในผิวเป็น vitamin D₃ (cholecalciferol)"],"q":[{"q":"ชั้นใดเป็นด่านหลักที่ขัดขวางยาทาซึมผ่านผิวหนัง","o":["Stratum corneum","Stratum basale","Papillary dermis","Hypodermis"],"a":0,"e":"Keratin อยู่ใน lipid เรียงแบบ brick and mortar"},{"q":"Langerhans cell ในผิวหนังทำหน้าที่ใด","o":["จับและเสนอ antigen","สร้าง melanin","รับแรงกด","สร้าง sebum"],"a":0,"e":"เป็น dendritic cell ของผิวหนัง"},{"q":"การสร้าง vitamin D ที่ผิวหนังใช้แสงช่วงใด","o":["UVB","UVA","UVC","Infrared"],"a":0,"e":"เปลี่ยน 7-dehydrocholesterol เป็น cholecalciferol"}],"an":{"t":"นึกภาพแบบนี้","b":"สายพานโรงงาน: เริ่มผลิตชั้นล่าง ออกจากโรงงานเป็นแผ่นเกราะชั้นบน"}},{"t":"Dermis และต่อม","s":"","pts":["Dermis มี collagen หลอดเลือด เส้นประสาท และต่อม","<b>Eccrine</b> กระจายทั่วตัว หลั่งเหงื่อใสเพื่อ<b>ระบายความร้อน</b> สั่งด้วย sympathetic ที่ใช้ ACh (ข้อยกเว้นที่ออกบ่อย) ยา anticholinergic จึงทำให้ตัวร้อนเพราะไม่มีเหงื่อ","<b>Apocrine</b> อยู่รักแร้และขาหนีบ เหงื่อข้น แบคทีเรียย่อยแล้วเกิดกลิ่น","<b>Sebaceous</b> หลั่ง sebum โดย cell แตกทั้ง cell (holocrine) อุดตันแล้วเกิดสิว"],"q":[{"q":"Hormone กลุ่มใดกระตุ้น sebaceous gland ทำให้เกิดสิว","o":["Androgen","Estrogen","Insulin","Thyroid hormone"],"a":0,"e":"จึงพบมากช่วงวัยรุ่น"},{"q":"ความเจ็บปวดที่ผิวหนังรับด้วยโครงสร้างใด","o":["Free nerve ending","Meissner corpuscle","Ruffini ending","Merkel cell"],"a":0,"e":"อยู่ตื้น จึงเจ็บมากเมื่อแผลถึง dermis"},{"q":"ต่อมเหงื่อชนิดใดมีบทบาทหลักในการระบายความร้อน","o":["Eccrine","Apocrine","Sebaceous","Ceruminous"],"a":0,"e":"ใช้ sympathetic cholinergic fiber"}],"an":{"t":"นึกภาพแบบนี้","b":"ชั้นใต้ดินของตึก: มีท่อน้ำ สายไฟ และแอร์"}},{"t":"แผลไหม้","s":"","pts":["ระดับ 1 ถึงแค่ epidermis แดงและเจ็บ · ระดับ 2 ถึง dermis มีตุ่มน้ำ เจ็บมาก","ระดับ 3 ลึกหมด dermis ปลายประสาทถูกทำลาย จึง<b>ไม่ค่อยเจ็บ</b> และต้องปลูกผิวหนัง","<b>Rule of nines</b> ในผู้ใหญ่: ศีรษะ 9 · แขนข้างละ 9 · ขาข้างละ 18 · ลำตัวหน้า 18 หลัง 18 · อวัยวะเพศ 1 รวม 100%","ตัวอย่าง: ขาขวาทั้งข้าง 18 + แขนขวาทั้งข้าง 9 = 27%"],"q":[{"q":"แผลไหม้กว้างทำให้เกิด shock ชนิดใดในช่วงแรก","o":["Hypovolemic","Cardiogenic","Obstructive","Neurogenic"],"a":0,"e":"น้ำและโปรตีนรั่วจาก capillary"},{"q":"แผลไหม้ระดับ 3 ไม่ค่อยเจ็บเพราะอะไร","o":["ปลายประสาทใน dermis ถูกทำลาย","ความลึกอยู่แค่ epidermis","มีตุ่มน้ำปกป้องแผล","Endorphin หลั่งเฉพาะที่แผล"],"a":0,"e":"ลึกตลอดชั้น dermis ต้องปลูกผิวหนัง"},{"q":"ผู้ใหญ่ถูกไฟไหม้ขาขวาทั้งข้างและแขนขวาทั้งข้าง คิดเป็นกี่ % ของผิวกาย","o":["27%","18%","36%","45%"],"a":0,"e":"ขา 18 + แขน 9 ตาม rule of nines"}],"an":{"t":"นึกภาพแบบนี้","b":"ไฟไหม้บ้าน: ไหม้สีผนัง ไหม้ผนัง หรือไหม้จนสายไฟขาด"}}],"topics":[{"id":"four","t":"เริ่มจากภาพรวม","ix":["ทั้งร่างกายสร้างจากเนื้อเยื่อแค่ 4 ชนิด รู้หน้าที่ก็เดาที่อยู่ได้","บ้าน 1 หลัง: กระเบื้องปูผิว (epithelium) ปูนและเหล็ก (connective) มอเตอร์ (muscle) สายไฟ (nervous)","กล้ามเนื้อและกระดูกอยู่ใน A&P 26–28 ของคุณแล้ว"],"b":[{"k":"tap","t":"4 ชนิด","s":[["Epithelium","คลุมผิวและบุโพรง · cell <b>ชิดกัน ไม่มีหลอดเลือด</b>"],["Connective tissue","ยึดและรองรับ · <b>matrix เยอะ</b> cell ห่างกัน"],["Muscle","หดตัว · skeletal, cardiac, smooth"],["Nervous tissue","neuron ส่งสัญญาณ · glia ดูแล"]]},{"k":"tap","t":"Connective tissue","s":[["Fibroblast","สร้าง <b>collagen</b> และ matrix"],["Collagen type I","กระดูก ผิวหนัง tendon · <b>แข็งแรง</b>"],["Collagen type II","cartilage"],["Collagen type IV","<b>basement membrane</b>"],["Vitamin C","ใช้เติม OH ให้ proline · ขาดแล้วเป็น <b>scurvy</b>"]]},{"k":"tap","t":"การซ่อมแผล","s":[["ลำดับ","ห้ามเลือด → อักเสบ → สร้างเนื้อใหม่ → ปรับโครง"],["Labile","แบ่งตัวตลอด เช่น ผิวหนัง ลำไส้"],["Permanent","ไม่แบ่งตัว เช่น neuron, กล้ามเนื้อหัวใจ"]]},{"k":"cls","t":"เนื้อเยื่อชนิดใด","c":[["e","Epithelium"],["c","Connective"],["m","Muscle"],["n","Nervous"]],"s":[["เลือด","c","cell ลอยใน matrix ที่เป็นของเหลว"],["Epidermis","e"],["ผนังหลอดเลือดที่หดได้","m"],["ไขสันหลัง","n"],["ไขมันใต้ผิวหนัง","c"]]}]},{"id":"epi","t":"Epithelium: ดูรูปร่างแล้วเดาหน้าที่ได้","ix":["บางคือให้แพร่ สูงคือดูดซึมและหลั่ง หนาหลายชั้นคือทนเสียดสี","เลือกผนัง: มุ้งลวดให้ลมผ่าน กำแพงหนากันชน ลูกโป่งที่ยืดได้","Alveoli ในบท 35 · ท่อไตในบท 40 · ลำไส้ในบท 37"],"b":[{"k":"tap","t":"ชั้นเดียว","s":[["Simple squamous","alveoli, หลอดเลือด · <b>แพร่เร็ว</b>"],["Simple cuboidal","ท่อไต, ต่อมไทรอยด์ · ดูดซึม หลั่ง"],["Simple columnar","กระเพาะ ลำไส้ · มี <b>microvilli</b>"],["Pseudostratified ciliated","<b>trachea</b> · cilia พัดเมือก"]]},{"k":"tap","t":"หลายชั้น","s":[["Stratified squamous · keratinized","<b>ผิวหนัง</b>"],["Stratified squamous · non-keratinized","ปาก หลอดอาหาร vagina"],["Transitional","<b>กระเพาะปัสสาวะ</b> · ยืดได้"]]},{"k":"tap","t":"บนผิว cell","s":[["Microvilli","เพิ่มพื้นที่ผิว · actin"],["Cilia","โบกพัด · microtubule <b>9+2</b>"],["สูบบุหรี่นาน","trachea เปลี่ยนเป็น stratified squamous = <b>metaplasia</b>"]]},{"k":"cls","t":"บริเวณนี้ใช้ชนิดใด","c":[["q","Simple squamous"],["c","Simple columnar"],["p","Pseudostratified"],["s","Stratified squamous"],["t","Transitional"]],"s":[["Alveoli","q"],["ลำไส้เล็ก","c"],["Trachea","p"],["หลอดอาหาร","s"],["กระเพาะปัสสาวะ","t"]]},{"k":"an","b":"อย่าท่องตาราง ถามว่า <b>ตรงนั้นต้องทำอะไร</b>: แพร่ = บาง · ดูดซึม = สูง · เสียดสี = หลายชั้น · ยืด = transitional"}]},{"id":"jun","t":"Cell ยึดกันด้วยอะไร","ix":["Junction มี 3 งาน: กันรั่ว ยึดแรง และส่งผ่าน","ซิปล็อกถุงแกง กระดุมแป๊กเสื้อ และประตูเชื่อมห้องข้างๆ","Gap junction คือเหตุที่หัวใจในบท 31 บีบพร้อมกัน"],"b":[{"k":"tap","t":"5 แบบ","s":[["Tight junction","<b>กันรั่ว</b> · claudin, occludin · blood–brain barrier"],["Adherens junction","เข็มขัดรัด · cadherin + <b>actin</b>"],["Desmosome","<b>กระดุม</b> ทนแรงดึง · keratin"],["Hemidesmosome","ยึด cell กับ <b>basement membrane</b>"],["Gap junction","<b>ท่อ</b> connexin · ion ผ่าน"]]},{"k":"tap","t":"โรคที่ชี้เป้า","s":[["Pemphigus vulgaris","antibody ต่อ <b>desmosome</b> · ตุ่มน้ำ<b>แตกง่าย</b>"],["Bullous pemphigoid","antibody ต่อ <b>hemidesmosome</b> · ตุ่ม<b>ตึง</b>"]]},{"k":"cls","t":"งานนี้ของ junction ใด","c":[["t","Tight"],["d","Desmosome"],["g","Gap"],["h","Hemidesmosome"]],"s":[["กันยาผ่านระหว่าง cell เข้าสมอง","t"],["ส่ง Ca²⁺ ให้ cell ข้างๆ","g"],["กันผิวหนังฉีกเมื่อถูกดึง","d"],["ยึด basale กับ basement membrane","h"]]}]},{"id":"ede","t":"ผิวหนังชั้นนอก (epidermis)","ix":["Cell เกิดที่ชั้นล่าง ถูกดันขึ้นแล้วตายเป็นเกราะ ใช้เวลาราว 4 สัปดาห์","สายพานโรงงาน: เริ่มผลิตชั้นล่าง ออกจากโรงงานเป็นแผ่นเกราะชั้นบน","Vitamin D ที่เริ่มตรงนี้ไปต่อที่ตับและไต"],"b":[{"k":"tap","t":"5 ชั้นจากล่างขึ้นบน","s":[["Stratum basale","<b>แบ่งตัว</b> · melanocyte, Merkel cell"],["Stratum spinosum","desmosome มาก · <b>Langerhans cell</b>"],["Stratum granulosum","ปล่อย <b>lipid</b> กันน้ำ"],["Stratum lucidum","เฉพาะ<b>ฝ่ามือฝ่าเท้า</b>"],["Stratum corneum","cell ตาย · <b>ด่านหลักของยาทา</b>"]]},{"k":"tap","t":"Cell พิเศษ","s":[["Melanocyte","สร้าง melanin จาก tyrosine · กัน UV"],["Langerhans cell","จับและเสนอ <b>antigen</b>"],["Merkel cell","รับ<b>สัมผัสเบา</b>"],["สีผิวต่างกัน","เพราะปริมาณ <b>melanin</b> ไม่ใช่จำนวน melanocyte"]]},{"k":"tap","t":"ยาทาและ vitamin D","s":[["ซึมดีเมื่อ","ละลายไขมันพอดี โมเลกุล < 500 Da ผิว<b>ชุ่มน้ำ</b>"],["Occlusion","ปิดทับ → ซึมมากขึ้น"],["Vitamin D","<b>UVB</b> ที่ผิว → ตับ 25-OH → ไต 1,25-(OH)₂"]]},{"k":"sort","t":"เรียงจากลึกไปตื้น","s":["Basale","Spinosum","Granulosum","Lucidum","Corneum"]},{"k":"warn","b":"ผิวบริเวณ<b>เปลือกตา ถุงอัณฑะ</b>บางมาก steroid ทาซึมมาก ต้องใช้ความแรงต่ำ ส่วนฝ่ามือฝ่าเท้าซึมน้อยที่สุด"}]},{"id":"der","t":"Dermis และต่อม","ix":["Dermis คือชั้นที่มีชีวิต มีเลือด เส้นประสาท และต่อม 3 ชนิด","ชั้นใต้ดินของตึก: มีท่อน้ำ สายไฟ และแอร์","การคุมอุณหภูมิเชื่อมกับ homeostasis ในบท 01 ของคุณ"],"b":[{"k":"tap","t":"3 ต่อม","s":[["Eccrine","ทั่วตัว · <b>ระบายความร้อน</b> · sympathetic ที่ใช้ <b>ACh</b>"],["Apocrine","รักแร้ ขาหนีบ · มี<b>กลิ่น</b>เมื่อแบคทีเรียย่อย"],["Sebaceous","sebum · <b>holocrine</b> · androgen กระตุ้น → สิว"]]},{"k":"tap","t":"ตัวรับความรู้สึก","s":[["Meissner","สัมผัส<b>เบา</b> · ปลายนิ้ว"],["Pacinian","แรง<b>สั่น</b> ลึก"],["Ruffini","การ<b>ยืด</b>"],["Free nerve ending","<b>เจ็บ</b> ร้อน เย็น คัน"]]},{"k":"tap","t":"คุมอุณหภูมิ","s":[["ร้อน","หลอดเลือดขยาย เหงื่อออก"],["หนาว","หลอดเลือดหด สั่น"],["Anticholinergic","เหงื่อไม่ออก → <b>ตัวร้อน</b>"]]},{"k":"cls","t":"ต่อมใด","c":[["e","Eccrine"],["a","Apocrine"],["s","Sebaceous"]],"s":[["วิ่งแล้วเหงื่อท่วม","e"],["สิววัยรุ่น","s"],["กลิ่นตัว","a"],["Cell แตกทั้ง cell","s"],["ถูกยับยั้งด้วย atropine","e"]]},{"k":"warn","b":"Eccrine เป็น<b>ข้อยกเว้น</b>: เส้นประสาท sympathetic แต่ใช้ <b>ACh จับ muscarinic</b> ไม่ใช่ norepinephrine"}]},{"id":"burn","t":"แผลไหม้","ix":["ยิ่งลึกยิ่งไม่เจ็บ เพราะปลายประสาทถูกทำลาย ส่วนพื้นที่คิดด้วยเลข 9","ไฟไหม้บ้าน: ไหม้สีผนัง ไหม้ผนัง หรือไหม้จนสายไฟขาด","เสียน้ำมากจึงเกิด hypovolemic shock ในบท 33"],"b":[{"k":"tap","t":"ความลึก","s":[["ระดับ 1","แค่ <b>epidermis</b> · แดง เจ็บ ไม่มีตุ่มน้ำ"],["ระดับ 2 ตื้น","ถึง papillary dermis · <b>ตุ่มน้ำ เจ็บมาก</b>"],["ระดับ 2 ลึก","ถึง reticular dermis · เจ็บน้อยลง"],["ระดับ 3","หมด dermis · ขาวหรือดำ <b>ไม่เจ็บ</b> · ปลูกผิวหนัง"]]},{"k":"tap","t":"Rule of nines ในผู้ใหญ่","s":[["ศีรษะ","9%"],["แขนข้างละ","9%"],["ขาข้างละ","18%"],["ลำตัวหน้า / หลัง","18% / 18%"],["อวัยวะเพศ","1%"],["ฝ่ามือผู้ป่วยรวมนิ้ว","ราว 1%"]]},{"k":"tap","t":"สารน้ำ","s":[["Parkland","<b>4 mL × kg × %TBSA</b> ใน 24 ชั่วโมง · ครึ่งแรกใน <b>8 ชั่วโมงหลังไหม้</b>"],["ไม่นับ","ระดับ 1 <b>ไม่นับ</b>ใน %TBSA"],["Silver sulfadiazine","ทากันเชื้อ · ระวังแพ้ sulfa"]]},{"k":"flow","t":"ชาย 70 kg ไหม้ระดับ 2 ที่ขาขวาทั้งข้างและลำตัวด้านหน้า","s":[["%TBSA","18 + 18 = 36%"],["Parkland","4 × 70 × 36 = 10,080 mL"],["8 ชั่วโมงแรก","10,080 ÷ 2 = 5,040 mL"],["16 ชั่วโมงต่อมา","อีก 5,040 mL"]]},{"k":"warn","b":"นับ 8 ชั่วโมงแรกจาก<b>เวลาที่ถูกไหม้</b> ไม่ใช่เวลาที่มาถึงโรงพยาบาล · สูตรนี้เป็นค่าเริ่มต้น แพทย์ปรับตามปัสสาวะ"}]}]};
+window.XK_BANK=[{"sec":"เริ่มจากภาพรวม","q":"เลือดจัดเป็นเนื้อเยื่อชนิดใด","o":["Connective tissue","Epithelium","Muscle","Nervous tissue"],"a":0,"e":"มี cell อยู่ใน matrix ที่เป็นของเหลว","s":"","t":"rec"},{"sec":"เริ่มจากภาพรวม","q":"Epithelium ได้รับสารอาหารอย่างไรเมื่อไม่มีหลอดเลือด","o":["แพร่จาก connective tissue ด้านล่าง","หลอดเลือดแทรกระหว่าง cell","รับจากน้ำเหลืองในชั้นเดียวกัน","สังเคราะห์เองทั้งหมด"],"a":0,"e":"ผ่าน basement membrane","s":"","t":"ana"},{"sec":"เริ่มจากภาพรวม","q":"ขาด vitamin C แผลหายช้าเพราะอะไร","o":["Collagen ไม่แข็งแรง","Keratin สร้างไม่ได้","Platelet ไม่เกาะกลุ่ม","Fibrin ไม่เกิด"],"a":0,"e":"proline และ lysine ไม่ถูก hydroxylate","s":"","t":"app"},{"sec":"เริ่มจากภาพรวม","q":"Collagen ชนิดใดเป็นส่วนหลักของ basement membrane","o":["Type IV","Type I","Type II","Type III"],"a":0,"e":"type I อยู่ในกระดูก type II อยู่ใน cartilage","s":"","t":"rec"},{"sec":"เริ่มจากภาพรวม","q":"Cell ชนิดใดสร้าง collagen ในผิวหนัง","o":["Fibroblast","Keratinocyte","Melanocyte","Mast cell"],"a":0,"e":"อยู่ใน dermis","s":"","t":"rec"},{"sec":"Epithelium: ดูรูปร่างแล้วเดาหน้าที่ได้","q":"Proximal tubule ของไตบุด้วย epithelium ชนิดใด","o":["Simple cuboidal","Simple squamous","Transitional","Stratified squamous"],"a":0,"e":"มี microvilli หนาแน่นด้วย","s":"","t":"rec"},{"sec":"Epithelium: ดูรูปร่างแล้วเดาหน้าที่ได้","q":"คนสูบบุหรี่นานเยื่อบุ trachea เปลี่ยนเป็น stratified squamous เรียกว่าอะไร","o":["Metaplasia","Dysplasia","Hyperplasia","Atrophy"],"a":0,"e":"เปลี่ยนจาก cell เต็มวัยชนิดหนึ่งเป็นอีกชนิด ทนขึ้นแต่เสีย cilia","s":"","t":"ana"},{"sec":"Epithelium: ดูรูปร่างแล้วเดาหน้าที่ได้","q":"โครงสร้างภายในของ cilia ประกอบด้วยอะไร","o":["Microtubule","Actin filament","Keratin filament","Myosin filament"],"a":0,"e":"เรียงแบบ 9+2","s":"","t":"rec"},{"sec":"Epithelium: ดูรูปร่างแล้วเดาหน้าที่ได้","q":"หลอดอาหารบุด้วย stratified squamous เพราะอะไร","o":["ต้องทนการเสียดสีของอาหาร","ต้องดูดซึมสารอาหาร","ต้องแพร่แก๊ส","ต้องพัดเมือก"],"a":0,"e":"ชนิดไม่มี keratin","s":"","t":"ana"},{"sec":"Epithelium: ดูรูปร่างแล้วเดาหน้าที่ได้","q":"Microvilli ที่ลำไส้เล็กมีประโยชน์หลักอย่างไร","o":["เพิ่มพื้นที่ผิวดูดซึม","พัดเมือกออก","กันเชื้อโรคเข้า cell","ยึด cell ให้ติดกัน"],"a":0,"e":"เห็นเป็น brush border","s":"","t":"rec"},{"sec":"Cell ยึดกันด้วยอะไร","q":"Blood–brain barrier อาศัย junction ใดกันสารผ่านระหว่าง cell","o":["Tight junction","Gap junction","Desmosome","Adherens junction"],"a":0,"e":"ยาต้องละลายไขมันหรือใช้ transporter","s":"","t":"app"},{"sec":"Cell ยึดกันด้วยอะไร","q":"Gap junction สร้างจากโปรตีนใด","o":["Connexin","Claudin","Cadherin","Integrin"],"a":0,"e":"6 หน่วยรวมเป็น connexon","s":"","t":"rec"},{"sec":"Cell ยึดกันด้วยอะไร","q":"โรคตุ่มน้ำพองที่ตุ่มตึงไม่แตกง่าย เกิดจาก antibody ต่อโครงสร้างใด","o":["Hemidesmosome","Desmosome","Tight junction","Gap junction"],"a":0,"e":"bullous pemphigoid แยกใต้ epidermis","s":"","t":"app"},{"sec":"Cell ยึดกันด้วยอะไร","q":"Desmosome เชื่อมกับเส้นใยใดภายใน cell เยื่อบุ","o":["Keratin","Actin","Tubulin","Myosin"],"a":0,"e":"intermediate filament","s":"","t":"rec"},{"sec":"Cell ยึดกันด้วยอะไร","q":"กล้ามเนื้อหัวใจบีบพร้อมกันได้เพราะ junction ใด","o":["Gap junction","Tight junction","Hemidesmosome","Adherens junction"],"a":0,"e":"ion ผ่านจาก cell สู่ cell","s":"","t":"rec"},{"sec":"ผิวหนังชั้นนอก (epidermis)","q":"Stratum lucidum พบที่ใด","o":["ฝ่ามือฝ่าเท้า","เปลือกตา","หนังศีรษะ","รักแร้"],"a":0,"e":"ผิวหนาเท่านั้น","s":"","t":"rec"},{"sec":"ผิวหนังชั้นนอก (epidermis)","q":"คนผิวเข้มกับผิวขาวต่างกันที่อะไรเป็นหลัก","o":["ปริมาณและชนิดของ melanin","จำนวน melanocyte","ความหนาของ dermis","จำนวน Langerhans cell"],"a":0,"e":"จำนวน melanocyte ใกล้เคียงกัน","s":"","t":"rec"},{"sec":"ผิวหนังชั้นนอก (epidermis)","q":"ปิดพลาสติกทับหลังทา steroid ทำให้ยาซึมมากขึ้นเพราะอะไร","o":["Stratum corneum ชุ่มน้ำขึ้น","Stratum basale แบ่งตัวเร็วขึ้น","หลอดเลือดหดตัว","ยาแตกตัวมากขึ้น"],"a":0,"e":"occlusion เพิ่มทั้งผลและผลข้างเคียง","s":"","t":"app"},{"sec":"ผิวหนังชั้นนอก (epidermis)","q":"ทา steroid ความแรงสูงบริเวณใดเสี่ยงผิวบางมากที่สุด","o":["ใบหน้า","ฝ่ามือ","ฝ่าเท้า","ข้อศอก"],"a":0,"e":"ผิวบางยาซึมมาก","s":"","t":"app"},{"sec":"ผิวหนังชั้นนอก (epidermis)","q":"Vitamin D จากผิวหนังถูกเติม OH ครั้งแรกที่อวัยวะใด","o":["ตับ","ไต","ลำไส้","ผิวหนัง"],"a":0,"e":"ได้ 25-hydroxyvitamin D แล้วจึงไปไต","s":"","t":"rec"},{"sec":"Dermis และต่อม","q":"ผู้ป่วยได้ atropine เกินขนาดตัวร้อนเพราะอะไร","o":["เหงื่อไม่ออก","หลอดเลือดหดทั้งตัว","กล้ามเนื้อสั่นตลอด","Hypothalamus ตั้งอุณหภูมิสูงขึ้น"],"a":0,"e":"ปิด muscarinic ที่ eccrine gland","s":"","t":"app"},{"sec":"Dermis และต่อม","q":"Pacinian corpuscle รับความรู้สึกใด","o":["แรงสั่นสะเทือน","ความเจ็บปวด","ความเย็น","สัมผัสเบาที่ปลายนิ้ว"],"a":0,"e":"อยู่ลึกใน dermis และใต้ผิวหนัง","s":"","t":"rec"},{"sec":"Dermis และต่อม","q":"Sebaceous gland หลั่งแบบใด","o":["Holocrine","Merocrine","Apocrine","Paracrine"],"a":0,"e":"cell แตกทั้ง cell","s":"","t":"rec"},{"sec":"Dermis และต่อม","q":"Hormone กลุ่มใดกระตุ้น sebaceous gland ทำให้เกิดสิว","o":["Androgen","Estrogen","Insulin","Thyroid hormone"],"a":0,"e":"จึงพบมากช่วงวัยรุ่น","s":"","t":"rec"},{"sec":"Dermis และต่อม","q":"ความเจ็บปวดที่ผิวหนังรับด้วยโครงสร้างใด","o":["Free nerve ending","Meissner corpuscle","Ruffini ending","Merkel cell"],"a":0,"e":"อยู่ตื้น จึงเจ็บมากเมื่อแผลถึง dermis","s":"","t":"rec"},{"sec":"แผลไหม้","q":"ผู้ใหญ่ไหม้ลำตัวด้านหน้าทั้งหมดและแขนซ้ายทั้งข้าง คิดเป็นกี่ % TBSA","o":["27%","18%","36%","22.5%"],"a":0,"e":"18 + 9","s":"","t":"app"},{"sec":"แผลไหม้","q":"ผู้ป่วย 60 kg ไหม้ระดับ 2 พื้นที่ 20% TBSA ตามสูตร Parkland ต้องให้สารน้ำใน 24 ชั่วโมงเท่าใด","o":["4,800 mL","2,400 mL","1,200 mL","9,600 mL"],"a":0,"e":"4 × 60 × 20","s":"","t":"app"},{"sec":"แผลไหม้","q":"แผลไหม้มีตุ่มน้ำใสและเจ็บมาก คือระดับใด","o":["ระดับ 2","ระดับ 1","ระดับ 3","ระดับ 4"],"a":0,"e":"ปลายประสาทยังอยู่","s":"","t":"rec"},{"sec":"แผลไหม้","q":"แผลไหม้ระดับใดไม่นำมารวมใน %TBSA","o":["ระดับ 1","ระดับ 2 ตื้น","ระดับ 2 ลึก","ระดับ 3"],"a":0,"e":"เสียน้ำน้อยมาก","s":"","t":"rec"},{"sec":"แผลไหม้","q":"แผลไหม้กว้างทำให้เกิด shock ชนิดใดในช่วงแรก","o":["Hypovolemic","Cardiogenic","Obstructive","Neurogenic"],"a":0,"e":"น้ำและโปรตีนรั่วจาก capillary","s":"","t":"ana"},{"sec":"Epithelium: ดูรูปร่างแล้วเดาหน้าที่ได้","q":"Epithelium ชนิดใดบุ alveoli เพื่อให้แก๊สแพร่ได้เร็ว","o":["Simple squamous","Simple columnar","Stratified squamous","Transitional"],"a":0,"e":"บางเพียงชั้นเดียว ระยะแพร่จึงสั้น","s":"","t":"rec"},{"sec":"Epithelium: ดูรูปร่างแล้วเดาหน้าที่ได้","q":"กระเพาะปัสสาวะบุด้วย epithelium ชนิดใดจึงยืดได้มาก","o":["Transitional","Simple cuboidal","Pseudostratified","Stratified squamous"],"a":0,"e":"เรียกอีกชื่อว่า urothelium","s":"","t":"rec"},{"sec":"Epithelium: ดูรูปร่างแล้วเดาหน้าที่ได้","q":"Trachea บุด้วย epithelium ชนิดใด","o":["Pseudostratified ciliated columnar","Simple squamous non-ciliated","Stratified squamous keratinized","Simple cuboidal with microvilli"],"a":0,"e":"มี goblet cell สร้างเมือก และ cilia พัดเมือกออก","s":"","t":"rec"},{"sec":"Cell ยึดกันด้วยอะไร","q":"Junction ใดให้ ion และโมเลกุลเล็กผ่านระหว่าง cell","o":["Gap junction","Tight junction","Desmosome","Hemidesmosome"],"a":0,"e":"สร้างจาก connexin พบในกล้ามเนื้อหัวใจ","s":"","t":"rec"},{"sec":"ผิวหนังชั้นนอก (epidermis)","q":"Cell ผิวหนังแบ่งตัวที่ชั้นใด","o":["Stratum basale","Stratum granulosum","Stratum lucidum","Stratum corneum"],"a":0,"e":"แล้วเคลื่อนขึ้นจนกลายเป็น corneum ที่ตายแล้ว","s":"","t":"rec"},{"sec":"ผิวหนังชั้นนอก (epidermis)","q":"ชั้นใดเป็นด่านหลักที่ขัดขวางยาทาซึมผ่านผิวหนัง","o":["Stratum corneum","Stratum basale","Papillary dermis","Hypodermis"],"a":0,"e":"Keratin อยู่ใน lipid เรียงแบบ brick and mortar","s":"","t":"rec"},{"sec":"ผิวหนังชั้นนอก (epidermis)","q":"Langerhans cell ในผิวหนังทำหน้าที่ใด","o":["จับและเสนอ antigen","สร้าง melanin","รับแรงกด","สร้าง sebum"],"a":0,"e":"เป็น dendritic cell ของผิวหนัง","s":"","t":"rec"},{"sec":"Dermis และต่อม","q":"ต่อมเหงื่อชนิดใดมีบทบาทหลักในการระบายความร้อน","o":["Eccrine","Apocrine","Sebaceous","Ceruminous"],"a":0,"e":"ใช้ sympathetic cholinergic fiber","s":"","t":"rec"},{"sec":"แผลไหม้","q":"แผลไหม้ระดับ 3 ไม่ค่อยเจ็บเพราะอะไร","o":["ปลายประสาทใน dermis ถูกทำลาย","ความลึกอยู่แค่ epidermis","มีตุ่มน้ำปกป้องแผล","Endorphin หลั่งเฉพาะที่แผล"],"a":0,"e":"ลึกตลอดชั้น dermis ต้องปลูกผิวหนัง","s":"","t":"rec"},{"sec":"แผลไหม้","q":"ผู้ใหญ่ถูกไฟไหม้ขาขวาทั้งข้างและแขนขวาทั้งข้าง คิดเป็นกี่ % ของผิวกาย","o":["27%","18%","36%","45%"],"a":0,"e":"ขา 18 + แขน 9 ตาม rule of nines","s":"","t":"rec"},{"sec":"ผิวหนังชั้นนอก (epidermis)","q":"การสร้าง vitamin D ที่ผิวหนังใช้แสงช่วงใด","o":["UVB","UVA","UVC","Infrared"],"a":0,"e":"เปลี่ยน 7-dehydrocholesterol เป็น cholecalciferol","s":"","t":"rec"}];
+window.CXD={c30:{"title":"จาก 4 เนื้อเยื่อถึงเกราะของร่างกาย","map":[[["4 เนื้อเยื่อ","four"],["Epithelium","epi"],["Junction","jun"]],[["Basale","ede"],["Corneum","ede"],["ยาทา","ede"]],[["ต่อมเหงื่อ","der"],["แผลไหม้","burn"],["Shock","burn"]]],"steps":[{"f":"ร่างกายมีเนื้อเยื่อ 4 ชนิด ตัวที่เป็นด่านหน้าคือ epithelium","go":[["four","เริ่มจากภาพรวม"]],"src":"","why":"รูปร่างบอกอะไร?"},{"f":"บางให้แพร่ สูงให้ดูดซึม หลายชั้นให้ทนเสียดสี","go":[["epi","Epithelium: ดูรูปร่างแล้วเดาหน้าที่ได้"]],"src":"","why":"แล้วทำไมไม่หลุดจากกัน?"},{"f":"Tight junction กันรั่ว desmosome ยึด hemidesmosome เกาะพื้น","go":[["jun","Cell ยึดกันด้วยอะไร"]],"src":"","why":"ผิวหนังใช้หลักนี้อย่างไร?"},{"f":"Cell เกิดที่ basale ดันขึ้นจนตายเป็น corneum เกราะที่กันทั้งน้ำและยา","go":[["ede","ผิวหนังชั้นนอก (epidermis)"]],"src":"","why":"ใต้เกราะมีอะไร?"},{"f":"Dermis มีเลือด ประสาท ต่อมเหงื่อ จึงรู้สึกและระบายความร้อนได้","go":[["der","Dermis และต่อม"]],"src":"","why":"ถ้าเกราะถูกเผาจะเกิดอะไร?"},{"f":"ลึกมากก็ไม่เจ็บ กว้างมากก็เสียน้ำจน shock จึงต้องคิด %TBSA","go":[["burn","แผลไหม้"]],"src":"","why":"จำอย่างไรไม่ให้หลุด?"}],"aha":"ผิวหนังคือ<b>ด่าน</b>: junction และ corneum กันของเข้าออก พอด่านพังจากแผลไหม้ จึงเจอทั้งน้ำรั่ว เชื้อเข้า และคุมอุณหภูมิไม่ได้พร้อมกัน"}};
+window.CRD={c30:{"g":[{"t":"เริ่มจากภาพรวม","ic":"🏠","i":[["n","Epithelium","คลุมผิวและบุโพรง · cell <b>ชิดกัน ไม่มีหลอดเลือด</b>",""],["n","Connective tissue","ยึดและรองรับ · <b>matrix เยอะ</b> cell ห่างกัน",""],["n","Muscle","หดตัว · skeletal, cardiac, smooth",""],["n","Nervous tissue","neuron ส่งสัญญาณ · glia ดูแล",""],["n","Fibroblast","สร้าง <b>collagen</b> และ matrix",""],["c","Collagen type I","กระดูก ผิวหนัง tendon · <b>แข็งแรง</b>",""],["c","Collagen type II","cartilage",""],["c","Collagen type IV","<b>basement membrane</b>",""],["m","Vitamin C","ใช้เติม OH ให้ proline · ขาดแล้วเป็น <b>scurvy</b>",""],["m","ลำดับ","ห้ามเลือด → อักเสบ → สร้างเนื้อใหม่ → ปรับโครง",""],["c","Labile","แบ่งตัวตลอด เช่น ผิวหนัง ลำไส้",""],["c","Permanent","ไม่แบ่งตัว เช่น neuron, กล้ามเนื้อหัวใจ",""]]},{"t":"Epithelium: ดูรูปร่างแล้วเดาหน้าที่ได้","ic":"🧱","i":[["c","Simple squamous","alveoli, หลอดเลือด · <b>แพร่เร็ว</b>",""],["c","Simple cuboidal","ท่อไต, ต่อมไทรอยด์ · ดูดซึม หลั่ง",""],["c","Simple columnar","กระเพาะ ลำไส้ · มี <b>microvilli</b>",""],["c","Pseudostratified ciliated","<b>trachea</b> · cilia พัดเมือก",""],["c","Stratified squamous · keratinized","<b>ผิวหนัง</b>",""],["c","Stratified squamous · non-keratinized","ปาก หลอดอาหาร vagina",""],["c","Transitional","<b>กระเพาะปัสสาวะ</b> · ยืดได้",""],["n","Microvilli","เพิ่มพื้นที่ผิว · actin",""],["n","Cilia","โบกพัด · microtubule <b>9+2</b>",""],["m","สูบบุหรี่นาน","trachea เปลี่ยนเป็น stratified squamous = <b>metaplasia</b>",""]]},{"t":"Cell ยึดกันด้วยอะไร","ic":"🔗","i":[["n","Tight junction","<b>กันรั่ว</b> · claudin, occludin · blood–brain barrier",""],["n","Adherens junction","เข็มขัดรัด · cadherin + <b>actin</b>",""],["n","Desmosome","<b>กระดุม</b> ทนแรงดึง · keratin",""],["n","Hemidesmosome","ยึด cell กับ <b>basement membrane</b>",""],["n","Gap junction","<b>ท่อ</b> connexin · ion ผ่าน",""],["c","Pemphigus vulgaris","antibody ต่อ <b>desmosome</b> · ตุ่มน้ำ<b>แตกง่าย</b>",""],["c","Bullous pemphigoid","antibody ต่อ <b>hemidesmosome</b> · ตุ่ม<b>ตึง</b>",""]]},{"t":"ผิวหนังชั้นนอก (epidermis)","ic":"🧅","i":[["m","Stratum basale","<b>แบ่งตัว</b> · melanocyte, Merkel cell",""],["m","Stratum spinosum","desmosome มาก · <b>Langerhans cell</b>",""],["m","Stratum granulosum","ปล่อย <b>lipid</b> กันน้ำ",""],["m","Stratum lucidum","เฉพาะ<b>ฝ่ามือฝ่าเท้า</b>",""],["m","Stratum corneum","cell ตาย · <b>ด่านหลักของยาทา</b>",""],["n","Melanocyte","สร้าง melanin จาก tyrosine · กัน UV",""],["n","Langerhans cell","จับและเสนอ <b>antigen</b>",""],["n","Merkel cell","รับ<b>สัมผัสเบา</b>",""],["c","สีผิวต่างกัน","เพราะปริมาณ <b>melanin</b> ไม่ใช่จำนวน melanocyte",""],["d","ซึมดีเมื่อ","ละลายไขมันพอดี โมเลกุล < 500 Da ผิว<b>ชุ่มน้ำ</b>",""],["d","Occlusion","ปิดทับ → ซึมมากขึ้น",""],["m","Vitamin D","<b>UVB</b> ที่ผิว → ตับ 25-OH → ไต 1,25-(OH)₂",""]]},{"t":"Dermis และต่อม","ic":"💦","i":[["n","Eccrine","ทั่วตัว · <b>ระบายความร้อน</b> · sympathetic ที่ใช้ <b>ACh</b>",""],["n","Apocrine","รักแร้ ขาหนีบ · มี<b>กลิ่น</b>เมื่อแบคทีเรียย่อย",""],["n","Sebaceous","sebum · <b>holocrine</b> · androgen กระตุ้น → สิว",""],["n","Meissner","สัมผัส<b>เบา</b> · ปลายนิ้ว",""],["n","Pacinian","แรง<b>สั่น</b> ลึก",""],["n","Ruffini","การ<b>ยืด</b>",""],["n","Free nerve ending","<b>เจ็บ</b> ร้อน เย็น คัน",""],["m","ร้อน","หลอดเลือดขยาย เหงื่อออก",""],["m","หนาว","หลอดเลือดหด สั่น",""],["d","Anticholinergic","เหงื่อไม่ออก → <b>ตัวร้อน</b>",""]]},{"t":"แผลไหม้","ic":"🔥","i":[["c","ระดับ 1","แค่ <b>epidermis</b> · แดง เจ็บ ไม่มีตุ่มน้ำ",""],["c","ระดับ 2 ตื้น","ถึง papillary dermis · <b>ตุ่มน้ำ เจ็บมาก</b>",""],["c","ระดับ 2 ลึก","ถึง reticular dermis · เจ็บน้อยลง",""],["c","ระดับ 3","หมด dermis · ขาวหรือดำ <b>ไม่เจ็บ</b> · ปลูกผิวหนัง",""],["f","ศีรษะ","9%",""],["f","แขนข้างละ","9%",""],["f","ขาข้างละ","18%",""],["f","ลำตัวหน้า / หลัง","18% / 18%",""],["f","อวัยวะเพศ","1%",""],["f","ฝ่ามือผู้ป่วยรวมนิ้ว","ราว 1%",""],["f","Parkland","<b>4 mL × kg × %TBSA</b> ใน 24 ชั่วโมง · ครึ่งแรกใน <b>8 ชั่วโมงหลังไหม้</b>",""],["c","ไม่นับ","ระดับ 1 <b>ไม่นับ</b>ใน %TBSA",""],["d","Silver sulfadiazine","ทากันเชื้อ · ระวังแพ้ sulfa",""]]},{"t":"จุดหลอก","ic":"!","i":[["x","แผลไหม้ระดับ 3","ลึกสุดแต่<b>ไม่เจ็บ</b>",""],["x","Eccrine gland","sympathetic แต่ใช้ <b>ACh</b>",""],["x","เลือด","เป็น <b>connective tissue</b>",""],["x","สีผิว","ต่างที่ <b>melanin</b> ไม่ใช่จำนวน melanocyte",""],["x","Parkland 8 ชั่วโมงแรก","นับจาก<b>เวลาถูกไหม้</b>",""]]}]}};
+window.HLK={"en":["epithelium","connective tissue","squamous","cuboidal","columnar","transitional","pseudostratified","tight junction","desmosome","gap junction","hemidesmosome","stratum corneum","stratum basale","melanocyte","Langerhans cell","Merkel cell","eccrine","apocrine","sebaceous","keratin","collagen","rule of nines"],"th":[]};
+
+</script>
+<script>/* anim-kit-2 · step-by-step SVG animations for Explore (A&P Final 2) · + sc.ctl (ลองเอง: range | pick)
+   ANIM.mount(host, scene, {accent, motion:()=>bool})
+   scene = {t, s, ix:[goal,picture,link], svg:"<g>…</g>" (viewBox 0 0 480 300), steps:[{c:"caption html", d:ms, run:(A)=>{}}]}
+   A: draw(sel,ms) · on(sel) · off(sel) · hl(sel) · un(sel) · to(sel,x,y,ms) · flow(pathId,{n,col,r,ms,loop,lab,keep}) · num(sel,a,b,ms,fmt) · txt(sel,s) · pulse(sel) · fill(sel,col) · wait(ms) */
+(function(){
+const NS="http://www.w3.org/2000/svg";
+const CSS=`
+.an{display:grid;gap:12px}
+.an-stage{background:#0F1E33;border-radius:18px;overflow:hidden;position:relative}
+.an-stage svg{display:block;width:100%;height:auto;font-family:"IBM Plex Sans Thai Looped","IBM Plex Sans Thai",system-ui,sans-serif}
+.an-stage .an-badge{position:absolute;left:12px;top:10px;font:600 12px/1 var(--font-mono,monospace);color:#BFD3EE;letter-spacing:.04em}
+.an-cap{display:grid;gap:4px;min-height:74px;background:var(--surface,#fff);border:1px solid var(--line,#DCE3EE);border-left:4px solid var(--ana);border-radius:14px;padding:10px 14px}
+.an-cap .k{font:600 12.5px/1.4 var(--font-mono,monospace);color:var(--ana)}
+.an-cap p{margin:0;font-size:16px;line-height:1.6}
+.an-ctl{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.an-ctl .btn{min-height:42px;padding:8px 14px}
+.an-dots{display:flex;gap:6px;margin-left:auto}
+.an-dots i{width:9px;height:9px;border-radius:50%;background:var(--line,#DCE3EE)}
+.an-dots i.on{background:var(--ana)}
+.an [data-hl]{transition:filter .3s}
+.an-hd{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+.an-hd .tg{font:700 12px/1 var(--font-display,system-ui);color:#fff;background:var(--ana);border-radius:999px;padding:6px 10px}
+.an-hd b{font-size:16.5px}
+.an-hd small{color:var(--muted,#5B6577);font-size:12.5px;margin-left:auto}
+.an-try{display:grid;gap:8px;background:color-mix(in srgb,var(--ana) 7%,#fff);border:1px dashed color-mix(in srgb,var(--ana) 45%,#fff);border-radius:14px;padding:10px 14px}
+.an-try .tl{font:700 13px/1.3 var(--font-display,system-ui);color:color-mix(in srgb,var(--ana) 85%,#000)}
+.an-try input[type=range]{width:100%;accent-color:var(--ana);height:32px}
+.an-try .pk{display:flex;flex-wrap:wrap;gap:6px}
+.an-try .pk button{min-height:40px;padding:6px 12px;border-radius:12px;border:1px solid color-mix(in srgb,var(--ana) 35%,#fff);background:#fff;font:600 14px/1.2 inherit;color:inherit;cursor:pointer}
+.an-try .pk button[aria-pressed=true]{background:var(--ana);color:#fff;border-color:var(--ana)}
+.an-try .ro{font-size:15px;line-height:1.55;min-height:24px}
+.an-try .ro b{color:color-mix(in srgb,var(--ana) 85%,#000)}
+.an .is-hl{filter:drop-shadow(0 0 6px #FFD36A)}
+@media (max-width:480px){.an-cap p{font-size:15px}.an-dots{width:100%;margin-left:0}.an-ctl{gap:6px}.an-ctl .btn{padding:8px 11px;font-size:14.5px}}
+`;
+function css(){if(document.getElementById("an-css"))return;const s=document.createElement("style");s.id="an-css";s.textContent=CSS;document.head.appendChild(s);}
+function mount(host,sc,opt){
+  css();opt=opt||{};const acc=opt.accent||"#2B5A9A";const motion=opt.motion||(()=>true);
+  const root=document.createElement("div");root.className="an";root.style.setProperty("--ana",acc);
+  const ctl=sc.ctl;let cv=ctl?(ctl.k==="pick"?(ctl.v||0):ctl.v):null;
+  root.innerHTML=`<div class="an-hd"><span class="tg">▶ Animation</span><b>${sc.t||""}</b>${sc.s?`<small>${sc.s}</small>`:""}</div><div class="an-stage"><svg viewBox="0 0 480 300" role="img" aria-label="${(sc.t||"").replace(/"/g,"")}"></svg></div>
+  <div class="an-cap" aria-live="polite"><span class="k"></span><p></p></div>
+  <div class="an-ctl"><button type="button" class="btn" data-a="prev">← ย้อน</button><button type="button" class="btn pri" data-a="play">▶ เล่นต่อ</button><button type="button" class="btn" data-a="next">ถัดไป →</button><button type="button" class="btn" data-a="reset" aria-label="เริ่มใหม่" title="เริ่มใหม่">↺</button><span class="an-dots">${sc.steps.map(()=>"<i></i>").join("")}</span></div>${ctl?`<div class="an-try"><span class="tl">ลองเอง · ${ctl.l}</span>${ctl.k==="pick"?`<div class="pk">${ctl.o.map((o,i)=>`<button type="button" data-p="${i}" aria-pressed="${i===cv}">${o}</button>`).join("")}</div>`:`<input type="range" min="${ctl.min}" max="${ctl.max}" step="${ctl.step||1}" value="${ctl.v}" aria-label="${ctl.l}">`}<div class="ro" aria-live="polite"></div></div>`:""}`;
+  host.appendChild(root);
+  const svg=root.querySelector("svg"),cap=root.querySelector(".an-cap p"),k=root.querySelector(".an-cap .k"),dots=[...root.querySelectorAll(".an-dots i")],playB=root.querySelector('[data-a="play"]');
+  let cur=-1,anims=[],rafs=[],timers=[],auto=false,gen=0;
+  function stopAll(){anims.forEach(a=>{try{a.cancel()}catch(e){}});anims=[];rafs.forEach(cancelAnimationFrame);rafs=[];timers.forEach(clearTimeout);timers=[];}
+  function fresh(){stopAll();svg.innerHTML=sc.svg;
+    const w=svg.getBoundingClientRect().width;if(w&&w<520){svg.querySelectorAll("text").forEach(t=>{const f=+t.getAttribute("font-size")||14;t.setAttribute("font-size",(f<=13?f*1.15:f).toFixed(1));});}}
+  const Q=s=>typeof s==="string"?[...svg.querySelectorAll(s)]:[s];
+  function api(instant){
+    const live=!instant&&motion();
+    const A={
+      on(s,ms){Q(s).forEach(e=>{e.style.opacity=1;e.style.visibility="visible";if(live)anims.push(e.animate([{opacity:0},{opacity:1}],{duration:ms||450,easing:"ease-out"}));});return A;},
+      off(s){Q(s).forEach(e=>{e.style.opacity=0;});return A;},
+      hl(s){if(!instant)Q(s).forEach(e=>e.classList.add("is-hl"));return A;},
+      un(s){Q(s).forEach(e=>e.classList.remove("is-hl"));return A;},
+      fill(s,c){Q(s).forEach(e=>e.setAttribute("fill",c));return A;},
+      txt(s,t){Q(s).forEach(e=>e.textContent=t);return A;},
+      to(s,x,y,ms){Q(s).forEach(e=>{const from=e.style.transform||"translate(0px,0px)",to=`translate(${x}px,${y}px)`;e.style.transform=to;if(live)anims.push(e.animate([{transform:from},{transform:to}],{duration:ms||900,easing:"ease-in-out"}));});return A;},
+      pulse(s){if(!live)return A;Q(s).forEach(e=>{e.style.transformBox="fill-box";e.style.transformOrigin="center";anims.push(e.animate([{transform:"scale(1)"},{transform:"scale(1.12)"},{transform:"scale(1)"}],{duration:900,iterations:Infinity}));});return A;},
+      num(s,a,b,ms,fmt){fmt=fmt||(v=>Math.round(v));const els=Q(s);if(!live){els.forEach(e=>e.textContent=fmt(b));return A;}
+        const t0=performance.now();const tick=t=>{const p=Math.min(1,(t-t0)/(ms||1200));els.forEach(e=>e.textContent=fmt(a+(b-a)*p));if(p<1)rafs.push(requestAnimationFrame(tick));};rafs.push(requestAnimationFrame(tick));return A;},
+      flow(pid,o){o=o||{};const p=svg.querySelector("#"+pid);if(!p)return A;const L=p.getTotalLength(),n=o.n||4,ms=o.ms||2200,g=document.createElementNS(NS,"g");g.setAttribute("class","an-flow");svg.appendChild(g);
+        const parts=[];for(let i=0;i<n;i++){const c=document.createElementNS(NS,"g");c.innerHTML=`<circle r="${o.r||8}" fill="${o.col||"#FFD36A"}" stroke="#0F1E33" stroke-width="1.5"/>${o.lab?`<text text-anchor="middle" dy="4" font-size="${o.fs||9}" font-weight="700" fill="#0F1E33">${o.lab}</text>`:""}`;g.appendChild(c);parts.push(c);}
+        const place=(c,f)=>{const q=p.getPointAtLength(Math.max(0,Math.min(1,f))*L);c.setAttribute("transform",`translate(${q.x},${q.y})`);};
+        if(!live){if(o.keep)parts.forEach((c,i)=>place(c,1-(i*0.06)));else g.remove();return A;}
+        const t0=performance.now(),gap=o.loop?1/n:(o.gap||0.12);
+        const tick=t=>{let done=true;parts.forEach((c,i)=>{let f=((t-t0)/ms)-i*gap;if(o.loop)f=((f%1)+1)%1;else{if(f<1)done=false;f=Math.max(0,Math.min(1,f));}c.style.opacity=(!o.loop&&f<=0)?0:1;place(c,f);});
+          if(o.loop||!done)rafs.push(requestAnimationFrame(tick));else if(!o.keep)g.remove();};rafs.push(requestAnimationFrame(tick));return A;},
+      draw(s,ms){Q(s).forEach(e=>{const L=e.getTotalLength?e.getTotalLength():0;e.style.opacity=1;e.style.strokeDasharray=L;if(!live){e.style.strokeDashoffset=0;return;}e.style.strokeDashoffset=0;anims.push(e.animate([{strokeDashoffset:L},{strokeDashoffset:0}],{duration:ms||1200,easing:"ease-in-out"}));});return A;},
+      rot(s,deg,cx,cy,ms){Q(s).forEach(e=>{e.style.transformBox="view-box";e.style.transformOrigin=`${cx}px ${cy}px`;const from=e.style.transform||"rotate(0deg)",to=`rotate(${deg}deg)`;e.style.transform=to;if(live)anims.push(e.animate([{transform:from},{transform:to}],{duration:ms||800,easing:"ease-in-out"}));});return A;},
+      sc(s,sx,sy,cx,cy,ms){Q(s).forEach(e=>{e.style.transformBox="view-box";e.style.transformOrigin=`${cx}px ${cy}px`;const from=e.style.transform||"scale(1,1)",to=`scale(${sx},${sy})`;e.style.transform=to;if(live)anims.push(e.animate([{transform:from},{transform:to}],{duration:ms||800,easing:"ease-in-out"}));});return A;},
+      swing(s,a,b,cx,cy,ms){if(!live)return A;Q(s).forEach(e=>{e.style.transformBox="view-box";e.style.transformOrigin=`${cx}px ${cy}px`;anims.push(e.animate([{transform:`rotate(${a}deg)`},{transform:`rotate(${b}deg)`}],{duration:ms||1400,iterations:Infinity,direction:"alternate",easing:"ease-in-out"}));});return A;},
+      later(ms,fn){if(!live){fn(A);return A;}timers.push(setTimeout(()=>fn(A),ms));return A;}
+    };return A;}
+  function go(i,animate){
+    i=Math.max(0,Math.min(sc.steps.length-1,i));const my=++gen;fresh();
+    for(let j=0;j<i;j++){try{sc.steps[j].run(api(true))}catch(e){console.error(e)}}
+    svg.querySelectorAll(".an-flow").forEach(g=>g.remove());
+    cur=i;const st=sc.steps[i];try{st.run(api(!animate))}catch(e){console.error(e)}
+    if(ctl)applyC();
+    k.textContent=`ขั้น ${i+1}/${sc.steps.length}`;cap.innerHTML=st.c;dots.forEach((d,j)=>d.classList.toggle("on",j<=i));
+    root.querySelector('[data-a="prev"]').disabled=i===0;root.querySelector('[data-a="next"]').disabled=i===sc.steps.length-1;
+    if(auto){if(i<sc.steps.length-1)timers.push(setTimeout(()=>{if(my===gen&&auto)go(i+1,true)},(st.d||2800)+(motion()?0:600)));else setAuto(false);}
+  }
+  function applyC(){if(!ctl)return;let h="";try{h=ctl.set(svg,cv,motion(),cur)||"";}catch(e){console.error(e)}const ro=root.querySelector(".an-try .ro");if(ro)ro.innerHTML=h;}
+  if(ctl){const tr=root.querySelector(".an-try");
+    if(ctl.k==="pick")tr.addEventListener("click",e=>{const b=e.target.closest("[data-p]");if(!b)return;cv=+b.dataset.p;tr.querySelectorAll("[data-p]").forEach(x=>x.setAttribute("aria-pressed",String(x===b)));if(ctl.go!=null&&cur!==ctl.go){setAuto(false);go(ctl.go,false);}else applyC();});
+    else tr.querySelector("input").addEventListener("input",e=>{cv=+e.target.value;if(ctl.go!=null&&cur!==ctl.go){setAuto(false);go(ctl.go,false);}else applyC();});}
+  function setAuto(v){auto=v;playB.textContent=v?"⏸ หยุด":"▶ เล่นต่อ";}
+  root.querySelector(".an-ctl").addEventListener("click",e=>{const b=e.target.closest("[data-a]");if(!b)return;const a=b.dataset.a;
+    if(a==="next"){setAuto(false);go(cur+1,true);}else if(a==="prev"){setAuto(false);go(cur-1,true);}else if(a==="reset"){setAuto(false);go(0,true);}
+    else if(a==="play"){if(auto){setAuto(false);stopAll();}else{setAuto(true);go(cur>=sc.steps.length-1?0:cur,true);}}});
+  go(0,false);
+  return {go,stop:()=>{setAuto(false);stopAll();},root};
+}
+window.ANIM={mount};
+})();
+
+</script>
+<script>/* ▶ Animation · บท 30 */
+window.ANS=window.ANS||{};
+(function(){
+const T=(x,y,t,o)=>{o=o||{};return `<text x="${x}" y="${y}" font-size="${o.fs||13}" font-weight="${o.fw||600}" fill="${o.c||"#E8EEF7"}" text-anchor="${o.a||"middle"}"${o.id?` id="${o.id}"`:""}${o.h?' style="opacity:0"':""}>${t}</text>`;};
+const P=(id,d)=>`<path id="${id}" d="${d}" fill="none" stroke="none"/>`;
+const H=h=>h?' style="opacity:0"':"";
+/* pill with centred label */
+const B=(id,x,y,w,h,l,o)=>{o=o||{};return `<g id="${id}"${H(o.h)}><rect x="${x}" y="${y}" width="${w}" height="${h}" rx="${o.rx==null?h/2:o.rx}" fill="${o.f||"#13294A"}" stroke="${o.s||"#7FB8FF"}" stroke-width="2"/>${T(x+w/2,y+h/2+(o.fs||12.5)*0.36,l,{fs:o.fs||12.5,c:o.c||"#E8EEF7",fw:o.fw})}</g>`;};
+/* arrow from (x1,y1) to (x2,y2) */
+const AR=(id,x1,y1,x2,y2,o)=>{o=o||{};const a=Math.atan2(y2-y1,x2-x1),L=9,c=o.c||"#FFD36A";const p1=[x2-L*Math.cos(a-0.45),y2-L*Math.sin(a-0.45)],p2=[x2-L*Math.cos(a+0.45),y2-L*Math.sin(a+0.45)];
+  return `<g id="${id}"${H(o.h)}><line x1="${x1}" y1="${y1}" x2="${x2}" y2="${y2}" stroke="${c}" stroke-width="${o.w||2.5}" stroke-linecap="round"${o.d?' stroke-dasharray="5 4"':""}/><polygon points="${x2},${y2} ${p1[0].toFixed(1)},${p1[1].toFixed(1)} ${p2[0].toFixed(1)},${p2[1].toFixed(1)}" fill="${c}"/></g>`;};
+const ION=(x,y,l,c,o)=>{o=o||{};return `<g${o.id?` id="${o.id}"`:""}${o.cls?` class="${o.cls}"`:""}${H(o.h)}><circle cx="${x}" cy="${y}" r="${o.r||10}" fill="${c}" stroke="#0F1E33" stroke-width="1.5"/><text x="${x}" y="${y+3.5}" font-size="${o.fs||9}" font-weight="700" fill="#0F1E33" text-anchor="middle">${l}</text></g>`;};
+/* label row at the bottom: bold name + short line */
+const LAB=(pre)=>`${T(240,262,"",{id:pre+"n",fs:14,fw:700,c:"#FFD36A"})}${T(240,284,"",{id:pre+"d",fs:12.5,c:"#BFD3EE"})}`;
+const SAY=(A,pre,n,d)=>A.txt("#"+pre+"n",n).txt("#"+pre+"d",d||"");
+ANS.H={T,P,B,AR,ION,LAB,SAY,H};
+const Y="#FFD36A",OR="#F2A541",GR="#5FD39A",BL="#7FB8FF",PK="#F27D7D",PU="#B79CF2",MU="#9FB4D3",BONE="#E9D8B4",BONED="#C9B48A";
+
+const RD="#F26D6D",DB="#6E8FD6";
+/* เส้นที่วาดได้ */
+const LN=(id,d,c,w,h,x)=>`<path id="${id}" d="${d}" fill="none" stroke="${c||Y}" stroke-width="${w||3}" stroke-linecap="round" stroke-linejoin="round"${x||""}${H(h)}/>`;
+const AX=(x,y,w,h,xl,yl)=>`<path d="M${x} ${y} V${y+h} H${x+w}" fill="none" stroke="${MU}" stroke-width="2"/>${xl?T(x+w,y+h+18,xl,{fs:11.5,c:MU,a:"end"}):""}${yl?T(x-4,y-8,yl,{fs:11.5,c:MU,a:"start"}):""}`;
+const RC=(id,x,y,w,h,f,o)=>{o=o||{};return `<rect id="${id}" x="${x}" y="${y}" width="${w}" height="${h}" rx="${o.rx==null?10:o.rx}" fill="${f}" stroke="${o.s||"none"}" stroke-width="${o.w||2}"${H(o.h)}/>`;};
+const CI=(id,x,y,r,f,o)=>{o=o||{};return `<circle id="${id}" cx="${x}" cy="${y}" r="${r}" fill="${f}" stroke="${o.s||"none"}" stroke-width="${o.w||2}"${H(o.h)}/>`;};
+/* หัวใจ 4 ห้อง (ซ้ายของภาพ = ขวาของผู้ป่วย) กว้าง 180 สูง 190 */
+const HT=(p,x,y)=>`<g transform="translate(${x},${y})"><rect x="0" y="0" width="180" height="190" rx="34" fill="#5B2436"/>${RC(p+"ra",12,12,72,58,"#3D5C9E",{rx:16})}${RC(p+"la",96,12,72,58,"#C04A5A",{rx:16})}${RC(p+"rv",12,82,72,96,"#3D5C9E",{rx:18})}${RC(p+"lv",104,82,56,88,"#C04A5A",{rx:18})}${T(48,46,"RA",{fs:13})}${T(132,46,"LA",{fs:13})}${T(48,134,"RV",{fs:13})}${T(132,130,"LV",{fs:13})}<path d="M22 76 h20 M56 76 h18" stroke="${Y}" stroke-width="4" stroke-linecap="round"/><path d="M112 76 h14 M140 76 h14" stroke="${Y}" stroke-width="4" stroke-linecap="round"/></g>`;
+/* เยื่อหุ้ม cell แนวนอน */
+const MB=(y,x0,x1)=>{let g=`<rect x="${x0}" y="${y}" width="${x1-x0}" height="22" fill="#24406B"/>`;for(let x=x0+7;x<x1;x+=14)g+=`<circle cx="${x}" cy="${y+3}" r="4" fill="${BL}" opacity=".75"/><circle cx="${x}" cy="${y+19}" r="4" fill="${BL}" opacity=".75"/>`;return g;};
+ANS.c30=[
+{tp:"four",t:"สร้างบ้านจาก 4 วัสดุ",
+ svg:`${RC("bw",60,110,190,130,"#24406B",{rx:4})}<path id="rf" d="M46 112 L155 40 L264 112Z" fill="#33507F"/>
+ <g id="m1" style="opacity:0">${[...Array(5)].map((_,r)=>[...Array(7)].map((_,c)=>`<rect x="${62+c*27}" y="${112+r*25.5}" width="25" height="23.5" rx="3" fill="#C98B6B"/>`).join("")).join("")}</g>
+ <g id="m2" style="opacity:0"><path d="M60 110 V240 M155 110 V240 M250 110 V240 M60 175 H250" stroke="#E9E2D0" stroke-width="8"/></g><g id="m3" style="opacity:0"><circle cx="108" cy="208" r="20" fill="${PK}"/><path d="M108 194 V222 M94 208 H122" stroke="#0F1E33" stroke-width="5"/></g><g id="m4" style="opacity:0"><path d="M155 46 V140 H205 V210" fill="none" stroke="${Y}" stroke-width="5"/><circle cx="205" cy="214" r="9" fill="${Y}"/></g>
+ ${B("l1",292,52,170,34,"Epithelium = กระเบื้อง",{h:1,s:"#C98B6B"})}${B("l2",292,100,170,34,"Connective = โครง",{h:1,s:"#E9E2D0"})}${B("l3",292,148,170,34,"Muscle = มอเตอร์",{h:1,s:PK})}${B("l4",292,196,170,34,"Nervous = สายไฟ",{h:1,s:Y})}`,
+ steps:[{c:"ร่างกายคือบ้านหนึ่งหลัง ใช้วัสดุแค่ 4 อย่าง",run:A=>{}},{c:"<b>Connective tissue</b> เป็นโครง: กระดูก tendon ไขมัน และเลือดก็นับ",run:A=>{A.on("#m2").on("#l2");}},{c:"<b>Epithelium</b> ปูทุกผิว ทั้งด้านนอกและในโพรง cell เรียงชิดกัน",run:A=>{A.on("#m1").on("#l1");A.later(700,A=>A.off("#m2"));}},{c:"<b>Muscle</b> ทำให้ขยับ",run:A=>{A.off("#m1").on("#m2").on("#m3").on("#l3").pulse("#m3");}},{c:"<b>Nervous tissue</b> ส่งสัญญาณสั่งงาน",run:A=>{A.on("#m4").on("#l4");}}]},
+{tp:"epi",t:"เลือกผนังให้ตรงงาน",
+ svg:`<g id="cells"></g><rect x="40" y="196" width="400" height="7" rx="3" fill="${Y}"/>${T(240,222,"basement membrane",{fs:12,c:Y})}${LAB("ep")}${T(240,34,"",{id:"job",fs:15,c:GR})}`,
+ steps:[{c:"เส้นเหลืองคือพื้นที่ cell เกาะ ชื่อ epithelium บอกจำนวนชั้นและรูปร่าง",run:A=>{}},{c:"ลองเอง: เลือกงานที่ต้องทำ แล้วดูว่าผนังแบบไหนเหมาะ",run:A=>{}}],
+ ctl:{k:"pick",l:"งานที่ต้องทำ",o:["แพร่แก๊ส","ดูดซึมที่ท่อไต","ดูดซึมที่ลำไส้","ทนเสียดสี","ยืดได้","กวาดฝุ่น"],v:0,go:1,set:(svg,v,live,cur)=>{const g=svg.querySelector("#cells");let h="";const cell=(x,y,w,hh,n,c)=>`<rect x="${x}" y="${y}" width="${w-3}" height="${hh-3}" rx="${Math.min(8,hh/3)}" fill="${c||"#C98B6B"}"/>${n?`<ellipse cx="${x+w/2-1.5}" cy="${y+(n===2?hh*.72:hh/2)-1}" rx="${Math.min(8,w/4)}" ry="${Math.min(7,hh/4)}" fill="#5B2E1C"/>`:""}`;
+  const k=cur===1?v:0;if(k===0)for(let i=0;i<5;i++)h+=cell(40+i*80,182,80,14,1);if(k===1)for(let i=0;i<10;i++)h+=cell(40+i*40,156,40,40,1);if(k===2)for(let i=0;i<14;i++){const x=40+i*28.5;h+=cell(x,104,28.5,92,2);for(let j=0;j<5;j++)h+=`<rect x="${x+2+j*5}" y="94" width="2.6" height="11" rx="1" fill="#E8B48F"/>`;}
+  if(k===3)for(let r=0;r<6;r++){const n=r<2?14:r<4?10:6,w=400/n,hh=r<2?24:r<4?17:11,y=[172,148,131,114,103,92][r];for(let i=0;i<n;i++)h+=cell(40+i*w,y,w,hh,r<5?1:0,r>3?"#D9A98B":0);}
+  if(k===4)for(let r=0;r<4;r++){const n=r===3?7:12,w=400/n;for(let i=0;i<n;i++)h+=cell(40+i*w,[168,140,112,74][r],w,[28,28,28,38][r],1,r===3?"#D9A98B":0);}
+  if(k===5)for(let i=0;i<14;i++){const x=40+i*28.5,gb=i%5===3;h+=cell(x,108,28.5,88,0,gb?"#7FB8A0":0)+`<ellipse cx="${x+13}" cy="${[172,150,164,176][i%4]}" rx="7" ry="6" fill="#5B2E1C"/>`;if(!gb)for(let j=0;j<4;j++)h+=`<path d="M${x+4+j*6} 108 q4 -10 1 -20" stroke="${Y}" stroke-width="2" fill="none"/>`;}
+  g.innerHTML=h;const q=s=>svg.querySelector(s);if(cur!==1){q("#epn").textContent="";q("#epd").textContent="";q("#job").textContent="";return "กดเลือกเพื่อลอง";}
+  q("#epn").textContent=["Simple squamous","Simple cuboidal","Simple columnar","Stratified squamous","Transitional","Pseudostratified ciliated columnar"][v];q("#epd").textContent=["Alveoli · ผนังหลอดเลือด","ท่อไต · ต่อมไทรอยด์","กระเพาะ · ลำไส้","ผิวหนัง · หลอดอาหาร","กระเพาะปัสสาวะ","Trachea · cell เขียวคือ goblet cell"][v];q("#job").textContent=["บางที่สุด","เล็กเท่ากันทุกด้าน","สูง มี microvilli","หลายชั้น หลุดได้","ผิวบนโค้ง ยืดออกได้","นิวเคลียสสลับ มี cilia"][v];return ["ระยะทางสั้น แก๊สผ่านเร็ว","มีที่ว่างให้ mitochondria และ transporter","พื้นที่ผิวมาก ดูดซึมได้มาก","ชั้นบนหลุดไป ชั้นล่างสร้างแทน","ปัสสาวะเต็มแล้วแบนลงโดยไม่รั่ว","ดูเหมือนหลายชั้นแต่<b>ทุก cell แตะพื้น</b>"][v];}}},
+{tp:"jun",t:"ซิป กระดุม และประตู",
+ svg:`${RC("c1",60,40,150,190,"#33507F",{rx:16})}${RC("c2",226,40,150,190,"#33507F",{rx:16})}<rect x="40" y="244" width="360" height="8" rx="4" fill="${Y}"/>${T(100,270,"basement membrane",{fs:12,c:Y})}
+ <g id="tj" style="opacity:0"><path d="M208 56 L228 62 L208 68 L228 74 L208 80" stroke="${RD}" stroke-width="5" fill="none"/></g><g id="ds" style="opacity:0"><rect x="198" y="112" width="12" height="34" rx="5" fill="${GR}"/><rect x="226" y="112" width="12" height="34" rx="5" fill="${GR}"/><path d="M210 120 H226 M210 129 H226 M210 138 H226" stroke="${GR}" stroke-width="3"/><path d="M198 120 L150 108 M198 130 L146 132 M238 120 L286 108 M238 130 L290 132" stroke="${GR}" stroke-width="2.5" opacity=".7"/></g>
+ <g id="gp" style="opacity:0"><rect x="202" y="176" width="32" height="8" rx="3" fill="${BL}"/><rect x="202" y="194" width="32" height="8" rx="3" fill="${BL}"/></g>${P("gf","M140 189 H300")}<g id="hd" style="opacity:0"><rect x="112" y="224" width="40" height="12" rx="5" fill="${OR}"/><path d="M120 236 V246 M132 236 V246 M144 236 V246" stroke="${OR}" stroke-width="3"/></g>
+ ${T(430,72,"Tight",{id:"n1",c:RD,h:1})}${T(430,134,"Desmosome",{id:"n2",c:GR,h:1})}${T(430,194,"Gap",{id:"n3",c:BL,h:1})}${T(250,270,"Hemidesmosome",{id:"n4",c:OR,h:1})}`,
+ steps:[{c:"สอง cell วางข้างกัน ถ้าไม่มีอะไรยึดก็หลุดและรั่ว",run:A=>{}},{c:"<b>Tight junction</b> = ซิปล็อก อยู่บนสุด กันของรั่วผ่านช่องระหว่าง cell",run:A=>{A.on("#tj").on("#n1");}},{c:"<b>Desmosome</b> = กระดุมแป๊ก ผูกกับเส้น keratin ในตัว cell จึงทนแรงดึง",run:A=>{A.on("#ds").on("#n2").to("#c1,#c2",0,0,300);}},{c:"<b>Gap junction</b> = ประตูเชื่อมห้อง ให้ ion ผ่าน หัวใจจึงบีบพร้อมกัน",run:A=>{A.on("#gp").on("#n3").flow("gf",{n:4,col:Y,ms:1500,loop:true,r:5});}},{c:"<b>Hemidesmosome</b> ยึด cell กับพื้น ถ้าถูกทำลายผิวจะลอกทั้งแผ่น",run:A=>{A.on("#hd").on("#n4").pulse("#hd");}}]},
+{tp:"ede",t:"สายพานผลิตเกราะ",
+ svg:`${[["Corneum",48,"#E3C4A8"],["Lucidum",88,"#D6B08F"],["Granulosum",120,"#C2906F"],["Spinosum",160,"#A97152"],["Basale",208,"#8A5237"]].map(([n,y,c],i)=>`<rect id="y${i}" x="40" y="${y}" width="220" height="${[38,30,38,46,34][i]}" rx="6" fill="${c}"/>${T(272,y+[24,20,24,28,22][i],n,{id:"m"+i,a:"start",fs:13.5,h:1})}`).join("")}
+ ${CI("cel",120,226,13,Y,{s:"#0F1E33"})}${CI("nu",120,226,5,"#5B2E1C")}${T(368,72,"ด่านหลัก",{id:"k0",a:"start",fs:12,c:MU,h:1})}${T(368,188,"desmosome มาก",{id:"k3",a:"start",fs:12,c:MU,h:1})}${T(368,230,"แบ่งตัว",{id:"k4",a:"start",fs:12,c:MU,h:1})}${T(368,144,"ปล่อย lipid",{id:"k2",a:"start",fs:12,c:MU,h:1})}${T(368,108,"มือและเท้า",{id:"k1",a:"start",fs:12,c:MU,h:1})}${P("dg","M190 10 V60 H216 V74")}`,
+ steps:[{c:"Cell เกิดที่ชั้นล่างสุด <b>stratum basale</b> ซึ่งแบ่งตัวตลอด",run:A=>{A.on("#m4").on("#k4").pulse("#cel");}},{c:"ถูกดันขึ้น <b>spinosum</b> ติด desmosome แน่น",run:A=>{A.on("#m3").on("#k3").to("#cel,#nu",0,-44,900);}},{c:"<b>Granulosum</b> ปล่อย lipid ออกมาอุดช่อง เริ่มกันน้ำ",run:A=>{A.on("#m2").on("#k2").to("#cel,#nu",0,-88,900);}},{c:"<b>Lucidum</b> มีเฉพาะฝ่ามือฝ่าเท้า",run:A=>{A.on("#m1").on("#k1").to("#cel,#nu",0,-123,800);}},{c:"<b>Corneum</b>: นิวเคลียสหาย cell ตายเป็นแผ่น keratin คือเกราะ",run:A=>{A.on("#m0").on("#k0").to("#cel,#nu",0,-158,900).off("#nu").sc("#y0",1.02,1,150,67,400);}},{c:"ยาทาต้องเลื้อยผ่าน lipid ระหว่างแผ่นเกราะ ยาที่<b>ละลายไขมันและโมเลกุลเล็ก</b>จึงผ่านได้",run:A=>{A.off("#cel").flow("dg",{n:4,col:GR,ms:2600,loop:true,r:6});}}]},
+{tp:"der",t:"ร้อนกับหนาว ผิวทำอะไร",
+ svg:`<rect x="40" y="70" width="400" height="44" fill="#C98B6B"/><rect x="40" y="114" width="400" height="126" fill="#7C4A3A"/>${T(76,97,"Epidermis",{fs:12.5,c:"#2A120A",a:"start"})}${T(76,134,"Dermis",{fs:12.5,a:"start"})}
+ <path id="ves" d="M40 214 C120 214 120 172 180 172 S260 214 340 214 H440" stroke="${RD}" stroke-width="12" fill="none"/>${P("vf","M40 214 C120 214 120 172 180 172 S260 214 340 214 H440")}<path d="M360 70 V170 c0 26 -30 26 -30 8 c0 -14 22 -14 22 2" stroke="${BL}" stroke-width="7" fill="none" stroke-linecap="round"/>${T(400,160,"Eccrine",{fs:12.5,c:BL})}
+ <g id="sw" style="opacity:0"><ellipse cx="350" cy="56" rx="6" ry="9" fill="${BL}"/><ellipse cx="372" cy="50" rx="6" ry="9" fill="${BL}"/><ellipse cx="360" cy="34" rx="6" ry="9" fill="${BL}"/></g><g id="ht" style="opacity:0">${[120,170,220].map(x=>`<path d="M${x} 62 q8 -10 0 -20 q-8 -10 0 -20" stroke="${OR}" stroke-width="4" fill="none" stroke-linecap="round"/>`).join("")}</g>${LAB("de")}`,
+ steps:[{c:"Dermis มีหลอดเลือดและต่อม ส่วน epidermis ไม่มีหลอดเลือดเลย",run:A=>{A.flow("vf",{n:6,col:PK,ms:2400,loop:true,r:4});SAY(A,"de","ปกติ","");}},{c:"<b>ร้อน</b>: หลอดเลือดขยาย เลือดมาที่ผิวมาก คายความร้อน และเหงื่อออก",run:A=>{A.on("#ht").on("#sw").flow("vf",{n:10,col:PK,ms:1700,loop:true,r:5});SAY(A,"de","ร้อน","ขยายหลอดเลือด + eccrine หลั่งเหงื่อ");}},{c:"<b>หนาว</b>: หลอดเลือดหด เก็บความร้อนไว้ข้างใน",run:A=>{A.off("#ht").off("#sw").sc("#ves",1,.96,240,190,300).flow("vf",{n:2,col:PK,ms:3600,loop:true,r:3});SAY(A,"de","หนาว","หดหลอดเลือด + สั่น");}},{c:"ลองเอง: อากาศร้อนแล้วได้ยาแต่ละชนิด จะเกิดอะไร",run:A=>{}}],
+ ctl:{k:"pick",l:"อยู่กลางแดดแล้วได้",o:["ไม่ได้ยา","Atropine"],v:0,go:3,set:(svg,v,live,cur)=>{const q=s=>svg.querySelector(s);if(cur!==3)return "กดเลือกเพื่อลอง";q("#ht").style.opacity=1;q("#sw").style.opacity=v?0:1;q("#den").textContent=v?"ตัวร้อน ผิวแห้งแดง":"เหงื่อออก เย็นลง";q("#ded").textContent=v?"ACh จับ muscarinic ไม่ได้":"Sympathetic ใช้ ACh ที่ eccrine";return v?"ปิด muscarinic → <b>เหงื่อไม่ออก</b> → ความร้อนสะสม":"ระเหยเหงื่อ 1 กรัม พาความร้อนออกราว 0.58 kcal";}}},
+{tp:"burn",t:"เลข 9 บนร่างกาย",
+ svg:`<g id="bod">${[["b0",100,20,40,40,20],["b1",48,72,26,96,12],["b2",166,72,26,96,12],["b3",80,66,80,90,12],["b5",82,166,34,108,14],["b6",124,166,34,108,14]].map(([i,x,y,w,h,r])=>`<rect id="${i}" x="${x}" y="${y}" width="${w}" height="${h}" rx="${r}" fill="#33507F" stroke="#5B7DB5" stroke-width="1.5"/>`).join("")}</g>
+ ${T(120,45,"9",{fs:14})}${T(61,124,"9",{fs:14})}${T(179,124,"9",{fs:14})}${T(120,108,"18",{fs:15})}${T(120,130,"หลัง 18",{fs:11.5})}${T(99,224,"18",{fs:14})}${T(141,224,"18",{fs:14})}
+ ${T(340,60,"%TBSA",{fs:13,c:MU})}${T(340,104,"0%",{id:"pc",fs:28,c:Y})}${T(340,150,"",{id:"pk",fs:13,c:"#E8EEF7"})}${T(340,176,"",{id:"p8",fs:13,c:GR})}${T(340,232,"",{id:"dp",fs:13,c:OR})}`,
+ steps:[{c:"ผู้ใหญ่แบ่งผิวเป็นส่วนละ 9: ศีรษะ 9 · แขนข้างละ 9 · ขาข้างละ 18 · ลำตัวหน้า 18 หลัง 18 · อวัยวะเพศ 1",run:A=>{}},{c:"<b>ระดับ 1</b> แดงเจ็บ ไม่นับ · <b>ระดับ 2</b> ตุ่มน้ำ เจ็บมาก · <b>ระดับ 3</b> ปลายประสาทตาย ไม่เจ็บ",run:A=>{A.txt("#dp","ยิ่งลึก ยิ่งไม่เจ็บ");}},{c:"ตัวอย่าง: ขาขวา 18 + แขนขวา 9 = <b>27%</b>",run:A=>{A.fill("#b5","#B85A12").fill("#b1","#B85A12").num("#pc",0,27,900,v=>Math.round(v)+"%");}},{c:"ลองเอง: ผู้ป่วยสมมติ 60 kg เลือกบริเวณที่ไหม้ระดับ 2",run:A=>{A.txt("#dp","");}}],
+ ctl:{k:"pick",l:"บริเวณ",o:["แขนขวา","ลำตัวหน้า","ขาสองข้าง","ลำตัวหน้า + แขนสองข้าง"],v:0,go:3,set:(svg,v,live,cur)=>{if(cur!==3)return "กดเลือกเพื่อลอง";const q=s=>svg.querySelector(s),on=[["b1"],["b3"],["b5","b6"],["b3","b1","b2"]][v],p=[9,18,36,36][v];["b0","b1","b2","b3","b5","b6"].forEach(i=>q("#"+i).setAttribute("fill",on.includes(i)?"#B85A12":"#33507F"));q("#pc").textContent=p+"%";q("#pk").textContent=`4 × 60 × ${p} = ${(240*p).toLocaleString("en-US")} mL`;q("#p8").textContent=`8 ชั่วโมงแรก ${(120*p).toLocaleString("en-US")} mL`;return `สูตร Parkland · ${p<20?"พื้นที่น้อย มักไม่ต้องใช้สูตรนี้เต็มรูปแบบ":"ครึ่งแรกนับจาก<b>เวลาที่ถูกไหม้</b>"}`;}}}
+];
+})();
+
+</script>
+<script>/* Explore builder v1 — turns CH.topics into interactive topic cards (one card = one Explore topic).
+   topic {id, t, ix:[goal, picture, link], b:[block…]}
+   blocks: {k:"flow",t,s:[[label,body]…]}   step-by-step chain that lights up
+           {k:"tap",t,s:[[term,info]…]}     tap a tile → explanation
+           {k:"tbl",t,h:[…],r:[[…]…]}        table, cells hidden until tapped
+           {k:"cls",t,c:[[key,label]…],s:[[text,key,why]…]}   classify (instant check)
+           {k:"sort",t,s:[item…]}           tap in the right order
+           {k:"warn",b} ⚠ ข้อควรรู้ · {k:"an",b} 💡 analogy · {k:"p",b} text */
+(function(){
+"use strict";
+const C=window.CH;if(!C||!C.topics)return;
+const CSS=`
+.ix{display:grid;gap:0;margin:2px 0 14px;border:1px solid color-mix(in srgb,var(--a) 28%,var(--line));border-radius:14px;overflow:hidden;background:color-mix(in srgb,var(--a) 5%,#fff)}
+.ix>div{display:grid;grid-template-columns:132px minmax(0,1fr);gap:10px;padding:9px 14px;border-top:1px dashed color-mix(in srgb,var(--a) 22%,var(--line));font-size:15px;line-height:1.55}
+.ix>div:first-child{border-top:0}
+.anbox{margin:0 0 18px}
+.ix>div>b{color:color-mix(in srgb,var(--a) 82%,#000);font-size:13.5px;padding-top:1px}
+@media (max-width:560px){.ix>div{grid-template-columns:1fr;gap:2px}}
+.gb{margin-top:16px}
+.gb>h4{font-size:16px;margin:0 0 8px;color:color-mix(in srgb,var(--a) 82%,#000)}
+.fl{display:flex;flex-wrap:wrap;align-items:center;gap:6px 4px}
+.fl .fb{border:1.5px solid var(--line);background:#fff;border-radius:12px;padding:7px 11px;font-size:14.5px;font-weight:600;line-height:1.35;transition:background .25s,border-color .25s,color .25s;max-width:100%;overflow-wrap:anywhere}
+.fl .fb.on{border-color:var(--a);background:color-mix(in srgb,var(--a) 12%,#fff);color:color-mix(in srgb,var(--a) 85%,#000)}
+.fl .fb.now{background:var(--a);color:#fff;border-color:var(--a);box-shadow:0 6px 16px -8px var(--a)}
+.fl .ar{color:var(--muted);font-weight:700}
+.tg2{display:grid;grid-template-columns:repeat(auto-fill,minmax(170px,1fr));gap:8px}
+.tg2 button{all:unset;box-sizing:border-box;cursor:pointer;border:1.5px solid var(--line);border-radius:12px;background:#fff;padding:10px 12px;font-weight:600;font-size:14.5px;line-height:1.35;overflow-wrap:anywhere}
+.tg2 button[aria-pressed=true]{border-color:var(--a);background:color-mix(in srgb,var(--a) 12%,#fff)}
+.tg2 button.seen:not([aria-pressed=true]){border-color:color-mix(in srgb,var(--a) 35%,var(--line))}
+.tg2 button:focus-visible{outline:2px solid var(--a);outline-offset:2px}
+.tinfo{margin-top:10px;padding:12px 14px;border-radius:12px;background:var(--sunk);font-size:15px;min-height:48px}
+.tinfo b.h{display:block;color:color-mix(in srgb,var(--a) 82%,#000)}
+.tcnt{font-size:13px;color:var(--muted);margin:0 0 6px}
+.rt{width:100%;border-collapse:separate;border-spacing:0;font-size:14.5px;line-height:1.45}
+.rt th{background:color-mix(in srgb,var(--a) 12%,#fff);color:color-mix(in srgb,var(--a) 85%,#000);text-align:left;padding:8px 10px;font-weight:700;border-bottom:1px solid var(--line)}
+.rt td{padding:8px 10px;border-bottom:1px solid var(--line);vertical-align:top}
+.rt td:first-child{font-weight:600}
+.rt td.hid{cursor:pointer;color:transparent;position:relative}
+.rt td.hid::after{content:"แตะ";position:absolute;inset:5px;border-radius:8px;background:var(--sunk);color:var(--muted);font-size:12.5px;display:grid;place-items:center}
+.rtw{overflow-x:auto;border:1px solid var(--line);border-radius:12px}
+.rtw .rt{min-width:520px}
+.srt{display:flex;flex-wrap:wrap;gap:8px}
+.srt button{all:unset;box-sizing:border-box;cursor:pointer;display:inline-flex;align-items:center;border:1.5px solid var(--line);border-radius:12px;background:#fff;padding:8px 12px;font-size:14.5px;font-weight:600;line-height:1.35;max-width:100%;overflow-wrap:anywhere}
+.srt button .n{flex:none;display:inline-grid;place-items:center;width:22px;height:22px;border-radius:50%;background:var(--sunk);font-size:12px;margin-right:6px}
+.srt button.ok{border-color:var(--ok);background:var(--ok-soft)}.srt button.ok .n{background:var(--ok);color:#fff}
+.srt button.ng{border-color:var(--bad);background:var(--bad-soft)}
+.srt button:focus-visible{outline:2px solid var(--a);outline-offset:2px}
+.sfb{margin-top:8px;font-size:14.5px}
+.warn{margin-top:14px;padding:11px 14px;border-radius:12px;background:var(--star-soft);border-left:4px solid var(--star);font-size:15px}
+.warn b.h{color:#8A5200}
+`;
+const st=document.createElement("style");st.textContent=CSS;document.head.appendChild(st);
+const esc=t=>String(t).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+const shuffle=a=>{a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]];}return a;};
+const R={
+  flow(el,b){
+    el.innerHTML=`<div class="fl">${b.s.map((x,i)=>`${i?'<span class="ar" aria-hidden="true">→</span>':""}<span class="fb" data-i="${i}">${x[0]}</span>`).join("")}</div>`;
+    const bx=[...el.querySelectorAll(".fb")];
+    AP.steps(el,b.s.map(x=>({t:x[0],b:x[1]})),i=>bx.forEach((e,k)=>{e.classList.toggle("on",k<i);e.classList.toggle("now",k===i);}));
+  },
+  tap(el,b){
+    el.innerHTML=`<p class="tcnt">แตะทีละอัน · ดูแล้ว <b data-c>0</b>/${b.s.length}</p><div class="tg2">${b.s.map((x,i)=>`<button type="button" data-i="${i}" aria-pressed="false">${x[0]}</button>`).join("")}</div><div class="tinfo" aria-live="polite"><span class="muted">แตะหัวข้อด้านบนเพื่อดูคำอธิบาย</span></div>`;
+    const seen={},bs=[...el.querySelectorAll(".tg2 button")],inf=el.querySelector(".tinfo");
+    bs.forEach(x=>x.onclick=()=>{const i=+x.dataset.i;seen[i]=1;bs.forEach(y=>y.setAttribute("aria-pressed",String(y===x)));x.classList.add("seen");
+      inf.innerHTML=`<b class="h">${b.s[i][0]}</b>${b.s[i][1]}`;el.querySelector("[data-c]").textContent=Object.keys(seen).length;if(window.HLK_RUN)HLK_RUN(inf);});
+  },
+  tbl(el,b){
+    el.innerHTML=`<div class="row" style="margin-bottom:8px;gap:6px"><button type="button" class="btn" data-a="1">แสดงทั้งหมด</button><button type="button" class="btn" data-a="0">ซ่อน (ทดสอบตัวเอง)</button></div><div class="rtw"><table class="rt"><thead><tr>${b.h.map(h=>`<th>${h}</th>`).join("")}</tr></thead><tbody>${b.r.map(r=>`<tr>${r.map((c,k)=>`<td${k?' class="hid" tabindex="0"':""}>${c}</td>`).join("")}</tr>`).join("")}</tbody></table></div>`;
+    const tds=[...el.querySelectorAll("td")].filter((_,i)=>i%b.h.length);
+    tds.forEach(td=>{td.onclick=()=>td.classList.remove("hid");td.onkeydown=e=>{if(e.key==="Enter"||e.key===" "){e.preventDefault();td.classList.remove("hid");}};});
+    el.querySelector('[data-a="1"]').onclick=()=>tds.forEach(t=>t.classList.remove("hid"));
+    el.querySelector('[data-a="0"]').onclick=()=>tds.forEach(t=>t.classList.add("hid"));
+  },
+  cls(el,b){AP.classify(el,b.s.map(x=>({t:x[0],k:x[1],e:x[2]||""})),b.c.map(x=>({k:x[0],l:x[1]})),b.n||"เลือกหมวดให้แต่ละข้อ");},
+  sort(el,b){
+    const go=()=>{let nx=0;const ord=shuffle(b.s.map((_,i)=>i));
+      el.innerHTML=`<p class="tcnt">แตะเรียงจากขั้นแรก → ขั้นสุดท้าย</p><div class="srt">${ord.map(i=>`<button type="button" data-i="${i}"><span class="n"></span>${b.s[i]}</button>`).join("")}</div><div class="sfb" aria-live="polite"></div><div class="row" style="margin-top:8px"><button type="button" class="btn" data-r>สุ่มใหม่</button></div>`;
+      el.querySelector("[data-r]").onclick=go;const fb=el.querySelector(".sfb");
+      el.querySelectorAll(".srt button").forEach(x=>x.onclick=()=>{if(x.classList.contains("ok"))return;const i=+x.dataset.i;
+        if(i===nx){x.classList.remove("ng");x.classList.add("ok");x.querySelector(".n").textContent=++nx;fb.innerHTML=nx===b.s.length?'<b style="color:var(--ok)">เรียงถูกครบ ✓</b>':"ถูก ต่อไป…";}
+        else{x.classList.add("ng");setTimeout(()=>x.classList.remove("ng"),600);fb.innerHTML='<span style="color:var(--bad)">ยังไม่ใช่ขั้นที่ '+(nx+1)+'</span>';}});};
+    go();
+  },
+  warn(el,b){el.className="warn";el.innerHTML=`<b class="h">⚠ ข้อควรรู้ · </b>${b.b}`;},
+  an(el,b){el.className="ana";el.innerHTML=`<span class="ic" aria-hidden="true">💡</span><div><b>${b.t||"นึกภาพแบบนี้"}</b>${b.b}</div>`;},
+  p(el,b){el.innerHTML=`<p>${b.b}</p>`;}
+};
+C.lab=function(host){
+  host.innerHTML=`<div class="lab-h"><h2>ลองเล่น: ${C.labTitle||C.title}</h2><p>${C.labSub||"เลือกหัวข้อด้านบน แต่ละหัวข้อมีของให้แตะ เรียง จับคู่ หรือกดดูทีละขั้น"}</p></div>`+
+    C.topics.map((t,i)=>`<div class="card" id="${t.id}"><h3 style="font-size:19px;margin-bottom:10px">${i+1} · ${t.t}</h3>${t.ix?`<div class="ix"><div><b>หัวข้อนี้บอกอะไร</b><span>${t.ix[0]}</span></div><div><b>นึกภาพแบบนี้</b><span>${t.ix[1]}</span></div><div><b>เชื่อมกับ</b><span>${t.ix[2]}</span></div></div>`:""}<div class="anbox" data-an="${t.id}"></div><div data-bk></div>${t.src?`<p class="muted" style="font-size:12.5px;margin-top:12px">${esc(t.src)}</p>`:""}</div>`).join("");
+  C.topics.forEach(t=>{const box=host.querySelector(`#${t.id} [data-bk]`);
+    (t.b||[]).forEach(b=>{const w=document.createElement("div");w.className="gb";if(b.t&&!["warn","an"].includes(b.k))w.innerHTML=`<h4>${b.t}</h4>`;const el=document.createElement("div");w.appendChild(el);box.appendChild(w);
+      try{(R[b.k]||R.p)(el,b);}catch(e){console.error(e);}});});
+  /* ▶ one step-by-step animation per topic (anim-kit-2 + ANS) */
+  const ANL=(window.ANS&&window.ANS[C.id])||[];
+  const mot=()=>{let v=null;try{v=localStorage.getItem("ap3-motion")}catch(e){}return v==null?!matchMedia("(prefers-reduced-motion: reduce)").matches:v==="1";};
+  host.querySelectorAll(".anbox[data-an]").forEach(bx=>{const sc=ANL.find(x=>x.tp===bx.dataset.an);if(!sc||!window.ANIM){bx.remove();return;}
+    const tt=C.topics.find(x=>x.id===sc.tp);if(!sc.s&&tt&&tt.src)sc.s=String(tt.src).replace(/^ที่มา:\s*/,"");
+    try{bx._an=ANIM.mount(bx,sc,{accent:C.accent,motion:mot});}catch(e){console.error(e);bx.remove();}});
+};
+})();
+
+</script>
+<script>/* ∞ It all connected — shared Explore topic: knowledge map + step-by-step causal story
+   CX.render(el, D, {accent, href(id)})
+   D = {title, sub, map:[[[label,id],...],...], steps:[{f, go:[[id,label],...], src, why}], aha} */
+(function(){
+  var CSS=`
+.cx{--cxa:var(--cx,#6a4fb3);--cxt:color-mix(in srgb,var(--cxa) 78%,currentColor);--cxs:color-mix(in srgb,var(--cxa) 9%,transparent);--cxl:color-mix(in srgb,currentColor 14%,transparent);display:grid;gap:16px;max-width:820px;margin:0 auto;padding:4px 0 8px;line-height:1.65;text-align:left}
+.cx *{box-sizing:border-box}
+.cx-h{display:flex;gap:14px;align-items:center}
+.cx-n{flex:0 0 auto;width:46px;height:46px;border-radius:50%;display:grid;place-items:center;font-size:26px;font-weight:700;color:var(--cxt);background:var(--cxs);border:1.5px solid var(--cxa)}
+.cx-e{display:block;font-size:13px;font-weight:600;letter-spacing:.04em;color:var(--cxt)}
+.cx-h h2{margin:2px 0 0;font-size:clamp(20px,3.4vw,26px);line-height:1.35;font-weight:700}
+.cx-sub{margin:0;font-size:15px;opacity:.8}
+.cx-map{display:grid;gap:10px;border:1px solid var(--cxl);border-radius:16px;padding:14px 16px;background:var(--cxs)}
+.cx-k{font-size:13px;font-weight:600;color:var(--cxt)}
+.cx-map ol{margin:0;padding:0;list-style:none;display:grid;gap:10px}
+.cx-map li{display:flex;flex-wrap:wrap;align-items:center;gap:6px}
+.cx-map a{font-size:14px;font-weight:500;color:inherit;text-decoration:none;border:1px solid var(--cxl);border-radius:999px;padding:4px 12px;white-space:normal}
+.cx-map a:hover{border-color:var(--cxa);color:var(--cxt)}
+.cx-map i{font-style:normal;opacity:.55}
+.cx-prog{display:flex;align-items:center;gap:10px;font-size:13px;font-weight:600;color:var(--cxt)}
+.cx-bar{flex:1;height:6px;border-radius:99px;background:var(--cxl);overflow:hidden}
+.cx-bar i{display:block;height:100%;width:0;background:var(--cxa);border-radius:inherit;transition:width .35s ease}
+.cx-story{margin:0;padding:0;list-style:none;display:grid}
+.cx-step{display:grid;grid-template-columns:24px minmax(0,1fr);gap:12px;position:relative;padding-bottom:16px}
+.cx-step:not(:last-child)::after{content:"";position:absolute;left:11px;top:28px;bottom:2px;width:2px;background:var(--cxl)}
+.cx-dot{width:24px;height:24px;border-radius:50%;display:grid;place-items:center;font-size:12px;font-weight:700;color:var(--cxt);background:var(--cxs);border:2px solid var(--cxa);margin-top:6px}
+.cx-body{display:grid;gap:6px;border:1px solid var(--cxl);border-radius:14px;padding:12px 14px;min-width:0}
+.cx-f{margin:0;font-size:16px;font-weight:500;overflow-wrap:anywhere}
+.cx-meta{display:flex;flex-wrap:wrap;gap:6px;align-items:center}
+.cx-meta a{font-size:13px;font-weight:600;color:var(--cxt);background:var(--cxs);border-radius:999px;padding:2px 10px;text-decoration:none}
+.cx-meta a:hover{text-decoration:underline}
+.cx-src{font-size:12.5px;opacity:.78}
+.cx-why{margin:0;font-size:14px;color:var(--cxt)}
+.cx-step.cx-last .cx-why{display:none}
+.cx-aha{border:1.5px solid var(--cxa);background:var(--cxs);border-radius:16px;padding:16px 18px;font-size:16.5px;line-height:1.75}
+.cx-aha>b:first-child{font-size:20px;color:var(--cxt);margin-right:4px}
+.cx-btns{display:flex;flex-wrap:wrap;gap:8px}
+.cx-btn{font:inherit;font-size:15px;font-weight:600;cursor:pointer;border-radius:999px;padding:10px 20px;min-height:44px;border:1.5px solid var(--cxa);background:color-mix(in srgb,var(--cxa) 88%,#000);color:#fff}
+.cx-btn.gh{background:transparent;color:var(--cxt);border-color:var(--cxl)}
+.cx-btn:disabled{opacity:.4;cursor:default}
+.cx-btn:focus-visible,.cx a:focus-visible{outline:2px solid var(--cxa);outline-offset:2px}
+@media (prefers-reduced-motion:no-preference){.cx-step.cx-in,.cx-aha.cx-in{animation:cxpop .45s cubic-bezier(.2,.8,.2,1.15)}}
+@keyframes cxpop{from{opacity:0;transform:translateY(8px) scale(.985)}to{opacity:1;transform:none}}
+@media (max-width:480px){.cx-map{padding:12px}.cx-body{padding:11px 12px}.cx-f{font-size:15.5px}}
+`;
+  function esc(t){return String(t).replace(/[&<>"]/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]})}
+  function addCss(){if(document.getElementById('cx-css'))return;var s=document.createElement('style');s.id='cx-css';s.textContent=CSS;document.head.appendChild(s)}
+  function render(el,D,o){
+    o=o||{};addCss();var href=o.href||function(id){return '#'+id};
+    var lk=function(id,label){return '<a href="'+href(id)+'">'+esc(label)+'</a>'};
+    var n=D.steps.length;
+    var h='<div class="cx"'+(o.accent?' style="--cx:'+o.accent+'"':'')+'>'+
+      '<header class="cx-h"><span class="cx-n" aria-hidden="true">∞</span><div><span class="cx-e">It all connected</span><h2>'+D.title+'</h2></div></header>'+
+      '<p class="cx-sub">'+(D.sub||'กด "ต่อไป" ทีละขั้น แต่ละขั้นเป็นเหตุให้เกิดขั้นถัดไป ลองทายก่อนกดว่าขั้นต่อไปคืออะไร')+'</p>'+
+      '<section class="cx-map" aria-label="แผนที่ความรู้"><span class="cx-k">แผนที่ความรู้ · ทั้งบทเชื่อมกันอย่างไร</span><ol>'+
+      D.map.map(function(ch){return '<li>'+ch.map(function(x){return lk(x[1],x[0])}).join('<i aria-hidden="true">→</i>')+'</li>'}).join('')+'</ol></section>'+
+      '<div class="cx-prog" aria-live="polite"><span class="cx-pt"></span><span class="cx-bar"><i></i></span></div>'+
+      '<ol class="cx-story">'+D.steps.map(function(s,i){
+        return '<li class="cx-step'+(i===n-1?' cx-last':'')+'"'+(i?' hidden':'')+'><span class="cx-dot" aria-hidden="true">'+(i+1)+'</span><div class="cx-body"><p class="cx-f">'+s.f+'</p>'+
+          '<div class="cx-meta">'+(s.go||[]).map(function(g){return lk(g[0],'→ '+g[1])}).join('')+(s.src?'<span class="cx-src">'+esc(s.src)+'</span>':'')+'</div>'+
+          (s.why?'<p class="cx-why">เพราะฉะนั้น… '+s.why+'</p>':'')+'</div></li>'}).join('')+'</ol>'+
+      '<div class="cx-aha" hidden><b>อ๋อ!</b> <span>'+D.aha+'</span></div>'+
+      '<div class="cx-btns"><button type="button" class="cx-btn" data-cx="next">ต่อไป</button><button type="button" class="cx-btn gh" data-cx="all">ดูทั้งหมด</button><button type="button" class="cx-btn gh" data-cx="reset">เริ่มใหม่</button>'+(o.after||'')+'</div></div>';
+    el.innerHTML=h;
+    var root=el.querySelector('.cx'),steps=[].slice.call(root.querySelectorAll('.cx-step')),aha=root.querySelector('.cx-aha'),
+        nb=root.querySelector('[data-cx=next]'),pt=root.querySelector('.cx-pt'),bar=root.querySelector('.cx-bar i'),shown=1;
+    function upd(anim){
+      steps.forEach(function(s,i){var on=i<shown;if(on&&s.hidden&&anim){s.classList.remove('cx-in');void s.offsetWidth;s.classList.add('cx-in')}s.hidden=!on});
+      var done=shown>n;if(done&&aha.hidden&&anim){aha.classList.remove('cx-in');void aha.offsetWidth;aha.classList.add('cx-in')}aha.hidden=!done;
+      var k=Math.min(shown,n);pt.textContent=done?'ครบ '+n+' ขั้น':'ขั้น '+k+' / '+n;bar.style.width=(done?100:k/n*100)+'%';
+      nb.disabled=done;nb.textContent=shown===n?'สรุป อ๋อ!':'ต่อไป';
+    }
+    function into(t){if(!t||!t.scrollIntoView)return;var r=t.getBoundingClientRect();if(r.bottom>innerHeight-20||r.top<0)try{t.scrollIntoView({block:'nearest',behavior:'smooth'})}catch(e){}}
+    root.addEventListener('click',function(e){var b=e.target.closest('[data-cx]');if(!b)return;var a=b.getAttribute('data-cx');
+      if(a==='next'){shown=Math.min(n+1,shown+1);upd(true);into(shown>n?nb:steps[shown-1]);}
+      else if(a==='all'){shown=n+1;upd(true);into(aha);}
+      else if(a==='reset'){shown=1;upd(false);into(root);}
+    });
+    upd(false);
+  }
+  window.CX={render:render};
+  function auto(){[].forEach.call(document.querySelectorAll('[data-cxs]'),function(el){var D=window.CXD&&window.CXD[el.getAttribute('data-cxs')];if(!D||el.firstChild)return;
+    var pre=el.getAttribute('data-cx-pre')||'';render(el,D,{accent:el.getAttribute('data-cx-accent'),href:function(id){return '#'+pre+id},after:el.getAttribute('data-cx-after')||''})})}
+  if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',auto);else auto();
+})();
+
+</script>
+<script>/* ★ สรุปกันตาย v7 — card per topic (tinted header, numbered circle), coloured type tags, keyword highlights, large ✓: thin colour rule per topic group, coloured dot jump links, muted type tags,
+   colour type tags, jump chips, hide-answers self-test, ✓ per item.
+   CRAM.render(el, D, {accent, key, pre})       D = {g:[{t, ic, i:[[tag, cue, answerHTML, src], …]}, …]}
+   CRAM.renderAll(el, [{id,no,title,color,D}], {pre})   combined page: chapter banners → groups
+   ✓ ids are "group|cue" and keys are <pre><chapter>, so ticks are shared between the two views. */
+(function(){
+  var GC=['#2F62AE','#0F766E','#7A4FB0','#A35A10','#2E7D4F','#B03A6A','#3D5A80','#8A6A0A'];
+  var TG={n:'นิยาม',m:'กลไก/ลำดับ',c:'เปรียบเทียบ',f:'ตัวเลข/สูตร',d:'ยา/ประยุกต์',x:'ระวัง'};
+  var CSS=`
+.kt{--a:#283E73;--ink:#1F2430;--muted:#6E6A66;--line:#E7E2DC;--ok:#1C8F61;--bad:#C9343A;
+  max-width:900px;margin:0 auto;padding:2px 0 8px;text-align:left;line-height:1.6;color:var(--ink)}
+.kt *{box-sizing:border-box}
+.kt-h{margin-bottom:2px}
+.kt-e{display:block;font-size:14px;font-weight:600;color:var(--muted)}
+.kt-h h2{margin:2px 0 0;font-size:clamp(24px,3.6vw,30px);line-height:1.3;font-weight:700;color:var(--ink)}
+.kt-s{color:var(--muted);font-size:15px;margin:4px 0 14px}
+.kt-bar{display:flex;flex-wrap:wrap;align-items:center;gap:6px 14px;margin-bottom:8px}
+.kt-btn{all:unset;box-sizing:border-box;cursor:pointer;min-height:38px;display:inline-flex;align-items:center;padding:4px 14px;border-radius:999px;border:1px solid var(--line);background:#fff;font-weight:600;font-size:15px;color:var(--ink)}
+.kt-btn[aria-pressed=true]{background:var(--ink);border-color:var(--ink);color:#fff}
+.kt-btn:focus-visible,.kt-nav button:focus-visible,.kt-gh:focus-visible,.kt-c:focus-visible,.kt-t:focus-visible{outline:2px solid var(--a);outline-offset:2px;border-radius:8px}
+.kt-n{margin-left:auto;font-size:15px;font-weight:600;color:var(--muted);font-variant-numeric:tabular-nums}
+.kt-prog{height:4px;border-radius:99px;background:var(--line);overflow:hidden;margin:0 0 14px}
+.kt-prog i{display:block;height:100%;width:0;background:var(--ok);transition:width .3s}
+.kt-nav{display:flex;gap:6px;overflow-x:auto;padding:2px 0 10px;scrollbar-width:none;width:0;min-width:100%}
+.kt-nav::-webkit-scrollbar{display:none}
+.kt-nav button{--gc:var(--a);all:unset;flex:none;cursor:pointer;display:inline-flex;align-items:center;gap:7px;padding:5px 12px 5px 6px;border-radius:999px;border:1px solid var(--line);background:#fff;font-size:14px;font-weight:600;color:var(--ink);white-space:nowrap}
+.kt-nav button b{display:grid;place-items:center;width:22px;height:22px;border-radius:50%;background:var(--gc);color:#fff;font-size:12px}
+.kt-nav button.x{--gc:var(--bad)}
+.kt-leg{display:none}
+.kt-grp{--gc:var(--a);--gt:color-mix(in srgb,var(--gc) 82%,#000);margin-top:16px;border:1px solid var(--line);border-radius:18px;overflow:hidden;background:#fff;scroll-margin-top:70px}
+.kt-gh{all:unset;box-sizing:border-box;display:flex;align-items:center;gap:14px;width:100%;padding:14px 20px;cursor:pointer;background:color-mix(in srgb,var(--gc) 9%,#fff)}
+.kt-gh .no{flex:none;display:grid;place-items:center;width:36px;height:36px;border-radius:50%;background:var(--gc);color:#fff;font-size:16px;font-weight:700}
+.kt-gh .ic{display:none}
+.kt-gh .tt{flex:1;min-width:0;font-weight:700;font-size:21px;line-height:1.35;color:var(--ink)}
+.kt-gh .ct{flex:none;font-size:15px;color:var(--muted);font-variant-numeric:tabular-nums}
+.kt-gh .ar{flex:none;color:var(--muted);font-size:12px;transition:transform .2s}
+.kt-grp.fold .kt-gh .ar{transform:rotate(-90deg)}
+.kt-grp.fold .kt-l{display:none}
+.kt-grp.x{--gc:var(--bad)}
+.kt-l{list-style:none;margin:0;padding:0 20px}
+.kt-i{display:flex;gap:14px;align-items:center;padding:14px 0;border-bottom:1px dashed var(--line)}
+.kt-i:last-child{border-bottom:0}
+.kt-t{flex:1;min-width:0;overflow-wrap:anywhere}
+.kt-q{display:block;font-size:18.5px;font-weight:700;color:var(--ink)}
+.kt-a{display:block;font-size:18.5px;color:var(--ink);margin-top:4px}
+.kt-a b{color:var(--gt);font-weight:700}
+.kt-p{display:block;font-size:14px!important;color:var(--muted);margin-top:4px}
+.kt-c{flex:none;width:52px;height:52px;border-radius:50%;border:1.5px solid var(--line);background:#fff;color:#8A847D;font-size:22px;cursor:pointer;display:grid;place-items:center;padding:0;transition:background .15s,border-color .15s}
+.kt-c:hover{border-color:var(--ok);color:var(--ok)}
+.kt-i.ok .kt-c{background:var(--ok);border-color:var(--ok);color:#fff}
+.kt-i.ok .kt-q{color:var(--muted)}
+.kt-ph{display:none}
+.kt.hide .kt-t{cursor:pointer}
+.kt.hide .kt-i:not(.open) .kt-a{display:none}
+.kt.hide .kt-i:not(.open) .kt-ph{display:block;margin-top:4px;color:var(--muted);font-size:15px}
+.kt .tg{display:inline-block;font-size:13px;font-weight:600;padding:1px 8px;border-radius:6px;margin-right:8px;vertical-align:2px}
+.kt .tg.n{background:#E3EEF3;color:#1F5670}.kt .tg.m{background:#F3E7DF;color:#7A3F22}.kt .tg.d{background:#DCF2E7;color:#14704B}
+.kt .tg.c{background:#ECE7F6;color:#553D8F}.kt .tg.f{background:#FDF0D9;color:#8A5200}.kt .tg.x{background:#FBE0E1;color:#A82A30}
+.kt mark.hk{padding:1px 4px;border-radius:5px}
+.kt .kt-p .hk-src,.kt .kt-p span{font-size:inherit!important;opacity:1!important;color:inherit!important}
+.kt-foot{margin:18px 0 0;font-size:13.5px;color:var(--muted)}
+.kt-ch{--cc:var(--a);margin-top:30px}
+.kt-cb{display:flex;align-items:baseline;gap:10px;padding-bottom:6px;border-bottom:1px solid var(--line)}
+.kt-cb .cn{font-weight:700;color:var(--cc)}
+.kt-cb .cx{flex:1;min-width:0}.kt-cb .cx small{display:none}.kt-cb .cx b{font-size:17px}
+.kt-cb .cp{font-size:12.5px;color:var(--muted)}.kt-cb .cp i{display:none}
+.kt-chips{display:flex;gap:6px;overflow-x:auto;padding:2px 0 8px;scrollbar-width:none;width:0;min-width:100%}
+.kt-chips button{all:unset;cursor:pointer;flex:none;font-size:13px;font-weight:600;color:var(--muted);white-space:nowrap}
+@media (max-width:480px){.kt-gh{padding:12px 14px;gap:10px}.kt-l{padding:0 14px}.kt-q,.kt-a{font-size:17px}.kt-gh .tt{font-size:18.5px}.kt-gh .no{width:32px;height:32px;font-size:15px}.kt-c{width:44px;height:44px;font-size:19px}}
+`;
+  function esc(t){return String(t).replace(/[&<>"]/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]})}
+  var LS={get:function(k){try{return JSON.parse(localStorage.getItem(k))}catch(e){return null}},set:function(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}}};
+  function addCss(){if(document.getElementById('kt7-css'))return;var s=document.createElement('style');s.id='kt7-css';s.textContent=CSS;document.head.appendChild(s)}
+  function isX(g){return g.i.every(function(x){return x[0]==='x'})}
+  function gcol(g,gi){return isX(g)?'':' style="--gc:'+(g.c||GC[gi%GC.length])+'"'}
+  function navHtml(D,pfx){return D.g.map(function(g,gi){return '<button type="button" data-gj="'+pfx+gi+'"'+(isX(g)?' class="x"':gcol(g,gi))+'><b>'+(isX(g)?'!':gi+1)+'</b>'+esc(g.t.replace(/^⚠\s*/,''))+'</button>'}).join('')}
+  function groupsHtml(D,ok,fold,pfx,used){
+    return D.g.map(function(g,gi){var x=isX(g);g.i.forEach(function(it){if(used)used[it[0]]=1});
+      return '<div class="kt-grp'+(x?' x':'')+(fold[gi]?' fold':'')+'" data-g="'+pfx+gi+'" data-gi="'+gi+'" role="group"'+gcol(g,gi)+'><button type="button" class="kt-gh" aria-expanded="'+!fold[gi]+'"><span class="no">'+(x?'!':gi+1)+'</span>'+(g.ic?'<span class="ic" aria-hidden="true">'+g.ic+'</span>':'')+'<span class="tt">'+esc(g.t.replace(/^⚠\s*/,''))+'</span><span class="ct" data-gc></span><span class="ar" aria-hidden="true">▾</span></button><ul class="kt-l">'+
+        g.i.map(function(it){var id=esc(g.t+'|'+it[1]);
+          return '<li class="kt-i'+(ok[id]?' ok':'')+'" data-i="'+id+'"><div class="kt-t" tabindex="0"><span class="kt-q"><span class="tg '+it[0]+'">'+(TG[it[0]]||'')+'</span>'+esc(it[1])+'</span><span class="kt-a">'+it[2]+'</span><span class="kt-ph">แตะเพื่อดูคำตอบ</span>'+(it[3]?'<span class="kt-p">'+esc(it[3])+'</span>':'')+'</div><button type="button" class="kt-c" aria-label="จำได้แล้ว" aria-pressed="'+!!ok[id]+'"><svg width="44%" height="44%" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="4 12.5 9.5 18 20 6"/></svg></button></li>'}).join('')+'</ul></div>'}).join('')}
+  function legend(used){return '<div class="kt-leg"><span>ป้ายประเภท:</span>'+Object.keys(TG).filter(function(t){return used[t]}).map(function(t){return '<span class="tg '+t+'">'+TG[t]+'</span>'}).join('')+'</div>'}
+  /* shared behaviour for one root holding one or many chapters ("units") */
+  function wire(root,units,hideKey){
+    var hide=!!LS.get(hideKey),todo=false;
+    function q(s){return root.querySelector(s)}
+    function unitOf(el){var c=el.closest('[data-unit]');return units[c?+c.getAttribute('data-unit'):0]}
+    function sync(){root.classList.toggle('hide',hide);var hb=q('[data-k=hide]');hb.textContent=hide?'แสดงคำตอบทั้งหมด':'ซ่อนคำตอบ (ทดสอบตัวเอง)';hb.setAttribute('aria-pressed',String(hide));
+      var all=[].slice.call(root.querySelectorAll('.kt-i')),c=all.filter(function(x){return x.classList.contains('ok')}).length;
+      q('.kt-n').textContent='จำได้ '+c+' / '+all.length;q('.kt-prog i').style.width=(all.length?c/all.length*100:0)+'%';
+      all.forEach(function(x){x.hidden=todo&&x.classList.contains('ok')});
+      [].forEach.call(root.querySelectorAll('.kt-grp'),function(g){g.hidden=todo&&!g.querySelector('.kt-i:not([hidden])');
+        var it=g.querySelectorAll('.kt-i'),k=g.querySelectorAll('.kt-i.ok').length;g.querySelector('[data-gc]').textContent=(k?'✓ '+k+'/':'')+it.length+' ข้อ'});
+      [].forEach.call(root.querySelectorAll('[data-unit]'),function(u){var it=u.querySelectorAll('.kt-i'),k=u.querySelectorAll('.kt-i.ok').length,p=u.querySelector('.cp');
+        if(p){p.firstChild.textContent='จำได้ '+k+'/'+it.length;p.querySelector('s').style.width=(it.length?k/it.length*100:0)+'%'}})}
+    root.addEventListener('click',function(e){
+      var cj=e.target.closest('[data-cj]');if(cj){var c=root.querySelector('[data-unit="'+cj.getAttribute('data-cj')+'"]');if(c){try{c.scrollIntoView({behavior:'smooth',block:'start'})}catch(_){c.scrollIntoView()}}return}
+      var nj=e.target.closest('[data-gj]');if(nj){var s=root.querySelector('.kt-grp[data-g="'+nj.getAttribute('data-gj')+'"]');if(s){var U=unitOf(s);if(s.classList.contains('fold')){s.classList.remove('fold');delete U.fold[s.getAttribute('data-gi')];LS.set(U.K+'-fold',U.fold);s.querySelector('.kt-gh').setAttribute('aria-expanded','true')}try{s.scrollIntoView({behavior:'smooth',block:'start'})}catch(_){s.scrollIntoView()}}return}
+      var gh=e.target.closest('.kt-gh');if(gh){var g=gh.parentNode,U2=unitOf(g),f=g.classList.toggle('fold');if(f)U2.fold[g.getAttribute('data-gi')]=1;else delete U2.fold[g.getAttribute('data-gi')];LS.set(U2.K+'-fold',U2.fold);gh.setAttribute('aria-expanded',String(!f));return}
+      var b=e.target.closest('[data-k]');
+      if(b){var k=b.getAttribute('data-k');
+        if(k==='hide'){hide=!hide;LS.set(hideKey,hide);[].forEach.call(root.querySelectorAll('.kt-i'),function(x){x.classList.remove('open')})}
+        else if(k==='todo'){todo=!todo;b.setAttribute('aria-pressed',String(todo))}
+        else if(k==='reset'){units.forEach(function(U){U.ok={};LS.set(U.K,U.ok)});[].forEach.call(root.querySelectorAll('.kt-i'),function(x){x.classList.remove('ok');x.querySelector('.kt-c').setAttribute('aria-pressed','false')})}
+        sync();return}
+      var li=e.target.closest('.kt-i');if(!li)return;
+      if(e.target.closest('.kt-c')){var U3=unitOf(li),id=li.getAttribute('data-i'),on=!li.classList.contains('ok');li.classList.toggle('ok',on);li.querySelector('.kt-c').setAttribute('aria-pressed',String(on));if(on)U3.ok[id]=1;else delete U3.ok[id];LS.set(U3.K,U3.ok);sync();return}
+      if(hide&&e.target.closest('.kt-t'))li.classList.toggle('open');
+    });
+    root.addEventListener('keydown',function(e){var t=e.target.closest('.kt-t');if(t&&hide&&(e.key==='Enter'||e.key===' ')){e.preventDefault();t.parentNode.classList.toggle('open')}});
+    sync();
+  }
+  var BAR='<div class="kt-bar"><button type="button" class="kt-btn" data-k="hide"></button><button type="button" class="kt-btn" data-k="todo" aria-pressed="false">เฉพาะที่ยังไม่ได้</button><button type="button" class="kt-btn" data-k="reset">ล้าง ✓</button><span class="kt-n" aria-live="polite"></span></div><div class="kt-prog"><i></i></div>';
+  function render(el,D,o){
+    o=o||{};addCss();var pre=o.pre||'ap3-kt1-',K=pre+(o.key||'x');
+    var U={K:K,ok:LS.get(K)||{},fold:LS.get(K+'-fold')||{}},used={};
+    var body=groupsHtml(D,U.ok,U.fold,'',used);
+    el.innerHTML='<div class="kt" role="region" aria-label="สรุปกันตาย"'+(o.accent?' style="--a:'+o.accent+'"':'')+'>'+
+      '<header class="kt-h"><span class="kt-e">★ ก่อนสอบ · อ่าน 15 นาที</span><h2>สรุปกันตาย</h2></header>'+
+      '<p class="kt-s">แตะ ✓ ข้อที่จำได้ · แตะชื่อหัวข้อเพื่อพับ/กาง</p>'+BAR+
+      '<div class="kt-nav" role="navigation" aria-label="หัวข้อ">'+navHtml(D,'')+'</div>'+legend(used)+
+      '<div data-unit="0">'+body+'</div><p class="kt-foot">คัดจากชีทและคลังข้อสอบของบทนี้ เป็นจุดที่ออกบ่อย ไม่ใช่ข้อสอบจริง</p></div>';
+    wire(el.querySelector('.kt'),[U],pre+'hide');
+  }
+  function renderAll(el,list,o){
+    o=o||{};addCss();var pre=o.pre||'apm-kt4-',used={},units=[];
+    var chips='<div class="kt-chips" role="navigation" aria-label="บท">'+list.map(function(c,ci){return '<button type="button" data-cj="'+ci+'" style="--cc:'+c.color+'"><b>'+esc(c.no)+'</b>'+esc(c.short||c.title)+'</button>'}).join('')+'</div>';
+    var secs=list.map(function(c,ci){var K=pre+c.id,U={K:K,ok:LS.get(K)||{},fold:LS.get(K+'-fold')||{}};units.push(U);
+      return '<section class="kt-ch" data-unit="'+ci+'" style="--cc:'+c.color+'" aria-label="บท '+esc(c.no)+'"><div class="kt-cb"><span class="cn">'+esc(c.no)+'</span><span class="cx"><small>บท '+esc(c.no)+' · '+c.D.g.length+' หัวข้อ</small><b>'+esc(c.title)+'</b></span><span class="cp">จำได้ 0/0<i><s></s></i></span></div>'+
+        '<div class="kt-sub">'+'<div class="kt-nav" style="padding:0">'+navHtml(c.D,ci+'-')+'</div></div>'+groupsHtml(c.D,U.ok,U.fold,ci+'-',used)+'</section>'}).join('');
+    el.innerHTML='<aside class="kt" aria-label="สรุปกันตาย รวม">'+
+      '<header class="kt-h"><span class="kt-star" aria-hidden="true">★</span><div><span class="kt-e">'+esc(o.eyebrow||'ก่อนสอบ')+'</span><h2>'+esc(o.title||'สรุปกันตาย รวมทุกบท')+'</h2></div></header>'+
+      '<p class="kt-s">แต่ละบทมีสีประจำบท · ในบทแยกหัวข้อด้วยสีแถบ · ✓ ที่ติ๊กตรงนี้จะขึ้นในหน้า Explore ของบทนั้นด้วย</p>'+BAR+chips+legend(used)+secs+
+      '<p class="kt-foot">คัดจากชีทและคลังข้อสอบของแต่ละบท เป็นจุดที่ออกบ่อย ไม่ใช่ข้อสอบจริง</p></aside>';
+    wire(el.querySelector('.kt'),units,pre+'hide');
+  }
+  window.CRAM={render:render,renderAll:renderAll,GC:GC};
+  function auto(){[].forEach.call(document.querySelectorAll('[data-crs]'),function(el){var k=el.getAttribute('data-crs'),D=window.CRD&&window.CRD[k];if(!D||el.firstChild)return;render(el,D,{accent:el.getAttribute('data-cr-accent'),key:k})})}
+  if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',auto);else auto();
+})();
+
+</script>
+<script>/* A&P Final 2 chapter kit v1 (from A&P Final 1 kit v1) (from A&P kit v10) (Bio 07–13 layout): builds hero + mode bar + Explore / Tutor views from window.CH.
+   Exam is mounted separately by exam-kit (XK.mount on #examView). */
+(function(){
+"use strict";
+const C=window.CH;if(!C)return;
+const VER="V.25 ธ.ค. 15:18";
+const $=(s,r)=>(r||document).querySelector(s),$$=(s,r)=>[...(r||document).querySelectorAll(s)];
+const ls={get(k){try{return localStorage.getItem(k)}catch(e){return null}},set(k,v){try{localStorage.setItem(k,v)}catch(e){}}};
+const esc=t=>String(t).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+const SRCF={"c30":"Tissue & Skin","c31":"Heart & ECG","c32":"Cardiac Output","c33":"Blood Pressure","c34":"Lung Mechanics","c35":"Gas Exchange","c36":"GI Motility","c37":"Digestion","c38":"Liver & Bile","c39":"Kidney Filtration","c40":"Renal Tubule","c41":"Acid–Base","c42":"Male Reproduction","c43":"Female Reproduction"};
+const SRC_FILE=SRCF[C.id]||"";window.SRC_FILE=SRC_FILE;
+const hasF=s=>Object.values(SRCF).some(f=>String(s).includes(f));
+
+C.accent=({"c30":"#6E5A4A","c31":"#B3263E","c32":"#A63A1E","c33":"#8E2F5C","c34":"#1F6A9E","c35":"#2B5FB0","c36":"#8A5A0F","c37":"#6B6410","c38":"#7A4A1E","c39":"#1C7A6C","c40":"#1F7A4A","c41":"#5B4FA8","c42":"#3F5AA8","c43":"#A2387E"})[C.id]||"#1E2A5A";document.documentElement.style.setProperty("--a",C.accent);
+
+const wrap=document.createElement("div");wrap.className="wrap";
+wrap.innerHTML=`
+<header class="hero"><span class="ver" aria-label="เวอร์ชัน">${VER}</span>
+  <p class="eyebrow">Anatomy &amp; Physiology · บท ${C.no}</p>
+  <h1>${C.title}</h1><p class="sub">${C.sub||""}</p>
+  <p class="srcline">ความรู้มาตรฐานสำหรับเตรียมแข่ง · ยังไม่ได้เทียบกับสไลด์อาจารย์</p>
+  <p class="keyline"><label class="mswitch"><input type="checkbox" id="motionOn" checked>Motion ภาพเคลื่อนไหว</label></p></header>
+<div class="rmnote" id="rmNote" hidden><span><b>ภาพเคลื่อนไหวถูกปิดอยู่</b> เพราะอุปกรณ์นี้ตั้งค่า “ลดการเคลื่อนไหว” (Reduce Motion) ไว้</span><button class="btn pri" type="button" id="rmOn">เปิดภาพเคลื่อนไหว</button></div>
+<nav class="tabs" aria-label="เมนู"><div class="modebar" role="tablist" aria-label="โหมด">
+  <button type="button" role="tab" data-mode-go="lab" aria-selected="false">Explore</button>
+  <button type="button" role="tab" data-mode-go="tutor" aria-selected="false">Tutor</button>
+  <button type="button" role="tab" data-mode-go="exam" aria-selected="false">Exam</button></div>
+  <div class="subnav" id="labNav" role="tablist" aria-label="หัวข้อใน Explore"></div></nav>
+<main>
+  <section id="labView" class="lab" data-v="lab"></section>
+  <section id="tutorView" data-v="tutor" hidden></section>
+  <section id="examView" data-v="exam" hidden></section>
+</main>
+<p class="foot">เนื้อหา: ความรู้มาตรฐาน Anatomy &amp; Physiology บท ${C.no} · ${C.title} · ถ้าต่างจากสไลด์ ให้ยึดสไลด์อาจารย์</p>`;
+document.body.prepend(wrap);
+const K="ap3-"+C.id+"-";
+
+/* ---------- Motion ---------- */
+const RMQ=window.matchMedia?matchMedia("(prefers-reduced-motion: reduce)").matches:false;
+let MOTION=ls.get("ap3-motion");MOTION=MOTION==null?!RMQ:MOTION==="1";
+const motionBox=$("#motionOn"),rmNote=$("#rmNote");
+function applyMotion(){document.documentElement.classList.toggle("calm",!MOTION);$$("svg").forEach(s=>{try{MOTION?s.unpauseAnimations():s.pauseAnimations();}catch(e){}});}
+function setMotion(v){MOTION=v;ls.set("ap3-motion",v?"1":"0");motionBox.checked=v;rmNote.hidden=v||!RMQ;applyMotion();}
+motionBox.checked=MOTION;motionBox.onchange=()=>setMotion(motionBox.checked);
+rmNote.hidden=MOTION||!RMQ;$("#rmOn").onclick=()=>setMotion(true);
+applyMotion();
+
+/* ---------- modes ---------- */
+const tabsEl=$(".tabs"),labNav=$("#labNav");
+function mode(m){
+  if(document.body.classList.contains("xk-lock"))return;
+  $$(".modebar [data-mode-go]").forEach(b=>b.setAttribute("aria-selected",String(b.dataset.modeGo===m)));
+  $$("main>section").forEach(s=>s.hidden=s.dataset.v!==m);
+  ls.set(K+"mode",m);
+  if(m==="lab"&&!labDone){labDone=true;try{C.lab&&C.lab($("#labView"))}catch(e){console.error(e)}buildTopics();applyMotion();}
+  labNav.hidden=m!=="lab"||!topics.length;tabsEl.classList.toggle("nolab",m!=="lab");
+}
+let labDone=false;
+$$(".modebar [data-mode-go]").forEach(b=>b.addEventListener("click",()=>{const was=b.getAttribute("aria-selected")==="true";mode(b.dataset.modeGo);if(!was)scrollTo({top:0});}));
+
+/* ---------- Explore: one topic at a time ---------- */
+let topics=[],tcur0=0;
+function buildTopics(){
+  const lv=$("#labView"),head=$(".lab-h",lv);
+  let cxc=null;
+  if(window.CX&&window.CXD&&window.CXD[C.id]){cxc=document.createElement("div");cxc.className="card cxcard";lv.appendChild(cxc);
+    try{CX.render(cxc,window.CXD[C.id],{accent:C.accent,href:id=>"#"+id});}catch(e){console.error(e);cxc.remove();cxc=null;}
+    if(cxc)cxc.addEventListener("click",e=>{const a=e.target.closest("a[href^='#t']");if(!a)return;e.preventDefault();const i=+a.getAttribute("href").slice(2);if(!(i>=0&&i<L.length))return;
+      cur=i;si=0;ans={};ls.set(K+"les",cur);renderTutor();mode("tutor");scrollTo({top:0});});}
+  let crc=null;
+  if(window.CRAM&&window.CRD&&window.CRD[C.id]){crc=document.createElement("div");crc.className="card crcard";lv.appendChild(crc);
+    try{CRAM.render(crc,window.CRD[C.id],{accent:C.accent,key:C.id});}catch(e){console.error(e);crc.remove();crc=null;}}
+  topics=$$(":scope>.card",lv);if(!topics.length)return;
+  const hname=head?($("h2",head)||head).textContent.replace(/^ลองเล่น[:：]\s*/,"").trim():"";
+  const names=topics.map((c,i)=>{const h=$("h3,h2",c);let t=h?h.textContent.replace(/^\s*\d+\s*[·.]\s*/,"").trim():"";if(!t)t=i===0&&hname?hname:"หัวข้อ "+(i+1);if(c===cxc)t="It all connected";if(c===crc)t="สรุปกันตาย";return t;});
+  labNav.innerHTML=names.map((t,i)=>`<button type="button" class="chip" role="tab" data-t="${i}" aria-selected="false"><b>${topics[i]===cxc?"∞":topics[i]===crc?"★":i+1}</b>${esc(t)}</button>`).join("");
+  const pg=document.createElement("div");pg.className="lpager";lv.appendChild(pg);
+  function show(i,scroll){
+    tcur0=Math.max(0,Math.min(topics.length-1,i));ls.set(K+"topic",tcur0);
+    topics.forEach((c,k)=>c.hidden=k!==tcur0);
+    $$(".chip",labNav).forEach((b,k)=>b.setAttribute("aria-selected",String(k===tcur0)));
+    const cb=$$(".chip",labNav)[tcur0];if(cb)labNav.scrollTo({left:cb.offsetLeft-labNav.clientWidth/2+cb.offsetWidth/2,behavior:"smooth"});
+    pg.innerHTML=`${tcur0>0?`<button type="button" class="btn" data-g="-1">← <span>${esc(names[tcur0-1])}</span></button>`:"<span></span>"}${tcur0<topics.length-1?`<button type="button" class="btn pri" data-g="1"><span>${esc(names[tcur0+1])}</span> →</button>`:`<button type="button" class="btn pri" data-go="tutor">ไปเรียน Tutor →</button>`}`;
+    if(scroll)scrollTo({top:0});
+    window.dispatchEvent(new Event("resize"));
+  }
+  labNav.onclick=e=>{const b=e.target.closest("[data-t]");if(b)show(+b.dataset.t,true);};
+  if(cxc)cxc.addEventListener("click",e=>{const a=e.target.closest("a[href^='#']");if(!a)return;const id=decodeURIComponent(a.getAttribute("href").slice(1));const j=topics.findIndex(c=>c.id===id||c.querySelector("[id='"+id+"']"));if(j<0)return;e.preventDefault();show(j,true);});
+  pg.onclick=e=>{const b=e.target.closest("[data-g],[data-go]");if(!b)return;if(b.dataset.go){mode("tutor");scrollTo({top:0});}else show(tcur0+ +b.dataset.g,true);};
+  show(+(ls.get(K+"topic")||0)||0,false);
+}
+
+/* ---------- Tutor: home + step player ---------- */
+const L=C.lessons||[];
+let done={};try{done=JSON.parse(ls.get(K+"done")||"{}")}catch(e){}
+let cur=ls.get(K+"les");cur=cur==null||cur==="home"?null:Math.min(+cur||0,Math.max(0,L.length-1));
+let si=0,ans={};
+const tv=$("#tutorView");
+function shuffle(a){a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]];}return a;}
+const slideOf=l=>l.s?String(l.s).split(" · ")[0]:"";
+const stepsOf=l=>1+((l.q&&l.q.length)||0);
+function saveDone(){ls.set(K+"done",JSON.stringify(done));}
+function renderTutor(){
+  const total=L.filter((_,i)=>done[i]).length;
+  tv.innerHTML=`<p class="tlede">ผ่านแล้ว ${total} / ${L.length} บทย่อย</p>
+  <div class="tlayout"><aside class="index" aria-label="สารบัญ">
+    <button type="button" data-k="home"${cur===null?' aria-current="true"':""}><span class="dot home">⌂</span><span><span class="ti">หน้าแรก Tutor</span><span class="ts">ภาพรวมและวิธีเรียน</span></span></button>
+    <h4>บท ${C.no} · ${C.title}</h4>
+    ${L.map((l,i)=>`<button type="button" data-k="${i}"${cur===i?' aria-current="true"':""}><span class="dot ${done[i]?"done":""}">${done[i]?"✓":""}</span><span><span class="ti">${i+1}. ${l.t}${l.star&&l.star.length?" ⭐":""}</span><span class="ts">${esc(slideOf(l))}</span></span></button>`).join("")}
+  </aside><div id="tMain"></div></div>`;
+  $("aside.index",tv).onclick=e=>{const b=e.target.closest("[data-k]");if(!b)return;cur=b.dataset.k==="home"?null:+b.dataset.k;si=0;ans={};ls.set(K+"les",cur==null?"home":cur);renderTutor();topOf();};
+  if(cur===null)renderHome();else renderStep();
+  const ac=$("aside.index [aria-current]",tv);if(ac&&getComputedStyle($("aside.index",tv)).display==="flex")$("aside.index",tv).scrollLeft=ac.offsetLeft-12;
+}
+function topOf(){const r=tv.getBoundingClientRect();if(r.top<0)scrollTo({top:scrollY+r.top-90});}
+function renderHome(){
+  const nx=L.findIndex((_,i)=>!done[i]),any=Object.keys(done).length;
+  $("#tMain").innerHTML=`<div class="player"><div class="phead"><span class="k">เริ่มที่นี่</span><h3>ติวเตอร์ ${C.title}</h3></div><div class="pbody">
+    <div class="tutorline"><div class="av" aria-hidden="true">✦</div><div class="bubble"><p>สวัสดีครับ ผมจะพาเรียน บท ${C.no} ทีละบทย่อย อ่านสรุปสั้น ๆ แล้วตอบคำถามเช็กความเข้าใจ${C.sub?` · หัวข้อ: ${C.sub}`:""}</p></div></div>
+    <div class="row"><button class="btn pri" type="button" id="tStart">${nx<0?"ทบทวนตั้งแต่บทย่อยแรก":"เริ่ม "+(nx+1)+". "+L[nx].t} →</button>${any?`<button class="btn" type="button" id="tReset">ล้างความคืบหน้า</button>`:""}</div>
+    <div class="chcards">${L.map((l,i)=>`<button type="button" data-c="${i}"><span class="n">${i+1}</span><b>${l.t}${l.star&&l.star.length?" ⭐":""}</b><span class="small muted">${done[i]?"ผ่านแล้ว":esc(slideOf(l))}</span><span class="bar"><i style="width:${done[i]?100:0}%"></i></span></button>`).join("")}</div>
+  </div></div>`;
+  $("#tStart").onclick=()=>{cur=nx<0?0:nx;si=0;ans={};ls.set(K+"les",cur);renderTutor();topOf();};
+  const r=$("#tReset");if(r)r.onclick=()=>{done={};saveDone();renderTutor();};
+  $(".chcards",tv).onclick=e=>{const b=e.target.closest("[data-c]");if(!b)return;cur=+b.dataset.c;si=0;ans={};ls.set(K+"les",cur);renderTutor();topOf();};
+}
+function renderStep(){
+  const l=L[cur],n=stepsOf(l);si=Math.min(si,n-1);
+  let body="";
+  if(si===0){
+    body=`<p class="meta">${esc(l.s||"")}</p>${l.fig?`<div class="fig">${l.fig}</div>`:""}<ul class="pts">${(l.pts||[]).map(p=>`<li>${p}</li>`).join("")}</ul>
+    ${l.an?`<div class="ana"><span class="ic" aria-hidden="true">💡</span><div><b>${l.an.t||"จำง่าย ๆ"}</b>${l.an.b}</div></div>`:""}
+    ${l.star&&l.star.length?`<div class="tip"><b>⭐ จุดที่อาจารย์บอกว่าออกสอบ</b><ul>${l.star.map(x=>`<li>${x}</li>`).join("")}</ul></div>`:""}`;
+  }else{
+    const qi=si-1,q=l.q[qi];
+    if(!ans[qi])ans[qi]={ord:shuffle(q.o.map((_,k)=>k)),pick:null};
+    const A=ans[qi];
+    body=`<div class="tutorline"><div class="av" aria-hidden="true">?</div><div class="bubble"><b>เช็กความเข้าใจ ${qi+1}/${l.q.length}</b><p>${q.q}</p></div></div>
+    <div class="opts">${A.ord.map((k,j)=>`<button type="button" data-o="${k}"${A.pick!=null?" disabled":""} class="${A.pick!=null?(k===q.a?"ok":k===A.pick?"ng":""):""}"><span class="L">${"กขคง"[j]||j+1}</span><span>${q.o[k]}</span></button>`).join("")}</div>
+    ${A.pick!=null?`<div class="why">${A.pick===q.a?"<b style='color:var(--ok)'>ถูกต้อง</b> · ":"<b style='color:var(--bad)'>ยังไม่ใช่</b> · "}${q.e}</div>`:""}`;
+  }
+  const last=si===n-1;
+  $("#tMain").innerHTML=`<div class="player"><div class="phead"><span class="k">บทย่อย ${cur+1} · ขั้น ${si+1}/${n}</span><h3>${l.t}</h3><div class="pbar"><i style="width:${(si+1)/n*100}%"></i></div></div>
+  <div class="pbody">${body}</div>
+  <div class="pfoot"><button class="btn" type="button" id="tPrev"${si===0&&cur===0?" disabled":""}>← ย้อน</button><button class="btn pri" type="button" id="tNext">${last?(cur===L.length-1?"ไปทำข้อสอบ →":"บทย่อยถัดไป →"):"ถัดไป →"}</button></div></div>`;
+  $$(".opts button",tv).forEach(b=>b.onclick=()=>{const qi=si-1;ans[qi].pick=+b.dataset.o;if(Object.keys(ans).length>=l.q.length&&Object.values(ans).every(a=>a.pick!=null)){done[cur]=1;saveDone();}renderTutor();});
+  $("#tPrev").onclick=()=>{if(si>0)si--;else if(cur>0){cur--;si=stepsOf(L[cur])-1;ans={};ls.set(K+"les",cur);}renderTutor();topOf();};
+  $("#tNext").onclick=()=>{if(!last){si++;renderTutor();topOf();return;}
+    if(!(l.q&&l.q.length)){done[cur]=1;saveDone();}
+    if(cur<L.length-1){cur++;si=0;ans={};ls.set(K+"les",cur);renderTutor();topOf();}else{renderTutor();mode("exam");scrollTo({top:0});}};
+  if(window.HLK_RUN)window.HLK_RUN($("#tMain"));
+}
+if(L.length)renderTutor();
+
+/* ---------- small helpers for chapter labs ---------- */
+window.AP={$,$$,esc,shuffle,
+  steps(host,list,draw){ /* list:[{t,b}] ; draw(i) updates the picture */
+    let i=0;
+    const say=document.createElement("div");say.className="say";say.setAttribute("aria-live","polite");say.innerHTML="<b></b><span></span>";
+    const ctl=document.createElement("div");ctl.className="row";ctl.style.marginTop="10px";
+    ctl.innerHTML=`<button type="button" class="btn" data-p>← ย้อน</button><div class="steps">${list.map((_,k)=>`<button type="button" data-k="${k}" aria-label="ขั้น ${k+1}">${k+1}</button>`).join("")}</div><button type="button" class="btn pri" data-n>ถัดไป →</button>`;
+    say.style.marginTop="12px";host.appendChild(say);host.appendChild(ctl);
+    const sb=$$(".steps button",ctl);
+    const go=k=>{i=Math.max(0,Math.min(list.length-1,k));say.querySelector("b").innerHTML=list[i].t;say.querySelector("span").innerHTML=list[i].b;sb.forEach((b,j)=>b.setAttribute("aria-current",String(j===i)));draw(i);};
+    ctl.querySelector("[data-p]").onclick=()=>go(i-1);ctl.querySelector("[data-n]").onclick=()=>go(i+1>=list.length?0:i+1);
+    sb.forEach(b=>b.onclick=()=>go(+b.dataset.k));go(0);return go;
+  },
+  classify(host,items,cats,note){ /* items:[{t,k,e}] cats:[{k,l}] — tap a category per item, instant check */
+    const box=document.createElement("div");box.className="clsf";box.style.cssText="display:grid;gap:8px";
+    let score=0,ans=0;
+    box.innerHTML=`<p class="muted" style="font-size:14.5px">${note||"เลือกหมวดให้แต่ละข้อ"} · <b data-sc>0/${items.length}</b></p>`+shuffle(items.map((it,i)=>({it,i}))).map(({it,i})=>`<div class="cq" data-i="${i}" style="padding:10px 12px"><p class="q" style="font-weight:500">${it.t}</p><div class="row" style="gap:6px">${cats.map(c=>`<button type="button" class="btn" style="min-height:38px;padding:6px 12px;font-size:14.5px" data-c="${c.k}">${c.l}</button>`).join("")}</div><p class="ex" hidden></p></div>`).join("");
+    host.appendChild(box);
+    $$(".cq",box).forEach((row)=>{const it=items[+row.dataset.i];
+      $$("button",row).forEach(b=>b.onclick=()=>{if(row.dataset.d)return;row.dataset.d=1;ans++;const ok=b.dataset.c===it.k;if(ok)score++;
+        $$("button",row).forEach(x=>{x.disabled=true;if(x.dataset.c===it.k){x.style.borderColor="var(--ok)";x.style.background="var(--ok-soft)"}else if(x===b){x.style.borderColor="var(--bad)";x.style.background="var(--bad-soft)"}});
+        const ex=$(".ex",row);if(it.e){ex.hidden=false;ex.innerHTML=it.e;}
+        $("[data-sc]",box).textContent=score+"/"+items.length;});});
+    return box;
+  },
+  seg(host,opts,on){ /* opts:[{k,l}] */
+    const s=document.createElement("div");s.className="seg";s.setAttribute("role","group");
+    s.innerHTML=opts.map((o,i)=>`<button type="button" data-k="${o.k}" aria-pressed="${i===0}">${o.l}</button>`).join("");
+    host.appendChild(s);
+    $$("button",s).forEach(b=>b.onclick=()=>{$$("button",s).forEach(x=>x.setAttribute("aria-pressed",String(x===b)));on(b.dataset.k);});
+    on(opts[0].k);return s;
+  }
+};
+/* initial mode */
+const m0=ls.get(K+"mode");
+mode(["lab","tutor","exam"].includes(m0)?m0:"lab");
+})();
+
+</script>
+<script>/* A&P build: SRC_FILE line + phone mode row. Shared Exam kit for Slide 07–13 · one layout for every chapter · modes: real / prac / ring (กริ๊ง)
+   XK.mount({host, id, title, bank:[{sec,q,o,a,e,s,t,fig,fixed}], accent, hide:[selectors]}) */
+(function(){
+"use strict";
+const CSS=`
+.xk{--a:#4A3591;--a2:color-mix(in srgb,var(--a) 10%,#fff);--a3:color-mix(in srgb,var(--a) 22%,#fff);--ink:#1f1b2e;--mut:#5f5a70;--line:#dcd8e4;--bg2:#f3f1f7;--ok:#1c8f61;--oks:#dcf2e7;--ng:#c9343a;--ngs:#fbe0e1;--wa:#b86e00;--was:#fdf0d9;
+  max-width:1040px;margin:0 auto;display:grid;gap:18px;color:var(--ink);font-family:inherit;padding-bottom:40px}
+.xk *{box-sizing:border-box}
+.xk h2,.xk h3{margin:0;line-height:1.25}
+.xk p{margin:0}
+.xk .xk-eb{font:600 11.5px/1.4 ui-monospace,Menlo,monospace;letter-spacing:.08em;text-transform:uppercase;color:var(--mut)}
+.xk .xk-h{font-size:clamp(19px,2.4vw,22px)!important;line-height:1.25!important;margin-top:2px!important;font-weight:700!important;letter-spacing:0!important;color:var(--ink)!important}
+.xk .xk-lede{color:var(--mut);max-width:72ch;margin-top:4px;line-height:1.5;font-size:13.5px}
+.xk .xk-head{display:flex;flex-wrap:wrap;align-items:center;gap:8px 14px}
+.xk .xk-stats{display:flex;flex-wrap:wrap;gap:6px}
+.xk .xk-stats div{background:var(--bg2);border-radius:999px;padding:4px 11px;display:inline-flex;align-items:baseline;gap:5px;white-space:nowrap}
+.xk .xk-stats b{display:inline;font-size:14.5px;line-height:1.4;font-variant-numeric:tabular-nums}
+.xk .xk-stats span{font-size:12.5px;line-height:1.4;color:var(--mut)}
+.xk .xk-card{background:#fff;border:1px solid var(--line);border-radius:18px;padding:18px 20px}
+.xk .xk-lab{font-weight:600;color:var(--mut);margin:4px 2px -8px;font-size:15px}
+.xk .xk-opts{display:grid;gap:12px}
+.xk .xk-o3{grid-template-columns:repeat(3,minmax(0,1fr))}
+.xk .xk-o2{grid-template-columns:repeat(2,minmax(0,1fr))}
+.xk .xk-rbar{height:5px;border-radius:3px;background:var(--bg2);overflow:hidden;flex-basis:100%;order:10}
+.xk.xk-ringmode .xk-pbar{display:none}
+.xk .xk-rbar i{display:block;height:100%;width:100%;background:var(--a);transform-origin:left center;transition:transform .25s linear,background .3s}
+.xk .xk-rbar i.xk-low{background:var(--ng)}
+.xk .xk-time.xk-rt{font-variant-numeric:tabular-nums;font-weight:700}
+.xk.xk-ringmode #xkNP,.xk.xk-ringmode #xkP,.xk.xk-ringmode #xkMapBtn{visibility:hidden}
+.xk.xk-ringmode .xk-pal,.xk.xk-ringmode .xk-scrim{display:none!important}
+.xk.xk-ringmode .xk-grid{grid-template-columns:minmax(0,1fr)!important}
+.xk.xk-flash #xkQ{animation:xkFlash .6s ease-out}
+@media (max-width:640px){.xk #xkS{grid-template-columns:repeat(3,minmax(0,1fr))!important}.xk #xkS .xk-pick,.xk #xkS .xk-pick[aria-pressed="true"]{padding:8px 5px!important;min-height:0;text-align:center;justify-items:center}.xk #xkS .xk-pick b{font-size:15px!important}.xk #xkS .xk-pick span{font-size:11px!important;line-height:1.35!important}}
+@keyframes xkFlash{0%{box-shadow:0 0 0 0 var(--a3)}35%{box-shadow:0 0 0 10px var(--a3)}100%{box-shadow:0 0 0 0 transparent}}
+.xk .xk-pick{all:unset;box-sizing:border-box;cursor:pointer;background:#fff;border:1.5px solid var(--line);border-radius:16px;padding:16px 20px;display:grid;gap:4px;align-content:start;transition:border-color .15s,background .15s,transform .12s,box-shadow .2s;min-height:84px}
+.xk .xk-pick:hover:not([aria-disabled="true"]){border-color:var(--a)}
+.xk .xk-pick:active:not([aria-disabled="true"]){transform:scale(.985)}
+.xk .xk-pick:focus-visible{outline:3px solid var(--a);outline-offset:2px}
+.xk .xk-pick[aria-pressed="true"]{border:2.5px solid var(--a);background:var(--a2);padding:15px 19px}
+.xk .xk-pick[aria-disabled="true"]{opacity:.45;cursor:not-allowed}
+.xk .xk-pick b{font-size:19px!important;line-height:1.25!important;font-weight:700!important;color:var(--ink)!important}
+.xk .xk-pick span{color:var(--mut)!important;font-size:14.5px!important;line-height:1.45!important}
+.xk .xk-pick .xk-ic{font-size:24px;line-height:1}
+.xk .xk-sum{display:flex;align-items:center;justify-content:space-between;gap:14px;flex-wrap:wrap}
+.xk .xk-sum b{font-size:19px}
+.xk .xk-sum span{display:block;color:var(--mut);font-size:14px;margin-top:2px}
+.xk .xk-btn,.xk-dlg .xk-btn{all:unset;box-sizing:border-box;cursor:pointer;display:inline-flex;align-items:center;justify-content:center;gap:8px;font-weight:600;font-size:15px;line-height:1.2;border-radius:12px;border:1.5px solid var(--line);background:#fff;color:var(--ink);padding:11px 16px;min-height:44px;text-align:center;transition:transform .12s,filter .15s,border-color .15s}
+.xk .xk-btn:hover{border-color:var(--a)}
+.xk .xk-btn:active{transform:scale(.96)}
+.xk .xk-btn:focus-visible{outline:3px solid var(--a);outline-offset:2px}
+.xk .xk-btn.xk-pri{background:var(--a);border-color:var(--a);color:#fff!important}
+.xk .xk-btn.xk-pri:hover{filter:brightness(1.1)}
+.xk .xk-btn.xk-lg{padding:14px 26px;font-size:17px;border-radius:14px}
+.xk .xk-btn.xk-dan{color:var(--ng);border-color:#efc3c5}
+.xk .xk-btn.xk-dan:hover{border-color:var(--ng);background:var(--ngs)}
+.xk .xk-btn[disabled]{opacity:.45;cursor:not-allowed}
+.xk .xk-row{display:flex;flex-wrap:wrap;gap:10px;align-items:center}
+.xk .xk-ty{display:inline-block;font-size:12px;font-weight:600;line-height:1.6;border-radius:999px;padding:0 9px;vertical-align:1px;white-space:nowrap}
+.xk .ty-rec{background:var(--bg2);color:var(--mut)}.xk .ty-ana{background:#e3edfb;color:#2a5aa8}.xk .ty-app{background:#e2f4ea;color:#1c7a4f}.xk .ty-mix{background:var(--a2);color:var(--a)}
+.xk .xk-resume{border-color:var(--wa);background:var(--was)}
+.xk .xk-bar{position:sticky;top:calc(env(safe-area-inset-top,0px) + 8px);z-index:30;display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;padding:10px 14px;border-radius:16px;background:#fff;border:1px solid var(--line);box-shadow:0 8px 22px -16px rgba(0,0,0,.45)}
+.xk .xk-time{font:700 20px/1 ui-monospace,Menlo,monospace;font-variant-numeric:tabular-nums}
+.xk .xk-time.xk-low{color:var(--ng)}
+.xk .xk-prog{font:600 13px ui-monospace,Menlo,monospace;color:var(--mut)}
+.xk .xk-grid{display:grid;grid-template-columns:minmax(0,1fr) 250px;gap:16px;align-items:start}
+.xk .xk-pal{position:sticky;top:calc(env(safe-area-inset-top,0px) + 88px)}
+.xk .xk-map{display:grid;grid-template-columns:repeat(6,1fr);gap:6px;margin-top:8px}
+.xk .xk-qm{all:unset;box-sizing:border-box;position:relative;cursor:pointer;border:1.5px solid var(--line);background:#fff;border-radius:9px;padding:7px 0;font:600 13px/1 ui-monospace,Menlo,monospace;text-align:center}
+.xk .xk-qm.xk-ans{background:var(--a2);border-color:var(--a)}
+.xk .xk-qm.xk-cur{outline:2.5px solid var(--a);outline-offset:1px}
+.xk .xk-qm.xk-ok{background:var(--oks);border-color:var(--ok)}.xk .xk-qm.xk-ng{background:var(--ngs);border-color:var(--ng)}
+.xk .xk-qm.xk-flag::after{content:"";position:absolute;top:3px;right:3px;width:7px;height:7px;border-radius:50%;background:var(--wa)}
+.xk .xk-meta{font:600 13px/1.5 ui-monospace,Menlo,monospace;color:var(--mut)}
+.xk .xk-q{font-size:19px;font-weight:600;line-height:1.55;margin:8px 0 14px;white-space:pre-line}
+.xk .xk-fig{background:var(--bg2);border-radius:14px;padding:10px;margin:6px 0 10px;overflow:auto}
+.xk .xk-fig svg{max-width:100%;height:auto;max-height:280px;display:block;margin:0 auto}
+.xk .xk-fig button{display:none!important}
+.xk .xk-ch{display:grid;gap:8px}
+.xk .xk-c{all:unset;box-sizing:border-box;cursor:pointer;display:grid;grid-template-columns:30px minmax(0,1fr);gap:10px;align-items:start;border:1.5px solid var(--line);background:#fff;border-radius:12px;padding:12px 14px;font-size:15.5px;line-height:1.5;transition:border-color .15s,background .15s}
+.xk .xk-c:hover:not([aria-disabled="true"]){border-color:var(--a)}
+.xk .xk-c:focus-visible{outline:3px solid var(--a);outline-offset:2px}
+.xk .xk-c .xk-L{font:700 14px/1.5 ui-monospace,Menlo,monospace;color:var(--mut)}
+.xk .xk-c.xk-sel{border-color:var(--a);background:var(--a2)}
+.xk .xk-c.xk-ok{border-color:var(--ok);background:var(--oks);animation:xkpop .45s}
+.xk .xk-c.xk-ng{border-color:var(--ng);background:var(--ngs);animation:xkshake .45s}
+.xk .xk-c.xk-miss{border-color:var(--ok);border-style:dashed}
+.xk .xk-c[aria-disabled="true"]{cursor:default}
+.xk .xk-fb{border-radius:12px;padding:10px 14px;font-size:15px;line-height:1.6;margin-top:10px}
+.xk .xk-fb.xk-ok{background:var(--oks)}.xk .xk-fb.xk-ng{background:var(--ngs)}
+.xk mark.xk-hl{background:rgba(255,212,59,.45);color:inherit;padding:0 .18em;border-radius:4px;box-decoration-break:clone;-webkit-box-decoration-break:clone;font-weight:600}
+.xk .xk-sref{font-size:.82em;color:#8a8697}
+.xk .xk-src{display:block;margin-top:6px;font:500 12px/1.45 system-ui,sans-serif;color:#8f8b9c;letter-spacing:.01em}
+.xk .xk-why{font-size:14.5px;background:var(--bg2);border-radius:10px;padding:9px 12px;line-height:1.6}
+.xk .xk-big{font-size:clamp(42px,9vw,58px);font-weight:700;line-height:1;font-variant-numeric:tabular-nums}
+.xk .xk-hrow{all:unset;box-sizing:border-box;cursor:pointer;padding:9px 10px;border-radius:12px;transition:background .15s}
+.xk .xk-hrow:hover,.xk .xk-hrow:focus-visible{background:var(--a2)}
+.xk .xk-hrow[aria-disabled="true"]{cursor:default;opacity:.55}
+.xk .xk-hrow span:first-child{font-size:13.5px;line-height:1.35}
+.xk .xk-hchip{all:unset;cursor:pointer;background:var(--a2);border-radius:999px;padding:4px 11px;display:inline-flex;align-items:baseline;gap:5px;white-space:nowrap;color:var(--ink)}
+.xk .xk-hchip b{font-size:14.5px;line-height:1.4;font-variant-numeric:tabular-nums}
+.xk .xk-hchip span{font-size:12.5px;line-height:1.4;color:var(--a)}
+.xk .xk-hchip:focus-visible{outline:2px solid var(--a);outline-offset:2px}
+@media (max-width:640px){.xk .xk-hchip{padding:2px 8px}.xk .xk-hchip b{font-size:12.5px}.xk .xk-hchip span{font-size:11.5px}}
+.xk .xk-chrow{display:grid;grid-template-columns:minmax(110px,38%) 1fr 54px;gap:10px;align-items:center;font-size:14px}
+.xk .xk-chrow i{display:block;height:8px;border-radius:4px;background:var(--a)}
+.xk .xk-chrow .xk-bar2{height:8px;background:var(--bg2);border-radius:4px;overflow:hidden}
+.xk .xk-chrow span:last-child{font:600 13px ui-monospace,Menlo,monospace;text-align:right}
+.xk .xk-rv{display:grid;gap:10px}
+.xk .xk-rv details{border:1px solid var(--line);border-radius:14px;background:#fff}
+.xk .xk-rv summary{display:grid;grid-template-columns:34px minmax(0,1fr);gap:10px;align-items:start;padding:12px 14px;cursor:pointer;list-style:none;font-size:15px;line-height:1.5}
+.xk .xk-rv summary::-webkit-details-marker{display:none}
+.xk .xk-mk{font:700 13px/1.6 ui-monospace,Menlo,monospace;text-align:center;border-radius:7px}
+.xk .xk-mk.xk-ok{background:var(--oks);color:var(--ok)}.xk .xk-mk.xk-ng{background:var(--ngs);color:var(--ng)}.xk .xk-mk.xk-na{background:var(--was);color:var(--wa)}
+.xk .xk-rvb{padding:0 14px 14px;display:grid;gap:6px}
+.xk .xk-seg{display:inline-flex;gap:3px;padding:3px;border-radius:12px;background:var(--bg2);border:1px solid var(--line);flex-wrap:wrap}
+.xk .xk-seg button{all:unset;cursor:pointer;border-radius:9px;padding:8px 12px;font-weight:600;font-size:14px;color:var(--mut)}
+.xk .xk-seg button[aria-pressed="true"]{background:#fff;color:var(--a);box-shadow:0 1px 3px rgba(0,0,0,.12)}
+.xk-dlg{position:fixed;inset:0;z-index:9999;background:rgba(20,14,35,.45);display:grid;place-items:center;padding:20px}
+.xk-dlg .xk-card{max-width:440px;width:100%;display:grid;gap:12px;box-shadow:0 20px 50px -20px rgba(0,0,0,.5);animation:xkin .3s both}
+.xk-dlg h3{font-size:19px}
+.xk-dlg p{color:#5f5a70;line-height:1.6}
+.xk .xk-in{animation:xkin .4s cubic-bezier(.2,.7,.2,1) both}
+@keyframes xkin{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:none}}
+@keyframes xkpop{0%{transform:scale(1)}40%{transform:scale(1.03)}100%{transform:scale(1)}}
+@keyframes xkshake{0%,100%{transform:translateX(0)}25%{transform:translateX(-6px)}50%{transform:translateX(6px)}75%{transform:translateX(-3px)}}
+html.calm .xk *,html.calm .xk-dlg *{animation:none!important;transition:none!important}
+.xk-host>:not(.xk):not(.xk-keep){display:none!important}
+.xk-host{transform:none!important;filter:none!important;will-change:auto!important;animation:none!important}
+.xk .xk-nav,.xk .xk-scrim,.xk .xk-palx,.xk .xk-tx-s,.xk .xk-mprog{display:none}
+.xk .xk-pbar{height:4px;border-radius:2px;background:var(--bg2);overflow:hidden;flex-basis:100%;order:9}
+.xk .xk-pbar i{display:block;height:100%;width:0;background:var(--a);transition:width .25s}
+.xk .xk-gostick{display:none}
+.xk.xk-setup{padding-top:12px}
+@media (max-width:860px){
+  .xk.xk-running{padding-bottom:calc(88px + env(safe-area-inset-bottom,0px))}
+  .xk .xk-nav{display:grid;grid-template-columns:1fr auto 1fr;gap:8px;position:fixed;left:0;right:0;bottom:0;z-index:40;padding:10px max(12px,env(safe-area-inset-left)) calc(10px + env(safe-area-inset-bottom,0px));background:rgba(255,255,255,.96);-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px);border-top:1px solid var(--line);box-shadow:0 -8px 20px -16px rgba(0,0,0,.4)}
+  .xk .xk-nav .xk-btn{min-height:50px;font-size:16px;border-radius:14px}
+  .xk .xk-nav #xkMapBtn{font:700 15px/1 ui-monospace,Menlo,monospace;min-width:96px;background:var(--bg2)}
+  .xk .xk-qnav{display:none!important}
+  .xk .xk-pal{position:fixed!important;left:0;right:0;bottom:0;top:auto!important;z-index:60;transform:translateY(105%);transition:transform .28s cubic-bezier(.2,.7,.2,1);max-height:72vh;overflow:auto;padding:0}
+  .xk .xk-pal.xk-open{transform:none}
+  .xk .xk-pal>.xk-card{border-radius:20px 20px 0 0;padding:16px max(16px,env(safe-area-inset-left)) calc(18px + env(safe-area-inset-bottom,0px));box-shadow:0 -12px 30px -12px rgba(0,0,0,.35)}
+  .xk .xk-palx{display:inline-flex;min-height:38px;padding:6px 14px;float:right;margin:-6px -4px 0 8px}
+  .xk .xk-map{grid-template-columns:repeat(auto-fill,minmax(46px,1fr));gap:8px;clear:both;margin-top:12px}
+  .xk .xk-qm{padding:13px 0;font-size:15px;border-radius:11px}
+  .xk .xk-scrim{position:fixed;inset:0;z-index:55;background:rgba(20,14,35,.38)}
+  .xk .xk-scrim.xk-open{display:block}
+  .xk .xk-gostick{display:flex;position:fixed;left:0;right:0;bottom:0;z-index:40;align-items:center;gap:12px;padding:10px max(14px,env(safe-area-inset-left)) calc(10px + env(safe-area-inset-bottom,0px));background:rgba(255,255,255,.96);-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px);border-top:1px solid var(--line);box-shadow:0 -8px 20px -16px rgba(0,0,0,.4)}
+  .xk .xk-gostick div{flex:1;min-width:0;font-size:15px;line-height:1.35;font-weight:600}
+  .xk .xk-gostick div span{display:block;font-weight:500;color:var(--mut);font-size:13px}
+  .xk .xk-gostick .xk-btn{min-height:50px;font-size:17px;padding:10px 20px;border-radius:14px;flex:none}
+  .xk.xk-setup{padding-bottom:calc(96px + env(safe-area-inset-bottom,0px))}
+  .xk.xk-setup .xk-sum:not(.xk-resume){display:none}
+}
+@media (max-width:640px){
+  .xk{gap:12px;padding-left:max(12px,env(safe-area-inset-left));padding-right:max(12px,env(safe-area-inset-right))}
+  .xk .xk-h{font-size:19px!important}
+  .xk .xk-lede{display:none}
+  .xk .xk-stats div{padding:3px 9px}
+  .xk .xk-stats b{font-size:13.5px}.xk .xk-stats span{font-size:12px}
+  .xk .xk-lab{font-size:14px;margin:2px 2px -4px}
+  .xk .xk-opts{gap:8px}
+  .xk #xkT .xk-pick{grid-template-columns:30px 1fr;column-gap:10px;row-gap:2px;padding:11px 14px;min-height:0}
+  .xk #xkT .xk-pick[aria-pressed="true"]{padding:10px 13px}
+  .xk #xkT .xk-pick .xk-ic{grid-row:span 2;align-self:center;font-size:24px}
+  .xk #xkT .xk-pick b{font-size:17px!important}
+  .xk #xkT .xk-pick span:not(.xk-ic){font-size:13px!important}
+  .xk #xkN{grid-template-columns:repeat(3,minmax(0,1fr))!important}
+  .xk #xkM{grid-template-columns:repeat(3,minmax(0,1fr))!important}
+  .xk #xkN .xk-pick,.xk #xkM .xk-pick{padding:10px 8px;min-height:0;text-align:center;justify-items:center}
+  .xk #xkN .xk-pick[aria-pressed="true"],.xk #xkM .xk-pick[aria-pressed="true"]{padding:9px 7px}
+  .xk #xkN .xk-pick b,.xk #xkM .xk-pick b{font-size:17px!important}
+  .xk #xkN .xk-pick span,.xk #xkM .xk-pick span{font-size:11.5px!important;line-height:1.35!important}
+  .xk .xk-bar{gap:8px;padding:8px 10px;border-radius:0 0 14px 14px;border-top:0;top:0}
+  .xk .xk-bar>.xk-row:first-child{display:none}
+  .xk .xk-bar>.xk-row:last-child{display:flex!important;flex-wrap:nowrap;width:100%;gap:6px}
+  .xk .xk-bar .xk-btn{padding:8px 10px!important;min-height:42px;font-size:15px}
+  .xk .xk-bar .xk-time{order:2;margin:0 auto 0 4px;font-size:18px}
+  .xk .xk-bar .xk-mprog{display:block;order:2;margin:0 auto 0 4px;font:700 15px ui-monospace,Menlo,monospace;color:var(--mut)}
+  .xk .xk-bar .xk-time~.xk-mprog{display:none}
+  .xk .xk-bar #xkCancel{order:1}.xk .xk-bar #xkFlag{order:3}.xk .xk-bar #xkSend{order:4;min-width:68px}
+  .xk .xk-tx-l{display:none}.xk .xk-tx-s{display:inline}
+  .xk .xk-card{padding:14px 14px;border-radius:16px}
+  .xk .xk-q{font-size:17.5px;margin:6px 0 12px}
+  .xk .xk-c{padding:12px 12px;grid-template-columns:24px minmax(0,1fr);gap:8px;font-size:15.5px;min-height:52px;align-items:center}
+}
+@media (max-width:860px){.xk .xk-grid{grid-template-columns:1fr}.xk .xk-pal{position:static}.xk .xk-map{grid-template-columns:repeat(10,1fr)}}
+@media (max-width:600px){
+  .xk .xk-o3,.xk .xk-o2{grid-template-columns:1fr}.xk .xk-pick{min-height:0;padding:13px 16px}.xk .xk-pick[aria-pressed="true"]{padding:12px 15px}.xk .xk-pick b{font-size:19px}
+  .xk .xk-map{grid-template-columns:repeat(8,1fr)}
+  .xk .xk-sum .xk-btn{width:100%}
+}
+@media (max-width:640px){
+  .xk{gap:9px!important}
+  .xk.xk-setup{padding-top:8px;padding-bottom:calc(72px + env(safe-area-inset-bottom,0px))}
+  .xk.xk-setup .xk-hist{display:none}
+  .xk .xk-h{font-size:17px!important}
+  .xk .xk-head{gap:6px 10px}
+  .xk .xk-stats{gap:5px}.xk .xk-stats div{padding:2px 8px}.xk .xk-stats b{font-size:12.5px}.xk .xk-stats span{font-size:11.5px}
+  .xk .xk-lab{font-size:12.5px;margin:0 2px -4px}
+  .xk .xk-opts{gap:6px}
+  .xk #xkT{grid-template-columns:repeat(3,minmax(0,1fr))!important}
+  .xk #xkT .xk-pick,.xk #xkT .xk-pick[aria-pressed="true"]{grid-template-columns:1fr!important;justify-items:center;text-align:center;padding:9px 5px!important;row-gap:2px}
+  .xk #xkT .xk-pick .xk-ic{grid-row:auto!important;font-size:19px}
+  .xk #xkT .xk-pick b{font-size:13.5px!important;line-height:1.3!important}
+  .xk #xkT .xk-pick span:not(.xk-ic){font-size:11px!important;line-height:1.3!important}
+  .xk #xkN .xk-pick,.xk #xkM .xk-pick,.xk #xkN .xk-pick[aria-pressed="true"],.xk #xkM .xk-pick[aria-pressed="true"]{padding:8px 5px!important}
+  .xk #xkN .xk-pick b,.xk #xkM .xk-pick b{font-size:15px!important}
+  .xk #xkN .xk-pick span,.xk #xkM .xk-pick span{font-size:11px!important}
+  .xk .xk-gostick{padding-top:8px;padding-bottom:calc(8px + env(safe-area-inset-bottom,0px))}
+  .xk .xk-gostick .xk-btn{min-height:44px;font-size:16px}
+  .xk .xk-gostick div{font-size:14px}
+  .xk.xk-running{padding-bottom:calc(66px + env(safe-area-inset-bottom,0px))}
+  .xk .xk-bar{padding:6px 8px}
+  .xk .xk-bar .xk-btn{min-height:38px;padding:6px 9px!important;font-size:14px}
+  .xk .xk-card{padding:12px}
+  .xk .xk-q{font-size:16px;margin:4px 0 10px;line-height:1.5}
+  .xk .xk-c{min-height:44px;padding:9px 11px;font-size:14.5px}
+  .xk .xk-opts2,.xk #xkQ .xk-opts{gap:6px}
+  .xk .xk-nav{padding-top:7px;padding-bottom:calc(7px + env(safe-area-inset-bottom,0px))}
+  .xk .xk-nav .xk-btn{min-height:44px;font-size:15px}
+  .xk .xk-why,.xk .xk-fb{font-size:14px}
+}
+`;
+const TY={rec:"ความจำ",ana:"วิเคราะห์",app:"ประยุกต์",mix:"ผสม"};
+const LET=["ก","ข","ค","ง","จ","ฉ"];
+const shuffle=a=>{a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]];}return a;};
+const fmt=s=>{s=Math.max(0,Math.ceil(s));return `${Math.floor(s/60)}:${String(s%60).padStart(2,"0")}`;};
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const st={get(k,d){try{const v=localStorage.getItem(k);return v?JSON.parse(v):d;}catch(e){return d;}},set(k,v){try{localStorage.setItem(k,JSON.stringify(v));}catch(e){}}};
+const tyOf=q=>q.t||"rec";
+const isMulti=q=>Array.isArray(q.a);
+const SRC=q=>q.s?`<span class="xk-src">ความรู้มาตรฐาน · ${window.SRC_FILE&&!String(q.s).includes(window.SRC_FILE)?esc(window.SRC_FILE)+" · ":""}${esc(q.s)}${q.sr?` (ทั้งหัวข้อ ${esc(q.sec)})`:""}</span>`:"";
+const same=(x,y)=>Array.isArray(x)&&Array.isArray(y)?x.length===y.length&&x.every(v=>y.includes(v)):x===y;
+function injectCSS(){if(document.getElementById("xk-css"))return;const s=document.createElement("style");s.id="xk-css";s.textContent=CSS;document.head.appendChild(s);}
+
+let AC=null;
+function audioOn(){try{AC=AC||new (window.AudioContext||window.webkitAudioContext)();if(AC.state==="suspended")AC.resume();}catch(e){}}
+function bell(){try{audioOn();if(!AC)return;const t=AC.currentTime;
+  [0,.24].forEach(d=>[[1318,.55],[1976,.28],[2637,.16],[3951,.08]].forEach(([f,g])=>{const o=AC.createOscillator(),v=AC.createGain();o.type="sine";o.frequency.value=f;
+    v.gain.setValueAtTime(0,t+d);v.gain.linearRampToValueAtTime(g*.7,t+d+.006);v.gain.exponentialRampToValueAtTime(.0001,t+d+1.1);o.connect(v);v.connect(AC.destination);o.start(t+d);o.stop(t+d+1.2);}));}catch(e){}}
+function mount(opt){
+  injectCSS();
+  const host=typeof opt.host==="string"?document.querySelector(opt.host):opt.host;
+  if(!host)return;
+  XK._ch=String(opt.id||"").replace(/^s/,"");const B=opt.bank,K="xk-"+opt.id+"-",SEC=[...new Set(B.map(q=>q.sec))];
+  const root=document.createElement("div");root.className="xk";if(opt.accent)root.style.setProperty("--a",opt.accent);
+  host.classList.add("xk-host");host.appendChild(root);
+  new MutationObserver(()=>{if(root.parentNode!==host)host.appendChild(root);}).observe(host,{childList:true});
+  let E=null,tick=null,cfg=Object.assign({type:"mix",n:30,mode:"real",sec:45},st.get(K+"cfg",{}));if(![30,45,60].includes(cfg.sec))cfg.sec=45;
+  const $=s=>root.querySelector(s),$$=s=>[...root.querySelectorAll(s)];
+  const per=t=>t==="mix"||t==="rec"?60:90;
+  const MN={real:"สอบจริง",prac:"ฝึกทำ",ring:"กริ๊ง"};
+  const mlbl=(c,mins)=>c.mode==="real"?"สอบจริง · "+mins+" นาที":c.mode==="ring"?"กริ๊ง · ข้อละ "+(c.sec||45)+" วินาที":"ฝึกทำ · ไม่จับเวลา";
+  const secOf=()=>((E&&E.cfg&&E.cfg.sec)||45)*1000;
+  const poolOf=t=>B.map((q,i)=>i).filter(i=>t==="mix"||tyOf(B[i])===t);
+  const cnt=t=>B.filter(q=>tyOf(q)===t).length;
+  const hidden=[];
+  function lock(on){
+    document.body.classList.toggle("xk-lock",on);
+    if(on){(opt.hide||[]).forEach(sel=>document.querySelectorAll(sel).forEach(el=>{if(!hidden.some(h=>h.el===el)){hidden.push({el,d:el.style.display});el.style.display="none";}}));}
+    else{hidden.splice(0).forEach(h=>h.el.style.display=h.d);}
+    if(opt.onLock)opt.onLock(on);
+  }
+  function top(){const r=root.getBoundingClientRect();if(r.top<0||r.top>innerHeight)window.scrollTo({top:Math.max(0,scrollY+r.top-16)});}
+  function dialog(t,b,acts){
+    const d=document.createElement("div");d.className="xk-dlg";d.innerHTML=`<div class="xk-card" role="dialog" aria-modal="true"><h3>${esc(t)}</h3><p>${esc(b)}</p><div class="xk-row">${acts.map((a,i)=>`<button type="button" class="xk-btn ${a.cls||""}" data-i="${i}">${esc(a.l)}</button>`).join("")}</div></div>`;
+    d.style.setProperty("--a",opt.accent||"#4A3591");
+    d.addEventListener("click",e=>{const x=e.target.closest("[data-i]");if(!x)return;d.remove();const f=acts[+x.dataset.i].f;f&&f();});
+    (document.querySelector(".xk-dlg-root")||document.body).appendChild(d);
+    // style buttons inside dialog using kit look
+    d.classList.add("xk");d.style.maxWidth="none";d.style.margin="0";d.style.padding="20px";
+    setTimeout(()=>{const p=d.querySelector(".xk-btn");if(p)p.focus();},30);
+  }
+
+  /* ---------------- setup ---------------- */
+  function setup(){
+    lock(false);root.classList.add("xk-setup");root.classList.remove("xk-running","xk-ringmode");
+    const hist=st.get(K+"hist",[]),best=hist.length?Math.max(...hist.map(h=>h.p)):null;
+    const saved=st.get(K+"run",null),resumable=saved&&!saved.done&&(!saved.end||saved.end>Date.now());
+    const pool=poolOf(cfg.type).length;
+    if(cfg.n!==0&&cfg.n>pool)cfg.n=0;
+    const n=cfg.n?Math.min(cfg.n,pool):pool,mins=Math.round(n*per(cfg.type)/60);
+    root.innerHTML=`<div class="xk-in xk-head"><h2 class="xk-h">ข้อสอบ ${esc(opt.title)}</h2><div class="xk-stats"><div><b>${B.length}</b><span>ข้อ</span></div><div><span>สูงสุด</span><b>${best==null?"–":best+"%"}</b></div><button type="button" class="xk-hchip" id="xkHistC"><span>ทำแล้ว</span><b>${hist.length}</b><span>ครั้ง ›</span></button></div></div>
+    ${resumable?`<div class="xk-card xk-resume xk-sum"><div><b>มีข้อสอบที่ทำค้างไว้</b><span>${saved.qs.length} ข้อ · ${TY[saved.cfg.type]} · ตอบแล้ว ${Object.keys(saved.ans).length} ข้อ</span></div><div class="xk-row"><button type="button" class="xk-btn" id="xkDrop">ทิ้งชุดนี้</button><button type="button" class="xk-btn xk-pri" id="xkResume">ทำต่อ →</button></div></div>`:""}
+    <p class="xk-lab">ประเภทข้อสอบ</p>
+    <div class="xk-opts xk-o3" id="xkT">
+      <button type="button" class="xk-pick" data-t="mix" aria-pressed="${cfg.type==="mix"}"><span class="xk-ic">🎲</span><b>สุ่มข้อสอบชุดใหม่</b><span>ผสมทุกแบบ · ${B.length} ข้อ</span></button>
+      <button type="button" class="xk-pick" data-t="ana" aria-pressed="${cfg.type==="ana"}" ${cnt("ana")?"":'aria-disabled="true"'}><span class="xk-ic">🔍</span><b>ข้อสอบวิเคราะห์</b><span>คำนวณ ตีความ · ${cnt("ana")} ข้อ</span></button>
+      <button type="button" class="xk-pick" data-t="app" aria-pressed="${cfg.type==="app"}" ${cnt("app")?"":'aria-disabled="true"'}><span class="xk-ic">💊</span><b>ข้อสอบประยุกต์</b><span>สถานการณ์จริง ยา · ${cnt("app")} ข้อ</span></button>
+    </div>
+    <p class="xk-lab">จำนวนข้อ</p>
+    <div class="xk-opts xk-o3" id="xkN">
+      ${[[15,"15 ข้อ","ราว "+Math.round(15*per(cfg.type)/60)+" นาที"],[30,"30 ข้อ","ราว "+Math.round(30*per(cfg.type)/60)+" นาที"],[0,"ชุดเต็ม",`${pool} ข้อ`]].map(([v,b,s])=>{const dis=v&&v>=pool;return `<button type="button" class="xk-pick" data-n="${v}" aria-pressed="${cfg.n===v}" ${dis?'aria-disabled="true"':""}><b>${b}</b><span>${dis?`มี ${pool} ข้อ`:s}</span></button>`;}).join("")}
+    </div>
+    <p class="xk-lab">โหมด</p>
+    <div class="xk-opts xk-o3" id="xkM">
+      <button type="button" class="xk-pick" data-m="real" aria-pressed="${cfg.mode==="real"}"><b>สอบจริง</b><span>จับเวลา · เฉลยหลังส่ง</span></button>
+      <button type="button" class="xk-pick" data-m="prac" aria-pressed="${cfg.mode==="prac"}"><b>ฝึกทำ</b><span>เฉลยทันที</span></button>
+      <button type="button" class="xk-pick" data-m="ring" aria-pressed="${cfg.mode==="ring"}"><b>กริ๊ง</b><span>หมดเวลาข้ามเอง · ย้อนไม่ได้</span></button>
+    </div>
+    ${cfg.mode==="ring"?`<p class="xk-lab">เวลาต่อข้อ</p>
+    <div class="xk-opts xk-o3" id="xkS">${[[30,"ฝึกความเร็ว"],[45,"แนะนำ"],[60,"ข้อยาว · คำนวณ"]].map(([v,t])=>`<button type="button" class="xk-pick" data-s="${v}" aria-pressed="${cfg.sec===v}"><b>${v} วินาที</b><span>${t}</span></button>`).join("")}</div>
+    <div class="xk-row"><button type="button" class="xk-btn" id="xkBellT">🔔 ทดลองเสียงกริ๊ง</button><span style="font-size:12.5px;color:var(--mut)">iPhone ต้องปิดโหมดเงียบจึงจะได้ยิน</span></div>`:""}
+    <div class="xk-card xk-sum"><div><b>${n} ข้อ · ${TY[cfg.type]==="ผสม"?"ผสมทุกแบบ":TY[cfg.type]} · ${mlbl(cfg,mins)}</b></div><button type="button" class="xk-btn xk-pri xk-lg" id="xkGo">เริ่มสอบ →</button></div>
+    <div class="xk-gostick"><div>${n} ข้อ · ${TY[cfg.type]==="ผสม"?"ผสมทุกแบบ":TY[cfg.type]}<span>${mlbl(cfg,mins)}</span></div><button type="button" class="xk-btn xk-pri" id="xkGo2">เริ่มสอบ →</button></div>
+    ${hist.length?`<div class="xk-card xk-hist" style="display:grid;gap:4px"><div class="xk-row" style="justify-content:space-between"><b>ประวัติการสอบ</b><button type="button" class="xk-btn" id="xkHistAll">ดูทั้งหมด ${hist.length} ครั้ง →</button></div><div id="xkHL" style="display:grid;gap:4px">${hist.slice(0,5).map(histRow).join("")}</div><p style="font-size:12.5px;color:var(--mut)">แตะแถวเพื่อดูคำตอบและเฉลยทุกข้อ</p></div>`:""}`;
+    const pick=(id,key,attr,num)=>$(id).addEventListener("click",e=>{const b=e.target.closest(`[data-${attr}]`);if(!b||b.getAttribute("aria-disabled")==="true")return;cfg[key]=num?+b.dataset[attr]:b.dataset[attr];if(key==="type"){const p=poolOf(cfg.type).length;if(cfg.n&&cfg.n>=p)cfg.n=0;}st.set(K+"cfg",cfg);const sc=scEl(),y=sc.scrollTop;setup();sc.scrollTop=y;});
+    pick("#xkT","type","t",false);pick("#xkN","n","n",true);pick("#xkM","mode","m",false);if($("#xkS"))pick("#xkS","sec","s",true);if($("#xkBellT"))$("#xkBellT").onclick=bell;
+    $("#xkGo").onclick=$("#xkGo2").onclick=()=>{if(cfg.mode==="ring")audioOn();start(Object.assign({},cfg));};
+    $("#xkHistC").onclick=histList;if($("#xkHistAll"))$("#xkHistAll").onclick=histList;if($("#xkHL"))$("#xkHL").onclick=e=>{const b=e.target.closest("[data-h]");if(b)openHist(+b.dataset.h);};
+    if(resumable){$("#xkResume").onclick=()=>{E=saved;run();};$("#xkDrop").onclick=()=>{if(saved.seenBefore)st.set(K+"seen",saved.seenBefore);st.set(K+"run",null);setup();};}
+  }
+
+  /* ---------------- start / run ---------------- */
+  function start(c){
+    const all=poolOf(c.type);if(!all.length)return setup();
+    const n=c.n?Math.min(c.n,all.length):all.length;
+    const seen=st.get(K+"seen",[]);
+    const unseen=shuffle(all.filter(i=>!seen.includes(i)));
+    const old=all.filter(i=>seen.includes(i)).sort((x,y)=>seen.indexOf(y)-seen.indexOf(x));
+    const pick=shuffle(unseen.concat(old).slice(0,n));
+    st.set(K+"seen",pick.concat(seen.filter(i=>!pick.includes(i))).slice(0,B.length));
+    E={qs:pick.map(i=>{const q=B[i],k=q.o.map((_,j)=>j);return {i,ord:q.fixed?k:shuffle(k)};}),ans:{},chk:{},flag:{},cur:0,
+       end:c.mode==="real"?Date.now()+pick.length*per(c.type)*1000:0,ring:c.mode==="ring",qEnd:c.mode==="ring"?Date.now()+(c.sec||45)*1000:0,done:false,cfg:c,seenBefore:seen};
+    save();run();
+  }
+  function save(){st.set(K+"run",E);}
+  function run(){
+    lock(true);
+    const c=E.cfg;
+    root.innerHTML=`<div class="xk-bar"><div class="xk-row"><b>Exam · ${esc(opt.title)}</b><span class="xk-ty ty-${c.type}">${TY[c.type]==="ผสม"?"ผสมทุกแบบ":TY[c.type]}</span><span class="xk-ty ty-rec">${MN[c.mode]||"สอบจริง"}</span><span class="xk-prog" id="xkProg"></span></div>
+      <div class="xk-row">${E.end?`<span class="xk-time" id="xkTime">⏱ ${fmt((E.end-Date.now())/1000)}</span>`:""}${E.ring?`<span class="xk-time xk-rt" id="xkRT">🔔 ${fmt(Math.max(0,(E.qEnd-Date.now())/1000))}</span>`:""}<span class="xk-mprog" id="xkMProg"></span><button type="button" class="xk-btn xk-dan" id="xkCancel" aria-label="ยกเลิกสอบ"><span class="xk-tx-l">ยกเลิกสอบ</span><span class="xk-tx-s">✕ ยกเลิก</span></button><button type="button" class="xk-btn" id="xkFlag"></button><button type="button" class="xk-btn xk-pri" id="xkSend"><span class="xk-tx-l">${c.mode!=="prac"?"ส่งคำตอบ":"จบการฝึก"}</span><span class="xk-tx-s">${c.mode!=="prac"?"ส่ง":"จบ"}</span></button></div><div class="xk-pbar"><i id="xkPB"></i></div>${E.ring?'<div class="xk-rbar"><i id="xkRB"></i></div>':""}</div>
+      <div class="xk-grid"><div class="xk-card" id="xkQ"></div><div class="xk-scrim" id="xkScrim"></div><div class="xk-pal" id="xkPal"><div class="xk-card"><button type="button" class="xk-btn xk-palx" id="xkPalX">ปิด</button><b style="font-size:14px">แผนที่ข้อสอบ</b><div class="xk-map" id="xkMap"></div><p style="font-size:12.5px;color:var(--mut);margin-top:8px;line-height:1.5">สีเข้ม = ตอบแล้ว · จุดส้ม = ธง</p></div></div></div>
+      <div class="xk-nav"><button type="button" class="xk-btn" id="xkNP">← ก่อน</button><button type="button" class="xk-btn" id="xkMapBtn" aria-label="เปิดแผนที่ข้อสอบ"></button><button type="button" class="xk-btn" id="xkNX">ถัดไป →</button></div>`;
+    root.classList.add("xk-running");root.classList.remove("xk-setup");root.classList.toggle("xk-ringmode",!!E.ring);
+    const pal=$("#xkPal"),scrim=$("#xkScrim"),sheet=on=>{pal.classList.toggle("xk-open",on);scrim.classList.toggle("xk-open",on);};
+    $("#xkMapBtn").onclick=()=>sheet(!pal.classList.contains("xk-open"));scrim.onclick=$("#xkPalX").onclick=()=>sheet(false);
+    $("#xkNP").onclick=()=>go(-1);$("#xkNX").onclick=()=>go(1);
+    let sx=0,sy=0,st0=0;
+    $("#xkQ").addEventListener("touchstart",e=>{const t=e.touches[0];sx=t.clientX;sy=t.clientY;st0=Date.now();},{passive:true});
+    $("#xkQ").addEventListener("touchend",e=>{const t=e.changedTouches[0],dx=t.clientX-sx,dy=t.clientY-sy;if(Date.now()-st0<700&&Math.abs(dx)>70&&Math.abs(dx)>Math.abs(dy)*1.8){if(e.target.closest(".xk-fig"))return;go(dx<0?1:-1);}},{passive:true});
+    $("#xkFlag").onclick=()=>{E.flag[E.cur]=!E.flag[E.cur];save();paint();};
+    $("#xkSend").onclick=confirmSend;$("#xkCancel").onclick=confirmCancel;
+    $("#xkMap").onclick=e=>{const b=e.target.closest("[data-q]");if(b&&!E.ring){E.cur=+b.dataset.q;save();paint();$("#xkPal").classList.remove("xk-open");$("#xkScrim").classList.remove("xk-open");toQ();}};
+    clearInterval(tick);
+    if(E.ring)tick=setInterval(ringTick,250);
+    else if(E.end)tick=setInterval(()=>{const t=$("#xkTime");if(!t){clearInterval(tick);return;}const left=(E.end-Date.now())/1000;t.textContent="⏱ "+fmt(left);t.classList.toggle("xk-low",left<60);if(left<=0){clearInterval(tick);finish(true);}},500);
+    paint();{const r=root.getBoundingClientRect(),sc=scEl();sc.scrollBy({top:r.top-8});}
+  }
+  function scEl(){let e=root.parentElement;while(e&&e!==document.body&&e!==document.documentElement){const o=getComputedStyle(e).overflowY;if((o==="auto"||o==="scroll"||o==="overlay")&&e.scrollHeight>e.clientHeight+2)return e;e=e.parentElement;}return document.scrollingElement||document.documentElement;}
+  function scBy(dy){if(Math.abs(dy)<2)return;scEl().scrollBy({top:dy,behavior:document.documentElement.classList.contains("calm")?"auto":"smooth"});}
+  function toQ(){const q=$("#xkQ"),bar=$(".xk-bar");if(!q)return;const off=(bar?bar.getBoundingClientRect().height:0)+22,r=q.getBoundingClientRect();if(r.top<off||r.top>innerHeight*.5)scBy(r.top-off);}
+  function go(d){if(E.ring&&d<0)return;const k=E.cur+d;if(k<0||k>=E.qs.length)return;E.cur=k;if(E.ring)E.qEnd=Date.now()+secOf();save();paint();toQ();if(E.ring)ringTick();}
+  function ringTick(){
+    if(!E||E.done||!E.ring)return;
+    const left=(E.qEnd-Date.now())/1000,t=$("#xkRT"),b=$("#xkRB");
+    if(!t){clearInterval(tick);return;}
+    t.textContent="🔔 "+fmt(Math.max(0,left));t.classList.toggle("xk-low",left<10);
+    if(b){b.style.transform="scaleX("+Math.max(0,Math.min(1,left*1000/secOf()))+")";b.classList.toggle("xk-low",left<10);}
+    if(left<=0){
+      bell();root.classList.remove("xk-flash");void root.offsetWidth;root.classList.add("xk-flash");
+      const d=document.querySelector(".xk-dlg");if(d)d.remove();
+      if(E.cur>=E.qs.length-1){clearInterval(tick);finish(true);return;}
+      E.cur++;E.qEnd=Date.now()+secOf();save();paint();toQ();
+    }
+  }
+  function answered(k){const a=E.ans[k];return a!=null&&(!Array.isArray(a)||a.length>0);}
+  function paint(){
+    const it=E.qs[E.cur],q=B[it.i],n=E.qs.length,prac=E.cfg.mode==="prac",multi=isMulti(q);
+    const done=prac&&E.chk[E.cur];
+    $("#xkProg").textContent=`ตอบแล้ว ${E.qs.filter((_,k)=>answered(k)).length}/${n}`;
+    $("#xkFlag").innerHTML=E.flag[E.cur]?'<span class="xk-tx-l">เอาธงออก</span><span class="xk-tx-s">⚑ ออก</span>':'<span class="xk-tx-l">ปักธง</span><span class="xk-tx-s">⚑ ธง</span>';
+    {const na=E.qs.filter((_,k)=>answered(k)).length;$("#xkPB").style.width=(na/n*100)+"%";$("#xkMProg").textContent=`${na}/${n}`;
+     $("#xkMapBtn").textContent=`▦ ${E.cur+1}/${n}`;$("#xkNP").disabled=E.cur===0;$("#xkNX").disabled=E.cur===n-1;$("#xkNX").classList.toggle("xk-pri",!!(prac&&E.chk[E.cur])||(!prac&&answered(E.cur)&&!isMulti(q)));}
+    const a=E.ans[E.cur],sel=i=>multi?(a||[]).includes(i):a===i,cor=i=>multi?q.a.includes(i):q.a===i;
+    $("#xkQ").innerHTML=`<div class="xk-in"><p class="xk-meta">ข้อ ${E.cur+1} / ${n} · ${esc(q.sec)} <span class="xk-ty ty-${tyOf(q)}">${TY[tyOf(q)]}</span>${multi?` <span class="xk-ty ty-mix">เลือกได้หลายข้อ</span>`:""}</p>
+      ${q.fig?`<div class="xk-fig">${q.fig}</div>`:""}<div class="xk-q">${q.q}</div>
+      <div class="xk-ch">${it.ord.map((oi,j)=>{let cls=sel(oi)?"xk-sel":"";if(done)cls=cor(oi)?(sel(oi)?"xk-ok":"xk-miss"):(sel(oi)?"xk-ng":"");return `<button type="button" class="xk-c ${cls}" data-o="${oi}" ${done?'aria-disabled="true"':""}><span class="xk-L">${LET[j]}</span><span>${q.o[oi]}</span></button>`;}).join("")}</div>
+      ${prac&&multi&&!done?`<div class="xk-row" style="margin-top:10px"><button type="button" class="xk-btn xk-pri" id="xkCheck" ${answered(E.cur)?"":"disabled"}>ตรวจคำตอบ</button></div>`:""}
+      ${done?`<div class="xk-fb ${same(a,q.a)?"xk-ok":"xk-ng"}"><b>${same(a,q.a)?"ถูกต้อง":"ยังไม่ถูก"}</b> ${q.e||""}${SRC(q)}</div>`:""}
+      <div class="xk-row xk-qnav" style="justify-content:space-between;margin-top:14px"><button type="button" class="xk-btn" id="xkP" ${E.cur===0?"disabled":""}>← ข้อก่อน</button><button type="button" class="xk-btn ${done?"xk-pri":""}" id="xkX" ${E.cur===n-1?"disabled":""}>ข้อถัดไป →</button></div></div>`;
+    $$("#xkQ .xk-c").forEach(b=>b.onclick=()=>{if(done)return;const oi=+b.dataset.o;
+      if(multi){const s=new Set(E.ans[E.cur]||[]);s.has(oi)?s.delete(oi):s.add(oi);E.ans[E.cur]=[...s];}
+      else{E.ans[E.cur]=oi;if(prac)E.chk[E.cur]=true;}
+      save();paint();if(prac&&E.chk[E.cur])showFb();});
+    const ck=$("#xkCheck");if(ck)ck.onclick=()=>{E.chk[E.cur]=true;save();paint();showFb();};
+    $("#xkP").onclick=()=>go(-1);$("#xkX").onclick=()=>go(1);
+    $("#xkMap").innerHTML=E.qs.map((it2,k)=>{const q2=B[it2.i];let c=answered(k)?"xk-ans":"";if(prac&&E.chk[k])c=same(E.ans[k],q2.a)?"xk-ok":"xk-ng";return `<button type="button" class="xk-qm ${c} ${E.flag[k]?"xk-flag":""} ${k===E.cur?"xk-cur":""}" data-q="${k}" aria-label="ข้อ ${k+1}">${k+1}</button>`;}).join("");
+  }
+  function showFb(){const f=$("#xkQ .xk-fb");if(!f)return;const nav=$(".xk-nav"),nb=nav&&getComputedStyle(nav).display!=="none"?nav.getBoundingClientRect().height:0,r=f.getBoundingClientRect(),lim=innerHeight-nb-12,bar=$(".xk-bar"),off=(bar?bar.getBoundingClientRect().height:0)+22;if(r.bottom>lim)scBy(Math.min(r.bottom-lim,r.top-off));}
+  function confirmSend(){
+    const n=E.qs.length,un=n-E.qs.filter((_,k)=>answered(k)).length;
+    dialog(E.cfg.mode==="real"?"ส่งคำตอบเลยไหม":"จบการฝึกเลยไหม",un?`ยังไม่ได้ตอบ ${un} ข้อ ข้อที่ไม่ตอบจะนับเป็นผิด`:"ตอบครบทุกข้อแล้ว ส่งแล้วจะดูเฉลยได้ทันที",[{l:"กลับไปทำต่อ"},{l:E.cfg.mode==="real"?"ส่งคำตอบ":"จบการฝึก",cls:"xk-pri",f:()=>finish(false)}]);
+  }
+  function confirmCancel(){
+    const done=E.qs.filter((_,k)=>answered(k)).length;
+    dialog("ยกเลิกการสอบไหม",`ตอบไปแล้ว ${done} จาก ${E.qs.length} ข้อ ถ้ายกเลิก คำตอบชุดนี้จะไม่ถูกบันทึกและไม่นับคะแนน ข้อในชุดนี้จะกลับไปสุ่มได้อีก`,[{l:"ทำข้อสอบต่อ",cls:"xk-pri"},{l:"ยกเลิกสอบ",cls:"xk-dan",f:()=>{clearInterval(tick);if(E&&E.seenBefore)st.set(K+"seen",E.seenBefore);E=null;st.set(K+"run",null);setup();top();}}]);
+  }
+
+  /* ---------------- result ---------------- */
+  function finish(timeout){
+    clearInterval(tick);E.done=true;
+    const n=E.qs.length,c=E.cfg;let s=0;
+    E.qs.forEach((it,k)=>{if(same(E.ans[k],B[it.i].a))s++;});
+    const p=Math.round(s/n*100),d=new Date();
+    const hist=st.get(K+"hist",[]);
+    try{window.RCW&&RCW(E.qs.map((it,k)=>[B[it.i],same(E.ans[k],B[it.i].a)]))}catch(e){}hist.unshift({d:`${d.getDate()}/${d.getMonth()+1} ${String(d.getHours()).padStart(2,"0")}:${String(d.getMinutes()).padStart(2,"0")}`,s,n,p,ty:TY[c.type],m:c.mode,sec:c.sec,r:pack(E)});
+    hist.forEach((h,k)=>{if(k>=20)delete h.r;}); // detail kept for the latest 20 attempts
+    st.set(K+"hist",hist.slice(0,30));
+    st.set(K+"run",null);lock(false);
+    review(E,{head:E.ring?(timeout?"กริ๊ง! ครบทุกข้อแล้ว":"ส่งคำตอบเรียบร้อย"):timeout?"หมดเวลา ระบบส่งคำตอบให้แล้ว":"ส่งคำตอบเรียบร้อย",eb:"ผลสอบ",next:true,c});
+  }
+  /* compact record of one attempt so it can be reopened from history */
+  function pack(X){return {q:X.qs.map(it=>[it.i,it.ord,String(B[it.i].q||"").replace(/<[^>]+>/g,"").slice(0,30)]),a:X.ans,f:X.flag||{}};}
+  function unpack(r){
+    const key=i=>String((B[i]||{}).q||"").replace(/<[^>]+>/g,"").slice(0,30);
+    const qs=[],ans={},flag={};let lost=0;
+    r.q.forEach(([i,ord,qk],k)=>{let j=i;if(!B[j]||key(j)!==qk){j=B.findIndex((_,x)=>key(x)===qk);}
+      if(j<0){lost++;return;}const o=B[j].o.length===ord.length?ord:B[j].o.map((_,x)=>x);const nk=qs.length;qs.push({i:j,ord:o});
+      if(r.a&&r.a[k]!=null)ans[nk]=r.a[k];if(r.f&&r.f[k])flag[nk]=true;});
+    return {qs,ans,flag,lost};
+  }
+  function modeTx(h){return h.m==="prac"?"ฝึกทำ":h.m==="ring"?"กริ๊ง"+(h.sec?" "+h.sec+" วิ":""):"สอบจริง";}
+  function histRow(h,k){return `<button type="button" class="xk-chrow xk-hrow" data-h="${k}" ${h.r?"":'aria-disabled="true"'}><span>${esc(h.d)} · ${esc(h.ty)} · ${modeTx(h)}</span><span class="xk-bar2"><i style="width:${h.p}%"></i></span><span>${h.s}/${h.n}</span></button>`;}
+  function openHist(k){
+    const h=st.get(K+"hist",[])[k];if(!h)return;
+    if(!h.r){dialog("ดูรายละเอียดไม่ได้","ครั้งนี้ทำก่อนอัปเดตที่เก็บรายละเอียดคำตอบ จึงมีแค่คะแนน "+h.s+"/"+h.n,[{l:"ตกลง",cls:"xk-pri"}]);return;}
+    const R=unpack(h.r);
+    review(R,{head:`${h.s}/${h.n} · ${h.p}%`,eb:`ประวัติการสอบ · ${h.d} · ${h.ty} · ${modeTx(h)}`,next:false,back:"hist",lost:R.lost});
+  }
+  function histList(){
+    const hist=st.get(K+"hist",[]);
+    lock(false);root.classList.remove("xk-running","xk-setup","xk-ringmode","xk-flash");
+    root.innerHTML=`<div class="xk-in xk-head"><div><p class="xk-eb">ประวัติการสอบ · ${esc(opt.title)}</p><h2 class="xk-h">ทำไปแล้ว ${hist.length} ครั้ง</h2></div></div>
+    <div class="xk-row"><button type="button" class="xk-btn" id="xkSetup">← กลับไปตั้งค่า</button></div>
+    <div class="xk-card" style="display:grid;gap:4px" id="xkHL">${hist.length?hist.map(histRow).join(""):`<p style="color:var(--mut)">ยังไม่มีประวัติ ลองสอบสักชุดก่อน</p>`}
+    ${hist.some(h=>!h.r)?`<p style="font-size:12.5px;color:var(--mut);margin-top:6px">แถวสีจาง = ทำก่อนอัปเดต มีแค่คะแนน · แตะแถวอื่นเพื่อดูคำตอบทุกข้อ</p>`:`<p style="font-size:12.5px;color:var(--mut);margin-top:6px">แตะแถวเพื่อดูคำตอบและเฉลยทุกข้อ</p>`}</div>`;
+    $("#xkHL").onclick=e=>{const b=e.target.closest("[data-h]");if(b)openHist(+b.dataset.h);};
+    $("#xkSetup").onclick=()=>{setup();top();};
+    top();
+  }
+  function review(R,info){
+    const n=R.qs.length,c=info.c||{};let s=0;const bySec={},byTy={};
+    R.qs.forEach((it,k)=>{const q=B[it.i],ok=same(R.ans[k],q.a);if(ok)s++;
+      (bySec[q.sec]=bySec[q.sec]||[0,0])[1]++;if(ok)bySec[q.sec][0]++;const t=tyOf(q);(byTy[t]=byTy[t]||[0,0])[1]++;if(ok)byTy[t][0]++;});
+    const p=n?Math.round(s/n*100):0;
+    root.classList.remove("xk-running","xk-setup","xk-ringmode","xk-flash");
+    let filt="all";
+    root.innerHTML=`<div class="xk-in"><p class="xk-eb">${esc(info.eb)} · ${esc(opt.title)}</p><h2 class="xk-h">${esc(info.head)}</h2>${info.lost?`<p class="xk-lede">มี ${info.lost} ข้อที่ถูกแก้ไขในคลังข้อสอบแล้ว จึงไม่แสดง</p>`:""}</div>
+    <div class="xk-opts xk-o2"><div class="xk-card" style="display:grid;gap:6px"><span class="xk-big">${s}<span style="font-size:.45em;color:var(--mut)"> / ${n}</span></span><b style="font-size:18px">${p}% ${p>=60?"· ผ่านเกณฑ์ 60%":"· ยังไม่ถึงเกณฑ์ 60%"}</b><p style="color:var(--mut)">${p>=80?"ยอดเยี่ยม พร้อมสอบจริงแล้ว":p>=60?"ดี ทบทวนข้อที่ผิดอีกนิด":"ลองกลับไปเรียนหัวข้อที่คะแนนน้อยใน Tutor แล้วสอบใหม่"}</p></div>
+    <div class="xk-card" style="display:grid;gap:8px"><b>คะแนนรายหัวข้อ</b>${Object.entries(bySec).map(([k,v])=>`<div class="xk-chrow"><span>${esc(k)}</span><span class="xk-bar2"><i style="width:${v[0]/v[1]*100}%"></i></span><span>${v[0]}/${v[1]}</span></div>`).join("")}
+      ${Object.keys(byTy).length>1?`<b style="margin-top:6px">คะแนนตามประเภท</b>${Object.entries(byTy).map(([k,v])=>`<div class="xk-chrow"><span>${TY[k]}</span><span class="xk-bar2"><i style="width:${v[0]/v[1]*100}%"></i></span><span>${v[0]}/${v[1]}</span></div>`).join("")}`:""}</div></div>
+    ${info.next?`<p class="xk-lab">ทำชุดต่อไป</p>
+    <div class="xk-opts xk-o3" id="xkNext">
+      <button type="button" class="xk-pick" data-next="again"><span class="xk-ic">🎲</span><b>สุ่มข้อสอบชุดใหม่</b><span>ตั้งค่าเดิม · เลือกข้อที่ยังไม่เคยทำก่อน</span></button>
+      <button type="button" class="xk-pick" data-next="ana" ${cnt("ana")?"":'aria-disabled="true"'}><span class="xk-ic">🔍</span><b>ข้อสอบวิเคราะห์</b><span>คำนวณ ตีความ · ${cnt("ana")} ข้อ</span></button>
+      <button type="button" class="xk-pick" data-next="app" ${cnt("app")?"":'aria-disabled="true"'}><span class="xk-ic">💊</span><b>ข้อสอบประยุกต์</b><span>สถานการณ์จริง ยา และสุขภาพ · ${cnt("app")} ข้อ</span></button>
+    </div>`:""}
+    <div class="xk-row" style="justify-content:space-between"><div class="xk-row"><button type="button" class="xk-btn" id="xkSetup">← ${info.back==="hist"?"กลับไปรายการประวัติ":"กลับไปตั้งค่า"}</button>${info.back==="hist"?"":`<button type="button" class="xk-btn" id="xkHistB">📋 ประวัติการสอบ</button>`}</div><div class="xk-seg" id="xkF"><button type="button" data-f="all" aria-pressed="true">ทุกข้อ</button><button type="button" data-f="ng" aria-pressed="false">เฉพาะข้อผิด</button><button type="button" data-f="fl" aria-pressed="false">ข้อที่ปักธง</button></div></div>
+    <div class="xk-rv" id="xkRv"></div>`;
+    const ansd=k=>{const a=R.ans[k];return a!=null&&(!Array.isArray(a)||a.length>0);};
+    const draw=()=>{const items=R.qs.map((it,k)=>({it,k,q:B[it.i]})).filter(x=>filt==="all"||(filt==="ng"&&!same(R.ans[x.k],x.q.a))||(filt==="fl"&&R.flag[x.k]));
+      $("#xkRv").innerHTML=items.length?items.map(({it,k,q})=>{const a=R.ans[k],ok=same(a,q.a),na=!ansd(k);const isC=i=>isMulti(q)?q.a.includes(i):q.a===i,isS=i=>Array.isArray(a)?a.includes(i):a===i;
+        return `<details><summary><span class="xk-mk ${ok?"xk-ok":na?"xk-na":"xk-ng"}">${k+1}</span><span><span class="xk-ty ty-${tyOf(q)}">${TY[tyOf(q)]}</span> ${q.q}</span></summary><div class="xk-rvb">${q.fig?`<div class="xk-fig">${q.fig}</div>`:""}
+        ${it.ord.map((oi,j)=>`<div style="font-size:14.5px;line-height:1.5;${isC(oi)?"color:var(--ok);font-weight:600":isS(oi)?"color:var(--ng)":""}">${LET[j]}. ${q.o[oi]}${isC(oi)?" ✓":isS(oi)?" ✗ (ที่เลือก)":""}</div>`).join("")}
+        ${na?`<div style="font-size:13.5px;color:var(--mut)">ไม่ได้ตอบข้อนี้</div>`:""}
+        <p class="xk-why">${q.e||""}${SRC(q)}</p></div></details>`;}).join(""):`<p style="color:var(--mut)">ไม่มีข้อในหมวดนี้</p>`;};
+    draw();
+    $("#xkF").onclick=e=>{const b=e.target.closest("[data-f]");if(!b)return;filt=b.dataset.f;$$("#xkF button").forEach(x=>x.setAttribute("aria-pressed",String(x===b)));draw();};
+    $("#xkSetup").onclick=()=>{E=null;if(info.back==="hist")histList();else{setup();top();}};
+    if($("#xkHistB"))$("#xkHistB").onclick=()=>{E=null;histList();};
+    if(info.next)$("#xkNext").onclick=e=>{const b=e.target.closest("[data-next]");if(!b||b.getAttribute("aria-disabled")==="true")return;const nx=b.dataset.next;
+      const c2=nx==="again"?Object.assign({},c):Object.assign({},c,{type:nx,n:poolOf(nx).length<=30?0:30});
+      E=null;cfg=Object.assign(cfg,{type:c2.type,n:c2.n,mode:c2.mode,sec:c2.sec||cfg.sec});st.set(K+"cfg",cfg);if(c2.mode==="ring")audioOn();start(c2);};
+    top();
+  }
+  document.addEventListener("keydown",e=>{
+    if(!E||E.done||!document.body.classList.contains("xk-lock")||document.querySelector(".xk-dlg")||!root.offsetParent)return;
+    if(e.target.closest&&e.target.closest("input,textarea"))return;if(e.metaKey||e.ctrlKey||e.altKey)return;
+    const m={"1":0,"2":1,"3":2,"4":3}[e.key];
+    if(m!==undefined){const b=$$("#xkQ .xk-c")[m];if(b){b.click();e.preventDefault();}}
+    else if(e.key==="ArrowRight"){go(1);e.preventDefault();}
+    else if(e.key==="ArrowLeft"){go(-1);e.preventDefault();}
+  });
+  setup();
+  return {setup};
+}
+window.XK={mount};
+})();
+
+</script>
+<script>(function(){function go(){if(!window.XK||!window.XK_BANK)return;XK.mount({host:"#examView",id:"c30",title:"Tissue & Skin",bank:window.XK_BANK,accent:(window.CH&&window.CH.accent)||"#1E2A5A",hide:[".tabs",".hero"]});}if(document.readyState==="loading")document.addEventListener("DOMContentLoaded",go);else go();})();</script>
+<script>/* Keyword highlight + faded slide references for chapter content */
+(function(){
+  const C=window.HLK||{};const EN=C.en||[],TH=C.th||[];
+  const css=document.createElement('style');
+  css.textContent=`mark.hk{background:rgba(255,206,58,.42);color:inherit;font-weight:600;padding:0 .16em;border-radius:4px;-webkit-box-decoration-break:clone;box-decoration-break:clone}
+.hk-src{font-size:.8em;font-weight:500;opacity:.55;letter-spacing:.01em;white-space:nowrap}
+@media (max-width:860px){.hk-stk{transition:transform .24s ease,opacity .24s ease}html.hub-hide .hk-stk{transform:translateY(calc(-100% - 20px));opacity:0;pointer-events:none}}
+html .hk-h1.hk-h1{font-size:clamp(21px,2.3vw,25px)!important;line-height:1.18!important;letter-spacing:-.005em!important}
+html .hk-h2.hk-h2{font-size:clamp(18px,1.9vw,21px)!important;line-height:1.25!important;letter-spacing:0!important}
+${C.css||""}`;
+  document.head.appendChild(css);
+  const esc=t=>t.replace(/[.*+?^${}()|[\]\\]/g,'\\$&');
+  const list=[...EN.map(t=>({t,r:'(?<![A-Za-z0-9])'+esc(t)+'(?![A-Za-z0-9])'})),...TH.map(t=>({t,r:esc(t)}))].sort((a,b)=>b.t.length-a.t.length);
+  let KW=null;try{if(list.length)KW=new RegExp(list.map(o=>o.r).join('|'),'gi')}catch(e){KW=null}
+  const SR=/(?:ตาม)?(?:กราฟ|ภาพ)?(?:ใน)?สไลด์\s*\d+(?:\s*[–\-,]\s*\d+)*/g;
+  const SKIP='script,style,svg,button,nav,h1,h2,h3,h4,mark,input,textarea,select,option,label,code,pre,.xk,.hk-src,.src,[contenteditable],a,footer,.foot,aside,.kt,header,[role=tab],.slide'+(C.skip?','+C.skip:'');
+  const BLOCK='p,li,td,dd,blockquote,figcaption,summary'+(C.block?','+C.block:'');
+  const MAX=C.max||4;const seen=new WeakMap();
+  function mark(root){
+    if(!root||root.nodeType!==1||root.closest&&root.closest(SKIP))return;
+    const w=document.createTreeWalker(root,NodeFilter.SHOW_TEXT,{acceptNode:n=>{const p=n.parentElement;if(!p||!n.nodeValue.trim())return NodeFilter.FILTER_REJECT;if(p.closest(SKIP))return NodeFilter.FILTER_REJECT;return p.closest(BLOCK)?NodeFilter.FILTER_ACCEPT:NodeFilter.FILTER_REJECT}});
+    const nodes=[];while(w.nextNode())nodes.push(w.currentNode);
+    nodes.forEach(n=>{
+      const blk=n.parentElement.closest(BLOCK);
+      let set=seen.get(blk);if(!set){set=new Set();seen.set(blk,set)}
+      const txt=n.nodeValue;const hits=[];let m;
+      SR.lastIndex=0;while((m=SR.exec(txt)))hits.push({i:m.index,j:m.index+m[0].length,s:1});
+      if(KW){KW.lastIndex=0;while((m=KW.exec(txt))){const k=m[0].toLowerCase();if(set.has(k)||set.size>=MAX)continue;if(hits.some(h=>m.index<h.j&&m.index+m[0].length>h.i))continue;set.add(k);hits.push({i:m.index,j:m.index+m[0].length,s:0})}}
+      if(!hits.length)return;hits.sort((a,b)=>a.i-b.i);
+      const f=document.createDocumentFragment();let last=0;
+      hits.forEach(h=>{if(h.i<last)return;f.appendChild(document.createTextNode(txt.slice(last,h.i)));const e=document.createElement(h.s?'span':'mark');e.className=h.s?'hk-src':'hk';e.textContent=txt.slice(h.i,h.j);f.appendChild(e);last=h.j});
+      f.appendChild(document.createTextNode(txt.slice(last)));n.replaceWith(f);
+    });
+  }
+  function shrink(r){(r||document).querySelectorAll&&(r||document).querySelectorAll('h1:not(.hk-h1),h2:not(.hk-h2)').forEach(h=>{if(h.closest('svg,.xk'))return;const fs=parseFloat(getComputedStyle(h).fontSize)||0;if(h.tagName==='H1'&&fs>25)h.classList.add('hk-h1');else if(h.tagName==='H2'&&fs>21)h.classList.add('hk-h2');});}
+  function sticky(){try{document.querySelectorAll('body *').forEach(e=>{if(e.classList.contains('hk-stk')||e.closest('.xk'))return;if(getComputedStyle(e).position==='sticky')e.classList.add('hk-stk')})}catch(e){}}
+  function start(){shrink(document);sticky();setTimeout(sticky,1500);
+    const root=document.body;let q=new Set(),t=0;
+    const flush=()=>{t=0;mo.disconnect();q.forEach(e=>{mark(e);shrink(e.parentElement||e)});q.clear();mo.takeRecords();mo.observe(root,{childList:true,subtree:true})};
+    const mo=new MutationObserver(recs=>{recs.forEach(r=>r.addedNodes.forEach(n=>{const e=n.nodeType===1?n:n.parentElement;if(e&&e.isConnected)q.add(e)}));if(!t)t=requestAnimationFrame(flush)});
+    mark(root);mo.observe(root,{childList:true,subtree:true});
+  }
+  if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',start);else start();
+})();
+
+</script>
+<script src="../rec.js"></script></body>
+</html>

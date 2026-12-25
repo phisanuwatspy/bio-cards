@@ -194,3 +194,13 @@ Anatomy & Physiology Final 2 · บท 26–29 (Skeletal · Joints · Muscle · 
 hub 8 บทที่สร้างจาก Drug Detective (66 stem) + ข้อมูลเสริมเภสัชวิทยา · 7 แท็บ (ดู · Explore · Tutor · แผนที่ · สอบ · Sim · Boss) พร้อม XP/level
 
 เปิดใช้งาน: https://phisanuwatspy.github.io/bio-cards/drug-hub/
+
+## Dive · เภสัช 6 วิชา · 141 บท
+
+A&P · Biochem & Genetics · Micro & Immuno · Pharmacology · Pharmacognosy · Pharm. Analysis · แท็บ ดู (เสียงพากย์อัดไว้) · Explore · Tutor · ทวน · แผนที่ · สอบ · Boss (+ Sim ในบางบท) · เรียนแบบ active recall พร้อมแผนรายวันและสอบรวม
+
+เปิดใช้งาน: https://phisanuwatspy.github.io/bio-cards/dive/
+
+- `dive/` สร้างอัตโนมัติ ห้ามแก้ตรง ๆ: `python3 src/dive/gh.py <โฟลเดอร์ out>` (ใส่ป้ายเวอร์ชัน, `sw.js` VERSION, manifest และแยกคะแนนจากแอปอื่นด้วยคีย์ `dive:`)
+- ต้นฉบับบทที่เขียนใหม่: `src/dive/build/` (`t/` ความสัมพันธ์ · `q/` ข้อสอบ · `src/` หน้าเว็บ) · บทพากย์และตัวอัดเสียง `src/dive/narration/` + คำอ่าน `src/narration/sayx.py`
+- ติดตั้งเป็นแอปได้ (Add to Home Screen)

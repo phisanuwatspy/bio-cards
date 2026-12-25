@@ -1,0 +1,123 @@
+=ph01
+1|ด่างอ่อน pKa 9 จะไม่มีประจุมากที่สุดที่ pH ใด|pH 11|pH 2|pH 5|pH 7|ด่างอ่อนไม่มีประจุเมื่อ pH สูงกว่า pKa
+1|กรดอ่อน pKa 4 ที่ pH 6 มีรูปแตกตัวต่อรูปไม่แตกตัวราวเท่าใด|100 : 1|1 : 100|2 : 1|1 : 1|Henderson–Hasselbalch: ต่างกัน 2 หน่วย คือ 10² เท่า
+1|อวัยวะใดดูดซึมยากินส่วนใหญ่ แม้ยาจะเป็นกรดอ่อน|ลำไส้เล็ก|กระเพาะอาหาร|ลำไส้ใหญ่|หลอดอาหาร|พื้นที่ผิวจาก villi มากกว่ากระเพาะมาก จึงชนะเรื่อง pH
+1|Metoclopramide เร่งการบีบตัวของกระเพาะ จะมีผลต่อยากินทั่วไปอย่างไร|ถึงระดับสูงสุดเร็วขึ้น|ถึงระดับสูงสุดช้าลง|ไม่ถูกดูดซึมเลย|ค่า F ลดเหลือศูนย์|ยาออกจากกระเพาะไปลำไส้เล็กเร็ว Tmax จึงสั้นลง
+1|ค่าใดบอกความเร็วของการดูดซึม|Tmax|AUC|Vd|Clearance|AUC บอกปริมาณรวม ส่วน Tmax บอกว่าเร็วแค่ไหน
+2|ยา A มี F จากการกิน 25% เทียบ IV 20 mg ต้องกินกี่ mg จึงได้ยาเท่ากัน|80 mg|40 mg|25 mg|5 mg|20 / 0.25 = 80
+2|ยาที่ถูกตับทำลายมากในรอบแรก ควรเลี่ยงรูปแบบใด|เม็ดกลืน|แผ่นแปะผิวหนัง|อมใต้ลิ้น|ฉีดเข้าหลอดเลือดดำ|ยากลืนเข้า portal vein ผ่านตับก่อน
+2|ผู้ป่วยตับแข็งกิน propranolol ขนาดเดิม ระดับยาในเลือดเป็นอย่างไร|สูงขึ้น|ลดลง|เท่าเดิม|ไม่ถูกดูดซึม|First-pass ลดลง ยาจึงเหลือเข้าเลือดมากขึ้น
+2|ยาสองตำรับเป็น pharmaceutical equivalent หมายถึงอะไร|ตัวยา ขนาด และรูปแบบยาเหมือนกัน|ระดับยาในเลือดเท่ากันทุกจุด|ผลการรักษาเหมือนกันแต่ตัวยาต่างกัน|สีและรสเหมือนกัน|ส่วน bioequivalent ต้องพิสูจน์ด้วย AUC และ Cmax
+2|Enterohepatic circulation มีผลต่อยาอย่างไร|ยาอยู่ในร่างกายนานขึ้น|ยาถูกขับเร็วขึ้น|ยาไม่ผ่านตับ|ยาถูกทำลายในกระเพาะ|ยาออกทางน้ำดีแล้วถูกดูดกลับที่ลำไส้
+3|Verapamil ยับยั้ง P-gp จะทำให้ระดับ digoxin เป็นอย่างไร|สูงขึ้น|ลดลง|ไม่เปลี่ยน|เป็นศูนย์|P-gp ปั๊ม digoxin ออก ปิดแล้วจึงสะสม เสี่ยงพิษ
+3|Rifampicin เหนี่ยวนำ P-gp ทำให้ digoxin เป็นอย่างไร|ระดับลดลง|ระดับสูงขึ้น|ออกฤทธิ์เร็วขึ้น|จับโปรตีนมากขึ้น|ปั๊มออกมากขึ้น
+3|ยา BCS class III มีลักษณะใด|ละลายดี ซึมยาก|ละลายยาก ซึมดี|ละลายดี ซึมดี|ละลายยาก ซึมยาก|class IV คือยากทั้งสองอย่าง
+3|ลดขนาดอนุภาคของยาช่วยเพิ่มการดูดซึมในยากลุ่มใดมากที่สุด|BCS class II|BCS class I|BCS class III|ยาที่ให้ทาง IV|ปัญหาของ class II คือละลายช้า เพิ่มพื้นที่ผิวจึงช่วย
+3|Tetracycline กินพร้อมนมแล้วดูดซึมลดลงเพราะอะไร|จับกับ Ca²⁺ เป็น chelate|ถูก lactase ทำลาย|นมทำให้กระเพาะเป็นกรดจัด|นมกระตุ้น CYP3A4|fluoroquinolone ก็จับโลหะเช่นกัน
+=ph02
+1|ให้ยา IV 200 mg ในคนหนัก 50 kg ได้ C₀ 8 mg/L ค่า Vd ต่อน้ำหนักเท่าใด|0.5 L/kg|0.16 L/kg|25 L/kg|1.6 L/kg|200/8 = 25 L แล้วหาร 50 kg
+1|ยาที่อยู่ใน extracellular fluid เป็นหลัก เช่น aminoglycoside มี Vd ราวเท่าใด|0.25 L/kg|0.05 L/kg|5 L/kg|50 L/kg|ชอบน้ำ เข้า cell ไม่ได้ จึงอยู่แค่นอก cell
+1|ยาใดกำจัดด้วย hemodialysis ได้ยากที่สุด|Digoxin|Lithium|Aspirin|Methanol|Vd ใหญ่มาก ยาอยู่ในเนื้อเยื่อ ไม่อยู่ในเลือดให้ฟอก
+1|ผู้สูงอายุมีไขมันมากขึ้น Vd ของ diazepam เป็นอย่างไร|เพิ่มขึ้น ยาอยู่นานขึ้น|ลดลง ยาหมดเร็วขึ้น|ไม่เปลี่ยน|เป็นศูนย์|ยาละลายไขมันกระจายเข้าไขมันมากขึ้น half-life จึงยาว
+1|ผู้สูงอายุมีน้ำในร่างกายน้อยลง digoxin และ lithium ควรระวังอะไร|ระดับยาสูงเพราะ Vd ลด|ระดับยาต่ำเพราะ Vd เพิ่ม|ยาไม่จับโปรตีน|ยาเข้าสมองไม่ได้|จึงมักลดขนาดเริ่มต้น
+2|ยา 98% จับโปรตีน ถ้าลดเหลือจับ 96% ยาอิสระเปลี่ยนอย่างไร|เพิ่มเป็น 2 เท่า|เพิ่ม 2%|ลดลงครึ่งหนึ่ง|ไม่เปลี่ยน|ยาอิสระจาก 2% เป็น 4%
+2|ต้องการ phenytoin 20 mg/L Vd 0.7 L/kg คนหนัก 60 kg loading dose IV เท่าใด|840 mg|420 mg|300 mg|1,400 mg|0.7 × 60 × 20 = 840
+2|ในภาวะอักเสบเฉียบพลัน โปรตีนใดเพิ่มขึ้นและจับยาด่างได้มากขึ้น|α₁-acid glycoprotein|Albumin และ prealbumin|Transferrin|Retinol-binding protein|เป็น acute phase protein ส่วน albumin ลดลง
+2|ทารกแรกเกิดควรเลี่ยง sulfonamide เพราะเสี่ยงอะไร|Kernicterus|Gray baby syndrome|ฟันเหลือง|Reye syndrome|ยาไล่ bilirubin ออกจาก albumin แล้วเข้าสมอง
+2|Loading dose มีประโยชน์เมื่อใด|ยามี half-life ยาวและต้องการผลเร็ว|ยามี half-life สั้นมาก|ผู้ป่วยไตวายทุกราย|ยาให้ทางผิวหนัง|ไม่ต้องรอ 4–5 half-life เช่น amiodarone
+3|L-dopa เข้าสมองได้แต่ dopamine เข้าไม่ได้ เพราะอะไร|L-dopa ใช้ amino acid transporter|L-dopa ละลายไขมันดีกว่ามาก|Dopamine โมเลกุลใหญ่เกิน|Dopamine จับ albumin แน่น|จึงให้คู่ carbidopa กันถูกเปลี่ยนก่อนถึงสมอง
+3|Loperamide เป็น opioid แต่ไม่กดสมองในขนาดปกติ เพราะอะไร|P-gp ปั๊มออกจาก BBB|จับ receptor คนละชนิด|ถูกทำลายในเลือดทันที|เป็นโปรตีนขนาดใหญ่|ได้คู่ P-gp inhibitor อาจกดการหายใจ
+3|เยื่อหุ้มสมองอักเสบทำให้ penicillin เข้า CSF ได้มากขึ้นเพราะอะไร|BBB รั่วขึ้น|ยาละลายไขมันมากขึ้น|ไตขับยาช้าลง|albumin เพิ่มขึ้น|การอักเสบเปิดช่องระหว่าง cell
+3|Neostigmine ต่างจาก physostigmine อย่างไร|มีประจุ จึงไม่เข้าสมอง|ออกฤทธิ์กลับไม่ได้|กระตุ้น receptor โดยตรง|ละลายไขมันดีกว่า|physostigmine เข้าสมองได้ จึงใช้แก้ atropine เกินขนาด
+=ph03
+1|ปฏิกิริยา phase II ใดที่ทารกแรกเกิดยังทำได้ไม่ดี ทำให้เกิด gray baby syndrome จาก chloramphenicol|Glucuronidation|Sulfation|Oxidation|Hydrolysis|ยาไม่ถูก conjugate จึงสะสมเป็นพิษ
+1|Acetylation ของ isoniazid ใช้ enzyme ใด|NAT2|CYP3A4|UGT1A1|TPMT|คนที่ช้าเสี่ยงชาปลายมือปลายเท้า
+1|Morphine-6-glucuronide มีความสำคัญอย่างไร|เป็น metabolite ที่ยังออกฤทธิ์|ไม่ออกฤทธิ์และไม่ขับทางไต|เป็นพิษต่อตับ|เป็น prodrug ของ codeine|สะสมในไตวาย จึงกดการหายใจ
+1|Paracetamol เกินขนาดเป็นพิษต่อตับเพราะสารใด|NAPQI|Acetaldehyde|Morphine|Salicylate|Phase II เต็ม จึงไหลไป CYP2E1 แล้ว glutathione หมด
+1|Theophylline ถูกทำลายหลักโดย CYP ใด|CYP1A2|CYP2D6|CYP2C19|CYP2E1|บุหรี่เหนี่ยวนำ CYP1A2 หยุดบุหรี่แล้วระดับยาสูงขึ้น
+2|ผู้ป่วยกิน warfarin อยู่ เริ่ม rifampicin ค่า INR จะเป็นอย่างไร|ลดลง|สูงขึ้น|ไม่เปลี่ยน|สูงใน 1 ชั่วโมงแล้วกลับปกติ|เหนี่ยวนำ CYP2C9 warfarin จึงถูกทำลายมากขึ้น
+2|ผู้ป่วยกิน warfarin อยู่ เริ่ม metronidazole ควรทำอย่างไร|ติดตาม INR และอาจลดขนาด warfarin|เพิ่มขนาด warfarin ทันที|ไม่ต้องทำอะไร|เปลี่ยนเป็น vitamin K|metronidazole ยับยั้ง CYP2C9 เลือดออกง่ายขึ้น
+2|หยุด inducer แล้ว ต้องระวังอะไรกับยาที่ใช้คู่กัน|ระดับยาค่อยๆ สูงขึ้นใน 1–2 สัปดาห์|ระดับยาลดลงทันทีใน 1 ชั่วโมง|ยาหมดฤทธิ์ถาวรแม้เพิ่มขนาด|ยาถูกขับทางไตจนหมดเร็วขึ้น|enzyme ที่สร้างเพิ่มค่อยๆ หายไป
+2|Carbamazepine ระดับยาลดลงเองหลังใช้หลายสัปดาห์ เรียกว่าอะไร|Autoinduction|Tachyphylaxis|Zero-order|First-pass|เหนี่ยวนำ CYP3A4 ที่ทำลายตัวเอง
+2|ผู้ป่วยได้ felodipine ควรเลี่ยงเครื่องดื่มใด|น้ำ grapefruit|น้ำเปล่า|นม|ชาเขียว|ยับยั้ง CYP3A4 ที่ผนังลำไส้ ความดันตกได้
+3|Enalapril ต้องถูกเปลี่ยนเป็น enalaprilat ด้วยปฏิกิริยาใด|Hydrolysis|Glucuronidation|Acetylation|Methylation|esterase ที่ตับตัด ester ออก
+3|ผู้ป่วยโรคตับรุนแรงควรเลือก benzodiazepine ใด|Lorazepam|Diazepam|Chlordiazepoxide|Flurazepam|ผ่าน glucuronidation อย่างเดียว ไม่มี active metabolite
+3|Clopidogrel ควรใช้ร่วมกับ PPI ใดเพื่อลด interaction|Pantoprazole|Omeprazole|Esomeprazole|ห้ามใช้ PPI ทุกตัว|pantoprazole ยับยั้ง CYP2C19 น้อย
+3|Valacyclovir ดีกว่า acyclovir อย่างไร|ดูดซึมทางปากได้ดีกว่า|ไม่ต้องขับทางไต|ฆ่าเชื้อแบคทีเรียได้|ไม่ต้องถูกเติม phosphate|เป็น ester ของ valine ใช้ transporter ในลำไส้
+=ph04
+1|ยามี CL 7 L/h และ t½ 10 h ค่า Vd ราวเท่าใด|101 L|70 L|48.5 L|10 L|Vd = CL × t½ / 0.693
+1|เพิ่มขนาดยาเป็น 2 เท่า ใน first-order steady state เปลี่ยนอย่างไร|ระดับยาสูง 2 เท่า เวลาเท่าเดิม|ระดับเท่าเดิม เร็วขึ้น 2 เท่า|ระดับสูง 4 เท่า|เวลาถึงนานขึ้น 2 เท่า|เวลาขึ้นกับ t½ เท่านั้น
+1|ยาลดจาก 80 เหลือ 10 mg/L ใน 12 ชั่วโมง t½ เท่าใด|4 ชั่วโมง|3 ชั่วโมง|6 ชั่วโมง|12 ชั่วโมง|80→40→20→10 คือ 3 half-life
+1|ให้ยา 100 mg IV ได้ AUC 25 mg·h/L ค่า CL เท่าใด|4 L/h|0.25 L/h|2,500 L/h|25 L/h|CL = dose / AUC
+1|Vancomycin เก็บเลือดวัด trough เมื่อใด|ก่อนให้ dose ถัดไปที่ steady state|ทันทีหลังหยดยาหมดใน dose แรก|หลังให้ dose แรกไปแล้ว 5 นาที|เวลาใดก็ได้ในวันแรกของการรักษา|trough คือจุดต่ำสุด ปัจจุบันนิยมใช้ AUC ร่วมด้วย
+2|Zero-order ยา 100 mg ถูกกำจัดชั่วโมงละ 10 mg เหลือเท่าใดหลัง 4 ชั่วโมง|60 mg|25 mg|6.25 mg|40 mg|หายเท่าเดิมทุกชั่วโมง
+2|เพิ่ม phenytoin จาก 300 เป็น 400 mg/วัน แล้วระดับยาพุ่งเกินคาด เพราะอะไร|Enzyme อิ่มตัว|ดูดซึมมากขึ้น 10 เท่า|จับโปรตีนมากขึ้น|ไตหยุดขับยา|เป็น Michaelis–Menten kinetics
+2|ต้องการ Css 15 mg/L CL 4 L/h ให้ทุก 8 ชั่วโมง F = 0.8 maintenance dose เท่าใด|600 mg|480 mg|384 mg|60 mg|4 × 15 × 8 / 0.8
+2|Therapeutic index คำนวณจากอะไร|TD₅₀ / ED₅₀|ED₅₀ / TD₅₀|LD₅₀ × ED₅₀|Cmax / Cmin|ค่าแคบต้องวัดระดับยา เช่น digoxin, lithium, warfarin
+2|ยาใดเป็นตัวอย่างของยาที่มีช่วงการรักษาแคบ|Lithium|Amoxicillin|Loratadine|Paracetamol|ระดับ 0.6–1.2 mmol/L เกินนิดเดียวเป็นพิษ
+3|Probenecid ทำให้ penicillin อยู่ในเลือดนานขึ้นโดยอะไร|ยับยั้งการหลั่งที่ท่อไต|ลดการกรองที่ glomerulus|ยับยั้ง CYP3A4|เพิ่มการจับโปรตีน|แย่ง organic anion transporter ที่ PCT
+3|ชาย 60 ปี 72 kg creatinine 1.0 mg/dL ค่า CrCl จาก Cockcroft–Gault เท่าใด|80 mL/min|100 mL/min|58 mL/min|120 mL/min|(140 − 60) × 72 / (72 × 1.0)
+3|ผู้หญิงใช้สูตร Cockcroft–Gault ต้องคูณเพิ่มด้วยอะไร|0.85|1.15|0.72|1.5|มวลกล้ามเนื้อน้อยกว่า สร้าง creatinine น้อยกว่า
+3|NSAIDs ทำให้ระดับ lithium เป็นอย่างไร|สูงขึ้น|ลดลง|ไม่เปลี่ยน|หายไป|เลือดไปไตลด ไตดูด lithium กลับพร้อม Na⁺ มากขึ้น
+=ph05
+1|Insulin receptor ส่งสัญญาณแบบใด|Tyrosine kinase|G protein|Ligand-gated channel|Nuclear receptor|เติม phosphate ที่ tyrosine ของตัวเองก่อน
+1|Benzodiazepine ออกฤทธิ์ที่ GABA-A อย่างไร|เพิ่มความถี่ของการเปิด channel|เพิ่มระยะเวลาเปิด channel|เปิด channel แทน GABA|ปิด Cl⁻ channel|barbiturate เพิ่มระยะเวลาเปิด จึงอันตรายกว่า
+1|Partial agonist ให้พร้อม full agonist จะเกิดอะไรขึ้น|ฤทธิ์รวมลดลง|ฤทธิ์รวมเพิ่มเป็นสองเท่า|ไม่มีผลต่อกัน|receptor ถูกทำลาย|แย่งที่จับแต่กระตุ้นได้ไม่เต็มที่ เช่น buprenorphine
+1|Competitive antagonist ทำให้กราฟ dose-response ของ agonist เป็นอย่างไร|เลื่อนขวา Emax เท่าเดิม|เลื่อนซ้าย Emax เท่าเดิม|Emax ลด EC₅₀ เท่าเดิม|หายไปทั้งกราฟ|เพิ่ม agonist ก็ชนะได้
+1|Noncompetitive antagonist มีผลอย่างไร|Emax ลดลง|Emax เท่าเดิม|EC₅₀ ลดลง|Potency เพิ่มขึ้น|เพิ่ม agonist เท่าไรก็ไม่ถึงเดิม
+1|ยา A มี EC₅₀ 1 mg ยา B 10 mg แต่ Emax เท่ากัน ข้อใดถูก|A มี potency สูงกว่า|A มี efficacy สูงกว่า|B มี potency สูงกว่า|B ปลอดภัยกว่าเสมอ|potency ดูที่ EC₅₀ efficacy ดูที่ Emax
+2|ใช้ ephedrine ซ้ำในเวลาสั้นแล้วฤทธิ์หมดเร็ว เรียกว่าอะไร|Tachyphylaxis|Dependence|Idiosyncrasy|Rebound|สาร NE ที่เก็บไว้ถูกปล่อยจนหมด
+2|หยุด clonidine ทันที เสี่ยงต่ออะไร|ความดันสูงฉับพลัน|ความดันต่ำค้าง|น้ำตาลต่ำ|หลับลึก|ต้องค่อยๆ ลดขนาด
+2|ฟันเหลืองในเด็กจาก tetracycline จัดเป็น ADR ที่เกี่ยวกับอะไร|การสะสมในกระดูกและฟัน|การแพ้ผ่าน IgE|การถอนยา|การกลายพันธุ์|จับ Ca²⁺ จึงเลี่ยงในเด็กต่ำกว่า 8 ปีและหญิงตั้งครรภ์
+2|เครื่องมือประเมินว่าอาการเกิดจากยาหรือไม่ ที่ใช้แพร่หลายคือข้อใด|Naranjo algorithm|Child–Pugh score|Apgar score|Beers criteria|ให้คะแนนเป็น definite, probable, possible, doubtful
+3|Penicillin กับ aminoglycoside ให้ผลเสริมกันเพราะอะไร|ผนังเสีย aminoglycoside จึงเข้า cell ได้มากขึ้น|ทั้งคู่ยับยั้ง transpeptidase ตัวเดียวกัน|penicillin ลดการขับ aminoglycoside ทางไต|aminoglycoside ทำลาย plasmid ที่พก gene ดื้อยา|แต่ห้ามผสมในถุงเดียวกัน
+3|Naloxone แก้ฤทธิ์ morphine เป็น antagonism แบบใด|Pharmacologic|Chemical|Physiologic|Pharmacokinetic|แย่ง μ-receptor ตรงๆ
+3|Protamine แก้ heparin เป็น antagonism แบบใด|Chemical|Pharmacologic|Physiologic|Competitive|ประจุบวกจับประจุลบของ heparin
+3|Epinephrine แก้ฤทธิ์ histamine ในภาวะ anaphylaxis เป็นแบบใด|Physiologic antagonism|Competitive antagonism|Chemical antagonism|Inverse agonism|คนละ receptor แต่ผลตรงข้ามกัน
+=ph06
+1|Lamivudine ออกฤทธิ์กับ HIV และไวรัสใดด้วย|HBV|HCV|HSV|Influenza|ผู้ติดเชื้อร่วมหยุดยาแล้วตับอักเสบกำเริบได้
+1|NNRTI ต่างจาก NRTI อย่างไร|ไม่ต้องถูกเติม phosphate|ต้องเข้าไปต่อในสาย DNA|ยับยั้ง protease|ออกฤทธิ์นอก cell|จับ allosteric site ของ reverse transcriptase
+1|Enfuvirtide ยับยั้งขั้นตอนใด|การหลอมรวมกับ cell|Reverse transcription|Integration|การตัดโปรตีน|จับ gp41
+2|ผู้ป่วย HIV ที่ได้ dolutegravir กินยาลดกรดที่มี Al/Mg ควรแนะนำอย่างไร|กิน dolutegravir ก่อน 2 ชั่วโมง หรือหลัง 6 ชั่วโมง|กินพร้อมกันได้เลยถ้าดื่มน้ำมาก|หยุด dolutegravir ตลอดช่วงที่ใช้ยาลดกรด|เพิ่มขนาด dolutegravir เป็น 4 เท่าในวันนั้น|โลหะจับยาในลำไส้
+2|เริ่มยาต้าน HIV แล้วการติดเชื้อเดิมกำเริบอักเสบมาก เรียกว่าอะไร|IRIS|Lipodystrophy|Lactic acidosis|Drug resistance|ภูมิคุ้มกันกลับมาแล้วตอบสนองแรง
+2|ค่าใดใช้ติดตามว่ายาต้าน HIV ได้ผลดีที่สุด|Viral load|จำนวน neutrophil|ESR|Hemoglobin|CD4 บอกภูมิ ส่วน viral load บอกการกดไวรัส
+2|U = U หมายถึงอะไร|ตรวจไม่พบเชื้อ เท่ากับไม่ถ่ายทอดทางเพศสัมพันธ์|กินยาครบแล้วไม่ต้องกินยาอีกต่อไป|ตรวจไม่พบเชื้อ เท่ากับหายขาดจาก HIV|ไม่ต้องตรวจเลือดติดตามอีกเลย|undetectable = untransmittable
+3|ก่อนเริ่ม PrEP ต้องแน่ใจในเรื่องใดก่อน|ผลตรวจ HIV เป็นลบ|CD4 ต่ำกว่า 200|เคยได้วัคซีน HPV|ไม่เคยใช้ antibiotic|ถ้าติดเชื้ออยู่แล้ว ยา 2 ตัวไม่พอและเกิดดื้อยา
+3|ก่อนรักษา HCV ด้วย direct-acting antiviral ควรตรวจไวรัสใดเพราะอาจกำเริบ|HBV|HAV|EBV|CMV|กด HCV แล้ว HBV อาจกลับมา
+3|Entecavir ควรกินอย่างไร|ตอนท้องว่าง|พร้อมอาหารไขมันสูง|พร้อมนม|พร้อมยาลดกรด|อาหารลดการดูดซึม
+=ph07
+1|ใยประสาทใดถูกยาชาปิดก่อน|เส้นเล็ก เช่น C และ Aδ|เส้นใหญ่ Aα|เส้นสั่งกล้ามเนื้อ|ทุกเส้นพร้อมกัน|ความปวดจึงหายก่อนกล้ามเนื้ออ่อนแรง
+1|ยาชาที่ pKa ใกล้ 7.4 มีลักษณะอย่างไร|ออกฤทธิ์เร็ว|ออกฤทธิ์ช้า|อยู่นานกว่าเสมอ|เป็นพิษมากกว่า|รูปไม่มีประจุมีมาก เข้า cell ได้ไว
+1|สิ่งใดกำหนดระยะเวลาออกฤทธิ์ของยาชา|การจับโปรตีน|สีของยา|ปริมาตรขวด|รสของยา|bupivacaine จับโปรตีนมากจึงอยู่นาน
+2|อาการเริ่มแรกของพิษยาชาทั้งระบบคือข้อใด|ชารอบปาก หูอื้อ|ผื่นลมพิษ|ปวดท้อง|ไข้สูง|จากนั้นจึงชัก แล้วกดหัวใจ
+2|N₂O มีข้อจำกัดใดเมื่อใช้เดี่ยว|แรงไม่พอสำหรับการสลบ|หลับช้ามาก|ทำให้ความดันพุ่ง|ใช้กับเด็กไม่ได้|MAC เกิน 100% จึงใช้เสริมตัวอื่น
+2|Halothane เคยเลิกใช้เพราะพิษต่ออวัยวะใด|ตับ|ไต|ปอด|หู|halothane hepatitis
+3|Ketamine ออกฤทธิ์หลักโดยปิด receptor ใด|NMDA|GABA-A|μ-opioid|Muscarinic|ทำให้สลบแบบ dissociative
+3|Propofol infusion ขนาดสูงนานๆ ต้องระวังอะไร|Metabolic acidosis และหัวใจล้มเหลว|K⁺ ต่ำและกล้ามเนื้อเกร็ง|น้ำตาลต่ำและเหงื่อออกมาก|หูหนวกและเวียนศีรษะ|propofol infusion syndrome
+3|ผู้ป่วยขาด pseudocholinesterase ได้ succinylcholine จะเป็นอย่างไร|กล้ามเนื้ออ่อนแรงนานผิดปกติ|ยาไม่ออกฤทธิ์แม้เพิ่มขนาด|ชักทันทีหลังได้ยา|ความดันสูงนานหลายวัน|enzyme ในเลือดเป็นตัวหยุดฤทธิ์ยา
+3|Flumazenil ใช้แก้ฤทธิ์ยาใด|Midazolam|Propofol|Ketamine|Fentanyl|แย่งที่ benzodiazepine site
+4|สัญญาณแรกที่ไวที่สุดของ malignant hyperthermia คือข้อใด|CO₂ ในลมหายใจออกสูงขึ้น|ไข้สูง 41 °C ตั้งแต่นาทีแรก|ผื่นแดง|ความดันต่ำ|ไข้มักมาทีหลัง
+4|ผู้มีประวัติ malignant hyperthermia ในครอบครัวควรใช้ยาสลบใด|Propofol|Sevoflurane|Desflurane|Isoflurane|ยา IV ไม่กระตุ้น RYR1
+=ph08
+1|ยารุ่นแรกที่เลี่ยงในผู้สูงอายุตาม Beers criteria เพราะฤทธิ์ใด|Anticholinergic|Anticoagulant|ลดน้ำตาล|ขับปัสสาวะ|สับสน หกล้ม ปัสสาวะคั่ง ท้องผูก
+1|ยาใดใช้ป้องกันเมารถได้ดี|Dimenhydrinate|Fexofenadine|Loratadine|Cetirizine|ต้องผ่าน BBB และปิด H₁ กับ muscarinic
+1|H₂ receptor ในกระเพาะเกี่ยวกับอะไร|การหลั่งกรด|อาการคัน|อาการง่วง|หลอดลมหด|famotidine ปิด H₂
+2|พ่นจมูก steroid เช่น fluticasone เหมาะกับอะไร|คุมภูมิแพ้จมูกระยะยาว|แก้คัดจมูกทันทีใน 1 นาที|ฆ่าเชื้อแบคทีเรีย|ลดไข้|ต้องใช้สม่ำเสมอหลายวันจึงเห็นผลเต็มที่
+2|ผู้ป่วยได้ tacrolimus อยู่ เริ่ม clarithromycin ต้องระวังอะไร|ระดับ tacrolimus สูง ไตเป็นพิษ|ระดับ tacrolimus ต่ำ|ความดันต่ำ|เหงือกโต|ยับยั้ง CYP3A4
+2|Montelukast ปิด receptor ใด|CysLT₁|H₁|β₂|IgE|คำเตือนสำคัญคืออารมณ์และการนอนเปลี่ยน
+3|Methotrexate เกินขนาดแก้ด้วยอะไร|Leucovorin|Vitamin K|Folic acid ขนาดต่ำ|Naloxone|เป็น folate ที่ใช้ได้เลย ไม่ต้องผ่าน DHFR
+3|Hydroxychloroquine ต้องตรวจอวัยวะใดเป็นระยะ|ตา|หู|ปอด|ผิวหนัง|เสี่ยง retinopathy
+3|ใช้ prednisolone ขนาดสูงนานแล้วหยุดทันที เสี่ยงอะไร|Adrenal insufficiency|Cushing syndrome|น้ำตาลสูง|กระดูกพรุน|ต้องค่อยๆ ลดให้ต่อมหมวกไตกลับมาทำงาน
+3|Etanercept ต่างจาก adalimumab อย่างไร|เป็น receptor fusion protein|เป็น antibody เต็มตัว|จับ IL-6|กินได้|คำท้าย -cept คือ receptor ที่ต่อกับ Fc
+=ph09
+1|ค่าใดต่ำบอกว่าเหล็กสะสมหมด|Ferritin|TIBC|Transferrin|MCHC|ขาดเหล็ก ferritin ต่ำ TIBC สูง
+1|Pernicious anemia เกิดจากขาดอะไร|Intrinsic factor|Gastrin|Pepsin|Bile salt|ดูดซึม B12 ไม่ได้ จึงมักให้แบบฉีด
+1|Hydroxyurea ช่วยผู้ป่วย sickle cell โดยเพิ่มอะไร|Hemoglobin F|Hemoglobin A2|Erythropoietin|Ferritin|HbF กันเม็ดเลือดเปลี่ยนรูป
+2|LMWH ต่างจาก heparin ธรรมดาอย่างไร|ไม่ต้องติดตาม aPTT เป็นประจำ|กินได้|แก้ด้วย protamine ได้ 100%|ผ่านรกได้|ผลคาดเดาได้ ขับทางไต
+2|หญิงตั้งครรภ์ต้องการยาต้านการแข็งตัว ควรเลือกใด|LMWH|Warfarin|Rivaroxaban|Dabigatran|โมเลกุลใหญ่ไม่ผ่านรก
+2|เลือดออกรุนแรงจาก warfarin ให้อะไรเร็วที่สุด|Prothrombin complex concentrate|Vitamin K แบบกินขนาดสูง|Protamine sulfate ฉีดช้าๆ|Idarucizumab ฉีดครั้งเดียว|vitamin K ใช้เวลาหลายชั่วโมง
+2|กินผักใบเขียวเพิ่มมาก INR เป็นอย่างไรในคนกิน warfarin|ลดลง|สูงขึ้น|ไม่เปลี่ยน|วัดไม่ได้|ได้ vitamin K เพิ่ม จึงแนะนำให้กินสม่ำเสมอ
+3|Tranexamic acid ช่วยหยุดเลือดโดยอะไร|กันการสลาย fibrin|เพิ่มเกล็ดเลือด|กระตุ้น vitamin K|ยับยั้ง thrombin|กัน plasminogen จับ fibrin
+3|Alteplase ใน ischemic stroke ต้องให้ภายในเวลาใด|4.5 ชั่วโมง|24 ชั่วโมง|12 ชั่วโมง|3 วัน|ต้องแน่ใจว่าไม่ใช่เลือดออกในสมอง
+3|พยาธิตัวตืดหมูในสมองให้ยาฆ่าพยาธิพร้อมอะไร|Steroid|Aspirin|เหล็ก|Vitamin K|ลดการอักเสบเมื่อพยาธิตาย
+3|Severe malaria ใช้ยาตัวแรกคือข้อใด|Artesunate ฉีด|Chloroquine กิน|Primaquine กิน|Doxycycline กิน|ลดการตายได้ดีกว่า quinine

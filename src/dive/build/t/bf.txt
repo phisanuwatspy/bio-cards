@@ -1,0 +1,182 @@
+=bc06
+1|3 ชิ้นส่วน|@comp
+Base + pentose>Nucleoside|ต่อกัน|
+Nucleoside + phosphate>Nucleotide|ต่อกัน|หน่วยของ DNA และ RNA
+Purine=A · G|วงคู่|pyrimidine คือ C, T, U
+2|DNA เกลียวคู่|@dna
+A=T|2 H-bond|
+G=C|3 H-bond|GC มาก Tm สูง
+ความร้อน x>เกลียวคู่|แยกสาย|A₂₆₀ เพิ่ม (hyperchromism)
+3|RNA|@rna
+mRNA=Codon|ถือ|
+tRNA=Anticodon · amino acid|ถือ|
+rRNA>Ribosome|ประกอบเป็น|
+4|ตรวจและแยก|@det
+Diphenylamine>น้ำเงิน · DNA|ทำปฏิกิริยากับ deoxyribose|
+Orcinol>เขียว · RNA|ทำปฏิกิริยากับ ribose|
+ประจุลบของ phosphate>วิ่งไปขั้วบวก|gel|ชิ้นเล็กไปไกล
+~1 Base น้ำตาล phosphate ต่อเป็น nucleotide|ต่อเป็นสายแล้วล่ะ?
+~2 จับคู่ A–T และ G–C เป็นเกลียวคู่|ใครเอาข้อมูลไปใช้?
+~3 mRNA, tRNA, rRNA แบ่งงานกัน|ตรวจแยกอย่างไร?
+~4 น้ำตาลให้สี phosphate ให้ประจุ|สรุป?
+!ทุกสมบัติย้อนไปที่ <b>base น้ำตาล phosphate</b>
+=bc07
+1|Central dogma|@dogma
+DNA>RNA|transcription|
+RNA>Protein|translation|
+Retrovirus>DNA จาก RNA|reverse transcriptase|
+2|Replication|@rep
+Helicase>แยกสาย|เปิดเกลียว|gyrase คลายปม
+Primase>RNA primer|วาง|
+Pol III>สายใหม่ 5′→3′|ต่อจาก primer|
+Ligase>Okazaki fragment|เชื่อม|lagging strand
+3|Translation|@tl
+Start codon>Met-tRNA ที่ P site|เริ่ม|
+A site=tRNA ตัวใหม่|รับ|
+Stop codon>Release factor|จับแล้วหยุด|
+4|Lac และ trp operon|@op
+Repressor x>Lac operon|จับ operator|
+Allolactose x>Repressor|ดึงออก|มี lactose จึงเปิด
+Tryptophan>Trp repressor|co-repressor|มีมากแล้วปิด
+~1 ข้อมูลไหล DNA → RNA → protein|คัดลอกอย่างไร?
+~2 เปิดสาย วาง primer ต่อ แล้วเชื่อม|อ่านเป็นโปรตีนอย่างไร?
+~3 Ribosome อ่านทีละ codon|ใครสั่งเปิดปิด?
+~4 Operon มี repressor|สรุป?
+!<b>คัดลอก ถอด แปล ควบคุม</b> คือ 4 คำของบทนี้
+=bc08
+1|สองขา|@cat
+Catabolism>ATP · NADH|สลาย|ใหญ่เป็นเล็ก
+ATP · NADH>Anabolism|จ่ายให้|เล็กเป็นใหญ่
+2|รูปแบบ|@pat
+Glycolysis=Linear|แบบ|
+Krebs cycle=Cyclic|แบบ|
+β-oxidation=Spiral|แบบ|FA synthesis ก็เช่นกัน
+3|สร้าง ATP 3 แบบ|@phos
+PEP · 1,3-BPG>ATP|substrate-level|
+NADH · FADH₂>ATP|oxidative|ผ่าน ETC
+แสง>ATP|photophosphorylation|ใน chloroplast
+4|การควบคุม|@reg
+ผลิตภัณฑ์ x>Rate-limiting enzyme|feedback inhibition|
+Kinase>Rate-limiting enzyme|เติม phosphate|phosphatase เอาออก
+~1 สลายได้พลังงาน สร้างใช้พลังงาน|เรียงกันแบบไหน?
+~2 Linear, cyclic, spiral|ATP มาจากไหน?
+~3 3 แบบ: substrate-level, oxidative, photo|คุมอย่างไร?
+~4 คุมที่ขั้นที่ช้าที่สุด|สรุป?
+!Metabolism คือ<b>บัญชีรายรับรายจ่าย</b>ของ cell
+=bc09
+1|Glycolysis|@gly
+Glucose>G6P|hexokinase|ใช้ 1 ATP
+G6P>F1,6-BP|PFK-1|ขั้นคุมหลัก ใช้อีก 1 ATP
+F1,6-BP>Pyruvate|ได้ 4 ATP + 2 NADH|
+ATP สูง x>PFK-1|allosteric|พลังงานพอแล้ว
+2|Pyruvate ไปไหน|@pyr
+Pyruvate>Acetyl-CoA|มี O₂ · PDH|ได้ NADH + CO₂
+Pyruvate>Lactate|ไม่มี O₂ · LDH|คืน NAD⁺
+Pyruvate>Ethanol|ยีสต์|
+3|Krebs และ ETC|@etc
+Acetyl-CoA>NADH · FADH₂|Krebs cycle|
+NADH · FADH₂>H⁺ gradient|ETC ปั๊ม|
+H⁺ gradient>ATP|ATP synthase|
+Cyanide x>Complex IV|หยุด ETC|
+4|ทางอื่นของ glucose|@ppp
+G6P>NADPH · ribose-5-P|PPP|G6PD เป็นขั้นคุม
+Glucose>Glycogen|เก็บ|
+Lactate · alanine>Glucose|gluconeogenesis|ตับ
+~1 Glucose แตกเป็น 2 pyruvate|ไปไหนต่อ?
+~2 มี O₂ เป็น acetyl-CoA ไม่มีเป็น lactate|ได้ ATP เมื่อไร?
+~3 Krebs ให้ NADH แล้ว ETC ทำ ATP|ถ้าไม่ต้องการพลังงานล่ะ?
+~4 เข้า PPP หรือเก็บเป็น glycogen|สรุป?
+!Glucose คือ<b>เงินสด</b>: ใช้ ฝาก หรือแลก
+=bc11
+1|เผาไขมัน|@carn
+Acyl-CoA>Acyl-carnitine|CAT I|
+Acyl-carnitine>Mitochondria|ข้ามเยื่อ|
+Mitochondria>Acetyl-CoA|β-oxidation|ตัดครั้งละ 2C
+Malonyl-CoA x>CAT I|ล็อก|ไม่ให้เผาขณะสร้าง
+2|Ketone|@ket
+อดอาหาร · ขาด insulin>Acetyl-CoA ล้น|สลาย FA มาก|
+Acetyl-CoA ล้น>Ketone body|HMG-CoA synthase|ในตับ
+Ketone body>พลังงานให้สมอง|เชื้อเพลิงสำรอง|
+3|สร้างไขมัน|@syn
+Citrate>Acetyl-CoA ใน cytosol|พาออก|
+Acetyl-CoA ใน cytosol>Malonyl-CoA|acetyl-CoA carboxylase|ขั้นคุม
+Malonyl-CoA>Palmitate|FAS + NADPH|7 รอบ
+4|Cholesterol|@tag
+HMG-CoA>Mevalonate|HMG-CoA reductase|ขั้นคุม
+Mevalonate>Cholesterol|ผ่าน squalene|
+Statin x>HMG-CoA reductase|ปิด|
+~1 FA เข้า mitochondria ด้วย carnitine แล้วถูกตัด|ถ้าได้ acetyl-CoA มากไป?
+~2 ตับทำเป็น ketone body|ตอนอิ่มล่ะ?
+~3 สร้างกลับเป็น palmitate ใน cytosol|HMG-CoA ทำอะไรได้อีก?
+~4 สร้าง cholesterol|สรุป?
+!Malonyl-CoA กัน<b>ฝากและถอนพร้อมกัน</b>
+=bc12
+1|เอา N ออก|@deam
+Amino acid>Glutamate|transamination · PLP|
+Glutamate>NH₃|glutamate dehydrogenase|ใน mitochondria
+2|Urea cycle|@urea
+NH₃>Carbamoyl phosphate|CPS I|ขั้นคุม ใน mitochondria
+Carbamoyl phosphate>Citrulline|+ ornithine|
+Citrulline>Argininosuccinate|+ aspartate|ใน cytosol
+Argininosuccinate>Urea|ผ่าน arginine|
+3|Glucogenic กับ ketogenic|@gk
+Leucine · lysine=Ketogenic ล้วน|จุดจำ|
+Phe · Tyr · Trp · Thr · Ile=ทั้งสองแบบ|จุดจำ|
+Alanine>Glucose|glucogenic|
+4|สารชีวภาพและโรค|@bio
+Tyrosine>Dopamine · thyroxine|สร้าง|melanin ด้วย
+Tryptophan>Serotonin|สร้าง|
+Histidine>Histamine|สร้าง|
+ขาด phenylalanine hydroxylase>PKU|Phe คั่ง|
+~1 แยก N ไปรวมที่ glutamate|NH₃ เป็นพิษ ทำอย่างไร?
+~2 ตับทำเป็น urea|โครงคาร์บอนล่ะ?
+~3 ไปเป็น glucose หรือ ketone|ใช้สร้างอะไรได้?
+~4 สร้าง NT และ hormone|สรุป?
+!แยก<b>หัว N กับตัว C</b> แล้วตามไปทีละทาง
+=bc13
+1|สลาย purine|@pur
+A · G>Xanthine|สลาย|
+Xanthine>Uric acid|xanthine oxidase|ละลายยาก
+Uric acid>Gout|ตกผลึก|
+Allopurinol x>Uric acid|ปิด xanthine oxidase|
+2|Salvage กับ de novo|@ovr
+เบสเก่า + PRPP>Nucleotide|HGPRT|salvage
+ขาด HGPRT>Lesch–Nyhan|uric acid สูง|
+Amino acid · CO₂>IMP|de novo|แล้วเป็น AMP หรือ GMP
+3|สร้าง pyrimidine|@ysyn
+Carbamoyl phosphate>Orotate|CPS II ใน cytosol|
+Orotate>UMP|+ PRPP|
+dUMP>dTMP|thymidylate synthase|ต้องใช้ folate
+4|ยา|@drug
+5-FU x>Thymidylate synthase|ปิด|
+Methotrexate x>DHFR|ปิด|folate หมุนกลับไม่ได้
+Trimethoprim x>DHFR ของแบคทีเรีย|ปิด|
+~1 Purine สลายเป็น uric acid|ต้องทิ้งหมดไหม?
+~2 ไม่ salvage เอากลับมาใช้|ถ้าไม่พอล่ะ?
+~3 สร้างใหม่จาก amino acid|ยาเข้าตรงไหน?
+~4 ปิด TS, DHFR หรือ xanthine oxidase|สรุป?
+!ยามะเร็งปิด<b>โรงงาน</b> ยาเกาต์ปิด<b>ถังขยะ</b>
+=bc14
+1|พลังงาน|@en
+Carbohydrate=4 kcal/g|ให้|โปรตีนก็ 4
+ไขมัน=9 kcal/g|ให้|
+BMR + กิจกรรม>TDEE|รวมเป็น|
+2|วิตามินละลายน้ำ|@wsv
+ขาด B1>เหน็บชา|beriberi|
+ขาด B3>Pellagra|3D|
+ขาด B12 · folate>Megaloblastic anemia|เม็ดเลือดโต|
+ขาด C>Scurvy|เลือดออกตามไรฟัน|
+3|วิตามินละลายไขมัน|@fsv
+ขาด A>ตาบอดกลางคืน|rod ทำงานไม่ได้|
+ขาด D>Rickets|กระดูกอ่อน|
+ขาด K>เลือดออกง่าย|clotting factor|
+Warfarin x>Vitamin K|ปิดการหมุนเวียน|
+4|เกลือแร่และภาวะโภชนาการ|@stat
+Iodine>Thyroxine|ใช้สร้าง|ขาดแล้วคอพอก
+Iron>Hemoglobin|ใช้สร้าง|
+ขาดโปรตีน>Kwashiorkor|บวม|ขาดพลังงานรวมคือ marasmus
+~1 พลังงานมาจาก 3 กลุ่ม|กลุ่มอื่นทำอะไร?
+~2 วิตามินละลายน้ำเป็น coenzyme|พวกที่สะสมได้ล่ะ?
+~3 A D E K เกินเป็นพิษ|ขาดแร่ธาตุล่ะ?
+~4 แต่ละตัวให้โรคเฉพาะ|สรุป?
+!พลังงานคือ<b>น้ำมัน</b> วิตามินและแร่คือ<b>อะไหล่</b>

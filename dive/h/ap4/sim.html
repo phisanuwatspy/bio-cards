@@ -1,0 +1,446 @@
+<!DOCTYPE html>
+<html lang="th">
+<head><script>(function(){try{var P=Storage.prototype,L=window.localStorage;if(P.__dive)return;P.__dive=1;["getItem","setItem","removeItem"].forEach(function(m){var o=P[m];P[m]=function(k,v){if(this===L)k="dive:"+k;return m==="setItem"?o.call(this,k,v):o.call(this,k)}})}catch(e){}})()</script>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>A&amp;P Final 2 · Sim Lab</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Thai+Looped:wght@400;500;600;700&family=IBM+Plex+Mono:wght@500;600&display=swap">
+<style>
+:root{--bg:#F4F2EE;--surface:#FFFFFF;--ink:#1B2233;--muted:#5E6678;--line:#E2DED6;--soft:#EFECE6;--a:#9A5B12;--ok:#1C7F46;--okBg:#E3F3E9;--bad:#B4322A;--badBg:#FBE6E4;--ease:cubic-bezier(.22,1,.36,1);--mono:"IBM Plex Mono",ui-monospace,Menlo,monospace}
+*{box-sizing:border-box}
+html,body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.5 "IBM Plex Sans Thai Looped",system-ui,sans-serif;-webkit-text-size-adjust:100%}
+button{font:inherit;color:inherit}
+[hidden]{display:none!important}
+.wrap{max-width:1180px;margin:0 auto;padding:16px 16px 40px;position:relative}
+.ver{position:absolute;top:8px;right:16px;font-size:11px;color:var(--muted);opacity:.75}
+.hd{display:flex;flex-wrap:wrap;align-items:flex-end;gap:10px 18px;margin:6px 0 14px}
+.hd .eb{font:600 11.5px/1 var(--mono);letter-spacing:.12em;text-transform:uppercase;color:var(--a)}
+.hd h1{margin:4px 0 0;font-size:clamp(21px,3vw,28px);line-height:1.2}
+.hd p{margin:2px 0 0;color:var(--muted);font-size:14px}
+.seg{display:inline-flex;gap:4px;padding:4px;border-radius:14px;background:var(--soft);margin-left:auto;max-width:100%;overflow-x:auto}
+.seg button{border:0;background:transparent;padding:8px 14px;border-radius:10px;font-weight:600;color:var(--muted);cursor:pointer;white-space:nowrap}
+.seg button[aria-selected=true]{background:var(--surface);color:var(--a);box-shadow:0 1px 4px rgba(0,0,0,.08)}
+.lab{display:grid;grid-template-columns:minmax(0,1.55fr) minmax(280px,1fr);gap:14px;align-items:start}
+@media (max-width:860px){.lab{grid-template-columns:1fr}.seg{margin-left:0}}
+.card{background:var(--surface);border:1px solid var(--line);border-radius:20px;padding:14px;box-shadow:0 18px 40px -34px rgba(27,34,51,.5)}
+.stage{position:relative;border-radius:16px;overflow:hidden;background:radial-gradient(120% 120% at 20% 10%,#1d2750 0%,#121836 60%,#0b1026 100%);aspect-ratio:16/10;touch-action:none;user-select:none;-webkit-user-select:none}
+.stage svg,.stage canvas{position:absolute;inset:0;width:100%;height:100%;display:block}
+.stage .tag{position:absolute;right:12px;top:10px;font:600 11px/1 var(--mono);letter-spacing:.1em;color:#cdd3f5;background:rgba(255,255,255,.08);padding:6px 9px;border-radius:8px}
+.big{display:flex;flex-wrap:wrap;gap:6px;margin-top:10px;min-height:30px}
+.pill{display:inline-flex;align-items:center;gap:6px;padding:5px 10px;border-radius:999px;background:rgba(10,14,34,.72);color:#fff;font-size:13px;backdrop-filter:blur(4px)}
+.pill b{font-family:var(--mono);font-weight:600}
+.pill.ok{background:rgba(28,127,70,.85)}.pill.bad{background:rgba(180,50,42,.88)}.pill.warn{background:rgba(200,130,10,.9)}
+.side{display:grid;gap:12px}
+.ctl h3,.mis h3,.why h3{margin:0 0 8px;font-size:15px}
+.row{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.sl{display:grid;grid-template-columns:118px minmax(0,1fr) 46px;gap:8px;align-items:center;margin:6px 0;font-size:14px}
+.sl label{font-weight:600}
+.sl output{font:600 13px var(--mono);text-align:right;color:var(--a)}
+input[type=range]{width:100%;accent-color:var(--a);height:28px}
+.btn{border:1.5px solid var(--line);background:var(--surface);border-radius:12px;padding:8px 12px;font-weight:600;cursor:pointer;transition:border-color .2s,background .2s,transform .12s;min-height:40px}
+.btn:hover{border-color:var(--a)}.btn:active{transform:scale(.97)}
+.btn.pri{background:var(--a);border-color:var(--a);color:#fff}
+.btn[aria-pressed=true]{background:color-mix(in srgb,var(--a) 14%,#fff);border-color:var(--a);color:color-mix(in srgb,var(--a) 85%,#000)}
+.btn:focus-visible,.seg button:focus-visible{outline:2px solid var(--a);outline-offset:2px}
+.chips{display:flex;flex-wrap:wrap;gap:6px}
+.chip{border:1.5px solid var(--line);background:#fff;border-radius:999px;padding:6px 12px;font-size:13.5px;font-weight:600;cursor:pointer}
+.chip[aria-pressed=true]{border-color:var(--a);background:color-mix(in srgb,var(--a) 12%,#fff);color:color-mix(in srgb,var(--a) 85%,#000)}
+.mis ol{margin:0;padding:0;list-style:none;display:grid;gap:6px}
+.mis li{display:flex;gap:10px;align-items:flex-start;padding:8px 10px;border-radius:12px;background:var(--soft);font-size:14px;line-height:1.45;transition:background .3s}
+.mis li i{flex:none;display:grid;place-items:center;width:24px;height:24px;border-radius:50%;border:2px solid var(--line);font-style:normal;font-size:13px;background:#fff}
+.mis li.done{background:var(--okBg)}.mis li.done i{background:var(--ok);border-color:var(--ok);color:#fff}
+.mis .xp{margin-top:8px;font-size:13px;color:var(--muted)}
+.why{font-size:14px;line-height:1.6}
+.why p{margin:0 0 6px}.why .src{font-size:12px;color:var(--muted)}
+.fb{min-height:24px;font-size:14px;margin-top:6px}
+.fb.ok{color:var(--ok)}.fb.bad{color:var(--bad)}
+.shake{animation:shk .45s}
+@keyframes shk{20%{transform:translateX(-6px)}40%{transform:translateX(6px)}60%{transform:translateX(-4px)}80%{transform:translateX(4px)}}
+.burst{position:fixed;inset:0;pointer-events:none;z-index:50}
+.toastx{position:fixed;left:50%;bottom:24px;transform:translateX(-50%);z-index:60;background:#1B2233;color:#fff;padding:10px 16px;border-radius:14px;font-size:14px;box-shadow:0 16px 30px -12px rgba(0,0,0,.45);animation:tin .35s var(--ease)}
+@keyframes tin{from{opacity:0;transform:translate(-50%,10px)}}
+.wells{display:grid;grid-template-columns:repeat(4,1fr);gap:8px}
+.reagent{display:grid;gap:4px;justify-items:center;padding:8px 4px;border-radius:12px;border:1.5px dashed var(--line);background:#fff;cursor:pointer;font-size:13px;font-weight:600}
+.reagent[disabled]{opacity:.5;cursor:default}
+.legend{font-size:12.5px;color:var(--muted)}
+@media (prefers-reduced-motion:reduce){*{animation-duration:.01ms!important;transition-duration:.01ms!important}}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <span class="ver" id="ver">V.25 ธ.ค. 15:18</span>
+  <div class="hd">
+    <div><div class="eb" id="eb">SIM LAB</div><h1 id="h1"></h1><p id="hp"></p></div>
+    <div class="seg" id="seg" role="tablist" aria-label="เลือก simulator"></div>
+  </div>
+  <div class="lab">
+    <div class="card"><div class="stage" id="stage"></div><div id="pillbox"></div><div class="fb" id="fb" aria-live="polite"></div></div>
+    <div class="side">
+      <div class="card ctl" id="ctl"></div>
+      <div class="card mis"><h3>🎯 ภารกิจ</h3><ol id="mis"></ol><div class="xp" id="xp"></div></div>
+      <div class="card why" id="why"></div>
+    </div>
+  </div>
+</div>
+<script>
+(function(){
+"use strict";
+const q=new URLSearchParams(location.search);
+const CID=(q.get("c")||"c26").toLowerCase();
+const ACC={c26:"#9A5B12",c27:"#1F7A6E",c28:"#B0364A",c29:"#8A2B63"};
+document.documentElement.style.setProperty("--a",ACC[CID]||"#9A5B12");
+const $=id=>document.getElementById(id);
+const LS={get(k,d){try{const v=localStorage.getItem(k);return v==null?d:JSON.parse(v)}catch(e){return d}},set(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}}};
+const NS="http://www.w3.org/2000/svg";
+const el=(t,a,p)=>{const e=document.createElementNS(NS,t);if(a)for(const k in a)e.setAttribute(k,a[k]);if(p)p.appendChild(e);return e;};
+const clamp=(v,a,b)=>Math.max(a,Math.min(b,v));
+const rnd=(a,b)=>a+Math.random()*(b-a);
+let raf=0,stopFns=[];
+function loop(fn){let last=performance.now();const tick=t=>{const dt=Math.min(.05,(t-last)/1000);last=t;fn(dt,t);raf=requestAnimationFrame(tick);};raf=requestAnimationFrame(tick);}
+function stop(){cancelAnimationFrame(raf);raf=0;stopFns.forEach(f=>{try{f()}catch(e){}});stopFns=[];}
+function toast(m){const t=document.createElement("div");t.className="toastx";t.textContent=m;document.body.appendChild(t);setTimeout(()=>t.remove(),2600);}
+function confetti(){if(matchMedia("(prefers-reduced-motion: reduce)").matches)return;const c=document.createElement("canvas");c.className="burst";c.width=innerWidth;c.height=innerHeight;document.body.appendChild(c);const x=c.getContext("2d");const P=[...Array(110)].map(()=>({x:innerWidth/2,y:innerHeight*.45,vx:rnd(-7,7),vy:rnd(-11,-3),r:rnd(3,6),c:["#FFCF4A","#FF7EB6","#5AA9FF","#3DDC97",ACC[CID]][Math.floor(rnd(0,5))],a:rnd(0,6)}));let n=0;(function f(){x.clearRect(0,0,c.width,c.height);P.forEach(p=>{p.x+=p.vx;p.y+=p.vy;p.vy+=.32;p.a+=.2;x.save();x.translate(p.x,p.y);x.rotate(p.a);x.fillStyle=p.c;x.fillRect(-p.r,-p.r/2,p.r*2,p.r);x.restore();});if(++n<90)requestAnimationFrame(f);else c.remove();})();}
+function beep(f=880,d=.12,type="sine",v=.06){try{const A=beep.ac||(beep.ac=new (window.AudioContext||window.webkitAudioContext)());if(A.state==="suspended")A.resume();const o=A.createOscillator(),g=A.createGain();o.type=type;o.frequency.value=f;g.gain.setValueAtTime(v,A.currentTime);g.gain.exponentialRampToValueAtTime(.0001,A.currentTime+d);o.connect(g).connect(A.destination);o.start();o.stop(A.currentTime+d);}catch(e){}}
+/* ---------- missions + XP ---------- */
+const MK="ap2-sim-"+CID;
+let MS=LS.get(MK,{});
+let curSim=null;
+function renderMissions(){const s=curSim;$("mis").innerHTML=s.missions.map((m,i)=>`<li class="${MS[s.id+"|"+i]?"done":""}"><i>${MS[s.id+"|"+i]?"✓":i+1}</i><span>${m}</span></li>`).join("");
+  const all=SIMS[CID].reduce((a,x)=>a+x.missions.length,0),done=Object.keys(MS).length;$("xp").textContent=`ทำแล้ว ${done}/${all} ภารกิจในบทนี้ · ภารกิจละ +25 XP`;}
+function complete(i){const k=curSim.id+"|"+i;if(MS[k])return;MS[k]=Date.now();LS.set(MK,MS);renderMissions();confetti();beep(660,.1);setTimeout(()=>beep(990,.18),110);toast("🎯 ภารกิจสำเร็จ! +25 XP");
+  try{const ev=LS.get("ap2-xplog",[]);ev.push({t:Date.now(),k:"sim",c:CID,x:25});LS.set("ap2-xplog",ev.slice(-400));}catch(e){}}
+function fb(m,ok){const f=$("fb");f.textContent=m||"";f.className="fb"+(ok===true?" ok":ok===false?" bad":"");}
+function why(html,src){$("why").innerHTML=`<h3>💡 สิ่งที่กำลังเห็น</h3>${html}<p class="src">${src}</p>`;}
+/* ================= SIMS ================= */
+const SIMS={c26:[],c27:[],c28:[],c29:[]};
+/* ---------- c26 A: Ca bank ---------- */
+SIMS.c26.push({id:"bank",name:"ธนาคาร Ca²⁺",sub:"ปรับ hormone และแรงที่กระทำ แล้วดูว่ากระดูกถูกสร้างหรือถูกถอนออก",
+missions:["เลือกสถานการณ์ “นักบินอวกาศ” แล้วรอจน bone density ต่ำกว่า 50%","เปิด “feedback อัตโนมัติ” แล้วรักษา Ca²⁺ ให้อยู่ในช่วงปกติ 6 วินาทีติดกัน","ทำให้ bone density สูงกว่า 85%"],
+mount(){const st=$("stage");st.innerHTML=`<svg viewBox="0 0 800 500" id="sv"></svg><span class="tag">BONE · BLOOD</span><div class="big" id="pills"></div>`;
+ const sv=$("sv");
+ el("rect",{x:0,y:0,width:800,height:500,fill:"transparent"},sv);
+ // blood vessel band
+ const ves=el("g",{},sv);el("rect",{x:0,y:24,width:800,height:84,rx:0,fill:"#3a1730"},ves);el("text",{x:20,y:52,fill:"#ff9fb4","font-size":15,"font-weight":600},ves).textContent="Blood Ca²⁺";
+ const caDots=el("g",{},ves);
+ // bone block
+ const bone=el("g",{},sv);el("rect",{x:40,y:150,width:720,height:300,rx:26,fill:"#efe3c8",stroke:"#141a36","stroke-width":3},bone);
+ const tb=el("g",{},bone);const TR=[];
+ for(let i=0;i<70;i++){const x=rnd(70,730),y=rnd(175,425),w=rnd(30,70),a=rnd(0,180);const r=el("rect",{x:x-w/2,y:y-6,width:w,height:12,rx:6,fill:"#c9ad7a",transform:`rotate(${a} ${x} ${y})`},tb);TR.push(r);}
+ const cells=el("g",{},sv);
+ const OB=[],OC=[];
+ for(let i=0;i<10;i++){const g=el("g",{},cells);el("circle",{r:11,fill:"#3ddc97",stroke:"#141a36","stroke-width":2},g);el("circle",{cx:-3,cy:-2,r:2,fill:"#141a36"},g);el("circle",{cx:3,cy:-2,r:2,fill:"#141a36"},g);g.dataset.x=rnd(80,720);g.dataset.y=rnd(160,180);OB.push(g);}
+ for(let i=0;i<8;i++){const g=el("g",{},cells);el("ellipse",{rx:20,ry:14,fill:"#ff6b6b",stroke:"#141a36","stroke-width":2},g);[-8,0,8].forEach(dx=>el("circle",{cx:dx,cy:2,r:3,fill:"#7a1d2a"},g));g.dataset.x=rnd(80,720);g.dataset.y=rnd(420,440);OC.push(g);}
+ const S={pth:30,ct:30,es:60,ld:50,vd:60,auto:false,ca:9.5,bd:65,okT:0,scn:null,t:0};
+ const ctl=$("ctl");
+ const SL=[["pth","PTH"],["ct","Calcitonin"],["es","Estrogen"],["ld","แรงกระทำ (load)"],["vd","Vitamin D"]];
+ ctl.innerHTML=`<h3>ปรับค่า</h3>${SL.map(([k,l])=>`<div class="sl"><label for="r-${k}">${l}</label><input type="range" id="r-${k}" min="0" max="100" value="${S[k]}"><output id="o-${k}">${S[k]}</output></div>`).join("")}
+ <div class="row" style="margin:8px 0"><button class="btn" id="auto" aria-pressed="false">feedback อัตโนมัติ</button></div>
+ <h3 style="margin-top:6px">สถานการณ์</h3><div class="chips" id="scn">${[["ปกติ","n"],["หมดประจำเดือน","m"],["นักบินอวกาศ","a"],["นักยกน้ำหนัก","w"],["ตัด parathyroid","p"],["ขาด vitamin D","d"]].map(([l,k])=>`<button class="chip" data-k="${k}" aria-pressed="false">${l}</button>`).join("")}</div>`;
+ const setV=(k,v)=>{S[k]=v;$("r-"+k).value=v;$("o-"+k).textContent=Math.round(v);};
+ SL.forEach(([k])=>$("r-"+k).oninput=e=>{setV(k,+e.target.value);if(k==="pth"||k==="ct"){S.auto=false;$("auto").setAttribute("aria-pressed","false");}});
+ $("auto").onclick=e=>{S.auto=!S.auto;e.currentTarget.setAttribute("aria-pressed",String(S.auto));fb(S.auto?"Negative feedback เปิด: Ca²⁺ ต่ำ → PTH ขึ้น · Ca²⁺ สูง → calcitonin ขึ้น":"ปิด feedback แล้ว ปรับ PTH/calcitonin เองได้");};
+ const PRE={n:{pth:30,ct:30,es:60,ld:50,vd:60},m:{es:5},a:{ld:0},w:{ld:100},p:{pth:0},d:{vd:8}};
+ $("scn").onclick=e=>{const b=e.target.closest(".chip");if(!b)return;$("scn").querySelectorAll(".chip").forEach(x=>x.setAttribute("aria-pressed",String(x===b)));const p=Object.assign({},PRE.n,PRE[b.dataset.k]);Object.entries(p).forEach(([k,v])=>setV(k,v));S.scn=b.dataset.k;
+   fb({n:"กลับสู่ค่าปกติ",m:"Estrogen ต่ำ → osteoblast ทำงานทดแทนไม่ทัน → เสี่ยง osteoporosis (สไลด์ 78, 84)",a:"ไม่มีแรงกระทำ → bone atrophy (Wolff's law · สไลด์ 76)",w:"แรงกระทำมาก → มวลกระดูกหนาขึ้น (สไลด์ 76)",p:"ไม่มี PTH → Ca²⁺ ในเลือดต่ำ (สไลด์ 87)",d:"ขาด calcitriol → ดูดซึม Ca²⁺ ที่ duodenum น้อย (สไลด์ 81–82)"}[b.dataset.k]);};
+ why(`<p><b>PTH</b> = ถอนเงิน: กระตุ้น osteoclast ยับยั้ง osteoblast และให้ไตเก็บ Ca²⁺ · <b>Calcitonin</b> = ฝากเงิน · <b>Wolff's law</b>: ยิ่งมีแรงกระทำ กระดูกยิ่งหนา · <b>Estrogen</b> ช่วย osteoblast</p><p class="legend">เขียว = osteoblast · แดง = osteoclast · ตัวเลขเป็นแบบจำลอง ไม่ใช่ค่าจริง</p>`,"ที่มา: The Skeletal System สไลด์ 75–87");
+ const caN=[];for(let i=0;i<40;i++){const c=el("circle",{cx:rnd(160,790),cy:rnd(38,98),r:5,fill:"#ffd36b",stroke:"#141a36","stroke-width":1.5},caDots);caN.push(c);}
+ let low=0;
+ loop((dt)=>{S.t+=dt;
+  if(S.auto){const tg=9.5;const er=tg-S.ca;setV("pth",clamp(30+er*55,0,100));setV("ct",clamp(30-er*55,0,100));}
+  const ob=clamp(50+.45*S.ct+.35*(S.es-50)+.45*(S.ld-50)-.5*(S.pth-30)+.1*(S.vd-50),3,100);
+  const oc=clamp(45+.6*(S.pth-30)-.5*(S.ct-30)-.35*(S.es-50)-.35*(S.ld-50),3,100);
+  S.bd=clamp(S.bd+(ob-oc)*.04*dt*6,10,100);
+  const gut=(S.vd-50)*.004+(S.pth-30)*.0015, kid=(S.pth-30)*.003, bone=(oc-ob)*.0045, loss=(S.ca-9.5)*.18;
+  S.ca=clamp(S.ca+(gut+kid+bone-loss)*dt*2.2,6,13);
+  TR.forEach((r,i)=>r.setAttribute("opacity",i/TR.length<S.bd/100?1:.08));
+  const nOB=Math.round(ob/10),nOC=Math.round(oc/12);
+  OB.forEach((g,i)=>{const on=i<nOB;g.style.opacity=on?1:0;g.dataset.x=(+g.dataset.x+dt*rnd(10,30))%720;g.setAttribute("transform",`translate(${40+ +g.dataset.x},${168+Math.sin(S.t*3+i)*3})`);});
+  OC.forEach((g,i)=>{const on=i<nOC;g.style.opacity=on?1:0;g.dataset.x=(+g.dataset.x-dt*rnd(8,20)+720)%720;g.setAttribute("transform",`translate(${40+ +g.dataset.x},${432+Math.sin(S.t*2+i)*3}) scale(${1+.08*Math.sin(S.t*6+i)})`);});
+  const nCa=Math.round(clamp((S.ca-6)/7,0,1)*40);caN.forEach((c,i)=>{c.style.opacity=i<nCa?1:0;let x=+c.getAttribute("cx")+dt*60;if(x>790)x=160;c.setAttribute("cx",x);});
+  const norm=S.ca>=8.8&&S.ca<=10.2;
+  $("pills").innerHTML=`<span class="pill ${norm?"ok":S.ca<8.8?"bad":"warn"}">Ca²⁺ เลือด <b>${S.ca.toFixed(1)}</b> ${norm?"ปกติ":S.ca<8.8?"ต่ำ":"สูง"}</span><span class="pill">Bone density <b>${Math.round(S.bd)}%</b></span><span class="pill">Osteoblast <b>${Math.round(ob)}</b></span><span class="pill">Osteoclast <b>${Math.round(oc)}</b></span>`;
+  if(S.scn==="a"&&S.bd<50)complete(0);
+  if(S.auto&&norm){S.okT+=dt;if(S.okT>6)complete(1);}else S.okT=0;
+  if(S.bd>85)complete(2);
+ });}
+});
+/* ---------- c26 B: fracture repair ---------- */
+SIMS.c26.push({id:"frac",name:"ซ่อมกระดูกหัก",sub:"เลื่อนเวลาหลังกระดูกหัก แล้วดูว่าเซลล์ไหนกำลังทำงาน",
+missions:["เลื่อนไปจนเห็น fibrocartilaginous callus","หาสัปดาห์ที่ bony callus เกิดขึ้น (stage 3)","ไปจนกระดูก remodel สมบูรณ์"],
+mount(){const st=$("stage");st.innerHTML=`<svg viewBox="0 0 800 500" id="sv"></svg><span class="tag">FRACTURE REPAIR</span><div class="big" id="pills"></div>`;
+ const sv=$("sv");
+ const defs=el("defs",{},sv);const pat=el("pattern",{id:"spg",width:18,height:18,patternUnits:"userSpaceOnUse"},defs);el("circle",{cx:9,cy:9,r:5,fill:"none",stroke:"#b8975e","stroke-width":2.5},pat);
+ const g=el("g",{},sv);
+ const shaftL=el("rect",{x:60,y:200,width:330,height:100,rx:20,fill:"#efe3c8",stroke:"#141a36","stroke-width":3},g);
+ const shaftR=el("rect",{x:410,y:200,width:330,height:100,rx:20,fill:"#efe3c8",stroke:"#141a36","stroke-width":3},g);
+ el("rect",{x:60,y:232,width:680,height:36,fill:"#f6e7a8",opacity:.55},g);
+ const hem=el("ellipse",{cx:400,cy:250,rx:70,ry:95,fill:"#c0283c",opacity:0},g);
+ const soft=el("ellipse",{cx:400,cy:250,rx:80,ry:92,fill:"#7ad7f0",opacity:0,stroke:"#141a36","stroke-width":2},g);
+ const hard=el("ellipse",{cx:400,cy:250,rx:78,ry:86,fill:"url(#spg)",opacity:0,stroke:"#141a36","stroke-width":2},g);
+ const hardB=el("ellipse",{cx:400,cy:250,rx:78,ry:86,fill:"#e8d6ae",opacity:0},g);
+ const caps=el("g",{opacity:0},g);for(let i=0;i<6;i++)el("path",{d:`M${340+i*22} 170 q10 40 -4 80 q-12 40 8 80`,stroke:"#ff6b6b","stroke-width":3,fill:"none"},caps);
+ const lab=el("text",{x:400,y:120,"text-anchor":"middle","font-size":26,"font-weight":700,fill:"#fff"},sv);
+ const lab2=el("text",{x:400,y:150,"text-anchor":"middle","font-size":16,fill:"#cdd3f5"},sv);
+ const cellG=el("g",{},sv);
+ $("ctl").innerHTML=`<h3>เวลาหลังกระดูกหัก</h3><div class="sl"><label for="wk">สัปดาห์</label><input type="range" id="wk" min="0" max="26" step=".5" value="0"><output id="ow">0</output></div><div class="row"><button class="btn pri" id="play">▶ เล่นต่อเนื่อง</button></div><p class="legend" style="margin-top:8px">แดง = hematoma · ฟ้า = fibrocartilaginous callus · ลายวง = bony callus (spongy)</p>`;
+ why(`<p>ระยะซ่อม: <b>hematoma</b> (ทันที) → <b>fibrocartilaginous callus</b> → <b>bony callus</b> (6–8 สัปดาห์) → <b>remodeling</b> (หลายเดือน) · การหายขึ้นกับ<b>เลือดที่มาเลี้ยง</b>และเซลล์ที่รอด</p><p class="legend">ตำแหน่งสัปดาห์ของ stage 2 และ 4 เป็นแบบจำลองให้เห็นลำดับ</p>`,"ที่มา: The Skeletal System สไลด์ 71–74");
+ let w=0,play=false;
+ const draw=()=>{$("wk").value=w;$("ow").textContent=w;const p=t=>clamp(t,0,1);
+  hem.setAttribute("opacity",p(1-(w-1.5)/2)*.95*(w<4?1:0));
+  caps.setAttribute("opacity",w>0.5&&w<5?.9:0);
+  soft.setAttribute("opacity",p((w-1)/1.5)*p(1-(w-6)/2));
+  hard.setAttribute("opacity",p((w-5.5)/1.5)*p(1-(w-12)/6));
+  hardB.setAttribute("opacity",p((w-11)/8)*.95);
+  hardB.setAttribute("rx",78-p((w-12)/12)*68);hardB.setAttribute("ry",86-p((w-12)/12)*36);
+  let st,ds,cl,ix;
+  if(w<1){st="Stage 1 · Immediate";ds="เลือดออก → blood clot + hematoma · บวม ปวด อักเสบ";cl="เกล็ดเลือด · เม็ดเลือด";ix=-1;}
+  else if(w<5.5){st="Stage 2 · Fibrocartilaginous callus";ds="capillaries เข้า · macrophage เก็บกวาด · fibroblast → chondroblast";cl="Fibroblast · chondroblast · macrophage";ix=0;}
+  else if(w<=8.5){st="Stage 3 · Bony callus";ds="6–8 สัปดาห์ · trabeculae เพิ่ม · callus กลายเป็น spongy bone";cl="Osteoblast";ix=1;}
+  else{st="Stage 4 · Remodeling";ds="หลายเดือน · osteoclast รื้อ · osteoblast สร้าง compact bone แทน";cl="Osteoclast + osteoblast";ix=w>=20?2:-1;}
+  lab.textContent=st;lab2.textContent=ds;$("pills").innerHTML=`<span class="pill">สัปดาห์ที่ <b>${w}</b></span><span class="pill">เซลล์หลัก: ${cl}</span>`;
+  if(ix>=0)complete(ix);
+  cellG.innerHTML="";const n=w<1?0:8;for(let i=0;i<n;i++){const c=el("circle",{cx:340+rnd(0,120),cy:180+rnd(0,140),r:6,fill:w<5.5?"#ffcf4a":w<8.5?"#3ddc97":(i%2?"#ff6b6b":"#3ddc97"),stroke:"#141a36","stroke-width":1.5},cellG);}
+ };
+ $("wk").oninput=e=>{w=+e.target.value;play=false;$("play").textContent="▶ เล่นต่อเนื่อง";draw();};
+ $("play").onclick=()=>{play=!play;if(w>=26)w=0;$("play").textContent=play?"⏸ หยุด":"▶ เล่นต่อเนื่อง";};
+ let acc=0;loop(dt=>{if(!play)return;acc+=dt;if(acc>.25){acc=0;w=Math.min(26,w+.5);draw();if(w>=26){play=false;$("play").textContent="▶ เล่นต่อเนื่อง";}}});
+ draw();}
+});
+/* ---------- c27 A: Joint lab ---------- */
+SIMS.c27.push({id:"joint",name:"Joint lab",sub:"เลือกชนิดข้อต่อ แล้วลากที่ภาพเพื่อขยับ · ข้อจะยอมขยับเฉพาะแกนที่มันทำได้",
+missions:["ลอง rotation บน hinge joint แล้วดูว่าถูกบล็อก","ทำ opposition ด้วย saddle joint","ทำ circumduction ครบวงด้วย ball & socket"],
+mount(){const st=$("stage");st.innerHTML=`<svg viewBox="0 0 800 500" id="sv"></svg><span class="tag">JOINT LAB · ลากเพื่อขยับ</span><div class="big" id="pills"></div>`;
+ const sv=$("sv");
+ const J={hinge:{n:"Hinge",ax:["flex"],ex:"elbow · knee",d:"monoaxial · flexion/extension"},pivot:{n:"Pivot",ax:["rot"],ex:"atlantoaxial · radioulnar",d:"monoaxial · rotation, supination, pronation"},condyloid:{n:"Condyloid",ax:["flex","abd"],ex:"MCP · atlantooccipital",d:"biaxial · flex/ext + abd/add"},saddle:{n:"Saddle",ax:["flex","abd","opp"],ex:"CMC นิ้วโป้ง",d:"biaxial · circumduction + opposition"},ball:{n:"Ball & socket",ax:["flex","abd","rot","circ"],ex:"hip · shoulder",d:"multiaxial · ทุกทิศ"},planar:{n:"Planar",ax:["glide"],ex:"carpals · tarsals",d:"gliding · ligament กันการหมุน"}};
+ let type="hinge",fl=0,ab=0,ro=0,gl=0,circ=null,circA=0,oppDone=false;
+ const base=el("g",{},sv);
+ el("rect",{x:350,y:20,width:100,height:200,rx:40,fill:"#efe3c8",stroke:"#141a36","stroke-width":3},base);
+ const jcap=el("circle",{cx:400,cy:230,r:46,fill:"#f8f0dd",stroke:"#141a36","stroke-width":3},base);
+ const jgl=el("rect",{x:330,y:206,width:140,height:40,rx:10,fill:"#f8f0dd",stroke:"#141a36","stroke-width":3,opacity:0},base);
+ const arm=el("g",{},sv);
+ const armB=el("rect",{x:-40,y:0,width:80,height:200,rx:34,fill:"#efe3c8",stroke:"#141a36","stroke-width":3},arm);
+ const band=el("ellipse",{cx:0,cy:120,rx:40,ry:10,fill:"none",stroke:"#5aa9ff","stroke-width":5},arm);
+ const mark=el("circle",{cx:0,cy:120,r:8,fill:"#ff7eb6",stroke:"#141a36","stroke-width":2},arm);
+ const thumb=el("g",{opacity:0},sv);el("circle",{cx:560,cy:400,r:28,fill:"#ffd36b",stroke:"#141a36","stroke-width":3},thumb);el("text",{x:560,y:406,"text-anchor":"middle","font-size":14,"font-weight":700},thumb).textContent="นิ้ว";
+ const lab=el("text",{x:400,y:470,"text-anchor":"middle","font-size":24,"font-weight":700,fill:"#fff"},sv);
+ const ctl=$("ctl");
+ ctl.innerHTML=`<h3>ชนิดข้อต่อ</h3><div class="chips" id="jt">${Object.entries(J).map(([k,v])=>`<button class="chip" data-k="${k}" aria-pressed="${k===type}">${v.n}</button>`).join("")}</div>
+ <p class="legend" id="jd" style="margin:8px 0"></p>
+ <h3>ขยับ</h3><div class="row"><button class="btn" data-m="flex+">Flexion</button><button class="btn" data-m="flex-">Extension</button><button class="btn" data-m="abd+">Abduction</button><button class="btn" data-m="abd-">Adduction</button><button class="btn" data-m="rot+">Rotation ↻</button><button class="btn" data-m="glide">Glide ↔</button><button class="btn" data-m="opp">Opposition</button><button class="btn" data-m="circ">Circumduction</button><button class="btn" data-m="reset">กลับท่าตั้ง</button></div>`;
+ why(`<p>รูปผิวข้อกำหนดแกน: <b>hinge, pivot</b> = 1 แกน · <b>condyloid, saddle</b> = 2 แกน (saddle อิสระกว่าและทำ opposition ได้) · <b>ball &amp; socket</b> = หลายแกน · <b>planar</b> = ไถล</p><p class="legend">ลากขึ้น-ลง = flexion/extension · ลากซ้าย-ขวา = abduction/adduction · ลากหมุนวงรอบข้อ = rotation</p>`,"ที่มา: Joint and Articulations สไลด์ 22–34");
+ const allow=a=>J[type].ax.includes(a);
+ function blocked(a){const nm={flex:"flexion/extension",abd:"abduction/adduction",rot:"rotation",glide:"gliding",opp:"opposition",circ:"circumduction"}[a];fb(`🚫 ${J[type].n} ทำ ${nm} ไม่ได้ (${J[type].d})`,false);st.classList.remove("shake");void st.offsetWidth;st.classList.add("shake");beep(180,.15,"square",.04);if(type==="hinge"&&a==="rot")complete(0);}
+ function paint(){const t=J[type];$("jd").textContent=`${t.d} · ตัวอย่าง: ${t.ex}`;
+  jcap.setAttribute("opacity",type==="planar"?0:1);jgl.setAttribute("opacity",type==="planar"?1:0);
+  thumb.setAttribute("opacity",type==="saddle"?1:0);
+  const sx=Math.cos(ab*Math.PI/180);
+  arm.setAttribute("transform",`translate(${400+gl+Math.sin(ab*Math.PI/180)*60},230) rotate(${-fl}) scale(${(.55+.45*Math.abs(sx)).toFixed(3)},1)`);
+  const a=ro*Math.PI/180;mark.setAttribute("cx",(Math.sin(a)*40).toFixed(1));mark.setAttribute("opacity",Math.cos(a)>-0.2?1:.25);
+  let n=[];if(Math.abs(fl)>3)n.push(fl>0?`Flexion ${Math.round(fl)}°`:`Extension ${Math.round(-fl)}°`);if(Math.abs(ab)>3)n.push(ab>0?`Abduction ${Math.round(ab)}°`:`Adduction ${Math.round(-ab)}°`);if(Math.abs(ro)>3)n.push(`Rotation ${Math.round(ro)}°`);if(Math.abs(gl)>3)n.push("Gliding");
+  lab.textContent=n.join(" · ")||J[type].n;
+  $("pills").innerHTML=`<span class="pill">${J[type].n}</span><span class="pill">แกน: <b>${J[type].ax.filter(x=>["flex","abd","rot"].includes(x)).length||"ไถล"}</b></span>`;}
+ $("jt").onclick=e=>{const b=e.target.closest(".chip");if(!b)return;type=b.dataset.k;$("jt").querySelectorAll(".chip").forEach(x=>x.setAttribute("aria-pressed",String(x===b)));fl=ab=ro=gl=0;circ=null;fb("");paint();};
+ ctl.querySelector(".row").onclick=e=>{const b=e.target.closest("[data-m]");if(!b)return;const m=b.dataset.m;
+  if(m==="reset"){fl=ab=ro=gl=0;circ=null;paint();return;}
+  if(m==="flex+"||m==="flex-"){if(!allow("flex"))return blocked("flex");fl=clamp(fl+(m==="flex+"?20:-20),-30,140);}
+  if(m==="abd+"||m==="abd-"){if(!allow("abd"))return blocked("abd");ab=clamp(ab+(m==="abd+"?15:-15),-45,75);}
+  if(m==="rot+"){if(!allow("rot"))return blocked("rot");ro=(ro+30)%360;}
+  if(m==="glide"){if(!allow("glide"))return blocked("glide");gl=gl?0:26;}
+  if(m==="opp"){if(!allow("opp"))return blocked("opp");fl=60;ab=30;paint();fb("👍 Opposition: นิ้วโป้งแตะปลายนิ้วอื่นได้เพราะ saddle joint",true);complete(1);return;}
+  if(m==="circ"){if(!allow("circ")&&!(type==="saddle"))return blocked("circ");circ=0;}
+  fb("");paint();};
+ let drag=null;
+ st.onpointerdown=e=>{drag={x:e.clientX,y:e.clientY,fl,ab,ro};st.setPointerCapture(e.pointerId);};
+ st.onpointermove=e=>{if(!drag)return;const r=st.getBoundingClientRect(),dx=(e.clientX-drag.x)/r.width*800,dy=(e.clientY-drag.y)/r.height*500;
+  if(Math.abs(dy)>Math.abs(dx)){if(!allow("flex")){if(Math.abs(dy)>40&&!drag.warned){drag.warned=1;blocked("flex");}return;}fl=clamp(drag.fl+dy*.6,-30,140);}
+  else{if(type==="pivot"||(type==="ball"&&e.shiftKey)){ro=(drag.ro+dx*.8+360)%360;}else if(type==="planar"){gl=clamp(dx*.3,-26,26);}else{if(!allow("abd")){if(Math.abs(dx)>40&&!drag.warned){drag.warned=1;blocked(type==="hinge"?"abd":"abd");}return;}ab=clamp(drag.ab+dx*.3,-45,75);}}
+  paint();};
+ st.onpointerup=st.onpointercancel=()=>{drag=null;};
+ loop(dt=>{if(circ!=null){circ+=dt*200;fl=Math.sin(circ*Math.PI/180)*50;ab=Math.cos(circ*Math.PI/180)*40;paint();if(circ>=360){circ=null;fl=ab=0;paint();fb("✨ Circumduction: ปลายกระดูกวาดเป็นวงกรวย",true);if(type==="ball")complete(2);}}});
+ paint();}
+});
+/* ---------- c27 B: mobility vs stability ---------- */
+SIMS.c27.push({id:"mob",name:"Mobility vs stability",sub:"จัดข้อต่อลงตาชั่ง: ขยับได้มาก = มั่นคงน้อย",
+missions:["เรียงข้อต่อ 5 ข้อจากขยับมาก → น้อยให้ถูก","ตอบให้ถูกว่าข้อใดหลุดง่ายที่สุด"],
+mount(){const items=["Glenohumeral (shoulder)","Coxal (hip)","Elbow","Intervertebral","Suture"];
+ let ord=[...items].sort(()=>Math.random()-.5),pick=[];
+ const st=$("stage");st.innerHTML=`<svg viewBox="0 0 800 500" id="sv"></svg><span class="tag">MOBILITY ⇄ STABILITY</span><div class="big" id="pills"></div>`;
+ const sv=$("sv");
+ const gM=el("polygon",{points:"60,140 740,140 60,60",fill:"#ffb15a",opacity:.85},sv);el("text",{x:80,y:118,"font-size":20,"font-weight":700,fill:"#141a36"},sv).textContent="Mobility";
+ const gS=el("polygon",{points:"60,440 740,440 740,360",fill:"#5aa9ff",opacity:.85},sv);el("text",{x:620,y:428,"font-size":20,"font-weight":700,fill:"#141a36"},sv).textContent="Stability";
+ const slots=el("g",{},sv);
+ const draw=()=>{slots.innerHTML="";pick.forEach((n,i)=>{const x=110+i*145;const g=el("g",{transform:`translate(${x},250)`},slots);el("rect",{x:-66,y:-34,width:132,height:68,rx:14,fill:"#1f2a5c",stroke:"#ffcf4a","stroke-width":2.5},g);const t=el("text",{"text-anchor":"middle",y:6,"font-size":13.5,"font-weight":600,fill:"#fff"},g);t.textContent=n.replace(/ \(.+\)/,"");});};
+ $("ctl").innerHTML=`<h3>แตะเรียงจากขยับได้มากที่สุด</h3><div class="chips" id="ch">${ord.map(n=>`<button class="chip" data-n="${n}">${n}</button>`).join("")}</div><div class="row" style="margin-top:10px"><button class="btn" id="rs">เริ่มใหม่</button></div><h3 style="margin-top:12px">ข้อใดหลุดง่ายที่สุด</h3><div class="chips" id="q2">${["Shoulder","Hip","Elbow","Suture"].sort(()=>Math.random()-.5).map(n=>`<button class="chip" data-a="${n}">${n}</button>`).join("")}</div>`;
+ why(`<p>โครงสร้างของข้อกำหนดทั้งความยืดหยุ่นและความมั่นคง · <b>more mobile = less stable</b> · <b>most mobile = very unstable</b></p>`,"ที่มา: Joint and Articulations สไลด์ 6");
+ $("ch").onclick=e=>{const b=e.target.closest(".chip");if(!b||b.disabled)return;const n=b.dataset.n;if(n===items[pick.length]){pick.push(n);b.disabled=true;b.setAttribute("aria-pressed","true");beep(700+pick.length*60,.08);draw();if(pick.length===5){fb("เรียงถูกครบ! ไหล่ขยับได้มากที่สุดแต่มั่นคงน้อยที่สุด",true);complete(0);}}else{fb(`ยังไม่ใช่ · ลำดับที่ ${pick.length+1} ขยับได้มากกว่านี้`,false);beep(200,.12,"square",.04);}};
+ $("rs").onclick=()=>{pick=[];$("ch").querySelectorAll(".chip").forEach(b=>{b.disabled=false;b.setAttribute("aria-pressed","false")});draw();fb("");};
+ $("q2").onclick=e=>{const b=e.target.closest(".chip");if(!b)return;if(b.dataset.a==="Shoulder"){fb("ถูกต้อง · glenohumeral ขยับมากสุด จึง very unstable",true);complete(1);}else fb("ยังไม่ใช่ ลองดูตาชั่ง: ยิ่ง mobility สูง stability ยิ่งต่ำ",false);};
+ draw();}
+});
+/* ---------- c28 A: sarcomere lab ---------- */
+SIMS.c28.push({id:"sarc",name:"Sarcomere lab",sub:"ส่ง AP ปล่อย Ca²⁺ แล้วดู cross-bridge ดึง thin filament · ลองตัด ATP ดู",
+missions:["กด “ส่ง AP” ให้ sarcomere หดตัว","ตัด ATP ระหว่างหดตัวจนเกิด rigor","สังเกตว่า A-band ไม่เปลี่ยนขณะหด แล้วกด “A-band คงที่ ✓”"],
+mount(){const st=$("stage");st.innerHTML=`<svg viewBox="0 0 800 500" id="sv"></svg><span class="tag">SARCOMERE · Z → Z</span><div class="big" id="pills"></div>`;
+ const sv=$("sv");const cy=250;
+ const S={ca:0,atp:true,pump:true,L:1,rig:false,t:0};
+ const thick=el("g",{},sv);const heads=[];
+ for(let k=0;k<3;k++){const y=cy-50+k*50;el("rect",{x:290,y:y-8,width:220,height:16,rx:8,fill:"#5aa9ff",stroke:"#141a36","stroke-width":2},thick);
+   for(let j=0;j<8;j++){const side=j<4?-1:1;const hx=300+j*28.5;[-1,1].forEach(s=>{const h=el("line",{x1:hx,y1:y+s*8,x2:hx+side*-10,y2:y+s*20,stroke:"#ffcf4a","stroke-width":5,"stroke-linecap":"round"},thick);heads.push({h,hx,y,s,side});});}}
+ el("line",{x1:400,y1:cy-90,x2:400,y2:cy+90,stroke:"#c86bff","stroke-width":3,"stroke-dasharray":"6 6"},thick);
+ const zL=el("g",{},sv),zR=el("g",{},sv);
+ const mk=(g,dir)=>{el("rect",{x:-7,y:-110,width:14,height:220,rx:6,fill:"#f4f1ff",stroke:"#141a36","stroke-width":2.5},g);for(let k=0;k<4;k++){el("rect",{x:dir>0?0:-170,y:-75+k*50-5,width:170,height:10,rx:5,fill:"#ff6b6b",stroke:"#141a36","stroke-width":1.5},g);}};
+ mk(zL,1);mk(zR,-1);
+ const bands=el("g",{},sv);
+ const aBr=el("path",{stroke:"#ffcf4a","stroke-width":3,fill:"none"},bands),aT=el("text",{"text-anchor":"middle","font-size":15,"font-weight":700,fill:"#ffcf4a"},bands);
+ const hBr=el("path",{stroke:"#3ddc97","stroke-width":3,fill:"none"},bands),hT=el("text",{"text-anchor":"middle","font-size":15,"font-weight":700,fill:"#3ddc97"},bands);
+ const iBr=el("path",{stroke:"#ff9fb4","stroke-width":3,fill:"none"},bands),iT=el("text",{"text-anchor":"middle","font-size":15,"font-weight":700,fill:"#ff9fb4"},bands);
+ const caG=el("g",{},sv);const cas=[];for(let i=0;i<24;i++){const c=el("circle",{r:6,fill:"#c86bff",stroke:"#141a36","stroke-width":1.5,opacity:0},caG);cas.push({c,x:rnd(120,680),y:rnd(110,390),vx:rnd(-40,40),vy:rnd(-40,40)});}
+ $("ctl").innerHTML=`<h3>ควบคุม</h3><div class="row"><button class="btn pri" id="ap">⚡ ส่ง AP</button><button class="btn" id="tr" aria-pressed="false">กระตุ้นถี่ (tetanus)</button></div>
+ <div class="row" style="margin-top:8px"><button class="btn" id="atp" aria-pressed="true">ATP มี</button><button class="btn" id="pump" aria-pressed="true">Ca²⁺-ATPase ทำงาน</button></div>
+ <div class="row" style="margin-top:8px"><button class="btn" id="aok">A-band คงที่ ✓</button></div>
+ <p class="legend" style="margin-top:8px">ฟ้า = thick (myosin) · แดง = thin (actin) · เหลือง = หัว myosin · ม่วง = Ca²⁺ · ตัวเลขเป็น % ของความยาวขณะพัก (แบบจำลอง)</p>`;
+ why(`<p>AP ลง T-tubule → DHP → <b>ryanodine</b> ปล่อย Ca²⁺ → จับ <b>troponin-C</b> → tropomyosin เลื่อน → cross-bridge · ATP <b>ง้างหัว</b>และ<b>ปลดหัว</b> · ไม่มี ATP = <b>rigor</b> · Ca²⁺-ATPase ปั๊ม Ca²⁺ กลับ = คลาย</p>`,"ที่มา: Muscular Physiology สไลด์ 38–59");
+ let train=false,acc=0,contracted=false;
+ const pulse=()=>{S.ca=Math.min(1,S.ca+.65);cas.forEach(p=>{p.x=rnd(380,420);p.y=rnd(140,360);});beep(520,.05,"triangle",.05);};
+ $("ap").onclick=pulse;
+ $("tr").onclick=e=>{train=!train;e.currentTarget.setAttribute("aria-pressed",String(train));};
+ $("atp").onclick=e=>{S.atp=!S.atp;e.currentTarget.setAttribute("aria-pressed",String(S.atp));e.currentTarget.textContent=S.atp?"ATP มี":"ATP หมด";if(!S.atp&&S.L<.97){S.rig=true;}if(S.atp)S.rig=false;};
+ $("pump").onclick=e=>{S.pump=!S.pump;e.currentTarget.setAttribute("aria-pressed",String(S.pump));e.currentTarget.textContent=S.pump?"Ca²⁺-ATPase ทำงาน":"Ca²⁺-ATPase หยุด";};
+ $("aok").onclick=()=>{if(contracted){fb("ถูกต้อง · A-band = ความยาว thick filament จึงคงที่ ส่วน H, I สั้นลง",true);complete(2);}else fb("ลองให้ sarcomere หดก่อน แล้วสังเกตแถบเหลือง (A-band)",false);};
+ const ZZ0=520;
+ loop(dt=>{S.t+=dt;if(train){acc+=dt;if(acc>.12){acc=0;pulse();}}
+  if(S.pump&&S.atp)S.ca=Math.max(0,S.ca-dt*.55);
+  const active=S.ca>.25;
+  if(S.atp){ if(active&&!S.rig)S.L=Math.max(.72,S.L-dt*.35); else if(!S.rig)S.L=Math.min(1,S.L+dt*.5);}
+  else{ if(S.L<.97)S.rig=true; }
+  if(S.L<.85)contracted=true;
+  const zz=ZZ0*S.L,xl=400-zz/2,xr=400+zz/2;
+  zL.setAttribute("transform",`translate(${xl},${cy})`);zR.setAttribute("transform",`translate(${xr},${cy})`);
+  const cyc=(active&&S.atp&&!S.rig)?Math.sin(S.t*16):(!S.atp&&S.rig?.9:-.4);
+  heads.forEach((o,i)=>{const ph=(active&&S.atp&&!S.rig)?Math.sin(S.t*16+i):cyc;o.h.setAttribute("x2",(o.hx+o.side*(-10+ph*9)).toFixed(1));o.h.setAttribute("stroke",S.rig?"#ff6b6b":"#ffcf4a");});
+  cas.forEach(p=>{p.c.setAttribute("opacity",(S.ca*1.1).toFixed(2));p.x+=p.vx*dt;p.y+=p.vy*dt;if(p.x<120||p.x>680)p.vx*=-1;if(p.y<110||p.y>390)p.vy*=-1;p.c.setAttribute("cx",p.x.toFixed(1));p.c.setAttribute("cy",p.y.toFixed(1));});
+  const thinR=170,ax1=290,ax2=510,hx1=xl+thinR,hx2=xr-thinR;
+  const yb=cy+140;aBr.setAttribute("d",`M${ax1} ${yb}v-10M${ax1} ${yb}H${ax2}M${ax2} ${yb}v-10`);aT.setAttribute("x",400);aT.setAttribute("y",yb+22);aT.textContent="A-band (คงที่)";
+  const yh=cy-125;if(hx2>hx1+2){hBr.setAttribute("d",`M${hx1} ${yh}v10M${hx1} ${yh}H${hx2}M${hx2} ${yh}v10`);hT.textContent="H-zone";}else{hBr.setAttribute("d","");hT.textContent="H-zone ≈ 0";}hT.setAttribute("x",400);hT.setAttribute("y",yh-8);
+  const yi=cy+112;iBr.setAttribute("d",`M${xl} ${yi}H${ax1}M${ax2} ${yi}H${xr}`);iT.setAttribute("x",(xl+ax1)/2);iT.setAttribute("y",yi-6);iT.textContent="I";
+  const pc=(v,r)=>Math.round(v/r*100)+"%";
+  $("pills").innerHTML=`<span class="pill ${S.rig?"bad":active?"ok":""}">${S.rig?"RIGOR (ไม่มี ATP)":active?"หดตัว":"คลายตัว"}</span><span class="pill">Z–Z <b>${pc(zz,ZZ0)}</b></span><span class="pill">A <b>${pc(ax2-ax1,220)}</b></span><span class="pill">H <b>${pc(Math.max(0,hx2-hx1),180)}</b></span><span class="pill">I <b>${pc(Math.max(0,ax1-xl),150)}</b></span><span class="pill">Ca²⁺ <b>${Math.round(S.ca*100)}%</b></span>`;
+  if(S.L<.8)complete(0);if(S.rig&&S.L<.9)complete(1);
+ });}
+});
+/* ---------- c28 B: tetanus lab ---------- */
+SIMS.c28.push({id:"tet",name:"Twitch → Tetanus",sub:"ปรับความแรง (recruitment) และความถี่ (frequency) แล้วดูกราฟแรงตึง",
+missions:["ทำให้เกิด complete tetanus","หา maximal stimulus (motor unit ครบทุกหน่วย)","กระตุ้นค้างจนกล้ามเนื้อล้า (fatigue)"],
+mount(){const st=$("stage");st.innerHTML=`<canvas id="cv"></canvas><span class="tag">FORCE · TIME</span><div class="big" id="pills"></div>`;
+ const cv=$("cv"),cx=cv.getContext("2d");let W=0,H=0;const fit=()=>{const r=cv.getBoundingClientRect(),d=devicePixelRatio||1;W=r.width;H=r.height;cv.width=W*d;cv.height=H*d;cx.setTransform(d,0,0,d,0,0);};fit();addEventListener("resize",fit);stopFns.push(()=>removeEventListener("resize",fit));
+ const S={hz:2,st:60,on:false,fat:1,run:0};
+ $("ctl").innerHTML=`<h3>ตัวกระตุ้น</h3><div class="sl"><label for="hz">ความถี่ (Hz)</label><input type="range" id="hz" min="1" max="60" value="2"><output id="ohz">2</output></div><div class="sl"><label for="sti">ความแรง</label><input type="range" id="sti" min="0" max="100" value="60"><output id="osti">60</output></div><div class="row"><button class="btn pri" id="go">▶ เริ่มกระตุ้น</button><button class="btn" id="one">กระตุ้น 1 ครั้ง</button></div><p class="legend" id="units" style="margin-top:8px"></p>`;
+ why(`<p><b>Recruitment</b>: เพิ่มความแรง → motor unit ถูกกระตุ้นเพิ่ม (graded) จนครบที่ maximal · <b>Frequency</b>: กระตุ้นถี่ก่อนคลาย → summation → incomplete → complete tetanus · กระตุ้นนาน → fatigue</p><p class="legend">AP สั้นมาก (1–5 ms) แต่ twitch ยาว จึงกระตุ้นซ้อนได้ · กราฟเป็นแบบจำลอง</p>`,"ที่มา: Muscular Physiology สไลด์ 60–88");
+ $("hz").oninput=e=>{S.hz=+e.target.value;$("ohz").textContent=S.hz;};$("sti").oninput=e=>{S.st=+e.target.value;$("osti").textContent=S.st;};
+ $("go").onclick=e=>{S.on=!S.on;e.currentTarget.textContent=S.on?"⏸ หยุด":"▶ เริ่มกระตุ้น";if(!S.on){S.run=0;}};
+ const stims=[];let t=0,next=0;const buf=[];
+ $("one").onclick=()=>stims.push(t);
+ const UN=10;const thr=i=>8+i*8.5;
+ loop(dt=>{t+=dt;
+  if(S.on){if(t>=next){stims.push(t);next=t+1/S.hz;}S.run+=dt;}else{next=t;}
+  if(S.on&&S.hz>=20)S.fat=Math.max(.25,S.fat-dt*.045*(S.hz/40));else S.fat=Math.min(1,S.fat+dt*.08);
+  const units=[...Array(UN)].filter((_,i)=>S.st>=thr(i)).length;
+  let sum=0;const tau=.045;for(let i=stims.length-1;i>=0;i--){const d=t-stims[i];if(d>.6){stims.splice(i,1);continue;}if(d>=0){const x=d/tau;sum+=x*Math.exp(1-x);}}
+  const frac=units/UN;const tens=frac*S.fat*(1-Math.exp(-sum*.9))*(sum>0?1:0);
+  buf.push(tens);if(buf.length>W)buf.splice(0,buf.length-W);
+  cx.clearRect(0,0,W,H);
+  cx.strokeStyle="rgba(255,255,255,.08)";cx.lineWidth=1;for(let y=0;y<=4;y++){const yy=30+(H-90)*y/4;cx.beginPath();cx.moveTo(0,yy);cx.lineTo(W,yy);cx.stroke();}
+  cx.fillStyle="rgba(255,255,255,.55)";cx.font="12px IBM Plex Sans Thai Looped, sans-serif";cx.fillText("แรงตึง (tension)",10,24);
+  const base=H-60,hh=H-100;cx.beginPath();buf.forEach((v,i)=>{const x=W-buf.length+i,y=base-v*hh;i?cx.lineTo(x,y):cx.moveTo(x,y);});cx.strokeStyle=getComputedStyle(document.documentElement).getPropertyValue("--a")||"#ff6b6b";cx.lineWidth=3;cx.stroke();
+  cx.lineTo(W,base);cx.lineTo(W-buf.length,base);cx.closePath();cx.fillStyle="rgba(255,107,107,.12)";cx.fill();
+  let reg="—";if(units===0)reg="Subthreshold · ไม่หด";else if(!S.on)reg="Twitch";else if(S.hz<6)reg="Twitch แยกกัน";else if(S.hz<15)reg="Summation";else if(S.hz<30)reg="Incomplete tetanus";else reg="Complete tetanus";
+  if(S.fat<.6)reg+=" · Fatigue";
+  $("units").innerHTML=`Motor units ที่ถูกกระตุ้น: ${"●".repeat(units)}${"○".repeat(UN-units)} (${units}/${UN})${units===UN?" · maximal":""}`;
+  $("pills").innerHTML=`<span class="pill ${/Complete/.test(reg)?"ok":/Fatigue/.test(reg)?"bad":""}">${reg}</span><span class="pill">แรง <b>${Math.round(tens*100)}%</b></span><span class="pill">${S.hz} Hz</span>`;
+  if(S.on&&S.hz>=30&&units>0&&S.run>1.5)complete(0);
+  if(units===UN)complete(1);
+  if(S.fat<.45)complete(2);
+ });}
+});
+/* ---------- c29 A: blood typing ---------- */
+SIMS.c29.push({id:"type",name:"Blood typing lab",sub:"หยด antiserum ลงแต่ละหลุม แล้วอ่านผล agglutination เพื่อบอกกรุ๊ปเลือด",
+missions:["ตรวจกรุ๊ปเลือดให้ถูก 3 ราย","เจอและระบุผู้ป่วย O Bombay ได้ถูก","เลือกถุงเลือดที่ให้ได้ทั้งหมดอย่างถูกต้อง 1 ครั้ง"],
+mount(){const TY=["A+","A−","B+","B−","AB+","AB−","O+","O−","Bombay"];
+ let pt=null,res={},score=LS.get("ap2-simtype",0),phase="type";
+ const st=$("stage");st.innerHTML=`<svg viewBox="0 0 800 500" id="sv"></svg><span class="tag">BLOOD BANK</span><div class="big" id="pills"></div>`;
+ const sv=$("sv");
+ const WL=[["A","Anti-A","#5aa9ff"],["B","Anti-B","#ffcf4a"],["D","Anti-D","#3ddc97"],["H","Anti-H","#c86bff"]];
+ const wellG=WL.map((w,i)=>{const x=130+i*180;const g=el("g",{transform:`translate(${x},270)`},sv);el("circle",{r:70,fill:"#f6eff0",stroke:"#141a36","stroke-width":3},g);el("text",{y:110,"text-anchor":"middle","font-size":17,"font-weight":700,fill:w[2]},g).textContent=w[1];const dots=el("g",{},g);return {g,dots,k:w[0]};});
+ const card=el("text",{x:400,y:70,"text-anchor":"middle","font-size":22,"font-weight":700,fill:"#fff"},sv);
+ const has=(t,k)=>t==="Bombay"?(k==="D"?Math.random()<1:false):k==="A"?t.startsWith("A"):k==="B"?/^(B|AB)/.test(t):k==="D"?t.endsWith("+"):k==="H"?true:false;
+ function newPt(){pt=TY[Math.random()<.12?8:Math.floor(Math.random()*8)];if(pt==="Bombay")pt="Bombay";res={};wellG.forEach(w=>{w.dots.innerHTML="";});card.textContent="ผู้ป่วย #"+(100+Math.floor(Math.random()*900))+" · ยังไม่ทราบกรุ๊ป";phase="type";paintCtl();fb("หยด antiserum ลงทั้ง 4 หลุม");}
+ function drop(k){if(res[k]!=null)return;const w=wellG.find(x=>x.k===k);const ag=k==="H"?(pt!=="Bombay"):k==="D"?(pt==="Bombay"?true:pt.endsWith("+")):k==="A"?(pt!=="Bombay"&&pt.startsWith("A")):(pt!=="Bombay"&&/^(B|AB)/.test(pt));res[k]=ag;
+  const N=46;const pts=[];for(let i=0;i<N;i++){const a=rnd(0,Math.PI*2),r=Math.sqrt(Math.random())*58;pts.push([Math.cos(a)*r,Math.sin(a)*r]);}
+  const cl=[...Array(5)].map(()=>{const a=rnd(0,Math.PI*2),r=rnd(10,38);return [Math.cos(a)*r,Math.sin(a)*r];});
+  const cs=pts.map(p=>el("circle",{cx:p[0],cy:p[1],r:5,fill:"#d22e48",stroke:"#7a1d2a","stroke-width":1},w.dots));
+  let k2=0;const anim=()=>{k2+=.04;cs.forEach((c,i)=>{const p=pts[i];let x=p[0],y=p[1];if(ag){const t=cl[i%5];x=p[0]+(t[0]-p[0])*Math.min(1,k2);y=p[1]+(t[1]-p[1])*Math.min(1,k2);}c.setAttribute("cx",x.toFixed(1));c.setAttribute("cy",y.toFixed(1));});if(k2<1)requestAnimationFrame(anim);};anim();
+  beep(ag?300:600,.08);paintCtl();}
+ function paintCtl(){const done=Object.keys(res).length;
+  $("ctl").innerHTML=`<h3>1 · หยด antiserum</h3><div class="wells">${WL.map(w=>`<button class="reagent" data-k="${w[0]}" ${res[w[0]]!=null?"disabled":""}><span style="font-size:20px">💧</span>${w[1]}${res[w[0]]!=null?`<small>${res[w[0]]?"จับกลุ่ม":"ไม่จับกลุ่ม"}</small>`:""}</button>`).join("")}</div>
+  <h3 style="margin-top:12px">2 · กรุ๊ปเลือดคือ</h3><div class="chips" id="ans">${TY.map(t=>`<button class="chip" data-t="${t}" ${done<4||phase!=="type"?"disabled":""}>${t}</button>`).join("")}</div>
+  <div id="tx" ${phase==="give"?"":"hidden"}><h3 style="margin-top:12px">3 · ถุงเลือดใดให้ผู้ป่วยรายนี้ได้ (เลือกทั้งหมด)</h3><div class="chips" id="bags">${TY.map(t=>`<button class="chip" data-b="${t}" aria-pressed="false">${t}</button>`).join("")}</div><div class="row" style="margin-top:8px"><button class="btn pri" id="chk">ตรวจคำตอบ</button></div></div>
+  <div class="row" style="margin-top:10px"><button class="btn" id="nx">ผู้ป่วยรายใหม่</button></div><p class="legend">หลุม Anti-H เป็นข้อมูลเสริม ใช้แยก O ปกติกับ Bombay</p>`;
+  $("ctl").querySelector(".wells").onclick=e=>{const b=e.target.closest(".reagent");if(b&&!b.disabled)drop(b.dataset.k);};
+  $("ans").onclick=e=>{const b=e.target.closest(".chip");if(!b||b.disabled)return;if(b.dataset.t===pt){score++;LS.set("ap2-simtype",score);fb(`ถูกต้อง! ${pt} ${pt==="Bombay"?"· ไม่มี antigen H จึงรับได้จาก Bombay เท่านั้น":""}`,true);beep(880,.12);card.textContent="ผู้ป่วยกรุ๊ป "+pt;if(score>=3)complete(0);if(pt==="Bombay")complete(1);phase="give";paintCtl();}else{fb(pt==="Bombay"&&b.dataset.t.startsWith("O")?"ใกล้แล้ว · ดูหลุม Anti-H: ไม่จับกลุ่มแปลว่าไม่มี antigen H":"ยังไม่ใช่ อ่านผลแต่ละหลุมอีกครั้ง: จับกลุ่ม = มี antigen นั้น",false);beep(200,.12,"square",.04);}};
+  if(phase==="give"){$("bags").onclick=e=>{const b=e.target.closest(".chip");if(!b)return;b.setAttribute("aria-pressed",String(b.getAttribute("aria-pressed")!=="true"));};
+   $("chk").onclick=()=>{const sel=[...$("bags").querySelectorAll('[aria-pressed=true]')].map(b=>b.dataset.b);const ok=TY.filter(d=>compat(d,pt));const right=sel.length===ok.length&&sel.every(x=>ok.includes(x));
+    if(right){fb("ถูกต้องครบ! ให้ได้: "+ok.join(", "),true);complete(2);}else fb("ยังไม่ครบหรือมีถุงที่ห้ามให้ · ที่ถูกคือ "+ok.join(", "),false);};}
+  $("nx").onclick=newPt;}
+ const ag=t=>t==="Bombay"?[]:[...(t.startsWith("A")?["A"]:[]),...(/^(B|AB)/.test(t)?["B"]:[])];
+ function compat(d,r){if(r==="Bombay")return d==="Bombay";if(d==="Bombay")return true;const dA=ag(d),rA=ag(r);if(!dA.every(x=>rA.includes(x)))return false;if(d.endsWith("+")&&r.endsWith("−"))return false;return true;}
+ why(`<p>หยด anti-A แล้ว<b>จับกลุ่ม</b> = มี antigen A · anti-B → antigen B · anti-D → Rh⁺ · กรุ๊ป O มี antigen H แต่ <b>Bombay ไม่มี H</b> และมี anti-H จึงรับได้แค่ Bombay</p><p class="legend">การให้เลือด Rh⁻ แก่ผู้ป่วย Rh⁺ ได้ แต่ห้าม Rh⁺ ให้ Rh⁻ (ข้อมูลเสริม)</p>`,"ที่มา: Blood & Coagulation สไลด์ 52–58");
+ newPt();}
+});
+/* ---------- c29 B: cascade + drugs ---------- */
+SIMS.c29.push({id:"casc",name:"Cascade & ยา",sub:"แตะ factor ตามลำดับเพื่อสร้าง fibrin แล้วลองใส่ยาดูว่าบล็อกตรงไหน",
+missions:["ต่อ extrinsic pathway จนได้ fibrin","ต่อ intrinsic pathway จนได้ fibrin","ใส่ warfarin แล้วดูว่า PT/INR ยาวขึ้น"],
+mount(){const NODES={III:[110,90,"III (tissue factor)"],VII:[300,90,"VII"],XII:[110,230,"XII"],XI:[260,230,"XI"],IX:[400,230,"IX"],VIII:[540,230,"VIII"],X:[560,90,"X"],PA:[620,330,"Prothrombin activator"],II:[400,330,"Thrombin (IIa)"],I:[220,330,"Fibrin"],XIII:[90,420,"XIII → polymer"]};
+ const EXT=["III","VII","X","PA","II","I","XIII"],INT=["XII","XI","IX","VIII","X","PA","II","I","XIII"];
+ const DR={none:{n:"ไม่มียา",b:[]},war:{n:"Warfarin",b:["II","VII","IX","X"]},hep:{n:"Heparin",b:["II","X"]},riv:{n:"Rivaroxaban",b:["X"]},dab:{n:"Dabigatran",b:["II"]},asp:{n:"Aspirin",b:[],plt:true}};
+ let path=null,prog=0,drug="none";
+ const st=$("stage");st.innerHTML=`<svg viewBox="0 0 800 500" id="sv"></svg><span class="tag">COAGULATION</span><div class="big" id="pills"></div>`;
+ const sv=$("sv");const eg=el("g",{},sv),ng=el("g",{},sv),mesh=el("g",{},sv);
+ const E=[["III","VII"],["VII","X"],["XII","XI"],["XI","IX"],["IX","VIII"],["VIII","X"],["X","PA"],["PA","II"],["II","I"],["I","XIII"]];
+ const eEl=E.map(([a,b])=>{const A=NODES[a],B=NODES[b];return el("line",{x1:A[0],y1:A[1],x2:B[0],y2:B[1],stroke:"#5a6aa8","stroke-width":4,"stroke-linecap":"round"},eg);});
+ const nEl={};Object.entries(NODES).forEach(([k,[x,y,l]])=>{const g=el("g",{transform:`translate(${x},${y})`,style:"cursor:pointer"},ng);const w=Math.max(64,l.length*8.6+22);const r=el("rect",{x:-w/2,y:-22,width:w,height:44,rx:14,fill:"#1f2a5c",stroke:"#8f9bd8","stroke-width":2.5},g);el("text",{"text-anchor":"middle",y:6,"font-size":15,"font-weight":700,fill:"#fff"},g).textContent=l;const xm=el("text",{"text-anchor":"middle",y:-28,"font-size":20,fill:"#ff6b6b","font-weight":700},g);g.onclick=()=>tap(k);nEl[k]={g,r,xm};});
+ const plt=el("text",{x:700,y:470,"text-anchor":"middle","font-size":15,fill:"#cdd3f5"},sv);
+ function color(){Object.entries(nEl).forEach(([k,o])=>{const blk=DR[drug].b.includes(k);o.r.setAttribute("stroke",blk?"#ff6b6b":"#8f9bd8");o.r.setAttribute("fill",blk?"#3a1730":"#1f2a5c");o.xm.textContent=blk?"✕":"";});
+  const done=path?path.slice(0,prog):[];Object.entries(nEl).forEach(([k,o])=>{if(done.includes(k)){o.r.setAttribute("fill","#2f7a5a");o.r.setAttribute("stroke","#3ddc97");}});
+  E.forEach(([a,b],i)=>{const on=done.includes(a)&&done.includes(b);eEl[i].setAttribute("stroke",on?"#3ddc97":"#5a6aa8");});
+  const PT=["VII","X","II","I"].some(k=>DR[drug].b.includes(k)),APTT=["XII","XI","IX","VIII","X","II","I"].some(k=>DR[drug].b.includes(k));
+  $("pills").innerHTML=`<span class="pill ${PT?"bad":"ok"}">PT/INR ${PT?"ยาวขึ้น":"ปกติ (10–14 s)"}</span><span class="pill ${APTT?"bad":"ok"}">aPTT ${APTT?"ยาวขึ้น":"ปกติ (25–35 s)"}</span>${DR[drug].plt?'<span class="pill warn">Platelet aggregation ↓ (TXA2)</span>':""}`;
+  plt.textContent=DR[drug].plt?"Aspirin = antiplatelet ไม่ได้บล็อก cascade":"";
+  if(drug==="war"&&PT)complete(2);}
+ function growMesh(){mesh.innerHTML="";for(let i=0;i<26;i++){const x1=rnd(560,790),y1=rnd(380,490),a=rnd(0,Math.PI),l=rnd(60,140);el("line",{x1,y1,x2:x1+Math.cos(a)*l,y2:y1+Math.sin(a)*l-30,stroke:"#f4f1ff","stroke-width":2,opacity:.0,class:"m"},mesh);}for(let i=0;i<12;i++)el("ellipse",{cx:rnd(580,780),cy:rnd(400,480),rx:12,ry:9,fill:"#e63950",stroke:"#7a1d2a"},mesh);
+  let k=0;const a=()=>{k+=.03;mesh.querySelectorAll(".m").forEach((m,i)=>m.setAttribute("opacity",Math.min(.9,k*2-i*.05).toFixed(2)));if(k<1)requestAnimationFrame(a);};a();}
+ function tap(k){if(!path){if(k==="III")path=EXT;else if(k==="XII")path=INT;else{fb("เริ่มจาก factor III (บาดเจ็บนอกหลอดเลือด) หรือ XII (platelets กระตุ้น)",false);return;}prog=0;}
+  if(DR[drug].b.includes(k)){fb(`✕ ${DR[drug].n} บล็อก factor นี้ ลิ่มเลือดเกิดช้าลง/ไม่สมบูรณ์`,false);beep(200,.15,"square",.04);return;}
+  if(path[prog]===k){prog++;beep(500+prog*50,.07);color();if(prog===path.length){fb(`ได้ fibrin polymer แล้ว! (${path===EXT?"extrinsic · เร็ว":"intrinsic · ช้ากว่า"})`,true);growMesh();complete(path===EXT?0:1);path=null;}}
+  else{fb(`ยังไม่ใช่ · ขั้นต่อไปคือ ${NODES[path[prog]][2]}`,false);beep(200,.12,"square",.04);}}
+ $("ctl").innerHTML=`<h3>1 · ต่อ cascade</h3><p class="legend">แตะ factor III (extrinsic) หรือ XII (intrinsic) แล้วแตะต่อตามลำดับ</p><div class="row"><button class="btn" id="rst">เริ่มใหม่</button></div>
+ <h3 style="margin-top:12px">2 · ใส่ยา</h3><div class="chips" id="dr">${Object.entries(DR).map(([k,v])=>`<button class="chip" data-k="${k}" aria-pressed="${k===drug}">${v.n}</button>`).join("")}</div><p class="legend" style="margin-top:8px">PT = extrinsic + common · aPTT = intrinsic + common · ผลของยาคำนวณจากเส้นทางในสไลด์</p>`;
+ $("rst").onclick=()=>{path=null;prog=0;mesh.innerHTML="";color();fb("");};
+ $("dr").onclick=e=>{const b=e.target.closest(".chip");if(!b)return;drug=b.dataset.k;$("dr").querySelectorAll(".chip").forEach(x=>x.setAttribute("aria-pressed",String(x===b)));path=null;prog=0;color();fb({none:"",war:"Warfarin: vitamin K antagonist → II, VII, IX, X ทำงานไม่ได้ (สไลด์ 106)",hep:"Heparin: ร่วม antithrombin III ยับยั้ง thrombin และ Xa (สไลด์ 104–105)",riv:"Rivaroxaban: ยับยั้ง factor Xa (สไลด์ 105)",dab:"Dabigatran: ยับยั้ง thrombin (สไลด์ 105)",asp:"Aspirin: antiplatelet ไม่ใช่ anticoagulant (สไลด์ 112 ⭐)"}[drug]);};
+ why(`<p><b>Extrinsic</b>: III → VII → X (เร็ว) · <b>Intrinsic</b>: XII → XI → IX → VIII → X · <b>Common</b>: prothrombin activator → thrombin → fibrin → XIII · ยาแต่ละตัวกดคนละจุด</p>`,"ที่มา: Blood & Coagulation สไลด์ 96–112");
+ color();}
+});
+/* ================= shell ================= */
+const sims=SIMS[CID]||SIMS.c26;
+const TT={c26:"บท 26 · Skeletal",c27:"บท 27 · Joints",c28:"บท 28 · Muscle",c29:"บท 29 · Blood"};
+$("eb").textContent="SIM LAB · "+(TT[CID]||"");
+const seg=$("seg");seg.innerHTML=sims.map((s,i)=>`<button type="button" role="tab" data-i="${i}">${s.name}</button>`).join("");
+function open(i){stop();curSim=sims[i];LS.set("ap2-sim-last-"+CID,i);seg.querySelectorAll("button").forEach((b,k)=>b.setAttribute("aria-selected",String(k===i)));$("h1").textContent=curSim.name;$("hp").textContent=curSim.sub;fb("");$("pillbox").innerHTML="";curSim.mount();const pl=$("pills");if(pl)$("pillbox").appendChild(pl);renderMissions();
+ try{const s=LS.get("ap2-seen-"+CID,{});s.sim=1;LS.set("ap2-seen-"+CID,s);}catch(e){}}
+seg.onclick=e=>{const b=e.target.closest("button");if(b)open(+b.dataset.i);};
+open(Math.min(LS.get("ap2-sim-last-"+CID,0)||0,sims.length-1));
+})();
+</script>
+</body>
+</html>

@@ -1,0 +1,32 @@
+/* บทเรียนแบบลงมือ: ลองเองจนเห็นเหตุผล → ค่อยรู้ชื่อ → คิดต่อว่า "ถ้า...จะเกิดอะไร" → เล่ากลับ → ข้อแข่ง */
+window.LEARN = {};
+window.LEARN_RUN = (id, U, ctl) => {
+  const L = window.LEARN[id], root = ctl.root, el = U.el; let i = Math.min(ctl.at || 0, L.steps.length - 1), alive = 0;
+  const C = () => { const s = getComputedStyle(root), v = k => s.getPropertyValue(k).trim(); return { ink: v('--ink'), mute: v('--mute'), line: v('--line'), card: v('--card') || v('--pane'), red: '#c4513f', blue: '#4b7fa6', amber: '#d8902c', green: v('--ok') }; };
+  const T = s => s.map(x => `<p>${U.md(x)}</p>`).join('');
+  function board(h, draw) {                               // ผืนวาดที่หยุดเองเมื่อออกจากขั้น
+    const my = alive, cv = el(`<canvas style="height:${h}px"></canvas>`), g = cv.getContext('2d'); let last = 0, W = 0, c = null;
+    const f = t => { if (my !== alive || (last && !cv.isConnected)) return; if (cv.isConnected) { const r = Math.min(2, devicePixelRatio || 1), w = cv.clientWidth; if (w && (w !== W || !c)) { W = w; cv.width = w * r; cv.height = h * r; } if (W) { c = C(); g.setTransform(r, 0, 0, r, 0, 0); g.clearRect(0, 0, W, h); g.font = '500 14px "IBM Plex Sans Thai Looped","Noto Sans",sans-serif'; g.textBaseline = 'alphabetic'; draw(g, W, h, Math.min(.05, last ? (t - last) / 1e3 : 0), c); last = t; } } requestAnimationFrame(f); }; requestAnimationFrame(f); return cv;
+  }
+  const api = { el, btn: U.btn, row: U.row, board, slider(t, a, b, s, v, fmt, on) { const l = el(`<label class="sl"><span>${t}</span><output></output><input type="range" min="${a}" max="${b}" step="${s}" value="${v}"></label>`), n = l.querySelector('input'), f = u => { l.querySelector('output').textContent = fmt(+n.value); on(+n.value, u); }; n.oninput = () => f(1); f(0); return l; }, list(items) { const u = el('<ul class="ck"></ul>'), has = new Set(); items.forEach(x => u.append(el(`<li><i></i>${x}</li>`))); return { u, hit(k) { if (has.has(k)) return has.size === items.length; has.add(k); u.children[k].classList.add('hit'); return has.size === items.length; } }; } };
+  function step(j) {
+    ++alive; i = j; ctl.mark(i); const s = L.steps[i], d = el('<div class="q ln"></div>'), bar = el(`<div class="bar"><span>${U.esc(L.t)} · ${i + 1} จาก ${L.steps.length}</span></div>`), x = el('<button class="quit">พักไว้ก่อน</button>'); x.onclick = () => { ++alive; ctl.quit(); }; bar.append(x);
+    d.append(bar, el(`<div class="tk"><i style="width:${i / L.steps.length * 100}%"></i></div>`), el(`<p class="core">แกนของเรื่องนี้: <b>${L.core}</b></p>`), el(`<h2>${s.t}</h2>`), el(`<div class="say2">${T(s.say)}</div>`)); const fl = el('<div class="fl"></div>'); d.append(fl);
+    const nav = () => { const r = U.row(U.btn(i + 1 < L.steps.length ? 'ไปขั้นต่อไป' : 'ไปลองข้อแข่งจริง', () => i + 1 < L.steps.length ? step(i + 1) : (++alive, ctl.end())), i ? U.btn('ย้อนกลับ', () => step(i - 1), 1) : null); return r; };
+    const see = () => { if (d.querySelector('.see')) return; const b = el(`<div class="see"><h3>สิ่งที่คุณเพิ่งเห็น</h3>${T(s.see)}${s.name ? `<h4>ในตำราเรียกว่า</h4><dl>${s.name.map(n => `<div><dt>${n[0]}</dt><dd>${U.md(n[1])}</dd></div>`).join('')}</dl>` : ''}</div>`); d.querySelector('.skip')?.remove(); fl.append(b); fl.append(s.ask ? ask(s.ask) : nav()); };
+    const ask = a => { const w = el(`<div class="why"><h3>ถ้าเข้าใจแล้ว ข้อนี้คิดได้เอง</h3><p class="ask">${U.esc(a.q)}</p></div>`), op = el('<div class="opts"></div>'), fb = el('<div class="fb" aria-live="polite"></div>'); U.shuf(a.o).forEach(o => { const b = el(`<button>${U.esc(o[0])}</button>`); b.onclick = () => { b.disabled = true; b.classList.add(o[1] ? 'ok' : 'no'); fb.replaceChildren(el(`<p class="re ${o[1] ? 'ok' : 'no'}">${o[1] ? 'ใช่' : 'ลองคิดอีกนิด'}</p>`), el(`<p>${U.md(o[2])}</p>`)); if (o[1]) { [...op.children].forEach(y => y.disabled = true); if (!w.nextSibling) fl.append(nav()); w.nextSibling.scrollIntoView({ block: 'nearest', behavior: 'smooth' }); } }; op.append(b); }); w.append(op, fb); return w; };
+    if (s.sim) { const box = el('<div class="sim"></div>'); let ok = false; s.sim(box, { ...api, done: () => { if (ok) return; ok = true; setTimeout(() => { if (d.isConnected) { see(); } }, 700); } }); fl.append(box); const k = el('<button class="lk skip">ข้ามไปดูคำอธิบาย</button>'); k.onclick = see; fl.append(k); }
+    else if (s.tell) { fl.append(tell(s.tell, nav)); } else { if (s.table) fl.append(el(`<dl class="tb">${s.table.map(n => `<div><dt>${n[0]}</dt><dd>${U.md(n[1])}</dd></div>`).join('')}</dl>`)); fl.append(s.ask ? ask(s.ask) : nav()); }
+    if (!s.tell) d.append(ctl.askBox(() => `${L.t} แกนคือ ${L.core} ขั้นนี้: ${s.t} ${s.say.join(' ')} ${(s.see || []).join(' ')}`, ['ยังไม่เห็นภาพ ช่วยเทียบกับอย่างอื่น', 'ทำไมถึงเป็นแบบนั้น'])); root.replaceChildren(d); root.scrollTop = 0;
+  }
+  function tell(t, nav) {
+    const w = el(`<div class="tl"><textarea aria-label="เล่าด้วยคำของคุณเอง" placeholder="${t.ph}"></textarea></div>`), out = el('<div class="fb" aria-live="polite"></div>'), ta = w.firstChild;
+    const pts = () => el(`<div class="see"><h3>คำตอบที่ดีควรมีเหตุผลพวกนี้</h3>${T(t.pts)}</div>`), fin = () => { if (!w.querySelector('.go')) { const r = nav(); r.classList.add('go'); w.append(r); } };
+    const b = U.btn('ให้ tutor ฟัง', async () => {
+      const x = ta.value.trim(); if (x.length < 15) return out.replaceChildren(el('<p class="err">เล่าอีกนิด สักหนึ่งหรือสองประโยค</p>')); b.disabled = true; const my = alive, p = el('<p class="say">กำลังฟัง</p>'); out.replaceChildren(p);
+      try { const s = await U.getSample(); if (!s) throw { code: 'not_granted' }; const r = await s(`คุณเป็น tutor ของนักศึกษาเภสัชปี 1 ฟังคำอธิบายของนักศึกษาแล้วตอบเป็นภาษาไทย ไม่เกิน 5 บรรทัด ดูที่เหตุผลเชื่อมกันหรือไม่ ไม่ใช่คำศัพท์ครบหรือไม่ บอกว่าส่วนไหนคิดถูก ส่วนไหนเหตุผลขาดหรือผิด ถ้าผิดให้บอกตรงๆ จบด้วยคำถามชวนคิดต่อ 1 ข้อ\n\nคำถาม: ${t.q}\nเหตุผลที่ควรมี: ${t.pts.join(' / ')}\nนักศึกษาเล่า: ${x}`, { cache: false, onText: ({ text }) => { p.innerHTML = U.md(text); } }); p.innerHTML = U.md(r.text); }
+      catch (e) { if (my !== alive) return; out.replaceChildren(el(`<p>${U.ERR[e && e.code] || 'ตอนนี้เรียก Claude ไม่ได้ เทียบกับเหตุผลด้านล่างเองได้เลย'}</p>`), pts()); } b.disabled = false; fin();
+    }), c = U.btn('ดูเหตุผลที่ควรมี', () => { out.replaceChildren(pts()); fin(); }, 1); w.append(U.row(b, c), out); return w;
+  }
+  step(i); return () => { ++alive; };
+};

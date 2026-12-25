@@ -1,0 +1,1870 @@
+<!DOCTYPE html>
+<html lang="th">
+<head><script>(function(){try{var P=Storage.prototype,L=window.localStorage;if(P.__dive)return;P.__dive=1;["getItem","setItem","removeItem"].forEach(function(m){var o=P[m];P[m]=function(k,v){if(this===L)k="dive:"+k;return m==="setItem"?o.call(this,k,v):o.call(this,k)}})}catch(e){}})()</script>
+<meta charset="utf-8">
+<script>try{if(window.parent!==window){document.documentElement.classList.add("embedded");if(!window.claude&&window.parent.claude)window.claude=window.parent.claude;}}catch(e){}</script>
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>A&amp;P Final 1 · 23 · Adrenal</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Thai+Looped:wght@400;500;600;700&family=IBM+Plex+Mono:wght@500;600&display=swap">
+<style>/* A&P chapter look · v3 = Bio 07–13 layout (compact hero, Motion, topic chips, Tutor home + step player) · shared by every chapter (Explore / Tutor / Exam) */
+:root{
+  --bg:#F2F5FA; --surface:#FFFFFF; --sunk:#E6EDF7; --ink:#1B2535; --muted:#5D6B80; --line:#DCE3EE;
+  --a:#2B5A9A; --a2:color-mix(in srgb,var(--a) 10%,#fff); --a3:color-mix(in srgb,var(--a) 22%,#fff);
+  --ok:#1C8F61; --ok-soft:#DCF2E7; --bad:#C9343A; --bad-soft:#FBE0E1; --star:#B86E00; --star-soft:#FDF0D9;
+  --font-display:"IBM Plex Sans Thai Looped","IBM Plex Sans Thai",system-ui,sans-serif;
+  --font-body:"IBM Plex Sans Thai Looped","IBM Plex Sans Thai",system-ui,-apple-system,sans-serif;
+  --font-mono:"IBM Plex Mono",ui-monospace,Menlo,monospace;
+  color-scheme:light;
+}
+*{box-sizing:border-box}
+[hidden]{display:none!important}
+html{scroll-padding-top:110px;-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font:400 16.5px/1.65 var(--font-body);
+  padding:0 max(16px,env(safe-area-inset-right,0px)) 110px max(16px,env(safe-area-inset-left,0px))}
+.wrap{max-width:1040px;margin:0 auto}
+h1,h2,h3,h4{font-family:var(--font-display);margin:0;line-height:1.3;text-wrap:balance}
+p{margin:0}
+button{font:inherit;color:inherit}
+b,strong{font-weight:600}
+.ver{position:absolute;top:calc(env(safe-area-inset-top,0px) + 8px);right:max(14px,env(safe-area-inset-right,0px));font:500 11px/1 var(--font-mono);color:var(--muted);opacity:.7;letter-spacing:.02em;z-index:5}
+.hero{position:relative;padding:30px 0 14px;display:grid;gap:6px}
+.eyebrow{font:600 12px/1.4 var(--font-mono);letter-spacing:.08em;text-transform:uppercase;color:var(--a)}
+.hero h1{font-size:clamp(27px,5.4vw,40px);font-weight:700;letter-spacing:-.01em}
+.hero .sub{color:var(--muted);max-width:70ch}
+html.embedded .hero{padding-top:22px}
+
+/* sticky mode bar (hidden when inside the hub) */
+.tabs{position:sticky;top:env(safe-area-inset-top,0px);z-index:20;background:var(--bg);padding:10px 0;border-bottom:1px solid var(--line);margin-bottom:22px}
+.modebar{display:grid;grid-template-columns:repeat(3,1fr);gap:4px;padding:4px;background:var(--sunk);border:1.5px solid var(--line);border-radius:18px;max-width:520px}
+.modebar button{font:600 17px/1 var(--font-display);color:var(--muted);background:transparent;border:0;border-radius:14px;padding:12px 6px;cursor:pointer;min-height:44px}
+.modebar button[aria-selected="true"]{background:var(--a);color:#fff;box-shadow:0 1px 3px rgba(0,0,0,.15)}
+.modebar button:focus-visible{outline:2px solid var(--a);outline-offset:2px}
+html.embedded .modebar{display:none}
+html.embedded .tabs.nolab{display:none}
+html.embedded .tabs{padding-top:6px}
+html.embedded body{padding-top:4px}
+
+/* generic */
+.card{background:var(--surface);border:1px solid var(--line);border-radius:20px;padding:20px 22px}
+.btn{all:unset;box-sizing:border-box;cursor:pointer;display:inline-flex;align-items:center;justify-content:center;gap:6px;min-height:44px;padding:10px 18px;border-radius:14px;border:1.5px solid var(--line);background:var(--surface);font:600 15.5px/1.2 var(--font-display);color:var(--ink);text-align:center}
+.btn:hover{border-color:var(--a);color:var(--a)}
+.btn.pri{background:var(--a);border-color:var(--a);color:#fff}
+.btn.pri:hover{filter:brightness(1.07);color:#fff}
+.btn:focus-visible{outline:3px solid var(--a3);outline-offset:2px}
+.btn[disabled]{opacity:.4;pointer-events:none}
+.row{display:flex;gap:10px;flex-wrap:wrap;align-items:center}
+.muted{color:var(--muted)}
+.en{font-family:var(--font-display);font-weight:600}
+.pill{display:inline-flex;align-items:center;gap:4px;padding:2px 10px;border-radius:999px;background:var(--a2);color:var(--a);font:600 12.5px/1.6 var(--font-body)}
+.star{display:inline-flex;align-items:center;gap:4px;padding:2px 10px;border-radius:999px;background:var(--star-soft);color:var(--star);font:600 12.5px/1.6 var(--font-body)}
+
+/* ---------- Explore ---------- */
+.lab{display:grid;gap:18px}
+.lab-h{display:grid;gap:4px}
+.lab-h h2{font-size:clamp(20px,2.6vw,24px)}
+.lab-h p{color:var(--muted)}
+.seg{display:inline-flex;flex-wrap:wrap;gap:4px;padding:4px;border-radius:14px;background:var(--sunk);border:1px solid var(--line)}
+.seg button{all:unset;cursor:pointer;padding:8px 14px;border-radius:10px;font:600 15px/1.2 var(--font-display);color:var(--muted)}
+.seg button[aria-pressed="true"]{background:var(--surface);color:var(--a);box-shadow:0 1px 3px rgba(0,0,0,.1)}
+.seg button:focus-visible{outline:2px solid var(--a)}
+.stage{background:var(--surface);border:1px solid var(--line);border-radius:20px;padding:16px;overflow:hidden}
+.stage svg{display:block;width:100%;height:auto}
+.stage svg text{font-family:var(--font-body)}
+.say{background:var(--a2);border-radius:16px;padding:14px 16px;display:grid;gap:4px;min-height:64px;align-content:start}
+.say b{font-family:var(--font-display);font-size:17px;color:var(--a)}
+.steps{display:flex;gap:6px;flex-wrap:wrap}
+.steps button{all:unset;cursor:pointer;width:34px;height:34px;border-radius:999px;display:grid;place-items:center;font:600 13px/1 var(--font-mono);background:var(--sunk);color:var(--muted)}
+.steps button[aria-current="true"]{background:var(--a);color:#fff}
+.steps button:focus-visible{outline:2px solid var(--a)}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.grid3{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}
+@media (max-width:760px){.grid2,.grid3{grid-template-columns:1fr}}
+.kv{display:grid;grid-template-columns:auto 1fr;gap:4px 12px;font-size:15px}
+.kv dt{color:var(--muted)}
+.kv dd{margin:0;font-weight:600}
+label.sl{display:grid;gap:4px;font-size:14.5px;color:var(--muted)}
+label.sl b{color:var(--ink)}
+input[type=range]{width:100%;accent-color:var(--a);height:28px}
+.tile{all:unset;box-sizing:border-box;cursor:pointer;border:1.5px solid var(--line);background:var(--surface);border-radius:14px;padding:10px 12px;display:grid;gap:2px;font-size:14.5px;line-height:1.4}
+.tile b{font-family:var(--font-display);font-size:15.5px}
+.tile:hover{border-color:var(--a)}
+.tile[aria-pressed="true"]{border-color:var(--a);background:var(--a2)}
+.tile.ok{border-color:var(--ok);background:var(--ok-soft)}
+.tile.ng{border-color:var(--bad);background:var(--bad-soft)}
+.tile:focus-visible{outline:2px solid var(--a);outline-offset:2px}
+.tbl{width:100%;border-collapse:collapse;font-size:15px}
+.tbl th,.tbl td{border-bottom:1px solid var(--line);padding:8px 10px;text-align:left;vertical-align:top}
+.tbl th{font:600 13.5px/1.4 var(--font-display);color:var(--muted);background:var(--sunk)}
+.scroll{overflow-x:auto}
+
+/* ---------- Tutor ---------- */
+.tut{display:grid;grid-template-columns:250px 1fr;gap:20px;align-items:start}
+.tix{position:sticky;top:84px;display:grid;gap:4px;max-height:calc(100vh - 100px);overflow:auto;padding-bottom:6px}
+html.embedded .tix{top:12px;max-height:calc(100vh - 24px)}
+.tix button{all:unset;box-sizing:border-box;cursor:pointer;display:grid;grid-template-columns:28px 1fr auto;gap:8px;align-items:center;padding:8px 10px;border-radius:12px;font:500 14.5px/1.35 var(--font-body);color:var(--muted)}
+.tix button:hover{background:var(--surface);color:var(--ink)}
+.tix button[aria-current="true"]{background:var(--surface);color:var(--ink);box-shadow:0 1px 3px rgba(0,0,0,.08)}
+.tix button:focus-visible{outline:2px solid var(--a)}
+.tix .n{display:grid;place-items:center;width:26px;height:26px;border-radius:999px;background:var(--sunk);font:600 12px/1 var(--font-mono)}
+.tix button[aria-current="true"] .n{background:var(--a);color:#fff}
+.tix .dn{color:var(--ok);font-size:13px}
+.tix .st{font-size:12px}
+.lesson{display:grid;gap:16px}
+.lesson-h{display:grid;gap:6px}
+.lesson-h h2{font-size:clamp(21px,2.6vw,26px)}
+.lesson-h .meta{display:flex;flex-wrap:wrap;gap:6px;align-items:center;font-size:13px;color:var(--muted)}
+.pts{margin:0;padding:0;list-style:none;display:grid;gap:10px}
+.pts li{position:relative;padding-left:22px}
+.pts li::before{content:"";position:absolute;left:4px;top:.72em;width:8px;height:8px;border-radius:3px;background:var(--a);opacity:.8}
+.pts li ul{margin:6px 0 0;padding-left:18px;display:grid;gap:4px;color:var(--muted)}
+.ana{display:grid;grid-template-columns:auto 1fr;gap:12px;align-items:start;background:var(--sunk);border-radius:16px;padding:14px 16px}
+.ana .ic{font-size:22px;line-height:1.2}
+.ana b{display:block;font-family:var(--font-display);margin-bottom:2px}
+.tip{display:grid;gap:6px;background:var(--star-soft);border:1px solid color-mix(in srgb,var(--star) 30%,#fff);border-radius:16px;padding:14px 16px}
+.tip b{font-family:var(--font-display);color:var(--star)}
+.tip ul{margin:0;padding-left:20px;display:grid;gap:4px}
+.fig{background:var(--surface);border:1px solid var(--line);border-radius:16px;padding:12px;overflow-x:auto}
+.fig svg{display:block;width:100%;height:auto;min-width:420px}
+.fig svg text{font-family:var(--font-body)}
+.chk{display:grid;gap:12px}
+.chk h3{font-size:18px}
+.cq{display:grid;gap:8px;padding:14px 16px;border:1px solid var(--line);border-radius:16px;background:var(--surface)}
+.cq .q{font-weight:600}
+.cq .os{display:grid;gap:6px}
+.cq .os button{all:unset;box-sizing:border-box;cursor:pointer;padding:10px 14px;border-radius:12px;border:1.5px solid var(--line);font-size:15.5px;line-height:1.45}
+.cq .os button:hover:not([disabled]){border-color:var(--a)}
+.cq .os button:focus-visible{outline:2px solid var(--a)}
+.cq .os button.ok{border-color:var(--ok);background:var(--ok-soft)}
+.cq .os button.ng{border-color:var(--bad);background:var(--bad-soft)}
+.cq .os button[disabled]{cursor:default}
+.cq .ex{font-size:14.5px;color:var(--muted);border-top:1px dashed var(--line);padding-top:8px}
+.tnav{display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap;border-top:1px solid var(--line);padding-top:16px}
+@media (max-width:860px){
+  .tut{grid-template-columns:1fr}
+  .tix{position:static;max-height:none;display:flex;overflow-x:auto;gap:6px;scrollbar-width:none;padding:2px}
+  .tix::-webkit-scrollbar{display:none}
+  .tix button{flex:0 0 auto;grid-template-columns:24px auto;background:var(--surface);border:1px solid var(--line);white-space:nowrap}
+  .tix .dn,.tix .st{display:none}
+}
+@media (max-width:480px){body{font-size:16px}.card{padding:16px}}
+
+/* ---------- v3 · Bio 07–13 layout ---------- */
+header.hero>.eyebrow,header.hero>h1,header.hero>.sub{display:none!important}
+.hero{padding:22px 0 10px;gap:6px}
+.hero .srcline{font-size:13px;color:var(--muted);padding-right:64px}
+.keyline{display:flex;flex-wrap:wrap;gap:6px 16px;align-items:center}
+.mswitch{display:inline-flex;align-items:center;gap:8px;font:600 13.5px var(--font-body);color:var(--muted);cursor:pointer}
+.mswitch input{width:18px;height:18px;accent-color:var(--a);margin:0}
+.rmnote{display:flex;flex-wrap:wrap;gap:8px 12px;align-items:center;background:var(--star-soft);border:1px solid #f0d29a;border-radius:14px;padding:10px 14px;font-size:14.5px;margin-bottom:12px}
+.rmnote b{color:#8a5200}
+html.calm *,html.calm *::before,html.calm *::after{animation:none!important;transition:none!important}
+.tabs{display:grid;gap:10px}
+.modebar{max-width:none}
+.subnav{display:flex;gap:8px;overflow-x:auto;scrollbar-width:none;padding:2px 2px 4px}
+.subnav::-webkit-scrollbar{display:none}
+.chip{all:unset;box-sizing:border-box;flex:0 0 auto;font:600 15px/1 var(--font-body);color:var(--muted);background:var(--surface);border:1px solid var(--line);border-radius:999px;padding:10px 14px;cursor:pointer;white-space:nowrap;transition:background .2s,color .2s,border-color .2s}
+.chip b{font-family:var(--font-mono);font-weight:600;margin-right:6px;color:var(--a)}
+.chip[aria-selected="true"]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.chip[aria-selected="true"] b{color:var(--bg);opacity:.75}
+.chip:focus-visible{outline:2px solid var(--a);outline-offset:2px}
+.lpager{display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap;border-top:1px solid var(--line);padding-top:16px}
+.lpager .btn{max-width:100%}
+.lpager .btn span{overflow:hidden;text-overflow:ellipsis;white-space:nowrap;max-width:min(60vw,320px);display:inline-block}
+.foot{margin-top:30px;color:var(--muted);font-size:13px}
+body.xk-lock .foot,body.xk-lock .rmnote{display:none!important}
+/* Tutor */
+.tlede{color:var(--muted);margin-bottom:12px}
+.tlayout{display:grid;grid-template-columns:280px minmax(0,1fr);gap:18px;align-items:start}
+aside.index{position:sticky;top:calc(env(safe-area-inset-top,0px) + 96px);display:grid;gap:4px;max-height:calc(100vh - 116px);overflow:auto;padding-bottom:8px}
+html.embedded aside.index{top:12px;max-height:calc(100vh - 24px)}
+aside.index h4{font:600 13px/1.4 var(--font-body);color:var(--muted);margin:10px 4px 2px}
+aside.index button{all:unset;box-sizing:border-box;display:grid;grid-template-columns:24px minmax(0,1fr);gap:8px;align-items:start;text-align:left;border:1px solid transparent;border-radius:12px;padding:8px 10px;cursor:pointer}
+aside.index button:hover{background:var(--surface);border-color:var(--line)}
+aside.index button[aria-current="true"]{background:var(--surface);border-color:var(--a);box-shadow:inset 3px 0 0 var(--a)}
+aside.index button:focus-visible{outline:2px solid var(--a)}
+aside.index .dot{width:22px;height:22px;border-radius:50%;border:2px solid var(--line);display:grid;place-items:center;font:700 12px/1 var(--font-mono);color:#fff;margin-top:1px;box-sizing:border-box}
+aside.index .dot.done{background:var(--ok);border-color:var(--ok)}
+aside.index .dot.home{border-color:var(--a);color:var(--a)}
+aside.index .ti{font:600 14.5px/1.35 var(--font-body)}
+aside.index .ts{display:block;font-size:12.5px;color:var(--muted);line-height:1.35}
+.player{background:var(--surface);border:1px solid var(--line);border-radius:20px;overflow:hidden;display:grid}
+.phead{padding:16px 20px;border-bottom:1px solid var(--line);display:grid;gap:4px}
+.phead .k{font:600 12.5px/1.4 var(--font-mono);color:var(--a)}
+.phead h3{font-size:22px}
+.pbar{height:5px;background:var(--sunk);border-radius:3px;overflow:hidden;margin-top:6px}
+.pbar i{display:block;height:100%;background:var(--a);transition:width .4s}
+.pbody{padding:20px;display:grid;gap:14px;min-height:280px;align-content:start}
+.pbody .meta{font-size:13px;color:var(--muted)}
+.pfoot{display:flex;justify-content:space-between;gap:10px;padding:12px 20px;border-top:1px solid var(--line);background:var(--surface);flex-wrap:wrap}
+.tutorline{display:grid;grid-template-columns:40px minmax(0,1fr);gap:12px;align-items:start}
+.tutorline .av{width:40px;height:40px;border-radius:50%;background:var(--a);display:grid;place-items:center;color:#fff}
+.bubble{background:var(--sunk);border-radius:16px;padding:12px 16px;display:grid;gap:8px}
+.chcards{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,200px),1fr));gap:10px}
+.chcards button{all:unset;box-sizing:border-box;border:1px solid var(--line);background:var(--surface);border-radius:16px;padding:14px;text-align:left;cursor:pointer;display:grid;gap:6px;align-content:start}
+.chcards button:hover{border-color:var(--a)}
+.chcards button:focus-visible{outline:2px solid var(--a)}
+.chcards .n{font:700 26px/1 var(--font-display);color:var(--a)}
+.chcards b{font-family:var(--font-display);line-height:1.35}
+.chcards .small{font-size:13px}
+.chcards .bar{height:5px;background:var(--sunk);border-radius:3px;overflow:hidden}
+.chcards .bar i{display:block;height:100%;background:var(--ok)}
+.opts{display:grid;gap:8px}
+.opts button{all:unset;box-sizing:border-box;display:grid;grid-template-columns:30px minmax(0,1fr);gap:10px;align-items:start;text-align:left;border:1.5px solid var(--line);background:var(--surface);border-radius:12px;padding:11px 14px;cursor:pointer;font:500 15.5px/1.5 var(--font-body)}
+.opts button .L{font:700 14px/1.5 var(--font-mono);color:var(--muted)}
+.opts button:hover:not(:disabled){border-color:var(--a)}
+.opts button:focus-visible{outline:2px solid var(--a)}
+.opts button.ok{border-color:var(--ok);background:var(--ok-soft)}
+.opts button.ng{border-color:var(--bad);background:var(--bad-soft)}
+.opts button:disabled{cursor:default}
+.why{font-size:15px;border-top:1px dashed var(--line);padding-top:10px}
+@media (max-width:860px){
+  .tlayout{grid-template-columns:1fr}
+  aside.index{position:static;max-height:none;display:flex;overflow-x:auto;gap:6px;padding-bottom:4px;scrollbar-width:none}
+  aside.index::-webkit-scrollbar{display:none}
+  aside.index h4,aside.index .ts{display:none}
+  aside.index button{flex:none;grid-template-columns:22px auto;max-width:260px;background:var(--surface);border-color:var(--line)}
+  aside.index .ti{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+}
+@media (max-width:480px){.pbody{padding:16px}.phead{padding:14px 16px}.pfoot{padding:12px 16px}}
+.lab{grid-template-columns:minmax(0,1fr)}.lab>*{min-width:0}
+</style>
+</head>
+<body>
+<script>/* บท 23 · Adrenal gland · เลขสไลด์ = เลขหน้าในไฟล์ PDF */
+window.CH={id:"c23",no:"23",title:"Adrenal Gland",
+sub:"Cortex 3 zones + medulla · catecholamine และ α/β receptor · steroidogenesis (CYP enzymes) · cortisol · aldosterone & RAAS · adrenal androgen · Addison's, Cushing's, pheochromocytoma",
+labTitle:"ต่อมหมวกไต 4 ชั้นผลิต hormone อะไรบ้าง",
+lessons:[
+{t:"โครงสร้าง adrenal gland",s:"สไลด์ 3–6",pts:[
+"<b>Adrenal cortex 80–90%</b>: zona <b>glomerulosa</b> → mineralocorticoid (<b>aldosterone</b>) · zona <b>fasciculata</b> → glucocorticoid (<b>cortisol</b>) · zona <b>reticularis</b> → sex steroid (<b>DHEA</b>)",
+"<b>Adrenal medulla 10–20%</b>: <b>chromaffin cells</b> → catecholamines (E, NE)",
+"เรียงจากนอกเข้าใน: capsule → glomerulosa → fasciculata → reticularis → medulla (GFR: <b>salt, sugar, sex</b>)"],
+q:[{q:"Zona fasciculata สร้าง hormone ใดเป็นหลัก",o:["Cortisol","Aldosterone","DHEA","Epinephrine"],a:0,e:"สไลด์ 3–5"},
+{q:"Adrenal medulla คิดเป็นสัดส่วนประมาณเท่าใดของต่อม",o:["10–20%","80–90%","50%","5%"],a:0,e:"สไลด์ 3"}],
+an:{t:"จำง่าย ๆ",b:"จากนอกเข้าใน <b>G-F-R</b> = <b>Salt – Sugar – Sex</b> (aldosterone · cortisol · androgen) · ตรงกลางคือ <b>medulla</b> = สาขาของ sympathetic"}},
+{t:"Catecholamines จาก medulla",s:"สไลด์ 7–14",pts:[
+"Chromaffin cell = postganglionic sympathetic neuron ที่ดัดแปลง (neuroectoderm) · มี preganglionic sympathetic มาเลี้ยงโดยตรง",
+"ACh จาก preganglionic → <b>N2 (nicotinic) receptor</b> → depolarization → Ca²⁺ เข้า → exocytosis",
+"หลั่ง dopamine, NE, E · <b>E : NE = 85 : 15</b> · ปลาย sympathetic nerve หลั่ง <b>100% NE</b> เพราะไม่มี <b>PNMT</b>",
+"สร้างจาก tyrosine · หลั่งแบบ exocytosis · <b>unbound</b> · <b>t½ 1–3 min</b>",
+"กระตุ้นโดย: hypoglycemia, trauma, hypovolemia, extreme temp, hypotension, severe exercise, stress, pain (<b>fight-or-flight</b>)",
+"Metabolism ที่ตับและไต: <b>MAO, COMT</b> → <b>VMA</b>, metanephrine · hyposecretion unimportant · hypersecretion = <b>pheochromocytoma</b> (hypertension)"],
+q:[{q:"ทำไมปลาย sympathetic nerve จึงหลั่ง NE 100% ไม่ใช่ epinephrine",o:["ไม่มีเอนไซม์ PNMT","ไม่มี tyrosine hydroxylase","ไม่มี dopamine β-hydroxylase","ไม่มี MAO"],a:0,e:"สไลด์ 7"},
+{q:"Major metabolite ของ catecholamine ที่ใช้ตรวจ pheochromocytoma คือ",o:["Vanillylmandelic acid (VMA)","5-HIAA","Homovanillic acid เท่านั้น","Cortisone"],a:0,e:"สไลด์ 13"}],
+an:{t:"จำง่าย ๆ",b:"Adrenal medulla = <b>ลำโพงของ sympathetic</b>: เส้นประสาทส่งเสียงทีละจุด (NE) ส่วน medulla เปิดลำโพงไปทั้งตัวผ่านเลือด (E เป็นส่วนใหญ่)"}},
+{t:"Adrenergic receptors และผลของ catecholamine",s:"สไลด์ 12, 15–19",pts:[
+"<b>α1</b>: IP₃/Ca²⁺, DAG · vasoconstriction · sphincter contraction · mydriasis · glycogenolysis/gluconeogenesis",
+"<b>α2</b>: ↓cAMP · presynaptic (ยับยั้ง NE release) · <b>β cell ของ islet → ยับยั้ง insulin</b> · platelet aggregation",
+"<b>β1</b>: ↑cAMP · heart (↑HR, contractility, conduction) · <b>JG cells → ↑renin</b> · calorigenesis",
+"<b>β2</b>: ↑cAMP · liver (glycogenolysis, gluconeogenesis) · smooth muscle relaxation: <b>bronchodilation</b>, vessel ใน muscle dilate · ↑K⁺ เข้า muscle · ↑T4→T3 · ↑glucagon",
+"<b>β3</b>: liver, adipose → <b>lipolysis</b>",
+"ผลรวม: ↑plasma glucose, FFA, ketoacids · ↓insulin-stimulated glucose uptake · ↑metabolic rate · ↑HR, CO · vasoconstriction · ยับยั้ง GI/GU"],
+q:[{q:"Receptor ใดทำให้ JG cell หลั่ง renin",o:["β1","α1","α2","β2"],a:0,e:"สไลด์ 12, 16"},
+{q:"Catecholamine ทำให้หลอดลมคลายตัวผ่าน receptor ใด",o:["β2","β1","α1","α2"],a:0,e:"สไลด์ 16"}]},
+{t:"Steroidogenesis",s:"สไลด์ 21–30",pts:[
+"Precursor = <b>cholesterol</b>: uptake จาก LDL/HDL receptor หรือสร้างเอง (HMG-CoA reductase) · เก็บเป็น cholesterol ester (ACAT) · ใช้งานต้องตัดกลับ (cholesterol ester hydrolase)",
+"เกิดใน <b>SER และ mitochondria</b> · <b>StAR</b> พา cholesterol เข้า mitochondria · cholesterol (C27) → pregnenolone (C21) → corticosteroid (C21) · androgen (C19) · estrogen (C18)",
+"<b>CYP11A1</b> = side chain cleavage (20,22 desmolase): cholesterol → pregnenolone (ขั้นแรกทุก steroid)",
+"<b>CYP17</b> = 17α-hydroxylase + 17,20 desmolase · <b>3β-HSD</b> · <b>CYP21</b> = 21-hydroxylase · <b>CYP11B1</b> = 11β-hydroxylase: 11-deoxycortisol → <b>cortisol</b>",
+"<b>CYP11B2 = aldosterone synthase</b> (เฉพาะ glomerulosa): 11β-hydroxylation, 18-hydroxylation, 18-oxidation → aldosterone",
+"Androgen: pregnenolone → (CYP17) 17-OH pregnenolone → DHEA → (3β-HSD ต่ำใน reticularis) androstenedione · <b>SULT2A1</b>: DHEA → <b>DHEA-S</b> (รูปขนส่งในเลือด)"],
+q:[{q:"เอนไซม์ใดเปลี่ยน cholesterol เป็น pregnenolone",o:["CYP11A1 (side chain cleavage)","CYP17","CYP21","CYP11B1"],a:0,e:"สไลด์ 26"},
+{q:"เอนไซม์ใดมีเฉพาะใน zona glomerulosa",o:["CYP11B2 (aldosterone synthase)","CYP11B1","CYP17","3β-HSD"],a:0,e:"สไลด์ 28"}],
+an:{t:"จำง่าย ๆ",b:"เส้นทางเหมือน <b>ทางแยก 3 สาย</b> จากสถานีเดียว (pregnenolone): ไม่ผ่าน CYP17 → <b>aldosterone</b> · ผ่าน 17α-OH → <b>cortisol</b> · ผ่าน 17,20 lyase → <b>androgen</b>"}},
+{t:"Glucocorticoids: การหลั่งและการควบคุม",s:"สไลด์ 31–36, 44",pts:[
+"Cortisol หลั่งแบบ <b>diurnal</b> (สูงสุดก่อนตื่นนอน) · ACTH = pulsatile + diurnal",
+"Transport: <b>CBG 75–80%</b> · albumin 10–15% · free 5–10% · ทำลายที่ liver · <b>t½ 60–90 min</b>",
+"HPA axis: stress → PVN หลั่ง <b>CRH</b> (CRH receptor/cAMP) → ACTH (MC2R/cAMP) → cortisol → feedback",
+"ACTH ต่อ adrenocortical cell 3 phase: <b>immediate</b> (↑cholesterol esterase, StAR, pregnenolone) · <b>subsequent</b> (สร้าง P450 enzymes, LDL receptor) · <b>long-term</b> (ขนาดและจำนวน cell)",
+"Cortisol ใช้ <b>nuclear receptor (GR)</b> · ขาด = <b>Addison's</b> (ขาดทั้ง gluco, mineralo, androgen) · เกิน = <b>Cushing's</b>",
+"ใช้ cortisol > 3 wk → <b>HPA suppression</b> + zona fasciculata atrophy → ต้อง <b>taper</b> · หยุดทันที → withdrawal (weakness, fatigue, BP ต่ำ, เวียนหัว, คลื่นไส้)"],
+q:[{q:"Cortisol ในเลือดจับ carrier ใดมากที่สุด",o:["CBG (transcortin)","Albumin","TBG","SHBG"],a:0,e:"สไลด์ 31"},
+{q:"เหตุใดต้องค่อย ๆ ลดขนาดยา corticosteroid ที่ใช้นานเกิน 3 สัปดาห์",o:["HPA axis ถูกกดและ zona fasciculata ฝ่อ","ยาสะสมในตับ","ป้องกัน hyperkalemia","ป้องกัน Cushing's"],a:0,e:"สไลด์ 44"}]},
+{t:"Physiological actions ของ cortisol",s:"สไลด์ 37–43",pts:[
+"Food metabolism: ฤทธิ์หลัก <b>gluconeogenesis</b> (↑plasma glucose · permissive ต่อ glucagon, E) · mobilize fat · mobilize muscle protein · ↑neuropeptide Y (appetite)",
+"Excess: fat ที่ใบหน้า ท้อง หลัง (<b>moon face, buffalo hump, truncal obesity</b>) + muscle wasting ที่แขนขา",
+"Bone: ↓bone formation (↓type I collagen, ↓osteoblast, ↓Ca absorption) + ↑bone resorption → <b>osteoporosis</b> · connective tissue: ↓collagen → ผิวบาง หลอดเลือดฝอยแตกง่าย",
+"Vascular: permissive ต่อ catecholamine (vasoconstriction) · ↓prostaglandins · ↓vascular permeability · Kidney: ↑GFR, ↑phosphate excretion, ↑free water excretion",
+"CNS: mood, behavior · ↓รับรสเค็ม/กลิ่น/ได้ยิน/มองเห็น · GI: ↑acid, ↓mucus → GI irritation · Fetus: ↑surfactant",
+"Inflammation/immune: <b>anti-inflammatory</b> · depress immune response · stabilize lysosome & mast cell",
+"Chronic cortisol สูง: antagonize insulin (GLUT4) → glucose intolerance, hyperglycemia, hyperinsulinemia"],
+q:[{q:"ฤทธิ์หลักของ cortisol ต่อ blood glucose ผ่านกระบวนการใด",o:["Gluconeogenesis","Glycogenolysis ในกล้ามเนื้อ","Glycolysis","Lipogenesis"],a:0,e:"สไลด์ 37"},
+{q:"การใช้ corticosteroid นานทำให้เกิดภาวะกระดูกใด",o:["Osteoporosis","Osteopetrosis","Rickets","Gigantism"],a:0,e:"สไลด์ 39"}],
+an:{t:"จำง่าย ๆ",b:"Cortisol = <b>ผู้จัดการฉุกเฉินระยะยาว</b>: โยกเงินทุกกระเป๋ามาเป็นน้ำตาล (สลายกล้ามเนื้อ กระดูก) และสั่งดับไฟการอักเสบ · ใช้นานเกินบริษัทพัง (Cushing's)"}},
+{t:"Aldosterone และ RAAS",s:"สไลด์ 47–54",pts:[
+"Aldosterone: ขนส่งด้วย albumin, transcortin · ทำลายที่ liver · <b>t½ 20 min</b>",
+"กระตุ้นโดย <b>angiotensin II</b> · <b>Na⁺ ต่ำ</b> · <b>K⁺ สูง</b> · ACTH (รอง; aldosterone ไม่ feedback ACTH) · ยับยั้งโดย <b>ANP</b>, dopamine",
+"Mineralocorticoid receptor (nuclear) ที่ไต (distal tubule/collecting duct) → <b>↑Na⁺ reabsorption, ↑K⁺ secretion</b> → น้ำตาม → ↑blood volume",
+"RAAS: ↓renal blood flow / volume / BP → <b>JG cells หลั่ง renin</b> → angiotensinogen → Ang I → (ACE) → <b>Ang II</b> → aldosterone",
+"↑Aldosterone → hyponatriuria, <b>hypokalemia, metabolic alkalosis</b> · ↓Aldosterone → hypernatriuria, <b>hyperkalemia, metabolic acidosis</b>",
+"MR ไม่ถูก cortisol กระตุ้นเพราะ <b>11β-HSD2</b> เปลี่ยน cortisol → cortisone (อ่อน) ใน target ของ mineralocorticoid · 11β-HSD1 เปลี่ยนกลับใน target ของ glucocorticoid",
+"Potency (gluco/mineralo): cortisol 1/1 · prednisolone 4/<0.1 · <b>dexamethasone 30/<0.1</b> · aldosterone 0.25/<b>500</b> · DOC 0.01/30"],
+q:[{q:"ข้อใดกระตุ้นการหลั่ง aldosterone",o:["Hyperkalemia","ANP","Hypernatremia","Dopamine"],a:0,e:"สไลด์ 47"},
+{q:"Aldosterone เกินทำให้เกิดภาวะใด",o:["Hypokalemia และ metabolic alkalosis","Hyperkalemia และ metabolic acidosis","Hyponatremia และ hypotension","Hypoglycemia"],a:0,e:"สไลด์ 52"}],
+an:{t:"จำง่าย ๆ",b:"Aldosterone = <b>คนแลกเหรียญที่ไต</b>: เก็บ Na⁺ (น้ำตาม) แลกกับทิ้ง K⁺ และ H⁺ · มากไป K⁺ หาย เลือดเป็นด่าง"}},
+{t:"Adrenal androgen และความผิดปกติ",s:"สไลด์ 36, 48, 55–57",pts:[
+"Adrenal androgen: diurnal (เหมือน ACTH, cortisol) · ขนส่งด้วย albumin, SHBG · กระตุ้นโดย ACTH · <b>ไม่ feedback</b> ยับยั้ง ACTH",
+"ความสำคัญ: androgen precursor · <b>50% ของ androgen ในผู้หญิง</b>",
+"มีเพียง <b>cortisol</b> ที่ feedback ยับยั้ง ACTH/CRH → ขาด <b>CYP11B1</b> → cortisol ↓ → ACTH ↑ → androgen ↑",
+"<b>Addison's disease</b>: ขาดทั้ง gluco, mineralo, androgen → weight loss, ↓glucose, <b>↓Na⁺, ↑K⁺</b>, dehydration, hypotension",
+"<b>Aldosteronism</b>: hypertension, edema, potassium loss, muscle weakness, paralysis",
+"<b>Cushing's</b>: cortisol เกิน · <b>Pheochromocytoma</b>: catecholamine เกิน → hypertension"],
+q:[{q:"ขาดเอนไซม์ CYP11B1 จะทำให้ androgen เป็นอย่างไร",o:["เพิ่มขึ้นจาก ACTH ที่สูง","ลดลงเพราะไม่มีสารตั้งต้น","ไม่เปลี่ยน","เปลี่ยนเป็น aldosterone ทั้งหมด"],a:0,e:"สไลด์ 57"},
+{q:"Addison's disease มีความผิดปกติของ electrolyte แบบใด",o:["Na⁺ ต่ำ K⁺ สูง","Na⁺ สูง K⁺ ต่ำ","Na⁺ สูง K⁺ สูง","Na⁺ ต่ำ K⁺ ต่ำ"],a:0,e:"สไลด์ 48"}]}],
+topics:[
+{id:"zone",t:"โครงสร้าง 4 ชั้น",src:"ที่มา: สไลด์ 3–6",
+ix:["Adrenal มี cortex 3 zone ที่สร้าง steroid ต่างชนิด และ medulla ที่สร้าง catecholamine","Salt – Sugar – Sex จากนอกเข้าใน แล้วแกนกลางเป็นลำโพง sympathetic","ต่อกับ ACTH (บท 21) และ RAAS (บท 25)"],
+b:[{k:"cls",t:"Zone ไหนสร้างอะไร (สไลด์ 3–5)",c:[["g","Glomerulosa"],["f","Fasciculata"],["r","Reticularis"],["m","Medulla"]],s:[["Aldosterone","g"],["Cortisol","f"],["DHEA","r"],["Epinephrine","m"],["Mineralocorticoid","g"],["Norepinephrine","m"]],n:"เลือกหมวดให้แต่ละข้อ"},
+{k:"sort",t:"เรียงจากนอกเข้าใน",s:["Capsule","Zona glomerulosa","Zona fasciculata","Zona reticularis","Medulla (chromaffin cells)"]},
+{k:"warn",b:"Cortex <b>80–90%</b> · medulla <b>10–20%</b> · zona fasciculata/reticularis สร้าง glucocorticoid ได้ทั้งคู่ แต่ reticularis เด่นที่ <b>sex steroid</b>"}]},
+{id:"cat",t:"Catecholamines",src:"ที่มา: สไลด์ 7–14",
+ix:["Chromaffin cell เป็น sympathetic neuron ที่หลั่ง E/NE เข้าเลือดเมื่อถูก preganglionic กระตุ้นในภาวะ fight-or-flight","ลำโพงที่ต่อสายตรงจากไมค์ (preganglionic) แล้วกระจายเสียงไปทั้งตึก","ต่อกับ ANS (บท 10) และ amine synthesis (บท 20)"],
+b:[{k:"flow",t:"จาก preganglionic ถึงการหลั่ง (สไลด์ 10)",s:[["Preganglionic sympathetic","หลั่ง ACh"],["N2 (nicotinic) receptor","Na⁺ เข้า → depolarization"],["Ca²⁺ influx","voltage-gated"],["Exocytosis","E 85% · NE 15%"],["เข้ากระแสเลือด","unbound · t½ 1–3 min"]]},
+{k:"cls",t:"กระตุ้นการหลั่งไหม (สไลด์ 8)",c:[["y","กระตุ้น"],["n","ไม่ใช่ตัวกระตุ้น"]],s:[["Hypoglycemia","y"],["Hypovolemia","y"],["Severe exercise","y"],["Pain","y"],["Hyperglycemia","n"],["การนอนหลับพักผ่อน","n"]],n:"เลือกหมวดให้แต่ละข้อ"},
+{k:"tap",t:"Metabolism (สไลด์ 13–14)",s:[["MAO","monoamine oxidase"],["COMT","catechol-O-methyltransferase"],["VMA","vanillylmandelic acid · major metabolite"],["Metanephrine","major metabolite"],["Pheochromocytoma","หลั่งเกิน → fight-or-flight ยาวนาน, hypertension"]]},
+{k:"warn",b:"ปลาย sympathetic nerve หลั่ง <b>100% NE</b> เพราะ <b>ไม่มี PNMT</b> · adrenal medulla มี PNMT จึงหลั่ง E เป็นหลัก (85:15)"}]},
+{id:"rec",t:"α/β receptor และผล",src:"ที่มา: สไลด์ 12, 15–19",
+ix:["Catecholamine ออกฤทธิ์ต่างกันตาม receptor: α1 บีบ, α2 เบรก, β1 หัวใจ/renin, β2 คลาย/น้ำตาล, β3 ไขมัน","แป้นพิมพ์ 5 ปุ่ม คนพิมพ์คนเดียว แต่ผลต่างกันตามปุ่มที่กด","ต่อกับ glucagon/insulin (บท 24) และ thyroid (บท 22)"],
+b:[{k:"tbl",t:"Receptor table (สไลด์ 12)",h:["Receptor","Signal","ตำแหน่ง","ผล"],r:[["α1","IP₃, Ca²⁺, DAG","Postsynaptic sympathetic","Vasoconstriction"],["α2","↓cAMP","Presynaptic, β cell ของ islet","↓NE release, ↓insulin"],["β1","↑cAMP","Heart, kidney (JG)","↑CO, ↑renin"],["β2","↑cAMP","Liver, vessel, bronchiole, uterus","↑hepatic glucose, smooth muscle relax"],["β3","↑cAMP","Liver, adipose","Lipolysis"]]},
+{k:"cls",t:"Receptor ไหน (สไลด์ 16–18)",c:[["a1","α1"],["a2","α2"],["b1","β1"],["b2","β2"]],s:[["Mydriasis (รูม่านตาขยาย)","a1"],["Bronchodilation","b2"],["↑ Renin","b1"],["↓ Insulin secretion","a2"],["↑ Heart rate","b1"],["K⁺ เข้า muscle","b2"],["Sphincter contraction","a1"],["Platelet aggregation","a2"],["T4 → T3 ที่ส่วนปลาย","b2"]],n:"เลือกหมวดให้แต่ละข้อ"},
+{k:"tap",t:"ผลต่อ metabolism (สไลด์ 15)",s:[["Glycogenolysis","liver, muscle"],["Gluconeogenesis","liver"],["Lipolysis","adipose (β3, β2)"],["Insulin-stimulated glucose uptake ↓","ที่ muscle, adipose"],["Hormone","↑ glucagon · ↓ insulin"],["ผลรวม","↑ plasma glucose, FFA, ketoacids"]]}]},
+{id:"ster",t:"Steroidogenesis",src:"ที่มา: สไลด์ 21–30",
+ix:["Steroid ทุกชนิดเริ่มจาก cholesterol → pregnenolone แล้วแยกทางตามเอนไซม์ที่แต่ละ zone มี","สถานีเดียว 3 ทางแยก: ไม่เลี้ยว CYP17 → aldosterone · 17α-OH → cortisol · 17,20 lyase → androgen","ต่อกับ CAH และยาที่ยับยั้ง steroid synthesis"],
+b:[{k:"sort",t:"เส้นทาง cortisol (สไลด์ 26–27)",s:["Cholesterol","Pregnenolone (CYP11A1)","17-OH pregnenolone (CYP17)","17-OH progesterone (3β-HSD)","11-Deoxycortisol (CYP21)","Cortisol (CYP11B1)"]},
+{k:"sort",t:"เส้นทาง aldosterone (สไลด์ 28)",s:["Cholesterol","Pregnenolone (CYP11A1)","Progesterone (3β-HSD)","11-Deoxycorticosterone (DOC)","Corticosterone","18-OH corticosterone","Aldosterone (CYP11B2)"]},
+{k:"cls",t:"เอนไซม์คือ (สไลด์ 26–29)",c:[["a","CYP11A1"],["b","CYP17"],["c","CYP21"],["d","CYP11B1"],["e","CYP11B2"]],s:[["Side chain cleavage / 20,22 desmolase","a"],["17α-hydroxylase และ 17,20 desmolase","b"],["21-hydroxylase","c"],["11β-hydroxylase → cortisol","d"],["Aldosterone synthase เฉพาะ glomerulosa","e"]],n:"เลือกหมวดให้แต่ละข้อ"},
+{k:"tap",t:"Cholesterol supply (สไลด์ 21–22)",s:[["LDL/HDL receptor","uptake จาก plasma (receptor endocytosis)"],["HMG-CoA reductase","สร้างเองใน adrenal cell"],["ACAT","free cholesterol → cholesterol ester (เก็บ)"],["Cholesterol ester hydrolase","ester → free cholesterol (ใช้)"],["StAR","พา cholesterol เข้า mitochondria"]]},
+{k:"warn",b:"<b>DHEA-S</b> (SULT2A1) = รูป inactive สำหรับขนส่งในเลือด · 3β-HSD <b>ต่ำ</b>ใน reticularis · C27 → C21 (corticosteroid) → C19 (androgen) → C18 (estrogen)"}]},
+{id:"gc",t:"Cortisol",src:"ที่มา: สไลด์ 31–44",
+ix:["Cortisol ถูกคุมด้วย HPA axis และช่วยร่างกายรับ stress โดยเพิ่มน้ำตาล ต้านการอักเสบ แต่ถ้าเกินนานทำลายกล้ามเนื้อ กระดูก ผิว","ผู้จัดการฉุกเฉินที่โยกเงินทุกกระเป๋ามาเป็นน้ำตาล","ต่อกับ permissive effect (บท 20) และยา corticosteroid"],
+b:[{k:"tbl",t:"Cortisol ในเลือด (สไลด์ 31)",h:["หัวข้อ","ค่า"],r:[["CBG (transcortin)","75–80%"],["Albumin","10–15%"],["Free","5–10%"],["t½","60–90 min"],["ทำลายที่","Liver"]]},
+{k:"cls",t:"Cortisol ทำให้ ↑ หรือ ↓ (สไลด์ 37–42)",c:[["u","↑ เพิ่ม"],["d","↓ ลด"]],s:[["Gluconeogenesis","u"],["Bone formation","d"],["Bone resorption","u"],["Collagen synthesis","d"],["Gastric acid","u"],["Gastric mucus","d"],["Immune response","d"],["GFR","u"],["Appetite (neuropeptide Y)","u"],["Vascular permeability","d"]],n:"เลือกหมวดให้แต่ละข้อ"},
+{k:"tap",t:"ACTH ต่อ adrenocortical cell 3 phase (สไลด์ 35)",s:[["Immediate","↑ cholesterol esterase · ↑ StAR · ↑ pregnenolone"],["Subsequent (ชั่วโมง)","↑ transcription P450 enzymes · LDL, HDL receptor"],["Long-term","↑ ขนาดและจำนวน cell"]]},
+{k:"tap",t:"Cushing's appearance (สไลด์ 37)",s:[["Moon face","fat ที่ใบหน้า"],["Buffalo hump","fat ที่หลังคอ"],["Truncal obesity","fat กลางลำตัว"],["Muscle wasting","แขนขาลีบ"]]},
+{k:"warn",b:"ใช้ cortisol นาน <b>> 3 wk</b> → HPA suppression + <b>zona fasciculata atrophy</b> → ต้อง <b>taper</b> · หยุดทันที → withdrawal: อ่อนเพลีย BP ต่ำ เวียนหัว คลื่นไส้"}]},
+{id:"ald",t:"Aldosterone และ RAAS",src:"ที่มา: สไลด์ 47–54",
+ix:["Aldosterone ถูกสั่งจาก Ang II และ K⁺ สูง ให้ไตเก็บ Na⁺ (น้ำตาม) และทิ้ง K⁺ เพื่อรักษา volume และ BP","คนแลกเหรียญที่ไต เก็บ Na⁺ แลกกับทิ้ง K⁺","ต่อกับ renin, ANP (บท 25) และ ADH (บท 21)"],
+b:[{k:"flow",t:"RAAS (สไลด์ 49)",s:[["↓ renal blood flow / volume / BP","ตัวกระตุ้น"],["JG cells หลั่ง renin","kidney"],["Angiotensinogen → Ang I","renin ตัด"],["Ang I → Ang II","ACE"],["Zona glomerulosa → aldosterone","↑Na⁺ reabsorption, ↑K⁺ secretion"],["↑ Blood volume, BP","negative feedback"]]},
+{k:"cls",t:"ผลต่อ aldosterone (สไลด์ 47, 50)",c:[["u","กระตุ้น"],["d","ยับยั้ง"]],s:[["Angiotensin II","u"],["K⁺ สูง","u"],["Na⁺ ต่ำ","u"],["ACTH (รอง)","u"],["ANP","d"],["Dopamine","d"]],n:"เลือกหมวดให้แต่ละข้อ"},
+{k:"tbl",t:"Aldosterone สูง vs ต่ำ (สไลด์ 52)",h:["","↑ Aldosterone","↓ Aldosterone"],r:[["Na⁺ ในปัสสาวะ","Hyponatriuria","Hypernatriuria"],["K⁺ ในเลือด","Hypokalemia","Hyperkalemia"],["Acid–base","Metabolic alkalosis","Metabolic acidosis"]]},
+{k:"tbl",t:"Potency (สไลด์ 53)",h:["Steroid","Gluco","Mineralo"],r:[["Cortisol","1.0","1.0"],["Prednisolone","4","<0.1"],["Triamcinolone","5","<0.1"],["Dexamethasone","30","<0.1"],["Aldosterone","0.25","500"],["Deoxycorticosterone","0.01","30"]]},
+{k:"warn",b:"Cortisol จับ MR ได้ แต่ target cell ของ aldosterone มี <b>11β-HSD2</b> เปลี่ยน cortisol → cortisone (อ่อน) จึงไม่ถูกกระตุ้น · ACTH กระตุ้น aldosterone ได้แต่เป็นตัวรอง และ aldosterone <b>ไม่ feedback</b> ACTH"}]},
+{id:"and",t:"Androgen และความผิดปกติ",src:"ที่มา: สไลด์ 36, 48, 55–57",
+ix:["ACTH กระตุ้นทั้ง cortisol และ androgen แต่มีแค่ cortisol ที่ feedback ได้ ถ้าสร้าง cortisol ไม่ได้ androgen จะล้น","ก๊อกน้ำ 2 ก๊อกที่เปิดด้วยวาล์วเดียว แต่มีเซนเซอร์แค่ก๊อกเดียว","ต่อกับ endocrine disorder (บท 20)"],
+b:[{k:"flow",t:"ขาด CYP11B1 (สไลด์ 57)",s:[["CYP11B1 บกพร่อง","11-deoxycortisol → cortisol ไม่ได้"],["Cortisol ↓","feedback ลด"],["ACTH ↑","กระตุ้นต่อม"],["Androgen ↑","ไม่มี feedback"],["อาการ virilization","androgen เกิน"]]},
+{k:"cls",t:"โรคอะไร (สไลด์ 13, 36, 48)",c:[["ad","Addison's"],["cu","Cushing's"],["al","Aldosteronism"],["ph","Pheochromocytoma"]],s:[["ขาด gluco + mineralo + androgen","ad"],["Moon face, buffalo hump","cu"],["Hypertension + hypokalemia + muscle weakness","al"],["Catecholamine เกิน fight-or-flight ยาวนาน","ph"],["Na⁺ ต่ำ K⁺ สูง hypotension","ad"]],n:"เลือกหมวดให้แต่ละข้อ"},
+{k:"warn",b:"Adrenal androgen = <b>50% ของ androgen ในผู้หญิง</b> · ขนส่งด้วย albumin, SHBG · diurnal เหมือน ACTH"}]}],
+};
+window.HLK={en:["adrenal cortex","adrenal medulla","zona glomerulosa","zona fasciculata","zona reticularis","chromaffin","catecholamine","PNMT","N2 receptor","MAO","COMT","VMA","pheochromocytoma","α1","α2","β1","β2","β3","cholesterol","StAR","CYP11A1","CYP17","3β-HSD","CYP21","CYP11B1","CYP11B2","pregnenolone","DHEA","DHEA-S","cortisol","CBG","transcortin","glucocorticoid","mineralocorticoid","aldosterone","RAAS","renin","angiotensin II","ACE","11β-HSD2","Addison's disease","Cushing's","aldosteronism","osteoporosis","gluconeogenesis","dexamethasone","prednisolone"],th:["ต่อมหมวกไต"]};
+window.XK_BANK=[
+{"sec":"โครงสร้าง 4 ชั้น","q":"Zona glomerulosa สร้าง hormone กลุ่มใด","o":["Mineralocorticoid","Glucocorticoid","Sex steroid","Catecholamine"],"a":0,"e":"สไลด์ 3","s":"สไลด์ 3","t":"rec"},
+{"sec":"โครงสร้าง 4 ชั้น","q":"Zona reticularis สร้างสารใดเด่น","o":["DHEA","Aldosterone","Epinephrine","Calcitonin"],"a":0,"e":"สไลด์ 5","s":"สไลด์ 5","t":"rec"},
+{"sec":"โครงสร้าง 4 ชั้น","q":"Adrenal cortex คิดเป็นสัดส่วนเท่าใดของต่อม","o":["80–90%","10–20%","50%","30–40%"],"a":0,"e":"สไลด์ 3","s":"สไลด์ 3","t":"rec"},
+{"sec":"โครงสร้าง 4 ชั้น","q":"Zone ใดอยู่ชั้นนอกสุดของ cortex","o":["Zona glomerulosa","Zona fasciculata","Zona reticularis","Medulla"],"a":0,"e":"สไลด์ 4","s":"สไลด์ 4","t":"rec"},
+{"sec":"โครงสร้าง 4 ชั้น","q":"Cell ของ adrenal medulla เรียกว่า","o":["Chromaffin cells","Chief cells","Oxyphil cells","Parafollicular cells"],"a":0,"e":"สไลด์ 3","s":"สไลด์ 3","t":"rec"},
+{"sec":"Catecholamines","q":"Chromaffin cell เจริญมาจากเนื้อเยื่อใด","o":["Postganglionic sympathetic neuron","Mesoderm เดียวกับ adrenal cortex","Endoderm ของ foregut","Oral ectoderm (Rathke's pouch)"],"a":0,"e":"สไลด์ 7","s":"สไลด์ 7","t":"rec"},
+{"sec":"Catecholamines","q":"อัตราส่วน epinephrine : norepinephrine ที่หลั่งจาก adrenal medulla คือ","o":["85 : 15","15 : 85","50 : 50","100 : 0"],"a":0,"e":"สไลด์ 7","s":"สไลด์ 7","t":"rec"},
+{"sec":"Catecholamines","q":"ACh จาก preganglionic กระตุ้น chromaffin cell ผ่าน receptor ใด","o":["N2 (nicotinic)","M2 (muscarinic)","α1 adrenergic","β1 adrenergic"],"a":0,"e":"สไลด์ 10","s":"สไลด์ 10","t":"rec"},
+{"sec":"Catecholamines","q":"Half-life ของ catecholamine ในเลือดประมาณเท่าใด","o":["1–3 min","20 min","60–90 min","หลายวัน"],"a":0,"e":"สไลด์ 8","s":"สไลด์ 8","t":"rec"},
+{"sec":"Catecholamines","q":"Catecholamine อยู่ในเลือดในรูปแบบใด","o":["Unbound","จับ CBG","จับ albumin","จับ TBG"],"a":0,"e":"สไลด์ 8","s":"สไลด์ 8","t":"rec"},
+{"sec":"Catecholamines","q":"ข้อใดไม่ใช่ตัวกระตุ้นการหลั่ง catecholamine","o":["Hyperglycemia","Hypoglycemia","Hypotension","Pain"],"a":0,"e":"สไลด์ 8","s":"สไลด์ 8","t":"rec"},
+{"sec":"Catecholamines","q":"เอนไซม์ที่ทำลาย catecholamine คือ","o":["MAO และ COMT","PNMT และ AADC","CYP11A1 และ CYP17","Deiodinase"],"a":0,"e":"สไลด์ 13","s":"สไลด์ 13","t":"rec"},
+{"sec":"Catecholamines","q":"Pheochromocytoma ทำให้เกิดอาการเด่นใด","o":["Hypertension จาก fight-or-flight ยาวนาน","Hypotension และ hyperkalemia","Moon face","Galactorrhea"],"a":0,"e":"สไลด์ 13","s":"สไลด์ 13","t":"rec"},
+{"sec":"Catecholamines","q":"การตรวจ urine VMA สูงช่วยสนับสนุนการวินิจฉัยโรคใด","o":["Pheochromocytoma","Cushing's syndrome","Addison's disease","Conn's syndrome"],"a":0,"e":"VMA = major metabolite","s":"สไลด์ 13","t":"app"},
+{"sec":"Catecholamines","q":"Hyposecretion ของ catecholamine มีความสำคัญทางคลินิกอย่างไรตามสไลด์","o":["Unimportant","ทำให้ shock รุนแรงเสมอ","ทำให้ hypoglycemia ถาวร","ทำให้ hypertension"],"a":0,"e":"สไลด์ 13","s":"สไลด์ 13","t":"rec"},
+{"sec":"α/β receptor และผล","q":"α1 receptor ใช้ second messenger ใด","o":["IP₃, Ca²⁺ และ DAG","↑cAMP ผ่าน Gs","↓cAMP ผ่าน Gi","cGMP ผ่าน guanylate cyclase"],"a":0,"e":"สไลด์ 12","s":"สไลด์ 12","t":"rec"},
+{"sec":"α/β receptor และผล","q":"Receptor ใดอยู่ที่ β cell ของ islet และยับยั้งการหลั่ง insulin","o":["α2","β2","β1","α1"],"a":0,"e":"สไลด์ 12","s":"สไลด์ 12","t":"rec"},
+{"sec":"α/β receptor และผล","q":"Lipolysis ใน adipose ผ่าน receptor ใดเป็นหลัก","o":["β3 และ β2","α1 และ α2","α2 เท่านั้น","β1 เท่านั้น"],"a":0,"e":"สไลด์ 12, 17","s":"สไลด์ 17","t":"rec"},
+{"sec":"α/β receptor และผล","q":"Mydriasis (รูม่านตาขยาย) จาก catecholamine ผ่าน receptor ใด","o":["α1","β2","β1","α2"],"a":0,"e":"สไลด์ 16, 18","s":"สไลด์ 18","t":"rec"},
+{"sec":"α/β receptor และผล","q":"Catecholamine เพิ่มการนำ K⁺ เข้า muscle ผ่าน receptor ใด","o":["β2","β1","α1","α2"],"a":0,"e":"สไลด์ 16","s":"สไลด์ 16","t":"rec"},
+{"sec":"α/β receptor และผล","q":"Platelet aggregation จาก catecholamine ผ่าน receptor ใด","o":["α2","α1","β1","β2"],"a":0,"e":"สไลด์ 18","s":"สไลด์ 18","t":"rec"},
+{"sec":"α/β receptor และผล","q":"Catecholamine มีผลสุทธิต่อ metabolism อย่างไร","o":["↑plasma glucose, FFA และ ketoacids","↓plasma glucose","↑glycogen synthesis","↑insulin secretion เป็นหลัก"],"a":0,"e":"สไลด์ 15","s":"สไลด์ 15","t":"rec"},
+{"sec":"α/β receptor และผล","q":"Catecholamine ทำให้ arteriole ใน skeletal muscle เป็นอย่างไร","o":["Dilation ผ่าน β2","Constriction ผ่าน α1","Constriction ผ่าน β2","ไม่มีผล"],"a":0,"e":"สไลด์ 18","s":"สไลด์ 18","t":"rec"},
+{"sec":"α/β receptor และผล","q":"Catecholamine เปลี่ยน T4 เป็น T3 ที่ส่วนปลายเพิ่มขึ้นผ่าน receptor ใด","o":["β2","β1","α1","α2"],"a":0,"e":"สไลด์ 16","s":"สไลด์ 16","t":"rec"},
+{"sec":"α/β receptor และผล","q":"ผู้ป่วยหอบหืดได้ยา β-blocker ชนิดไม่จำเพาะ อาจเกิดอะไรตามหลักสรีรวิทยา","o":["Bronchoconstriction เพราะ β2 ถูกยับยั้ง","Bronchodilation มากขึ้นจาก α1","Hypokalemia จาก K⁺ เข้า cell","Mydriasis จาก α1 เด่นขึ้น"],"a":0,"e":"β2 → bronchodilation","s":"สไลด์ 16","t":"app"},
+{"sec":"α/β receptor และผล","q":"การให้ salbutamol (β2 agonist) ขนาดสูงอาจทำให้ K⁺ ในเลือดเป็นอย่างไร","o":["ลดลง เพราะ K⁺ เข้า muscle มากขึ้น","เพิ่มขึ้น","ไม่เปลี่ยน","เพิ่มเพราะไตขับ K⁺ น้อยลง"],"a":0,"e":"β2 → K⁺ uptake","s":"สไลด์ 16","t":"app"},
+{"sec":"α/β receptor และผล","q":"ระหว่างออกกำลังกาย catecholamine ทำให้เลือดไปเลี้ยง GI tract เป็นอย่างไร","o":["ลดลงจาก splanchnic vasoconstriction","เพิ่มขึ้นจาก β2 vasodilation","ไม่เปลี่ยนเพราะ autoregulation","เพิ่มขึ้นเพื่อดูดซึมอาหาร"],"a":0,"e":"สไลด์ 18–19","s":"สไลด์ 19","t":"ana"},
+{"sec":"Steroidogenesis","q":"Adrenal cell นำ cholesterol จาก plasma เข้าทางใด","o":["LDL/HDL receptor","GLUT-2 transporter","Na⁺/I⁻ cotransporter","Aquaporin channel"],"a":0,"e":"สไลด์ 21","s":"สไลด์ 21","t":"rec"},
+{"sec":"Steroidogenesis","q":"Cholesterol ถูกเก็บใน adrenal cell ในรูปใด","o":["Cholesterol ester","Free cholesterol","Pregnenolone","DHEA-S"],"a":0,"e":"ACAT → ester","s":"สไลด์ 21","t":"rec"},
+{"sec":"Steroidogenesis","q":"โปรตีนใดพา cholesterol เข้า mitochondria","o":["StAR","ACAT","CBG","SHBG"],"a":0,"e":"สไลด์ 22, 35","s":"สไลด์ 22","t":"rec"},
+{"sec":"Steroidogenesis","q":"Steroid hormone synthesis เกิดที่ organelle ใด","o":["SER และ mitochondria","RER และ Golgi","Lysosome และ peroxisome","Nucleus และ nucleolus"],"a":0,"e":"สไลด์ 23","s":"สไลด์ 23","t":"rec"},
+{"sec":"Steroidogenesis","q":"Androgen เป็น steroid ที่มีจำนวน carbon เท่าใด","o":["C19","C21","C18","C27"],"a":0,"e":"สไลด์ 23","s":"สไลด์ 23","t":"rec"},
+{"sec":"Steroidogenesis","q":"CYP17 มีกิจกรรมเอนไซม์ใด","o":["17α-hydroxylase และ 17,20 desmolase","21-hydroxylase และ 11β-hydroxylase","Side chain cleavage และ 3β-HSD","Aldosterone synthase และ 18-oxidase"],"a":0,"e":"สไลด์ 26, 29","s":"สไลด์ 29","t":"rec"},
+{"sec":"Steroidogenesis","q":"CYP21 เปลี่ยน 17-OH progesterone เป็นอะไร","o":["11-Deoxycortisol","Cortisol","DHEA","Corticosterone"],"a":0,"e":"สไลด์ 27","s":"สไลด์ 27","t":"rec"},
+{"sec":"Steroidogenesis","q":"ขั้นสุดท้ายของการสร้าง cortisol ใช้เอนไซม์ใด","o":["CYP11B1","CYP11B2","CYP21","3β-HSD"],"a":0,"e":"สไลด์ 27","s":"สไลด์ 27","t":"rec"},
+{"sec":"Steroidogenesis","q":"CYP11B2 ทำปฏิกิริยาใดบ้าง","o":["11β-hydroxylation, 18-hydroxylation, 18-oxidation","17α-hydroxylation และ 17,20 lyase","21-hydroxylation ของ progesterone","Side chain cleavage ของ cholesterol"],"a":0,"e":"Aldosterone synthase","s":"สไลด์ 28","t":"rec"},
+{"sec":"Steroidogenesis","q":"DHEA ถูกเปลี่ยนเป็น DHEA-S โดยเอนไซม์ใด","o":["SULT2A1","CYP17","3β-HSD","17β-HSD"],"a":0,"e":"สไลด์ 29","s":"สไลด์ 29","t":"rec"},
+{"sec":"Steroidogenesis","q":"DHEA-S มีบทบาทใด","o":["รูป inactive สำหรับขนส่งในเลือด","Androgen ที่แรงที่สุดในร่างกาย","Mineralocorticoid ที่ไต","Glucocorticoid หลักจาก fasciculata"],"a":0,"e":"สไลด์ 29","s":"สไลด์ 29","t":"rec"},
+{"sec":"Steroidogenesis","q":"Zona glomerulosa สร้าง cortisol ไม่ได้เพราะขาดเอนไซม์ใดเป็นหลัก","o":["CYP17","CYP11A1","3β-HSD","CYP21"],"a":0,"e":"ไม่มี 17α-hydroxylase → ไปทาง aldosterone","s":"สไลด์ 24, 28","t":"ana"},
+{"sec":"Steroidogenesis","q":"ถ้าขาด CYP21 สารใดจะสะสมก่อนจุดที่ขาด","o":["17-OH progesterone","Cortisol","Aldosterone","11-Deoxycortisol"],"a":0,"e":"สารตั้งต้นของ CYP21 สะสม","s":"สไลด์ 27, 30","t":"ana"},
+{"sec":"Steroidogenesis","q":"ยาที่ยับยั้ง CYP11A1 จะลดการสร้าง hormone ใด","o":["Steroid ทุกชนิดจาก adrenal","Aldosterone เท่านั้น","Androgen เท่านั้น","Catecholamine ทั้งหมด"],"a":0,"e":"CYP11A1 = ขั้นแรกของทุก steroid","s":"สไลด์ 26","t":"ana"},
+{"sec":"Cortisol","q":"Cortisol หลั่งสูงสุดช่วงใด","o":["ช่วงก่อนตื่นนอนตอนเช้า","ช่วงกลางดึกหลังหลับ","ช่วงบ่ายแก่ ๆ","หลังอาหารเย็น"],"a":0,"e":"สไลด์ 31","s":"สไลด์ 31","t":"rec"},
+{"sec":"Cortisol","q":"Half-life ของ cortisol ประมาณเท่าใด","o":["60–90 min","1–3 min","20 min","7 วัน"],"a":0,"e":"สไลด์ 31","s":"สไลด์ 31","t":"rec"},
+{"sec":"Cortisol","q":"Cortisol ในรูป free มีประมาณเท่าใด","o":["5–10%","75–80%","10–15%","50%"],"a":0,"e":"สไลด์ 31","s":"สไลด์ 31","t":"rec"},
+{"sec":"Cortisol","q":"CRH ออกฤทธิ์ผ่าน second messenger ใด","o":["cAMP","IP₃","cGMP","JAK/STAT"],"a":0,"e":"สไลด์ 33","s":"สไลด์ 33","t":"rec"},
+{"sec":"Cortisol","q":"Stress กระตุ้น nucleus ใดของ hypothalamus ให้หลั่ง CRH","o":["Paraventricular nucleus","Supraoptic nucleus","Arcuate nucleus","Suprachiasmatic nucleus"],"a":0,"e":"สไลด์ 33","s":"สไลด์ 33","t":"rec"},
+{"sec":"Cortisol","q":"ผลระยะยาว (long-term) ของ ACTH ต่อ adrenal cortex คือ","o":["เพิ่มขนาดและจำนวน cell","เพิ่ม cholesterol esterase ทันที","เพิ่ม StAR ภายในนาที","ลด LDL receptor"],"a":0,"e":"สไลด์ 35","s":"สไลด์ 35","t":"rec"},
+{"sec":"Cortisol","q":"Cortisol ออกฤทธิ์ผ่าน receptor ใด","o":["Glucocorticoid receptor ใน nucleus","Membrane GPCR/cAMP","Receptor tyrosine kinase","Ligand-gated ion channel"],"a":0,"e":"สไลด์ 36","s":"สไลด์ 36","t":"rec"},
+{"sec":"Cortisol","q":"Cortisol มีผลต่อ bone ข้อใดถูก","o":["ลด bone formation และเพิ่ม bone resorption","เพิ่ม type I collagen","เพิ่มการดูดซึม Ca จากลำไส้","กระตุ้น osteoblast differentiation"],"a":0,"e":"สไลด์ 39","s":"สไลด์ 39","t":"rec"},
+{"sec":"Cortisol","q":"Cortisol มีผลต่อกระเพาะอาหารอย่างไร","o":["เพิ่มกรดและลดเมือก","ลดกรดและเพิ่มเมือก","เพิ่มทั้งกรดและเมือก","ไม่มีผลต่อกระเพาะ"],"a":0,"e":"สไลด์ 41","s":"สไลด์ 41","t":"rec"},
+{"sec":"Cortisol","q":"Cortisol มีผลต่อไตอย่างไร","o":["เพิ่ม GFR และเพิ่มการขับ phosphate","ลด GFR","เพิ่มการดูดกลับ phosphate","ลดการขับน้ำ"],"a":0,"e":"สไลด์ 40","s":"สไลด์ 40","t":"rec"},
+{"sec":"Cortisol","q":"Cortisol มีผลต่อปอดของทารกในครรภ์อย่างไร","o":["กระตุ้นการสร้าง surfactant","ยับยั้ง surfactant","ทำให้ปอดแฟบ","ไม่มีผล"],"a":0,"e":"สไลด์ 42","s":"สไลด์ 42","t":"rec"},
+{"sec":"Cortisol","q":"ข้อใดเป็นผลของ cortisol ต่อ inflammation","o":["Stabilize lysosome และ mast cell","เพิ่ม vascular permeability","เพิ่ม prostaglandin","กระตุ้น immune response"],"a":0,"e":"สไลด์ 42","s":"สไลด์ 40, 42","t":"rec"},
+{"sec":"Cortisol","q":"การใช้ cortisol เกินกี่สัปดาห์ทำให้เกิด HPA suppression ตามสไลด์","o":["> 3 wk","> 3 วัน","> 3 เดือน","> 1 ปี"],"a":0,"e":"สไลด์ 44","s":"สไลด์ 44","t":"rec"},
+{"sec":"Cortisol","q":"ผู้ป่วยใช้ prednisolone มา 6 เดือนแล้วหยุดยาเอง มีอาการอ่อนเพลีย ความดันต่ำ เวียนหัว เพราะเหตุใด","o":["HPA suppression และ zona fasciculata ฝ่อ","Cushing's syndrome จากยาสะสม","Aldosterone หลั่งเกินจากการหยุดยา","Pheochromocytoma ที่ถูกกระตุ้น"],"a":0,"e":"สไลด์ 44","s":"สไลด์ 44","t":"app"},
+{"sec":"Cortisol","q":"ผู้ป่วยใช้ corticosteroid นานมีน้ำตาลในเลือดสูง เพราะ","o":["กระตุ้น gluconeogenesis และต้านฤทธิ์ insulin","กระตุ้นการหลั่ง insulin จาก β cell","ลดการหลั่ง glucagon จาก α cell","เพิ่ม GLUT4 ที่กล้ามเนื้อและไขมัน"],"a":0,"e":"สไลด์ 37, 43","s":"สไลด์ 43","t":"app"},
+{"sec":"Cortisol","q":"ผู้ป่วย Cushing's มีรอยช้ำง่ายและผิวบาง เพราะ","o":["Cortisol ยับยั้งการสร้าง collagen","Cortisol เพิ่ม platelet","Cortisol เพิ่ม vascular permeability","Cortisol ลด GFR"],"a":0,"e":"สไลด์ 39","s":"สไลด์ 39","t":"app"},
+{"sec":"Aldosterone และ RAAS","q":"Half-life ของ aldosterone ประมาณเท่าใด","o":["20 min","60–90 min","1–3 min","24 ชม."],"a":0,"e":"สไลด์ 47","s":"สไลด์ 47","t":"rec"},
+{"sec":"Aldosterone และ RAAS","q":"สารใดยับยั้งการหลั่ง aldosterone","o":["ANP","Angiotensin II","ACTH","K⁺ สูง"],"a":0,"e":"สไลด์ 47","s":"สไลด์ 47","t":"rec"},
+{"sec":"Aldosterone และ RAAS","q":"Renin หลั่งจาก cell ใด","o":["JG cells","Macula densa","Mesangial cells","Podocytes"],"a":0,"e":"สไลด์ 49","s":"สไลด์ 49","t":"rec"},
+{"sec":"Aldosterone และ RAAS","q":"ข้อใดกระตุ้นการหลั่ง renin","o":["Blood pressure ลดลง","Blood volume เพิ่มขึ้น","ANP สูง","Na⁺ ที่ไตสูง"],"a":0,"e":"สไลด์ 49","s":"สไลด์ 49","t":"rec"},
+{"sec":"Aldosterone และ RAAS","q":"Aldosterone ออกฤทธิ์ที่ไตอย่างไร","o":["↑Na⁺ reabsorption และ ↑K⁺ secretion","↑K⁺ reabsorption และ ↑Na⁺ secretion","↑Na⁺ excretion และ ↓water reabsorption","↑water excretion และ ↓K⁺ secretion"],"a":0,"e":"สไลด์ 48","s":"สไลด์ 48","t":"rec"},
+{"sec":"Aldosterone และ RAAS","q":"Aldosterone ต่ำทำให้เกิดภาวะใด","o":["Hyperkalemia และ metabolic acidosis","Hypokalemia และ metabolic alkalosis","Hypernatremia","Hypertension"],"a":0,"e":"สไลด์ 52","s":"สไลด์ 52","t":"rec"},
+{"sec":"Aldosterone และ RAAS","q":"Steroid ใดมีฤทธิ์ glucocorticoid สูงสุดตามตาราง","o":["Dexamethasone","Prednisolone","Cortisol","Aldosterone"],"a":0,"e":"Dexamethasone 30","s":"สไลด์ 53","t":"rec"},
+{"sec":"Aldosterone และ RAAS","q":"ทำไม cortisol จึงไม่กระตุ้น mineralocorticoid receptor ในไตตามปกติ","o":["11β-HSD2 เปลี่ยน cortisol เป็น cortisone","Cortisol จับ CBG ไว้ทั้งหมดในเลือด","เซลล์ไตไม่มี mineralocorticoid receptor","Aldosterone แย่งจับ receptor ได้ทั้งหมด"],"a":0,"e":"สไลด์ 54","s":"สไลด์ 54","t":"rec"},
+{"sec":"Aldosterone และ RAAS","q":"ถ้าต้องการ steroid ที่ต้านการอักเสบแรงแต่ไม่ทำให้บวมน้ำ ควรเลือกข้อใดตามตาราง potency","o":["Dexamethasone","Deoxycorticosterone","Aldosterone","Corticosterone"],"a":0,"e":"Gluco 30 · mineralo <0.1","s":"สไลด์ 53","t":"app"},
+{"sec":"Aldosterone และ RAAS","q":"ยา ACE inhibitor จะมีผลต่อ aldosterone และ K⁺ อย่างไร","o":["Aldosterone ลด → K⁺ ในเลือดสูงขึ้น","Aldosterone เพิ่ม → K⁺ ลด","Aldosterone ไม่เปลี่ยน","K⁺ ลดลงมาก"],"a":0,"e":"Ang II ↓ → aldosterone ↓ → ขับ K⁺ น้อยลง","s":"สไลด์ 49, 52","t":"app"},
+{"sec":"Aldosterone และ RAAS","q":"ผู้ป่วย primary aldosteronism (Conn's) จะพบ renin เป็นอย่างไร","o":["ต่ำ เพราะ volume/BP สูง feedback กด renin","สูง เพราะ aldosterone กระตุ้น renin","ปกติเสมอ","สูงจาก K⁺ ต่ำ"],"a":0,"e":"Volume ↑ → JG หลั่ง renin น้อย","s":"สไลด์ 49","t":"ana"},
+{"sec":"Aldosterone และ RAAS","q":"กินเกลือ (Na⁺) มากต่อเนื่อง ผลต่อ RAAS คือ","o":["Renin และ aldosterone ลด","Renin และ aldosterone เพิ่ม","Renin ลด aldosterone เพิ่ม","ไม่มีผล"],"a":0,"e":"Na⁺/volume ↑ → RAAS ↓","s":"สไลด์ 47, 49","t":"ana"},
+{"sec":"Androgen และความผิดปกติ","q":"Adrenal androgen คิดเป็นสัดส่วนเท่าใดของ androgen ในผู้หญิง","o":["50%","10%","90%","5%"],"a":0,"e":"สไลด์ 55","s":"สไลด์ 55","t":"rec"},
+{"sec":"Androgen และความผิดปกติ","q":"Adrenal androgen ขนส่งในเลือดด้วยโปรตีนใด","o":["Albumin และ SHBG","TBG","CBG เท่านั้น","Thyroglobulin"],"a":0,"e":"สไลด์ 55","s":"สไลด์ 55","t":"rec"},
+{"sec":"Androgen และความผิดปกติ","q":"Hormone ใดจาก adrenal cortex ที่ feedback ยับยั้ง ACTH และ CRH ได้","o":["Cortisol เท่านั้น","Androgen","Aldosterone","ทั้ง cortisol และ androgen"],"a":0,"e":"สไลด์ 57","s":"สไลด์ 57","t":"rec"},
+{"sec":"Androgen และความผิดปกติ","q":"Addison's disease ขาด hormone ใด","o":["Glucocorticoid, mineralocorticoid และ androgen","Cortisol เพียงอย่างเดียวจาก fasciculata","Aldosterone เพียงอย่างเดียวจาก glomerulosa","Epinephrine และ norepinephrine จาก medulla"],"a":0,"e":"สไลด์ 36, 48","s":"สไลด์ 48","t":"rec"},
+{"sec":"Androgen และความผิดปกติ","q":"ข้อใดเป็นอาการของ Addison's disease","o":["Hypotension, dehydration, weight loss","Hypertension, edema, weight gain","Buffalo hump และ moon face","Hypokalemia และ alkalosis"],"a":0,"e":"สไลด์ 48","s":"สไลด์ 48","t":"rec"},
+{"sec":"Androgen และความผิดปกติ","q":"ข้อใดเป็นอาการของ aldosteronism","o":["Hypertension, K⁺ loss, muscle weakness","Hypotension, hyperkalemia, dehydration","Hypoglycemia และ weight loss","Moon face และ osteoporosis"],"a":0,"e":"สไลด์ 48","s":"สไลด์ 48","t":"rec"},
+{"sec":"Androgen และความผิดปกติ","q":"เด็กหญิงที่ขาด CYP11B1 แต่กำเนิด อาจมีลักษณะใด","o":["Virilization จาก androgen สูง","Hypotension จาก aldosterone ต่ำเท่านั้น","Galactorrhea","Goiter"],"a":0,"e":"Cortisol ↓ → ACTH ↑ → androgen ↑","s":"สไลด์ 57","t":"app"}];
+window.CXD={c23:{title:"Stress ผ่านต่อมหมวกไต",
+map:[[["Sympathetic → medulla","cat"],["E/NE","cat"],["α/β receptor","rec"]],[["ACTH → cortex","gc"],["Cholesterol → steroids","ster"],["Cortisol","gc"]],[["RAAS","ald"],["Aldosterone","ald"],["Androgen · disorders","and"]]],
+steps:[{f:"Stress เฉียบพลัน → preganglionic sympathetic → N2 บน chromaffin cell → หลั่ง E 85% NE 15%",go:[["cat","Catecholamines"]],src:"สไลด์ 7–10",why:"E ทำอะไรกับร่างกายทันที?"},
+{f:"β1 ↑HR/renin · β2 bronchodilation, glycogenolysis · α1 vasoconstriction · α2 ↓insulin → ↑glucose, FFA",go:[["rec","α/β receptor"]],src:"สไลด์ 12, 15–18",why:"ถ้า stress นานกว่านั้นล่ะ?"},
+{f:"Stress นาน → PVN หลั่ง CRH → ACTH (MC2R/cAMP) → adrenal cortex",go:[["gc","Cortisol"]],src:"สไลด์ 33",why:"cortex สร้าง steroid จากอะไร?"},
+{f:"Cholesterol (LDL receptor) → StAR → CYP11A1 → pregnenolone → แยกเป็น aldosterone / cortisol / androgen ตามเอนไซม์แต่ละ zone",go:[["ster","Steroidogenesis"]],src:"สไลด์ 21–30",why:"cortisol ช่วยรับ stress อย่างไร?"},
+{f:"Cortisol: gluconeogenesis, permissive ต่อ catecholamine และ glucagon, anti-inflammatory · เกินนาน = Cushing's, osteoporosis",go:[["gc","Actions"]],src:"สไลด์ 37–43",why:"ถ้าเสียเลือดด้วย?"},
+{f:"Volume/BP ↓ → renin → Ang II → aldosterone → ↑Na⁺ ↑K⁺ secretion → volume ↑",go:[["ald","RAAS"]],src:"สไลด์ 47–52",why:"ACTH กระตุ้นอะไรอีก?"},
+{f:"ACTH กระตุ้น androgen ด้วยแต่มีแค่ cortisol ที่ feedback · ขาด CYP11B1 → ACTH ↑ → androgen ↑",go:[["and","Androgen"]],src:"สไลด์ 57",why:""}],
+aha:"ต่อมหมวกไตคือ <b>ทีมรับมือวิกฤต 2 กะ</b>: กะเร็ว = medulla ปล่อย E ภายในวินาที (หัวใจเต้น หลอดลมขยาย น้ำตาลพุ่ง) · กะยาว = cortex ปล่อย cortisol ภายในชั่วโมงเพื่อเลี้ยงน้ำตาลต่อเนื่องและดับการอักเสบ พร้อม aldosterone ประคองความดัน"}};
+window.CRD={c23:{g:[
+{t:"โครงสร้างและ catecholamine",ic:"⚡",i:[["n","G-F-R","glomerulosa = <b>aldosterone</b> · fasciculata = <b>cortisol</b> · reticularis = <b>DHEA</b>","สไลด์ 3–5"],["f","สัดส่วน","cortex <b>80–90%</b> · medulla 10–20%","สไลด์ 3"],["n","Chromaffin","postganglionic sympathetic ดัดแปลง · <b>N2</b> receptor","สไลด์ 7, 10"],["f","E : NE","<b>85 : 15</b> · sympathetic nerve 100% NE (ไม่มี PNMT)","สไลด์ 7"],["f","t½","catecholamine <b>1–3 min</b> · unbound","สไลด์ 8"],["n","Metabolism","<b>MAO, COMT</b> → VMA, metanephrine","สไลด์ 13"]]},
+{t:"α/β receptor",ic:"🎹",i:[["n","α1","IP₃/Ca²⁺ · vasoconstriction · mydriasis · sphincter","สไลด์ 12, 18"],["n","α2","↓cAMP · ↓NE release · <b>↓insulin</b> · platelet aggregation","สไลด์ 12, 18"],["n","β1","heart ↑HR · <b>JG → renin</b>","สไลด์ 12"],["n","β2","bronchodilation · glycogenolysis · <b>K⁺ เข้า muscle</b> · T4→T3","สไลด์ 16"],["n","β3","<b>lipolysis</b>","สไลด์ 12"]]},
+{t:"Steroidogenesis",ic:"🧬",i:[["n","Cholesterol","LDL/HDL receptor · เก็บเป็น <b>ester</b> (ACAT) · <b>StAR</b> เข้า mito","สไลด์ 21–22"],["n","CYP11A1","side chain cleavage · cholesterol → <b>pregnenolone</b>","สไลด์ 26"],["n","CYP17","17α-hydroxylase + 17,20 lyase (ไป cortisol/androgen)","สไลด์ 26, 29"],["n","CYP21","21-hydroxylase","สไลด์ 27"],["n","CYP11B1","11β-hydroxylase → <b>cortisol</b>","สไลด์ 27"],["n","CYP11B2","<b>aldosterone synthase</b> เฉพาะ glomerulosa","สไลด์ 28"],["n","SULT2A1","DHEA → <b>DHEA-S</b> (ขนส่ง)","สไลด์ 29"]]},
+{t:"Cortisol",ic:"🛡",i:[["f","Transport","<b>CBG 75–80%</b> · albumin 10–15 · free 5–10 · t½ <b>60–90 min</b>","สไลด์ 31"],["n","Rhythm","peak <b>ก่อนตื่นนอน</b>","สไลด์ 31"],["m","Food metabolism","<b>gluconeogenesis</b> · mobilize fat, protein · ↑appetite (NPY)","สไลด์ 37"],["n","Bone","↓formation ↑resorption → <b>osteoporosis</b>","สไลด์ 39"],["n","GI","↑acid ↓mucus → irritation","สไลด์ 41"],["n","Anti-inflammatory","stabilize <b>lysosome, mast cell</b> · ↓PG · ↓permeability","สไลด์ 40, 42"],["n","HPA suppression","ใช้ <b>> 3 wk</b> → fasciculata ฝ่อ → <b>taper</b>","สไลด์ 44"]]},
+{t:"Aldosterone",ic:"🧂",i:[["f","t½","aldosterone <b>20 min</b>","สไลด์ 47"],["n","กระตุ้น","<b>Ang II</b> · K⁺ สูง · Na⁺ ต่ำ · ACTH (รอง)","สไลด์ 47"],["n","ยับยั้ง","<b>ANP</b>, dopamine","สไลด์ 47"],["m","RAAS","BP↓ → <b>renin (JG)</b> → Ang I → <b>ACE</b> → Ang II → aldosterone","สไลด์ 49"],["c","↑ vs ↓","↑ hypokalemia + <b>alkalosis</b> · ↓ hyperkalemia + <b>acidosis</b>","สไลด์ 52"],["n","11β-HSD2","cortisol → cortisone ที่ไต (MR ไม่ถูกกระตุ้น)","สไลด์ 54"]]},
+{t:"ตัวเลขที่ต้องจำ",ic:"🔢",i:[["f","Potency","dexamethasone <b>30</b>/<0.1 · prednisolone 4 · aldosterone 0.25/<b>500</b>","สไลด์ 53"],["f","Androgen ในหญิง","adrenal = <b>50%</b>","สไลด์ 55"]]},
+{t:"ยาและการประยุกต์",ic:"💊",i:[["d","Corticosteroid นาน","hyperglycemia, osteoporosis, ผิวบาง, GI irritation","สไลด์ 37–43"],["d","ACE inhibitor","↓aldosterone → <b>K⁺ สูง</b>","สไลด์ 49"],["d","β-blocker","ยับยั้ง β2 → bronchoconstriction","สไลด์ 16"]]},
+{t:"จุดหลอก",ic:"!",i:[["x","ใคร feedback ACTH","<b>cortisol เท่านั้น</b> ไม่ใช่ androgen หรือ aldosterone","สไลด์ 47, 57"],["x","CYP11B1 ขาด","androgen <b>เพิ่ม</b> (ACTH สูง)","สไลด์ 57"],["x","Addison's","ขาด<b>ทั้ง 3</b> กลุ่ม · Na⁺↓ K⁺↑","สไลด์ 48"],["x","Glomerulosa","ไม่มี CYP17 จึงสร้าง cortisol ไม่ได้","สไลด์ 24, 28"]]}]}};
+
+</script>
+<script>/* Explore builder v1 — turns CH.topics into interactive topic cards (one card = one Explore topic).
+   topic {id, t, ix:[goal, picture, link], b:[block…]}
+   blocks: {k:"flow",t,s:[[label,body]…]}   step-by-step chain that lights up
+           {k:"tap",t,s:[[term,info]…]}     tap a tile → explanation
+           {k:"tbl",t,h:[…],r:[[…]…]}        table, cells hidden until tapped
+           {k:"cls",t,c:[[key,label]…],s:[[text,key,why]…]}   classify (instant check)
+           {k:"sort",t,s:[item…]}           tap in the right order
+           {k:"warn",b} ⚠ ข้อควรรู้ · {k:"an",b} 💡 analogy · {k:"p",b} text */
+(function(){
+"use strict";
+const C=window.CH;if(!C||!C.topics)return;
+const CSS=`
+.ix{display:grid;gap:0;margin:2px 0 14px;border:1px solid color-mix(in srgb,var(--a) 28%,var(--line));border-radius:14px;overflow:hidden;background:color-mix(in srgb,var(--a) 5%,#fff)}
+.ix>div{display:grid;grid-template-columns:132px minmax(0,1fr);gap:10px;padding:9px 14px;border-top:1px dashed color-mix(in srgb,var(--a) 22%,var(--line));font-size:15px;line-height:1.55}
+.ix>div:first-child{border-top:0}
+.ix>div>b{color:color-mix(in srgb,var(--a) 82%,#000);font-size:13.5px;padding-top:1px}
+@media (max-width:560px){.ix>div{grid-template-columns:1fr;gap:2px}}
+.gb{margin-top:16px}
+.gb>h4{font-size:16px;margin:0 0 8px;color:color-mix(in srgb,var(--a) 82%,#000)}
+.fl{display:flex;flex-wrap:wrap;align-items:center;gap:6px 4px}
+.fl .fb{border:1.5px solid var(--line);background:#fff;border-radius:12px;padding:7px 11px;font-size:14.5px;font-weight:600;line-height:1.35;transition:background .25s,border-color .25s,color .25s;max-width:100%;overflow-wrap:anywhere}
+.fl .fb.on{border-color:var(--a);background:color-mix(in srgb,var(--a) 12%,#fff);color:color-mix(in srgb,var(--a) 85%,#000)}
+.fl .fb.now{background:var(--a);color:#fff;border-color:var(--a);box-shadow:0 6px 16px -8px var(--a)}
+.fl .ar{color:var(--muted);font-weight:700}
+.tg2{display:grid;grid-template-columns:repeat(auto-fill,minmax(170px,1fr));gap:8px}
+.tg2 button{all:unset;box-sizing:border-box;cursor:pointer;border:1.5px solid var(--line);border-radius:12px;background:#fff;padding:10px 12px;font-weight:600;font-size:14.5px;line-height:1.35;overflow-wrap:anywhere}
+.tg2 button[aria-pressed=true]{border-color:var(--a);background:color-mix(in srgb,var(--a) 12%,#fff)}
+.tg2 button.seen:not([aria-pressed=true]){border-color:color-mix(in srgb,var(--a) 35%,var(--line))}
+.tg2 button:focus-visible{outline:2px solid var(--a);outline-offset:2px}
+.tinfo{margin-top:10px;padding:12px 14px;border-radius:12px;background:var(--sunk);font-size:15px;min-height:48px}
+.tinfo b.h{display:block;color:color-mix(in srgb,var(--a) 82%,#000)}
+.tcnt{font-size:13px;color:var(--muted);margin:0 0 6px}
+.rt{width:100%;border-collapse:separate;border-spacing:0;font-size:14.5px;line-height:1.45}
+.rt th{background:color-mix(in srgb,var(--a) 12%,#fff);color:color-mix(in srgb,var(--a) 85%,#000);text-align:left;padding:8px 10px;font-weight:700;border-bottom:1px solid var(--line)}
+.rt td{padding:8px 10px;border-bottom:1px solid var(--line);vertical-align:top}
+.rt td:first-child{font-weight:600}
+.rt td.hid{cursor:pointer;color:transparent;position:relative}
+.rt td.hid::after{content:"แตะ";position:absolute;inset:5px;border-radius:8px;background:var(--sunk);color:var(--muted);font-size:12.5px;display:grid;place-items:center}
+.rtw{overflow-x:auto;border:1px solid var(--line);border-radius:12px}
+.rtw .rt{min-width:520px}
+.srt{display:flex;flex-wrap:wrap;gap:8px}
+.srt button{all:unset;box-sizing:border-box;cursor:pointer;display:inline-flex;align-items:center;border:1.5px solid var(--line);border-radius:12px;background:#fff;padding:8px 12px;font-size:14.5px;font-weight:600;line-height:1.35;max-width:100%;overflow-wrap:anywhere}
+.srt button .n{flex:none;display:inline-grid;place-items:center;width:22px;height:22px;border-radius:50%;background:var(--sunk);font-size:12px;margin-right:6px}
+.srt button.ok{border-color:var(--ok);background:var(--ok-soft)}.srt button.ok .n{background:var(--ok);color:#fff}
+.srt button.ng{border-color:var(--bad);background:var(--bad-soft)}
+.srt button:focus-visible{outline:2px solid var(--a);outline-offset:2px}
+.sfb{margin-top:8px;font-size:14.5px}
+.warn{margin-top:14px;padding:11px 14px;border-radius:12px;background:var(--star-soft);border-left:4px solid var(--star);font-size:15px}
+.warn b.h{color:#8A5200}
+`;
+const st=document.createElement("style");st.textContent=CSS;document.head.appendChild(st);
+const esc=t=>String(t).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+const shuffle=a=>{a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]];}return a;};
+const R={
+  flow(el,b){
+    el.innerHTML=`<div class="fl">${b.s.map((x,i)=>`${i?'<span class="ar" aria-hidden="true">→</span>':""}<span class="fb" data-i="${i}">${x[0]}</span>`).join("")}</div>`;
+    const bx=[...el.querySelectorAll(".fb")];
+    AP.steps(el,b.s.map(x=>({t:x[0],b:x[1]})),i=>bx.forEach((e,k)=>{e.classList.toggle("on",k<i);e.classList.toggle("now",k===i);}));
+  },
+  tap(el,b){
+    el.innerHTML=`<p class="tcnt">แตะทีละอัน · ดูแล้ว <b data-c>0</b>/${b.s.length}</p><div class="tg2">${b.s.map((x,i)=>`<button type="button" data-i="${i}" aria-pressed="false">${x[0]}</button>`).join("")}</div><div class="tinfo" aria-live="polite"><span class="muted">แตะหัวข้อด้านบนเพื่อดูคำอธิบาย</span></div>`;
+    const seen={},bs=[...el.querySelectorAll(".tg2 button")],inf=el.querySelector(".tinfo");
+    bs.forEach(x=>x.onclick=()=>{const i=+x.dataset.i;seen[i]=1;bs.forEach(y=>y.setAttribute("aria-pressed",String(y===x)));x.classList.add("seen");
+      inf.innerHTML=`<b class="h">${b.s[i][0]}</b>${b.s[i][1]}`;el.querySelector("[data-c]").textContent=Object.keys(seen).length;if(window.HLK_RUN)HLK_RUN(inf);});
+  },
+  tbl(el,b){
+    el.innerHTML=`<div class="row" style="margin-bottom:8px;gap:6px"><button type="button" class="btn" data-a="1">แสดงทั้งหมด</button><button type="button" class="btn" data-a="0">ซ่อน (ทดสอบตัวเอง)</button></div><div class="rtw"><table class="rt"><thead><tr>${b.h.map(h=>`<th>${h}</th>`).join("")}</tr></thead><tbody>${b.r.map(r=>`<tr>${r.map((c,k)=>`<td${k?' class="hid" tabindex="0"':""}>${c}</td>`).join("")}</tr>`).join("")}</tbody></table></div>`;
+    const tds=[...el.querySelectorAll("td")].filter((_,i)=>i%b.h.length);
+    tds.forEach(td=>{td.onclick=()=>td.classList.remove("hid");td.onkeydown=e=>{if(e.key==="Enter"||e.key===" "){e.preventDefault();td.classList.remove("hid");}};});
+    el.querySelector('[data-a="1"]').onclick=()=>tds.forEach(t=>t.classList.remove("hid"));
+    el.querySelector('[data-a="0"]').onclick=()=>tds.forEach(t=>t.classList.add("hid"));
+  },
+  cls(el,b){AP.classify(el,b.s.map(x=>({t:x[0],k:x[1],e:x[2]||""})),b.c.map(x=>({k:x[0],l:x[1]})),b.n||"เลือกหมวดให้แต่ละข้อ");},
+  sort(el,b){
+    const go=()=>{let nx=0;const ord=shuffle(b.s.map((_,i)=>i));
+      el.innerHTML=`<p class="tcnt">แตะเรียงจากขั้นแรก → ขั้นสุดท้าย</p><div class="srt">${ord.map(i=>`<button type="button" data-i="${i}"><span class="n"></span>${b.s[i]}</button>`).join("")}</div><div class="sfb" aria-live="polite"></div><div class="row" style="margin-top:8px"><button type="button" class="btn" data-r>สุ่มใหม่</button></div>`;
+      el.querySelector("[data-r]").onclick=go;const fb=el.querySelector(".sfb");
+      el.querySelectorAll(".srt button").forEach(x=>x.onclick=()=>{if(x.classList.contains("ok"))return;const i=+x.dataset.i;
+        if(i===nx){x.classList.remove("ng");x.classList.add("ok");x.querySelector(".n").textContent=++nx;fb.innerHTML=nx===b.s.length?'<b style="color:var(--ok)">เรียงถูกครบ ✓</b>':"ถูก ต่อไป…";}
+        else{x.classList.add("ng");setTimeout(()=>x.classList.remove("ng"),600);fb.innerHTML='<span style="color:var(--bad)">ยังไม่ใช่ขั้นที่ '+(nx+1)+'</span>';}});};
+    go();
+  },
+  warn(el,b){el.className="warn";el.innerHTML=`<b class="h">⚠ ข้อควรรู้ · </b>${b.b}`;},
+  an(el,b){el.className="ana";el.innerHTML=`<span class="ic" aria-hidden="true">💡</span><div><b>${b.t||"นึกภาพแบบนี้"}</b>${b.b}</div>`;},
+  p(el,b){el.innerHTML=`<p>${b.b}</p>`;}
+};
+C.lab=function(host){
+  host.innerHTML=`<div class="lab-h"><h2>ลองเล่น: ${C.labTitle||C.title}</h2><p>${C.labSub||"เลือกหัวข้อด้านบน แต่ละหัวข้อมีของให้แตะ เรียง จับคู่ หรือกดดูทีละขั้น"}</p></div>`+
+    C.topics.map((t,i)=>`<div class="card" id="${t.id}"><h3 style="font-size:19px;margin-bottom:10px">${i+1} · ${t.t}</h3>${t.ix?`<div class="ix"><div><b>หัวข้อนี้บอกอะไร</b><span>${t.ix[0]}</span></div><div><b>นึกภาพแบบนี้</b><span>${t.ix[1]}</span></div><div><b>เชื่อมกับ</b><span>${t.ix[2]}</span></div></div>`:""}<div data-bk></div>${t.src?`<p class="muted" style="font-size:12.5px;margin-top:12px">${esc(t.src)}</p>`:""}</div>`).join("");
+  C.topics.forEach(t=>{const box=host.querySelector(`#${t.id} [data-bk]`);
+    (t.b||[]).forEach(b=>{const w=document.createElement("div");w.className="gb";if(b.t&&!["warn","an"].includes(b.k))w.innerHTML=`<h4>${b.t}</h4>`;const el=document.createElement("div");w.appendChild(el);box.appendChild(w);
+      try{(R[b.k]||R.p)(el,b);}catch(e){console.error(e);}});});
+};
+})();
+
+</script>
+<script>/* บท 23 · Adrenal gland — แอนิเมชันบนสุดของแต่ละหัวข้อ Explore */
+window.ANI={
+/* 1 ─ 4 ชั้น */
+zone:{mode:"tap",t:"ผ่า adrenal ดูทีละชั้น: Salt · Sugar · Sex",h:290,
+hint:"แตะแต่ละชั้น จากนอกเข้าใน",
+intro:"แตะแต่ละชั้นของต่อม (นอก → ใน) แล้วดูว่าสร้างอะไร",
+els:[
+ {id:"cap",k:"box",x:146,y:145,w:284,h:276,c:"gy"},
+ {id:"gl",k:"box",x:146,y:149,w:252,h:236,c:"yl"},
+ {id:"fa",k:"box",x:146,y:156,w:212,h:190,c:"or"},
+ {id:"re",k:"box",x:146,y:162,w:166,h:136,c:"pu"},
+ {id:"me",k:"box",x:146,y:170,w:112,h:70,c:"rd"},
+ {id:"l1",k:"txt",x:146,y:18,l:"Capsule",fs:12,c:"gy"},
+ {id:"l2",k:"txt",x:146,y:42,l:"Zona glomerulosa",fs:12.5,c:"yl"},
+ {id:"l3",k:"txt",x:146,y:72,l:"Zona fasciculata",fs:12.5,c:"or"},
+ {id:"l4",k:"txt",x:146,y:106,l:"Zona reticularis",fs:12.5,c:"pu"},
+ {id:"l5",k:"txt",x:146,y:162,l:"Medulla",fs:13,c:"rd"},
+ {id:"l6",k:"txt",x:146,y:182,l:"chromaffin cells",fs:11,c:"rd"},
+ {id:"pr",k:"box",x:350,y:120,w:96,h:46,l:"แตะชั้น",s:"ทางซ้าย",c:"gy"},
+ {id:"pc",k:"txt",x:350,y:170,l:"",fs:13,c:"gy"}
+],
+tap:{
+ cap:{c:"<b>Capsule</b> = เปลือกหุ้มต่อม · ใต้ capsule คือ cortex ซึ่งกินพื้นที่ <b>80–90%</b>",s:{pr:{l:"Cortex",s:"80–90%",c:"gy"},pc:{l:""}}},
+ gl:{c:"<b>Zona glomerulosa</b> (ชั้นนอกสุดของ cortex) → <b>aldosterone</b> = mineralocorticoid · มี <b>CYP11B2</b>",s:{pr:{l:"Aldosterone",s:"mineralocorticoid",c:"yl"},pc:{l:"Salt",c:"yl"}}},
+ fa:{c:"<b>Zona fasciculata</b> (หนาที่สุด) → <b>cortisol</b> = glucocorticoid · มี <b>CYP11B1</b>",s:{pr:{l:"Cortisol",s:"glucocorticoid",c:"or"},pc:{l:"Sugar",c:"or"}}},
+ re:{c:"<b>Zona reticularis</b> → <b>DHEA</b> (adrenal androgen) · สร้าง glucocorticoid ได้ด้วยแต่เด่นที่ <b>sex steroid</b>",s:{pr:{l:"DHEA",s:"androgen",c:"pu"},pc:{l:"Sex",c:"pu"}}},
+ me:{c:"<b>Medulla</b> (10–20%) = <b>chromaffin cells</b> → <b>epinephrine 85%</b>, norepinephrine 15%",s:{pr:{l:"E · NE",s:"85 : 15",c:"rd"},pc:{l:"Fight or flight",c:"rd"}}}
+}},
+
+/* 2 ─ Catecholamines */
+cat:{mode:"step",t:"สัญญาณ sympathetic เปิดคลังฉุกเฉิน",h:270,
+els:[
+ {id:"pg",k:"box",x:70,y:40,w:120,l:"Preganglionic",s:"sympathetic",c:"bl"},
+ {id:"ach",k:"dot",x:120,y:62,r:9,l:"ACh",fs:7.5,c:"bl",o:0},
+ {id:"ce",k:"cell",x:240,y:140,w:230,h:170,l:"Chromaffin cell",ly:-66,c:"rd"},
+ {id:"n2",k:"box",x:142,y:110,w:40,h:26,l:"N2",fs:12,c:"bl"},
+ {id:"ca",k:"box",x:142,y:176,w:40,h:26,l:"Ca²⁺",fs:11.5,c:"te"},
+ {id:"na",k:"dot",x:110,y:110,r:8,l:"Na⁺",fs:7,c:"yl",o:0},
+ {id:"cad",k:"dot",x:110,y:176,r:8,l:"Ca",fs:7.5,c:"te",o:0},
+ {id:"v1",k:"dot",x:250,y:120,r:11,l:"E",c:"rd"},{id:"v2",k:"dot",x:290,y:150,r:11,l:"E",c:"rd"},
+ {id:"v3",k:"dot",x:240,y:170,r:11,l:"E",c:"rd"},{id:"v4",k:"dot",x:300,y:110,r:11,l:"NE",fs:8,c:"or"},
+ {id:"bv",k:"band",x:240,y:254,w:300,h:28,l:"Blood",ly:0,c:"rd"},
+ {id:"mt",k:"txt",x:62,y:254,l:"",fs:12,c:"gy"},
+ {id:"dp",k:"txt",x:240,y:206,l:"",fs:12.5,c:"rd"}
+],
+steps:[
+ {c:"ตัวกระตุ้น: <b>hypoglycemia</b>, <b>hypovolemia</b>, <b>severe exercise</b>, <b>pain</b> → สั่งผ่าน sympathetic"},
+ {c:"Preganglionic sympathetic neuron หลั่ง <b>ACh</b>",s:{pg:{hl:1},ach:{o:1}},q:[{ach:{x:140,y:88}}]},
+ {c:"ACh จับ <b>N2 (nicotinic) receptor</b> → <b>Na⁺ เข้า</b> → depolarization",s:{pg:{hl:0},n2:{hl:1},na:{o:1}},q:[{ach:{o:0},na:{x:178}}]},
+ {c:"Voltage-gated channel เปิด → <b>Ca²⁺ influx</b>",s:{n2:{hl:0},na:{o:0},ca:{hl:1},cad:{o:1}},q:[{cad:{x:178}}]},
+ {c:"<b>Exocytosis</b> → epinephrine <b>85%</b> · norepinephrine <b>15%</b> เข้าเลือด แบบ unbound · <b>t½ 1–3 min</b>",s:{ca:{hl:0},cad:{o:0}},q:[{v1:{x:140,y:254},v2:{x:180,y:254},v3:{x:310,y:254},v4:{x:356,y:254}}]},
+ {c:"ถูกทำลายด้วย <b>MAO</b> และ <b>COMT</b> → metabolite หลัก <b>VMA</b>, metanephrine · หลั่งเกิน = <b>pheochromocytoma</b> (hypertension)",s:{mt:{l:"MAO, COMT → VMA"}},q:[{v1:{o:.2},v2:{o:.2},v3:{o:.2},v4:{o:.2}}]},
+ {c:"⚠ ปลาย sympathetic nerve หลั่ง <b>NE 100%</b> เพราะ <b>ไม่มี PNMT</b> · medulla มี PNMT จึงหลั่ง E เป็นหลัก",s:{ce:{hl:1},dp:{l:"มี PNMT: NE → E"}}}
+]},
+
+/* 3 ─ α/β receptors */
+rec:{mode:"tap",t:"ปุ่ม 5 ปุ่มของ catecholamine",h:270,
+hint:"แตะ receptor ทีละตัว",
+intro:"E/NE ตัวเดียวกัน แต่ผลต่างกันตาม <b>receptor</b> · แตะ receptor แต่ละตัว",
+els:[
+ {id:"c",k:"dot",x:200,y:134,r:24,l:"E / NE",fs:10.5,c:"rd"},
+ {id:"a1",k:"box",x:72,y:40,w:96,l:"α1",s:"IP₃, Ca²⁺",c:"rd"},
+ {id:"a2",k:"box",x:328,y:40,w:96,l:"α2",s:"↓ cAMP",c:"pu"},
+ {id:"b1",k:"box",x:60,y:134,w:96,l:"β1",s:"↑ cAMP",c:"or"},
+ {id:"b2",k:"box",x:340,y:134,w:96,l:"β2",s:"↑ cAMP",c:"gr"},
+ {id:"b3",k:"box",x:200,y:222,w:96,l:"β3",s:"↑ cAMP",c:"yl"},
+ {id:"e1",k:"arr",x1:178,y1:120,x2:122,y2:56,c:"rd",o:.2},{id:"e2",k:"arr",x1:222,y1:120,x2:278,y2:56,c:"pu",o:.2},
+ {id:"e3",k:"arr",x1:176,y1:134,x2:110,y2:134,c:"or",o:.2},{id:"e4",k:"arr",x1:224,y1:134,x2:290,y2:134,c:"gr",o:.2},
+ {id:"e5",k:"arr",x1:200,y1:158,x2:200,y2:198,c:"yl",o:.2},
+ {id:"fx",k:"txt",x:200,y:262,l:"",fs:13,c:"gy"}
+],
+tap:{
+ a1:{c:"<b>α1</b> (IP₃, Ca²⁺, DAG) ที่ postsynaptic sympathetic → <b>vasoconstriction</b> · <b>mydriasis</b> · sphincter หดตัว",s:{e1:{o:1},fx:{l:"vasoconstriction · mydriasis",c:"rd"}}},
+ a2:{c:"<b>α2</b> (↓cAMP) ที่ presynaptic และ <b>β cell ของ islet</b> → <b>↓ NE release</b>, <b>↓ insulin</b> · platelet aggregation",s:{e2:{o:1},fx:{l:"↓ insulin · ↓ NE release",c:"pu"}}},
+ b1:{c:"<b>β1</b> ที่ heart และ kidney (JG cell) → <b>↑ HR, ↑ CO</b>, <b>↑ renin</b>",s:{e3:{o:1},fx:{l:"↑ HR · ↑ renin",c:"or"}}},
+ b2:{c:"<b>β2</b> ที่ liver, vessel, bronchiole, uterus → <b>bronchodilation</b>, ↑ hepatic glucose, smooth muscle relax · K⁺ เข้า muscle · T4 → T3",s:{e4:{o:1},fx:{l:"bronchodilation · ↑ glucose",c:"gr"}}},
+ b3:{c:"<b>β3</b> ที่ adipose และ liver → <b>lipolysis</b>",s:{e5:{o:1},fx:{l:"lipolysis",c:"yl"}}}
+}},
+
+/* 4 ─ Steroidogenesis */
+ster:{mode:"step",t:"Cholesterol เดินได้ 3 ทาง ตามชั้นที่อยู่",h:300,
+els:[
+ {id:"ch",k:"box",x:200,y:22,w:120,l:"Cholesterol",c:"gy"},
+ {id:"pn",k:"box",x:200,y:76,w:130,l:"Pregnenolone",c:"gy"},
+ {id:"e0",k:"arr",x1:200,y1:38,x2:200,y2:60,c:"gy",l:"StAR · CYP11A1",lx:296,ly:49,fs:11},
+ {id:"a1",k:"box",x:72,y:132,w:120,l:"Progesterone",c:"yl",o:.35},
+ {id:"a2",k:"box",x:72,y:180,w:120,l:"DOC",c:"yl",o:.35},
+ {id:"a3",k:"box",x:72,y:228,w:120,l:"Corticosterone",c:"yl",o:.35},
+ {id:"a4",k:"box",x:72,y:276,w:120,l:"Aldosterone",c:"yl",o:.35},
+ {id:"f1",k:"box",x:328,y:132,w:130,l:"17-OH pregnenolone",fs:12,c:"or",o:.35},
+ {id:"f2",k:"box",x:328,y:180,w:130,l:"17-OH progesterone",fs:12,c:"or",o:.35},
+ {id:"f3",k:"box",x:328,y:228,w:130,l:"11-Deoxycortisol",fs:12,c:"or",o:.35},
+ {id:"f4",k:"box",x:328,y:276,w:130,l:"Cortisol",c:"or",o:.35},
+ {id:"dh",k:"box",x:200,y:200,w:84,l:"DHEA",c:"pu",o:.35},
+ {id:"ea",k:"txt",x:72,y:252,l:"",fs:11,c:"yl"},
+ {id:"ef",k:"txt",x:328,y:252,l:"",fs:11,c:"or"},
+ {id:"m",k:"dot",x:200,y:22,r:9,c:"te",o:0}
+],
+steps:[
+ {c:"ทุก steroid ของ adrenal เริ่มจาก <b>cholesterol</b> (มาจาก LDL/HDL receptor หรือสร้างเองด้วย HMG-CoA reductase)"},
+ {c:"<b>StAR</b> พา cholesterol เข้า mitochondria → <b>CYP11A1</b> (side chain cleavage) ได้ <b>pregnenolone</b>",s:{m:{o:1},ch:{hl:1}},q:[{m:{y:76},pn:{hl:1}}]},
+ {c:"<b>Zona glomerulosa</b>: pregnenolone → progesterone (3β-HSD) → DOC → corticosterone → 18-OH corticosterone → <b>aldosterone</b> โดย <b>CYP11B2</b>",s:{ch:{hl:0},pn:{hl:0},m:{c:"yl"}},
+  q:[{m:{x:72,y:132},a1:{o:1}},{m:{y:180},a2:{o:1}},{m:{y:228},a3:{o:1}},{m:{y:276},a4:{o:1,hl:1},ea:{l:"CYP11B2"}}]},
+ {c:"<b>Zona fasciculata</b>: <b>CYP17</b> (17α-hydroxylase) → <b>3β-HSD</b> → <b>CYP21</b> (21-hydroxylase) → <b>cortisol</b> โดย <b>CYP11B1</b>",s:{a4:{hl:0},m:{x:200,y:76,c:"or"}},
+  q:[{m:{x:328,y:132},f1:{o:1}},{m:{y:180},f2:{o:1}},{m:{y:228},f3:{o:1}},{m:{y:276},f4:{o:1,hl:1},ef:{l:"CYP11B1"}}]},
+ {c:"<b>Zona reticularis</b>: CYP17 (17,20 desmolase) ตัดต่อ → <b>DHEA</b> → ขนส่งเป็น <b>DHEA-S</b> (SULT2A1) · 3β-HSD ต่ำในชั้นนี้",s:{f4:{hl:0},m:{x:328,y:132,c:"pu"}},q:[{m:{x:200,y:200},dh:{o:1,hl:1}}]},
+ {c:"⚠ จำโครงคาร์บอน: C27 cholesterol → <b>C21</b> corticosteroid → <b>C19</b> androgen → <b>C18</b> estrogen",s:{dh:{hl:0},m:{o:0}}}
+]},
+
+/* 5 ─ Cortisol */
+gc:{mode:"slide",t:"เลื่อนระดับ cortisol แล้วดูทั้งร่างกาย",h:260,
+els:[
+ {id:"gl",k:"box",x:96,y:30,w:172,h:42,l:"Glucose",s:"ปกติ",c:"gy"},
+ {id:"bo",k:"box",x:300,y:30,w:172,h:42,l:"Bone",s:"ปกติ",c:"gy"},
+ {id:"im",k:"box",x:96,y:90,w:172,h:42,l:"Immune · inflammation",s:"ปกติ",c:"gy"},
+ {id:"st",k:"box",x:300,y:90,w:172,h:42,l:"Stomach",s:"ปกติ",c:"gy"},
+ {id:"sk",k:"box",x:96,y:150,w:172,h:42,l:"Skin · collagen",s:"ปกติ",c:"gy"},
+ {id:"ac",k:"box",x:300,y:150,w:172,h:42,l:"ACTH (feedback)",s:"ปกติ",c:"gy"},
+ {id:"lk",k:"box",x:200,y:216,w:300,h:42,l:"รูปร่าง",s:"ปกติ",c:"gy"}
+],
+slide:{lab:"ระดับ cortisol (glucocorticoid)",min:0,max:2,step:1,val:1,ticks:["ขาด","ปกติ","เกิน / ใช้ยานาน"],
+ f:v=>v===1?{}:v===0?{ac:{s:"สูง ↑ (ไม่มีเบรก)",c:"rd"},sk:{s:"pigmentation (ACTH ↑)",c:"or"},lk:{s:"Addison's: Na⁺ ↓ K⁺ ↑ hypotension",c:"bl"},gl:{s:"gluconeogenesis ↓",c:"bl"}}
+   :{gl:{s:"gluconeogenesis ↑",c:"rd"},bo:{s:"formation ↓ resorption ↑",c:"rd"},im:{s:"กดภูมิ · ต้านอักเสบ",c:"rd"},st:{s:"acid ↑ mucus ↓",c:"rd"},
+     sk:{s:"collagen ↓",c:"rd"},ac:{s:"ต่ำ ↓ (ถูกกด)",c:"bl"},lk:{s:"moon face · buffalo hump · truncal obesity",c:"rd"}},
+ cap:v=>["<b>ขาด cortisol</b> (เช่น <b>Addison's</b> ขาดทั้ง gluco, mineralo, androgen) → ไม่มี feedback → <b>ACTH ↑</b>",
+   "ปกติ: cortisol จับ <b>CBG (transcortin) 75–80%</b> · free 5–10% · t½ 60–90 min · ทำลายที่ liver",
+   "<b>Cortisol เกิน</b> (Cushing's หรือใช้ยา) · ⚠ ใช้นาน <b>&gt; 3 wk</b> → HPA ถูกกดและ zona fasciculata <b>atrophy</b> → ต้อง <b>taper</b> ห้ามหยุดทันที"][v]}},
+
+/* 6 ─ Aldosterone และ RAAS */
+ald:{mode:"step",t:"RAAS: ความดันตก ไตกดสัญญาณเตือน",h:290,
+els:[
+ {id:"bp",k:"box",x:66,y:30,w:104,l:"BP ↓",s:"volume ↓",c:"bl"},
+ {id:"jg",k:"box",x:200,y:30,w:110,l:"JG cells",s:"→ renin",c:"te"},
+ {id:"ag",k:"box",x:334,y:30,w:110,l:"Angiotensinogen",fs:12,c:"gy"},
+ {id:"a1",k:"box",x:334,y:100,w:110,l:"Ang I",c:"gy",o:.35},
+ {id:"a2",k:"box",x:200,y:100,w:110,l:"Ang II",s:"ACE",c:"or",o:.35},
+ {id:"zg",k:"box",x:66,y:100,w:112,l:"Glomerulosa",s:"→ aldosterone",c:"yl",o:.35},
+ {id:"cd",k:"cell",x:200,y:212,w:300,h:110,l:"Collecting duct cell",ly:-40,c:"yl"},
+ {id:"na",k:"dot",x:110,y:212,r:11,l:"Na⁺",fs:8,c:"bl",o:0},
+ {id:"k",k:"dot",x:290,y:212,r:11,l:"K⁺",fs:8.5,c:"pu",o:0},
+ {id:"t",k:"dot",x:66,y:30,r:7,c:"rd",o:0},
+ {id:"hs",k:"txt",x:200,y:282,l:"",fs:12,c:"yl"}
+],
+steps:[
+ {c:"ตัวกระตุ้น: <b>renal blood flow</b>, blood volume หรือ <b>BP ลดลง</b>"},
+ {c:"<b>JG cells</b> ที่ไตหลั่ง <b>renin</b>",s:{bp:{hl:1},t:{o:1}},q:[{t:{x:200},jg:{hl:1}}]},
+ {c:"Renin ตัด <b>angiotensinogen</b> → <b>Ang I</b>",s:{bp:{hl:0},jg:{hl:0}},q:[{t:{x:334},ag:{hl:1}},{t:{y:100},a1:{o:1}}]},
+ {c:"<b>ACE</b> เปลี่ยน Ang I → <b>Ang II</b>",s:{ag:{hl:0}},q:[{t:{x:200},a2:{o:1,hl:1}}]},
+ {c:"Ang II กระตุ้น <b>zona glomerulosa</b> → <b>aldosterone</b> (K⁺ สูง และ Na⁺ ต่ำ ก็กระตุ้นได้ · ANP, dopamine ยับยั้ง)",s:{a2:{hl:0}},q:[{t:{x:66},zg:{o:1,hl:1}}]},
+ {c:"ที่ collecting duct: <b>ดูด Na⁺ กลับ</b> และ <b>ขับ K⁺</b> ออก → blood volume และ <b>BP ↑</b> (negative feedback)",s:{zg:{hl:0},t:{o:0},na:{o:1},k:{o:1},cd:{hl:1}},q:[{na:{y:150},k:{y:276}}]},
+ {c:"⚠ Aldosterone <b>สูง</b> → hypokalemia, metabolic alkalosis · <b>ต่ำ</b> → hyperkalemia, acidosis · cortisol จับ MR ได้ แต่ <b>11β-HSD2</b> เปลี่ยนเป็น cortisone ก่อน",s:{cd:{hl:0},na:{o:0},k:{o:0},hs:{l:"11β-HSD2: cortisol → cortisone"}}}
+]},
+
+/* 7 ─ Androgen และ CYP11B1 deficiency */
+and:{mode:"step",t:"ท่อตัน: ขาด CYP11B1 แล้วของไหลไปไหน",h:270,
+els:[
+ {id:"pit",k:"box",x:200,y:30,w:150,l:"Pituitary",s:"ACTH",c:"or"},
+ {id:"pr",k:"box",x:200,y:110,w:150,l:"11-Deoxycortisol",c:"or"},
+ {id:"co",k:"box",x:330,y:200,w:110,l:"Cortisol",c:"gy"},
+ {id:"an",k:"box",x:70,y:200,w:110,l:"Androgen",c:"pu"},
+ {id:"e1",k:"arr",x1:240,y1:130,x2:310,y2:180,c:"or",l:"CYP11B1",lx:300,ly:144},
+ {id:"e2",k:"arr",x1:160,y1:130,x2:90,y2:180,c:"pu"},
+ {id:"mk",k:"mark",x:276,y:156,o:0},
+ {id:"fb",k:"arr",x1:330,y1:178,x2:276,y2:40,cv:[380,90],inh:1,w:2.6},
+
+ {id:"vl",k:"txt",x:70,y:246,l:"",fs:12.5,c:"pu"}
+],
+steps:[
+ {c:"ปกติ ACTH กระตุ้นการสร้าง cortisol และ <b>cortisol feedback</b> กด ACTH"},
+ {c:"ถ้า <b>CYP11B1 บกพร่อง</b> → 11-deoxycortisol เปลี่ยนเป็น cortisol ไม่ได้",s:{mk:{o:1},e1:{o:.3}}},
+ {c:"<b>Cortisol ↓</b> → feedback หาย",s:{co:{o:.4,s:"↓"},fb:{o:.15}}},
+ {c:"<b>ACTH ↑</b> → กระตุ้นต่อมมากขึ้น · precursor สะสม",s:{pit:{hl:1,s:"ACTH ↑",c:"rd"},pr:{hl:1}}},
+ {c:"สาร precursor ถูกเบี่ยงไปทาง <b>androgen ↑</b> (androgen ไม่ feedback ACTH) → <b>virilization</b>",s:{pit:{hl:0},pr:{hl:0},e2:{hl:1},an:{hl:1,s:"↑↑",c:"pu"},vl:{l:"virilization"}}},
+ {c:"⚠ Adrenal androgen ปกติ = <b>50% ของ androgen ในผู้หญิง</b> · ขนส่งด้วย albumin, SHBG · หลั่งแบบ diurnal เหมือน ACTH",s:{an:{hl:0}}}
+]}
+};
+
+</script>
+<script>/* anim-1.js — interactive animations at the top of each Explore topic.
+   Data: window.ANI = { topicId: { mode:'step'|'slide'|'tap', t, h, els:[…], steps|tap|slide } }
+   Element kinds: box · cell · nuc · dot · arr · line · txt · bar · mark · band
+   State props: x y o sc hl l c v                                                  */
+(function(){
+const C=window.CH;if(!C||!C.lab)return;
+const PAL={bl:['#DCE8F7','#2B5A9A'],rd:['#F8DED8','#B0412D'],gr:['#DCF0E6','#2E7566'],yl:['#FBEFC8','#7F6410'],
+  pu:['#EFDFF1','#894587'],or:['#FBE3CF','#A3561A'],gy:['#ECEEF2','#5B6474'],te:['#D8F0EE','#1F6F6A']};
+const pc=k=>PAL[k]||PAL.gy;
+const NS="http://www.w3.org/2000/svg";
+const esc=s=>String(s==null?"":s).replace(/[&<>"]/g,m=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[m]));
+const motionOn=()=>{try{const v=localStorage.getItem("apf-motion");if(v!=null)return v==="1";}catch(e){}return !(window.matchMedia&&matchMedia("(prefers-reduced-motion: reduce)").matches);};
+
+const css=`
+.an2{margin:0 0 16px;border:1px solid color-mix(in srgb,var(--a) 30%,var(--line,#e3e6ec));border-radius:16px;overflow:hidden;background:#fff}
+.an2-h{display:flex;align-items:center;gap:8px;flex-wrap:wrap;padding:10px 14px;background:color-mix(in srgb,var(--a) 8%,#fff);border-bottom:1px solid color-mix(in srgb,var(--a) 18%,var(--line,#e3e6ec))}
+.an2-h b{font-size:15.5px;color:color-mix(in srgb,var(--a) 85%,#000)}
+.an2-h .md{font-size:12.5px;font-weight:600;padding:2px 9px;border-radius:99px;background:#fff;border:1px solid color-mix(in srgb,var(--a) 35%,#ddd);color:color-mix(in srgb,var(--a) 80%,#000)}
+.an2-st{background:#FBFAF7;display:flex;justify-content:center;padding:6px 6px 0}
+.an2-st svg{width:100%;max-width:640px;height:auto;display:block;overflow:visible;font-family:inherit}
+.an2 .ae{transition:transform .8s cubic-bezier(.45,.1,.2,1),opacity .55s ease}
+.an2.nm .ae,.an2.nm .ae *,.an2.init .ae,.an2.init .ae *{transition:none!important;animation:none!important}
+.an2 .ae.hl>.sh{stroke-width:3.2;filter:drop-shadow(0 0 5px color-mix(in srgb,var(--glow,#f5b400) 70%,transparent))}
+.an2 .ae.hl{animation:anPulse 1.6s ease-in-out infinite}
+@keyframes anPulse{50%{filter:brightness(1.06)}}
+.an2 .ae.tp{cursor:pointer}.an2.tapm .ae:not(.tp){pointer-events:none}
+.an2 .ae.tp:focus{outline:none}.an2 .ae.tp:focus-visible>.sh{stroke-dasharray:4 3}
+.an2 .ae.tp.cue>.sh{animation:anCue 1.8s ease-in-out infinite}
+@keyframes anCue{50%{stroke-width:3}}
+.an2 .flow{stroke-dasharray:6 6;animation:anFlow 1s linear infinite}
+@keyframes anFlow{to{stroke-dashoffset:-12}}
+.an2 .bfill{transition:transform .7s ease}
+.an2-cap{padding:12px 16px 4px;font-size:15.5px;line-height:1.6;min-height:62px}
+.an2-cap .n{display:inline-block;font-size:12.5px;font-weight:700;color:#fff;background:var(--a);border-radius:99px;padding:1px 9px;margin-right:6px;vertical-align:1px}
+.an2-cap b{color:color-mix(in srgb,var(--a) 85%,#000)}
+.an2-ctl{display:flex;align-items:center;gap:8px;flex-wrap:wrap;padding:8px 14px 14px}
+.an2-ctl button{min-height:44px;min-width:44px;padding:0 14px;border-radius:12px;border:1px solid var(--line,#dfe3ea);background:#fff;font:inherit;font-size:15px;font-weight:600;color:#1d2433;cursor:pointer}
+.an2-ctl button.pri{background:var(--a);border-color:var(--a);color:#fff}
+.an2-ctl button:disabled{opacity:.4;cursor:default}
+.an2-dots{display:flex;gap:5px;margin-left:auto;flex-wrap:wrap}
+.an2-dots i{width:9px;height:9px;border-radius:50%;background:color-mix(in srgb,var(--a) 22%,#e6e8ee);cursor:pointer}
+.an2-dots i.on{background:var(--a);transform:scale(1.25)}
+.an2-sl{display:grid;gap:4px;padding:6px 16px 14px}
+.an2-sl label{font-size:14px;font-weight:700;color:color-mix(in srgb,var(--a) 85%,#000)}
+.an2-sl input{width:100%;height:44px;accent-color:var(--a)}
+.an2-tk{display:flex;justify-content:space-between;font-size:12.5px;color:#5b6474}
+.an2-hint{font-size:13px;color:#5b6474;padding:0 16px 12px}
+@media(max-width:560px){.an2{margin-inline:-12px;border-radius:12px}.an2-st{padding:4px 0 0}.an2-dots{margin-left:0;width:100%}.an2-cap{font-size:15px}}
+`;
+const st=document.createElement("style");st.textContent=css;document.head.appendChild(st);
+
+function el(tag,at,par){const e=document.createElementNS(NS,tag);for(const k in at)e.setAttribute(k,at[k]);if(par)par.appendChild(e);return e;}
+function text(par,x,y,s,o={}){const t=el("text",{x,y,"text-anchor":o.a||"middle","dominant-baseline":"central","font-size":o.fs||14,"font-weight":o.fw||600,fill:o.fill||"#1d2433"},par);t.textContent=s;return t;}
+
+/* draw one element; returns {g,lab} */
+function draw(svg,d){
+  const g=el("g",{class:"ae","data-id":d.id||""},svg);const [f,s]=pc(d.c);
+  const k=d.k||"box";g._d=d;
+  if(k==="arr"||k==="line"){
+    const dx=d.x2-d.x1,dy=d.y2-d.y1,L=Math.hypot(dx,dy)||1,ux=dx/L,uy=dy/L;
+    const p=el(d.cv?"path":"line",d.cv?{d:`M${d.x1},${d.y1} Q${d.cv[0]},${d.cv[1]} ${d.x2},${d.y2}`,fill:"none"}:{x1:d.x1,y1:d.y1,x2:k==="arr"?d.x2-ux*(d.inh?2:6):d.x2,y2:k==="arr"?d.y2-uy*(d.inh?2:6):d.y2},g);
+    p.setAttribute("stroke",d.inh?"#B0412D":s);p.setAttribute("stroke-width",d.w||2.4);p.setAttribute("stroke-linecap","round");p.classList.add("sh");
+    if(d.fl)p.classList.add("flow");else if(d.dash)p.setAttribute("stroke-dasharray","5 5");
+    if(k==="arr"){
+      let ex=d.x2,ey=d.y2,vx=ux,vy=uy;if(d.cv){const tx=d.x2-d.cv[0],ty=d.y2-d.cv[1],tl=Math.hypot(tx,ty)||1;vx=tx/tl;vy=ty/tl;}
+      if(d.inh)el("line",{x1:ex-vy*8,y1:ey+vx*8,x2:ex+vy*8,y2:ey-vx*8,stroke:"#B0412D","stroke-width":3.2,"stroke-linecap":"round"},g);
+      else el("path",{d:`M${ex},${ey} L${ex-vx*10-vy*5},${ey-vy*10+vx*5} L${ex-vx*10+vy*5},${ey-vy*10-vx*5}Z`,fill:s},g);
+    }
+    if(d.l){const mx=d.lx!=null?d.lx:(d.cv?(d.x1+2*d.cv[0]+d.x2)/4:(d.x1+d.x2)/2)+(d.ox||0),my=d.ly!=null?d.ly:(d.cv?(d.y1+2*d.cv[1]+d.y2)/4:(d.y1+d.y2)/2)+(d.oy||0);
+      const bg=el("rect",{rx:5,fill:"#FBFAF7"},g);const t=text(g,mx,my,d.l,{fs:d.fs||12.5,fill:d.inh?"#9A2F1F":s,fw:700});g._tbg=[bg,t];}
+    return g;}
+  const inner=el("g",{},g);g._in=inner;
+  if(k==="txt"){const t=text(inner,0,0,d.l,{a:d.a||"middle",fs:d.fs||13,fw:d.fw||700,fill:d.col||pc(d.c)[1]});g._lab=t;}
+  else if(k==="dot"){el("circle",{r:d.r||8,fill:s,stroke:"#fff","stroke-width":1.5,class:"sh"},inner);if(d.l){const t=text(inner,d.lo?0:0,d.lo?-(d.r||8)-8:0,d.l,{fs:d.fs||(d.lo?12:10.5),fill:d.lo?s:"#fff",fw:700});g._lab=t;}}
+  else if(k==="mark"){const r=d.r||9;el("circle",{r:r+3,fill:"#fff",stroke:"#B0412D","stroke-width":2,class:"sh"},inner);el("path",{d:`M${-r/2},${-r/2}L${r/2},${r/2}M${r/2},${-r/2}L${-r/2},${r/2}`,stroke:"#B0412D","stroke-width":3,"stroke-linecap":"round"},inner);}
+  else if(k==="nuc"){el("ellipse",{rx:d.w/2,ry:d.h/2,fill:f,stroke:s,"stroke-width":1.8,"stroke-dasharray":"4 3",class:"sh"},inner);if(d.l){g._lab=text(inner,0,-d.h/2+12,d.l,{fs:11.5,fill:s});}}
+  else if(k==="bar"){const w=d.w||16,h=d.h||60;el("rect",{x:-w/2,y:-h,width:w,height:h,rx:4,fill:"#fff",stroke:s,"stroke-width":1.5,class:"sh"},inner);
+    const fr=el("rect",{x:-w/2+2,y:-h+2,width:w-4,height:h-4,rx:3,fill:s,class:"bfill"},inner);fr.style.transformBox="fill-box";fr.style.transformOrigin="50% 100%";g._bar=fr;
+    if(d.l)g._lab=text(inner,0,14,d.l,{fs:12.5,fill:s,fw:700});}
+  else { /* box · cell · band */
+    const w=d.w||86,h=d.h||(d.s?40:32),r=k==="cell"?22:k==="band"?h/2:9;
+    const rc=el("rect",{x:-w/2,y:-h/2,width:w,height:h,rx:r,fill:k==="band"?f:(k==="cell"?"#fff":f),stroke:s,"stroke-width":k==="cell"?3:1.6,class:"sh"},inner);
+    if(k==="cell")el("rect",{x:-w/2+5,y:-h/2+5,width:w-10,height:h-10,rx:r-4,fill:f,"fill-opacity":.45,stroke:s,"stroke-opacity":.35,"stroke-width":1},inner);
+    g._rc=rc;g._w=w;g._h=h;
+    if(d.l!=null){const ty=k==="cell"||k==="band"?(d.ly!=null?d.ly:-h/2+14):(d.s?-8:0);const t=text(inner,k==="cell"&&d.la==="start"?-w/2+12:0,ty,d.l,{fs:d.fs||(k==="cell"?13:14),a:k==="cell"&&d.la==="start"?"start":"middle",fill:k==="cell"||k==="band"?s:"#1d2433",fw:700});g._lab=t;}
+    if(d.s){g._sub=text(inner,0,9.5,d.s,{fs:11.5,fw:500,fill:"#4a5364"});}
+  }
+  return g;
+}
+function fit(svg){ /* widen boxes to their text, place arrow label backgrounds */
+  svg.querySelectorAll(".ae").forEach(g=>{
+    if(g._rc&&(g._lab||g._sub)&&g._d.k!=="cell"&&g._d.k!=="band"){[g._lab,g._sub].forEach(t=>{if(t&&t.dataset.fs)t.setAttribute("font-size",t.dataset.fs)});let tw=0;[g._lab,g._sub].forEach(t=>{if(t)try{tw=Math.max(tw,t.getBBox().width)}catch(e){}});
+      const VW=svg.viewBox.baseVal.width||400,cx=g._d.x||0,mx=Math.max(40,2*Math.min(cx-3,VW-3-cx));let w=Math.max(g._w,tw+16);
+      if(w>mx&&tw+16>mx){const f=Math.min(1,Math.max(.72,(mx-12)/tw));[g._lab,g._sub].forEach(t=>{if(t){const b=+(t.dataset.fs||t.getAttribute("font-size"));t.dataset.fs=b;t.setAttribute("font-size",(b*f).toFixed(2));}});}
+      if(w>mx)w=mx;
+      g._rc.setAttribute("x",-w/2);g._rc.setAttribute("width",w);}
+    if(g._tbg){try{const b=g._tbg[1].getBBox();g._tbg[0].setAttribute("x",b.x-3);g._tbg[0].setAttribute("y",b.y-1);g._tbg[0].setAttribute("width",b.width+6);g._tbg[0].setAttribute("height",b.height+2);}catch(e){}}
+  });
+}
+function apply(svg,S){
+  svg.querySelectorAll(".ae").forEach(g=>{const id=g.dataset.id;const d=g._d;const s=Object.assign({},d,S[id]||{});
+    const k=d.k||"box";
+    if(k!=="arr"&&k!=="line"){g.style.transform=`translate(${s.x||0}px,${s.y||0}px)`;g._in.style.transform=s.sc&&s.sc!==1?`scale(${s.sc})`:"";g._in.style.transition="transform .6s ease";}
+    g.style.opacity=s.o==null?1:s.o;g.style.pointerEvents=(s.o===0)?"none":"";
+    g.classList.toggle("hl",!!s.hl);
+    if(g._lab&&s.l!=null&&k!=="arr"&&k!=="line"&&g._lab.textContent!==String(s.l)){g._lab.textContent=s.l;}
+    if(g._sub&&s.s!=null&&g._sub.textContent!==String(s.s))g._sub.textContent=s.s;
+    if(s.c!==d.c||g._cc){const [f,st]=pc(s.c);g._cc=1;const sh=g.querySelector(".sh");
+      if(sh){if(k==="dot"||k==="bar"){if(k==="dot")sh.setAttribute("fill",st);}else if(k!=="arr"&&k!=="line"&&k!=="cell")sh.setAttribute("fill",f);sh.setAttribute("stroke",k==="dot"?"#fff":st);}
+      if(k==="txt"&&g._lab)g._lab.setAttribute("fill",st);}
+    if(g._bar){const v=Math.max(0,Math.min(1,s.v==null?1:s.v));g._bar.style.transform=`scaleY(${v})`;}
+  });
+  fit(svg);
+}
+const merge=(A,B)=>{const R={};for(const k in A)R[k]=Object.assign({},A[k]);for(const k in B)R[k]=Object.assign({},R[k]||{},B[k]);return R;};
+
+function mount(host,A){
+  const box=document.createElement("aside");box.className="an2";if(!motionOn())box.classList.add("nm");
+  const mode=A.mode||"step";
+  box.innerHTML=`<div class="an2-h"><b>▶ ${esc(A.t||"แอนิเมชัน")}</b><span class="md">${mode==="step"?"กดทีละขั้น":mode==="slide"?"เลื่อนแถบดูผล":"แตะชิ้นส่วนในภาพ"}</span></div><div class="an2-st"></div><div class="an2-cap"></div>`;
+  host.prepend(box);
+  const svg=el("svg",{viewBox:`0 0 400 ${A.h||260}`,role:"img","aria-label":A.t||""},box.querySelector(".an2-st"));
+  const cap=box.querySelector(".an2-cap");
+  (A.els||[]).forEach(d=>{const g=draw(svg,d);g.style.transformBox="view-box";});
+  const base={};
+  box.classList.add('init');
+  const go=S=>apply(svg,S);
+  requestAnimationFrame(()=>requestAnimationFrame(()=>box.classList.remove('init')));
+  if(mode==="step"){
+    const steps=A.steps;const N=steps.length;let i=0,timer=null,qt=[];
+    const fold=n=>{let S=base;for(let j=0;j<=n;j++){S=merge(S,steps[j].s||{});(steps[j].q||[]).forEach(q=>S=merge(S,q));}return S;};
+    const ctl=document.createElement("div");ctl.className="an2-ctl";
+    ctl.innerHTML=`<button data-a="r" aria-label="เริ่มใหม่">↺</button><button data-a="p" aria-label="ย้อน">←</button><button data-a="n" class="pri">ถัดไป →</button><button data-a="auto">▶ เล่น</button><span class="an2-dots">${steps.map((_,j)=>`<i data-j="${j}" title="ขั้น ${j+1}"></i>`).join("")}</span>`;
+    box.appendChild(ctl);
+    const clearQ=()=>{qt.forEach(clearTimeout);qt=[];};
+    function show(n,anim){clearQ();i=Math.max(0,Math.min(N-1,n));const sp=steps[i];
+      if(anim&&motionOn()&&sp.q&&sp.q.length){let S=merge(i?fold(i-1):base,sp.s||{});go(S);sp.q.forEach((q,j)=>{qt.push(setTimeout(()=>{S=merge(S,q);go(S);},(j+1)*(sp.dt||850)));});}
+      else go(fold(i));
+      cap.innerHTML=`<span class="n">${i+1}/${N}</span>${sp.c}`;
+      ctl.querySelector('[data-a="p"]').disabled=i===0;const nb=ctl.querySelector('[data-a="n"]');nb.disabled=i===N-1;nb.textContent=i===N-1?"จบแล้ว ✓":"ถัดไป →";
+      ctl.querySelectorAll(".an2-dots i").forEach((d,j)=>d.classList.toggle("on",j===i));}
+    const stop=()=>{clearInterval(timer);timer=null;ctl.querySelector('[data-a="auto"]').textContent="▶ เล่น";};
+    ctl.addEventListener("click",e=>{const b=e.target.closest("[data-a],[data-j]");if(!b)return;
+      if(b.dataset.j!=null){stop();show(+b.dataset.j,false);return;}
+      const a=b.dataset.a;if(a==="n"){stop();show(i+1,true);}else if(a==="p"){stop();show(i-1,false);}else if(a==="r"){stop();show(0,false);}
+      else if(a==="auto"){if(timer){stop();return;}if(i===N-1)show(0,false);b.textContent="⏸ หยุด";
+        timer=setInterval(()=>{if(i>=N-1){stop();return;}show(i+1,true);},3400);}});
+    show(0,false);
+  }else if(mode==="slide"){
+    const S0=A.slide;const w=document.createElement("div");w.className="an2-sl";
+    w.innerHTML=`<label>${esc(S0.lab)}</label><input type="range" min="${S0.min}" max="${S0.max}" step="${S0.step||1}" value="${S0.val}" aria-label="${esc(S0.lab)}"><div class="an2-tk">${(S0.ticks||[]).map(t=>`<span>${esc(t)}</span>`).join("")}</div>`;
+    box.appendChild(w);const inp=w.querySelector("input");
+    const upd=()=>{const v=+inp.value;go(merge(base,S0.f(v)));cap.innerHTML=S0.cap(v);};
+    inp.addEventListener("input",upd);upd();
+  }else{
+    const T=A.tap;const keep=!!A.keep;let acc={};box.classList.add("tapm");
+    const hint=document.createElement("div");hint.className="an2-hint";hint.textContent=A.hint||"แตะกล่องในภาพเพื่อดูคำอธิบาย";box.appendChild(hint);
+    svg.querySelectorAll(".ae").forEach(g=>{const id=g.dataset.id;if(!T[id])return;g.classList.add("tp","cue");g.setAttribute("tabindex","0");g.setAttribute("role","button");g.setAttribute("aria-label",(g._d.l||id));
+      const fire=()=>{svg.querySelectorAll(".tp").forEach(x=>x.classList.remove("cue"));const t=T[id];acc=keep?merge(acc,t.s||{}):(t.s||{});
+        go(merge(merge(base,acc),{[id]:{hl:1}}));cap.innerHTML=t.c;};
+      g.addEventListener("click",fire);g.addEventListener("keydown",e=>{if(e.key==="Enter"||e.key===" "){e.preventDefault();fire();}});});
+    go(base);cap.innerHTML=A.intro||"แตะกล่องที่มีขอบกะพริบในภาพ";
+  }
+  if(document.fonts&&document.fonts.ready)document.fonts.ready.then(()=>fit(svg));
+  if(window.ResizeObserver){const ro=new ResizeObserver(()=>fit(svg));ro.observe(svg);}
+  document.addEventListener("change",e=>{if(e.target&&e.target.id==="motionOn")box.classList.toggle("nm",!e.target.checked);});
+}
+
+const old=C.lab;
+C.lab=function(host){old.apply(this,arguments);const A=window.ANI||{};
+  (C.topics||[]).forEach(t=>{if(!A[t.id])return;const card=host.querySelector("#"+t.id);if(!card)return;const bk=card.querySelector("[data-bk]");
+    const w=document.createElement("div");bk.parentNode.insertBefore(w,bk);try{mount(w,A[t.id]);}catch(e){console.error("anim",t.id,e);}});};
+})();
+
+</script>
+<script>/* ∞ It all connected — shared Explore topic: knowledge map + step-by-step causal story
+   CX.render(el, D, {accent, href(id)})
+   D = {title, sub, map:[[[label,id],...],...], steps:[{f, go:[[id,label],...], src, why}], aha} */
+(function(){
+  var CSS=`
+.cx{--cxa:var(--cx,#6a4fb3);--cxt:color-mix(in srgb,var(--cxa) 78%,currentColor);--cxs:color-mix(in srgb,var(--cxa) 9%,transparent);--cxl:color-mix(in srgb,currentColor 14%,transparent);display:grid;gap:16px;max-width:820px;margin:0 auto;padding:4px 0 8px;line-height:1.65;text-align:left}
+.cx *{box-sizing:border-box}
+.cx-h{display:flex;gap:14px;align-items:center}
+.cx-n{flex:0 0 auto;width:46px;height:46px;border-radius:50%;display:grid;place-items:center;font-size:26px;font-weight:700;color:var(--cxt);background:var(--cxs);border:1.5px solid var(--cxa)}
+.cx-e{display:block;font-size:13px;font-weight:600;letter-spacing:.04em;color:var(--cxt)}
+.cx-h h2{margin:2px 0 0;font-size:clamp(20px,3.4vw,26px);line-height:1.35;font-weight:700}
+.cx-sub{margin:0;font-size:15px;opacity:.8}
+.cx-map{display:grid;gap:10px;border:1px solid var(--cxl);border-radius:16px;padding:14px 16px;background:var(--cxs)}
+.cx-k{font-size:13px;font-weight:600;color:var(--cxt)}
+.cx-map ol{margin:0;padding:0;list-style:none;display:grid;gap:10px}
+.cx-map li{display:flex;flex-wrap:wrap;align-items:center;gap:6px}
+.cx-map a{font-size:14px;font-weight:500;color:inherit;text-decoration:none;border:1px solid var(--cxl);border-radius:999px;padding:4px 12px;white-space:normal}
+.cx-map a:hover{border-color:var(--cxa);color:var(--cxt)}
+.cx-map i{font-style:normal;opacity:.55}
+.cx-prog{display:flex;align-items:center;gap:10px;font-size:13px;font-weight:600;color:var(--cxt)}
+.cx-bar{flex:1;height:6px;border-radius:99px;background:var(--cxl);overflow:hidden}
+.cx-bar i{display:block;height:100%;width:0;background:var(--cxa);border-radius:inherit;transition:width .35s ease}
+.cx-story{margin:0;padding:0;list-style:none;display:grid}
+.cx-step{display:grid;grid-template-columns:24px minmax(0,1fr);gap:12px;position:relative;padding-bottom:16px}
+.cx-step:not(:last-child)::after{content:"";position:absolute;left:11px;top:28px;bottom:2px;width:2px;background:var(--cxl)}
+.cx-dot{width:24px;height:24px;border-radius:50%;display:grid;place-items:center;font-size:12px;font-weight:700;color:var(--cxt);background:var(--cxs);border:2px solid var(--cxa);margin-top:6px}
+.cx-body{display:grid;gap:6px;border:1px solid var(--cxl);border-radius:14px;padding:12px 14px;min-width:0}
+.cx-f{margin:0;font-size:16px;font-weight:500;overflow-wrap:anywhere}
+.cx-meta{display:flex;flex-wrap:wrap;gap:6px;align-items:center}
+.cx-meta a{font-size:13px;font-weight:600;color:var(--cxt);background:var(--cxs);border-radius:999px;padding:2px 10px;text-decoration:none}
+.cx-meta a:hover{text-decoration:underline}
+.cx-src{font-size:12.5px;opacity:.78}
+.cx-why{margin:0;font-size:14px;color:var(--cxt)}
+.cx-step.cx-last .cx-why{display:none}
+.cx-aha{border:1.5px solid var(--cxa);background:var(--cxs);border-radius:16px;padding:16px 18px;font-size:16.5px;line-height:1.75}
+.cx-aha>b:first-child{font-size:20px;color:var(--cxt);margin-right:4px}
+.cx-btns{display:flex;flex-wrap:wrap;gap:8px}
+.cx-btn{font:inherit;font-size:15px;font-weight:600;cursor:pointer;border-radius:999px;padding:10px 20px;min-height:44px;border:1.5px solid var(--cxa);background:color-mix(in srgb,var(--cxa) 88%,#000);color:#fff}
+.cx-btn.gh{background:transparent;color:var(--cxt);border-color:var(--cxl)}
+.cx-btn:disabled{opacity:.4;cursor:default}
+.cx-btn:focus-visible,.cx a:focus-visible{outline:2px solid var(--cxa);outline-offset:2px}
+@media (prefers-reduced-motion:no-preference){.cx-step.cx-in,.cx-aha.cx-in{animation:cxpop .45s cubic-bezier(.2,.8,.2,1.15)}}
+@keyframes cxpop{from{opacity:0;transform:translateY(8px) scale(.985)}to{opacity:1;transform:none}}
+@media (max-width:480px){.cx-map{padding:12px}.cx-body{padding:11px 12px}.cx-f{font-size:15.5px}}
+`;
+  function esc(t){return String(t).replace(/[&<>"]/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]})}
+  function addCss(){if(document.getElementById('cx-css'))return;var s=document.createElement('style');s.id='cx-css';s.textContent=CSS;document.head.appendChild(s)}
+  function render(el,D,o){
+    o=o||{};addCss();var href=o.href||function(id){return '#'+id};
+    var lk=function(id,label){return '<a href="'+href(id)+'">'+esc(label)+'</a>'};
+    var n=D.steps.length;
+    var h='<div class="cx"'+(o.accent?' style="--cx:'+o.accent+'"':'')+'>'+
+      '<header class="cx-h"><span class="cx-n" aria-hidden="true">∞</span><div><span class="cx-e">It all connected</span><h2>'+D.title+'</h2></div></header>'+
+      '<p class="cx-sub">'+(D.sub||'กด "ต่อไป" ทีละขั้น แต่ละขั้นเป็นเหตุให้เกิดขั้นถัดไป ลองทายก่อนกดว่าขั้นต่อไปคืออะไร')+'</p>'+
+      '<section class="cx-map" aria-label="แผนที่ความรู้"><span class="cx-k">แผนที่ความรู้ · ทั้งบทเชื่อมกันอย่างไร</span><ol>'+
+      D.map.map(function(ch){return '<li>'+ch.map(function(x){return lk(x[1],x[0])}).join('<i aria-hidden="true">→</i>')+'</li>'}).join('')+'</ol></section>'+
+      '<div class="cx-prog" aria-live="polite"><span class="cx-pt"></span><span class="cx-bar"><i></i></span></div>'+
+      '<ol class="cx-story">'+D.steps.map(function(s,i){
+        return '<li class="cx-step'+(i===n-1?' cx-last':'')+'"'+(i?' hidden':'')+'><span class="cx-dot" aria-hidden="true">'+(i+1)+'</span><div class="cx-body"><p class="cx-f">'+s.f+'</p>'+
+          '<div class="cx-meta">'+(s.go||[]).map(function(g){return lk(g[0],'→ '+g[1])}).join('')+(s.src?'<span class="cx-src">'+esc(s.src)+'</span>':'')+'</div>'+
+          (s.why?'<p class="cx-why">เพราะฉะนั้น… '+s.why+'</p>':'')+'</div></li>'}).join('')+'</ol>'+
+      '<div class="cx-aha" hidden><b>อ๋อ!</b> <span>'+D.aha+'</span></div>'+
+      '<div class="cx-btns"><button type="button" class="cx-btn" data-cx="next">ต่อไป</button><button type="button" class="cx-btn gh" data-cx="all">ดูทั้งหมด</button><button type="button" class="cx-btn gh" data-cx="reset">เริ่มใหม่</button>'+(o.after||'')+'</div></div>';
+    el.innerHTML=h;
+    var root=el.querySelector('.cx'),steps=[].slice.call(root.querySelectorAll('.cx-step')),aha=root.querySelector('.cx-aha'),
+        nb=root.querySelector('[data-cx=next]'),pt=root.querySelector('.cx-pt'),bar=root.querySelector('.cx-bar i'),shown=1;
+    function upd(anim){
+      steps.forEach(function(s,i){var on=i<shown;if(on&&s.hidden&&anim){s.classList.remove('cx-in');void s.offsetWidth;s.classList.add('cx-in')}s.hidden=!on});
+      var done=shown>n;if(done&&aha.hidden&&anim){aha.classList.remove('cx-in');void aha.offsetWidth;aha.classList.add('cx-in')}aha.hidden=!done;
+      var k=Math.min(shown,n);pt.textContent=done?'ครบ '+n+' ขั้น':'ขั้น '+k+' / '+n;bar.style.width=(done?100:k/n*100)+'%';
+      nb.disabled=done;nb.textContent=shown===n?'สรุป อ๋อ!':'ต่อไป';
+    }
+    function into(t){if(!t||!t.scrollIntoView)return;var r=t.getBoundingClientRect();if(r.bottom>innerHeight-20||r.top<0)try{t.scrollIntoView({block:'nearest',behavior:'smooth'})}catch(e){}}
+    root.addEventListener('click',function(e){var b=e.target.closest('[data-cx]');if(!b)return;var a=b.getAttribute('data-cx');
+      if(a==='next'){shown=Math.min(n+1,shown+1);upd(true);into(shown>n?nb:steps[shown-1]);}
+      else if(a==='all'){shown=n+1;upd(true);into(aha);}
+      else if(a==='reset'){shown=1;upd(false);into(root);}
+    });
+    upd(false);
+  }
+  window.CX={render:render};
+  function auto(){[].forEach.call(document.querySelectorAll('[data-cxs]'),function(el){var D=window.CXD&&window.CXD[el.getAttribute('data-cxs')];if(!D||el.firstChild)return;
+    var pre=el.getAttribute('data-cx-pre')||'';render(el,D,{accent:el.getAttribute('data-cx-accent'),href:function(id){return '#'+pre+id},after:el.getAttribute('data-cx-after')||''})})}
+  if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',auto);else auto();
+})();
+
+</script>
+<script>/* ★ สรุปกันตาย v7 — card per topic (tinted header, numbered circle), coloured type tags, keyword highlights, large ✓: thin colour rule per topic group, coloured dot jump links, muted type tags,
+   colour type tags, jump chips, hide-answers self-test, ✓ per item.
+   CRAM.render(el, D, {accent, key, pre})       D = {g:[{t, ic, i:[[tag, cue, answerHTML, src], …]}, …]}
+   CRAM.renderAll(el, [{id,no,title,color,D}], {pre})   combined page: chapter banners → groups
+   ✓ ids are "group|cue" and keys are <pre><chapter>, so ticks are shared between the two views. */
+(function(){
+  var GC=['#2F62AE','#0F766E','#7A4FB0','#A35A10','#2E7D4F','#B03A6A','#3D5A80','#8A6A0A'];
+  var TG={n:'นิยาม',m:'กลไก/ลำดับ',c:'เปรียบเทียบ',f:'ตัวเลข/สูตร',d:'ยา/ประยุกต์',x:'ระวัง'};
+  var CSS=`
+.kt{--a:#283E73;--ink:#1F2430;--muted:#6E6A66;--line:#E7E2DC;--ok:#1C8F61;--bad:#C9343A;
+  max-width:900px;margin:0 auto;padding:2px 0 8px;text-align:left;line-height:1.6;color:var(--ink)}
+.kt *{box-sizing:border-box}
+.kt-h{margin-bottom:2px}
+.kt-e{display:block;font-size:14px;font-weight:600;color:var(--muted)}
+.kt-h h2{margin:2px 0 0;font-size:clamp(24px,3.6vw,30px);line-height:1.3;font-weight:700;color:var(--ink)}
+.kt-s{color:var(--muted);font-size:15px;margin:4px 0 14px}
+.kt-bar{display:flex;flex-wrap:wrap;align-items:center;gap:6px 14px;margin-bottom:8px}
+.kt-btn{all:unset;box-sizing:border-box;cursor:pointer;min-height:38px;display:inline-flex;align-items:center;padding:4px 14px;border-radius:999px;border:1px solid var(--line);background:#fff;font-weight:600;font-size:15px;color:var(--ink)}
+.kt-btn[aria-pressed=true]{background:var(--ink);border-color:var(--ink);color:#fff}
+.kt-btn:focus-visible,.kt-nav button:focus-visible,.kt-gh:focus-visible,.kt-c:focus-visible,.kt-t:focus-visible{outline:2px solid var(--a);outline-offset:2px;border-radius:8px}
+.kt-n{margin-left:auto;font-size:15px;font-weight:600;color:var(--muted);font-variant-numeric:tabular-nums}
+.kt-prog{height:4px;border-radius:99px;background:var(--line);overflow:hidden;margin:0 0 14px}
+.kt-prog i{display:block;height:100%;width:0;background:var(--ok);transition:width .3s}
+.kt-nav{display:flex;gap:6px;overflow-x:auto;padding:2px 0 10px;scrollbar-width:none;width:0;min-width:100%}
+.kt-nav::-webkit-scrollbar{display:none}
+.kt-nav button{--gc:var(--a);all:unset;flex:none;cursor:pointer;display:inline-flex;align-items:center;gap:7px;padding:5px 12px 5px 6px;border-radius:999px;border:1px solid var(--line);background:#fff;font-size:14px;font-weight:600;color:var(--ink);white-space:nowrap}
+.kt-nav button b{display:grid;place-items:center;width:22px;height:22px;border-radius:50%;background:var(--gc);color:#fff;font-size:12px}
+.kt-nav button.x{--gc:var(--bad)}
+.kt-leg{display:none}
+.kt-grp{--gc:var(--a);--gt:color-mix(in srgb,var(--gc) 82%,#000);margin-top:16px;border:1px solid var(--line);border-radius:18px;overflow:hidden;background:#fff;scroll-margin-top:70px}
+.kt-gh{all:unset;box-sizing:border-box;display:flex;align-items:center;gap:14px;width:100%;padding:14px 20px;cursor:pointer;background:color-mix(in srgb,var(--gc) 9%,#fff)}
+.kt-gh .no{flex:none;display:grid;place-items:center;width:36px;height:36px;border-radius:50%;background:var(--gc);color:#fff;font-size:16px;font-weight:700}
+.kt-gh .ic{display:none}
+.kt-gh .tt{flex:1;min-width:0;font-weight:700;font-size:21px;line-height:1.35;color:var(--ink)}
+.kt-gh .ct{flex:none;font-size:15px;color:var(--muted);font-variant-numeric:tabular-nums}
+.kt-gh .ar{flex:none;color:var(--muted);font-size:12px;transition:transform .2s}
+.kt-grp.fold .kt-gh .ar{transform:rotate(-90deg)}
+.kt-grp.fold .kt-l{display:none}
+.kt-grp.x{--gc:var(--bad)}
+.kt-l{list-style:none;margin:0;padding:0 20px}
+.kt-i{display:flex;gap:14px;align-items:center;padding:14px 0;border-bottom:1px dashed var(--line)}
+.kt-i:last-child{border-bottom:0}
+.kt-t{flex:1;min-width:0;overflow-wrap:anywhere}
+.kt-q{display:block;font-size:18.5px;font-weight:700;color:var(--ink)}
+.kt-a{display:block;font-size:18.5px;color:var(--ink);margin-top:4px}
+.kt-a b{color:var(--gt);font-weight:700}
+.kt-p{display:block;font-size:14px!important;color:var(--muted);margin-top:4px}
+.kt-c{flex:none;width:52px;height:52px;border-radius:50%;border:1.5px solid var(--line);background:#fff;color:#8A847D;font-size:22px;cursor:pointer;display:grid;place-items:center;padding:0;transition:background .15s,border-color .15s}
+.kt-c:hover{border-color:var(--ok);color:var(--ok)}
+.kt-i.ok .kt-c{background:var(--ok);border-color:var(--ok);color:#fff}
+.kt-i.ok .kt-q{color:var(--muted)}
+.kt-ph{display:none}
+.kt.hide .kt-t{cursor:pointer}
+.kt.hide .kt-i:not(.open) .kt-a{display:none}
+.kt.hide .kt-i:not(.open) .kt-ph{display:block;margin-top:4px;color:var(--muted);font-size:15px}
+.kt .tg{display:inline-block;font-size:13px;font-weight:600;padding:1px 8px;border-radius:6px;margin-right:8px;vertical-align:2px}
+.kt .tg.n{background:#E3EEF3;color:#1F5670}.kt .tg.m{background:#F3E7DF;color:#7A3F22}.kt .tg.d{background:#DCF2E7;color:#14704B}
+.kt .tg.c{background:#ECE7F6;color:#553D8F}.kt .tg.f{background:#FDF0D9;color:#8A5200}.kt .tg.x{background:#FBE0E1;color:#A82A30}
+.kt mark.hk{padding:1px 4px;border-radius:5px}
+.kt .kt-p .hk-src,.kt .kt-p span{font-size:inherit!important;opacity:1!important;color:inherit!important}
+.kt-foot{margin:18px 0 0;font-size:13.5px;color:var(--muted)}
+.kt-ch{--cc:var(--a);margin-top:30px}
+.kt-cb{display:flex;align-items:baseline;gap:10px;padding-bottom:6px;border-bottom:1px solid var(--line)}
+.kt-cb .cn{font-weight:700;color:var(--cc)}
+.kt-cb .cx{flex:1;min-width:0}.kt-cb .cx small{display:none}.kt-cb .cx b{font-size:17px}
+.kt-cb .cp{font-size:12.5px;color:var(--muted)}.kt-cb .cp i{display:none}
+.kt-chips{display:flex;gap:6px;overflow-x:auto;padding:2px 0 8px;scrollbar-width:none;width:0;min-width:100%}
+.kt-chips button{all:unset;cursor:pointer;flex:none;font-size:13px;font-weight:600;color:var(--muted);white-space:nowrap}
+@media (max-width:480px){.kt-gh{padding:12px 14px;gap:10px}.kt-l{padding:0 14px}.kt-q,.kt-a{font-size:17px}.kt-gh .tt{font-size:18.5px}.kt-gh .no{width:32px;height:32px;font-size:15px}.kt-c{width:44px;height:44px;font-size:19px}}
+`;
+  function esc(t){return String(t).replace(/[&<>"]/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]})}
+  var LS={get:function(k){try{return JSON.parse(localStorage.getItem(k))}catch(e){return null}},set:function(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}}};
+  function addCss(){if(document.getElementById('kt7-css'))return;var s=document.createElement('style');s.id='kt7-css';s.textContent=CSS;document.head.appendChild(s)}
+  function isX(g){return g.i.every(function(x){return x[0]==='x'})}
+  function gcol(g,gi){return isX(g)?'':' style="--gc:'+(g.c||GC[gi%GC.length])+'"'}
+  function navHtml(D,pfx){return D.g.map(function(g,gi){return '<button type="button" data-gj="'+pfx+gi+'"'+(isX(g)?' class="x"':gcol(g,gi))+'><b>'+(isX(g)?'!':gi+1)+'</b>'+esc(g.t.replace(/^⚠\s*/,''))+'</button>'}).join('')}
+  function groupsHtml(D,ok,fold,pfx,used){
+    return D.g.map(function(g,gi){var x=isX(g);g.i.forEach(function(it){if(used)used[it[0]]=1});
+      return '<div class="kt-grp'+(x?' x':'')+(fold[gi]?' fold':'')+'" data-g="'+pfx+gi+'" data-gi="'+gi+'" role="group"'+gcol(g,gi)+'><button type="button" class="kt-gh" aria-expanded="'+!fold[gi]+'"><span class="no">'+(x?'!':gi+1)+'</span>'+(g.ic?'<span class="ic" aria-hidden="true">'+g.ic+'</span>':'')+'<span class="tt">'+esc(g.t.replace(/^⚠\s*/,''))+'</span><span class="ct" data-gc></span><span class="ar" aria-hidden="true">▾</span></button><ul class="kt-l">'+
+        g.i.map(function(it){var id=esc(g.t+'|'+it[1]);
+          return '<li class="kt-i'+(ok[id]?' ok':'')+'" data-i="'+id+'"><div class="kt-t" tabindex="0"><span class="kt-q"><span class="tg '+it[0]+'">'+(TG[it[0]]||'')+'</span>'+esc(it[1])+'</span><span class="kt-a">'+it[2]+'</span><span class="kt-ph">แตะเพื่อดูคำตอบ</span>'+(it[3]?'<span class="kt-p">'+esc(it[3])+'</span>':'')+'</div><button type="button" class="kt-c" aria-label="จำได้แล้ว" aria-pressed="'+!!ok[id]+'"><svg width="44%" height="44%" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="4 12.5 9.5 18 20 6"/></svg></button></li>'}).join('')+'</ul></div>'}).join('')}
+  function legend(used){return '<div class="kt-leg"><span>ป้ายประเภท:</span>'+Object.keys(TG).filter(function(t){return used[t]}).map(function(t){return '<span class="tg '+t+'">'+TG[t]+'</span>'}).join('')+'</div>'}
+  /* shared behaviour for one root holding one or many chapters ("units") */
+  function wire(root,units,hideKey){
+    var hide=!!LS.get(hideKey),todo=false;
+    function q(s){return root.querySelector(s)}
+    function unitOf(el){var c=el.closest('[data-unit]');return units[c?+c.getAttribute('data-unit'):0]}
+    function sync(){root.classList.toggle('hide',hide);var hb=q('[data-k=hide]');hb.textContent=hide?'แสดงคำตอบทั้งหมด':'ซ่อนคำตอบ (ทดสอบตัวเอง)';hb.setAttribute('aria-pressed',String(hide));
+      var all=[].slice.call(root.querySelectorAll('.kt-i')),c=all.filter(function(x){return x.classList.contains('ok')}).length;
+      q('.kt-n').textContent='จำได้ '+c+' / '+all.length;q('.kt-prog i').style.width=(all.length?c/all.length*100:0)+'%';
+      all.forEach(function(x){x.hidden=todo&&x.classList.contains('ok')});
+      [].forEach.call(root.querySelectorAll('.kt-grp'),function(g){g.hidden=todo&&!g.querySelector('.kt-i:not([hidden])');
+        var it=g.querySelectorAll('.kt-i'),k=g.querySelectorAll('.kt-i.ok').length;g.querySelector('[data-gc]').textContent=(k?'✓ '+k+'/':'')+it.length+' ข้อ'});
+      [].forEach.call(root.querySelectorAll('[data-unit]'),function(u){var it=u.querySelectorAll('.kt-i'),k=u.querySelectorAll('.kt-i.ok').length,p=u.querySelector('.cp');
+        if(p){p.firstChild.textContent='จำได้ '+k+'/'+it.length;p.querySelector('s').style.width=(it.length?k/it.length*100:0)+'%'}})}
+    root.addEventListener('click',function(e){
+      var cj=e.target.closest('[data-cj]');if(cj){var c=root.querySelector('[data-unit="'+cj.getAttribute('data-cj')+'"]');if(c){try{c.scrollIntoView({behavior:'smooth',block:'start'})}catch(_){c.scrollIntoView()}}return}
+      var nj=e.target.closest('[data-gj]');if(nj){var s=root.querySelector('.kt-grp[data-g="'+nj.getAttribute('data-gj')+'"]');if(s){var U=unitOf(s);if(s.classList.contains('fold')){s.classList.remove('fold');delete U.fold[s.getAttribute('data-gi')];LS.set(U.K+'-fold',U.fold);s.querySelector('.kt-gh').setAttribute('aria-expanded','true')}try{s.scrollIntoView({behavior:'smooth',block:'start'})}catch(_){s.scrollIntoView()}}return}
+      var gh=e.target.closest('.kt-gh');if(gh){var g=gh.parentNode,U2=unitOf(g),f=g.classList.toggle('fold');if(f)U2.fold[g.getAttribute('data-gi')]=1;else delete U2.fold[g.getAttribute('data-gi')];LS.set(U2.K+'-fold',U2.fold);gh.setAttribute('aria-expanded',String(!f));return}
+      var b=e.target.closest('[data-k]');
+      if(b){var k=b.getAttribute('data-k');
+        if(k==='hide'){hide=!hide;LS.set(hideKey,hide);[].forEach.call(root.querySelectorAll('.kt-i'),function(x){x.classList.remove('open')})}
+        else if(k==='todo'){todo=!todo;b.setAttribute('aria-pressed',String(todo))}
+        else if(k==='reset'){units.forEach(function(U){U.ok={};LS.set(U.K,U.ok)});[].forEach.call(root.querySelectorAll('.kt-i'),function(x){x.classList.remove('ok');x.querySelector('.kt-c').setAttribute('aria-pressed','false')})}
+        sync();return}
+      var li=e.target.closest('.kt-i');if(!li)return;
+      if(e.target.closest('.kt-c')){var U3=unitOf(li),id=li.getAttribute('data-i'),on=!li.classList.contains('ok');li.classList.toggle('ok',on);li.querySelector('.kt-c').setAttribute('aria-pressed',String(on));if(on)U3.ok[id]=1;else delete U3.ok[id];LS.set(U3.K,U3.ok);sync();return}
+      if(hide&&e.target.closest('.kt-t'))li.classList.toggle('open');
+    });
+    root.addEventListener('keydown',function(e){var t=e.target.closest('.kt-t');if(t&&hide&&(e.key==='Enter'||e.key===' ')){e.preventDefault();t.parentNode.classList.toggle('open')}});
+    sync();
+  }
+  var BAR='<div class="kt-bar"><button type="button" class="kt-btn" data-k="hide"></button><button type="button" class="kt-btn" data-k="todo" aria-pressed="false">เฉพาะที่ยังไม่ได้</button><button type="button" class="kt-btn" data-k="reset">ล้าง ✓</button><span class="kt-n" aria-live="polite"></span></div><div class="kt-prog"><i></i></div>';
+  function render(el,D,o){
+    o=o||{};addCss();var pre=o.pre||'apf-kt1-',K=pre+(o.key||'x');
+    var U={K:K,ok:LS.get(K)||{},fold:LS.get(K+'-fold')||{}},used={};
+    var body=groupsHtml(D,U.ok,U.fold,'',used);
+    el.innerHTML='<div class="kt" role="region" aria-label="สรุปกันตาย"'+(o.accent?' style="--a:'+o.accent+'"':'')+'>'+
+      '<header class="kt-h"><span class="kt-e">★ ก่อนสอบ · อ่าน 15 นาที</span><h2>สรุปกันตาย</h2></header>'+
+      '<p class="kt-s">แตะ ✓ ข้อที่จำได้ · แตะชื่อหัวข้อเพื่อพับ/กาง</p>'+BAR+
+      '<div class="kt-nav" role="navigation" aria-label="หัวข้อ">'+navHtml(D,'')+'</div>'+legend(used)+
+      '<div data-unit="0">'+body+'</div><p class="kt-foot">คัดจากชีทและคลังข้อสอบของบทนี้ เป็นจุดที่ออกบ่อย ไม่ใช่ข้อสอบจริง</p></div>';
+    wire(el.querySelector('.kt'),[U],pre+'hide');
+  }
+  function renderAll(el,list,o){
+    o=o||{};addCss();var pre=o.pre||'apm-kt4-',used={},units=[];
+    var chips='<div class="kt-chips" role="navigation" aria-label="บท">'+list.map(function(c,ci){return '<button type="button" data-cj="'+ci+'" style="--cc:'+c.color+'"><b>'+esc(c.no)+'</b>'+esc(c.short||c.title)+'</button>'}).join('')+'</div>';
+    var secs=list.map(function(c,ci){var K=pre+c.id,U={K:K,ok:LS.get(K)||{},fold:LS.get(K+'-fold')||{}};units.push(U);
+      return '<section class="kt-ch" data-unit="'+ci+'" style="--cc:'+c.color+'" aria-label="บท '+esc(c.no)+'"><div class="kt-cb"><span class="cn">'+esc(c.no)+'</span><span class="cx"><small>บท '+esc(c.no)+' · '+c.D.g.length+' หัวข้อ</small><b>'+esc(c.title)+'</b></span><span class="cp">จำได้ 0/0<i><s></s></i></span></div>'+
+        '<div class="kt-sub">'+'<div class="kt-nav" style="padding:0">'+navHtml(c.D,ci+'-')+'</div></div>'+groupsHtml(c.D,U.ok,U.fold,ci+'-',used)+'</section>'}).join('');
+    el.innerHTML='<aside class="kt" aria-label="สรุปกันตาย รวม">'+
+      '<header class="kt-h"><span class="kt-star" aria-hidden="true">★</span><div><span class="kt-e">'+esc(o.eyebrow||'ก่อนสอบ')+'</span><h2>'+esc(o.title||'สรุปกันตาย รวมทุกบท')+'</h2></div></header>'+
+      '<p class="kt-s">แต่ละบทมีสีประจำบท · ในบทแยกหัวข้อด้วยสีแถบ · ✓ ที่ติ๊กตรงนี้จะขึ้นในหน้า Explore ของบทนั้นด้วย</p>'+BAR+chips+legend(used)+secs+
+      '<p class="kt-foot">คัดจากชีทและคลังข้อสอบของแต่ละบท เป็นจุดที่ออกบ่อย ไม่ใช่ข้อสอบจริง</p></aside>';
+    wire(el.querySelector('.kt'),units,pre+'hide');
+  }
+  window.CRAM={render:render,renderAll:renderAll,GC:GC};
+  function auto(){[].forEach.call(document.querySelectorAll('[data-crs]'),function(el){var k=el.getAttribute('data-crs'),D=window.CRD&&window.CRD[k];if(!D||el.firstChild)return;render(el,D,{accent:el.getAttribute('data-cr-accent'),key:k})})}
+  if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',auto);else auto();
+})();
+
+</script>
+<script>/* A&P Final 1 chapter kit v1 (from A&P kit v10) (Bio 07–13 layout): builds hero + mode bar + Explore / Tutor views from window.CH.
+   Exam is mounted separately by exam-kit (XK.mount on #examView). */
+(function(){
+"use strict";
+const C=window.CH;if(!C)return;
+const VER="V.25 ธ.ค. 15:18";
+const $=(s,r)=>(r||document).querySelector(s),$$=(s,r)=>[...(r||document).querySelectorAll(s)];
+const ls={get(k){try{return localStorage.getItem(k)}catch(e){return null}},set(k,v){try{localStorage.setItem(k,v)}catch(e){}}};
+const esc=t=>String(t).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+const SRCF={"c20": "Endocrine Physiology · Introduction to endocrine system", "c21": "Endocrine Physiology · Hypothalamus and Pituitary gland", "c22": "Endocrine Physiology · Thyroid gland", "c23": "Endocrine Physiology · Adrenal gland", "c24": "Endocrine Physiology · Hormonal regulation of energy metabolism", "c25": "Endocrine Physiology · Other endocrine glands"};
+const SRC_FILE=SRCF[C.id]||"";window.SRC_FILE=SRC_FILE;
+const hasF=s=>Object.values(SRCF).some(f=>String(s).includes(f));
+(C.lessons||[]).forEach(l=>{if(l.s&&!hasF(l.s))l.s=l.s+" · "+SRC_FILE;});
+C.accent=({"c20": "#B0412D", "c21": "#A3561A", "c22": "#7F6410", "c23": "#2E7566", "c24": "#2B5A9A", "c25": "#894587"})[C.id]||"#30407A";document.documentElement.style.setProperty("--a",C.accent);
+
+const wrap=document.createElement("div");wrap.className="wrap";
+wrap.innerHTML=`
+<header class="hero"><span class="ver" aria-label="เวอร์ชัน">${VER}</span>
+  <p class="eyebrow">Anatomy &amp; Physiology · Final 1 · บท ${C.no}</p>
+  <h1>${C.title}</h1><p class="sub">${C.sub||""}</p>
+  <p class="srcline">ที่มา: ไฟล์ <b>${SRC_FILE}</b> · เลขสไลด์ = เลขหน้าในไฟล์ PDF</p>
+  <p class="keyline"><label class="mswitch"><input type="checkbox" id="motionOn" checked>Motion ภาพเคลื่อนไหว</label></p></header>
+<div class="rmnote" id="rmNote" hidden><span><b>ภาพเคลื่อนไหวถูกปิดอยู่</b> เพราะอุปกรณ์นี้ตั้งค่า “ลดการเคลื่อนไหว” (Reduce Motion) ไว้</span><button class="btn pri" type="button" id="rmOn">เปิดภาพเคลื่อนไหว</button></div>
+<nav class="tabs" aria-label="เมนู"><div class="modebar" role="tablist" aria-label="โหมด">
+  <button type="button" role="tab" data-mode-go="lab" aria-selected="false">Explore</button>
+  <button type="button" role="tab" data-mode-go="tutor" aria-selected="false">Tutor</button>
+  <button type="button" role="tab" data-mode-go="exam" aria-selected="false">Exam</button></div>
+  <div class="subnav" id="labNav" role="tablist" aria-label="หัวข้อใน Explore"></div></nav>
+<main>
+  <section id="labView" class="lab" data-v="lab"></section>
+  <section id="tutorView" data-v="tutor" hidden></section>
+  <section id="examView" data-v="exam" hidden></section>
+</main>
+<p class="foot">อ้างอิงเนื้อหา: ไฟล์ ${SRC_FILE} · Anatomy &amp; Physiology บท ${C.no} · คณะเภสัชศาสตร์ มหาวิทยาลัยสยาม</p>`;
+document.body.prepend(wrap);
+const K="apf-"+C.id+"-";
+
+/* ---------- Motion ---------- */
+const RMQ=window.matchMedia?matchMedia("(prefers-reduced-motion: reduce)").matches:false;
+let MOTION=ls.get("apf-motion");MOTION=MOTION==null?!RMQ:MOTION==="1";
+const motionBox=$("#motionOn"),rmNote=$("#rmNote");
+function applyMotion(){document.documentElement.classList.toggle("calm",!MOTION);$$("svg").forEach(s=>{try{MOTION?s.unpauseAnimations():s.pauseAnimations();}catch(e){}});}
+function setMotion(v){MOTION=v;ls.set("apf-motion",v?"1":"0");motionBox.checked=v;rmNote.hidden=v||!RMQ;applyMotion();}
+motionBox.checked=MOTION;motionBox.onchange=()=>setMotion(motionBox.checked);
+rmNote.hidden=MOTION||!RMQ;$("#rmOn").onclick=()=>setMotion(true);
+applyMotion();
+
+/* ---------- modes ---------- */
+const tabsEl=$(".tabs"),labNav=$("#labNav");
+function mode(m){
+  if(document.body.classList.contains("xk-lock"))return;
+  $$(".modebar [data-mode-go]").forEach(b=>b.setAttribute("aria-selected",String(b.dataset.modeGo===m)));
+  $$("main>section").forEach(s=>s.hidden=s.dataset.v!==m);
+  ls.set(K+"mode",m);
+  if(m==="lab"&&!labDone){labDone=true;try{C.lab&&C.lab($("#labView"))}catch(e){console.error(e)}buildTopics();applyMotion();}
+  labNav.hidden=m!=="lab"||!topics.length;tabsEl.classList.toggle("nolab",m!=="lab");
+}
+let labDone=false;
+$$(".modebar [data-mode-go]").forEach(b=>b.addEventListener("click",()=>{const was=b.getAttribute("aria-selected")==="true";mode(b.dataset.modeGo);if(!was)scrollTo({top:0});}));
+
+/* ---------- Explore: one topic at a time ---------- */
+let topics=[],tcur0=0;
+function buildTopics(){
+  const lv=$("#labView"),head=$(".lab-h",lv);
+  let cxc=null;
+  if(window.CX&&window.CXD&&window.CXD[C.id]){cxc=document.createElement("div");cxc.className="card cxcard";lv.appendChild(cxc);
+    try{CX.render(cxc,window.CXD[C.id],{accent:C.accent,href:id=>"#"+id});}catch(e){console.error(e);cxc.remove();cxc=null;}
+    if(cxc)cxc.addEventListener("click",e=>{const a=e.target.closest("a[href^='#t']");if(!a)return;e.preventDefault();const i=+a.getAttribute("href").slice(2);if(!(i>=0&&i<L.length))return;
+      cur=i;si=0;ans={};ls.set(K+"les",cur);renderTutor();mode("tutor");scrollTo({top:0});});}
+  let crc=null;
+  if(window.CRAM&&window.CRD&&window.CRD[C.id]){crc=document.createElement("div");crc.className="card crcard";lv.appendChild(crc);
+    try{CRAM.render(crc,window.CRD[C.id],{accent:C.accent,key:C.id});}catch(e){console.error(e);crc.remove();crc=null;}}
+  topics=$$(":scope>.card",lv);if(!topics.length)return;
+  const hname=head?($("h2",head)||head).textContent.replace(/^ลองเล่น[:：]\s*/,"").trim():"";
+  const names=topics.map((c,i)=>{const h=$("h3,h2",c);let t=h?h.textContent.replace(/^\s*\d+\s*[·.]\s*/,"").trim():"";if(!t)t=i===0&&hname?hname:"หัวข้อ "+(i+1);if(c===cxc)t="It all connected";if(c===crc)t="สรุปกันตาย";return t;});
+  labNav.innerHTML=names.map((t,i)=>`<button type="button" class="chip" role="tab" data-t="${i}" aria-selected="false"><b>${topics[i]===cxc?"∞":topics[i]===crc?"★":i+1}</b>${esc(t)}</button>`).join("");
+  const pg=document.createElement("div");pg.className="lpager";lv.appendChild(pg);
+  function show(i,scroll){
+    tcur0=Math.max(0,Math.min(topics.length-1,i));ls.set(K+"topic",tcur0);
+    topics.forEach((c,k)=>c.hidden=k!==tcur0);
+    $$(".chip",labNav).forEach((b,k)=>b.setAttribute("aria-selected",String(k===tcur0)));
+    const cb=$$(".chip",labNav)[tcur0];if(cb)labNav.scrollTo({left:cb.offsetLeft-labNav.clientWidth/2+cb.offsetWidth/2,behavior:"smooth"});
+    pg.innerHTML=`${tcur0>0?`<button type="button" class="btn" data-g="-1">← <span>${esc(names[tcur0-1])}</span></button>`:"<span></span>"}${tcur0<topics.length-1?`<button type="button" class="btn pri" data-g="1"><span>${esc(names[tcur0+1])}</span> →</button>`:`<button type="button" class="btn pri" data-go="tutor">ไปเรียน Tutor →</button>`}`;
+    if(scroll)scrollTo({top:0});
+    window.dispatchEvent(new Event("resize"));
+  }
+  labNav.onclick=e=>{const b=e.target.closest("[data-t]");if(b)show(+b.dataset.t,true);};
+  if(cxc)cxc.addEventListener("click",e=>{const a=e.target.closest("a[href^='#']");if(!a)return;const id=decodeURIComponent(a.getAttribute("href").slice(1));const j=topics.findIndex(c=>c.id===id||c.querySelector("[id='"+id+"']"));if(j<0)return;e.preventDefault();show(j,true);});
+  pg.onclick=e=>{const b=e.target.closest("[data-g],[data-go]");if(!b)return;if(b.dataset.go){mode("tutor");scrollTo({top:0});}else show(tcur0+ +b.dataset.g,true);};
+  show(+(ls.get(K+"topic")||0)||0,false);
+}
+
+/* ---------- Tutor: home + step player ---------- */
+const L=C.lessons||[];
+let done={};try{done=JSON.parse(ls.get(K+"done")||"{}")}catch(e){}
+let cur=ls.get(K+"les");cur=cur==null||cur==="home"?null:Math.min(+cur||0,Math.max(0,L.length-1));
+let si=0,ans={};
+const tv=$("#tutorView");
+function shuffle(a){a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]];}return a;}
+const slideOf=l=>l.s?String(l.s).split(" · ")[0]:"";
+const stepsOf=l=>1+((l.q&&l.q.length)||0);
+function saveDone(){ls.set(K+"done",JSON.stringify(done));}
+function renderTutor(){
+  const total=L.filter((_,i)=>done[i]).length;
+  tv.innerHTML=`<p class="tlede">ผ่านแล้ว ${total} / ${L.length} บทย่อย</p>
+  <div class="tlayout"><aside class="index" aria-label="สารบัญ">
+    <button type="button" data-k="home"${cur===null?' aria-current="true"':""}><span class="dot home">⌂</span><span><span class="ti">หน้าแรก Tutor</span><span class="ts">ภาพรวมและวิธีเรียน</span></span></button>
+    <h4>บท ${C.no} · ${C.title}</h4>
+    ${L.map((l,i)=>`<button type="button" data-k="${i}"${cur===i?' aria-current="true"':""}><span class="dot ${done[i]?"done":""}">${done[i]?"✓":""}</span><span><span class="ti">${i+1}. ${l.t}${l.star&&l.star.length?" ⭐":""}</span><span class="ts">${esc(slideOf(l))}</span></span></button>`).join("")}
+  </aside><div id="tMain"></div></div>`;
+  $("aside.index",tv).onclick=e=>{const b=e.target.closest("[data-k]");if(!b)return;cur=b.dataset.k==="home"?null:+b.dataset.k;si=0;ans={};ls.set(K+"les",cur==null?"home":cur);renderTutor();topOf();};
+  if(cur===null)renderHome();else renderStep();
+  const ac=$("aside.index [aria-current]",tv);if(ac&&getComputedStyle($("aside.index",tv)).display==="flex")$("aside.index",tv).scrollLeft=ac.offsetLeft-12;
+}
+function topOf(){const r=tv.getBoundingClientRect();if(r.top<0)scrollTo({top:scrollY+r.top-90});}
+function renderHome(){
+  const nx=L.findIndex((_,i)=>!done[i]),any=Object.keys(done).length;
+  $("#tMain").innerHTML=`<div class="player"><div class="phead"><span class="k">เริ่มที่นี่</span><h3>ติวเตอร์ ${C.title}</h3></div><div class="pbody">
+    <div class="tutorline"><div class="av" aria-hidden="true">✦</div><div class="bubble"><p>สวัสดีครับ ผมจะพาเรียน บท ${C.no} ทีละบทย่อย อ่านสรุปสั้น ๆ แล้วตอบคำถามเช็กความเข้าใจ${C.sub?` · หัวข้อ: ${C.sub}`:""}</p></div></div>
+    <div class="row"><button class="btn pri" type="button" id="tStart">${nx<0?"ทบทวนตั้งแต่บทย่อยแรก":"เริ่ม "+(nx+1)+". "+L[nx].t} →</button>${any?`<button class="btn" type="button" id="tReset">ล้างความคืบหน้า</button>`:""}</div>
+    <div class="chcards">${L.map((l,i)=>`<button type="button" data-c="${i}"><span class="n">${i+1}</span><b>${l.t}${l.star&&l.star.length?" ⭐":""}</b><span class="small muted">${done[i]?"ผ่านแล้ว":esc(slideOf(l))}</span><span class="bar"><i style="width:${done[i]?100:0}%"></i></span></button>`).join("")}</div>
+  </div></div>`;
+  $("#tStart").onclick=()=>{cur=nx<0?0:nx;si=0;ans={};ls.set(K+"les",cur);renderTutor();topOf();};
+  const r=$("#tReset");if(r)r.onclick=()=>{done={};saveDone();renderTutor();};
+  $(".chcards",tv).onclick=e=>{const b=e.target.closest("[data-c]");if(!b)return;cur=+b.dataset.c;si=0;ans={};ls.set(K+"les",cur);renderTutor();topOf();};
+}
+function renderStep(){
+  const l=L[cur],n=stepsOf(l);si=Math.min(si,n-1);
+  let body="";
+  if(si===0){
+    body=`<p class="meta">${esc(l.s||"")}</p>${l.fig?`<div class="fig">${l.fig}</div>`:""}<ul class="pts">${(l.pts||[]).map(p=>`<li>${p}</li>`).join("")}</ul>
+    ${l.an?`<div class="ana"><span class="ic" aria-hidden="true">💡</span><div><b>${l.an.t||"จำง่าย ๆ"}</b>${l.an.b}</div></div>`:""}
+    ${l.star&&l.star.length?`<div class="tip"><b>⭐ จุดที่อาจารย์บอกว่าออกสอบ</b><ul>${l.star.map(x=>`<li>${x}</li>`).join("")}</ul></div>`:""}`;
+  }else{
+    const qi=si-1,q=l.q[qi];
+    if(!ans[qi])ans[qi]={ord:shuffle(q.o.map((_,k)=>k)),pick:null};
+    const A=ans[qi];
+    body=`<div class="tutorline"><div class="av" aria-hidden="true">?</div><div class="bubble"><b>เช็กความเข้าใจ ${qi+1}/${l.q.length}</b><p>${q.q}</p></div></div>
+    <div class="opts">${A.ord.map((k,j)=>`<button type="button" data-o="${k}"${A.pick!=null?" disabled":""} class="${A.pick!=null?(k===q.a?"ok":k===A.pick?"ng":""):""}"><span class="L">${"กขคง"[j]||j+1}</span><span>${q.o[k]}</span></button>`).join("")}</div>
+    ${A.pick!=null?`<div class="why">${A.pick===q.a?"<b style='color:var(--ok)'>ถูกต้อง</b> · ":"<b style='color:var(--bad)'>ยังไม่ใช่</b> · "}${q.e}</div>`:""}`;
+  }
+  const last=si===n-1;
+  $("#tMain").innerHTML=`<div class="player"><div class="phead"><span class="k">บทย่อย ${cur+1} · ขั้น ${si+1}/${n}</span><h3>${l.t}</h3><div class="pbar"><i style="width:${(si+1)/n*100}%"></i></div></div>
+  <div class="pbody">${body}</div>
+  <div class="pfoot"><button class="btn" type="button" id="tPrev"${si===0&&cur===0?" disabled":""}>← ย้อน</button><button class="btn pri" type="button" id="tNext">${last?(cur===L.length-1?"ไปทำข้อสอบ →":"บทย่อยถัดไป →"):"ถัดไป →"}</button></div></div>`;
+  $$(".opts button",tv).forEach(b=>b.onclick=()=>{const qi=si-1;ans[qi].pick=+b.dataset.o;if(Object.keys(ans).length>=l.q.length&&Object.values(ans).every(a=>a.pick!=null)){done[cur]=1;saveDone();}renderTutor();});
+  $("#tPrev").onclick=()=>{if(si>0)si--;else if(cur>0){cur--;si=stepsOf(L[cur])-1;ans={};ls.set(K+"les",cur);}renderTutor();topOf();};
+  $("#tNext").onclick=()=>{if(!last){si++;renderTutor();topOf();return;}
+    if(!(l.q&&l.q.length)){done[cur]=1;saveDone();}
+    if(cur<L.length-1){cur++;si=0;ans={};ls.set(K+"les",cur);renderTutor();topOf();}else{renderTutor();mode("exam");scrollTo({top:0});}};
+  if(window.HLK_RUN)window.HLK_RUN($("#tMain"));
+}
+if(L.length)renderTutor();
+
+/* ---------- small helpers for chapter labs ---------- */
+window.AP={$,$$,esc,shuffle,
+  steps(host,list,draw){ /* list:[{t,b}] ; draw(i) updates the picture */
+    let i=0;
+    const say=document.createElement("div");say.className="say";say.setAttribute("aria-live","polite");say.innerHTML="<b></b><span></span>";
+    const ctl=document.createElement("div");ctl.className="row";ctl.style.marginTop="10px";
+    ctl.innerHTML=`<button type="button" class="btn" data-p>← ย้อน</button><div class="steps">${list.map((_,k)=>`<button type="button" data-k="${k}" aria-label="ขั้น ${k+1}">${k+1}</button>`).join("")}</div><button type="button" class="btn pri" data-n>ถัดไป →</button>`;
+    say.style.marginTop="12px";host.appendChild(say);host.appendChild(ctl);
+    const sb=$$(".steps button",ctl);
+    const go=k=>{i=Math.max(0,Math.min(list.length-1,k));say.querySelector("b").innerHTML=list[i].t;say.querySelector("span").innerHTML=list[i].b;sb.forEach((b,j)=>b.setAttribute("aria-current",String(j===i)));draw(i);};
+    ctl.querySelector("[data-p]").onclick=()=>go(i-1);ctl.querySelector("[data-n]").onclick=()=>go(i+1>=list.length?0:i+1);
+    sb.forEach(b=>b.onclick=()=>go(+b.dataset.k));go(0);return go;
+  },
+  classify(host,items,cats,note){ /* items:[{t,k,e}] cats:[{k,l}] — tap a category per item, instant check */
+    const box=document.createElement("div");box.className="clsf";box.style.cssText="display:grid;gap:8px";
+    let score=0,ans=0;
+    box.innerHTML=`<p class="muted" style="font-size:14.5px">${note||"เลือกหมวดให้แต่ละข้อ"} · <b data-sc>0/${items.length}</b></p>`+shuffle(items.map((it,i)=>({it,i}))).map(({it,i})=>`<div class="cq" data-i="${i}" style="padding:10px 12px"><p class="q" style="font-weight:500">${it.t}</p><div class="row" style="gap:6px">${cats.map(c=>`<button type="button" class="btn" style="min-height:38px;padding:6px 12px;font-size:14.5px" data-c="${c.k}">${c.l}</button>`).join("")}</div><p class="ex" hidden></p></div>`).join("");
+    host.appendChild(box);
+    $$(".cq",box).forEach((row)=>{const it=items[+row.dataset.i];
+      $$("button",row).forEach(b=>b.onclick=()=>{if(row.dataset.d)return;row.dataset.d=1;ans++;const ok=b.dataset.c===it.k;if(ok)score++;
+        $$("button",row).forEach(x=>{x.disabled=true;if(x.dataset.c===it.k){x.style.borderColor="var(--ok)";x.style.background="var(--ok-soft)"}else if(x===b){x.style.borderColor="var(--bad)";x.style.background="var(--bad-soft)"}});
+        const ex=$(".ex",row);if(it.e){ex.hidden=false;ex.innerHTML=it.e;}
+        $("[data-sc]",box).textContent=score+"/"+items.length;});});
+    return box;
+  },
+  seg(host,opts,on){ /* opts:[{k,l}] */
+    const s=document.createElement("div");s.className="seg";s.setAttribute("role","group");
+    s.innerHTML=opts.map((o,i)=>`<button type="button" data-k="${o.k}" aria-pressed="${i===0}">${o.l}</button>`).join("");
+    host.appendChild(s);
+    $$("button",s).forEach(b=>b.onclick=()=>{$$("button",s).forEach(x=>x.setAttribute("aria-pressed",String(x===b)));on(b.dataset.k);});
+    on(opts[0].k);return s;
+  }
+};
+/* initial mode */
+const m0=ls.get(K+"mode");
+mode(["lab","tutor","exam"].includes(m0)?m0:"lab");
+})();
+
+</script>
+<script>/* A&P build: SRC_FILE line + phone mode row. Shared Exam kit for Slide 07–13 · one layout for every chapter · modes: real / prac / ring (กริ๊ง)
+   XK.mount({host, id, title, bank:[{sec,q,o,a,e,s,t,fig,fixed}], accent, hide:[selectors]}) */
+(function(){
+"use strict";
+const CSS=`
+.xk{--a:#4A3591;--a2:color-mix(in srgb,var(--a) 10%,#fff);--a3:color-mix(in srgb,var(--a) 22%,#fff);--ink:#1f1b2e;--mut:#5f5a70;--line:#dcd8e4;--bg2:#f3f1f7;--ok:#1c8f61;--oks:#dcf2e7;--ng:#c9343a;--ngs:#fbe0e1;--wa:#b86e00;--was:#fdf0d9;
+  max-width:1040px;margin:0 auto;display:grid;gap:18px;color:var(--ink);font-family:inherit;padding-bottom:40px}
+.xk *{box-sizing:border-box}
+.xk h2,.xk h3{margin:0;line-height:1.25}
+.xk p{margin:0}
+.xk .xk-eb{font:600 11.5px/1.4 ui-monospace,Menlo,monospace;letter-spacing:.08em;text-transform:uppercase;color:var(--mut)}
+.xk .xk-h{font-size:clamp(19px,2.4vw,22px)!important;line-height:1.25!important;margin-top:2px!important;font-weight:700!important;letter-spacing:0!important;color:var(--ink)!important}
+.xk .xk-lede{color:var(--mut);max-width:72ch;margin-top:4px;line-height:1.5;font-size:13.5px}
+.xk .xk-head{display:flex;flex-wrap:wrap;align-items:center;gap:8px 14px}
+.xk .xk-stats{display:flex;flex-wrap:wrap;gap:6px}
+.xk .xk-stats div{background:var(--bg2);border-radius:999px;padding:4px 11px;display:inline-flex;align-items:baseline;gap:5px;white-space:nowrap}
+.xk .xk-stats b{display:inline;font-size:14.5px;line-height:1.4;font-variant-numeric:tabular-nums}
+.xk .xk-stats span{font-size:12.5px;line-height:1.4;color:var(--mut)}
+.xk .xk-card{background:#fff;border:1px solid var(--line);border-radius:18px;padding:18px 20px}
+.xk .xk-lab{font-weight:600;color:var(--mut);margin:4px 2px -8px;font-size:15px}
+.xk .xk-opts{display:grid;gap:12px}
+.xk .xk-o3{grid-template-columns:repeat(3,minmax(0,1fr))}
+.xk .xk-o2{grid-template-columns:repeat(2,minmax(0,1fr))}
+.xk .xk-rbar{height:5px;border-radius:3px;background:var(--bg2);overflow:hidden;flex-basis:100%;order:10}
+.xk.xk-ringmode .xk-pbar{display:none}
+.xk .xk-rbar i{display:block;height:100%;width:100%;background:var(--a);transform-origin:left center;transition:transform .25s linear,background .3s}
+.xk .xk-rbar i.xk-low{background:var(--ng)}
+.xk .xk-time.xk-rt{font-variant-numeric:tabular-nums;font-weight:700}
+.xk.xk-ringmode #xkNP,.xk.xk-ringmode #xkP,.xk.xk-ringmode #xkMapBtn{visibility:hidden}
+.xk.xk-ringmode .xk-pal,.xk.xk-ringmode .xk-scrim{display:none!important}
+.xk.xk-ringmode .xk-grid{grid-template-columns:minmax(0,1fr)!important}
+.xk.xk-flash #xkQ{animation:xkFlash .6s ease-out}
+@media (max-width:640px){.xk #xkS{grid-template-columns:repeat(3,minmax(0,1fr))!important}.xk #xkS .xk-pick,.xk #xkS .xk-pick[aria-pressed="true"]{padding:8px 5px!important;min-height:0;text-align:center;justify-items:center}.xk #xkS .xk-pick b{font-size:15px!important}.xk #xkS .xk-pick span{font-size:11px!important;line-height:1.35!important}}
+@keyframes xkFlash{0%{box-shadow:0 0 0 0 var(--a3)}35%{box-shadow:0 0 0 10px var(--a3)}100%{box-shadow:0 0 0 0 transparent}}
+.xk .xk-pick{all:unset;box-sizing:border-box;cursor:pointer;background:#fff;border:1.5px solid var(--line);border-radius:16px;padding:16px 20px;display:grid;gap:4px;align-content:start;transition:border-color .15s,background .15s,transform .12s,box-shadow .2s;min-height:84px}
+.xk .xk-pick:hover:not([aria-disabled="true"]){border-color:var(--a)}
+.xk .xk-pick:active:not([aria-disabled="true"]){transform:scale(.985)}
+.xk .xk-pick:focus-visible{outline:3px solid var(--a);outline-offset:2px}
+.xk .xk-pick[aria-pressed="true"]{border:2.5px solid var(--a);background:var(--a2);padding:15px 19px}
+.xk .xk-pick[aria-disabled="true"]{opacity:.45;cursor:not-allowed}
+.xk .xk-pick b{font-size:19px!important;line-height:1.25!important;font-weight:700!important;color:var(--ink)!important}
+.xk .xk-pick span{color:var(--mut)!important;font-size:14.5px!important;line-height:1.45!important}
+.xk .xk-pick .xk-ic{font-size:24px;line-height:1}
+.xk .xk-sum{display:flex;align-items:center;justify-content:space-between;gap:14px;flex-wrap:wrap}
+.xk .xk-sum b{font-size:19px}
+.xk .xk-sum span{display:block;color:var(--mut);font-size:14px;margin-top:2px}
+.xk .xk-btn,.xk-dlg .xk-btn{all:unset;box-sizing:border-box;cursor:pointer;display:inline-flex;align-items:center;justify-content:center;gap:8px;font-weight:600;font-size:15px;line-height:1.2;border-radius:12px;border:1.5px solid var(--line);background:#fff;color:var(--ink);padding:11px 16px;min-height:44px;text-align:center;transition:transform .12s,filter .15s,border-color .15s}
+.xk .xk-btn:hover{border-color:var(--a)}
+.xk .xk-btn:active{transform:scale(.96)}
+.xk .xk-btn:focus-visible{outline:3px solid var(--a);outline-offset:2px}
+.xk .xk-btn.xk-pri{background:var(--a);border-color:var(--a);color:#fff!important}
+.xk .xk-btn.xk-pri:hover{filter:brightness(1.1)}
+.xk .xk-btn.xk-lg{padding:14px 26px;font-size:17px;border-radius:14px}
+.xk .xk-btn.xk-dan{color:var(--ng);border-color:#efc3c5}
+.xk .xk-btn.xk-dan:hover{border-color:var(--ng);background:var(--ngs)}
+.xk .xk-btn[disabled]{opacity:.45;cursor:not-allowed}
+.xk .xk-row{display:flex;flex-wrap:wrap;gap:10px;align-items:center}
+.xk .xk-ty{display:inline-block;font-size:12px;font-weight:600;line-height:1.6;border-radius:999px;padding:0 9px;vertical-align:1px;white-space:nowrap}
+.xk .ty-rec{background:var(--bg2);color:var(--mut)}.xk .ty-ana{background:#e3edfb;color:#2a5aa8}.xk .ty-app{background:#e2f4ea;color:#1c7a4f}.xk .ty-mix{background:var(--a2);color:var(--a)}
+.xk .xk-resume{border-color:var(--wa);background:var(--was)}
+.xk .xk-bar{position:sticky;top:calc(env(safe-area-inset-top,0px) + 8px);z-index:30;display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;padding:10px 14px;border-radius:16px;background:#fff;border:1px solid var(--line);box-shadow:0 8px 22px -16px rgba(0,0,0,.45)}
+.xk .xk-time{font:700 20px/1 ui-monospace,Menlo,monospace;font-variant-numeric:tabular-nums}
+.xk .xk-time.xk-low{color:var(--ng)}
+.xk .xk-prog{font:600 13px ui-monospace,Menlo,monospace;color:var(--mut)}
+.xk .xk-grid{display:grid;grid-template-columns:minmax(0,1fr) 250px;gap:16px;align-items:start}
+.xk .xk-pal{position:sticky;top:calc(env(safe-area-inset-top,0px) + 88px)}
+.xk .xk-map{display:grid;grid-template-columns:repeat(6,1fr);gap:6px;margin-top:8px}
+.xk .xk-qm{all:unset;box-sizing:border-box;position:relative;cursor:pointer;border:1.5px solid var(--line);background:#fff;border-radius:9px;padding:7px 0;font:600 13px/1 ui-monospace,Menlo,monospace;text-align:center}
+.xk .xk-qm.xk-ans{background:var(--a2);border-color:var(--a)}
+.xk .xk-qm.xk-cur{outline:2.5px solid var(--a);outline-offset:1px}
+.xk .xk-qm.xk-ok{background:var(--oks);border-color:var(--ok)}.xk .xk-qm.xk-ng{background:var(--ngs);border-color:var(--ng)}
+.xk .xk-qm.xk-flag::after{content:"";position:absolute;top:3px;right:3px;width:7px;height:7px;border-radius:50%;background:var(--wa)}
+.xk .xk-meta{font:600 13px/1.5 ui-monospace,Menlo,monospace;color:var(--mut)}
+.xk .xk-q{font-size:19px;font-weight:600;line-height:1.55;margin:8px 0 14px;white-space:pre-line}
+.xk .xk-fig{background:var(--bg2);border-radius:14px;padding:10px;margin:6px 0 10px;overflow:auto}
+.xk .xk-fig svg{max-width:100%;height:auto;max-height:280px;display:block;margin:0 auto}
+.xk .xk-fig button{display:none!important}
+.xk .xk-ch{display:grid;gap:8px}
+.xk .xk-c{all:unset;box-sizing:border-box;cursor:pointer;display:grid;grid-template-columns:30px minmax(0,1fr);gap:10px;align-items:start;border:1.5px solid var(--line);background:#fff;border-radius:12px;padding:12px 14px;font-size:15.5px;line-height:1.5;transition:border-color .15s,background .15s}
+.xk .xk-c:hover:not([aria-disabled="true"]){border-color:var(--a)}
+.xk .xk-c:focus-visible{outline:3px solid var(--a);outline-offset:2px}
+.xk .xk-c .xk-L{font:700 14px/1.5 ui-monospace,Menlo,monospace;color:var(--mut)}
+.xk .xk-c.xk-sel{border-color:var(--a);background:var(--a2)}
+.xk .xk-c.xk-ok{border-color:var(--ok);background:var(--oks);animation:xkpop .45s}
+.xk .xk-c.xk-ng{border-color:var(--ng);background:var(--ngs);animation:xkshake .45s}
+.xk .xk-c.xk-miss{border-color:var(--ok);border-style:dashed}
+.xk .xk-c[aria-disabled="true"]{cursor:default}
+.xk .xk-fb{border-radius:12px;padding:10px 14px;font-size:15px;line-height:1.6;margin-top:10px}
+.xk .xk-fb.xk-ok{background:var(--oks)}.xk .xk-fb.xk-ng{background:var(--ngs)}
+.xk mark.xk-hl{background:rgba(255,212,59,.45);color:inherit;padding:0 .18em;border-radius:4px;box-decoration-break:clone;-webkit-box-decoration-break:clone;font-weight:600}
+.xk .xk-sref{font-size:.82em;color:#8a8697}
+.xk .xk-src{display:block;margin-top:6px;font:500 12px/1.45 system-ui,sans-serif;color:#8f8b9c;letter-spacing:.01em}
+.xk .xk-why{font-size:14.5px;background:var(--bg2);border-radius:10px;padding:9px 12px;line-height:1.6}
+.xk .xk-big{font-size:clamp(42px,9vw,58px);font-weight:700;line-height:1;font-variant-numeric:tabular-nums}
+.xk .xk-hrow{all:unset;box-sizing:border-box;cursor:pointer;padding:9px 10px;border-radius:12px;transition:background .15s}
+.xk .xk-hrow:hover,.xk .xk-hrow:focus-visible{background:var(--a2)}
+.xk .xk-hrow[aria-disabled="true"]{cursor:default;opacity:.55}
+.xk .xk-hrow span:first-child{font-size:13.5px;line-height:1.35}
+.xk .xk-hchip{all:unset;cursor:pointer;background:var(--a2);border-radius:999px;padding:4px 11px;display:inline-flex;align-items:baseline;gap:5px;white-space:nowrap;color:var(--ink)}
+.xk .xk-hchip b{font-size:14.5px;line-height:1.4;font-variant-numeric:tabular-nums}
+.xk .xk-hchip span{font-size:12.5px;line-height:1.4;color:var(--a)}
+.xk .xk-hchip:focus-visible{outline:2px solid var(--a);outline-offset:2px}
+@media (max-width:640px){.xk .xk-hchip{padding:2px 8px}.xk .xk-hchip b{font-size:12.5px}.xk .xk-hchip span{font-size:11.5px}}
+.xk .xk-chrow{display:grid;grid-template-columns:minmax(110px,38%) 1fr 54px;gap:10px;align-items:center;font-size:14px}
+.xk .xk-chrow i{display:block;height:8px;border-radius:4px;background:var(--a)}
+.xk .xk-chrow .xk-bar2{height:8px;background:var(--bg2);border-radius:4px;overflow:hidden}
+.xk .xk-chrow span:last-child{font:600 13px ui-monospace,Menlo,monospace;text-align:right}
+.xk .xk-rv{display:grid;gap:10px}
+.xk .xk-rv details{border:1px solid var(--line);border-radius:14px;background:#fff}
+.xk .xk-rv summary{display:grid;grid-template-columns:34px minmax(0,1fr);gap:10px;align-items:start;padding:12px 14px;cursor:pointer;list-style:none;font-size:15px;line-height:1.5}
+.xk .xk-rv summary::-webkit-details-marker{display:none}
+.xk .xk-mk{font:700 13px/1.6 ui-monospace,Menlo,monospace;text-align:center;border-radius:7px}
+.xk .xk-mk.xk-ok{background:var(--oks);color:var(--ok)}.xk .xk-mk.xk-ng{background:var(--ngs);color:var(--ng)}.xk .xk-mk.xk-na{background:var(--was);color:var(--wa)}
+.xk .xk-rvb{padding:0 14px 14px;display:grid;gap:6px}
+.xk .xk-seg{display:inline-flex;gap:3px;padding:3px;border-radius:12px;background:var(--bg2);border:1px solid var(--line);flex-wrap:wrap}
+.xk .xk-seg button{all:unset;cursor:pointer;border-radius:9px;padding:8px 12px;font-weight:600;font-size:14px;color:var(--mut)}
+.xk .xk-seg button[aria-pressed="true"]{background:#fff;color:var(--a);box-shadow:0 1px 3px rgba(0,0,0,.12)}
+.xk-dlg{position:fixed;inset:0;z-index:9999;background:rgba(20,14,35,.45);display:grid;place-items:center;padding:20px}
+.xk-dlg .xk-card{max-width:440px;width:100%;display:grid;gap:12px;box-shadow:0 20px 50px -20px rgba(0,0,0,.5);animation:xkin .3s both}
+.xk-dlg h3{font-size:19px}
+.xk-dlg p{color:#5f5a70;line-height:1.6}
+.xk .xk-in{animation:xkin .4s cubic-bezier(.2,.7,.2,1) both}
+@keyframes xkin{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:none}}
+@keyframes xkpop{0%{transform:scale(1)}40%{transform:scale(1.03)}100%{transform:scale(1)}}
+@keyframes xkshake{0%,100%{transform:translateX(0)}25%{transform:translateX(-6px)}50%{transform:translateX(6px)}75%{transform:translateX(-3px)}}
+html.calm .xk *,html.calm .xk-dlg *{animation:none!important;transition:none!important}
+.xk-host>:not(.xk):not(.xk-keep){display:none!important}
+.xk-host{transform:none!important;filter:none!important;will-change:auto!important;animation:none!important}
+.xk .xk-nav,.xk .xk-scrim,.xk .xk-palx,.xk .xk-tx-s,.xk .xk-mprog{display:none}
+.xk .xk-pbar{height:4px;border-radius:2px;background:var(--bg2);overflow:hidden;flex-basis:100%;order:9}
+.xk .xk-pbar i{display:block;height:100%;width:0;background:var(--a);transition:width .25s}
+.xk .xk-gostick{display:none}
+.xk.xk-setup{padding-top:12px}
+@media (max-width:860px){
+  .xk.xk-running{padding-bottom:calc(88px + env(safe-area-inset-bottom,0px))}
+  .xk .xk-nav{display:grid;grid-template-columns:1fr auto 1fr;gap:8px;position:fixed;left:0;right:0;bottom:0;z-index:40;padding:10px max(12px,env(safe-area-inset-left)) calc(10px + env(safe-area-inset-bottom,0px));background:rgba(255,255,255,.96);-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px);border-top:1px solid var(--line);box-shadow:0 -8px 20px -16px rgba(0,0,0,.4)}
+  .xk .xk-nav .xk-btn{min-height:50px;font-size:16px;border-radius:14px}
+  .xk .xk-nav #xkMapBtn{font:700 15px/1 ui-monospace,Menlo,monospace;min-width:96px;background:var(--bg2)}
+  .xk .xk-qnav{display:none!important}
+  .xk .xk-pal{position:fixed!important;left:0;right:0;bottom:0;top:auto!important;z-index:60;transform:translateY(105%);transition:transform .28s cubic-bezier(.2,.7,.2,1);max-height:72vh;overflow:auto;padding:0}
+  .xk .xk-pal.xk-open{transform:none}
+  .xk .xk-pal>.xk-card{border-radius:20px 20px 0 0;padding:16px max(16px,env(safe-area-inset-left)) calc(18px + env(safe-area-inset-bottom,0px));box-shadow:0 -12px 30px -12px rgba(0,0,0,.35)}
+  .xk .xk-palx{display:inline-flex;min-height:38px;padding:6px 14px;float:right;margin:-6px -4px 0 8px}
+  .xk .xk-map{grid-template-columns:repeat(auto-fill,minmax(46px,1fr));gap:8px;clear:both;margin-top:12px}
+  .xk .xk-qm{padding:13px 0;font-size:15px;border-radius:11px}
+  .xk .xk-scrim{position:fixed;inset:0;z-index:55;background:rgba(20,14,35,.38)}
+  .xk .xk-scrim.xk-open{display:block}
+  .xk .xk-gostick{display:flex;position:fixed;left:0;right:0;bottom:0;z-index:40;align-items:center;gap:12px;padding:10px max(14px,env(safe-area-inset-left)) calc(10px + env(safe-area-inset-bottom,0px));background:rgba(255,255,255,.96);-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px);border-top:1px solid var(--line);box-shadow:0 -8px 20px -16px rgba(0,0,0,.4)}
+  .xk .xk-gostick div{flex:1;min-width:0;font-size:15px;line-height:1.35;font-weight:600}
+  .xk .xk-gostick div span{display:block;font-weight:500;color:var(--mut);font-size:13px}
+  .xk .xk-gostick .xk-btn{min-height:50px;font-size:17px;padding:10px 20px;border-radius:14px;flex:none}
+  .xk.xk-setup{padding-bottom:calc(96px + env(safe-area-inset-bottom,0px))}
+  .xk.xk-setup .xk-sum:not(.xk-resume){display:none}
+}
+@media (max-width:640px){
+  .xk{gap:12px;padding-left:max(12px,env(safe-area-inset-left));padding-right:max(12px,env(safe-area-inset-right))}
+  .xk .xk-h{font-size:19px!important}
+  .xk .xk-lede{display:none}
+  .xk .xk-stats div{padding:3px 9px}
+  .xk .xk-stats b{font-size:13.5px}.xk .xk-stats span{font-size:12px}
+  .xk .xk-lab{font-size:14px;margin:2px 2px -4px}
+  .xk .xk-opts{gap:8px}
+  .xk #xkT .xk-pick{grid-template-columns:30px 1fr;column-gap:10px;row-gap:2px;padding:11px 14px;min-height:0}
+  .xk #xkT .xk-pick[aria-pressed="true"]{padding:10px 13px}
+  .xk #xkT .xk-pick .xk-ic{grid-row:span 2;align-self:center;font-size:24px}
+  .xk #xkT .xk-pick b{font-size:17px!important}
+  .xk #xkT .xk-pick span:not(.xk-ic){font-size:13px!important}
+  .xk #xkN{grid-template-columns:repeat(3,minmax(0,1fr))!important}
+  .xk #xkM{grid-template-columns:repeat(3,minmax(0,1fr))!important}
+  .xk #xkN .xk-pick,.xk #xkM .xk-pick{padding:10px 8px;min-height:0;text-align:center;justify-items:center}
+  .xk #xkN .xk-pick[aria-pressed="true"],.xk #xkM .xk-pick[aria-pressed="true"]{padding:9px 7px}
+  .xk #xkN .xk-pick b,.xk #xkM .xk-pick b{font-size:17px!important}
+  .xk #xkN .xk-pick span,.xk #xkM .xk-pick span{font-size:11.5px!important;line-height:1.35!important}
+  .xk .xk-bar{gap:8px;padding:8px 10px;border-radius:0 0 14px 14px;border-top:0;top:0}
+  .xk .xk-bar>.xk-row:first-child{display:none}
+  .xk .xk-bar>.xk-row:last-child{display:flex!important;flex-wrap:nowrap;width:100%;gap:6px}
+  .xk .xk-bar .xk-btn{padding:8px 10px!important;min-height:42px;font-size:15px}
+  .xk .xk-bar .xk-time{order:2;margin:0 auto 0 4px;font-size:18px}
+  .xk .xk-bar .xk-mprog{display:block;order:2;margin:0 auto 0 4px;font:700 15px ui-monospace,Menlo,monospace;color:var(--mut)}
+  .xk .xk-bar .xk-time~.xk-mprog{display:none}
+  .xk .xk-bar #xkCancel{order:1}.xk .xk-bar #xkFlag{order:3}.xk .xk-bar #xkSend{order:4;min-width:68px}
+  .xk .xk-tx-l{display:none}.xk .xk-tx-s{display:inline}
+  .xk .xk-card{padding:14px 14px;border-radius:16px}
+  .xk .xk-q{font-size:17.5px;margin:6px 0 12px}
+  .xk .xk-c{padding:12px 12px;grid-template-columns:24px minmax(0,1fr);gap:8px;font-size:15.5px;min-height:52px;align-items:center}
+}
+@media (max-width:860px){.xk .xk-grid{grid-template-columns:1fr}.xk .xk-pal{position:static}.xk .xk-map{grid-template-columns:repeat(10,1fr)}}
+@media (max-width:600px){
+  .xk .xk-o3,.xk .xk-o2{grid-template-columns:1fr}.xk .xk-pick{min-height:0;padding:13px 16px}.xk .xk-pick[aria-pressed="true"]{padding:12px 15px}.xk .xk-pick b{font-size:19px}
+  .xk .xk-map{grid-template-columns:repeat(8,1fr)}
+  .xk .xk-sum .xk-btn{width:100%}
+}
+@media (max-width:640px){
+  .xk{gap:9px!important}
+  .xk.xk-setup{padding-top:8px;padding-bottom:calc(72px + env(safe-area-inset-bottom,0px))}
+  .xk.xk-setup .xk-hist{display:none}
+  .xk .xk-h{font-size:17px!important}
+  .xk .xk-head{gap:6px 10px}
+  .xk .xk-stats{gap:5px}.xk .xk-stats div{padding:2px 8px}.xk .xk-stats b{font-size:12.5px}.xk .xk-stats span{font-size:11.5px}
+  .xk .xk-lab{font-size:12.5px;margin:0 2px -4px}
+  .xk .xk-opts{gap:6px}
+  .xk #xkT{grid-template-columns:repeat(3,minmax(0,1fr))!important}
+  .xk #xkT .xk-pick,.xk #xkT .xk-pick[aria-pressed="true"]{grid-template-columns:1fr!important;justify-items:center;text-align:center;padding:9px 5px!important;row-gap:2px}
+  .xk #xkT .xk-pick .xk-ic{grid-row:auto!important;font-size:19px}
+  .xk #xkT .xk-pick b{font-size:13.5px!important;line-height:1.3!important}
+  .xk #xkT .xk-pick span:not(.xk-ic){font-size:11px!important;line-height:1.3!important}
+  .xk #xkN .xk-pick,.xk #xkM .xk-pick,.xk #xkN .xk-pick[aria-pressed="true"],.xk #xkM .xk-pick[aria-pressed="true"]{padding:8px 5px!important}
+  .xk #xkN .xk-pick b,.xk #xkM .xk-pick b{font-size:15px!important}
+  .xk #xkN .xk-pick span,.xk #xkM .xk-pick span{font-size:11px!important}
+  .xk .xk-gostick{padding-top:8px;padding-bottom:calc(8px + env(safe-area-inset-bottom,0px))}
+  .xk .xk-gostick .xk-btn{min-height:44px;font-size:16px}
+  .xk .xk-gostick div{font-size:14px}
+  .xk.xk-running{padding-bottom:calc(66px + env(safe-area-inset-bottom,0px))}
+  .xk .xk-bar{padding:6px 8px}
+  .xk .xk-bar .xk-btn{min-height:38px;padding:6px 9px!important;font-size:14px}
+  .xk .xk-card{padding:12px}
+  .xk .xk-q{font-size:16px;margin:4px 0 10px;line-height:1.5}
+  .xk .xk-c{min-height:44px;padding:9px 11px;font-size:14.5px}
+  .xk .xk-opts2,.xk #xkQ .xk-opts{gap:6px}
+  .xk .xk-nav{padding-top:7px;padding-bottom:calc(7px + env(safe-area-inset-bottom,0px))}
+  .xk .xk-nav .xk-btn{min-height:44px;font-size:15px}
+  .xk .xk-why,.xk .xk-fb{font-size:14px}
+}
+`;
+const TY={rec:"ความจำ",ana:"วิเคราะห์",app:"ประยุกต์",mix:"ผสม"};
+const LET=["ก","ข","ค","ง","จ","ฉ"];
+const shuffle=a=>{a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]];}return a;};
+const fmt=s=>{s=Math.max(0,Math.ceil(s));return `${Math.floor(s/60)}:${String(s%60).padStart(2,"0")}`;};
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const st={get(k,d){try{const v=localStorage.getItem(k);return v?JSON.parse(v):d;}catch(e){return d;}},set(k,v){try{localStorage.setItem(k,JSON.stringify(v));}catch(e){}}};
+const tyOf=q=>q.t||"rec";
+const isMulti=q=>Array.isArray(q.a);
+const SRC=q=>q.s?`<span class="xk-src">ที่มา: ${window.SRC_FILE&&!String(q.s).includes(window.SRC_FILE)?esc(window.SRC_FILE)+" · ":""}${esc(q.s)}${q.sr?` (ทั้งหัวข้อ ${esc(q.sec)})`:""}</span>`:"";
+const same=(x,y)=>Array.isArray(x)&&Array.isArray(y)?x.length===y.length&&x.every(v=>y.includes(v)):x===y;
+function injectCSS(){if(document.getElementById("xk-css"))return;const s=document.createElement("style");s.id="xk-css";s.textContent=CSS;document.head.appendChild(s);}
+
+let AC=null;
+function audioOn(){try{AC=AC||new (window.AudioContext||window.webkitAudioContext)();if(AC.state==="suspended")AC.resume();}catch(e){}}
+function bell(){try{audioOn();if(!AC)return;const t=AC.currentTime;
+  [0,.24].forEach(d=>[[1318,.55],[1976,.28],[2637,.16],[3951,.08]].forEach(([f,g])=>{const o=AC.createOscillator(),v=AC.createGain();o.type="sine";o.frequency.value=f;
+    v.gain.setValueAtTime(0,t+d);v.gain.linearRampToValueAtTime(g*.7,t+d+.006);v.gain.exponentialRampToValueAtTime(.0001,t+d+1.1);o.connect(v);v.connect(AC.destination);o.start(t+d);o.stop(t+d+1.2);}));}catch(e){}}
+function mount(opt){
+  injectCSS();
+  const host=typeof opt.host==="string"?document.querySelector(opt.host):opt.host;
+  if(!host)return;
+  XK._ch=String(opt.id||"").replace(/^s/,"");const B=opt.bank,K="xk-"+opt.id+"-",SEC=[...new Set(B.map(q=>q.sec))];
+  const root=document.createElement("div");root.className="xk";if(opt.accent)root.style.setProperty("--a",opt.accent);
+  host.classList.add("xk-host");host.appendChild(root);
+  new MutationObserver(()=>{if(root.parentNode!==host)host.appendChild(root);}).observe(host,{childList:true});
+  let E=null,tick=null,cfg=Object.assign({type:"mix",n:30,mode:"real",sec:45},st.get(K+"cfg",{}));if(![30,45,60].includes(cfg.sec))cfg.sec=45;
+  const $=s=>root.querySelector(s),$$=s=>[...root.querySelectorAll(s)];
+  const per=t=>t==="mix"||t==="rec"?60:90;
+  const MN={real:"สอบจริง",prac:"ฝึกทำ",ring:"กริ๊ง"};
+  const mlbl=(c,mins)=>c.mode==="real"?"สอบจริง · "+mins+" นาที":c.mode==="ring"?"กริ๊ง · ข้อละ "+(c.sec||45)+" วินาที":"ฝึกทำ · ไม่จับเวลา";
+  const secOf=()=>((E&&E.cfg&&E.cfg.sec)||45)*1000;
+  const poolOf=t=>B.map((q,i)=>i).filter(i=>t==="mix"||tyOf(B[i])===t);
+  const cnt=t=>B.filter(q=>tyOf(q)===t).length;
+  const hidden=[];
+  function lock(on){
+    document.body.classList.toggle("xk-lock",on);
+    if(on){(opt.hide||[]).forEach(sel=>document.querySelectorAll(sel).forEach(el=>{if(!hidden.some(h=>h.el===el)){hidden.push({el,d:el.style.display});el.style.display="none";}}));}
+    else{hidden.splice(0).forEach(h=>h.el.style.display=h.d);}
+    if(opt.onLock)opt.onLock(on);
+  }
+  function top(){const r=root.getBoundingClientRect();if(r.top<0||r.top>innerHeight)window.scrollTo({top:Math.max(0,scrollY+r.top-16)});}
+  function dialog(t,b,acts){
+    const d=document.createElement("div");d.className="xk-dlg";d.innerHTML=`<div class="xk-card" role="dialog" aria-modal="true"><h3>${esc(t)}</h3><p>${esc(b)}</p><div class="xk-row">${acts.map((a,i)=>`<button type="button" class="xk-btn ${a.cls||""}" data-i="${i}">${esc(a.l)}</button>`).join("")}</div></div>`;
+    d.style.setProperty("--a",opt.accent||"#4A3591");
+    d.addEventListener("click",e=>{const x=e.target.closest("[data-i]");if(!x)return;d.remove();const f=acts[+x.dataset.i].f;f&&f();});
+    (document.querySelector(".xk-dlg-root")||document.body).appendChild(d);
+    // style buttons inside dialog using kit look
+    d.classList.add("xk");d.style.maxWidth="none";d.style.margin="0";d.style.padding="20px";
+    setTimeout(()=>{const p=d.querySelector(".xk-btn");if(p)p.focus();},30);
+  }
+
+  /* ---------------- setup ---------------- */
+  function setup(){
+    lock(false);root.classList.add("xk-setup");root.classList.remove("xk-running","xk-ringmode");
+    const hist=st.get(K+"hist",[]),best=hist.length?Math.max(...hist.map(h=>h.p)):null;
+    const saved=st.get(K+"run",null),resumable=saved&&!saved.done&&(!saved.end||saved.end>Date.now());
+    const pool=poolOf(cfg.type).length;
+    if(cfg.n!==0&&cfg.n>pool)cfg.n=0;
+    const n=cfg.n?Math.min(cfg.n,pool):pool,mins=Math.round(n*per(cfg.type)/60);
+    root.innerHTML=`<div class="xk-in xk-head"><h2 class="xk-h">ข้อสอบ ${esc(opt.title)}</h2><div class="xk-stats"><div><b>${B.length}</b><span>ข้อ</span></div><div><span>สูงสุด</span><b>${best==null?"–":best+"%"}</b></div><button type="button" class="xk-hchip" id="xkHistC"><span>ทำแล้ว</span><b>${hist.length}</b><span>ครั้ง ›</span></button></div></div>
+    ${resumable?`<div class="xk-card xk-resume xk-sum"><div><b>มีข้อสอบที่ทำค้างไว้</b><span>${saved.qs.length} ข้อ · ${TY[saved.cfg.type]} · ตอบแล้ว ${Object.keys(saved.ans).length} ข้อ</span></div><div class="xk-row"><button type="button" class="xk-btn" id="xkDrop">ทิ้งชุดนี้</button><button type="button" class="xk-btn xk-pri" id="xkResume">ทำต่อ →</button></div></div>`:""}
+    <p class="xk-lab">ประเภทข้อสอบ</p>
+    <div class="xk-opts xk-o3" id="xkT">
+      <button type="button" class="xk-pick" data-t="mix" aria-pressed="${cfg.type==="mix"}"><span class="xk-ic">🎲</span><b>สุ่มข้อสอบชุดใหม่</b><span>ผสมทุกแบบ · ${B.length} ข้อ</span></button>
+      <button type="button" class="xk-pick" data-t="ana" aria-pressed="${cfg.type==="ana"}" ${cnt("ana")?"":'aria-disabled="true"'}><span class="xk-ic">🔍</span><b>ข้อสอบวิเคราะห์</b><span>คำนวณ ตีความ · ${cnt("ana")} ข้อ</span></button>
+      <button type="button" class="xk-pick" data-t="app" aria-pressed="${cfg.type==="app"}" ${cnt("app")?"":'aria-disabled="true"'}><span class="xk-ic">💊</span><b>ข้อสอบประยุกต์</b><span>สถานการณ์จริง ยา · ${cnt("app")} ข้อ</span></button>
+    </div>
+    <p class="xk-lab">จำนวนข้อ</p>
+    <div class="xk-opts xk-o3" id="xkN">
+      ${[[15,"15 ข้อ","ราว "+Math.round(15*per(cfg.type)/60)+" นาที"],[30,"30 ข้อ","ราว "+Math.round(30*per(cfg.type)/60)+" นาที"],[0,"ชุดเต็ม",`${pool} ข้อ`]].map(([v,b,s])=>{const dis=v&&v>=pool;return `<button type="button" class="xk-pick" data-n="${v}" aria-pressed="${cfg.n===v}" ${dis?'aria-disabled="true"':""}><b>${b}</b><span>${dis?`มี ${pool} ข้อ`:s}</span></button>`;}).join("")}
+    </div>
+    <p class="xk-lab">โหมด</p>
+    <div class="xk-opts xk-o3" id="xkM">
+      <button type="button" class="xk-pick" data-m="real" aria-pressed="${cfg.mode==="real"}"><b>สอบจริง</b><span>จับเวลา · เฉลยหลังส่ง</span></button>
+      <button type="button" class="xk-pick" data-m="prac" aria-pressed="${cfg.mode==="prac"}"><b>ฝึกทำ</b><span>เฉลยทันที</span></button>
+      <button type="button" class="xk-pick" data-m="ring" aria-pressed="${cfg.mode==="ring"}"><b>กริ๊ง</b><span>หมดเวลาข้ามเอง · ย้อนไม่ได้</span></button>
+    </div>
+    ${cfg.mode==="ring"?`<p class="xk-lab">เวลาต่อข้อ</p>
+    <div class="xk-opts xk-o3" id="xkS">${[[30,"ฝึกความเร็ว"],[45,"แนะนำ"],[60,"ข้อยาว · คำนวณ"]].map(([v,t])=>`<button type="button" class="xk-pick" data-s="${v}" aria-pressed="${cfg.sec===v}"><b>${v} วินาที</b><span>${t}</span></button>`).join("")}</div>
+    <div class="xk-row"><button type="button" class="xk-btn" id="xkBellT">🔔 ทดลองเสียงกริ๊ง</button><span style="font-size:12.5px;color:var(--mut)">iPhone ต้องปิดโหมดเงียบจึงจะได้ยิน</span></div>`:""}
+    <div class="xk-card xk-sum"><div><b>${n} ข้อ · ${TY[cfg.type]==="ผสม"?"ผสมทุกแบบ":TY[cfg.type]} · ${mlbl(cfg,mins)}</b></div><button type="button" class="xk-btn xk-pri xk-lg" id="xkGo">เริ่มสอบ →</button></div>
+    <div class="xk-gostick"><div>${n} ข้อ · ${TY[cfg.type]==="ผสม"?"ผสมทุกแบบ":TY[cfg.type]}<span>${mlbl(cfg,mins)}</span></div><button type="button" class="xk-btn xk-pri" id="xkGo2">เริ่มสอบ →</button></div>
+    ${hist.length?`<div class="xk-card xk-hist" style="display:grid;gap:4px"><div class="xk-row" style="justify-content:space-between"><b>ประวัติการสอบ</b><button type="button" class="xk-btn" id="xkHistAll">ดูทั้งหมด ${hist.length} ครั้ง →</button></div><div id="xkHL" style="display:grid;gap:4px">${hist.slice(0,5).map(histRow).join("")}</div><p style="font-size:12.5px;color:var(--mut)">แตะแถวเพื่อดูคำตอบและเฉลยทุกข้อ</p></div>`:""}`;
+    const pick=(id,key,attr,num)=>$(id).addEventListener("click",e=>{const b=e.target.closest(`[data-${attr}]`);if(!b||b.getAttribute("aria-disabled")==="true")return;cfg[key]=num?+b.dataset[attr]:b.dataset[attr];if(key==="type"){const p=poolOf(cfg.type).length;if(cfg.n&&cfg.n>=p)cfg.n=0;}st.set(K+"cfg",cfg);const sc=scEl(),y=sc.scrollTop;setup();sc.scrollTop=y;});
+    pick("#xkT","type","t",false);pick("#xkN","n","n",true);pick("#xkM","mode","m",false);if($("#xkS"))pick("#xkS","sec","s",true);if($("#xkBellT"))$("#xkBellT").onclick=bell;
+    $("#xkGo").onclick=$("#xkGo2").onclick=()=>{if(cfg.mode==="ring")audioOn();start(Object.assign({},cfg));};
+    $("#xkHistC").onclick=histList;if($("#xkHistAll"))$("#xkHistAll").onclick=histList;if($("#xkHL"))$("#xkHL").onclick=e=>{const b=e.target.closest("[data-h]");if(b)openHist(+b.dataset.h);};
+    if(resumable){$("#xkResume").onclick=()=>{E=saved;run();};$("#xkDrop").onclick=()=>{if(saved.seenBefore)st.set(K+"seen",saved.seenBefore);st.set(K+"run",null);setup();};}
+  }
+
+  /* ---------------- start / run ---------------- */
+  function start(c){
+    const all=poolOf(c.type);if(!all.length)return setup();
+    const n=c.n?Math.min(c.n,all.length):all.length;
+    const seen=st.get(K+"seen",[]);
+    const unseen=shuffle(all.filter(i=>!seen.includes(i)));
+    const old=all.filter(i=>seen.includes(i)).sort((x,y)=>seen.indexOf(y)-seen.indexOf(x));
+    const pick=shuffle(unseen.concat(old).slice(0,n));
+    st.set(K+"seen",pick.concat(seen.filter(i=>!pick.includes(i))).slice(0,B.length));
+    E={qs:pick.map(i=>{const q=B[i],k=q.o.map((_,j)=>j);return {i,ord:q.fixed?k:shuffle(k)};}),ans:{},chk:{},flag:{},cur:0,
+       end:c.mode==="real"?Date.now()+pick.length*per(c.type)*1000:0,ring:c.mode==="ring",qEnd:c.mode==="ring"?Date.now()+(c.sec||45)*1000:0,done:false,cfg:c,seenBefore:seen};
+    save();run();
+  }
+  function save(){st.set(K+"run",E);}
+  function run(){
+    lock(true);
+    const c=E.cfg;
+    root.innerHTML=`<div class="xk-bar"><div class="xk-row"><b>Exam · ${esc(opt.title)}</b><span class="xk-ty ty-${c.type}">${TY[c.type]==="ผสม"?"ผสมทุกแบบ":TY[c.type]}</span><span class="xk-ty ty-rec">${MN[c.mode]||"สอบจริง"}</span><span class="xk-prog" id="xkProg"></span></div>
+      <div class="xk-row">${E.end?`<span class="xk-time" id="xkTime">⏱ ${fmt((E.end-Date.now())/1000)}</span>`:""}${E.ring?`<span class="xk-time xk-rt" id="xkRT">🔔 ${fmt(Math.max(0,(E.qEnd-Date.now())/1000))}</span>`:""}<span class="xk-mprog" id="xkMProg"></span><button type="button" class="xk-btn xk-dan" id="xkCancel" aria-label="ยกเลิกสอบ"><span class="xk-tx-l">ยกเลิกสอบ</span><span class="xk-tx-s">✕ ยกเลิก</span></button><button type="button" class="xk-btn" id="xkFlag"></button><button type="button" class="xk-btn xk-pri" id="xkSend"><span class="xk-tx-l">${c.mode!=="prac"?"ส่งคำตอบ":"จบการฝึก"}</span><span class="xk-tx-s">${c.mode!=="prac"?"ส่ง":"จบ"}</span></button></div><div class="xk-pbar"><i id="xkPB"></i></div>${E.ring?'<div class="xk-rbar"><i id="xkRB"></i></div>':""}</div>
+      <div class="xk-grid"><div class="xk-card" id="xkQ"></div><div class="xk-scrim" id="xkScrim"></div><div class="xk-pal" id="xkPal"><div class="xk-card"><button type="button" class="xk-btn xk-palx" id="xkPalX">ปิด</button><b style="font-size:14px">แผนที่ข้อสอบ</b><div class="xk-map" id="xkMap"></div><p style="font-size:12.5px;color:var(--mut);margin-top:8px;line-height:1.5">สีเข้ม = ตอบแล้ว · จุดส้ม = ธง</p></div></div></div>
+      <div class="xk-nav"><button type="button" class="xk-btn" id="xkNP">← ก่อน</button><button type="button" class="xk-btn" id="xkMapBtn" aria-label="เปิดแผนที่ข้อสอบ"></button><button type="button" class="xk-btn" id="xkNX">ถัดไป →</button></div>`;
+    root.classList.add("xk-running");root.classList.remove("xk-setup");root.classList.toggle("xk-ringmode",!!E.ring);
+    const pal=$("#xkPal"),scrim=$("#xkScrim"),sheet=on=>{pal.classList.toggle("xk-open",on);scrim.classList.toggle("xk-open",on);};
+    $("#xkMapBtn").onclick=()=>sheet(!pal.classList.contains("xk-open"));scrim.onclick=$("#xkPalX").onclick=()=>sheet(false);
+    $("#xkNP").onclick=()=>go(-1);$("#xkNX").onclick=()=>go(1);
+    let sx=0,sy=0,st0=0;
+    $("#xkQ").addEventListener("touchstart",e=>{const t=e.touches[0];sx=t.clientX;sy=t.clientY;st0=Date.now();},{passive:true});
+    $("#xkQ").addEventListener("touchend",e=>{const t=e.changedTouches[0],dx=t.clientX-sx,dy=t.clientY-sy;if(Date.now()-st0<700&&Math.abs(dx)>70&&Math.abs(dx)>Math.abs(dy)*1.8){if(e.target.closest(".xk-fig"))return;go(dx<0?1:-1);}},{passive:true});
+    $("#xkFlag").onclick=()=>{E.flag[E.cur]=!E.flag[E.cur];save();paint();};
+    $("#xkSend").onclick=confirmSend;$("#xkCancel").onclick=confirmCancel;
+    $("#xkMap").onclick=e=>{const b=e.target.closest("[data-q]");if(b&&!E.ring){E.cur=+b.dataset.q;save();paint();$("#xkPal").classList.remove("xk-open");$("#xkScrim").classList.remove("xk-open");toQ();}};
+    clearInterval(tick);
+    if(E.ring)tick=setInterval(ringTick,250);
+    else if(E.end)tick=setInterval(()=>{const t=$("#xkTime");if(!t){clearInterval(tick);return;}const left=(E.end-Date.now())/1000;t.textContent="⏱ "+fmt(left);t.classList.toggle("xk-low",left<60);if(left<=0){clearInterval(tick);finish(true);}},500);
+    paint();{const r=root.getBoundingClientRect(),sc=scEl();sc.scrollBy({top:r.top-8});}
+  }
+  function scEl(){let e=root.parentElement;while(e&&e!==document.body&&e!==document.documentElement){const o=getComputedStyle(e).overflowY;if((o==="auto"||o==="scroll"||o==="overlay")&&e.scrollHeight>e.clientHeight+2)return e;e=e.parentElement;}return document.scrollingElement||document.documentElement;}
+  function scBy(dy){if(Math.abs(dy)<2)return;scEl().scrollBy({top:dy,behavior:document.documentElement.classList.contains("calm")?"auto":"smooth"});}
+  function toQ(){const q=$("#xkQ"),bar=$(".xk-bar");if(!q)return;const off=(bar?bar.getBoundingClientRect().height:0)+22,r=q.getBoundingClientRect();if(r.top<off||r.top>innerHeight*.5)scBy(r.top-off);}
+  function go(d){if(E.ring&&d<0)return;const k=E.cur+d;if(k<0||k>=E.qs.length)return;E.cur=k;if(E.ring)E.qEnd=Date.now()+secOf();save();paint();toQ();if(E.ring)ringTick();}
+  function ringTick(){
+    if(!E||E.done||!E.ring)return;
+    const left=(E.qEnd-Date.now())/1000,t=$("#xkRT"),b=$("#xkRB");
+    if(!t){clearInterval(tick);return;}
+    t.textContent="🔔 "+fmt(Math.max(0,left));t.classList.toggle("xk-low",left<10);
+    if(b){b.style.transform="scaleX("+Math.max(0,Math.min(1,left*1000/secOf()))+")";b.classList.toggle("xk-low",left<10);}
+    if(left<=0){
+      bell();root.classList.remove("xk-flash");void root.offsetWidth;root.classList.add("xk-flash");
+      const d=document.querySelector(".xk-dlg");if(d)d.remove();
+      if(E.cur>=E.qs.length-1){clearInterval(tick);finish(true);return;}
+      E.cur++;E.qEnd=Date.now()+secOf();save();paint();toQ();
+    }
+  }
+  function answered(k){const a=E.ans[k];return a!=null&&(!Array.isArray(a)||a.length>0);}
+  function paint(){
+    const it=E.qs[E.cur],q=B[it.i],n=E.qs.length,prac=E.cfg.mode==="prac",multi=isMulti(q);
+    const done=prac&&E.chk[E.cur];
+    $("#xkProg").textContent=`ตอบแล้ว ${E.qs.filter((_,k)=>answered(k)).length}/${n}`;
+    $("#xkFlag").innerHTML=E.flag[E.cur]?'<span class="xk-tx-l">เอาธงออก</span><span class="xk-tx-s">⚑ ออก</span>':'<span class="xk-tx-l">ปักธง</span><span class="xk-tx-s">⚑ ธง</span>';
+    {const na=E.qs.filter((_,k)=>answered(k)).length;$("#xkPB").style.width=(na/n*100)+"%";$("#xkMProg").textContent=`${na}/${n}`;
+     $("#xkMapBtn").textContent=`▦ ${E.cur+1}/${n}`;$("#xkNP").disabled=E.cur===0;$("#xkNX").disabled=E.cur===n-1;$("#xkNX").classList.toggle("xk-pri",!!(prac&&E.chk[E.cur])||(!prac&&answered(E.cur)&&!isMulti(q)));}
+    const a=E.ans[E.cur],sel=i=>multi?(a||[]).includes(i):a===i,cor=i=>multi?q.a.includes(i):q.a===i;
+    $("#xkQ").innerHTML=`<div class="xk-in"><p class="xk-meta">ข้อ ${E.cur+1} / ${n} · ${esc(q.sec)} <span class="xk-ty ty-${tyOf(q)}">${TY[tyOf(q)]}</span>${multi?` <span class="xk-ty ty-mix">เลือกได้หลายข้อ</span>`:""}</p>
+      ${q.fig?`<div class="xk-fig">${q.fig}</div>`:""}<div class="xk-q">${q.q}</div>
+      <div class="xk-ch">${it.ord.map((oi,j)=>{let cls=sel(oi)?"xk-sel":"";if(done)cls=cor(oi)?(sel(oi)?"xk-ok":"xk-miss"):(sel(oi)?"xk-ng":"");return `<button type="button" class="xk-c ${cls}" data-o="${oi}" ${done?'aria-disabled="true"':""}><span class="xk-L">${LET[j]}</span><span>${q.o[oi]}</span></button>`;}).join("")}</div>
+      ${prac&&multi&&!done?`<div class="xk-row" style="margin-top:10px"><button type="button" class="xk-btn xk-pri" id="xkCheck" ${answered(E.cur)?"":"disabled"}>ตรวจคำตอบ</button></div>`:""}
+      ${done?`<div class="xk-fb ${same(a,q.a)?"xk-ok":"xk-ng"}"><b>${same(a,q.a)?"ถูกต้อง":"ยังไม่ถูก"}</b> ${q.e||""}${SRC(q)}</div>`:""}
+      <div class="xk-row xk-qnav" style="justify-content:space-between;margin-top:14px"><button type="button" class="xk-btn" id="xkP" ${E.cur===0?"disabled":""}>← ข้อก่อน</button><button type="button" class="xk-btn ${done?"xk-pri":""}" id="xkX" ${E.cur===n-1?"disabled":""}>ข้อถัดไป →</button></div></div>`;
+    $$("#xkQ .xk-c").forEach(b=>b.onclick=()=>{if(done)return;const oi=+b.dataset.o;
+      if(multi){const s=new Set(E.ans[E.cur]||[]);s.has(oi)?s.delete(oi):s.add(oi);E.ans[E.cur]=[...s];}
+      else{E.ans[E.cur]=oi;if(prac)E.chk[E.cur]=true;}
+      save();paint();if(prac&&E.chk[E.cur])showFb();});
+    const ck=$("#xkCheck");if(ck)ck.onclick=()=>{E.chk[E.cur]=true;save();paint();showFb();};
+    $("#xkP").onclick=()=>go(-1);$("#xkX").onclick=()=>go(1);
+    $("#xkMap").innerHTML=E.qs.map((it2,k)=>{const q2=B[it2.i];let c=answered(k)?"xk-ans":"";if(prac&&E.chk[k])c=same(E.ans[k],q2.a)?"xk-ok":"xk-ng";return `<button type="button" class="xk-qm ${c} ${E.flag[k]?"xk-flag":""} ${k===E.cur?"xk-cur":""}" data-q="${k}" aria-label="ข้อ ${k+1}">${k+1}</button>`;}).join("");
+  }
+  function showFb(){const f=$("#xkQ .xk-fb");if(!f)return;const nav=$(".xk-nav"),nb=nav&&getComputedStyle(nav).display!=="none"?nav.getBoundingClientRect().height:0,r=f.getBoundingClientRect(),lim=innerHeight-nb-12,bar=$(".xk-bar"),off=(bar?bar.getBoundingClientRect().height:0)+22;if(r.bottom>lim)scBy(Math.min(r.bottom-lim,r.top-off));}
+  function confirmSend(){
+    const n=E.qs.length,un=n-E.qs.filter((_,k)=>answered(k)).length;
+    dialog(E.cfg.mode==="real"?"ส่งคำตอบเลยไหม":"จบการฝึกเลยไหม",un?`ยังไม่ได้ตอบ ${un} ข้อ ข้อที่ไม่ตอบจะนับเป็นผิด`:"ตอบครบทุกข้อแล้ว ส่งแล้วจะดูเฉลยได้ทันที",[{l:"กลับไปทำต่อ"},{l:E.cfg.mode==="real"?"ส่งคำตอบ":"จบการฝึก",cls:"xk-pri",f:()=>finish(false)}]);
+  }
+  function confirmCancel(){
+    const done=E.qs.filter((_,k)=>answered(k)).length;
+    dialog("ยกเลิกการสอบไหม",`ตอบไปแล้ว ${done} จาก ${E.qs.length} ข้อ ถ้ายกเลิก คำตอบชุดนี้จะไม่ถูกบันทึกและไม่นับคะแนน ข้อในชุดนี้จะกลับไปสุ่มได้อีก`,[{l:"ทำข้อสอบต่อ",cls:"xk-pri"},{l:"ยกเลิกสอบ",cls:"xk-dan",f:()=>{clearInterval(tick);if(E&&E.seenBefore)st.set(K+"seen",E.seenBefore);E=null;st.set(K+"run",null);setup();top();}}]);
+  }
+
+  /* ---------------- result ---------------- */
+  function finish(timeout){
+    clearInterval(tick);E.done=true;
+    const n=E.qs.length,c=E.cfg;let s=0;
+    E.qs.forEach((it,k)=>{if(same(E.ans[k],B[it.i].a))s++;});
+    const p=Math.round(s/n*100),d=new Date();
+    const hist=st.get(K+"hist",[]);
+    try{window.RCW&&RCW(E.qs.map((it,k)=>[B[it.i],same(E.ans[k],B[it.i].a)]))}catch(e){}hist.unshift({d:`${d.getDate()}/${d.getMonth()+1} ${String(d.getHours()).padStart(2,"0")}:${String(d.getMinutes()).padStart(2,"0")}`,s,n,p,ty:TY[c.type],m:c.mode,sec:c.sec,r:pack(E)});
+    hist.forEach((h,k)=>{if(k>=20)delete h.r;}); // detail kept for the latest 20 attempts
+    st.set(K+"hist",hist.slice(0,30));
+    st.set(K+"run",null);lock(false);
+    review(E,{head:E.ring?(timeout?"กริ๊ง! ครบทุกข้อแล้ว":"ส่งคำตอบเรียบร้อย"):timeout?"หมดเวลา ระบบส่งคำตอบให้แล้ว":"ส่งคำตอบเรียบร้อย",eb:"ผลสอบ",next:true,c});
+  }
+  /* compact record of one attempt so it can be reopened from history */
+  function pack(X){return {q:X.qs.map(it=>[it.i,it.ord,String(B[it.i].q||"").replace(/<[^>]+>/g,"").slice(0,30)]),a:X.ans,f:X.flag||{}};}
+  function unpack(r){
+    const key=i=>String((B[i]||{}).q||"").replace(/<[^>]+>/g,"").slice(0,30);
+    const qs=[],ans={},flag={};let lost=0;
+    r.q.forEach(([i,ord,qk],k)=>{let j=i;if(!B[j]||key(j)!==qk){j=B.findIndex((_,x)=>key(x)===qk);}
+      if(j<0){lost++;return;}const o=B[j].o.length===ord.length?ord:B[j].o.map((_,x)=>x);const nk=qs.length;qs.push({i:j,ord:o});
+      if(r.a&&r.a[k]!=null)ans[nk]=r.a[k];if(r.f&&r.f[k])flag[nk]=true;});
+    return {qs,ans,flag,lost};
+  }
+  function modeTx(h){return h.m==="prac"?"ฝึกทำ":h.m==="ring"?"กริ๊ง"+(h.sec?" "+h.sec+" วิ":""):"สอบจริง";}
+  function histRow(h,k){return `<button type="button" class="xk-chrow xk-hrow" data-h="${k}" ${h.r?"":'aria-disabled="true"'}><span>${esc(h.d)} · ${esc(h.ty)} · ${modeTx(h)}</span><span class="xk-bar2"><i style="width:${h.p}%"></i></span><span>${h.s}/${h.n}</span></button>`;}
+  function openHist(k){
+    const h=st.get(K+"hist",[])[k];if(!h)return;
+    if(!h.r){dialog("ดูรายละเอียดไม่ได้","ครั้งนี้ทำก่อนอัปเดตที่เก็บรายละเอียดคำตอบ จึงมีแค่คะแนน "+h.s+"/"+h.n,[{l:"ตกลง",cls:"xk-pri"}]);return;}
+    const R=unpack(h.r);
+    review(R,{head:`${h.s}/${h.n} · ${h.p}%`,eb:`ประวัติการสอบ · ${h.d} · ${h.ty} · ${modeTx(h)}`,next:false,back:"hist",lost:R.lost});
+  }
+  function histList(){
+    const hist=st.get(K+"hist",[]);
+    lock(false);root.classList.remove("xk-running","xk-setup","xk-ringmode","xk-flash");
+    root.innerHTML=`<div class="xk-in xk-head"><div><p class="xk-eb">ประวัติการสอบ · ${esc(opt.title)}</p><h2 class="xk-h">ทำไปแล้ว ${hist.length} ครั้ง</h2></div></div>
+    <div class="xk-row"><button type="button" class="xk-btn" id="xkSetup">← กลับไปตั้งค่า</button></div>
+    <div class="xk-card" style="display:grid;gap:4px" id="xkHL">${hist.length?hist.map(histRow).join(""):`<p style="color:var(--mut)">ยังไม่มีประวัติ ลองสอบสักชุดก่อน</p>`}
+    ${hist.some(h=>!h.r)?`<p style="font-size:12.5px;color:var(--mut);margin-top:6px">แถวสีจาง = ทำก่อนอัปเดต มีแค่คะแนน · แตะแถวอื่นเพื่อดูคำตอบทุกข้อ</p>`:`<p style="font-size:12.5px;color:var(--mut);margin-top:6px">แตะแถวเพื่อดูคำตอบและเฉลยทุกข้อ</p>`}</div>`;
+    $("#xkHL").onclick=e=>{const b=e.target.closest("[data-h]");if(b)openHist(+b.dataset.h);};
+    $("#xkSetup").onclick=()=>{setup();top();};
+    top();
+  }
+  function review(R,info){
+    const n=R.qs.length,c=info.c||{};let s=0;const bySec={},byTy={};
+    R.qs.forEach((it,k)=>{const q=B[it.i],ok=same(R.ans[k],q.a);if(ok)s++;
+      (bySec[q.sec]=bySec[q.sec]||[0,0])[1]++;if(ok)bySec[q.sec][0]++;const t=tyOf(q);(byTy[t]=byTy[t]||[0,0])[1]++;if(ok)byTy[t][0]++;});
+    const p=n?Math.round(s/n*100):0;
+    root.classList.remove("xk-running","xk-setup","xk-ringmode","xk-flash");
+    let filt="all";
+    root.innerHTML=`<div class="xk-in"><p class="xk-eb">${esc(info.eb)} · ${esc(opt.title)}</p><h2 class="xk-h">${esc(info.head)}</h2>${info.lost?`<p class="xk-lede">มี ${info.lost} ข้อที่ถูกแก้ไขในคลังข้อสอบแล้ว จึงไม่แสดง</p>`:""}</div>
+    <div class="xk-opts xk-o2"><div class="xk-card" style="display:grid;gap:6px"><span class="xk-big">${s}<span style="font-size:.45em;color:var(--mut)"> / ${n}</span></span><b style="font-size:18px">${p}% ${p>=60?"· ผ่านเกณฑ์ 60%":"· ยังไม่ถึงเกณฑ์ 60%"}</b><p style="color:var(--mut)">${p>=80?"ยอดเยี่ยม พร้อมสอบจริงแล้ว":p>=60?"ดี ทบทวนข้อที่ผิดอีกนิด":"ลองกลับไปเรียนหัวข้อที่คะแนนน้อยใน Tutor แล้วสอบใหม่"}</p></div>
+    <div class="xk-card" style="display:grid;gap:8px"><b>คะแนนรายหัวข้อ</b>${Object.entries(bySec).map(([k,v])=>`<div class="xk-chrow"><span>${esc(k)}</span><span class="xk-bar2"><i style="width:${v[0]/v[1]*100}%"></i></span><span>${v[0]}/${v[1]}</span></div>`).join("")}
+      ${Object.keys(byTy).length>1?`<b style="margin-top:6px">คะแนนตามประเภท</b>${Object.entries(byTy).map(([k,v])=>`<div class="xk-chrow"><span>${TY[k]}</span><span class="xk-bar2"><i style="width:${v[0]/v[1]*100}%"></i></span><span>${v[0]}/${v[1]}</span></div>`).join("")}`:""}</div></div>
+    ${info.next?`<p class="xk-lab">ทำชุดต่อไป</p>
+    <div class="xk-opts xk-o3" id="xkNext">
+      <button type="button" class="xk-pick" data-next="again"><span class="xk-ic">🎲</span><b>สุ่มข้อสอบชุดใหม่</b><span>ตั้งค่าเดิม · เลือกข้อที่ยังไม่เคยทำก่อน</span></button>
+      <button type="button" class="xk-pick" data-next="ana" ${cnt("ana")?"":'aria-disabled="true"'}><span class="xk-ic">🔍</span><b>ข้อสอบวิเคราะห์</b><span>คำนวณ ตีความ · ${cnt("ana")} ข้อ</span></button>
+      <button type="button" class="xk-pick" data-next="app" ${cnt("app")?"":'aria-disabled="true"'}><span class="xk-ic">💊</span><b>ข้อสอบประยุกต์</b><span>สถานการณ์จริง ยา และสุขภาพ · ${cnt("app")} ข้อ</span></button>
+    </div>`:""}
+    <div class="xk-row" style="justify-content:space-between"><div class="xk-row"><button type="button" class="xk-btn" id="xkSetup">← ${info.back==="hist"?"กลับไปรายการประวัติ":"กลับไปตั้งค่า"}</button>${info.back==="hist"?"":`<button type="button" class="xk-btn" id="xkHistB">📋 ประวัติการสอบ</button>`}</div><div class="xk-seg" id="xkF"><button type="button" data-f="all" aria-pressed="true">ทุกข้อ</button><button type="button" data-f="ng" aria-pressed="false">เฉพาะข้อผิด</button><button type="button" data-f="fl" aria-pressed="false">ข้อที่ปักธง</button></div></div>
+    <div class="xk-rv" id="xkRv"></div>`;
+    const ansd=k=>{const a=R.ans[k];return a!=null&&(!Array.isArray(a)||a.length>0);};
+    const draw=()=>{const items=R.qs.map((it,k)=>({it,k,q:B[it.i]})).filter(x=>filt==="all"||(filt==="ng"&&!same(R.ans[x.k],x.q.a))||(filt==="fl"&&R.flag[x.k]));
+      $("#xkRv").innerHTML=items.length?items.map(({it,k,q})=>{const a=R.ans[k],ok=same(a,q.a),na=!ansd(k);const isC=i=>isMulti(q)?q.a.includes(i):q.a===i,isS=i=>Array.isArray(a)?a.includes(i):a===i;
+        return `<details><summary><span class="xk-mk ${ok?"xk-ok":na?"xk-na":"xk-ng"}">${k+1}</span><span><span class="xk-ty ty-${tyOf(q)}">${TY[tyOf(q)]}</span> ${q.q}</span></summary><div class="xk-rvb">${q.fig?`<div class="xk-fig">${q.fig}</div>`:""}
+        ${it.ord.map((oi,j)=>`<div style="font-size:14.5px;line-height:1.5;${isC(oi)?"color:var(--ok);font-weight:600":isS(oi)?"color:var(--ng)":""}">${LET[j]}. ${q.o[oi]}${isC(oi)?" ✓":isS(oi)?" ✗ (ที่เลือก)":""}</div>`).join("")}
+        ${na?`<div style="font-size:13.5px;color:var(--mut)">ไม่ได้ตอบข้อนี้</div>`:""}
+        <p class="xk-why">${q.e||""}${SRC(q)}</p></div></details>`;}).join(""):`<p style="color:var(--mut)">ไม่มีข้อในหมวดนี้</p>`;};
+    draw();
+    $("#xkF").onclick=e=>{const b=e.target.closest("[data-f]");if(!b)return;filt=b.dataset.f;$$("#xkF button").forEach(x=>x.setAttribute("aria-pressed",String(x===b)));draw();};
+    $("#xkSetup").onclick=()=>{E=null;if(info.back==="hist")histList();else{setup();top();}};
+    if($("#xkHistB"))$("#xkHistB").onclick=()=>{E=null;histList();};
+    if(info.next)$("#xkNext").onclick=e=>{const b=e.target.closest("[data-next]");if(!b||b.getAttribute("aria-disabled")==="true")return;const nx=b.dataset.next;
+      const c2=nx==="again"?Object.assign({},c):Object.assign({},c,{type:nx,n:poolOf(nx).length<=30?0:30});
+      E=null;cfg=Object.assign(cfg,{type:c2.type,n:c2.n,mode:c2.mode,sec:c2.sec||cfg.sec});st.set(K+"cfg",cfg);if(c2.mode==="ring")audioOn();start(c2);};
+    top();
+  }
+  document.addEventListener("keydown",e=>{
+    if(!E||E.done||!document.body.classList.contains("xk-lock")||document.querySelector(".xk-dlg")||!root.offsetParent)return;
+    if(e.target.closest&&e.target.closest("input,textarea"))return;if(e.metaKey||e.ctrlKey||e.altKey)return;
+    const m={"1":0,"2":1,"3":2,"4":3}[e.key];
+    if(m!==undefined){const b=$$("#xkQ .xk-c")[m];if(b){b.click();e.preventDefault();}}
+    else if(e.key==="ArrowRight"){go(1);e.preventDefault();}
+    else if(e.key==="ArrowLeft"){go(-1);e.preventDefault();}
+  });
+  setup();
+  return {setup};
+}
+window.XK={mount};
+})();
+
+</script>
+<script>(function(){function go(){if(!window.XK||!window.XK_BANK)return;XK.mount({host:"#examView",id:"c23",title:"Adrenal",bank:window.XK_BANK,accent:(window.CH&&window.CH.accent)||"#2E7566",hide:[".tabs",".hero"]});}if(document.readyState==="loading")document.addEventListener("DOMContentLoaded",go);else go();})();</script>
+<script>/* Keyword highlight + faded slide references for chapter content */
+(function(){
+  const C=window.HLK||{};const EN=C.en||[],TH=C.th||[];
+  const css=document.createElement('style');
+  css.textContent=`mark.hk{background:rgba(255,206,58,.42);color:inherit;font-weight:600;padding:0 .16em;border-radius:4px;-webkit-box-decoration-break:clone;box-decoration-break:clone}
+.hk-src{font-size:.8em;font-weight:500;opacity:.55;letter-spacing:.01em;white-space:nowrap}
+@media (max-width:860px){.hk-stk{transition:transform .24s ease,opacity .24s ease}html.hub-hide .hk-stk{transform:translateY(calc(-100% - 20px));opacity:0;pointer-events:none}}
+html .hk-h1.hk-h1{font-size:clamp(21px,2.3vw,25px)!important;line-height:1.18!important;letter-spacing:-.005em!important}
+html .hk-h2.hk-h2{font-size:clamp(18px,1.9vw,21px)!important;line-height:1.25!important;letter-spacing:0!important}
+${C.css||""}`;
+  document.head.appendChild(css);
+  const esc=t=>t.replace(/[.*+?^${}()|[\]\\]/g,'\\$&');
+  const list=[...EN.map(t=>({t,r:'(?<![A-Za-z0-9])'+esc(t)+'(?![A-Za-z0-9])'})),...TH.map(t=>({t,r:esc(t)}))].sort((a,b)=>b.t.length-a.t.length);
+  let KW=null;try{if(list.length)KW=new RegExp(list.map(o=>o.r).join('|'),'gi')}catch(e){KW=null}
+  const SR=/(?:ตาม)?(?:กราฟ|ภาพ)?(?:ใน)?สไลด์\s*\d+(?:\s*[–\-,]\s*\d+)*/g;
+  const SKIP='script,style,svg,button,nav,h1,h2,h3,h4,mark,input,textarea,select,option,label,code,pre,.xk,.hk-src,.src,[contenteditable],a,footer,.foot,aside,.kt,header,[role=tab],.slide'+(C.skip?','+C.skip:'');
+  const BLOCK='p,li,td,dd,blockquote,figcaption,summary'+(C.block?','+C.block:'');
+  const MAX=C.max||4;const seen=new WeakMap();
+  function mark(root){
+    if(!root||root.nodeType!==1||root.closest&&root.closest(SKIP))return;
+    const w=document.createTreeWalker(root,NodeFilter.SHOW_TEXT,{acceptNode:n=>{const p=n.parentElement;if(!p||!n.nodeValue.trim())return NodeFilter.FILTER_REJECT;if(p.closest(SKIP))return NodeFilter.FILTER_REJECT;return p.closest(BLOCK)?NodeFilter.FILTER_ACCEPT:NodeFilter.FILTER_REJECT}});
+    const nodes=[];while(w.nextNode())nodes.push(w.currentNode);
+    nodes.forEach(n=>{
+      const blk=n.parentElement.closest(BLOCK);
+      let set=seen.get(blk);if(!set){set=new Set();seen.set(blk,set)}
+      const txt=n.nodeValue;const hits=[];let m;
+      SR.lastIndex=0;while((m=SR.exec(txt)))hits.push({i:m.index,j:m.index+m[0].length,s:1});
+      if(KW){KW.lastIndex=0;while((m=KW.exec(txt))){const k=m[0].toLowerCase();if(set.has(k)||set.size>=MAX)continue;if(hits.some(h=>m.index<h.j&&m.index+m[0].length>h.i))continue;set.add(k);hits.push({i:m.index,j:m.index+m[0].length,s:0})}}
+      if(!hits.length)return;hits.sort((a,b)=>a.i-b.i);
+      const f=document.createDocumentFragment();let last=0;
+      hits.forEach(h=>{if(h.i<last)return;f.appendChild(document.createTextNode(txt.slice(last,h.i)));const e=document.createElement(h.s?'span':'mark');e.className=h.s?'hk-src':'hk';e.textContent=txt.slice(h.i,h.j);f.appendChild(e);last=h.j});
+      f.appendChild(document.createTextNode(txt.slice(last)));n.replaceWith(f);
+    });
+  }
+  function shrink(r){(r||document).querySelectorAll&&(r||document).querySelectorAll('h1:not(.hk-h1),h2:not(.hk-h2)').forEach(h=>{if(h.closest('svg,.xk'))return;const fs=parseFloat(getComputedStyle(h).fontSize)||0;if(h.tagName==='H1'&&fs>25)h.classList.add('hk-h1');else if(h.tagName==='H2'&&fs>21)h.classList.add('hk-h2');});}
+  function sticky(){try{document.querySelectorAll('body *').forEach(e=>{if(e.classList.contains('hk-stk')||e.closest('.xk'))return;if(getComputedStyle(e).position==='sticky')e.classList.add('hk-stk')})}catch(e){}}
+  function start(){shrink(document);sticky();setTimeout(sticky,1500);
+    const root=document.body;let q=new Set(),t=0;
+    const flush=()=>{t=0;mo.disconnect();q.forEach(e=>{mark(e);shrink(e.parentElement||e)});q.clear();mo.takeRecords();mo.observe(root,{childList:true,subtree:true})};
+    const mo=new MutationObserver(recs=>{recs.forEach(r=>r.addedNodes.forEach(n=>{const e=n.nodeType===1?n:n.parentElement;if(e&&e.isConnected)q.add(e)}));if(!t)t=requestAnimationFrame(flush)});
+    mark(root);mo.observe(root,{childList:true,subtree:true});
+  }
+  if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',start);else start();
+})();
+
+</script>
+<script src="../rec.js"></script></body>
+</html>

@@ -1,0 +1,8 @@
+  /* การ์ดนึกก่อนเปิด */
+  rec(el,b){const m=[...b.s];el.innerHTML='<p class="tcnt">พูดคำอธิบายในใจก่อน แล้วแตะเพื่อเทียบ · นึกออก <b data-c>0</b>/'+m.length+'</p><div class="rcl">'+m.map((x,i)=>`<div class="rci" data-i="${i}"><button type="button"><b>${x[0]}</b><span>แตะเพื่อเทียบ</span></button></div>`).join("")+'</div>';let ok=0;
+    el.querySelectorAll(".rci").forEach(d=>{const x=m[+d.dataset.i];d.firstChild.onclick=()=>{d.innerHTML=`<div class="rca"><b>${x[0]}</b><span>${x[1]}</span></div><div class="rcg"><button type="button" data-r="0">ยังไม่ออก</button><button type="button" data-r="2">นึกออก</button></div>`;
+      d.querySelectorAll("[data-r]").forEach(q=>q.onclick=()=>{const v=+q.dataset.r;if(window.RC)RC.mark(x[0],x[1],v);d.classList.add(v?"ok":"no");d.querySelector(".rcg").remove();if(v){ok++;el.querySelector("[data-c]").textContent=ok;}});};});},
+  /* เช็กเร็วจากคลังข้อสอบ */
+  chk(el,b){const L=(window.XK_BANK||[]).filter(q=>q.sec===b.sec),T=L.slice(-3);if(!T.length){el.parentNode.remove();return;}
+    el.innerHTML=T.map((q,i)=>`<div class="ckq" data-i="${i}"><p>${q.q}</p><div>${shuffle([0,1,2,3]).map(k=>`<button type="button" data-k="${k}">${q.o[k]}</button>`).join("")}</div><p class="cke" hidden></p></div>`).join("");
+    el.querySelectorAll(".ckq").forEach(d=>{const q=T[+d.dataset.i];d.querySelectorAll("[data-k]").forEach(x=>x.onclick=()=>{const k=+x.dataset.k;d.querySelectorAll("[data-k]").forEach(y=>{y.disabled=true;if(+y.dataset.k===q.a)y.className="ok";else if(y===x)y.className="ng";});const e=d.querySelector(".cke");e.hidden=false;e.textContent=q.e;if(window.RC)RC.mark(q.q,q.o[q.a]+(q.e?" · "+q.e:""),k===q.a?2:0);});});},

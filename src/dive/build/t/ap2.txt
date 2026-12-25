@@ -1,0 +1,236 @@
+=ap10
+1|วงจร NT|@1
+Tyrosine>Dopamine|สังเคราะห์|ทุก NT เริ่มจากการสร้าง
+Ca²⁺ เข้า presynaptic>Exocytosis|กระตุ้น|ถุงหลอมกับเยื่อหุ้มแล้วปล่อย NT
+Reuptake · enzyme · diffusion x>ฤทธิ์ของ NT|หยุด|3 ทางที่ NT หมดฤทธิ์
+2|ACh|@2
+Acetylcholine>Nicotinic receptor|เปิด ion channel|NMJ และ ganglion ทุกตัว
+Acetylcholine>Muscarinic receptor|ผ่าน GPCR|อวัยวะปลายทางของ parasympathetic
+AChE x>Acetylcholine|ทำลาย|เกิดที่ synapse
+3|Catecholamine|@3
+Tyrosine>DA|tyrosine hydroxylase|ขั้นจำกัดความเร็ว
+DA>NE|ใน vesicle|
+NE>E|ที่ adrenal medulla|
+Reuptake x>NE|เก็บกลับ|ทางหลักที่ NE หมดฤทธิ์
+4|ANS และยา|@5
+Sympathetic>β₁ · หัวใจเร็ว|NE|post ใช้ NE ยกเว้นต่อมเหงื่อ
+Parasympathetic>M₂ · หัวใจช้า|ACh|
+Atropine x>Muscarinic receptor|ปิด|ปากแห้ง ม่านตาขยาย
+Propranolol x>β₁ · หัวใจเร็ว|ปิด|salbutamol กระตุ้น β₂
+~1 NT ต้องสร้าง เก็บ หลั่ง ออกฤทธิ์ และถูกกำจัด|ตัวแรกคืออะไร?
+~2 ACh มี 2 receptor|อีกกลุ่มล่ะ?
+~3 Tyrosine → DA → NE → E|ANS ใช้ตัวไหน?
+~4 Para ใช้ ACh ส่วน sym ใช้ NE|สรุป?
+!รู้ receptor ก็<b>เดาผลของยา</b>ได้
+=ap11
+1|Reflex arc|@1
+Receptor>Afferent neuron|ส่งสัญญาณเข้า|
+Afferent neuron>Spinal cord|เข้าทาง dorsal|integrate ที่นี่ ไม่ต้องผ่านสมอง
+Spinal cord>Efferent neuron|สั่ง|ออกทาง ventral
+Efferent neuron>กล้ามเนื้อหด|effector|
+2|Spindle กับ GTO|@2
+Muscle spindle>Ia fiber|วัดความยาว|
+Golgi tendon organ>Ib fiber|วัดแรงตึง|
+γ-motor neuron>Muscle spindle|ปรับความไว|คุม intrafusal fiber
+3|Stretch กับ inverse stretch|@3
+ยืดกล้ามเนื้อ>Ia fiber|กระตุ้น|
+Ia fiber>มัดเดิมหด|monosynaptic|ผ่าน α-motor neuron
+Ia fiber x>มัดตรงข้าม|ผ่าน interneuron|reciprocal inhibition
+Ib fiber x>แรงตึงของเอ็น|คลายมัดเดิม|กันเอ็นฉีก
+4|UMN กับ LMN|@6
+UMN เสีย>Hyperreflexia|ไม่มีเบรก|spastic, Babinski บวก, clonus
+LMN เสีย>Hyporeflexia|สายขาด|flaccid, fasciculation
+UMN x>Reflex|เบรกตามปกติ|
+~1 Reflex คือวงจร 5 ส่วนใน spinal cord|ใครรับรู้?
+~2 Spindle วัดความยาว GTO วัดแรงตึง|แล้วเกิดอะไร?
+~3 ยืดแล้วหดกลับ ตึงเกินแล้วคลาย|ถ้าสมองเสียล่ะ?
+~4 UMN เสีย reflex แรง LMN เสีย reflex หาย|สรุป?
+!Reflex บอกได้ว่า<b>เสียเหนือหรือในวงจร</b>
+=ap12
+1|สถานีปลุกสมอง|@1
+Locus coeruleus>NE|หลั่ง|
+Raphe nucleus>5-HT|หลั่ง|
+Tuberomammillary nucleus>Histamine|หลั่ง|antihistamine รุ่น 1 จึงง่วง
+RAS เสีย>Coma|ไม่มีตัวปลุก|
+2|EEG|@2
+Beta=ตื่น · ใช้ความคิด|desynchronized|ถี่และเบา
+Alpha=หลับตาผ่อนคลาย|จุดจำ|
+Delta=หลับลึก|synchronized|ช้าและแรง
+3|NREM กับ REM|@3
+NREM>Growth hormone|หลั่งมาก|ซ่อมร่างกาย
+REM>ฝัน · จำ|EEG เหมือนตื่น|
+REM x>Muscle tone|ถอดปลั๊ก|กันไม่ให้ทำตามฝัน
+4|สวิตช์|@4
+VLPO x>ศูนย์ตื่น|GABA, galanin|หลับ
+Orexin>ศูนย์ตื่น|ค้ำไว้|
+ขาด orexin>Narcolepsy|หลับฉับพลัน|
+5|Epilepsy|@6
+Neuron ตื่นเต้นเกิน>ชัก|เกิน threshold|
+Absence=Spike & dome|EEG|เหม่อสั้นๆ
+Generalized=ทั้งสองซีก|ต่างจาก|partial เริ่มจุดเดียว
+~1 RAS ปลุก cortex ด้วย NT หลายตัว|ดูจากอะไร?
+~2 ดู EEG ตื่น beta หลับลึก delta|หลับมีกี่แบบ?
+~3 NREM ซ่อม REM ฝัน|ใครเปิดปิด?
+~4 VLPO ปิด orexin เปิด|ถ้าไฟฟ้าเกินล่ะ?
+~5 เป็น epilepsy|สรุป?
+!ตื่น หลับ และชัก คือเรื่อง<b>จังหวะไฟฟ้าของ cortex</b>
+=ap13
+1|Brodmann area|@1
+Area 4=สั่งกล้ามเนื้อ|จุดจำ|area 6 วางแผน
+Area 3,1,2=สัมผัส|จุดจำ|
+Area 17=ภาพ|จุดจำ|area 41, 42 รับเสียง
+Area 44,45=Broca|จุดจำ|สร้างคำพูด
+2|เส้นทางภาษา|@4
+Area 41,42>Wernicke 22|เสียงที่ได้ยิน|เข้าใจความหมาย
+Wernicke 22>Broca 44,45|arcuate fasciculus|
+Broca 44,45>Area 4|เรียบเรียงคำพูด|แล้วกล้ามเนื้อพูด
+3|Aphasia|@4
+Broca เสีย>พูดไม่คล่อง|เข้าใจดี|
+Wernicke เสีย>พูดคล่องแต่ไม่มีความหมาย|ไม่เข้าใจ|
+4|LTP และความจำ|@5
+Depolarization x>Mg²⁺ ที่ NMDA|ดันออก|
+NMDA>Ca²⁺ เข้า|เปิด|
+Ca²⁺ เข้า>AMPA เพิ่ม|เสริม synapse|EPSP ใหญ่ขึ้น
+Hippocampus เสีย>Anterograde amnesia|จำใหม่ไม่ได้|
+~1 แต่ละ area มีงานของตัวเอง|ทำงานต่อกันอย่างไร?
+~2 ฟังแล้วพูด: 41,42 → 22 → 44,45 → 4|ถ้าขาดตรงกลาง?
+~3 เกิด aphasia คนละแบบ|แล้วความจำล่ะ?
+~4 LTP ทำให้ synapse แข็งแรงขึ้น|สรุป?
+!รู้<b>ลำดับสถานี</b> ก็เดาอาการได้
+=ap14
+1|Hypothalamus|@2
+Preoptic=ระบายความร้อน|แอร์|posterior คือสร้างความร้อน
+Lateral nucleus>หิว|กระตุ้น|
+VMN x>หิว|อิ่ม|
+SON · PVN>ADH · oxytocin|สร้าง|
+SCN=นาฬิกาชีวิต|จุดจำ|
+2|Reward กับ punishment|@3
+Nucleus accumbens>Reward|DA|medial forebrain bundle
+PAG · amygdala>Punishment|หนี กลัว|
+3|Hippocampus กับ amygdala|@4
+Hippocampus>ความจำใหม่|บันทึก|
+Amygdala>ความกลัว|กระตุ้น|
+Amygdala เสียสองข้าง>Klüver–Bucy|ไม่กลัว เอาของเข้าปาก|
+4|อารมณ์และ NT|@5
+NE · 5-HT ต่ำ>Depression|เกี่ยวข้องกับ|
+DA สูง>Schizophrenia|เกี่ยวข้องกับ|
+SSRI x>5-HT reuptake|ปิด|5-HT อยู่ใน synapse นานขึ้น
+~1 Hypothalamus คุมสิ่งพื้นฐานของร่างกาย|อะไรขับพฤติกรรม?
+~2 Reward กับ punishment|จำและกลัวอยู่ตรงไหน?
+~3 Hippocampus จำ amygdala กลัว|อารมณ์เสียสมดุลล่ะ?
+~4 เกี่ยวกับ NE, 5-HT และ DA|สรุป?
+!Limbic คือ<b>สมองที่อยากได้ อยากหนี และจำไว้</b>
+=ap15
+1|Receptor|@2
+Meissner · Pacinian=ปรับตัวเร็ว|rapidly adapting|สั่นและเปลี่ยน
+Merkel · Ruffini=ปรับตัวช้า|slowly adapting|กดค้างและรูปร่าง
+Free nerve ending=ปวด · อุณหภูมิ|รับ|
+2|สองเส้นทาง|@3
+Fine touch · proprioception>DCML|ขึ้นทาง|ข้ามที่ medulla
+Pain · temperature>Spinothalamic|ขึ้นทาง|ข้ามที่ spinal cord
+DCML>VPL thalamus|ส่งต่อ|
+Spinothalamic>VPL thalamus|ส่งต่อ|แล้วไป area 3,1,2
+3|กดความปวด|@5
+Aβ fiber>Substantia gelatinosa|กระตุ้น|ถูแล้วหายปวด
+Substantia gelatinosa x>สัญญาณปวด|gate control|
+PAG>5-HT · NE|descending|กระตุ้น enkephalin
+5-HT · NE x>สัญญาณปวด|กดจากบนลงล่าง|
+4|ชนิดความปวด|@6
+เนื้อเยื่อเสียหาย>Nociceptive pain|กระตุ้น receptor|
+เส้นประสาทเสียเอง>Neuropathic pain|เช่น เบาหวาน|
+Convergence>Referred pain|สมองบอกตำแหน่งผิด|
+~1 Receptor แต่ละตัวถนัดคนละอย่าง|ส่งขึ้นทางไหน?
+~2 DCML หรือ spinothalamic|ลดปวดได้อย่างไร?
+~3 Gate control และ PAG|ปวดมีกี่แบบ?
+~4 Nociceptive, neuropathic, referred|สรุป?
+!จำ<b>จุดที่ข้ามฝั่ง</b> แล้วหาตำแหน่ง lesion ได้
+=ap16
+1|Pyramidal tract|@1
+Motor cortex>Internal capsule|ส่งคำสั่ง|
+Internal capsule>Pyramid|ลงมา|ข้ามฝั่งราว 80%
+Pyramid>Spinal cord|corticospinal|
+2|ท่าทาง|@2
+Pontine reticular>Extensor|เร่ง|กล้ามเนื้อต้านแรงโน้มถ่วง
+Medullary reticular x>Extensor|เบรก|เมื่อสมองสั่ง
+3|Basal ganglia|@3
+Direct pathway · D₁>เคลื่อนไหว|go|
+Indirect pathway · D₂ x>เคลื่อนไหว|stop|
+Dopamine>Direct pathway · D₁|กระตุ้น|
+Dopamine x>Indirect pathway · D₂|ยับยั้ง|
+4|Parkinson กับ Huntington|@4
+DA ลดที่ substantia nigra>Parkinson|เคลื่อนไหวน้อย|สั่นตอนพัก แข็งเกร็ง
+Striatum เสีย>Huntington|เคลื่อนไหวเกิน|
+Levodopa x>Parkinson|เพิ่ม DA|
+5|Cerebellum|@5
+Climbing fiber>Purkinje cell|สอน|
+Purkinje cell x>Deep nucleus|GABA|
+Cerebellum เสีย>Ataxia · intention tremor|ไม่ประสาน|ไม่อัมพาต
+~1 คำสั่งลงจาก cortex แล้วข้ามที่ pyramid|ยืนได้อย่างไร?
+~2 Pontine เร่ง medullary เบรก|ใครเลือกท่า?
+~3 Basal ganglia เปิด go ปิด stop|ถ้า DA หมด?
+~4 เป็น Parkinson|ใครทำให้แม่น?
+~5 Cerebellum เทียบแล้วแก้|สรุป?
+!Cortex สั่ง · basal ganglia <b>เลือก</b> · cerebellum <b>แก้</b>
+=ap17
+1|เสียงเข้า cochlea|@1
+Ossicles>Cochlea|ขยายเสียง|รวมราว 22 เท่า
+Pitch สูง=ฐาน cochlea|base|เสียงต่ำที่ apex
+Endolymph=K⁺ สูง|จุดจำ|perilymph Na⁺ สูง
+2|Hair cell|@2
+Stereocilia เอน>K⁺ เข้า|เปิด channel|
+K⁺ เข้า>Ca²⁺ เข้า|depolarize|
+Ca²⁺ เข้า>Glutamate|หลั่งสู่ CN VIII|
+3|Hearing loss|@3
+Conductive=BC ดีกว่า AC|Rinne|Weber ไปข้างที่เสีย
+Sensorineural=Weber ไปข้างดี|จุดจำ|
+Aminoglycoside x>Hair cell|ทำลาย|sensorineural
+4|ทรงตัว|@4
+Otolith=เส้นตรง · ก้มเงย|รับ|utricle, saccule
+Semicircular canal=การหมุน|รับ|
+Vestibular nucleus>ตามองนิ่ง|VOR|Doll's eye ตรวจ brainstem
+~1 เสียงถูกขยายแล้วแยก pitch ใน cochlea|แปลงเป็นไฟฟ้าอย่างไร?
+~2 K⁺ เข้า hair cell|ถ้าเสียล่ะ?
+~3 Weber กับ Rinne บอกชนิด|หูทำอะไรอีก?
+~4 ทรงตัวและ VOR|สรุป?
+!หูชั้นในคือ<b>ขนที่เอน</b> ทั้งการได้ยินและการทรงตัว
+=ap18
+1|กลิ่น|@1
+Odorant>G-olf|จับ receptor|
+G-olf>cAMP|adenylyl cyclase|
+cAMP>Na⁺ · Ca²⁺ เข้า|เปิด channel|
+Cribriform plate แตก>Anosmia|เส้นประสาทขาด|
+2|รส|@2
+Sweet>cAMP / gustducin|กลไก|
+Salty · sour>ion channel|กลไก|
+Bitter>IP₃|Gq|umami ใช้ mGluR4
+CN VII · IX · X>Insula|ส่งรส|
+~1 กลิ่นใช้ cAMP เข้าสู่ limbic โดยตรง|รสเหมือนกันไหม?
+~2 แต่ละรสมีประตูต่างกัน แต่จบที่ Ca²⁺|สรุป?
+!กลิ่นและรส<b>เริ่มจากสารเคมีจับ receptor</b> เหมือนยา
+=ap19
+1|Aqueous humor|@1
+Ciliary body>Aqueous humor|สร้าง|
+Canal of Schlemm x>Aqueous humor|ระบายออก|อุดตันแล้วเป็นต้อหิน
+β-blocker x>Ciliary body|ลดการสร้าง|timolol
+2|Rod กับ cone|@2
+แสง>Hyperpolarization|cGMP ลด|ต่างจาก receptor อื่น
+Rod=ที่มืด|ไวแสง|
+Cone=สี · รายละเอียด|ที่สว่าง|
+3|ลานสายตา|@3
+Optic nerve เสีย>บอดตาข้างเดียว|หน้า chiasm|
+Optic chiasm เสีย>Bitemporal hemianopia|เนื้องอก pituitary|
+Optic tract เสีย>Homonymous hemianopia|หลัง chiasm|
+4|Light reflex|@4
+แสง>CN II|รับเข้า|
+CN II>Edinger–Westphal|ผ่าน pretectal|
+Edinger–Westphal>ม่านตาหด|CN III|ทั้งสองข้าง
+5|โรคตา|@5
+ขาด vitamin A>Night blindness|rod สร้าง rhodopsin ไม่ได้|
+Cataract=เลนส์ขุ่น|คือ|
+Myopia=ภาพตกหน้า retina|คือ|ใช้เลนส์เว้า
+~1 แสงผ่านตาที่มีน้ำเลี้ยงคงที่|รับแสงอย่างไร?
+~2 Rod กับ cone hyperpolarize|ส่งไปไหน?
+~3 ข้ามที่ chiasm แล้วไป area 17|ปรับอัตโนมัติอย่างไร?
+~4 Light reflex ผ่าน CN II และ III|ถ้าผิดปกติ?
+~5 ดูว่าเสียที่เลนส์ retina หรือโฟกัส|สรุป?
+!ถามว่าเสียที่<b>ทางเข้าแสง ตัวรับ หรือสายส่ง</b>
