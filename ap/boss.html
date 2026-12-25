@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <html lang="th">
 <head>
-<meta charset="utf-8">
+<meta charset="utf-8"><script src="lines-1.js?v=26120008"></script>
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>A&amp;P 01–09 · Boss Battle</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -74,12 +74,12 @@ button{font:inherit;color:inherit}
 canvas.cf{position:fixed;inset:0;pointer-events:none;z-index:40}
 @media (prefers-reduced-motion:reduce){*{animation-duration:.01ms!important;transition-duration:.01ms!important}}
 </style>
-<link rel="stylesheet" href="skin-dark-1.css?v=25122323">
+<link rel="stylesheet" href="skin-dark-1.css?v=26120008">
 </head>
 <body>
 <div class="flash" id="flash"></div>
 <div class="wrap">
-  <span class="ver">V.25 ธ.ค. 23:23</span>
+  <span class="ver">V.26 ธ.ค. 00:08</span>
   <div class="arena" id="arena">
     <div class="top"><div class="bn"><small id="bk">BOSS</small><span id="bname"></span></div><div class="hp" aria-label="HP บอส"><i id="hpi"></i><b id="hpb"></b></div></div>
     <div class="stagebox" id="sb"><svg class="boss" id="boss" viewBox="0 0 240 220" aria-hidden="true"></svg></div>
@@ -96,7 +96,7 @@ canvas.cf{position:fixed;inset:0;pointer-events:none;z-index:40}
 (function(){
 "use strict";
 const q=new URLSearchParams(location.search),CID=(q.get("c")||"c01").toLowerCase();
-const CHS={"c01": {"no": "01", "c": "#B0412D", "n": "Balance Breaker", "t": "ตัวป่วนที่ผลักทุกค่าออกจาก set point", "b": "drop", "f": ["c01-2.js?v=25122323", "c01-add2.js?v=25122323"]}, "c02": {"no": "02", "c": "#A85A1B", "n": "Organelle Ogre", "t": "ยักษ์ที่กลืน organelle ทั้งเซลล์", "b": "cell", "f": ["c02-2.js?v=25122323", "c02-add2.js?v=25122323"]}, "c03": {"no": "03", "c": "#86660F", "n": "Gate Golem", "t": "ผู้เฝ้าประตู membrane ไม่ยอมให้ใครผ่าน", "b": "golem", "f": ["c03-2.js?v=25122323", "c03-add2.js?v=25122323"]}, "c04": {"no": "04", "c": "#5A7A2A", "n": "Signal Hydra", "t": "หัวหนึ่งโดนบล็อก อีกหัวส่ง second messenger", "b": "hydra", "f": ["c04-2.js?v=25122323", "c04-add2.js?v=25122323"]}, "c05": {"no": "05", "c": "#327566", "n": "Nernst Phantom", "t": "ผีประจุลบ −70 mV", "b": "ghost", "f": ["c05-2.js?v=25122323", "c05-add2.js?v=25122323"]}, "c06": {"no": "06", "c": "#2B5A9A", "n": "Spike Dragon", "t": "พ่น spike แบบ all-or-none", "b": "flame", "f": ["c06-3.js?v=25122323", "c06-add2.js?v=25122323"]}, "c07": {"no": "07", "c": "#6748AE", "n": "Cleft Kraken", "t": "หมึกที่ซุ่มอยู่ใน synaptic cleft", "b": "kraken", "f": ["c07-2.js?v=25122323", "c07-add2.js?v=25122323"]}, "c08": {"no": "08", "c": "#894587", "n": "Cortex Colossus", "t": "สมองยักษ์ร้อยรอยหยัก", "b": "brain", "f": ["c08-2.js?v=25122323", "c08-add2.js?v=25122323"]}, "c09": {"no": "09", "c": "#A83A5E", "n": "Willis Warden", "t": "ผู้คุมวงเวียนหลอดเลือดสมอง", "b": "ring", "f": ["c09-2.js?v=25122323", "c09-add2.js?v=25122323"]}},CX=CHS[CID]||CHS["c01"],ACC={[CID]:CX.c};
+const CHS={"c01": {"no": "01", "c": "#B0412D", "n": "Balance Breaker", "t": "ตัวป่วนที่ผลักทุกค่าออกจาก set point", "b": "drop", "f": ["c01-2.js?v=26120008", "c01-add2.js?v=26120008"]}, "c02": {"no": "02", "c": "#A85A1B", "n": "Organelle Ogre", "t": "ยักษ์ที่กลืน organelle ทั้งเซลล์", "b": "cell", "f": ["c02-2.js?v=26120008", "c02-add2.js?v=26120008"]}, "c03": {"no": "03", "c": "#86660F", "n": "Gate Golem", "t": "ผู้เฝ้าประตู membrane ไม่ยอมให้ใครผ่าน", "b": "golem", "f": ["c03-2.js?v=26120008", "c03-add2.js?v=26120008"]}, "c04": {"no": "04", "c": "#5A7A2A", "n": "Signal Hydra", "t": "หัวหนึ่งโดนบล็อก อีกหัวส่ง second messenger", "b": "hydra", "f": ["c04-2.js?v=26120008", "c04-add2.js?v=26120008"]}, "c05": {"no": "05", "c": "#327566", "n": "Nernst Phantom", "t": "ผีประจุลบ −70 mV", "b": "ghost", "f": ["c05-2.js?v=26120008", "c05-add2.js?v=26120008"]}, "c06": {"no": "06", "c": "#2B5A9A", "n": "Spike Dragon", "t": "พ่น spike แบบ all-or-none", "b": "flame", "f": ["c06-3.js?v=26120008", "c06-add2.js?v=26120008"]}, "c07": {"no": "07", "c": "#6748AE", "n": "Cleft Kraken", "t": "หมึกที่ซุ่มอยู่ใน synaptic cleft", "b": "kraken", "f": ["c07-2.js?v=26120008", "c07-add2.js?v=26120008"]}, "c08": {"no": "08", "c": "#894587", "n": "Cortex Colossus", "t": "สมองยักษ์ร้อยรอยหยัก", "b": "brain", "f": ["c08-2.js?v=26120008", "c08-add2.js?v=26120008"]}, "c09": {"no": "09", "c": "#A83A5E", "n": "Willis Warden", "t": "ผู้คุมวงเวียนหลอดเลือดสมอง", "b": "ring", "f": ["c09-2.js?v=26120008", "c09-add2.js?v=26120008"]}},CX=CHS[CID]||CHS["c01"],ACC={[CID]:CX.c};
 document.documentElement.style.setProperty("--a",ACC[CID]||"#9A5B12");
 const $=id=>document.getElementById(id);
 const LS={get(k,d){try{const v=localStorage.getItem(k);return v==null?d:JSON.parse(v)}catch(e){return d}},set(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}}};
