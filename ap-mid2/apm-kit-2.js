@@ -3,7 +3,7 @@
 (function(){
 "use strict";
 const C=window.CH;if(!C)return;
-const VER="V.25 ธ.ค. 21:49";
+const VER="V.25 ธ.ค. 23:23";
 const $=(s,r)=>(r||document).querySelector(s),$$=(s,r)=>[...(r||document).querySelectorAll(s)];
 const ls={get(k){try{return localStorage.getItem(k)}catch(e){return null}},set(k,v){try{localStorage.setItem(k,v)}catch(e){}}};
 const esc=t=>String(t).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
@@ -116,9 +116,9 @@ function topOf(){const r=tv.getBoundingClientRect();if(r.top<0)scrollTo({top:scr
 function renderHome(){
   const nx=L.findIndex((_,i)=>!done[i]),any=Object.keys(done).length;
   $("#tMain").innerHTML=`<div class="player"><div class="phead"><span class="k">เริ่มที่นี่</span><h3>ติวเตอร์ ${C.title}</h3></div><div class="pbody">
-    <div class="tutorline"><div class="av" aria-hidden="true">✦</div><div class="bubble"><p>สวัสดีครับ ผมจะพาเรียน บท ${C.no} ทีละบทย่อย ผมจะซ่อนคำสำคัญไว้ให้นึกก่อนทุกจุด แล้วปิดท้ายด้วยการให้คุณเล่ากลับ${C.sub?` · หัวข้อ: ${C.sub}`:""}</p></div></div>
+    <div class="tutorline"><div class="av" aria-hidden="true">✦</div><div class="bubble"><p>ผมจะซ่อนคำสำคัญไว้ให้นึกก่อนทุกจุด แล้วปิดท้ายด้วยการให้คุณเล่ากลับครับ</p></div></div>
     <div class="row"><button class="btn pri" type="button" id="tStart">${nx<0?"ทบทวนตั้งแต่บทย่อยแรก":"เริ่ม "+(nx+1)+". "+L[nx].t} →</button>${any?`<button class="btn" type="button" id="tReset">ล้างความคืบหน้า</button>`:""}</div>
-    <div class="chcards">${L.map((l,i)=>`<button type="button" data-c="${i}"><span class="n">${i+1}</span><b>${l.t}${l.star&&l.star.length?" ⭐":""}</b><span class="small muted">${done[i]?"ผ่านแล้ว":esc(slideOf(l))}</span><span class="bar"><i style="width:${done[i]?100:0}%"></i></span></button>`).join("")}</div>
+    <div class="chcards">${L.map((l,i)=>`<button type="button" data-c="${i}"><span class="n">${i+1}</span><b>${l.t}${l.star&&l.star.length?" ⭐":""}</b><span class="small muted">${done[i]?"✓ ผ่านแล้ว":esc(slideOf(l))}</span></button>`).join("")}</div>
   </div></div>`;
   $("#tStart").onclick=()=>{cur=nx<0?0:nx;si=0;pi=0;ans={};ls.set(K+"les",cur);renderTutor();topOf();};
   const r=$("#tReset");if(r)r.onclick=()=>{done={};saveDone();renderTutor();};

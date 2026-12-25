@@ -136,3 +136,33 @@ html.embedded .hero .sub{padding-right:0}
 html body b.k{color:color-mix(in srgb,var(--sk) 80%,#000)!important}
 html body .xk .xk-nav #xkMapBtn,html body .xk .xk-bar .xk-mprog,html body .xk .xk-mk,html body .xk .xk-chrow span:last-child{font-family:"IBM Plex Sans Thai Looped",sans-serif;font-variant-numeric:tabular-nums}
 @media (max-width:560px){html body .an-ctl{gap:5px}html body .an-ctl .btn{padding:8px 9px;font-size:14px;gap:4px}}
+
+/* ===== รอบ 3 · ตัดส่วนซ้ำ (คำอธิบายสัญลักษณ์และสวิตช์ Motion ย้ายไปอยู่ใน วิธีเรียน / ตั้งค่า ของหน้าแรก) ===== */
+html.embedded .hero .keyline,html.embedded .hero .sub{display:none}
+html.embedded .hero{padding:0;min-height:24px}
+html.embedded .lab-h{display:none}
+/* หน้าแรก Tutor มีการ์ดบทย่อยครบอยู่แล้ว ไม่ต้องมีแถบชื่อซ้ำ */
+@media (max-width:860px){
+  html body .tlayout:has([data-k="home"][aria-current="true"]):has(.chcards button:nth-child(4)) aside.index{display:none}
+  html body .tlayout:has([data-k="home"][aria-current="true"]):has(.chcards button:nth-child(4)){display:block}
+  /* วิชาเคมี: การ์ดมีแค่ชื่อบท จึงแสดงรายชื่อบทย่อยเป็นรายการใต้การ์ดแทนแถบเลื่อนข้าง */
+  html body .tlayout:has([data-k="home"][aria-current="true"]):not(:has(.chcards button:nth-child(4))) .chcards{display:none}
+  html body .tlayout:has([data-k="home"][aria-current="true"]):not(:has(.chcards button:nth-child(4))) aside.index{order:2;flex-direction:column;align-items:stretch;overflow:visible;gap:8px;position:static}
+  html body .tlayout:has([data-k="home"][aria-current="true"]):not(:has(.chcards button:nth-child(4))) aside.index button{border-radius:16px;padding:12px 16px}
+  html body .tlayout:has([data-k="home"][aria-current="true"]):not(:has(.chcards button:nth-child(4))) aside.index .ti{white-space:normal}
+  html body .tlayout:has([data-k="home"][aria-current="true"]):not(:has(.chcards button:nth-child(4))) aside.index button[data-k="home"]{display:none}
+}
+html body .tlede{margin-bottom:10px}
+html body #tStart{white-space:normal;text-align:left;line-height:1.4}
+/* มือถือ: กล่องแนะนำหัวข้อเห็นใจความก่อน แตะเพื่อดูการเปรียบเทียบและเรื่องที่เชื่อมกัน */
+@media (max-width:640px){
+  html.embedded body .ix{cursor:pointer;position:relative}
+  html.embedded body .ix:not(.open)>div~div{display:none}
+  html.embedded body .ix:not(.open)::after{content:"ดูภาพเปรียบเทียบ และเรื่องที่เชื่อมกัน";display:block;padding:0 14px 10px;font-size:14px;font-weight:600;color:color-mix(in srgb,var(--sk) 84%,#000)}
+}
+@media (max-width:640px){
+  html body .chcards button:has(>.n){grid-template-columns:30px minmax(0,1fr);gap:1px 12px;padding:13px 16px;align-items:start}
+  html body .chcards button>.n{grid-row:1/span 3;font-size:20px;line-height:1.35}
+  html body .chcards button>:not(.n){grid-column:2}
+}
+html body .pbody:has(>.chcards){min-height:0}

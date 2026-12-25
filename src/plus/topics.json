@@ -1,0 +1,1236 @@
+{
+"ap": {
+"c01": {
+"lab": [
+"ดื่มน้ำแล้ว น้ำไปไหน",
+"Positive feedback: การคลอด",
+"Negative feedback ของ temperature",
+"คำนวณน้ำในร่างกาย",
+"แยก negative / positive feedback",
+"It all connected",
+"สรุปกันตาย"
+],
+"tut": [
+"1. Anatomy vs Physiology",
+"2. Organization of the body",
+"3. Body water compartments",
+"4. Homeostasis",
+"5. Feedback loop",
+"6. Negative feedback",
+"7. Positive feedback"
+]
+},
+"c02": {
+"lab": [
+"Protein ส่งออก: nucleus → ER → Golgi → นอก cell",
+"Lysosome ย่อยสิ่งแปลกปลอม",
+"แผนที่ cell",
+"Kinesin vs Dynein",
+"มีเยื่อหุ้มหรือไม่",
+"It all connected",
+"สรุปกันตาย"
+],
+"tut": [
+"1. Composition of the cell",
+"2. Cell membrane & membrane lipids",
+"3. Membrane proteins",
+"4. Nucleus & Ribosome",
+"5. Membranous organelles",
+"6. Cytoskeleton"
+]
+},
+"c03": {
+"lab": [
+"Na⁺/K⁺ ATPase ทีละรอบ",
+"ดูดซึม glucose ที่ลำไส้ (SGLT1)",
+"Tonicity กับ RBC",
+"กราฟ Km / Vmax และ inhibitor",
+"ผ่าน lipid bilayer ได้เองไหม",
+"Primary หรือ secondary active",
+"Osmolarity vs tonicity: RBC จะเป็นอย่างไร",
+"It all connected",
+"สรุปกันตาย"
+],
+"tut": [
+"1. Selective permeability",
+"2. Simple diffusion & Fick’s law",
+"3. Osmosis & tonicity",
+"4. Channels & transporters",
+"5. Active transport",
+"6. Endo-/exocytosis & transepithelial",
+"7. Kinetics: Km, Vmax & inhibitors",
+"8. Glucose transporters (GLUT)"
+]
+},
+"c04": {
+"lab": [
+"cAMP cascade: ขยายสัญญาณ",
+"Gq: IP₃ เปิดคลัง Ca²⁺",
+"G protein cycle",
+"ยาหรือ ligand นี้ใช้ receptor แบบไหน",
+"Ca²⁺ ไปไหน",
+"Enzyme-linked receptors 5 แบบ",
+"It all connected",
+"สรุปกันตาย"
+],
+"tut": [
+"1. Cell communication & ligands",
+"2. Receptor types & signal transduction",
+"3. Ligand-gated ion channels",
+"4. GPCR & G protein cycle",
+"5. cAMP & PKA",
+"6. IP₃, DAG & Ca²⁺",
+"7. Enzyme-linked receptors",
+"8. Nuclear receptors"
+]
+},
+"c05": {
+"lab": [
+"RMP เกิดขึ้นได้อย่างไร",
+"Nernst: ชักเย่อ 2 แรง",
+"Nernst calculator (37 °C)",
+"K⁺ นอก cell กับ RMP (GHK)",
+"ion เคลื่อนเข้าหรือออก (Eₘ = −84.6 mV)",
+"It all connected",
+"สรุปกันตาย"
+],
+"tut": [
+"1. Membrane potential คืออะไร",
+"2. Nernst equation",
+"3. หลาย ion: GHK & ทิศการเคลื่อนที่",
+"4. กลไกการเกิด RMP",
+"5. Donnan equilibrium",
+"6. Electrogenic pump & hyper/depolarization"
+]
+},
+"c06": {
+"lab": [
+"AP บนกราฟ คู่กับ channel",
+"AP วิ่งทางเดียวตาม axon",
+"กระตุ้น nerve",
+"5 ระยะของ channel",
+"Saltatory vs continuous conduction",
+"It all connected",
+"สรุปกันตาย"
+],
+"tut": [
+"1. Nervous tissue & neuron",
+"2. Action potential & stimuli",
+"3. กลไกการเกิด AP: Na⁺ & K⁺ channels",
+"4. Refractory period",
+"5. Propagation & conduction velocity",
+"6. Compound AP & fiber types",
+"7. Axonal transport, degeneration & regeneration"
+]
+},
+"c07": {
+"lab": [
+"Chemical synapse เคลื่อนไหวจริง",
+"NMJ: ACh กับ acetylcholinesterase",
+"Chemical synapse ทีละขั้น",
+"Summation ที่ axon hillock",
+"สาร/โรค กับตำแหน่งที่ออกฤทธิ์ที่ NMJ",
+"It all connected",
+"สรุปกันตาย"
+],
+"tut": [
+"1. Synapse: ชนิดและตำแหน่ง",
+"2. การถ่ายทอดสัญญาณด้วย neurotransmitter",
+"3. Ionotropic vs metabotropic & การหลั่ง",
+"4. PSP: EPSP, IPSP & summation",
+"5. PSP vs Action potential",
+"6. Synaptic inhibition & facilitation",
+"7. Neuromuscular junction (NMJ)"
+]
+},
+"c08": {
+"lab": [
+"Sensory → integrate → motor",
+"ไขว้ที่ pyramid: brain ซ้ายคุมร่างกายขวา",
+"Lateral view ของ brain",
+"Cranial nerve ออกจากส่วนใด",
+"Spinal cord segments",
+"Tracts ใน brainstem นำอะไร",
+"It all connected",
+"สรุปกันตาย"
+],
+"tut": [
+"1. Organization & nervous tissue",
+"2. Meninges",
+"3. Brain divisions & cerebrum",
+"4. Lobes & cortical areas",
+"5. Basal ganglia & basal forebrain",
+"6. Diencephalon",
+"7. Brainstem",
+"8. Cerebellum",
+"9. Spinal cord",
+"10. PNS: cranial nerves, spinal nerves & ganglia"
+]
+},
+"c09": {
+"lab": [
+"Circle of Willis เป็นทางสำรอง",
+"BBB: ใครผ่านเข้า brain ได้",
+"Cerebral autoregulation",
+"เส้นทางของ CSF",
+"ผ่าน BBB ด้วยวิธีใด",
+"It all connected",
+"สรุปกันตาย"
+],
+"tut": [
+"1. brain ต้องการเลือดแค่ไหน",
+"2. Arterial supply & Circle of Willis",
+"3. Venous drainage & intracranial hemorrhage",
+"4. Cerebral autoregulation",
+"5. Blood-brain barrier (BBB)",
+"6. Circumventricular organs (CVOs)",
+"7. Ventricles & CSF"
+]
+}
+},
+"ap-mid2": {
+"c10": {
+"lab": [
+"วงจรชีวิตของ NT 5 ขั้น",
+"Acetylcholine และ receptor",
+"Catecholamine · Adrenergic receptor · DA pathways",
+"5-HT · Histamine · Glutamate · GABA · Glycine · NO",
+"Sympathetic vs Parasympathetic",
+"ผลต่ออวัยวะ · Reflex · ยา",
+"It all connected",
+"สรุปกันตาย"
+],
+"tut": [
+"1. คุณสมบัติของสารสื่อประสาท · NT vs hormone",
+"2. วงจร NT: synthesis → storage → release → action → termination",
+"3. Acetylcholine · Muscarinic vs Nicotinic",
+"4. Catecholamine: DA · NE · E",
+"5. Serotonin · Histamine · Amino acids · Peptide · NO",
+"6. โครงสร้าง ANS: somatic vs autonomic · 2-neuron chain",
+"7. NT และ receptor ใน ANS · Adrenal medulla",
+"8. ผลต่ออวัยวะ · Autonomic reflex · ยาที่ปรับ ANS"
+]
+},
+"c11": {
+"lab": [
+"Reflex arc 5 ส่วน",
+"Muscle spindle vs Golgi tendon organ",
+"Stretch reflex · Reciprocal innervation",
+"Hyper/hyporeflexia · Clonus · Spinal shock",
+"Inverse stretch · Withdrawal · Crossed extensor",
+"UMN vs LMN · การตรวจ reflex ทางคลินิก",
+"It all connected",
+"สรุปกันตาย"
+],
+"tut": [
+"1. Reflex คืออะไร · Reflex arc",
+"2. α และ γ motor neuron · Interneuron · Renshaw cell",
+"3. Muscle spindle vs Golgi tendon organ",
+"4. Stretch reflex · Reciprocal innervation · γ coactivation",
+"5. Clinical stretch reflex · Clonus",
+"6. Golgi tendon reflex (inverse stretch)",
+"7. Withdrawal & Crossed extensor reflex",
+"8. Spinal shock · UMN vs LMN · การตรวจ reflex"
+]
+},
+"c12": {
+"lab": [
+"RAS และ nucleus ที่ปลุกสมอง",
+"EEG 4 คลื่น",
+"NREM vs REM · Sleep cycle",
+"สวิตช์หลับ-ตื่น",
+"Level of consciousness · Sleep disorders",
+"Epilepsy 4 แบบ",
+"It all connected",
+"สรุปกันตาย"
+],
+"tut": [
+"1. RAS: หน้าที่และองค์ประกอบ",
+"2. Nucleus ใน RAS และ NT",
+"3. EEG",
+"4. Consciousness · Attention",
+"5. Sleep: NREM vs REM",
+"6. กลไกหลับ-ตื่น · Circadian",
+"7. Level of consciousness · Sleep disorders",
+"8. Epilepsy"
+]
+},
+"c13": {
+"lab": [
+"แผนที่ Brodmann area",
+"สมองซีกซ้าย vs ขวา",
+"การเรียนรู้: conditioning · habituation",
+"ภาษาและ aphasia",
+"ความจำและ LTP",
+"It all connected",
+"สรุปกันตาย"
+],
+"tut": [
+"1. Cortex 6 ชั้น · Afferent/Efferent",
+"2. Somatosensory · Visual · Auditory area",
+"3. Motor area · Broca · Prefrontal · อื่น ๆ",
+"4. Left vs Right hemisphere",
+"5. Mechanism of learning",
+"6. ภาษา: ฟัง-พูด-อ่าน-เขียน · Aphasia",
+"7. Memory: ชนิดและกลไก",
+"8. Consolidation · Amnesia"
+]
+},
+"c14": {
+"lab": [
+"แผนที่ limbic system และ Papez circuit",
+"Nucleus ของ hypothalamus ทำอะไร",
+"Reward vs Punishment center",
+"Hippocampus · Amygdala · N. accumbens · Septum",
+"Emotion และ NT",
+"It all connected",
+"สรุปกันตาย"
+],
+"tut": [
+"1. Limbic system: หน้าที่และองค์ประกอบ",
+"2. Hypothalamus: CVS · temperature · water",
+"3. Hypothalamus: oxytocin · feeding · hormone · clock",
+"4. Behavior · Reward/Punishment center",
+"5. Hippocampus · Amygdala · N. accumbens · Septal area · Limbic cortex",
+"6. Emotion · NT กับพฤติกรรม"
+]
+},
+"c15": {
+"lab": [
+"4 ขั้นการรับความรู้สึก · Receptor potential",
+"Somatic receptor & fiber",
+"DCML vs Spinothalamic vs Spinocerebellar",
+"Crude touch · Temperature",
+"Pain mechanism 4 ขั้น",
+"Nociceptive · Neuropathic · Referred pain",
+"It all connected",
+"สรุปกันตาย"
+],
+"tut": [
+"1. Sensory processing 4 ขั้น · ชนิด receptor",
+"2. Receptor potential · Sensory threshold",
+"3. Sensory attributes: modality · intensity · location · duration",
+"4. Somatosensory pathway · Dermatome · Fiber",
+"5. Somatic receptors",
+"6. Fine touch · Proprioception · Crude touch · Temperature",
+"7. Pain sensation: mechanism",
+"8. Nociceptive vs Neuropathic · Referred pain · Head"
+]
+},
+"c16": {
+"lab": [
+"Pyramidal tract: เส้นทางคำสั่ง",
+"Posture: pontine vs medullary reticular",
+"Basal ganglia: direct vs indirect",
+"Parkinson vs Huntington · Damage",
+"Cerebellum: วงจรและ motor learning",
+"Cerebellar disorders",
+"It all connected",
+"สรุปกันตาย"
+],
+"tut": [
+"1. ภาพรวม motor system · Motor cortex",
+"2. Corticospinal · Corticobulbar · Rubrospinal",
+"3. Reticular & Vestibular nuclei · Posture · Pathology",
+"4. Extrapyramidal system · Basal ganglia",
+"5. Basal ganglia disorders: Parkinson · Huntington",
+"6. Cerebellum: หน้าที่ · input · output",
+"7. Cerebellar circuit · Motor learning · Disorders"
+]
+},
+"c17": {
+"lab": [
+"Cochlea และการนำเสียง",
+"Hair cell → Auditory pathway",
+"Tuning fork test · Hearing loss",
+"Vestibular apparatus",
+"VOR · Nystagmus · Vertigo",
+"It all connected",
+"สรุปกันตาย"
+],
+"tut": [
+"1. Cochlea: 3 ช่อง · perilymph vs endolymph",
+"2. การนำเสียง · Pitch",
+"3. Hair cell transduction · Auditory pathway",
+"4. Tuning fork test · Hearing loss",
+"5. Vestibular apparatus",
+"6. Vestibular pathway · VOR · Nystagmus · Disorders"
+]
+},
+"c18": {
+"lab": [
+"ระบบรับกลิ่น",
+"ระบบรับรส",
+"It all connected",
+"สรุปกันตาย"
+],
+"tut": [
+"1. Olfactory system: ส่วนประกอบ",
+"2. Olfactory transduction · Pathway · Anosmia",
+"3. Gustatory system: papilla · taste cell",
+"4. Taste transduction 5 รส · Pathway · Ageusia"
+]
+},
+"c19": {
+"lab": [
+"โครงสร้างตาและ aqueous humor",
+"Retina · Rod vs Cone",
+"Visual pathway · Visual field defect",
+"Visual reflexes",
+"โรคตา · Optical defects",
+"It all connected",
+"สรุปกันตาย"
+],
+"tut": [
+"1. โครงสร้างตา · Vascular layer",
+"2. Retina · Fovea · Optic disc",
+"3. Refractive media · Aqueous humor · Glaucoma",
+"4. Photoreceptor: Rod vs Cone",
+"5. Visual pathway · Visual field defect",
+"6. Visual acuity · Visual reflexes",
+"7. โรคตาและความผิดปกติของสายตา"
+]
+}
+},
+"ap-final1": {
+"c20": {
+"lab": [
+"Nervous vs Endocrine",
+"ต่อมไร้ท่อและการจัดกลุ่ม",
+"ชนิดของ hormone",
+"เก็บ หลั่ง ขนส่ง ทำลาย",
+"การกระตุ้นการหลั่งและ feedback",
+"กลไกการออกฤทธิ์",
+"ผลต่อ target organ",
+"Endocrine disorder",
+"It all connected",
+"สรุปกันตาย"
+],
+"tut": [
+"1. Nervous vs Endocrine system",
+"2. ต่อมไร้ท่อและการจัดกลุ่ม",
+"3. ชนิดของ hormone ตามโครงสร้างเคมี",
+"4. การเก็บ หลั่ง ขนส่ง และทำลาย",
+"5. การกระตุ้นการหลั่งและ feedback",
+"6. กลไกการออกฤทธิ์",
+"7. ผลต่อ target organ และความผิดปกติ"
+]
+},
+"c21": {
+"lab": [
+"Hypothalamus–pituitary unit",
+"โครงสร้าง pituitary",
+"Releasing/inhibiting hormones",
+"ACTH และ POMC",
+"TSH",
+"Gonadotropins",
+"GH และ IGF-1",
+"Prolactin",
+"ADH และ oxytocin",
+"It all connected",
+"สรุปกันตาย"
+],
+"tut": [
+"1. Hypothalamus–pituitary unit",
+"2. โครงสร้าง pituitary",
+"3. Releasing/inhibiting hormones",
+"4. ACTH และ TSH",
+"5. Gonadotropins (LH, FSH)",
+"6. Growth hormone และ IGF-1",
+"7. Prolactin",
+"8. Posterior pituitary: ADH และ oxytocin"
+]
+},
+"c22": {
+"lab": [
+"Follicle และ thyroid hormone",
+"การสร้าง T3/T4",
+"TSH action และ iodine",
+"การขนส่งและ TBG",
+"กลไกออกฤทธิ์และ deiodination",
+"การควบคุมการหลั่ง",
+"ผลทางสรีรวิทยา",
+"Thyroid dysfunction",
+"It all connected",
+"สรุปกันตาย"
+],
+"tut": [
+"1. โครงสร้างต่อม thyroid",
+"2. การสร้าง thyroid hormone 8 ขั้น",
+"3. TSH action และ iodine",
+"4. การขนส่ง T3/T4 และ TBG",
+"5. กลไกออกฤทธิ์และ deiodination",
+"6. การควบคุมการหลั่ง",
+"7. ผลทางสรีรวิทยา",
+"8. Thyroid dysfunction"
+]
+},
+"c23": {
+"lab": [
+"โครงสร้าง 4 ชั้น",
+"Catecholamines",
+"α/β receptor และผล",
+"Steroidogenesis",
+"Cortisol",
+"Aldosterone และ RAAS",
+"Androgen และความผิดปกติ",
+"It all connected",
+"สรุปกันตาย"
+],
+"tut": [
+"1. โครงสร้าง adrenal gland",
+"2. Catecholamines จาก medulla",
+"3. Adrenergic receptors และผลของ catecholamine",
+"4. Steroidogenesis",
+"5. Glucocorticoids: การหลั่งและการควบคุม",
+"6. Physiological actions ของ cortisol",
+"7. Aldosterone และ RAAS",
+"8. Adrenal androgen และความผิดปกติ"
+]
+},
+"c24": {
+"lab": [
+"Islet of Langerhans",
+"Blood glucose",
+"การหลั่ง insulin",
+"Incretin",
+"Insulin actions",
+"Glucagon และ fed vs fast",
+"Hypo/Hyperglycemia และ DM",
+"It all connected",
+"สรุปกันตาย"
+],
+"tut": [
+"1. Pancreatic islets",
+"2. Blood glucose และ glucose metabolism",
+"3. Insulin: โครงสร้างและการหลั่ง",
+"4. Incretin",
+"5. Insulin actions",
+"6. Glucagon และ somatostatin",
+"7. Hypoglycemia, hyperglycemia และ DM"
+]
+},
+"c25": {
+"lab": [
+"Calcium และ phosphate",
+"Bone remodeling และ PTH",
+"Calcitriol",
+"Calcitonin และโรค parathyroid",
+"Pineal, thymus, GI",
+"EPO, renin, ANP",
+"Eicosanoids",
+"It all connected",
+"สรุปกันตาย"
+],
+"tut": [
+"1. Calcium และ phosphate",
+"2. Bone remodeling และ PTH",
+"3. Calcitriol (active vitamin D)",
+"4. Calcitonin และความผิดปกติของ parathyroid",
+"5. Pineal, thymus และ GI hormones",
+"6. Kidney, heart, liver: EPO, renin, ANP",
+"7. Eicosanoids"
+]
+}
+},
+"ap-final2": {
+"c26": {
+"lab": [
+"หน้าที่และองค์ประกอบ",
+"Bone cells และ bone matrix",
+"Osteon · compact vs spongy",
+"ชนิดกระดูกและ long bone",
+"Intramembranous vs Endochondral",
+"การโตและการซ่อมกระดูกหัก",
+"Remodeling และ hormone",
+"It all connected",
+"สรุปกันตาย"
+],
+"tut": [
+"1. หน้าที่และองค์ประกอบของระบบโครงร่าง",
+"2. Bone tissue: bone cells และ bone matrix",
+"3. โครงสร้างระดับจุลภาค: compact vs spongy bone",
+"4. การจำแนกกระดูกและโครงสร้าง long bone",
+"5. Bone development: intramembranous vs endochondral",
+"6. Bone growth และ fracture repair",
+"7. Bone remodeling และผลของ hormone"
+]
+},
+"c27": {
+"lab": [
+"Cartilage 3 ชนิด",
+"Mobility และการจำแนก",
+"Fibrous joints",
+"Cartilaginous joints",
+"โครงสร้าง synovial joint",
+"Synovial joint 6 แบบ",
+"ข้อต่อสำคัญและ osteoarthritis",
+"It all connected",
+"สรุปกันตาย"
+],
+"tut": [
+"1. Cartilage 3 ชนิด",
+"2. Mobility vs stability และการจำแนกข้อต่อ",
+"3. Fibrous joints",
+"4. Cartilaginous joints",
+"5. Synovial joint: โครงสร้าง",
+"6. Synovial joint 6 แบบ",
+"7. ข้อต่อสำคัญในร่างกายและ osteoarthritis"
+]
+},
+"c28": {
+"lab": [
+"3 ชนิดกล้ามเนื้อ",
+"Anatomy และ sarcomere",
+"Triad · motor unit · NMJ",
+"Excitation ถึง relaxation",
+"Twitch → tetanus · length-tension",
+"พลังงาน · fiber types · fatigue",
+"ยาและความผิดปกติ",
+"Smooth muscle",
+"Cardiac muscle และตารางเทียบ",
+"It all connected",
+"สรุปกันตาย"
+],
+"tut": [
+"1. ชนิดและคุณลักษณะของกล้ามเนื้อ",
+"2. Skeletal muscle: anatomy และ sarcomere",
+"3. Sarcotubular system, motor unit และ NMJ",
+"4. Excitation → EC coupling → contraction → relaxation",
+"5. Mechanics: twitch, summation, tetanus และ length-tension",
+"6. Metabolism, fiber types และ fatigue",
+"7. ยาและความผิดปกติของกล้ามเนื้อลาย",
+"8. Smooth muscle",
+"9. Cardiac muscle และเปรียบเทียบ 3 ชนิด"
+]
+},
+"c29": {
+"lab": [
+"องค์ประกอบและหน้าที่",
+"Plasma protein และ solutes",
+"Hemopoiesis",
+"RBC และ hemoglobin",
+"Blood group",
+"White blood cells",
+"Immunity",
+"Vascular spasm และ platelet plug",
+"Coagulation cascade",
+"Fibrinolysis · anticoagulant · ยา · lab",
+"It all connected",
+"สรุปกันตาย"
+],
+"tut": [
+"1. องค์ประกอบและหน้าที่ของเลือด",
+"2. Plasma protein และ plasma solutes",
+"3. Hemopoiesis: แหล่งสร้างและการสร้างเม็ดเลือด",
+"4. RBC, hemoglobin และการทำลาย RBC",
+"5. Blood typing: ABO, Bombay และ Rh",
+"6. White blood cells 5 ชนิด",
+"7. Body defense และระบบภูมิคุ้มกัน",
+"8. Hemostasis: vascular spasm และ platelet plug",
+"9. Coagulation cascade",
+"10. Fibrinolysis, natural anticoagulants และยา"
+]
+}
+},
+"orchem": {
+"s01": {
+"lab": [
+"พื้นฐานเคมีอินทรีย์",
+"พันธะเคมี & EN",
+"Orbital & Hybridization",
+"สภาพขั้ว & แรงระหว่างโมเลกุล",
+"กรด–เบส",
+"สูตรโครงสร้าง & ชนิดของ C",
+"Formal charge",
+"สรุปกันตาย",
+"It all connected"
+],
+"tut": [
+"1.1 พื้นฐานเคมีอินทรีย์",
+"1.2 พันธะเคมี & EN",
+"1.3 Orbital & Hybridization",
+"1.4 สภาพขั้ว & แรงระหว่างโมเลกุล",
+"1.5 กรด–เบส",
+"1.6 สูตรโครงสร้าง & ชนิดของ C",
+"1.7 Formal charge"
+]
+},
+"s02": {
+"lab": [
+"การจำแนกสารอินทรีย์",
+"หมู่ฟังก์ชัน",
+"ชื่อสามัญ vs IUPAC",
+"กฎการตั้งชื่อ IUPAC",
+"Benzene & อนุพันธ์",
+"สรุปกันตาย",
+"It all connected"
+],
+"tut": [
+"2.1 การจำแนกสารอินทรีย์",
+"2.2 หมู่ฟังก์ชัน",
+"2.3 ชื่อสามัญ vs IUPAC",
+"2.4 กฎการตั้งชื่อ IUPAC",
+"2.5 Benzene & อนุพันธ์"
+]
+},
+"s03": {
+"lab": [
+"การแตกและสร้างพันธะ",
+"Intermediates & transition state",
+"ประเภทของปฏิกิริยา",
+"Nucleophile, electrophile & reagents",
+"กลไกปฏิกิริยา",
+"สรุปกันตาย",
+"It all connected"
+],
+"tut": [
+"3.1 การแตกและสร้างพันธะ",
+"3.2 Intermediates & transition state",
+"3.3 ประเภทของปฏิกิริยา",
+"3.4 Nucleophile, electrophile & reagents",
+"3.5 กลไกปฏิกิริยา"
+]
+},
+"s04": {
+"lab": [
+"โครงสร้าง & พันธะ",
+"Isomer & ชนิดของ C/H",
+"Conformation",
+"สมบัติกายภาพ",
+"ปฏิกิริยาของ alkane",
+"สรุปกันตาย",
+"It all connected"
+],
+"tut": [
+"4.1 โครงสร้าง & พันธะ",
+"4.2 Isomer & ชนิดของ C/H",
+"4.3 Conformation",
+"4.4 สมบัติกายภาพ",
+"4.5 ปฏิกิริยาของ alkane"
+]
+},
+"s05": {
+"lab": [
+"โครงสร้าง & พันธะ",
+"Cis–trans & ระบบ E,Z",
+"สมบัติกายภาพ",
+"Electrophilic addition",
+"Oxidation & radical addition",
+"สรุปกันตาย",
+"It all connected"
+],
+"tut": [
+"5.1 โครงสร้าง & พันธะ",
+"5.2 Cis–trans & ระบบ E,Z",
+"5.3 สมบัติกายภาพ",
+"5.4 Electrophilic addition",
+"5.5 Oxidation & radical addition"
+]
+},
+"s06": {
+"lab": [
+"โครงสร้าง & พันธะ",
+"สมบัติกายภาพ",
+"Addition: HX, H₂O, X₂",
+"Hydrogenation & oxidative cleavage",
+"ความเป็นกรด & acetylide",
+"สรุปกันตาย",
+"It all connected"
+],
+"tut": [
+"6.1 โครงสร้าง & พันธะ",
+"6.2 สมบัติกายภาพ",
+"6.3 Addition: HX, H₂O, X₂",
+"6.4 Hydrogenation & oxidative cleavage",
+"6.5 ความเป็นกรด & acetylide"
+]
+},
+"s07": {
+"lab": [
+"Aromaticity & Hückel’s rule",
+"การเรียกชื่อ benzene & อนุพันธ์",
+"พันธะ ความเสถียร & สมบัติกายภาพ",
+"Electrophilic aromatic substitution",
+"5 ปฏิกิริยาของ benzene",
+"ผลของหมู่แทนที่",
+"สรุปกันตาย",
+"It all connected"
+],
+"tut": [
+"7.1 Aromaticity & Hückel’s rule",
+"7.2 การเรียกชื่อ benzene & อนุพันธ์",
+"7.3 พันธะ ความเสถียร & สมบัติกายภาพ",
+"7.4 Electrophilic aromatic substitution",
+"7.5 5 ปฏิกิริยาของ benzene",
+"7.6 ผลของหมู่แทนที่"
+]
+},
+"s08": {
+"lab": [
+"เทียบ Alkane · Alkene · Alkyne",
+"Isomer & conformation",
+"ปฏิกิริยาของ alkane & alkene",
+"ปฏิกิริยาของ alkyne",
+"การแตก–สร้างพันธะ & intermediates",
+"ประเภทปฏิกิริยา & reagent",
+"การเขียนกลไกปฏิกิริยา",
+"สรุปกันตาย",
+"It all connected"
+],
+"tut": [
+"8.1 เทียบ Alkane · Alkene · Alkyne",
+"8.2 Isomer & conformation",
+"8.3 ปฏิกิริยาของ alkane & alkene",
+"8.4 ปฏิกิริยาของ alkyne",
+"8.5 การแตก–สร้างพันธะ & intermediates",
+"8.6 ประเภทปฏิกิริยา & reagent",
+"8.7 การเขียนกลไกปฏิกิริยา"
+]
+}
+},
+"orchem-final": {
+"s09": {
+"lab": [
+"Isomer: constitutional vs stereo",
+"Chirality & asymmetric carbon",
+"Perspective & Fischer projection",
+"R,S configuration (CIP)",
+"Optical activity & racemic mixture",
+"หลาย chirality center: diastereomer · epimer · meso",
+"สรุปกันตาย",
+"It all connected"
+],
+"tut": [
+"8.1 Isomer: constitutional vs stereo",
+"8.2 Chirality & asymmetric carbon",
+"8.3 Perspective & Fischer projection",
+"8.4 R,S configuration (CIP)",
+"8.5 Optical activity & racemic mixture",
+"8.6 หลาย chirality center: diastereomer · epimer · meso"
+]
+},
+"s10": {
+"lab": [
+"โครงสร้าง การเรียกชื่อ & สมบัติ",
+"SN2: แทนที่ขั้นตอนเดียว",
+"SN1 & ปัจจัยที่เลือกกลไก",
+"Elimination: E2 & E1",
+"SN หรือ E: ใครชนะ",
+"Grignard · Reduction · เตรียม R–X",
+"สรุปกันตาย",
+"It all connected"
+],
+"tut": [
+"9.1 โครงสร้าง การเรียกชื่อ & สมบัติ",
+"9.2 SN2: แทนที่ขั้นตอนเดียว",
+"9.3 SN1 & ปัจจัยที่เลือกกลไก",
+"9.4 Elimination: E2 & E1",
+"9.5 SN หรือ E: ใครชนะ",
+"9.6 Grignard · Reduction · เตรียม R–X"
+]
+},
+"s11": {
+"lab": [
+"โครงสร้าง ชนิด & การเรียกชื่อ",
+"สมบัติกายภาพ: พลังของ H-bond",
+"กรด–เบส: alcohol vs phenol",
+"Dehydration: alcohol → alkene",
+"Substitution · Lucas test · Esterification",
+"Oxidation: 1° · 2° · 3°",
+"Ethers",
+"สรุปกันตาย",
+"It all connected"
+],
+"tut": [
+"10.1 โครงสร้าง ชนิด & การเรียกชื่อ",
+"10.2 สมบัติกายภาพ: พลังของ H-bond",
+"10.3 กรด–เบส: alcohol vs phenol",
+"10.4 Dehydration: alcohol → alkene",
+"10.5 Substitution · Lucas test · Esterification",
+"10.6 Oxidation: 1° · 2° · 3°",
+"10.7 Ethers"
+]
+},
+"s12": {
+"lab": [
+"Carbonyl · การเรียกชื่อ & สมบัติ",
+"Nucleophilic addition: H₂O · ROH",
+"HCN · Hydride · Grignard · NaHSO₃",
+"Amine: imine · enamine · oxime",
+"Oxidation & Reduction: Tollens · Fehling · iodoform",
+"α-Hydrogen: keto–enol · haloform · aldol",
+"สรุปกันตาย",
+"It all connected"
+],
+"tut": [
+"11.1 Carbonyl · การเรียกชื่อ & สมบัติ",
+"11.2 Nucleophilic addition: H₂O · ROH",
+"11.3 HCN · Hydride · Grignard · NaHSO₃",
+"11.4 Amine: imine · enamine · oxime",
+"11.5 Oxidation & Reduction: Tollens · Fehling · iodoform",
+"11.6 α-Hydrogen: keto–enol · haloform · aldol"
+]
+},
+"s13": {
+"lab": [
+"ตระกูล acyl & การเรียกชื่อ",
+"Resonance & สมบัติกายภาพ",
+"ความเป็นกรด & ปฏิกิริยากรด–เบส",
+"Nucleophilic acyl substitution ของกรด",
+"Acid halide & anhydride: ตัวที่ว่องไวที่สุด",
+"Ester & Amide: saponification · reduction",
+"สรุปกันตาย",
+"It all connected"
+],
+"tut": [
+"12.1 ตระกูล acyl & การเรียกชื่อ",
+"12.2 Resonance & สมบัติกายภาพ",
+"12.3 ความเป็นกรด & ปฏิกิริยากรด–เบส",
+"12.4 Nucleophilic acyl substitution ของกรด",
+"12.5 Acid halide & anhydride: ตัวที่ว่องไวที่สุด",
+"12.6 Ester & Amide: saponification · reduction"
+]
+},
+"s14": {
+"lab": [
+"ชนิด & การเรียกชื่อ",
+"สมบัติกายภาพ: H-bond ที่อ่อนกว่า alcohol",
+"ความเป็นเบส & amine vs amide",
+"ปฏิกิริยา: กรด · alkylation · acylation · Hinsberg",
+"กรดไนตรัส (HNO₂) & diazonium",
+"สรุปกันตาย",
+"It all connected"
+],
+"tut": [
+"13.1 ชนิด & การเรียกชื่อ",
+"13.2 สมบัติกายภาพ: H-bond ที่อ่อนกว่า alcohol",
+"13.3 ความเป็นเบส & amine vs amide",
+"13.4 ปฏิกิริยา: กรด · alkylation · acylation · Hinsberg",
+"13.5 กรดไนตรัส (HNO₂) & diazonium"
+]
+}
+},
+"biochem": {
+"s01": {
+"lab": [
+"ชีวเคมีคืออะไร",
+"น้ำ & แรงยึดเหนี่ยว",
+"pH & ทฤษฎีกรด-เบส",
+"บัฟเฟอร์ (Buffer)",
+"ไอโซเมอร์ (Isomer)",
+"D/L · R/S · 3D",
+"สรุปกันตาย",
+"It all connected"
+],
+"tut": [
+"1.1 ชีวเคมีคืออะไร",
+"1.2 น้ำและแรงยึดเหนี่ยว",
+"2.1 pH และทฤษฎีกรด-เบส",
+"2.2 บัฟเฟอร์",
+"3.1 ประเภทของไอโซเมอร์",
+"3.2 D/L และ R/S"
+]
+},
+"s02": {
+"lab": [
+"คาร์โบไฮเดรตเบื้องต้น",
+"ไอโซเมอร์ของน้ำตาล",
+"อนุพันธ์ของน้ำตาล",
+"โอลิโก & ไดแซคคาไรด์",
+"โพลิแซคคาไรด์",
+"สมบัติ & การทดสอบ",
+"สรุปกันตาย",
+"It all connected"
+],
+"tut": [
+"1.1 คาร์โบไฮเดรตคืออะไร",
+"1.2 ไอโซเมอร์ของน้ำตาล",
+"2.1 อนุพันธ์ของน้ำตาล",
+"2.2 ไดแซคคาไรด์และ Reducing sugar",
+"3.1 โพลิแซคคาไรด์",
+"3.2 การทดสอบคาร์โบไฮเดรต"
+]
+},
+"s03": {
+"lab": [
+"ลิพิดเบื้องต้น",
+"กรดไขมัน (Fatty acid)",
+"ประเภทของลิพิด",
+"Glyceride · Phospho · Sphingo",
+"Steroid & Terpene",
+"ปฏิกิริยา · Lipoprotein · การทดสอบ",
+"สรุปกันตาย",
+"It all connected"
+],
+"tut": [
+"1.1 ลิพิดคืออะไร",
+"1.2 กรดไขมันและการนับ Δ/ω",
+"2.1 Glyceride และลิพิดของเยื่อหุ้มเซลล์",
+"2.2 Steroid และ Terpene",
+"3.1 ปฏิกิริยาของลิพิด",
+"3.2 Lipoprotein และการทดสอบ"
+]
+},
+"s04": {
+"lab": [
+"โครงสร้างกรดอะมิโน",
+"ประจุ · Zwitterion · pI",
+"ปฏิกิริยาทดสอบ",
+"เปปไทด์ & ประเภทโปรตีน",
+"โครงสร้างโปรตีน 4 ระดับ",
+"การเสียสภาพ & สมบัติเชิงหน้าที่",
+"สรุปกันตาย",
+"It all connected"
+],
+"tut": [
+"1.1 โครงสร้างและการจัดกลุ่มกรดอะมิโน",
+"1.2 ประจุ zwitterion และ pI",
+"1.3 ปฏิกิริยาทดสอบ",
+"2.1 เปปไทด์และประเภทโปรตีน",
+"2.2 โครงสร้างโปรตีน 4 ระดับ",
+"3.1 การเสียสภาพและการละลาย",
+"3.2 สมบัติเชิงหน้าที่และการวัดปริมาณ"
+]
+},
+"s05": {
+"lab": [
+"เอนไซม์เบื้องต้น",
+"การเรียกชื่อ & 6 Class",
+"จลนศาสตร์ (Kinetics)",
+"ปัจจัยต่อการทำงาน",
+"ตัวยับยั้ง (Inhibitor)",
+"การควบคุม & การใช้งาน",
+"Cofactor & Coenzyme",
+"สรุปกันตาย",
+"It all connected"
+],
+"tut": [
+"1.1 เอนไซม์ทำงานอย่างไร",
+"1.2 การเรียกชื่อและ 6 Class",
+"2.1 Michaelis-Menten",
+"2.2 ปัจจัยและหน่วยวัด",
+"3.1 ตัวยับยั้ง",
+"3.2 การควบคุมเอนไซม์",
+"4.1 Cofactor & Coenzyme"
+]
+}
+},
+"biochem-final": {
+"bf06": {
+"lab": [
+"องค์ประกอบ",
+"สมบัติเบส · น้ำตาล · ฟอสเฟต",
+"ความสำคัญของ nucleotide",
+"DNA",
+"RNA 3 ชนิด",
+"การตรวจสอบ · การแยก",
+"สรุปกันตาย",
+"It all connected"
+],
+"tut": [
+"Nucleic acid คืออะไร",
+"Purine vs Pyrimidine",
+"สมบัติเบสและน้ำตาล",
+"NTP และความสำคัญของ nucleotide",
+"Phosphodiester & B-DNA",
+"กฎ Chargaff และการจับคู่เบส",
+"สมบัติของ DNA",
+"RNA 3 ชนิด",
+"การตรวจสอบและการแยก"
+]
+},
+"bf07": {
+"lab": [
+"Central dogma",
+"DNA replication",
+"Mutation & repair",
+"Transcription",
+"Translation",
+"การควบคุมยีน",
+"Operon ⭐",
+"สรุปกันตาย",
+"It all connected"
+],
+"tut": [
+"Central dogma",
+"สิ่งที่ใช้สร้าง DNA",
+"DNA polymerase I, II, III",
+"ขั้นตอน replication",
+"Eukaryotic DNA polymerase",
+"Mutation",
+"Transcription",
+"Translation",
+"การอ่านรหัส",
+"การควบคุมยีน",
+"Operon",
+"lac operon",
+"trp operon"
+]
+},
+"bf08": {
+"lab": [
+"แหล่ง C & พลังงาน",
+"ผลผลิตจากอาหาร",
+"Catabolism vs Anabolism",
+"รูปแบบวิถี",
+"ปฏิกิริยาหลัก 6 แบบ",
+"การควบคุม",
+"ATP & ΔG",
+"สร้าง ATP 3 แบบ ⭐",
+"สรุปกันตาย",
+"It all connected"
+],
+"tut": [
+"Autotroph · Heterotroph · Phototroph · Chemotroph",
+"ผลผลิต 3 อย่างจากอาหาร",
+"Vitamin → coenzyme",
+"Catabolism vs Anabolism",
+"รูปแบบวิถี 4 แบบ",
+"ปฏิกิริยา 6 แบบ",
+"การควบคุม",
+"ATP & ΔG",
+"สร้าง ATP 3 แบบ"
+]
+},
+"bf09": {
+"lab": [
+"ภาพรวม & การย่อย",
+"Glycolysis",
+"ชะตาของ pyruvate",
+"Krebs cycle",
+"ETC & chemiosmosis",
+"สรุป ATP ⭐",
+"Pentose phosphate pathway",
+"Gluconeogenesis",
+"Glyoxylate cycle",
+"Photosynthesis",
+"Glycogen",
+"โรค",
+"สรุปกันตาย",
+"It all connected"
+],
+"tut": [
+"ภาพรวม & การย่อย",
+"Glycolysis 2 phases",
+"เอนไซม์ไม่ผันกลับ",
+"ชะตาของ pyruvate",
+"Krebs cycle",
+"ETC & chemiosmosis",
+"สรุป ATP",
+"PPP",
+"Gluconeogenesis",
+"Glyoxylate & photosynthesis",
+"Glycogen",
+"โรค"
+]
+},
+"bf11": {
+"lab": [
+"การย่อย & ขนส่ง",
+"Carnitine shuttle",
+"β-oxidation",
+"คำนวณ ATP ⭐",
+"Glyoxylate cycle",
+"FA synthesis",
+"Ketone bodies",
+"TAG · PL · Cholesterol",
+"การควบคุม",
+"โรค",
+"สรุปกันตาย",
+"It all connected"
+],
+"tut": [
+"การย่อยและขนส่ง",
+"Carnitine shuttle",
+"β-oxidation",
+"คำนวณ ATP",
+"Glyoxylate cycle",
+"FA synthesis",
+"Elongation & desaturation",
+"Ketone bodies",
+"TAG & cholesterol",
+"การควบคุม & โรค"
+]
+},
+"bf12": {
+"lab": [
+"บทบาท & การย่อย",
+"Deamination",
+"ขนส่ง NH₃",
+"Urea cycle ⭐",
+"การสลาย 5 กลุ่ม",
+"Glucogenic vs Ketogenic",
+"การสังเคราะห์",
+"สารชีวภาพ",
+"โรค",
+"สรุปกันตาย",
+"It all connected"
+],
+"tut": [
+"การย่อยโปรตีน",
+"Transamination",
+"Oxidative deamination",
+"ขนส่ง NH₃",
+"Urea cycle",
+"การสลาย 5 กลุ่ม",
+"Glucogenic vs Ketogenic",
+"การสังเคราะห์",
+"สารชีวภาพ",
+"โรค"
+]
+},
+"bf13": {
+"lab": [
+"ความสำคัญ & การย่อย",
+"สลาย purine",
+"สลาย pyrimidine",
+"Salvage vs de novo",
+"สังเคราะห์ purine",
+"สังเคราะห์ pyrimidine",
+"NDP · NTP · dNTP",
+"ยา ⭐",
+"โรค",
+"สรุปกันตาย",
+"It all connected"
+],
+"tut": [
+"ความสำคัญ & การย่อย",
+"สลาย purine",
+"สลาย pyrimidine",
+"Salvage vs de novo",
+"สังเคราะห์ purine",
+"สังเคราะห์ pyrimidine",
+"dNTP & folate",
+"ยา",
+"โรค"
+]
+},
+"bf14": {
+"lab": [
+"พื้นฐาน",
+"Carb · Fat · Protein",
+"วิตามินละลายน้ำ",
+"วิตามินละลายไขมัน",
+"เกลือแร่ & น้ำ",
+"พลังงาน ⭐",
+"ธงโภชนาการ & ฉลาก",
+"ภาวะโภชนาการ",
+"สรุปกันตาย",
+"It all connected"
+],
+"tut": [
+"พื้นฐาน",
+"Carb · fiber · GI",
+"ไขมันกับสุขภาพ",
+"โปรตีน",
+"วิตามินละลายน้ำ",
+"วิตามินละลายไขมัน",
+"เกลือแร่ & น้ำ",
+"คำนวณพลังงาน",
+"ธงโภชนาการ & ฉลาก",
+"ภาวะโภชนาการ"
+]
+}
+}
+}

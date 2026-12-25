@@ -1,12 +1,12 @@
 // Offline cache for Biochem 1–5. Bump VERSION on every change.
-const VERSION = "biochem-25122149";
+const VERSION = "biochem-25122323";
 const PREFIX = "biochem-";
-const FILES=["score-1.js", "skin-dark-1.css", "skin-page-1.css", "bc-icon-192.png", "bc-touch-180.png", "cog-data-1.js", "cog.html", "icon-512.png", "icon-maskable-512.png", "index.html", "learn/connect-data-1.js", "learn/hl-kit-3.js", "learn/kt-data-2.js", "learn/anim-data-1.js", "learn/mol3d-1.js", "learn/s01.html", "learn/s02.html", "learn/s03.html", "learn/s04.html", "learn/s05.html", "learn/xk2-bank-s01.js", "learn/xk2-bank-s02.js", "learn/xk2-bank-s03.js", "learn/xk2-bank-s04.js", "learn/xk2-bank-s05.js", "manifest.webmanifest", "map/p0.html", "map/p1.html", "map/p2.html", "map/p3.html", "map/p4.html", "map/p5.html", "map/theme.css", "maptab.html", "mind.html", "mm-data-1.js", "watch.html", "narr-1.js", "boss.html", "sim-data-1.js", "sim-kit-1.js", "sim.html", "skin-hub-f2-1.css", "skin-sim-1.css", "cine-4.js", "learn/anim-2.js", "learn/connect-2.js", "learn/exam-kit-9.js", "learn/kt-3.js", "recall-1.js", "recall-step-1.js","recall-bc-1.js", "review.html"];
+const FILES=["hub-plus-1.css", "hub-plus-1.js", "search-1.js", "score-1.js", "skin-dark-1.css", "skin-page-1.css", "bc-icon-192.png", "bc-touch-180.png", "cog-data-1.js", "cog.html", "icon-512.png", "icon-maskable-512.png", "index.html", "learn/connect-data-1.js", "learn/hl-kit-3.js", "learn/kt-data-2.js", "learn/anim-data-1.js", "learn/mol3d-1.js", "learn/s01.html", "learn/s02.html", "learn/s03.html", "learn/s04.html", "learn/s05.html", "learn/xk2-bank-s01.js", "learn/xk2-bank-s02.js", "learn/xk2-bank-s03.js", "learn/xk2-bank-s04.js", "learn/xk2-bank-s05.js", "manifest.webmanifest", "map/p0.html", "map/p1.html", "map/p2.html", "map/p3.html", "map/p4.html", "map/p5.html", "map/theme.css", "maptab.html", "mind.html", "mm-data-1.js", "watch.html", "narr-1.js", "boss.html", "sim-data-1.js", "sim-kit-1.js", "sim.html", "skin-hub-f2-1.css", "skin-sim-1.css", "cine-4.js", "learn/anim-2.js", "learn/connect-2.js", "learn/exam-kit-13.js", "learn/kt-3.js", "recall-1.js", "recall-step-1.js","recall-bc-1.js", "review.html"];
 self.addEventListener("install", e => {
   e.waitUntil(caches.open(VERSION).then(c => c.addAll(["./", ...FILES])).then(() => self.skipWaiting()));
 });
 self.addEventListener("activate", e => {
-  e.waitUntil(caches.keys().then(keys => Promise.all(keys.filter(k => k.startsWith(PREFIX) && k !== VERSION).map(k => caches.delete(k)))).then(() => self.clients.claim()));
+  e.waitUntil(caches.keys().then(keys => Promise.all(keys.filter(k => k.startsWith(PREFIX) && k!==VERSION&&!k.endsWith("voice")).map(k => caches.delete(k)))).then(() => self.clients.claim()));
 });
 self.addEventListener("fetch", e => {
   const req = e.request;
@@ -22,6 +22,6 @@ self.addEventListener("fetch", e => {
   }
   if (url.origin !== location.origin) return;
   e.respondWith(fetch(req).then(r => {
-    const copy = r.clone(); caches.open(VERSION).then(c => c.put(req, copy)); return r;
+    const copy = r.clone(); caches.open(/\/voice\//.test(req.url)?PREFIX+"voice":VERSION).then(c => c.put(req, copy)); return r;
   }).catch(() => caches.match(req, {ignoreSearch: true}).then(r => r || caches.match("index.html"))));
 });

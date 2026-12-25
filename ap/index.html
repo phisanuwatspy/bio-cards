@@ -173,11 +173,13 @@ main iframe[hidden]{display:none}
 @media (prefers-reduced-motion:reduce){*{animation-duration:.01ms!important;transition-duration:.01ms!important}}
 
 </style>
-<link rel="stylesheet" href="skin-hub-f2-1.css?v=25122149">
+<link rel="stylesheet" href="skin-hub-f2-1.css?v=25122323">
+<link rel="stylesheet" href="hub-plus-1.css?v=25122323">
+<script src="hub-plus-1.js?v=25122323"></script>
 </head>
 <body>
 <section id="home" hidden>
-  <header class="hero"><canvas id="fx" aria-hidden="true"></canvas><span class="ver">V.25 ธ.ค. 21:49</span>
+  <header class="hero"><canvas id="fx" aria-hidden="true"></canvas><span class="ver">V.25 ธ.ค. 23:23</span>
     <div class="hin">
       <div class="kick">Anatomy &amp; Physiology · 01–09</div>
       <h1>Cell · Signal · Potential · <em>Brain</em></h1>
@@ -187,9 +189,12 @@ main iframe[hidden]{display:none}
   </header>
   <div class="main">
     <div class="now"><button type="button" class="resume" id="resume"></button><button type="button" class="resume rev" id="rev"></button></div>
+    <div class="hp-tools" id="hpTools"></div>
+    <div class="panel hp-start" id="hpStart" hidden></div>
     <div class="sec-h"><h2>บทเรียน</h2><span id="cnt"></span></div>
     <div class="grid" id="grid"></div>
     <p class="tip">⭐ = มีจุดที่อาจารย์ใบ้ว่าออกสอบ</p>
+    <div class="panel" id="hpWeak" hidden></div>
     <div class="duo">
       <div class="panel"><h3>ภารกิจวันนี้<span id="qn"></span></h3><div class="quest" id="quest"></div></div>
       <div class="panel"><h3>เหรียญ<span id="bn"></span></h3><div class="badges" id="badges"></div></div>
@@ -204,6 +209,7 @@ main iframe[hidden]{display:none}
     <button type="button" class="chap" id="chapBtn" aria-haspopup="true" aria-expanded="false" aria-controls="menu"><span class="no" id="chapNo"></span><span class="nm" id="chapNm"></span><svg class="i car" viewBox="0 0 24 24" style="width:16px;height:16px"><path d="m6 9 6 6 6-6"/></svg></button>
     <span class="ovt" id="ovt" hidden>แผนที่รวม 9 บท</span>
     <span class="sp"></span>
+    <button type="button" class="ib hp-s" id="hpSearch" aria-label="ค้นหา" title="ค้นหา ( / )"><svg class="i" viewBox="0 0 24 24"><circle cx="11" cy="11" r="6.5"/><path d="m16 16 4.5 4.5"/></svg></button>
     <span class="xpchip" id="xpchip" title="เลเวลและ XP"></span>
     <nav class="tabs" id="tabs" role="tablist" aria-label="โหมด"><span class="ind" id="ind"></span></nav>
     <div class="menu" id="menu" role="menu" hidden></div>
@@ -244,7 +250,7 @@ const J=(k,d)=>{try{const v=ls.get(k);return v==null?d:JSON.parse(v)}catch(e){re
 const byId=id=>T.find(t=>t.id===id);
 const lastTab=id=>{let m=ls.get("app-tab-"+id);if(m==="mind")m="map";return TABS.some(t=>t[0]===m)?m:"watch"};
 const hist=id=>J("xk-"+id+"-hist",[]);
-const best=id=>{const h=hist(id);return h.length?Math.max(...h.map(x=>x.p)):null};
+const best=id=>{const h=hist(id).filter(x=>!x.x);return h.length?Math.max(...h.map(x=>x.p)):null};
 const seen=id=>J("app-seen-"+id,{});
 const ico=k=>'<svg class="i" viewBox="0 0 24 24" aria-hidden="true">'+IC[k]+'</svg>';
 const home=$("home"),study=$("study"),stage=$("stage"),loading=$("loading"),chapBtn=$("chapBtn"),menu=$("menu"),scrim=$("scrim"),tabsEl=$("tabs"),ind=$("ind");
@@ -255,7 +261,7 @@ const today=new Date(),DK=today.getFullYear()+"-"+(today.getMonth()+1)+"-"+today
 (function(){const d=J("anp-days",[]);if(!d.includes(DK)){d.push(DK);ls.set("anp-days",JSON.stringify(d.slice(-120)));}})();
 function streak(){const d=new Set(J("anp-days",[]));let n=0;const x=new Date();for(;;){const k=x.getFullYear()+"-"+(x.getMonth()+1)+"-"+x.getDate();if(d.has(k)){n++;x.setDate(x.getDate()-1);}else break;}return n;}
 function game(){let xp=0,exams=0,perfect=false,ticks=0,tutor=0,modes=0,allModes=false,examToday=false;
-  T.forEach(t=>{const h=hist(t.id);exams+=h.length;h.forEach(a=>{xp+=Math.round((a.p||0)/2);if(a.p===100)perfect=true;if(String(a.d||"").startsWith(DM))examToday=true;});
+  T.forEach(t=>{const h=hist(t.id);exams+=h.length;h.forEach(a=>{xp+=Math.round((a.p||0)/(a.x?10:2));if(a.p===100&&!a.x)perfect=true;if(String(a.d||"").startsWith(DM))examToday=true;});
     const k=Object.keys(J("bio-kt3-ap-kt3-"+t.id,{})||{}).length;ticks+=k;xp+=k*2;
     const dn=Object.keys(J("ap-"+t.id+"-done",{})||{}).length;tutor+=dn;xp+=dn*15;
     const s=seen(t.id);const n=TABS.filter(x=>s[x[0]]).length;modes+=n;xp+=n*10;if(n===TABS.length)allModes=true;});
@@ -269,14 +275,15 @@ function renderGame(){const g=game();const f=(g.xp-g.lo)/(g.hi-g.lo);
   $("stats").innerHTML=`<div class="lvl"><svg viewBox="0 0 64 64"><circle cx="32" cy="32" r="27" fill="none" stroke="rgba(255,255,255,.15)" stroke-width="6"/><circle cx="32" cy="32" r="27" fill="none" stroke="#FFCF4A" stroke-width="6" stroke-linecap="round" stroke-dasharray="169.6" stroke-dashoffset="${(169.6*(1-f)).toFixed(1)}"/></svg><b>${g.lv}</b><small>LEVEL</small></div>
    <div class="xpt"><b>${TITLE(g.lv)}</b><span>${g.xp} XP · อีก ${g.hi-g.xp} XP ถึงเลเวล ${g.lv+1}</span><div class="xpbar"><i style="width:${(f*100).toFixed(1)}%"></i></div></div>
    <div class="streak"><b>🔥 ${g.st}</b><span>วันติดกัน</span></div>`;
-  const Q=[[g.examToday,"ทำข้อสอบในแท็บ สอบ 1 ชุด","+ตามคะแนน"],[g.simToday,"ทำภารกิจใน Sim สำเร็จ 1 อย่าง","+25"],[g.bossToday,"สู้ Boss 1 ครั้ง","+40 ขึ้นไป"]];
+  const Q=[[g.examToday,"ทำข้อสอบ 1 ชุด","ตามคะแนน"],[g.simToday,"ทำภารกิจใน Sim สำเร็จ 1 อย่าง","+25"],[g.bossToday,"สู้ Boss 1 ครั้ง","+40 ขึ้นไป"]];
   const rs=rcStat();Q.unshift([rs.due===0&&rs.today>0,rs.due?"ทบทวนข้อที่เคยพลาด "+rs.due+" ข้อ":"ตอบคำถามดึงความจำในแท็บไหนก็ได้","+2 ขึ้นไป"]);
-  $("quest").innerHTML=Q.map(([d,t,x])=>`<div class="qrow ${d?"done":""}"><i>${d?"✓":""}</i><span>${t}</span><small>${x} XP</small></div>`).join("")+(Q.every(x=>x[0])?'<div class="qrow done"><i>★</i><span>ครบ 4 ภารกิจวันนี้! พรุ่งนี้มาต่อ streak</span></div>':"");
+  $("quest").innerHTML=Q.map(([d,t,x],i)=>`<button type="button" data-q="${i}" class="qrow ${d?"done":""}"><i>${d?"✓":""}</i><span>${t}</span><small>${x==="ตามคะแนน"?"XP ตามคะแนน":x+" XP"}</small></button>`).join("")+(Q.every(x=>x[0])?'<div class="qrow done"><i>★</i><span>ครบ 4 ภารกิจวันนี้! พรุ่งนี้มาต่อ streak</span></div>':"");
   const BD=[["📝","First Exam","ทำข้อสอบครั้งแรก",g.exams>0],["⚔️","Boss Slayer","ชนะบอส 1 ตัว",g.wins>=1],["👑","Final Boss","ชนะบอสครบ 9",g.wins>=9],["🧪","Sim Scientist","ภารกิจ Sim 6 อย่าง",g.missions>=6],["📌","Cram Master","ติ๊กสรุปกันตาย 100 ข้อ",g.ticks>=100],["🔥","On Fire","เข้าเรียน 3 วันติด",g.st>=3],["🧭","Explorer","เปิดครบ 7 โหมดในบทเดียว",g.allModes],["💯","Perfect","ได้ 100% ในข้อสอบ",g.perfect]];
   $("badges").innerHTML=BD.map(([e,n,d,on])=>`<div class="bdg ${on?"on":""}" title="${d}"><span class="e">${e}</span><b>${n}</b><span>${d}</span></div>`).join("");
   $("qn").textContent=Q.filter(x=>x[0]).length+" / "+Q.length;$("bn").textContent=BD.filter(x=>x[3]).length+" / "+BD.length;
   $("xpchip").innerHTML=`<b>${g.lv}</b>${g.xp} XP`;
   const prev=+(ls.get("anp-lastlv")||0);if(prev&&g.lv>prev)levelUp(g.lv);ls.set("anp-lastlv",String(g.lv));
+  HP.tick();
   return g;}
 function levelUp(lv){const d=document.createElement("div");d.className="lvup";d.innerHTML=`<div><small style="letter-spacing:.2em;color:#FFCF4A">LEVEL UP</small><b>${lv}</b><p style="margin:6px 0 0">${TITLE(lv)}</p></div>`;d.onclick=()=>d.remove();document.body.appendChild(d);setTimeout(()=>d.remove(),2600);}
 window.__xpRefresh=()=>{try{renderGame()}catch(e){}};
@@ -304,35 +311,25 @@ function renderHome(){
   renderGame();
   const g=$("grid");g.innerHTML="";
   T.forEach((t,k)=>{
-    const b=best(t.id),s=seen(t.id),n=TABS.filter(x=>s[x[0]]).length,bo=J("anp-boss-"+t.id,{}),ms=Object.keys(J("anp-sim-"+t.id,{})).length;
     const el=document.createElement("button");el.type="button";el.className="card";el.style.setProperty("--c","var("+t.c+")");el.style.setProperty("--k",k);
-    el.title='เปิดแล้ว '+n+'/'+TABS.length+' โหมด';
-    el.innerHTML='<span class="ring" style="--p:'+Math.round(n/TABS.length*100)+'"><i aria-hidden="true">'+t.e+'</i></span>'+
+    el.innerHTML='<span class="ring" style="--p:'+HP.pct(t.id)+'"><i aria-hidden="true">'+t.e+'</i></span>'+
       '<span class="tx"><span class="k">บท '+t.no+'</span><b class="t">'+t.sh+(t.st?'\u00a0⭐':'')+'</b><span class="th">'+t.th+'</span>'+
-      (n||b!=null||bo.stars?'<span class="meta"><span>'+(b!=null?'สอบ <b>'+b+'%</b>':'ยังไม่สอบ')+'</span><span>Boss <span class="st">'+("★".repeat(bo.stars||0)+"☆".repeat(3-(bo.stars||0)))+'</span></span>'+(ms?'<span>Sim <b>'+ms+'</b></span>':'')+'</span>':'')+'</span>'+CHV;
-    el.onclick=()=>go(t.id,lastTab(t.id));
+      HP.meta(t.id)+'</span>'+CHV;
+    el.onclick=()=>HP.open(t.id);
     tilt(el);g.appendChild(el);
   });
   const m=document.createElement("button");m.type="button";m.className="card map";m.style.setProperty("--k",T.length);
   m.innerHTML='<span class="ring"><i>'+ico("map")+'</i></span><span class="tx"><b class="t">แผนที่รวม 9 บท</b><span class="th">เห็นเส้นเชื่อมข้ามบททั้งหมด · TPAT1</span></span>'+CHV;
   m.onclick=()=>{location.hash="overview";};tilt(m);
   g.appendChild(m);
-  let last=null;try{last=JSON.parse(ls.get("app-last")||"null")}catch(e){}
-  const r=$("resume");
-  if(last&&byId(last.id)){
-    const t=byId(last.id),tb=TABS.find(x=>x[0]===last.tab)||TABS[0];
-    r.hidden=false;r.style.setProperty("--c","var("+t.c+")");
-    r.innerHTML='<span class="no">'+t.no+'</span><span class="tx"><small>เรียนต่อจากครั้งก่อน</small><b>'+t.sh+' · '+tb[1]+'</b></span><span class="go"><svg class="i" viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span>';
-    r.onclick=()=>go(t.id,tb[0]);
-  }else{const t=T[0];r.hidden=false;r.style.setProperty("--c","var("+t.c+")");
-    r.innerHTML='<span class="no">'+t.no+'</span><span class="tx"><small>เริ่มที่บทแรก</small><b>'+t.sh+'</b></span><span class="go"><svg class="i" viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span>';r.onclick=()=>go(t.id,TABS[0][0]);}
-  $("cnt").textContent="เริ่มแล้ว "+T.filter(t=>TABS.some(x=>seen(t.id)[x[0]])).length+" / "+T.length+" บท";
-  revCard();
+  HP.resume();
+  $("cnt").textContent="เริ่มแล้ว "+T.filter(t=>HP.started(t.id)).length+" / "+T.length+" บท";
+  revCard();HP.home();
   heroFx();
 }
 /* ข้อที่เคยพลาดจากทุกแท็บ (recall-1.js เก็บไว้ที่ anp-rc) */
 function rcStat(){const d=new Date(),t=Math.floor((d.getTime()-d.getTimezoneOffset()*6e4)/864e5),v=Object.values(J("anp-rc",{})||{}),y=J("anp-rcday",{})||{};return {all:v.length,due:v.filter(x=>x.due<=t).length,next:v.length?Math.min(...v.map(x=>x.due))-t:0,today:y.d===t?y.n:0};}
-function revCard(){const s=rcStat(),b=$("rev");b.innerHTML='<span class="no">'+s.due+'</span><span class="tx"><small>ทบทวนวันนี้</small><b>'+(s.due?s.due+' ข้อที่เคยพลาด กลับมาถามใหม่':s.all?'ไม่มีข้อค้าง · ชุดถัดไปอีก '+Math.max(1,s.next)+' วัน':'ข้อที่พลาดจะมารอที่นี่')+'</b></span><span class="go"><svg class="i" viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span>';b.onclick=()=>{location.hash="review";};}
+function revCard(){const s=rcStat(),b=$("rev");b.hidden=!s.all;b.innerHTML='<span class="no">'+(s.due||'✓')+'</span><span class="tx"><small>ทบทวนวันนี้</small><b>'+(s.due?s.due+' ข้อที่เคยพลาด กลับมาถามใหม่':s.all?'ไม่มีข้อค้าง · ชุดถัดไปอีก '+Math.max(1,s.next)+' วัน':'ข้อที่พลาดจะมารอที่นี่')+'</b></span><span class="go"><svg class="i" viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span>';b.onclick=()=>{location.hash="review";};}
 function tilt(el){if(matchMedia("(hover:none)").matches||matchMedia("(prefers-reduced-motion: reduce)").matches)return;
   el.addEventListener("pointermove",e=>{const r=el.getBoundingClientRect(),x=(e.clientX-r.left)/r.width-.5,y=(e.clientY-r.top)/r.height-.5;el.style.transform=`perspective(700px) rotateY(${x*8}deg) rotateX(${-y*8}deg) translateY(-3px)`;});
   el.addEventListener("pointerleave",()=>{el.style.transform="";});}
@@ -370,12 +367,12 @@ let cur=null,tab=null,frames={},examLock=false;
 const MODE={};T.forEach(t=>MODE[t.id]={sel:".modebar button[data-mode-go]",m:e=>e.dataset.modeGo});
 const kind=k=>LEARN[k]?"learn":k;
 const FILE=id=>id+"-x13.html";
-function srcFor(k,t){return k==="learn"?FILE(t.id)+"?v=25122149":k==="watch"?"watch.html?v=25122149&lec="+t.lec:k==="sim"?"sim.html?v=25122149&c="+t.id:k==="boss"?"boss.html?v=25122149&c="+t.id:"maptab.html?v=25122149&c="+t.id+"&lec="+t.lec;}
+function srcFor(k,t){return k==="learn"?FILE(t.id)+"?v=25122323":k==="watch"?"watch.html?v=25122323&lec="+t.lec:k==="sim"?"sim.html?v=25122323&c="+t.id:k==="boss"?"boss.html?v=25122323&c="+t.id:"maptab.html?v=25122323&c="+t.id+"&lec="+t.lec;}
 function frame(k){
   if(frames[k])return frames[k];
   const t=byId(cur),f=document.createElement("iframe");
   f.title=t.sh+" · "+k;f.className="ld";f.setAttribute("allow","fullscreen; clipboard-write; autoplay");f.setAttribute("allowfullscreen","");
-  f.addEventListener("load",()=>{f.classList.remove("ld");if(frames[kind(tab)]===f)loading.hidden=true;if(k==="learn")wireLearn(f);});
+  f.addEventListener("load",()=>{f.classList.remove("ld");if(frames[kind(tab)]===f)loading.hidden=true;if(k==="learn")wireLearn(f);HP.frame(k,f,t.id);});
   f.src=srcFor(k,t);stage.appendChild(f);frames[k]=f;return f;
 }
 function dropFrames(){Object.values(frames).forEach(f=>f.remove());frames={};examLock=false;}
@@ -398,9 +395,10 @@ function sync(){
   if(pendingMode&&active===pendingMode)pendingMode=null;
   if(pendingMode&&LEARN[pendingMode]&&d&&!lk&&active&&active!==pendingMode)setTimeout(applyPending,120);
   if(active&&LEARN[tab]&&!pendingMode&&active!==tab){tab=active;paintTabs();remember();}
-  const was=examLock;examLock=lk&&LEARN[tab];
+  if(!pendingMode)HP.sync(d,cur,tab);
+  const was=examLock;examLock=lk&&LEARN[tab];if(examLock&&!was)HP.closeNext();
   tabBtns.forEach(b=>{b.disabled=examLock&&b.dataset.t!==tab;b.title=examLock&&b.dataset.t!==tab?"กำลังสอบ ส่งคำตอบก่อนจึงสลับได้":b.title;});
-  $("homeBtn").disabled=examLock;chapBtn.disabled=examLock;
+  $("homeBtn").disabled=$("hpSearch").disabled=examLock;chapBtn.disabled=examLock;
   if(was&&!examLock)renderGame();
 }
 function remember(){
@@ -442,7 +440,7 @@ function showOverview(){
   document.title="แผนที่รวม 9 บท · A&P 01–09";
 }
 function showReview(){showOverview();$("ovt").textContent="ทบทวนวันนี้";const f=frames.over;f.title="ทบทวนวันนี้";f.src="review.html?v=1";document.title="ทบทวนวันนี้ · A&P 01–09";}
-function showHome(){dropFrames();cur=null;tab=null;study.hidden=true;home.hidden=false;renderHome();document.title="A&P 01–09 · เรียนครบในที่เดียว";}
+function showHome(){HP.closeNext();dropFrames();cur=null;tab=null;study.hidden=true;home.hidden=false;renderHome();document.title="A&P 01–09 · เรียนครบในที่เดียว";}
 window.__mind=i=>{if(!T[i])return;ls.set("ap-map-sub","mind");if(cur===T[i].id&&frames.map){try{frames.map.contentWindow.__setSub("mind")}catch(e){}setTab("map");}else go(T[i].id,"map");};
 window.__show=i=>{if(i==null)location.hash="home";else if(T[i])go(T[i].id,"watch");};
 
@@ -464,6 +462,9 @@ function route(){
   booted=true;
 }
 addEventListener("hashchange",route);
+HP.init({v:"25122323",app:"ap",pre:"anp-",T,TABS,J,ls,best,seen,go,toast,last:"app-last",rc:rcStat,n:{"c01":[7,7],"c02":[7,6],"c03":[9,8],"c04":[8,8],"c05":[7,6],"c06":[7,7],"c07":[7,7],"c08":[8,10],"c09":[7,7]},eg:"Na⁺ channel",sym:[["สไลด์ 12","เลขหน้าในไฟล์สไลด์ของบทนั้น"],["⭐","จุดที่สไลด์หรืออาจารย์เน้นไว้"]],motion:true,
+  xk:id=>"xk-"+id+"-",tdone:id=>Object.keys(J("ap-"+id+"-done",{})||{}).length,boss:id=>J("anp-boss-"+id,{})||{},sim:id=>Object.keys(J("anp-sim-"+id,{})||{}).length,
+  cur:()=>cur,frames:()=>frames,locked:()=>examLock,closeMenu:()=>openMenu(false),refresh:()=>{if(home.hidden)renderGame();else renderHome();}});
 route();
 })();
 </script>

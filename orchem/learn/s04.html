@@ -496,7 +496,7 @@ a.slide{text-decoration:underline;text-decoration-style:dotted;text-underline-of
 </style>
 <script>window.RC_CH="s04"</script><script src="../recall-1.js"></script><script src="../recall-step-1.js"></script><script src="../recall-oc-1.js"></script>
 <script src="anx-2.js"></script><script src="anx-s04.js"></script><script src="kt-data-2.js"></script><script src="kt-4.js"></script><script src="connect-data-1.js"></script><script src="connect-2.js"></script>
-<link rel="stylesheet" href="../skin-page-1.css?v=25122149">
+<link rel="stylesheet" href="../skin-page-1.css?v=25122323">
 </head>
 <body>
 <div class="wrap">
@@ -791,7 +791,7 @@ function renderTutor(){
 function renderHome(){
   const nx=L.findIndex(l=>!prog.done[l.k]);
   $("#tMain").innerHTML=`<div class="player"><div class="phead"><span class="k">เริ่มที่นี่</span><h3>ติวเตอร์ ${esc(D.th)}</h3></div><div class="pbody">
-    <div class="tutorline"><div class="av" aria-hidden="true">✦</div><div class="bubble"><p>สวัสดีครับ ผมจะพาเรียนบทที่ ${D.n} ทีละหัวข้อ ซ่อนคำสำคัญไว้ให้นึกก่อนทุกจุด ตอบผิดครั้งแรกจะมีคำใบ้ แล้วปิดท้ายด้วยการให้คุณเล่ากลับ</p></div></div>
+    <div class="tutorline"><div class="av" aria-hidden="true">✦</div><div class="bubble"><p>ผมจะซ่อนคำสำคัญไว้ให้นึกก่อนทุกจุด แล้วปิดท้ายด้วยการให้คุณเล่ากลับครับ</p></div></div>
     
     <div class="row"><button class="btn pri" type="button" id="tStart">${nx<0?"ทบทวนตั้งแต่บทแรก":"เริ่ม "+L[nx].k+" "+esc(L[nx].title)} →</button>${Object.keys(prog.done).length?`<button class="btn" type="button" id="tReset">ล้างความคืบหน้า</button>`:""}</div>
     <div class="chcards">${CH.map((c,ci)=>{const n=L.filter(l=>l.c===ci).length,d=doneCount(ci);return `<button type="button" data-c="${ci}"><span class="n">${ci+1}</span><b>${esc(c)}</b><span class="small muted">${d}/${n} บท</span><span class="bar"><i style="width:${d/n*100}%"></i></span></button>`;}).join("")}</div>
@@ -844,7 +844,7 @@ window.M12.renderTutor=()=>{renderTutor();fabVis();};
 })();
 </script>
 <style id="hub-embed">html.embedded .modebar{display:none!important}html.embedded .tabs:has(#labNav[hidden]){display:none}html.embedded aside.index{top:calc(env(safe-area-inset-top,0px) + 12px);max-height:calc(100vh - 24px)}</style>
-<script src="xk2-bank-s04.js?v=25122149"></script><script src="exam-kit-12.js"></script>
+<script src="xk2-bank-s04.js?v=25122323"></script><script src="exam-kit-13.js?v=25122323"></script>
 <script>(function(){function go(){if(!window.XK||!window.XK_BANK)return;XK.mount({host:"#examView",id:"s04",title:"Alkanes & Cycloalkanes",bank:window.XK_BANK,accent:"#5F7A22",hide:[".tabs","#fab","#chat",".hero"]});}if(document.readyState==="loading")document.addEventListener("DOMContentLoaded",go);else go();})();</script>
 <script>window.HLK={"en": ["alkane", "cycloalkane", "paraffin", "sp³", "zig-zag", "constitutional isomer", "stereoisomer", "skeleton isomer", "position isomer", "functional group isomer", "conformation", "conformer", "staggered", "eclipsed", "anti", "gauche", "chair", "boat", "axial", "equatorial", "ring flip", "van der Waals", "combustion", "halogenation", "radical substitution", "initiation", "propagation", "termination", "alkyl halide"], "th": [], "css": ".slide{background:none!important;color:var(--muted)!important;opacity:.7;font:500 11px/1.5 var(--font-mono)!important;padding:0!important;margin-left:6px!important}\nheader.hero > .eyebrow,header.hero > h1,header.hero > .sub,header.hero .keyline > span{display:none!important}\nhtml.hub-exam header.hero{display:none!important}\nhtml.hub-exam footer,html.hub-exam .foot{display:none!important}"};</script><script src="hl-kit-3.js"></script>
 </body>
