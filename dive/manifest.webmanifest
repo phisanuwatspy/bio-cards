@@ -3,7 +3,7 @@
  "short_name": "Dive",
  "description": "A&P · Biochem · Micro · Pharmacology · Pharmacognosy · Analysis 141 บท เรียนแบบดึงความจำ",
  "lang": "th",
- "id": "./",
+ "id": "/bio-cards/dive/",
  "start_url": "./",
  "scope": "./",
  "display": "standalone",

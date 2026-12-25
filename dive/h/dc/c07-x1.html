@@ -925,7 +925,7 @@ const R={
     el.innerHTML=(L.length>1?`<div class="dgn" role="group" aria-label="เลือกยา">${L.map((x,i)=>`<button type="button" data-i="${i}" aria-pressed="${!i}">${pic(x)}${x.n}</button>`).join("")}</div>`:"")+'<div class="dgc" aria-live="polite"></div>';
     const box=el.querySelector(".dgc"),bs=[...el.querySelectorAll(".dgn button")];
     const show=i=>{const x=L[i],no=D.l.indexOf(x)+1;bs.forEach((y,k)=>y.setAttribute("aria-pressed",String(k===i)));
-      box.innerHTML=`<div class="pt">${pic(x)}<div><h5>${x.n}</h5><span class="cl">${x.c}</span></div></div><div><p class="mo">${x.m}</p><dl class="dgl">${[["PK",x.pk,""],["ใช้กับ",x.u,""],["ADR",x.a,"ad"],["ห้าม/ระวัง",x.ci,"ci"],["ยาตีกัน",x.x,"dd"],["ขนาดยา",x.d,""],["แกะชื่อ",x.nm,""],["ชื่อการค้า",x.b,""]].map(r=>`<div class="${r[2]}"><dt>${r[0]}</dt><dd>${r[1]}</dd></div>`).join("")}</dl><a class="lk" href="https://claude.ai/artifact/FbMm8nLhVzbcjyMBEpLHvF#${D.code}-${no}" target="_blank" rel="noopener">ดูต้นฉบับ ${x.n} ใน DRUG CITY ↗</a></div>`;};
+      box.innerHTML=`<div class="pt">${pic(x)}<div><h5>${x.n}</h5><span class="cl">${x.c}</span></div></div><div><p class="mo">${x.m}</p><dl class="dgl">${[["PK",x.pk,""],["ใช้กับ",x.u,""],["ADR",x.a,"ad"],["ห้าม/ระวัง",x.ci,"ci"],["ยาตีกัน",x.x,"dd"],["ขนาดยา",x.d,""],["แกะชื่อ",x.nm,""],["ชื่อการค้า",x.b,""]].map(r=>`<div class="${r[2]}"><dt>${r[0]}</dt><dd>${r[1]}</dd></div>`).join("")}</dl></div>`;};
     bs.forEach(y=>y.onclick=()=>show(+y.dataset.i));show(0);
   },
   warn(el,b){el.className="warn";el.innerHTML=`<b class="h">⚠ ข้อควรรู้ · </b>${b.b}`;},
@@ -1182,7 +1182,7 @@ C.lab=function(host){
 (function(){
 "use strict";
 const C=window.CH;if(!C)return;
-const VER="V.25 ธ.ค. 15:18";
+const VER="V.25 ธ.ค. 15:30";
 const $=(s,r)=>(r||document).querySelector(s),$$=(s,r)=>[...(r||document).querySelectorAll(s)];
 const ls={get(k){try{return localStorage.getItem(k)}catch(e){return null}},set(k,v){try{localStorage.setItem(k,v)}catch(e){}}};
 const esc=t=>String(t).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
@@ -1197,7 +1197,7 @@ wrap.innerHTML=`
 <header class="hero"><span class="ver" aria-label="เวอร์ชัน">${VER}</span>
   <p class="eyebrow">DRUG CITY · หมวด ${C.no}</p>
   <h1>${C.title}</h1><p class="sub">${C.sub||""}</p>
-  <p class="srcline">ที่มา: <a href="https://claude.ai/artifact/FbMm8nLhVzbcjyMBEpLHvF#${((window.DRG||{})[C.id]||{}).code||"msk"}-1" target="_blank" rel="noopener" style="color:inherit"><b>${SRC_FILE}</b></a> · เลขหน้าชื่อยา = ลำดับในหมวด</p>
+  <p class="srcline">ที่มา: <b>${SRC_FILE}</b> · เลขหน้าชื่อยา = ลำดับในหมวด</p>
   <p class="keyline"><label class="mswitch"><input type="checkbox" id="motionOn" checked>Motion ภาพเคลื่อนไหว</label></p></header>
 <div class="rmnote" id="rmNote" hidden><span><b>ภาพเคลื่อนไหวถูกปิดอยู่</b> เพราะอุปกรณ์นี้ตั้งค่า “ลดการเคลื่อนไหว” (Reduce Motion) ไว้</span><button class="btn pri" type="button" id="rmOn">เปิดภาพเคลื่อนไหว</button></div>
 <nav class="tabs" aria-label="เมนู"><div class="modebar" role="tablist" aria-label="โหมด">

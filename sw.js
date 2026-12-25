@@ -1,12 +1,12 @@
 // Offline cache for Bio Cards. Bump VERSION when index.html changes.
-const VERSION = "biocards-v13";
+const VERSION = "biocards-v14";
 const SHELL = ["./", "index.html", "manifest.webmanifest", "icon-192.png", "icon-512.png", "apple-touch-icon.png"];
 
 self.addEventListener("install", e => {
   e.waitUntil(caches.open(VERSION).then(c => c.addAll(SHELL)).then(() => self.skipWaiting()));
 });
 self.addEventListener("activate", e => {
-  e.waitUntil(caches.keys().then(keys => Promise.all(keys.filter(k => k !== VERSION).map(k => caches.delete(k)))).then(() => self.clients.claim()));
+  e.waitUntil(caches.keys().then(keys => Promise.all(keys.filter(k => k.startsWith("biocards-") && k !== VERSION).map(k => caches.delete(k)))).then(() => self.clients.claim()));
 });
 self.addEventListener("fetch", e => {
   const req = e.request;
@@ -22,6 +22,9 @@ self.addEventListener("fetch", e => {
     return;
   }
   if (url.origin !== location.origin) return;
+  // Sub-apps (/dive/, /ap/, ...) look after themselves: never answer for them with the Bio Cards page
+  const base = new URL("./", location.href).pathname;
+  if (!url.pathname.startsWith(base) || url.pathname.slice(base.length).includes("/")) return;
   // App files: network first so updates arrive, cache when offline
   e.respondWith(fetch(req).then(r => {
     const copy = r.clone(); caches.open(VERSION).then(c => c.put(req, copy)); return r;
