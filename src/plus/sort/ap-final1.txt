@@ -1,0 +1,157 @@
+## c20 | Hormone หรือลักษณะนี้อยู่กลุ่มไหน
+@ Peptide | สาย amino acid ไม่มีน้ำตาล เก็บใน granule และจับ receptor ที่ membrane | สไลด์ 15–31, 41–49
+- Insulin | สร้างจาก β cell ของ islet
+- ADH | สาย 9 amino acids
+- PTH | หลั่งเมื่อ Ca²⁺ ต่ำ
+- Growth hormone | สาย amino acid ยาว ไม่มีน้ำตาล
+@ Glycoprotein | Protein ที่มีน้ำตาลติดอยู่ | สไลด์ 15–31
+- TSH | กลุ่มเดียวกับ LH และ FSH
+- LH และ FSH | มี α และ β subunit
+- EPO | สร้างที่ไต กระตุ้นการสร้าง RBC
+- Inhibin | ยับยั้ง FSH
+@ Steroid | สร้างจาก cholesterol ไม่เก็บไว้ จับ carrier ในเลือด | สไลด์ 15–31, 41–49
+- Cortisol | สร้างจาก cholesterol
+- Aldosterone | สร้างจาก cholesterol
+- Testosterone | สร้างจาก cholesterol
+- สร้างเสร็จหลั่งเลย ไม่เก็บ | ละลาย lipid จึงเก็บใน vesicle ไม่ได้
+@ Catecholamine | มาจาก tyrosine เก็บใน granule และจับ receptor ที่ membrane | สไลด์ 15–31, 41–49
+- Epinephrine | PNMT เปลี่ยนมาจาก NE
+- Dopamine | AADC เปลี่ยนมาจาก L-DOPA
+- มี tyrosine hydroxylase เป็นเอนไซม์ขั้นแรก | เปลี่ยน tyrosine เป็น L-DOPA
+@ Thyroid hormone | มาจาก tyrosine แต่จับ carrier และใช้ nuclear receptor | สไลด์ 15–31, 41–49
+- T3 และ T4 | มาจาก tyrosine แต่ทำตัวคล้าย steroid
+- เก็บไว้บน thyroglobulin | เป็น amine ที่ไม่เก็บใน granule
+@ Eicosanoid | มาจาก arachidonic acid | สไลด์ 15–31
+- PGI₂ | สร้างผ่าน COX
+- Leukotriene | สร้างผ่าน lipoxygenase
+- ถูก NSAID ลดการสร้าง | NSAID ยับยั้ง COX
+## c21 | ข้อนี้เป็นของ pituitary hormone ไหน
+@ GH | สร้าง IGF-1 ที่ตับและสลายไขมัน | สไลด์ 39–52
+- หลั่งมากช่วง slow wave sleep | หลั่งมากในวัย puberty ด้วย
+- Acromegaly | มีมากเกินในผู้ใหญ่
+- ทำให้ตับสร้าง IGF-1 | เป็นฤทธิ์ทางอ้อม
+- Hypoglycemia กระตุ้นให้หลั่ง | Hyperglycemia ยับยั้ง
+@ Prolactin | สร้างน้ำนม ปกติถูก dopamine กดไว้ | สไลด์ 53–58
+- Dopamine กดไว้ตลอดเวลา | ขาด dopamine แล้วหลั่งมากขึ้น
+- Galactorrhea และ amenorrhea | มีมากเกินจนไปยับยั้ง gonadotropin
+- สร้างน้ำนม | ส่วนการบีบน้ำนมออกเป็นงานของ oxytocin
+@ TSH | กระตุ้นต่อม thyroid | สไลด์ 31–33
+- กระตุ้นการสร้าง T3 และ T4 | ออกฤทธิ์ทุกขั้นของการสร้าง
+- Cretinism เมื่อขาดในเด็ก | ผู้ใหญ่เป็น myxedema
+- ถูก T3 และ T4 ยับยั้งย้อนกลับ | Negative feedback
+@ ACTH | กระตุ้น adrenal cortex | สไลด์ 25–30
+- ตัดมาจาก POMC | พร้อม β-lipotropin และ MSH
+- จับ MC2R | กระตุ้นการสร้าง glucocorticoid
+- CRH กระตุ้นให้หลั่ง | ถูก cortisol ยับยั้งย้อนกลับ
+@ FSH และ LH | คุม gonad | สไลด์ 34–38
+- GnRH แบบต่อเนื่องทำให้ลดลง | Receptor ถูก down-regulate
+- Inhibin ยับยั้งหนึ่งในคู่นี้ | ยับยั้ง FSH ส่วน activin กระตุ้น
+- ทำให้ตกไข่ | เป็นงานของ LH surge
+@ ADH | ดูดน้ำกลับที่ไต | สไลด์ 59–67
+- Aquaporin 2 | มาจาก AVPR2 ที่ใช้ cAMP
+- ขาดแล้วเป็น diabetes insipidus | Polyuria และ polydipsia
+- หลั่งเมื่อ osmolarity สูง | หรือเมื่อ blood volume ลด
+@ Oxytocin | มดลูกหดและบีบน้ำนมออก | สไลด์ 59–67
+- Milk ejection | บีบน้ำนมออก ไม่ใช่สร้าง
+- Cervical stretch กระตุ้น | เป็น positive feedback
+- มาจาก paraventricular nucleus | ADH มาจาก supraoptic
+## c22 | สิ่งนี้เข้ากับหมวดไหน
+@ Hypothyroid | Metabolism ช้าลง | สไลด์ 43–53
+- Cold intolerance | สร้างความร้อนได้น้อย
+- Cholesterol ในเลือดสูง | LDL receptor ลดลง
+- Myxedema | แบบในผู้ใหญ่ หน้าบวม
+- Somnolent | ง่วงและเชื่องช้า
+@ Hyperthyroid | Metabolism เร็วเกิน | สไลด์ 43–53
+- Heat intolerance | สร้างความร้อนมาก
+- Exophthalmos | ตาโปน พบใน Graves'
+- Tremor และ insomnia | ไวต่อ catecholamine มากขึ้น
+@ TBG เพิ่ม | Total T4 เพิ่ม แต่ free T4 ปกติ | สไลด์ 21–25
+- Pregnancy | Estrogen สูง
+- Oral contraceptives | มี estrogen
+- Tamoxifen | ยาในกลุ่มที่เพิ่ม carrier
+- Hepatitis | ภาวะที่เพิ่ม carrier
+@ TBG ลด | Total T4 ลด แต่ free T4 ปกติ | สไลด์ 21–25
+- Androgens | ตรงข้ามกับ estrogen
+- Phenytoin | ยาที่ลด carrier
+- Salicylates | ยาที่ลด carrier
+- Furosemide | ยาที่ลด carrier
+@ กระตุ้น TRH/TSH | ร่างกายต้องการ thyroid hormone เพิ่ม | สไลด์ 34–41
+- อยู่ในที่หนาวนาน | ต้องสร้างความร้อนเพิ่ม
+- ความต้องการพลังงานเพิ่ม | ต้องเร่ง metabolism
+- Leptin | เพิ่ม α-MSH ลด AgRP แล้ว PVN หลั่ง TRH เพิ่ม
+@ ยับยั้ง TRH/TSH | ร่างกายต้องประหยัด หรือมี hormone พอแล้ว | สไลด์ 34–41
+- Fasting | ร่างกายประหยัดพลังงาน
+- Dopamine และ somatostatin | ยับยั้ง TSH
+- T3 และ T4 สูง | Negative feedback
+## c23 | สิ่งนี้เป็นของชั้นไหนใน adrenal
+@ Glomerulosa | ชั้นนอกสุด สร้าง aldosterone | สไลด์ 3–6, 47–54
+- CYP11B2 | Aldosterone synthase มีเฉพาะชั้นนี้
+- Angiotensin II กระตุ้น | K⁺ สูงก็กระตุ้น
+- เกินแล้ว hypertension กับ hypokalemia | ดูด Na⁺ กลับและขับ K⁺
+- Mineralocorticoid | คุมเกลือแร่
+- ขาดแล้ว K⁺ ในเลือดสูงและเป็น acidosis | ไตขับ K⁺ ไม่ได้
+@ Fasciculata | ชั้นกลาง สร้าง cortisol | สไลด์ 3–6, 31–44
+- ฮอร์โมนที่ peak ก่อนตื่น | Cortisol มี circadian rhythm
+- เกินแล้ว moon face, buffalo hump | Cushing's syndrome
+- ฝ่อเมื่อได้ steroid นานเกิน 3 สัปดาห์ | ACTH ถูกกด จึงต้องค่อย ๆ ลดยา
+- เพิ่ม gluconeogenesis และสลายกระดูก | เป็นฤทธิ์ของ cortisol
+@ Reticularis | ชั้นในสุดของ cortex สร้าง DHEA | สไลด์ 3–6, 21–36
+- DHEA | Androgen อ่อน เป็นสารตั้งต้น
+- SULT2A1 | เปลี่ยน DHEA เป็น DHEA-S
+- ฮอร์โมนที่มีคาร์บอน 19 ตัว | Androgen เป็น C19 ส่วน corticosteroid เป็น C21
+- ไม่มีผลย้อนกลับไปยับยั้ง ACTH | Cortisol เท่านั้นที่ย้อนกลับ
+@ Medulla | แกนกลาง สร้าง E 85% และ NE 15% | สไลด์ 3–19
+- Chromaffin cell | เทียบเท่า postganglionic sympathetic
+- PNMT | เปลี่ยน NE เป็น epinephrine
+- ACh ที่ N2 receptor กระตุ้น | Ca²⁺ เข้าแล้วเกิด exocytosis
+- Pheochromocytoma | ก้อนที่หลั่ง catecholamine เกิน
+- VMA ในปัสสาวะ | เป็น metabolite หลักของ catecholamine
+## c24 | ข้อนี้เป็นของอะไร
+@ Insulin | ลดน้ำตาล เก็บพลังงาน | สไลด์ 14–33
+- GLUT4 ขึ้น membrane | ที่ skeletal muscle และ adipose
+- ยับยั้ง hormone-sensitive lipase | ไขมันจึงไม่ถูกสลาย
+- มาคู่กับ C-peptide 1 ต่อ 1 | ถูกตัดจากสายเดียวกัน
+- กระตุ้น lipoprotein lipase | เก็บไขมันเข้า adipose
+@ Glucagon | เพิ่มน้ำตาลช่วงอดอาหาร | สไลด์ 38–45
+- α cell | คิดเป็น 20% ของ islet
+- กระตุ้น glycogenolysis ที่ตับ | ปล่อยน้ำตาลเข้าเลือด
+- เพิ่ม ketone body | ผ่าน carnitine acyltransferase
+@ Somatostatin | เบรกทั้งสองฝั่ง | สไลด์ 3–6, 38–45
+- δ cell | คิดเป็น 5% ของ islet
+- ยับยั้งทั้ง insulin และ glucagon | เป็นตัวเบรกของ islet
+@ Incretin | มาจากลำไส้ กระตุ้น insulin ตอนมีน้ำตาล | สไลด์ 21–24
+- GLP-1 จาก L cell | หลั่งเมื่ออาหารถึงลำไส้
+- GIP จาก K cell | หลั่งเมื่ออาหารถึงลำไส้
+- ถูก DPP-4 ทำลาย | จึงอยู่ในเลือดได้ไม่นาน
+- ทำให้กระเพาะว่างช้าลง | อิ่มนานขึ้น
+@ DM type I | β cell หายไป | สไลด์ 33–37
+- β cell ถูกทำลาย | สร้าง insulin ไม่ได้
+- ขาด insulin ไม่ใช่ดื้อ insulin | ต้องได้ insulin จากภายนอก
+@ DM type II | ดื้อ insulin | สไลด์ 25–37
+- Receptor ลดลงจาก down-regulation | เริ่มจาก insulin สูงนาน
+- เริ่มจาก obese ที่ insulin สูง น้ำตาลยังปกติ | ระยะดื้อ insulin ก่อนน้ำตาลขึ้น
+## c25 | ข้อนี้เป็นของ hormone ไหน
+@ PTH | เพิ่ม Ca²⁺ ลด phosphate | สไลด์ 11–17
+- Chief cell | สาย 84 amino acids
+- Ca²⁺ เพิ่ม phosphate ลด | ไตเก็บ Ca²⁺ แต่ขับ phosphate
+- สั่ง osteoblast ให้หลั่ง RANKL | แล้ว osteoclast จึงทำงาน
+@ Calcitriol | เพิ่มทั้ง Ca²⁺ และ phosphate | สไลด์ 18–21
+- Ca²⁺ และ phosphate เพิ่มทั้งคู่ | ดูดซึมจากลำไส้ทั้งสองตัว
+- Calbindin และ TRPV6 | ช่วยดูดซึม Ca²⁺ ที่ลำไส้
+- ต้องผ่าน 1α-hydroxylase ที่ไต | ขั้นสุดท้ายที่ทำให้ active
+@ Calcitonin | ลด Ca²⁺ | สไลด์ 22–25
+- C cell ของ thyroid | หลั่งเมื่อ Ca²⁺ สูง
+- ยับยั้ง osteoclast | กระดูกถูกสลายน้อยลง
+- Ca²⁺ และ phosphate ลดทั้งคู่ | ไตดูดกลับทั้งสองตัวน้อยลง
+@ EPO | กระตุ้นสร้าง RBC | สไลด์ 36–41
+- Hypoxia กระตุ้น | O₂ ต่ำแล้วไตหลั่ง
+- เพิ่มการสร้าง RBC | ทำที่ bone marrow
+@ Angiotensin II | เพิ่ม BP | สไลด์ 36–41
+- เริ่มจาก JG cell หลั่ง renin | ตามด้วย ACE ที่ปอด
+- เกิดจากงานของ ACE | ตัดจาก 10 เหลือ 8 amino acids
+@ ANP | ลด BP ขับ Na⁺ | สไลด์ 36–41
+- Atrium ถูกยืด | Venous return มากขึ้น
+- Natriuresis และ vasodilation | ผ่าน cGMP
+@ Melatonin | บอกเวลากลางคืน | สไลด์ 26–35
+- ความมืดกระตุ้น | แสงยับยั้ง
+- Pineal gland | คุม circadian rhythm และการนอน

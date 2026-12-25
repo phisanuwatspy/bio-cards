@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <html lang="th">
 <head>
-<meta charset="utf-8"><script src="lines-1.js?v=26120008"></script>
+<meta charset="utf-8"><script src="lines-1.js?v=26120044"></script>
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="theme-color" content="#0E3735">
 <meta name="apple-mobile-web-app-capable" content="yes">
@@ -174,13 +174,13 @@ main iframe[hidden]{display:none}
 @media (prefers-reduced-motion:reduce){*{animation-duration:.01ms!important;transition-duration:.01ms!important}}
 .xs{background:var(--surface);border:1px solid var(--line);border-radius:22px;padding:0 18px}.xs summary{cursor:pointer;padding:15px 0;font-weight:600;list-style:none}.xs summary::-webkit-details-marker{display:none}.xs summary::after{content:"▾";float:right;color:var(--muted)}.xs[open] summary::after{content:"▴"}.xsb{display:grid;gap:8px;padding:0 0 14px;font-size:14.5px}.xsb p{margin:0}.xsb ul{margin:0;padding-left:20px;display:grid;gap:3px}.xsb span{color:var(--muted)}
 </style>
-<link rel="stylesheet" href="skin-hub-f2-1.css?v=26120008">
-<link rel="stylesheet" href="hub-plus-1.css?v=26120008">
-<script src="hub-plus-1.js?v=26120008"></script>
+<link rel="stylesheet" href="skin-hub-f2-1.css?v=26120044">
+<link rel="stylesheet" href="hub-plus-1.css?v=26120044">
+<script src="hub-plus-1.js?v=26120044"></script>
 </head>
 <body>
 <section id="home" hidden>
-  <header class="hero"><canvas id="fx" aria-hidden="true"></canvas><span class="ver">V.26 ธ.ค. 00:08</span>
+  <header class="hero"><canvas id="fx" aria-hidden="true"></canvas><span class="ver">V.26 ธ.ค. 00:44</span>
     <div class="hin">
       <div class="kick">Biochemistry · Final</div>
       <h1>DNA · Energy · Metabolism · <em>Nutrition</em></h1>
@@ -377,7 +377,7 @@ let cur=null,tab=null,frames={},examLock=false;
 const MODE={};T.forEach(t=>MODE[t.id]={sel:".modebar button[data-mode-go]",m:e=>e.dataset.modeGo});
 const kind=k=>LEARN[k]?"learn":k;
 
-function srcFor(k,t){return k==="learn"?"learn/"+t.id+".html?v=26120008":k==="watch"?"watch.html?v=26120008&lec="+(T.findIndex(x=>x.id===t.id)+1):k==="sim"?"sim.html?v=26120008&c="+t.id:k==="boss"?"boss.html?v=26120008&c="+t.id:"mind.html?v=26120008&c="+t.id;}
+function srcFor(k,t){return k==="learn"?"learn/"+t.id+".html?v=26120044":k==="watch"?"watch.html?v=26120044&lec="+(T.findIndex(x=>x.id===t.id)+1):k==="sim"?"sim.html?v=26120044&c="+t.id:k==="boss"?"boss.html?v=26120044&c="+t.id:"mind.html?v=26120044&c="+t.id;}
 function frame(k){
   if(frames[k])return frames[k];
   const t=byId(cur),f=document.createElement("iframe");
@@ -477,7 +477,7 @@ function route(){
   booted=true;
 }
 addEventListener("hashchange",route);
-HP.init({v:"26120008",app:"biochem-final",pre:"bfg-",T,TABS,J,ls,best,seen,go,toast,last:"bf-app-last",rc:rcStat,n:{"bf06":[8,9],"bf07":[9,13],"bf08":[10,9],"bf09":[14,12],"bf11":[12,10],"bf12":[11,10],"bf13":[11,9],"bf14":[10,10]},eg:"glycolysis",sym:[["ข้อมูลเสริม","ไม่อยู่ในสไลด์ เพิ่มให้เข้าใจง่ายขึ้น"],["⭐","ตรงกับแนวข้อสอบปลายภาค"],["สไลด์ 12","เลขหน้าในไฟล์ PDF ของบทนั้น"]],motion:false,
+HP.init({v:"26120044",app:"biochem-final",pre:"bfg-",T,TABS,J,ls,best,seen,go,toast,last:"bf-app-last",rc:rcStat,n:{"bf06":[8,9],"bf07":[9,13],"bf08":[10,9],"bf09":[14,12],"bf11":[12,10],"bf12":[11,10],"bf13":[11,9],"bf14":[10,10]},eg:"glycolysis",sym:[["ข้อมูลเสริม","ไม่อยู่ในสไลด์ เพิ่มให้เข้าใจง่ายขึ้น"],["⭐","ตรงกับแนวข้อสอบปลายภาค"],["สไลด์ 12","เลขหน้าในไฟล์ PDF ของบทนั้น"]],motion:false,
   xk:id=>"xk-"+id+"-",tdone:id=>(J("bf-"+id+"-tdone",[])||[]).length,boss:id=>J("bfg-boss-"+id,{})||{},sim:id=>Object.keys(J("bfg-sim-"+id,{})||{}).length,
   cur:()=>cur,frames:()=>frames,locked:()=>examLock,closeMenu:()=>openMenu(false),refresh:()=>{if(home.hidden)renderGame();else renderHome();}});
 route();

@@ -1104,7 +1104,7 @@ AN.ch14.push({title:'HNO₂ (NaNO₂ + HCl, 0–5 °C) กับ amine',vb:'0 0 
   return s},
  steps:[{c:'<b>1° aliphatic</b>: ได้ alkyldiazonium ที่<b>ไม่เสถียร</b>แม้เย็น สลายเป็น C⁺ + <b>ก๊าซ N₂</b>'},{c:'<b>1° aromatic</b>: ได้ <b>arenediazonium salt</b> ที่เสถียรที่ 0–10 °C · แทนที่ –N₂⁺ ด้วย Nu⁻ หรือ coupling กับ phenol/arylamine ได้ <b>azo compound</b>'},{c:'<b>2° amine</b> (aliphatic หรือ aromatic): ได้ <b>N-nitrosoamine</b> สีเหลือง'},{c:'<b>3° aromatic</b>: ⁺N=O เข้าที่วงตำแหน่ง <b>para</b> ได้ p-nitroso · (3° aliphatic → N-nitrosoamine + aldehyde/ketone)'}]});
 [['mea','aniline','acetamide'],null].forEach((m,i)=>{if(AN.ch14[i]&&m)AN.ch14[i].m3d=m});
-/* ===== Orgo kit 3 · extra step animations so every Final Explore topic has one (V.26 ธ.ค. 00:08) ===== */
+/* ===== Orgo kit 3 · extra step animations so every Final Explore topic has one (V.26 ธ.ค. 00:44) ===== */
 function BOX(x,y,w,h,t1,t2,o={}){return G(`<rect x="${x-w/2}" y="${y-h/2}" width="${w}" height="${h}" rx="12" class="${o.c||'ob'}"/>`+(t2?T(x,y-11,t1,{c:'sm b'})+T(x,y+12,t2,{c:'lab',fs:13}):T(x,y,t1,{c:'sm b'})),o)}
 function TUBE(cx,top,o={}){/* test tube 48 wide × 170 tall; o.liq colour, o.lv liquid top, o.lay2 {col,lv} top layer, o.ppt colour, o.mirror, o.cloud */
   const w=24,h=170,b=top+h-24;let s='';

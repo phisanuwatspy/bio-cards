@@ -1,0 +1,221 @@
+## c01 | ข้อนี้เข้ากับหมวดไหน
+@ ใน cell (ICF) | ของเหลวใน cell คิดเป็น 40% ของ body weight มี K⁺, phosphate และ protein สูง | สไลด์ 12–15
+- 40% ของ body weight | ICF เป็นส่วนที่ใหญ่ที่สุดของน้ำในร่างกาย
+- K⁺ สูง | K⁺ เป็น ion เด่นใน cell
+- Phosphate สูง | Phosphate เป็น ion ลบเด่นใน cell
+@ นอก cell (ECF) | ของเหลวนอก cell คิดเป็น 20% ของ body weight มี Na⁺ และ Cl⁻ สูง | สไลด์ 12–15
+- 20% ของ body weight | IF 15% รวมกับ plasma 5%
+- Na⁺ และ Cl⁻ สูง | สองตัวนี้เป็น ion เด่นนอก cell
+- Plasma | เป็น 5% ของ body weight อยู่ในหลอดเลือด จึงนับเป็นน้ำนอก cell
+@ Sensor | วัดค่าของตัวแปร แล้วส่งสัญญาณเข้าทาง afferent pathway | สไลด์ 21–27
+- Baroreceptor ที่ผนัง blood vessel | ถูกกระตุ้นเมื่อ BP สูงกว่าปกติ
+- วัดตัวแปรแล้วส่งเข้าทาง afferent pathway | เป็นขั้นแรกของ feedback loop
+@ Control center | เทียบค่าที่วัดได้กับ set point แล้วสั่งงานออกทาง efferent pathway | สไลด์ 21–27
+- เทียบค่ากับ set point | ส่วนที่ต่างกันคือ error signal
+- ส่งคำสั่งออกทาง efferent pathway | คำสั่งนี้ไปถึง effector
+- Brain ที่สั่งลด heart rate เมื่อ BP สูง | รับข้อมูลจาก baroreceptor แล้วตัดสินใจสั่ง
+@ Effector | ส่วนที่ลงมือตอบสนองจนตัวแปรเปลี่ยน | สไลด์ 21–27
+- Shivering เมื่ออากาศเย็น | กล้ามเนื้อสั่นเพื่อเพิ่ม heat production
+- Skin blood vessel ที่หดตัว | Vasoconstriction ทำให้ heat loss ลดลง
+- ลงมือตอบสนองจนตัวแปรเปลี่ยน | เป็นขั้นสุดท้ายของ loop ก่อนวัดค่าใหม่
+@ Positive feedback | เปลี่ยนไปทางเดิมมากขึ้น เร่งให้จบเร็ว | สไลด์ 28–31
+- Platelet ปล่อย Thromboxane A₂ ดึง platelet มาเพิ่ม | ยิ่งมี platelet ยิ่งดึงเพิ่ม จนลิ่มเลือดเสร็จ
+- Cervical stretch ทำให้มดลูกหดแรงขึ้น | ผ่าน oxytocin แล้วจบเมื่อคลอด
+- เปลี่ยนไปทางเดิมมากขึ้นเรื่อย ๆ | ตรงข้ามกับ negative feedback ที่ปรับสวนทาง
+## c02 | สิ่งนี้เป็นของ organelle ไหน
+@ Nucleus | เก็บ DNA มี nuclear membrane 2 ชั้น และมี nucleolus | สไลด์ 56–58
+- Chromatin | DNA พันกับ histone
+- Nucleopore | ช่องบน nuclear membrane
+- ที่อยู่ของ nucleolus | Nucleolus มี rRNA และสร้าง ribosome ไม่มีเยื่อหุ้มของตัวเอง
+@ ER | ต่อกับ outer nuclear membrane แบบ rough สร้าง protein แบบ smooth สร้าง lipid | สไลด์ 59–71
+- ปลายทางที่ SRP พา ribosome ไปเกาะ | SRP จับ signal sequence แล้วนำไปที่ rough ER
+- สร้าง lipid | เป็นงานของ smooth ER ที่เป็นท่อ
+- ต่อเนื่องกับ outer nuclear membrane | ส่วนที่ต่อกันคือ rough ER
+@ Golgi | รับของจาก ER มาดัดแปลง บรรจุ และส่งออก | สไลด์ 59–71
+- ด้าน cis กับด้าน trans | ด้าน cis หันหา ER ด้าน trans เป็นทางออก
+- Modify, package, distribute | รับของแล้วดัดแปลง บรรจุ ส่งออก
+@ Mitochondria | สร้าง ATP มีเยื่อ 2 ชั้นและมี DNA ของตัวเอง | สไลด์ 59–71
+- Cristae | รอยพับของเยื่อชั้นใน เพิ่มพื้นที่ผิว
+- DNA วงกลม 37 genes | mtDNA ถ่ายทอดทางแม่
+- แหล่งสร้าง ATP หลัก | ใช้ O₂ และได้ ATP ต่างจาก peroxisome
+@ Lysosome | ถุงย่อยที่ pH 5.0 | สไลด์ 59–71
+- ข้างในมี pH 5.0 | เอนไซม์ย่อยทำงานได้ดีในสภาพเป็นกรด
+- Autophagy และ autolysis | ย่อยของเสียในตัวเอง หรือย่อย cell ตัวเอง
+@ Peroxisome | มี catalase ทำลาย H₂O₂ ใช้ O₂ แต่ไม่ผลิต ATP | สไลด์ 59–71
+- Catalase | ทำลาย H₂O₂
+- ใช้ O₂ แต่ไม่ผลิต ATP | จุดที่ต่างจาก mitochondria
+- พบมากที่ liver และ kidney | มี 200–300 ตัวต่อ cell
+@ Cytoskeleton | โครงเส้นใยของ cell คงรูปร่างและช่วยเคลื่อนที่ | สไลด์ 72–84
+- Keratin, vimentin, lamin | เป็น intermediate filament
+- รางที่ kinesin และ dynein เดิน | Motor protein เดินบน microtubule
+- F-actin ที่ค้ำ microvilli | Microfilament เส้นบางที่สุด
+## c03 | สารนี้ผ่าน membrane ด้วยวิธีไหน
+@ Simple diffusion | ผ่าน lipid bilayer ได้เอง ไม่ใช้ protein และไม่อิ่มตัว | สไลด์ 88–98
+- O₂ และ CO₂ | เล็กและไม่มีประจุ
+- Ethanol | เล็ก ไม่มีประจุ ละลายใน lipid
+- Steroid hormone | ละลายใน lipid
+- อัตราเป็นเส้นตรง ไม่อิ่มตัว | แปรผันตามความต่างของความเข้มข้นเท่านั้น
+@ Facilitated diffusion | ใช้ channel หรือ carrier ไปตาม gradient ไม่ใช้พลังงาน | สไลด์ 104–113, 126
+- Glucose ผ่าน GLUT1 | ไปตาม gradient ผ่าน carrier จึงอิ่มตัวได้
+- น้ำผ่าน aquaporin | เป็น pore ที่เปิดตลอด
+- Glucose จาก cell ลำไส้ออกสู่เลือด | ฝั่ง basolateral ไปตาม gradient ด้วย carrier
+@ Primary active | ใช้ ATP โดยตรง ปั๊มสวน gradient | สไลด์ 114–119
+- Na⁺/K⁺ ATPase | 3 Na⁺ ออก และ 2 K⁺ เข้า
+- H⁺ pump ของ lysosome | ใช้ ATP ปั๊ม H⁺ เข้าจนข้างในเป็นกรด
+- ทำงานลดลงเมื่อได้ digitalis | Digitalis ยับยั้ง Na⁺/K⁺ ATPase
+@ Symport | ใช้แรงของ Na⁺ ที่ไหลเข้า พาสารอีกตัวไปทางเดียวกัน | สไลด์ 104–119
+- SGLT1 | Na⁺ พา glucose เข้า cell ลำไส้
+- Na⁺-K⁺-2Cl⁻ | ทุกตัวเข้า cell พร้อมกัน
+@ Antiport | สารสองตัวสวนทางกัน | สไลด์ 104–119
+- Na⁺-H⁺ exchanger | Na⁺ เข้า H⁺ ออก
+- Na⁺/Ca²⁺ exchanger | Na⁺ เข้า Ca²⁺ ออก
+- Cl⁻-HCO₃⁻ | แลกกันคนละทาง
+@ Vesicle | ห่อสารด้วย membrane แล้วพาเข้าหรือออก | สไลด์ 120–126
+- LDL เข้า cell | จับ receptor ที่ clathrin-coated pit แล้วถูกห่อเข้าไป
+- การหลั่งที่ใช้ SNAPs และ SNAREs | Exocytosis ผ่าน docking และ fusion
+- การกินด้วย pseudopods | Phagocytosis
+## c04 | ตัวนี้ส่งสัญญาณผ่านทางไหน
+@ Ion channel | Ligand จับแล้ว channel เปิดทันที เร็วที่สุด | สไลด์ 154–157
+- ACh ที่ motor end plate | Nicotinic receptor เป็น Na⁺ channel
+- NMDA receptor | จับ glutamate กับ glycine แล้วให้ Ca²⁺ และ Na⁺ ผ่าน
+- GABA-A | เป็น Cl⁻ channel และมีที่จับของ benzodiazepine
+@ Gαs → cAMP | กระตุ้น adenylyl cyclase ให้ cAMP สูงขึ้น แล้วไป PKA | สไลด์ 158–177
+- Glucagon | cAMP เพิ่มแล้วกระตุ้น PKA
+- β-adrenergic receptor | หัวใจเต้นแรงขึ้น หลอดลมขยาย
+- TSH, ACTH, PTH | กลุ่ม hormone ที่ใช้ cAMP
+@ Gαq → IP₃ + DAG | กระตุ้น PLC ให้ตัด PIP₂ ได้ IP₃ และ DAG | สไลด์ 165–166, 178–188
+- α₁-adrenergic receptor | ต่างจาก α₂ ที่ใช้ Gαi
+- เปิด Ca²⁺ channel ที่ ER | เป็นงานของ IP₃
+- กระตุ้น PKC | ต้องใช้ DAG ร่วมกับ Ca²⁺
+@ RTK | Receptor มี tyrosine kinase ในตัว จับคู่กันแล้วเติม phosphate ให้กัน | สไลด์ 190–203
+- Insulin | Receptor เติม phosphate ที่ tyrosine ของตัวเอง
+- EGF และ NGF | Dimerization แล้ว autophosphorylation
+- Grb2 + SOS แล้วไป Ras | ปลายทางคือ MAP kinase
+@ JAK-STAT | Receptor ไม่มี kinase ในตัว ต้องยืม JAK | สไลด์ 190–203
+- Growth hormone | Receptor ไม่มี kinase ในตัว
+- Prolactin | ใช้ทางเดียวกับ GH
+- Interferon และ cytokine | รวมถึง EPO ด้วย
+@ cGMP | Guanylyl cyclase สร้าง cGMP ทำให้หลอดเลือดขยาย | สไลด์ 190–203
+- ANP และ BNP | จับ receptor guanylyl cyclase ที่ membrane
+- NO | กระตุ้น soluble guanylyl cyclase ใน cell
+@ Nuclear receptor | Ligand ละลาย lipid เข้าไปจับ receptor แล้วเปลี่ยน transcription | สไลด์ 151, 204–210
+- Cortisol | เป็น steroid จับ GR ซึ่งเป็น homodimer
+- Thyroid hormone | THR จับคู่กับ RXR
+- Vitamin D | VDR จับคู่กับ RXR
+## c05 | ข้อนี้เข้ากับหมวดไหน
+@ Depolarization | ศักย์ใน cell ลบน้อยลง | สไลด์ 225–232
+- จาก −70 เป็น −50 mV | ค่าลบน้อยลง
+- Na⁺ channel เปิด | Na⁺ เข้า cell พาประจุบวกเข้ามา
+- Hyperkalemia | K⁺ นอก cell สูง ทำให้ K⁺ ออกได้น้อยลง
+@ Hyperpolarization | ศักย์ใน cell ลบมากขึ้น | สไลด์ 225–232
+- จาก −70 เป็น −90 mV | ค่าลบมากขึ้น
+- K⁺ channel เปิดเพิ่ม | K⁺ ออกจาก cell พาประจุบวกออกไป
+- Hypokalemia | K⁺ นอก cell ต่ำ K⁺ จึงออกมากขึ้น
+@ Nernst | หาศักย์สมดุลของ ion ทีละชนิด | สไลด์ 216–219
+- คิดกับ ion ชนิดเดียว | ถ้าหลายชนิดต้องใช้ GHK
+- จุดที่แรงจากความเข้มข้นเท่ากับแรงไฟฟ้า | Net flux เท่ากับ 0
+- K⁺ 150 ต่อ 3 ได้ −104.5 mV | แทนค่าใน 61.5/z คูณ log
+@ GHK | หา Eₘ เมื่อ ion หลายชนิดผ่านได้พร้อมกัน | สไลด์ 220–222
+- เอา permeability มาคิดด้วย | Eₘ จะใกล้ E ของ ion ที่ผ่านได้มากที่สุด
+- รวม K⁺, Na⁺ และ Cl⁻ ไว้ด้วยกัน | ใช้หา Eₘ จริงของ cell
+@ Donnan | มี ion ที่ผ่าน membrane ไม่ได้อยู่ข้างเดียว | สไลด์ 223–224
+- มี P⁻ ที่ผ่าน membrane ไม่ได้ | เป็นเงื่อนไขของสมดุลแบบนี้
+- [K⁺]₁[Cl⁻]₁ = [K⁺]₂[Cl⁻]₂ | ผลคูณสองฝั่งเท่ากันเมื่อสมดุล
+- ฝั่งหนึ่ง K⁺ มากกว่าแต่ Cl⁻ น้อยกว่า | เป็นฝั่งที่มี P⁻
+@ Electrogenic pump | ใช้ ATP ย้ายประจุบวกออกมากกว่าเข้า | สไลด์ 225–231
+- 3 Na⁺ ออก 2 K⁺ เข้า | บวกออกมากกว่าเข้า ใน cell จึงลบขึ้น
+- ต้องใช้ ATP | อีกสามกลไกไม่ใช้พลังงานโดยตรง
+## c06 | ลักษณะนี้เป็นของ fiber ไหน
+@ Aα | เร็วที่สุด 70–120 m/s รับ proprioception และสั่ง motor | สไลด์ 47–51
+- 70–120 m/s | เร็วที่สุดในทุกกลุ่ม
+- Ia จาก muscle spindle | Ia และ Ib อยู่กลุ่มเดียวกับ Aα
+- Ib จาก Golgi tendon organ | Ia และ Ib อยู่กลุ่มเดียวกับ Aα
+- Proprioception | ต้องรู้ตำแหน่งข้อต่ออย่างรวดเร็ว
+@ Aβ | 30–70 m/s รับ touch และ pressure | สไลด์ 47–51
+- 30–70 m/s | รองจาก Aα
+- Touch และ pressure | ความรู้สึกสัมผัส
+- กลุ่ม II | ในระบบตัวเลข II ตรงกับ Aβ
+@ Aδ | 12–30 m/s รับ pain และ cold | สไลด์ 47–51
+- 12–30 m/s | ช้ากว่า Aβ แต่เร็วกว่า B
+- Pain คู่กับ cold มี myelin | C รับ pain เหมือนกันแต่ไม่มี myelin
+- กลุ่ม III | ในระบบตัวเลข III ตรงกับ Aδ
+@ B | 3–15 m/s เป็น preganglionic autonomic | สไลด์ 47–51
+- 3–15 m/s | อยู่ระหว่าง Aδ กับ C
+- Preganglionic autonomic | เส้นก่อนถึง autonomic ganglion
+@ C | 0.5–2 m/s ไม่มี myelin รับ pain และ temperature | สไลด์ 47–51
+- 0.5–2 m/s | ช้าที่สุด
+- ไม่มี myelin | จึงนำแบบกระโดดตาม node ไม่ได้
+- กลุ่ม IV | ในระบบตัวเลข IV ตรงกับ C
+## c07 | สิ่งนี้ไปรบกวนจุดไหน
+@ Na⁺ channel | ปิด voltage-gated Na⁺ channel ทำให้นำ AP ไม่ได้ | สไลด์ 93–103
+- Tetrodotoxin | ปิด Na⁺ channel ของ nerve
+- Saxitoxin | กลไกเดียวกับ tetrodotoxin
+@ Ca²⁺ channel | Ca²⁺ เข้า terminal ไม่ได้ NT จึงหลั่งน้อย | สไลด์ 93–103
+- ω-Conotoxin | ปิด Ca²⁺ channel ที่ presynaptic
+- Lambert-Eaton | Antibody ไปจับ Ca²⁺ channel ฝั่ง presynaptic
+@ K⁺ channel | K⁺ ออกไม่ได้ จึง depolarize นาน | สไลด์ 87–103
+- Dendrotoxin | ชื่อคล้าย conotoxin แต่ปิด K⁺ channel
+- Serotonin ใน presynaptic facilitation | ปิด K⁺ channel ทำให้ Ca²⁺ เข้ามากและหลั่ง NT มาก
+@ การหลั่ง ACh | Vesicle ปล่อย ACh ออกมาไม่ได้ | สไลด์ 93–103
+- Botulinum toxin | ยับยั้งการปล่อย ACh จาก terminal
+- Tetanus toxin | อยู่กลุ่มเดียวกับ botulinum ตามสไลด์
+@ Nicotinic receptor | ACh มีอยู่แต่จับ receptor ไม่ได้ | สไลด์ 93–103
+- d-Tubocurarine | แย่งจับ receptor ที่ motor end plate
+- α-Bungarotoxin | จับ receptor ที่ motor end plate
+- Myasthenia gravis | Antibody ทำลาย receptor ทำให้ ptosis และ diplopia
+@ Acetylcholinesterase | ACh ไม่ถูกย่อย จึงค้างที่ cleft นานขึ้น | สไลด์ 93–103
+- Physostigmine | ยับยั้งเอนไซม์ที่ย่อย ACh
+- DFP | ยับยั้งเอนไซม์ที่ย่อย ACh
+- ACh ค้างที่ cleft นานกว่าปกติ | ไม่มีเอนไซม์มาย่อย
+## c08 | สิ่งนี้อยู่ส่วนไหนของ CNS
+@ Cerebrum | Cortex 6 ชั้น แบ่งเป็น 4 lobes ทำหน้าที่ระดับสูง | สไลด์ 16–29
+- Broca area | Area 44, 45 ใน frontal lobe
+- Corpus callosum | White matter ที่เชื่อมสอง hemisphere
+- Precentral gyrus | Primary motor area 4
+@ Basal ganglia | กลุ่ม nucleus ลึกที่ปรับการเคลื่อนไหว | สไลด์ 30–36
+- Caudate และ putamen | รวมกันเรียก striatum
+- Globus pallidus | ส่งสัญญาณออกไป thalamus
+@ Diencephalon | Thalamus, hypothalamus และ epithalamus | สไลด์ 37–39
+- สถานี relay ยกเว้นกลิ่น | คือ thalamus
+- Pineal gland | อยู่ใน epithalamus สร้าง melatonin
+- ศูนย์คุมอุณหภูมิ ความหิว ความกระหาย | คือ hypothalamus
+@ Midbrain | มี cerebral aqueduct และ CN III–IV | สไลด์ 40–56
+- Cerebral aqueduct | ทางเชื่อม 3rd กับ 4th ventricle
+- CN III และ IV | กลอกตาและหดรูม่านตา
+@ Pons | พื้นของ 4th ventricle และ CN V–VIII | สไลด์ 40–56
+- CN V | รับความรู้สึกใบหน้าและสั่งเคี้ยว
+- CN VII | สีหน้าและรับรส 2/3 หน้าของ tongue
+@ Medulla | Pyramid, olive, ศูนย์หายใจ และ CN IX–XII | สไลด์ 40–56
+- จุดที่ corticospinal tract ไขว้ | ไขว้ที่ pyramid
+- Area postrema | ศูนย์อาเจียน
+- CN X | Vagus ไปอวัยวะในอกและท้อง
+@ Cerebellum | ปรับการเคลื่อนไหวให้ราบรื่น และทรงตัว | สไลด์ 57–64
+- Purkinje cell | หลั่ง GABA ไปยับยั้ง deep nuclei
+- Flocculonodular lobe | ทำหน้าที่ทรงตัว
+- Primary fissure | แบ่ง anterior กับ posterior lobe
+## c09 | สิ่งนี้อยู่หมวดไหน
+@ เลือดหน้า (ICA) | มาจาก common carotid แล้วแตกเป็น ACA และ MCA | สไลด์ 5–11
+- MCA | เลี้ยง frontal, temporal, parietal
+- ACA | เลี้ยง frontal และ parietal ด้านใน
+- เส้นที่แตกจาก common carotid | คือ ICA
+@ เลือดหลัง (vertebral) | มาจาก subclavian รวมเป็น basilar แล้วแตกเป็น PCA | สไลด์ 5–11
+- PCA | เลี้ยง occipital, midbrain, thalamus
+- Basilar artery | Vertebral 2 เส้นมารวมกันที่ pons
+- เส้นที่แตกจาก subclavian | คือ vertebral artery
+@ เลือดดำ | ไม่มี valve ไหลผ่าน venous sinus ไป IJV | สไลด์ 12–15
+- Sigmoid sinus | รับจาก transverse แล้วลง IJV
+- Confluence | จุดที่ sagittal sinus มาถึงก่อนเข้า transverse
+- ช่องระหว่าง dura 2 ชั้น | คือ venous sinus
+@ ผ่าน BBB ได้ | ละลาย lipid หรือมีตัวพา จึงข้าม endothelium ที่มี tight junction ได้ | สไลด์ 22–25
+- Caffeine และ nicotine | ผ่านด้วย simple diffusion
+- D-glucose | ผ่านด้วย GLUT1
+- Insulin และ transferrin | ผ่านด้วย transcytosis
+@ ไม่มี BBB (CVOs) | Capillary เป็นแบบ fenestrated สารในเลือดออกมาได้ | สไลด์ 26–28
+- Area postrema | รับสารในเลือดแล้วกระตุ้นการอาเจียน
+- OVLT | ตรวจ osmolality ของเลือด
+- Subfornical organ | เกี่ยวกับการดื่มน้ำ
+@ Ventricle และ CSF | สร้างที่ choroid plexus ไหลผ่าน ventricle ออกสู่ subarachnoid space | สไลด์ 29–35
+- Choroid plexus | สร้าง CSF แบบ active secretion
+- Foramen of Monro | ทางจาก lateral ไป 3rd ventricle
+- จุดที่ acetazolamide ลดการสร้าง | ยับยั้ง carbonic anhydrase ทำให้สร้าง CSF น้อยลง
+- Arachnoid villi | ทางออกของ CSF กลับเข้าเลือด

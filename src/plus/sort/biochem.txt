@@ -1,0 +1,118 @@
+## s01 | คำนี้ตรงกับอะไร
+@ Arrhenius | มองที่ H⁺ และ OH⁻ ในน้ำ | สไลด์ 17–29
+- กรดคือสารที่ให้ H⁺ ในน้ำ | จำกัดเฉพาะในน้ำ
+- เบสคือสารที่ให้ OH⁻ ในน้ำ | จำกัดเฉพาะในน้ำ
+@ Brønsted | มองที่การให้และรับ proton | สไลด์ 17–29
+- เบสคือตัวรับ proton | ไม่ต้องมี OH⁻
+- มีคู่ conjugate | ให้หรือรับ proton แล้วได้คู่ของมัน
+@ Lewis | มองที่คู่ e⁻ | สไลด์ 17–29
+- กรดคือตัวรับคู่ e⁻ | ไม่ต้องมี H⁺ เลยก็ได้
+- เบสคือตัวให้คู่ e⁻ | มี lone pair ให้
+@ Structural isomer | ต่ออะตอมกันคนละแบบ | หัวข้อ ไอโซเมอร์
+- สูตรเดียวกันแต่ต่ออะตอมต่างกัน | ต่างตั้งแต่ลำดับการต่อ
++ Butane กับ isobutane | โครงคาร์บอนต่างกัน
+@ Enantiomer | ภาพในกระจกที่ซ้อนกันไม่ได้ | หัวข้อ ไอโซเมอร์
+- D-Glucose กับ L-glucose | กลับทุก asymmetric carbon
+- บิดแสงเท่ากันแต่คนละทิศ | เป็นภาพในกระจกของกัน
+@ Diastereomer | เป็น stereoisomer แต่ไม่ใช่ภาพในกระจก | หัวข้อ ไอโซเมอร์
+- D-Glucose กับ D-galactose | ต่างกันที่ C4 ที่เดียว
+- Stereoisomer ที่ไม่ใช่ภาพในกระจก | กลับแค่บาง center
+@ ไม่บิดแสง | ไม่มี center หรือการบิดหักล้างกัน | หัวข้อ ไอโซเมอร์
+- Racemic mixture | ผสมสองทิศเท่ากัน
+- Meso compound | หักล้างกันในโมเลกุล
+## s02 | น้ำตาลหรือคาร์โบไฮเดรตนี้อยู่กลุ่มไหน
+@ Aldose | น้ำตาลเดี่ยวที่มี –CHO | หัวข้อ นิยาม
+- Glucose | Aldohexose
+- Galactose | Aldohexose ต่างจาก glucose ที่ C4
+- Ribose | Aldopentose ใน RNA
+- Glyceraldehyde | Aldotriose ตัวอ้างอิงของ D และ L
+@ Ketose | น้ำตาลเดี่ยวที่มี C=O กลางโซ่ | หัวข้อ นิยาม
+- Fructose | C=O อยู่ที่ C2
+- Dihydroxyacetone | Triose ตัวเล็กที่สุดของกลุ่มนี้
+- Seliwanoff ให้สีแดงเร็ว | แยกจาก aldose ได้
+@ Disaccharide ที่รีดิวซ์ | ยังมี anomeric –OH ว่าง | หัวข้อ Disaccharide
+- Maltose | Glucose 2 ตัว พันธะ α1→4
+- Lactose | Galactose กับ glucose พันธะ β1→4
+@ Disaccharide ที่ไม่รีดิวซ์ | Anomeric carbon ใช้ไปทั้งสองข้าง | หัวข้อ Disaccharide
+- Sucrose | Glucose α1→β2 fructose
+- Anomeric –OH ถูกใช้หมดทั้งสองตัว | จึงให้ผลลบกับ Benedict
+@ Polysaccharide พันธะ α | เก็บพลังงาน คนย่อยได้ | หัวข้อ Polysaccharide
+- Amylose | α1→4 ให้สีน้ำเงินกับ I₂
+- Amylopectin | มีแขนง α1→6
+- Glycogen | แขนงถี่กว่า พบในสัตว์
+@ Polysaccharide พันธะ β | เป็นโครงสร้างหรือสะสมในพืช คนย่อยไม่ได้ | หัวข้อ Polysaccharide
+- Cellulose | β1→4 สายตรง
+- Chitin | GlcNAc ต่อกันแบบ β1→4
+- Inulin | Fructose ต่อกันแบบ β1→2
+## s03 | Lipid นี้อยู่กลุ่มไหน
+@ Fatty acid | –COOH กับสายคาร์บอนยาว | สไลด์ 4–6
+- Linoleic (18:2 Δ9,12) | C 18 ตัว พันธะคู่ 2 แห่ง
+- –COOH กับสายคาร์บอนเลขคู่ | เป็นหน่วยย่อยของ lipid หลายชนิด
+@ Triglyceride | Glycerol กับ fatty acid 3 สาย | หัวข้อ Glyceride
+- น้ำมันพืชและไขมันสัตว์ | ใช้เก็บพลังงาน
+- Glycerol + fatty acid 3 สาย | ไม่มี phosphate
+- ต้มกับ KOH ได้ glycerol กับสบู่ | Saponification
+@ Phosphoglyceride | Glycerol ที่มี phosphate | หัวข้อ Glyceride และ membrane
+- Lecithin | มี phosphate และเป็น emulsifier
+- Glycerol ที่มีทั้ง fatty acid และ phosphate | เป็นส่วนหลักของ membrane
+@ Sphingolipid | แกนเป็น ceramide ไม่ใช่ glycerol | หัวข้อ Glyceride และ membrane
+- Sphingomyelin | Ceramide ที่มี phosphate
+- แกนเป็น ceramide | ไม่มี glycerol
+@ Wax | Fatty acid กับ alcohol สายยาว | หัวข้อ Glyceride และ membrane
+- ไขผึ้ง | Ester ของสายยาวสองข้าง
+- Ester ของ fatty acid กับ alcohol สายยาว | ไม่มี glycerol
+@ Steroid | วงแหวน 4 วง มาจาก cholesterol | หัวข้อ Steroid และ terpene
+- Bile acid | ตับสร้าง ใช้ emulsify ไขมัน
+- Vitamin D | สร้างที่ผิวหนังเมื่อโดนแดด
+- Cortisol | Hormone จาก adrenal cortex
+- Liebermann-Burchard ให้ผลบวก | ใช้ทดสอบ sterol
+@ Terpene | ต่อจากหน่วย isoprene | หัวข้อ Steroid และ terpene
+- Vitamin A | ได้จากการตัด β-carotene
+- Vitamin E | เป็น antioxidant
+- Vitamin K | ใช้ในการแข็งตัวของเลือด
+## s04 | Amino acid นี้มีหมู่ R แบบไหน
+@ Nonpolar aliphatic | สายไฮโดรคาร์บอน ไม่มีขั้ว | สไลด์ 5–7
+- Glycine | R เป็น H จึงไม่ chiral
+- Alanine | R เป็น CH₃
+- Valine | R แตกกิ่ง
+- Leucine | R แตกกิ่ง
+- Isoleucine | R แตกกิ่ง
+@ Aromatic | มีวงแหวน ดูดแสง 280 nm | สไลด์ 5–10
+- Phenylalanine | มีวง benzene
+- Tyrosine | มีวง benzene กับ –OH
+- Tryptophan | มีวง indole ทดสอบด้วย Hopkins-Cole
+@ มีขั้ว ไม่มีประจุ | มี –OH หรือ amide | สไลด์ 5–7
+- Serine | มี –OH
+- Threonine | มี –OH
+- Asparagine | เป็น amide ของ aspartic acid
+- Glutamine | เป็น amide ของ glutamic acid
+@ ประจุบวก | R เป็นเบส | สไลด์ 6–7
+- Lysine | มี –NH₃⁺ ที่ปลาย
+- Arginine | มี guanidine ทดสอบด้วย Sakaguchi
+- Histidine | มีวง imidazole แต่จัดเป็นกลุ่มเบส
+@ ประจุลบ | R เป็นกรด | สไลด์ 6–7
+- Aspartic acid | มี –COO⁻
+- Glutamic acid | มี –COO⁻
+## s05 | เอนไซม์นี้อยู่ class ไหน
+@ Oxidoreductase (EC 1) | ย้าย e⁻ หรือ H | สไลด์ 9–17
+- Lactate dehydrogenase | ชื่อมี dehydrogenase
+- ย้าย e⁻ จากสารหนึ่งไปอีกสาร | มักใช้ NAD⁺ หรือ FAD
++ Glucose oxidase | ใช้ O₂ รับ e⁻
+@ Transferase (EC 2) | ย้ายหมู่จากสารหนึ่งไปอีกสาร | สไลด์ 9–17
+- Hexokinase | ย้าย phosphate จาก ATP ไป glucose
+- Alanine transaminase | ย้ายหมู่ amino
+- Creatine phosphotransferase | EC 2.7.3.2
+@ Hydrolase (EC 3) | ใช้น้ำตัดพันธะ | สไลด์ 9–17
+- Lipase | ใช้น้ำตัดไขมัน
+- Amylase | ใช้น้ำตัดแป้ง
+- Pyrophosphatase | ใช้น้ำตัด phosphate
++ Pepsin | ใช้น้ำตัด peptide bond
+@ Lyase (EC 4) | ตัดโดยไม่ใช้น้ำ ได้พันธะคู่ | สไลด์ 9–17
+- Pyruvate decarboxylase | ตัด CO₂ ออกโดยไม่ใช้น้ำ
+- ตัดพันธะแล้วเหลือพันธะคู่ | ไม่ใช้น้ำและไม่ใช้ ATP
+@ Isomerase (EC 5) | จัดเรียงใหม่ในโมเลกุลเดิม | สไลด์ 9–17
+- Alanine racemase | เปลี่ยน L กับ D
+- สูตรเดิมแต่จัดตัวใหม่ | ไม่มีอะไรเข้าหรือออก
+@ Ligase (EC 6) | เชื่อมสองโมเลกุล โดยใช้ ATP | สไลด์ 9–17
+- Glutamine synthetase | ใช้ ATP เชื่อม NH₃ กับ glutamate
+- ใช้ ATP เชื่อมสองโมเลกุล | ชื่อมักมี synthetase

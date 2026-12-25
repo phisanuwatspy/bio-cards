@@ -1,0 +1,98 @@
+## c26 | กระดูกนี้เป็นรูปร่างแบบไหน
+@ Long | ยาวกว่ากว้าง มี diaphysis และ epiphysis | สไลด์ 36–42
+- Humerus | กระดูกต้นแขน
+- Tibia | กระดูกหน้าแข้ง
+- Phalanges | กระดูกนิ้ว สั้นแต่ยังยาวกว่ากว้าง
+- Fibula | กระดูกน่อง
+- Radius | กระดูกแขนท่อนล่าง
+- มี diaphysis กับ epiphysis | แกนเป็น compact ปลายเป็น spongy
+@ Short | กว้างกับยาวใกล้กัน | สไลด์ 36–42
+- Carpals | กระดูกข้อมือ
+- Tarsals | กระดูกข้อเท้า
+@ Flat | แผ่นบาง มี diploë ตรงกลาง | สไลด์ 36–50
+- Sternum | กระดูกอก
+- Scapula | กระดูกสะบัก
+- Ribs | ซี่โครงแบนและโค้ง
+- Skull | กระดูกกะโหลก
+- มี diploë ตรงกลาง | Spongy bone อยู่กลาง compact สองแผ่น
+@ Irregular | รูปร่างซับซ้อน จัดเข้ากลุ่มอื่นไม่ได้ | สไลด์ 36–42
+- Vertebrae | กระดูกสันหลังมีแฉกหลายทิศ
+- Mandible | กระดูกขากรรไกรล่าง
+@ Sesamoid | ฝังอยู่ใน tendon | สไลด์ 36–42
+- Patella | กระดูกสะบ้า
+- Pisiform | อยู่ที่ข้อมือ แต่ไม่จัดเป็น short bone
+## c27 | ข้อต่อนี้เป็นแบบไหน
+@ Planar | ไถลไปมา | สไลด์ 22–34
+- Intercarpal | กระดูกข้อมือไถลใส่กัน
+- Articular process ของ vertebrae | ไถลได้เล็กน้อย
+- Gliding | ไม่มีแกนหมุน
+@ Hinge | งอและเหยียดแกนเดียว | สไลด์ 22–44
+- Elbow | งอและเหยียด
+- Knee | มี meniscus และ cruciate ligament
+- ทำได้แค่ flexion กับ extension | เหมือนบานพับ
+@ Pivot | หมุนรอบแกนตัวเอง | สไลด์ 22–34
+- Atlantoaxial (C1–C2) | ส่ายหน้าปฏิเสธ
+- Radioulnar | Supination และ pronation
+@ Condyloid | สองแกน งอเหยียดและกางหุบ | สไลด์ 22–34
+- Metacarpophalangeal | โคนนิ้วมือ
+- Atlantooccipital | พยักหน้า
+@ Saddle | สองแกน ทำ opposition ได้ | สไลด์ 22–34
+- CMC ของนิ้วโป้ง | มีที่เดียวในสไลด์
+- Opposition | นิ้วโป้งแตะนิ้วอื่นได้
+@ Ball and socket | หมุนได้ทุกทิศ | สไลด์ 22–44
+- Hip | Femur head กับ acetabulum
+- Shoulder | Humerus head กับ glenoid cavity
+- Multiaxial | อิสระที่สุดแต่มั่นคงน้อย
+@ ไม่ใช่ synovial | ไม่มีโพรงข้อ ยึดด้วย fibrous tissue หรือ cartilage | สไลด์ 8–18
+- Suture | ข้อตายของกะโหลก
+- Gomphosis | ฟันใน alveolus
+- Pubic symphysis | ยึดด้วย fibrocartilage
+- Epiphyseal plate | เป็น synchondrosis
+## c28 | ข้อนี้เป็นของกล้ามเนื้อแบบไหน
+@ Type I | ช้า แดง ล้าช้า | สไลด์ 87–101
+- ล้าช้าที่สุด | ใช้ O₂ เป็นหลัก
+- Myosin ATPase ต่ำ | จึงหดช้า
+- เส้นเล็กสุด สีแดง | Myoglobin มาก
+@ Type IIa | เร็ว แดง ล้าปานกลาง | สไลด์ 87–101
+- เร็วแต่ยังมี mitochondria มาก | Myosin ATPase สูงด้วย
+- เร็วและสีแดง | ล้าปานกลาง
+@ Type IIb | เร็ว ขาว ล้าเร็ว | สไลด์ 87–101
+- สีขาว glycogen มาก | ใช้ glycolysis เป็นหลัก
+- ล้าเร็วที่สุด | Mitochondria น้อย
+@ Cardiac | มี intercalated disc และ plateau | สไลด์ 133–146
+- Intercalated disc | มี gap junction เชื่อมเซลล์
+- ไม่เกิด tetanus | Refractory period ยาวราว 250 ms
+- Plateau ราว 200 ms | Ca²⁺ เข้าต่อเนื่อง
+- Dyad ที่ Z-line | T-tubule คู่กับ SR
+@ Single-unit smooth | เซลล์ต่อกันด้วย gap junction หดพร้อมกัน | สไลด์ 106–132
+- ผนังลำไส้ | อวัยวะภายใน
+- ไม่มีลายแต่หดพร้อมกันทั้งแผ่น | เชื่อมกันเป็น syncytium
+@ Multi-unit smooth | แต่ละเซลล์มี nerve ของตัวเอง | สไลด์ 106–132
+- Iris | ปรับรูม่านตาได้ละเอียด
+- Ciliary muscle | ปรับ lens ได้ละเอียด
+- ไม่มีลายและแต่ละเซลล์มี nerve แยก | ไม่มี gap junction
+## c29 | ข้อนี้เป็นของ cell ไหน
+@ Neutrophil | มากที่สุด กิน bacteria | สไลด์ 60–66
+- 60–70% ของ WBC | มากที่สุด
+- PMN | Nucleus หลาย lobe
+- ด่านแรกที่กิน bacteria | Phagocytosis
+@ Eosinophil | สู้ parasite และเกี่ยวกับ allergy | สไลด์ 60–66
+- Parasite | สูงขึ้นเมื่อมีพยาธิ
+- Nucleus 2 lobes | คิดเป็น 2–4%
+@ Basophil | ปล่อย histamine และ heparin | สไลด์ 60–66
+- Histamine และ heparin | อยู่ใน granule
+- น้อยที่สุด <1% | หายากที่สุดใน WBC
+@ Monocyte | ใหญ่ที่สุด กลายเป็น macrophage | สไลด์ 60–66
+- กลายเป็น macrophage | เมื่อออกจากเลือดเข้าเนื้อเยื่อ
+- WBC ที่ตัวใหญ่ที่สุด | คิดเป็น 3–8%
+@ T cell | โตที่ thymus ใช้ cell-mediated immunity | สไลด์ 65–88
+- โตเต็มที่ใน thymus | สร้างจาก bone marrow ก่อน
+- CD4 และ CD8 | Helper และ cytotoxic
+- ฆ่า cell ที่ติดเชื้อโดยตรง | Cell-mediated immunity
+@ B cell | เปลี่ยนเป็น plasma cell หลั่ง antibody | สไลด์ 65–88
+- หลั่ง antibody | หลังจากเปลี่ยนเป็น plasma cell
+- Humoral immunity | ใช้ antibody
+@ Platelet | อุดรอยแผล | สไลด์ 22–46, 89–95
+- มาจาก megakaryocyte | TPO กระตุ้นการสร้าง
+- GPIIb–IIIa จับ fibrinogen | เชื่อมกันเป็น plug
+- ปล่อย ADP และ TXA2 | เรียกพวกเดียวกันมาเพิ่ม

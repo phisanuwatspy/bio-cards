@@ -1,0 +1,134 @@
+## s09 | คู่นี้หรือลักษณะนี้คืออะไร
+@ Constitutional isomer | ต่ออะตอมกันคนละลำดับ | หัวข้อ Isomer
++ Butane กับ isobutane | โครงคาร์บอนต่างกัน
++ Ethanol กับ dimethyl ether | หมู่ฟังก์ชันต่างกัน
+- แบ่งเป็น skeleton, positional, functional | ต่างที่ลำดับการต่ออะตอม
+@ Conformer | หมุนพันธะเดี่ยวก็กลับเป็นกันได้ | หัวข้อ Isomer
+- แยกออกจากกันไม่ได้ | หมุนกลับไปกลับมาตลอด
++ Chair กับ boat ของ cyclohexane | เปลี่ยนรูปโดยไม่ต้องสลายพันธะ
+@ Enantiomer | ภาพในกระจกที่ซ้อนกันไม่ได้ | หัวข้อ Chirality
+- R,R กับ S,S ที่ไม่มีระนาบสมมาตร | กลับทุก center
+- ภาพในกระจกที่ซ้อนกันไม่ได้ | สมบัติเหมือนกันเกือบหมด ต่างที่ทิศหมุนแสง
+@ Diastereomer | เป็น stereoisomer แต่ไม่ใช่ภาพในกระจก | หัวข้อ หลาย chirality center
+- R,R กับ R,S | เหมือนอย่างน้อย 1 center
+- Epimer | ต่างกัน 1 center จากหลาย center
+- cis กับ trans | เป็น stereoisomer ที่ไม่ใช่ภาพในกระจกของกัน
+@ Meso | มี C* แต่มีระนาบสมมาตร จึง achiral | หัวข้อ หลาย chirality center
+- มี C* แต่ไม่หมุนแสง ทั้งที่เป็นสารเดียว | สองครึ่งหักล้างกันในโมเลกุล
+- มี C* 2 ตัวและระนาบสมมาตร | จึงเป็น achiral
+@ Racemic mixture | ผสม (+) กับ (−) เท่ากัน | หัวข้อ Optical activity
+- (+) กับ (−) อย่างละ 50% | การหมุนแสงหักล้างกัน
+- ไม่หมุนแสงเพราะเป็นของผสม | แยกออกจากกันแล้วจะหมุนแสงได้
+## s10 | ข้อนี้เป็นกลไกไหน
+@ SN2 | ขั้นเดียว Nu⁻ เข้าด้านหลัง | หัวข้อ SN2
+- CH₃X เร็วที่สุด | ไม่มีหมู่ใหญ่บัง
+- Backside attack แล้ว inversion | เข้าด้านตรงข้ามกับ X
+- rate = k[R–X][Nu⁻] | สองตัวชนกันในขั้นเดียว
+- 1° R–X ได้ผลิตภัณฑ์แทนที่ 90% | C โล่ง เข้าถึงง่าย
+@ SN1 | X หลุดก่อน แล้ว Nu เข้าจับ C⁺ | หัวข้อ SN1
+- ผ่าน C⁺ แล้ว nucleophile เข้าแทน | ถ้าเสีย H แทนจะเป็น E1
+- 3° R–X ในน้ำที่อุณหภูมิต่ำ | C⁺ เสถียร และอุณหภูมิต่ำไม่ชอบ elimination
+- ได้ผลิตภัณฑ์แทนที่โดยเร็วตาม [R–X] อย่างเดียว | ขั้นช้าคือ X หลุด
+@ E2 | ขั้นเดียว เบสดึง β-H พร้อม X หลุด | หัวข้อ Elimination
+- KOH ใน alcohol ร้อน | วิธีทำให้ได้ alkene ล้วน
+- NaOEt ใน EtOH กับ 3° R–X | ได้ alkene 91%
+- rate = k[R–X][Base] | เบสอยู่ในขั้นที่กำหนดอัตรา
+@ E1 | X หลุดก่อน แล้วเสีย β-H ได้ alkene | หัวข้อ Elimination
+- ผ่าน C⁺ แล้วเสีย β-H | ถ้า Nu เข้าจับแทนจะเป็น SN1
+- ได้ alkene โดยเร็วตาม [R–X] อย่างเดียว | ขั้นช้าคือ X หลุด
+@ Grignard | R–X กับ Mg ได้ R–MgX | หัวข้อ Grignard
+- Mg ใน ether | ได้ R–MgX
+- เปลี่ยน C จากขาด e⁻ เป็นมี e⁻ มาก | C ต่อกับ Mg จึงมีลักษณะเป็นลบ
+## s11 | ข้อนี้เป็นของสารไหน
+@ 1° alcohol | –OH อยู่บน C ที่ต่อกับ C อื่น 1 ตัว | หัวข้อ ชนิดของ alcohol และ Oxidation
+- PCC แล้วได้ aldehyde | Oxidation หยุดที่ aldehyde
+- KMnO₄ แล้วได้ carboxylic acid | Oxidation ไปจนสุด
+- Lucas test เกิน 15 นาที | ช้าที่สุด เพราะไม่ผ่าน C⁺
+- Dehydration ต้องร้อนถึง 180 °C | เดินทาง E2
+@ 2° alcohol | –OH อยู่บน C ที่ต่อกับ C อื่น 2 ตัว | หัวข้อ ชนิดของ alcohol และ Oxidation
+- Oxidation แล้วได้ ketone | เหลือ H ให้ดึงแค่ตัวเดียว
+- Lucas test 5–10 นาที | ความเร็วปานกลาง
++ (CH₃)₂CHOH | Isopropyl alcohol มี –OH อยู่บน C กลาง
+@ 3° alcohol | –OH อยู่บน C ที่ต่อกับ C อื่น 3 ตัว | หัวข้อ ชนิดของ alcohol และ Oxidation
+- Oxidation ไม่เกิด | ไม่มี H บน C ที่มี –OH
+- Lucas test ขุ่นทันที | C⁺ เสถียรที่สุด
+- Dehydration ง่ายที่สุด | ผ่าน C⁺ ที่เสถียร
+@ Phenol | –OH ต่อกับวง aromatic | หัวข้อ กรด–เบส และ Oxidation
+- ละลายใน NaOH ได้ | กรดแรงกว่า alcohol จึงเกิดเกลือ
+- Oxidation แล้วได้ quinone | วงถูก oxidize
+- ArO⁻ เสถียรเพราะ resonance | ประจุลบกระจายเข้าวง
+@ Ether | R–O–R′ ไม่มี O–H | หัวข้อ Ethers
+- ไม่มี H-bond ระหว่างกันเอง | จึงเดือดต่ำกว่า alcohol
+- THF | ใช้เป็น solvent
+- เฉื่อยต่อ oxidant และกรดเบสอ่อน | เหมาะเป็น solvent
+## s12 | Aldehyde หรือ ketone + สารนี้ ได้อะไร
+@ Acetal | ROH เข้าสองครั้ง ผ่าน hemiacetal | หัวข้อ Nucleophilic addition
+- ROH มากเกินพอ + H⁺ | ผ่าน hemiacetal ก่อน
+- ผลิตภัณฑ์ที่มี –OR สองหมู่บน C เดียวกัน | ถ้ามี –OR กับ –OH จะเป็น hemiacetal
+@ Cyanohydrin | CN⁻ เข้าที่ C=O | หัวข้อ HCN
+- HCN | CN⁻ เป็น nucleophile
+- ผลิตภัณฑ์ที่มี –OH กับ –CN บน C เดียวกัน | C ยาวขึ้น 1 ตัว
+@ Imine | 1° amine แล้วเสียน้ำ ได้ C=N | หัวข้อ Amine
+- RNH₂ | N เหลือ H ให้เสียน้ำจนได้ C=N
+- 1° amine | 2° amine จะได้ enamine
+@ Enamine | 2° amine แล้วเสียน้ำ ได้ C=C–N | หัวข้อ Amine
+- R₂NH | N ไม่เหลือ H จึงดึง H จาก α-C
+- 2° amine | 1° amine จะได้ imine
+@ Oxime | NH₂OH ได้ C=N–OH | หัวข้อ Amine
+- NH₂OH | Hydroxylamine
+- ผลิตภัณฑ์ C=N–OH | ถ้าเป็น C=N–NH₂ คือ hydrazone
+@ Alcohol | H⁻ หรือ R⁻ เข้าที่ C=O | หัวข้อ Hydride และ Grignard
+- NaBH₄ | ให้ H⁻
+- LiAlH₄ | ให้ H⁻ แรงกว่า NaBH₄
+- RMgX แล้วเติมน้ำ | ได้โซ่ C ยาวขึ้น
+@ Carboxylic acid | Oxidation ของ aldehyde | หัวข้อ Oxidation
+- Ag(NH₃)₂OH | Tollens เห็นกระจกเงิน
+- Cu²⁺ ใน Fehling | ได้ตะกอนแดงอิฐ ใช้กับ aliphatic aldehyde
+## s13 | ข้อนี้เป็นของสารตระกูลไหน
+@ Carboxylic acid | –COOH ให้ H⁺ ได้ | หัวข้อ ความเป็นกรด
+- เกิดฟองกับ NaHCO₃ | ปล่อย CO₂
+- เกิด dimer ด้วย H-bond 2 พันธะ | จึงเดือดสูง
+- SOCl₂ เปลี่ยนเป็น acyl chloride | ทำให้ว่องไวขึ้น
+- Decarboxylation | เสีย CO₂
+@ Acyl halide | ว่องไวที่สุดในตระกูล | หัวข้อ Acid halide และ anhydride
+- ว่องไวที่สุด | X หลุดง่ายที่สุด
+- ชื่อลงท้าย -yl chloride | เช่น acetyl chloride
++ CH₃COCl | Cl ต่อกับ C=O
+@ Anhydride | กรดสองโมเลกุลเสียน้ำ 1 โมเลกุล | หัวข้อ Acid halide และ anhydride
+- ว่องไวเป็นอันดับสอง | รองจาก acyl halide
++ (CH₃CO)₂O | Acyl สองหมู่ใช้ O ร่วมกัน
+@ Ester | R–COO–R′ | หัวข้อ Ester
+- Saponification ได้สบู่ | เบสตัดได้เกลือกรดไขมันกับ alcohol
+- Lactone | แบบที่เป็นวง
+- RMgX แล้วได้ 3° alcohol | R เข้าไปสองครั้ง
+- ชื่อลงท้าย -ate | เช่น methyl acetate
+@ Amide | R–CO–N เสถียรที่สุด | หัวข้อ Amide
+- Lactam | แบบที่เป็นวง
+- LiAlH₄ แล้วได้ amine | ตัวอื่นในตระกูลได้ alcohol
+- พันธะที่ต่อ amino acid ใน protein | เสถียรจึงทนการสลาย
+- เสถียรที่สุด | N ให้ e⁻ เข้า C=O ได้ดี
+## s14 | ข้อนี้เป็นของสารไหน
+@ 1° amine | N ต่อกับ C 1 หมู่ มี H 2 ตัว | หัวข้อ ชนิด และปฏิกิริยา
++ CH₃NH₂ | N มี C 1 หมู่
+- Hinsberg แล้วละลายในเบส | Sulfonamide ยังมี H ที่เป็นกรด
+- ทำกับ C=O ได้ imine | N มี H สองตัวให้เสียน้ำ
+- HNO₂ แล้วเกิดฟอง N₂ | แบบ aliphatic ได้ C⁺
+@ 2° amine | N ต่อกับ C 2 หมู่ มี H 1 ตัว | หัวข้อ ชนิด และปฏิกิริยา
++ (CH₃)₂NH | N มี C 2 หมู่
+- Hinsberg แล้วได้ตะกอนไม่ละลาย | Sulfonamide ไม่เหลือ H
+- ทำกับ C=O ได้ enamine | N มี H ตัวเดียว
+- HNO₂ แล้วได้ N-nitrosoamine สีเหลือง | N ยังมี H ให้แทน
+@ 3° amine | N ต่อกับ C 3 หมู่ ไม่มี H | หัวข้อ ชนิด และปฏิกิริยา
++ (CH₃)₃N | N มี C 3 หมู่
+- Hinsberg ไม่เกิด | ไม่มี H ให้แทน
+- เดือดต่ำที่สุดเมื่อ MW ใกล้กัน | ไม่มี N–H ทำ H-bond กันเอง
+@ 4° ammonium salt | N ต่อกับ C 4 หมู่ มีประจุบวก | หัวข้อ ชนิดของ amine
++ (CH₃)₄N⁺ Cl⁻ | N มี C 4 หมู่
+- ปลายทางของ alkylation | เติม alkyl จนครบ 4 หมู่
+- ไม่มี H และมีประจุบวก | Lone pair ถูกใช้ไปแล้ว
+@ Arenediazonium | จาก 1° aromatic amine + HNO₂ ที่เย็น | หัวข้อ กรดไนตรัส
+- Aniline + HNO₂ ที่ 0–10 °C | ต้องเย็นจึงอยู่ตัว
+- ทำกับ phenol ได้สี azo | Coupling ที่ตำแหน่ง para
+@ Amide | N ต่อกับ C=O ไม่เป็นเบส | หัวข้อ ความเป็นเบส
+- มี N แต่ไม่เป็นเบส | Lone pair กระจายเข้า C=O
+- ผลิตภัณฑ์จาก acylation | N ได้ acyl แทน H

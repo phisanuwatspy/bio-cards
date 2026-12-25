@@ -1,0 +1,225 @@
+## c10 | ข้อนี้เป็นของ receptor ไหน
+@ Nicotinic | ACh จับแล้ว channel เปิดทันที (ionotropic) | สไลด์ 25–34, 96–99
+- Motor end plate ของกล้ามเนื้อลาย | รับ ACh จาก motor neuron
+- Autonomic ganglia | ทั้ง sympathetic และ parasympathetic ใช้ N2 ที่ ganglion
+- ถูกยับยั้งด้วย d-tubocurarine | Atropine ยับยั้งตัวนี้ไม่ได้
+@ Muscarinic | ACh ที่อวัยวะปลายทาง ผ่าน G protein (M1–M5) | สไลด์ 25–34, 96–99
+- SA node ที่เต้นช้าลง | M2 ทำให้ cAMP ลดลง
+- ถูกยับยั้งด้วย atropine | d-Tubocurarine เป็นของ nicotinic
+- ต่อมน้ำลายฝั่ง parasympathetic | รับ ACh จาก postganglionic fiber
+@ α1 | Smooth muscle หลอดเลือดหดตัว | สไลด์ 35–49
+- หลอดเลือดหดตัว | Vasoconstriction ทำให้ BP สูงขึ้น
+- Radial muscle ของม่านตาหด | รูม่านตาขยาย (mydriasis)
+@ α2 | อยู่บน presynaptic คอยเบรกการหลั่ง NE | สไลด์ 35–49
+- Autoreceptor ที่ลดการหลั่ง NE | NE มากก็ย้อนมาเบรกตัวเอง
+- เป้าของยา clonidine | กระตุ้นตัวเบรกจึงลดความดัน
+@ β1 | หัวใจและ renin | สไลด์ 35–49
+- หัวใจเต้นแรงและเร็วขึ้น | จำว่ามีหัวใจ 1 ดวง
+- เพิ่ม renin | ทำให้ BP สูงขึ้น
+@ β2 | Smooth muscle คลายตัว | สไลด์ 35–49
+- หลอดลมขยาย | จำว่ามีปอด 2 ข้าง
+- เป้าของยาขยายหลอดลม | β2 agonist ทำให้ smooth muscle คลาย
+@ β3 | เซลล์ไขมัน | สไลด์ 35–49
+- Lipolysis | สลายไขมันที่เซลล์ไขมัน
+- Receptor ที่เซลล์ไขมัน | ต่างจาก β1 ที่หัวใจ และ β2 ที่หลอดลม
+## c11 | ข้อนี้เป็นของอะไร
+@ Stretch reflex | กล้ามเนื้อถูกยืด แล้วมัดเดิมหดกลับ | สไลด์ 13–24
+- เคาะ patellar tendon แล้วขาเตะ | Quadriceps ถูกยืดเร็วแล้วหดกลับ
+- ใช้ Ia fiber | มาจาก muscle spindle
+- Synapse เดียวข้างเดียวกัน | เป็น monosynaptic
+@ Golgi tendon reflex | ตึงเกินไป มัดเดิมจึงคลาย | สไลด์ 13–15, 29–36
+- ใช้ Ib fiber | มาจาก Golgi tendon organ
+- ยกของหนักจนกล้ามเนื้อคลายเอง | ป้องกันเอ็นและกล้ามเนื้อฉีก
+- รับรู้แรงตึง ไม่ใช่ความยาว | ความยาวเป็นงานของ muscle spindle
+@ Withdrawal reflex | เจ็บแล้วงอหนีข้างเดียวกัน | สไลด์ 29–36
+- เหยียบตะปูแล้วงอขาข้างนั้น | Flexion ข้างเดียวกับที่เจ็บ
+- เริ่มจาก nociceptor แล้ว flexion | ผ่าน interneuron หลายตัว
+@ Crossed extensor reflex | ขาอีกข้างเหยียดรับน้ำหนัก | สไลด์ 29–36
+- ขาอีกข้างเหยียดรับน้ำหนัก | เกิดพร้อมกับที่ขาข้างเจ็บงอ
+- ตอบสนองที่ข้างตรงข้าม | สัญญาณข้ามไปอีกซีกของ spinal cord
+@ UMN lesion | ตัวเบรกจากสมองหาย reflex จึงไวเกิน | สไลด์ 25–28, 37–45
+- Babinski sign | เป็น pathological reflex
+- Clonus | กล้ามเนื้อหดคลายวนซ้ำ
+- Spastic paralysis | Tone สูงขึ้น
+@ LMN lesion | สายสั่งกล้ามเนื้อเส้นสุดท้ายขาด reflex จึงหาย | สไลด์ 25–28, 37–45
+- Fasciculation | กล้ามเนื้อเต้นพลิ้ว
+- Flaccid paralysis | Tone ลดลง
+- กล้ามเนื้อลีบชัด | UMN ลีบเพียงเล็กน้อย
+## c12 | ลักษณะนี้อยู่ช่วงไหน
+@ Beta | >14 Hz ตื่นและใช้สมาธิ | สไลด์ 15–21
+- >14 Hz | เร็วที่สุดใน 4 คลื่น
+- สมาธิสูง ตึงเครียด วิตก | คลื่นเตี้ยและเร็ว
+@ Alpha | 8–13 Hz ตื่นแต่หลับตาพัก | สไลด์ 15–21
+- 8–13 Hz | ช้ากว่า beta
+- หลับตาพักสบาย ยังไม่หลับ | พอลืมตามองภาพ คลื่นนี้จะหาย
+@ NREM 1 | เริ่มเคลิ้ม ราว 5 นาที | สไลด์ 25–31
+- ช่วงเปลี่ยนจากตื่นเป็นหลับราว 5 นาที | Alpha เริ่มช้าลง
+- คลื่น alpha เริ่มช้าลง | เป็น transition เข้าสู่การหลับ
+@ NREM 2 | หลับตื้น มี sleep spindle และ K complex | สไลด์ 25–31
+- Sleep spindle | เจอเมื่อไรคือหลับตื้นระยะนี้
+- K complex | มาคู่กับ sleep spindle
+@ NREM 3–4 | หลับลึก คลื่นช้าและสูง | สไลด์ 25–31
+- Delta <3.5 Hz | คลื่นช้าและสูงที่สุด
+- หลับลึกแต่ยังมี muscle tone | REM ไม่มี muscle tone
+- Slow wave sleep | ช่วงที่ปลุกยาก
+@ REM | ตาเคลื่อนเร็ว ฝัน ไม่มี muscle tone | สไลด์ 25–41
+- ไม่มี muscle tone | ร่างกายขยับไม่ได้ขณะฝัน
+- ฝันและจำได้ | NREM ไม่ฝันหรือฝันสั้น ๆ
+- Paradoxical sleep | EEG เหมือนตื่นทั้งที่หลับ
+- BP, HR และการหายใจไม่คงที่ | ใน NREM ค่าเหล่านี้ลดลง
+## c13 | เป็นหน้าที่ของ Brodmann area ไหน
+@ 4 | Primary motor สั่งกล้ามเนื้อโดยตรง | สไลด์ 7–24
+- สั่งกล้ามเนื้อหดตัวโดยตรง | อยู่ที่ precentral gyrus
+- เสียแล้วเป็น flaccid paralysis | เป็นอาการของ primary motor ตามสไลด์
+@ 3, 1, 2 | Primary somatosensory รับความรู้สึกจากร่างกาย | สไลด์ 7–24
+- แยกสัมผัสสองจุด | Two-point discrimination
+- รับสัมผัสจากร่างกายเป็นด่านแรก | อยู่ที่ parietal lobe
+@ 17 | Primary visual รับภาพ | สไลด์ 7–24
+- ตาบอดทั้งที่ลูกตาปกติ | ภาพมาถึงสมองแต่ไม่มีที่รับ
+- รับสัญญาณจาก LGB | LGB เป็นสถานี relay ของการมองเห็น
+@ 18, 19 | Visual association แปลภาพ | สไลด์ 7–24
+- เห็นวัตถุแต่บอกไม่ได้ว่าคืออะไร | Visual agnosia
+- แปลความหมายของภาพ | เกิดหลังจาก area 17 รับภาพแล้ว
+@ 41, 42 | Primary auditory รับเสียง | สไลด์ 7–24
+- รับสัญญาณจาก MGB | จำ M คู่กับ music
+- เสียแล้วไม่ได้ยิน | เป็นด่านแรกที่รับเสียง
+@ 22 | Wernicke แปลความหมายของเสียงพูด | สไลด์ 7–24, 35–42
+- ได้ยินแต่ไม่เข้าใจภาษา | Sensory aphasia
+- พูดคล่องแต่ไม่เป็นเรื่อง | Fluent aphasia
+@ 44, 45 | Broca สร้างคำพูด | สไลด์ 7–24, 35–42
+- เข้าใจแต่พูดออกมาไม่เป็นคำ | Motor aphasia
+- พูดช้าและลำบาก | Non-fluent aphasia
+## c14 | เป็นงานของ nucleus ไหน
+@ Preoptic area | ศูนย์ระบายความร้อน กันร้อนเกิน | สไลด์ 13–26
+- ศูนย์ระบายความร้อน | Heat-losing หรือ antirise center
+- ลด BP และ HR | ตรงข้ามกับ posterior hypothalamus
+@ Posterior hypothalamus | ศูนย์เก็บและสร้างความร้อน กันเย็นเกิน | สไลด์ 13–26
+- สั่ง shivering ตอนเป็นไข้ | Heat-promoting หรือ antidrop center
+- เพิ่ม BP และเก็บความร้อน | ตรงข้ามกับ preoptic area
+@ Lateral hypothalamus | ศูนย์หิวและกระหาย | สไลด์ 13–26
+- ถูกทำลายแล้วไม่กินไม่ดื่ม | ศูนย์หิวหายไป
+- ถูกกระตุ้นแล้วหิวและกระหาย | เป็น feeding และ thirst center
+@ VMN | ศูนย์อิ่มและสงบ | สไลด์ 13–30
+- ถูกทำลายแล้วกินไม่หยุดจนอ้วน | ศูนย์อิ่มหายไป
+- ถูกกระตุ้นแล้วอิ่มและสงบ | เป็น satiety และ reward center
+@ Supraoptic (SON) | สร้าง ADH | สไลด์ 13–26
+- สร้าง ADH | หลั่งเมื่อเลือดเข้มข้น
+- เป็น osmoreceptor | ตรวจความเข้มข้นของเลือด
+@ Paraventricular (PVN) | สร้าง oxytocin | สไลด์ 13–26
+- สร้าง oxytocin | ออกฤทธิ์ที่มดลูกและเต้านม
+- ต้นทางของ hormone ที่ทำให้มดลูกหดตัว | ระวังสลับกับ supraoptic ที่สร้าง ADH
+@ Suprachiasmatic | นาฬิกาชีวภาพ | สไลด์ 13–26
+- Biological clock | ตั้งเวลาวันและคืน
+- รับแสงแล้วลด melatonin | แสงเป็นตัวตั้งนาฬิกา
+## c15 | ข้อนี้เป็นของ tract ไหน
+@ DCML | Fine touch, vibration และตำแหน่งข้อที่รู้ตัว | สไลด์ 38–49
+- Vibration | ไปกับ fine touch
+- Fine touch | สัมผัสละเอียด
+- รู้ตัวว่าแขนขาอยู่ตำแหน่งไหน | Conscious proprioception
+- Hemicord แล้วเสียสัมผัสข้างเดียวกัน | ไขว้สูงที่ medulla จึงเสียข้างเดียวกับรอยโรค
+@ Lateral spinothalamic | Pain และ temperature | สไลด์ 38–49
+- Pain | คู่กับ temperature
+- Temperature | คู่กับ pain
+- ไขว้ที่ ventral white commissure แล้วพาความร้อนขึ้นไป | ไขว้ตั้งแต่ระดับไขสันหลัง
+- Hemicord แล้วเสียความเจ็บข้างตรงข้าม | ไขว้ในไขสันหลังทันที
+@ Ventral spinothalamic | Crude touch | สไลด์ 38–49
+- Crude touch | สัมผัสหยาบ แยกละเอียดไม่ได้
+- รู้ว่ามีอะไรแตะแต่บอกจุดไม่ชัด | ต่างจาก fine touch ที่ไปทาง DCML
+@ Spinocerebellar | ตำแหน่งข้อที่ไม่รู้ตัว ไป cerebellum | สไลด์ 38–49
+- Unconscious proprioception | สมองส่วนรับรู้ไม่ได้เกี่ยวข้อง
+- ปลายทางไม่ใช่ cortex | ไปจบที่ cerebellum
+@ Trigeminothalamic | ความรู้สึกจากใบหน้า | สไลด์ 38–49
+- Pressure ที่แก้ม | ใบหน้าใช้ CN V
+- ความรู้สึกที่มากับ CN V | แยกจากของลำตัวและแขนขา
+## c16 | อาการหรือหน้าที่นี้เป็นของส่วนไหน
+@ Substantia nigra | DA neuron เสื่อมแล้วเป็น Parkinson | สไลด์ 27, 37–48
+- Resting tremor | สั่นขณะพัก
+- Bradykinesia และ rigidity | DA ลดลงเทียบกับ ACh
+- รักษาด้วย L-dopa | เติมสารตั้งต้นของ DA
+@ Putamen | เสียแล้วกระตุกแบบ chorea | สไลด์ 23–48
+- Chorea | กระตุกที่หน้าและมือ พบใน Huntington
+- รับ glutamate จาก motor cortex | เป็นทางเข้าของทั้ง direct และ indirect pathway
+@ Globus pallidus | ทางออกไปยับยั้ง thalamus | สไลด์ 23–48
+- Athetosis | บิดมือ แขน คอ ช้า ๆ แบบหนอน
+- แบ่งเป็นส่วน external กับ internal | GPe และ GPi
+@ Subthalamic nucleus | ใช้ glutamate กระตุ้น GPi | สไลด์ 23–48
+- Hemiballismus | เหวี่ยงทั้งแขนขา
+- ตัวที่กระตุ้น GPi ใน indirect pathway | หลั่ง glutamate
+@ Cerebellum | ปรับจังหวะและระยะ เสียแล้วกะพลาด | สไลด์ 49–67
+- Dysmetria | เอื้อมหยิบแก้วแล้วเลยเป้า
+- Intention tremor | สั่นมากขึ้นเมื่อใกล้เป้า
+- คว่ำหงายมือสลับเร็ว ๆ ไม่ได้ | Dysdiadochokinesia
+- เดินเซ ขากาง | Ataxia
+@ Pyramidal tract | สั่งงานจาก cortex ลง spinal cord | สไลด์ 6–22
+- Babinski sign | เป็นอาการของ UMN lesion
+- Hypertonia กับ hyperreflexia | ตัวเบรกจากสมองหายไป
+- Hemiplegia | อ่อนแรงครึ่งซีก
+## c17 | ข้อนี้เข้ากับหมวดไหน
+@ Conductive loss | เสียงเดินทางเข้าหูไม่ได้ | สไลด์ 16–19
+- Earwax impaction | ขี้หูอุดรูหู
+- Otitis media | หูชั้นกลางอักเสบ
+- แก้วหูทะลุ | เสียงส่งต่อไป ossicles ได้ไม่ดี
+@ Sensorineural loss | Hair cell หรือ nerve เสีย | สไลด์ 16–19
+- Aminoglycoside | เป็นยาที่ ototoxic
+- Presbycusis | หูตึงตามวัย
+- Acoustic neurilemmoma | ก้อนที่ CN VIII
+@ Base ของ cochlea | รับเสียงแหลม | สไลด์ 4–12
+- เสียงนกหวีด | ความถี่สูงสั่นที่ต้นทาง
+- 15,000 Hz | ความถี่สูง
+@ Apex ของ cochlea | รับเสียงทุ้ม | สไลด์ 4–12
+- เสียงกลองทุ้ม | ความถี่ต่ำเดินทางไปถึงปลาย
+- 100 Hz | ความถี่ต่ำ
+@ Utricle และ saccule | รับความเร่งแนวตรงและการก้มเงย | สไลด์ 20–25
+- รถเบรกกะทันหัน | Linear acceleration
+- Macula ที่มีผลึก CaCO₃ | อยู่บน otolithic membrane
+- ก้มหน้าเร็ว ๆ | หัวเปลี่ยนมุมเทียบกับแรงโน้มถ่วง
+@ Semicircular canal | รับความเร่งเชิงมุม | สไลด์ 20–30
+- หมุนเก้าอี้ | Angular acceleration
+- Crista ampullaris และ cupula | Cupula หนักเท่า endolymph
+- ส่ายหน้าปฏิเสธ | เป็นการหมุนศีรษะ
+## c18 | ข้อนี้เป็นของระบบหรือรสไหน
+@ Main olfactory | รับกลิ่นจากสารระเหย ผ่าน Golf และ cAMP | สไลด์ 2–8
+- รับสารระเหยในอากาศ | ละลายใน mucus จาก Bowman's gland ก่อน
+- Mitral cell ใน glomerulus | ส่งต่อไป olfactory tract
+- Golf กระตุ้น adenylyl cyclase | cAMP เพิ่มแล้ว Na⁺ และ Ca²⁺ เข้า
+@ Accessory olfactory | รับ pheromone | สไลด์ 2–8
+- Pheromone | เกี่ยวกับการสืบพันธุ์
+- การแบ่งอาณาเขต | สัตว์ใช้กลิ่นบอกเขตของตัวเอง
+@ Sweet | Gustducin แล้ว cAMP เพิ่ม | สไลด์ 9–16
+- Gustducin แล้ว cAMP เพิ่ม | จากนั้น K⁺ channel ปิด
+- ใช้ G protein ชนิด Gs | รสขมใช้ Gαq
+@ Salty และ sour | Na⁺ selective channel | สไลด์ 9–16
+- Na⁺ selective channel | Ion ผ่าน channel ตรง ๆ
+- ไม่ผ่าน G protein | อีกสามรสมี G protein เกี่ยวข้อง
+@ Bitter | Gαq แล้ว PLC และ IP₃ | สไลด์ 9–16
+- PLC แล้ว IP₃ เพิ่ม | เริ่มจาก Gαq
+- ใช้ G protein ชนิด Gαq | รสหวานใช้ Gs
+@ Umami | Glutamate receptor | สไลด์ 9–16
+- mGluR4 | เป็น metabotropic glutamate receptor
+- มีทั้ง metabotropic และ ionotropic receptor | รสอื่นไม่ใช้ glutamate receptor
+- รับรส glutamate | มี ionotropic glutamate receptor ร่วมด้วย
+## c19 | ข้อนี้เป็นของส่วนไหนในตา
+@ Rod | มองในที่มืด ไม่เห็นสี | สไลด์ 12–25
+- มองเห็นตอนกลางคืน | Scotopic vision
+- ไวต่อแสงมากแต่ไม่เห็นสี | Achromatic
+- ไม่พบใน fovea | แต่จำนวนรวมมากกว่าอีกชนิดราว 20 เท่า
+@ Cone | มองในที่สว่าง เห็นสีและชัด | สไลด์ 12–25
+- เห็นสี | มี 3 ชนิด
+- พบมากใน fovea | ภาพจึงชัดที่สุดตรงนั้น
+- Acuity สูง | เสียแล้วความคมชัดลดลง
+@ Ganglion cell | ส่ง action potential ออกทาง optic nerve | สไลด์ 12–25
+- Axon รวมกันเป็น optic nerve | ออกจากตาที่ optic disc
+- เซลล์แรกใน retina ที่เกิด action potential | Bipolar cell เกิดแบบ graded เท่านั้น
+@ Cornea | ด่านแรกที่หักเหแสง | สไลด์ 6–18, 39
+- ตัวกลางหักเหแสงด่านแรก | โปร่งแสงและแข็งแรง
+- โค้งไม่สม่ำเสมอแล้วเป็น astigmatism | แสงตกไม่รวมเป็นจุดเดียว
+@ Lens | ปรับความนูนเพื่อโฟกัส | สไลด์ 6–18, 37–40
+- ขุ่นแล้วเป็น cataract | แสงผ่านได้น้อยลง
+- ยืดหยุ่นน้อยลงแล้วเป็น presbyopia | พบในผู้สูงอายุ
+- นูนขึ้นเมื่อมองใกล้ | มองไกลจะแบน
+@ Iris | คุมขนาดรูม่านตา | สไลด์ 6–18, 31–36
+- Circular muscle หดแล้ว miosis | เป็นงานของ parasympathetic
+- Radial muscle หดแล้ว mydriasis | NE ที่ α1
+@ Ciliary body | สร้าง aqueous humor และมี ciliary muscle | สไลด์ 6–18
+- จุดที่ β-blocker ลดความดันตา | ลดการสร้าง aqueous humor
+- กล้ามเนื้อที่ใช้ใน accommodation | Ciliary muscle หดแล้ว lens หนาขึ้น

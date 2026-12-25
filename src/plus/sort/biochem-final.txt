@@ -1,0 +1,200 @@
+## bf06 | ข้อนี้เป็นของอะไร
+@ DNA | Deoxyribose เกลียวคู่ เก็บข้อมูล | สไลด์ 4–15
+- Diphenylamine ให้สีน้ำเงิน | ทดสอบ deoxyribose
+- A260 เพิ่มเมื่อสองสายแยก | Hyperchromism
+- พันกับ histone เป็น nucleosome | เก็บใน nucleus
+- เกลียวคู่เวียนขวา 10 bp ต่อรอบ | แบบ B
+@ mRNA | พา codon ไปอ่าน คิดเป็น 5% | สไลด์ 16–21
+- Codon | AUG เป็นจุดเริ่ม
+- 5% ของ RNA | น้อยที่สุดใน 3 ชนิด
+@ tRNA | พา amino acid มี anticodon | สไลด์ 16–21
+- Anticodon | จับคู่กับ codon
+- Clover leaf | รูปใบโคลเวอร์
+- ตัวเล็กที่สุดใน 3 ชนิด | คิดเป็น 15%
+@ rRNA | เป็นโครงของ ribosome คิดเป็น 80% | สไลด์ 16–21
+- 80% ของ RNA | มากที่สุด
+- ส่วนประกอบของ 30S และ 50S | สองส่วนรวมเป็น 70S
+@ Purine | วงแหวน 2 วง | สไลด์ 2–6
+- Adenine | จับ T ด้วย H-bond 2 พันธะ
+- Guanine | จับ C ด้วย H-bond 3 พันธะ
+- เบสที่มี 2 วงแหวน | ชื่อสั้นแต่วงใหญ่
+@ Pyrimidine | วงแหวน 1 วง | สไลด์ 2–6
+- Cytosine | จับ G ด้วย H-bond 3 พันธะ
+- Thymine | พบใน DNA
+- Uracil | พบใน RNA แทน T
+## bf07 | ข้อนี้อยู่ในกระบวนการไหน
+@ Replication | DNA เป็น DNA | สไลด์ 29–40
+- Okazaki fragment | อยู่บน lagging strand
+- ต้องใช้ RNA primer | สร้างโดย primase
+- Helicase และ SSB | แยกสายแล้วกันไม่ให้จับกลับ
+- Ligase | เชื่อมชิ้นสั้นเข้าด้วยกัน
+@ Transcription | DNA เป็น RNA | สไลด์ 45–49
+- TATA box | จุดที่ RNA polymerase จับ
+- เริ่มได้เองโดยไม่ต้องมี primer | RNA polymerase เริ่มสายเองได้
+- จบด้วย ρ หรือ hairpin | ตามด้วย U หลายตัว
+@ Translation | RNA เป็น protein | สไลด์ 52–56
+- Release factor | มาเมื่อเจอ stop codon
+- A site แล้ว P site แล้ว E site | เลื่อนทีละ 1 codon
+- เริ่มที่ AUG ด้วย Met | Met-tRNA เข้า P site
+@ Reverse transcription | RNA เป็น DNA | สไลด์ 28, 50–51
+- cDNA | DNA ที่ลอกจาก RNA
+- Retrovirus | มีเอนไซม์ reverse transcriptase
+@ lac operon | เปิดเมื่อมี lactose | สไลด์ 63–79
+- Allolactose เป็น inducer | จับ repressor ให้หลุด
+- CAP-cAMP | Positive control เมื่อ glucose ต่ำ
+- β-Galactosidase และ permease | จาก lacZ และ lacY
+@ trp operon | ปิดเมื่อมีผลผลิตพอแล้ว | สไลด์ 63–79
+- Attenuation | หยุดก่อนถึง trpE
+- ผลผลิตทำตัวเป็น co-repressor | Tryptophan ช่วย repressor จับ operator
+## bf08 | ข้อนี้อยู่หมวดไหน
+@ Catabolism | สลายสารใหญ่ ได้พลังงาน | สไลด์ 10–17
+- สารใหญ่กลายเป็นสารเล็ก | ปล่อยพลังงาน
+- เป็น oxidation ได้ NADH | แล้วส่งไปสร้าง ATP
+- รวมลงที่ acetyl CoA แล้วเป็น CO₂ | มี 3 stages
+@ Anabolism | สร้างสารใหญ่ ใช้พลังงาน | สไลด์ 10–17
+- สารเล็กกลายเป็นสารใหญ่ | ใช้ ATP
+- สร้าง fatty acid จาก acetyl CoA | เป็นการสังเคราะห์
+@ Substrate-level | ส่ง phosphate ให้ ADP โดยตรง | สไลด์ 31–34
+- PEP ให้ phosphate แก่ ADP | เป็นสารพลังงานสูง
+- 1,3-BPG ให้ phosphate แก่ ADP | เกิดใน glycolysis
+- Creatine phosphate | ส่ง phosphate ให้ ADP ได้ทันที
+@ Oxidative phosphorylation | ใช้ e⁻ ผ่าน ETC | สไลด์ 31–34
+- NADH และ FADH₂ ส่ง e⁻ ให้ ETC | แล้วได้ ATP
+- ต้องเกิดที่ mitochondria | ของ chloroplast เรียก photophosphorylation
+@ Allosteric | จับที่อื่นแล้วเปลี่ยนรูปเอนไซม์ | สไลด์ 22–25
+- Feedback inhibition | ผลผลิตปลายทางย้อนมายับยั้งตัวแรก
+- จับนอก active site แล้วเปลี่ยนรูป | ไม่ได้ต่อด้วยพันธะ covalent
+@ Covalent modification | เติมหรือตัดหมู่บนเอนไซม์ | สไลด์ 22–25
+- Kinase เติม phosphate | เปิดหรือปิดเอนไซม์
+- Phosphatase ตัด phosphate | กลับสู่สภาพเดิม
+@ Induction และ repression | ปรับจำนวนเอนไซม์ | สไลด์ 22–25
+- สร้างเอนไซม์เพิ่มหรือลด | คุมที่ระดับยีน
+- เปลี่ยนปริมาณเอนไซม์ ไม่ใช่ความไว | จึงช้ากว่าแบบอื่น
+## bf09 | ข้อนี้อยู่ในวิถีไหน
+@ Glycolysis | Glucose เป็น 2 pyruvate ใน cytosol | สไลด์ 4–8
+- PFK | จุดคุมหลัก
+- สุทธิ 2 ATP และ 2 NADH | ลงทุน 2 ได้คืน 4
+- Hexokinase | เติม phosphate ให้ glucose
+@ Krebs cycle | Acetyl CoA เป็น CO₂ | สไลด์ 14–16
+- OAA วนกลับมาใช้ใหม่ | จึงเป็น cycle
+- 6 NADH, 2 FADH₂, 2 GTP ต่อ glucose | จาก acetyl CoA 2 ตัว
+@ ETC | ส่ง e⁻ ให้ O₂ แล้วสร้าง ATP | สไลด์ 17–22
+- Cyanide ยับยั้ง | ยับยั้งการส่ง e⁻
+- O₂ เป็นตัวรับ e⁻ สุดท้าย | รับจาก complex IV
+- CoQ | รับ e⁻ จาก complex I และ II
+@ Pentose phosphate | ได้ NADPH และ ribose-5-P | สไลด์ 23–25
+- G6PD | ควบคุมด้วย NADP⁺
+- NADPH และ ribose-5-P | ใช้สร้างไขมันและ nucleotide
+- Transketolase | ย้าย 2C โดยใช้ TPP
+@ Gluconeogenesis | สร้าง glucose จากสารอื่น | สไลด์ 27–31
+- ครึ่งที่ตับของ Cori cycle | ตับเปลี่ยน lactate เป็น glucose
+- ใช้ alanine และ glycerol | สร้าง glucose ที่ตับและไต
+- ต้องหาทางอ้อม HK, PFK, PK | สามขั้นนี้ไม่ผันกลับ
+@ Glycogen | เก็บและสลาย glycogen | สไลด์ 50–56
+- UDP-glucose | ตัวให้ glucose ตอนสร้าง
+- Phosphorylase | ตัดได้ Glc-1-P จากปลาย non-reducing
+- Debranching enzyme | จัดการแขนง α1→6
+- Her's และ Cori's disease | เป็นโรคสะสม glycogen
+@ Photosynthesis | ใช้แสงและ CO₂ สร้างน้ำตาล | สไลด์ 32–48
+- Rubisco | จับ CO₂ กับ RuBP
+- PS II ที่ 680 nm | PS I ใช้ 700 nm
+- Calvin cycle | ใช้ 18 ATP และ 12 NADPH
+## bf11 | ข้อนี้อยู่ในวิถีไหน
+@ Carnitine shuttle | พา fatty acid เข้า mitochondria | สไลด์ 5, 41
+- CAT I | เปลี่ยน acyl-CoA ให้ข้ามเยื่อได้
+- ถูก malonyl CoA ยับยั้ง | กันไม่ให้สร้างและสลายพร้อมกัน
+@ β-Oxidation | ตัด fatty acid ทีละ 2C | สไลด์ 6–15
+- 1 รอบได้ FADH₂, NADH, acetyl CoA | ตัดออกทีละ 2C
+- เกิดใน matrix เป็นวงเกลียว | เอนไซม์ชุดเดิมซ้ำทุกรอบ
+- C16:0 ได้สุทธิ 130 ATP | คิดตามสไลด์
+- สายเลขคี่เหลือ propionyl-CoA | แล้วเป็น succinyl-CoA
+@ FA synthesis | ต่อสายทีละ 2C ใน cytosol | สไลด์ 18–27
+- Acetyl CoA carboxylase | สร้าง malonyl CoA เป็นจุดคุม
+- ใช้ 14 NADPH ต่อ palmitate | ใช้ ATP 7 ด้วย
+- Citrate พา acetyl CoA ออกมา | จาก mitochondria สู่ cytosol
+@ Ketone bodies | เชื้อเพลิงสำรองตอนอดอาหาร | สไลด์ 28–31
+- Acetoacetate และ acetone | มี β-OH-butyrate ด้วย
+- ใช้ HMG-CoA lyase | ถ้าเป็นทาง cholesterol จะใช้ HMG-CoA reductase
+@ Cholesterol synthesis | HMG-CoA ไป squalene ไป sterol | สไลด์ 33–37
+- Squalene | มี C 30 ตัว
+- IPP | หน่วย C5
+@ TAG และ phospholipid | ต่อ fatty acid กับ glycerol-3-P | สไลด์ 33–37
+- Phosphatidic acid | จุดก่อนแยกไปเป็น DAG
+- เริ่มจาก G3P | ต่อ fatty acid เข้าไป
+- เติม choline หรือ ethanolamine | ได้ phospholipid
+@ Glyoxylate cycle | พืชเปลี่ยน 2C เป็น 4C | สไลด์ 16–17
+- Isocitrate lyase | ข้ามขั้นที่เสีย CO₂
+- Malate synthase | ใช้ acetyl CoA ตัวที่สอง
+- ได้ succinate จากไขมัน | พบในพืช ไม่พบในคน
+## bf12 | Amino acid นี้สลายแล้วเข้าที่ไหน
+@ Pyruvate | กลุ่มเล็ก Ala, Ser, Gly, Cys | สไลด์ 19–21
+- Alanine | ALT ย้าย amino แล้วได้ทันที
+- Serine | กลุ่มเดียวกับ Gly และ Cys
+- Glycine | กลุ่มเดียวกับ Ser
+- Cysteine | กลุ่มเดียวกับ Ala, Ser, Gly
+@ Oxaloacetate | Asp และ Asn | สไลด์ 19–21
+- Aspartate | AST ย้าย amino แล้วได้ทันที
+- Asparagine | ตัด amide แล้วเป็น aspartate
+@ α-Ketoglutarate | กลุ่ม Glu | สไลด์ 19–21
+- Glutamate | GDH เอา NH₃ ออก
+- Glutamine | Glutaminase ตัดแล้วเป็น glutamate
+- Proline | กลุ่มเดียวกับ glutamate
+- Arginine | กลุ่มเดียวกับ glutamate
+- Histidine | กลุ่มเดียวกับ glutamate
+@ Succinyl-CoA | Val, Ile, Met | สไลด์ 19–21
+- Valine | เป็น branched-chain ที่ glucogenic
+- Methionine | ให้ methyl ผ่าน SAM ด้วย
+- Isoleucine | ตามตารางสลายในสไลด์ จัดคู่กับ Val และ Met
+@ Acetyl-CoA | Leu, Lys, Phe, Tyr | สไลด์ 19–23
+- Leucine | Ketogenic ล้วน
+- Lysine | Ketogenic ล้วน
+- Phenylalanine | เป็นทั้ง glucogenic และ ketogenic
+- Tyrosine | มาจาก phenylalanine
+## bf13 | ข้อนี้อยู่ในวิถีไหน
+@ สร้าง purine | ต่อวงบน PRPP ทีละอะตอม ได้ IMP | สไลด์ 13–19
+- ได้ IMP เป็นตัวแรก | แล้วแยกเป็น AMP และ GMP
+- Glycine เป็นแกนของวง | N มาจาก Gln, Asp, Gly
+- 11 ขั้นบน PRPP | ต่อวงบนน้ำตาลเลย
+@ สร้าง pyrimidine | สร้างวงก่อนแล้วค่อยต่อ PRPP ได้ UMP | สไลด์ 21–24, 37–41
+- CPS II ใน cytosol | CPS I อยู่ใน mitochondria ใช้กับ urea cycle
+- Orotate | สร้างวงเสร็จก่อนต่อ PRPP
+- Orotic aciduria | มี megaloblastic anemia
+@ Salvage | เอาเบสเก่ามาต่อ PRPP | สไลด์ 11–12, 37–41
+- HGPRT | เปลี่ยน hypoxanthine เป็น IMP
+- APRT | เปลี่ยน adenine เป็น AMP
+- Lesch-Nyhan syndrome | ขาด HGPRT
+@ สลาย purine | จบที่ uric acid | สไลด์ 5–6, 31–41
+- Xanthine oxidase | ได้ uric acid
+- Allopurinol | ยับยั้ง xanthine oxidase
+- Gout | Monosodium urate ตกผลึก
+@ สลาย pyrimidine | วงแตก ละลายน้ำดี | สไลด์ 7–10
+- ได้ β-alanine | พร้อม CO₂ และ NH₃
+- ผลผลิตละลายน้ำดี ไม่ตกผลึก | จึงไม่ทำให้เป็นเกาต์
+@ สร้าง dNTP และ dTMP | เปลี่ยนเป็น deoxy และสร้าง T | สไลด์ 25–36
+- Ribonucleotide reductase | เปลี่ยน ribose เป็น deoxyribose
+- 5-FU | ยับยั้ง thymidylate synthase
+- Methotrexate | ยับยั้ง DHFR
+- Trimethoprim | ยับยั้ง DHFR ของ bacteria
+## bf14 | ขาดวิตามินตัวไหน
+@ B1 | Thiamine ขาดแล้วเหน็บชา | สไลด์ 13–19
+- เหน็บชา | Beriberi
+- กินปลาร้าดิบและดื่มชาบ่อย | Thiaminase กับ tannin ทำลาย B1
+@ B2 | Riboflavin ขาดแล้วปากนกกระจอก | สไลด์ 13–19
+- ปากนกกระจอก | Angular stomatitis
+- แผลที่มุมปาก | Riboflavin ต่ำ
+@ B3 | Niacin ขาดแล้ว pellagra | สไลด์ 13–19
+- Pellagra | Niacin ต่ำ
++ ผิวหนังอักเสบ ท้องเสีย สมองเสื่อม | เรียก 3D ของ pellagra
+@ Folate | ขาดแล้ว megaloblastic anemia | สไลด์ 13–19
+- RBC ตัวใหญ่แต่ไม่มีอาการชา | ถ้าชาด้วยให้นึกถึง B12
+- Megaloblastic anemia ที่ไม่มีอาการทางประสาท | สร้าง DNA ช้า
+@ C | ขาดแล้วลักปิดลักเปิด | สไลด์ 13–19
+- ลักปิดลักเปิด | Scurvy
+- Corkscrew hair | มาพร้อมเลือดออกตามไรฟัน
+@ A | ขาดแล้วตาบอดกลางคืน | สไลด์ 20–24
+- Bitot's spot | จุดขาวบนเยื่อตา
+- ตาบอดกลางคืน | Rod ทำงานไม่ได้
+- Toad skin | Follicular hyperkeratosis
+@ D | ขาดแล้วกระดูกอ่อน | สไลด์ 20–24
+- Rickets ในเด็ก | ขาโก่ง
+- Osteomalacia ในผู้ใหญ่ | กระดูกสะสมแร่ธาตุไม่ดี

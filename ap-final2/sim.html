@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <html lang="th">
 <head>
-<meta charset="utf-8"><script src="lines-1.js?v=26120008"></script>
+<meta charset="utf-8"><script src="lines-1.js?v=26120044"></script>
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>A&amp;P Final 2 · Sim Lab</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -67,13 +67,13 @@ input[type=range]{width:100%;accent-color:var(--a);height:28px}
 .legend{font-size:12.5px;color:var(--muted)}
 @media (prefers-reduced-motion:reduce){*{animation-duration:.01ms!important;transition-duration:.01ms!important}}
 </style>
-<link rel="stylesheet" href="skin-page-1.css?v=26120008">
-<link rel="stylesheet" href="skin-sim-1.css?v=26120008">
+<link rel="stylesheet" href="skin-page-1.css?v=26120044">
+<link rel="stylesheet" href="skin-sim-1.css?v=26120044">
 <style id="pal">:root{--bg:#F2F5FA;--surface:#FFFFFF;--ink:#1B2535;--muted:#5D6B80;--line:#DCE3EE;--soft:#E6EDF7;}</style>
 </head>
 <body>
 <div class="wrap">
-  <span class="ver" id="ver">V.26 ธ.ค. 00:08</span>
+  <span class="ver" id="ver">V.26 ธ.ค. 00:44</span>
   <div class="hd">
     <div><div class="eb" id="eb">SIM LAB</div><h1 id="h1"></h1><p id="hp"></p></div>
     <div class="seg" id="seg" role="tablist" aria-label="เลือก simulator"></div>
@@ -90,6 +90,8 @@ input[type=range]{width:100%;accent-color:var(--a);height:28px}
 </div>
 <script src="recall-1.js"></script>
 <script src="recall-f2-1.js"></script>
+<script src="sort-1.js?v=26120044"></script>
+<script src="sort-data-1.js?v=26120044"></script>
 <script>
 (function(){
 "use strict";
@@ -445,6 +447,7 @@ mount(){const NODES={III:[110,90,"III (tissue factor)"],VII:[300,90,"VII"],XII:[
  color();}
 });
 /* ================= shell ================= */
+const QS=window.SORT&&SORT.sim({$,fb,why,complete,beep,onStop:f=>stopFns.push(f),pre:"ap2-",cid:CID,no:"บท "+CID.replace(/^\D+/,"")});if(QS)(SIMS[CID]=SIMS[CID]||[]).push(QS);
 const sims=SIMS[CID]||SIMS.c26;
 const TT={c26:"บท 26 · Skeletal",c27:"บท 27 · Joints",c28:"บท 28 · Muscle",c29:"บท 29 · Blood"};
 $("eb").textContent="SIM LAB · "+(TT[CID]||"");
