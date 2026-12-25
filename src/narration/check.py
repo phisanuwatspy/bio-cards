@@ -4,7 +4,7 @@ import sys, re, json, os, subprocess, pathlib, tarfile, urllib.request
 import numpy as np
 from parse import load, HERE
 from say import RX, spoken, norm
-ROOT = HERE.parent.parent; app = sys.argv[1]; JS = {"ap-final2": "narr-f2-3.js"}
+ROOT = HERE.parent.parent; app = sys.argv[1]; JS = {"ap-final2": "narr-f2-3.js", "drug-hub": "narr-dh-1.js"}
 
 def terms():
     bad = {}

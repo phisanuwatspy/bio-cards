@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <html lang="th">
 <head>
-<meta charset="utf-8">
+<meta charset="utf-8"><script src="lines-1.js?v=26120446"></script>
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="theme-color" content="#121a3d">
 <meta name="apple-mobile-web-app-capable" content="yes">
@@ -18,7 +18,7 @@
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Thai+Looped:wght@400;500;600;700&family=IBM+Plex+Mono:wght@500;600&display=swap">
 <style>
 :root{
-  --bg:#F4F2EE; --surface:#FFFFFF; --ink:#1B2233; --muted:#5E6678; --line:#E2DED6; --soft:#EFECE6;
+  --bg:#F2F5FA; --surface:#FFFFFF; --ink:#1B2535; --muted:#5D6B80; --line:#DCE3EE; --soft:#E6EDF7;
   --brand:#1E2A5A; --brand-ink:#FFFFFF; --night:#0E1433; --gold:#FFCF4A;
   --d01:#B0364A; --d02:#8A2B63; --d03:#9A5B12; --d04:#1F7A6E; --d05:#2F62AE; --d06:#6B4FA0; --d07:#355C8C; --d08:#2E7D4F;
   --st:env(safe-area-inset-top,0px); --sb:env(safe-area-inset-bottom,0px); --sl:env(safe-area-inset-left,0px); --sr:env(safe-area-inset-right,0px);
@@ -57,6 +57,7 @@ svg.i{width:22px;height:22px;flex:none;fill:none;stroke:currentColor;stroke-widt
 @media (max-width:520px){.stats{grid-template-columns:auto minmax(0,1fr)}.streak{grid-column:1/-1;grid-auto-flow:column;gap:8px;justify-content:center;align-items:center}}
 .main{position:relative;z-index:2;max-width:1000px;margin:-56px auto 0;padding:0 calc(var(--sr) + 20px) calc(var(--sb) + 40px) calc(var(--sl) + 20px);display:grid;gap:18px}
 .resume{all:unset;box-sizing:border-box;cursor:pointer;display:flex;align-items:center;gap:14px;padding:16px 18px;border-radius:22px;background:linear-gradient(120deg,var(--c,var(--brand)),color-mix(in srgb,var(--c,var(--brand)) 60%,#000));color:#fff;box-shadow:0 22px 40px -24px color-mix(in srgb,var(--c,var(--brand)) 80%,#000);transition:transform .25s var(--ease)}
+.resume.rev{background:var(--surface,#fff);color:var(--ink,#1B2535);box-shadow:0 0 0 1px var(--line,#DCE3EE)}.resume.rev .no{background:#FFCF4A;color:#141A36}.resume.rev .go{background:#EEF0F6;color:var(--brand)}.resume.rev small{opacity:1;color:var(--muted,#56637A)}
 .resume:hover{transform:translateY(-2px)}.resume:active{transform:scale(.985)}
 .resume:focus-visible{outline:3px solid var(--gold);outline-offset:3px}
 .resume .no{background:rgba(255,255,255,.2);color:#fff;width:44px;height:44px;font-size:15px;border-radius:14px}
@@ -172,23 +173,30 @@ main iframe[hidden]{display:none}
 @media (max-width:380px){.tab{font-size:10px}.tab svg.i{width:19px;height:19px}}
 @media (prefers-reduced-motion:reduce){*{animation-duration:.01ms!important;transition-duration:.01ms!important}}
 </style>
+<link rel="stylesheet" href="skin-hub-f2-1.css?v=26120446">
+<link rel="stylesheet" href="hub-plus-1.css?v=26120446">
+<script src="hub-plus-1.js?v=26120446"></script>
 </head>
 <body>
 <section id="home" hidden>
-  <header class="hero"><canvas id="fx" aria-hidden="true"></canvas><span class="ver">V.18 ธ.ค. 14:04</span>
+  <header class="hero"><canvas id="fx" aria-hidden="true"></canvas><span class="ver">V.26 ธ.ค. 04:46</span>
     <div class="hin">
       <div class="kick">Drug Stems · แกะชื่อยา 8 บท</div>
       <h1>อ่านชื่อยา · <em>รู้กลไก</em></h1>
-      <p class="lead">66 stem จาก Drug Detective ใน 8 บท · ดูหนังสั้นมีเสียงบรรยาย · Explore · Tutor · แผนที่ · สอบ · ลองเป็นเภสัชหน้าร้านใน Sim แล้วไปปราบ Boss เก็บ XP</p>
+      <p class="lead">66 stem · 8 บท ครบในที่เดียว</p>
       <div class="stats" id="stats"></div>
     </div>
   </header>
   <div class="main">
-    <button type="button" class="resume" id="resume" hidden></button>
-        <div class="grid" id="grid"></div>
+    <div class="now"><button type="button" class="resume" id="resume"></button><button type="button" class="resume rev" id="rev"></button></div>
+    <div class="hp-tools" id="hpTools"></div>
+    <div class="panel hp-start" id="hpStart" hidden></div>
+    <div class="sec-h"><h2>บทเรียน</h2><span id="cnt"></span></div>
+    <div class="grid" id="grid"></div>
+    <div class="panel" id="hpWeak" hidden></div>
     <div class="duo">
-      <div class="panel"><h3>🎯 ภารกิจวันนี้</h3><div class="quest" id="quest"></div></div>
-      <div class="panel"><h3>🏅 เหรียญ</h3><div class="badges" id="badges"></div></div>
+      <div class="panel"><h3>ภารกิจวันนี้<span id="qn"></span></h3><div class="quest" id="quest"></div></div>
+      <div class="panel"><h3>เหรียญ<span id="bn"></span></h3><div class="badges" id="badges"></div></div>
     </div>
     <p class="tip">กดเลข 1–7 บนคีย์บอร์ดเพื่อสลับโหมด · ความคืบหน้าและ XP เก็บในอุปกรณ์นี้ · ที่มา: Drug Detective (66 stem) · ข้อบ่งใช้ ADR และเคสเป็นข้อมูลเสริมจากเภสัชวิทยามาตรฐาน</p>
   </div>
@@ -200,6 +208,7 @@ main iframe[hidden]{display:none}
     <button type="button" class="chap" id="chapBtn" aria-haspopup="true" aria-expanded="false" aria-controls="menu"><span class="no" id="chapNo"></span><span class="nm" id="chapNm"></span><svg class="i car" viewBox="0 0 24 24" style="width:16px;height:16px"><path d="m6 9 6 6 6-6"/></svg></button>
     <span class="ovt" id="ovt" hidden>แผนที่รวม 8 บท</span>
     <span class="sp"></span>
+    <button type="button" class="ib hp-s" id="hpSearch" aria-label="ค้นหา" title="ค้นหา ( / )"><svg class="i" viewBox="0 0 24 24"><circle cx="11" cy="11" r="6.5"/><path d="m16 16 4.5 4.5"/></svg></button>
     <span class="xpchip" id="xpchip" title="เลเวลและ XP"></span>
     <nav class="tabs" id="tabs" role="tablist" aria-label="โหมด"><span class="ind" id="ind"></span></nav>
     <div class="menu" id="menu" role="menu" hidden></div>
@@ -239,7 +248,7 @@ const J=(k,d)=>{try{const v=ls.get(k);return v==null?d:JSON.parse(v)}catch(e){re
 const byId=id=>T.find(t=>t.id===id);
 const lastTab=id=>{let m=ls.get("dh-tab-"+id);if(m==="mind")m="map";return TABS.some(t=>t[0]===m)?m:"watch"};
 const hist=id=>J("xk-"+id+"-hist",[]);
-const best=id=>{const h=hist(id);return h.length?Math.max(...h.map(x=>x.p)):null};
+const best=id=>{const h=hist(id).filter(x=>!x.x);return h.length?Math.max(...h.map(x=>x.p)):null};
 const seen=id=>J("dh-seen-"+id,{});
 const ico=k=>'<svg class="i" viewBox="0 0 24 24" aria-hidden="true">'+IC[k]+'</svg>';
 const home=$("home"),study=$("study"),stage=$("stage"),loading=$("loading"),chapBtn=$("chapBtn"),menu=$("menu"),scrim=$("scrim"),tabsEl=$("tabs"),ind=$("ind");
@@ -250,11 +259,11 @@ const today=new Date(),DK=today.getFullYear()+"-"+(today.getMonth()+1)+"-"+today
 (function(){const d=J("dh-days",[]);if(!d.includes(DK)){d.push(DK);ls.set("dh-days",JSON.stringify(d.slice(-120)));}})();
 function streak(){const d=new Set(J("dh-days",[]));let n=0;const x=new Date();for(;;){const k=x.getFullYear()+"-"+(x.getMonth()+1)+"-"+x.getDate();if(d.has(k)){n++;x.setDate(x.getDate()-1);}else break;}return n;}
 function game(){let xp=0,exams=0,perfect=false,ticks=0,tutor=0,modes=0,allModes=false,examToday=false;
-  T.forEach(t=>{const h=hist(t.id);exams+=h.length;h.forEach(a=>{xp+=Math.round((a.p||0)/2);if(a.p===100)perfect=true;if(String(a.d||"").startsWith(DM))examToday=true;});
+  T.forEach(t=>{const h=hist(t.id);exams+=h.length;h.forEach(a=>{xp+=Math.round((a.p||0)/(a.x?10:2));if(a.p===100&&!a.x)perfect=true;if(String(a.d||"").startsWith(DM))examToday=true;});
     const k=Object.keys(J("dh-kt1-"+t.id,{})||{}).length;ticks+=k;xp+=k*2;
     const dn=Object.keys(J("dh-"+t.id+"-done",{})||{}).length;tutor+=dn;xp+=dn*15;
     const s=seen(t.id);const n=TABS.filter(x=>s[x[0]]).length;modes+=n;xp+=n*10;if(n===TABS.length)allModes=true;});
-  const log=J("dh-xplog",[]);let simToday=false,bossToday=false,wins=0,missions=0;const t0=new Date(today.getFullYear(),today.getMonth(),today.getDate()).getTime();
+  xp+=+J("dh-rcxp",0)||0;const log=J("dh-xplog",[]);let simToday=false,bossToday=false,wins=0,missions=0;const t0=new Date(today.getFullYear(),today.getMonth(),today.getDate()).getTime();
   log.forEach(e=>{xp+=e.x||0;if(e.t>=t0&&e.k==="sim")simToday=true;if(e.t>=t0&&e.k==="boss")bossToday=true;});
   T.forEach(t=>{const b=J("dh-boss-"+t.id,{});wins+=(b.wins?1:0);missions+=Object.keys(J("dh-sim-"+t.id,{})).length;});
   const lv=Math.floor(Math.sqrt(xp/40))+1,lo=40*(lv-1)**2,hi=40*lv**2;
@@ -264,19 +273,22 @@ function renderGame(){const g=game();const f=(g.xp-g.lo)/(g.hi-g.lo);
   $("stats").innerHTML=`<div class="lvl"><svg viewBox="0 0 64 64"><circle cx="32" cy="32" r="27" fill="none" stroke="rgba(255,255,255,.15)" stroke-width="6"/><circle cx="32" cy="32" r="27" fill="none" stroke="#FFCF4A" stroke-width="6" stroke-linecap="round" stroke-dasharray="169.6" stroke-dashoffset="${(169.6*(1-f)).toFixed(1)}"/></svg><b>${g.lv}</b><small>LEVEL</small></div>
    <div class="xpt"><b>${TITLE(g.lv)}</b><span>${g.xp} XP · อีก ${g.hi-g.xp} XP ถึงเลเวล ${g.lv+1}</span><div class="xpbar"><i style="width:${(f*100).toFixed(1)}%"></i></div></div>
    <div class="streak"><b>🔥 ${g.st}</b><span>วันติดกัน</span></div>`;
-  const Q=[[g.examToday,"ทำข้อสอบในแท็บ สอบ 1 ชุด","+ตามคะแนน"],[g.simToday,"ทำภารกิจใน Sim สำเร็จ 1 อย่าง","+25"],[g.bossToday,"สู้ Boss 1 ครั้ง","+40 ขึ้นไป"]];
-  $("quest").innerHTML=Q.map(([d,t,x])=>`<div class="qrow ${d?"done":""}"><i>${d?"✓":""}</i><span>${t}</span><small>${x} XP</small></div>`).join("")+(Q.every(x=>x[0])?'<div class="qrow done"><i>★</i><span>ครบ 3 ภารกิจวันนี้! พรุ่งนี้มาต่อ streak</span></div>':"");
+  const Q=[[g.examToday,"ทำข้อสอบ 1 ชุด","ตามคะแนน"],[g.simToday,"ทำภารกิจใน Sim สำเร็จ 1 อย่าง","+25"],[g.bossToday,"สู้ Boss 1 ครั้ง","+40 ขึ้นไป"]];
+  const rs=rcStat();Q.unshift([rs.due===0&&rs.today>0,rs.due?"ทบทวนข้อที่เคยพลาด "+rs.due+" ข้อ":"ตอบคำถามดึงความจำในแท็บไหนก็ได้","+2 ขึ้นไป"]);
+  $("quest").innerHTML=Q.map(([d,t,x],i)=>`<button type="button" data-q="${i}" class="qrow ${d?"done":""}"><i>${d?"✓":""}</i><span>${t}</span><small>${x==="ตามคะแนน"?"XP ตามคะแนน":x+" XP"}</small></button>`).join("")+(Q.every(x=>x[0])?'<div class="qrow done"><i>★</i><span>ครบ 4 ภารกิจวันนี้! พรุ่งนี้มาต่อ streak</span></div>':"");
   const BD=[["🩸","First Blood","ทำข้อสอบครั้งแรก",g.exams>0],["⚔️","Boss Slayer","ชนะบอส 1 ตัว",g.wins>=1],["👑","Final Boss","ชนะบอสครบ 8",g.wins>=8],["🧪","Sim Scientist","ภารกิจ Sim 6 อย่าง",g.missions>=6],["📌","Cram Master","ติ๊กสรุปกันตาย 100 ข้อ",g.ticks>=100],["🔥","On Fire","เข้าเรียน 3 วันติด",g.st>=3],["🧭","Explorer","เปิดครบ 7 โหมดในบทเดียว",g.allModes],["💯","Perfect","ได้ 100% ในข้อสอบ",g.perfect]];
   $("badges").innerHTML=BD.map(([e,n,d,on])=>`<div class="bdg ${on?"on":""}" title="${d}"><span class="e">${e}</span><b>${n}</b><span>${d}</span></div>`).join("");
+  $("qn").textContent=Q.filter(x=>x[0]).length+" / "+Q.length;$("bn").textContent=BD.filter(x=>x[3]).length+" / "+BD.length;
   $("xpchip").innerHTML=`<b>${g.lv}</b>${g.xp} XP`;
   const prev=+(ls.get("dh-lastlv")||0);if(prev&&g.lv>prev)levelUp(g.lv);ls.set("dh-lastlv",String(g.lv));
+  HP.tick();
   return g;}
 function levelUp(lv){const d=document.createElement("div");d.className="lvup";d.innerHTML=`<div><small style="letter-spacing:.2em;color:#FFCF4A">LEVEL UP</small><b>${lv}</b><p style="margin:6px 0 0">${TITLE(lv)}</p></div>`;d.onclick=()=>d.remove();document.body.appendChild(d);setTimeout(()=>d.remove(),2600);}
 window.__xpRefresh=()=>{try{renderGame()}catch(e){}};
 
 /* ---------- hero particles ---------- */
 let fxRaf=0;
-function heroFx(){const cv=$("fx");if(!cv)return;const cx=cv.getContext("2d");let W,H;const d=Math.min(2,devicePixelRatio||1);
+function heroFx(){const cv=$("fx");if(!cv||getComputedStyle(cv).display==="none")return;const cx=cv.getContext("2d");let W,H;const d=Math.min(2,devicePixelRatio||1);
   const fit=()=>{const r=cv.getBoundingClientRect();W=r.width;H=r.height;cv.width=W*d;cv.height=H*d;cx.setTransform(d,0,0,d,0,0);};fit();addEventListener("resize",fit);
   const COL=["#ffcf4a","#ff7eb6","#8fd6ff","#3ddc97","#ff6b6b"];
   const P=[...Array(34)].map((_,i)=>({x:Math.random(),y:Math.random(),r:6+Math.random()*16,v:.004+Math.random()*.01,k:i%4,c:COL[i%5],a:Math.random()*6,s:(Math.random()-.5)*.01}));
@@ -292,33 +304,30 @@ function heroFx(){const cv=$("fx");if(!cv)return;const cx=cv.getContext("2d");le
   cancelAnimationFrame(fxRaf);draw();}
 
 /* ---------- home ---------- */
+const CHV='<svg class="i ch" viewBox="0 0 24 24" aria-hidden="true"><path d="m9 5 7 7-7 7"/></svg>';
 function renderHome(){
   renderGame();
   const g=$("grid");g.innerHTML="";
   T.forEach((t,k)=>{
-    const b=best(t.id),s=seen(t.id),n=TABS.filter(x=>s[x[0]]).length,bo=J("dh-boss-"+t.id,{}),ms=Object.keys(J("dh-sim-"+t.id,{})).length;
     const el=document.createElement("button");el.type="button";el.className="card";el.style.setProperty("--c","var("+t.c+")");el.style.setProperty("--k",k);
-    el.innerHTML='<div class="top"><span class="no">'+t.no+'</span><span class="emo" aria-hidden="true">'+t.e+'</span></div>'+
-      '<div><b class="t">'+t.sh+(t.st?' ⭐':'')+'</b><span class="th">'+t.th+'</span></div>'+
-      '<div class="meta">'+(b!=null?'<span class="pill">สอบสูงสุด '+b+'%</span>':'<span class="pill">ยังไม่สอบ</span>')+'<span class="pill">Boss '+("★".repeat(bo.stars||0)+"☆".repeat(3-(bo.stars||0)))+'</span>'+(ms?'<span class="pill">Sim '+ms+'</span>':'')+'</div>'+
-      '<div class="bar" title="เปิดแล้ว '+n+'/7 โหมด"><i style="--p:'+(n/7*100)+'%"></i></div>';
-    el.onclick=()=>go(t.id,lastTab(t.id));
+    el.innerHTML='<span class="ring" style="--p:'+HP.pct(t.id)+'"><i aria-hidden="true">'+t.e+'</i></span>'+
+      '<span class="tx"><span class="k">บท '+t.no+'</span><b class="t">'+t.sh+(t.st?'\u00a0⭐':'')+'</b><span class="th">'+t.th+'</span>'+
+      HP.meta(t.id)+'</span>'+CHV;
+    el.onclick=()=>HP.open(t.id);
     tilt(el);g.appendChild(el);
   });
   const m=document.createElement("button");m.type="button";m.className="card map";m.style.setProperty("--k",T.length);
-  m.innerHTML='<div class="top"><span class="no" style="--c:var(--brand)">'+ico("map").replace('class="i"','class="i" style="width:22px;height:22px"')+'</span><span class="emo" aria-hidden="true">🗺️</span></div><div><b class="t">แผนที่รวม 8 บท</b><span class="th">ชื่อคล้ายคนละยา · CYP3A4 และ QT · K⁺ Ca²⁺ น้ำตาล</span></div>';
+  m.innerHTML='<span class="ring"><i>'+ico("map")+'</i></span><span class="tx"><b class="t">แผนที่รวม 8 บท</b><span class="th">ชื่อคล้ายคนละยา · CYP3A4 และ QT · K⁺ Ca²⁺ น้ำตาล</span></span>'+CHV;
   m.onclick=()=>{location.hash="overview";};tilt(m);
   g.appendChild(m);
-  let last=null;try{last=JSON.parse(ls.get("dh-last")||"null")}catch(e){}
-  const r=$("resume");
-  if(last&&byId(last.id)){
-    const t=byId(last.id),tb=TABS.find(x=>x[0]===last.tab)||TABS[0];
-    r.hidden=false;r.style.setProperty("--c","var("+t.c+")");
-    r.innerHTML='<span class="no">'+t.no+'</span><span class="tx"><small>เรียนต่อจากครั้งก่อน</small><b>'+t.sh+' · '+tb[1]+'</b></span><span class="go"><svg class="i" viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span>';
-    r.onclick=()=>go(t.id,tb[0]);
-  }else r.hidden=true;
+  HP.resume();
+  $("cnt").textContent="เริ่มแล้ว "+T.filter(t=>HP.started(t.id)).length+" / "+T.length+" บท";
+  revCard();HP.home();
   heroFx();
 }
+/* ข้อที่เคยพลาดจากทุกแท็บ (recall-1.js เก็บไว้ที่ dh-rc) */
+function rcStat(){const d=new Date(),t=Math.floor((d.getTime()-d.getTimezoneOffset()*6e4)/864e5),v=Object.values(J("dh-rc",{})||{}),y=J("dh-rcday",{})||{};return {all:v.length,due:v.filter(x=>x.due<=t).length,next:v.length?Math.min(...v.map(x=>x.due))-t:0,today:y.d===t?y.n:0};}
+function revCard(){const s=rcStat(),b=$("rev");b.hidden=!s.all;b.innerHTML='<span class="no">'+(s.due||'✓')+'</span><span class="tx"><small>ทบทวนวันนี้</small><b>'+(s.due?s.due+' ข้อที่เคยพลาด กลับมาถามใหม่':s.all?'ไม่มีข้อค้าง · ชุดถัดไปอีก '+Math.max(1,s.next)+' วัน':'ข้อที่พลาดจะมารอที่นี่')+'</b></span><span class="go"><svg class="i" viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span>';b.onclick=()=>{location.hash="review";};}
 function tilt(el){if(matchMedia("(hover:none)").matches||matchMedia("(prefers-reduced-motion: reduce)").matches)return;
   el.addEventListener("pointermove",e=>{const r=el.getBoundingClientRect(),x=(e.clientX-r.left)/r.width-.5,y=(e.clientY-r.top)/r.height-.5;el.style.transform=`perspective(700px) rotateY(${x*8}deg) rotateX(${-y*8}deg) translateY(-3px)`;});
   el.addEventListener("pointerleave",()=>{el.style.transform="";});}
@@ -355,13 +364,13 @@ document.addEventListener("keydown",e=>{
 let cur=null,tab=null,frames={},examLock=false;
 const MODE={};T.forEach(t=>MODE[t.id]={sel:".modebar button[data-mode-go]",m:e=>e.dataset.modeGo});
 const kind=k=>LEARN[k]?"learn":k;
-const FILE=id=>id+"-x1.html";
-function srcFor(k,t){return k==="learn"?FILE(t.id):k==="watch"?"watch.html?v=1&lec="+t.lec:k==="sim"?"sim.html?v=1&c="+t.id:k==="boss"?"boss.html?v=1&c="+t.id:"maptab.html?v=1&c="+t.id+"&lec="+t.lec;}
+const FILE=id=>id+"-x2.html";
+function srcFor(k,t){return k==="learn"?FILE(t.id)+"?v=26120446":k==="watch"?"watch.html?v=26120446&lec="+t.lec:k==="sim"?"sim.html?v=26120446&c="+t.id:k==="boss"?"boss.html?v=26120446&c="+t.id:"maptab.html?v=26120446&c="+t.id+"&lec="+t.lec;}
 function frame(k){
   if(frames[k])return frames[k];
   const t=byId(cur),f=document.createElement("iframe");
   f.title=t.sh+" · "+k;f.className="ld";f.setAttribute("allow","fullscreen; clipboard-write; autoplay");f.setAttribute("allowfullscreen","");
-  f.addEventListener("load",()=>{f.classList.remove("ld");if(frames[kind(tab)]===f)loading.hidden=true;if(k==="learn")wireLearn(f);});
+  f.addEventListener("load",()=>{f.classList.remove("ld");if(frames[kind(tab)]===f)loading.hidden=true;if(k==="learn")wireLearn(f);HP.frame(k,f,t.id);});
   f.src=srcFor(k,t);stage.appendChild(f);frames[k]=f;return f;
 }
 function dropFrames(){Object.values(frames).forEach(f=>f.remove());frames={};examLock=false;}
@@ -384,9 +393,10 @@ function sync(){
   if(pendingMode&&active===pendingMode)pendingMode=null;
   if(pendingMode&&LEARN[pendingMode]&&d&&!lk&&active&&active!==pendingMode)setTimeout(applyPending,120);
   if(active&&LEARN[tab]&&!pendingMode&&active!==tab){tab=active;paintTabs();remember();}
-  const was=examLock;examLock=lk&&LEARN[tab];
+  if(!pendingMode)HP.sync(d,cur,tab);
+  const was=examLock;examLock=lk&&LEARN[tab];if(examLock&&!was)HP.closeNext();
   tabBtns.forEach(b=>{b.disabled=examLock&&b.dataset.t!==tab;b.title=examLock&&b.dataset.t!==tab?"กำลังสอบ ส่งคำตอบก่อนจึงสลับได้":b.title;});
-  $("homeBtn").disabled=examLock;chapBtn.disabled=examLock;
+  $("homeBtn").disabled=$("hpSearch").disabled=examLock;chapBtn.disabled=examLock;
   if(was&&!examLock)renderGame();
 }
 function remember(){
@@ -424,21 +434,23 @@ function showOverview(){
   chapBtn.style.display="none";tabsEl.style.display="none";$("ovt").hidden=false;
   const f=document.createElement("iframe");f.className="ld";f.title="แผนที่รวม";f.setAttribute("allow","fullscreen");
   f.addEventListener("load",()=>{f.classList.remove("ld");loading.hidden=true;});
-  f.src="map/p0.html?v=1";stage.appendChild(f);frames.over=f;loading.hidden=false;
+  f.src="map/p0.html?v=26120446";stage.appendChild(f);frames.over=f;loading.hidden=false;
   document.title="แผนที่รวม · Drug Stems";
 }
-function showHome(){dropFrames();cur=null;tab=null;study.hidden=true;home.hidden=false;renderHome();document.title="Drug Stems · เรียนครบในที่เดียว";}
+function showReview(){showOverview();$("ovt").textContent="ทบทวนวันนี้";const f=frames.over;f.title="ทบทวนวันนี้";f.src="review.html?v=26120446";document.title="ทบทวนวันนี้ · Drug Stems";}
+function showHome(){HP.closeNext();dropFrames();cur=null;tab=null;study.hidden=true;home.hidden=false;renderHome();document.title="Drug Stems · เรียนครบในที่เดียว";}
 window.__mind=i=>{if(!T[i])return;ls.set("dh-map-sub","mind");if(cur===T[i].id&&frames.map){try{frames.map.contentWindow.__setSub("mind")}catch(e){}setTab("map");}else go(T[i].id,"map");};
 window.__show=i=>{if(i==null)location.hash="home";else if(T[i])go(T[i].id,"watch");};
 
 /* ---------- routing ---------- */
-let booted=false;
+let booted=false;const OVT=$("ovt").textContent;
 function route(){
   const h=location.hash.slice(1),m=/^(d\d\d)-(\w+)$/.exec(h);
   if(examLock&&cur){const want="#"+cur+"-"+tab;if(location.hash!==want){history.replaceState(null,"",want);toast("กำลังสอบอยู่ ส่งคำตอบก่อนจึงออกได้");}return;}
   if(m&&m[2]==="mind"){ls.set("dh-map-sub","mind");m[2]="map";}
   if(m&&byId(m[1])){showStudy(m[1],TABS.some(t=>t[0]===m[2])?m[2]:lastTab(m[1]));}
-  else if(h==="overview")showOverview();
+  else if(h==="overview"){$("ovt").textContent=OVT;showOverview();}
+  else if(h==="review")showReview();
   else if(!booted&&!h){
     let last=null;try{last=JSON.parse(ls.get("dh-last")||"null")}catch(e){}
     booted=true;if(last&&byId(last.id)){showStudy(last.id,last.tab);return;}
@@ -447,6 +459,9 @@ function route(){
   booted=true;
 }
 addEventListener("hashchange",route);
+HP.init({v:"26120446",app:"drug-hub",pre:"dh-",T,TABS,J,ls,best,seen,go,toast,last:"dh-last",rc:rcStat,n:{"d01":[6,4],"d02":[6,4],"d03":[6,4],"d04":[6,4],"d05":[6,4],"d06":[6,4],"d07":[7,5],"d08":[6,4]},eg:"sartan",sym:[["ข้อมูลเสริม","ไม่อยู่ใน Drug Detective เพิ่มจากเภสัชวิทยามาตรฐานให้เข้าใจง่ายขึ้น"],["-pril","stem คือท้ายชื่อยาที่บอกกลุ่ม"]],motion:true,
+  xk:id=>"xk-"+id+"-",tdone:id=>Object.keys(J("dh-"+id+"-done",{})||{}).length,boss:id=>J("dh-boss-"+id,{})||{},sim:id=>Object.keys(J("dh-sim-"+id,{})||{}).length,
+  cur:()=>cur,frames:()=>frames,locked:()=>examLock,closeMenu:()=>openMenu(false),refresh:()=>{if(home.hidden)renderGame();else renderHome();}});
 route();
 })();
 </script>

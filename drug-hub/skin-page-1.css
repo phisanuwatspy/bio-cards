@@ -1,0 +1,168 @@
+/* ธีมหน้าเรียน (Explore · Tutor · สอบ · แผนที่) · ซ้อนทับสไตล์เดิม ใช้ร่วมกัน 7 วิชา
+   ต้นฉบับ: src/skin/ (คัดลอกลงแต่ละแอปด้วย src/skin/apply.py) */
+:root{
+  --sk:var(--a,var(--hema,var(--brand)));
+  --sk-soft:color-mix(in srgb,var(--sk) 9%,var(--surface));
+  --sk-line:color-mix(in srgb,var(--line) 78%,var(--surface));
+  --sk-lift:0 1px 2px color-mix(in srgb,var(--ink) 6%,transparent),0 12px 30px -20px color-mix(in srgb,var(--ink) 32%,transparent);
+}
+/* หัวข้อย่อย */
+html body .subnav{gap:7px;padding:3px 2px 5px}
+html body .chip{border-color:transparent;box-shadow:0 0 0 1px var(--sk-line);color:color-mix(in srgb,var(--ink) 78%,var(--surface));padding:11px 16px}
+html body .chip:hover:not([aria-selected="true"]){background:var(--sk-soft);color:var(--ink)}
+html body .chip[aria-selected="true"]{background:var(--sk);color:#fff;border-color:transparent;box-shadow:none}
+html body .chip[aria-selected="true"] b,html body .chip[aria-selected="true"] .an{color:#fff;opacity:.9}
+html body .chip[aria-selected="true"] .tg{background:rgba(0,0,0,.2);color:#fff}
+html body .chip:focus-visible{outline:3px solid color-mix(in srgb,var(--sk) 45%,var(--surface));outline-offset:2px}
+/* การ์ดและกล่อง */
+html body .card,html body .player,html body .stage:not(#stage),html body .scope,html body .xk .xk-card,html body .quad,html body .why:has(.badge){border-color:var(--sk-line);border-radius:22px;box-shadow:var(--sk-lift)}
+html body .card .card,html body .player .card,html body .card .stage,html body .card .scope{box-shadow:none;border-radius:16px}
+html body .phead{padding:20px 24px 16px;border-bottom-color:var(--sk-line)}
+html body .pbar,html body .chcards .bar{height:7px;border-radius:7px}
+html body .pbar i,html body .chcards .bar i{border-radius:7px}
+html body .pbody{padding:24px}
+html body .pfoot{padding:14px 24px;border-top-color:var(--sk-line)}
+html body .bubble{border-radius:6px 20px 20px 20px;padding:15px 18px;background:var(--sk-soft)}
+/* ปุ่ม */
+html body .btn,html body .xk .xk-btn{border-radius:14px;transition:background .18s,border-color .18s,transform .12s}
+html body .btn:hover:not(:disabled):not(.pri){background:var(--sk-soft)}
+html body .btn.pri,html body .xk-pri{box-shadow:0 10px 20px -14px var(--sk)}
+/* ตัวเลือกคำตอบ */
+html body .opts button,html body .cq .os button,html body .choices button{border-radius:16px;padding:13px 16px;transition:background .15s,border-color .15s}
+html body .opts button:hover:not(:disabled):not(.ok):not(.ng),html body .cq .os button:hover:not([disabled]):not(.ok):not(.ng),html body .choices button:hover:not(:disabled):not(.ok):not(.ng){background:var(--sk-soft)}
+html body .xk .xk-c{border-radius:14px}
+html body .xk .xk-pick{border-radius:20px;border-color:var(--sk-line);box-shadow:var(--sk-lift)}
+/* Tutor: สารบัญ + การ์ดบทเรียน */
+html body aside.index button{border-radius:14px;padding:10px 12px}
+html body aside.index button[aria-current="true"]{border-color:transparent;background:var(--sk-soft);box-shadow:none}
+html body aside.index button[aria-current="true"] .ti{color:color-mix(in srgb,var(--sk) 88%,#000)}
+html body .chcards{gap:12px}
+html body .chcards button{border-color:transparent;border-radius:18px;padding:16px;align-content:start;background:var(--sk-soft);transition:background .18s,transform .2s}
+html body .chcards button:hover{background:color-mix(in srgb,var(--sk) 15%,var(--surface));transform:translateY(-2px)}
+html body .chcards .bar{background:color-mix(in srgb,var(--sk) 16%,var(--surface))}
+html body .chcards button .n,html body aside.index button[aria-current="true"] .dot{color:color-mix(in srgb,var(--sk) 74%,#000)}
+/* ตัวหนังสือสีให้เข้มพอ (คอนทราสต์ ≥ 4.5) */
+html body .anbox b{color:color-mix(in srgb,var(--sk) 82%,#000)}
+html body .extra{color:color-mix(in srgb,var(--warn,#8A5A00) 82%,#000)}
+html body .fl-n .tg.gain{color:color-mix(in srgb,var(--ok,#1C7F57) 82%,#000)}
+html body .xk .xk-hchip span{color:color-mix(in srgb,var(--sk) 78%,#000)}
+/* แผนที่: ปุ่มสลับชนิด · Mind map · Cognitive map */
+html body .seg,html body .mode{border-radius:999px;padding:4px}
+html body .bar .seg,html body .top .seg,html body .head .mode{background:var(--sk-soft)}
+html body .seg button,html body .mode button{border-radius:999px}
+html body .bar .seg button[aria-selected="true"],html body .top .seg button[aria-pressed="true"],html body .mode button[aria-pressed="true"]{background:var(--sk);color:#fff;box-shadow:none}
+html body .panel{border-color:var(--sk-line);border-radius:22px}
+@media (max-width:860px){
+  html body aside.index button{border-color:var(--sk-line)}
+  html body aside.index button[aria-current="true"]{border-color:var(--sk)}
+}
+@media (max-width:480px){
+  html body .phead{padding:16px 18px 14px}
+  html body .pbody{padding:18px}
+  html body .pfoot{padding:13px 18px}
+}
+@media (prefers-reduced-motion:reduce){html body *{transition-duration:.01ms!important}}
+
+/* ===== รอบ 2 · หัวหน้าเรียนสั้นลง · เลิกแถบสีข้าง · ฟอนต์เดียวทั้งหน้า ===== */
+:root{--font-mono:"IBM Plex Sans Thai Looped",sans-serif;--mono:"IBM Plex Sans Thai Looped",sans-serif}
+html.embedded .hero{padding:14px 0 6px;gap:4px;min-height:0}
+html.embedded .hero .eyebrow,html.embedded .hero h1,html.embedded .hero .srcline{display:none}
+html.embedded .hero .sub{color:var(--ink);font-size:15.5px;line-height:1.55;padding-right:96px}
+html.embedded .hero .keyline{font:500 13px/1.6 var(--font-body,inherit);color:color-mix(in srgb,var(--muted) 90%,#000);gap:4px 16px}
+html.embedded .hero .keyline .x{font-style:normal}
+html body .ver{font:500 11.5px/1 "IBM Plex Sans Thai Looped",sans-serif;opacity:1;color:color-mix(in srgb,var(--muted) 90%,#000)}
+/* สวิตช์ Motion */
+html body .mswitch{gap:9px;font-size:14px;min-height:32px}
+html body .mswitch input{appearance:none;-webkit-appearance:none;flex:none;position:relative;width:38px;height:22px;border-radius:99px;margin:0;background:color-mix(in srgb,var(--muted) 55%,var(--surface));cursor:pointer;transition:background .2s}
+html body .mswitch input::after{content:"";position:absolute;left:3px;top:3px;width:16px;height:16px;border-radius:50%;background:#fff;transition:transform .2s}
+html body .mswitch input:checked{background:var(--sk)}
+html body .mswitch input:checked::after{transform:translateX(16px)}
+html body .mswitch input:focus-visible{outline:3px solid color-mix(in srgb,var(--sk) 45%,var(--surface));outline-offset:2px}
+/* กล่องข้อมูล: พื้นสีอ่อน ไม่มีแถบข้าง */
+html body .ix{border:0;border-radius:18px;background:var(--sk-soft);padding:6px 0}
+html body .ix-r{border-top-color:color-mix(in srgb,var(--sk) 13%,transparent);padding:11px 18px}
+html body .ix-k{font-size:13.5px;font-weight:600}
+html body .an-cap{border:0;border-radius:16px;background:var(--sk-soft);padding:13px 16px}
+html body .anbox{border:0;border-radius:18px;background:var(--sk-soft);padding:14px 18px}
+html body .kt-grp{border:0;border-radius:20px;box-shadow:0 0 0 1px color-mix(in srgb,var(--gc) 26%,var(--line))}
+html body .ktw .kt-g{border-left:0;border-radius:14px}
+html body .ktw .kt-i{border-left:0;margin-left:0;padding-left:4px}
+html body .mu-l li{border-left:0;padding-left:14px}
+html body aside.index button[aria-current="true"]{box-shadow:none}
+html body .bubble{border-radius:20px;border:0}
+html body .slide,html body .extra{font-weight:500;border-radius:99px;padding:1px 9px;font-style:normal}
+/* หัวข้อ */
+html body .phead .k{letter-spacing:0;font-size:13.5px}
+/* สอบ */
+html body .xk{--line:var(--sk-line);--bg2:var(--sk-soft);--a2:var(--sk-soft)}
+html body .xk .xk-pick .xk-ic{display:none}
+html body .xk #xkT .xk-pick{grid-template-columns:minmax(0,1fr)}
+html body .xk .xk-pick{border:0;border-radius:18px;box-shadow:0 0 0 1px var(--line);transition:box-shadow .15s,background .15s}
+html body .xk .xk-pick:hover:not([aria-disabled="true"]):not([aria-pressed="true"]){background:var(--sk-soft)}
+html body .xk .xk-pick[aria-pressed="true"]{border:0;background:var(--sk-soft);box-shadow:0 0 0 2.5px var(--sk)}
+html body .xk .xk-pick[aria-pressed="true"] b{color:color-mix(in srgb,var(--sk) 84%,#000)!important}
+html body .xk .xk-lab{margin:8px 2px -6px;color:var(--ink);font-size:15.5px}
+html body .xk .xk-eb,html body .xk .xk-time,html body .xk .xk-prog,html body .xk .xk-meta,html body .xk .xk-qm,html body .xk .xk-c .xk-L{font-family:"IBM Plex Sans Thai Looped",sans-serif;font-variant-numeric:tabular-nums;letter-spacing:0;text-transform:none}
+html body .xk .xk-c{align-items:center;border-radius:16px}
+html body .xk .xk-c .xk-L{display:grid;place-items:center;width:30px;height:30px;border-radius:50%;background:var(--sk-soft);line-height:1;color:color-mix(in srgb,var(--sk) 80%,#000)}
+html body .xk .xk-c.xk-sel .xk-L{background:var(--sk);color:#fff}
+html body .xk .xk-c.xk-ok .xk-L{background:#1C7F46;color:#fff}
+html body .xk .xk-c.xk-ng .xk-L{background:#B4322A;color:#fff}
+html body .xk .xk-qm{border-radius:12px}
+html body .foot{font-size:13px;line-height:1.6}
+@media (max-width:860px){
+  html body aside.index{align-items:center;gap:8px;scrollbar-width:none}
+  html body aside.index button{align-items:center;border-radius:99px;padding:8px 16px 8px 10px;border-color:transparent;background:var(--surface);box-shadow:0 0 0 1px var(--sk-line);max-width:none}
+  html body aside.index button[aria-current="true"]{border-color:transparent;background:var(--sk);box-shadow:none}
+  html body aside.index button[aria-current="true"] .ti{color:#fff}
+  html body aside.index .dot{margin-top:0}
+  html body aside.index button[aria-current="true"] .dot:not(.done){color:#fff!important;border-color:rgba(255,255,255,.7)!important}
+  html body aside.index .ti{white-space:nowrap}
+}
+@media (max-width:640px){
+  html body .xk .xk-pick,html body .xk .xk-pick[aria-pressed="true"]{padding:12px 8px!important;border-radius:16px}
+}
+html.embedded.hub-exam .hero .keyline,html.embedded.hub-exam .hero .sub{display:none}
+html.embedded.hub-exam .hero{min-height:26px}
+html body .xk .xk-pick span,html body .xk .xk-pick b{text-wrap:balance}
+html body .card+.anbox,html body .anbox+.anbox{margin-top:14px}
+@media (max-width:860px){html body aside.index{margin-top:6px}}
+html body .lpager .btn span{white-space:normal;overflow:visible;text-overflow:clip;overflow-wrap:break-word}
+html body .an-cap .k,html body .an-cap b.k,html body .phead .k{color:color-mix(in srgb,var(--sk) 84%,#000)}
+html body .xk .xk-c{grid-template-columns:30px minmax(0,1fr);gap:12px}
+html body .xk .xk-btn,html body .xk .xk-btn *{font-family:"IBM Plex Sans Thai Looped",sans-serif;font-variant-numeric:tabular-nums}
+html.embedded .hero .sub{padding-right:0}
+@media (max-width:640px){html.embedded .hero .sub{display:none}}
+html body b.k{color:color-mix(in srgb,var(--sk) 80%,#000)!important}
+html body .xk .xk-nav #xkMapBtn,html body .xk .xk-bar .xk-mprog,html body .xk .xk-mk,html body .xk .xk-chrow span:last-child{font-family:"IBM Plex Sans Thai Looped",sans-serif;font-variant-numeric:tabular-nums}
+@media (max-width:560px){html body .an-ctl{gap:5px}html body .an-ctl .btn{padding:8px 9px;font-size:14px;gap:4px}}
+
+/* ===== รอบ 3 · ตัดส่วนซ้ำ (คำอธิบายสัญลักษณ์และสวิตช์ Motion ย้ายไปอยู่ใน วิธีเรียน / ตั้งค่า ของหน้าแรก) ===== */
+html.embedded .hero .keyline,html.embedded .hero .sub{display:none}
+html.embedded .hero{padding:0;min-height:24px}
+html.embedded .lab-h{display:none}
+/* หน้าแรก Tutor มีการ์ดบทย่อยครบอยู่แล้ว ไม่ต้องมีแถบชื่อซ้ำ */
+@media (max-width:860px){
+  html body .tlayout:has([data-k="home"][aria-current="true"]):has(.chcards button:nth-child(4)) aside.index{display:none}
+  html body .tlayout:has([data-k="home"][aria-current="true"]):has(.chcards button:nth-child(4)){display:block}
+  /* วิชาเคมี: การ์ดมีแค่ชื่อบท จึงแสดงรายชื่อบทย่อยเป็นรายการใต้การ์ดแทนแถบเลื่อนข้าง */
+  html body .tlayout:has([data-k="home"][aria-current="true"]):not(:has(.chcards button:nth-child(4))) .chcards{display:none}
+  html body .tlayout:has([data-k="home"][aria-current="true"]):not(:has(.chcards button:nth-child(4))) aside.index{order:2;flex-direction:column;align-items:stretch;overflow:visible;gap:8px;position:static}
+  html body .tlayout:has([data-k="home"][aria-current="true"]):not(:has(.chcards button:nth-child(4))) aside.index button{border-radius:16px;padding:12px 16px}
+  html body .tlayout:has([data-k="home"][aria-current="true"]):not(:has(.chcards button:nth-child(4))) aside.index .ti{white-space:normal}
+  html body .tlayout:has([data-k="home"][aria-current="true"]):not(:has(.chcards button:nth-child(4))) aside.index button[data-k="home"]{display:none}
+}
+html body .tlede{margin-bottom:10px}
+html body #tStart{white-space:normal;text-align:left;line-height:1.4}
+/* มือถือ: กล่องแนะนำหัวข้อเห็นใจความก่อน แตะเพื่อดูการเปรียบเทียบและเรื่องที่เชื่อมกัน */
+@media (max-width:640px){
+  html.embedded body .ix{cursor:pointer;position:relative}
+  html.embedded body .ix:not(.open)>div~div{display:none}
+  html.embedded body .ix:not(.open)::after{content:"ดูภาพเปรียบเทียบ และเรื่องที่เชื่อมกัน";display:block;padding:0 14px 10px;font-size:14px;font-weight:600;color:color-mix(in srgb,var(--sk) 84%,#000)}
+}
+@media (max-width:640px){
+  html body .chcards button:has(>.n){grid-template-columns:30px minmax(0,1fr);gap:1px 12px;padding:13px 16px;align-items:start}
+  html body .chcards button>.n{grid-row:1/span 3;font-size:20px;line-height:1.35}
+  html body .chcards button>:not(.n){grid-column:2}
+}
+html body .pbody:has(>.chcards){min-height:0}

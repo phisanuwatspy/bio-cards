@@ -10,7 +10,7 @@ from say import phonemes, shown
 from pythaitts.pretrained.makham.paradee_tts import MakHamTTSParadee
 SR, HEAD, TAIL = 24000, .25, .35
 ROOT = HERE.parent.parent
-JS = {"ap-final2": "narr-f2-3.js"}             # แอปที่ชื่อไฟล์คิวต่างจาก narr-1.js
+JS = {"ap-final2": "narr-f2-3.js", "drug-hub": "narr-dh-1.js"}             # แอปที่ชื่อไฟล์คิวต่างจาก narr-1.js
 PACE = {"ap-final2": (.88, .26, .55), "drug-city": (.88, .26, .55)}          # (ความเร็ว, หยุดระหว่างวลี, หยุดระหว่างประโยค)
 
 def trim(a, th=.012, pad=.03):

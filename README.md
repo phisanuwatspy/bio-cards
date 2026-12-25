@@ -193,9 +193,13 @@ Anatomy & Physiology Final 2 · บท 26–29 (Skeletal · Joints · Muscle · 
 
 ## Drug Stems 01–08 (slide-study-hub)
 
-hub 8 บทที่สร้างจาก Drug Detective (66 stem) + ข้อมูลเสริมเภสัชวิทยา · 7 แท็บ (ดู · Explore · Tutor · แผนที่ · สอบ · Sim · Boss) พร้อม XP/level
+hub 8 บทที่สร้างจาก Drug Detective (66 stem) + ข้อมูลเสริมเภสัชวิทยา · 7 แท็บ (ดู · Explore · Tutor · แผนที่ · สอบ · Sim · Boss) พร้อม XP/level · active recall ทุกแท็บ (ทายก่อนเปิด · ทบทวนวันนี้ 1·3·7 วัน) · แท็บดูมีเสียงพากย์อัดไว้
 
 เปิดใช้งาน: https://phisanuwatspy.github.io/bio-cards/drug-hub/
+
+- engine เดียวกับ A&P Final 2: `gen-3.js` · `anim-kit-3.js` · `dh-kit-2.js` · `exam-kit-13.js` · `recall-1.js` + `review.html` · `cine-4.js` · `hub-plus-1.*` · `lines-1.js` · skin `skin-*.css` · คีย์ localStorage ขึ้นต้น `dh-` บท `d01`–`d08`
+- ต้นฉบับและตัวสร้าง: `src/drughub/` (ข้อมูล stem, บท, ตัวสร้างหน้า, คำถามดึงความจำ `tools/recall_gen.py` → `recall-dh-1.js`, บทพากย์ `tools/narr_gen.py` → `src/narration/drug-hub.txt` แล้วอัดด้วย `src/narration/build.py drug-hub`)
+- ป้ายเวอร์ชันและเลขกันแคช: `src/drughub/stamp.py time` (site → dist) แล้วคัดลอก dist ลง `drug-hub/` (สคริปต์อ้าง path `/home/claude/dh` และใช้หน้าแม่แบบจาก `ap-final2/`; เสียงอยู่ที่ `drug-hub/voice/` ที่เดียว ให้คัดลอกเข้า `site/voice` ก่อนรัน)
 
 ## Dive · เภสัช 6 วิชา · 141 บท
 
