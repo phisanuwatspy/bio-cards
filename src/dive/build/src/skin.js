@@ -4,6 +4,7 @@ const D=document,R=D.documentElement,P=location.pathname;
 let c="";try{let w=window;while(w!==w.parent&&!w.HUBT)w=w.parent;const m=/^#([a-z]{2}\d\d)-/.exec(w.location.hash),t=m&&(w.HUBT||[]).find(x=>x.id===m[1]);if(t)c=t.c;}catch(e){}
 if(!c)return;
 const dark=/\/(watch|boss)[^/]*\.html$/.test(P),bi=/\/h\/bi\//.test(P);
+{const k=D.createElement("script");k.src=(D.currentScript&&D.currentScript.src||"").replace(/skin\.js.*$/,"ktx.js");(D.head||R).appendChild(k);}
 R.classList.add("dv",dark?"dv-n":"dv-l");if(bi)R.classList.add("dv-bi");
 const T=`html.dv{--cc:${c}}
 html.dv-l:root,html.dv-l body{--bg:#F5F7FB!important;--surface:#fff!important;--sunk:#EDF1F7!important;--soft:#EDF1F7!important;--ink:#0F1B2D!important;--muted:#52607A!important;--line:#E3E8F0!important;--a:var(--cc)!important;--brand:var(--cc)!important;--a2:color-mix(in srgb,var(--cc) 9%,#fff)!important;--a3:color-mix(in srgb,var(--cc) 22%,#fff)!important;

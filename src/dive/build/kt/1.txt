@@ -1,0 +1,328 @@
+0|วิธีดู: มองเห็นด้วยตาเปล่า (macroscopic)|แบ่งเป็น 3 แบบ: surface, regional, systemic
+1|ศึกษาการทำงานทีละระบบ|เช่น renal, neuro, cardiovascular
+2|ICF: 40% ของน้ำหนักตัว|ECF: 20% ของน้ำหนักตัว|ใน ECF: IF 15% + plasma 5%
+3|TBW: 36 kg|IF: 9 kg
+4|ใน ICF สูง: K⁺, phosphate, protein|ใน ECF สูง: Na⁺, Cl⁻
+6|O₂: 100 mmHg|CO₂: 40 mmHg
+7|Blood volume: 4–6 L|BP: 120/80 mmHg
+8|เกิดอะไร: body temp ลดลง|skin blood vessel: vasoconstriction (หดตัว)|พฤติกรรม: curling up (ขดตัว)|กล้ามเนื้อ: shivering (สั่น)
+9|Blood clotting: มี Thromboxane A₂|Childbirth: มี oxytocin
+10|มีเยื่อหุ้ม: mitochondria, ER, Golgi, lysosome, peroxisome|ไม่มีเยื่อหุ้ม: ribosome, cytoskeleton, centriole, cilia
+11|ความหนา: 7.5 nm|ไขมันในเยื่อ: phospholipid 75%, cholesterol 20%, glycolipid 5%
+12|lipid ขยับได้: flip, rotate, flow|tight junction กั้นไม่ให้ protein ไหล
+13|membrane protein ทำได้ 6 อย่าง|ขนส่ง: channel, transporter|รับสัญญาณ: receptor|อื่น ๆ: identity marker, adhesion, enzyme
+14|Identity marker: MHC|Enzyme: lactase (brush border), adenylyl cyclase
+15|Ligand-gated: เปิดเมื่อมีสารมาจับ|Voltage-gated: เปิดเมื่อความต่างศักย์เปลี่ยน|Mechanical-gated: เปิดเมื่อถูกยืดหรือกด
+16|Prokaryote: 70S (50S + 30S)|Eukaryote: 80S (60S + 40S)
+17|ประกอบด้วย: DNA + histone|หน้าที่: เป็นที่เกิด transcription
+18|โครงสร้าง: double membrane, cristae, matrix|หน้าที่: สร้าง ATP
+19|รูปร่าง: circular (วงกลม)|จำนวน: 37 genes|ถ่ายทอด: ทางแม่
+20|มีอะไร: enzyme สำหรับย่อย|pH ข้างใน: 5.0 เพราะปั๊ม H⁺ เข้า|ย่อยตัวเองได้: autophagy, autolysis
+21|หน้าที่: catalase ทำลาย H₂O₂|ใช้ O₂ แต่ไม่สร้าง ATP|พบมากใน: liver, kidney
+22|Type I–II: keratin|Type III: vimentin, desmin|Type IV: neurofilament|Type V: lamin|Type VI: nestin
+23|Centriole: 9+0 (triplets)|Cilia, flagella: 9+2 (doublets)
+24|Gas: O₂, CO₂, N₂|โมเลกุลเล็กไม่มีประจุ เช่น ethanol
+26|Simple: กราฟเส้นตรง ไม่ specific|Facilitated: มี saturation, specificity, competition
+27|ไม่ใช้พลังงาน (passive)|ไม่เจาะจงสาร (not specific)|ทิศทาง: เข้มข้นมาก → น้อย จนถึง equilibrium
+28|Osmolarity: ราว 300 mOsm/L|สารละลาย isotonic: NaCl 150 mM
+29|ขั้น 1: vesicle docking (เข้าเทียบ membrane)|ขั้น 2: fusion ด้วย SNAPs และ SNAREs
+30|ผ่านตัว cell: transcellular ทาง aquaporin|ผ่านช่องระหว่าง cell: paracellular ทาง tight junction
+31|Pore: AQP1 เปิดตลอดเวลา|Channel: K⁺ channel เร็ว ~10⁶–10⁸ ions/s|Carrier: GLUT1 ขนทีละ cycle จึงช้าที่สุด
+32|ขาด ATP|K⁺ นอก cell = 0|Na⁺ ใน cell = 0|มี digitalis|อุณหภูมิต่ำ
+33|Ki สูง: inhibitor จับได้น้อย (ยาอ่อน)|ค่าใกล้เคียง: IC₅₀
+34|GLUT1: พบทั่วไปและ BBB, Km ต่ำ|GLUT2: พบที่ β cell และ liver, Km สูง
+35|GLUT3: neuron|GLUT4: muscle และ adipose ต้องมี insulin|GLUT5: ขน fructose
+36|คุณสมบัติ: Km ต่ำ, capacity สูง|ผลคือใช้ glucose ได้แม้ระดับต่ำ
+37|แตะกันโดยตรง: contact, gap junction (connexon)|ส่งใกล้ ๆ: paracrine, synaptic|ส่งหาตัวเอง: autocrine|ส่งทางเลือด: endocrine
+40|มาจากในร่างกาย (endogenous): hormone, NT|มาจากนอกร่างกาย (exogenous): drug
+41|โครงสร้าง: 5 subunits (α₂βγδ)|เป็นช่องของ: Na⁺
+42|NMDA: ต้องมี glutamate + glycine ให้ Ca²⁺ และ Na⁺ ผ่าน มี Mg²⁺ site|GABA-A: ให้ Cl⁻ ผ่าน มี benzodiazepine site
+43|โครงสร้าง: 7 transmembrane domains|ด้านใน cell จับกับ G protein
+44|Family I: Gs, Golf|Family II: Gi, Go, Gt|Family III: Gq
+45|อีกชื่อ: ionotropic receptor|จุดเด่น: ตอบสนองเร็วที่สุด
+46|ตัวอย่างยา: theophylline, caffeine|กลไก: ยับยั้ง PDE → cAMP เพิ่ม
+47|ใน cytoplasm: <10⁻⁷ M|นอก cell และใน ER: ~10⁻³ M
+48|ชนิด: receptor tyrosine kinase (RTK)|ใช้แบบเดียวกัน: EGF, NGF, IGF-1
+49|receptor ไม่มี kinase เอง ต้องยืม JAK|ผู้ใช้: cytokine, GH, prolactin, EPO
+50|Homodimer (จับคู่ตัวเอง): GR, ER, AR|Heterodimer (จับคู่กับ RXR): VDR, THR, RAR
+51|Sequestration: ดึง receptor เข้า cell|Down-regulation: ลดจำนวน receptor|Inactivation: receptor ใช้งานไม่ได้
+52|ความเข้มข้นต่างกันของ ion 1 ชนิด|ความเข้มข้นต่างกันของ ion หลายชนิด|Donnan effect|Electrogenic pump
+53|สูตร: Eₓ = −(61.5/z) · log([X]ᵢₙ/[X]ₒᵤₜ)
+54|E_Na: ≈ +55 mV|E_Cl: ≈ −66 mV|E_K: ≈ −75.5 mV|RMP: −70 mV
+55|ผลคูณเท่ากันทั้งสองฝั่ง: [K⁺]₁[Cl⁻]₁ = [K⁺]₂[Cl⁻]₂|แต่ละฝั่งมีประจุรวมเป็นกลาง (electroneutrality)
+56|อีกชื่อ: initial segment|ความสำคัญ: จุดเกิด AP แรก
+57|PNS: Schwann cell|CNS: oligodendroglia
+58|Astrocyte: สร้าง BBB|Microglia: phagocytosis|Ependymal cell: เกี่ยวกับ CSF
+60|Threshold: เกิด AP|Subthreshold: เกิดแค่ local response|Suprathreshold: เกิด AP ขนาดเท่าเดิม
+61|ความเร็ว: 70–120 m/s|เส้นผ่านศูนย์กลาง: 12–20 µm|นำสัญญาณ: proprioception, motor
+62|โครงสร้าง: ไม่มี myelin|ความเร็ว: 0.5–2 m/s|นำสัญญาณ: pain, temperature
+63|Ia, Ib: ตรงกับ Aα|II: ตรงกับ Aβ|III: ตรงกับ Aδ|IV: ตรงกับ C
+64|Orthograde (ออกจาก cell body): ใช้ kinesin|Retrograde (กลับ cell body): ใช้ dynein
+65|เร็วขึ้นเมื่อ capacitance ของ membrane ลดลง|เร็วขึ้นเมื่อ resistance ของ membrane เพิ่มขึ้น|เร็วขึ้นเมื่อเส้นใหญ่ขึ้น
+68|EPSP: Na⁺, Ca²⁺ เข้า → depolarize|IPSP: K⁺ ออก หรือ Cl⁻ เข้า → hyperpolarize
+69|ขนาด: 100–110 mV|นาน: 0.5–5 ms|รวมกันไม่ได้ (ไม่ summation)|มี refractory period
+70|ω-Conotoxin: ปิด Ca²⁺ channel|Dendrotoxin: ปิด K⁺ channel
+71|สาเหตุ: antibody ต่อ nicotinic receptor ทำให้ receptor ลด|อาการ: ptosis, diplopia
+72|Bipolar|Pseudo-unipolar: sensory neuron|Multipolar: พบมากที่สุด
+74|Precentral gyrus: motor (area 4)|Postcentral gyrus: somatosensory (area 3, 1, 2)
+75|ตำแหน่ง: occipital lobe|Area: 17
+76|ประกอบด้วย: striatum (caudate + putamen), globus pallidus|หน้าที่: ปรับการเคลื่อนไหว
+78|ตำแหน่ง: epithalamus|หลั่ง: melatonin|คุม: circadian rhythm
+79|Midbrain: CN III–IV|Pons: CN V–VIII|Medulla: CN IX–XII
+80|คุมหายใจ: respiratory center|คุมหัวใจและหลอดเลือด: cardiovascular center|คุมอาเจียน: vomiting center (area postrema)
+81|Spinothalamic: pain, temperature|Medial lemniscus: proprioception
+82|รวม: 31 segments|แบ่งเป็น: C8, T12, L5, S5, Co1
+83|เป็น mixed nerve (มีทั้ง sensory และ motor)|เลี้ยงผิวหนังตาม dermatome
+84|ที่ spinal cord: dorsal root ganglia|ที่ cranial nerve: ganglia ของ CN V, VII, IX, X
+86|MCA: frontal, temporal, parietal|ACA: frontal, parietal ด้านใน|PCA: occipital
+87|EDH: เลือดออกเหนือ dura|SDH: ใต้ dura|SAH: ใต้ arachnoid|ICH: ในเนื้อสมอง
+88|เงื่อนไข: ต้องละลายในไขมัน (lipid soluble)|เช่น alcohol, caffeine, nicotine, barbiturate
+90|จุดเด่น: ไม่มี BBB|หลอดเลือด: capillary แบบ fenestrated
+91|Area postrema: อาเจียน (vomiting)|OVLT: ตรวจ osmolality|Subfornical organ: กระตุ้นการดื่มน้ำ
+92|Median eminence: ส่ง hormone ไป anterior pituitary|Posterior pituitary: เก็บและหลั่ง vasopressin, oxytocin
+93|Reuptake: ดูดกลับ|Enzyme: ทำลาย|Diffusion: แพร่ออกไป
+94|M2, M4: ลด cAMP|M1, M3, M5: เพิ่ม IP₃/DAG
+95|α1: หลอดเลือดหด|α2: presynaptic ลดการหลั่ง|β1: หัวใจ|β2: หลอดลมขยาย|β3: ไขมัน
+96|สร้างจาก: tryptophan|Nucleus: raphe|Metabolite: 5-HIAA|ที่ pineal gland เปลี่ยนเป็น melatonin
+97|สร้างจาก: histidine|Nucleus: tuberomammillary|H1: ภูมิแพ้|H2: กรดในกระเพาะ|H3: presynaptic
+98|ให้ผ่าน: Na⁺ และ Ca²⁺|ที่ RMP: Mg²⁺ อุดอยู่|เปิดเมื่อ: AMPA ทำให้ depolarize ก่อน|ตัวเสริม: glycine
+99|หน้าที่: ยับยั้งใน brain stem และ spinal cord|ถูกปิดโดย strychnine → ชัก|เก็บกลับด้วย: GLYT2
+100|สร้างจาก: L-arginine ด้วย NOS|ไม่เก็บใน vesicle|กลไก: เพิ่ม cGMP|ส่งสัญญาณย้อนกลับ (retrograde)
+101|Sympathetic: T1–L3 (lateral horn)|Parasympathetic: CN III, VII, IX, X และ S2–S4
+102|Parasympathetic: HR ลด ผ่าน M2|Sympathetic: HR และแรงบีบเพิ่ม ผ่าน β1
+103|Propranolol: ปิด β1 (และ β2)|Clonidine: กระตุ้น α2 จึงลดการหลั่ง NE
+104|Sensory: dorsal root ganglion|Motor: ventral horn
+105|มี 2 แบบ: nuclear bag และ nuclear chain|ปลายประสาท: annulospiral ending
+106|ลำดับ: ยืด → spindle → Ia → α-MN → มัดเดิมหด|ชนิด: monosynaptic, ipsilateral
+107|Withdrawal: ข้างเดียวกัน flexion|Crossed extensor: ข้างตรงข้าม extension
+108|ทำให้ตื่นและรู้ตัว: alertness, consciousness, attention|กำหนดวงจรตื่น-หลับ
+109|เสียหายมาก: coma|ทำงานไม่สมดุล: เกี่ยวกับ ADHD, Alzheimer
+110|Reticular formation|Mesencephalic nucleus|Thalamic intralaminar nucleus (centromedian)|Posterior hypothalamus|Tegmentum
+111|NE: จาก locus coeruleus|5-HT: จาก raphe nucleus|เส้นขาลงช่วยยับยั้งความปวด
+112|ความถี่: >14 Hz|พบเมื่อ: ลืมตา ใช้สมาธิ ตึงเครียด
+113|ความถี่: 8–13 Hz|พบเมื่อ: หลับตาสบาย ๆ|Intensity: ~50
+114|ความถี่: 4–7 Hz|พบใน: NREM, เด็ก, emotional stress
+115|ความถี่: <3.5 Hz|Intensity: สูงสุด|พบใน: หลับลึก ทารก ดมสลบ
+116|Wakefulness (ตื่น): ใช้ ARAS|Awareness (รู้ตัว): ใช้ cortico-thalamic network
+117|คืออะไร: เลือกสนใจข้อมูลที่สำคัญ|ใช้: thalamus, cortex, locus coeruleus (NE)
+118|EEG: เหมือนตอนตื่น|ลูกตา: กลอกเร็ว|กล้ามเนื้อ: ไม่มี muscle tone|เกิดอะไร: ฝัน สร้าง long-term memory
+119|REM: ~20%|Stage 2: ~50%|รอบหลัง ๆ ของคืน REM ยาวขึ้น
+120|อดนอนแล้วจะนอนนานและลึกขึ้น|สารที่สะสม: adenosine
+121|ทำงาน: ACh (และ melatonin)|หยุด: monoamine, orexin
+122|อาการ: ชักทั้งตัว|ตัวกระตุ้น: alkalosis, hyperventilation
+123|พบใน: เด็ก หมดสติชั่วครู่|EEG: spike and dome|วงจร: thalamocortical
+124|ตำแหน่ง: temporal lobe, limbic|อาการ: rage, amnesia|EEG: คลื่นต่ำรูปสามเหลี่ยม
+125|ประโยคนี้ผิด|ACh: ทำงานใน REM|Monoamine: เป็นตัวที่หยุด
+126|Primary: area 3, 1, 2|Association: area 5, 7 (stereognosis)
+127|Primary: area 17 รับจาก LGB|Association: area 18, 19
+128|Primary: area 41, 42 รับจาก MGB|Wernicke: area 22
+129|Area: 39, 40|หน้าที่: อ่านและเขียน|เสียหาย: dyslexia, agraphia
+130|Primary motor: area 4|Premotor: area 6|Frontal eye field: area 8
+131|ตำแหน่ง: area 44, 45 (inferior frontal gyrus)|หน้าที่: word formation (สร้างคำพูด)
+132|Short-term: 1–2 นาที|Intermediate: ราว 1 สัปดาห์|Long-term: อยู่นานกว่านั้น
+133|Declarative (explicit): facts, events|Non-declarative (implicit): skills, priming, conditioning
+134|LTP เกิดที่: hippocampus CA3–CA1|เทียบกับ PTP: หายในไม่กี่นาที
+135|ตรงกลาง: hypothalamus, septum, hippocampus, amygdala|ล้อมรอบ (limbic cortex): cingulate, orbitofrontal, parahippocampal, uncus
+136|เชื่อม: limbic กับ RAS|เป็นส่วนของ mesolimbic (VTA → nucleus accumbens)
+137|Posterior และ lateral: BP, HR เพิ่ม|Preoptic: BP, HR ลด
+138|ศูนย์: lateral hypothalamus|ตัวกระตุ้น: osmolarity สูง, volume ต่ำ (ผ่าน subfornical organ)
+139|หน้าที่: memory consolidation|ใน depression: ฝ่อ (atrophy)
+140|เกี่ยวกับ: fear, anxiety, aggression|อยู่ใน punishment system
+141|เกี่ยวกับ: reward, motivation, addiction|สารที่ใช้: DA, opioid
+142|หน้าที่: reward|ถูกทำลาย: septal rage
+143|หน้าที่: ยับยั้ง aggression|กรณีตัวอย่าง: Phineas Gage
+144|เป็น graded (ขนาดตามแรงกระตุ้น)|ไม่ propagate|ไม่เป็น all-or-none|ไม่มี refractory period
+145|Modality: ชนิด|Intensity: ความแรง|Location: ตำแหน่ง ดูจาก receptive field|Duration: นานเท่าไร
+146|รับ: deep pressure, vibration|ปรับตัว: เร็ว (RA)
+147|รับ: touch ที่ glabrous skin (ผิวไม่มีขน)|ปรับตัว: เร็ว (RA)
+148|รับ: fine touch ที่กดค้าง|ปรับตัว: ช้า (SA)
+149|รับ: การยืดของผิวหนัง|ปรับตัว: ช้า (SA)
+150|รับ: pain, crude touch, temperature|เส้นใย: C, Aδ
+151|1st order: ganglion|2nd order: spinal cord หรือ brain stem|3rd order: thalamus
+152|นำ: pain, temperature|ข้ามที่: ventral white commissure|ไปที่: VPL ของ thalamus
+153|นำ: crude touch|ข้ามฝั่งเหมือนกัน
+154|อุณหภูมิที่ไม่รู้สึกอะไร: 31–36 °C|Cold: เส้น Aδ ช่วง 10–40 °C|Warm: เส้น C ช่วง 30–46 °C
+155|ตัวรับ: nociceptor|Channel: TRP, ASIC
+156|ประตู: SG (ใช้ GABA)|Aβ กระตุ้น SG: ประตูปิด ปวดน้อยลง|Aδ, C ยับยั้ง SG: ประตูเปิด ปวดผ่าน
+157|Area 4: สั่งเคลื่อนไหวโดยตรง|Area 6 (premotor): คุม axial muscle|Supplementary motor: ท่าซับซ้อน 2 ข้าง
+158|Lateral CST: 80% ข้ามฝั่ง|Ventral CST: 20% เลี้ยง 2 ข้าง
+159|Striatum: caudate + putamen|Lentiform nucleus: putamen + globus pallidus
+160|สมดุล: เคลื่อนไหวปกติ|ACh > DA: hypokinesia|ACh < DA: hyperkinesia
+161|Reticulospinal: posture|Rubrospinal: flexor|Tectospinal: หันหัวและตา|Vestibulospinal: equilibrium
+162|Globus pallidus: athetosis|Subthalamic nucleus: hemiballismus|Putamen: chorea|Substantia nigra: Parkinsonism
+163|เพิ่ม DA: L-dopa|ลด ACh: anticholinergic|เลียนแบบ DA: DA agonist (ทำให้อาเจียน ยับยั้งน้ำนม)
+164|อาการ: chorea + dementia|ถ่ายทอด: autosomal dominant|สาเหตุ: GABA neuron ใน caudate/putamen เสื่อม
+165|หน้าที่: coordination, equilibrium, planning, tone|ถ้าเสีย: เซ แต่ไม่อัมพาต
+166|สำคัญสุด: cortico-ponto-cerebellar|Vestibulocerebellar: ไปที่ flocculonodular lobe
+167|ความถี่: 20–20,000 Hz|ความดัง: 0–120 dB
+168|AC > BC (+): ปกติ หรือ SNHL|AC < BC (−): conductive hearing loss
+169|สาเหตุ: earwax, otitis media, แก้วหูทะลุ|ผล Rinne: BC > AC
+170|ชนิด: chemoreceptor|เป็น modified epithelial cell ไม่ใช่ neuron|สร้างใหม่ได้ (regenerate)
+171|สูบบุหรี่จัด|Bell's palsy (CN VII)|Chorda tympani เสีย|CN IX เสีย
+172|Superior oblique: CN IV|Lateral rectus: CN VI|มัดที่เหลือ: CN III
+173|β2: สร้าง aqueous humor เพิ่ม|α2: สร้างลดลง|M3: ระบายออกมากขึ้น
+174|LGB: ไปสู่การมองเห็น (3rd order)|Superior colliculus: pupil, eye movement|SCN: circadian rhythm
+175|Scotopic (มืด): rod|Mesopic (สลัว): rod มาก cone น้อย|Photopic (สว่าง): cone
+176|ถ่ายทอด: X-linked recessive|พบบ่อย: แดง-เขียว (dichromat)|ตรวจด้วย: Ishihara
+177|ไม่มีท่อ (ductless)|หลอดเลือดมาก|หลั่งเข้า ECF
+178|มีท่อ (duct)|เช่น sweat, sebaceous, mammary gland
+179|ขาดแล้วเสียชีวิต|ได้แก่ parathyroid, pancreatic islets, zona glomerulosa
+180|ขาดแล้วยังมีชีวิตได้|ได้แก่ thyroid, pituitary, adrenal medulla, pineal
+181|ขนาด: ตั้งแต่ 3 aa ขึ้นไป|เช่น insulin, glucagon, ADH, oxytocin, GH, PTH
+182|สร้างจาก: cholesterol|เช่น cortisol, aldosterone, sex hormones
+183|ที่เก็บ: ใน thyroid gland เกาะอยู่กับ thyroglobulin|ในเลือด: เกาะกับ carrier protein (bound)|ออกฤทธิ์: ที่ nuclear receptor ใน cell
+184|Ultrashort: ต่อม → ตัวเอง|Short: pituitary → hypothalamus|Long: target gland → hypothalamus, pituitary
+185|Circhoral: ทุกชั่วโมง|Circadian: ทุกวัน|Monthly: ทุกเดือน|Seasonal: ตามฤดู
+186|Additive: 1+1 = 2|Synergistic: 1+1 > 2|Permissive: ต้องมีตัวหนึ่งก่อน อีกตัวจึงทำงานเต็มที่|Antagonistic: ขัดกัน
+187|ตำแหน่ง: sella turcica ใน sphenoid bone|น้ำหนัก: 0.5–1 g
+188|Anterior (75%): มาจาก oral ectoderm|Posterior (25%): มาจาก diencephalon
+189|Herring bodies: ที่เก็บ hormone|Pituicytes: glial cell ที่ช่วยพยุง
+190|Somatotroph: GH|Lactotroph: PRL
+191|Thyrotroph, gonadotroph: hormone เป็น glycoprotein|Corticotroph: hormone เป็น peptide
+192|สัดส่วน: ~50%|ไม่ทำงานและไม่ติดสี
+193|Somatotroph: 40–50% (มากสุด)|Thyrotroph: 3–5% (น้อยสุด)
+194|TRH: 3 aa|GnRH: 10 aa|GHIH: 14 aa|CRH: 41 aa|GHRH: 44 aa
+195|ACTH: จับ MC2R ใช้ cAMP|MSH: จับ MC1R ทำให้ผิวคล้ำ
+196|โครงสร้าง: glycoprotein มี α + β subunit|สูงสุด: กลางคืน
+197|ขนาด: 191 aa|Gene: chromosome 17|หลั่งมากตอน: slow wave sleep
+198|สัญญาณ: JAK/STAT|ไขมัน: lipolysis|น้ำตาล: สูงขึ้น (gluconeogenesis, anti-insulin)
+199|อีกชื่อ: somatomedin C|Receptor: tyrosine kinase|โครงสร้าง: มี C-domain
+200|ขนาด: 198 aa|หลั่งมาก: 1–2 ชั่วโมงหลังหลับ|ตั้งครรภ์: เพิ่ม 10 เท่า
+201|เต้านมโต: เสริมกัน (synergistic)|สร้างน้ำนม: ขัดกัน (antagonistic)
+202|สภาพเลือด: osmolarity สูง, volume ต่ำ|Hormone: angiotensin II|ความรู้สึก: ปวด
+203|V1: Gq → vasoconstriction|V2: cAMP → aquaporin 2 ที่ไต
+204|ผล: labor, milk ejection|สัญญาณ: Gq|วงจร: positive feedback
+205|น้ำหนัก: ~20 g|รูปร่าง: 2 lobes + isthmus|เก็บ hormone ได้ ~100 วัน
+206|รูปร่าง: cuboidal|หน้าที่: สร้าง T3, T4
+207|อีกชื่อ: parafollicular cell|สร้าง: calcitonin
+208|T4: prohormone (80%)|T3: ตัวออกฤทธิ์|rT3: ไม่ออกฤทธิ์
+209|TBG: จับ T4 80%, T3 50%|TBPA: จับ T4 15%, T3 5%|Albumin: จับ 10%
+210|Total T4/T3: เพิ่ม|Free T4/T3: ปกติ เพราะ TSH ชดเชย
+211|เปลี่ยนจาก T4 นอกต่อม (peripheral): 80%|หลั่งจาก thyroid โดยตรง: 20%
+212|ตำแหน่ง: ใน nucleus|จับ DNA ที่: TRE
+213|เพิ่ม Na⁺/K⁺-ATPase|เพิ่ม enzyme ใน mitochondria|เพิ่ม NGF
+214|Primary hypothyroid: TSH สูง T4 ต่ำ|Primary hyperthyroid: TSH ต่ำ T4 สูง|Secondary: TSH กับ T4 ไปทางเดียวกัน
+215|ยา: ยาคุม/estrogen, tamoxifen, methadone, heroin, 5-FU, clofibrate|ภาวะ: pregnancy
+216|Cortex: 80–90%|Medulla: 10–20%
+217|มาจาก: postganglionic sympathetic neuron ที่ดัดแปลง|ถูกกระตุ้นผ่าน: N2 receptor
+218|Catecholamine: 1–3 นาที|เหตุผล: ไม่จับ protein ในเลือด (unbound)
+219|สัญญาณ: IP₃/Ca²⁺|ผล: vasoconstriction, mydriasis, sphincter หด
+220|สัญญาณ: ลด cAMP|ลดการหลั่ง: NE, insulin|เกล็ดเลือด: platelet aggregation
+221|หัวใจ: HR เพิ่ม|ไต: JG cell หลั่ง renin
+222|หลอดลม: bronchodilation|ตับ: glycogenolysis|กล้ามเนื้อ: K⁺ เข้า cell|Thyroid: เปลี่ยน T4 → T3
+223|เข้า cell ทาง: LDL/HDL receptor|เก็บเป็น: ester ด้วย ACAT|เข้า mitochondria ด้วย: StAR
+224|หน้าที่: side chain cleavage|เปลี่ยน: cholesterol → pregnenolone
+225|จับ CBG: 75–80%|จับ albumin: 10–15%|Free: 5–10%|t½: 60–90 นาที
+226|สร้าง glucose: gluconeogenesis|สลาย: fat, protein|ความอยากอาหาร: เพิ่ม (NPY)
+227|ทำให้ lysosome และ mast cell เสถียร|PG ลด|Permeability ของหลอดเลือดลด
+228|หลัก: Ang II, K⁺ สูง, Na⁺ ต่ำ|รอง: ACTH
+229|Aldosterone สูง: hypokalemia + alkalosis|Aldosterone ต่ำ: hyperkalemia + acidosis
+230|ตัวเลข: ฤทธิ์ glucocorticoid / mineralocorticoid|Dexamethasone: 30 / <0.1|Prednisolone: glucocorticoid 4|Aldosterone: 0.25 / 500
+231|ขาด hormone ของ cortex ทั้ง 3 กลุ่ม|Electrolyte: Na⁺ ต่ำ K⁺ สูง
+232|สร้าง: glucagon (29 aa)|สัดส่วน: 20%|อยู่: รอบนอก islet
+233|สร้าง: insulin (51 aa)|สัดส่วน: 75%|อยู่: กลาง islet
+234|สร้าง: somatostatin (14 aa)|สัดส่วน: 5%
+235|ค่าปกติ: 80–110 mg%|หลังกินอาหาร: กลับปกติใน 2–4 ชั่วโมง
+236|A chain: 21 aa|B chain: 30 aa|พันธะ S–S: 3 พันธะ|C-peptide: 35 aa|t½: 5 นาที
+237|ACh: insulin เพิ่ม|β: insulin เพิ่ม|α: insulin ลด
+238|GLUT4: เพิ่ม|TG ที่เก็บ: เพิ่ม|LPL: เพิ่ม|HSL: ลด (หยุดสลายไขมัน)
+239|ได้แก่: GLP-1, GIP|ถูกทำลายโดย: DPP-4
+240|ตับอ่อน: insulin เพิ่ม glucagon ลด|กระเพาะ: บีบอาหารออกช้าลง|สมอง: รู้สึกอิ่ม
+241|ขนาด: 29 aa|t½: 3–10 นาที|สัญญาณ: cAMP
+243|ตอนอิ่ม (fed): 20/1|ตอนอด (fast): 1/3
+244|เพิ่ม glucose: glucagon, epinephrine, GH, cortisol|ลด glucose: insulin ตัวเดียว
+245|พบ glucose ในปัสสาวะ (glycosuria)|3 P: polyuria, polydipsia, polyphagia
+246|สไลด์เขียน: <3.0 mM หรือ 80 mg/dL|แปลงหน่วยจริง: 3.0 mM ≈ 54 mg/dL
+247|Bone: 99%|ECF: 0.9%|ICF: 0.1%
+248|จับ albumin: 41%|เป็นเกลือ: 9%|Ionized (ออกฤทธิ์): 50% ≈ 1.2 mmol/L
+249|ในกระดูก: 85%|ในเลือด: ~4 mg/dL
+250|สร้างจาก: chief cells|ขนาด: 84 aa
+251|ในเลือด: Ca²⁺ ต่ำ, PO₄ สูง|Hormone: cortisol|ประสาท: β-adrenergic
+252|ในเลือด: Ca²⁺ สูง (ผ่าน CaSR/Gq), Mg²⁺|Hormone: calcitriol
+253|ละลายแร่ธาตุ: H⁺-ATPase ทำให้ pH 4.5|ย่อย collagen: cathepsin K
+254|Ca²⁺: ดูดกลับเพิ่ม|PO₄: ดูดกลับลด|Vitamin D: 1α-hydroxylase เพิ่ม
+255|Ca²⁺ ในเลือด: เพิ่ม|Phosphate ในเลือด: ลด
+256|Receptor: VDR|ในเลือด: Ca²⁺ และ PO₄ เพิ่มทั้งคู่|สร้าง protein: calbindin, TRPV6
+257|ขนาด: 32 aa|สร้างจาก: C cell|หลั่งเมื่อ: Ca²⁺ > 9 mg/dL|สัญญาณ: cAMP
+258|Estrogen: ลดการสลายกระดูก|Glucocorticoid: ลดการสร้างกระดูก
+259|สร้างจาก: serotonin (เป็น amine)|กระตุ้นโดย: ความมืด|ผล: ช่วยหลับ, antiandrogen
+260|ตำแหน่ง: epithalamus อยู่นอก BBB|พบ: brain sand
+261|Medulla: มี Hassall's corpuscle|Thymosin: ช่วยให้ T cell เจริญ
+262|หลั่งจาก: JG cells|ตัวตรวจ Na⁺: macula densa
+263|สร้างจาก: atrial myocyte (28 aa)|สัญญาณ: guanylate cyclase|ผล: vasodilation, natriuresis
+264|ได้แก่: PG, PGI₂, TX, LT|สร้างจาก: arachidonic acid
+265|ผลหลัก: bronchoconstriction|อีกชื่อ: SRS-A|เพิ่ม permeability แรงกว่า histamine 1,000 เท่า
+266|หลอดเลือด: vasodilation|ความปวด: pain threshold ลด|กระเพาะ: ปกป้องเยื่อบุ|อุณหภูมิ: ไข้
+267|มดลูก: หดตัว (คลอด ปวดประจำเดือน)|หลอดลม: bronchoconstriction
+268|EPO ลด: anemia|1α-Hydroxylase ลด: vitamin D ลด
+269|พยุงร่างกาย (support)|ป้องกันอวัยวะ (protection)|เคลื่อนไหว (movement)|เก็บแร่ธาตุ (storage)|สร้างเม็ดเลือด
+270|Mineral: 70%|Protein: 20%|น้ำ: 10%
+271|หน้าที่: resorption (สลายกระดูก)|รูปร่าง: multinucleated เกิดจาก monocyte >50 ตัวรวมกัน
+272|Organic 30%: type I collagen|Inorganic 70%: hydroxyapatite
+273|ตัวอย่าง: skull, scapula, sternum, ribs, pelvis|เนื้อฟองน้ำตรงกลาง: diploë
+274|ชั้นนอก: fibrous|ชั้นใน: มี osteoblast|ยึดกับกระดูกด้วย: Sharpey's fibers
+275|หลั่งจาก: C cell เมื่อ Ca²⁺ สูง|Osteoblast: กระตุ้น|Osteoclast: ยับยั้ง|ผล: สร้างกระดูก
+276|คือ: 1,25(OH)₂ vitamin D|ผล: ดูดซึม Ca และ PO₄ เพิ่มที่ duodenum และไต
+277|GH: protein synthesis เพิ่ม|Thyroxine: osteoblast ทำงานเพิ่ม (ขาดตอนเด็ก = cretinism)
+278|ลักษณะ: ลื่น โปร่งแสง|พบที่: articular cartilage, costal cartilage, หลอดลม
+279|จุดเด่น: elastin มาก|พบที่: auricle, epiglottis
+280|จุดเด่น: แข็งแรงที่สุด|พบที่: intervertebral disc, pubic symphysis, meniscus
+281|Fibrous: ยึดด้วย fibrous tissue|Cartilaginous: ยึดด้วย cartilage|Synovial: มีน้ำไขข้อ
+282|คือ: ฟันใน alveolus|ยึดด้วย: periodontal ligament
+283|ตัวอย่าง: tibia–fibula, radius–ulna|ยึดด้วย: interosseous ligament|ขยับได้: เล็กน้อย
+284|วัสดุ: hyaline + fibrocartilage|ตำแหน่ง: กลางลำตัว เช่น pubic, mandibular, vertebral bodies
+285|วัสดุ: hyaline cartilage|เช่น costochondral joint, epiphyseal plate
+286|สร้างจาก: synovial membrane|มี: hyaluronic acid, phagocytic cells
+287|ขยับแบบ: ไถล|พบที่: carpals, tarsals|หมายเหตุ: สไลด์จัดเป็น amphiarthrosis
+288|แกน: 1 แกน (monoaxial)|ขยับแบบ: flexion, extension|พบที่: elbow, knee
+289|แกน: 1 แกน (monoaxial)|ขยับแบบ: rotation, supination, pronation|พบที่: radioulnar, atlantoaxial
+290|แกน: 2 แกน (biaxial)|พบที่: MCP, atlantooccipital
+291|แกน: 2 แกน (biaxial)|ขยับแบบ: opposition|พบที่: CMC ของนิ้วโป้งเท่านั้น
+292|แกน: หลายแกน (multiaxial) อิสระที่สุด|พบที่: hip, shoulder
+293|ชนิด: hinge joint|มี: meniscus, cruciate ligament, medial collateral ligament
+294|มี articular disc คั่นกลาง|ช่องบน: gliding|ช่องล่าง: hinge|ขยับได้: depression, elevation, protraction, retraction
+295|ชนิด: ball and socket|ขยับได้มากสุด จึงหลุดง่าย
+297|RMP: −80 ถึง −90 mV|เกิด AP ที่: ~−60 mV|AP นาน: 1–5 ms
+298|ขนาด: 3–5 fibers ต่อ motor unit|ใช้กับ: งานละเอียด
+299|ได้: 1 ATP|ใช้ได้นาน: ~15 วินาที|ไม่ใช้ O₂
+300|ได้: 2 ATP + lactate|ใช้ได้นาน: 30–60 วินาที
+301|ได้: 36 ATP ต่อ glucose|ใช้ได้นาน: เป็นชั่วโมง
+302|ไม่มี: troponin, sarcomere, T-tubule|ใช้แทน: caveolae แทน T-tubule, dense body แทน Z line
+303|กลไก: Ca²⁺-induced Ca²⁺ release|Plateau: ~200 ms
+304|ต่อน้ำหนัก: 80–85 mL/kg|หญิง: 4–5 L|ชาย: 5–6 L
+305|WBC: 5,000–10,000 /µL|Platelet: 130,000–360,000 /µL
+306|Albumin: 60%|Globulin: 36%|Fibrinogen: 4%
+307|ขนาดเล็กสุด แต่มีมากสุด|ทำหน้าที่ buffer H⁺|เก็บ Ca²⁺|ขนส่ง bilirubin
+308|ค่าปกติ: 135–145 mEq/L|สัดส่วน: 90% ของ cation
+309|สร้างจาก: ตับและไต|กระตุ้น: megakaryocyte (100 µm)
+310|รูปร่าง: biconcave Ø 7.5 µm|โครงใน: spectrin|พลังงาน: anaerobic
+311|โครงสร้าง: 2α (141 aa) + 2β (146 aa)|มี: Fe²⁺|ขน O₂ ได้: 4 โมเลกุล
+312|HbA: α₂β₂|HbA2: α₂δ₂ (2.5%)|HbF: α₂γ₂ จับ O₂ แน่นที่สุด
+313|O₂ saturation: ~75%|จุดหลอก: ไม่ได้เป็น 0%
+314|Neutrophil: 60–70%|Lymphocyte: 25–33%|Monocyte: 3–8%|Eosinophil: 2–4%|Basophil: <1%
+315|มีมากที่สุด|เด่นใน secondary response|ข้ามรกและผ่านน้ำนมได้
+316|IgM: primary response เป็น pentamer|IgA: mucosa เป็น dimer|IgE: anaphylaxis
+317|Factor I: fibrinogen|Factor II: prothrombin|Factor III: tissue thromboplastin|Factor IV: Ca²⁺
+318|ชนิด: vitamin K antagonist|ยับยั้ง: VKORC1|ลด factor: II, VII, IX, X|ติดตามด้วย: PT/INR
+319|PT: 10–14 s ดู extrinsic|aPTT: 25–35 s ดู intrinsic
+320|ลำดับ: tPA → plasminogen → plasmin → FDP|ตัวยับยั้ง tPA: PAI-1
+321|หน้าที่: หดตัว|ชนิด: skeletal, cardiac, smooth
+322|พบที่: trachea|Cilia: พัดเมือกออก
+323|หน้าที่: เพิ่มพื้นที่ผิว|แกนใน: actin
+324|หน้าที่: โบกพัด|แกนใน: microtubule 9+2
+325|หน้าที่: กันรั่ว|Protein: claudin, occludin|ตัวอย่าง: blood–brain barrier
+326|หน้าที่: รัดเหมือนเข็มขัด|Protein: cadherin + actin
+327|หน้าที่: ยึดเหมือนกระดุม ทนแรงดึง|เกาะกับ: keratin
+328|หน้าที่: แบ่งตัว|พบ: melanocyte, Merkel cell
+329|จุดเด่น: desmosome มาก|พบ: Langerhans cell
+330|หลั่ง: sebum|แบบ: holocrine|กระตุ้นโดย: androgen → สิว
+331|กั้นระหว่าง: RA กับ RV|จำนวน: 3 leaflet
+332|กั้นระหว่าง: LA กับ LV|จำนวน: 2 leaflet
+333|ปิด: Na⁺ channel|ออกฤทธิ์ที่: phase 0|เช่น lidocaine, flecainide
+334|คือ: β-blocker|ออกฤทธิ์ที่: phase 4 ของ node
+335|ปิด: K⁺ channel|ออกฤทธิ์ที่: phase 3 จึง QT ยาว|เช่น amiodarone, sotalol
+336|ปิด: Ca²⁺ channel|เช่น verapamil, diltiazem
+337|คือ: ventricle depolarize|ปกติ: แคบกว่า 0.12 วินาที
+338|เลี้ยง: ผนังหน้าและ septum|ECG: V1–V4
+339|เลี้ยง: ผนังข้าง|ECG: I, aVL, V5–V6
+340|เลี้ยง: RV และผนังล่าง (มักเลี้ยง SA, AV node ด้วย)|ECG: II, III, aVF

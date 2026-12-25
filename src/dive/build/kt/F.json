@@ -1,0 +1,3985 @@
+[
+[
+"h/ap/c01",
+"Gross anatomy",
+"macroscopic: surface · regional · <b>systemic</b>",
+"Anatomy vs Physiology",
+"n"
+],
+[
+"h/ap/c01",
+"Systemic physiology",
+"เช่น renal · neuro · <b>cardiovascular</b>",
+"Anatomy vs Physiology",
+"n"
+],
+[
+"h/ap/c01",
+"ICF · ECF",
+"ICF <b>40%</b> · ECF <b>20%</b> = IF <b>15%</b> + plasma <b>5%</b>",
+"Body water",
+"f"
+],
+[
+"h/ap/c01",
+"โจทย์ ⭐#2: 60 kg",
+"TBW <b>36 kg</b> · IF <b>9 kg</b>",
+"Body water",
+"f"
+],
+[
+"h/ap/c01",
+"ICF vs ECF",
+"ICF: <b>K⁺</b> · phosphate · protein สูง · ECF: <b>Na⁺</b> · Cl⁻ สูง",
+"Body water",
+"c"
+],
+[
+"h/ap/c01",
+"Internal stimuli",
+"body temperature · BP · น้ำ · glucose · <b>ความเครียด</b>",
+"Homeostasis",
+"n"
+],
+[
+"h/ap/c01",
+"O₂ · CO₂ ในเลือด",
+"O₂ <b>100 mmHg</b> · CO₂ <b>40 mmHg</b>",
+"ตัวเลขที่ต้องจำ",
+"f"
+],
+[
+"h/ap/c01",
+"Blood volume · BP",
+"<b>4–6 L</b> · <b>120/80 mmHg</b>",
+"ตัวเลขที่ต้องจำ",
+"f"
+],
+[
+"h/ap/c01",
+"อากาศหนาว ⭐#3–4",
+"body temp ↓ → <b>vasoconstriction</b> ของ skin blood vessel · curling up · <b>shivering</b>",
+"Feedback",
+"m"
+],
+[
+"h/ap/c01",
+"ตัวอย่าง positive ⭐#5",
+"<b>blood clotting</b> (Thromboxane A₂) · <b>childbirth</b> (oxytocin)",
+"Feedback",
+"d"
+],
+[
+"h/ap/c02",
+"มีเยื่อหุ้ม vs ไม่มี",
+"มี: mitochondria · ER · Golgi · lysosome · peroxisome · ไม่มี: <b>ribosome</b> · cytoskeleton · centriole · cilia",
+"Composition & membrane",
+"c"
+],
+[
+"h/ap/c02",
+"Cell membrane",
+"หนา <b>7.5 nm</b> · phospholipid <b>75%</b> · cholesterol <b>20%</b> · glycolipid <b>5%</b>",
+"Composition & membrane",
+"f"
+],
+[
+"h/ap/c02",
+"Fluid mosaic",
+"lipid flip · rotate · flow · <b>tight junction</b> กั้นไม่ให้ protein ไหล",
+"Composition & membrane",
+"n"
+],
+[
+"h/ap/c02",
+"6 หน้าที่",
+"<b>channel · transporter · receptor</b> · identity marker · adhesion · enzyme",
+"Membrane proteins",
+"n"
+],
+[
+"h/ap/c02",
+"Identity marker · enzyme",
+"<b>MHC</b> · lactase (brush border) · adenylyl cyclase",
+"Membrane proteins",
+"d"
+],
+[
+"h/ap/c02",
+"Channel gating",
+"ligand- · <b>voltage-</b> · mechanical-gated",
+"Membrane proteins",
+"n"
+],
+[
+"h/ap/c02",
+"Ribosome",
+"prokaryote <b>70S</b> (50S+30S) · eukaryote <b>80S</b> (60S+40S)",
+"Nucleus · ribosome · ER · Golgi",
+"f"
+],
+[
+"h/ap/c02",
+"Chromatin",
+"DNA + <b>histone</b> · ทำ transcription",
+"Nucleus · ribosome · ER · Golgi",
+"n"
+],
+[
+"h/ap/c02",
+"Mitochondria",
+"double membrane · <b>cristae</b> · matrix · สร้าง <b>ATP</b>",
+"Organelles อื่น",
+"n"
+],
+[
+"h/ap/c02",
+"mtDNA",
+"circular · <b>37 genes</b> · ถ่ายทอด<b>ทางแม่</b>",
+"Organelles อื่น",
+"f"
+],
+[
+"h/ap/c02",
+"Lysosome",
+"enzyme ย่อย · ปั๊ม H⁺ จน <b>pH 5.0</b> · autophagy · autolysis",
+"Organelles อื่น",
+"n"
+],
+[
+"h/ap/c02",
+"Peroxisome",
+"<b>catalase</b> ทำลาย H₂O₂ · ใช้ O₂ แต่<b>ไม่สร้าง ATP</b> · มากใน liver · kidney",
+"Organelles อื่น",
+"n"
+],
+[
+"h/ap/c02",
+"Intermediate filament",
+"keratin (I–II) · vimentin/desmin (III) · neurofilament (IV) · <b>lamin (V)</b> · nestin (VI)",
+"Cytoskeleton",
+"n"
+],
+[
+"h/ap/c02",
+"Centriole vs Cilia",
+"centriole <b>9+0</b> (triplets) · cilia/flagella <b>9+2</b> (doublets)",
+"Cytoskeleton",
+"c"
+],
+[
+"h/ap/c03",
+"ผ่าน bilayer ได้เอง",
+"gas (O₂ CO₂ N₂) · เล็กไม่มีประจุ เช่น <b>ethanol</b> ⭐#6",
+"Permeability & diffusion",
+"n"
+],
+[
+"h/ap/c03",
+"ผ่านเองไม่ได้",
+"glucose · <b>ion</b> · amino acid · ATP · protein",
+"Permeability & diffusion",
+"n"
+],
+[
+"h/ap/c03",
+"Simple vs Facilitated",
+"simple = เส้นตรง ไม่ specific · facilitated = <b>saturation</b> · specificity · competition",
+"Permeability & diffusion",
+"c"
+],
+[
+"h/ap/c03",
+"Simple diffusion",
+"passive · <b>not specific</b> · เข้มข้นมาก → น้อย จนถึง equilibrium",
+"Permeability & diffusion",
+"n"
+],
+[
+"h/ap/c03",
+"Plasma",
+"≈ <b>300 mOsm/L</b> · NaCl 150 mM = isotonic ⭐#8",
+"Osmosis & tonicity",
+"f"
+],
+[
+"h/ap/c03",
+"Exocytosis",
+"vesicle docking · fusion ด้วย <b>SNAPs & SNAREs</b>",
+"Channel · transporter · active",
+"m"
+],
+[
+"h/ap/c03",
+"น้ำผ่าน epithelium ⭐#12",
+"<b>transcellular</b> (aquaporin) · <b>paracellular</b> (tight junction)",
+"Channel · transporter · active",
+"n"
+],
+[
+"h/ap/c03",
+"Pore vs Channel vs Carrier",
+"AQP1 เปิดตลอด · K⁺ channel ~10⁶–10⁸ ions/s · <b>GLUT1</b> ขนทีละ cycle",
+"Channel · transporter · active",
+"c"
+],
+[
+"h/ap/c03",
+"Na⁺/K⁺ ATPase ทำงานลดลงเมื่อ",
+"ขาด ATP · K⁺ นอก = 0 · Na⁺ ใน = 0 · <b>digitalis</b> · อุณหภูมิต่ำ",
+"Channel · transporter · active",
+"n"
+],
+[
+"h/ap/c03",
+"Ki",
+"Ki สูง = inhibitor จับ<b>ได้น้อย</b> · ≈ IC₅₀",
+"Kinetics",
+"n"
+],
+[
+"h/ap/c03",
+"GLUT1 · GLUT2",
+"GLUT1 ทั่วไป · <b>BBB</b> · low Km · GLUT2 <b>β cell</b> · liver · <b>high Km</b>",
+"GLUT",
+"c"
+],
+[
+"h/ap/c03",
+"GLUT3 · GLUT4 · GLUT5",
+"GLUT3 <b>neuron</b> ⭐#15 · GLUT4 muscle/adipose <b>insulin</b> · GLUT5 <b>fructose</b>",
+"GLUT",
+"c"
+],
+[
+"h/ap/c03",
+"GLUT3",
+"<b>low Km · high capacity</b> ใช้ glucose ได้แม้ระดับต่ำ",
+"GLUT",
+"n"
+],
+[
+"h/ap/c04",
+"รูปแบบการสื่อสาร",
+"contact · paracrine · synaptic · <b>endocrine</b> · autocrine · gap junction (connexon)",
+"Communication & receptor",
+"n"
+],
+[
+"h/ap/c04",
+"Receptor 4 แบบ",
+"ion channel · <b>GPCR</b> · enzyme-linked · nuclear",
+"Communication & receptor",
+"n"
+],
+[
+"h/ap/c04",
+"Second messenger",
+"<b>cAMP</b> · cGMP · Ca²⁺ · IP₃ · DAG",
+"Communication & receptor",
+"n"
+],
+[
+"h/ap/c04",
+"Endogenous vs Exogenous ligand",
+"hormone · NT · <b>drug</b>",
+"Communication & receptor",
+"c"
+],
+[
+"h/ap/c04",
+"Nicotinic ACh receptor",
+"<b>5 subunits</b> α₂βγδ · Na⁺ channel",
+"Ion channel & GPCR",
+"f"
+],
+[
+"h/ap/c04",
+"NMDA · GABA-A",
+"NMDA: glutamate + glycine · Ca²⁺/Na⁺ · <b>Mg²⁺</b> site · GABA-A: <b>Cl⁻</b> · benzodiazepine site",
+"Ion channel & GPCR",
+"c"
+],
+[
+"h/ap/c04",
+"GPCR ⭐#17",
+"<b>7 transmembrane</b> domains · ด้านในจับ G protein",
+"Ion channel & GPCR",
+"n"
+],
+[
+"h/ap/c04",
+"3 families",
+"I = <b>Gs · Golf</b> · II = <b>Gi · Go · Gt</b> · III = <b>Gq</b>",
+"Ion channel & GPCR",
+"c"
+],
+[
+"h/ap/c04",
+"Ligand-gated ion channel",
+"ionotropic · ตอบสนอง<b>เร็วที่สุด</b>",
+"Ion channel & GPCR",
+"n"
+],
+[
+"h/ap/c04",
+"PDE inhibitor ⭐#20",
+"theophylline · caffeine ยับยั้ง PDE → <b>cAMP ↑</b>",
+"cAMP · IP₃ · Ca²⁺",
+"d"
+],
+[
+"h/ap/c04",
+"Ca²⁺ ใน cell ขณะพัก",
+"<b>&lt;10⁻⁷ M</b> · นอก cell/ER ~10⁻³ M",
+"cAMP · IP₃ · Ca²⁺",
+"f"
+],
+[
+"h/ap/c04",
+"Insulin receptor ⭐#23",
+"<b>receptor tyrosine kinase</b> (RTK) · เช่นเดียวกับ EGF · NGF · IGF-1",
+"Enzyme-linked & nuclear",
+"d"
+],
+[
+"h/ap/c04",
+"JAK-STAT",
+"receptor ไม่มี kinase เอง ใช้ <b>JAK</b> · cytokine · GH · prolactin · EPO",
+"Enzyme-linked & nuclear",
+"n"
+],
+[
+"h/ap/c04",
+"Homodimer vs Heterodimer",
+"GR · ER · AR (homo) · VDR · THR · RAR + <b>RXR</b> (hetero)",
+"Enzyme-linked & nuclear",
+"c"
+],
+[
+"h/ap/c04",
+"Desensitization ของ GPCR",
+"sequestration · <b>down-regulation</b> · inactivation",
+"Enzyme-linked & nuclear",
+"n"
+],
+[
+"h/ap/c05",
+"กลไก 4 อย่าง",
+"concentration ของ ion 1 ชนิด · หลายชนิด · <b>Donnan</b> · <b>electrogenic pump</b>",
+"Membrane potential",
+"n"
+],
+[
+"h/ap/c05",
+"Nernst 37 °C ⭐#27",
+"Eₓ = −(<b>61.5</b>/z) · log([X]ᵢₙ/[X]ₒᵤₜ)",
+"Nernst & GHK",
+"f"
+],
+[
+"h/ap/c05",
+"E ของ ion",
+"E_Na ≈ <b>+55</b> · E_Cl ≈ −66 · E_K ≈ <b>−75.5</b> · RMP <b>−70 mV</b>",
+"กลไกการเกิด RMP",
+"f"
+],
+[
+"h/ap/c05",
+"Donnan ที่ equilibrium",
+"[K⁺]₁[Cl⁻]₁ = [K⁺]₂[Cl⁻]₂ · electroneutrality",
+"Donnan & pump",
+"f"
+],
+[
+"h/ap/c06",
+"Axon hillock",
+"initial segment · <b>จุดเกิด AP แรก</b>",
+"Neuron & glia",
+"n"
+],
+[
+"h/ap/c06",
+"Myelin ใน PNS vs CNS",
+"<b>Schwann cell</b> · <b>oligodendroglia</b>",
+"Neuron & glia",
+"c"
+],
+[
+"h/ap/c06",
+"Glia",
+"astrocyte (BBB) · microglia (phagocytic) · ependymal (<b>CSF</b>)",
+"Neuron & glia",
+"n"
+],
+[
+"h/ap/c06",
+"คุณสมบัติ neuron",
+"<b>excitability</b> · conductivity · accommodation",
+"Neuron & glia",
+"n"
+],
+[
+"h/ap/c06",
+"Threshold · subthreshold · suprathreshold",
+"เกิด AP · <b>local response</b> · AP ขนาดเท่าเดิม",
+"Action potential",
+"c"
+],
+[
+"h/ap/c06",
+"Aα",
+"<b>70–120 m/s</b> · 12–20 µm · proprioception · motor",
+"Conduction",
+"f"
+],
+[
+"h/ap/c06",
+"C fiber",
+"ไม่มี myelin · <b>0.5–2 m/s</b> · pain · temperature",
+"Conduction",
+"f"
+],
+[
+"h/ap/c06",
+"Ia · Ib · II · III · IV",
+"Aα · Aα · Aβ · <b>Aδ</b> · <b>C</b>",
+"Conduction",
+"c"
+],
+[
+"h/ap/c06",
+"Orthograde vs Retrograde",
+"<b>kinesin</b> · <b>dynein</b>",
+"Conduction",
+"c"
+],
+[
+"h/ap/c06",
+"ปัจจัยความเร็ว",
+"capacitance <b>↓</b> · resistance <b>↑</b> · เส้นใหญ่ → เร็ว",
+"Conduction",
+"n"
+],
+[
+"h/ap/c07",
+"ตำแหน่ง synapse",
+"axo-dendritic · axo-somatic · <b>axo-axonic</b>",
+"Synapse",
+"n"
+],
+[
+"h/ap/c07",
+"องค์ประกอบ synapse",
+"pre-synaptic terminal · <b>synaptic cleft</b> · post-synaptic membrane",
+"Synapse",
+"n"
+],
+[
+"h/ap/c07",
+"EPSP vs IPSP",
+"Na⁺ · Ca²⁺ เข้า → <b>depolarize</b> · K⁺ ออก หรือ Cl⁻ เข้า → <b>hyperpolarize</b>",
+"PSP & summation",
+"c"
+],
+[
+"h/ap/c07",
+"AP",
+"amplitude <b>100–110 mV</b> · 0.5–5 ms · ไม่ summation · มี refractory",
+"PSP & summation",
+"f"
+],
+[
+"h/ap/c07",
+"ω-conotoxin · dendrotoxin",
+"<b>Ca²⁺</b> channel · <b>K⁺</b> channel",
+"NMJ",
+"d"
+],
+[
+"h/ap/c07",
+"Myasthenia gravis",
+"antibody ต่อ <b>nicotinic receptor</b> → receptor ลด · ptosis · diplopia",
+"NMJ",
+"d"
+],
+[
+"h/ap/c08",
+"Neuron 3 แบบ",
+"bipolar · <b>pseudo-unipolar</b> (sensory) · multipolar (พบมากสุด)",
+"Organization",
+"c"
+],
+[
+"h/ap/c08",
+"4 ส่วนของ brain",
+"cerebrum · diencephalon · <b>brainstem</b> · cerebellum",
+"Cerebrum",
+"n"
+],
+[
+"h/ap/c08",
+"Precentral vs Postcentral",
+"<b>motor</b> (area 4) · <b>somatosensory</b> (3, 1, 2)",
+"Cerebrum",
+"c"
+],
+[
+"h/ap/c08",
+"Visual cortex",
+"area <b>17</b> · occipital",
+"Cerebrum",
+"f"
+],
+[
+"h/ap/c08",
+"Basal ganglia",
+"striatum = <b>caudate + putamen</b> · globus pallidus · ปรับการเคลื่อนไหว",
+"Cerebrum",
+"n"
+],
+[
+"h/ap/c08",
+"โรคของ basal ganglia",
+"<b>Parkinson's</b> · Huntington's",
+"Cerebrum",
+"d"
+],
+[
+"h/ap/c08",
+"Pineal gland",
+"epithalamus · <b>melatonin</b> · circadian rhythm",
+"Diencephalon · brainstem · cerebellum",
+"n"
+],
+[
+"h/ap/c08",
+"CN จาก brainstem",
+"midbrain <b>III–IV</b> · pons <b>V–VIII</b> · medulla <b>IX–XII</b>",
+"Diencephalon · brainstem · cerebellum",
+"c"
+],
+[
+"h/ap/c08",
+"ศูนย์ใน medulla",
+"respiratory · cardiovascular · <b>vomiting</b> (area postrema)",
+"Diencephalon · brainstem · cerebellum",
+"n"
+],
+[
+"h/ap/c08",
+"Spinothalamic vs Medial lemniscus",
+"<b>pain · temperature</b> · proprioception",
+"Diencephalon · brainstem · cerebellum",
+"c"
+],
+[
+"h/ap/c08",
+"Segments",
+"<b>31</b>: C8 · T12 · L5 · S5 · Co1",
+"Spinal cord & nerves",
+"f"
+],
+[
+"h/ap/c08",
+"Spinal nerve",
+"<b>mixed nerve</b> · เลี้ยงผิวหนังตาม dermatome",
+"Spinal cord & nerves",
+"n"
+],
+[
+"h/ap/c08",
+"Sensory ganglia",
+"<b>dorsal root ganglia</b> · ganglia ของ CN V · VII · IX · X",
+"Spinal cord & nerves",
+"n"
+],
+[
+"h/ap/c09",
+"ออกจาก brain",
+"CO₂ · <b>ammonia</b> · lactate · hormones",
+"ความต้องการเลือด",
+"n"
+],
+[
+"h/ap/c09",
+"MCA · ACA · PCA",
+"MCA: frontal · temporal · parietal · ACA: frontal · parietal ด้านใน · PCA: <b>occipital</b>",
+"Arterial & venous",
+"c"
+],
+[
+"h/ap/c09",
+"Intracranial hemorrhage",
+"EDH · SDH · <b>SAH</b> · ICH",
+"Arterial & venous",
+"n"
+],
+[
+"h/ap/c09",
+"ผ่าน BBB ด้วย simple diffusion",
+"alcohol · caffeine · nicotine · barbiturate (<b>lipid soluble</b>)",
+"BBB & CVOs",
+"d"
+],
+[
+"h/ap/c09",
+"Transcytosis",
+"<b>insulin</b> · transferrin",
+"BBB & CVOs",
+"n"
+],
+[
+"h/ap/c09",
+"CVOs",
+"<b>ไม่มี BBB</b> · capillary fenestrated",
+"BBB & CVOs",
+"n"
+],
+[
+"h/ap/c09",
+"Area postrema · OVLT · subfornical",
+"<b>vomiting</b> · osmolality · ดื่มน้ำ",
+"BBB & CVOs",
+"c"
+],
+[
+"h/ap/c09",
+"Median eminence · posterior pituitary",
+"ส่ง hormone ไป anterior pituitary · เก็บหลั่ง <b>vasopressin · oxytocin</b>",
+"BBB & CVOs",
+"n"
+],
+[
+"h/ap2/c10",
+"Termination 3 ทาง",
+"<b>reuptake</b> · enzyme · diffusion",
+"วงจร NT & receptor",
+"n"
+],
+[
+"h/ap2/c10",
+"M subtype",
+"<b>M2, M4 ↓cAMP</b> · M1, M3, M5 ↑IP₃/DAG",
+"ACh & Catecholamine",
+"f"
+],
+[
+"h/ap2/c10",
+"Adrenergic receptor",
+"α1 หลอดเลือดหด · α2 presynaptic · β1 หัวใจ · β2 หลอดลมขยาย · β3 ไขมัน",
+"ACh & Catecholamine",
+"n"
+],
+[
+"h/ap2/c10",
+"5-HT",
+"จาก <b>tryptophan</b> · nucleus = <b>raphe</b> · metabolite <b>5-HIAA</b> · pineal → melatonin",
+"Dopamine · 5-HT · Histamine · Amino acid",
+"n"
+],
+[
+"h/ap2/c10",
+"Histamine",
+"histidine · <b>tuberomammillary n.</b> · H1 ภูมิแพ้ · H2 กรด · H3 presynaptic",
+"Dopamine · 5-HT · Histamine · Amino acid",
+"n"
+],
+[
+"h/ap2/c10",
+"NMDA receptor",
+"Na⁺+Ca²⁺ · <b>Mg²⁺ block</b> ที่ RMP · เปิดเมื่อ AMPA depolarize · glycine เสริม",
+"Dopamine · 5-HT · Histamine · Amino acid",
+"m"
+],
+[
+"h/ap2/c10",
+"Glycine",
+"inhibition ใน brain stem/cord · <b>strychnine</b> → ชัก · GLYT2",
+"Dopamine · 5-HT · Histamine · Amino acid",
+"n"
+],
+[
+"h/ap2/c10",
+"NO",
+"L-arginine (NOS) · ไม่เก็บใน vesicle · ↑<b>cGMP</b> · retrograde",
+"Dopamine · 5-HT · Histamine · Amino acid",
+"n"
+],
+[
+"h/ap2/c10",
+"Sym vs Para pre",
+"sym <b>T1–L3</b> lateral horn · para <b>CN III, VII, IX, X + S2–S4</b>",
+"โครงสร้าง ANS",
+"c"
+],
+[
+"h/ap2/c10",
+"หัวใจ",
+"para ↓HR (<b>M2</b>) · sym ↑HR, แรงบีบ (<b>β1</b>)",
+"ผลต่ออวัยวะ & ยา",
+"c"
+],
+[
+"h/ap2/c10",
+"Propranolol · Clonidine",
+"<b>β1 antagonist</b> · <b>α2 agonist</b> ลดการหลั่ง",
+"ผลต่ออวัยวะ & ยา",
+"d"
+],
+[
+"h/ap2/c11",
+"Sensory cell body",
+"<b>dorsal root ganglion</b> · motor = <b>ventral horn</b>",
+"Reflex arc & neuron",
+"n"
+],
+[
+"h/ap2/c11",
+"Spindle มี fiber อะไร",
+"<b>nuclear bag + nuclear chain</b> · annulospiral ending",
+"Receptor ของกล้ามเนื้อ",
+"n"
+],
+[
+"h/ap2/c11",
+"Stretch reflex",
+"ยืด → spindle → <b>Ia</b> → α-MN → มัดเดิมหด · <b>monosynaptic, ipsilateral</b>",
+"Stretch & Golgi tendon reflex",
+"m"
+],
+[
+"h/ap2/c11",
+"Withdrawal vs Crossed extensor",
+"ipsilateral <b>flexion</b> · contralateral <b>extension</b>",
+"Withdrawal · Crossed extensor · อื่น ๆ",
+"c"
+],
+[
+"h/ap2/c12",
+"หน้าที่ RAS",
+"<b>alertness, consciousness, attention</b> · กำหนดตื่น-หลับ",
+"RAS & Nucleus",
+"n"
+],
+[
+"h/ap2/c12",
+"RAS เสียหาย",
+"<b>coma</b> · imbalance → ADHD, Alzheimer",
+"RAS & Nucleus",
+"x"
+],
+[
+"h/ap2/c12",
+"ARAS ประกอบด้วย",
+"RF · mesencephalic n. · <b>thalamic intralaminar (centromedian)</b> · posterior hypothalamus · tegmentum",
+"RAS & Nucleus",
+"n"
+],
+[
+"h/ap2/c12",
+"NE / 5-HT",
+"<b>locus coeruleus</b> / <b>raphe</b> · ขาลงยับยั้งปวด",
+"RAS & Nucleus",
+"n"
+],
+[
+"h/ap2/c12",
+"Beta",
+"<b>>14 Hz</b> · สมาธิ ตึงเครียด · ลืมตา",
+"EEG",
+"f"
+],
+[
+"h/ap2/c12",
+"Alpha",
+"<b>8–13 Hz</b>  intensity ~50 · หลับตาสบาย",
+"EEG",
+"f"
+],
+[
+"h/ap2/c12",
+"Theta",
+"<b>4–7 Hz</b> · NREM, เด็ก, emotional stress",
+"EEG",
+"f"
+],
+[
+"h/ap2/c12",
+"Delta",
+"<b><3.5 Hz</b> · intensity สูงสุด · หลับลึก, ทารก, ดมสลบ",
+"EEG",
+"f"
+],
+[
+"h/ap2/c12",
+"Wakefulness vs Awareness",
+"ARAS · <b>cortico-thalamic network</b>",
+"Consciousness & Sleep",
+"c"
+],
+[
+"h/ap2/c12",
+"Attention",
+"เลือกสนใจข้อมูล · thalamus, cortex, <b>locus coeruleus (NE)</b>",
+"Consciousness & Sleep",
+"n"
+],
+[
+"h/ap2/c12",
+"REM",
+"EEG เหมือนตื่น · ลูกตาเร็ว · <b>ไม่มี muscle tone</b> · ฝัน · long-term memory",
+"Consciousness & Sleep",
+"n"
+],
+[
+"h/ap2/c12",
+"สัดส่วนผู้ใหญ่",
+"REM ~<b>20%</b> · stage 2 ~<b>50%</b> · รอบหลัง REM ยาวขึ้น",
+"Consciousness & Sleep",
+"f"
+],
+[
+"h/ap2/c12",
+"NREM homeostasis",
+"อดนอน → นอนนาน/ลึกขึ้น · <b>adenosine</b>",
+"กลไกหลับ-ตื่น",
+"n"
+],
+[
+"h/ap2/c12",
+"Active ตอน REM",
+"<b>ACh</b> (+ melatonin) · monoamine/orexin <b>หยุด</b>",
+"กลไกหลับ-ตื่น",
+"n"
+],
+[
+"h/ap2/c12",
+"Grand mal",
+"ชักทั้งตัว · trigger <b>alkalosis, hyperventilation</b>",
+"Disorders & Epilepsy",
+"n"
+],
+[
+"h/ap2/c12",
+"Absence",
+"เด็ก หมดสติชั่วครู่ · EEG <b>spike and dome</b> · thalamocortical",
+"Disorders & Epilepsy",
+"n"
+],
+[
+"h/ap2/c12",
+"Psychomotor",
+"temporal lobe/limbic · rage, amnesia · EEG ต่ำรูปสามเหลี่ยม",
+"Disorders & Epilepsy",
+"n"
+],
+[
+"h/ap2/c12",
+"ACh หยุดใน REM?",
+"ผิด: <b>monoamine</b> หยุดใน REM · ACh active",
+"จุดหลอก",
+"x"
+],
+[
+"h/ap2/c13",
+"Somatosensory",
+"<b>3, 1, 2</b> · association <b>5, 7</b> (stereognosis)",
+"Cortex & Brodmann area",
+"n"
+],
+[
+"h/ap2/c13",
+"Visual",
+"primary <b>17</b> (LGB) · association <b>18, 19</b>",
+"Cortex & Brodmann area",
+"n"
+],
+[
+"h/ap2/c13",
+"Auditory",
+"primary <b>41, 42</b> (MGB) · Wernicke <b>22</b>",
+"Cortex & Brodmann area",
+"n"
+],
+[
+"h/ap2/c13",
+"Angular gyrus",
+"<b>39, 40</b> อ่านเขียน · lesion dyslexia, agraphia",
+"Cortex & Brodmann area",
+"n"
+],
+[
+"h/ap2/c13",
+"Motor",
+"primary <b>4</b> · premotor <b>6</b> · frontal eye field <b>8</b>",
+"Cortex & Brodmann area",
+"n"
+],
+[
+"h/ap2/c13",
+"Broca",
+"<b>44, 45</b> inferior frontal gyrus · word formation",
+"Cortex & Brodmann area",
+"n"
+],
+[
+"h/ap2/c13",
+"ระยะความจำ",
+"short <b>1–2 นาที</b> · intermediate <b>1 สัปดาห์</b> · long-term",
+"Memory",
+"f"
+],
+[
+"h/ap2/c13",
+"Declarative vs Non-declarative",
+"explicit facts/events · implicit skills, priming, conditioning",
+"Memory",
+"c"
+],
+[
+"h/ap2/c13",
+"LTP ที่ไหน",
+"hippocampus <b>CA3–CA1</b> · PTP หายในไม่กี่นาที",
+"Memory",
+"n"
+],
+[
+"h/ap2/c14",
+"ตรงกลาง vs ล้อมรอบ",
+"hypothalamus, septum, hippocampus, amygdala · limbic cortex: <b>cingulate</b>, orbitofrontal, parahippocampal, uncus",
+"Limbic & pathways",
+"c"
+],
+[
+"h/ap2/c14",
+"MFB",
+"limbic ↔ RAS · ส่วนของ <b>mesolimbic</b> (VTA → n. accumbens)",
+"Limbic & pathways",
+"n"
+],
+[
+"h/ap2/c14",
+"CVS",
+"posterior & lateral ↑BP, HR · preoptic ↓",
+"Hypothalamus nuclei",
+"c"
+],
+[
+"h/ap2/c14",
+"Thirst",
+"<b>lateral hypo</b> · ↑osmolarity, ↓volume (subfornical organ)",
+"Hypothalamus nuclei",
+"n"
+],
+[
+"h/ap2/c14",
+"Hippocampus",
+"memory consolidation · depression → <b>atrophy</b>",
+"โครงสร้าง limbic",
+"n"
+],
+[
+"h/ap2/c14",
+"Amygdala",
+"<b>fear, anxiety, aggression</b> · punishment",
+"โครงสร้าง limbic",
+"n"
+],
+[
+"h/ap2/c14",
+"N. accumbens",
+"reward, motivation, <b>addiction</b> · DA + opioid",
+"โครงสร้าง limbic",
+"n"
+],
+[
+"h/ap2/c14",
+"Septal area",
+"reward · ทำลาย → <b>septal rage</b>",
+"โครงสร้าง limbic",
+"n"
+],
+[
+"h/ap2/c14",
+"Orbitofrontal",
+"ยับยั้ง aggression · <b>Phineas Gage</b>",
+"โครงสร้าง limbic",
+"n"
+],
+[
+"h/ap2/c15",
+"Receptor potential",
+"<b>graded</b> · ไม่ propagate · ไม่ all-or-none · ไม่มี refractory",
+"Processing & receptor",
+"n"
+],
+[
+"h/ap2/c15",
+"4 attributes",
+"modality · intensity · location (<b>receptive field</b>) · duration",
+"Processing & receptor",
+"n"
+],
+[
+"h/ap2/c15",
+"Pacinian",
+"<b>deep pressure, vibration</b> · RA",
+"Receptor & fiber",
+"n"
+],
+[
+"h/ap2/c15",
+"Meissner",
+"touch ที่ <b>glabrous skin</b> · RA",
+"Receptor & fiber",
+"n"
+],
+[
+"h/ap2/c15",
+"Merkel",
+"<b>fine touch</b> คงที่ · SA",
+"Receptor & fiber",
+"n"
+],
+[
+"h/ap2/c15",
+"Ruffini",
+"<b>stretching of skin</b> · SA",
+"Receptor & fiber",
+"n"
+],
+[
+"h/ap2/c15",
+"Free nerve ending",
+"pain, crude touch, temp · C, Aδ",
+"Receptor & fiber",
+"n"
+],
+[
+"h/ap2/c15",
+"1st/2nd/3rd order",
+"ganglion · cord/brain stem · <b>thalamus</b>",
+"Receptor & fiber",
+"n"
+],
+[
+"h/ap2/c15",
+"Lateral spinothalamic",
+"pain/temp · cross ที่ <b>ventral white commissure</b> → VPL",
+"Pathways",
+"m"
+],
+[
+"h/ap2/c15",
+"Ventral spinothalamic",
+"<b>crude touch</b> · cross",
+"Pathways",
+"n"
+],
+[
+"h/ap2/c15",
+"Thermoreceptor",
+"neutral <b>31–36 °C</b> · cold Aδ 10–40 · warm C 30–46",
+"Pathways",
+"f"
+],
+[
+"h/ap2/c15",
+"Transduction ปวด",
+"nociceptor · <b>TRP, ASIC</b>",
+"Pain",
+"n"
+],
+[
+"h/ap2/c15",
+"Gate control",
+"SG (<b>GABA</b>) · Aβ เปิด SG → ปิดประตู · Aδ/C ปิด SG → ปวดผ่าน",
+"Pain",
+"m"
+],
+[
+"h/ap2/c16",
+"Motor cortex",
+"<b>4</b> สั่งตรง · <b>6</b> premotor (axial) · <b>supplementary</b> bilateral complex",
+"Pyramidal system",
+"n"
+],
+[
+"h/ap2/c16",
+"Lateral vs Ventral CST",
+"lateral <b>80%</b> (ข้าม) · ventral <b>20%</b> (bilateral)",
+"Pyramidal system",
+"f"
+],
+[
+"h/ap2/c16",
+"Striatum",
+"<b>caudate + putamen</b> · lentiform = putamen + GP",
+"Basal ganglia",
+"n"
+],
+[
+"h/ap2/c16",
+"ACh–DA balance",
+"= ปกติ · <b>ACh > DA hypokinesia</b> · ACh < DA hyperkinesia",
+"Basal ganglia",
+"f"
+],
+[
+"h/ap2/c16",
+"Extrapyramidal tracts",
+"reticulo- (posture) · rubro- (flexor) · <b>tecto- (head-eye)</b> · vestibulo- (equilibrium)",
+"Basal ganglia",
+"n"
+],
+[
+"h/ap2/c16",
+"Damage → อาการ",
+"GP <b>athetosis</b> · STN <b>hemiballismus</b> · putamen <b>chorea</b> · SN <b>Parkinsonism</b>",
+"Basal ganglia disorders",
+"c"
+],
+[
+"h/ap2/c16",
+"ยา Parkinson",
+"<b>L-dopa</b> · anticholinergic · DA agonist (อาเจียน, ยับยั้งน้ำนม)",
+"Basal ganglia disorders",
+"d"
+],
+[
+"h/ap2/c16",
+"Huntington",
+"chorea + dementia · <b>autosomal dominant</b> · GABA neuron caudate/putamen เสื่อม",
+"Basal ganglia disorders",
+"n"
+],
+[
+"h/ap2/c16",
+"หน้าที่",
+"coordination, equilibrium, planning, tone · เสียแล้ว<b>ไม่อัมพาต</b>",
+"Cerebellum",
+"n"
+],
+[
+"h/ap2/c16",
+"Input สำคัญสุด",
+"<b>cortico-ponto-cerebellar</b> · vestibulo- → flocculonodular",
+"Cerebellum",
+"n"
+],
+[
+"h/ap2/c17",
+"ช่วงการได้ยิน",
+"<b>20–20,000 Hz</b> · 0–120 dB",
+"Cochlea & conduction",
+"f"
+],
+[
+"h/ap2/c17",
+"Rinne",
+"AC > BC (+) ปกติ/SNHL · <b>AC < BC (−) = conductive</b>",
+"Hearing test & loss",
+"c"
+],
+[
+"h/ap2/c17",
+"Conductive HL",
+"earwax, otitis media, แก้วหูทะลุ · BC > AC",
+"Hearing test & loss",
+"n"
+],
+[
+"h/ap2/c18",
+"Taste cell",
+"chemoreceptor · <b>modified epithelial</b> · <b>not neuron</b> · regenerate",
+"Gustatory",
+"n"
+],
+[
+"h/ap2/c18",
+"Ageusia",
+"<b>สูบบุหรี่จัด</b> · Bell's palsy (CN VII) · chorda tympani · CN IX",
+"Gustatory",
+"n"
+],
+[
+"h/ap2/c19",
+"Extraocular",
+"CN III ส่วนใหญ่ · <b>CN IV superior oblique</b> · <b>CN VI lateral rectus</b>",
+"โครงสร้างตา & aqueous",
+"n"
+],
+[
+"h/ap2/c19",
+"Receptor & IOP",
+"<b>β2 ↑สร้าง</b> · α2 ↓สร้าง · <b>M3 ↑outflow</b>",
+"โครงสร้างตา & aqueous",
+"c"
+],
+[
+"h/ap2/c19",
+"Optic tract ไปไหน",
+"LGB (3rd order) · <b>superior colliculus</b> (pupil, eye movement) · SCN",
+"Pathway & field defect",
+"n"
+],
+[
+"h/ap2/c19",
+"Scotopic · mesopic · photopic",
+"rod · rod+++/cone+ · cone+++",
+"Pathway & field defect",
+"n"
+],
+[
+"h/ap2/c19",
+"Color blindness",
+"<b>X-linked recessive</b> แดง-เขียว · Ishihara · dichromat",
+"Reflex & โรคตา",
+"n"
+],
+[
+"h/ap3/c20",
+"Endocrine gland",
+"<b>ductless</b> · high vascularity · หลั่งเข้า ECF",
+"Nervous vs Endocrine",
+"n"
+],
+[
+"h/ap3/c20",
+"Exocrine gland",
+"มี <b>duct</b> · sweat, sebaceous, mammary",
+"Nervous vs Endocrine",
+"n"
+],
+[
+"h/ap3/c20",
+"Essential",
+"parathyroid · islets · <b>zona glomerulosa</b>",
+"การจัดกลุ่มต่อม",
+"n"
+],
+[
+"h/ap3/c20",
+"Non-essential",
+"thyroid · pituitary · <b>adrenal medulla</b> · pineal",
+"การจัดกลุ่มต่อม",
+"n"
+],
+[
+"h/ap3/c20",
+"Peptide",
+"≥ <b>3</b> aa · insulin, glucagon, ADH, oxytocin, GH, PTH",
+"ชนิดเคมี",
+"n"
+],
+[
+"h/ap3/c20",
+"Steroid",
+"จาก <b>cholesterol</b> · cortisol, aldosterone, sex hormones",
+"ชนิดเคมี",
+"n"
+],
+[
+"h/ap3/c20",
+"Thyroid hormone",
+"เก็บกับ <b>thyroglobulin</b> · bound · nuclear receptor",
+"เก็บ ขนส่ง กลไก",
+"n"
+],
+[
+"h/ap3/c20",
+"Loops",
+"ultrashort · short (pituitary → hypo) · <b>long</b> (target → hypo/pit)",
+"Feedback และ interaction",
+"n"
+],
+[
+"h/ap3/c20",
+"Rhythm",
+"circhoral (ชม.) · <b>circadian</b> (วัน) · monthly · seasonal",
+"Feedback และ interaction",
+"n"
+],
+[
+"h/ap3/c20",
+"Interaction",
+"additive 1+1=2 · <b>synergistic 1+1>2</b> · permissive · antagonistic",
+"Feedback และ interaction",
+"c"
+],
+[
+"h/ap3/c21",
+"Pituitary",
+"ใน <b>sella turcica</b> (sphenoid) · 0.5–1 g",
+"Hypothalamus–pituitary",
+"n"
+],
+[
+"h/ap3/c21",
+"Anterior vs posterior",
+"anterior 75% <b>oral ectoderm</b> · posterior 25% <b>diencephalon</b>",
+"Hypothalamus–pituitary",
+"c"
+],
+[
+"h/ap3/c21",
+"Posterior",
+"<b>Herring bodies</b> · <b>pituicytes</b>",
+"Hypothalamus–pituitary",
+"n"
+],
+[
+"h/ap3/c21",
+"Acidophil (pink)",
+"somatotroph (GH) · lactotroph (PRL)",
+"Cells ของ anterior",
+"n"
+],
+[
+"h/ap3/c21",
+"Basophil (blue)",
+"thyrotroph, gonadotroph (glycoprotein) · corticotroph (peptide)",
+"Cells ของ anterior",
+"n"
+],
+[
+"h/ap3/c21",
+"Chromophobe",
+"~50% · inactive ไม่ติดสี",
+"Cells ของ anterior",
+"n"
+],
+[
+"h/ap3/c21",
+"สัดส่วน",
+"somatotroph <b>40–50%</b> · thyrotroph <b>3–5%</b>",
+"Cells ของ anterior",
+"f"
+],
+[
+"h/ap3/c21",
+"ขนาด",
+"TRH <b>3</b> · GnRH <b>10</b> · GHIH <b>14</b> · CRH <b>41</b> · GHRH <b>44</b> aa",
+"Releasing hormones",
+"f"
+],
+[
+"h/ap3/c21",
+"ACTH receptor",
+"<b>MC2R</b>/cAMP · MSH → MC1R (pigment)",
+"ACTH · TSH · Gn",
+"n"
+],
+[
+"h/ap3/c21",
+"TSH",
+"glycoprotein α+β · <b>peak at night</b>",
+"ACTH · TSH · Gn",
+"n"
+],
+[
+"h/ap3/c21",
+"GH",
+"<b>191 aa</b> · chr 17 · slow wave sleep",
+"GH · IGF-1 · Prolactin",
+"f"
+],
+[
+"h/ap3/c21",
+"Direct GH",
+"JAK/STAT · lipolysis · <b>diabetogenic</b> (gluconeogenesis) · anti-insulin",
+"GH · IGF-1 · Prolactin",
+"m"
+],
+[
+"h/ap3/c21",
+"IGF-1",
+"somatomedin C · <b>tyrosine kinase</b> · มี C-domain",
+"GH · IGF-1 · Prolactin",
+"n"
+],
+[
+"h/ap3/c21",
+"Prolactin",
+"<b>198 aa</b> · 1–2 ชม. หลังหลับ · ตั้งครรภ์ ↑10×",
+"GH · IGF-1 · Prolactin",
+"f"
+],
+[
+"h/ap3/c21",
+"Estrogen vs PRL",
+"<b>synergistic</b> เต้านมโต · <b>antagonistic</b> lactation",
+"GH · IGF-1 · Prolactin",
+"c"
+],
+[
+"h/ap3/c21",
+"↑ ADH",
+"osmolarity ↑ · volume ↓ · <b>angiotensin II</b> · pain",
+"ADH · Oxytocin",
+"n"
+],
+[
+"h/ap3/c21",
+"AVPR1 vs AVPR2",
+"V1 <b>Gq</b> vasoconstriction · V2 <b>cAMP</b> → aquaporin 2",
+"ADH · Oxytocin",
+"c"
+],
+[
+"h/ap3/c21",
+"Oxytocin",
+"<b>positive feedback</b> · Gq · labor, milk ejection",
+"ADH · Oxytocin",
+"n"
+],
+[
+"h/ap3/c22",
+"Thyroid",
+"~<b>20 g</b> · 2 lobes + isthmus · เก็บ ~<b>100 วัน</b>",
+"Follicle และการสร้าง",
+"n"
+],
+[
+"h/ap3/c22",
+"Follicular cell",
+"cuboidal · สร้าง T3/T4",
+"Follicle และการสร้าง",
+"n"
+],
+[
+"h/ap3/c22",
+"C cell",
+"parafollicular · <b>calcitonin</b>",
+"Follicle และการสร้าง",
+"n"
+],
+[
+"h/ap3/c22",
+"T4 vs T3 vs rT3",
+"T4 prohormone (80%) · <b>T3 active</b> · rT3 inactive",
+"Follicle และการสร้าง",
+"c"
+],
+[
+"h/ap3/c22",
+"Carrier",
+"TBG T4 <b>80%</b> T3 50% · TBPA 15/5 · albumin 10",
+"TBG และ deiodination",
+"f"
+],
+[
+"h/ap3/c22",
+"TBG ↑",
+"total ↑ · <b>free ปกติ</b> (TSH ชดเชย)",
+"TBG และ deiodination",
+"m"
+],
+[
+"h/ap3/c22",
+"แหล่ง T3",
+"peripheral <b>80%</b> · thyroid 20%",
+"TBG และ deiodination",
+"f"
+],
+[
+"h/ap3/c22",
+"Receptor",
+"nuclear · จับ <b>TRE</b>",
+"TBG และ deiodination",
+"n"
+],
+[
+"h/ap3/c22",
+"Nuclear",
+"↑<b>Na⁺/K⁺-ATPase</b> · mitochondrial enzymes · NGF",
+"ผลทางสรีรวิทยา",
+"n"
+],
+[
+"h/ap3/c22",
+"อ่านผล",
+"primary hypo <b>TSH↑ T4↓</b> · primary hyper TSH↓ T4↑ · secondary ไปทางเดียวกัน",
+"Dysfunction",
+"m"
+],
+[
+"h/ap3/c22",
+"↑ TBG",
+"<b>ยาคุม/estrogen</b>, tamoxifen, methadone, heroin, 5-FU, clofibrate · pregnancy",
+"ยาและการประยุกต์",
+"d"
+],
+[
+"h/ap3/c23",
+"สัดส่วน",
+"cortex <b>80–90%</b> · medulla 10–20%",
+"โครงสร้างและ catecholamine",
+"f"
+],
+[
+"h/ap3/c23",
+"Chromaffin",
+"postganglionic sympathetic ดัดแปลง · <b>N2</b> receptor",
+"โครงสร้างและ catecholamine",
+"n"
+],
+[
+"h/ap3/c23",
+"t½",
+"catecholamine <b>1–3 min</b> · unbound",
+"โครงสร้างและ catecholamine",
+"f"
+],
+[
+"h/ap3/c23",
+"α1",
+"IP₃/Ca²⁺ · vasoconstriction · mydriasis · sphincter",
+"α/β receptor",
+"n"
+],
+[
+"h/ap3/c23",
+"α2",
+"↓cAMP · ↓NE release · <b>↓insulin</b> · platelet aggregation",
+"α/β receptor",
+"n"
+],
+[
+"h/ap3/c23",
+"β1",
+"heart ↑HR · <b>JG → renin</b>",
+"α/β receptor",
+"n"
+],
+[
+"h/ap3/c23",
+"β2",
+"bronchodilation · glycogenolysis · <b>K⁺ เข้า muscle</b> · T4→T3",
+"α/β receptor",
+"n"
+],
+[
+"h/ap3/c23",
+"Cholesterol",
+"LDL/HDL receptor · เก็บเป็น <b>ester</b> (ACAT) · <b>StAR</b> เข้า mito",
+"Steroidogenesis",
+"n"
+],
+[
+"h/ap3/c23",
+"CYP11A1",
+"side chain cleavage · cholesterol → <b>pregnenolone</b>",
+"Steroidogenesis",
+"n"
+],
+[
+"h/ap3/c23",
+"Transport",
+"<b>CBG 75–80%</b> · albumin 10–15 · free 5–10 · t½ <b>60–90 min</b>",
+"Cortisol",
+"f"
+],
+[
+"h/ap3/c23",
+"Food metabolism",
+"<b>gluconeogenesis</b> · mobilize fat, protein · ↑appetite (NPY)",
+"Cortisol",
+"m"
+],
+[
+"h/ap3/c23",
+"Anti-inflammatory",
+"stabilize <b>lysosome, mast cell</b> · ↓PG · ↓permeability",
+"Cortisol",
+"n"
+],
+[
+"h/ap3/c23",
+"กระตุ้น",
+"<b>Ang II</b> · K⁺ สูง · Na⁺ ต่ำ · ACTH (รอง)",
+"Aldosterone",
+"n"
+],
+[
+"h/ap3/c23",
+"↑ vs ↓",
+"↑ hypokalemia + <b>alkalosis</b> · ↓ hyperkalemia + <b>acidosis</b>",
+"Aldosterone",
+"c"
+],
+[
+"h/ap3/c23",
+"Potency",
+"dexamethasone <b>30</b>/<0.1 · prednisolone 4 · aldosterone 0.25/<b>500</b>",
+"ตัวเลขที่ต้องจำ",
+"f"
+],
+[
+"h/ap3/c23",
+"Addison's",
+"ขาด<b>ทั้ง 3</b> กลุ่ม · Na⁺↓ K⁺↑",
+"จุดหลอก",
+"x"
+],
+[
+"h/ap3/c24",
+"α cell",
+"<b>glucagon</b> 29 aa · 20% · peripheral",
+"Islet และ glucose",
+"n"
+],
+[
+"h/ap3/c24",
+"β cell",
+"<b>insulin</b> 51 aa · <b>75%</b> · center",
+"Islet และ glucose",
+"n"
+],
+[
+"h/ap3/c24",
+"δ cell",
+"somatostatin 14 aa · 5%",
+"Islet และ glucose",
+"n"
+],
+[
+"h/ap3/c24",
+"Glucose ปกติ",
+"<b>80–110 mg%</b> · fed กลับปกติใน 2–4 ชม.",
+"Islet และ glucose",
+"f"
+],
+[
+"h/ap3/c24",
+"โครงสร้าง",
+"A <b>21</b> + B <b>30</b> aa · S–S 3 · C-peptide <b>35</b> · t½ <b>5 min</b>",
+"Insulin",
+"f"
+],
+[
+"h/ap3/c24",
+"ANS",
+"ACh ↑ · <b>β ↑</b> · <b>α ↓</b> insulin",
+"Insulin",
+"c"
+],
+[
+"h/ap3/c24",
+"Adipocyte",
+"↑GLUT4 · ↑TG · <b>↓HSL</b> · ↑LPL",
+"Insulin",
+"n"
+],
+[
+"h/ap3/c24",
+"Incretin",
+"GLP-1, GIP · ถูก <b>DPP-4</b> ทำลาย",
+"Incretin · glucagon · somatostatin",
+"n"
+],
+[
+"h/ap3/c24",
+"Incretin action",
+"↑insulin ↓glucagon · gastric emptying ช้า · อิ่ม",
+"Incretin · glucagon · somatostatin",
+"n"
+],
+[
+"h/ap3/c24",
+"Glucagon",
+"29 aa · t½ <b>3–10 min</b> · cAMP",
+"Incretin · glucagon · somatostatin",
+"f"
+],
+[
+"h/ap3/c24",
+"Glucagon ที่ตับ",
+"glycogenolysis · gluconeogenesis · fat oxidation · <b>ketone</b>",
+"Incretin · glucagon · somatostatin",
+"n"
+],
+[
+"h/ap3/c24",
+"I/G ratio",
+"fed <b>20/1</b> · fast <b>1/3</b>",
+"Incretin · glucagon · somatostatin",
+"f"
+],
+[
+"h/ap3/c24",
+"เพิ่ม glucose",
+"glucagon, E, GH, cortisol · ลด: <b>insulin ตัวเดียว</b>",
+"Incretin · glucagon · somatostatin",
+"n"
+],
+[
+"h/ap3/c24",
+"Acute",
+"glycosuria · <b>polyuria, polydipsia, polyphagia</b>",
+"Hypo/Hyperglycemia และ DM",
+"n"
+],
+[
+"h/ap3/c24",
+"Hypoglycemia cut-off",
+"สไลด์: < 3.0 mM หรือ 80 mg/dl · 3.0 mM ≈ 54 mg/dL",
+"จุดหลอก",
+"x"
+],
+[
+"h/ap3/c25",
+"Distribution",
+"bone <b>99%</b> · ECF 0.9% · ICF 0.1%",
+"Calcium",
+"f"
+],
+[
+"h/ap3/c25",
+"ECF Ca",
+"albumin <b>41%</b> · salt 9% · <b>ionized 50%</b> ≈ 1.2 mmol/L",
+"Calcium",
+"f"
+],
+[
+"h/ap3/c25",
+"Phosphate",
+"bone 85% · ~<b>4 mg/dL</b>",
+"Calcium",
+"f"
+],
+[
+"h/ap3/c25",
+"แหล่ง",
+"<b>chief cells</b> · 84 aa",
+"PTH",
+"n"
+],
+[
+"h/ap3/c25",
+"กระตุ้น",
+"Ca²⁺ ต่ำ · <b>PO₄ สูง</b> · cortisol · β-adrenergic",
+"PTH",
+"n"
+],
+[
+"h/ap3/c25",
+"ยับยั้ง",
+"Ca²⁺ สูง (<b>CaSR/Gq</b>) · calcitriol · Mg²⁺",
+"PTH",
+"n"
+],
+[
+"h/ap3/c25",
+"Osteoclast",
+"H⁺-ATPase pH 4.5 · <b>cathepsin K</b>",
+"PTH",
+"n"
+],
+[
+"h/ap3/c25",
+"Kidney",
+"<b>↑Ca²⁺ reabsorption ↓PO₄ reabsorption</b> · ↑1α-hydroxylase",
+"PTH",
+"n"
+],
+[
+"h/ap3/c25",
+"ผลรวม",
+"Ca²⁺ ↑ · Pi ↓",
+"PTH",
+"f"
+],
+[
+"h/ap3/c25",
+"Calcitriol",
+"<b>VDR</b> · ↑Ca²⁺ <b>และ ↑PO₄</b> · calbindin, TRPV6",
+"Calcitriol และ calcitonin",
+"n"
+],
+[
+"h/ap3/c25",
+"Calcitonin",
+"32 aa · C cell · Ca²⁺ > 9 mg/dl · cAMP",
+"Calcitriol และ calcitonin",
+"n"
+],
+[
+"h/ap3/c25",
+"Estrogen",
+"↓bone resorption · glucocorticoid ↓bone formation",
+"Calcitriol และ calcitonin",
+"n"
+],
+[
+"h/ap3/c25",
+"Melatonin",
+"amine จาก serotonin · <b>มืด</b>กระตุ้น · sleep · antiandrogen",
+"ต่อมอื่น ๆ",
+"n"
+],
+[
+"h/ap3/c25",
+"Pineal",
+"epithalamus · นอก BBB · brain sand",
+"ต่อมอื่น ๆ",
+"n"
+],
+[
+"h/ap3/c25",
+"Thymus",
+"Hassall's corpuscle (medulla) · thymosin → T cell",
+"ต่อมอื่น ๆ",
+"n"
+],
+[
+"h/ap3/c25",
+"Renin",
+"<b>JG cells</b> · macula densa = Na⁺ sensor",
+"ต่อมอื่น ๆ",
+"n"
+],
+[
+"h/ap3/c25",
+"ANP",
+"atrial myocyte 28 aa · <b>guanylate cyclase</b> · vasodilator, natriuresis",
+"ต่อมอื่น ๆ",
+"n"
+],
+[
+"h/ap3/c25",
+"4 ชนิด",
+"PG · PGI₂ · TX · LT จาก <b>arachidonic acid</b>",
+"Eicosanoids",
+"n"
+],
+[
+"h/ap3/c25",
+"LTC₄/LTD₄",
+"<b>bronchoconstriction</b> · SRS-A · permeability 1000× histamine",
+"Eicosanoids",
+"n"
+],
+[
+"h/ap3/c25",
+"PGE₂",
+"vasodilation · ↓pain threshold · GI cytoprotection · ไข้",
+"Eicosanoids",
+"n"
+],
+[
+"h/ap3/c25",
+"PGF₂α",
+"มดลูกหดตัว (คลอด, ปวดประจำเดือน) · bronchoconstriction",
+"Eicosanoids",
+"n"
+],
+[
+"h/ap3/c25",
+"CKD",
+"EPO ↓ (anemia) · 1α-hydroxylase ↓ (vit D ↓)",
+"ยาและการประยุกต์",
+"d"
+],
+[
+"h/ap4/c26",
+"5 หน้าที่",
+"support · protection · movement · <b>storage</b> · <b>blood cell production</b>",
+"หน้าที่และองค์ประกอบ",
+"n"
+],
+[
+"h/ap4/c26",
+"เคมีของกระดูก",
+"mineral <b>70%</b> · protein <b>20%</b> · น้ำ <b>10%</b>",
+"หน้าที่และองค์ประกอบ",
+"f"
+],
+[
+"h/ap4/c26",
+"Osteoclast",
+"<b>multinucleated</b> จาก monocyte &gt;50 ตัว · <b>resorption</b>",
+"Bone cells & matrix",
+"n"
+],
+[
+"h/ap4/c26",
+"Matrix",
+"organic <b>30%</b> (type I collagen) · inorganic <b>70%</b> (hydroxyapatite)",
+"Bone cells & matrix",
+"f"
+],
+[
+"h/ap4/c26",
+"Flat",
+"skull, scapula, sternum, ribs, pelvis · ไส้ = <b>diploë</b>",
+"ชนิดกระดูก",
+"n"
+],
+[
+"h/ap4/c26",
+"Periosteum",
+"fibrous · ชั้นในมี osteoblast · ยึดด้วย <b>Sharpey's fibers</b>",
+"ชนิดกระดูก",
+"n"
+],
+[
+"h/ap4/c26",
+"Calcitonin",
+"C-cells · Ca²⁺ สูง → +osteoblast −osteoclast → <b>formation</b>",
+"Hormone และยา/การประยุกต์",
+"d"
+],
+[
+"h/ap4/c26",
+"Calcitriol",
+"1,25(OH)₂ vit D · ↑ดูดซึม Ca/PO₄ ที่ <b>duodenum</b> + ไต",
+"Hormone และยา/การประยุกต์",
+"d"
+],
+[
+"h/ap4/c26",
+"GH · thyroxine",
+"↑protein synthesis · ↑osteoblast activity (ขาด thyroid = cretinism)",
+"Hormone และยา/การประยุกต์",
+"d"
+],
+[
+"h/ap4/c27",
+"Hyaline",
+"ลื่น โปร่งแสง · <b>articular cartilage</b> · costal · หลอดลม",
+"Cartilage",
+"n"
+],
+[
+"h/ap4/c27",
+"Elastic",
+"<b>elastin</b> มาก · <b>auricle, epiglottis</b>",
+"Cartilage",
+"n"
+],
+[
+"h/ap4/c27",
+"Fibrocartilage",
+"<b>แข็งแรงที่สุด</b> · intervertebral disc · pubic symphysis · meniscus",
+"Cartilage",
+"n"
+],
+[
+"h/ap4/c27",
+"Structural 3 แบบ",
+"fibrous · cartilaginous · <b>synovial (มีน้ำไขข้อ)</b>",
+"การจำแนก",
+"c"
+],
+[
+"h/ap4/c27",
+"Gomphosis",
+"ฟันใน <b>alveolus</b> · <b>periodontal ligament</b>",
+"Fibrous · cartilaginous",
+"n"
+],
+[
+"h/ap4/c27",
+"Syndesmosis",
+"<b>tibia–fibula, radius–ulna</b> · interosseous ligament · ขยับเล็กน้อย",
+"Fibrous · cartilaginous",
+"n"
+],
+[
+"h/ap4/c27",
+"Symphysis",
+"hyaline + <b>fibro</b> · <b>กลางลำตัว</b>: pubic, mandibular, vertebral bodies",
+"Fibrous · cartilaginous",
+"n"
+],
+[
+"h/ap4/c27",
+"Synchondrosis",
+"<b>hyaline</b> · costochondral · <b>epiphyseal plate</b>",
+"Fibrous · cartilaginous",
+"n"
+],
+[
+"h/ap4/c27",
+"Synovial fluid",
+"จาก <b>synovial membrane</b> · <b>hyaluronic acid</b> + phagocytic cells",
+"Synovial joint",
+"n"
+],
+[
+"h/ap4/c27",
+"Planar",
+"ไถล · carpals, tarsals · (สไลด์จัด amphiarthrosis)",
+"Synovial joint",
+"n"
+],
+[
+"h/ap4/c27",
+"Hinge",
+"<b>mono</b> · flex/ext · elbow, knee",
+"Synovial joint",
+"n"
+],
+[
+"h/ap4/c27",
+"Pivot",
+"<b>mono</b> · rotation/supination/pronation · <b>radioulnar, atlantoaxial</b>",
+"Synovial joint",
+"n"
+],
+[
+"h/ap4/c27",
+"Condyloid",
+"<b>bi</b> · MCP · <b>atlantooccipital</b>",
+"Synovial joint",
+"n"
+],
+[
+"h/ap4/c27",
+"Saddle",
+"<b>bi</b> · opposition · <b>CMC นิ้วโป้งเท่านั้น</b>",
+"Synovial joint",
+"n"
+],
+[
+"h/ap4/c27",
+"Ball & socket",
+"<b>multi</b> · อิสระที่สุด · hip, shoulder",
+"Synovial joint",
+"n"
+],
+[
+"h/ap4/c27",
+"Knee",
+"hinge · <b>meniscus</b> · cruciate · <b>medial collateral</b>",
+"ข้อต่อสำคัญและการประยุกต์",
+"d"
+],
+[
+"h/ap4/c27",
+"TMJ",
+"<b>articular disc</b> · บน gliding · ล่าง hinge · depression/elevation/protraction/retraction",
+"ข้อต่อสำคัญและการประยุกต์",
+"d"
+],
+[
+"h/ap4/c27",
+"Shoulder",
+"ball & socket · ขยับมากสุด → <b>หลุดง่าย</b>",
+"ข้อต่อสำคัญและการประยุกต์",
+"d"
+],
+[
+"h/ap4/c27",
+"Osteoarthritis",
+"<b>cartilage loss</b> · joint space แคบ · bone spurs",
+"ข้อต่อสำคัญและการประยุกต์",
+"d"
+],
+[
+"h/ap4/c28",
+"RMP / AP",
+"<b>−80 ถึง −90</b> mV · AP ที่ ~−60 · <b>1–5 ms</b>",
+"NMJ · triad · ไฟฟ้า",
+"f"
+],
+[
+"h/ap4/c28",
+"Motor unit เล็ก",
+"3–5 fibers · งานละเอียด",
+"NMJ · triad · ไฟฟ้า",
+"n"
+],
+[
+"h/ap4/c28",
+"CP",
+"1 ATP · ~<b>15 วินาที</b> · ไม่ใช้ O₂",
+"พลังงานและ fiber",
+"f"
+],
+[
+"h/ap4/c28",
+"Glycolysis",
+"<b>2 ATP</b> + lactate · <b>30–60 วินาที</b>",
+"พลังงานและ fiber",
+"f"
+],
+[
+"h/ap4/c28",
+"Aerobic",
+"<b>36 ATP</b>/glucose · ชั่วโมง",
+"พลังงานและ fiber",
+"f"
+],
+[
+"h/ap4/c28",
+"Smooth: ไม่มี",
+"<b>troponin</b> · sarcomere · T-tubule (ใช้ <b>caveolae</b>) · ใช้ <b>dense body</b>",
+"Smooth & cardiac",
+"n"
+],
+[
+"h/ap4/c28",
+"Cardiac EC",
+"<b>Ca²⁺-induced Ca²⁺ release</b> · plateau ~200 ms",
+"Smooth & cardiac",
+"m"
+],
+[
+"h/ap4/c29",
+"⭐ ปริมาตร",
+"<b>80–85 mL/kg</b> · หญิง 4–5 L ชาย 5–6 L",
+"องค์ประกอบ",
+"f"
+],
+[
+"h/ap4/c29",
+"WBC / platelet",
+"<b>5,000–10,000</b> · <b>130,000–360,000</b> /µL",
+"องค์ประกอบ",
+"f"
+],
+[
+"h/ap4/c29",
+"Plasma protein",
+"albumin <b>60</b> · globulin <b>36</b> · fibrinogen <b>4</b> %",
+"Plasma",
+"f"
+],
+[
+"h/ap4/c29",
+"Albumin",
+"เล็กสุด มากสุด · buffer H⁺ · Ca²⁺ reservoir · ขน <b>bilirubin</b>",
+"Plasma",
+"n"
+],
+[
+"h/ap4/c29",
+"Na⁺",
+"<b>135–145</b> mEq/L · 90% ของ cation",
+"Plasma",
+"f"
+],
+[
+"h/ap4/c29",
+"TPO",
+"จาก<b>ตับและไต</b> · megakaryocyte 100 µm",
+"Hemopoiesis",
+"n"
+],
+[
+"h/ap4/c29",
+"RBC",
+"biconcave Ø <b>7.5</b> µm · spectrin · <b>anaerobic</b>",
+"RBC & Hb",
+"n"
+],
+[
+"h/ap4/c29",
+"Hb",
+"<b>2α (141) + 2β (146)</b> · Fe²⁺ · ขน O₂ ได้ <b>4</b>",
+"RBC & Hb",
+"n"
+],
+[
+"h/ap4/c29",
+"HbA / A2 / F",
+"α₂β₂ · α₂δ₂ (2.5%) · α₂<b>γ</b>₂ (affinity สูงสุด)",
+"RBC & Hb",
+"c"
+],
+[
+"h/ap4/c29",
+"⭐ Venous blood",
+"~<b>75% sat</b> · ไม่ถึง 0%",
+"RBC & Hb",
+"f"
+],
+[
+"h/ap4/c29",
+"WBC %",
+"neutrophil <b>60–70</b> · lymph <b>25–33</b> · mono <b>3–8</b> · eos <b>2–4</b> · baso <b>&lt;1</b>",
+"Blood group & WBC",
+"f"
+],
+[
+"h/ap4/c29",
+"IgG",
+"มากสุด · secondary · <b>ข้ามรก ผ่านน้ำนม</b>",
+"Immunity",
+"n"
+],
+[
+"h/ap4/c29",
+"IgM / IgA / IgE",
+"primary pentamer · mucous dimer · <b>anaphylaxis</b>",
+"Immunity",
+"n"
+],
+[
+"h/ap4/c29",
+"Factor IV",
+"<b>Ca²⁺</b> · factor I = fibrinogen · II = prothrombin · III = tissue thromboplastin",
+"Hemostasis · coagulation",
+"n"
+],
+[
+"h/ap4/c29",
+"⭐ Warfarin",
+"vit K antagonist · ยับยั้ง <b>VKORC1</b> → <b>II, VII, IX, X</b> · ติดตามด้วย <b>PT/INR</b>",
+"ยาและ lab",
+"d"
+],
+[
+"h/ap4/c29",
+"PT / aPTT",
+"PT <b>10–14</b> s (extrinsic) · aPTT <b>25–35</b> s (intrinsic)",
+"ยาและ lab",
+"f"
+],
+[
+"h/ap4/c29",
+"Fibrinolysis",
+"<b>tPA</b> → plasminogen → <b>plasmin</b> → FDP · PAI-1 ⊣ tPA",
+"ยาและ lab",
+"m"
+],
+[
+"h/n/c30",
+"Muscle",
+"หดตัว · skeletal, cardiac, smooth",
+"เริ่มจากภาพรวม",
+"n"
+],
+[
+"h/n/c30",
+"Pseudostratified ciliated",
+"<b>trachea</b> · cilia พัดเมือก",
+"Epithelium: ดูรูปร่างแล้วเดาหน้าที่ได้",
+"c"
+],
+[
+"h/n/c30",
+"Microvilli",
+"เพิ่มพื้นที่ผิว · actin",
+"Epithelium: ดูรูปร่างแล้วเดาหน้าที่ได้",
+"n"
+],
+[
+"h/n/c30",
+"Cilia",
+"โบกพัด · microtubule <b>9+2</b>",
+"Epithelium: ดูรูปร่างแล้วเดาหน้าที่ได้",
+"n"
+],
+[
+"h/n/c30",
+"Tight junction",
+"<b>กันรั่ว</b> · claudin, occludin · blood–brain barrier",
+"Cell ยึดกันด้วยอะไร",
+"n"
+],
+[
+"h/n/c30",
+"Adherens junction",
+"เข็มขัดรัด · cadherin + <b>actin</b>",
+"Cell ยึดกันด้วยอะไร",
+"n"
+],
+[
+"h/n/c30",
+"Desmosome",
+"<b>กระดุม</b> ทนแรงดึง · keratin",
+"Cell ยึดกันด้วยอะไร",
+"n"
+],
+[
+"h/n/c30",
+"Stratum basale",
+"<b>แบ่งตัว</b> · melanocyte, Merkel cell",
+"ผิวหนังชั้นนอก (epidermis)",
+"m"
+],
+[
+"h/n/c30",
+"Stratum spinosum",
+"desmosome มาก · <b>Langerhans cell</b>",
+"ผิวหนังชั้นนอก (epidermis)",
+"m"
+],
+[
+"h/n/c30",
+"Sebaceous",
+"sebum · <b>holocrine</b> · androgen กระตุ้น → สิว",
+"Dermis และต่อม",
+"n"
+],
+[
+"h/n/c31",
+"Tricuspid",
+"RA → RV · 3 leaflet",
+"หัวใจคือปั๊ม 2 ตัวติดกัน",
+"n"
+],
+[
+"h/n/c31",
+"Mitral",
+"LA → LV · <b>2 leaflet</b>",
+"หัวใจคือปั๊ม 2 ตัวติดกัน",
+"n"
+],
+[
+"h/n/c31",
+"Class I",
+"ปิด <b>Na⁺</b> · phase 0 · เช่น lidocaine, flecainide",
+"Action potential ของ ventricle",
+"d"
+],
+[
+"h/n/c31",
+"Class II",
+"<b>β-blocker</b> · phase 4 ของ node",
+"Action potential ของ ventricle",
+"d"
+],
+[
+"h/n/c31",
+"Class III",
+"ปิด <b>K⁺</b> · phase 3 → QT ยาว · amiodarone, sotalol",
+"Action potential ของ ventricle",
+"d"
+],
+[
+"h/n/c31",
+"Class IV",
+"ปิด <b>Ca²⁺</b> · verapamil, diltiazem",
+"Action potential ของ ventricle",
+"d"
+],
+[
+"h/n/c31",
+"QRS",
+"ventricle depolarize · ปกติแคบกว่า <b>0.12</b> วินาที",
+"อ่าน ECG",
+"n"
+],
+[
+"h/n/c31",
+"LAD",
+"ผนังหน้าและ septum · <b>V1–V4</b>",
+"หลอดเลือดเลี้ยงหัวใจ",
+"n"
+],
+[
+"h/n/c31",
+"LCx",
+"ผนังข้าง · I, aVL, V5–V6",
+"หลอดเลือดเลี้ยงหัวใจ",
+"n"
+],
+[
+"h/n/c31",
+"RCA",
+"RV และผนังล่าง · <b>II, III, aVF</b> · มักเลี้ยง SA และ AV node",
+"หลอดเลือดเลี้ยงหัวใจ",
+"n"
+],
+[
+"h/n/c32",
+"CO",
+"<b>HR × SV</b> · พักราว 5 L/min",
+"Cardiac output คืออะไร",
+"f"
+],
+[
+"h/n/c32",
+"SV",
+"<b>EDV − ESV</b> · ราว 70 mL",
+"Cardiac output คืออะไร",
+"f"
+],
+[
+"h/n/c32",
+"EF",
+"<b>SV ÷ EDV</b> · ปกติราว 55–70%",
+"Cardiac output คืออะไร",
+"f"
+],
+[
+"h/n/c32",
+"HFrEF",
+"EF <b>≤ 40%</b> · บีบอ่อน",
+"Cardiac output คืออะไร",
+"c"
+],
+[
+"h/n/c32",
+"HFpEF",
+"EF <b>≥ 50%</b> · คลายไม่ดี ผนังแข็ง",
+"Cardiac output คืออะไร",
+"c"
+],
+[
+"h/n/c32",
+"S3",
+"เติมเร็วใส่ ventricle ที่โต · <b>heart failure</b> · ปกติในเด็ก",
+"1 รอบการเต้น",
+"c"
+],
+[
+"h/n/c32",
+"Aortic stenosis",
+"ควรเปิดแต่<b>ตีบ</b> · ร้าวไป<b>คอ</b> · syncope, angina, dyspnea",
+"เสียงฟู่คิดจากลิ้น",
+"c"
+],
+[
+"h/n/c32",
+"Mitral stenosis",
+"ควรเปิดแต่<b>ตีบ</b> · จาก <b>rheumatic fever</b> · opening snap",
+"เสียงฟู่คิดจากลิ้น",
+"c"
+],
+[
+"h/n/c33",
+"MAP จาก BP",
+"<b>DBP + (SBP − DBP) ÷ 3</b> · 120/80 → 93",
+"ความดันเกิดจากอะไร",
+"f"
+],
+[
+"h/n/c33",
+"Pulse pressure",
+"<b>SBP − DBP</b> · ปกติราว 40",
+"ความดันเกิดจากอะไร",
+"f"
+],
+[
+"h/n/c33",
+"Obstructive",
+"<b>มีของขวาง</b> · tamponade, PE, tension pneumothorax",
+"Shock = เลือดไปเลี้ยงไม่พอ",
+"c"
+],
+[
+"h/n/c33",
+"Distributive",
+"<b>ท่อขยาย</b> · TPR ลด · septic, anaphylactic, neurogenic",
+"Shock = เลือดไปเลี้ยงไม่พอ",
+"c"
+],
+[
+"h/x/sy06",
+"HCO₃⁻ ออก",
+"<b>Cl⁻ เข้า</b> · แลกกัน · chloride shift",
+"CO₂ เดินทางอย่างไร",
+"c"
+],
+[
+"h/x/sy06",
+"เลือดไม่มา",
+"<b>V/Q สูง → Dead space</b> · pulmonary embolism",
+"V/Q",
+"m"
+],
+[
+"h/x/sy09",
+"ตับ",
+"<b>สร้าง → Albumin · clotting factor</b> · และเปลี่ยน NH₃ เป็น urea",
+"ตับรับของก่อนใคร",
+"m"
+],
+[
+"h/x/sy10",
+"GFR",
+"<b>125 mL/min</b> · ราว · 180 L/วัน",
+"กรองก่อนแล้วเลือกเก็บ",
+"c"
+],
+[
+"h/x/sy10",
+"Basement membrane",
+"<b>ต่อไป → Podocyte</b> · slit diaphragm",
+"ตะแกรง 3 ชั้น",
+"m"
+],
+[
+"h/x/sy10",
+"Glomerulus อักเสบ",
+"<b>nephritic → Hematuria · RBC cast</b> · ความดันสูง ปัสสาวะน้อย",
+"ตะแกรงเสีย 2 แบบ",
+"m"
+],
+[
+"h/x/sy12",
+"1.5 × HCO₃⁻ + 8 ± 2",
+"<b>CO₂ ที่คาด</b> · Winter's formula · เช็กว่าปอดช่วยพอไหม",
+"อ่านผลเลือด 3 ขั้น",
+"c"
+],
+[
+"h/x/sy12",
+"Na⁺ − (Cl⁻ + HCO₃⁻)",
+"<b>Anion gap</b> · ปกติ 8–12",
+"Anion gap",
+"c"
+],
+[
+"h/x/sy13",
+"GnRH",
+"<b>hypothalamus สั่ง → LH · FSH</b>",
+"วงจรและเบรก",
+"m"
+],
+[
+"h/x/sy13",
+"Sertoli cell",
+"<b>หลั่ง → Inhibin · ABP</b> · ABP จับ testosterone ไว้ในท่อ",
+"Sertoli cell",
+"m"
+],
+[
+"h/x/sy14",
+"Prolactin",
+"<b>สร้าง → น้ำนม</b> · produce",
+"คลอดและให้นม",
+"m"
+],
+[
+"h/bi/s07",
+"Glycolysis",
+"cytoplasm · ไม่ใช้ O₂ · glucose → <b>2</b> pyruvate",
+"ขั้นตอนและที่เกิด",
+"m"
+],
+[
+"h/bi/s07",
+"Pyruvate → Acetyl-CoA",
+"matrix · ปล่อย CO₂ + NADH",
+"ขั้นตอนและที่เกิด",
+"n"
+],
+[
+"h/bi/s07",
+"Krebs cycle",
+"matrix · Acetyl-CoA + oxaloacetate → citrate",
+"ขั้นตอนและที่เกิด",
+"m"
+],
+[
+"h/bi/s07",
+"Glycolysis",
+"ใช้ <b>2 ATP</b> ได้ <b>4</b> → สุทธิ <b>2 ATP</b> · <b>2 NADH</b>",
+"ตัวเลขที่ต้องจำ",
+"f"
+],
+[
+"h/bi/s07",
+"Pyruvate oxidation",
+"ต่อ glucose: <b>2 NADH</b> · <b>2 CO₂</b>",
+"ตัวเลขที่ต้องจำ",
+"f"
+],
+[
+"h/bi/s07",
+"Krebs ต่อรอบ",
+"<b>3 NADH</b> · <b>1 FADH₂</b> · <b>1 GTP</b> · <b>2 CO₂</b> (glucose หมุน <b>2 รอบ</b>)",
+"ตัวเลขที่ต้องจำ",
+"f"
+],
+[
+"h/bi/s07",
+"ตำราเดิม",
+"NADH <b>3</b> · FADH₂ <b>2</b> → ตับ <b>38</b> · กล้ามเนื้อลาย <b>36</b>",
+"ตัวเลขที่ต้องจำ",
+"f"
+],
+[
+"h/bi/s07",
+"Campbell",
+"NADH <b>2.5</b> · FADH₂ <b>1.5</b> → ตับ <b>32</b> · กล้ามเนื้อลาย <b>30</b>",
+"ตัวเลขที่ต้องจำ",
+"f"
+],
+[
+"h/bi/s07",
+"NAD⁺ · FAD",
+"vitamin B₃ (niacin) · vitamin B₂ (riboflavin)",
+"Enzyme และตัวขน e⁻",
+"c"
+],
+[
+"h/bi/s07",
+"NADH · FADH₂ เข้า ETC",
+"Complex I · Complex II",
+"Enzyme และตัวขน e⁻",
+"c"
+],
+[
+"h/bi/s08",
+"DNA vs RNA",
+"deoxyribose + T · ribose + U (ต่างที่ C<b>2</b>′)",
+"โครงสร้าง",
+"c"
+],
+[
+"h/bi/s08",
+"คู่เบส",
+"A = T (<b>2</b> H-bond) · G ≡ C (<b>3</b> H-bond)",
+"โครงสร้าง",
+"n"
+],
+[
+"h/bi/s08",
+"สาย",
+"antiparallel · backbone เชื่อมด้วย phosphodiester",
+"โครงสร้าง",
+"n"
+],
+[
+"h/bi/s08",
+"Hershey & Chase",
+"phage ³²P/³⁵S · DNA เข้าเซลล์",
+"ผู้ค้นพบ",
+"n"
+],
+[
+"h/bi/s08",
+"Hämmerling",
+"Acetabularia · ข้อมูลอยู่ใน nucleus",
+"ผู้ค้นพบ",
+"n"
+],
+[
+"h/bi/s08",
+"DNA polymerase",
+"ต่อที่ปลาย <b>3</b>′ · สร้าง <b>5</b>′→<b>3</b>′ · proofread",
+"Replication",
+"m"
+],
+[
+"h/bi/s08",
+"Leading · lagging",
+"ต่อเนื่อง · Okazaki fragment",
+"Replication",
+"c"
+],
+[
+"h/bi/s08",
+"Transcription",
+"nucleus · RNA polymerase · template <b>3</b>′→<b>5</b>′",
+"Transcription · translation",
+"m"
+],
+[
+"h/bi/s08",
+"Start · stop",
+"AUG (Met) · UAA UAG UGA",
+"Transcription · translation",
+"c"
+],
+[
+"h/bi/s09",
+"lacZ · lacY · lacA",
+"β-galactosidase · permease · transacetylase",
+"Lac operon",
+"c"
+],
+[
+"h/bi/s09",
+"Centromere 4 แบบ",
+"metacentric · submetacentric · acrocentric · telocentric",
+"Chromosome",
+"n"
+],
+[
+"h/bi/s09",
+"คน",
+"XY · Y (SRY) กำหนดเพศชาย",
+"เพศและ karyotype",
+"n"
+],
+[
+"h/bi/s09",
+"Karyotype",
+"lymphocyte · colchicine (metaphase) · Giemsa · <b>7</b> กลุ่ม A–G",
+"เพศและ karyotype",
+"n"
+],
+[
+"h/bi/s09",
+"Down",
+"<b>47</b>,+<b>21</b> · เสี่ยงตามอายุแม่",
+"โรค chromosome",
+"n"
+],
+[
+"h/bi/s09",
+"Patau · Edwards",
+"+<b>13</b> · +<b>18</b>",
+"โรค chromosome",
+"c"
+],
+[
+"h/bi/s10",
+"ศีรษะล้าน",
+"sex-influenced · Bb ชายล้าน หญิงไม่ล้าน · finasteride",
+"Autosome",
+"n"
+],
+[
+"h/bi/s10",
+"X-linked recessive",
+"hemophilia A/B (VIII/IX) · ตาบอดสี · DMD · G<b>6</b>PD",
+"X · Y · Mitochondria",
+"n"
+],
+[
+"h/bi/s10",
+"G6PD trigger",
+"primaquine · sulfonamides · chloroquine · ถั่วปากอ้า",
+"X · Y · Mitochondria",
+"n"
+],
+[
+"h/bi/s10",
+"Mitochondrial",
+"แม่ → ลูกทุกคน · MELAS · MERRF · KSS",
+"X · Y · Mitochondria",
+"m"
+],
+[
+"h/bi/s11",
+"G1",
+"CDK<b>4/6</b>–cyclin D · CDK<b>2</b>–cyclin E",
+"Cell cycle",
+"f"
+],
+[
+"h/bi/s11",
+"Oncogene",
+"c-myc · bcl-<b>2</b> (เสีย allele เดียวก็พอ)",
+"Cell death · cancer",
+"n"
+],
+[
+"h/bi/s11",
+"Tumor suppressor",
+"TP<b>53</b> · BRCA<b>2</b> · PALB<b>2</b>",
+"Cell death · cancer",
+"n"
+],
+[
+"h/bi/s11",
+"ป้องกัน",
+"ไฟเบอร์ · folic acid · วัคซีน HPV",
+"Cell death · cancer",
+"n"
+],
+[
+"h/bi/s11",
+"-nib",
+"small molecule (กิน) · osimertinib gefitinib",
+"การรักษา",
+"d"
+],
+[
+"h/bi/s11",
+"-mab",
+"monoclonal antibody (ฉีด) · trastuzumab (HER<b>2</b>) bevacizumab",
+"การรักษา",
+"d"
+],
+[
+"h/bi/s11",
+"Telomere",
+"TTAGGG · สั้นลงทุกครั้งที่แบ่ง",
+"Aging",
+"n"
+],
+[
+"h/bi/s11",
+"Senolytics",
+"quercetin · fisetin กำจัดเซลล์ชรา",
+"Aging",
+"n"
+],
+[
+"h/bi/s11",
+"G1",
+"<b>46 chromosome</b> · <b>46 chromatid</b>",
+"⚠ นับ chromosome (คน)",
+"x"
+],
+[
+"h/bi/s11",
+"G2 · metaphase",
+"<b>46 chromosome</b> · <b>92 chromatid</b>",
+"⚠ นับ chromosome (คน)",
+"x"
+],
+[
+"h/bi/s12",
+"Asexual",
+"binary fission · budding (ยีสต์) · sporulation (รา) · fragmentation",
+"การสืบพันธุ์",
+"n"
+],
+[
+"h/bi/s12",
+"Zygotene",
+"synapsis · tetrad (<b>4 chromatid</b>)",
+"Meiosis",
+"n"
+],
+[
+"h/bi/s12",
+"ความแปรผัน",
+"crossing over · independent assortment · ปฏิสนธิแบบสุ่ม",
+"Meiosis",
+"n"
+],
+[
+"h/bi/s12",
+"ไข่ตก",
+"วันที่ <b>14</b> · LH surge",
+"ไข่และรอบเดือน",
+"n"
+],
+[
+"h/bi/s12",
+"Corpus luteum",
+"progesterone · → corpus albicans",
+"ไข่และรอบเดือน",
+"m"
+],
+[
+"h/bi/s12",
+"Germ layer",
+"ectoderm · mesoderm · endoderm",
+"ปฏิสนธิและการเจริญ",
+"n"
+],
+[
+"h/bi/s13",
+"6 กลุ่ม",
+"virus · rickettsia · bacteria · fungi · algae · protozoa",
+"อนุกรมวิธาน",
+"n"
+],
+[
+"h/bi/s13",
+"Whittaker",
+"<b>5</b> อาณาจักร: Monera · Protista · Fungi · Plantae · Animalia",
+"อนุกรมวิธาน",
+"n"
+],
+[
+"h/bi/s13",
+"ผนัง",
+"pseudopeptidoglycan · ไม่มี peptidoglycan",
+"Archaea",
+"n"
+],
+[
+"h/bi/s13",
+"Gram +",
+"crystal violet ม่วง · endospore",
+"Bacteria",
+"n"
+],
+[
+"h/bi/s13",
+"Cyanobacteria",
+"chlorophyll a · ปล่อย O₂",
+"Bacteria",
+"n"
+],
+[
+"h/bi/s13",
+"Salmonella",
+"เนื้อดิบ สัตว์ปีก ไข่ · <b>37 °C</b>",
+"ก่อโรคในอาหาร",
+"f"
+],
+[
+"h/bi/s13",
+"E. coli",
+"fecal coliform · ดัชนีสุขลักษณะ",
+"ก่อโรคในอาหาร",
+"n"
+],
+[
+"h/bi/s13",
+"Fungi",
+"eukaryote · ผนัง chitin · ไม่มี chloroplast",
+"Fungi · Protista",
+"n"
+],
+[
+"h/bi/s13",
+"4 division",
+"Zygo (Rhizopus) · Asco (Candida) · Basidio (เห็ด) · Deutero (conidia)",
+"Fungi · Protista",
+"n"
+],
+[
+"h/bi/s13",
+"Plasmodium",
+"Sporozoa · ยุงก้นปล่อง",
+"Fungi · Protista",
+"n"
+],
+[
+"h/bi/s13",
+"ยีสต์",
+"CO₂ + ethanol · ไวน์ <b>10–15%</b>",
+"อาหารหมัก · ประยุกต์",
+"d"
+],
+[
+"h/x/gx01",
+"Insulin",
+"<b>สั่งเก็บ → Glycogen · fat · protein</b> · ตอนอิ่ม",
+"อิ่มกับอด",
+"m"
+],
+[
+"h/x/gx04",
+"อุบัติการณ์",
+"<b>เท่ากับ → q²</b> · autosomal recessive",
+"Hardy–Weinberg",
+"m"
+],
+[
+"h/x/mi01",
+"70S",
+"<b>30S + 50S</b> · คนใช้ 80S จึงเลือกฆ่าแบคทีเรียได้",
+"ข้างใน cell",
+"c"
+],
+[
+"h/x/mi03",
+"S. aureus",
+"coagulase + · ฝี, food poisoning เร็ว 1–6 ชม., TSS",
+"Staph กับ Strep",
+"n"
+],
+[
+"h/x/mi03",
+"S. aureus",
+"<b>toxin → ฝี · food poisoning</b> · พิษสร้างไว้ในอาหารแล้ว จึงอาเจียนเร็วใน 1–6 ชั่วโมง",
+"Staph กับ Strep",
+"m"
+],
+[
+"h/x/mi04",
+"N. gonorrhoeae, N. meningitidis",
+"diplococci, oxidase + · meningitidis มี capsule และหมัก maltose",
+"Neisseria และ E. coli",
+"n"
+],
+[
+"h/x/mi04",
+"N. meningitidis",
+"<b>Capsule</b> · มีแคปซูลและหมัก maltose ได้ ต่างจาก gonorrhoeae",
+"Neisseria และ E. coli",
+"c"
+],
+[
+"h/x/mi05",
+"Mycolic acid",
+"<b>ผนังไขมัน → โตช้า · acid-fast</b> · อาหารและยาเข้าได้ช้า",
+"Mycobacterium",
+"m"
+],
+[
+"h/x/mi05",
+"Treponema pallidum",
+"syphilis: แผลริมแข็งไม่เจ็บ → ผื่นรวมฝ่ามือฝ่าเท้า → gumma · VDRL/RPR คัดกรอง TPHA/FTA-ABS ยืนยัน · penicillin G",
+"เชื้อเกลียว",
+"n"
+],
+[
+"h/x/mi05",
+"Doxycycline",
+"<b>เข้า cell ได้ Chlamydia · Rickettsia</b> · β-lactam ใช้ไม่ได้ผลดีกับกลุ่มนี้",
+"เชื้อที่ต้องอยู่ใน cell",
+"d"
+],
+[
+"h/x/mi06",
+"HIV",
+"retrovirus เกาะ CD4 + CCR5/CXCR4 · reverse transcriptase, integrase, protease",
+"Influenza และ HIV",
+"n"
+],
+[
+"h/x/mi16",
+"CMV",
+"ผู้ภูมิต่ำ · HHV-6 roseola · HHV-8 Kaposi",
+"ตระกูล herpes และ RNA",
+"n"
+],
+[
+"h/x/mi07",
+"25 °C",
+"<b>เป็น → รา · hyphae</b> · ในดิน",
+"ราสองร่างและ malaria",
+"m"
+],
+[
+"h/x/mi17",
+"Microbial limit",
+"TAMC, TYMC · ยากินห้ามมี <b>E. coli</b> · ยาทาผิวห้ามมี <b>S. aureus, P. aeruginosa</b>",
+"ยาที่ไม่ต้องปราศจากเชื้อ",
+"n"
+],
+[
+"h/x/mi17",
+"ยาทาผิว",
+"<b>ห้ามมี S. aureus · P. aeruginosa</b> · ติดเชื้อที่แผลได้",
+"ยาที่ไม่ต้องปราศจากเชื้อ",
+"d"
+],
+[
+"h/x/mi17",
+"เปลี่ยนเป้า (PBP2a",
+", <b>D-Ala-D-Lac</b>, methylated 23S) · ลดเข้า (porin) · ปั๊มออก (efflux)",
+"Cleanroom และ 4 วิธีดื้อยา",
+"n"
+],
+[
+"h/x/mi09",
+"TLR4",
+"<b>กระตุ้น → IL-1 · IL-6 · TNF-α</b> · macrophage หลั่ง cytokine",
+"ด่านแรกและสัญญาณเตือน",
+"m"
+],
+[
+"h/x/mi09",
+"Ag–Ab · MBL · ผิวเชื้อ",
+"<b>3 ทาง → C3</b> · classical, lectin, alternative",
+"Interferon และ complement",
+"m"
+],
+[
+"h/x/mi15",
+"Primary",
+"Bruton (ไม่มี B cell) · DiGeorge (ไม่มี thymus, Ca²⁺ ต่ำ) · SCID · CGD (NADPH oxidase) · IgA deficiency พบบ่อยสุด",
+"ภูมิขาดและภูมิทำร้ายตัวเอง",
+"n"
+],
+[
+"h/x/mi15",
+"Autoimmune",
+"Graves (กระตุ้น TSH receptor) · Hashimoto (anti-TPO) · MG (anti-AChR) · RA (anti-CCP) · SLE (anti-dsDNA) · T1DM (anti-GAD) · celiac (anti-tTG)",
+"ภูมิขาดและภูมิทำร้ายตัวเอง",
+"n"
+],
+[
+"h/x/mi15",
+"basiliximab",
+"(IL-2R) · steroid",
+"ชนิด graft และยา",
+"n"
+],
+[
+"h/x/mi14",
+"IgM",
+"<b>มาก่อน · pentamer</b> · จุดจำ · ตอบสนองครั้งแรก",
+"Antibody ในเลือด",
+"c"
+],
+[
+"h/x/ph03",
+"Prodrug",
+"codeine, enalapril, clopidogrel, valacyclovir · ผู้สูงอายุ phase I ลด phase II คงอยู่ (LOT: lorazepam, oxazepam, temazepam)",
+"Prodrug และผู้สูงอายุ",
+"n"
+],
+[
+"h/x/ph03",
+"LOT",
+"<b>ใช้ในผู้สูงอายุได้</b> · phase II อย่างเดียว · lorazepam, oxazepam, temazepam",
+"Prodrug และผู้สูงอายุ",
+"c"
+],
+[
+"h/x/ph05",
+"Ion channel",
+"<b>มิลลิวินาที</b> · เร็วสุด · nAChR, GABA-A",
+"Receptor 4 กลุ่ม",
+"c"
+],
+[
+"h/x/ph05",
+"Potentiation",
+"0+1 > 1 · Pregnancy: เลี่ยง isotretinoin, warfarin, valproate, thalidomide, ACEI",
+"ยาเสริมกันและตั้งครรภ์",
+"n"
+],
+[
+"h/x/ph05",
+"Synergism",
+"<b>1 + 1 > 2</b> · additive คือเท่ากับ 2 พอดี",
+"ยาเสริมกันและตั้งครรภ์",
+"c"
+],
+[
+"h/dc/c01",
+"Piroxicam",
+"t½ <b>~50 h</b> · GI bleeding · SJS",
+"แก้ปวดลดอักเสบ",
+"n"
+],
+[
+"h/dc/c01",
+"Tramadol",
+"μ + <b>SNRI</b> · seizure · serotonin syndrome · <b>CYP2D6</b>",
+"Opioid และ steroid",
+"n"
+],
+[
+"h/dc/c01",
+"Paracetamol สูงสุด",
+"<b>4 g/day</b> · เด็ก 10–15 mg/kg/ครั้ง",
+"ตัวเลขที่ต้องจำ",
+"f"
+],
+[
+"h/dc/c06",
+"ACEi",
+"angiotensin II ↓ · <b>bradykinin ↑</b>",
+"กลไกหลัก",
+"m"
+],
+[
+"h/dc/c06",
+"Atenolol vs metoprolol",
+"atenolol <b>ขับไต</b> · metoprolol <b>CYP2D6</b>",
+"เปรียบเทียบ",
+"c"
+],
+[
+"h/dc/c06",
+"β-blocker 3 ตัว",
+"metoprolol succinate · bisoprolol · carvedilol",
+"HFrEF",
+"d"
+],
+[
+"h/dc/c06",
+"ARNI",
+"sacubitril/valsartan · <b>เว้น 36 h</b> จาก ACEi",
+"HFrEF",
+"d"
+],
+[
+"h/dc/c06",
+"ห้าม",
+"<b>verapamil · diltiazem</b> ใน HFrEF",
+"HFrEF",
+"d"
+],
+[
+"h/dc/c06",
+"Aspirin",
+"<b>75–100 mg</b> · ACS เคี้ยว 150–300 mg",
+"ตัวเลขที่ต้องจำ",
+"f"
+],
+[
+"h/dc/c06",
+"Spironolactone ห้าม",
+"<b>K⁺ > 5 · eGFR < 30</b>",
+"ตัวเลขที่ต้องจำ",
+"f"
+],
+[
+"h/dc/c06",
+"Amlodipine",
+"t½ <b>30–50 h</b> · 5–10 mg",
+"ตัวเลขที่ต้องจำ",
+"f"
+],
+[
+"h/dc/c05",
+"Salbutamol",
+"onset <b>< 5 นาที</b> · reliever",
+"ยาเปิดหลอดลม",
+"n"
+],
+[
+"h/dc/c05",
+"Tiotropium",
+"LAMA OD · <b>ยาหลัก COPD</b>",
+"ยาเปิดหลอดลม",
+"n"
+],
+[
+"h/dc/c05",
+"ICS",
+"จับ <b>GR</b> ปิด NF-κB · preventer",
+"ยาลดอักเสบ",
+"m"
+],
+[
+"h/dc/c05",
+"Budesonide",
+"ICS ใน<b>หญิงตั้งครรภ์</b> · MART",
+"ยาลดอักเสบ",
+"n"
+],
+[
+"h/dc/c05",
+"Beclomethasone",
+"prodrug · เลือกเมื่อใช้ <b>ritonavir</b>",
+"ยาลดอักเสบ",
+"n"
+],
+[
+"h/dc/c05",
+"Methylprednisolone",
+"mineralocorticoid ต่ำ · pulse",
+"ยาลดอักเสบ",
+"n"
+],
+[
+"h/dc/c05",
+"Epinephrine",
+"α₁ β₁ β₂ · <b>anaphylaxis ยาตัวแรก</b>",
+"ไอและฉุกเฉิน",
+"m"
+],
+[
+"h/dc/c07",
+"Loperamide",
+"μ agonist · <b>P-gp</b> กันเข้าสมอง",
+"กลไกหลัก",
+"m"
+],
+[
+"h/dc/c07",
+"Metoclopramide vs domperidone",
+"meto <b>EPS</b> · dom <b>QT</b>",
+"เปรียบเทียบ",
+"c"
+],
+[
+"h/dc/c07",
+"PPI ใช้นาน",
+"<b>C. difficile · Mg²⁺ ต่ำ</b> · กระดูกหัก",
+"ADR ที่ต้องจำ",
+"n"
+],
+[
+"h/dc/c07",
+"Ondansetron",
+"<b>ท้องผูก</b> · QT",
+"ADR ที่ต้องจำ",
+"n"
+],
+[
+"h/dc/c13",
+"5ARI",
+"ได้ผล <b>6–12 เดือน</b> · PSA <b>× 2</b>",
+"ตัวเลขที่ต้องจำ",
+"f"
+],
+[
+"h/dc/c13",
+"Nitrate gap",
+"sildenafil <b>24 h</b> · tadalafil <b>48 h</b>",
+"ตัวเลขที่ต้องจำ",
+"f"
+],
+[
+"h/dc/c13",
+"α₁ blocker",
+"<b>IFIS</b> · ความดันตกเมื่อลุก",
+"ADR เด่น",
+"n"
+],
+[
+"h/dc/c13",
+"5ARI",
+"ED · เต้านมโต · <b>PSA ลดครึ่ง</b>",
+"ADR เด่น",
+"n"
+],
+[
+"h/dc/c10",
+"Carbamazepine",
+"<b>SJS</b> · Na⁺ ต่ำ · aplastic anemia",
+"ADR เด่น",
+"n"
+],
+[
+"h/dc/c10",
+"Phenytoin",
+"<b>nystagmus</b> · เหงือกบวม",
+"ADR เด่น",
+"n"
+],
+[
+"h/dc/c10",
+"Topiramate",
+"<b>คิดช้า</b> · นิ่ว · angle-closure",
+"ADR เด่น",
+"n"
+],
+[
+"h/dc/c03",
+"Fluvoxamine",
+"<b>OCD</b> · ยับยั้ง <b>CYP1A2</b>",
+"ยาต้านซึมเศร้า",
+"n"
+],
+[
+"h/dc/c03",
+"Haloperidol",
+"ปิด <b>D₂</b> แรงสุด · delirium · EPS มาก",
+"Antipsychotics",
+"m"
+],
+[
+"h/dc/c03",
+"Quetiapine",
+"EPS น้อยสุด · <b>Parkinson's psychosis</b>",
+"Antipsychotics",
+"c"
+],
+[
+"h/dc/c03",
+"Aripiprazole",
+"<b>partial D₂ agonist</b> · akathisia",
+"Antipsychotics",
+"m"
+],
+[
+"h/dc/c03",
+"Lithium",
+"ยับยั้ง <b>IMPase · GSK-3β</b>",
+"Mood stabilizer · BZD · อื่น ๆ",
+"m"
+],
+[
+"h/dc/c03",
+"Lorazepam",
+"<b>LOT</b> ไม่ผ่าน CYP · status epilepticus",
+"Mood stabilizer · BZD · อื่น ๆ",
+"n"
+],
+[
+"h/dc/c03",
+"Alprazolam",
+"ติดง่ายสุด · CYP3A4",
+"Mood stabilizer · BZD · อื่น ๆ",
+"n"
+],
+[
+"h/dc/c04",
+"Regular",
+"ตัวเดียวที่ให้ <b>IV</b> · DKA · K⁺ สูง",
+"Insulin",
+"n"
+],
+[
+"h/dc/c04",
+"Glargine",
+"basal 24 h · <b>ห้ามผสม</b>",
+"Insulin",
+"n"
+],
+[
+"h/dc/c04",
+"Octreotide",
+"variceal bleed · <b>นิ่วถุงน้ำดี</b>",
+"Thyroid · bone · pituitary",
+"n"
+],
+[
+"h/dc/c04",
+"Cabergoline",
+"<b>D₂ agonist</b> · prolactinoma",
+"Thyroid · bone · pituitary",
+"m"
+],
+[
+"h/dc/c04",
+"Metformin",
+"eGFR <b>30–45</b> max 1,000 mg · <b>< 30</b> หยุด",
+"ตัวเลขที่ต้องจำ",
+"f"
+],
+[
+"h/dc/c09",
+"Topical",
+"<b>ผิวบาง</b> · tinea incognito",
+"ADR และการดูแล",
+"n"
+],
+[
+"h/dc/c08",
+"Estrogen",
+"ไมเกรนมี aura · <b>สูบบุหรี่ ≥ 35</b> · VTE",
+"ข้อห้าม",
+"d"
+],
+[
+"h/dc/c08",
+"Testosterone",
+"<b>Hct > 54%</b> · ต้องการมีบุตร",
+"ข้อห้าม",
+"d"
+],
+[
+"h/dc/c08",
+"Carboprost",
+"250 µg · max <b>2 mg</b>",
+"ตัวเลขที่ต้องจำ",
+"f"
+],
+[
+"h/dc/c11",
+"Timolol",
+"<b>หอบหืด</b> · AV block",
+"ห้ามใช้",
+"d"
+],
+[
+"h/dc/c15",
+"1 FTU",
+"≈ <b>0.5 g</b> · หน้าและคอ 2.5 FTU",
+"Steroid ทา",
+"f"
+],
+[
+"h/dc/c02",
+"30S",
+"<b>doxycycline</b> · <b>gentamicin</b>",
+"เป้าของยา",
+"n"
+],
+[
+"h/dc/c02",
+"50S",
+"<b>azithro · clarithro · clinda</b>",
+"เป้าของยา",
+"n"
+],
+[
+"h/dc/c02",
+"DNA",
+"FQ ตรึง <b>gyrase</b> · metronidazole <b>radical</b>",
+"เป้าของยา",
+"n"
+],
+[
+"h/dc/c02",
+"Benzathine Pen G",
+"<b>2.4 MU IM</b> early syphilis · <b>ห้าม IV</b>",
+"β-lactam",
+"n"
+],
+[
+"h/dc/c02",
+"Ceftriaxone",
+"OD · meningitis · <b>ห้าม Ca IV ในทารก</b>",
+"β-lactam",
+"n"
+],
+[
+"h/dc/c02",
+"Cefepime",
+"Pseudomonas · ไตวาย → <b>ชัก</b>",
+"β-lactam",
+"n"
+],
+[
+"h/dc/c02",
+"Meropenem",
+"<b>ESBL</b> · ไม่ครอบคลุม MRSA",
+"β-lactam",
+"n"
+],
+[
+"h/dc/c02",
+"Azithromycin",
+"t½ <b>~68 h</b> · chlamydia 1 g ครั้งเดียว",
+"Ribosome · DNA · folate",
+"n"
+],
+[
+"h/dc/c02",
+"Clarithromycin",
+"<b>CYP3A4</b> แรง · H. pylori",
+"Ribosome · DNA · folate",
+"d"
+],
+[
+"h/dc/c02",
+"Clindamycin",
+"MRSA ผิวหนัง · <b>C. difficile</b>",
+"Ribosome · DNA · folate",
+"n"
+],
+[
+"h/dc/c02",
+"Doxycycline",
+"scrub typhus · lepto · <b>น้ำเต็มแก้ว นั่งตรง</b>",
+"Ribosome · DNA · folate",
+"n"
+],
+[
+"h/dc/c02",
+"Ciprofloxacin",
+"UTI · typhoid · <b>CYP1A2</b>",
+"Ribosome · DNA · folate",
+"n"
+],
+[
+"h/dc/c02",
+"Levofloxacin",
+"<b>respiratory FQ</b> · CAP 750 mg",
+"Ribosome · DNA · folate",
+"n"
+],
+[
+"h/dc/c02",
+"TMP-SMX",
+"UTI · <b>PJP</b> · MRSA ผิวหนัง",
+"Ribosome · DNA · folate",
+"n"
+],
+[
+"h/dc/c02",
+"Gentamicin",
+"5–7 mg/kg OD · trough <b>< 1 mg/L</b>",
+"ตัวเลขที่ต้องจำ",
+"f"
+],
+[
+"h/dc/c02",
+"Clarithromycin + statin/colchicine",
+"<b>rhabdomyolysis</b> · พิษถึงตาย",
+"ยาตีกันอันตราย",
+"d"
+],
+[
+"h/dc/c16",
+"Oxaliplatin",
+"ชาเมื่อ<b>เย็น</b> · D5W",
+"ทำลาย DNA",
+"n"
+],
+[
+"h/dc/c16",
+"Vincristine",
+"<b>neuropathy</b> ท้องผูก · ≤ 2 mg",
+"Anthracycline และ microtubule",
+"n"
+],
+[
+"h/dc/c16",
+"Etoposide",
+"topo <b>II</b> · หยด ≥ 30–60 นาที",
+"Topoisomerase และ antimetabolite",
+"n"
+],
+[
+"h/dc/c16",
+"Irinotecan",
+"topo <b>I</b> · UGT1A1*28",
+"Topoisomerase และ antimetabolite",
+"n"
+],
+[
+"h/dc/c16",
+"Imatinib",
+"<b>BCR-ABL</b> · กินพร้อมอาหาร",
+"HD-MTX และยาเป้าหมาย",
+"n"
+],
+[
+"h/dc/c16",
+"Trastuzumab",
+"<b>HER2</b> · LVEF ทุก 3 เดือน",
+"HD-MTX และยาเป้าหมาย",
+"n"
+],
+[
+"h/x/ph07",
+"i สองตัว",
+"<b>Amide</b> · ชื่อยา · lidocaine, bupivacaine · ester แพ้ง่ายกว่า",
+"ยาชาเฉพาะที่",
+"c"
+],
+[
+"h/x/ph07",
+"สูดดม",
+"sevoflurane, desflurane, N₂O · <b>MAC ต่ำ = แรง</b> · blood:gas ต่ำ = หลับเร็วตื่นเร็ว",
+"พิษและยาสูดดม",
+"n"
+],
+[
+"h/x/ph07",
+"IV",
+"propofol (BP ตก) · ketamine (NMDA, BP เพิ่ม, ขยายหลอดลม) · etomidate (หัวใจนิ่ง กด adrenal) · midazolam",
+"ยาสลบ IV และคลายกล้ามเนื้อ",
+"n"
+],
+[
+"h/x/ph08",
+"Biologic",
+"<b>infliximab, adalimumab, etanercept</b> (TNF-α) ตรวจ TB ก่อน · tocilizumab (IL-6R) · omalizumab (IgE) · dupilumab (IL-4Rα)",
+"ยากดภูมิและ biologic",
+"n"
+],
+[
+"h/x/bt01",
+"Cell พืช",
+"<b>Cell wall · plastid · vacuole</b> · สามอย่างที่ cell สัตว์ไม่มี",
+"Cell พืชและเนื้อเยื่อพื้น",
+"c"
+],
+[
+"h/x/bt02",
+"S / (S + E) × 100",
+"<b>Stomatal index</b> · คำนวณ · S คือ stomata E คือ epidermal cell",
+"ค่าตัวเลขของใบ",
+"c"
+],
+[
+"h/x/bt03",
+"ดอก",
+"<b>Calyx · corolla · stamen · carpel</b> · 4 วง จากนอกเข้าใน",
+"ดอกและการปฏิสนธิ",
+"c"
+],
+[
+"h/x/bt05",
+"Ornithine",
+"<b>เป็น → Tropane · nicotine</b> · atropine, cocaine",
+"Alkaloid มาจาก amino acid",
+"m"
+],
+[
+"h/x/bt05",
+"Tyrosine",
+"<b>เป็น → Morphine · colchicine</b> · วงเบนซีนจาก tyrosine",
+"Alkaloid มาจาก amino acid",
+"m"
+],
+[
+"h/x/bt05",
+"Tryptophan",
+"<b>เป็น → Indole · quinine</b> · vincristine, reserpine",
+"Alkaloid มาจาก amino acid",
+"m"
+],
+[
+"h/x/bt06",
+"Saponin",
+"<b>ลดแรงตึงผิว → ฟอง · hemolysis</b> · licorice, ginseng",
+"Saponin และตัวอื่น",
+"m"
+],
+[
+"h/x/bt07",
+"Flavonoid",
+"<b>C6–C3–C6</b> · โครง · rutin, quercetin, hesperidin",
+"Flavonoid",
+"c"
+],
+[
+"h/x/bt08",
+"Tropane",
+"atropine, scopolamine, cocaine · Vitali-Morin ม่วง",
+"ลักษณะ test และ tropane",
+"n"
+],
+[
+"h/x/bt09",
+"C10",
+"<b>Menthol · limonene</b> · mono · ระเหยง่ายที่สุด",
+"ขนาดของ terpenoid และการเตรียม",
+"c"
+],
+[
+"h/x/bt09",
+"C15",
+"<b>Artemisinin</b> · sesqui · C20 คือ andrographolide, paclitaxel",
+"ขนาดของ terpenoid และการเตรียม",
+"c"
+],
+[
+"h/x/bt09",
+"Resin + น้ำมัน",
+"<b>Oleoresin</b> · พริก ขิง",
+"Resin",
+"c"
+],
+[
+"h/x/bt09",
+"Resin + น้ำมัน + gum",
+"<b>Oleo-gum-resin</b> · มดยอบ",
+"Resin",
+"c"
+],
+[
+"h/x/bt09",
+"Balsam",
+"<b>Benzoic / cinnamic acid</b> · กำยาน",
+"Resin",
+"c"
+],
+[
+"h/x/bt12",
+"Gila monster",
+"<b>น้ำลาย → Exenatide</b> · GLP-1 agonist",
+"จากเชื้อและสัตว์",
+"m"
+],
+[
+"h/x/bt11",
+"ฟ้าทะลายโจร",
+"andrographolide · หวัด เจ็บคอ ท้องเสียไม่ติดเชื้อ · ห้ามในหญิงตั้งครรภ์และให้นมบุตร · ระวังกับ warfarin และยาลดความดัน",
+"ฟ้าทะลายโจร ขมิ้น ขิง",
+"n"
+],
+[
+"h/x/bt11",
+"ขมิ้นชัน",
+"curcuminoid · ท้องอืด จุกเสียด · ห้ามในท่อน้ำดีอุดตัน",
+"ฟ้าทะลายโจร ขมิ้น ขิง",
+"n"
+],
+[
+"h/x/bt11",
+"ขิง",
+"gingerol · คลื่นไส้อาเจียน เมารถ",
+"ฟ้าทะลายโจร ขมิ้น ขิง",
+"n"
+],
+[
+"h/x/bt11",
+"มะขามแขก, ชุมเห็ดเทศ",
+"anthraquinone · ท้องผูก ใช้สั้นๆ",
+"ยาระบายและยาทา",
+"n"
+],
+[
+"h/x/an02",
+"H₂SO₄ 1 M",
+"<b>2 N</b> · กรดเบส · ให้ H⁺ 2 ตัว",
+"Normality",
+"c"
+],
+[
+"h/x/an02",
+"KMnO₄ 1 M",
+"<b>5 N</b> · ในกรด · Mn⁷⁺ รับ 5 e⁻ เป็น Mn²⁺",
+"Normality",
+"c"
+],
+[
+"h/x/an03",
+"Perchloric acid",
+"<b>ใน glacial acetic acid → ด่างอ่อน · alkaloid</b> · indicator crystal violet",
+"Nonaqueous และ back titration",
+"m"
+],
+[
+"h/x/an04",
+"Sulfonamide",
+"<b>Primary aromatic amine</b> · จึงใช้วิธีนี้ได้",
+"Diazotization",
+"c"
+],
+[
+"h/x/an14",
+"Condition",
+"<b>เตรียม sorbent → Load</b> · SPE",
+"สกัดหลายครั้งและ SPE",
+"m"
+],
+[
+"h/x/an13",
+"Reference: SCE",
+"(Hg₂Cl₂) · <b>Ag/AgCl</b> · มาตรฐาน <b>SHE = 0 V</b>",
+"หลัก potentiometry",
+"n"
+],
+[
+"h/x/an13",
+"SHE",
+"<b>0 V</b> · มาตรฐาน · SCE และ Ag/AgCl ใช้จริง",
+"หลัก potentiometry",
+"c"
+],
+[
+"h/x/an13",
+"1 pH",
+"<b>59.16 mV</b> · ที่ 25 °C · calibrate อย่างน้อย 2 จุด",
+"Glass electrode และ Nernst",
+"c"
+],
+[
+"h/x/an05",
+"Limit test",
+"chloride + AgNO₃ ขุ่น · sulfate + BaCl₂ ขุ่น · iron + thioglycolic acid ม่วง · heavy metal + sulfide น้ำตาล · arsenic Gutzeit",
+"Limit test และการทดสอบเม็ดยา",
+"n"
+],
+[
+"h/x/an05",
+"Class 1",
+"<b>Benzene</b> · หลีกเลี่ยง · ก่อมะเร็ง",
+"ตัวทำละลายตกค้าง",
+"c"
+],
+[
+"h/x/an05",
+"Class 3",
+"<b>Ethanol · acetone</b> · พิษต่ำ · ตรวจด้วย headspace GC",
+"ตัวทำละลายตกค้าง",
+"c"
+],
+[
+"h/x/an06",
+"แสง",
+"<b>π→π*, n→π* → Electron ขึ้นระดับ</b> · UV 200–400 nm",
+"Beer–Lambert",
+"m"
+],
+[
+"h/x/an06",
+"Auxochrome",
+"<b>OH, NH₂ → Red shift</b> · bathochromic · blue shift คือ hypsochromic",
+"Chromophore และการเบี่ยงเบน",
+"m"
+],
+[
+"h/x/an06",
+"Deuterium",
+"<b>UV</b> · lamp · tungsten ใช้ visible",
+"Lamp และ cuvette",
+"c"
+],
+[
+"h/x/an07",
+"Ester",
+"<b>1735</b> · C=O · aldehyde 1725 · ketone 1715",
+"C=O คือยอดหลัก",
+"c"
+],
+[
+"h/x/an08",
+"Shift",
+"<b>สิ่งแวดล้อม</b> · aromatic 6.5–8, aldehyde 9–10",
+"อ่าน ¹H-NMR",
+"c"
+],
+[
+"h/x/an08",
+"D₂O",
+"<b>ทำให้หาย ยอด OH · NH</b> · H แลกกับ D",
+"D₂O และ mass spec",
+"d"
+],
+[
+"h/x/an09",
+"α / (l · c)",
+"<b>[α]</b> · คำนวณ · l เป็น dm, c เป็น g/mL",
+"Polarimetry",
+"c"
+],
+[
+"h/x/an10",
+"A",
+"<b>Eddy diffusion</b> · เทอม · อนุภาคเล็กช่วยลด",
+"van Deemter",
+"c"
+],
+[
+"h/x/an12",
+"(tR − t₀) / t₀",
+"<b>k</b> · ค้างนานแค่ไหน · ดีที่ 1–10",
+"k, N, Rs",
+"c"
+],
+[
+"h/x/an12",
+"ELSD",
+"สารไม่ดูด UV · <b>MS</b>",
+"pH และ detector",
+"n"
+],
+[
+"h/x/an01",
+"%Recovery",
+"<b>Accuracy</b> · วัดด้วย · ใกล้ค่าจริง",
+"Accuracy กับ precision",
+"c"
+],
+[
+"h/x/an01",
+"%RSD",
+"<b>Precision</b> · วัดด้วย · SD / mean × 100",
+"Accuracy กับ precision",
+"c"
+],
+[
+"h/x/an01",
+"3.3σ / S",
+"<b>LOD</b> · ตรวจพบ · 10σ/S คือ LOQ",
+"ICH Q2",
+"c"
+],
+[
+"h/x/an15",
+"Confidence interval",
+"mean ± t·s/√n · n มาก ช่วงแคบ",
+"เลือก test",
+"n"
+],
+[
+"h/x/an15",
+"Type I",
+"<b>บอกว่าต่างทั้งที่ไม่ต่าง</b> · α · p < 0.05 ปฏิเสธ H₀",
+"Error และ normal curve",
+"c"
+],
+[
+"h/x/an15",
+"Gap / range",
+"<b>Q</b> · คำนวณ · มากกว่าตารางจึงตัดทิ้ง",
+"Q-test และ control chart",
+"c"
+],
+[
+"h/x/an15",
+"±2 SD",
+"<b>Warning</b> · control chart · ±3 SD = action",
+"Q-test และ control chart",
+"c"
+],
+[
+"h/x/an16",
+"photolysis",
+"(nifedipine) · <b>racemization</b>",
+"ICH และทางสลาย",
+"n"
+],
+[
+"h/x/an16",
+"Ester · amide",
+"<b>โดนน้ำ → Hydrolysis</b> · aspirin, penicillin",
+"ICH และทางสลาย",
+"m"
+]
+]

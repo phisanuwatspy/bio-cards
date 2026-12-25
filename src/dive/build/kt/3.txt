@@ -1,0 +1,13 @@
+Short vs Long onset ⭐#21|short: เปิด channel|Short: เปิด channel เช่น muscle หดตัว|Long: gene transcription
+ใน vs นอก cell|ใน: K⁺|ใน cell สูง: K⁺, Prot⁻|นอก cell สูง: Na⁺, Cl⁻
+Hypothalamus|คุม homeostasis: temperature|คุมอุณหภูมิ|คุมความหิวและอิ่ม|คุมการกระหายน้ำ
+Carbohydrate|ต้องย่อยเป็นน้ำตาลเดี่ยว|ต้องย่อยเป็นน้ำตาลเดี่ยวก่อน|Glucose, galactose: เข้าผ่าน SGLT1 พร้อม Na⁺|Fructose: เข้าผ่าน GLUT5|ออกสู่เลือด: ทาง GLUT2
+พา K⁺ เข้า cell|insulin (กระตุ้น|พาเข้า cell: insulin (กระตุ้น Na⁺/K⁺ ATPase), β₂ agonist, alkalosis|พาออก: acidosis, cell แตก
+จำ P|oint and Shoot|#จำว่า Point and Shoot|Point = parasympathetic: แข็งตัว|Shoot = sympathetic: หลั่ง
+CRISPR–Cas9|guide RNA นำ|CRISPR–Cas9: guide RNA นำ Cas9 ไปตัด DNA|ยา recombinant: insulin, EPO, GH|Protein ที่ต้องเติมน้ำตาล: ใช้ CHO cell ไม่ใช้ E. coli
+M. tuberculosis|acid-fast, โตช้า|ลักษณะ: acid-fast, โตช้า, มี cord factor|ยา RIPE: rifampicin, isoniazid, pyrazinamide, ethambutol
+Hepatitis B|DNA virus: HBsAg|ชนิด: DNA virus|HBsAg: กำลังติดเชื้อ|Anti-HBs: มีภูมิ|HBeAg: แพร่เชื้อมาก|Anti-HBc: เคยติดเชื้อจริง|ต่างจาก Hepatitis A, E ที่ติดทางกิน
+corm|เผือก|ตัวอย่าง corm: เผือก|อย่าสับสนกับรากสะสมอาหาร: มันเทศ, มันสำปะหลัง, หัวไชเท้า
+Flavonoid|โครง C6–C3–C6: rutin|โครงสร้าง: C6–C3–C6|ตัวอย่าง: rutin, quercetin, hesperidin, silymarin (milk thistle บำรุงตับ)|ทดสอบ: Shinoda ได้สีชมพูแดง
+Ksp|ผลคูณความเข้มข้น ion|คือ: ผลคูณความเข้มข้น ion ตอนอิ่มตัว|เกลือ AB: s = √Ksp|เกลือ AB₂: Ksp = 4s³
+DSC|วัดความร้อนเข้าออก|วัด: ความร้อนเข้าและออก|Melting: endothermic|Crystallization: exothermic

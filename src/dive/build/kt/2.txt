@@ -1,0 +1,218 @@
+341|สูตร: HR × SV|ตอนพัก: ราว 5 L/min
+342|สูตร: EDV − ESV|ค่าปกติ: ราว 70 mL
+343|สูตร: SV ÷ EDV|ค่าปกติ: ราว 55–70%
+344|EF: ≤ 40%|ปัญหา: บีบอ่อน
+345|EF: ≥ 50%|ปัญหา: คลายไม่ดี ผนังแข็ง
+346|เกิดจาก: เลือดเติมเร็วใส่ ventricle ที่โต|ผู้ใหญ่: นึกถึง heart failure|เด็ก: พบได้ปกติ
+347|ปัญหา: ลิ้นควรเปิดแต่ตีบ|เสียง murmur ร้าวไป: คอ|อาการ: syncope, angina, dyspnea
+348|ปัญหา: ลิ้นควรเปิดแต่ตีบ|สาเหตุหลัก: rheumatic fever|เสียง: opening snap
+349|สูตร: DBP + (SBP − DBP) ÷ 3|ตัวอย่าง: 120/80 → 93 mmHg
+350|สูตร: SBP − DBP|ค่าปกติ: ราว 40 mmHg
+351|ปัญหา: มีของขวางเลือด|สาเหตุ: tamponade, PE, tension pneumothorax
+352|ปัญหา: หลอดเลือดขยาย TPR ลด|ชนิด: septic, anaphylactic, neurogenic
+353|เกิดอะไร: HCO₃⁻ ออกจาก RBC แลกกับ Cl⁻ เข้า|เรียกว่า: chloride shift
+354|ผล: V/Q สูง กลายเป็น dead space|ตัวอย่าง: pulmonary embolism
+355|สร้าง: albumin, clotting factor|เปลี่ยน: NH₃ เป็น urea
+356|ค่าปกติ: ราว 125 mL/min|คิดเป็น: 180 L/วัน
+357|ชั้นถัดไป: podocyte|มี: slit diaphragm
+358|กลุ่มโรค: nephritic syndrome|ในปัสสาวะ: hematuria, RBC cast|อาการ: ความดันสูง ปัสสาวะน้อย
+359|ใช้หา: CO₂ ที่ควรเป็น|ชื่อสูตร: Winter's formula|ใช้เช็กว่าปอดช่วยชดเชยพอไหม
+360|ใช้หา: anion gap|ค่าปกติ: 8–12
+361|หลั่งจาก: hypothalamus|สั่งให้หลั่ง: LH, FSH
+362|หลั่ง: inhibin, ABP|ABP: จับ testosterone ไว้ในท่อ
+363|หน้าที่: สร้างน้ำนม|วิธีจำ: Prolactin = produce
+364|เกิดที่: cytoplasm|ไม่ใช้ O₂|ผล: glucose → 2 pyruvate
+365|เกิดที่: matrix|ได้: CO₂ + NADH
+366|เกิดที่: matrix|เริ่มจาก: acetyl-CoA + oxaloacetate → citrate
+367|ATP: ใช้ 2 ได้ 4 สุทธิ 2|NADH: ได้ 2
+368|คิดต่อ 1 glucose|ได้: 2 NADH, 2 CO₂
+369|ต่อ 1 รอบ: 3 NADH, 1 FADH₂, 1 GTP, 2 CO₂|1 glucose หมุน 2 รอบ
+370|คิด NADH = 3 ATP, FADH₂ = 2 ATP|ตับ: 38 ATP|กล้ามเนื้อลาย: 36 ATP
+371|คิด NADH = 2.5 ATP, FADH₂ = 1.5 ATP|ตับ: 32 ATP|กล้ามเนื้อลาย: 30 ATP
+372|NAD⁺: จาก vitamin B₃ (niacin)|FAD: จาก vitamin B₂ (riboflavin)
+373|NADH: เข้าที่ Complex I|FADH₂: เข้าที่ Complex II
+374|DNA: deoxyribose, ใช้เบส T|RNA: ribose, ใช้เบส U|น้ำตาลต่างกันที่ C2′
+375|A = T: 2 H-bond|G ≡ C: 3 H-bond
+376|ทิศทาง: antiparallel (สวนทางกัน)|Backbone: เชื่อมด้วย phosphodiester bond
+377|ใช้: phage ติดฉลาก ³²P (DNA) และ ³⁵S (protein)|สรุป: DNA เข้าเซลล์ จึงเป็นสารพันธุกรรม
+378|ใช้: Acetabularia|สรุป: ข้อมูลพันธุกรรมอยู่ใน nucleus
+379|เติมเบสที่: ปลาย 3′|ทิศทางสร้าง: 5′ → 3′|ตรวจแก้ได้ (proofread)
+380|Leading strand: สร้างต่อเนื่อง|Lagging strand: สร้างเป็นท่อน (Okazaki fragment)
+381|เกิดที่: nucleus|Enzyme: RNA polymerase|อ่าน template: 3′ → 5′
+382|Start codon: AUG (Met)|Stop codon: UAA, UAG, UGA
+383|lacZ: β-galactosidase|lacY: permease|lacA: transacetylase
+385|เพศชาย: XY|ตัวกำหนด: gene SRY บน Y chromosome
+386|ใช้ cell: lymphocyte|หยุดที่ metaphase ด้วย: colchicine|ย้อมด้วย: Giemsa|จัดเป็น: 7 กลุ่ม (A–G)
+387|Karyotype: 47,+21|ปัจจัยเสี่ยง: อายุแม่มาก
+388|Patau: +13|Edwards: +18
+389|แบบ: sex-influenced|Bb: ชายล้าน หญิงไม่ล้าน|ยา: finasteride
+391|ยา: primaquine, sulfonamides, chloroquine|อาหาร: ถั่วปากอ้า
+392|ถ่ายทอด: แม่ → ลูกทุกคน|ตัวอย่างโรค: MELAS, MERRF, KSS
+393|ช่วงต้น G1: CDK4/6 + cyclin D|ปลาย G1 เข้า S: CDK2 + cyclin E
+394|ตัวอย่าง: c-myc, bcl-2|ผิดปกติแค่ allele เดียวก็พอให้เกิดมะเร็ง
+396|กินไฟเบอร์|ได้ folic acid พอ|ฉีดวัคซีน HPV
+397|ชนิด: small molecule แบบกิน|เช่น osimertinib, gefitinib
+398|ชนิด: monoclonal antibody แบบฉีด|เช่น trastuzumab (HER2), bevacizumab
+399|ลำดับเบส: TTAGGG ซ้ำ ๆ|สั้นลงทุกครั้งที่แบ่งเซลล์
+400|ตัวอย่าง: quercetin, fisetin|หน้าที่: กำจัดเซลล์ชรา
+401|Chromosome: 46|Chromatid: 46
+402|Chromosome: 46|Chromatid: 92
+403|Binary fission: แบ่งเป็นสอง|Budding: ยีสต์|Sporulation: รา|Fragmentation: ขาดเป็นท่อน
+404|เกิดอะไร: synapsis (homologous chromosome มาจับคู่)|ได้: tetrad (4 chromatid)
+406|วันที่: 14 ของรอบ|ตัวกระตุ้น: LH surge
+407|หลั่ง: progesterone|ถ้าไม่ตั้งครรภ์: สลายเป็น corpus albicans
+411|มี: pseudopeptidoglycan|ไม่มี: peptidoglycan
+412|ย้อมติด: สีม่วงของ crystal violet|บางชนิดสร้าง: endospore
+413|มี: chlorophyll a|สังเคราะห์แสงแล้วปล่อย O₂
+414|มาจาก: เนื้อดิบ สัตว์ปีก ไข่|โตดีที่: 37 °C
+415|เป็น: fecal coliform|ใช้เป็น: ดัชนีสุขลักษณะ
+416|ชนิด cell: eukaryote|ผนัง: chitin|ไม่มี: chloroplast
+417|Zygomycota: Rhizopus|Ascomycota: Candida|Basidiomycota: เห็ด|Deuteromycota: มี conidia
+418|กลุ่ม: Sporozoa|พาหะ: ยุงก้นปล่อง
+419|สร้าง: CO₂ + ethanol|ใช้ทำ: ไวน์ (10–15%)
+420|หลั่งเมื่อ: อิ่ม|สั่งให้เก็บเป็น: glycogen, fat, protein
+421|ใช้กับโรค: autosomal recessive|อุบัติการณ์: เท่ากับ q²
+422|ประกอบด้วย: 30S + 50S|คนใช้ 80S ยาจึงเลือกฆ่าแบคทีเรียได้
+423|จุดแยก: coagulase +|ทำให้เกิด: ฝี, food poisoning เร็ว 1–6 ชม., TSS
+424|โรคจาก toxin: ฝี, food poisoning|พิษถูกสร้างไว้ในอาหารแล้ว จึงอาเจียนเร็วใน 1–6 ชั่วโมง
+425|เหมือนกัน: diplococci, oxidase +|ต่างกัน: meningitidis มี capsule และหมัก maltose ได้
+426|มี: capsule|หมัก maltose ได้ ต่างจาก N. gonorrhoeae
+427|คือ: ผนังไขมันของเชื้อ|ผล: โตช้า เพราะอาหารและยาเข้าได้ช้า|ย้อมแบบ: acid-fast
+428|โรค: syphilis|อาการตามลำดับ: แผลริมแข็งไม่เจ็บ → ผื่นรวมฝ่ามือฝ่าเท้า → gumma|คัดกรอง: VDRL/RPR|ยืนยัน: TPHA/FTA-ABS|ยา: penicillin G
+429|จุดเด่น: เข้า cell ได้|ใช้กับ: Chlamydia, Rickettsia ซึ่ง β-lactam ได้ผลไม่ดี
+430|ชนิด: retrovirus|เกาะที่: CD4 + CCR5/CXCR4|Enzyme: reverse transcriptase, integrase, protease
+431|CMV: ก่อโรคในผู้ภูมิต่ำ|HHV-6: roseola|HHV-8: Kaposi sarcoma
+432|รูปแบบ: รา มี hyphae|พบที่: ในดิน
+433|ค่าที่ตรวจ: TAMC, TYMC|ยากินห้ามมี: E. coli|ยาทาผิวห้ามมี: S. aureus, P. aeruginosa
+434|ห้ามมี: S. aureus, P. aeruginosa|เพราะติดเชื้อที่แผลได้
+435|#แบคทีเรียดื้อยาได้ 3 ทาง|เปลี่ยนเป้า: PBP2a, D-Ala-D-Lac, methylated 23S|ลดการเข้า: porin|ปั๊มออก: efflux
+436|อยู่บน: macrophage|เมื่อถูกกระตุ้นจะหลั่ง: IL-1, IL-6, TNF-α
+437|ทั้ง 3 ทางมาบรรจบที่ C3|Ag–Ab: classical pathway|MBL: lectin pathway|ผิวเชื้อ: alternative pathway
+438|Bruton: ไม่มี B cell|DiGeorge: ไม่มี thymus, Ca²⁺ ต่ำ|SCID: ขาดทั้ง T และ B cell|CGD: ขาด NADPH oxidase|IgA deficiency: พบบ่อยที่สุด
+439|Graves: กระตุ้น TSH receptor|Hashimoto: anti-TPO|MG: anti-AChR|RA: anti-CCP|SLE: anti-dsDNA|T1DM: anti-GAD|Celiac: anti-tTG
+440|จับที่: IL-2 receptor|มักใช้ร่วมกับ: steroid
+441|ตอบสนองครั้งแรก มาก่อน Ig อื่น|รูปร่าง: pentamer
+442|Prodrug: codeine, enalapril, clopidogrel, valacyclovir|ผู้สูงอายุ: phase I ลดลง phase II คงอยู่|จึงเลือก LOT: lorazepam, oxazepam, temazepam
+443|ย่อมาจาก: lorazepam, oxazepam, temazepam|ใช้ในผู้สูงอายุได้ เพราะผ่าน phase II อย่างเดียว
+444|ความเร็ว: มิลลิวินาที (เร็วสุด)|ตัวอย่าง: nAChR, GABA-A
+445|Potentiation: 0+1 > 1|ยาที่เลี่ยงใน pregnancy: isotretinoin, warfarin, valproate, thalidomide, ACEI
+446|Synergism: 1 + 1 > 2|Additive: เท่ากับ 2 พอดี
+447|t½: ~50 h|ระวัง: GI bleeding, SJS
+448|กลไก: μ agonist + SNRI|ระวัง: seizure, serotonin syndrome|Metabolism: CYP2D6
+449|ผู้ใหญ่: 4 g/day|เด็ก: 10–15 mg/kg/ครั้ง
+450|Angiotensin II: ลด|Bradykinin: เพิ่ม
+451|Atenolol: ขับทางไต|Metoprolol: ผ่าน CYP2D6 ที่ตับ
+453|คือ: sacubitril/valsartan|กฎ: เว้นจาก ACEi 36 h
+454|ยาที่ห้าม: verapamil, diltiazem|ห้ามใน: HFrEF
+455|กินระยะยาว: 75–100 mg|ACS: เคี้ยว 150–300 mg
+456|K⁺: > 5|eGFR: < 30
+457|t½: 30–50 h|ขนาด: 5–10 mg
+458|Onset: < 5 นาที|ใช้เป็น: reliever
+459|ชนิด: LAMA วันละครั้ง|ใช้เป็น: ยาหลักใน COPD
+460|กลไก: จับ GR แล้วปิด NF-κB|ใช้เป็น: preventer
+461|เป็น ICS ที่เลือกใน: หญิงตั้งครรภ์|ใช้ใน: MART
+462|เป็น: prodrug|เลือกเมื่อ: ผู้ป่วยใช้ ritonavir
+463|ฤทธิ์ mineralocorticoid: ต่ำ|ใช้แบบ: pulse therapy
+464|กระตุ้น: α₁, β₁, β₂|ใช้เป็น: ยาตัวแรกของ anaphylaxis
+465|กลไก: μ agonist ที่ลำไส้|ไม่เข้าสมอง เพราะ P-gp ปั๊มออก
+466|Metoclopramide: ระวัง EPS|Domperidone: ระวัง QT ยาว
+467|ติดเชื้อ: C. difficile|Electrolyte: Mg²⁺ ต่ำ|กระดูก: หัก
+468|ADR ที่พบบ่อย: ท้องผูก|ระวัง: QT ยาว
+469|เห็นผลใน: 6–12 เดือน|อ่านค่า PSA: ต้องคูณ 2
+470|Sildenafil: เว้น 24 h|Tadalafil: เว้น 48 h
+471|ผ่าตัดต้อกระจก: IFIS|เมื่อลุกยืน: ความดันตก
+472|เพศ: ED, เต้านมโต|ผลเลือด: PSA ลดครึ่งหนึ่ง
+473|ผิวหนัง: SJS|เลือด: Na⁺ ต่ำ, aplastic anemia
+474|ตา: nystagmus|ปาก: เหงือกบวม
+475|สมอง: คิดช้า|ไต: นิ่ว|ตา: angle-closure glaucoma
+476|ใช้กับ: OCD|Interaction: ยับยั้ง CYP1A2
+477|กลไก: ปิด D₂ แรงสุด|ใช้กับ: delirium|ระวัง: EPS มาก
+478|จุดเด่น: EPS น้อยสุด|เลือกใช้ใน: Parkinson's psychosis
+479|กลไก: partial D₂ agonist|ระวัง: akathisia
+480|ยับยั้ง: IMPase, GSK-3β
+481|กลุ่ม: LOT ไม่ผ่าน CYP|ใช้กับ: status epilepticus
+482|ระวัง: ติดง่ายสุด|Metabolism: CYP3A4
+483|จุดเด่น: insulin ตัวเดียวที่ให้ IV|ใช้กับ: DKA, K⁺ สูง
+484|ชนิด: basal ออกฤทธิ์ 24 h|กฎ: ห้ามผสมกับ insulin อื่น
+485|ใช้กับ: variceal bleeding|ระวัง: นิ่วถุงน้ำดี
+486|กลไก: D₂ agonist|ใช้กับ: prolactinoma
+487|eGFR 30–45: ไม่เกิน 1,000 mg/วัน|eGFR < 30: หยุดยา
+488|ใช้นาน: ผิวบาง|ใช้ผิดกับเชื้อรา: tinea incognito
+489|ห้ามเมื่อ: ไมเกรนมี aura, สูบบุหรี่และอายุ ≥ 35 ปี, VTE
+490|หยุดเมื่อ: Hct > 54%|เลี่ยงเมื่อ: ยังต้องการมีบุตร
+491|ต่อครั้ง: 250 µg|รวมไม่เกิน: 2 mg
+492|ห้ามใน: หอบหืด, AV block
+493|1 FTU: ≈ 0.5 g|หน้าและคอ: ใช้ 2.5 FTU
+496|Fluoroquinolone: ตรึง DNA gyrase|Metronidazole: สร้าง radical ทำลาย DNA
+497|ใช้กับ: early syphilis 2.4 MU IM|กฎ: ห้ามให้ IV
+498|ให้: วันละครั้ง|ใช้กับ: meningitis|ห้าม: ให้ร่วมกับ Ca IV ในทารก
+499|ครอบคลุม: Pseudomonas|ระวัง: ไตวายแล้วชัก
+500|เลือกใช้กับ: ESBL|ไม่ครอบคลุม: MRSA
+501|t½: ~68 h|Chlamydia: 1 g ครั้งเดียว
+502|Interaction: ยับยั้ง CYP3A4 แรง|ใช้กับ: H. pylori
+503|ใช้กับ: MRSA ที่ผิวหนัง|ระวัง: C. difficile
+504|ใช้กับ: scrub typhus, leptospirosis|วิธีกิน: น้ำเต็มแก้ว นั่งตัวตรง
+505|ใช้กับ: UTI, typhoid|Interaction: ยับยั้ง CYP1A2
+506|จุดเด่น: respiratory FQ|CAP: 750 mg
+507|ใช้กับ: UTI, PJP, MRSA ที่ผิวหนัง
+508|ขนาด: 5–7 mg/kg วันละครั้ง|Trough: < 1 mg/L
+509|กับ statin: rhabdomyolysis|กับ colchicine: พิษถึงตาย
+510|ADR: ชาเมื่อโดนเย็น|ผสมใน: D5W
+511|ADR: neuropathy, ท้องผูก|ขนาดสูงสุด: 2 mg
+512|ยับยั้ง: topoisomerase II|วิธีให้: หยดนาน ≥ 30–60 นาที
+513|ยับยั้ง: topoisomerase I|ตรวจ gene: UGT1A1*28
+514|เป้า: BCR-ABL|วิธีกิน: พร้อมอาหาร
+515|เป้า: HER2|ติดตาม: LVEF ทุก 3 เดือน
+516|ชื่อยามี i สองตัว: กลุ่ม amide เช่น lidocaine, bupivacaine|ชื่อยามี i ตัวเดียว: กลุ่ม ester แพ้ง่ายกว่า
+517|ตัวยา: sevoflurane, desflurane, N₂O|MAC ต่ำ: ยาแรง|Blood:gas ต่ำ: หลับเร็วตื่นเร็ว
+518|Propofol: BP ตก|Ketamine: ปิด NMDA, BP เพิ่ม, ขยายหลอดลม|Etomidate: หัวใจนิ่ง แต่กด adrenal|Midazolam: เป็น benzodiazepine
+519|Anti-TNF-α: infliximab, adalimumab, etanercept ต้องตรวจ TB ก่อน|Tocilizumab: IL-6R|Omalizumab: IgE|Dupilumab: IL-4Rα
+520|มีเพิ่มจาก cell สัตว์ 3 อย่าง: cell wall, plastid, vacuole ใหญ่
+521|ใช้หา: stomatal index|S: จำนวน stomata|E: จำนวน epidermal cell
+522|4 วง จากนอกเข้าใน|ลำดับ: calyx → corolla → stamen → carpel
+523|ได้ alkaloid กลุ่ม: tropane, nicotine|ตัวอย่าง: atropine, cocaine
+524|ได้: morphine, colchicine|จุดสังเกต: วงเบนซีนมาจาก tyrosine
+525|ได้ alkaloid กลุ่ม: indole, quinine|ตัวอย่าง: vincristine, reserpine
+526|กลไก: ลดแรงตึงผิว|ผล: เกิดฟอง, hemolysis|พบใน: licorice, ginseng
+527|โครงสร้าง: C6–C3–C6|ตัวอย่าง: rutin, quercetin, hesperidin
+528|ตัวอย่าง: atropine, scopolamine, cocaine|ทดสอบ: Vitali-Morin ได้สีม่วง
+529|ชื่อกลุ่ม: monoterpene|ตัวอย่าง: menthol, limonene|จุดเด่น: ระเหยง่ายที่สุด
+530|ชื่อกลุ่ม: sesquiterpene|ตัวอย่าง: artemisinin|เทียบกับ C20: andrographolide, paclitaxel
+531|เรียกว่า: oleoresin|พบใน: พริก ขิง
+532|เรียกว่า: oleo-gum-resin|ตัวอย่าง: มดยอบ
+533|มีกรด: benzoic หรือ cinnamic acid|ตัวอย่าง: กำยาน
+534|ได้ยา: exenatide จากน้ำลาย|กลุ่มยา: GLP-1 agonist
+535|สารสำคัญ: andrographolide|ใช้กับ: หวัด เจ็บคอ ท้องเสียไม่ติดเชื้อ|ห้ามใน: หญิงตั้งครรภ์และให้นมบุตร|ระวังกับ: warfarin, ยาลดความดัน
+536|สารสำคัญ: curcuminoid|ใช้กับ: ท้องอืด จุกเสียด|ห้ามใน: ท่อน้ำดีอุดตัน
+537|สารสำคัญ: gingerol|ใช้กับ: คลื่นไส้อาเจียน เมารถ
+538|สารสำคัญ: anthraquinone|ใช้กับ: ท้องผูก ใช้ระยะสั้น
+539|เท่ากับ: 2 N|เพราะให้ H⁺ 2 ตัว
+540|เท่ากับ: 5 N (ในกรด)|เพราะ Mn⁷⁺ รับ 5 e⁻ เป็น Mn²⁺
+541|ละลายใน: glacial acetic acid|ใช้วัด: ด่างอ่อน เช่น alkaloid|Indicator: crystal violet
+542|มีหมู่: primary aromatic amine|จึงใช้วิธีนี้ได้
+543|เป็นขั้นตอนของ: SPE|หน้าที่: เตรียม sorbent|ขั้นถัดไป: load
+544|#Reference electrode|ใช้จริง: SCE (Hg₂Cl₂), Ag/AgCl|มาตรฐาน: SHE = 0 V
+545|ค่า: 0 V|เป็นขั้วมาตรฐาน ส่วนที่ใช้จริงคือ SCE, Ag/AgCl
+546|ศักย์เปลี่ยน: 59.16 mV ที่ 25 °C|Calibrate: อย่างน้อย 2 จุด
+547|Chloride: AgNO₃ → ขุ่น|Sulfate: BaCl₂ → ขุ่น|Iron: thioglycolic acid → ม่วง|Heavy metal: sulfide → น้ำตาล|Arsenic: Gutzeit test
+548|ตัวอย่าง: benzene|กฎ: หลีกเลี่ยง เพราะก่อมะเร็ง
+549|ตัวอย่าง: ethanol, acetone|ความเป็นพิษ: ต่ำ|ตรวจด้วย: headspace GC
+550|เกิดอะไร: electron ขึ้นระดับ (π→π*, n→π*)|ช่วง UV: 200–400 nm
+551|ตัวอย่างหมู่: OH, NH₂|ผล: red shift (bathochromic)|ตรงข้าม: blue shift (hypsochromic)
+552|Deuterium lamp: ใช้กับ UV|Tungsten lamp: ใช้กับ visible
+553|C=O ของ ester: 1735 cm⁻¹|Aldehyde: 1725 cm⁻¹|Ketone: 1715 cm⁻¹
+554|บอกว่า: H อยู่ในสิ่งแวดล้อมแบบไหน|Aromatic: 6.5–8 ppm|Aldehyde: 9–10 ppm
+555|ผล: ยอด OH และ NH หายไป|เพราะ H แลกกับ D
+556|ใช้หา: specific rotation [α]|หน่วย: l เป็น dm, c เป็น g/mL
+557|คือเทอม: eddy diffusion|วิธีลด: ใช้อนุภาคเล็ก
+558|ใช้หา: k (retention factor)|บอกว่า: สารค้างนานแค่ไหน|ค่าที่ดี: 1–10
+559|ใช้กับ: สารที่ไม่ดูด UV|อีกทางเลือก: MS
+560|วัด: accuracy|แปลว่า: ใกล้ค่าจริงแค่ไหน
+561|วัด: precision|สูตร: SD / mean × 100
+562|ใช้หา: LOD (ตรวจพบ)|เทียบกับ LOQ: 10σ/S
+563|สูตร: mean ± t·s/√n|n มาก ช่วงจะแคบ
+564|คือ: บอกว่าต่าง ทั้งที่จริงไม่ต่าง|สัญลักษณ์: α|p < 0.05: ปฏิเสธ H₀
+565|ใช้หา: Q (Q-test)|ถ้า Q มากกว่าค่าในตาราง: ตัดทิ้ง
+566|±2 SD: warning|±3 SD: action|ใช้ใน: control chart
+567|#ทางสลายตัวอื่นของยา|Photolysis: nifedipine|Racemization
+568|โดนน้ำแล้วเกิด: hydrolysis|ตัวอย่าง: aspirin, penicillin
