@@ -174,11 +174,11 @@ main iframe[hidden]{display:none}
 @media (prefers-reduced-motion:reduce){*{animation-duration:.01ms!important;transition-duration:.01ms!important}}
 .xs{background:var(--surface);border:1px solid var(--line);border-radius:22px;padding:0 18px}.xs summary{cursor:pointer;padding:15px 0;font-weight:600;list-style:none}.xs summary::-webkit-details-marker{display:none}.xs summary::after{content:"▾";float:right;color:var(--muted)}.xs[open] summary::after{content:"▴"}.xsb{display:grid;gap:8px;padding:0 0 14px;font-size:14.5px}.xsb p{margin:0}.xsb ul{margin:0;padding-left:20px;display:grid;gap:3px}.xsb span{color:var(--muted)}
 </style>
-<link rel="stylesheet" href="skin-hub-f2-1.css?v=25122050">
+<link rel="stylesheet" href="skin-hub-f2-1.css?v=25122149">
 </head>
 <body>
 <section id="home" hidden>
-  <header class="hero"><canvas id="fx" aria-hidden="true"></canvas><span class="ver">V.25 ธ.ค. 20:50</span>
+  <header class="hero"><canvas id="fx" aria-hidden="true"></canvas><span class="ver">V.25 ธ.ค. 21:49</span>
     <div class="hin">
       <div class="kick">Biochemistry · Final</div>
       <h1>DNA · Energy · Metabolism · <em>Nutrition</em></h1>
@@ -380,7 +380,7 @@ let cur=null,tab=null,frames={},examLock=false;
 const MODE={};T.forEach(t=>MODE[t.id]={sel:".modebar button[data-mode-go]",m:e=>e.dataset.modeGo});
 const kind=k=>LEARN[k]?"learn":k;
 
-function srcFor(k,t){return k==="learn"?"learn/"+t.id+".html?v=25122050":k==="watch"?"watch.html?v=25122050&lec="+(T.findIndex(x=>x.id===t.id)+1):k==="sim"?"sim.html?v=25122050&c="+t.id:k==="boss"?"boss.html?v=25122050&c="+t.id:"mind.html?v=25122050&c="+t.id;}
+function srcFor(k,t){return k==="learn"?"learn/"+t.id+".html?v=25122149":k==="watch"?"watch.html?v=25122149&lec="+(T.findIndex(x=>x.id===t.id)+1):k==="sim"?"sim.html?v=25122149&c="+t.id:k==="boss"?"boss.html?v=25122149&c="+t.id:"mind.html?v=25122149&c="+t.id;}
 function frame(k){
   if(frames[k])return frames[k];
   const t=byId(cur),f=document.createElement("iframe");

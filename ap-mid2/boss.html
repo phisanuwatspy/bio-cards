@@ -74,12 +74,12 @@ button{font:inherit;color:inherit}
 canvas.cf{position:fixed;inset:0;pointer-events:none;z-index:40}
 @media (prefers-reduced-motion:reduce){*{animation-duration:.01ms!important;transition-duration:.01ms!important}}
 </style>
-<link rel="stylesheet" href="skin-dark-1.css?v=25122050">
+<link rel="stylesheet" href="skin-dark-1.css?v=25122149">
 </head>
 <body>
 <div class="flash" id="flash"></div>
 <div class="wrap">
-  <span class="ver">V.25 ธ.ค. 20:50</span>
+  <span class="ver">V.25 ธ.ค. 21:49</span>
   <div class="arena" id="arena">
     <div class="top"><div class="bn"><small id="bk">BOSS</small><span id="bname"></span></div><div class="hp" aria-label="HP บอส"><i id="hpi"></i><b id="hpb"></b></div></div>
     <div class="stagebox" id="sb"><svg class="boss" id="boss" viewBox="0 0 240 220" aria-hidden="true"></svg></div>
@@ -96,7 +96,7 @@ canvas.cf{position:fixed;inset:0;pointer-events:none;z-index:40}
 (function(){
 "use strict";
 const q=new URLSearchParams(location.search),CID=(q.get("c")||"c10").toLowerCase();
-const CHS={"c10": {"no": "10", "c": "#B0412D", "n": "Autonomic Twin", "t": "สองหัว: หนึ่งสู้ หนึ่งพัก", "b": "hydra", "f": ["c10-1.js?v=25122050"]}, "c11": {"no": "11", "c": "#A3561A", "n": "Reflex Rascal", "t": "เตะก่อนคิด ไวกว่าสมอง", "b": "golem", "f": ["c11-1.js?v=25122050"]}, "c12": {"no": "12", "c": "#7F6410", "n": "Delta Dreamer", "t": "ผีหลับลึกที่ปล่อยคลื่น delta", "b": "ghost", "f": ["c12-1.js?v=25122050"]}, "c13": {"no": "13", "c": "#4E7A2A", "n": "Brodmann Brute", "t": "จำเลขทุก area และจะถามคุณ", "b": "brain", "f": ["c13-1.js?v=25122050"]}, "c14": {"no": "14", "c": "#2E7566", "n": "Limbic Fury", "t": "เปลวอารมณ์ที่ cortex คุมไม่อยู่", "b": "flame", "f": ["c14-1.js?v=25122050"]}, "c15": {"no": "15", "c": "#2B5A9A", "n": "Pain Porcupine", "t": "หนามทุกอันคือ nociceptor", "b": "virus", "f": ["c15-1.js?v=25122050"]}, "c16": {"no": "16", "c": "#6748AE", "n": "Basal Ganglion", "t": "เหยียบเบรกกับคันเร่งพร้อมกัน", "b": "titan", "f": ["c16-1.js?v=25122050"]}, "c17": {"no": "17", "c": "#894587", "n": "Cochlea Coil", "t": "หอยโข่งที่หมุนจนเวียนหัว", "b": "ring", "f": ["c17-1.js?v=25122050"]}, "c18": {"no": "18", "c": "#A83A5E", "n": "Umami Slime", "t": "เมือกครบห้ารส", "b": "drop", "f": ["c18-1.js?v=25122050"]}, "c19": {"no": "19", "c": "#1F6A86", "n": "Retina Watcher", "t": "ดวงตาที่ไม่เคยกะพริบ", "b": "eye", "f": ["c19-1.js?v=25122050"]}},CX=CHS[CID]||CHS["c10"],ACC={[CID]:CX.c};
+const CHS={"c10": {"no": "10", "c": "#B0412D", "n": "Autonomic Twin", "t": "สองหัว: หนึ่งสู้ หนึ่งพัก", "b": "hydra", "f": ["c10-1.js?v=25122149"]}, "c11": {"no": "11", "c": "#A3561A", "n": "Reflex Rascal", "t": "เตะก่อนคิด ไวกว่าสมอง", "b": "golem", "f": ["c11-1.js?v=25122149"]}, "c12": {"no": "12", "c": "#7F6410", "n": "Delta Dreamer", "t": "ผีหลับลึกที่ปล่อยคลื่น delta", "b": "ghost", "f": ["c12-1.js?v=25122149"]}, "c13": {"no": "13", "c": "#4E7A2A", "n": "Brodmann Brute", "t": "จำเลขทุก area และจะถามคุณ", "b": "brain", "f": ["c13-1.js?v=25122149"]}, "c14": {"no": "14", "c": "#2E7566", "n": "Limbic Fury", "t": "เปลวอารมณ์ที่ cortex คุมไม่อยู่", "b": "flame", "f": ["c14-1.js?v=25122149"]}, "c15": {"no": "15", "c": "#2B5A9A", "n": "Pain Porcupine", "t": "หนามทุกอันคือ nociceptor", "b": "virus", "f": ["c15-1.js?v=25122149"]}, "c16": {"no": "16", "c": "#6748AE", "n": "Basal Ganglion", "t": "เหยียบเบรกกับคันเร่งพร้อมกัน", "b": "titan", "f": ["c16-1.js?v=25122149"]}, "c17": {"no": "17", "c": "#894587", "n": "Cochlea Coil", "t": "หอยโข่งที่หมุนจนเวียนหัว", "b": "ring", "f": ["c17-1.js?v=25122149"]}, "c18": {"no": "18", "c": "#A83A5E", "n": "Umami Slime", "t": "เมือกครบห้ารส", "b": "drop", "f": ["c18-1.js?v=25122149"]}, "c19": {"no": "19", "c": "#1F6A86", "n": "Retina Watcher", "t": "ดวงตาที่ไม่เคยกะพริบ", "b": "eye", "f": ["c19-1.js?v=25122149"]}},CX=CHS[CID]||CHS["c10"],ACC={[CID]:CX.c};
 document.documentElement.style.setProperty("--a",ACC[CID]||"#9A5B12");
 const $=id=>document.getElementById(id);
 const LS={get(k,d){try{const v=localStorage.getItem(k);return v==null?d:JSON.parse(v)}catch(e){return d}},set(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}}};

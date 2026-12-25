@@ -103,7 +103,7 @@ button{font:inherit;color:inherit}
 }
 @media (prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}}
 </style>
-<link rel="stylesheet" href="skin-page-1.css?v=25122050">
+<link rel="stylesheet" href="skin-page-1.css?v=25122149">
 </head>
 <body>
 <div class="wrap" id="app">
@@ -134,14 +134,14 @@ let cid=(q.get("c")||"s01").toLowerCase();if(!CHS[cid])cid="s01";
 const ch=CHS[cid],SC=COG[cid]||[];
 document.documentElement.style.setProperty("--a",ch[2]);
 const $=id=>document.getElementById(id),app=$("app"),body=$("body");
-let si=Math.min(+(ls.get("cog-"+cid+"-s")||0),SC.length-1)||0;
+let si=Math.min(+(ls.get("bc-cog-"+cid+"-s")||0),SC.length-1)||0;
 let blank=ls.get("cog-blank")==="1",weakOnly=false,walk=-1;
-const rkey=()=>"cog-"+cid+"-"+si+"-r";
+const rkey=()=>"bc-cog-"+cid+"-"+si+"-r";
 let R={};function loadR(){try{R=JSON.parse(ls.get(rkey())||"{}")}catch(e){R={}}}function saveR(){ls.set(rkey(),JSON.stringify(R));}
 
 function chips(){
   $("chips").innerHTML=SC.map((s,i)=>'<button type="button" class="chip" role="tab" aria-selected="'+(i===si)+'" data-i="'+i+'">'+esc(s.n)+'<span class="tg">'+TECH[s.t][0]+'</span></button>').join("");
-  $("chips").querySelectorAll(".chip").forEach(b=>b.onclick=()=>{si=+b.dataset.i;ls.set("cog-"+cid+"-s",si);weakOnly=false;walk=-1;render();});
+  $("chips").querySelectorAll(".chip").forEach(b=>b.onclick=()=>{si=+b.dataset.i;ls.set("bc-cog-"+cid+"-s",si);weakOnly=false;walk=-1;render();});
 }
 function ph(cue){return '<div class="ph" aria-hidden="true">'+ico("eye").replace('class="ic"','class="ic" style="width:18px;height:18px"')+(cue?esc(cue):"แตะเพื่อเปิด")+'</div>';}
 function rate(){return '<div class="rate"><button type="button" class="y" aria-pressed="false">✓ จำได้</button><button type="button" class="n" aria-pressed="false">✗ ยังไม่ได้</button></div>';}

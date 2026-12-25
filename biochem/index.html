@@ -173,11 +173,11 @@ main iframe[hidden]{display:none}
 @media (prefers-reduced-motion:reduce){*{animation-duration:.01ms!important;transition-duration:.01ms!important}}
 
 </style>
-<link rel="stylesheet" href="skin-hub-f2-1.css?v=25122050">
+<link rel="stylesheet" href="skin-hub-f2-1.css?v=25122149">
 </head>
 <body>
 <section id="home" hidden>
-  <header class="hero"><canvas id="fx" aria-hidden="true"></canvas><span class="ver">V.25 ธ.ค. 20:50</span>
+  <header class="hero"><canvas id="fx" aria-hidden="true"></canvas><span class="ver">V.25 ธ.ค. 21:49</span>
     <div class="hin">
       <div class="kick">Biochemistry · 1–5</div>
       <h1>Sugar · Fat · Protein · <em>Enzyme</em></h1>
@@ -213,6 +213,7 @@ main iframe[hidden]{display:none}
 </section>
 <div class="toast" id="toast" hidden></div>
 
+<script src="score-1.js"></script>
 <script>
 (function(){
 "use strict";
@@ -237,7 +238,7 @@ const LEARN={lab:1,tutor:1,exam:1};
 const $=id=>document.getElementById(id);
 const ls={get(k){try{return localStorage.getItem(k)}catch(e){return null}},set(k,v){try{localStorage.setItem(k,v)}catch(e){}}};
 const J=(k,d)=>{try{const v=ls.get(k);return v==null?d:JSON.parse(v)}catch(e){return d}};
-(function(){if(ls.get("bcg-mig"))return;const cp=(a,b)=>{const v=ls.get(a);if(v!=null&&ls.get(b)==null)ls.set(b,v)};T.forEach(t=>{cp("app-tab-"+t.id,"bc-tab-"+t.id);cp("app-seen-"+t.id,"bc-seen-"+t.id);cp("xk-"+t.id+"-hist","xk-bc"+t.id.slice(1)+"-hist");});cp("app-last","bc-last");cp("ap-map-sub","bc-map-sub");ls.set("bcg-mig","1");})();
+(function(){if(ls.get("bcg-mig"))return;const cp=(a,b)=>{const v=ls.get(a);if(v!=null&&ls.get(b)==null)ls.set(b,v)};if(!window.SCORE_CLASH){T.forEach(t=>{cp("app-tab-"+t.id,"bc-tab-"+t.id);cp("app-seen-"+t.id,"bc-seen-"+t.id);cp("xk-"+t.id+"-hist","xk-bc"+t.id.slice(1)+"-hist");});cp("app-last","bc-last");}cp("ap-map-sub","bc-map-sub");ls.set("bcg-mig","1");})();
 const byId=id=>T.find(t=>t.id===id);
 const lastTab=id=>{let m=ls.get("bc-tab-"+id);if(m==="mind")m="map";return TABS.some(t=>t[0]===m)?m:"watch"};
 const hist=id=>J("xk-"+"bc"+id.slice(1)+"-hist",[]);
@@ -367,7 +368,7 @@ let cur=null,tab=null,frames={},examLock=false;
 const MODE={};T.forEach(t=>MODE[t.id]={sel:".modebar button[data-mode-go]",m:e=>e.dataset.modeGo});
 const kind=k=>LEARN[k]?"learn":k;
 
-function srcFor(k,t){return k==="learn"?"learn/"+t.id+".html?v=25122050":k==="watch"?"watch.html?v=25122050&lec="+t.lec:k==="sim"?"sim.html?v=25122050&c="+t.id:k==="boss"?"boss.html?v=25122050&c="+t.id:"maptab.html?v=25122050&c="+t.id+"&lec="+t.lec;}
+function srcFor(k,t){return k==="learn"?"learn/"+t.id+".html?v=25122149":k==="watch"?"watch.html?v=25122149&lec="+t.lec:k==="sim"?"sim.html?v=25122149&c="+t.id:k==="boss"?"boss.html?v=25122149&c="+t.id:"maptab.html?v=25122149&c="+t.id+"&lec="+t.lec;}
 function frame(k){
   if(frames[k])return frames[k];
   const t=byId(cur),f=document.createElement("iframe");

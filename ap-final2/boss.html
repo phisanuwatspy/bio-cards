@@ -74,12 +74,12 @@ button{font:inherit;color:inherit}
 canvas.cf{position:fixed;inset:0;pointer-events:none;z-index:40}
 @media (prefers-reduced-motion:reduce){*{animation-duration:.01ms!important;transition-duration:.01ms!important}}
 </style>
-<link rel="stylesheet" href="skin-dark-1.css?v=25122050">
+<link rel="stylesheet" href="skin-dark-1.css?v=25122149">
 </head>
 <body>
 <div class="flash" id="flash"></div>
 <div class="wrap">
-  <span class="ver">V.25 ธ.ค. 20:50</span>
+  <span class="ver">V.25 ธ.ค. 21:49</span>
   <div class="arena" id="arena">
     <div class="top"><div class="bn"><small id="bk">BOSS</small><span id="bname"></span></div><div class="hp" aria-label="HP บอส"><i id="hpi"></i><b id="hpb"></b></div></div>
     <div class="stagebox" id="sb"><svg class="boss" id="boss" viewBox="0 0 240 220" aria-hidden="true"></svg></div>
@@ -109,7 +109,7 @@ const BOSS={
 const B=BOSS[CID]||BOSS.c26;
 const face=`<g><ellipse cx="92" cy="105" rx="17" ry="20" fill="#fff" stroke="#141a36" stroke-width="4"/><ellipse cx="148" cy="105" rx="17" ry="20" fill="#fff" stroke="#141a36" stroke-width="4"/><circle id="p1" cx="96" cy="110" r="8" fill="#141a36"/><circle id="p2" cx="152" cy="110" r="8" fill="#141a36"/><path d="M76 82 L106 92M164 82 L134 92" stroke="#141a36" stroke-width="6" stroke-linecap="round"/><path id="mouth" d="M95 150 Q120 135 145 150" stroke="#141a36" stroke-width="6" fill="none" stroke-linecap="round"/></g>`;
 $("boss").innerHTML=B.svg+face;$("bname").textContent=B.n;$("bk").textContent="BOSS · บท "+CID.slice(1);
-const s=document.createElement("script");s.src=CID+"-1.js?v=25122050";s.onload=init;s.onerror=()=>{$("intro").innerHTML="<h2>โหลดข้อสอบไม่สำเร็จ</h2><p>ลองเปิดใหม่อีกครั้ง</p>";};document.body.appendChild(s);
+const s=document.createElement("script");s.src=CID+"-1.js?v=25122149";s.onload=init;s.onerror=()=>{$("intro").innerHTML="<h2>โหลดข้อสอบไม่สำเร็จ</h2><p>ลองเปิดใหม่อีกครั้ง</p>";};document.body.appendChild(s);
 const N=12,TL=20,MAXHP=N*14;
 let Qs=[],qi=0,hp=MAXHP,hearts=3,combo=0,best=0,right=0,timer=0,left=TL,answered=false,miss=[],t0=0;
 const shuffle=a=>{a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]];}return a;};

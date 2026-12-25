@@ -173,11 +173,11 @@ main iframe[hidden]{display:none}
 @media (prefers-reduced-motion:reduce){*{animation-duration:.01ms!important;transition-duration:.01ms!important}}
 #docOv{position:fixed;inset:0;z-index:55;background:var(--bg)}#docOv iframe{border:0;width:100%;height:100%;display:block}
 </style>
-<link rel="stylesheet" href="skin-hub-f2-1.css?v=25122050">
+<link rel="stylesheet" href="skin-hub-f2-1.css?v=25122149">
 </head>
 <body>
 <section id="home" hidden>
-  <header class="hero"><canvas id="fx" aria-hidden="true"></canvas><span class="ver">V.25 ธ.ค. 20:50</span>
+  <header class="hero"><canvas id="fx" aria-hidden="true"></canvas><span class="ver">V.25 ธ.ค. 21:49</span>
     <div class="hin">
       <div class="kick">Organic Chemistry · 01–07</div>
       <h1>Bond · Reaction · <em>Benzene</em></h1>
@@ -213,6 +213,7 @@ main iframe[hidden]{display:none}
 <div class="toast" id="toast" hidden></div>
 <div id="docOv" hidden><iframe id="docFr" title="เอกสาร"></iframe></div>
 
+<script src="score-1.js"></script>
 <script>
 (function(){
 "use strict";
@@ -241,10 +242,10 @@ const $=id=>document.getElementById(id);
 const ls={get(k){try{return localStorage.getItem(k)}catch(e){return null}},set(k,v){try{localStorage.setItem(k,v)}catch(e){}}};
 const J=(k,d)=>{try{const v=ls.get(k);return v==null?d:JSON.parse(v)}catch(e){return d}};
 const byId=id=>T.find(t=>t.id===id);
-const lastTab=id=>{let m=ls.get("app-tab-"+id);if(m==="mind")m="map";return TABS.some(t=>t[0]===m)?m:"watch"};
-const hist=id=>J("xk-"+id+"-hist",[]);
+const lastTab=id=>{let m=ls.get("ocg-tab-"+id);if(m==="mind")m="map";return TABS.some(t=>t[0]===m)?m:"watch"};
+const hist=id=>J("xk-oc-"+id+"-hist",[]);
 const best=id=>{const h=hist(id);return h.length?Math.max(...h.map(x=>x.p)):null};
-const seen=id=>J("app-seen-"+id,{});
+const seen=id=>J("ocg-seen-"+id,{});
 const ico=k=>'<svg class="i" viewBox="0 0 24 24" aria-hidden="true">'+IC[k]+'</svg>';
 const home=$("home"),study=$("study"),stage=$("stage"),loading=$("loading"),chapBtn=$("chapBtn"),menu=$("menu"),scrim=$("scrim"),tabsEl=$("tabs"),ind=$("ind");
 let tt=0;function toast(m){const e=$("toast");e.textContent=m;e.hidden=false;clearTimeout(tt);tt=setTimeout(()=>e.hidden=true,2400);}
@@ -319,7 +320,7 @@ function renderHome(){
   {const dc=document.createElement("button");dc.type="button";dc.className="card map";dc.style.setProperty("--k",T.length+1);
   dc.innerHTML='<div class="top"><span class="no" style="--c:var(--brand)"><svg class="i" viewBox="0 0 24 24"><path d="M6 3.5h8l4 4v13H6z"/><path d="M14 3.5v4h4M9 12h6M9 15.5h6"/></svg></span><span class="emo" aria-hidden="true">📄</span></div><div><b class="t">เอกสาร 9 ไฟล์</b><span class="th">อ่าน PDF · ดาวน์โหลดได้</span></div>';
   dc.onclick=()=>window.__doc();tilt(dc);g.appendChild(dc);}
-  let last=null;try{last=JSON.parse(ls.get("app-last")||"null")}catch(e){}
+  let last=null;try{last=JSON.parse(ls.get("ocg-last")||"null")}catch(e){}
   const r=$("resume");
   if(last&&byId(last.id)){
     const t=byId(last.id),tb=TABS.find(x=>x[0]===last.tab)||TABS[0];
@@ -372,7 +373,7 @@ let cur=null,tab=null,frames={},examLock=false;
 const MODE={};T.forEach(t=>MODE[t.id]={sel:".modebar button[data-mode-go]",m:e=>e.dataset.modeGo});
 const kind=k=>LEARN[k]?"learn":k;
 
-function srcFor(k,t){return k==="learn"?"learn/"+t.id+".html?v=25122050":k==="watch"?"watch.html?v=25122050&lec="+t.lec:k==="sim"?"sim.html?v=25122050&c="+t.id:k==="boss"?"boss.html?v=25122050&c="+t.id:"maptab.html?v=25122050&c="+t.id+"&lec="+t.lec;}
+function srcFor(k,t){return k==="learn"?"learn/"+t.id+".html?v=25122149":k==="watch"?"watch.html?v=25122149&lec="+t.lec:k==="sim"?"sim.html?v=25122149&c="+t.id:k==="boss"?"boss.html?v=25122149&c="+t.id:"maptab.html?v=25122149&c="+t.id+"&lec="+t.lec;}
 function frame(k){
   if(frames[k])return frames[k];
   const t=byId(cur),f=document.createElement("iframe");
@@ -406,8 +407,8 @@ function sync(){
   if(was&&!examLock)renderGame();
 }
 function remember(){
-  ls.set("app-tab-"+cur,tab);ls.set("app-last",JSON.stringify({id:cur,tab}));
-  const s=seen(cur);if(!s[tab]){s[tab]=1;ls.set("app-seen-"+cur,JSON.stringify(s));}
+  ls.set("ocg-tab-"+cur,tab);ls.set("ocg-last",JSON.stringify({id:cur,tab}));
+  const s=seen(cur);if(!s[tab]){s[tab]=1;ls.set("ocg-seen-"+cur,JSON.stringify(s));}
   const want="#"+cur+"-"+tab;if(location.hash!==want)history.replaceState(null,"",want);
 }
 function paintTabs(){tabBtns.forEach(b=>b.setAttribute("aria-selected",String(b.dataset.t===tab)));requestAnimationFrame(moveInd);}
@@ -464,7 +465,7 @@ function route(){
   else if(h==="overview"){$("ovt").textContent=OVT;showOverview();}
   else if(h==="review")showReview();
   else if(!booted&&!h){
-    let last=null;try{last=JSON.parse(ls.get("app-last")||"null")}catch(e){}
+    let last=null;try{last=JSON.parse(ls.get("ocg-last")||"null")}catch(e){}
     booted=true;if(last&&byId(last.id)){showStudy(last.id,last.tab);return;}
     showHome();
   }else showHome();

@@ -245,7 +245,7 @@ function mount(opt){
   injectCSS();
   const host=typeof opt.host==="string"?document.querySelector(opt.host):opt.host;
   if(!host)return;
-  XK._ch=String(opt.id||"").replace(/^s/,"");const B=opt.bank,K="xk-"+opt.id+"-",SEC=[...new Set(B.map(q=>q.sec))];
+  XK._ch=String(opt.id||"").replace(/^s/,"");const B=opt.bank,K="xk-"+(window.XK_PRE||"")+opt.id+"-",SEC=[...new Set(B.map(q=>q.sec))];
   const root=document.createElement("div");root.className="xk";if(opt.accent)root.style.setProperty("--a",opt.accent);
   host.classList.add("xk-host");host.appendChild(root);
   new MutationObserver(()=>{if(root.parentNode!==host)host.appendChild(root);}).observe(host,{childList:true});
