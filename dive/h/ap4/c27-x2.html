@@ -230,6 +230,7 @@ aside.index .ts{display:block;font-size:12.5px;color:var(--muted);line-height:1.
 @media (max-width:480px){.pbody{padding:16px}.phead{padding:14px 16px}.pfoot{padding:12px 16px}}
 .lab{grid-template-columns:minmax(0,1fr)}.lab>*{min-width:0}
 </style>
+<script>(function(){var F={"Synovial fluid มีลักษณะใด":[["เหนียว มี hyaluronic acid และเซลล์ phagocytic","เหนียว มี hyaluronic acid และเซลล์ phagocytic","ใส มี hyaluronic acid แต่มี albumin สูงกว่า plasma","เหนียว มี collagen และ chondrocyte","เหนียว มี proteoglycan และเซลล์ osteoclast"]],"Saddle joint พบที่ใด":[["Carpometacarpal joint ของนิ้วโป้ง","Carpometacarpal joint ของนิ้วโป้ง","Metacarpophalangeal joint ของนิ้วโป้ง","Radiocarpal joint ของข้อมือ","Intercarpal joint ของข้อมือ"]],"Articular cartilage ใน synovial joint ทำหน้าที่ใด":[["ลดแรงเสียดทานระหว่างการเคลื่อนไหว","ลดแรงเสียดทานระหว่างการเคลื่อนไหว","ผลิต synovial fluid หล่อลื่นข้อ","ยึดปลายกระดูกสองชิ้นให้ติดกัน","จำกัดช่วงการเคลื่อนไหวของข้อ"]],"ข้อใดเป็นตัวอย่างของ synchondrosis":[["Epiphyseal plate ช่วงเติบโต","Epiphyseal plate ช่วงเติบโต","Pubic symphysis","Intervertebral disc","Distal tibiofibular joint"]],"Fibrous joint ใดขยับได้เล็กน้อย":[["Syndesmosis","Syndesmosis","Suture","Gomphosis","Synchondrosis"]],"Condyloid joint เป็นข้อต่อแบบกี่แกน":[["Biaxial","Biaxial","Monoaxial","Multiaxial","Nonaxial"]],"ข้อต่อใดเคลื่อนไหวได้อิสระที่สุดและเป็น multiaxial":[["Ball & socket joint","Ball & socket joint","Saddle joint","Condyloid joint","Plane joint"]],"ข้อใดเป็นลักษณะของ fibrous joint":[["ไม่มี joint cavity","เชื่อมด้วย fibrous tissue ไม่มี joint cavity","มี joint cavity แต่ไม่มี synovial fluid","เชื่อมด้วย hyaline cartilage","เชื่อมด้วย fibrocartilage pad"]],"ข้อใดถูกต้องเกี่ยวกับ mobility และ stability":[["ยิ่งขยับได้มาก ความมั่นคงยิ่งน้อย","ยิ่งขยับได้มาก ความมั่นคงยิ่งน้อย","ยิ่งขยับได้มาก ความมั่นคงยิ่งมาก","ความมั่นคงขึ้นกับจำนวน ligament ไม่ขึ้นกับการขยับ","ข้อที่ขยับได้ปานกลางมั่นคงที่สุด"]],"ภาพ X-ray ข้อเข่าผู้สูงอายุพบ joint space แคบและ bone spurs บ่งชี้ภาวะใด":[["Osteoarthritis","Osteoarthritis","Rheumatoid arthritis","Gouty arthritis","Osteoporosis"]],"ใน osteoarthritis โครงสร้างใดสึกหรอเป็นหลัก":[["Articular cartilage","Articular cartilage","Synovial membrane","Meniscus อย่างเดียว","Subchondral bone ก่อน cartilage"]]};window.FXA=function(B){window.__B=B;(B||[]).forEach(function(b){if(!b||!b.o)return;var q=String(b.q).replace(/<[^>]+>/g,'');if(!F[q])return;var N=function(s){return String(s).replace(/<[^>]+>/g,'').replace(/\s*\([^)]*\)/g,'').replace(/\s+/g,'')},c=b.o[b.a||0],f=F[q].filter(function(f){return c===f[0]||c===f[1]})[0]||F[q].filter(function(f){return N(c)===N(f[0])})[0];if(!f)return;var d=f.slice(2,5),a=b.a||0;b.o=b.o.map(function(x,i){return i===a?f[1]:d.shift()});if(f[5])b.e=f[5]})};})();</script>
 <script src="../skin.js"></script>
 </head>
 <body>
@@ -1535,7 +1536,7 @@ C.lab=function(host){
 (function(){
 "use strict";
 const C=window.CH;if(!C)return;
-const VER="V.25 ธ.ค. 17:05";
+const VER="V.25 ธ.ค. 18:37";
 const $=(s,r)=>(r||document).querySelector(s),$$=(s,r)=>[...(r||document).querySelectorAll(s)];
 const ls={get(k){try{return localStorage.getItem(k)}catch(e){return null}},set(k,v){try{localStorage.setItem(k,v)}catch(e){}}};
 const esc=t=>String(t).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
@@ -1964,7 +1965,7 @@ function audioOn(){try{AC=AC||new (window.AudioContext||window.webkitAudioContex
 function bell(){try{audioOn();if(!AC)return;const t=AC.currentTime;
   [0,.24].forEach(d=>[[1318,.55],[1976,.28],[2637,.16],[3951,.08]].forEach(([f,g])=>{const o=AC.createOscillator(),v=AC.createGain();o.type="sine";o.frequency.value=f;
     v.gain.setValueAtTime(0,t+d);v.gain.linearRampToValueAtTime(g*.7,t+d+.006);v.gain.exponentialRampToValueAtTime(.0001,t+d+1.1);o.connect(v);v.connect(AC.destination);o.start(t+d);o.stop(t+d+1.2);}));}catch(e){}}
-function mount(opt){
+function mount(opt){try{window.FXA&&FXA(opt.bank)}catch(e){}
   injectCSS();
   const host=typeof opt.host==="string"?document.querySelector(opt.host):opt.host;
   if(!host)return;

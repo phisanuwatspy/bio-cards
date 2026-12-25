@@ -230,6 +230,7 @@ aside.index .ts{display:block;font-size:12.5px;color:var(--muted);line-height:1.
 @media (max-width:480px){.pbody{padding:16px}.phead{padding:14px 16px}.pfoot{padding:12px 16px}}
 .lab{grid-template-columns:minmax(0,1fr)}.lab>*{min-width:0}
 </style>
+<script>(function(){var F={"ข้อใดเป็นนิยามของ attention":[["เลือกสนใจข้อมูลที่เกี่ยวข้อง เพิกเฉยข้อมูลอื่น","เลือกสนใจข้อมูลที่เกี่ยวข้อง เพิกเฉยข้อมูลอื่น","รู้ตัวและตอบสนองต่อสิ่งแวดล้อมโดยรวม","คงความตื่นตัวไว้โดยไม่ต้องมีเป้าหมาย","รับรู้ข้อมูลทุกอย่างที่เข้ามาพร้อมกัน"]],"Theta wave พบในภาวะใด":[["NREM sleep, emotional stress","NREM sleep, emotional stress","ตื่น หลับตาผ่อนคลาย","ตื่น ใช้สมาธิแก้ปัญหา","Slow wave sleep ลึกที่สุด"]],"Circadian pacemaker อยู่ที่ใด":[["Suprachiasmatic nucleus ของ hypothalamus","Suprachiasmatic nucleus ของ hypothalamus","Ventrolateral preoptic nucleus ของ hypothalamus","Lateral nucleus ของ hypothalamus","Pinealocyte ของ pineal gland"]],"Neuron ใดหลั่ง orexin/hypocretin":[["Lateral hypothalamus","Lateral hypothalamus","Tuberomammillary nucleus","Ventrolateral preoptic nucleus","Locus coeruleus"]],"Alertness คืออะไร":[["มี active attention พร้อมตอบสนอง sensory input","มี active attention พร้อมตอบสนอง sensory input","มี passive attention แต่ไม่ตอบสนอง sensory input","มี awareness ภายใน แต่ตอบสนองเฉพาะ pain","มี selective attention ต่อสิ่งเดียวตลอดเวลา"]],"REM sleep ถูกเรียกว่า paradoxical sleep เพราะ":[["EEG คล้ายระยะตื่นแต่ร่างกายหลับ","EEG คล้ายระยะตื่นแต่ร่างกายหลับ","EEG คล้าย deep sleep แต่ร่างกายตื่น","EEG คล้ายระยะตื่นและกล้ามเนื้อตึงตัวสูง","EEG เป็น spindle แต่ปลุกได้ง่าย"]],"การทำลาย VLPO มีผลใด":[["NREM และ REM ลดลง","NREM และ REM ลดลง","NREM และ REM เพิ่มขึ้น","NREM ลดลง แต่ REM เพิ่มขึ้น","NREM เพิ่มขึ้น แต่ REM ลดลง"]],"Epilepsy เกิดจากอะไร":[["Neuron excitability สูงเกิน threshold","Neuron excitability สูงเกิน threshold","Neuron excitability ต่ำกว่า threshold","GABA inhibition สูงเกิน threshold","K⁺ efflux มากเกินจน hyperpolarize"]],"Psychomotor seizure เกิดในบริเวณใด":[["Limbic และ temporal lobe","Limbic และ temporal lobe","Occipital และ parietal lobe","Thalamus และ frontal lobe","Motor cortex และ basal ganglia"]]};window.FXA=function(B){window.__B=B;(B||[]).forEach(function(b){if(!b||!b.o)return;var q=String(b.q).replace(/<[^>]+>/g,'');if(!F[q])return;var N=function(s){return String(s).replace(/<[^>]+>/g,'').replace(/\s*\([^)]*\)/g,'').replace(/\s+/g,'')},c=b.o[b.a||0],f=F[q].filter(function(f){return c===f[0]||c===f[1]})[0]||F[q].filter(function(f){return N(c)===N(f[0])})[0];if(!f)return;var d=f.slice(2,5),a=b.a||0;b.o=b.o.map(function(x,i){return i===a?f[1]:d.shift()});if(f[5])b.e=f[5]})};})();</script>
 <script src="../skin.js"></script>
 </head>
 <body>
@@ -913,7 +914,7 @@ C.lab=function(host){
 (function(){
 "use strict";
 const C=window.CH;if(!C)return;
-const VER="V.25 ธ.ค. 17:05";
+const VER="V.25 ธ.ค. 18:37";
 const $=(s,r)=>(r||document).querySelector(s),$$=(s,r)=>[...(r||document).querySelectorAll(s)];
 const ls={get(k){try{return localStorage.getItem(k)}catch(e){return null}},set(k,v){try{localStorage.setItem(k,v)}catch(e){}}};
 const esc=t=>String(t).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
@@ -1332,7 +1333,7 @@ function audioOn(){try{AC=AC||new (window.AudioContext||window.webkitAudioContex
 function bell(){try{audioOn();if(!AC)return;const t=AC.currentTime;
   [0,.24].forEach(d=>[[1318,.55],[1976,.28],[2637,.16],[3951,.08]].forEach(([f,g])=>{const o=AC.createOscillator(),v=AC.createGain();o.type="sine";o.frequency.value=f;
     v.gain.setValueAtTime(0,t+d);v.gain.linearRampToValueAtTime(g*.7,t+d+.006);v.gain.exponentialRampToValueAtTime(.0001,t+d+1.1);o.connect(v);v.connect(AC.destination);o.start(t+d);o.stop(t+d+1.2);}));}catch(e){}}
-function mount(opt){
+function mount(opt){try{window.FXA&&FXA(opt.bank)}catch(e){}
   injectCSS();
   const host=typeof opt.host==="string"?document.querySelector(opt.host):opt.host;
   if(!host)return;

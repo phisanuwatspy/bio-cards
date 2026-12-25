@@ -390,7 +390,7 @@ let helix=null,raf=0,phase=0;
 function band(x,y,w,h,label,s,cls){const g=G(s,0,L.edge);S('rect',{x,y,width:w,height:h,rx:22,class:'band '+(cls||'')},g);if(label){const t=S('text',{x:x+16,y:y+24,class:'bandl'},g);t.textContent=label;}return g;}
 
 function b1(){
-  N('cm',480,80,'Cell membrane',{s:1,kind:'key',sub:'phospholipid bilayer · 75 nm'});
+  N('cm',480,80,'Cell membrane',{s:1,kind:'key',sub:'phospholipid bilayer · 7.5 nm'});
   N('pl',120,250,'Phospholipid',{s:1,sub:'75%'});N('ch',340,250,'Cholesterol',{s:2,sub:'20% · stiffening'});N('gl',570,250,'Glycolipid',{s:2,sub:'5% · recognition'});
   E('pl','cm','part','',1,{d:200});E('ch','cm','part','',2);E('gl','cm','part','',2,{d:200});
   N('pr',830,250,'Membrane proteins',{s:3,sub:'peripheral · integral'});E('pr','cm','part','',3);
@@ -417,7 +417,7 @@ function b3(){
 }
 const CH=[
  {tab:'Membrane',kick:'1 · Cell membrane',build:b1,steps:[
-  {t:'Phospholipid bilayer',p:'โครงสร้างหลัก หนา 75 nm · phospholipid 75% หัว polar หันหาน้ำ หาง lipid หันเข้าหากัน',c:['Phospholipid','◇','Membrane']},
+  {t:'Phospholipid bilayer',p:'โครงสร้างหลัก หนา 7.5 nm · phospholipid 75% หัว polar หันหาน้ำ หาง lipid หันเข้าหากัน',c:['Phospholipid','◇','Membrane']},
   {t:'Cholesterol & glycolipid',p:'cholesterol 20% ทำให้แข็ง · glycolipid 5% มี carbohydrate ด้านนอก ใช้จดจำ cell',c:['Cholesterol','◆','Glycolipid']},
   {t:'Membrane protein',p:'peripheral (เกาะผิว) และ integral (ฝัง/ทะลุ) · มี carbohydrate = glycoprotein',c:['Protein','◇','Membrane']},
   {t:'6 หน้าที่',p:'channel · transporter · receptor · identity marker (MHC) · adhesion · enzyme (lactase)',c:['Protein','→','6 หน้าที่']},

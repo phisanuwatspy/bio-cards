@@ -239,7 +239,7 @@ function audioOn(){try{AC=AC||new (window.AudioContext||window.webkitAudioContex
 function bell(){try{audioOn();if(!AC)return;const t=AC.currentTime;
   [0,.24].forEach(d=>[[1318,.55],[1976,.28],[2637,.16],[3951,.08]].forEach(([f,g])=>{const o=AC.createOscillator(),v=AC.createGain();o.type="sine";o.frequency.value=f;
     v.gain.setValueAtTime(0,t+d);v.gain.linearRampToValueAtTime(g*.7,t+d+.006);v.gain.exponentialRampToValueAtTime(.0001,t+d+1.1);o.connect(v);v.connect(AC.destination);o.start(t+d);o.stop(t+d+1.2);}));}catch(e){}}
-function mount(opt){
+function mount(opt){try{window.FXA&&FXA(opt.bank)}catch(e){}
   injectCSS();
   const host=typeof opt.host==="string"?document.querySelector(opt.host):opt.host;
   if(!host)return;
