@@ -1,0 +1,396 @@
+@s01
+0| ศึกษาโครงสร้าง รูปร่าง และการแบ่งตัวของเซลล์กับเนื้อเยื่อ | ศึกษาโครงสร้าง การสังเคราะห์ และการทำบริสุทธิ์ของสารอินทรีย์ | ศึกษาการทำงานของอวัยวะและการควบคุมสมดุลของร่างกาย
+1| Biomolecules และ Genetics | Cell structure และ Metabolism | Enzyme และ Bioenergetics
+2| ปฏิกิริยาสลายสารเพื่อให้พลังงานในเซลล์ | โมเลกุลที่ประกอบเป็นเซลล์และเนื้อเยื่อ | การควบคุมสมดุลของสารในเซลล์และเลือด
+3| อินทรีย์เคมีมุ่งหาหน้าที่ในสิ่งมีชีวิต ชีวเคมีมุ่งสังเคราะห์สารในหลอดทดลอง | อินทรีย์เคมีศึกษาสารโมเลกุลใหญ่ ชีวเคมีศึกษาสารโมเลกุลเล็ก | อินทรีย์เคมีศึกษาสารในเซลล์ ชีวเคมีศึกษาสารนอกเซลล์
+6| Carbohydrate, Lipid, Protein, Vitamin | Carbohydrate, Lipid, Enzyme, Nucleic acid | Carbohydrate, Protein, Nucleic acid, Water
+7| ขนาด | ประจุ | การละลาย
+8| พันธะโคเวเลนต์ระหว่างชีวโมเลกุลกับตัวทำละลาย | น้ำหนักโมเลกุลของชีวโมเลกุลเทียบกับตัวทำละลาย | จำนวนคาร์บอนของชีวโมเลกุลเทียบกับตัวทำละลาย
+10| เป็นโมเลกุลมีขั้วรูปเส้นตรง | เป็นโมเลกุลไม่มีขั้วรูปมุมงอ | เป็นโมเลกุลมีขั้วรูปพีระมิด
+11| เป็นตัวทำละลาย (reactant) แต่ไม่ใช่ตัวเร่งปฏิกิริยา (catalyst) | เป็นตัวเร่งปฏิกิริยา (catalyst) แต่ไม่ใช่ตัวทำละลาย (reactant) | เป็นทั้งตัวทำละลาย (reactant) และตัวยับยั้ง (inhibitor)
+12| ความมีขั้ว และการเกิดพันธะไอออนิก | การเกิดพันธะไฮโดรเจน และความเป็นกรด | ความไม่มีขั้ว และการเกิดแรงแวนเดอร์วาลส์
+13| หันด้านอะตอม H เข้าหา Na⁺ | หันทั้ง O และ H เข้าหา Na⁺ เท่ากัน | ให้อะตอม O สร้างพันธะโคเวเลนต์กับ Na⁺
+15| Triglyceride | Glucose | Cholesterol ester
+16| พันธะไฮโดรเจน | แรงแวนเดอร์วาลส์ | Dipole–dipole interaction
+17| พันธะไฮโดรเจน แรงแวนเดอร์วาลส์ พันธะไอออนิก | แรงแวนเดอร์วาลส์ แรงดึงดูดระหว่างขั้ว พันธะโคเวเลนต์ | พันธะไฮโดรเจน แรงดึงดูดระหว่างขั้ว พันธะโคออร์ดิเนต
+18| มีขั้ว ผสมกับน้ำได้ | ไม่มีขั้ว แต่ผสมกับน้ำได้ | มีขั้ว แต่ไม่ผสมกับน้ำ
+19| น้ำมันมีขั้วน้อย จึงเกิด H-bond กับน้ำได้บางส่วน | น้ำมันไม่มีขั้ว จึงผลักประจุของน้ำออกไป | น้ำมันเกิด H-bond กันเองแรงกว่ากับน้ำ
+20| pH = log[H⁺] | pH = −log[OH⁻] | pH = −ln[H⁺]
+21| 10⁻⁷ M² | 10⁻¹⁴ M | 10¹⁴ M²
+22| 6 | 7 | 9
+23| 5.3 | 5.0 | 4.3
+24| 3.3 | 11.3 | 10.3
+25| พลาสมา | น้ำลาย | น้ำย่อยจากตับอ่อน
+26| สารที่ละลายน้ำแล้วรับ H⁺ | สารที่ให้คู่อิเล็กตรอนแก่สารอื่น | สารที่ละลายน้ำแล้วแตกตัวให้ H⁺
+28| NH₃ | H₃N–BF₃ | ทั้ง NH₃ และ BF₃
+29| HBr | HNO₃ | H₂SO₄
+30| NH₃ | CH₃NH₂ | HCO₃⁻
+31| ลดลง เสี่ยงต่อภาวะ acidosis | สูงขึ้น เสี่ยงต่อภาวะ acidosis | ลดลง เสี่ยงต่อภาวะ alkalosis
+32| กรดแก่กับเกลือของกรดแก่ | กรดอ่อนกับเกลือของกรดแก่ | กรดแก่กับเบสแก่
+33| OH⁻ + HA → H₂O + A⁻ | HA → H⁺ + A⁻ | H⁺ + HA → H₂A⁺
+34| pH = pKa + log([HA]/[A⁻]) | pH = pKa − log([A⁻]/[HA]) | pKa = pH + log([A⁻]/[HA])
+35| pH = pKa + 1 หรือ [salt] = 10[acid] | pH = pKa − 1 หรือ [acid] = 10[salt] | pH = 7 หรือ [H⁺] = [OH⁻]
+36| ช่วง pH ที่คู่บัฟเฟอร์ทำงานได้ดีที่สุด | ค่า pH ของบัฟเฟอร์เมื่อ [A⁻] เท่ากับ [HA] | อัตราส่วนระหว่างเกลือกับกรดในสารละลายบัฟเฟอร์
+37| 3.76 | 4.86 | 6.76
+38| 5.76 | 4.66 | 2.76
+39| 3 ระบบ: บัฟเฟอร์เคมี การหายใจ และตับ | 2 ระบบ: บัฟเฟอร์เคมี และไต | 4 ระบบ: บัฟเฟอร์เคมี การหายใจ ไต และตับ
+40| 7.4 | 7.8 | 7.35
+41| สูงขึ้น เพราะ CO₂ สะสมเกิดเบสมากขึ้น | ลดลง เพราะ HCO₃⁻ ถูกขับออกทางปอด | สูงขึ้น เพราะเลือดเสีย H⁺ มากขึ้น
+42| สูตรโมเลกุลเหมือนกัน การจัดเรียงอะตอมเหมือนกัน แต่ทิศในสามมิติต่างกัน | สูตรโมเลกุลต่างกัน แต่มีหมู่ฟังก์ชันชนิดเดียวกัน | สูตรโมเลกุลเหมือนกัน แต่เป็นภาพในกระจกซึ่งกันและกัน
+43| 6 | 9 | 4
+44| 8 | 32 | 12
+45| คาร์บอนที่จับกับหมู่ 3 หมู่ที่ต่างกันโดยมีพันธะคู่ | คาร์บอนที่จับกับหมู่ 4 หมู่โดยมี 2 หมู่เหมือนกัน | คาร์บอนที่จับกับคาร์บอนอื่นครบทั้ง 4 แขน
+46| บิดแสงโพลาไรซ์ทิศเดียวกัน และสมบัติกายภาพเหมือนกัน | บิดแสงโพลาไรซ์ทิศตรงข้ามกัน และสมบัติกายภาพต่างกัน | ไม่บิดแสงโพลาไรซ์ และสมบัติกายภาพเหมือนกัน
+47| เป็น stereoisomer ที่เป็นภาพในกระจกซึ่งกันและกัน | เป็น structural isomer ที่ไม่เป็นภาพในกระจกซึ่งกันและกัน | เป็น stereoisomer ที่มีสมบัติกายภาพเหมือนกัน
+48| ของผสมของคู่ diastereomer ปริมาณเท่ากัน ไม่บิดแสง | ของผสมของคู่ enantiomer ปริมาณต่างกัน บิดแสงได้ | สารเดี่ยวที่มีระนาบสมมาตรภายใน ไม่บิดแสง
+49| มี chiral atom และไม่มีระนาบสมมาตรภายใน จึงบิดแสง | ไม่มี chiral atom แต่มีระนาบสมมาตรภายใน จึงไม่บิดแสง | มี enantiomer ปนอยู่เท่ากันในของผสม จึงไม่บิดแสง
+50| Configuration (โครงแบบ) | Geometric isomerism | Racemization |= Conformation (โครงรูป)
+51| Enantiomer มีจุดหลอมเหลวต่างกัน จึงถูกดูดซึมไม่เท่ากัน | Diastereomer ออกฤทธิ์ต่างกันได้ เพราะร่างกายแยกแยะหมู่ฟังก์ชันได้ | Enantiomer ออกฤทธิ์ต่างกันได้ เพราะมีลำดับการต่ออะตอมต่างกัน
+52| Glucose | Alanine | Dihydroxyacetone
+53| หมู่ –OH ที่ asymmetric C ตัวแรกอยู่ทางขวา | หมู่ –OH ที่ asymmetric C ตัวสุดท้ายอยู่ทางซ้าย | หมู่ –OH ที่ asymmetric C ส่วนใหญ่อยู่ทางขวา
+54| D/L บอกทิศการบิดแสง ส่วน d/l บอกโครงแบบ จึงไม่เกี่ยวกัน | d/l และ D/L บอกโครงแบบเหมือนกัน ต่างกันที่สารอ้างอิง | D-isomer บิดแสงไปทางขวา ส่วน L-isomer บิดแสงไปทางซ้าย
+55| บอกโครงแบบได้เฉพาะ asymmetric carbon ตัวแรก | บอกได้เฉพาะทิศการบิดแสง แต่ไม่บอกโครงแบบ | ใช้ได้เฉพาะสารที่มี asymmetric carbon ตัวเดียว
+57| –CHO > –OH > –CH₂OH > –H | –OH > –CH₂OH > –CHO > –H | –CHO > –CH₂OH > –OH > –H
+58| หมู่ขนาดใหญ่ที่ติดกับ C ของพันธะคู่อยู่คนละด้าน | หมู่ขนาดใหญ่ที่ติดกับ C ของพันธะเดี่ยวอยู่ด้านเดียวกัน | หมู่ขนาดใหญ่ 2 หมู่ติดกับ C ตัวเดียวกันของพันธะคู่
+59| Boat form เสถียรกว่า | เสถียรเท่ากัน | Chair form เสถียรกว่าเฉพาะในน้ำ
+60| รูป A⁻ มีประจุลบ | รูป HA และ A⁻ ใกล้เคียงกัน | รูป A⁻ ที่จับกับ H⁺ มีประจุบวก
+61| เป็น amphiphilic หัวจับน้ำมัน หางหันออกหาน้ำ | เป็น hydrophobic ทั้งสายจับน้ำมันแล้วลอยขึ้น | เป็น hydrophilic ทั้งสายดึงน้ำเข้าไปในน้ำมัน
+62| ให้ใกล้ pH ของน้ำในเซลล์ เพื่อให้ยาผ่านเยื่อหุ้มเซลล์ได้เร็วและมากขึ้น | ให้ยาอยู่ในรูปไม่มีประจุ เพื่อให้ละลายในน้ำและออกฤทธิ์ได้นานขึ้น | ให้ยาทำหน้าที่เป็นบัฟเฟอร์แทน HCO₃⁻ ในพลาสมาหลังฉีดเข้าเส้นเลือด
+64| ปริมาณมาก | ปริมาณใกล้เคียงกัน | ปริมาณขึ้นกับขนาดโมเลกุล
+65| การแพทย์ การเกษตร พลังงาน | การแพทย์ สิ่งแวดล้อม การอุตสาหกรรม | การศึกษา การเกษตร การอุตสาหกรรม
+66| พันธะโคเวเลนต์กับตัวทำละลาย | จำนวนพันธะคู่ในโมเลกุล | น้ำหนักโมเลกุลเทียบกับตัวทำละลาย
+67| แรงยึดเหนี่ยวภายในโมเลกุล | พันธะระหว่างไอออนต่างประจุ | พันธะที่ใช้อิเล็กตรอนร่วมกัน
+68| น้ำนม | พลาสมา | น้ำย่อยจากตับอ่อน
+69| 7.0–7.4 | 1.5–3.0 | 7.8–8.0
+70| 6 | 7 | 9
+71| ภาวะกรดเกิน (acidosis) | ค่าปกติ (normal) | ภาวะบัฟเฟอร์อิ่มตัว
+72| ระบบบัฟเฟอร์เคมี | ระบบหายใจขับ CO₂ | ไตกำจัด H⁺ ทางปัสสาวะ |= ตับขับ H⁺ ทางน้ำดี
+73| Structural isomer และ Enantiomer | Geometric isomer และ Conformer | Epimer และ Anomer
+75| หมู่ –NH₂ ด้านซ้าย = D | หมู่ –COOH ด้านขวา = D | หมู่ R ด้านขวา = D
+76| บอกโครงแบบได้เฉพาะ asymmetric C ตัวแรก | บอกโครงแบบได้เฉพาะสารที่บิดแสงไปทางขวา | ใช้ได้เฉพาะสารที่มี asymmetric C ตัวเดียว
+77| –NH₂ > –OH > –CHO > –CH₃ | –OH > –CHO > –NH₂ > –CH₃ | –CHO > –OH > –NH₂ > –CH₃
+78| ¹H | เท่ากัน เพราะเลขอะตอมเท่ากัน | เท่ากัน เพราะเป็นธาตุเดียวกัน |= ²H เพราะเลขมวลมากกว่า
+@s02
+0| (CH₂O)ₙ เมื่อ n ≥ 2 | (CHO)ₙ เมื่อ n ≥ 3 | (CH₂O₂)ₙ เมื่อ n ≥ 3
+1| Polyhydroxy acid หรือ ester | Polyhydroxy aldehyde หรือ amine | Polycarboxy aldehyde หรือ ketone
+2| เป็นแหล่งให้พลังงาน | เป็น cell recognition | เป็นส่วนประกอบของกรดนิวคลีอิก |= เป็นตัวเร่งปฏิกิริยา
+4| Ketotriose | Aldotetrose | Ketotetrose
+6| Ketohexose | Aldopentose | Aldoheptose
+7| 2–5 หน่วย | 2–20 หน่วย | 10–100 หน่วย
+8| N-glycosidic linkage | Phosphodiester linkage | O-ester linkage
+10| –OH ที่ asymmetric C ตัวแรก (ติดกับ –CHO) | –OH ที่ anomeric C หลังปิดวง (C1) | –OH ที่คาร์บอนตัวสุดท้าย (หมู่ –CH₂OH)
+11| ไอโซเมอร์ที่ต่างกันที่การจัด –H/–OH ที่ C1 หลังปิดวง | ไอโซเมอร์ที่ต่างกันที่การจัด –H/–OH ที่ C2, C3 และ C4 พร้อมกัน | ไอโซเมอร์ที่ต่างกันที่การจัด –H/–OH ทุกตำแหน่งเป็นภาพในกระจก
+14| วงแหวน 5 เหลี่ยม (4C + 1O) | วงแหวน 6 เหลี่ยม (6C) | วงแหวน 6 เหลี่ยม (4C + 2O)
+15| –OH ที่ C4 กับหมู่ aldehyde ที่ C1 | –OH ที่ C6 กับหมู่ aldehyde ที่ C1 | –OH ที่ C5 กับหมู่ ketone ที่ C2
+16| C2 (anomeric carbon) | C5 (carbonyl carbon) | C6 (anomeric carbon)
+17| ด้านบน | ด้านเดียวกับ –CH₂OH | แนวเดียวกับระนาบวง
+18| การหมุนเชิงแสงเปลี่ยนตามเวลาจนสมดุล เพราะ D ⇌ L | การหมุนเชิงแสงหายไปตามเวลา เพราะเกิด racemic mixture | การหมุนเชิงแสงเปลี่ยนตามเวลา เพราะ aldose ⇌ ketose
+19| –OH ที่ C1 อยู่ตำแหน่ง axial | –CH₂OH ที่ C5 อยู่ตำแหน่ง axial | –OH ที่ C1 อยู่ด้านล่างของวง
+20| Boat form | Envelope form | Half-chair form
+21| Fischer projection | Haworth projection | Wedge-slash formula |= Newman projection
+22| 3 ตัว · 8 แบบ | 5 ตัว · 32 แบบ | 4 ตัว · 8 แบบ
+24| หมู่ carbonyl ถูกออกซิไดซ์เป็น –COOH | หมู่ –OH ถูกแทนที่ด้วย –H | หมู่ –CH₂OH ถูกรีดิวซ์เป็น –CH₃
+25| –OH ถูกแทนที่ด้วยหมู่ phosphate | –OH ถูกแทนที่ด้วยหมู่ acetyl | –CHO ถูกแทนที่ด้วยหมู่ amino (–NH₂)
+27| หมู่ –CHO ที่ C1 | หมู่ –OH ที่ C5 | หมู่ –CHO ที่ C1 และ –CH₂OH ที่ C6
+28| ออกซิไดซ์เฉพาะหมู่ aldehyde ที่ C1 | ออกซิไดซ์เฉพาะ primary hydroxyl ที่ C6 | รีดิวซ์ทั้งหมู่ aldehyde และ primary hydroxyl
+29| Sugar acid | Deoxy sugar | Glycoside
+30| –OH ในโครงสร้างวงแหวนถูกแทนที่ด้วย –NH₂ | –H ในโครงสร้างวงแหวนถูกแทนที่ด้วย –OH | –OH ในโครงสร้างวงแหวนถูกแทนที่ด้วย –OCH₃
+31| L-iduronic acid | D-galactosamine | D-sorbitol |= L-fucose
+32| Glycone หรือ sugar | Anomer หรือ epimer | Lectin หรือ glycan
+33| N-acetylglucosamine | N-acetylmuramic acid | N-acetylgalactosamine
+34| Glycone (ส่วนน้ำตาล) | พันธะ glycosidic | หมู่ phosphate ของน้ำตาล
+36| มี anomeric –OH ที่ถูกใช้ต่อพันธะแล้ว | มีหมู่ –CH₂OH อิสระเหลืออยู่ | มีพันธะ β-glycosidic เหลืออยู่
+38| Glucose + Glucose · β(1→4) | Glucose + Glucose · α(1→6) | Galactose + Glucose · β(1→4)
+39| Galactose + Fructose | Glucose + Fructose | Glucose + Glucose
+41| ชนิดของ monosaccharide และชนิดของกรดไขมันที่เชื่อม | ตำแหน่งที่เชื่อมกันและจำนวนไนโตรเจนในโมเลกุล | ขนาดของวงแหวนและจำนวนพันธะคู่ในโมเลกุล
+42| C1 ของ galactose ยังว่าง เพราะ galactose ใช้ C4 ในการต่อ | C1 ของ glucose ถูกใช้แล้ว แต่ C4 ของ galactose ยังว่าง | C2 ของ fructose ยังว่าง เพราะ fructose ใช้ C4 ในการต่อ
+43| Sucrose (ขาด sucrase) | Maltose (ขาด maltase) | Trehalose (ขาด trehalase)
+44| เมื่อสลายด้วยน้ำได้ monosaccharide มากกว่า 1 ชนิด | เมื่อสลายด้วยน้ำได้ disaccharide เพียงชนิดเดียว | เมื่อสลายด้วยน้ำได้ monosaccharide เพียงโมเลกุลเดียว
+45| Amylose 80% · Amylopectin 20% | Amylose 50% · Amylopectin 50% | Amylose 40% · Amylopectin 60%
+46| สีน้ำตาลแดง | สีม่วงแดง | สีเหลือง
+47| α(1→4) ทุกๆ 24–30 หน่วย | α(1→6) ทุกๆ 8–12 หน่วย | β(1→6) ทุกๆ 24–30 หน่วย
+48| แขนงยาวกว่า แต่ละแขนงมี glucose 24–30 โมเลกุล | ไม่แตกแขนง เป็นสายตรงของ glucose 100–1,000 โมเลกุล | แขนงสั้นกว่า แต่ต่อสายหลักด้วย β(1→4)
+50| N-acetyl-D-galactosamine | N-acetylmuramic acid | D-glucosamine
+51| α-D-glucose | β-D-galactose | β-D-glucose
+52| Inulin | Glycogen | Chitin
+53| Cartilage (กระดูกอ่อน) | Cornea (กระจกตา) | Synovial fluid (น้ำไขข้อ)
+54| สาหร่ายทะเลสีน้ำตาล · alginic acid | สาหร่ายทะเลสีแดง · carrageenan และ alginate | สาหร่ายทะเลสีน้ำตาล · agarose และ agaropectin
+55| จุลินทรีย์มีชีวิตในลำไส้ ที่ช่วยย่อยใยอาหารให้ร่างกาย | ใยอาหารที่ร่างกายย่อยได้ และเป็นอาหารของเซลล์ลำไส้ | เอนไซม์จาก probiotics ที่ช่วยย่อยใยอาหารในลำไส้
+56| คนไม่มีเอนไซม์ย่อยพันธะ α(1→4) จึงเป็นใยอาหาร | คนมีเอนไซม์ย่อยพันธะ β(1→4) แต่ดูดซึม glucose ไม่ได้ | คนไม่มีเอนไซม์ย่อยพันธะ α(1→6) จึงเป็นใยอาหาร
+57| มีปลายสายน้อย ตัด glucose ออกทีละตัวได้ช้าลง | มีสายยาวตรง อัดแน่นและเก็บได้มากกว่าแป้ง | มีพันธะ β มาก เอนไซม์จึงตัดได้เฉพาะเวลาขาดพลังงาน
+58| Molisch test | Seliwanoff test | Anthrone test
+59| Fehling's test | Iodine test | Barfoed's test
+60| Bial test | Molisch test | Barfoed test
+61| Ketose | Hexose | Triose
+62| สมบัติการรีดิวซ์ของแป้ง | การเกิด furfural ของแป้ง | การสลายพันธะ glycosidic ของแป้ง
+64| Oxidation ของหมู่ –CH₂OH | Hydrolysis ของพันธะ β(1→4) | Reduction ของหมู่ carbonyl
+65| Glucose | Ribose | Galactose
+66| Sucrose | Maltose | Cellulose
+67| Maltose | แป้ง | Lactose
+68| บิดเบนแสงไปทางซ้าย | มีโครงแบบ D | มี –OH ตัวสุดท้ายอยู่ขวา
+69| เป็น reducing sugar ออกซิไดซ์ Cu⁺ ได้ | เป็น ketose เกิด furfural กับกรดได้ | เป็น aldose จับกับ I₂ เป็นสีได้
+71| ย่อยเร็วในลำไส้เล็ก ช่วยกระตุ้นให้ insulin หลั่งเร็ว | ถูกดูดซึมที่ลำไส้ใหญ่แทน น้ำตาลจึงขึ้นช้าแต่สูงกว่า | ยับยั้งการหลั่ง insulin ช่วยไม่ให้น้ำตาลในเลือดต่ำ
+72| Fischer projection formula | Haworth projection formula | Wedge-slash formula |= Newman projection formula
+73| Boat form | Envelope form | Half-chair form
+74| Axial position | Anomeric position | Eclipsed position
+76| 300–6,000 | 10–100 | 1,000–10,000
+77| เติมหมู่ acetyl เข้าไป | กำจัดหมู่ amino ออก | ออกซิไดซ์หมู่ –CH₂OH
+78| หัวและราก · แอลกอฮอล์ | ใบและลำต้น · น้ำอุ่น | เมล็ดและเปลือก · น้ำเย็น
+79| Mast cell ที่ตับและปอด | ผิวหนังและหลอดเลือด | น้ำวุ้นตาและสายสะดือ
+80| Mast cell | Epithelial tissue | Nervous tissue
+81| Glucuronic acid ต่อด้วย β(1→4) | Galacturonic acid ต่อด้วย β(1→3) | Galactose ต่อด้วย α(1→4)
+82| Glycogen ในตับ | แป้งที่ย่อยเร็ว | Prebiotic ที่เป็นจุลินทรีย์
+83| คาร์โบไฮเดรตเชิงซ้อน ใยอาหารต่ำ ย่อยเร็ว | คาร์โบไฮเดรตเชิงเดี่ยว ใยอาหารสูง ดูดซึมเร็ว | คาร์โบไฮเดรตเชิงเดี่ยวจากผลไม้ ดูดซึมทันที
+84| Oxidation | Reduction | Etherification
+85| 2–5 | 3–20 | 10–100
+@s03
+0| ไม่ละลายน้ำ แต่ละลายได้ดีในตัวทำละลายอินทรีย์มีขั้วสูง | ละลายน้ำได้ดี แต่ละลายได้น้อยในตัวทำละลายอินทรีย์ไม่มีขั้ว | ละลายได้ดีทั้งในน้ำและตัวทำละลายอินทรีย์ไม่มีขั้ว
+2| เป็นแหล่งสะสมพลังงาน | เป็นฉนวนป้องกันการสูญเสียความร้อน | เป็นสารตั้งต้นของ steroid hormone |= เป็นแม่แบบในการสร้างโปรตีน
+3| Amphoteric molecule | Zwitterionic molecule | Hydrophobic molecule
+4| A B C D | B C E K | A B6 D K
+5| วิตามินกลุ่มนี้ละลายในน้ำ ต้องอาศัยไขมันช่วยพาไปเก็บที่ตับ | วิตามินกลุ่มนี้สร้างจากกรดไขมันจำเป็นที่ได้จากอาหาร | วิตามินกลุ่มนี้ละลายในไขมัน แต่ถูกขับทิ้งเมื่อไขมันน้อย
+6| หมู่ –COOH 2 หมู่ ต่อกับสายไฮโดรคาร์บอน | หมู่ –CHO 1 หมู่ ต่อกับสายไฮโดรคาร์บอน | หมู่ –COOH 1 หมู่ ต่อกับ glycerol
+7| เป็นเลขคี่ (C5–C35) | เป็นเลขคู่ (C2–C12) | เป็นเลขคี่และคู่เท่ากัน (C4–C36)
+8| Lauric, Myristic, Palmitic, Oleic | Myristic, Palmitic, Stearic, Linoleic | Lauric, Palmitic, Stearic, Arachidonic
+9| Palmitic acid | Stearic acid | Myristic acid
+10| ปลาย –CH₃ (C1) | ปลาย –COOH (α-C) | ปลาย –CH₃ (ω-C)
+11| มีคาร์บอน 18 อะตอม และพันธะคู่ที่ C2 | มีคาร์บอน 18 อะตอม และหมู่ –COOH 2 หมู่ | มีไฮโดรเจน 18 อะตอม และพันธะคู่ 2 ตำแหน่ง
+12| ω-6 | ω-9 | ω-12
+15| Δ15 | Δ14 | Δ18
+16| Hexadecenoic acid | Octadecanoic acid | Tetradecanoic acid
+17| -enoic | -trienoic | -dioic
+18| จำนวนพันธะคู่น้อยลง | สายไฮโดรคาร์บอนยาวขึ้น | พันธะคู่แบบ cis เปลี่ยนเป็น trans
+19| Linoleic > Oleic > Stearic | Oleic > Stearic > Linoleic | Stearic > Linoleic > Oleic
+20| ไข (wax) | เลซิติน (lecithin) | สเตอรอล (sterol)
+21| พันธะคู่แบบ trans ทำให้สายเหยียดตรง เรียงชิดกันได้ | พันธะคู่แบบ cis ทำให้สายสั้นลง มวลโมเลกุลต่ำ | มีหมู่ –OH มาก จึงเกิด H-bond กับน้ำในอากาศ
+26| Sphingolipid | Terpene | Steroid และอนุพันธ์ |= Lipoprotein
+27| เป็นแหล่งสะสมพลังงาน (energy stores) | เป็นโครงสร้างเยื่อหุ้มเซลล์ (membrane lipids) | เป็นชั้นเคลือบป้องกันน้ำ (protective coat)
+28| Oil มี saturated FA เป็นส่วนใหญ่ เป็นของเหลวที่อุณหภูมิห้อง | Oil มี unsaturated FA เป็นส่วนใหญ่ เป็นของแข็งที่อุณหภูมิห้อง | Oil มี saturated FA สายยาวมาก จุดหลอมเหลวจึงต่ำกว่า fat
+29| ไข่แดง | น้ำมันมะพร้าว | น้ำมันมะกอก
+30| ลดการสังเคราะห์ TG และ apoprotein A ทำให้ HDL ลดลง | เพิ่มการสังเคราะห์ TG และ apoprotein B ทำให้ VLDL เพิ่มขึ้น | ลดการสังเคราะห์ cholesterol แต่ทำให้ VLDL และ LDL เพิ่มขึ้น
+31| C1 ของ glycerol ต่อกับแอลกอฮอล์ด้วย phosphodiester bond | C3 ของ glycerol ต่อกับกรดไขมันด้วย amide bond | C2 ของ glycerol ต่อกับแอลกอฮอล์ด้วย phosphodiester bond
+32| Phosphatidyl choline | Phosphatidyl serine | Lysophosphatidic acid
+33| Sphingolipid | Glycolipid | Sterol ester
+34| แอลกอฮอล์สายสั้น (C2–6) | แอลกอฮอล์ 3 หมู่ –OH (glycerol) | อะมิโนแอลกอฮอล์ (sphingosine) 
+35| Cetyl palmitate | Myricyl stearate | Cetyl oleate
+36| Sphingosine เชื่อมกับกรดไขมันด้วยพันธะ ester | Glycerol เชื่อมกับกรดไขมันด้วยพันธะ amide | Sphingosine เชื่อมกับน้ำตาลด้วยพันธะ glycosidic
+37| Grey matter ที่ตัวเซลล์ประสาท | Adipose tissue ที่ใต้ผิวหนัง | Plasma lipoprotein ที่ผิวด้านนอก
+39| Triglyceride ในน้ำร่วมกับ sonication | Phospholipid ใน chloroform ร่วมกับ sonication | Fatty acid ในน้ำร่วมกับ hydrogenation
+40| เป็น phospholipid monolayer หุ้มไขมัน จึงขนส่งยาในเลือดได้แบบ LDL | เป็น triglyceride bilayer คล้ายเยื่อหุ้มเซลล์ จึงสะสมในไขมันได้ | เป็น glycoprotein คล้าย receptor จึงจับกับผิวเซลล์ได้จำเพาะ
+41| Cyclohexanoperhydrophenanthrene | Cyclopentanoperhydroanthracene | Cyclopentanoperhydronaphthalene
+42| Squalene (C30) | Acetate (C2) | Sterane (C17)
+43| Vitamin A, D, K | Vitamin D, E, K | Vitamin A, D, E
+45| 7-dehydrocholesterol | Lycopene | Ergosterol
+46| เป็น antioxidant ป้องกัน oxidation ของ cysteine ในโปรตีนของ membrane | เป็น cofactor ช่วยเติมหมู่ carboxyl ให้ clotting factor ที่ตับ | เป็นสารตั้งต้นของ retinal ช่วยการมองเห็นในที่แสงน้อย
+47| การดูดซึมแคลเซียม | การมองเห็นในที่มืด | การต้านออกซิเดชัน
+48| เซลล์พืช | เซลล์แบคทีเรีย | เซลล์ยีสต์และรา |= เซลล์สัตว์
+49| ถุงน้ำดี · ช่วย emulsify ไขมัน | ตับ · ช่วย hydrolyze ไขมัน | ตับอ่อน · ช่วย emulsify ไขมัน
+50| Ergosterol | Cholesteryl ester | β-carotene
+51| Cortisol และ progesterone | Aldosterone และ testosterone | Estrogen และ cortisone
+52| Terpene · สร้างจาก isoprene | Steroid · สร้างจาก ergosterol | Eicosanoid · สร้างจาก arachidonic acid
+53| มีขั้ว จึงผ่านเยื่อหุ้มเซลล์ทาง channel ได้ | ไม่มีขั้ว จึงจับ receptor บนผิวเซลล์ได้แน่น | มีประจุลบ จึงถูก carrier พาเข้าเซลล์ได้
+54| Glycerol และกรดไขมันอิสระ (FFA) | Monoacylglycerol และเกลือของกรดไขมัน | Glycerol-3-phosphate และเกลือของกรดไขมัน
+55| Wax | Phosphatidylcholine | Triacylglycerol
+56| การเติม H₂O ที่พันธะ ester ของ triglyceride | การเติม I₂ ที่พันธะคู่ของกรดไขมันไม่อิ่มตัว | การดึง H₂ ออกจากกรดไขมันอิ่มตัว
+57| เกิด trans fat ซึ่งเพิ่ม HDL | เกิด cis fat ซึ่งเพิ่ม LDL | เกิด peroxide ซึ่งเพิ่ม VLDL
+58| น้ำหนักโมเลกุลของกรดไขมัน | ปริมาณกรดไขมันอิสระ | ปริมาณ peroxide ในไขมัน
+59| Autooxidation ที่พันธะคู่ด้วย O₂ และแสง | เชื้อราออกซิไดซ์กรดไขมันอิ่มตัวได้ ketone | ปฏิกิริยาสะพอนิฟิเคชันด้วยด่างและความร้อน
+60| Lipase สลาย ester bond ของไขมันเมื่อมีความชื้น ได้กรดไขมันอิสระ | เชื้อราออกซิไดซ์กรดไขมันอิ่มตัวสายสั้นถึงกลาง ได้ ketone | Autooxidation ที่ ester bond ของ triglyceride กับ O₂ ได้ glycerol
+61| น้ำมันปลาที่ถูกแสงและอากาศ | น้ำมันถั่วเหลืองที่มีความชื้นสูง | น้ำมันมะกอกที่ผ่านความร้อน
+62| VLDL < Chylomicron < LDL < HDL | Chylomicron < LDL < VLDL < HDL | HDL < LDL < VLDL < Chylomicron
+63| HDL | VLDL | Chylomicron
+64| Cholesterol | Sphingosine | กรดไขมันอิสระ
+65| Glycerol | Phospholipid | กรดไขมันไม่อิ่มตัว
+66| A มีพันธะคู่น้อยกว่า จึงมักเป็นของแข็งที่อุณหภูมิห้อง | B มีพันธะคู่มากกว่า จึงเกิด oxidative rancidity ง่ายกว่า | A มีสายไฮโดรคาร์บอนยาวกว่า จึงมีจุดหลอมเหลวสูงกว่า
+67| Hydrogenation · peroxide | Halogenation · trans fat | Saponification · FFA
+68| ตับอักเสบและดีซ่าน | นิ่วในไตและโรคเกาต์ | หลอดเลือดดำขอดและลิ่มเลือดในปอด
+69| ลด hydrolytic rancidity จาก lipase และแสงที่ ester bond | ลด ketonic rancidity จากเชื้อราที่กรดไขมันอิ่มตัว | ลด hydrogenation จาก H₂ ในอากาศที่พันธะคู่
+70| มี unsaturated FA และ cholesterol สูง | มี saturated FA สูง แต่ cholesterol ต่ำ | มี EPA และ DHA สูง แต่ saturated FA ต่ำ
+71| Hexadecenoic acid | Octadecanoic acid | Tetradecanoic acid
+72| Octadecenoic acid | Octadecatrienoic acid | Hexadecadienoic acid
+73| –CH=CH–CH=CH– สลับคู่กับเดี่ยว (conjugated) | –CH=CH–CH₂–CH₂–CH=CH– คั่นด้วย CH₂ 2 ตัว | –CH=C=CH– พันธะคู่ติดกันที่ C เดียว
+77| Glycerol ester | Sphingolipid | Terpene |= Lipoprotein
+78| เป็น symmetric carbon ไม่มี D/L-isomer | เป็น carbon ที่ต่อกับหมู่ phosphate | เป็น carbon ที่ต่อกับแอลกอฮอล์สายยาว
+79| Myricyl palmitate | Cetyl stearate | Myricyl oleate
+80| เซลล์ม้ามและเม็ดเลือดขาว | เซลล์ตับและถุงน้ำดี | เซลล์ไขมันและผิวหนัง
+81| ส่วนสีขาว (white matter) | ปลอกไมอีลิน (myelin) | เยื่อหุ้มสมอง (meninges)
+82| Retinoic acid | β-carotene | Retinal
+83| Menaquinone | Ubiquinone | Plastoquinone
+84| Vitamin A | Vitamin E | Vitamin K
+85| ตับ (liver) | ตับอ่อน (pancreas) | กระเพาะอาหาร (stomach)
+86| Ergosterol | Cholecalciferol | Calcitriol
+87| Cortisol และ estradiol | Aldosterone และ androgen | Progesterone และ cortisone
+89| Hydrogenation ที่พันธะคู่ | Saponification ที่ ester bond | Autooxidation ที่พันธะคู่
+90| Phospholipid ในน้ำ + KOH | Triglyceride ในน้ำ + sonication | Cholesterol ในน้ำ + bile acid
+91| Sandwich model | Unit membrane model | Lipid monolayer model
+92| ลดการสังเคราะห์ TG และ apoA → HDL ลดลง | ลดการดูดซึม bile acid → LDL เพิ่มขึ้น | เพิ่มการสังเคราะห์ apoB → VLDL, LDL ลดลง
+2e| ความสำคัญของลิพิดไม่มีการเป็นแม่แบบสร้างโปรตีน (ซึ่งเป็นบทบาทของ mRNA)
+@s04
+0| หมู่อะมิโน หมู่ไฮดรอกซิล และหมู่ R | หมู่อะมิโน หมู่ฟอสเฟต และหมู่ R | หมู่คาร์บอกซิล หมู่อัลดีไฮด์ และหมู่ R
+1| D-form | รูปที่มี D และ L เท่ากัน | L-form ในพืช และ D-form ในสัตว์
+2| Asn · N | Asp · A | Asx · B
+3| Phe, Trp, His | Tyr, Trp, Pro | Phe, Tyr, Leu
+4| Cys, Ser | Met, Thr | Cys, Met, Ser
+5| Lys, Arg, Asn | Lys, Gln, His | Arg, His, Trp
+6| Asn, Gln | Asp, Asn | Glu, Gln
+8| Leu, Lys, Tyr | Val, Ile, Ser | Phe, Trp, Ala
+9| Alanine | Proline | Valine
+10| Near UV (280 nm) | Visible (400–700 nm) | Near UV (320–400 nm)
+11| โปรตีนจากพืชไม่มี essential amino acid อยู่ | ร่างกายเก็บสะสม essential amino acid ไว้ได้นาน | ร่างกายสร้าง nonessential amino acid เองไม่ได้
+12| มีประจุบวกและประจุลบอยู่คนละโมเลกุลกัน | มีประจุบวกในกรดและประจุลบในเบส | มีหมู่ที่แตกตัวได้แต่ยังไม่มีประจุ
+13| pH ที่หมู่ –COOH แตกตัวครึ่งหนึ่ง | pH ที่โปรตีนละลายได้ดีที่สุด | pH ที่ประจุสุทธิเป็นบวกสูงสุด
+14| Amphipathic (hydrophobic) molecule | Dipolar (non-ionizable) molecule | Isoelectric (neutral) molecule
+15| 7.35 | 5.67 | 6.52
+16| 7.26 | 6.47 | 5.57
+17| ไปขั้วบวก เพราะเป็นประจุลบ | ไม่เคลื่อนที่ เพราะประจุสุทธิเป็นศูนย์ | ไปขั้วลบ เพราะเป็นประจุลบ
+18| ประจุบวก | ประจุเป็นศูนย์ | ประจุบวกและลบเท่ากัน
+19| 5.96 | 6.84 | 5.26
+20| Biuret complex | Turnbull's blue | Crystal violet
+21| ม่วง | แดงอิฐ | น้ำตาล
+22| มีหมู่ guanidine ที่แขนงข้าง | มีซัลเฟอร์ที่แขนงข้าง | มีวงแหวน imidazole ที่แขนงข้าง
+23| Indole | Imidazole | Phenol
+24| Phenol | Imidazole | Pyrrolidine
+25| ที่มีหมู่ guanidine | ที่มีหมู่ไฮดรอกซิล | ที่มีวงแหวน indole
+26| Schiff base formation | Ninhydrin reaction | Sanger's (FDNB) reaction
+27| α-Keto acid | β-Amino alcohol | α-Hydroxy acid
+28| Phe, Tyr, His | Trp, Cys, Met | Tyr, Trp, Pro
+29| Tyrosine | Tryptophan | Phenylalanine
+30| น้อยกว่า 20 ตัว | 10–100 ตัว | น้อยกว่า 50 ตัว
+31| 2–10 ตัว | 100–1,000 ตัว | 50–500 ตัว
+32| C-terminal ไปยัง N-terminal | ปลายที่มี –COOH อิสระไปยัง –NH₂ อิสระ | ปลายที่มีกรดอะมิโนตัวใหญ่ไปยังตัวเล็ก
+35| หดหลอดเลือด ทำให้ความดันโลหิตสูงขึ้น | ขยายหลอดเลือด ทำให้ความดันโลหิตสูงขึ้น | กระตุ้นการหดตัวของกล้ามเนื้อมดลูก
+36| Hormone กระตุ้นมดลูกให้หดตัว | Vasodilator ลดความดันโลหิต | Oxidant สร้าง free radical
+37| โปรตีนที่ย่อยแล้วได้แต่กรดอะมิโน | โปรตีนที่มีหลาย subunit | โปรตีนที่รวมกับโปรตีนชนิดอื่น
+38| Structural protein | Regulatory protein | Transport protein
+39| Transport protein | Structural protein | Protective protein
+41| Transport protein | Storage protein | Protective protein
+42| การขดหรือพับของสายด้วย H-bond | การม้วนของสายเดียวเป็น 3 มิติ | การรวมตัวของ polypeptide หลายสาย
+44| เกลียวซ้าย (left-handed) | เกลียวคู่ (double-stranded) | เกลียวสาม (triple-stranded)
+45| Parallel | Mixed parallel | Triple-stranded
+46| Hydrogen bond | Disulfide bond | Ionic bond |= Phosphodiester bond
+47| Globular structure | Coiled subunit structure | Random coil structure
+49| Conjugated protein | Globular protein | Monomeric protein
+50| Peptide bond | Hydrophobic interaction | Thioester bond
+52| ระดับ 1, 2 และ 3 | ระดับ 3 และ 4 | ระดับ 1, 2, 3 และ 4
+53| Organic solvent | Heavy metal | High pressure
+54| Physical agent (pressure) | Biological agent (enzyme) | Chemical agent (heavy metal)
+55| pH > pI | pH < pI | pH = pKa ของ –COOH |= pH = pI
+56| เติมเกลือมาก (> 1 M) ทำให้โปรตีนละลายได้ดีขึ้น | เติมเกลือเล็กน้อย (< 0.3 M) ทำให้โปรตีนตกตะกอน | ปรับ pH ให้เท่ากับ pI ทำให้โปรตีนละลายได้ดีขึ้น
+57| Sodium dodecyl sulfate | Ammonium bicarbonate | Lead acetate
+58| Salting in เพิ่มการละลายโปรตีนด้วยเกลือ | Gelation ให้โปรตีนจับน้ำด้วยความเย็น | Hydrolysis ตัดโปรตีนให้สั้นด้วยเอนไซม์
+59| เพิ่มแรงตึงผิวระหว่างของเหลวสองชนิด | ลดความหนืดของของเหลวชั้นนอก | เพิ่มประจุให้ของเหลวชั้นนอกละลายไขมัน
+60| ห่างจาก pI ของโปรตีน | ต่ำกว่า pKa ของ –COOH | สูงกว่า pKa ของ –NH₃⁺
+61| Casein | Fibroin | Keratin
+62| Lowry method | Bradford's method | Biuret method
+63| ความเย็นทำให้โปรตีนพับตัวใหม่และออกฤทธิ์แรงขึ้น | ความร้อนทำให้ peptide bond ขาดเป็นกรดอะมิโน | ความร้อนทำให้โปรตีนละลายดีขึ้นและออกฤทธิ์เร็วไป
+64| ตัด peptide bond ของโปรตีนเชื้อ | ทำให้โปรตีนของเชื้อเกิด salting in | ยับยั้งการสร้างโปรตีนของเชื้อ
+65| ความร้อนตัด peptide bond ทำให้เอนไซม์เหลือแต่กรดอะมิโน | ความร้อนทำให้เอนไซม์จับ substrate แน่นจนไม่ปล่อย | ความร้อนลดพลังงานกระตุ้นจนปฏิกิริยาเกิดเร็วเกินไป
+66| Gelation (การเกิดเจล) | Emulsification (การเกิดอิมัลชัน) | Foaming (การเกิดโฟม)
+67| 4 กลุ่ม | 3 กลุ่ม | 6 กลุ่ม
+68| Amide amino acid — Asp, Glu | Hydroxy amino acid — Ser, Cys | Basic amino acid — Lys, Gln
+69| มากกว่า 1,000 Dalton | มากกว่า 100,000 Dalton | มากกว่า 500 Dalton
+70| เส้นผม (hair) | เอ็น (tendon) | กล้ามเนื้อ (muscle)
+71| ความร้อนและยูเรีย | กรดซิตริกและ UV | Proteolytic enzyme และโลหะหนัก
+72| ปฏิกิริยาทดสอบโปรตีน | ปัจจัยที่ทำให้โปรตีนเสียสภาพ | โครงสร้างระดับจตุรภูมิ
+73| ตัวทำละลายอินทรีย์ | pH ของสารละลาย | ความเข้มข้นของเกลือ |= การดูดกลืนแสงของโปรตีน
+74| อุณหภูมิและจำนวน subunit | ความเข้มข้นของ O₂ และชนิดของ heme | pH ของสารละลายและความยาวสาย peptide
+75| ชนิดและจำนวนของ disulfide bond | สีและการดูดกลืนแสงของโปรตีน | ชนิดของตัวทำละลายอินทรีย์ที่ใช้
+76| ยืดหยุ่นต่ำและ surface hydrophobicity สูง | ยืดหยุ่นสูงและ surface hydrophobicity ต่ำ | แข็งตัวเป็นผลึกและ net charge สูง
+77| การเกิดโฟม · เมอแรงก์ · ไอศกรีม | การเกิดเจล · เจลาติน · โยเกิร์ต | การเกิดอิมัลชัน · มายองเนส · นม
+78| Whey protein | ไข่ขาว | ไข่แดง
+79| การเป็น emulsifier และการเกิดโฟม (high) | การเป็น emulsifier และการเกิดเจล (high) | การเกิดฟิล์มและคงตัวต่อความร้อน (high)
+80| ไข่ขาวเป็น emulsifier ได้ดีกว่า (high) ส่วนไข่แดงต่ำ | ไข่ขาวเกิดเจลได้ต่ำกว่า จึงไม่แข็งตัวระหว่างตี | ไข่ขาวมี lecithin สูงกว่า จึงกักอากาศได้นาน
+81| โปรตีนทางเลือกจากแมลง | โปรตีนทางเลือกจากพืช | โปรตีนทางเลือกจากเซลล์สัตว์
+@s05
+0| Allosteric site | Regulatory site | Prosthetic group
+1| เพิ่มพลังงานกระตุ้น (Ea) | ลดพลังงานอิสระรวม (ΔG) | เพิ่มค่าคงที่สมดุล (Keq)
+2| DNA ที่เร่งปฏิกิริยาได้ | Antibody ที่เร่งปฏิกิริยาได้ | Protein ที่ตัด RNA ได้
+3| RNA ที่เร่งปฏิกิริยาได้ | Antibody ที่ยับยั้งเอนไซม์ได้ | Antigen ที่คล้าย substrate
+5| การจับของ S เหนี่ยวนำให้รูปร่าง S เปลี่ยน | รูปร่าง E กับ S พอดีกันก่อนจับ | การจับของ P เหนี่ยวนำให้รูปร่าง E เปลี่ยน
+7| Proximity/orientation และการเพิ่มพลังงานกระตุ้น | Strain/distortion และการเปลี่ยนค่าคงที่สมดุล | การเพิ่ม [S] และการเพิ่มอุณหภูมิที่ active site
+8| กลับมาอยู่ในรูปเดิมแต่ใช้ซ้ำไม่ได้ | รวมเป็นส่วนหนึ่งของผลิตภัณฑ์ | เปลี่ยนเป็น zymogen แล้วใช้ซ้ำได้
+9| -ase เช่น amylase, lipase | -ogen เช่น pepsinogen, trypsinogen | -ine เช่น alanine, serine
+10| Class: Hydrolases | Subclass: Phosphotransferases | Class: Oxidoreductases
+11| ATP: glucose phosphotransferase | Creatine phosphate phosphatase | ATP: creatine ligase
+16| ตัด C–C, C–S, C–N รวมทั้ง peptide bond | ตัด C–O, O–P, S–S ยกเว้น ester bond | ตัด C–C, C–H, O–H ยกเว้น glycosidic bond
+20| ตัดพันธะโดยเกิดพันธะคู่ | ย้ายหมู่ฟังก์ชันระหว่างโมเลกุล | ให้หรือรับอิเล็กตรอนจาก substrate
+21| V = Vmax[S] / (Km − [S]) | V = Km[S] / (Vmax + [S]) | V = Vmax(Km + [S]) / [S]
+22| Vmax/4 | Vmax/3 | 2Vmax/3
+23| First order | Second order | Mixed order
+24| เอนไซม์มี affinity ต่อ substrate ต่ำ | เอนไซม์มี Vmax สูง | เอนไซม์มี turnover number สูง
+25| ขึ้นกับ [E] แต่ไม่เปลี่ยนตาม temperature และ pH | ไม่ขึ้นกับทั้ง [E], temperature และ pH | ขึ้นกับทั้ง [E], temperature และ pH
+26| จำนวน S ที่เอนไซม์ 1 mg เปลี่ยนเป็น P ต่อเวลา | ความเข้มข้นของ S ที่ทำให้ V เท่ากับครึ่งหนึ่งของ Vmax | จำนวนเอนไซม์ที่ใช้เปลี่ยน S 1 โมเลกุลเป็น P ต่อเวลา
+27| Km/kcat | Vmax/2 | Km/Vmax
+28| 1/Km | −1/Vmax | Km/Vmax
+29| −1/Vmax | 1/Km | Vmax/Km
+30| Single-reciprocal plot | Eadie-Hofstee plot | Hanes-Woolf plot
+31| 100 µmol/min | 25 µmol/min | 67 µmol/min
+32| 45 µmol/min | 30 µmol/min | 75 µmol/min
+33| 12,000 /min | 300 /min | 333 /min
+34| 0.5 mM | 5 mM | 0.2 mM
+35| B มี affinity ต่อ substrate สูงกว่า A | A มี Vmax สูงกว่า B 10 เท่า | A ต้องใช้ [S] มากกว่า B จึงถึง Vmax/2
+36| เพิ่มขึ้นเป็นเส้นตรงตลอด เพราะ E มากขึ้น | เพิ่มขึ้นช่วงแรก แล้วลดลงเพราะ E เสียสภาพ | คงที่ตั้งแต่แรก เพราะ S อิ่มตัวแล้ว
+37| pH ที่เอนไซม์มีประจุสุทธิเป็นศูนย์ | pH ที่เอนไซม์มี Km สูงสุด | pH ที่เอนไซม์คงตัวได้นานที่สุด
+38| Lipase (stomach) | Amylase (malt) | Urease
+39| 6.7–7.0 | 4.6–5.2 | 5.6–6.1
+40| Substrate เปลี่ยนเป็น transition state ช้าลง | พลังงานกระตุ้นของปฏิกิริยาสูงขึ้น | Peptide bond ของเอนไซม์ถูกตัดขาด
+41| เปลี่ยน substrate 1 mol ใน 1 วินาที | เปลี่ยน substrate 1 mmol ใน 1 นาที | เปลี่ยน substrate 1 µmol ใน 1 วินาที
+42| ความจำเพาะต่อ substrate | อัตราเร็วสูงสุดของเอนไซม์ | ความเข้มข้นของเอนไซม์
+43| 1 U = 60 µkat ≈ 60,000 nkat | 1 U = 1/60 nkat ≈ 0.0167 nkat | 1 U = 1/60 mkat ≈ 16.67 µkat
+44| Ag⁺, Pb²⁺ และ NAD⁺, FAD | Mg²⁺, K⁺ และ EDTA, DIPF | Mg²⁺, Pb²⁺ และ malonic acid
+45| ทำงานดีขึ้น เพราะเข้าใกล้ optimum pH | ทำงานเท่าเดิม เพราะ pH มีผลเฉพาะต่อ substrate | ทำงานลดลงมาก เพราะถูก trypsin เปลี่ยนเป็น zymogen
+46| เพิ่มความจำเพาะของเอนไซม์ | ลดค่า Km ของเอนไซม์ | เพิ่มอัตราเร็วของเอนไซม์
+48| Noncompetitive inhibition | Uncompetitive inhibition | Mixed inhibition
+50| Active site | Substrate binding site | Prosthetic group
+51| Vmax คงเดิม Km เพิ่มขึ้น | Vmax ลดลง Km ลดลง | Vmax คงเดิม Km ลดลง
+52| แย่ง active site กับ substrate ของเอนไซม์ | สร้าง covalent bond กับ –SH ของเอนไซม์ | จับ anion ที่เอนไซม์ใช้เป็น cofactor
+53| Free enzyme | Active site ของ free enzyme | ทั้ง free enzyme และ ES complex |= ES complex
+54| Vmax ลดลง Km คงเดิม | Vmax คงเดิม Km เพิ่มขึ้น | Vmax ลดลง Km เพิ่มขึ้น
+55| Hydrogen bond | Ionic bond | Hydrophobic interaction
+56| –OH ของเอนไซม์ | –NH₂ ของเอนไซม์ | –COOH ของเอนไซม์
+57| DIPF, sarin, malonic acid | EDTA, parathion, tabun | Sarin, oxalic acid, Pb²⁺
+59| Competitive | Noncompetitive | Irreversible
+60| Competitive inhibitor | Uncompetitive inhibitor | Mixed inhibitor
+61| Ethanol แย่งจับ allosteric site แบบ noncompetitive | Ethanol จับ ES complex แบบ uncompetitive | Ethanol จับ active site แบบ irreversible
+62| ยับยั้งเอนไซม์แบบ competitive ด้วยโครงสร้างคล้าย substrate | ยับยั้งเอนไซม์แบบ noncompetitive ด้วยการจับ metal ion | ยับยั้งเอนไซม์แบบ uncompetitive ด้วยการจับ ES complex
+63| Hyperbola (โค้งอิ่มตัว) | Linear (เส้นตรง) | Bell-shaped (ระฆังคว่ำ)
+64| Allosteric inhibitor | Prosthetic group | Competitive activator
+65| Feedforward activation | Competitive inhibition | Covalent modification
+66| Enterokinase | Trypsin | Chymotrypsin
+69| Dephosphorylation (ตัดหมู่ฟอสเฟต) | Proteolytic cleavage (ตัดสาย peptide) | Adenylylation (เติมหมู่ AMP)
+70| เอนไซม์โครงสร้างเหมือนกันแต่เร่งปฏิกิริยาต่างกัน | เอนไซม์โครงสร้างต่างกันและใช้ substrate ต่างกัน | เอนไซม์สายเดียวกันก่อนและหลังตัด peptide
+71| 4 ชนิด | 3 ชนิด | 6 ชนิด
+72| Glucose oxidase และ uricase | Hexokinase และ urease | Glucose isomerase และ peroxidase
+73| Catalase | Protease | Uricase
+74| Papain (จากมะละกอ) | Pectinase (จากเชื้อรา) | Lipase (จากตับอ่อน)
+75| ผู้ที่กินถั่วแล้วท้องอืดจาก oligosaccharide | ผู้ที่แพ้โปรตีนนมแล้วมีผื่นขึ้น | ผู้ที่กินไขมันแล้วถ่ายเป็นมัน
+76| Alkaline phosphatase | Amylase | Acid phosphatase
+77| Rennet และ pepsin | Transglutaminase และ protease | Lipoxygenase และ papain
+78| Holoenzyme | Coenzyme | Zymogen
+79| Apoenzyme + substrate | Coenzyme + cofactor | Zymogen + cofactor
+80| เอนไซม์ที่มี metal ion จับอยู่อย่างหลวม | เอนไซม์ที่มี vitamin จับอยู่อย่างแน่น | เอนไซม์ที่ถูกยับยั้งด้วย heavy metal
+81| กรดอะมิโน | น้ำตาล | ไขมัน
+82| Riboflavin (Vitamin B2) | Pantothenic acid (Vitamin B5) | Pyridoxine (Vitamin B6)
+83| Proton (H⁺) | Hydrogen atom (H•) 2 อะตอม | Hydrogen gas (H₂)
+85| Thiamine (B1) · ย้ายหมู่ amino | Pyridoxine (B6) · ส่งหมู่ carbonyl | Riboflavin (B2) · พาอิเล็กตรอน
+87| Transacylation (ย้ายหมู่ acyl) | Carboxylation (ย้ายหมู่ carboxyl) | Transmethylation (ย้ายหมู่ methyl)
+88| ย้ายหมู่ acyl · Pyridoxine (B6) | ย้ายหมู่ carboxyl · Pantothenic acid (B5) | ย้ายหมู่ methyl · Cobalamin (B12)
+89| Lipoic acid | Coenzyme A | TPP |= Biotin
+90| ย้ายหมู่ที่มีคาร์บอน 2 อะตอม | ย้ายหมู่ amino จากกรดอะมิโน | ย้ายหมู่ CO₂ แบบ biotin
+92| Pyruvate decarboxylase ที่ใช้ PLP | Alanine transaminase ที่ใช้ TPP | Pyruvate carboxylase ที่ใช้ biotin
+93| TPP | FAD | NAD⁺
+94| k₁ / (k₋₁ + k₂) | (k₁ + k₂) / k₋₁ | (k₋₁ − k₂) / k₁
+95| Vmax = Km[E] | Vmax = k₁[E] | Vmax = k₂/[E]
+96| Eadie-Hofstee และ Arrhenius plot | Hanes-Woolf และ Hill plot | Scatchard และ Hill plot
+97| ใช้ [S] คงที่ เปลี่ยน [E] วัด product ในเวลาที่กำหนด | ใช้ [E] คงที่ เปลี่ยน pH วัด substrate ที่เหลือ | ใช้ [E] และ [S] คงที่ เปลี่ยนเวลา วัด product
+98| Transition metal หรือ metal chelator | Product analog หรือ allosteric activator | Organophosphate หรือ alkylating agent
+99| α-amylase · protease · lipase | Pectinase · glucoamylase · rennet | Cellulase · glucose oxidase · lactase
+100| ย่อยร่างแหกลูเตนของขนมปัง | เพิ่มปริมาตรและความฟูของขนมปัง | ย่อยแป้งเป็นน้ำตาลให้ยีสต์
+101| α-amylase ย่อยสายแป้ง | Lipoxygenase ออกซิไดซ์ไขมัน | Transglutaminase เชื่อมกลูเตน
+102| Protease และ lipase | Lactase และ tannase | Rennet และ pectinase
+103| ย่อยเนื้อสัตว์ให้นุ่มขึ้น | ตกตะกอนโปรตีนในเนื้อสัตว์ | ย่อยไขมันแทรกในเนื้อสัตว์
+104| ช่วยให้เกิดโครงรูปที่เหมาะสม (active conformation) | ช่วยเชื่อมเอนไซม์กับ substrate | ช่วยในปฏิกิริยา oxidation-reduction |= ช่วยย้ายหมู่ acyl แบบ coenzyme A
+105| Cofactor และ metal ion | Cosubstrate และ apoenzyme | Prosthetic group และ holoenzyme
+106| ย้ายหมู่ amino และอิเล็กตรอน | ย้ายหมู่ acyl และ carboxyl | ย้ายหมู่ methyl และอิเล็กตรอน
+107| ออกซิไดซ์ deoxyribonucleotide เป็น ribonucleotide | เติมหมู่ carboxyl ให้ pyruvate เป็น oxaloacetate | ย้ายหมู่ amino ให้ α-ketoglutarate เป็น glutamate
+108| Metalloenzyme จับ alkali metal ไว้หลวมกว่า | Metal-activated enzyme จับ transition metal ไว้แน่นกว่า | Metalloenzyme ปล่อยโลหะออกหลังเร่งปฏิกิริยา

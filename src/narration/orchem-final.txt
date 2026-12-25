@@ -103,3 +103,53 @@
 -|ครบทั้ง 6 บทของ final แล้วค่ะ / เก่งมาก
 0|ต่อไป ลองเล่นเองใน Explore / แล้วไปทดสอบตัวเองที่แท็บสอบ
 1|ถ้าอยากเห็นว่าแต่ละบทเชื่อมกันอย่างไร / เปิดแผนที่รวมได้เลยนะคะ
+
+# คำถามท้ายฉาก (สร้างจาก src/recall ด้วย voice.py)
+#q-mirror
+-|ทดสอบอย่างไรว่าโมเลกุลเป็น chiral คะ
+#a-mirror
+-|ซ้อนกับภาพในกระจกไม่ได้ค่ะ
+#q-rswheel
+-|ส่งหมู่อันดับ {4=สี่} ไปด้านหลังแล้ว หมุนตามเข็ม / คือ R หรือ S คะ
+#a-rswheel
+-|R ค่ะ
+#q-sn2door
+-|หลัง SN2 ทรงของ carbon เป็นอย่างไรคะ
+#a-sn2door
+-|พลิกกลับค่ะ / เรียกว่า inversion
+#q-sevse
+-|alkyl halide แบบแออัดมาก กับ NaOEt / แทนที่หรือขจัดคะ
+#a-sevse
+-|ขจัดค่ะ / คือ E2
+#q-ohbond
+-|ทำไม ether เดือดต่ำกว่า alcohol คะ
+#a-ohbond
+-|ไม่มี H บน O / จึงจับมือกันเองด้วย hydrogen bond ไม่ได้ค่ะ
+#q-oxkey
+-|alcohol แบบไหนไม่มีกุญแจ จึงไม่ถูก oxidize คะ
+#a-oxkey
+-|{3°=สามองศา} ค่ะ
+#q-nuadd
+-|nucleophile เข้าเติมที่อะตอมไหนของ C=O คะ
+#a-nuadd
+-|carbon ค่ะ / เพราะเป็นบวกเล็กน้อย
+#q-mirrorAg
+-|aldehyde กับ Tollens เกิดอะไรขึ้นคะ
+#a-mirrorAg
+-|กระจกเงินเคลือบหลอดค่ะ
+#q-stairs
+-|อนุพันธ์ตัวไหนว่องไวที่สุด และตัวไหนเสถียรที่สุดคะ
+#a-stairs
+-|acyl halide ว่องไวที่สุด / amide เสถียรที่สุดค่ะ
+#q-soap
+-|saponification ใช้ ester ทำกับอะไรคะ
+#a-soap
+-|เบสค่ะ / ได้ carboxylate กับ alcohol
+#q-lonepair
+-|ทำไม aniline จึงเป็นเบสอ่อนกว่า alkylamine คะ
+#a-lonepair
+-|อิเล็กตรอนคู่โดดเดี่ยวไปช่วยวง benzene ค่ะ
+#q-nitrous
+-|amine แบบ {2°=สององศา} กับกรด nitrous / เห็นอะไรคะ
+#a-nitrous
+-|น้ำมันสีเหลืองค่ะ / คือ nitrosoamine

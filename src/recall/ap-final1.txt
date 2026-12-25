@@ -1,0 +1,208 @@
+## c20
+# ne
+1 AP เดินทางไปตามอะไร | axon | เลือด | ท่อน้ำเหลือง
+2 neurotransmitter ออกฤทธิ์เร็วระดับใด | วินาที | ชั่วโมง | วัน
+3 endocrine gland หลั่ง hormone เข้าที่ใด | เลือด | ท่อ (duct) | synapse
+4 เทียบกับระบบประสาท ความเร็วเป็นอย่างไร | ช้ากว่า | เร็วกว่า | เท่ากัน
+5 cell ใดจึงจะตอบสนองต่อ hormone | มี receptor | อยู่ใกล้ต่อม | ทุก cell
+# ty
+1 tyrosine hydroxylase ให้ผลผลิตใด | L-DOPA | dopamine | melatonin
+2 AADC เปลี่ยน L-DOPA เป็นอะไร | dopamine | epinephrine | tyrosine
+3 dopamine β-hydroxylase ให้ผลผลิตใด | norepinephrine | L-DOPA | serotonin
+4 PNMT เติม methyl แล้วได้อะไร | epinephrine | dopamine | cortisol
+5 melatonin สร้างจากกรดอะมิโนใด | tryptophan | tyrosine | glycine
+# tr
+1 peptide สร้างเสร็จแล้วเก็บไว้ที่ใด | granules | nucleus | ไม่เก็บเลย
+2 peptide เดินทางในเลือดแบบใด | ลอยอิสระ | เกาะ carrier | อยู่ใน RBC
+3 t½ ของ peptide เป็นอย่างไร | สั้น | ยาว | ไม่หมดฤทธิ์
+4 steroid สร้างจากอะไร | cholesterol | tyrosine | glucose
+5 steroid ออกจาก cell ด้วยวิธีใด | diffusion | exocytosis | ผ่าน pump
+6 ในเลือด steroid ต้องเกาะกับอะไร | carrier protein | glucose | red blood cell
+7 hormone กลุ่ม amine ตัวใดทำตัวเหมือน steroid | thyroid hormone | epinephrine | dopamine
+# fb
+* T3/T4 สูงขึ้น TSH จะเป็นอย่างไร | ลดลง | เพิ่มขึ้น | เท่าเดิม
+# moa
+1 epinephrine จับ receptor ที่ใด | บน membrane | ใน nucleus | บน DNA
+2 Gs ไปกระตุ้น enzyme ใด | adenylyl cyclase | phospholipase C | phosphodiesterase
+3 AC สร้าง second messenger ใด | cAMP | IP₃ | cGMP
+4 cAMP กระตุ้นอะไรต่อ | PKA | PKC | JAK
+5 receptor ของ steroid อยู่ที่ใด | ใน cell | ผิว cell | ในเลือด
+6 hormone–receptor complex ไปจับอะไร | HRE บน DNA | ribosome | G protein
+7 ผลของ steroid เกิดเร็วหรือช้า | ช้าแต่นาน | เร็วแต่สั้น | เกิดทันที
+# tg
+* hormone สูงค้างนาน จำนวน receptor จะเป็นอย่างไร | ลดลง | เพิ่มขึ้น | เท่าเดิม
+## c21
+# hpu
+1 parvicellular neuron หลั่งอะไร | releasing hormone | tropic hormone | ADH
+2 releasing hormone ไปถึง anterior ทางใด | portal vessels | axon | ท่อน้ำเหลือง
+3 anterior pituitary หลั่งอะไรเข้าเลือด | tropic hormone | releasing hormone | oxytocin
+4 magnocellular neuron สร้างอะไร | ADH และ oxytocin | TSH และ ACTH | GH และ PRL
+5 posterior pituitary ทำหน้าที่ใด | เก็บและปล่อย | สร้าง hormone | ทำลาย hormone
+# acth
+1 POMC ถูกตัดแล้วได้ตัวใด | ACTH | TSH | insulin
+2 ACTH ทำให้ adrenal cortex หลั่งอะไร | cortisol | epinephrine | renin
+3 β-endorphin ช่วยเรื่องใด | ลดปวด | เพิ่มความดัน | สร้างกระดูก
+4 MSH ทำให้ melanocyte สร้างอะไร | melanin | melatonin | keratin
+5 ACTH สูงมาก ผิวจะเป็นอย่างไร | เข้มขึ้น | ซีดลง | เท่าเดิม
+# tsh
+1 α จับคู่กับอะไรจึงได้ TSH | β-TSH | IGF-1 | TBG
+2 ส่วนใดบอกว่าเป็น hormone ตัวไหน | β subunit | α subunit | ทั้งสองเหมือนกัน
+3 TSH หลั่งสูงสุดเวลาใด | กลางคืน | เที่ยงวัน | หลังอาหาร
+4 TSH สั่ง thyroid ให้หลั่งอะไร | T3, T4 | calcitonin | PTH
+5 ข้อใดยับยั้งการหลั่ง TSH | somatostatin | TRH | T3 ต่ำ
+# gn
+* ให้ GnRH ต่อเนื่องไม่เป็นจังหวะ LH และ FSH จะเป็นอย่างไร | ลดทั้งคู่ | เพิ่มทั้งคู่ | LH สูงอย่างเดียว
+# gh
+1 ข้อใดกระตุ้นการหลั่ง GH | hypoglycemia | glucose สูง | IGF-1 สูง
+2 GH ทำอะไรกับไขมัน | สลาย | สร้างเพิ่ม | ไม่มีผล
+3 GH ทำให้ glucose ในเลือดเป็นอย่างไร | สูงขึ้น | ต่ำลง | เท่าเดิม
+4 liver สร้างอะไรมาช่วยงาน GH | IGF-1 | insulin | TBG
+5 GH เกินในผู้ใหญ่ เรียกว่าอะไร | acromegaly | gigantism | dwarfism
+# prl
+1 ทารกดูดนม สัญญาณวิ่งไปที่ใด | hypothalamus | cerebellum | adrenal
+2 dopamine ลดลง prolactin จะเป็นอย่างไร | เพิ่มขึ้น | ลดลง | เท่าเดิม
+3 hormone ใดบีบน้ำนมให้พุ่งออก | oxytocin | prolactin | estrogen
+4 prolactin สูงทำให้การตกไข่เป็นอย่างไร | หยุด | เร็วขึ้น | ปกติ
+5 ยา block dopamine ทำให้ prolactin เป็นอย่างไร | สูงขึ้น | ต่ำลง | เท่าเดิม
+# post
+* ขาดน้ำ osmolarity สูง ADH จะเป็นอย่างไร | เพิ่มขึ้น | ลดลง | เท่าเดิม
+## c22
+# syn
+1 cell สร้าง protein ใดปล่อยเข้า colloid | thyroglobulin | albumin | TBG
+2 iodide เข้า cell โดยเกาะมากับอะไร | Na⁺ | K⁺ | glucose
+3 enzyme ใด oxidize iodide | TPO | deiodinase | ACE
+4 iodine ติดบน tyrosine แล้วได้อะไร | MIT, DIT | T3, T4 | rT3
+5 DIT + DIT ได้อะไร | T4 | T3 | MIT
+6 T3, T4 ถูกเก็บไว้ที่ใด | colloid | nucleus | เลือด
+7 อะไรย่อย thyroglobulin ให้ hormone หลุดออก | lysosome | ribosome | Golgi
+8 ต่อมหลั่งตัวใดมากกว่ากัน | T4 | T3 | เท่ากัน
+# tsha
+* TSH สูงขึ้น ต่อม thyroid จะเป็นอย่างไร | ทำงานมากขึ้น | ทำงานน้อยลง | ไม่เปลี่ยน
+# tbg
+1 ข้อใดทำให้ TBG เพิ่มขึ้น | ตั้งครรภ์ | androgen | phenytoin
+2 TBG จับ T4 มากขึ้น free T4 ช่วงแรกเป็นอย่างไร | ลดลง | เพิ่มขึ้น | เท่าเดิม
+3 จากนั้น TSH จะเป็นอย่างไร | สูงขึ้น | ต่ำลง | เท่าเดิม
+4 สุดท้าย free T4 เป็นอย่างไร | กลับปกติ | สูงค้าง | ต่ำค้าง
+5 TBG เปลี่ยน ค่าใดเปลี่ยนตาม | total T4 | free T4 | free T3
+# deio
+1 T4 ต้องไปที่ใดก่อนถูกเปลี่ยน | เข้า cell | colloid | ปัสสาวะ
+2 ตัด iodine ที่ outer ring ได้อะไร | T3 | rT3 | DIT
+3 ตัดที่ inner ring ได้อะไร | rT3 | T3 | MIT
+4 T3 จับ receptor ที่ใด | nucleus | ผิว cell | Golgi
+5 T3–TR จับ DNA แล้วเกิดอะไร | gene expression | exocytosis | depolarization
+6 T3 ส่วนใหญ่ในร่างกายมาจากที่ใด | เนื้อเยื่อตัด T4 | thyroid หลั่งตรง | อาหาร
+# reg
+* ได้ iodine มากเกินไป ต่อมจะเป็นอย่างไร | หยุดสร้างชั่วคราว | สร้างไม่หยุด | ไม่เปลี่ยน
+# eff
+* thyroid hormone สูงขึ้น metabolism จะเป็นอย่างไร | เพิ่มขึ้น | ลดลง | เท่าเดิม
+## c23
+# cat
+1 preganglionic neuron หลั่งอะไร | ACh | NE | dopamine
+2 ACh จับ receptor ใดที่ chromaffin cell | N2 | M2 | β₁
+3 depolarize แล้ว ion ใดไหลเข้าต่อ | Ca²⁺ | Cl⁻ | K⁺
+4 medulla หลั่งตัวใดมากที่สุด | epinephrine | norepinephrine | dopamine
+5 metabolite หลักของ catecholamine คืออะไร | VMA | bilirubin | urea
+6 ทำไมปลาย sympathetic nerve หลั่งแต่ NE | ไม่มี PNMT | ไม่มี DBH | ไม่มี Ca²⁺
+# ster
+1 อะไรพา cholesterol เข้า mitochondria | StAR | TBG | ACE
+2 zona glomerulosa สร้างอะไร | aldosterone | cortisol | DHEA
+3 zona fasciculata สร้างอะไร | cortisol | aldosterone | epinephrine
+4 zona reticularis สร้างอะไร | DHEA | aldosterone | renin
+5 estrogen มี carbon กี่ตัว | 18 | 21 | 27
+# gc
+* cortisol สูงขึ้น glucose ในเลือดจะเป็นอย่างไร | สูงขึ้น | ต่ำลง | เท่าเดิม
+# ald
+1 JG cells หลั่งอะไร | renin | ACE | ANP
+2 renin ตัด angiotensinogen ได้อะไร | Ang I | Ang II | aldosterone
+3 enzyme ใดเปลี่ยนเป็น Ang II | ACE | renin | COMT
+4 Ang II กระตุ้น adrenal ให้หลั่งอะไร | aldosterone | cortisol | epinephrine
+5 aldosterone ทำอะไรกับ Na⁺ ที่ไต | ดูดกลับ | ขับออก | ไม่มีผล
+6 aldosterone สูงเกิน K⁺ ในเลือดเป็นอย่างไร | ต่ำ | สูง | ปกติ
+# and
+1 ขาด CYP11B1 สารใดสร้างไม่ได้ | cortisol | DHEA | cholesterol
+2 cortisol ต่ำ feedback ต่อ ACTH เป็นอย่างไร | หายไป | แรงขึ้น | เท่าเดิม
+3 ACTH จึงเป็นอย่างไร | สูงขึ้น | ต่ำลง | เท่าเดิม
+4 precursor ที่ค้างถูกเบี่ยงไปเป็นอะไร | androgen | insulin | epinephrine
+5 adrenal ให้ androgen กี่ % ของผู้หญิง | 50% | 5% | 100%
+## c24
+# glu
+* หลังอาหารหลายชั่วโมง glucose มาจากที่ใด | ตับ | กล้ามเนื้อ | ไต
+# ins
+1 glucose เข้า β cell ทางใด | GLUT-2 | GLUT-4 | SGLT1
+2 glycolysis ทำให้สารใดเพิ่มขึ้น | ATP | insulin | glycogen
+3 ATP ไปปิด channel ของ ion ใด | K⁺ | Ca²⁺ | Na⁺
+4 K⁺ ค้างอยู่ใน cell แล้วเกิดอะไร | depolarization | hyperpolarization | cell บวม
+5 channel ใดเปิดต่อ | Ca²⁺ | Cl⁻ | K⁺
+6 insulin ออกจาก cell ด้วยวิธีใด | exocytosis | diffusion | ผ่าน GLUT-2
+7 DM เสียการหลั่งช่วงใดไป | phase I | phase II | ไม่เสียเลย
+# inc
+1 incretin หลั่งเมื่อใด | อาหารถึงลำไส้ | อดอาหาร | นอนหลับ
+2 จับ β cell แล้วใช้สัญญาณใด | Gs · cAMP | Gq · IP₃ | JAK-STAT
+3 incretin เพิ่ม insulin เมื่อใด | glucose สูง | glucose ต่ำ | ตลอดเวลา
+4 incretin ทำให้ gastric emptying เป็นอย่างไร | ช้าลง | เร็วขึ้น | เท่าเดิม
+5 enzyme ใดทำลาย GLP-1 | DPP-4 | ACE | PDE
+# gcg
+* เลื่อนจากอิ่มไปหิว hormone ใดเด่นขึ้น | glucagon | insulin | GIP
+# dm
+1 ขาด insulin glucose จะเข้า muscle ได้อย่างไร | น้อยลง | มากขึ้น | เท่าเดิม
+2 ตับยังทำอะไรให้น้ำตาลล้น | gluconeogenesis | glycogen synthesis | lipogenesis
+3 glucose ออกทางปัสสาวะแล้วดึงอะไรตาม | น้ำ | protein | ไขมัน
+4 cell อด glucose จึงสลายอะไรแทน | ไขมัน, protein | DNA, RNA | vitamin
+5 ข้อใดเป็น microvascular complication | retinopathy | stroke | CAD
+6 น้ำตาลต่ำ ระบบใดรู้สึกก่อน | CNS | กระดูก | ผิวหนัง
+## c25
+# ca
+* Ca²⁺ ในเลือดต่ำ เส้นประสาทจะเป็นอย่างไร | ไวเกิน | เฉื่อยลง | ไม่เปลี่ยน
+# pth
+1 cell ใดหลั่ง PTH | chief cell | C cell | β cell
+2 PTH จับ receptor บน cell ใดของกระดูก | osteoblast | osteoclast | osteocyte เท่านั้น
+3 osteoblast หลั่งอะไรไปปลุก osteoclast | RANKL | calcitonin | VDR
+4 osteoclast ทำอะไรกับกระดูก | สลาย | สร้าง | เชื่อม
+5 PTH ทำอะไรกับ PO₄ ที่ไต | ขับทิ้ง | ดูดกลับเพิ่ม | ไม่มีผล
+6 ผลรวม Ca²⁺ และ Pi ในเลือดเป็นอย่างไร | Ca²⁺ ↑ Pi ↓ | Ca²⁺ ↑ Pi ↑ | Ca²⁺ ↓ Pi ↑
+# vd
+1 ผิวหนังสร้าง vitamin D3 ด้วยอะไร | UV | ความร้อน | PTH
+2 ตับเติม OH ที่ carbon ตำแหน่งใด | 25 | 1 | 7
+3 ไตใช้ enzyme ใดสร้าง calcitriol | 1α-hydroxylase | 25-hydroxylase | peroxidase
+4 calcitriol จับ receptor แบบใด | nuclear | GPCR | ionotropic
+5 อะไรพา Ca²⁺ ข้าม enterocyte | calbindin | calmodulin | troponin C
+6 calcitriol ทำให้ PO₄ ในเลือดเป็นอย่างไร | สูงขึ้น | ต่ำลง | เท่าเดิม
+# eic
+1 PLA2 ตัด phospholipid ได้อะไร | arachidonic acid | cholesterol | prostaglandin
+2 COX ตัวใดถูกกระตุ้นตอนอักเสบ | COX-2 | COX-1 | LOX
+3 TXA₂ ทำอะไรกับ platelet | กระตุ้น | ยับยั้ง | ไม่มีผล
+4 LOX ให้ผลผลิตใด | leukotrienes | thromboxane | PGI₂
+5 NSAID ยับยั้ง enzyme ใด | COX | PLA2 | LOX
+6 glucocorticoid ยับยั้งที่ใด | PLA2 | COX-1 เท่านั้น | LOX เท่านั้น
+# kid
+* เลือก O₂ ต่ำ ไตจะหลั่งอะไร | EPO | renin | ANP
+## film
+@e20a ระบบประสาทกับ endocrine / ระบบไหนเร็วกว่า และระบบไหนอยู่นานกว่าคะ | ประสาทเร็วกว่า / endocrine อยู่นานกว่าค่ะ
+@e20b hormone กลุ่ม amine ตัวไหนทำตัวเหมือน steroid คะ | thyroid hormone ค่ะ
+@e20c T3 T4 มีมากพอแล้ว จะย้อนไปเบรกอะไรคะ | เบรกทั้ง TSH และ TRH ค่ะ
+@e20d ตัวสั่งสูง แต่ตัวถูกสั่งต่ำ / แปลว่าเสียที่ไหนคะ | ต่อมปลายทางค่ะ / เรียกว่า primary
+@e21a hypothalamus ส่งคำสั่งสองทาง ทางไหนบ้างคะ | ทางเลือดไป anterior / และทาง axon ไป posterior ค่ะ
+@e21b อะไรคอยเบรก prolactin ไว้ตลอดเวลาคะ | dopamine ค่ะ
+@e21c GH มากไป ในเด็กกับผู้ใหญ่ เรียกว่าอะไรคะ | เด็กคือ gigantism / ผู้ใหญ่คือ acromegaly ค่ะ
+@e21d ADH ทำให้ไตดูดน้ำกลับ ผ่านช่องอะไรคะ | aquaporin {2=สอง} ค่ะ
+@e22a DIT จับกับ DIT และ DIT จับกับ MIT / ได้อะไรคะ | คู่แรกได้ T4 / คู่หลังได้ T3 ค่ะ
+@e22b ตั้งครรภ์แล้ว TBG เพิ่ม / ค่า hormone ตัวอิสระเป็นอย่างไรคะ | ยังปกติค่ะ / สูงแค่ค่ารวม
+@e22c hypothyroid ที่เสียที่ต่อมเอง / TSH จะสูงหรือต่ำคะ | สูงค่ะ / ส่วน T3 T4 ต่ำ
+@e23a เปลือกต่อมหมวกไตสามชั้น / จากนอกเข้าใน สร้างอะไรคะ | aldosterone / cortisol / แล้วก็ DHEA ค่ะ
+@e23b β1 กับ β2 ทำงานที่ไหนคะ | β1 ที่หัวใจและไต / β2 ทำให้หลอดลมขยายค่ะ
+@e23c ใช้ steroid นานเกินสามสัปดาห์ ต้องหยุดอย่างไรคะ | ค่อย ๆ ลดค่ะ / ห้ามหยุดทันที
+@e23d aldosterone เก็บอะไร และทิ้งอะไรคะ | เก็บโซเดียม / ทิ้งโพแทสเซียมค่ะ
+@e24a ATP ใน beta cell ไปปิดช่องอะไรคะ | ช่องโพแทสเซียมค่ะ
+@e24b hormone ตัวไหนลดน้ำตาลได้เพียงตัวเดียวคะ | insulin ค่ะ
+@e24c เบาหวาน type {1=หนึ่ง} กับ type {2=สอง} / ต่างกันอย่างไรคะ | type {1=หนึ่ง} ไม่มี insulin / type {2=สอง} มีแต่ cell ดื้อค่ะ
+@e25a ผลรวมของ PTH / แคลเซียมกับ phosphate เป็นอย่างไรคะ | แคลเซียมขึ้น / phosphate ลงค่ะ
+@e25b hormone ตัวไหนทำให้ขึ้นทั้งแคลเซียมและ phosphate คะ | calcitriol ค่ะ
+@e25c ออกซิเจนต่ำ ร่างกายหลั่งอะไรไปสร้างเม็ดเลือดแดงคะ | EPO ค่ะ
+@e25d NSAID กับ steroid / ตัดที่จุดไหนคะ | NSAID ตัดที่ COX / steroid ตัดตั้งแต่ PLA2 ค่ะ
+## sim
+& axis 0 | ต่อมปลายทางเสีย แต่ pituitary ดี tropic hormone จะเป็นอย่างไร | สูง | ต่ำ | ปกติ | ปลายทางต่ำ จึงไม่มี feedback มากด = primary
+& pulse 0 | ให้ GnRH ราว 1 ครั้งต่อชั่วโมง hormone ใดเด่น | LH | FSH | prolactin | จังหวะเร็ว LH เด่น จังหวะช้า FSH เด่น
+& thy 0 | Graves' disease ค่า TSH จะเป็นอย่างไร | ต่ำ | สูง | ปกติ | free T4 สูงกด TSH ผ่าน negative feedback
+& raas 0 | เสียเลือด 20% renin จะเป็นอย่างไร | สูงขึ้น | ต่ำลง | เท่าเดิม | เลือดไปไตลดลง JG cells จึงหลั่ง renin
+& glu 2 | แบบ type 2 insulin และน้ำตาลเป็นอย่างไร | สูงทั้งคู่ | ต่ำทั้งคู่ | insulin ต่ำอย่างเดียว | cell ดื้อ insulin น้ำตาลจึงยังสูง
+& ca 0 | PTH ต่ำ PO₄ ในเลือดจะเป็นอย่างไร | สูงขึ้น | ต่ำลง | เท่าเดิม | ไม่มี PTH ไตจึงขับ PO₄ ได้น้อยลง

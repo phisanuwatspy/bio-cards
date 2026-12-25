@@ -1,0 +1,314 @@
+@c26
+0| เก็บสะสม calcium และ phosphorus | เป็นแหล่งสร้างเม็ดเลือด | ป้องกันอวัยวะสำคัญ |= ผลิตความร้อนให้ร่างกาย
+1| Cranium | Thoracic cage | Pelvic girdle
+2| เชื่อมกล้ามเนื้อกับกระดูก ส่งแรงดึงข้ามข้อ | เชื่อมกล้ามเนื้อกับกล้ามเนื้อ ลดแรงกระแทก | เชื่อมเอ็นกับผิวหนัง ป้องกันการเสียดสี
+3| 60% | 50% | 30%
+4| แข็ง ทนแรงกดและน้ำหนัก | แข็ง ทนแรงกดแต่เปราะ | เบา ลดแรงเสียดทานที่ผิว
+5| คงรูปได้และทนแรงบิดดีขึ้น | เสียรูปและบิดงอได้ง่าย | คงรูปได้แต่ยืดหยุ่นขึ้น
+6| แข็งแต่เปราะหักง่าย | แข็งขึ้นแต่ทนแรงบิดลดลง | คงความแข็งเดิมแต่ยืดหยุ่นลดลง
+7| Ossification | Resorption | Remodeling
+8| Osteoclast | Osteocyte | Chondroblast
+9| Lacunae และ canaliculi | Osteon และ lamellae | Medullary cavity และ articular cartilage
+10| Canaliculi | Haversian canal | Volkmann's canal
+11| สร้าง osteoid ใหม่ที่ผิวกระดูกและส่งสัญญาณเรียก monocyte | หลั่ง HCl และ enzyme เพื่อสลาย matrix รอบตัว | แบ่งตัวเป็น osteoblast ใหม่เมื่อกระดูกหัก
+12| เซลล์ใหญ่ หลาย nucleus เกิดจาก osteoblast รวมกัน | เซลล์ใหญ่ nucleus เดียว เกิดจาก monocyte ที่โตขึ้น | เซลล์เล็ก nucleus เดียว เกิดจาก osteocyte
+13| Periosteum | Lacunae | Haversian canal
+14| Bone matrix ที่สะสมแร่ธาตุแล้ว | Bone matrix ที่ถูก osteoclast สลาย | Cartilage matrix ที่มี calcium มาสะสม
+15| Type II collagen | Elastin | Proteoglycan
+16| Calcium phosphate และ calcium carbonate | Calcium carbonate และ calcium hydroxide | Magnesium phosphate และ calcium hydroxide
+17| 30% | 50% | 90%
+18| Osteoblast | Osteocyte | Osteogenic cell
+19| Trabecula | Lacuna | Spicule
+20| Osteocyte และ tissue fluid | Red bone marrow และ nerve | Blood vessel และ yellow marrow
+21| ขนานกับ central canal | วนรอบ central canal | ทำมุมเฉียงโดยไม่เชื่อม central canal
+22| Collagen ในทุกชั้นเรียงขนานทิศเดียวกัน | Hydroxyapatite ในชั้นติดกันเรียงสลับทิศทาง | Collagen ในชั้นเดียวกันเรียงแบบสุ่ม
+23| เชื่อม periosteum กับ central canal นำเลือดเข้า osteon | เชื่อม osteon ข้างเคียงให้ส่งแรงถึงกัน | เชื่อม endosteum กับ medullary cavity นำแร่ธาตุออก
+24| ชั้นสมบูรณ์ที่ล้อมรอบเส้นรอบวงของกระดูก | ชั้นสมบูรณ์ที่เรียงรอบ Haversian canal | ชั้นไม่สมบูรณ์ใต้ periosteum ที่กำลังสร้างใหม่
+25| Haversian canal | Volkmann's canal | Periosteum โดยตรง
+26| มี trabeculae และบรรจุ osteon | มี osteon และบรรจุ red bone marrow | มี concentric lamellae และ Volkmann's canal
+27| Volkmann's canal | Lacuna | Medullary cavity
+28| Osteoclast ที่ผิว endosteum | Osteoblast ใต้ periosteum | Osteogenic cell ใน endosteum
+29| 208 | 216 | 196
+30| Clavicle | Scapula | Hip bone
+31| Carpals | Tarsals | Patella
+32| Long bones | Irregular bones | Sesamoid bones
+33| Sternum | Scapula | Patella
+34| ลดแรงกดระหว่างกระดูกกับกระดูก | เพิ่มความมั่นคงของรอยต่อในกะโหลก | เพิ่มพื้นที่ให้กล้ามเนื้อยึดเกาะ
+35| Spongy bone | Hyaline cartilage | Woven bone
+36| Canaliculi | Trabeculae | Elastic fibers
+37| มี osteoblast แต่ไม่มี osteoclast | มี osteoclast แต่ไม่มี osteoblast | มี osteocyte และ chondrocyte
+38| Red bone marrow | Spongy bone | Hyaline cartilage
+39| Compact bone ชั้นนอกของ flat bone | Spongy bone ที่ปลายของ long bone | Compact bone ที่ผิวของ short bone
+40| Red marrow เปลี่ยนเป็น yellow marrow | Yellow marrow สะสมไขมันมากขึ้น | Red marrow หยุดสร้างแล้วให้ spleen ทำแทน
+41| Medullary cavity ของ tibia หรือ femur | Spongy bone ของ phalanges หรือ carpals | Compact bone ของ pelvis หรือ sternum
+42| 4 | 6 | 12
+43| Hyaline cartilage model | Fibrocartilaginous callus | Perichondrium
+44| Femur | Humerus | Tibia
+45| Lamellae | Osteons | Calluses
+46| Secondary ossification center ปรากฏ | Blood vessel แทรกเข้า cartilage | Medullary cavity ขยายตัว
+47| Chondrocytes จาก perichondrium | Osteoclasts จาก endosteum | Fibroblasts จาก periosteum
+48| Epiphysis | Metaphysis | Epiphyseal plate
+49| Diaphysis ส่วนกลาง | Bone collar รอบแกน | Primary ossification center
+50| Primary ossification center เกิดหลังคลอด | Secondary ossification center เกิดก่อนสัปดาห์ที่ 8 | Secondary ossification center ปิดไปก่อนคลอด
+51| Periosteum | Endosteum | Articular cartilage
+52| GH, calcitonin และ sex hormone | GH, thyroid hormone และ cortisol | PTH, thyroid hormone และ calcitriol
+53| Epiphyseal plate | Bone collar | Bony callus
+54| Osteoblast ที่ endosteum สร้างกระดูกด้านใน | Osteoclast ใต้ periosteum สลายกระดูกด้านนอก | Osteoblast ใต้ periosteum สร้างกระดูกด้านนอก
+55| Fibrocartilaginous callus เชื่อมปลายที่หัก | Bony callus ร่วมกับการสร้าง spongy bone | Osteoclast สลาย callus ส่วนเกินที่ผิว
+56| Osteoblasts และ osteoclasts | Fibroblasts และ osteoclasts | Osteocytes และ chondroblasts
+57| เลือดที่มาเลี้ยงและเซลล์ที่รอดใน lacunae | ปริมาณ yellow marrow และเซลล์ที่รอดใน endosteum | ความหนาของ compact bone และขนาดของ hematoma
+58| Hematoma ร่วมกับการอักเสบ | Fibrocartilaginous callus ที่ยังนิ่ม | Compact bone ที่ remodel แล้ว
+59| การเจริญในแนวกว้างของกระดูกนั้นอาจผิดปกติ | การสร้างเม็ดเลือดของกระดูกนั้นอาจลดลง | การสร้าง callus ของกระดูกนั้นอาจไม่เกิด
+60| กระดูกเจริญและปรับโครงสร้างตามระดับ Ca²⁺ ในเลือด | กระดูกยาวขึ้นตามแรงดึงที่กระทำต่อ epiphyseal plate | กระดูกบางลงเมื่อรับแรงกระทำซ้ำ ๆ
+61| Bone hypertrophy | Bone mineralization เพิ่มขึ้น | Epiphyseal plate ปิดเร็วขึ้น
+62| Mineralization และ ossification | Hypertrophy และ calcification | Bone resorption และ hematopoiesis
+63| ปั๊ม HCO₃⁻ ที่ ruffled border โดย Na⁺ ตามมา | ปั๊ม H⁺ ที่ด้านติดเลือดโดย K⁺ ตามมา | หลั่ง lactic acid ที่ ruffled border โดย H⁺ ตามมา
+64| Alkaline phosphatase | Carbonic anhydrase | Collagen synthase
+65| Negative feedback ลดการจับ Ca²⁺ และ phosphate | Positive feedback ดึง collagen และ proteoglycan มาเพิ่ม | Negative feedback หยุดเมื่อ phosphate สูง
+66| Duodenum โดยใช้ calcitonin | Colon โดยใช้ calcitriol | Ileum โดยใช้ PTH
+67| ยับยั้ง osteoblast และกระตุ้น osteoclast | กระตุ้นทั้ง osteoblast และ osteoclast | ยับยั้งทั้ง osteoblast และ osteoclast
+68| Ca²⁺ ในเลือดสูงขึ้น | Calcitriol ในเลือดสูงขึ้น | Phosphate ในเลือดลดลง
+69| เพิ่มการดูดกลับ Ca²⁺ ที่ไตแต่ลด calcitriol | ลดการดูดกลับ Ca²⁺ ที่ไตแต่เพิ่ม calcitriol | ลดการสลายกระดูกแต่เพิ่ม calcitriol
+70| Androgen | Growth hormone | Thyroxine
+71| Estrogen ลดลง osteoclast ทำงานช้าเกินไป | Estrogen เพิ่มขึ้น osteoblast ทำงานทดแทนไม่ทัน | Calcitonin เพิ่มขึ้น osteoclast ถูกยับยั้งมาก
+72| Ca²⁺ ในเลือดสูง เพราะสลายกระดูกและดูดกลับที่ไตเพิ่มขึ้น | Ca²⁺ ในเลือดต่ำ เพราะ calcitonin สลายกระดูกมากขึ้น | Ca²⁺ ในเลือดสูง เพราะ calcitriol ถูกสร้างเพิ่มที่ไต
+73| ดูดกลับ Ca²⁺ ที่ไตได้มาก การสร้างกระดูกเพิ่มขึ้น | ดูดซึม Ca²⁺ ที่ลำไส้ได้มาก การสลายกระดูกลดลง | หลั่ง PTH ได้น้อยลง การสลายกระดูกลดลง
+74| PTH | Cortisol | Calcitonin
+@c27
+1| Collagen type I | Collagen type II | Proteoglycan
+3| Hyaline cartilage | Elastic cartilage | Articular cartilage
+5| Hyaline cartilage | Elastic cartilage | Calcified cartilage
+6| ยิ่งขยับได้มาก ความมั่นคงยิ่งมาก | ยิ่งขยับได้น้อย ความมั่นคงยิ่งน้อย | ความมั่นคงขึ้นกับขนาดข้อ ไม่ขึ้นกับการขยับ
+7| Coxal | Elbow | Knee
+8| Slightly movable joint | Freely movable joint | Synovial joint
+9| Fibrous joint | Cartilaginous joint | Syndesmosis
+11| Gomphosis | Syndesmosis | Synovial joint
+12| Hip | Elbow | Knee
+13| มี joint cavity ขนาดเล็ก | มี hyaline cartilage คั่น | มี synovial membrane บุ
+14| ฟันกับขากรรไกร | Tibia กับ fibula ตอนปลาย | Vertebral bodies
+16| ขอบตรง | ขอบหยักคล้ายซิป | ขอบเป็นลิ่มกับร่อง
+17| กะโหลกกับกะโหลก | ซี่โครงกับ sternum | Radius กับ ulna
+18| Peri = ใต้ · dontal = ฟัน | Peri = รอบ · dontal = เหงือก | Peri = ใน · dontal = กระดูก
+19| Synchondrosis | Symphysis | Gomphosis
+20| Suture | Gomphosis | Synostosis
+21| Synchondrosis | Symphysis | Gomphosis
+22| Suture ยังเป็น hyaline cartilage ยังไม่เป็น synostosis | Suture เป็น synostosis แล้วแต่ยังไม่สะสมแร่ธาตุ | Suture ยังเป็น fibrocartilage แบบ symphysis
+23| Fibrous connective tissue หรือ elastic หรือทั้งสอง | Fibrocartilage หรือ elastic หรือทั้งสอง | Hyaline หรือ synovial membrane หรือทั้งสอง
+24| แนวด้านข้างลำตัว | ปลายกระดูกยาวของแขนขา | รอยต่อของกะโหลกศีรษะ
+25| ข้อต่อซี่โครงแรกกับ sternum | Epiphyseal plate ของเด็ก | ข้อต่อ tibia กับ fibula ตอนปลาย
+26| Fibrocartilage | Elastic cartilage | Fibrous connective tissue
+27| Pubic symphysis | Mandibular symphysis | ข้อต่อระหว่าง vertebral bodies
+28| Symphysis เป็น hyaline ส่วน synchondrosis มี fibrocartilage | Symphysis เป็น fibrous CT ส่วน synchondrosis เป็น elastic | Symphysis มี joint cavity ส่วน synchondrosis ไม่มี
+29| Synchondrosis | Syndesmosis | Synovial joint
+30| Tendons | Interosseous membrane | Fibrocartilage
+31| ใส มี hydroxyapatite และเซลล์ phagocytic | เหนียว มี collagen และเซลล์ osteocyte | ใส มี fibrinogen และเซลล์ chondrocyte
+32| ผลิต synovial fluid หล่อลื่นข้อ | ยึดกระดูกสองชิ้นไว้ด้วยกัน | ป้องกันการเคลื่อนเกินขอบเขต
+33| Fibrous layer และ articular cartilage | Periosteum และ synovial membrane | Synovial membrane และ meniscus
+34| Atlantoaxial joint | Radioulnar joint | Temporomandibular joint
+35| ข้อหลวม เคลื่อนเกินมากขึ้น | ข้อบวม synovial fluid เหนียวขึ้น | ข้อยึดติด กลายเป็น synostosis
+36| หมุนรอบแกนยาวของกระดูก | งอและเหยียดในระนาบเดียว | งอ เหยียด กาง และหุบ
+37| Gliding | Side-to-side | Back-and-forth
+38| Metacarpophalangeal | Atlantooccipital | Atlantoaxial
+39| Rotation รอบแกนยาวของกระดูก | Abduction และ adduction ในระนาบเดียว | Gliding หน้า-หลังและด้านข้าง
+40| Flexion, extension และ abduction | Gliding, protraction และ retraction | Circumduction, abduction และ adduction
+41| Atlantooccipital (condyloid) | Temporomandibular (hinge) | Intervertebral (symphysis)
+42| Monoaxial | Multiaxial | Nonaxial
+43| Radioulnar joint | Carpometacarpal joint ของนิ้วโป้ง | Intercarpal joint
+44| Metacarpophalangeal joint ของนิ้วโป้ง | Carpometacarpal joint ของนิ้วชี้ | Interphalangeal joint ของนิ้วโป้ง
+45| Circumduction | Adduction | Pronation
+46| Saddle joint | Condyloid joint | Pivot joint
+47| Acetabulum | Trochlear notch | Coronoid fossa
+48| Biaxial ทั้งคู่ แต่ condyloid เคลื่อนไหวได้อิสระกว่า | Saddle เป็น multiaxial ส่วน condyloid เป็น biaxial | Saddle เป็น monoaxial ส่วน condyloid เป็น biaxial
+49| Hinge joint ระหว่าง humerus กับ ulna | Condyloid joint ระหว่าง radius กับ carpals | Pivot joint ระหว่าง humerus กับ radius
+51| Head of humerus กับ glenoid cavity | Head of femur กับ glenoid cavity | Head of femur กับ obturator foramen
+52| Fibular collateral ligament | Calcaneofibular ligament | Patellar ligament
+53| Bursa | Synovial membrane | Cruciate ligament
+55| Retraction | Elevation | Depression
+56| Fibular collateral ligament | Posterior cruciate ligament | Glenohumeral ligament
+57| Capitulum | Olecranon fossa | Medial epicondyle
+58| Bursitis | Osteoporosis | Rheumatoid arthritis
+59| Synovial membrane | Joint capsule | Ligament รอบข้อ
+@c28
+1| ผลิตความร้อน | ควบคุมการเปิดปิดหูรูด | การสื่อสารผ่านสีหน้า
+2| Skeletal muscle | Single-unit smooth muscle | Multi-unit smooth muscle
+3| รูปกระสวย มีลาย nucleus เดี่ยวกลางเซลล์ | ทรงกระบอก ไม่มีลาย หลาย nucleus ชิดขอบ | แตกแขนง ไม่มีลาย nucleus เดี่ยวกลางเซลล์
+5| Perimysium | Epimysium | Sarcolemma
+6| M-line ถึง M-line | Z-line ถึง M-line | A-band ถึง A-band
+7| ความยาวของ thin filament ทั้งหมด | ส่วน thick filament ที่ไม่ซ้อนกับ thin | ส่วน thin filament ที่ไม่ซ้อนกับ thick
+8| Thin filament ที่ไม่ซ้อนกับ thick filament | ส่วนที่ thick ซ้อนกับ thin filament | Thick filament ตลอดทั้งความยาว
+9| 30 | 100 | 3,000
+10| ปิด actin binding site บน myosin | เปิด myosin binding site บน actin | ปิด Ca²⁺ binding site บน troponin
+11| Tropomyosin | Myosin | Titin
+12| Actin และ myosin | Troponin และ actin | Myosin และ tropomyosin
+13| Z-line | M-line | H-zone
+14| รับรู้ Ca²⁺ แล้วปั๊ม Ca²⁺ กลับเข้า SR | รับ ACh แล้วเปิดให้ Na⁺ เข้าเซลล์ | รับรู้ศักย์ไฟฟ้าแล้วส่งสัญญาณถึง Ca²⁺-ATPase
+15| ผนัง T-tubule ตรงข้าม terminal cisternae | ผนัง longitudinal tubule ของ SR | Motor end plate ของ sarcolemma
+16| Motor neuron 1 เส้นกับ muscle fiber 1 เส้น | Muscle fiber 1 เส้นกับ motor neuron ทุกเส้นที่เลี้ยง | Fascicle 1 มัดกับ motor neuron ที่ควบคุม
+17| 10–20 เส้น | 50–100 เส้น | 300–500 เส้น
+18| −50 ถึง −60 mV | −60 ถึง −70 mV | −90 ถึง −100 mV
+19| 10–50 ms | 50–100 ms | 200 ms
+20| Motor unit ขนาดใหญ่ เพื่อควบคุมละเอียด | Motor unit ขนาดเล็ก เพื่อออกแรงมาก | Motor unit ขนาดใหญ่ เพื่อหดตัวเร็ว
+22| Na⁺ ไหลเข้าผ่าน voltage-gated Na⁺ channel | Ca²⁺ ไหลเข้าผ่าน voltage-gated Ca²⁺ channel | K⁺ ไหลออกผ่าน nicotinic receptor channel
+23| AP ที่ T-tubule → ryanodine receptor → DHP receptor → Ca²⁺ จับ Tn-C | AP ที่ T-tubule → DHP receptor → Ca²⁺-ATPase → Ca²⁺ จับ Tn-I | AP ที่ T-tubule → DHP receptor → ryanodine receptor → Ca²⁺ จับ Tn-T
+24| เมื่อ ATP ใหม่จับกับหัว myosin | เมื่อ ATP ถูก hydrolyze เป็น ADP-Pi | เมื่อหัว myosin หลุดออกจาก actin
+25| Ca²⁺ และ ACh | Na⁺ และ ATP | ACh และ creatine
+26| H-zone และ A-band สั้นลง แต่ I-band คงที่ | A-band และ I-band สั้นลง แต่ H-zone คงที่ | I-band สั้นลง แต่ H-zone และ A-band คงที่
+27| Choline acetyltransferase | Monoamine oxidase | Myosin ATPase
+28| Ryanodine receptor | Calsequestrin | Na⁺/K⁺-ATPase
+29| ไม่มี ATP ทำให้ myosin จับกับ actin ไม่ได้ | ไม่มี Ca²⁺ ทำให้ myosin หลุดจาก actin ไม่ได้ | ไม่มี ACh ทำให้ tropomyosin ปิด binding site
+30| หดตัวแรงลงและคลายเร็วขึ้น | หดตัวไม่ได้เพราะ Ca²⁺ ไม่ออกจาก SR | คลายตัวเร็วเพราะ Ca²⁺ กลับ SR มากขึ้น
+31| Contraction period | Relaxation period | Refractory period
+32| Excitation, EC coupling และ power stroke สูงสุด | Cross-bridge cycle และการคลาย SEC | Ca²⁺ กลับ SR และ SEC หดกลับ
+33| External = internal + SEC | External = SEC − internal | External = passive − SEC
+34| ยาวกว่า resting length มาก | สั้นกว่า resting length มาก | ยาวจนไม่มี overlap
+35| Thin กับ thin ซ้อนทับกันเอง cross-bridge ลดลง | Thick filament ชน Z-line จึงหดต่อไม่ได้ | Thick กับ thin ซ้อนกันมาก cross-bridge ลดลง
+36| Tension เพิ่ม ความยาวคงที่ ไม่มี mechanical work | Tension คงที่ ความยาวคงที่ มี mechanical work | Tension เปลี่ยน ความยาวเปลี่ยน ไม่มี mechanical work
+37| Isotonic concentric | Isotonic eccentric | Isokinetic
+38| เพิ่มขึ้น และ duration สั้นลง | ลดลง และ duration สั้นลง | เพิ่มขึ้น และ duration ยาวขึ้น
+39| เพิ่มความถี่ของตัวกระตุ้น | เพิ่มระยะเวลาของตัวกระตุ้น | เพิ่มความยาวเริ่มต้นของกล้ามเนื้อ
+40| กระตุ้น motor unit แรกที่ threshold ต่ำสุด | กระตุ้นถี่จนไม่มีช่วงคลาย แรงหดสูงสุด | กระตุ้น motor unit บางส่วน แรงหดเริ่มคงที่
+41| เพิ่มความแรงการกระตุ้นจน motor unit ครบ | เพิ่มความถี่การกระตุ้นหลังกล้ามเนื้อคลายหมด | เพิ่มความยาวกล้ามเนื้อก่อนกระตุ้นซ้ำ
+42| Twitch duration สั้นกว่า AP duration มาก | AP duration ยาวเท่ากับ twitch duration | Refractory period ยาวกว่า twitch duration
+43| Ca²⁺ กลับเข้า SR หมดแล้ว และ SEC คลายตัวเต็มที่ | Motor unit ถูกกระตุ้นเพิ่ม และ SEC ยังยืดอยู่ | Ca²⁺ ยังค้างใน sarcoplasm และ SEC หดกลับแล้ว
+44| กระตุ้นก่อนคลายตัว แรงค่อย ๆ เพิ่ม | กระตุ้นหลังคลายตัวแล้ว แรงค่อย ๆ ลด | กระตุ้นแรงขึ้น จำนวน motor unit ค่อย ๆ เพิ่ม
+45| Tension ขณะพักจาก motor unit หลายชุดที่ active พร้อมกันแบบ tetanus | Tension ขณะหดตัวจาก motor unit บางส่วนที่ล้าช้า | Tension ขณะพักจากแรงยืดของ connective tissue ที่ยืดค้าง
+46| Oxidative phosphorylation ของ glucose | Anaerobic glycolysis ของ glycogen | Phosphate จาก creatine phosphate
+47| 4 | 36 | 1
+48| 2 | 24 | 48
+49| Anaerobic glycolysis | Aerobic respiration | Beta oxidation
+50| เก็บ creatine phosphate | เก็บ Ca²⁺ | เก็บ glycogen
+51| Contraction | Excitation | Cross-bridge formation
+52| เติม O₂ ใน myoglobin | เปลี่ยน lactic acid กลับเป็น glucose | เติม creatine phosphate |= เติม ACh ที่ NMJ
+53| 2 เท่า | 4 เท่า | 12 เท่า
+54| หดช้า สีขาว myoglobin ต่ำ ล้าช้า | หดเร็ว สีแดง myoglobin สูง ล้าช้า | หดช้า สีแดง glycogen สูง ล้าเร็ว
+55| IIa มี glycogen และ glycolytic enzyme สูง เป็นสีขาว | IIa มี mitochondria และ myoglobin ต่ำ เป็นสีขาว | IIa มี myosin ATPase ต่ำและหดช้า เป็นสีแดง
+56| ปริมาณ myoglobin | จำนวน mitochondria | ปริมาณ glycogen
+57| Soleus | Gastrocnemius | Biceps brachii
+58| Type IIa | Type IIb | Type IIa กับ IIb เท่ากัน
+59| กระตุ้นถี่นาน receptor ที่ end plate ถูกทำลาย | กระตุ้นถี่นาน ATP ใน muscle fiber หมด | กระตุ้นถี่นาน lactic acid คั่งใน sarcoplasm
+60| Nicotinic receptor agonist | Muscarinic receptor antagonist | Acetylcholinesterase inhibitor
+61| Curare | Carbachol | Methacholine
+62| Autoimmune ทำลาย acetylcholinesterase | Autoimmune ทำลาย voltage-gated Na⁺ channel | Genetic ทำให้ขาด dystrophin
+63| ACh ถูกปล่อยจากปลายประสาทมากขึ้นจึงสร้าง receptor ใหม่ได้ | Neostigmine จับ receptor ที่เหลืออยู่แทน ACh ได้นานขึ้น | Antibody ถูกทำลายเร็วขึ้นจึงมี receptor เหลืออยู่มากขึ้น |= ACh ถูกย่อยช้าลงจึงจับ receptor ที่เหลืออยู่ได้มากขึ้น
+64| ไม่มีประสาทเลี้ยง กล้ามเนื้อไวต่อ ACh ลดลง | มีประสาทเลี้ยงแต่ไม่ใช้งาน กล้ามเนื้อฝ่อชั่วคราว | มีประสาทเลี้ยงมากเกิน กล้ามเนื้อเกร็งจนฝ่อ
+65| Lower motor neuron lesion สัญญาณประสาทมากเกิน | Upper motor neuron lesion สัญญาณประสาทขาดหาย | Lower motor neuron lesion สูญเสีย muscle tone
+66| Cramp คือ spasm ที่เกิดสั้น ๆ แล้วคลาย ไม่ปวด | Cramp คือ spasm ที่เกิดจาก UMN lesion | Cramp คือ spasm ของ smooth muscle ที่ปวด
+67| Succinylcholine | Atropine | Botulinum toxin
+68| Tropomyosin | Calmodulin | Actin
+69| M-line | T-tubule | Troponin
+70| Thick และ thin filament เรียงขนานแกนยาว | Dense body เรียงเป็นแถวตรงแบบ Z-line | Intermediate filament หดตัวเป็นวง
+71| Varicosity | T-tubule | Intercalated disc
+72| ผนังลำไส้เล็ก | ผนังมดลูก | ผนังท่อไต (ureter)
+73| −80 ถึง −90 mV | −30 ถึง −40 mV | −65 ถึง −75 mV
+74| Synaptic knob หลั่งสารที่ motor end plate | Varicosities หลั่งสารที่ gap junction | Synaptic knob หลั่งสารที่ diffuse junction
+75| Ca²⁺–troponin C | Ca²⁺–calsequestrin | cAMP–PKA
+76| Essential light chain 17 kDa | Regulatory light chain 17 kDa | Essential light chain 20 kDa
+77| Myosin light chain kinase | Protein kinase A | Myosin ATPase
+78| M2 | α1 | β2
+79| cAMP ↑ → PKA → กระตุ้น MLCK | cAMP ↓ → PKA ลด → ยับยั้ง MLCK | IP₃ ↑ → Ca²⁺ ออกจาก SR → กระตุ้น MLCK
+80| cAMP–PKA กระตุ้น MLCK smooth muscle จึงคลาย | IP₃–Ca²⁺ กระตุ้น myosin phosphatase จึงคลาย | Ca²⁺–calmodulin ยับยั้ง MLCK จึงคลาย
+81| หดค้าง Ca²⁺ สูงคงที่ตลอดการหดตัว | หดเป็นจังหวะ Ca²⁺ ลดกลับ baseline ทุกครั้ง | หดสั้น ๆ Ca²⁺ ลดต่ำกว่า baseline
+82| Elasticity | Contractility | Extensibility
+83| A–I junction | M-line | H-zone
+84| 20 ms | 50 ms | 500 ms
+85| จับ calmodulin ให้กระตุ้น MLCK ใน thick filament | กระตุ้น Ca²⁺-ATPase ให้ปล่อย Ca²⁺ จาก SR | กระตุ้น DHP receptor ให้ดึง Ca²⁺ กลับเข้า SR
+86| SR Ca²⁺-ATPase | Na⁺/Ca²⁺ exchanger | Sarcolemmal Ca²⁺-ATPase
+87| β2 (Gαs) | M2 (Gαi) | α1 (Gαq)
+88| เก็บ Ca²⁺ กลับ SR น้อยลง คลายช้า ปล่อยรอบหน้าน้อยลง | เก็บ Ca²⁺ กลับ SR น้อยลง คลายเร็ว ปล่อยรอบหน้ามากขึ้น | เก็บ Ca²⁺ กลับ SR มากขึ้น คลายช้า ปล่อยรอบหน้าน้อยลง
+89| Preload เพิ่ม → แรงหดตัวลด | Afterload เพิ่ม → แรงหดตัวเพิ่ม | Heart rate เพิ่ม → แรงหดตัวเพิ่ม
+90| Cardiac muscle | Single-unit smooth muscle | Multi-unit smooth muscle
+91| Type I skeletal fiber | Type IIa skeletal fiber | Type IIb skeletal fiber
+92| ลดลง เพราะ IP₃ ลด Ca²⁺ ออกจาก SR น้อยลง | เพิ่มขึ้น เพราะ cAMP–PKA เพิ่ม Ca²⁺ ในเซลล์มากขึ้น | เพิ่มขึ้น เพราะ phospholamban เก็บ Ca²⁺ เข้า SR มากขึ้น
+@c29
+0| RBC และ platelets | WBC และ fibrinogen | Plasma protein และ platelets
+1| Hemoglobin | Reticulocyte count | Buffy coat
+2| 7.25–7.35 | 7.45–7.55 | 7.15–7.25
+3| 3.5 L | 4.5 L | 5.0 L
+4| 37–48% | 40–45% | 52–60%
+5| 1,000–5,000 /µL | 10,000–15,000 /µL | 130,000–360,000 /µL
+6| 2.0–2.5 | 3.0–3.5 | 7.0–8.0
+7| ขนส่ง O₂ และสารอาหาร | Hemostasis หยุดเลือดออก | ขนส่ง hormone ไปยัง target
+8| Serum มี fibrinogen แต่ไม่มี globulin | Serum ไม่มี albumin และ globulin | Serum มี clotting factor ครบแต่ไม่มีเม็ดเลือด
+9| Leukocytosis | Thrombocytosis | Reticulocytosis
+10| 85% | 78% | 97%
+11| 7% | 14% | 36%
+12| ไขกระดูก | ม้าม | Lymph node
+13| จับ free hemoglobin ส่งไปตับ | จับ iron ส่งไปไขกระดูก | จับ copper ส่งไปเนื้อเยื่อ
+14| Ferritin | Ceruloplasmin | Haptoglobin
+16| B memory cell | T lymphocyte | Hepatocyte
+17| Bilirubin | Ammonia | Lactic acid
+19| Hypoproteinemia ทำให้ oncotic pressure เพิ่ม | Hyperproteinemia ทำให้ hydrostatic pressure เพิ่ม | Na⁺ ใน plasma ต่ำทำให้ oncotic pressure ลด
+20| Liver, spleen, kidney, bone marrow | Liver, thymus, pancreas, lymph node | Yolk sac, kidney, thymus, bone marrow
+21| Liver | Spleen | Bone marrow
+22| ไขกระดูกใน shaft ของ long bones | Liver และ spleen | Thymus และ lymph node
+23| Red marrow, liver, kidney, spleen | Yellow marrow, thymus, tonsil, liver | Red marrow, thymus, pancreas, liver
+24| 2–5% | 5–10% | 0.01–0.1%
+25| PO₂ เพิ่มขึ้นหรือ renal blood flow เพิ่มขึ้น | PCO₂ ลดลงหรือ hepatic blood flow ลดลง | Hematocrit เพิ่มขึ้นหรือ blood viscosity เพิ่มขึ้น
+26| O₂ ต่ำกระตุ้นตับหลั่ง TPO | O₂ ต่ำกระตุ้นไขกระดูกหลั่ง EPO | CO₂ สูงกระตุ้นไตหลั่ง renin
+27| ใช้สังเคราะห์ heme และจับ Fe²⁺ | ใช้สังเคราะห์ globin chain และพับ protein | ใช้สังเคราะห์ spectrin และ membrane ของ RBC
+28| Macrocytic hypochromic | Microcytic normochromic | Normocytic hypochromic
+29| ไขกระดูกและม้าม | ไตและต่อมหมวกไต | ตับและม้าม
+30| ใหญ่ ~100 µm เพิ่ม nucleus โดยแบ่งเซลล์ไปด้วย | ใหญ่ ~100 µm ลด DNA แล้วขับ nucleus ออก | เล็ก ~10 µm เพิ่ม DNA โดยไม่แบ่งเซลล์
+31| 4–8 ชั่วโมง | 4–5 วัน | 24–48 ชั่วโมง
+32| Oxidative phosphorylation | Beta oxidation | Citric acid cycle
+33| Spectrin และ myosin | Actin และ collagen | Keratin และ tubulin
+34| 2 alpha + 2 gamma | 2 alpha + 2 delta | 2 beta + 2 gamma
+36| Fe³⁺ ถูกเปลี่ยนเป็น Fe²⁺ | Fe²⁺ จับกับ CO แทน O₂ | Globin จับกับ CO₂ แทน O₂
+37| Beta thalassemia | Sickle cell anemia | Hereditary spherocytosis
+38| Fe²⁺ จับ transferrin | Fe³⁺ จับ ferritin | Fe²⁺ จับ haptoglobin
+39| Transferrin | Ceruloplasmin | Haptoglobin
+40| 97% | 50% | 40%
+41| CO₂ จับ Fe²⁺ ของ heme | CO จับ Fe²⁺ ของ heme | CO₂ จับ amino acid ของ albumin
+42| Carboxypeptidase | Glutathione peroxidase | Methemoglobin reductase
+44| Transferrin | Haptoglobin | Transcortin
+45| SD ของ MCH ÷ mean MCH × 100 | mean MCV ÷ SD ของ MCV × 100 | SD ของ MCV ÷ Hct × 100
+46| Urea | Creatinine | Uric acid
+47| Antibody ใน plasma | Antigen บน WBC membrane | Antibody บน RBC membrane
+48| Anti-A | Anti-H | Anti-A และ anti-B
+49| O | A | B
+51| O | AB | O และ O Bombay |= O Bombay
+52| Dd | DD | Cc
+53| แม่ Rh⁻ ลูก Rh⁻ ในครรภ์ที่สอง | แม่ Rh⁺ ลูก Rh⁻ ในครรภ์ที่สอง | แม่ Rh⁺ ลูก Rh⁺ ในครรภ์แรก
+54| Anti-B ของผู้รับทำให้ RBC ผู้ให้ agglutinate | Anti-A ของผู้ให้ทำให้ RBC ผู้รับ agglutinate | Anti-A ของผู้รับทำให้ RBC ของตนเอง agglutinate
+55| 40–50% | 25–33% | 75–85%
+56| Basophil | Neutrophil | Monocyte
+57| Lymphocyte | Neutrophil | Eosinophil
+59| Eosinophil | Basophil | Monocyte
+60| Basophil | Neutrophil | Lymphocyte
+61| Cytotoxic T cell | Helper T cell | Plasma cell
+62| Lysozyme และ peroxidase | Histamine และ heparin | Perforin และ histamine
+63| Mannose-binding lectin | Lipopolysaccharide บนผิวเชื้อ | C3 ที่สลายเองใน plasma
+64| Fibroblast | Macrophage | B lymphocyte
+65| โมเลกุลใหญ่ที่กระตุ้น antibody ได้เองโดยไม่ต้องมี carrier | โมเลกุลเล็กที่จับ MHC แล้วกระตุ้น T cell ได้เอง | ส่วนของ antibody ที่ต้องรวมกับ carrier จึงจับ antigen
+66| Fc portion | Hinge region | Constant region
+69| Primary response | การส่งผ่านรกสู่ทารก | การหลั่งใน colostrum
+70| Artificial passive immunity | Natural active immunity | Natural passive immunity
+71| Active immunity | Cell-mediated immunity | Innate immunity
+72| MHC class I | CD8 | T cell receptor
+73| IL-1 | Interferon alpha | Perforin
+74| มี plasma cell จากครั้งแรกค้างอยู่ในเลือด | มี IgM จากการสัมผัสครั้งแรกค้างอยู่ | มี NK cell ที่ถูกกระตุ้นจากครั้งแรก
+75| Vascular spasm · platelet plug · fibrinolysis | Vasodilation · platelet plug · coagulation | Vascular spasm · agglutination · coagulation
+76| Prostacyclin | Histamine | Nitric oxide
+77| GPIIb–IIIa ผ่าน fibrinogen | GPIb ผ่าน fibrinogen | GPIIb–IIIa ผ่าน thrombin
+78| Collagen | Prothrombin | Plasminogen
+79| Platelet เชื่อมกันด้วย fibrinogen | Fibrin เชื่อมเป็น polymer | Clot ถูกสลายด้วย plasmin
+81| เปลี่ยน plasminogen เป็น plasmin | เปลี่ยน fibrin เป็น fibrinogen | เปลี่ยน prothrombin เป็น plasmin
+83| XII → IX → XI → VIII → X | XII → XI → VIII → IX → X | XI → XII → IX → VIII → X
+84| Factor X, VIII, III, Ca²⁺ และ PF3 | Factor X, V, XIII, Ca²⁺ และ vWF | Factor IX, VIII, III, Ca²⁺ และ PF3
+85| Factor XII | Factor XI | Factor X
+86| Factor X | Factor IX | Factor XII
+87| Extrinsic | Common | Extrinsic รวม common
+88| Extrinsic | Common | Extrinsic และ common
+89| ประมาณ 3 นาที | ประมาณ 6 ชั่วโมง | ประมาณ 24 ชั่วโมง
+90| กระตุ้น osteoblast และ smooth muscle ให้ clot หดตัว | กระตุ้น platelet และ fibroblast ให้สลาย fibrin | ยับยั้ง fibroblast และ smooth muscle ลดแผลเป็น
+92| α2-antiplasmin และ protein C | Antithrombin III และ heparin | Protein C และ protein S
+93| Factor VIIIa และ Va | Factor VIIa และ plasmin | Factor Va และ thrombin
+94| Xa และ thrombin | IXa และ Xa | VIIa และ XIIa
+95| Neutrophil และ eosinophil | Monocyte และ macrophage | Platelet และ megakaryocyte
+96| ยับยั้ง vitamin K reductase → I, V, VIII, XIII | กระตุ้น antithrombin III → IIa, Xa | ยับยั้ง vitamin K absorption → XI, XII, V, X
+99| Rivaroxaban | Enoxaparin | Warfarin
+101| Intrinsic และ common | Extrinsic และ intrinsic | Intrinsic และ fibrinolysis
+102| 10–14 วินาที | 40–55 วินาที | 60–70 วินาที
+103| aPTT | Bleeding time | Thrombin time
+104| Protamine sulfate | Aspirin | tPA
+105| ลิ่มเลือดในหลอดเลือดแดงส่วนลึกของขา | ลิ่มเลือดในหลอดเลือดดำส่วนตื้นของขา | ลิ่มเลือดที่หลุดไปอุดหลอดเลือดปอด

@@ -20,7 +20,7 @@ body{margin:0;background:var(--bg);color:var(--ink);font:400 16px/1.6 var(--font
 button{font:inherit;color:inherit;cursor:pointer}
 .wrap{max-width:1100px;margin:0 auto;padding:0 max(16px,env(safe-area-inset-left,0px))}
 </style>
-<link rel="stylesheet" href="skin-page-1.css?v=25120317">
+<link rel="stylesheet" href="skin-page-1.css?v=25121908">
 </head>
 <body>
 <style>
@@ -41,7 +41,7 @@ body.quiz #main .k:not(.open){color:transparent;cursor:pointer;border-bottom-col
 body.quiz #main .k:not(.open) .sp{color:transparent}
 </style>
 <header class="top"><div class="wrap">
-  <div class="hd"><h1>สรุปกันตาย · Biochem Final</h1><span class="ver">V.25 ธ.ค. 03:17</span></div>
+  <div class="hd"><h1>สรุปกันตาย · Biochem Final</h1><span class="ver">V.25 ธ.ค. 19:08</span></div>
   <nav class="tabs" id="tabs" aria-label="ไปที่บท"></nav>
   <div class="bar2"><span class="k e">เอนไซม์</span><span class="k s">สาร/ผลผลิต</span><span class="k d">โรค</span><span class="k r">ยา</span><span class="k n">ตัวเลข</span>
     <button type="button" class="hide-btn" id="hide" aria-pressed="false">ซ่อนคำไฮไลต์ ทดสอบตัวเอง</button></div>
@@ -97,6 +97,7 @@ document.getElementById("main").innerHTML=C.map(c=>'<section class="ch" id="'+c.
 const hdr=document.querySelector(".top"),sp=()=>{document.documentElement.style.scrollPaddingTop=(hdr.offsetHeight+10)+"px";};sp();addEventListener("resize",sp);
 const hb=document.getElementById("hide");
 hb.onclick=()=>{const on=!document.body.classList.contains("quiz");document.body.classList.toggle("quiz",on);hb.setAttribute("aria-pressed",String(on));hb.textContent=on?"แสดงคำไฮไลต์ทั้งหมด":"ซ่อนคำไฮไลต์ ทดสอบตัวเอง";document.querySelectorAll(".k.open").forEach(k=>k.classList.remove("open"));};
+hb.click(); // เริ่มแบบซ่อนคำตอบไว้ก่อน (active recall)
 document.addEventListener("click",e=>{const k=e.target.closest("#main .k");if(k&&document.body.classList.contains("quiz"))k.classList.toggle("open");
   const g=e.target.closest("[data-go]");if(g){try{parent.location.hash=g.dataset.go+"-exam"}catch(err){}}});
 document.addEventListener("keydown",e=>{const k=e.target.closest&&e.target.closest("#main .k");if(k&&(e.key==="Enter"||e.key===" ")&&document.body.classList.contains("quiz")){e.preventDefault();k.classList.toggle("open");}});

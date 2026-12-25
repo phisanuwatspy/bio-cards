@@ -1,0 +1,467 @@
+@s01
+1| 107° | 104.5° | 120°
+3| nonpolar covalent | ionic | coordinate covalent
+5| Acetaldehyde | Dimethyl ether | Propane
+6| โซ่ตรงมีขั้วมากกว่า แรง dipole–dipole จึงมากกว่า | โซ่ตรงมีมวลโมเลกุลมากกว่า แรง van der Waals จึงมากกว่า | โซ่กิ่งมีพื้นที่ผิวสัมผัสมากกว่า แรง van der Waals จึงน้อยกว่า
+7| BF₃ | AlCl₃ | NH₄⁺
+9| RCOOH > ROH > H₂O > RC≡CH | H₂O > RCOOH > ROH > RC≡CH | RCOOH > H₂O > RC≡CH > ROH
+10| 6σ, 3π | 7σ, 2π | 8σ, 3π
+11| sp² | sp³ | sp³d
+12| sp² | sp | sp³d
+15| 1-Butanol | 1-Hexanol | Diethyl ether
+16| dipole–dipole force | hydrogen bond | ion–dipole force
+19| CH₄ | CH₃OH | CO(NH₂)₂
+20| O ของหมู่ alcohol | O ของหมู่ phenol | O ของหมู่ ether
+22| สร้างแรง van der Waals กับน้ำได้ | สร้างพันธะ covalent กับน้ำได้ | สร้าง ionic bond กับน้ำได้
+23| hydrogen (H) | nitrogen (N) | oxygen (O)
+24| สารอินทรีย์สังเคราะห์จากสารอนินทรีย์ได้ โดยใช้ความร้อนเป็นพลังงาน | สารอินทรีย์ได้จากสิ่งมีชีวิต แต่สังเคราะห์ในห้องปฏิบัติการได้ | สารอนินทรีย์ได้จากสิ่งมีชีวิต แต่สังเคราะห์ในห้องปฏิบัติการไม่ได้
+25| ammonium cyanate จาก urea | urea จาก ammonium chloride | acetic acid จาก ammonium cyanate
+26| resonance structure | isotope | conformer
+27| C สร้างได้ 4 พันธะ แต่ต่อกับธาตุอื่นได้ดีกว่า C ด้วยกัน | C สร้างได้ 3 พันธะ และมี lone pair เหลือให้ต่อเพิ่ม | C สร้างไอออน C⁴⁺ และ C⁴⁻ ได้ จึงจับได้ทุกประจุ
+28| อะตอมที่ EN ใกล้เคียงกัน เช่น อโลหะกับอโลหะ | อะตอมที่ EN ต่างกันเล็กน้อย เช่น C กับ O | อะตอมที่ EN ต่ำทั้งคู่ เช่น โลหะกับโลหะ
+29| ลดจากซ้ายไปขวา และเพิ่มจากบนลงล่าง | เพิ่มจากซ้ายไปขวา และเพิ่มจากบนลงล่าง | ลดจากซ้ายไปขวา และลดจากบนลงล่าง
+31| e⁻ คู่ที่ใช้สร้างพันธะ σ | e⁻ คู่ที่ใช้สร้างพันธะ π | e⁻ เดี่ยวที่ไม่ได้เข้าคู่
+32| O | C | F
+33| 3 พันธะ + lone pair 1 คู่ | 1 พันธะ + lone pair 3 คู่ | 2 พันธะ + lone pair 1 คู่
+34| ดัมเบล 3 อันทำมุม 120° ในระนาบเดียวกัน | ทรงกลม 3 ชั้นที่มีพลังงานเท่ากัน | ดัมเบล 3 อันชี้ไปตามมุม tetrahedron
+35| Hund’s rule | Aufbau principle | Heisenberg uncertainty principle
+36| บรรจุ e⁻ ใน orbital ที่พลังงานเท่ากันให้เข้าคู่ก่อน จึงไป orbital ถัดไป | บรรจุ e⁻ จาก orbital พลังงานต่ำให้เต็มก่อน จึงไป orbital พลังงานสูง | บรรจุ e⁻ ใน orbital หนึ่งได้มากสุด 2 ตัว ที่มี spin ตรงข้ามกัน
+37| 1s² 2s² 2px² 2py¹ | 1s² 2s¹ 2px² 2py¹ 2pz¹ | 1s² 2s² 2px¹ 2py¹ 3s¹
+38| ซ้อนด้านข้างแบบขนานกันเหนือและใต้แกน | ซ้อนด้านข้างแบบตั้งฉากกับแกนระหว่างนิวเคลียส | ซ้อนหัวชนหัวเหนือและใต้แกนระหว่างนิวเคลียส
+39| เกิดจาก p orbital ซ้อนด้านข้าง และแข็งแรงกว่า σ | เกิดจาก p orbital ซ้อนหัวชนหัว และอ่อนกว่า σ | เกิดจาก sp² orbital ซ้อนด้านข้าง และอ่อนกว่า σ
+40| 25% | 50% | 67%
+42| 1 | 3 | 0
+43| dipole–dipole > H-bond > van der Waals | H-bond > van der Waals > dipole–dipole | van der Waals > dipole–dipole > H-bond
+44| C, N หรือ O | F, Cl หรือ Br | O, S หรือ P
+45| โซ่ C สั้นกว่า ส่วนที่ไม่มีขั้วจึงมากกว่า | หมู่ –OH มีขั้วแรงกว่า จึงเกิด H-bond ได้มากคู่กว่า | มวลโมเลกุลน้อยกว่า แรง van der Waals กับน้ำจึงมากกว่า
+46| ขั้วถาวรจากค่า EN ของอะตอมที่ต่างกัน | ขั้วชั่วคราวจาก H ที่ต่อกับ F, O หรือ N | ขั้วถาวรเหนี่ยวนำให้เกิดการแชร์ e⁻ ข้ามโมเลกุล
+48| สารที่ให้ e⁻ คู่ | สารที่ให้ H⁺ | สารที่รับ H⁺
+50| N มี EN สูงกว่า O จึงให้ e⁻ คู่ได้ง่ายกว่า | N มี lone pair มากกว่า O จึงให้ e⁻ คู่ได้ง่ายกว่า | N มีขนาดเล็กกว่า O จึงดึง H⁺ ได้แรงกว่า
+51| aromatic amine | แรงเท่ากันเพราะมี N เหมือนกัน | aromatic amine เฉพาะเมื่อละลายน้ำ
+52| Kekulé structure | condensed formula | electron-dot structure
+53| Newman projection | Sawhorse projection | bond-line structure
+54| มองเฉียงจากด้านข้างพันธะ C–C | มองจากด้านบนลงมาตั้งฉากกับพันธะ C–C | มองจากด้านหน้าโดยเส้นตั้งชี้ไปด้านหลัง
+57| V − (½N + B) | V − (N + B) | V + (N − ½B)
+58| 0 | +1 | −2
+59| มีประจุบวกและลบบนอะตอมต่างกัน และประจุสุทธิเป็น +1 | มีประจุบวกและลบบนอะตอมเดียวกัน แต่ประจุสุทธิเป็นศูนย์ | ไม่มีประจุบนอะตอมใด ประจุสุทธิจึงเป็นศูนย์
+60| ลดลง 1 | เพิ่มขึ้น 2 | ลดลง 2
+61| ทำให้ละลายในไขมันได้ดีขึ้น | ทำให้เป็น free base ที่ระเหยง่าย | ทำให้ N กลับมามี lone pair
+62| ส่วนที่มีขั้วมาก จึงละลายน้ำได้น้อย | ส่วนที่ไม่มีขั้วเกิด H-bond กันเอง จึงละลายน้ำได้น้อย | –COOH ให้ H⁺ ไม่ได้ในน้ำ จึงละลายน้ำได้น้อย
+63| มีหมู่ –OH ที่ไม่มีขั้ว และส่วน C₂H₅ ที่มีขั้ว | มีหมู่ –OH ที่แตกตัวเป็นไอออน และส่วน C₂H₅ ที่มีขั้ว | มีหมู่ –OH 2 หมู่ที่มีขั้ว จึงดึงสารไม่มีขั้วได้
+64| carbohydrates, lipids, carbonates, nucleic acids | proteins, carbides, cyanides, lipids | nucleic acids, phosphates, proteins, carbon dioxide
+65| structure · thermochemistry · reaction/synthesis | stereochemistry · electrochemistry · reaction/synthesis | structure · stereochemistry · nuclear chemistry
+66| neutron | electron | positron
+67| nucleus (proton + electron) | valence shell (electron) | nucleus (neutron ล้วน)
+68| 8 | 32 | 6
+69| inner-shell electron | bonding electron | unpaired electron
+70| E. Schrödinger และ W. Heisenberg | W. Kossel และ F. Hund | F. Wöhler และ G.N. Lewis
+71| Schrödinger, Kossel และ Lewis | Heisenberg, Pauli และ Kekulé | Dirac, Hund และ Wöhler
+72| คล้ายดัมเบล 3 อันทำมุม 120° ในระนาบเดียวกัน | ทรงกลม 3 อันเรียงตามแกน x, y, z | คล้ายดัมเบล 5 อันตามแกน x, y, z |= คล้ายดัมเบล 3 อันตามแกน x, y, z
+74| Valence Shell Electron Pair Resonance · รูปทรงโมเลกุล | Valence Shell Electron Pair Repulsion · ความแรงของกรด | Valence Spin Electron Pair Rule · การบรรจุ e⁻
+75| sp³–sp³ 2 · s–sp³ 5 | sp³–sp³ 1 · s–sp³ 4 | sp³–sp³ 6 · s–sp³ 1
+76| permanent dipole–induced dipole | permanent dipole–permanent dipole | ion–induced dipole
+77| alcohol มีมวลโมเลกุลมากกว่า | alcohol มี van der Waals แรงกว่า | ether มีพันธะ C–O ที่อ่อนกว่า
+78| ให้รูปร่างแก่ lipid และ steroid | สร้างพันธะต่อ amino acid เป็นสาย | สร้างพันธะต่อ nucleotide เป็นสาย
+79| ใช้จุด 2 จุดแทน e⁻ 1 คู่ที่ใช้สร้างพันธะ | ใช้ขีด 1 เส้นแทน e⁻ 1 ตัวที่ใช้สร้างพันธะ | ใช้มุมและปลายเส้นแทนอะตอม C ที่ไม่เขียน
+@s02
+0| pentane | heptane | cyclohexane
+1| -al | -ol | -oate
+2| ethyl มีจำนวน C มากกว่า | ethyl อยู่ตำแหน่งเลขสูงกว่า | ethyl อยู่ใกล้ปลายโซ่หลักกว่า
+3| aldehyde | ester | amide
+4| ortho (o-) | para (p-) | ipso (i-)
+6| phenyl | tolyl | xylyl
+7| ปลายที่ทำให้ functional group หรือ substituent ได้เลขสูงสุด | ปลายที่ทำให้ substituent ที่ใหญ่กว่าได้เลขต่ำกว่า functional group | ปลายที่ทำให้ substituent ตัวแรกตามตัวอักษรได้เลข 1 |= ปลายที่ทำให้ functional group หรือ substituent ได้เลขต่ำสุด
+8| โครงสร้างซับซ้อนมาก จึงไม่มีชื่อตามระบบ IUPAC | ชื่อสามัญบอกตำแหน่งหมู่ฟังก์ชันได้ชัดกว่า | ชื่อสามัญเป็นชื่อที่ IUPAC กำหนดให้ใช้กับยา
+9| 3-methylbutane | 2-methylpentane | 2-ethylpropane
+10| 3-pentene | 1-pentene | 2-pentyne
+12| 2-propanol | propanal | 1-butanol
+13| propanal | 2-propanol | butanone
+14| propanal | ethanoic acid | butanoic acid
+15| 4 | 6 | 7
+16| propyl | isobutyl | sec-butyl
+18| xylene | styrene | aniline
+20| 1-propanol | 2-butanol | 2-propanone
+21| aldehyde | ester | ether
+22| unsaturated compound | aromatic compound | alicyclic compound
+23| สารที่โครงสร้างเป็นวง และเป็น aromatic | สารที่โครงสร้างเป็นโซ่เปิด แต่ไม่ใช่ aromatic | สารที่โครงสร้างเป็นวง และมีธาตุอื่นอยู่ในวง
+24| unsaturated hydrocarbon | saturated hydrocarbon | aromatic hydrocarbon
+25| สารที่มีสมบัติ aromatic | สารที่มี heteroatom ในวง | สารที่มีพันธะเดี่ยวล้วน
+26| สารกลุ่มเดียวกันมีมวลโมเลกุลและจุดเดือดเท่ากัน | สารกลุ่มเดียวกันมีจำนวน C และสูตรโมเลกุลเหมือนกัน | สารกลุ่มเดียวกันมีชื่อสามัญและแหล่งที่พบเหมือนกัน
+27| Hund’s rule | Markovnikov rule | Octet rule
+28| phenol | carboxylic acid | ether
+29| ester | alcohol | acid anhydride
+30| ether | carboxylic acid | acid anhydride
+31| amide | nitrile | nitro
+33| nitro | amine | imine
+34| ester, amide, ketone และ aldehyde | ester, amine, nitrile และ alcohol | amide, ketone, carboxylic acid และ thiol
+35| phenol, alcohol, ester, alkene และ amide | phenol, ketone, ether, alkene และ amine | alcohol, ether, alkyne, amide และ ester
+36| amide และ carboxylic acid | amine และ ester | amide และ alcohol
+37| phenol และ alkene | alcohol และ ketone | ketone และ alkene
+38| พบในน้ำส้มสายชู | พบในเนย | พบในนมเปรี้ยว
+39| prefix + functional group + common name | parent chain + formula + suffix | prefix + parent chain + charge
+40| อ่านชื่อแล้วรู้แหล่งที่พบสารได้ | อ่านชื่อแล้วบอกจุดเดือดได้ | ชื่อสั้นและจำง่ายกว่าเมื่อโครงสร้างใหญ่
+41| แบคทีเรีย Streptomyces griseus | ต้น Papaver somniferum | หมู่ thiazolidine ในโมเลกุล
+42| hept- | non- | dec-
+44| amide และเกลือของ amine | carboxylic acid และ acid anhydride | aldehyde และ acetal
+45| 4-butanol | 2-butanol | 1-pentanol
+47| butanone | propanal | butanoic acid
+48| 3-butanone | butanal | 2-pentanone
+50| 1-chloropropane | 2-chlorobutane | 2-chloroethane
+51| amino | cyano | nitroso
+52| oxo | alkoxy | carboxy
+53| 4 | 5 | 7
+54| นับ เพราะเป็นส่วนแรกของชื่อหมู่ | นับเมื่อมีหมู่ซ้ำมากกว่า 1 ชนิด | นับเมื่อหมู่นั้นอยู่หน้าสุดของชื่อ
+55| ketone | เท่ากัน ให้ดูตำแหน่งที่ได้เลขต่ำกว่า | เท่ากัน ให้เรียงตามตัวอักษร
+56| benzyl | tolyl | xylyl
+57| toluene | styrene | cumene
+58| Br มี EN สูงกว่า Cl | Br มีมวลอะตอมมากกว่า Cl | Br มี priority สูงกว่า Cl ในระบบ suffix
+59| ใช้ o-, m-, p- ร่วมกัน | ใช้ตัวอักษร α, β, γ | ใช้ cis- และ trans-
+60| meta (1,3) | para (1,4) | ipso (1,1)
+61| alcohol | ether | enol
+62| methyl alcohol | ethylene glycol | isopropyl alcohol
+63| dichloromethane | tetrachloromethane | trichloroethane
+@s03
+0| cation + anion | carbanion 2 ตัว | carbocation 2 ตัว
+1| sp³ พีระมิด มี p orbital ว่าง | sp² แบนราบ มี p orbital ที่มี lone pair | sp เส้นตรง มี p orbital ว่าง
+2| 3° > 1° > 2° > CH₃⁺ | CH₃⁺ > 1° > 2° > 3° | 2° > 3° > 1° > CH₃⁺
+4| การเคลื่อนที่ของ e⁻ 1 คู่ | การเคลื่อนที่ของ H⁺ 1 ตัว | การเคลื่อนที่ของ radical 1 คู่
+5| Nucleophilic substitution แบบผ่าน carbocation | Electrophilic substitution แบบ concerted | Radical substitution แบบ chain reaction
+6| Reduction | Hydrolysis | Dehydration
+7| Addition | Rearrangement | Substitution
+8| TS เป็นหลุมพลังงานต่ำ แยกเป็นสารออกมาได้ | TS เป็นจุดพลังงานสูงสุด แยกเป็นสารออกมาได้ | TS เป็นหลุมระหว่างสองยอด มีอายุสั้น
+9| KMnO₄ | K₂Cr₂O₇ | CrO₃
+12| Nucleophilic substitution | Electrophilic addition | Radical substitution
+13| BF₃ | SO₃ | AlCl₃
+14| trigonal planar | linear | tetrahedral ที่มี 4 พันธะ
+16| อะตอมที่ขาด e⁻ ไปยัง lone pair หรือพันธะ (แหล่ง e⁻) | อะตอมที่มีประจุบวกไปยังอะตอมที่มีประจุลบ | H⁺ ไปยังพันธะ π ที่มี e⁻ หนาแน่น
+17| e⁻ จากพันธะ π ไปจับ Br⁻ ได้ carbanion | e⁻ จากพันธะ π ไปจับ H⁺ ได้ radical | e⁻ จาก Br⁻ ไปจับ C ได้ carbocation
+18| NaBH₄ | LiAlH₄ | H₂/Ni
+19| monomer ขนาดใหญ่ 1 โมเลกุลแตกเป็นโมเลกุลเล็กหลายโมเลกุล | สาร 2 โมเลกุลรวมกันแล้วกำจัดน้ำออก 1 โมเลกุล | อะตอมภายในโมเลกุลจัดเรียงใหม่ได้ isomer
+20| reduction | hydration | elimination
+21| พันธะ O–O แข็งแรง แตกแบบ heterolytic ได้ง่าย | พันธะ O–H อ่อน แตกแบบ homolytic ได้ง่าย | พันธะ O–O มีขั้วสูง แตกแบบ heterolytic ได้ง่าย
+22| แสงทำให้พันธะแตกแบบ heterolytic เกิด cation ทำให้ยาเสื่อม | แสงทำให้ radical ในยาจับคู่กันหมด ทำให้ยาเสื่อม | แสงทำให้ยาเกิด rearrangement เป็น carbene ทำให้ยาเสื่อม
+23| radical 2 ตัว | cation 2 ตัว | radical และ anion
+24| ionic reaction | polar reaction | pericyclic reaction
+25| อะตอมที่มี EN ต่ำกว่า | อะตอมที่มีขนาดเล็กกว่า | อะตอมที่มี H เกาะมากกว่า
+26| C⁻ และ Cl⁺ | C• และ Cl• | C• และ Cl⁻
+27| anion ให้ e⁻ คู่แก่ cation มาสร้างพันธะ | radical ตัวหนึ่งให้ e⁻ คู่แก่ radical อีกตัว | cation แต่ละตัวให้ e⁻ คนละ 1 ตัวมาสร้างพันธะ
+28| การเคลื่อนที่ของ e⁻ 1 ตัว | การเคลื่อนที่ของประจุบวก | การเคลื่อนที่ของ radical 1 คู่
+29| เป็นจุดพลังงานสูงสุดของกราฟ แล้วเปลี่ยนต่อเป็น product | มีอยู่จริงและเสถียรกว่า product จึงแยกเก็บไว้ได้ | ไม่มีอยู่จริง เป็นรูปแบบ resonance ของ reactant
+30| 7 | 8 | 5
+31| sp² แบนราบ p orbital ว่าง | sp² แบนราบ p orbital มี e⁻ 1 คู่ | sp³ พีระมิด sp³ orbital มี e⁻ 1 คู่
+34| (CH₃)₃C⁻ | (CH₃)₂CH⁻ | CH₃CH₂⁻
+35| ปฏิกิริยาเกิดช้าลง | ปฏิกิริยาเกิดเร็วเท่าเดิม แต่ผลิตภัณฑ์น้อยลง | ปฏิกิริยาหยุดที่ intermediate
+36| reactive intermediate | leaving complex | carbocation
+37| สารอิ่มตัวที่มีพันธะ σ | สารอิ่มตัวที่มี halogen | สาร aromatic ที่ผ่านการแทนที่
+38| พันธะ π ลดลง ได้ผลิตภัณฑ์อิ่มตัว | พันธะ π เท่าเดิม แต่หมู่ถูกแทนที่ | พันธะ π เท่าเดิม แต่โครงคาร์บอนเปลี่ยน
+40| อะตอมหรือหมู่ในโมเลกุลถูกแทนที่ด้วยหมู่ใหม่ | อะตอมหรือหมู่ถูกกำจัดออก ได้พันธะ π ใหม่ | อะตอมหรือหมู่จากสองโมเลกุลรวมเป็นโมเลกุลเดียว
+41| electrophilic substitution | radical addition | nucleophilic substitution
+42| oxidation | hydration | hydrolysis
+43| reduction | oxygen transfer catalyst | ozone
+44| ชอบ e⁻ (ประจุลบ) | ชอบ radical (e⁻ เดี่ยว) | ชอบน้ำ (hydrophilic)
+45| Lewis acid | Brønsted acid | oxidizing agent
+46| NH₃ | H₂O | ROH
+48| ROH | NH₃ | RO⁻
+49| NaBH₄ | LiAlH₄ | H₂/Pd
+50| electrophile (รับ e⁻ จาก R⁻) | oxidizing agent (ให้ O) | radical initiator (ให้ R•)
+51| π แตก เกิด carbanion | σ แตก เกิด carbocation | π แตก เกิด radical
+52| แตกและสร้างพันธะพร้อมกันในขั้นเดียวผ่าน TS | แตกพันธะแบบ homolytic แล้ววนเป็นลูกโซ่ | แตกและสร้างพันธะเป็นขั้นๆ โดยไม่มี intermediate
+53| 1 ขั้น ผ่าน transition state | 2 ขั้น ผ่าน carbanion | 2 ขั้น ผ่าน radical
+54| initiation · elongation · termination | initiation · propagation · rearrangement | activation · addition · termination
+55| radical เหลือเท่าเดิม | radical เพิ่มเป็น 2 ตัว | radical กลายเป็น carbocation
+56| Br (δ−) | H ของ CH₃ | กลางพันธะ C–Br
+57| ที่เสถียรน้อยที่สุด | ที่มี H มากที่สุด | ที่มีพลังงานสูงที่สุด
+58| ให้ e⁻ คู่แก่ radical ทำให้ chain ยาวขึ้น | จับ O₂ ก่อนเกิด radical ทำให้ initiation เร็วขึ้น | เปลี่ยน radical เป็น carbocation ทำให้ chain หยุด
+59| C=O | O–H | C–O
+60| condensation | rearrangement | elimination
+61| intermediate โดยไม่ผ่าน transition state | transition state ที่แยกเก็บเป็นสารได้ | intermediate ที่มีพลังงานสูงกว่า transition state |= intermediate หรือ transition state หรือทั้งคู่
+62| electrophile เข้าแทนที่หมู่หรือไอออนของสารตั้งต้น | nucleophile เข้าเพิ่มที่พันธะ π ของสารตั้งต้น | nucleophile ดึง H⁺ แล้วหมู่ออกได้พันธะ π
+@s04
+0| CₙH₂ₙ | CₙH₂ₙ₋₂ | CₙH₂ₙ₊₁
+1| eclipsed | gauche | anti
+2| boat | twist-boat | half-chair
+3| แสง (hν) หรือความร้อน · electrophilic addition | กรด H₂SO₄ · radical substitution | เบสแรง · nucleophilic substitution |= แสงหรือความร้อน · radical substitution
+5| 1-bromo-2-methylpropane | 2-bromobutane | 1,2-dibromo-2-methylpropane
+6| axial | flagpole | ทั้งสองตำแหน่งเสถียรเท่ากัน
+7| CO + H₂O + ความร้อน | CO₂ + H₂ + ความร้อน | C + H₂O + ความร้อน
+8| มีแต่พันธะ σ ที่แข็งแรงและมีขั้วสูง | มีพันธะ C–H ที่อ่อนแต่ไม่มีขั้ว | มีพันธะ π ที่กระจาย e⁻ จนเสถียร
+9| ไม่ละลายน้ำ และหนาแน่นมากกว่าน้ำ | ไม่ละลายน้ำ และเกิด H-bond กันเอง | ละลายน้ำได้เล็กน้อย และหนาแน่นเท่าน้ำ
+12| พันธะ axial เปลี่ยนเป็น equatorial แต่ equatorial คงเดิม | หมู่ที่เป็น cis เปลี่ยนเป็น trans และกลับกัน | พันธะ C–C ในวงแตกแล้วต่อใหม่เป็น boat
+13| 1-bromopropane | 2,2-dibromopropane | 1,2-dibromopropane
+14| 6 | 3 | 1
+15| Propagation: Cl• + CH₄ → HCl + •CH₃ | Initiation: Cl₂ → 2Cl• | Termination: Cl• + •CH₃ → CH₃Cl
+16| 4 | 5 | 2
+18| 60° | 120° | 30°
+19| CH₃ อยู่คนละด้านของระนาบวง | CH₃ ทั้งสองอยู่บน C อะตอมเดียวกันของวง | CH₃ ทั้งสองอยู่ตำแหน่ง equatorial ของวง
+20| เป็น nonpolar ยึดกันด้วย H-bond | เป็น polar ยึดกันด้วย dipole–dipole | เป็น polar ยึดกันด้วย van der Waals
+21| มีแต่พันธะ σ ที่แข็งแรงและมีขั้วสูง | มีพันธะ C–H ที่อ่อนแต่ไม่มีขั้ว | มีพันธะ π ที่กระจาย e⁻ จนเสถียร
+22| CO₂ | SO₂ | NO₂
+23| 1.34 Å | 1.40 Å | 1.10 Å
+24| 1.54 Å | 1.34 Å | 0.74 Å
+25| sp²–s (σ) | sp³–p (σ) | s–s (σ)
+26| sp²–sp² (σ) | sp³–s (σ) | p–p (π)
+27| C เป็น trigonal planar มุม 120° | C เป็น tetrahedral มุม 90° | C เป็น sp² สลับกับ sp³ ในโซ่
+28| C₁₀H₂₀ | C₁₀H₁₈ | C₁₀H₂₁
+29| polar | ionic | amphipathic
+30| สูตรโมเลกุลเดียวกัน อะตอมต่อกันเหมือนกัน แต่จัดในที่ว่างต่างกัน | สูตรโมเลกุลต่างกัน แต่มีหมู่ฟังก์ชันเดียวกัน | สูตรโมเลกุลเดียวกัน แต่ต่างกันที่การหมุนรอบพันธะเดี่ยว
+31| อะตอมต่อกันต่างลำดับ แต่จัดเรียงในที่ว่างเหมือนกัน | อะตอมต่อกันต่างลำดับ แต่สูตรโมเลกุลเดียวกัน | อะตอมต่อกันเหมือนกัน แต่ตำแหน่งหมู่ฟังก์ชันต่างกัน
+32| constitutional isomer | position isomer | conformational isomer
+33| position isomer | functional group isomer | geometric isomer
+34| position isomer | skeleton isomer | stereoisomer
+35| functional group isomer | skeleton isomer | geometric isomer
+36| 9 | 3 | 2
+38| การจัดเรียงอะตอมที่ต่างกันจากการแตกพันธะแล้วต่อใหม่ | การจัดเรียงอะตอมที่ต่างกันจากลำดับการต่อพันธะ | การจัดเรียงหมู่ที่ต่างกันรอบพันธะคู่ที่หมุนไม่ได้
+39| พันธะ C–H ทับกันพอดี e⁻ ผลักกันน้อยสุด | พันธะ C–H อยู่ห่างกันที่สุด e⁻ ดึงดูดกันมากสุด | พันธะ C–C สั้นที่สุด e⁻ ผลักกันน้อยสุด
+40| มองตามแกนให้เห็น C หน้าเป็นจุดและ C หลังเป็นวงกลม | มองตั้งฉากให้เห็นเส้นตั้งชี้หลังและเส้นนอนชี้หน้า | มองจากด้านบนให้เห็นพันธะ axial และ equatorial
+41| มีพันธะที่อยู่ตำแหน่ง staggered มากกว่า | มีมุมพันธะ 90° ทำให้เกิด angle strain | มีหมู่ equatorial ที่ชนกันกลางวง
+42| ตั้งขึ้นและลงสลับกันรอบวง | เฉียงเข้าหากลางวงเล็กน้อย | ตั้งขึ้นด้านบนวงทุกตำแหน่ง
+43| axial ที่ชี้ทิศตรงข้าม | eclipsed | flagpole
+44| CH₃ อยู่ด้านเดียวกันของระนาบวง | CH₃ อยู่บน C ตำแหน่ง 1 และ 4 ของวง | CH₃ อยู่ตำแหน่ง axial ทั้งสองหมู่
+45| พันธะในวงหมุนได้อิสระ | C ในวงเป็น sp² แบนราบ | วงพลิกแบบ ring flip ไม่ได้
+46| ลดลง | คงที่ | เพิ่มขึ้นแล้วคงที่หลัง C₅
+47| methanol (polar) | น้ำ (polar) | acetic acid (polar)
+48| แยกชั้น alkane จมอยู่ด้านล่าง | แยกชั้น alkane ลอยแล้วค่อยละลาย | ผสมเป็นเนื้อเดียวเมื่อเขย่า
+49| 2-methylpentane | 2,2-dimethylbutane | pentane
+50| CₙH₂ₙ₊₂ + O₂ → nCO₂ + nH₂O | CₙH₂ₙ₊₂ + O₂ → (n+1)CO₂ + nH₂O | CₙH₂ₙ₊₂ + O₂ → nCO + (n+1)H₂O
+51| O₂ เมื่อจุดไฟเผา | Cl₂ เมื่อมีแสง (hν) | Br₂ เมื่อให้ความร้อนสูง
+52| dihaloalkane ที่อยู่บน C ติดกัน | alkene | alcohol
+53| AlCl₃ | H₂SO₄ เข้มข้น | FeBr₃
+55| 1-chloro-2-methylbutane | 2-chloro-3-methylbutane | 1-chloro-3-methylbutane
+56| halogen ion จากการแตก X–X แบบ heterolytic | alkyl radical จากการแตก C–C แบบ homolytic | halogen radical จากการแตก H–X แบบ homolytic
+57| มีขั้วเล็กน้อย ดูดความชื้น และไม่ค่อยทำปฏิกิริยา | ไม่มีขั้ว กันน้ำ และทำปฏิกิริยากับกรดได้ง่าย | มีขั้ว ละลายน้ำ และไม่ค่อยทำปฏิกิริยา
+58| ionic chain reaction | electrophilic addition | nucleophilic substitution
+59| axial | flagpole | axial และ equatorial สลับกันเท่าๆ กัน
+60| มุมของพีระมิดฐานสามเหลี่ยมมุม 90° | มุมของสามเหลี่ยมบนระนาบเดียวกัน | มุมของสี่เหลี่ยมบนระนาบเดียวกัน
+61| 104° | 120° | 90°
+62| มีพันธะบางคู่เป็น staggered | มีมุมพันธะบางมุมเป็น 90° | มีหมู่ equatorial บางหมู่ชนกัน
+63| axial | flagpole | ทั้งสองแบบเท่ากัน
+@s05
+0| 1σ (sp³–sp³) + 1π (p–p) | 1σ (p–p) + 1π (sp²–sp²) | 2σ (sp²–sp²) + 1π (p–p)
+1| หมุนรอบพันธะคู่ไม่ได้ เพราะ σ จะขาด | หมุนรอบพันธะคู่ได้ช้า เพราะ π อ่อน | C ของพันธะคู่ต่อกับหมู่ต่างกัน 4 หมู่ |= หมุนรอบพันธะคู่ไม่ได้ เพราะ π จะขาด
+2| 1-bromo-2-methylpropane | 2-bromobutane | 1,2-dibromo-2-methylpropane
+3| 2-bromobutane | 1,2-dibromobutane | 1-bromo-2-butene
+4| 1-propanol | propanone | 1,2-propanediol
+5| trans-1,2-cyclohexanediol | cis-1,4-cyclohexanediol | cyclohexanol
+9| alkane · oxidation (addition) | alkyne · reduction (elimination) | alkane · reduction (substitution)
+10| 1-bromopropane | 1,2-dibromopropane | 2,2-dibromopropane
+11| 2-bromopropane | 1,2-dibromopropane | 3-bromopropene
+12| 1-bromo-2-methylcyclohexane | (bromomethyl)cyclohexane | 1-bromo-3-methylcyclohexane
+13| 2-ethylcyclohexan-1-ol | 1-cyclohexylethanol | 2-cyclohexylethanol
+14| 2,2-dibromopropane | 1,1-dibromopropane | 1,3-dibromopropane
+15| –OSO₃H อยู่ที่ C1 | –SO₃H อยู่ที่ C2 | –OSO₃H อยู่ที่ C3
+16| 1-butene | 2-methylpropene | 2-methyl-2-butene
+17| ดูอะตอมถัดออกไป แล้วเทียบจำนวนพันธะ π | ดูอะตอมถัดออกไป แล้วเทียบค่า EN | ดูมวลโมเลกุลรวมของหมู่ แล้วเทียบขนาด
+18| –CH₃ | เท่ากัน เพราะต่อด้วย C เหมือนกัน | เท่ากัน เพราะเป็น alkyl เหมือนกัน
+19| 1° carbocation | 2° radical | 1° radical
+20| hydration | hydrogenolysis | halogenation
+21| สีของ Br₂ เข้มขึ้น | สีของ Br₂ คงเดิม แต่เกิดฟองก๊าซ | สีของ Br₂ คงเดิม แต่เกิดตะกอน
+22| keto–enol tautomerization | constitutional isomerization | ring flip
+23| paraffin | acetylene | arene
+24| -ane | -yne | -enol
+26| sp² orbital ที่เหลือ | sp³ orbital ที่เหลือ | s orbital ที่เหลือ
+27| เมฆ e⁻ อยู่ตามแนวแกนระหว่าง C ทั้งสอง | เมฆ e⁻ อยู่ในระนาบเดียวกับพันธะ C–H | เมฆ e⁻ เป็นทรงกระบอกล้อมรอบพันธะ σ
+28| alkane | alkyne | cycloalkane
+29| มากกว่า 2 อะตอม | น้อยกว่า 4 อะตอม | น้อยกว่า 1 อะตอม
+30| zusammen = opposite | zwischen = between | entgegen = together
+31| entgegen = together | einander = each other | zusammen = opposite
+32| cis (และเป็น E) | trans (และเป็น E) | trans (และเป็น Z)
+33| นับเหมือนต่อกับอะตอมนั้น 1 อะตอมด้วยพันธะเดี่ยว | นับเหมือนต่อกับอะตอมนั้น 3 อะตอมด้วยพันธะเดี่ยว | นับเหมือนต่อกับอะตอม H 2 อะตอมด้วยพันธะเดี่ยว
+35| Z-2-pentene | E-3-pentene | Z-3-pentene
+36| เป็นสารต่างชนิด แต่สมบัติกายภาพเหมือนกัน | เป็นสารเดียวกัน ต่างกันที่การหมุนรอบพันธะ | เป็นสารต่างชนิด สูตรโมเลกุลต่างกัน
+37| dipole–dipole | H-bond | dipole–induced dipole
+38| ละลายน้ำได้ดี แต่ไม่ละลายใน nonpolar solvent | ไม่ละลายทั้งในน้ำและ nonpolar solvent | ละลายได้ทั้งในน้ำและ nonpolar solvent
+39| สูงกว่ามาก เพราะ π ทำให้มีขั้ว | ต่ำกว่ามาก เพราะ H น้อยกว่า | สูงกว่ามาก เพราะเกิด H-bond |= ใกล้เคียงกัน เพราะเป็น van der Waals
+40| มีพันธะ π ที่แข็งแรงและมี e⁻ หนาแน่น | มีพันธะ σ ที่อ่อนกว่าของ alkane | มีพันธะ π ที่ขาด e⁻ จึงดึง nucleophile
+41| X⁻ | alkene | carbocation ที่เกิดขึ้น
+42| H⁺ ไป C ที่มีหมู่ alkyl มากกว่า และ X ไป C ที่มีหมู่ alkyl น้อยกว่า | H⁺ ไป C ที่มี H น้อยกว่า และ X ไป C ที่มี H มากกว่า | X ไป C ที่มีหมู่ alkyl น้อยกว่า และ H⁺ ไป C ที่มี H น้อยกว่า
+43| catalyst ให้ OH⁻ | reactant ให้ –OSO₃H | dehydrating agent ดึงน้ำ
+44| 2-chloro-3-methylbutane | 1-chloro-2-methylbutane | 1-chloro-3-methylbutane
+45| 1° | 3° | allylic
+46| 1-bromobutane | 1,2-dibromobutane | 2,2-dibromobutane
+47| 1,1-dibromocyclohexane | 1,4-dibromocyclohexane | bromocyclohexane
+48| H₂O + catalyst H₂SO₄ | HBr + peroxide (ROOR) | KMnO₄ เย็น ใน NaOH
+49| X⁻ (จาก X₂) | X• (จาก X₂) | H⁺ (จาก HX)
+50| glycol (1,3-diol) | ketone 2 โมเลกุล | epoxide
+51| O₃ | K₂Cr₂O₇ | H₂O₂/ROOR
+52| หมู่ทั้งสองเข้าคนละด้านของพันธะคู่ | หมู่ทั้งสองเข้าที่ C อะตอมเดียวกันของพันธะคู่ | หมู่ทั้งสองเข้าพร้อมกันโดยไม่เลือกด้าน
+53| พันธะ C–O อ่อน | พันธะ O–O มีขั้วสูง | พันธะ O–R เป็น π
+54| H⁺ | RO• | Br⁺
+55| 2-bromo-2-methylpropane | 1,2-dibromo-2-methylpropane | 1-bromobutane
+56| radical ที่เกิดจะอยู่บน C 1° ซึ่งเสถียรกว่า 2° | carbocation ที่เกิดจะอยู่บน C 2° ซึ่งเสถียรกว่า 1° | radical ที่เกิดจะอยู่บน C 2° ซึ่งว่องไวกว่า 1°
+57| E/Z isomer มีสูตรโมเลกุลต่างกัน | E/Z isomer เปลี่ยนกลับกันได้เองในร่างกาย | E/Z isomer จับ receptor ได้เท่ากัน
+58| complete hydrogenation ของน้ำมันพืช | hydration ของน้ำมันพืช | oxidative cleavage ของน้ำมันพืช
+59| condensation polymerization ของ C=C | radical substitution ของ C–H | elimination polymerization ของ C–C
+60| p orbital 2 อันต้องตั้งฉากกันเพื่อซ้อนกันได้มากที่สุด | sp² orbital ต้องขนานกันเพื่อสร้าง π ได้มากที่สุด | H ทั้ง 4 อะตอมต้องอยู่ห่างกันที่มุม 109.5°
+61| มี เพราะ C ทั้งสองข้างของพันธะคู่มีหมู่ต่างกัน | มี เพราะพันธะคู่อยู่กลางโซ่และหมุนไม่ได้ | ไม่มี เพราะพันธะคู่ที่มีกิ่งหมุนได้อิสระ
+@s06
+0| sp² · 120° | sp² · 180° | sp · 120°
+1| trans-4-octene | octane | cis-3-octene
+2| cis-5-decene | decane | trans-4-decene
+3| aldehyde (ผ่าน enol) | enol (ผ่าน ketone) | alcohol (ผ่าน alkene)
+4| ethene | ethane | propane
+5| alkyl amide | vinyl anion | enolate anion
+6| 1-butyne | propyne | 2-pentyne
+7| 2,2-dichloropentane อย่างเดียว | ของผสม 2,3- และ 2,4-dichloropentane | 2,2,3,3-tetrachloropentane อย่างเดียว
+8| carboxylic acid 2 ตัว | ketone + CO₂ | aldehyde + CO₂
+9| alkyne ต่ำกว่า เพราะเป็นเส้นตรงและ polarizable น้อยกว่า | alkene สูงกว่า เพราะมี H มากกว่าและมวลมากกว่า | alkyne สูงกว่า เพราะ H ที่ปลายเกิด H-bond กันได้
+11| 1-bromopropene | 3-bromopropene | 2,2-dibromopropane
+12| 1,2-dibromopropane | 1,1-dibromopropane | 1,1,2,2-tetrabromopropane
+13| propanal | propanoic acid | 2-propanol
+14| 2-butanone และ butanal | 2-butanol ชนิดเดียว | butanal ชนิดเดียว |= 2-butanone ชนิดเดียว
+15| 1-hexyne | 2-hexyne | 3-heptyne
+16| 1-butyne | 1-pentyne | propyne
+17| resonance structures | geometric isomers | conformers
+18| propanoic acid + CO₂ | acetone 2 โมเลกุล | acetaldehyde 2 โมเลกุล
+19| butanoic acid + CO₂ | acetic acid 2 โมเลกุล | propanal + CO₂
+21| เป็นกรดแรง แตกตัวได้หมดในน้ำ | เป็นกลาง เบสแรงดึงออกไม่ได้ | เป็น nucleophile เข้าจับ C⁺ ได้
+22| sp (มุม 120°) | sp² (มุม 120°) | sp² (มุม 180°) |= sp (มุม 180°)
+23| ได้ trans-alkene โดยไม่เติม H₂ เลยไปเป็น alkane | ได้ cis-alkene โดยเติม H แบบ anti-addition | ได้ cis-alkane โดยเติม H₂ จนครบ 2 โมล
+25| alkyne ที่ C≡C อยู่ปลายโซ่ แต่ไม่มี H บน C sp | alkyne ที่ C≡C อยู่กลางโซ่ มี alkyl สองข้าง | alkyne ที่ C≡C อยู่ถัดจากปลายโซ่ 1 อะตอม
+28| ขนานกับแกน sp และตั้งฉากกันเอง | ตั้งฉากกับแกน sp และขนานกันเอง | ทำมุม 120° กับแกน sp และกันเอง
+29| 2σ และ 3π | 3σ และ 1π | 5σ และ 2π
+31| แผ่นเหนือและใต้พันธะ σ | ดัมเบลตามแนวพันธะ σ | วงแหวนรอบ C แต่ละอะตอม
+32| terminal | เท่ากัน เพราะสูตรเดียวกัน | terminal เฉพาะเมื่อโซ่ตรง
+33| น้ำ และ methanol | methanol และ acetic acid | น้ำ และ ether
+34| dipole–dipole | H-bond | dipole–induced dipole
+35| nucleophilic addition | electrophilic substitution | radical substitution
+36| π e⁻ จับ H⁺ เกิด carbanion | π e⁻ จับ Cl⁻ เกิด carbanion | HCl แตกเป็น radical เข้าจับ π
+37| H และ X อยู่ cis กัน (โดยทั่วไป) | H และ X อยู่บน C เดียวกัน (โดยทั่วไป) | H และ X ได้ cis กับ trans เท่ากัน (โดยทั่วไป)
+38| 1,2-dibromobutane | 1,1-dibromobutane | 2,3-dibromobutane
+39| การเปลี่ยนไปมาระหว่าง enol และ ketone โดยเลื่อนแค่ e⁻ ไม่ย้าย H | การเปลี่ยนไปมาระหว่าง enol และ alcohol โดยเติมและดึงน้ำ | การเปลี่ยนไปมาระหว่าง aldehyde และ ketone โดยย้ายหมู่ alkyl
+40| enol | เท่ากันที่สมดุล | enol เมื่อมีกรดเป็น catalyst
+41| 2-pentanone เพียงชนิดเดียว | 3-pentanone เพียงชนิดเดียว | ของผสม 2-pentanone และ pentanal
+42| dihalide (X 2 อะตอม) | trihalide (X 3 อะตอม) | dihaloalkene (X 2 อะตอม)
+43| HBr + H₂SO₄ | HBr + Lindlar catalyst | Br₂ + FeBr₃
+44| anti (คนละด้าน) | syn แล้วพลิกเป็น anti | ทั้ง syn และ anti เท่ากัน
+45| syn (ด้านเดียวกัน) | anti แล้วพลิกเป็น syn | ทั้ง syn และ anti เท่ากัน
+46| cis-2-butene | trans-2-butene | 2-butene ที่เป็นของผสม cis/trans
+47| cis-2-butene | butane | 1-butene
+48| Na/NH₃(l) | H₂ + Pt catalyst | NaNH₂ แล้วตามด้วย H₂O
+49| propanoic acid 2 โมเลกุล | butanoic acid + CO₂ | acetone + propanoic acid
+50| H₂O₂ หรือ ROOR | NaBH₄ หรือ LiAlH₄ | Na/NH₃ หรือ NaNH₂
+51| มี s character น้อยกว่า e⁻ อยู่ใกล้นิวเคลียส | มี p character มากกว่า e⁻ อยู่ใกล้นิวเคลียส | มี s character มากกว่า e⁻ อยู่ไกลนิวเคลียส
+52| ethene > ethyne > ethane | ethyne > ethane > ethene | ethane > ethene > ethyne
+53| NaOH | NaHCO₃ | NH₃
+54| 2° หรือ 3° RX | aryl halide | vinyl halide
+55| 1-butyne | 2-butyne | ethyl bromide
+56| CH₃Br | CH₃CH₂CH₂Br | CH₃CH₂CH₂CH₂Br
+57| ไม่ได้ เพราะ C sp มี EN ต่ำ | ได้ เพราะ C sp เป็นกรดกว่า sp³ | ได้ เพราะ NaNH₂ ดึง H บน C sp³ ข้างเคียง
+58| internal alkyne | nitrile | terminal alkene
+59| terminal alkyne | cumulated diene | conjugated diene
+60| อุณหภูมิต่ำแต่เผาได้นาน | ก๊าซ H₂ ที่เป็น reducing agent | เขม่าคาร์บอนที่เคลือบโลหะ
+61| cis | geminal | vicinal บน C อิ่มตัว
+62| carbocation · ได้ anti-Markovnikov | radical · ได้ Markovnikov | carbocation · ได้ Markovnikov
+@s07
+0| เมฆ π e⁻ เป็นวงต่อเนื่อง และจำนวนคู่ π e⁻ เป็นเลขคู่ | เมฆ π e⁻ เป็นวงขาดช่วง และจำนวนคู่ π e⁻ เป็นเลขคี่ | เมฆ π e⁻ เป็นวงต่อเนื่อง และจำนวน π e⁻ เป็นเลขคี่
+1| โมเลกุลต้องเป็นวง (cyclic) | ทุกอะตอมในวงต้องมี p orbital | โมเลกุลต้องแบนราบ (planar) |= ทุกอะตอมในวงต้องเป็น C
+4| n = 2 · aromatic | n = 3/2 · aromatic | n = 2 · not aromatic
+5| pyridine, naphthalene, furan | pyrrole, cyclobutadiene, imidazole | benzene, pyridine, phenanthrene
+6| p orbital ที่ซ้อนกับวง π | sp² orbital ที่ขนานกับ p orbital | sp³ orbital ที่ตั้งฉากกับวง
+8| parsalmide | mestranol | ibuprofen
+10| anisole | aniline | cresol
+11| phenol | aniline | toluene
+12| phenyl group | tolyl group | benzoyl group
+14| m-chlorobenzaldehyde | o-chlorobenzaldehyde | p-chlorobenzoic acid
+15| 1-chloro-3-aminobenzene | 5-chloroaniline | 3-aminochlorobenzene
+16| เรียงตามเลขตำแหน่ง | เรียงตาม atomic number | เรียงตามจำนวน C
+17| 2-nitro-4-chlorotoluene | 3-chloro-6-nitrotoluene | 4-chloro-6-nitrotoluene
+18| –OH มีมวลน้อยกว่า Br จึงเป็นชื่อหลักและอยู่ C1 | Br ไม่มีเลขตำแหน่งต่ำกว่า –OH จึงเป็นคำนำหน้า | –OH มาก่อน Br ตามตัวอักษร จึงได้ตำแหน่ง C1
+19| m-bromotoluene | benzyl bromide | bromobenzene
+23| delocalized เป็นเมฆในระนาบเดียวกับวง | localized ในพันธะคู่ 3 พันธะของวง | delocalized เฉพาะด้านบนของระนาบวง
+24| benzene เสถียรกว่า alkyne แต่น้อยกว่า alkene | benzene เสถียรกว่า alkene แต่น้อยกว่า alkyne | benzene เสถียรน้อยกว่าทั้ง alkene และ alkyne
+25| nonpolar ไม่ละลายน้ำ และหนักกว่าน้ำ | polar ไม่ละลายน้ำ และเบากว่าน้ำ | nonpolar ละลายน้ำ และเบากว่าน้ำ
+26| toluene < benzene < indene | benzene < indene < toluene | indene < toluene < benzene
+27| แยกชั้น โดย benzene อยู่ชั้นล่าง | แยกชั้น โดย benzene กระจายเป็น emulsion ถาวร | ผสมกันเป็นเนื้อเดียวเมื่อเขย่า
+28| planar · C ทั้ง 6 เป็น sp³ | วงแบบ chair · C ทั้ง 6 เป็น sp² | planar · C 3 ตัวเป็น sp² อีก 3 ตัวเป็น sp³
+29| electrophile | Lewis acid | leaving group
+31| intermediate ที่ยังเป็น aromatic เสถียรกว่า | product จาก addition เป็น aromatic น้อยแต่เกิดเร็วกว่า | product ที่ไม่เป็น aromatic มีพลังงานต่ำกว่า
+32| 2 แบบ | 4 แบบ | 5 แบบ
+33| base ดึง H⁺ ออกจาก carbocation ได้ product | carbocation จัดตัวใหม่เป็น resonance contributor | electrophile หลุดออกจาก carbocation คืน benzene
+34| C ตำแหน่ง ortho ของ electrophile | C ตำแหน่ง meta ของ electrophile | C ตำแหน่ง para ของ electrophile
+35| electrophile ตัวที่สอง | Lewis acid ในส่วนผสมปฏิกิริยา | carbocation อีกโมเลกุล
+36| C₆H₅–H + Y⁻ → C₆H₅–Y + H⁻ | C₆H₅–H + Y⁺ → C₆H₆–Y⁺ | C₆H₅–H + Y• → C₆H₅–Y + H•
+37| product แบบ addition ที่ยังเป็น aromatic | product แบบ substitution ที่เป็น aromatic | product แบบ substitution ที่ไม่เป็น aromatic
+38| nucleophilic aromatic substitution | electrophilic addition | radical aromatic substitution
+39| H₂SO₄ | AlH₃ | FeBr₂/Mg
+40| สารที่ให้การแชร์ e⁻ คู่ | สารที่ให้ H⁺ | สารที่รับ H⁺
+41| chlorobenzene + H₂ | chlorocyclohexane + HCl | o-dichlorobenzene + H₂
+42| nitrate ion (NO₃⁻) | nitrite ion (NO₂⁻) | nitrosonium ion (⁺NO)
+43| catalyst ที่ช่วยสร้าง ⁺SO₃H จาก HNO₃ | catalyst ที่ดึง H⁺ ออกจาก HNO₃ | reactant ที่ให้หมู่ –SO₃H บนวง
+44| HNO₃ ใน H₂SO₄ เข้มข้น | SO₂ ใน H₂SO₄ เจือจาง | H₂SO₃ ใน H₂O
+45| alkyl chloride หรือ alcohol | aldehyde หรือ ketone | ester หรือ amide
+46| alkyl cation | carboxylate ion | oxonium ion
+47| chlorobenzene + ethane | acetophenone + HCl | 1,2-diethylbenzene + H₂
+48| CH₃CH₂Cl + AlCl₃ แล้วตามด้วย H₂O | C₆H₅COCl + AlCl₃ แล้วตามด้วย H₂O | CH₃CHO + H₂SO₄ แล้วตามด้วย H₂O
+49| phenol > chlorobenzene > benzene > nitrobenzene | benzene > phenol > chlorobenzene > nitrobenzene | phenol > benzene > nitrobenzene > chlorobenzene
+50| –CHO | –C≡N | –Cl
+51| –Cl | –NH₂ | –OCH₃
+53| ผลให้ e⁻ แบบ resonance มากกว่าผลดึง e⁻ แบบ inductive | ผลดึง e⁻ แบบ resonance มากกว่าผลให้ e⁻ แบบ inductive | ผลดึง e⁻ แบบ inductive เท่ากับผลให้ e⁻ แบบ resonance
+54| resonance effect | steric effect | field effect ที่ดึง e⁻
+55| ortho 0% · para 0% · meta 100% | ortho 50% · para 0% · meta 50% | ortho 17% · para 2% · meta 81%
+56| เกิด 3° carbocation จาก inductive ของหมู่ OH | เกิด oxonium ion จาก inductive ของ lone pair บน O | เกิด carbanion จาก resonance ของ lone pair บน O
+57| มีแบบที่เป็น 2° carbocation (inductive effect) | มีแบบที่เป็น oxonium ion (resonance effect) | มีแบบที่เป็น 3° carbocation (resonance effect)
+58| toluene | chlorobenzene | anisole
+59| ortho และ para | para เป็นหลัก ortho เล็กน้อย | ortho เป็นหลัก meta เล็กน้อย
+60| ติดหมู่ acyl ลงบนวง | ติดหมู่ aryl ลงบนวง | ติดหมู่ halogen ลงบนวง
+61| weakly activating group | weakly deactivating group | strongly deactivating group
+62| วงมีความหนาแน่น e⁻ ลดลง จึงว่องไวต่อ E⁺ | วงมีความหนาแน่น e⁻ สูงขึ้น จึงว่องไวต่อ Nu⁻ | วงมีประจุบวกมากขึ้น จึงดึง E⁺ ได้แรงขึ้น
+@s08
+1| 107° | 104.5° | 111°
+2| 2s ส่ง e⁻ 1 ตัวไป 2p แล้วผสมได้ sp³ 3 อันพลังงานเท่ากัน | 2p ส่ง e⁻ 1 ตัวไป 2s แล้วผสมได้ sp³ 4 อันพลังงานเท่ากัน | 2s ส่ง e⁻ 1 ตัวไป 2p แล้วผสมได้ sp³ 4 อันพลังงานต่างกัน
+3| 1σ (sp³–sp³) และ 1π (p–p) | 1σ (p–p) และ 1π (sp²–sp²) | 1σ (sp–sp) และ 2π (p–p)
+4| ต้องทำลายพันธะ σ ก่อน | ต้องแปลง C เป็น sp ก่อน | ต้องทำลายพันธะ C–H ก่อน
+5| sp 2 อัน และ p 1 อัน | sp² 3 อัน และ p 1 อัน | sp 1 อัน และ p 3 อัน
+6| alkane > alkyne > alkene | alkyne > alkene > alkane | alkene > alkane > alkyne
+7| nonpolar และความหนาแน่นมากกว่าน้ำ | polar และความหนาแน่นน้อยกว่าน้ำ | nonpolar และละลายในน้ำได้เล็กน้อย
+8| พันธะ C–C และ C–H แข็งแรงและมีขั้วแรง | พันธะ C–C และ C–H อ่อนและไม่มีขั้ว | พันธะ C–C แข็งแรงและมี π กระจายอยู่
+9| stereoisomers | conformers | geometric isomers
+11| position isomers | skeleton isomers | stereoisomers
+13| eclipsed | half-chair | skew (ระหว่าง staggered กับ eclipsed)
+14| 5.3 kcal/mol | 6.8 kcal/mol | 1.5 kcal/mol
+15| chair > half-chair > boat | boat > chair > half-chair | half-chair > boat > chair
+16| CH₃ อยู่ตำแหน่ง axial | CH₃ อยู่ตำแหน่ง flagpole | axial และ equatorial เสถียรเท่ากัน
+17| CH₃ ทั้งสองอยู่คนละด้านของระนาบวง | CH₃ ทั้งสองอยู่บน C เดียวกันของวง | CH₃ ทั้งสองอยู่ด้านเดียวกัน ที่ C1 และ C3
+18| CₙH₂ₙ₊₂ + O₂ → nCO₂ + nH₂O + ความร้อน | CₙH₂ₙ₊₂ + O₂ → (n+1)CO₂ + nH₂O + ความร้อน | CₙH₂ₙ + O₂ → nCO₂ + (n+1)H₂O + ความร้อน
+19| Lewis acid (FeBr₃) หรือ AlCl₃ | กรด H₂SO₄ หรือ HCl | catalyst Pt หรือ Pd
+20| 2° > 3° > 1° > methyl | 3° > 1° > 2° > methyl | methyl > 1° > 2° > 3°
+21| propagation | initiation | rearrangement
+22| 1-chloropropane | 1,2-dichloropropane | 2,2-dichloropropane
+23| 3,3-dimethyl-2-butanol | 3,3-dimethyl-1-butanol | 2,3-dimethyl-1-butanol
+24| diol แบบ anti-addition | epoxide แบบ syn-addition | ketone 2 โมเลกุล
+25| 2-bromobutane | 1,2-dibromobutane | 3-bromo-1-butene
+26| FeBr₃ หรือ AlCl₃ | KMnO₄ หรือ OsO₄ | H₂SO₄ หรือ H₃PO₄
+27| 1,2-dibromohexane | 1,1-dibromohexane | 2-bromo-1-hexene
+28| X⁻ | alkyne | vinylic carbocation
+29| ketone | aldehyde | diol
+30| ต่างกันแค่ตำแหน่งพันธะคู่และ H · enol เสถียรกว่า | ต่างกันแค่ตำแหน่ง e⁻ ไม่ย้าย H · keto เสถียรกว่า | ต่างกันที่จำนวน H · keto เสถียรกว่า
+31| 2-pentanone เพียงชนิดเดียว | 3-pentanone เพียงชนิดเดียว | ของผสม 2-pentanone และ pentanal
+32| 2-hexanone ชนิดเดียว | ของผสม 2-hexanone และ 3-hexanone | hexanal ชนิดเดียว
+33| trans-2-pentene | cis-1-pentene | pentane
+34| carboxylic acid 2 ตัว | aldehyde + CO₂ | ketone + CO₂
+35| NaNH₂ แล้วตามด้วย CH₃(CH₂)₃Cl | NaNH₂ แล้วตามด้วย CH₃(CH₂)₅Cl | NaOH แล้วตามด้วย CH₃(CH₂)₄Cl
+36| alkene > alkyne > alkane | alkyne > alkane > alkene | alkane > alkene > alkyne
+37| A⁺ + B⁻ | A⁻ + B⁺ | A⁺ + B•
+38| อะตอมที่มี EN ต่ำกว่า | อะตอมที่มีขนาดใหญ่กว่า | อะตอมที่มีประจุ δ+
+40| transition state พลังงานสูงกว่าแต่อายุยาวกว่า | transition state พลังงานต่ำกว่าและอายุสั้นกว่า | transition state พลังงานต่ำกว่าและอายุยาวกว่า
+41| 6 ตัว · sp³ พีระมิด 109.5° | 7 ตัว · sp² แบนราบ 120° | 8 ตัว · sp³ พีระมิด 107°
+43| 1° > methyl > 2° > 3° | 3° > 2° > 1° > methyl | methyl > 3° > 2° > 1°
+44| หมู่ alkyl ช่วยดึง e⁻ ผ่านพันธะ σ จาก C⁺ | หมู่ alkyl ช่วยจ่าย e⁻ ผ่านพันธะ π ให้ C⁺ | หมู่ alkyl ช่วยให้ C⁺ เป็น sp³ ที่มีครบ octet
+46| substitution ด้วย electrophile | addition ด้วย nucleophile | elimination ด้วย base
+47| Lewis base | Brønsted base | transition metal (Pt)
+48| อิ่มตัว → ไม่อิ่มตัว (สร้าง π) | ไม่อิ่มตัว → อิ่มตัว (สร้าง π) | ไม่อิ่มตัว → ไม่อิ่มตัว (แทนที่ σ)
+49| nucleophilic substitution | dehydration | addition
+50| ether | aldehyde | alkane
+51| reduction | hydrolysis | substitution
+52| K₂Cr₂O₇ | KMnO₄ | OsO₄
+53| e⁻ poor ชอบ e⁻ เป็นเบสตามนิยาม Lewis | e⁻ rich ชอบนิวเคลียส เป็นเบสตามนิยาม Lewis | e⁻ rich ชอบ e⁻ เป็นกรดตามนิยาม Lewis
+54| rearrangement | condensation แบบไม่ต่อสาย | hydrolysis
+55| reduction | dehydration | substitution
+56| การเคลื่อนที่ของ e⁻ 1 ตัว | การเคลื่อนที่ของ H⁺ 1 ตัว | การเคลื่อนที่ของ radical 1 คู่
+57| polar | acid–base | heterolytic
+58| ต้องการ e⁻ อีก 2 ตัวให้ครบ octet | มี e⁻ เกิน octet จึงให้ e⁻ ออกง่าย | มีประจุบวกจึงดึง e⁻ คู่ได้แรง
+59| Cl₂ → 2 Cl• | •CH₃ + Cl• → CH₃Cl | •CH₃ + •CH₃ → CH₃CH₃
+60| e⁻ จาก π ดึง Br⁻ จาก HBr ได้ carbanion | e⁻ จาก π ดึง H• จาก HBr ได้ radical | e⁻ จาก Br⁻ เข้าหา C ได้ carbocation
+61| stepwise ผ่าน carbocation intermediate | concerted ผ่าน carbanion intermediate | chain ผ่าน methyl radical |= concerted ผ่าน transition state
+62| ด้านเดียวกับ Br | ด้านเดียวกับ H ทั้งสาม โดยแทนที่ H | ทั้งสองด้านเท่ากัน
+63| AlCl₃ เป็น Lewis base ให้ e⁻ คู่แก่ N | N เป็น Lewis acid รับ e⁻ คู่จาก AlCl₃ | N เป็น Brønsted base รับ H⁺ จาก AlCl₃
+64| ตำแหน่ง lone pair ของ I ในโมเลกุล | จำนวน H ที่ C แต่ละตัวในโมเลกุล | ความยาวพันธะ C–I ในโมเลกุล

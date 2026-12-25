@@ -1,7 +1,7 @@
 /* ธีมหน้าแรก + แถบแท็บ ของ A&P Final 2 (มี XP · ภารกิจ · เหรียญ) · ชุดเดียวกับ skin-hub-1.css
    ต้นฉบับ: src/skin/ (คัดลอกด้วย src/skin/apply.py) */
 :root{
-  --deep:color-mix(in srgb,var(--brand) 92%,#0C1222);
+  --deep:color-mix(in srgb,var(--brand) var(--dk,92%),#0C1222);
   --lift:0 1px 2px color-mix(in srgb,var(--ink) 7%,transparent),0 10px 26px -16px color-mix(in srgb,var(--ink) 34%,transparent);
 }
 /* หัวเรื่อง: สีพื้นเรียบ ลายลอยจางลงไม่กวนตัวหนังสือ */
@@ -15,10 +15,10 @@
 .hero h1 em{background:none;color:var(--gold)}
 .hero p.lead{color:rgba(255,255,255,.88);font-size:15.5px;line-height:1.65;max-width:74ch}
 .hero .ver{color:rgba(255,255,255,.9)}
-.stats{background:color-mix(in srgb,#fff 10%,var(--deep));border-color:transparent;backdrop-filter:none;-webkit-backdrop-filter:none}
+.stats{background:color-mix(in srgb,#fff 6%,var(--deep));border-color:transparent;backdrop-filter:none;-webkit-backdrop-filter:none}
 .xpt span,.streak span{color:rgba(255,255,255,.86)}
 .xpbar i{background:var(--gold)}
-.streak{border-color:transparent;background:rgba(255,207,74,.16)}
+.streak{border-color:transparent;background:rgba(255,207,74,.09)}
 /* การ์ด */
 .main{margin-top:-52px}
 .resume{background:var(--surface);color:var(--ink);box-shadow:var(--lift)}
@@ -32,7 +32,7 @@
 #home .card span.th{font-size:14px;line-height:1.55}
 #home .card .bar i{background:var(--c)}
 .panel{border-color:var(--line);box-shadow:var(--lift);padding:18px}
-.bdg.on{background:#FFF1C9}
+.bdg{color:color-mix(in srgb,var(--muted) 82%,#000)}.bdg.on{background:#FFF1C9}
 /* แถบบน + แท็บ */
 .bar-top{border-bottom-color:transparent;box-shadow:0 1px 0 var(--line),0 8px 20px -18px color-mix(in srgb,var(--ink) 60%,transparent)}
 .bar-top::after{display:none}

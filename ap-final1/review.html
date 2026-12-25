@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>ทบทวนวันนี้ · A&amp;P Final 1</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Thai+Looped:wght@400;500;600;700&display=swap">
+<style>
+:root{--bg:#F4F2EE;--surface:#fff;--ink:#1B2535;--muted:#5E6678;--line:#E2DED6;--a:#1A2347;--ok:#1E7F4F;--ok-soft:#E3F4EA;--bad:#B3352E;--bad-soft:#FBE7E5}
+*{box-sizing:border-box}[hidden]{display:none!important}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 "IBM Plex Sans Thai Looped","IBM Plex Sans Thai",-apple-system,sans-serif;-webkit-text-size-adjust:100%}
+main{max-width:720px;margin:0 auto;padding:24px 18px 60px;display:grid;gap:16px}
+h1{font-size:24px;line-height:1.3;margin:0;text-wrap:balance}
+p{margin:0}.mu{color:var(--muted)}
+.card{background:var(--surface);border-radius:22px;padding:20px;box-shadow:0 0 0 1px var(--line);display:grid;gap:12px}
+.pb{height:8px;border-radius:8px;background:#DFE6F1;overflow:hidden}.pb i{display:block;height:100%;background:var(--a);border-radius:8px;transition:width .3s}
+.box{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
+.box div{border-radius:16px;background:#F6F4F0;padding:12px;display:grid;gap:2px;font-size:14px;color:var(--muted)}.box b{font-size:22px;color:var(--ink);font-variant-numeric:tabular-nums}
+.tag{font-size:13px;font-weight:600;color:var(--a)}
+.btn{font:inherit;font-weight:600;cursor:pointer;min-height:48px;border-radius:14px;border:1.5px solid var(--line);background:#fff;color:inherit;padding:8px 18px;justify-self:start}
+.btn.pri{background:var(--a);border-color:var(--a);color:#fff}.btn:focus-visible{outline:3px solid #8FA0D8;outline-offset:2px}
+.rw{display:flex;flex-wrap:wrap;gap:10px}
+</style>
+</head>
+<body>
+<main>
+  <h1>ทบทวนวันนี้</h1>
+  <div class="card" id="v" aria-live="polite"></div>
+  <div class="box" id="st"></div>
+  <p class="mu" style="font-size:14.5px">ข้อที่ตอบผิดหรือกดไม่แน่ใจจากทุกแท็บจะมาอยู่ที่นี่ ถามซ้ำหลัง 1 · 3 · 7 วัน จำได้ครบสามรอบจึงออกจากรายการ</p>
+</main>
+<script src="recall-1.js"></script>
+<script>
+(function(){
+const $=i=>document.getElementById(i),CH={"c20": ["20 · Endocrine Intro", "#B0412D"], "c21": ["21 · Hypothalamus & Pituitary", "#A3561A"], "c22": ["22 · Thyroid", "#7F6410"], "c23": ["23 · Adrenal", "#2E7566"], "c24": ["24 · Pancreas & Energy", "#2B5A9A"], "c25": ["25 · Ca²⁺ & Other Glands", "#894587"]},MAX=20;
+let L=[],i=0,ok=0;
+function stat(){const s=RC.stat();$("st").innerHTML=`<div><b>${s.due}</b>ครบกำหนดวันนี้</div><div><b>${s.all}</b>อยู่ในรายการ</div><div><b>${s.done}</b>จำได้ถาวร</div>`;return s;}
+function start(list){L=RC.shuffle(list).slice(0,MAX);i=0;ok=0;next();}
+function next(){const s=stat();document.documentElement.style.setProperty("--a","#1A2347");
+  if(i>=L.length){const more=RC.due();$("v").innerHTML=`<b style="font-size:19px">${L.length?`จำได้ ${ok}/${L.length} ข้อ`:s.all?"วันนี้ไม่มีข้อค้าง":"ยังไม่มีข้อที่ต้องทบทวน"}</b><p class="mu">${more.length?`เหลืออีก ${more.length} ข้อ`:s.all?`ชุดถัดไปครบกำหนดใน ${Math.max(1,s.next)} วัน`:"ไปเรียนต่อได้เลย ข้อที่พลาดจะมารอที่นี่เอง"}</p><div class="rw">${more.length?'<button type="button" class="btn pri" data-m>ทำต่อ</button>':""}<button type="button" class="btn" data-h>กลับหน้าแรก</button></div>`;
+    const m=$("v").querySelector("[data-m]");if(m)m.onclick=()=>start(more);$("v").querySelector("[data-h]").onclick=()=>{try{parent.__xpRefresh&&parent.__xpRefresh();parent.location.hash="home"}catch(e){}};return;}
+  const x=L[i],c=CH[x.c]||["",""];if(c[1])document.documentElement.style.setProperty("--a",c[1]);
+  $("v").innerHTML=`<div class="tag">${c[0]} · ข้อ ${i+1}/${L.length}${x.n>1?` · เคยพลาด ${x.n} ครั้ง`:""}</div><div class="pb"><i style="width:${i/L.length*100}%"></i></div><div data-q></div>`;
+  RC.ask($("v").querySelector("[data-q]"),x,{hold:1,next:"ข้อต่อไป →"},r=>{if(r==="ok")ok++;i++;next();});}
+if(parent!==window)document.querySelector('h1').hidden=true;
+start(RC.due());
+})();
+</script>
+</body>
+</html>

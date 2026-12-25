@@ -1,0 +1,445 @@
+# A&P 20–25 · ตัวลวงแบบเปลี่ยนจุดเดียว ต้องแม่นจริงจึงตอบได้
+@c20
+0| ตอบสนองช้าแต่ผลอยู่นาน | ใช้ hormone ส่งสัญญาณทางเลือด | ควบคุมการเปลี่ยนแปลงแบบค่อยเป็นค่อยไป
+1| ช้าและสั้น (นาที–ชั่วโมง) | เร็วแต่ยาวนาน (วินาที–ชั่วโมง) | เร็วและสั้น (วินาที)
+2| การควบคุมการหดตัวของ skeletal muscle | การดึงมือกลับเมื่อโดนของร้อน | การปรับรูม่านตาเมื่อเจอแสง
+3| ใช้ nerve impulse นำสัญญาณไปเป้าหมาย | หลั่งสารเคมีเข้า blood circulation | ตอบสนองภายในระดับวินาที
+4| Ductless และมี vascularity ต่ำ | มี duct และมี vascularity สูง | มี duct และหลั่งสู่ epithelial surface
+5| Thymus gland | Pineal gland | Parathyroid gland
+6| Pancreatic islets | Placenta | Gonad
+7| Pituitary gland | Adrenal gland | Parathyroid gland
+8| Pineal gland | Adrenal gland | Thymus gland
+9| Parathyroid gland | Pancreatic islets | Zona glomerulosa
+10| หลั่ง aldosterone ดูดกลับ K⁺ และขับ Na⁺ | หลั่ง cortisol ดูดกลับ Na⁺ และขับ K⁺ | หลั่ง aldosterone เพิ่ม glucose ในเลือด
+11| ADH, cortisol, prolactin | Aldosterone, ANP, glucagon | Oxytocin, ADH, insulin
+12| Cortisol และ insulin | Epinephrine และ aldosterone | Prolactin และ cortisol
+13| Pineal gland | Adrenal gland | Parathyroid gland
+14| 2 ตัว | 5 ตัว | 9 ตัว
+15| Cortisol | Epinephrine | Thyroxine
+16| Prolactin | Epinephrine | Thyroxine
+17| Catecholamines และ melatonin | Thyroid hormone และ serotonin | Catecholamines และ eicosanoids
+18| ACTH | Prolactin | Oxytocin
+19| Adrenal medulla | Pineal gland | Posterior pituitary
+21| Tyrosine → L-DOPA โดย AADC | L-DOPA → dopamine โดย tyrosine hydroxylase | Phenylalanine → tyrosine โดย PNMT
+22| Cholesterol | Linoleyl-CoA | Phosphatidic acid
+23| Phospholipase A2 | Lipoxygenase | Thromboxane synthase
+25| Cyclooxygenase | Phospholipase A2 | Prostacyclin synthase
+26| Endocrine ผ่านเลือด | Neuroendocrine | Juxtacrine
+28| เก็บใน granules หลั่งแบบ diffusion | ไม่เก็บใน granules หลั่งแบบ exocytosis | เก็บใน granules จับ nuclear receptor
+29| จับ carrier protein ในเลือดแน่น | ถูก deiodinase ตัดที่เนื้อเยื่อ | ถูก conjugation ที่ตับเป็นหลัก
+30| Exocytosis | Facilitated diffusion | Active transport
+31| Bound กับ albumin เป็นหลัก | Bound กับ CBG เป็นหลัก | Bound กับ SHBG เป็นหลัก |= Free hormone เป็นหลัก
+32| อยู่ในเลือดแบบ bound และใช้ membrane receptor | อยู่ในเลือดแบบ free และใช้ nuclear receptor | เก็บใน granules และหลั่งแบบ exocytosis
+33| Glucagon | ADH | Epinephrine
+34| Glucuronidation และ deiodination | Proteolysis และ sulfation | Hydroxylation และ methylation
+35| Liver และ lung | Kidney และ spleen | Liver และ pancreas
+36| สูงขึ้นเพราะตับสร้าง hormone เพิ่ม | ต่ำลงเพราะ conjugation เพิ่มขึ้น | ต่ำลงเพราะไตขับชดเชยได้มากขึ้น
+39| Hormonal stimulus | Neural stimulus | Tropic stimulus
+44| แกว่งขึ้นลงได้กว้างตามสิ่งแวดล้อม | คงที่ที่ค่าเดียวตลอดวัน | สูงขึ้นเรื่อย ๆ จน target อิ่มตัว
+45| เมื่อต้องรักษาระดับให้คงที่ | เมื่อต้องยับยั้งสัญญาณต้นทาง | เมื่อต้องลดความไวของ target
+47| รายชั่วโมง | รายเดือน | ตามฤดูกาล
+48| Thyroid axis | Adrenal medulla | Endocrine pancreas
+50| Nuclear receptor | Cytosolic receptor | Mitochondrial receptor
+51| Cyclic GMP (cGMP) | Inositol trisphosphate (IP₃) | Diacylglycerol (DAG) |= Protein kinase A (PKA)
+52| Insulin | ANP | Thyroxine
+53| DAG | PIP₂ | PKC
+54| 10⁶ molecules | 10⁴ molecules | 10¹² molecules
+55| กระตุ้น gene โดยตรงและสร้าง protein จึงตอบสนองเร็ว | ใช้ cAMP เป็น second messenger จึงตอบสนองช้า | จับ membrane receptor แล้วเปลี่ยน protein เดิมจึงเร็ว
+56| TATA box | Origin of replication | Start codon
+57| จับ nuclear receptor ได้เร็วขึ้น | ไม่จับกับ carrier protein ในเลือด | แพร่ผ่าน membrane ได้เร็ว
+58| ต้อง phosphorylate enzyme เดิม | ต้องรอ cAMP สะสมจนถึง threshold | ต้องหลุดจาก granules ก่อน
+59| Additive effect | Permissive effect | Antagonistic effect
+60| ผลรวมมากกว่าผลของแต่ละตัวบวกกัน | ผลของตัวหนึ่งต้องมีอีกตัวอยู่ก่อน | ผลของตัวหนึ่งหักล้างกับอีกตัว
+62| สัมผัส hormone ความเข้มข้นสูงเป็นเวลานาน | สัมผัส hormone ความเข้มข้นต่ำในเวลาสั้น ๆ | สัมผัส hormone ความเข้มข้นสูงแบบ pulsatile
+63| Target cell ไวต่อ hormone เพิ่มขึ้น | Target cell จับ hormone แน่นขึ้น | Target cell สร้าง receptor ชดเชย
+64| Number of receptor | Hormone-receptor interaction time | Hormone-hormone interaction |= Size of the endocrine gland
+67| Pituitary gland | Target endocrine gland | Hormone receptor ที่ target tissue
+68| Target gland เสียหน้าที่ (primary failure) | Pituitary ขาด tropic hormone | Pituitary หลั่ง tropic hormone เกิน
+69| Primary failure ของ target gland | Autonomous target gland | Resistance ต่อ target hormone
+70| Secondary adrenal insufficiency | Tertiary adrenal insufficiency | Cortisol-secreting adrenal tumor
+71| Autoimmune destruction | Enzyme deficiency | Developmental defect
+73| Hypercortisolism | Hypoaldosteronism | Hyperparathyroidism
+74| Type I และ type II | Primary และ secondary | Pituitary และ pancreatic
+75| ไม่เก็บใน granules และจับ membrane receptor | เก็บใน granules และจับ nuclear receptor | จับ carrier protein และหลั่งโดย diffusion
+77| Dopamine | Epinephrine | L-DOPA
+78| NSAID | COX-2 inhibitor | Lipoxygenase inhibitor
+79| ตอบสนองต่อ hormone A เพิ่มขึ้น | ตอบสนองเท่าเดิมเพราะระดับ hormone ปกติ | ตอบสนองเท่าเดิมเพราะ affinity เพิ่มชดเชย
+80| Prolactinoma | Addison’s disease | Diabetes insipidus
+@c21
+0| Thyroid–parathyroid unit | Hypothalamus–pineal unit | Pituitary–adrenal unit
+2| Supraoptic และ paraventricular nuclei | Arcuate และ supraoptic nuclei | Suprachiasmatic และ preoptic nuclei
+3| Continuous secretion | Monthly surge secretion | Constitutive secretion
+4| GH และ TSH | Prolactin และ oxytocin | ACTH และ GH
+5| Magnocellular neurons | Mitral neurons | Pseudo-unipolar neurons
+6| ADH และ prolactin | Oxytocin และ CRH | TRH และ dopamine
+7| Hypothalamo-hypophysial tract | Inferior hypophysial artery | Tuberoinfundibular axon ที่ยาวถึงต่อม
+8| GH | ACTH | LH
+9| รวบรวมสัญญาณจาก pituitary แล้วส่งไปคุมสมอง | รับสัญญาณ sensory แล้วส่งต่อไป cortex | รับ hormone จากต่อมปลายทางแล้วสร้างสำรองไว้
+10| Sella turcica ของ ethmoid | Cribriform plate ของ ethmoid | Clivus ของ occipital
+11| Oral ectoderm | Rathke’s pouch | Telencephalon
+12| 50% | 25% | 60%
+13| Pars nervosa | Median eminence | Infundibular stem
+14| Pituicytes | Nissl bodies | Colloid bodies
+15| Chromophobes | Lactotrophs | Chromaffin cells
+16| GH และ TSH | ACTH และ prolactin | LH และ FSH
+17| Acidophil · peptide hormone (ACTH) | Basophil · glycoprotein (ACTH) | Acidophil · protein hormone (GH)
+18| 10–15% | 15–20% | 40–50%
+19| Active ขนาดใหญ่ ติดสีชมพู | Active ขนาดใหญ่ ติดสีน้ำเงิน | Inactive ขนาดใหญ่ ติดสีน้ำเงิน
+20| ACTH | TSH | FSH
+21| 3 aa | 14 aa | 9 aa
+23| 44 aa | 39 aa | 10 aa
+24| TSH และ GH | TSH และ ACTH | Prolactin และ GH
+25| GH และ ACTH | TSH และ LH | GH และ FSH
+26| GH และ MSH | β-endorphin และ prolactin | TSH และ LH
+28| Galactorrhea จาก TSH สูง | Acromegaly จาก GH สูง | Amenorrhea จาก prolactin ต่ำ
+29| 41 aa | 44 aa | 9 aa
+30| β-Lipotropin | α-MSH | γ-MSH
+31| Melanocyte เพิ่ม melanin | Adrenal cortex เพิ่ม cortisol | Adipose tissue เก็บไขมัน
+32| 2–4 ชั่วโมงหลังตื่นนอนตอนเช้า | 1–2 ชั่วโมงหลังเริ่มหลับ | 2–4 ชั่วโมงก่อนเข้านอนตอนกลางคืน
+33| MC1R / cAMP | MC2R / IP₃ | MC2R / JAK-STAT
+34| Addison’s disease | Conn’s disease | Sheehan’s syndrome
+35| ACTH/MSH ต่ำจากการขาด cortisol feedback | Cortisol สูงจากการขาด ACTH feedback | ACTH/MSH สูงจากการหลั่งของเนื้องอก pituitary
+36| Stress กระตุ้น CRH แต่ set point คงเดิม | Stress ยับยั้ง CRH และปรับ set point ลง | Stress กระตุ้น cortisol โดยไม่ผ่าน ACTH
+37| Glycoprotein ที่มีเฉพาะ β subunit | Peptide hormone ขนาด 39 aa | Protein hormone ขนาด 191 aa
+38| T3, T4 | Somatostatin | Dopamine
+39| TSH receptor / IP₃ | TSH receptor / JAK-STAT | Nuclear receptor / TRE
+40| Myxedema | Pituitary dwarfism | Graves’ disease
+41| β subunit | γ subunit | δ subunit
+42| FSH | GnRH | ABP
+44| Inhibin | Estrogen | Testosterone
+45| Activin และ testosterone | Estrogen และ inhibin | Progesterone และ activin
+47| กระตุ้น Leydig cell หลั่ง testosterone | ยับยั้ง Sertoli cell ไม่ให้สร้าง ABP | กระตุ้น Leydig cell หลั่ง inhibin
+48| GnRH receptor up-regulation → FSH/LH ลด | GnRH receptor down-regulation → FSH/LH เพิ่ม | GnRH receptor blockade โดยตรง → FSH/LH ลดทันที
+49| Precocious puberty | Galactorrhea | Pituitary dwarfism
+50| 198 aa | 39 aa | 236 aa
+51| REM sleep | NREM stage 1–2 | ช่วงก่อนตื่นตอนเช้า
+52| Hypoglycemia | Exercise | Stress
+53| IGFBP | TBG | SHBG
+54| Receptor tyrosine kinase | GPCR/cAMP | GPCR/IP₃
+55| Somatomedin A | Somatostatin | Somatotropin
+56| JAK/STAT receptor | GPCR | Receptor guanylate cyclase
+57| Chondrogenesis และเพิ่มความยาวกระดูก | Lipogenesis และลด glucose ในเลือด | เพิ่ม insulin sensitivity ที่กล้ามเนื้อ
+58| เพิ่ม glucose uptake และทำให้ insulin insensitivity | ลด glucose uptake และเพิ่ม insulin sensitivity | เพิ่ม blood glucose ได้เร็วและแรงกว่า glucagon
+59| Insulin ยังมี C-domain แต่ IGF-1 ถูกตัดออก | IGF-1 ไม่มี D-domain แต่ insulin มี | IGF-1 มี A และ B domain แต่ insulin ไม่มี
+60| Hepatocyte | Osteoclast | Chondrocyte
+61| Gigantism | Myxedema | Cushing’s disease
+62| ช่วงทารกแรกเกิด | ช่วงวัยผู้ใหญ่ตอนต้น | ช่วงวัยสูงอายุ
+63| IGF-1 มีฤทธิ์ diabetogenic ต้านฤทธิ์ insulin | GH ยับยั้งการหลั่ง insulin จาก β cell | GH เพิ่ม glucose uptake ที่กล้ามเนื้อ
+64| ตัวเตี้ยและ GH ต่ำ | ตัวสูงเพราะ GH สูง | สูงปกติเพราะ GH ออกฤทธิ์ตรงได้
+65| 191 aa | 39 aa | 204 aa
+66| 2–4 ชั่วโมงก่อนตื่น | ช่วงหัวค่ำก่อนนอน | ช่วงสายหลังตื่น
+67| Dopamine | Somatostatin | การหยุดให้นมบุตร
+68| 2 เท่า | 5 เท่า | 20 เท่า
+69| 1 สัปดาห์ | 8 สัปดาห์ | 3 เดือน
+70| GPCR/cAMP | Receptor tyrosine kinase | GPCR/IP₃
+71| Gynecomastia และ polyuria | Impotence และ acromegaly | Premature puberty และ gynecomastia
+72| Prolactin กระตุ้น GnRH จนไม่ตกไข่ | Oxytocin กดการหลั่ง GnRH จึงไม่ตกไข่ | Prolactin เพิ่ม estrogen จึงไม่ตกไข่
+73| Estrogen, progesterone, oxytocin, ADH, TSH, FSH | Testosterone, cortisol, insulin, glucagon, PTH, GH | Estrogen, inhibin, aldosterone, calcitonin, T4, ACTH
+74| Dopamine antagonist | Estrogen agonist | Somatostatin antagonist
+75| 10 aa | 14 aa | 3 aa
+76| Paraventricular nucleus | Arcuate nucleus | Lateral hypothalamus
+77| Angiotensin II | Blood volume ลดลง | Plasma osmolarity สูง |= Plasma osmolarity ต่ำ
+78| Vasoconstriction ผ่าน Gs | Vasodilation ผ่าน Gq | Water reabsorption ผ่าน Gs
+79| Aquaporin 3 | Aquaporin 4 | ENaC
+80| Polyuria, glycosuria, hyperglycemia | Oliguria, hyponatremia, edema | Polyuria, hypertension, hypokalemia
+81| Diabetes insipidus | Conn’s syndrome | Cushing’s disease
+82| Gs | Gi | Gt
+84| Central diabetes insipidus | Primary polydipsia | SIADH
+85| เพิ่มขึ้น เพราะ volume receptor ส่งสัญญาณยับยั้งมากขึ้น | ลดลง เพราะ volume receptor ส่งสัญญาณยับยั้งลดลง | ลดลง เพราะ angiotensin II ยับยั้งการหลั่ง
+86| Alveolar secretory cells | Ductal epithelial cells | Smooth muscle ของหลอดเลือด
+87| GHRH receptor ที่ pituitary | IGF-1 receptor ที่กระดูก | Somatostatin receptor ที่ pituitary
+88| Oxytocin | Aldosterone | ACTH
+89| ลดลง เพราะ portal vessel ขาดเลือด | เพิ่มขึ้น เพราะขาด dopamine มายับยั้ง | ไม่เปลี่ยน เพราะ pituicyte สร้างเอง
+90| Prolactin สูงกด estrogen receptor | Oxytocin สูงกด GnRH และ LH/FSH | Prolactin ต่ำจึงกด GnRH และ LH/FSH
+91| เพิ่มขึ้นจากการขาด feedback | ลดลงจาก short-loop feedback | เท่าเดิมเพราะ CRH คุมอยู่
+@c22
+0| 40 g | 5 g | 100 g
+1| Pyramidal lobe | Hilum | Infundibulum
+2| ~10 วัน | ~30 วัน | ~1 ปี
+3| Lobule | C cell cluster | Colloid
+4| Simple squamous epithelial cells | Pseudostratified epithelial cells | Transitional epithelial cells
+5| Thyroglobulin ใน granules | Calcitonin ใน colloid | TBG ใน colloid
+6| T3 | Reverse T3 | MIT
+7| Phenylalanine | Tryptophan | Threonine
+8| Cl⁻/I⁻ exchanger (pendrin) | Na⁺/K⁺-ATPase | H⁺/I⁻ cotransporter
+9| Primary active transport | Facilitated diffusion | Counter-transport (antiport)
+10| Basolateral membrane ติดหลอดเลือด | Lysosome ใน follicular cell | RER ใน follicular cell
+11| T3 และ T4 | MIT และ T3 | DIT และ rT3
+12| T4 | T4 หรือ reverse T3 | DIT หรือ T3
+13| ใน cell จับ thyroglobulin ใน granules | นอก cell จับ TBG ใน colloid | ใน cell จับ TBG ใน lysosome
+14| Phagocytosis | Receptor-mediated diffusion | Exocytosis
+15| Thyroid peroxidase สลาย thyroglobulin | Monodeiodinase ตัด thyroglobulin | Pendrin ขน thyroglobulin ออก
+16| Exocytosis | Secondary active transport | Pinocytosis
+17| 4 เท่า | 10 เท่า | 20 เท่า
+18| Trapping → iodination → oxidation → coupling | Oxidation → trapping → iodination → coupling | Trapping → oxidation → coupling → iodination
+19| Iodide trapping และ oxidation ของ iodide | Pinocytosis ของ colloid และ proteolysis | Proteolysis ของ thyroglobulin และ deiodination
+20| T3/T4 หลั่งได้ แต่เป็นรูปที่จับ TBG | Iodide ค้างใน cell เพราะ oxidation ไม่ได้ | MIT/DIT จับคู่ (coupling) กันไม่ได้
+21| Gq-coupled receptor | Receptor tyrosine kinase | JAK/STAT receptor
+22| เพิ่ม Na⁺/I⁻ cotransporter | เพิ่ม coupling ของ MIT/DIT | เพิ่มขนาดและจำนวน cell
+23| Atrophy จนต่อมเล็กลง | Hyperplasia แต่ต่อมขนาดเท่าเดิม | Destruction จนต่อมอักเสบ
+24| ยับยั้ง iodine uptake ทำให้ hormone เพิ่ม | ยับยั้ง peroxidase ทำให้ hormone ลด | ยับยั้ง proteolysis ทำให้ hormone ลด
+25| อุจจาระ | เหงื่อ | น้ำดี
+26| TBPA | Albumin | CBG
+27| 80% | 30% | 15%
+28| Thyroid | Kidney | Pituitary
+29| TBG-bound hormone | Albumin-bound hormone | TBPA-bound hormone
+30| Total T4/T3 ไม่เปลี่ยน แต่ FT4/FT3 ลด | Total T4/T3 ลด และ FT4/FT3 ลด | Total T4/T3 เพิ่ม แต่ FT4/FT3 ไม่เปลี่ยน
+31| Phenytoin | Glucocorticoids | Androgens
+32| Androgen excess | Glucocorticoid therapy | Acute and chronic illness
+33| TBG ลดจาก estrogen ไม่ใช่ hyperthyroidism | TSH ถูกกดจาก estrogen เป็น secondary hypothyroidism | T4 สร้างเพิ่มจาก estrogen เป็น primary hyperthyroidism
+34| Phenytoin เพิ่ม TBG | Phenytoin ลด TSH | Phenytoin ลด iodide uptake
+35| Free T4 ลดชั่วคราว → TSH ↓ → หลั่งลด → free ต่ำลงถาวร | Free T4 เพิ่มชั่วคราว → TSH ↓ → หลั่งลด → free กลับปกติ | Free T4 เพิ่มชั่วคราว → TSH ↑ → หลั่งเพิ่ม → free สูงถาวร
+36| Cytosolic receptor | Gs-coupled receptor | Receptor tyrosine kinase
+37| CRE | GRE | VDRE
+38| Inner ring → T3 | Outer ring → rT3 | Inner ring → rT3
+39| 80% | 50% | 40%
+40| T3 | DIT | T2 ชนิด active
+41| Liver และ spleen | Kidney และ lung | Muscle และ brain
+42| T3 เพิ่มขึ้นเพราะการทำลายที่ตับลด | T3 ลดลงเพราะ thyroid หลั่ง T3 ลด | T3 คงเดิมเพราะไตสร้างทดแทนได้ครบ
+43| TRH | ความหนาว | การขาด iodine
+44| ความหนาว | Leptin เพิ่ม | Estrogen
+45| ลด iodide uptake แต่เพิ่มความไวต่อ TSH | เพิ่ม iodide uptake แต่ลดความไวต่อ TSH | ลด iodide uptake และลดความไวต่อ TSH
+46| > 150 μg/day | > 500 μg/day | > 20 mg/day
+47| Iodide สูงมาก → trapping เพิ่ม → hormone เพิ่มชั่วคราว | Iodide ต่ำมาก → organification block → hormone ลดชั่วคราว | Iodide สูงมาก → organification block → hormone ลดถาวร
+48| Supraoptic nucleus และ PVN | Arcuate nucleus และ SCN | Ventromedial nucleus และ LH
+49| Negative feedback block | TBG saturation effect | Jod-Basedow effect
+50| TRH/TSH ลด เพราะ T3 ในเลือดสูงขึ้น | TRH/TSH เพิ่ม เพื่อรักษาอุณหภูมิ | TRH/TSH เพิ่ม เพราะ leptin สูงขึ้น
+51| Insulin | Aldosterone | Oxytocin
+52| Aquaporin 2 | Na⁺/I⁻ cotransporter | H⁺/K⁺-ATPase
+53| EGF | VEGF | Somatostatin
+54| Spleen | Testes | Uterus
+55| การสร้าง protein เด่น กล้ามเนื้อโต | การสลาย protein ลดลง กล้ามเนื้อคงเดิม | การสร้าง protein เด่น แต่ไขมันลด
+56| Growth retardation และ delayed epiphyseal closure | Excessive skeletal growth และ delayed epiphyseal closure | Growth retardation และ early epiphyseal closure
+57| Additive effect | Antagonistic effect | Down-regulation
+58| α1-adrenergic receptor | M2 muscarinic receptor | AT1 receptor
+59| Mental age แต่ไม่ช่วยความสูงและ bone age | ความสูง bone age และ mental age เท่ากัน | ความสูงแต่ไม่ช่วย bone age และ mental age
+60| LDL receptor เพิ่มขึ้น | HDL receptor ลดลง | Lipolysis เพิ่มขึ้น
+61| TH ลด β-receptor จึงต้องกดฤทธิ์ catecholamine | TH กระตุ้น adrenal medulla ให้หลั่ง epinephrine เพิ่ม | β-blocker ยับยั้ง TSH receptor ที่ต่อม thyroid
+62| Hypothyroidism ในผู้ใหญ่ | Hyperthyroidism ในเด็ก | GH deficiency ในเด็ก
+63| Autoimmune hypothyroidism ร่วมกับ goiter | Secondary hyperthyroidism จาก pituitary | Hyperthyroidism จากการได้รับ iodine เกิน
+64| Excess iodine | TSH ต่ำ | TBG ลดลง
+65| Exophthalmos และ nervousness | Moist palm และ heat intolerance | Weight loss และ increased appetite
+66| ลดลง | ไม่เปลี่ยน | เพิ่มเฉพาะตอนกลางคืน
+67| Secondary hyperthyroidism | Primary hypothyroidism | TBG เพิ่มจาก estrogen
+68| Primary hypothyroidism | Secondary hyperthyroidism | TBG ลดลงจากยา
+69| Thyroid (primary hyperthyroidism) | Hypothalamus (tertiary hypothyroidism) | Thyroid (primary hypothyroidism)
+70| TSH ต่ำ T3/T4 ต่ำ | TSH สูง T3/T4 สูง | TSH ปกติ T3/T4 ต่ำ
+71| Hypothyroidism | Pheochromocytoma | Cushing’s syndrome
+@c23
+1| Corticosterone | Aldosterone | Norepinephrine
+2| 60–70% | 50% | 10–20%
+3| Zona fasciculata | Zona reticularis | Adrenal medulla
+4| Chief cells | Oxyphil cells | Juxtaglomerular cells
+5| Preganglionic sympathetic neuron | Mesoderm เดียวกับ cortex | Postganglionic parasympathetic neuron
+6| 15 : 85 | 50 : 50 | 60 : 40
+7| N1 (nicotinic) | M2 (muscarinic) | M3 (muscarinic)
+8| 5–10 min | 20 min | 60–90 min
+9| จับ albumin | จับ CBG | จับ SHBG
+10| Hypoglycemia | Hypotension | Pain
+11| MAO และ PNMT | COMT และ AADC | PNMT และ tyrosine hydroxylase
+12| Hypotension จากหลอดเลือดขยายตัว | Hypertension จาก Na⁺ คั่งและ K⁺ ต่ำ | Bradycardia จาก vagal tone สูง
+13| Conn’s syndrome | Cushing’s syndrome | Hyperthyroidism
+14| Life-threatening | Severe hypotension | Severe hypoglycemia
+15| ↑cAMP และ PKA | ↓cAMP และ K⁺ | cGMP และ PKG
+17| β1 และ α2 | α1 และ β3 | α2 และ β2
+21| ↑plasma glucose แต่ ↓FFA และ ketoacids | ↓plasma glucose แต่ ↑FFA และ ketoacids | ↑plasma glucose, insulin และ glycogen
+22| Dilation ผ่าน β1 | Constriction ผ่าน α1 | Constriction ผ่าน β2
+24| Bronchoconstriction เพราะ α1 ถูกยับยั้ง | Bronchodilation เพราะ β2 ถูกยับยั้ง | Bronchoconstriction เพราะ β1 ถูกยับยั้ง
+25| เพิ่มขึ้น เพราะ K⁺ ออกจาก muscle | ลดลง เพราะไตขับ K⁺ มากขึ้น | เพิ่มขึ้น เพราะไตดูดกลับ K⁺ มากขึ้น
+26| เพิ่มขึ้นจาก splanchnic vasodilation | ลดลงจาก cardiac output ที่ต่ำลง | เท่าเดิมเพราะ autoregulation ของลำไส้
+27| Albumin receptor | StAR protein | Fatty acid transporter
+28| Free cholesterol | Pregnenolone ester | LDL particle
+29| ACAT | CYP11A1 | HMG-CoA reductase
+30| RER และ mitochondria | SER และ Golgi | RER และ Golgi
+31| C18 | C21 | C27
+32| 21-hydroxylase และ 17α-hydroxylase | 11β-hydroxylase และ 17,20 desmolase | 3β-HSD และ side chain cleavage
+33| Cortisol | 11-Deoxycorticosterone | Androstenedione
+34| CYP11B2 | CYP21 | CYP17
+35| 11β-hydroxylation, 17α-hydroxylation, 18-oxidation | 21-hydroxylation, 18-hydroxylation, 18-oxidation | 17α-hydroxylation, 21-hydroxylation, 17,20 lyase
+36| CYP17 | 3β-HSD | 5α-reductase
+37| รูป active ที่จับ androgen receptor | รูป active ที่ยับยั้ง ACTH | รูป inactive สำหรับเก็บใน granules
+38| CYP21 | CYP11A1 | 3β-HSD
+39| 11-Deoxycortisol | 11-Deoxycorticosterone | Corticosterone
+40| Glucocorticoid และ catecholamine | Mineralocorticoid และ glucocorticoid แต่ไม่ลด androgen | Androgen แต่ไม่ลด glucocorticoid |= ทั้ง 3 กลุ่มที่สร้างจาก cortex
+41| ช่วงเที่ยงคืน | ช่วงบ่าย | ช่วงหัวค่ำ
+42| 5–10 min | 20 min | 24 hr
+43| 10–15% | 75–80% | 20–30%
+45| Supraoptic nucleus | Arcuate nucleus | Ventromedial nucleus
+46| เพิ่ม cholesterol esterase | เพิ่ม StAR protein | เพิ่ม cortisol ภายในนาที
+47| Mineralocorticoid receptor บน membrane | Glucocorticoid receptor บน membrane | Hormone receptor แบบ JAK/STAT
+48| เพิ่ม bone formation และลด bone resorption | ลดทั้ง bone formation และ bone resorption | เพิ่มทั้ง bone formation และ bone resorption
+49| ลดกรดและเพิ่มเมือก | เพิ่มกรดและเพิ่มเมือก | ลดกรดและลดเมือก
+50| เพิ่ม GFR และลดการขับ phosphate | ลด GFR และเพิ่มการขับ phosphate | ลด GFR และลดการขับ phosphate
+51| ยับยั้งการสร้าง surfactant | กระตุ้นการหดตัวของ bronchi | ลด compliance ของปอด
+52| Stabilize lysosome แต่กระตุ้น mast cell | เพิ่ม phospholipase A2 และ prostaglandin | เพิ่ม vascular permeability และ PMN ในเนื้อเยื่อ
+53| > 3 วัน | > 1 wk | > 3 เดือน
+54| HPA suppression และ zona glomerulosa ฝ่อ | HPA hyperactivity และ zona fasciculata โต | Adrenal medulla ฝ่อ และ catecholamine ต่ำ
+55| กระตุ้น glycogenolysis และเสริมฤทธิ์ insulin | ยับยั้ง gluconeogenesis และต้านฤทธิ์ insulin | กระตุ้น glucose uptake และต้านฤทธิ์ glucagon
+56| Cortisol กระตุ้นการสร้าง collagen | Cortisol ยับยั้งการสร้าง platelet | Cortisol ยับยั้งการสร้าง elastin จาก estrogen
+57| 5 min | 60–90 min | 3–4 hr
+58| Angiotensin II | ACTH | K⁺ ในเลือดสูง |= Atrial natriuretic peptide
+59| Macula densa | Mesangial cells | Principal cells
+60| Blood pressure เพิ่มขึ้น | Renal perfusion เพิ่มขึ้น | Sympathetic ลดลง
+61| ↑Na⁺ secretion และ ↑K⁺ reabsorption | ↑Na⁺ reabsorption และ ↓K⁺ secretion | ↓Na⁺ reabsorption และ ↑K⁺ secretion
+62| Hypokalemia และ metabolic acidosis | Hyperkalemia และ metabolic alkalosis | Hypokalemia และ metabolic alkalosis
+63| Prednisolone | Cortisol | Corticosterone
+64| 11β-HSD1 เปลี่ยน cortisone เป็น cortisol | 11β-HSD2 เปลี่ยน aldosterone เป็น cortisone | Cortisol จับ mineralocorticoid receptor ไม่ได้
+65| Prednisolone | Cortisol | Fludrocortisone
+66| Aldosterone ลด → K⁺ ในเลือดต่ำลง | Aldosterone เพิ่ม → K⁺ ในเลือดต่ำลง | Aldosterone เพิ่ม → K⁺ ในเลือดสูงขึ้น
+67| สูง เพราะ aldosterone สูงกระตุ้น JG cell | สูง เพราะ K⁺ ต่ำกระตุ้น JG cell | ต่ำ เพราะ BP ต่ำ feedback กด renin
+68| Renin และ aldosterone เพิ่ม | Renin เพิ่ม aldosterone ลด | Renin ลด aldosterone เพิ่ม
+69| 5% | 20% | 90%
+70| CBG และ SHBG | Albumin และ TBG | CBG และ TBPA
+71| DHEA | Aldosterone | Androstenedione |= Cortisol
+72| Glucocorticoid และ androgen แต่ mineralocorticoid ปกติ | Mineralocorticoid และ catecholamine แต่ glucocorticoid ปกติ | Glucocorticoid แต่ mineralocorticoid และ androgen ปกติ
+73| Hypertension, dehydration, weight loss | Hypotension, edema, weight gain | Hypertension, hypokalemia, weight gain
+74| Hypotension, K⁺ loss, muscle weakness | Hypertension, K⁺ retention, muscle cramp | Hypotension, K⁺ retention, dehydration
+75| Virilization จาก ACTH ต่ำ | Feminization จาก estrogen สูง | Moon face จาก cortisol สูง
+@c24
+0| Pancreatic acini | Centroacinar cell | Intercalated duct
+1| 14 aa | 36 aa | 51 aa
+2| Glucagon | Pancreatic polypeptide | Gastrin
+3| Peripheral | รอบนอกของ α cell | กระจายทั่วไม่มีแบบแผน
+4| 5% | 60% | 75%
+5| ยึด cell ให้ติดกันแน่นและกั้นการรั่ว | หลั่ง hormone จาก cell หนึ่งเข้าหลอดเลือด | นำ glucose จากเลือดเข้าสู่ islet
+6| Somatostatin | Secretin | Glucagon-like peptide
+7| 60–80 mg% | 110–140 mg% | 126–200 mg%
+8| 30–60 นาที | 5–6 ชั่วโมง | 8–10 ชั่วโมง
+9| Brain | Red blood cell | Liver
+10| Lactate | Glycerol | Amino acids |= Fatty acids
+11| 60–125 g | 150–200 g | 800–1,000 g
+12| Muscle glycogenolysis | Renal glucose output | Adipose lipolysis
+13| กล้ามเนื้อไม่มี glycogen phosphorylase | กล้ามเนื้อไม่มี glucagon จึงไม่สร้าง glycogen | กล้ามเนื้อเปลี่ยน glycogen เป็น glycerol แทน
+14| 30 และ 21 | 21 และ 35 | 30 และ 35
+15| 1 พันธะ | 2 พันธะ | 4 พันธะ
+16| 30 aa | 21 aa | 29 aa
+17| 30 min | 60 min | 90 min
+18| GLUT-1 | GLUT-4 | SGLT-1
+19| Voltage-gated K⁺ channel | ATP-sensitive K⁺ channel | Ligand-gated Ca²⁺ channel
+20| ACh (cAMP, PKA) | NE (IP₃, DAG) | VIP (cAMP, PKA)
+21| β receptor | Muscarinic receptor | Nicotinic receptor
+22| Somatostatin, GH, NE | TSH, ADH, somatostatin | ACTH, leptin, NE
+23| Insulin ที่สร้างใหม่จาก mRNA | Proinsulin ที่ถูกตัดในเลือด | Insulin ที่จับโปรตีนในเลือด
+24| ไม่มี phase II จึงเกิด postprandial hyperglycemia | ไม่มี phase I จึงเกิด fasting hypoglycemia | Phase I เด่นเกินจึงเกิด postprandial hypoglycemia
+25| เปิด K-ATP channel → depolarization → insulin หลั่ง | ปิด K-ATP channel → hyperpolarization → insulin ลด | ปิด Ca²⁺ channel → depolarization → insulin หลั่ง
+26| Insulin ส่วนใหญ่มาจาก β cell | Insulin ถูกทำลายช้ากว่า C-peptide | Proinsulin ไม่ถูกตัดใน β cell
+27| Insulin หลั่งเพิ่มขึ้น | Insulin หลั่งเฉพาะ phase II | Insulin หลั่งเท่าเดิม
+28| Sympathetic ผ่าน β receptor ยับยั้ง β cell | Parasympathetic ผ่าน M3 ยับยั้ง β cell | Glucagon ผ่าน cAMP ยับยั้ง β cell
+29| GLP-1 และ CCK | GIP และ secretin | Gastrin และ GIP
+30| มื้อเล็ก | มื้อที่ให้ทางหลอดเลือด | มื้อที่ไม่มี glucose
+31| Gs → cAMP → PKA → เปิด K channel | Gi → ↓cAMP → PKA → ยับยั้ง Ca channel | Gq → IP₃ → PKC → ยับยั้ง K channel
+32| Gastric emptying เร็วขึ้น | Gastric acid เพิ่มขึ้น | Gastric motility เพิ่มขึ้น
+33| ทำให้ GLP-1/GIP ถูกสลายเร็วขึ้น | กระตุ้น GLP-1 receptor โดยตรง | เพิ่มการสร้าง GLP-1/GIP จากลำไส้
+34| ทางปากทำให้ glucose ในเลือดสูงกว่า | ทางปากกระตุ้นการหลั่ง somatostatin จากลำไส้ | ทางหลอดเลือดดำยับยั้งการหลั่ง incretin
+35| JAK/STAT receptor | Gs-coupled receptor | Receptor guanylate cyclase
+36| Glucokinase และ fructose-1,6-bisphosphatase | PEPCK และ pyruvate kinase | Phosphofructokinase และ glucose-6-phosphatase
+37| Glycogen synthase และ glucose-6-phosphatase | Glycogen phosphorylase และ glucokinase | Glycogen phosphorylase และ PEPCK
+38| Acetyl CoA carboxylase และ carnitine acyltransferase | Fatty acid synthase และ hormone-sensitive lipase | HMG-CoA synthase และ carnitine acyltransferase
+39| Glucokinase | Phosphofructokinase | Glycogen synthase
+40| ตับใช้ GLUT4 และปล่อย glucose เข้าเลือดได้ | ตับใช้ GLUT2 แต่ปล่อย glucose เข้าเลือดไม่ได้ | ตับใช้ hexokinase และเก็บ glycogen ได้มากกว่า
+41| เพิ่ม protein synthesis และเพิ่ม proteolysis | ลด protein synthesis แต่ยับยั้ง proteolysis | ลด amino acid uptake แต่ยับยั้ง proteolysis
+42| สลาย TG ใน adipocyte เป็น FFA ส่งเข้าเลือด | สร้าง TG จาก glucose ในตับส่งเข้าเลือด | ย่อย TG ในเลือดเป็น FFA ให้ตับสร้าง ketone
+43| Glucose ปกติและ insulin ปกติ | Glucose ปกติแต่ insulin ต่ำกว่าปกติ | Glucose ต่ำแต่ insulin สูงกว่าปกติ
+44| Up-regulation ของ insulin receptor | Antibody ต่อ β cell ของ islet | การสลาย insulin เร็วขึ้นที่ตับ
+45| อาการทาง renal เช่น polyuria กระหายน้ำ | อาการทาง metabolic เช่น หอบ กลิ่นผลไม้ | อาการทาง vascular เช่น ตามัว แผลหายช้า
+46| Na⁺/K⁺-ATPase ทำให้ K⁺ ออกจาก cell | H⁺/K⁺-ATPase ทำให้ K⁺ ถูกขับออก | K-ATP channel ทำให้ K⁺ เข้า cell
+47| 20–30 min | 60–90 min | < 1 min
+48| Hypoglycemia | Amino acids | Sympathetic
+49| IP₃ | cGMP | DAG
+50| Epinephrine | Cortisol | GH
+51| 1/3 | 1/1 | 3/1
+52| − carnitine acyltransferase และ + acetyl CoA carboxylase | + carnitine acyltransferase และ + acetyl CoA carboxylase | − carnitine acyltransferase และ − acetyl CoA carboxylase
+53| β-hydroxybutyric acid และ pyruvic acid | Acetoacetic acid และ oxaloacetic acid | Acetoacetic acid และ lactic acid
+54| เพิ่ม protein synthesis | เพิ่ม glucose uptake | เพิ่ม glycogenesis
+55| Glucagon | Glucose | Amino acids
+56| เพิ่ม blood flow และลดการเคลื่อนไหวของทางเดินอาหาร | ลด blood flow แต่เพิ่มการดูดซึมสารอาหาร | เพิ่มการหลั่ง gastrin และการเคลื่อนไหวของทางเดินอาหาร
+58| Glucagon เด่น ตับเก็บ glycogen และสร้าง ketone | Insulin เด่น ตับปล่อย glucose และสร้าง ketone | Glucagon เด่น กล้ามเนื้อปล่อย glucose เข้าเลือด
+59| GH และ insulin | Cortisol และ somatostatin | IGF-1 และ aldosterone
+60| กระตุ้น glycogenolysis และ proteolysis ที่กล้ามเนื้อ | กระตุ้น glycogenesis และ gluconeogenesis ที่ตับ | ยับยั้ง glucose uptake และ glycolysis ที่สมอง
+61| Hypoglycemia เพราะ muscle glycogen หมดเร็ว | Hyperglycemia เพราะ hepatic glucose output เพิ่ม | Hypoglycemia เพราะ glucagon ไม่ถูกหลั่ง
+62| Epinephrine ทำให้หลอดเลือดส่วนปลายขยายตัว | ACh ทำให้หลอดเลือดส่วนปลายหดตัว | Glucagon ทำให้หลอดเลือดส่วนปลายหดตัว
+63| ↑gluconeogenesis แต่ ↓ketogenesis | ↓gluconeogenesis แต่ ↑ketogenesis | ↑glycogenesis และ ↑ketogenesis
+65| Insulin receptor ลดลง แต่หลั่ง insulin ได้ | Loss of α-cells หลั่ง glucagon ไม่ได้ | Phase I หายไป แต่ phase II ยังปกติ
+66| Glucose ถูกกรองน้อยกว่า renal threshold | Glucose ถูกหลั่งออกทาง renal tubule | Insulin ที่ไตสูงจนดูดกลับ glucose ไม่ได้
+67| Retinopathy | Nephropathy | Peripheral neuropathy
+68| Neuropathy | Retinopathy | Nephropathy
+69| Ketogenesis ที่ลดลงจากการขาด insulin | Glycolysis ที่เพิ่มขึ้นจากการขาด insulin | Lipogenesis ที่เพิ่มขึ้นจากการขาด insulin
+70| ตับรับ glucose ไม่ได้ จึงสลาย glycogen อย่างเดียว | สมองรับ glucose ไม่ได้ จึงสลายไขมันและโปรตีน | Muscle/adipose รับ glucose มากเกิน จึงเผาผลาญเร็ว
+71| ต่ำ แต่ออกฤทธิ์ได้ดี | ต่ำ และออกฤทธิ์ได้ไม่ดี | ปกติหรือสูง และออกฤทธิ์ได้ดี
+72| β-blocker เพิ่มการหลั่ง epinephrine | β-blocker เพิ่ม glycogenolysis ที่ตับ | β-blocker ทำให้หลอดเลือดส่วนปลายขยาย
+@c25
+0| PTH | Calcitriol | Calcitonin
+1| 85% | 90% | 75%
+2| 50% | 9% | 25%
+3| 0.6 mmol/L | 2.4 mmol/L | 5 mmol/L
+4| Ca₁₀(PO₄)₃(OH)₆ | Ca₃(PO₄)₂(OH)₂ | Ca₁₀(CO₃)₆(OH)₂
+5| Intestinal absorption | Bone resorption | Renal reabsorption
+6| Second messenger | Enzyme regulation ใน cytosol | Muscle contraction (จับ troponin C)
+7| 99% | 70% | 14%
+8| 1–2 mg/dL | 6–7 mg/dL | 8.5–10 mg/dL
+9| Ionized Ca²⁺ สูงขึ้น | Bone Ca²⁺ ถูกปล่อยทดแทน | Ca²⁺ ใน cell ยังปกติ
+10| Excitability ของ neuron และ muscle ลดลง | Ca²⁺ ใน sarcoplasmic reticulum เพิ่มขึ้น | Threshold ของ neuron และ muscle สูงขึ้น
+11| Oxyphil cells ของ parathyroid | C cells ของ thyroid | Chief cells ของ stomach
+12| 32 aa | 39 aa | 115 aa
+14| Plasma Ca²⁺ สูง | 1,25-(OH)₂D₃ สูง | Plasma phosphate ต่ำ
+15| pH 4.5 ด้วย Na⁺/K⁺-ATPase | pH 7.4 ด้วย H⁺-ATPase | pH 6.8 ด้วย carbonic anhydrase
+16| Alkaline phosphatase | Tartrate phosphatase | Carbonic anhydrase
+17| Osteoprotegerin และ IL-6 | RANK receptor และ TNF-α | Osteocalcin และ IL-10
+18| Bone และ intestine | Kidney และ intestine | Bone และ liver
+19| เพิ่มการขับ Ca²⁺ | ลดการดูดกลับ Ca²⁺ | เพิ่มการกรอง Ca²⁺
+20| ทางตรง ผ่าน PTH receptor ที่ลำไส้ | ทางอ้อม ผ่านการลด calcitonin | ทางอ้อม ผ่านการหลั่ง gastrin
+22| PTH ลดการดูดซึม PO₄ ที่ลำไส้ | PTH เพิ่มการดูดกลับ PO₄ ที่ไต | PTH เก็บ PO₄ กลับเข้ากระดูก
+23| PTH ลดลง | PTH เท่าเดิม | PTH หลั่งแต่ไม่ออกฤทธิ์
+24| Ergosterol | Cholesterol ester | 25-Hydroxycholesterol
+25| Cholecalciferol จากอาหาร | Ergocalciferol จากผิวหนัง | Calcidiol จากอาหาร
+27| PTH และ PO₄ สูง | Calcitonin และ PO₄ ต่ำ | Ca²⁺ สูง และ PTH ต่ำ
+28| CaSR | PTHR1 | RANK
+29| Calbindin และ aquaporin 2 | TRPV1 และ ENaC | Calmodulin และ TRPV6
+30| ลดการดูดกลับ Ca²⁺ และ PO₄ | เพิ่มการดูดกลับ Ca²⁺ แต่ลด PO₄ | ลดการดูดกลับ Ca²⁺ แต่เพิ่ม PO₄
+31| 1,25-(OH)₂D₃ | 1,24-(OH)₂D₃ | 7-Dehydrocholesterol
+32| ขาด 25-hydroxylase ที่ไต | ขาด 1α-hydroxylase ที่ตับ | ขาด 24-hydroxylase ที่ไต
+33| 1,25-(OH)₂ vitamin D | Vitamin D3 | 24,25-(OH)₂ vitamin D
+34| 84 aa | 39 aa | 9 aa
+35| VIP | Substance P | Neuropeptide Y
+37| กระตุ้น osteoclast และยับยั้ง osteoblast | ยับยั้งทั้ง osteoclast และ osteoblast | กระตุ้นทั้ง osteoclast และ osteoblast
+38| เพิ่มการดูดกลับ Ca²⁺ ที่ไต | กระตุ้น bone resorption | กระตุ้นการสร้าง calcitriol
+39| PO₄ ต่ำลง | PO₄ เท่าเดิม | PO₄ ต่ำแล้วสูง
+40| นิ่วในไตและ tetany | Carpopedal spasm และชัก | Bone pain และ laryngospasm
+41| กระตุ้น PTH-mediated bone resorption | ยับยั้ง osteoblast ไม่ให้สร้างกระดูก | ยับยั้งการหลั่ง calcitonin
+42| เพิ่มการดูดซึมจากลำไส้ ลดการดูดกลับที่ไต ยับยั้ง PTH | ลดการดูดซึมจากลำไส้ เพิ่มการดูดกลับที่ไต ยับยั้ง PTH | เพิ่มการดูดซึมจากลำไส้ เพิ่มการดูดกลับที่ไต กระตุ้น PTH
+43| Parathyroid ถูกตัดออกจึงเกิด hypercalcemia | C cell ถูกตัดออกจึงเกิด hypocalcemia | T4 ลดลงจึงเกิด hyperkalemia
+44| Estrogen ลด จึง bone formation เพิ่ม | Calcitonin เพิ่ม จึง bone resorption เพิ่ม | PTH ลด จึง bone formation ลด
+46| Hypothalamus | Subthalamus | Tectum ของ midbrain
+47| Anterior pituitary | Thymus | Parathyroid gland
+48| Peptide | Glycoprotein | Steroid
+49| เพิ่ม LH, FSH ทำให้เข้า puberty เร็ว | ลด testosterone receptor ทำให้เข้า puberty ช้า | ลด LH, FSH ทำให้เข้า puberty เร็ว
+50| Cortex ของ thymus | Pineal gland | Medulla ของ lymph node
+51| ส่งเสริม maturation ของ B-lymphocyte | ส่งเสริม maturation ของ macrophage | ยับยั้งการแบ่งตัวของ T-lymphocyte
+52| G cells ที่ fundus | S cells ที่ duodenum | D cells ที่ antrum
+53| HCl จาก parietal cell | Enzyme จากตับอ่อน | Bile จากถุงน้ำดี
+54| Secretin | GIP | VIP
+55| Stomach antrum | Duodenum | Proximal jejunum
+56| Melatonin ถูกกระตุ้นโดยแสง | Serotonin ถูกยับยั้งโดยแสง | Cortisol ถูกยับยั้งโดยแสง
+57| Hypotension | Hypercapnia | Hyperkalemia
+58| Macula densa | Mesangial cells | Interstitial cells
+60| 10 aa | 7 aa | 9 aa
+61| Vasoconstriction | กระตุ้น aldosterone | เพิ่ม ADH และ thirst |= Natriuresis
+62| Ventricular myocyte | JG cell | Endothelial cell
+63| Vasodilator และ Na⁺ retention | Vasoconstrictor และ natriuresis | Vasoconstrictor และ Na⁺ retention
+64| Venous return ลดลง | Renal perfusion ลดลง | Plasma Na⁺ ลดลง
+65| ไตสร้าง renin ได้น้อยลง | ไตขับ iron ออกมากขึ้น | ไตสร้าง thrombopoietin ได้น้อยลง
+66| EPO เพิ่ม RBC ลด | EPO ลด RBC เพิ่ม | EPO เพิ่ม RBC เท่าเดิม
+67| ANP ลด renin เพิ่ม | ANP เพิ่ม renin เพิ่ม | ANP ลด renin ลด
+68| 3 ชนิด: PG, TX, LT | 4 ชนิด: PG, PGI₂, LT, AA | 3 ชนิด: PGI₂, TX, LX |= 4 ชนิด: PG, PGI₂, TX, LT
+69| 5-lipoxygenase | COX-1 | COX-2
+70| Inducible สร้าง PG ปริมาณน้อยตลอดเวลา | Constitutive สร้าง PG ปริมาณมากเมื่ออักเสบ | Inducible สร้าง PG ปริมาณมากเมื่ออักเสบ
+71| LTA₄/LTB₄ | PGD₂/PGE₂ | LXA₄/LXB₄
+72| Chemoattractant ของ RBC และ platelet | Bronchoconstriction แรงที่สุดในกลุ่ม | Vasodilation และลดการเกาะของ PMN
+73| PGE₂ | PGE₁ | PGI₂
+74| ลด mucus และลด gastric acid | เพิ่ม mucus และเพิ่ม gastric acid | ลด mucus และเพิ่ม gastric acid
+75| ผนังหลอดเลือด · กระตุ้น platelet aggregation | เกล็ดเลือด · ยับยั้ง platelet aggregation | เกล็ดเลือด · กระตุ้น platelet aggregation
+76| ไข้สูง | หลอดเลือดขยาย | แผลในกระเพาะ
+77| ทำให้อุณหภูมิร่างกายลดลง | ทำให้หลอดลมหดตัว | ทำให้ gastric acid เพิ่มขึ้น
+79| ยับยั้ง LOX จึงลด LT ที่ปกป้องกระเพาะ | ยับยั้ง COX จึงเพิ่ม PGE ที่กระตุ้นการหลั่งกรด | กระตุ้น COX จึงเพิ่ม TXA₂ ที่ทำให้เลือดออก
+80| LOX ถูกยับยั้ง จึงไปทาง COX → PGE₂/PGI₂ เพิ่ม | COX ถูกยับยั้ง จึงไปทาง LOX → LTB₄ ลดลง | PLA₂ ถูกยับยั้ง จึงไปทาง LOX → LTC₄/LTD₄ เพิ่ม
+81| ยับยั้ง cyclooxygenase ที่ต้นทาง | ยับยั้ง 5-lipoxygenase ที่ต้นทาง | ยับยั้ง thromboxane synthase ที่ปลายทาง

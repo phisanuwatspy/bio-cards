@@ -1,0 +1,502 @@
+@s09
+0| สูตรโมเลกุลต่างกัน แต่โครงสร้างหลักเหมือนกัน | สูตรโมเลกุลเหมือนกัน และลำดับการต่ออะตอมเหมือนกัน | สูตรอย่างง่ายเหมือนกัน แต่มวลโมเลกุลต่างกัน
+1| ต่อกันคนละลำดับ แต่รูปใน 3 มิติเหมือนกัน | ต่อกันลำดับเดียวกัน ต่างกันที่ตำแหน่งหมู่ฟังก์ชัน | ต่อกันคนละลำดับ ต่างกันที่หมู่ฟังก์ชัน
+2| positional isomer | functional-group isomer | conformational isomer
+3| positional isomer | skeleton isomer | configurational isomer
+4| การหมุนที่ถูกจำกัดด้วยพันธะคู่ | การสลายและสร้างพันธะใหม่ | การสลับหมู่ 2 หมู่บน C*
+5| เพราะต้องสลายพันธะจึงเปลี่ยนได้ | เพราะมีพลังงานเท่ากันทุกแบบ | เพราะเปลี่ยนเป็นกันได้ช้ามาก
+6| หมุนรอบพันธะเดี่ยว C–C | พลิกวงแบบ ring flip | เปลี่ยนจาก staggered เป็น eclipsed
+7| conformer และ enantiomer | cis–trans isomer และ conformer | enantiomer และ positional isomer
+8| การหมุนอิสระรอบพันธะเดี่ยวหรือโซ่เปิด | การมี C ที่ต่อกับ 4 หมู่ต่างกัน | การต่อกันของอะตอมที่ต่างลำดับกัน
+9| รูป boat เสถียรกว่ารูป chair | รูป chair กับ boat เสถียรเท่ากัน | รูป chair เปลี่ยนเป็น boat ไม่ได้
+10| skeleton isomer | functional-group isomer | configurational isomer
+11| configurational isomer | constitutional isomer | cis–trans isomer
+12| conformational isomer แบบ cis–trans | constitutional isomer แบบ positional | configurational isomer แบบ enantiomer
+13| ซ้าย | กระจก | ขวา
+14| ภาพในกระจกซ้อนทับกับตัวเองได้พอดี | มีระนาบสมมาตรผ่ากลางโมเลกุล | ภาพในกระจกมีสูตรโมเลกุลต่างกัน
+15| ไม่มีระนาบสมมาตรผ่ากลาง | ซ้อนกับภาพในกระจกไม่ได้ | มี asymmetric carbon 1 ตัว
+16| มือ | ถุงมือ | รองเท้า
+17| C ที่ต่อกับ 3 หมู่ที่ต่างกันและมีพันธะคู่ | C ที่ต่อกับ 4 หมู่โดยมี 2 หมู่เหมือนกัน | C ที่ต่อกับ C อีก 4 อะตอมครบทุกพันธะ
+18| C sp² | C sp | C sp² และ sp³
+19| O และ F | B และ Al | Cl และ Br
+20| chiral | meso | optically active
+21| C2 ต่อกับ H, CH₃, CH₃ และ COOH | C1 ต่อกับ O, OH และ C2 | C3 ต่อกับ H, H, H และ C2
+22| เฉพาะ (−) enantiomer | ทั้ง (+) และ (−) อย่างละครึ่ง | (−) มากกว่า (+) เล็กน้อย
+23| กล้ามเนื้อ | เลือด | น้ำส้มสายชู
+25| C2 มีหมู่ C₂H₅ ซ้ำกัน 2 หมู่ | C2 มีหมู่ต่างกันครบ 4 หมู่ | C3 มีหมู่ CH₃ ซ้ำกัน 2 หมู่
+26| 2-propanol | 2-methyl-2-butanol | 3-pentanol
+27| 2-chlorobutane | 2-chloropentane | 3-chlorohexane
+28| enantiomer มีจุดเดือดต่างกัน | enantiomer ละลายน้ำได้ต่างกัน | receptor และ enzyme ในร่างกายเป็น achiral
+29| perspective formula และ Newman projection | Fischer projection และ condensed formula | sawhorse projection และ Lewis structure
+31| พันธะที่ยื่นออกมาหาผู้ดู | พันธะที่อยู่ในระนาบกระดาษ | พันธะที่ไม่ระบุทิศทาง
+32| หมุนตัวแรก 180° ในระนาบกระดาษ | สลับหมู่ 2 คู่บน C* ของตัวแรก | พลิกตัวแรกให้หมู่หลังมาอยู่หน้า
+33| อะตอม C ที่เป็น sp² | จุดกึ่งกลางพันธะ C–C | ระนาบสมมาตรของโมเลกุล
+34| พันธะที่ชี้ไปด้านหลังกระดาษ | พันธะที่อยู่ในระนาบกระดาษ | พันธะของหมู่ลำดับต่ำสุด
+35| วาดแนวตั้ง ให้ C-1 อยู่ด้านล่าง | วาดแนวนอน ให้ C-1 อยู่ด้านซ้าย | วาดแนวนอน ให้ C-1 อยู่ด้านขวา
+36| solid wedge | เส้นธรรมดาในระนาบ | เส้นหยัก
+37| hatched wedge | เส้นธรรมดาในระนาบ | เส้นหยัก
+38| ทิศที่สารหมุนแสงโพลาไรซ์ | การจัดเรียงหมู่รอบ C=C | ลำดับการต่อกันของอะตอม
+39| Fischer, Haworth และ Newman | Cahn, Fischer และ Prelog | Pasteur, Ingold และ van’t Hoff
+40| มวลรวมของหมู่ที่ต่อกับ C* | ค่า EN ของอะตอมที่ต่อกับ C* | จำนวนอะตอมของหมู่ที่ต่อกับ C*
+41| Br > Cl > N > O > C > H | Cl > Br > O > N > C > H | O > N > Br > Cl > C > H
+42| H | เท่ากัน เพราะเลขอะตอมเท่ากัน | เท่ากัน เพราะเป็นธาตุเดียวกัน |= D เพราะมวลมากกว่า
+43| เทียบมวลรวมของทั้งหมู่ | เทียบจำนวน C ในหมู่ | ให้ priority เท่ากัน
+44| นับเหมือน C ต่อกับ O 1 ครั้ง | นับเหมือน C ต่อกับ O 3 ครั้ง | นับเหมือน C ต่อกับ O และ H
+45| ให้หมู่ลำดับ 4 ชี้เข้าหาผู้ดู | ให้หมู่ลำดับ 1 ชี้ออกห่างจากผู้ดู | ให้หมู่ลำดับ 1 ชี้เข้าหาผู้ดู
+46| S | (+) | (−)
+47| sinister แปลว่าขวา | rectus แปลว่าซ้าย | rectus แปลว่าขวา
+48| ใช้คำตอบที่ได้จากทิศลูกศร | สลับหมู่ลำดับ 1 กับ 2 แล้วใช้คำตอบ | หมุนรูป 90° แล้วใช้คำตอบ
+49| ลากผ่านหมู่ 3 ได้ แต่ห้ามลากผ่านหมู่ 4 | ลากผ่านหมู่ 3 และ 4 ได้ทั้งคู่ | ห้ามลากผ่านทั้งหมู่ 3 และ 4
+50| –NH₂ > –OH > –CH₃ > –H | –OH > –CH₃ > –NH₂ > –H | –CH₃ > –OH > –NH₂ > –H
+51| –CHO > –COOH > –CH₂OH | –COOH > –CH₂OH > –CHO | –CH₂OH > –CHO > –COOH
+54| S | R ปน S อย่างละครึ่ง | S แต่หมุนแสงเป็น (+)
+55| ทั้งสองตัวเป็น R แต่หมุนแสงต่างทิศ | ทั้งสองตัวเป็น S แต่หมุนแสงต่างทิศ | ตัวหนึ่งเป็น E อีกตัวหนึ่งเป็น Z
+56| optically inactive | racemic | optically pure แต่ achiral
+57| levorotatory (−) | racemic (±) | rectus (R)
+58| (+) หรือ d | (−) หรือ S | (+) หรือ R
+59| ทิศเดียวกันและเท่ากัน | ทิศตรงข้ามแต่ไม่เท่ากัน | ทิศเดียวกันแต่ไม่เท่ากัน
+60| optically active | หมุนตามเข็มนาฬิกา | หมุนทวนเข็มนาฬิกา
+62| ความเข้มข้นเป็น mol/L | ความเข้มข้นเป็น g/100 mL | ความเข้มข้นเป็น mg/mL
+63| อุณหภูมิ 25 °C | dextrorotatory | deuterium lamp
+64| ของผสม diastereomer 2 ตัวปริมาณเท่ากัน | ของผสม enantiomer 2 ตัวปริมาณไม่เท่ากัน | ของผสม meso กับ enantiomer ปริมาณเท่ากัน
+65| แต่ละโมเลกุลมีระนาบสมมาตรภายใน | แต่ละโมเลกุลไม่มี chirality center | enantiomer 2 ตัวหมุนแสงทิศเดียวกัน
+66| สาร R หมุนแสงเป็น (+) | สาร R หมุนแสงเป็น (−) | สาร S หมุนแสงเป็น (−)
+67| +12° | +6° | −24°
+68| +0.30° | +3.0° | +60°
+69| −20° | −0.10° | −5.0°
+70| R และ S enantiomer โดย R มากกว่า | diastereomer 2 ตัว อย่างละครึ่ง | meso compound และ R อย่างละครึ่ง
+71| polarimeter วัดการดูดกลืนแสง UV | refractometer วัดดัชนีหักเหของแสง | thermometer วัดจุดหลอมเหลวของยา
+72| 2n | n² | 2ⁿ⁺¹
+73| ตรงข้ามกันเพียง 1 center | เหมือนกันทุก center | ตรงข้ามกันครึ่งหนึ่งของ center
+74| stereoisomer ที่เป็นภาพในกระจกกัน | constitutional isomer ที่ไม่เป็นภาพในกระจกกัน | stereoisomer ที่เปลี่ยนกันได้โดยหมุนพันธะ
+75| เหมือนกันยกเว้นทิศการหมุนแสง | กายภาพเหมือนกันแต่ทางเคมีต่างกัน | กายภาพต่างกันแต่ทางเคมีเหมือนกัน |= ต่างกันทั้งทางกายภาพและทางเคมี
+77| enantiomer 1 คู่ กับ meso 1 ตัว | enantiomer 1 คู่ กับ meso 2 ตัว | diastereomer 4 ตัวที่ไม่เป็นคู่กระจก
+78| diastereomer ที่ต่างกันทุก chirality center | enantiomer ที่ต่างกันเพียง 1 chirality center | diastereomer ที่เหมือนกันเพียง 1 chirality center
+81| มี chirality center และเป็น chiral | ไม่มี chirality center และเป็น achiral | ไม่มี chirality center แต่เป็น chiral
+82| มีการหมุนรอบพันธะเดี่ยวได้อิสระ | มี enantiomer ปนอยู่เท่ากัน | มี chirality center เป็นเลขคี่
+83| diastereomer | epimer | meso compound เดียวกัน
+84| enantiomer | constitutional isomer | conformer
+86| enantiomer | conformer | meso compound
+87| เพราะมี racemic mixture ที่นับเป็นแบบเดียว | เพราะ C* 2 ตัวหมุนรอบพันธะเดี่ยวได้ | เพราะมี diastereomer ที่ซ้อนทับกันได้
+88| enantiomer | conformer | meso compound
+89| จุดหลอมเหลวและการละลายเท่ากัน | หมุนแสงขนาดเท่ากัน ทิศตรงข้าม | จุดหลอมเหลวเท่ากันแต่ละลายต่างกัน
+@s10
+0| halogen ต่อกับ C ไม่อิ่มตัวที่เป็น sp² | halogen ต่อกับ C ของวง aromatic ที่เป็น sp² | halogen ต่อกับ C ของพันธะสามที่เป็น sp
+1| allylic halide | aryl halide | alkyl halide
+2| benzylic halide | vinylic halide | alkyl halide
+3| halo ตามด้วยชื่อ alkane | ชื่อ alkane ตามด้วย halide | halo ตามด้วยชื่อหมู่ alkyl
+4| เรียกเป็น alkyl halide | เรียกเป็น alkane halide | เรียกเป็น haloalkyl
+6| Van der Waals + hydrogen bond | dipole–dipole + hydrogen bond | Van der Waals + ion–dipole
+7| สูงกว่า alcohol ที่มี MW เท่ากัน | ต่ำกว่า alkane ที่มี MW เท่ากันมาก | ใกล้เคียง carboxylic acid ที่มี MW เท่ากัน
+8| น้ำและกรดเจือจาง | น้ำและ methanol | สารละลายเกลือในน้ำ
+9| มี halogen 1 อะตอม | มี F แทน Cl 1 อะตอม | มีโซ่ C ยาวขึ้น
+10| ต้านการอักเสบ | ต้านเชื้อรา | ลดความดันโลหิต
+11| สร้าง H-bond กับกันเองแรงกว่ากับน้ำ | ไม่มี dipole ในโมเลกุล | ไม่มี lone pair ในโมเลกุล
+12| Cl | ทั้ง C และ Cl เท่ากัน | C เฉพาะเมื่อแตกพันธะแล้ว
+13| ชั้นบน เพราะหนาแน่นน้อยกว่าน้ำ | ชั้นล่าง เพราะละลายน้ำได้บางส่วน | ผสมเป็นเนื้อเดียว เพราะมีขั้ว
+14| nucleophile | leaving group | Brønsted base
+15| substitution และ addition | elimination และ addition | elimination และ rearrangement
+16| unimolecular nucleophilic substitution | bimolecular electrophilic substitution | bimolecular nucleophilic elimination
+17| leaving group หลุดก่อนแล้ว Nu⁻ จึงเข้า | Nu⁻ เข้าก่อนแล้ว leaving group จึงหลุด | Nu⁻ ดึง β-H พร้อมกับที่ leaving group หลุด
+18| ความเข้มข้นของ R–X | ความเข้มข้นของ Nu⁻ | ความเข้มข้นของ R–X และ X⁻
+19| polar protic เช่น H₂O | nonpolar เช่น hexane | polar protic เช่น EtOH
+20| F > Cl > Br > I | Br > I > Cl > F | I > Cl > Br > F
+21| 3° > 2° > 1° >> CH₃ | 1° > CH₃ > 2° >> 3° | CH₃ > 2° > 1° >> 3°
+22| หมู่ alkyl ทำให้ C⁺ เสถียรเกินไป | หมู่ alkyl ดึง e⁻ ออกจาก Nu⁻ | หมู่ alkyl ทำให้ X หลุดช้าลง
+23| ด้านเดียวกับ leaving group | ทั้งสองด้านเท่ากัน | ด้านที่มี H มากกว่า
+24| เหมือนกับสารตั้งต้น | ผสมทั้งสองแบบเท่ากัน | ตรงข้ามเพียงบางส่วน
+25| configuration เดิม เป็นตัวเดียว | racemic mixture ของ 2 ตัว | configuration ตรงข้าม 50%
+26| CH₃CH₂Br | (CH₃)₂CHBr | (CH₃)₃CBr
+28| เท่าเดิม | เพิ่มเป็น 4 เท่า | ลดลงครึ่งหนึ่ง
+29| CH₃CH₂OH | CH₃CH₂CH₂CH₂OH | CH₃OCH₂CH₃
+30| Nu⁻ เข้าได้ transition state | base ดึง β-H ได้ carbocation | R–X รับ H⁺ ได้ oxonium ion
+31| พีระมิด | tetrahedral | trigonal bipyramid
+32| ความเข้มข้นของ Nu⁻ อย่างเดียว | ความเข้มข้นของ R–X และ Nu⁻ | ความเข้มข้นของ C⁺ และ Nu⁻
+33| polar aprotic เช่น DMSO, DMF | polar aprotic เช่น acetonitrile, acetone | nonpolar เช่น hexane, benzene
+34| CH₃ > 1° > 2° > 3° | 2° > 3° > 1° > CH₃ | 3° > 1° > 2° > CH₃
+35| เข้าได้แค่ด้านตรงข้าม X | เข้าได้แค่ด้านเดียวกับ X | เข้าได้แค่ด้านที่มีหมู่เล็ก
+36| 2° R–X | 1° R–X | CH₃–X
+37| SN1 | E1 | SN1 และ E1
+38| H₂O > OH⁻ | ROH > RO⁻ | H₂S > HS⁻
+40| เร็วขึ้นแบบ SN1 อย่างเดียว | เร็วขึ้นแบบ SN2 อย่างเดียว | SN1 เร็วขึ้นแต่ SN2 ช้าลง
+41| SN2 | E2 | radical substitution
+42| เพิ่มเป็น 2 เท่า | เพิ่มเป็น 4 เท่า | ลดลงครึ่งหนึ่ง
+43| configuration ตรงข้ามอย่างเดียว | configuration เดิมอย่างเดียว | diastereomer 2 ตัวเท่ากัน
+44| (CH₃)₃CCl | (CH₃)₂CHI | CH₃CH₂I
+45| Nu⁻ แรงเข้มข้นในน้ำ | Nu⁻ อ่อนเจือจางใน DMF | Nu⁻ อ่อนเข้มข้นใน ethanol
+46| ขจัด H₂O ออกจาก R–OH ได้ alkene | ขจัด X₂ ออกจาก R–X₂ ได้ alkene | เติม HX เข้าไปใน alkene ได้ R–X
+47| KOH ในน้ำ หรือ NaCN/DMSO | NaHCO₃ ในน้ำ หรือ Na₂CO₃/H₂O | H₂SO₄ ใน alcohol หรือ HCl/EtOH
+48| H จาก α-C และ X จาก β-C | H จาก α-C และ X จาก α-C | H จาก β-C และ X จาก γ-C
+49| unimolecular elimination | bimolecular substitution | bimolecular electrophilic addition
+50| X หลุดก่อน แล้ว base ดึง β-H | base ดึง α-H พร้อมกับที่ X หลุด | base เข้าที่ α-C พร้อมกับที่ X หลุด
+51| ความเข้มข้นของ R–X | ความเข้มข้นของ base | ความเข้มข้นของ C⁺ และ base
+52| polar protic | nonpolar | น้ำที่เป็นกรด
+53| bimolecular elimination | unimolecular substitution | unimolecular electrophilic addition
+54| base ดึง β-H ได้ carbanion | X หลุดพร้อม β-H ได้ alkene | Nu⁻ เข้าด้านหลัง ได้ C ที่กลับด้าน
+55| polar aprotic เช่น DMSO, DMF | polar aprotic เช่น acetone, acetonitrile | nonpolar เช่น hexane, CCl₄
+56| เกิด 2 ขั้นตอนและเป็นอันดับหนึ่ง | เกิดขั้นตอนเดียวและเป็นอันดับหนึ่ง | เกิด 2 ขั้นตอนและเป็นอันดับสอง
+57| เกิดขั้นตอนเดียวแบบ concerted | rate ขึ้นกับ [base] หรือ [Nu⁻] | ชอบ polar aprotic solvent
+58| CH₃CH=CHCH₃ | CH₂=CHCH₂CH₃ | (CH₃)₂C=C(CH₃)₂
+59| จำนวนขั้นตอนของกลไก | อันดับของปฏิกิริยา | การมี carbocation เป็น intermediate |= Nu⁻ เข้าที่ α-C หรือดึง β-H
+60| ขจัดมากกว่าแทนที่ | แทนที่และขจัดเท่ากัน | ขจัดเป็นหลัก ผ่าน carbocation
+61| SN2 10% · E2 90% | SN2 79% · E2 21% | SN2 21% · E2 79%
+62| แทนที่มากกว่าขจัด | แทนที่และขจัดเท่ากัน | แทนที่เป็นหลัก ผ่าน carbocation
+63| SN1 เป็นหลัก มี E2 เล็กน้อย | SN2 เป็นหลัก มี E2 เล็กน้อย | E2 เป็นหลัก มี SN2 เล็กน้อย
+64| E1 | E2 | ทั้ง SN1 และ E1 เท่ากัน
+65| Nu⁻ แรงหรือเบสแก่ | เบสแก่ที่มีขนาดใหญ่ | Nu⁻ แรงใน aprotic solvent
+66| เบสแก่ใน alcohol ที่อุณหภูมิต่ำ | น้ำหรือ alcohol ที่อุณหภูมิต่ำ | เบสอ่อนใน alcohol ที่อุณหภูมิต่ำ
+67| 1° R–X | CH₃–X | vinylic halide
+68| 2-ethoxy-2-methylpropane | 2-methyl-2-propanol | 2-butene
+69| ไม่มี α-carbon ที่มี X | CH₃⁺ เสถียรจนไม่เสีย H⁺ | Br⁻ เป็น leaving group ที่แย่
+70| 2-ethoxypropane | 1-ethoxypropane | 2-propanol
+71| alkene จาก E1 | alkene จาก E2 | alcohol จาก SN2
+72| 2° R–X | 3° R–X | aryl halide
+73| ลดอุณหภูมิและใช้เบสแก่ | เพิ่มอุณหภูมิและใช้ Nu⁻ อ่อนในน้ำ | ลดอุณหภูมิและใช้ polar protic
+74| R–X + Zn ใน HCl | R–H + Mg ใน ether | R–OH + Mg ใน ether
+75| R–X–Mg | X–Mg–X | R–O–MgX
+76| CH₃CH₂MgCH₂CH₃ | CH₃CH₂OMgBr | CH₃CH₃
+77| R–OH | R–R | R–MgX
+78| CH₃CH=CH₂ | CH₃CH₂CH₂ZnBr | CH₃CH₂CH₂CH₂CH₂CH₃
+79| ทำปฏิกิริยากับ NaCl, NaBr หรือ NaI | ทำปฏิกิริยากับ Mg ใน ether | ทำปฏิกิริยากับ H₂SO₄ แล้วให้ความร้อน
+80| 2° alcohol | 1° alcohol | CH₃OH
+81| เร็วกว่ามาก เกิดได้ที่อุณหภูมิห้อง | เร็วเท่ากัน แต่ได้ product น้อยกว่า | ช้ากว่าเล็กน้อย เฉพาะ 1° alcohol
+82| จาก δ⁻ เป็น δ⁺ | จาก δ⁺ เป็น 0 | จาก δ⁺ เป็น δ⁺ มากขึ้น
+83| (CH₃)₂CHCH₂Cl | (CH₃)₂C=CH₂ | (CH₃)₃COC(CH₃)₃
+84| แห้งและใช้ ethanol เป็น solvent | แห้งและใช้ HCl เป็น solvent | ชื้นเล็กน้อยและใช้ ether เป็น solvent
+86| Nu⁻ เข้าได้แค่ด้านตรงข้าม leaving group | C⁺ เกิด rearrangement ทุกครั้ง | leaving group กลับเข้าด้านเดิมเร็วกว่า
+87| ไม่ผสมน้ำ และละลายสารมีขั้วได้ดี | ผสมน้ำได้ และละลายสารไม่มีขั้ว | สร้าง H-bond กับสารไม่มีขั้วได้
+@s11
+0| แอมโมเนีย | มีเทน | ไฮโดรเจนซัลไฟด์
+1| –OH ต่อกับ C ไม่อิ่มตัวที่เป็น sp² | –OH ต่อกับ C ของวง aromatic | –OH ต่อกับ C ของหมู่ C=O
+2| –OH ต่อกับ C sp³ ข้างวง aromatic | –OH ต่อกับ C=C ในโซ่เปิด | –OR ต่อกับวง aromatic
+3| O ต่อกับหมู่อินทรีย์ 1 หมู่และ H | O ต่อกับหมู่ acyl 2 หมู่ | O ต่อกับหมู่ acyl และหมู่ alkyl
+5| symmetrical ether | cyclic ether | aromatic ether
+6| เสถียรกว่า alcohol เพราะมี resonance | เสถียร แต่เป็นกรดแก่กว่า phenol | ไม่เสถียร เปลี่ยนเป็น ether ได้เอง
+7| alkane → alkanal | alkane → alkanone | alkane → alkenol
+8| หมู่ alkyl เรียงตามขนาด + ether | alkoxy ตามด้วยชื่อ alkane โซ่หลัก | หมู่ alkyl เรียงตามตัวอักษร + oxide
+10| sp² · lone pair 2 คู่ | sp³ · lone pair 1 คู่ | sp² · lone pair 1 คู่
+11| 2° alcohol | 1° alcohol | 4° alcohol
+12| ethoxymethane | ethyl methyl ether | 1-methoxypropane
+13| 2-propanol | propanal | 1-butanol
+14| dipole–dipole | London force | ion–dipole
+15| ต่ำกว่า | เท่ากัน | สูงกว่าเฉพาะ 3° alcohol
+16| ละลายได้น้อยกว่า | ละลายได้เท่ากัน | ไม่ละลายทั้งคู่
+17| ethers < hydrocarbons < alcohols | hydrocarbons < alcohols < ethers | alcohols < ethers < hydrocarbons
+18| diethyl ether | 1-chloropropane | butanal
+19| diethyl ether | chloroethane | 1-pentanol
+20| O ใน ether ไม่มี lone pair จึงไม่มีขั้ว | ether มี MW น้อยกว่า 1-butanol | ether มี H-bond กันเองแต่อ่อนกว่า
+21| –OH แตกตัวให้ H⁺ ในน้ำหมด | หมู่ C₂H₅ เกิด H-bond กับน้ำ | ethanol มี MW ใกล้เคียงกับน้ำ
+22| เป็นกรดอ่อนแต่ไม่เป็นเบส | เป็นเบสอ่อนแต่ไม่เป็นกรด | เป็นกรดแก่และเป็นเบสอ่อน
+23| alkoxide ion RO⁻ | acylium ion RCO⁺ | hydronium ion H₃O⁺
+24| oxonium ion ROH₂⁺ | phenoxide ion ArO⁻ | carboxylate ion RCOO⁻
+25| alkoxide ion RO⁻ | oxonium ion ArOH₂⁺ | benzoate ion ArCOO⁻
+26| ต่ำกว่าน้ำประมาณ 10 หน่วย | สูงกว่าน้ำประมาณ 20 หน่วย | ใกล้เคียงกับกรดคาร์บอกซิลิก
+27| Mg | Zn | Cu
+28| CH₃CH₂O⁻Na⁺ + H₂O | CH₃CH₂Na + ½O₂ | CH₃COO⁻Na⁺ + H₂
+29| 1° > 2° > 3° > CH₃OH | 3° > 2° > 1° > CH₃OH | CH₃OH > 3° > 2° > 1°
+30| หมู่ alkyl ดึง e⁻ ทำให้ RO⁻ ไม่เสถียร | หมู่ alkyl ให้ e⁻ ทำให้ RO⁻ เสถียรขึ้น | หมู่ alkyl ให้ e⁻ ทำให้พันธะ O–H อ่อนลง
+31| sodium phenoxide ไม่ละลายน้ำ | sodium benzoate ละลายน้ำ | phenol คงเดิม เพราะเป็นกรดอ่อนไป
+32| alcohol เป็นกรดแรงกว่า phenol | phenol เป็นกรดแรงกว่ากรดคาร์บอกซิลิก | alcohol เป็นกรดแรงเท่ากับ phenol
+33| 15.5 | 16.0 | 10.0
+34| (CH₃)₃COH เป็นกรดแรงกว่า | CH₃O⁻ เป็นเบสแรงกว่า (CH₃)₃CO⁻ | ทั้งคู่เป็นกรดแรงกว่า phenol
+35| cyclohexanol ในรูป sodium alkoxide | ทั้งสองสารในรูปเกลือ Na⁺ | phenol ในรูป ArOH₂⁺
+36| ethoxide ion CH₃CH₂O⁻ | ethyl cation CH₃CH₂⁺ | acetate ion CH₃COO⁻ |= ethyloxonium ion CH₃CH₂OH₂⁺
+37| phenol รับ H⁺ เป็น oxonium ion | phenol เปลี่ยนเป็น ester ที่มีขั้ว | phenol เกิด H-bond กับ Na⁺
+38| ขจัด H₂ จาก C ติดกัน ได้ alkene | ขจัดน้ำจาก alcohol 1 โมเลกุล ได้ ketone | เติมน้ำที่ C ติดกัน ได้ alcohol
+39| 85% HNO₃ หรือ conc. HCl | 85% H₃PO₃ หรือ dil. H₂SO₄ | conc. NaOH หรือ KOH/EtOH
+40| 85% H₃PO₄ ที่ประมาณ 80 °C | 20% H₂SO₄ ที่อุณหภูมิห้อง | conc. H₂SO₄ ที่ประมาณ 0 °C
+41| ร้อนประมาณ 180 °C กับ conc. H₂SO₄ | ร้อนประมาณ 140 °C กับ conc. H₂SO₄ | เย็นประมาณ 0–5 °C กับ dil. H₂SO₄
+42| 1° > 2° > 3° | 3° > 1° > 2° | 2° > 3° > 1°
+43| E2 | SN1 | E1cB
+44| เปลี่ยน –OH เป็น –O⁻ ที่ว่องไวขึ้น | ช่วยดึง β-H ออกในขั้นแรก | เปลี่ยน β-C เป็น electrophile
+45| alkene ที่มีหมู่ alkyl บนพันธะคู่น้อยกว่า | alkene ที่มีพันธะคู่อยู่ปลายโซ่ | alkene ที่มี H บนพันธะคู่มากกว่า
+46| ได้ แต่ต้องใช้ 180 °C | ได้ ง่ายเท่า 3° alcohol | ได้ เมื่อเปลี่ยนเป็น phenoxide
+47| 2-butene | 1-butene | 2-methylpropane
+48| 1-butene | 2-methylpropene | dibutyl ether
+49| E1 | SN2 | E1 ที่มี rearrangement
+50| alkyl halide + H₂ | alkene + H₂O | dialkyl ether + HX
+51| X⁻ เข้าที่ C แล้ว OH⁻ หลุด | –OH ให้ H⁺ เป็น RO⁻ | C–OH แตกได้ carbocation และ OH⁻
+52| SN2 | E1 | E2
+53| SN1 | E1 | E2
+54| HCl + AlCl₃ | HBr + ZnBr₂ | H₂SO₄ + ZnCl₂
+55| แยก alcohol ออกจาก phenol | แยก alcohol ออกจาก ether | แยก aldehyde ออกจาก ketone
+56| SN2 | E1 | E2
+57| ขุ่นภายใน 5–10 นาที | ขุ่นหลัง 15 นาที | ใส ไม่เกิดปฏิกิริยา |= ขุ่นทันที
+58| ขุ่นทันที | ขุ่นหลัง 15 นาที | ขุ่นเมื่อต้มเดือด |= ขุ่นภายใน 5–10 นาที
+59| ขุ่นทันที | ขุ่นภายใน 5–10 นาที | ขุ่นภายใน 1 นาที |= ขุ่นหลัง 15 นาที
+60| carboxylic acid กับ ether มีกรดเร่ง | aldehyde กับ alcohol มีกรดเร่ง | carboxylic acid กับ amine มีกรดเร่ง
+61| CH₃CH₂COOCH₃ + H₂O | CH₃COOCH₂CH₃ + H₂ | CH₃CH₂OCH₂CH₃ + CO₂
+62| 2-butanol | 2-methyl-2-propanol | 3-pentanol
+63| ROCH₂CH₃ | CH₃COCH₂R | CH₃CH(OR)Cl
+64| 2-butanol | 1-butanol | 2-methyl-1-propanol
+65| เพิ่ม H และ/หรือ ลด O | ลด H และ/หรือ ลด O | เพิ่ม H และ/หรือ เพิ่ม O
+66| aldehyde | ketone | ester
+67| carboxylic acid | ketone | alkene
+68| KMnO₄ และ PCC | K₂Cr₂O₇ และ CuO | H₂CrO₄ ที่อุณหภูมิห้อง
+69| แบบอ่อน เหมือน PCC | แบบอ่อน เหมือน CuO | แบบเลือกเฉพาะ 3° alcohol |= แบบแรง เหมือน KMnO₄
+70| aldehyde | carboxylic acid | 1° alcohol
+71| ไม่มี H บน O ของหมู่ –OH | ไม่มี H บน C ข้างเคียง | มี H บน C ที่ถือ –OH มากเกินไป
+72| benzoic acid | cyclohexanol | benzaldehyde
+73| CH₃(CH₂)₄CHO | CH₃(CH₂)₃COOH | CH₃(CH₂)₃COCH₃
+74| CH₃(CH₂)₄COOH | CH₃(CH₂)₃COCH₃ | CH₃(CH₂)₃CHO
+75| propanal | propanoic acid | acetic acid
+76| 1-butanol | 2-methyl-1-propanol | 2-pentanol
+77| ethanol ถูก reduce และ Cr ถูก oxidize | ทั้ง ethanol และ Cr ถูก oxidize | ethanol จับกับ Cr เป็นสารเชิงซ้อนสีเขียว
+78| 1° alcohol | 3° alcohol | aromatic alcohol (phenol)
+79| R–CO–R′ | R–COO–R′ | R–O–O–R′
+80| มีขั้ว และ dipole–dipole แรงกว่า alcohol | มีขั้ว และเกิด H-bond กันเองได้ | ไม่มีขั้ว มีแต่ London force
+81| ละลายได้น้อยกว่า | ละลายได้เท่ากัน | ละลายได้ดีกว่าแม้แต่ alcohol
+82| ถูก oxidize ได้ ketone | ถูก oxidize ได้ ester | ถูก oxidize ได้ aldehyde
+83| ถูก reduce ได้ alcohol 2 ตัว | ถูก reduce ได้ alkane 2 ตัว | ถูก reduce ได้ alkene
+84| diethyl ether และ DMSO | THF และ ethanol | acetone และ THF
+85| O ของ ether ให้ H-bond แก่น้ำ | O ของ ether แตกตัวเป็น RO⁻ ในน้ำ | H บน C ของ ether ให้ H-bond แก่น้ำ
+86| เป็นกรดอ่อนพอให้ H⁺ | มี C=O ช่วยจับ Mg | ถูก reduce โดย Mg ได้ง่าย
+87| จุดเดือดต่ำ ละลายน้ำดีมาก | จุดเดือดสูง ระเหยช้า | จุดเดือดต่ำ เพราะมี H-bond
+@s12
+0| sp³ ทั้งคู่ | C sp² และ O sp³ | sp ทั้งคู่
+1| σ 2 พันธะ | σ 1 พันธะ และ π 2 พันธะ | π 2 พันธะ
+2| nucleophilic acyl substitution | electrophilic addition | nucleophilic substitution แบบ SN2
+3| C=O ต่อกับ R หรือ Ar ทั้ง 2 ข้าง | C=O ต่อกับ H และหมู่ –OH | C=O ต่อกับ R และหมู่ –OR
+4| C=O ต่อกับ H อย่างน้อย 1 อะตอม | C=O ต่อกับ R และหมู่ –OR | C=O ต่อกับ R และหมู่ –NH₂
+5| ชื่อกรดที่มี C เท่ากัน -oic acid → al | ชื่อกรดที่มี C มากกว่า 1 ตัว -ic acid → aldehyde | ชื่อ alcohol ที่มี C เท่ากัน -yl → aldehyde
+8| acetophenone | acetaldehyde | ethyl methyl ketone
+9| -benzone | -phenol | -benzaldehyde
+10| hydrogen bond | London force | ion–dipole
+11| สูงกว่า | เท่ากัน | สูงกว่าเฉพาะตัวเล็ก
+12| H ของ –CHO ให้ H-bond แก่น้ำได้ | C ของ C=O รับ H-bond จากน้ำได้ | O ของ C=O ให้ H⁺ แก่น้ำได้
+13| 2-methylbutanal | 4-methylbutanal | 3-methylpentanal
+14| benzophenone | benzaldehyde | propiophenone
+15| propanal | acetone | ethyl methyl ether
+16| ethyl methyl ketone | diisopropyl ketone | methyl propyl ketone
+17| ที่หมู่ carbonyl และที่ β-H | ที่ α-H และที่ H ของ –CHO | ที่ O ของ carbonyl และที่ β-C
+18| เป็น Nu⁻ ทำปฏิกิริยากับ E⁺ | เป็น Lewis base ทำปฏิกิริยากับกรด | เป็น E⁺ ทำปฏิกิริยากับ Lewis acid
+19| เป็น Lewis acid ทำปฏิกิริยากับเบส | เป็น E⁺ ทำปฏิกิริยากับ Nu⁻ | เป็น Lewis base ทำปฏิกิริยากับ Nu⁻
+20| enolate ion | carbocation | acylium ion
+22| hemiacetal | acetal | carboxylic acid
+23| กรดอย่างเดียว | เบสอย่างเดียว | เกลือของโลหะ
+24| acetal | gem-diol | cyanohydrin
+25| gem-diol + ROH | ester + H₂O | hemiketal + H₂
+26| cyclic acetal | open-chain aldehyde | cyclic ketone
+27| C เดียวกันต่อ –OH 2 หมู่ | C เดียวกันต่อ –OH และ –OR | C ติดกันต่อ –OR ตัวละ 1 หมู่
+28| ROH เข้าเติมที่ C ของ carbonyl | H⁺ protonate O ของ ROH | เบสดึง H⁺ จาก α-C
+29| ได้ alcohol หรือ C หลุดเป็น CO₂ ได้ H–Nu | ได้ ester หรือ X หลุดได้ acyl–Nu | ได้ alkene หรือ O หลุดเป็น O₂ ได้ C–Nu
+30| สมดุลระหว่างรูปวง acetal กับโซ่เปิด | สมดุลระหว่างรูปวง hemiacetal กับ gem-diol | สมดุลระหว่างรูป keto กับ carboxylic acid
+31| oxime | nitrile | carbinolamine
+32| oxidation ได้ acid | reduction ได้ alkane | reduction ได้ alkene
+33| E⁺ ที่เป็นคาร์บอน | Nu⁻ ที่เป็นแมกนีเซียม | Lewis acid ที่เป็นคาร์บอน
+34| hydrolysis ด้วย NaHCO₃ เข้มข้น | reduction ด้วย LiAlH₄ | oxidation ด้วย PCC
+35| bisulfite adduct ไม่ละลายน้ำ | sulfonic acid ละลายน้ำ | cyanohydrin ละลายน้ำ
+36| เติม Na₂SO₄ แล้วให้ความร้อน | เติม NaHSO₃ เพิ่มแล้วให้ความร้อน | เติม NaCN แล้วให้ความร้อน
+37| แยก alcohol ออกจากสารอื่น | แยก 1° amine ออกจากสารอื่น | แยก ether ออกจากสารอื่น
+38| 1-propanol | 2-propanol | methanol
+39| 1-propanol | 2-methyl-2-propanol | 2-butanol
+40| 2-propanol | 2-butanol | 2-methyl-1-propanol
+41| 2-propanol | acetic acid | ethyl acetate
+42| เขย่ากับ Na₂CO₃ ให้เข้าชั้นน้ำ | เขย่ากับ NaOH เจือจางให้เข้าชั้นน้ำ | เขย่ากับ HCl เจือจางให้เข้าชั้นน้ำ
+43| nucleophilic acyl substitution | electrophilic addition–elimination | nucleophilic addition ที่ไม่ขจัดน้ำ
+44| enamine | amide | oxime
+45| imine | amide | hydrazone
+46| enolate | hemiacetal | oxonium ion
+47| hydrazone | semicarbazone | imine
+48| oxime | phenylhydrazone | semicarbazone
+50| hydrazone | oxime | phenylhydrazone
+51| iminium ion ไม่มี H บน α-C จึงเสีย H⁺ จาก N | carbinolamine ไม่มี –OH จึงเสีย H⁺ จาก α-C | iminium ion มี H บน N 2 ตัว จึงเสีย H⁺ จาก C=O
+52| 2,4-dinitrophenyloxime | 2,4-dinitrophenylenamine | 2,4-dinitrosemicarbazone
+53| R₂C=N–OH | R₂N–CR=CR₂ | R–CO–NHR
+54| NH₃ | ROH | H₂
+55| enamine | amide | carbinolamine |= imine (Schiff base)
+56| มี α-H ที่เป็นกรดให้ดึงออก | มี R 2 หมู่ช่วยให้ e⁻ | มี C=O ที่มีขั้วน้อยกว่า
+57| 1° alcohol | ketone | ester
+58| Cu²⁺–citrate | Cu²⁺–tartrate | AgNO₃/HNO₃
+59| Cu²⁺ citrate complex | Ag⁺ ammonia complex | Fe³⁺ tartrate complex
+60| Cu²⁺ tartrate complex | Ag⁺ ammonia complex | Fe³⁺ citrate complex
+61| ตะกอนสีเหลืองของ CHI₃ | กระจกเงินของ Ag | สารละลายสีน้ำเงินเข้มขึ้น
+62| aliphatic กับ aromatic ketone | formaldehyde กับ acetaldehyde | glucose กับ fructose
+63| ethyl ketone CH₃CH₂CO– | aldehyde R–CHO | ester CH₃COO–
+64| ตะกอน AgI สีเหลือง | ตะกอน Cu₂O สีแดงอิฐ | สารละลาย I₃⁻ สีน้ำตาล
+65| 1° alcohol | 3° alcohol | carboxylic acid
+66| 2° alcohol | carboxylic acid | 3° alcohol
+67| NaBH₄ / H₂O | LiAlH₄ / ether | H₂ / Ni
+68| 1-propanol | 3-pentanol | 3-pentanone
+69| acetaldehyde | propanal | acetophenone
+70| CH₃COO⁻ + CH₃CHI₂ | CH₃CH₂CH₂COO⁻ + HI | CH₃CH₂COO⁻ + CH₃I
+71| 1-phenylethanol | styrene | acetophenone hydrazone
+72| 1-propanol | propyl propanoate | acetone
+73| ketone ที่ถูก oxidize ได้ | alcohol ที่ถูก reduce ได้ | acetal ที่ถูก hydrolyze ได้
+74| PCC แล้ว H₂O/H⁺ | CH₃MgBr แล้ว H₂O/H⁺ | Zn(Hg) แล้ว HCl
+75| enol | enolate | keto และ enol เท่ากัน
+76| อ่อนกว่า | เท่ากัน | แรงกว่า แต่อ่อนกว่า alkyne
+77| แรงกว่าเล็กน้อย | เท่ากัน | แรงกว่ามาก
+78| alkoxide ion | carboxylate ion | acylium ion
+79| ประจุลบกระจายไปวง aromatic ด้วย resonance | ประจุลบถูกดึงไว้ที่ α-C ด้วย inductive | ประจุบวกกระจายไป O ด้วย resonance
+80| β-C | C ของ carbonyl | C ปลายโซ่
+81| aldehyde + diol | ketone + alcohol | alkane + aldehyde
+82| 2-hydroxybutanal | 4-hydroxybutanal | 3-hydroxybutanoic acid
+83| β,γ-unsaturated carbonyl | β-hydroxy carbonyl | α-hydroxy carbonyl
+84| enolate เป็น E⁺ เข้า C=O อีกโมเลกุล | enolate เป็น Nu⁻ เข้า α-C อีกโมเลกุล | OH⁻ เป็น Nu⁻ เข้า C=O แล้วหลุดเป็นน้ำ
+85| CI₃⁻ จากหมู่ C=O ที่ถูกแทน I | I₃⁻ จาก I₂ ที่ใช้ในปฏิกิริยา | CHI₂⁻ จากหมู่ CH₂ ที่ถูกแทน I
+86| acetaldehyde | acetone | acetophenone
+87| C=C แยกจาก C=O ด้วย sp³ | C=O จับกับ N ด้วย resonance | C=C รับ H⁺ ได้ carbocation 3°
+@s13
+0| หมู่ alkoxy R–O | หมู่ hydroxyl O–H | หมู่ carboxylate R–COO⁻
+1| น้ำส้มสายชู | เนย | ไขมัน
+2| มด | เนย | นม
+3| β-carbon | γ-carbon | carbonyl carbon
+4| -al | -oate | -ic aldehyde
+5| เปลี่ยน -ic acid เป็น -ate halide | เปลี่ยน -ic acid เป็น -amide | เปลี่ยน -ic acid เป็น -yl ester
+6| กรด 1 โมเลกุลเสีย CO₂ | กรดกับ alcohol เสียน้ำ | กรด 2 โมเลกุลเสีย H₂
+7| ชื่อกรดทั้งสองเรียงตามจำนวน C + anhydride | ชื่อกรดตัวที่แรงกว่า + anhydride | ชื่อหมู่ acyl เรียงตามตัวอักษร + oxide
+8| ชื่อหมู่ acyl ก่อน แล้ว -ate | ชื่อหมู่ R′ บน O ก่อน แล้ว -ic acid | ชื่อหมู่ R′ บน O ก่อน แล้ว -amide
+9| lactam | lactol | cyclic anhydride
+10| lactone | imide | lactol
+11| O- | C- | α-
+12| ethyl formate | methyl acetate | formic anhydride
+13| N-ethylacetamide | N,N-diethylpropanamide | N,N-dimethylacetamide
+14| 2,2-dimethylpentanoic acid | 3,3-dimethylbutanoic acid | 3-ethyl-3-methylbutanoic acid
+15| ethanoyl chloride | propyl chloride | propanoyl anhydride
+16| carbonyl + alkoxy | carbonyl + amino | acyl + halogen
+18| ประจุลบอยู่บน O 1 อะตอม | ประจุลบกระจายบน C และ O | ประจุลบถูกดึงด้วยหมู่ alkyl
+20| ester และ anhydride | acyl halide และ amide | ester และ amide
+22| ester bond | disulfide bond | hydrogen bond
+23| dimer ที่ยึดด้วย H-bond 1 พันธะ | monomer ที่ยึดด้วย dipole–dipole | trimer ที่ยึดด้วย H-bond 3 พันธะ
+24| carboxylic acid > amide > nitrile > ester | amide > nitrile > carboxylic acid > ester | carboxylic acid > amide > ester > nitrile
+25| สูงกว่า | ใกล้เคียงกัน | สูงกว่าเฉพาะตัวเล็ก
+26| ต่ำกว่า | ใกล้เคียงกัน | ต่ำกว่าเฉพาะตัวเล็ก
+27| น้อยกว่า 6 | น้อยกว่า 8 | น้อยกว่า 2
+28| propanoic acid | propanenitrile | methyl acetate
+29| 1-butanol | butanenitrile | ethyl acetate
+30| ester หรือ acyl bond | disulfide หรือ thioether bond | amine หรือ imine bond
+31| เกลือ + CO₂ | เกลือ + H₂O | aldehyde + H₂
+32| เกลือ + H₂ | เกลือ + CO₂ | alcohol + CO₂
+33| เกลือ + H₂ + น้ำ | เกลือ + น้ำ | ester + CO₂ + น้ำ
+34| ไม่ละลายน้ำ | ละลายใน ether | ละลายใน hexane
+35| amide และน้ำ | imine และน้ำ | alkylammonium hydroxide
+36| กรดให้ H⁺ แก่ amine ได้ imine ก่อน | amine เข้า C=O แล้วถูกน้ำสลายกลับ | กรดเสีย OH⁻ ได้ acylium ion ก่อน
+38| ทำให้กรดอ่อนลง | ทำให้กรดแรงขึ้นเมื่ออยู่ไกล C=O | ไม่มีผล เพราะไม่ติดกับ O–H
+40| ClCH₂COOH | HCOOH | ICH₂COOH
+41| สารละลาย HCl | สารละลาย NaCl | สารละลาย NH₄Cl
+42| COOH รับ H⁺ เป็นไอออนบวก | หมู่ ester ถูก reduce เป็น alcohol | COOH เปลี่ยนเป็น anhydride ที่มีขั้ว
+43| amide และน้ำ | imine และน้ำ | ammonium chloride
+44| leaving group หลุดได้ acylium ion แล้ว Nu จึงเติม | Nu เติมพร้อม leaving group หลุดในขั้นเดียว | Nu เติมได้ alkoxide แล้วรับ H⁺ เป็น alcohol |= Nu เติมได้ tetrahedral แล้ว leaving group หลุด
+45| HCl | NaCl | Cl₂/FeCl₃
+46| acyl phosphate | mixed anhydride | carbamate
+47| ต้มกรดกับ alcohol มีเบสเร่ง | ต้มกรดกับ ether มีกรดเร่ง | ต้มกรดกับ aldehyde มีกรดเร่ง
+48| nucleophilic acyl substitution ที่มีเบสเร่ง | nucleophilic addition ที่มีกรดเร่ง | SN2 ของ alcohol ที่มีกรดเร่ง |= nucleophilic acyl substitution ที่มีกรดเร่ง
+49| ช่วยกรดทำปฏิกิริยากับ HCl ได้ acyl chloride | ช่วย amide ทำปฏิกิริยากับน้ำได้กรด | ช่วยกรดเสีย CO₂ ได้ hydrocarbon
+50| dicyclohexylamine | cyclohexanol | dicyclohexylcarbodiimide
+51| ให้ความร้อน เพื่อขจัด CO₂ | เติมกรดและ alcohol แล้วต้ม | เติม LiAlH₄ แล้ว hydrolyze |= ให้ความร้อน เพื่อขจัดน้ำ
+52| 2° alcohol | aldehyde | 3° alcohol
+53| NaBH₄ | H₂/Pd | Zn(Hg)/HCl
+54| การขจัด CO ออกจากกรด | การขจัด H₂O ออกจากกรด | การเติม CO₂ เข้าสู่ RMgX
+55| CH₃COOCH₂CH₃ + H₂O | HCOOCH₂CH₃ + H₂O | CH₃OCOOCH₃ + H₂
+56| ketone | anhydride | acetal
+57| ketone มี leaving group จึงแทนที่ | ester ไม่มี leaving group จึงแค่เติม | ester ไม่มี C δ⁺ จึงไม่เกิดปฏิกิริยา
+58| PCC | SOCl₂ | BH₃
+59| anhydride > acyl halide > ester > amide | acyl halide > ester > anhydride > amide | acyl halide > anhydride > amide > ester
+60| ว่องไวน้อย → ว่องไวมากได้ ย้อนไม่ได้ | ว่องไวมาก → ว่องไวน้อยได้ และย้อนได้ | เปลี่ยนได้เฉพาะตัวที่ว่องไวเท่ากัน
+61| ester | amide | aldehyde
+62| carboxylic acid | amide | ether
+63| ester | carboxylic acid | nitrile
+64| ester | aldehyde | acid anhydride
+65| carboxylic acid | ether | ketone
+66| ester | imine | nitrile
+67| ester | ketone | carboxylic acid
+68| amide | acyl halide | ether
+69| ester | imine | carboxylic acid
+70| CH₃COOCH₃ | CH₃CH₂COOCH₃ | CH₃COCH₂CH₃
+71| CH₃CONHCH₃ | HCONH₂ | CH₃CH₂CONH₂
+72| ester → anhydride | amide → ester | ester → acyl chloride
+73| acid → amide | ester → anhydride | acyl chloride → ester
+74| ทำปฏิกิริยากับ N₂ ในอากาศได้ง่าย | สลายตัวเป็น CO₂ เมื่อโดนแสง | ถูก O₂ oxidize เป็น anhydride
+75| carboxylic acid + ether | aldehyde + alcohol | anhydride + alcohol
+76| ester hydrolysis ในกรด | amide hydrolysis ในเบส | transesterification ในเบส
+77| เกลือ Ca/Mg ของกรดไขมัน | ester ของกรดไขมัน | เกลือ Na/K ของ glycerol
+78| hydrolysis ของไขมันในกรด | hydrogenation ของน้ำมันในเบส | esterification ของกรดไขมันในเบส
+79| aldehyde | carboxylic acid | ether
+80| 2° alcohol มีหมู่ R เหมือนกัน 2 หมู่ | 3° alcohol มีหมู่ R ต่างกันครบ 3 หมู่ | 1° alcohol มีหมู่ R เพิ่ม 1 หมู่
+82| Nu ที่เข้ามาเป็นเบสแรงกว่า NH₂⁻ | C ของ amide มีประจุบวกมากเกินไป | N ของ amide ให้ H⁺ แก่ Nu ก่อน
+83| เย็นจัดในกรดหรือเบส | ที่อุณหภูมิห้องในกรด | ให้ความร้อนใน hexane
+84| alcohol | nitrile | aldehyde
+85| CH₃COOH + CH₃CH₂O⁻Na⁺ | CH₃CH₂COO⁻Na⁺ + CH₃OH | HCOO⁻Na⁺ + CH₃CH₂CH₂OH
+86| 2-propanol | 2-methyl-2-butanol | 2-butanol
+87| CH₃CH₂NH₂ | CH₃CH₂CH₂OH | CH₃CH₂CH₂NHCH₃
+88| CH₃COOH + NH₄⁺ | CH₃COO⁻ + CH₃NH₂ | HCOOH + CH₃CH₂NH₃⁺
+89| amide bond ว่องไวต่อน้ำแต่ถูกซ่อมเร็ว | ester bond เสถียรมากต่อน้ำ | disulfide bond กันน้ำเข้าถึง
+90| hydrolysis ได้กรดและ amine | reduction ได้ alcohol 2 ตัว | oxidation ได้กรดและ ketone
+@s14
+0| น้ำ | มีเทน | กรดไนตรัส
+5| N ต่อ 3 หมู่อินทรีย์ มี H 1 อะตอม | N ต่อ 4 หมู่อินทรีย์ มี lone pair | N ต่อ H 4 อะตอม ไม่มีหมู่อินทรีย์
+7| หมู่ alkyl + amine + ชื่อ counterion | ชื่อ counterion + หมู่ alkyl + ammonium | หมู่ alkyl + ammonia + ชื่อ counterion
+8| N ต่อกับ CH₂ ที่ติดวง aromatic | N ต่อกับหมู่ alkyl อย่างน้อย 1 หมู่ | N ต่อกับหมู่ acyl อย่างน้อย 1 หมู่
+9| amine ที่ N ต่ออยู่นอกวง aromatic | amine ที่ N ต่ออยู่นอกวง cycloalkane | amine ที่ N ต่อ R ต่างกัน 3 หมู่
+10| ชื่อหมู่ alkyl เรียงตามขนาด + amine | ชื่อหมู่ alkyl เรียงตามตัวอักษร + amide | ตัด -e ของ alkane + -amine
+11| ตัด -e ของ alkane เติม -amide | ชื่อหมู่ alkyl ตามด้วย -amine | ตัด -yl ของ alkyl เติม -imine
+12| ประจุบวกบน N | H บน N | EN ที่สูงกว่า O
+13| 1° amine | 3° amine | 4° ammonium
+14| 2° aromatic amine | 3° aliphatic amine | 3° heterocyclic amine
+15| propan-2-amine | propanamide | ethan-1-amine
+16| methylethylamine | dimethylamine | methylpropylamine
+17| 2° amine | 3° amine | 1° และ 3° amine เท่ากัน
+18| ได้ เพราะมี lone pair บน N | ได้ แต่อ่อนกว่า 2° amine | ไม่ได้ เพราะไม่มี lone pair บน N
+19| สูงกว่า | เท่ากัน | สูงกว่าเฉพาะ 1° amine
+20| N มี EN มากกว่า O | N มี lone pair น้อยกว่า 1 คู่ | N มีขนาดเล็กกว่า O
+21| ต่ำกว่า | เท่ากัน | ต่ำกว่าเฉพาะ 1° amine
+22| 2° > 1° > 3° | 3° > 2° > 1° | 1° > 3° > 2°
+23| C1–C3 | C1–C10 | C6–C12
+24| 2° > 1° > 3° | 3° > 2° > 1° | 1° > 3° > 2°
+25| ฉุน คล้ายน้ำส้มสายชู | หอมหวาน คล้ายผลไม้ | หืน คล้ายเนยบูด
+27| butane < 1-propanol < propylamine | propylamine < butane < 1-propanol | 1-propanol < propylamine < butane
+28| amine · กรดเปลี่ยนเป็น amide ไม่ระเหย | aldehyde · กรดเปลี่ยนเป็น acetal ไม่ระเหย | thiol · กรดเปลี่ยนเป็นเกลือไม่ระเหย
+29| มี H บน N ให้ปล่อย | มี orbital ว่างบน N | มีประจุบวกบน N
+30| RNH⁻ + H₃O⁺ | RNH₃⁺ + H₃O⁺ | ROH + NH₄⁺
+31| อ่อนกว่ามาก | แรงเท่ากัน | แรงกว่า ether แต่อ่อนกว่า alcohol
+32| แรงกว่า | แรงเท่ากัน | แรงกว่าเฉพาะเมื่อมี –NO₂
+33| lone pair ของ N ถูกหมู่ alkyl ดึงไป | N ของ aniline เป็น sp³ จึงรับ H⁺ ยาก | วงให้ e⁻ แก่ N จนมีประจุลบ
+34| ลดความเป็นเบส | ไม่มีผลต่อความเป็นเบส | เพิ่มความเป็นกรดของ N–H
+35| เพิ่มความเป็นเบส | ไม่มีผลต่อความเป็นเบส | เพิ่มความเป็นเบสเฉพาะตำแหน่ง para
+36| แรงกว่า arylamine | แรงเท่า alkylamine | แรงกว่า NH₃ เล็กน้อย
+37| amide เสถียรน้อยกว่าแต่ว่องไวต่อปฏิกิริยามากกว่า | amide เสถียรกว่าและเป็นเบสแรงกว่า | amide เสถียรน้อยกว่าและเป็นเบสอ่อนกว่า
+38| aniline | p-methylaniline | p-methoxyaniline
+39| C₆H₅NH₂ | CH₃CONH₂ | p-NO₂C₆H₄NH₂
+40| aniline > ethylamine > acetamide | ethylamine > acetamide > aniline | acetamide > aniline > ethylamine
+41| ให้ละลายในไขมันดีขึ้น | ให้เป็น free base | ให้ระเหยได้ง่ายขึ้น
+42| lone pair ของ N ถูกโปรตอนจับไว้แล้ว | N ต่อกับวงโดยไม่มี lone pair | หมู่ phenol ให้ H⁺ แก่ N ตลอดเวลา
+43| amide | imine | nitrosamine
+44| ไม่ละลายน้ำ | ละลายใน hexane | ละลายใน ether
+45| acylation | nitrosation | arylation
+46| ใช้ R–X มากเกินพอ | ใช้ R–X แบบ 3° | ใช้ NH₄Cl แทน NH₃
+47| 3° → 2° → 1° amine | 1° → 3° → 2° amine | 2° → 1° → 3° amine
+48| ester | imine | 2° amine
+49| 2° และ 3° amine | 1° amine อย่างเดียว | 1°, 2° และ 3° amine
+50| benzoyl chloride | benzenediazonium chloride | acetyl chloride
+51| sulfonamide ที่ไม่ละลายในเบส | เกลือ ammonium ที่ละลายในกรด | ไม่เกิดปฏิกิริยากับ reagent
+52| ได้ sulfonamide ที่ละลายในเบส | ได้ sulfonamide ที่ไม่ละลายในเบส | ได้ N-nitrosoamine สีเหลือง
+53| enamine | amide | oxime
+54| imine | amide | hydrazone
+55| CH₃CON(CH₂CH₃)₂ | CH₃CH₂CONHCH₃ | CH₃C(=NCH₂CH₃)Cl
+56| 1° amine | 3° amine | quaternary salt
+57| ได้ N-methylacetamide เพราะ CH₃ หลุด | ได้ N,N-dimethylacetamide เพราะ CH₃ หลุด | ไม่ได้ amide เพราะไม่มี lone pair บน N
+58| ชั้น ether ในรูป free base | ชั้นน้ำ ในรูป free base | ชั้น ether ในรูปเกลือ
+59| 2° amine | 1° amine | aromatic 1° amine
+60| กรด เช่น HCl | เกลือ เช่น NaCl | ether แห้ง
+61| NaNO₃ + HCl | HNO₃ + H₂SO₄ | NaNO₂ + NaOH
+62| 25–30 °C | 40–50 °C | −20 ถึง −10 °C
+63| ได้ product เหมือนกันแต่เร็วช้าต่างกัน | ทำปฏิกิริยากับ 1° amine ชนิดเดียว | ได้เกลือที่ละลายน้ำต่างกัน
+64| diazonium ที่เสถียรที่ 0–10 °C | N-nitrosoamine ที่เป็นน้ำมันสีเหลือง | C⁺ ที่จับ phenol ได้ azo dye
+65| ของผสม R–X, amide, nitrile | R–X เพียงชนิดเดียว | ของผสม azo compound, phenol
+66| N-nitrosoamine | alkyldiazonium salt | p-nitrosoaniline
+67| ประมาณ 20–30 °C | ประมาณ 40–50 °C | ประมาณ 60–70 °C
+68| RN₂⁺ กับ alcohol หรือ alkylamine | ArN₂⁺ กับ benzene หรือ nitrobenzene | ArNH₂ กับ phenol หรือ HNO₂
+69| meta | ortho | O ของหมู่ –OH
+70| arenediazonium salt | p-nitrosoamine | alkyldiazonium salt
+71| ของแข็งสีเหลืองละลายน้ำ | ของเหลวไม่มีสีละลายน้ำ | ของแข็งสีส้มไม่ละลายน้ำ
+72| N-nitroso ที่อะตอม N | arenediazonium salt | m-nitroso บนวง
+73| N-nitrosoamine + carboxylic acid | alkyldiazonium salt + alcohol | p-nitrosoamine + aldehyde/ketone
+74| ของเหลวสีเหลืองไม่ละลายน้ำ | ฟองก๊าซ CO₂ | สารละลายสีส้มแดง
+75| (CH₃)₂N–NO₂ | CH₃–N₂⁺Cl⁻ | (CH₃)₂N–OH
+76| p-aminoazobenzene | o-nitrophenol | phenyl benzoate
+77| N-nitroso-N-methylaniline | m-nitroso-N,N-dimethylaniline | benzenediazonium chloride
+78| สารกันบูด | สบู่ | น้ำหอม
+79| อาจเกิด arenediazonium | อาจเกิด quaternary salt | อาจเกิด nitroalkane
+80| หมู่ amine กลายเป็นหมู่ดึง e⁻ | N ไม่มี lone pair ให้รับ H-bond | โมเลกุลเกิด H-bond กันเองแรงเกินไป
+81| มีประจุบวกเฉพาะที่ pH ต่ำ | เป็นกลางเมื่อ pH สูงกว่า pKa | มีประจุลบเมื่อ pH สูง

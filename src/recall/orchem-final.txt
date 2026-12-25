@@ -1,0 +1,150 @@
+## ch9
+% 0
+1 ภาพในกระจกของโมเลกุลต่างจากเดิมอย่างไร | สลับซ้าย–ขวา | เปลี่ยนหมู่ | ไม่ต่างเลย
+2 ภาพทั้งสองซ้อนกันไม่ได้ โมเลกุลนี้เรียกว่าอะไร | chiral | achiral | meso
+3 ถ้า C ต่อหมู่ซ้ำกัน 2 หมู่ จะเป็นอย่างไร | achiral | chiral | racemic
+% 1
+1 priority ดูจากอะไรของอะตอมที่ต่อตรง | เลขอะตอม | จำนวนพันธะ | ขนาดหมู่
+2 หมู่ลำดับ 4 ต้องชี้ไปทางใด | ออกห่างจากเรา | เข้าหาเรา | ขึ้นข้างบน
+3 ลากลูกศรผ่านหมู่ใดบ้าง | 1 → 2 → 3 | 2 → 3 → 4 | 4 → 1 → 2
+4 หมุนตามเข็มนาฬิกา คือแบบใด | R | S | Z
+% 2
+* C* 2 ตัว มีได้มากสุดกี่ stereoisomer | 4 | 2 | 8
+% 3
+1 สูตรเดียวกันแต่ต่อคนละลำดับ เรียกว่าอะไร | constitutional | stereoisomer | conformer
+2 ต่อลำดับเดียวกัน แต่จัดเรียง 3 มิติต่างกัน คืออะไร | stereoisomer | constitutional | isotope
+3 stereoisomer ที่ไม่ใช่ภาพในกระจกเรียกว่าอะไร | diastereomer | enantiomer | conformer
+4 หมุนพันธะเดี่ยวแล้วเปลี่ยนกันได้ คืออะไร | conformer | enantiomer | diastereomer
+% 4
+1 จุดตัดของกากบาทใน Fischer คืออะไร | C* | O | H
+2 เส้นนอนชี้ไปทางใด | เข้าหาเรา | ไปด้านหลัง | ขึ้นบน
+3 เส้นตั้งชี้ไปทางใด | ไปด้านหลัง | เข้าหาเรา | ออกด้านข้าง
+4 priority ลำดับ 1 ของ lactic acid คือหมู่ใด | OH | COOH | CH₃
+5 H อยู่เส้นนอน ต้องทำอย่างไรกับคำตอบ | กลับคำตอบ | ใช้ได้เลย | เริ่มใหม่
+% 5
+* racemic mixture หมุนแสงอย่างไร | ไม่หมุน | ตามเข็ม | ทวนเข็ม
+## ch10
+% 0
+1 SN2 นั้น Nu⁻ เข้าหา C ทางใด | ด้านหลัง | ด้านหน้า | ด้านใดก็ได้
+2 ใน transition state พันธะ C–Br เป็นอย่างไร | กำลังแตก | กำลังเกิด | ขาดแล้ว
+3 ทรงของ C หลังปฏิกิริยาเป็นอย่างไร | พลิกกลับ | เหมือนเดิม | แบนราบ
+% 1
+1 Br⁻ หลุดแล้วได้ intermediate ใด | carbocation | carbanion | radical
+2 Nu เข้าหา C⁺ ได้กี่ด้าน | สองด้าน | ด้านเดียว | ไม่ได้เลย
+3 rate ของ SN1 ขึ้นกับอะไร | [R–X] | [Nu] | ทั้งสองตัว
+% 2
+1 base ดึง H จาก C ตัวใด | β-C | α-C | C ใดก็ได้
+2 product หลักคืออะไร | alkene | alcohol | alkane
+3 ถ้า Br หลุดก่อนแล้วค่อยเสีย H⁺ คือกลไกใด | E1 | E2 | SN2
+% 3
+* 3° R–X กับ NaOEt จะเกิดอะไรเป็นหลัก | E2 | SN2 | SN1
+% 4
+1 โมเลกุลน้ำยึดกันด้วยแรงใด | H-bond | Van der Waals | ionic bond
+2 ทำไม R–X จึงไม่ละลายน้ำ | ไม่เกิด H-bond | มีประจุ | เบาเกินไป
+3 CH₂Cl₂ กับน้ำ จะอยู่ชั้นใด | ชั้นล่าง | ชั้นบน | ผสมกัน
+% 5
+* R–X + Mg ใน ether ได้อะไร | Grignard | alcohol | alkane
+## ch11
+% 0
+* สารใดเป็นกรดแรงกว่ากัน | phenol | ethanol | เท่ากัน
+% 1
+1 –OH ได้ H⁺ แล้วหลุดเป็นอะไร | น้ำ | OH⁻ | O₂
+2 น้ำหลุดแล้วเหลืออะไร | carbocation | carbanion | radical
+3 เสีย H⁺ แล้วได้อะไร | alkene | ether | ketone
+% 2
+* alcohol ชนิดใดไม่ถูก oxidize | 3° | 2° | 1°
+% 3
+* C ที่ถือ OH ต่อกับ C อื่น 2 ตัว คือชนิดใด | 2° | 1° | 3°
+% 4
+1 แรงใดทำให้ alcohol มีจุดเดือดสูง | H-bond | ionic bond | dipole เท่านั้น
+2 ทำไม ether จึงจับกันเองด้วยแรงนี้ไม่ได้ | ไม่มี H บน O | ไม่มี O | มีประจุ
+3 ether ตัวเล็กละลายน้ำได้เพราะอะไร | รับ H-bond ได้ | ให้ H-bond ได้ | แตกตัวเป็น ion
+4 จุดเดือดของสารใดสูงที่สุด | alcohol | ether | alkane
+% 5
+* Lucas reagent ทำให้ alcohol ใดขุ่นทันที | 3° | 2° | 1°
+% 6
+1 ether ทำปฏิกิริยากับ Na ไหม | ไม่ทำ | ทำ ได้ H₂ | ทำ ได้ O₂
+2 ether กับ oxidizing agent เป็นอย่างไร | ไม่ทำปฏิกิริยา | ได้ ketone | ได้กรด
+3 ether นิยมใช้เป็นอะไร | solvent | catalyst | base
+## ch12
+% 0
+1 Nu⁻ เข้าโจมตีที่อะตอมใด | C | O | H
+2 C เปลี่ยนจาก sp² เป็นอะไร | sp³ | sp | ไม่เปลี่ยน
+3 เติม H⁺ แล้วได้สารประเภทใด | alcohol | alkene | acid
+% 1
+* สารใดให้กระจกเงินกับ Tollens | aldehyde | ketone | ether
+% 2
+1 เสีย α-H แล้วได้อะไร | enolate | carbocation | radical
+2 enolate เข้าเติมที่ใด | C=O | α-C | OH
+3 aldol มีหมู่ใดสองหมู่ | aldehyde + OH | ketone + NH₂ | acid + OH
+4 aldol ขจัดอะไรออกได้ง่าย | น้ำ | CO₂ | H₂
+% 3
+1 ใน C=O อะตอมใดเป็น δ⁺ | C | O | ไม่มี
+2 Nu⁻ วิ่งเข้าหาอะตอมใด | C | O | H
+3 H⁺ ไปจับที่อะตอมใด | O | C | H
+4 จุดเดือดของ aldehyde เทียบกับ alcohol | ต่ำกว่า | สูงกว่า | เท่ากัน
+% 4
+* NaBH₄ เปลี่ยน aldehyde เป็นอะไร | 1° alcohol | 2° alcohol | acid
+% 5
+1 N ของ amine เข้าที่อะตอมใด | C ของ C=O | O ของ C=O | α-C
+2 สารตัวกลางมีหมู่ใดบน C เดียวกัน | –OH และ –NHR | –OH สองหมู่ | –NHR สองหมู่
+3 1° amine เสียน้ำแล้วได้อะไร | imine | enamine | amide
+4 2° amine ให้ผลผลิตใด | enamine | imine | oxime
+5 NH₂OH ให้ผลผลิตใด | oxime | hydrazone | imine
+## ch13
+% 0
+1 RCOOH เสีย H⁺ แล้วได้อะไร | carboxylate | alkoxide | carbocation
+2 ประจุลบอยู่ที่ใด | กระจายบน O 2 ตัว | บน O ตัวเดียว | บน C
+3 จึงเป็นกรดเมื่อเทียบกับ alcohol อย่างไร | แรงกว่า | อ่อนกว่า | เท่ากัน
+% 1
+1 Nu เติมที่อะตอมใด | C ของ C=O | O ของ C=O | Y
+2 สารตัวกลางมีรูปร่างใด | tetrahedral | linear | planar
+3 กลุ่มใดหลุดออกเมื่อ C=O กลับคืน | leaving group | R | Nu ตัวเดิม
+4 ตัวใดว่องไวที่สุด | acyl halide | ester | amide
+% 2
+1 OH⁻ เติมที่ใดของ ester | C=O | R′ | α-C
+2 ได้สารตัวกลางแบบใด | tetrahedral | carbocation | enolate
+3 สุดท้ายได้ alcohol กับอะไร | carboxylate | aldehyde | amide
+4 ไขมัน + NaOH ได้อะไร | สบู่ | น้ำตาล | ether
+% 3
+1 acetic acid เปลี่ยนท้ายเป็นอะไรในชื่อ ester | acetate | acetone | acetyl
+2 หมู่ที่ต่อกับ O เป็นหมู่ชนิดใด | alkyl | acyl | amino
+3 อ่านส่วนใดก่อน | หมู่บน O | ชื่อกรด | ส่วนใดก็ได้
+4 N- นำหน้าชื่อ amide บอกอะไร | หมู่อยู่บน N | มี N สองตัว | เป็นเบสแรง
+% 4
+* สารใดให้ฟอง CO₂ กับ NaHCO₃ | CH₃COOH | phenol | ethanol
+% 5
+1 acyl chloride + ROH ได้อะไร | ester | amide | anhydride
+2 anhydride + amine ได้อะไร | amide | ester | acyl chloride
+3 ปฏิกิริยากับน้ำเรียกว่าอะไร | hydrolysis | alcoholysis | aminolysis
+## ch14
+% 0
+* สารใดเป็นเบสแรงที่สุด | CH₃NH₂ | aniline | acetamide
+% 1
+* 1° aliphatic amine + HNO₂ จะเห็นอะไร | ฟอง N₂ | น้ำมันเหลือง | ไม่เปลี่ยน
+% 2
+* t-butylamine เป็น amine ชนิดใด | 1° | 2° | 3°
+% 3
+* amine ชนิดใดให้ H-bond ไม่ได้ | 3° | 1° | 2°
+% 4
+* sulfonamide จาก amine ใดละลายในเบส | 1° | 2° | 3°
+## film
+@mirror ทดสอบอย่างไรว่าโมเลกุลเป็น chiral คะ | ซ้อนกับภาพในกระจกไม่ได้ค่ะ
+@rswheel ส่งหมู่อันดับ {4=สี่} ไปด้านหลังแล้ว หมุนตามเข็ม / คือ R หรือ S คะ | R ค่ะ
+@sn2door หลัง SN2 ทรงของ carbon เป็นอย่างไรคะ | พลิกกลับค่ะ / เรียกว่า inversion
+@sevse alkyl halide แบบแออัดมาก กับ NaOEt / แทนที่หรือขจัดคะ | ขจัดค่ะ / คือ E2
+@ohbond ทำไม ether เดือดต่ำกว่า alcohol คะ | ไม่มี H บน O / จึงจับมือกันเองด้วย hydrogen bond ไม่ได้ค่ะ
+@oxkey alcohol แบบไหนไม่มีกุญแจ จึงไม่ถูก oxidize คะ | {3°=สามองศา} ค่ะ
+@nuadd nucleophile เข้าเติมที่อะตอมไหนของ C=O คะ | carbon ค่ะ / เพราะเป็นบวกเล็กน้อย
+@mirrorAg aldehyde กับ Tollens เกิดอะไรขึ้นคะ | กระจกเงินเคลือบหลอดค่ะ
+@stairs อนุพันธ์ตัวไหนว่องไวที่สุด และตัวไหนเสถียรที่สุดคะ | acyl halide ว่องไวที่สุด / amide เสถียรที่สุดค่ะ
+@soap saponification ใช้ ester ทำกับอะไรคะ | เบสค่ะ / ได้ carboxylate กับ alcohol
+@lonepair ทำไม aniline จึงเป็นเบสอ่อนกว่า alkylamine คะ | อิเล็กตรอนคู่โดดเดี่ยวไปช่วยวง benzene ค่ะ
+@nitrous amine แบบ {2°=สององศา} กับกรด nitrous / เห็นอะไรคะ | น้ำมันสีเหลืองค่ะ / คือ nitrosoamine
+## sim
+& polar 0 | (+) กับ (−) อย่างละครึ่ง จะอ่านค่าได้เท่าไร | 0° | บวก | ลบ | หมุนเท่ากันแต่คนละทิศ จึงหักล้างกัน = racemic
+& snE 0 | substrate แบบใดทำให้ SN2 เด่น | 1° | 3° | 2° ที่แออัด | C โล่ง Nu⁻ จึงเข้าด้านหลังได้ง่าย
+& lucas 2 | หลอดที่รอนานแล้วยังไม่ขุ่น คือ alcohol ใด | 1° | 2° | 3° | 1° สร้าง carbocation ยาก จึงไม่ขุ่นที่อุณหภูมิห้อง
+& acetal 1 | จะเปลี่ยน acetal กลับเป็น aldehyde ต้องเติมอะไร | น้ำ + กรด | เบส | alcohol | acetal เสถียรในเบส แต่ hydrolyze ในกรดที่มีน้ำ
+& acyl 1 | เริ่มจาก amide จะทำเป็น ester ด้วย alcohol ได้ไหม | ไม่ได้ | ได้ทันที | ได้ถ้าเย็น | amide อยู่ล่างสุดของบันได จึงขึ้นไม่ได้
+& hno2 2 | amine ชนิดใดให้น้ำมันเหลืองไม่ละลายน้ำ | 2° | 1° aliphatic | 1° aromatic | ได้ N-nitrosoamine สีเหลือง

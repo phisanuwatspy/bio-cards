@@ -1,0 +1,478 @@
+# A&P 10–19 · ตัวลวงแบบเปลี่ยนจุดเดียว ต้องแม่นจริงจึงตอบได้
+@c10
+0| หลั่งเข้ากระแสเลือดไปออกฤทธิ์ที่อวัยวะไกล | แพร่ผ่าน gap junction ไปยังเซลล์ข้างเคียง | ออกฤทธิ์ต่อเนื่องโดยไม่ต้องมีการยุติสัญญาณ
+1| Neurotransmitter | Neuromodulator | Paracrine signal
+2| Synthesis → Release → Storage → Action → Termination | Synthesis → Storage → Action → Release → Termination | Storage → Synthesis → Release → Action → Termination
+3| Cytoplasm ของ presynaptic ending แล้วเก็บเข้า vesicle | Ribosome ใน ER แล้วหลั่งทันทีโดยไม่เก็บ | ภายใน vesicle ที่ presynaptic ending โดยเอนไซม์
+4| ไม่ใช้พลังงาน แต่ต้องมี Ca²⁺ เข้าเซลล์ | ใช้พลังงาน และต้องมี Ca²⁺ ออกจากเซลล์ | ใช้พลังงาน และต้องมี K⁺ เข้าเซลล์
+5| Clathrin | Synaptotagmin | Synapsin
+6| ยึด vesicle ไว้กับ SNARE ที่ active zone | ตัด vesicle ออกจาก membrane ขณะ recycle | รับ Ca²⁺ แล้วกระตุ้น vesicle fusion
+7| เปิด/ปิด channel โดยตรงเมื่อ NT จับ จึงเร็วมาก | ผ่าน G protein แล้วเก็บ NT กลับ presynaptic | ผ่าน Ca²⁺ influx แล้วจึงหลั่ง NT เพิ่ม
+8| Serotonin ถูกเก็บกลับ presynaptic เร็วขึ้น | Serotonin ถูก MAO ทำลายใน cleft มากขึ้น | Serotonin จับ postsynaptic receptor ไม่ได้
+9| Heteroreceptor | Ionotropic receptor | Metabotropic receptor
+11| Presynaptic membrane | ภายใน synaptic vesicle | Cytoplasm ของ presynaptic
+12| Ionotropic receptor มี 5 subtypes M1–M5 | Metabotropic receptor มี 2 subtypes N1–N2 | Metabotropic receptor ที่ motor end plate
+13| M1, M2, M3 | M2, M4 | M2, M4, M5
+14| Motor end plate ของ skeletal muscle | Effector organ ของ parasympathetic | Presynaptic membrane ของ sympathetic
+15| Atropine | Neostigmine | Hemicholinium
+16| Pore เปิด K⁺ ไหลออก เกิด hyperpolarization | Pore เปิด Cl⁻ ไหลเข้า เกิด hyperpolarization | G protein ทำงาน cAMP เพิ่ม เกิด depolarization
+17| Tuberomammillary nucleus | Locus coeruleus | Raphe nuclei
+18| Tryptophan | Histidine | Glutamate
+19| Cytoplasm | Synaptic cleft | Mitochondria
+20| Postganglionic sympathetic neuron | Neuron ของ locus coeruleus | Neuron ของ substantia nigra
+21| MAO ที่ postsynaptic · COMT ที่ presynaptic | MAO ที่ synaptic vesicle · COMT ที่ presynaptic | MAO ที่ postsynaptic · COMT ที่ synaptic vesicle
+22| Autoreceptor กระตุ้นการหลั่ง NE | Postsynaptic receptor ที่ทำให้หลอดเลือดหด | Postsynaptic receptor ที่ทำให้หลอดลมขยาย
+23| กล้ามเนื้อหัวใจ | กล้ามเนื้อเรียบหลอดลม | กล้ามเนื้อเรียบหลอดเลือด
+24| Raphe nuclei | Substantia nigra | Nucleus basalis of Meynert
+25| Psychosis | Hyperprolactinemia | Alzheimer’s disease
+28| Metabolism ของ norepinephrine | Metabolism ของ dopamine | Metabolism ของ histamine
+29| Histamine | Tryptophan | Norepinephrine
+30| 5-HT1A | 5-HT2A | 5-HT4
+32| Raphe nuclei | Locus coeruleus | Suprachiasmatic nucleus
+33| การหดตัวของหลอดลม | การยับยั้งการหลั่ง histamine | การเพิ่ม vascular permeability
+35| เมื่อ glycine จับ แม้ membrane ยังอยู่ที่ศักย์พัก | Membrane ถูก hyperpolarize ก่อนจน Mg²⁺ หลุด | Membrane ถูก depolarize จาก AMPA ก่อนจน Zn²⁺ เข้าจับ
+36| AMPA receptor | GABA-A receptor | Kainate receptor
+37| Glutaminase | GABA transaminase | Glutamine synthase
+39| ยับยั้ง GABA-B จึงขาด presynaptic inhibition | กระตุ้น glycine จึงมี postsynaptic inhibition มาก | กระตุ้น NMDA จึงมี excitation มากเกิน
+40| Antibody ต่อ GABA-A ทำให้ GABA จับไม่ได้ | Antibody ต่อ GAD ทำให้ GABA สลายช้าลง | Antibody ต่อ glycine receptor ทำให้ Cl⁻ เข้าไม่ได้
+42| ไม่เก็บใน vesicle แต่หลั่งโดย exocytosis | เก็บใน vesicle แต่หลั่งโดย diffusion | ไม่เก็บใน vesicle และจับ receptor บน membrane
+43| Soluble guanylate cyclase → ↓cGMP | Membrane guanylate cyclase → ↑cGMP | Adenylyl cyclase → ↑cAMP
+44| Smooth muscle, skeletal muscle และต่อม | Skeletal muscle, cardiac muscle และต่อม | Smooth muscle, cardiac muscle และ skeletal muscle
+45| 1 neuron | 3 neuron | 2–3 neuron แล้วแต่อวัยวะ
+46| Paravertebral ganglion | Terminal ganglion | Dorsal root ganglion
+47| อวัยวะในทรวงอก เช่น หัวใจ ปอด | อวัยวะช่องท้องส่วนบน เช่น กระเพาะ ตับ | อวัยวะเชิงกราน เช่น กระเพาะปัสสาวะ
+48| CN III, VII, IX, X และ T1–L3 | CN V, VII, IX, X และ S2–S4 | CN III, VII, IX, XII และ S2–S4
+49| CN VII · parotid gland | CN IX · submandibular gland | CN VII · sublingual gland
+50| Cell body อยู่ใกล้/บนอวัยวะ axon ยาว | Cell body อยู่ใน paravertebral ganglia axon สั้น | Cell body อยู่ใน prevertebral ganglia axon ยาว
+51| ACh · muscarinic | ACh · nicotinic N2 | E · α/β adrenergic
+52| เฉพาะ sympathetic | เฉพาะ parasympathetic | Parasympathetic และ somatic motor
+53| Preganglionic neuron ที่หลั่ง ACh เข้าเลือด | Postganglionic neuron ที่หลั่ง ACh ที่อวัยวะ | Preganglionic neuron ที่หลั่ง hormone เข้าเลือด
+54| Slow phase of contraction ผ่าน α1 | Rapid phase of contraction ผ่าน α1 | Slow phase of contraction ผ่าน P2X
+55| Circular muscle หดตัว → miosis | Radial muscle คลายตัว → mydriasis | Circular muscle หดตัว → mydriasis
+56| M3 | M1 | β1
+57| ACh จับ M2 บน smooth muscle → ↓cAMP | ACh กระตุ้น endothelium สร้าง NO → ↑cAMP | ACh จับ N2 บน endothelium → ↑Ca²⁺
+58| ต่อมน้ำลาย | SA node | กระเพาะปัสสาวะ
+60| Hypothalamus | Pons | Cerebral cortex
+61| Propranolol | Phenylephrine | Neostigmine
+62| เป็น β2 agonist ทำให้หลอดเลือดขยาย | เป็น α1 antagonist ทำให้หลอดเลือดหดตัว | เป็น α2 agonist ทำให้หลั่ง NE เพิ่มขึ้น
+63| Atropine | Hemicholinium | Salbutamol
+64| Block β2 receptor | Block α1 receptor | กระตุ้น M2 receptor
+65| ยับยั้ง MAO ที่ทำลาย catecholamine | กระตุ้นการสร้าง catecholamine | กระตุ้น α และ β receptor โดยตรง
+66| รูม่านตาหด หัวใจเต้นเร็ว ปากแห้ง | รูม่านตาขยาย หัวใจเต้นช้า ปากแห้ง | รูม่านตาขยาย หัวใจเต้นเร็ว น้ำลายมาก
+@c11
+0| การตอบสนองอัตโนมัติต่อสิ่งเร้าที่สมองสั่งการ | การตอบสนองที่ตั้งใจต่อสิ่งเร้าโดยไม่ผ่านไขสันหลัง | การเคลื่อนไหวเป็นจังหวะที่เริ่มและหยุดได้ตามใจ
+1| เป็น defense mechanism | รักษา homeostasis | ปรับตัวต่อสิ่งแวดล้อม |= ฝึกทักษะการเคลื่อนไหวใหม่
+2| Reflex movement | Voluntary movement | Postural movement
+3| Dorsal root ganglion | Afferent neuron | Motor cortex
+4| Dorsal horn | Lateral horn | Dorsal root ganglion
+5| Aα myelinated fiber ไปเลี้ยง intrafusal muscle | Aγ myelinated fiber ไปเลี้ยง extrafusal muscle | Aγ myelinated fiber ไปเลี้ยง intrafusal muscle
+6| Extrafusal muscle | กล้ามเนื้อส่วนที่ติดกับเอ็น | Smooth muscle ในกล้ามเนื้อลาย
+7| Curare | Atropine | Botulinum toxin
+8| กระตุ้น motor neuron ของกล้ามเนื้อมัดตรงข้าม | ยับยั้ง sensory neuron จาก muscle spindle | กระตุ้น γ motoneuron ของกล้ามเนื้อมัดเดิม
+9| ทำให้เกิด monosynaptic reflex | ทำให้เกิด reciprocal inhibition | นำสัญญาณจาก cord ขึ้น cerebellum
+10| Stretch receptor รับแรงตึงที่เอ็น | Tension receptor รับแรงหดตัวกล้ามเนื้อ | Tension receptor รับความยาวกล้ามเนื้อ
+11| กล้ามเนื้อถูกยืดเบา ๆ จนยาวขึ้น | กระตุ้น γ-MN อย่างเดียว | กล้ามเนื้อหดสั้นโดยไม่มีแรงต้าน
+12| 2–5 cell | 25–30 cell | 50–60 cell
+13| Nuclear bag fiber และ Ib fiber | Extrafusal fiber และ nuclear chain fiber | Collagen fiber และ annulospiral ending
+14| Spindle และ GTO ส่งสัญญาณเพิ่มทั้งคู่ | Spindle ไม่เปลี่ยน แต่ GTO ส่งสัญญาณเพิ่ม | Spindle ส่งสัญญาณลดลง แต่ GTO ไม่เปลี่ยน
+15| ยืด → spindle → Ib → α-MN → มัดเดิมหด | ยืด → GTO → Ia → α-MN → มัดเดิมหด | ยืด → spindle → Ia → γ-MN → มัดเดิมหด
+16| Hamstrings หดขณะ quadriceps คลาย | Hamstrings และ quadriceps หดพร้อมกัน | Quadriceps ข้างตรงข้ามหดพร้อมกัน
+17| GABA | Acetylcholine | Glutamate
+18| กล้ามเนื้อถูกยืดอย่างช้า ๆ | กล้ามเนื้อถูกยืดค้างไว้ | กล้ามเนื้อหดสั้นอย่างรวดเร็ว
+19| กล้ามเนื้อหดแรงขึ้น | กล้ามเนื้อหดค้าง | กล้ามเนื้อเกิด clonus
+20| ให้ Golgi tendon organ รับรู้แรงตึงได้ขณะหดตัว | ให้ muscle spindle หย่อนลงได้ขณะหดตัว | ให้ muscle spindle ยังรับรู้ความยาวได้ขณะพัก
+21| หย่อน ไม่ส่งสัญญาณจนกว่าจะถูกยืด | ตึงระดับหนึ่ง แต่ไม่ส่งสัญญาณ | ตึงมาก ส่งสัญญาณมากตลอด
+22| Sensitivity ของ Golgi tendon reflex | Sensitivity ของ withdrawal reflex | Sensitivity ของ crossed extensor reflex
+23| Lower motor neuron lesion ทำให้เสียการยับยั้งจากสมอง | Upper motor neuron lesion ทำให้ reflex arc ถูกตัดขาด | Lower motor neuron lesion ทำให้ spindle ไวขึ้น
+24| Lesion ที่ UMN ระยะเรื้อรัง | Lesion ที่ pyramidal tract | Lesion ที่ internal capsule
+25| การสั่นของกล้ามเนื้อขณะพักจาก basal ganglia | การกระตุกของเส้นใยกล้ามเนื้อจาก LMN lesion | การหดเกร็งค้างของกล้ามเนื้อจาก spasticity
+27| หดตัว → GTO → Ia → inhibitory interneuron → ยับยั้ง MN มัดเดิม | หดตัว → GTO → Ib → inhibitory interneuron → ยับยั้ง MN มัดตรงข้าม | หดตัว → GTO → Ib → excitatory interneuron → กระตุ้น MN มัดเดิม
+28| Stretch reflex | Withdrawal reflex | Negative stretch reflex
+29| Muscle spindle | Golgi tendon organ | Pacinian corpuscle
+30| มี afterdischarge | มี reciprocal inhibition | ทำให้ flexor muscle หดตัว
+31| ความยาวของกล้ามเนื้อก่อนกระตุ้น | แรงตึงที่เอ็นขณะกระตุ้น | ความเร็วในการยืดกล้ามเนื้อ
+32| แขนซ้ายงอหนี ฝั่งตรงข้ามงอตาม | แขนซ้ายเหยียดผลัก ฝั่งตรงข้ามงอเข้า | แขนซ้ายเหยียดผลัก ฝั่งตรงข้ามเหยียดรับน้ำหนัก
+33| Contralateral flexion | Ipsilateral extension | Bilateral extension
+34| Crossed extensor reflex | Righting reflex | Stretch reflex
+35| Nociceptive stimulus กระตุ้น cord เพียง 1 segment | Stretch stimulus กระตุ้น cord ทั้งหมด | Nociceptive stimulus ยับยั้ง cord ทั้งหมด
+36| BP เพิ่มขึ้นและกลั้นขับถ่ายได้ดี | BP ลดลงและมีการขับถ่าย | BP ลดลงและมีเหงื่อออกน้อย
+37| BP ลดลงฉับพลันและเกิด hyperreflexia | BP สูงขึ้นฉับพลันและไม่พบ reflex | BP ปกติและพบเฉพาะ sacral reflex
+38| Voluntary movement และ sacral reflex | Righting reflex และ voluntary movement | Simple stretch reflex และ righting reflex
+39| Pyramidal tract ที่ไป synapse ใน spinal cord | Extrapyramidal tract ที่มาจาก brain stem | Interneuron ที่อยู่ระหว่าง UMN กับ ventral horn
+40| CN I, II, VII | CN III, IV, VI | CN II, V, VIII
+41| Spinal shock | Muscular dystrophy | Poliomyelitis
+42| Babinski sign และ flaccidity | Fasciculation และ spasticity | Fasciculation และ atrophy มาก
+43| Upper motor neuron | Cerebellum | Basal ganglia
+@c12
+0| ควบคุม alertness, posture และ muscle tone | ควบคุม body temperature, hunger และ thirst | ควบคุม emotion, memory และ motivation
+1| Parkinson และ Huntington | ADHD และ Huntington | Epilepsy และ Parkinson
+2| Reticular formation | Thalamic intralaminar nucleus | Posterior hypothalamus
+3| Basal forebrain และ locus coeruleus | PPT/LDT และ raphe nuclei | TMN และ basal forebrain
+4| Mesolimbic pathway | Nigrostriatal pathway | Tuberoinfundibular pathway
+5| อยู่ใน raphe nuclei ขาลงกระตุ้นความเจ็บปวด | อยู่ใน locus coeruleus ขาลงยับยั้งความเจ็บปวด | อยู่ใน raphe nuclei ขาขึ้นไป basal ganglia เพื่อสั่งการเคลื่อนไหว
+6| ยับยั้ง orexin จาก lateral hypothalamus | ยับยั้ง NE จาก locus coeruleus ที่ช่วยปลุกสมอง | กระตุ้น histamine จาก TMN ที่ช่วยให้หลับ
+7| Total axonal potential | Action potential ของ cortical neuron | Total receptor potential
+8| Intensity ต่ำ frequency สูง | Intensity สูง frequency สูง | Intensity ต่ำ frequency ต่ำ
+10| หลับตาพักสบายขณะตื่น | ตื่นและใช้ความคิดมาก | หลับลึก NREM 4 และดมสลบ
+11| ความถี่ต่ำกว่า 3.5 Hz intensity ต่ำที่สุด | ความถี่ 4–7 Hz intensity สูงที่สุด | ความถี่มากกว่า 14 Hz intensity ต่ำที่สุด
+12| Beta → alpha (synchronization) | Alpha → beta (synchronization) | Alpha → theta (desynchronization)
+13| Theta wave | Beta wave | Alpha wave
+14| ไม่พบ delta wave แต่ยังพบ alpha wave | ไม่พบทั้ง alpha wave และ delta wave | ไม่พบ beta wave แต่ยังพบ alpha wave
+15| Descending RAS | Cortico-thalamic network | Limbic system
+16| รับรู้ข้อมูลทุกอย่างรอบตัวพร้อมกันอย่างเท่าเทียม | ตื่นอยู่และรับ sensory input แต่ไม่เลือกข้อมูล | รู้ตัวและเข้าใจความหมายของสิ่งที่รับรู้
+17| มี passive attention และรับ sensory input ได้ช้า | ตื่นอยู่แต่ไม่ตอบสนอง sensory input | มี awareness ต่อตัวเองแต่ไม่สนใจสิ่งรอบตัว
+18| Sleep มี EEG เป็น delta wave ได้ | Sleep ไม่ตอบสนองต่อเสียงเบา | Sleep มี metabolism ของสมองต่ำลง
+19| Paradoxical sleep | Desynchronized sleep | Fast wave sleep
+21| หลั่ง melatonin และปรับ circadian rhythm | หลั่ง growth hormone และทำให้ฝัน | เปลี่ยน short-term เป็น long-term memory
+22| EEG คล้ายหลับลึกแต่ปลุกตื่นง่าย | EEG คล้ายระยะตื่นและยังมี muscle tone | EEG เป็น delta แต่ลูกตาเคลื่อนไหวเร็ว
+23| หายใจช้า HR และ BP ลด | หายใจลึก HR และ BP คงที่ | EEG synchronized HR และ BP เพิ่ม
+24| REM sleep (~20%) | NREM stage 4 (~15%) | NREM stage 1 (~5%)
+25| การหลั่ง growth hormone และการซ่อมแซมร่างกาย | การลด adenosine ที่สะสมระหว่างวัน | การเกิด sleep spindle และ K complex
+26| หลั่ง growth hormone มากที่สุด | HR และ BP ลดลงคงที่ | ยังคงมี muscle tone อยู่
+27| VLPO | TMN | Posterior hypothalamus
+28| ทำงานตอนตื่น ลดใน REM หยุดใน NREM | ทำงานตอนตื่นและ REM หยุดใน NREM | ลดตอนตื่น ทำงานมากที่สุดใน REM
+29| NREM และ REM เพิ่มขึ้น | NREM ลดลง แต่ REM เพิ่มขึ้น | NREM เพิ่มขึ้น แต่ REM ลดลง
+30| Orexin neuron, SCN, raphe และ LC | Orexin neuron, TMN, PPT และ thalamus | REM-on cell, TMN, SCN และ LC
+31| Melatonin | Orexin | Galanin
+32| Histamine | Orexin | Melatonin
+33| ACh และ glutamate | GABA และ galanin | NE และ ACh
+34| REM-on cell ทำงานลดลง เกิด NREM ลึกขึ้น | REM-on cell ทำงานลดลง ทำให้ตื่น | VLPO หยุดทำงาน เกิด REM
+35| Ventrolateral preoptic nucleus ของ hypothalamus | Tuberomammillary nucleus ของ hypothalamus | Arcuate nucleus ของ hypothalamus
+36| Stupor | Semicoma | Confusion
+37| Confusion | Somnolence | Stupor
+38| คง muscle tone ไว้ใน REM จนละเมอตามฝัน | เดินละเมอระหว่าง NREM stage 3–4 | หลับไม่ได้ต่อเนื่องจนเสียชีวิต
+39| Hypothalamus และ olive | Thalamus และ hippocampus | Hypothalamus และ raphe
+40| Neuron excitability ต่ำกว่า threshold | Neuron refractory period ยาวเกินปกติ | Neuron ของ RAS หยุดส่งสัญญาณ
+41| Corticobulbar tract | Rubrospinal tract | Reticulospinal tract
+42| การขาดสารสื่อประสาท ACh ที่ NMJ | การสะสมของ adenosine ใน VLPO | การทำงานเกินของ inhibitory RAS
+43| Spike and dome เฉพาะ temporal lobe | High voltage spike ความถี่สูงทั่ว cortex | คลื่นความถี่ต่ำเฉพาะจุดเดียว
+44| Inhibitory และ excitatory RAS หยุดพร้อมกันใน thalamocortical | Reverberating circuit จาก scar ใน motor cortex | Excitability ของ limbic system เพิ่มเฉพาะจุด
+45| ชักซีกตรงข้าม และหมดสติทันที | ชักซีกเดียวกับรอยโรค และยังมีสติ | ชักทั้งตัว แต่ยังมีสติ
+46| Motor cortex และ frontal lobe | Thalamus และ cortex ทั่วไป | Limbic และ occipital lobe
+@c13
+0| 4 ชั้น | 5 ชั้น | 8 ชั้น
+1| ชั้น 3 และ 5 | ชั้น 5 และ 6 | ชั้น 1 และ 3
+2| ชั้น 2 (external granular) | ชั้น 5 (internal pyramidal) | ชั้น 3 (external pyramidal)
+3| Association fiber | Projection fiber | Afferent fiber
+5| VA และ VL ของ thalamus | Lateral geniculate body | Medial geniculate body
+6| 3, 1, 2 | 39, 40 | 18, 19
+7| Primary somatosensory area (3, 1, 2) | Angular gyrus (39, 40) | Premotor area (6)
+9| Visual agnosia | Prosopagnosia | Astereognosis
+11| Motor aphasia | Conduction aphasia | Dysarthria
+12| Dyslexia และ apraxia | Motor aphasia และ agraphia | Astereognosis และ agraphia
+13| Flaccid paralysis | Spastic paralysis | Dysarthria
+15| Superior temporal gyrus (44, 45) | Inferior frontal gyrus (39, 40) | Superior temporal gyrus (22)
+16| วางแผน complex movement | เข้าใจภาษาจากการอ่าน | รับและแปลภาพจาก LGB |= บุคลิกภาพและสติปัญญา
+17| การวางแผนการเคลื่อนไหว | การจดจำใบหน้า | การเข้าใจภาษา
+18| Angular gyrus | Visual association area | Insular cortex
+19| Premotor และ visual association area | Primary motor และ somatosensory | Occipital และ temporal ส่วน primary |= Prefrontal และ parieto-temporo-occipital
+20| Corticospinal tract เสีย → flaccid | Area 4 เสีย → spastic | Extrapyramidal tract เสีย → flaccid
+21| Calculation และ spatial | Reading และ imagination | Art และ calculation
+22| Left | ทั้งสองซีกเท่ากัน | ซีกที่เด่นด้านภาษา
+23| Left brain | ทั้งสองซีกเท่ากัน | Broca’s area ของซีกเด่น
+24| Imitation | Trial and error | Habituation and sensitization |= Synaptic pruning
+25| Primary somatosensory area | Cerebellar cortex | Hippocampus
+27| Internal inhibition | Habituation | Extinction
+28| ชินเสียงพัดลมจนไม่ได้ยินอีก | ได้ยินเสียงกระดิ่งแล้วน้ำลายไหล | ลองผิดลองถูกจนเปิดกล่องได้ |= ชินเสียงพัดลม แต่สะดุ้งเมื่อมีเสียงแปลก
+29| 41,42 → 44,45 → 22 → 4 | 22 → 41,42 → 44,45 → 4 | 41,42 → 22 → 4 → 44,45
+30| 41, 42 | 44, 45 | 5, 7
+31| พูดคล่องแต่ไม่มีความหมาย | พูดคล่องแต่พูดตามไม่ได้ | พูดไม่ชัดแต่เรียบเรียงถูก
+32| Wernicke’s area (22) | Broca’s area (44, 45) | ทางเชื่อม area 17–Wernicke
+33| Wernicke’s area | ทางเชื่อม Wernicke–Broca | Angular gyrus
+34| ความผิดปกติของการพูดและเขียน แต่เข้าใจภาษา | ความผิดปกติของการฟังและอ่าน แต่พูดคล่อง | ความผิดปกติของการพูดตาม แต่ฟังเข้าใจ
+35| Broca’s area เสีย แต่กล้ามเนื้อช่วยพูดปกติ | ทางเชื่อม Wernicke–Broca เสีย จึงพูดตามไม่ได้ | Wernicke’s area เสีย แต่ยังออกเสียงได้ชัด
+36| 1–2 วินาที | 1–2 ชั่วโมง | 1–2 วัน
+37| ความจำ facts และ events โดยไม่รู้ตัว | ความจำทักษะและนิสัยขณะมีสติ | ความจำจาก conditioning ที่เรียกคืนเองไม่ได้
+38| Hippocampus | Striatum | Cerebellum
+39| Long-term memory | Implicit memory | Skill memory
+40| Dopamine | Norepinephrine | Glutamate
+41| เพิ่ม docking site แต่ลดจำนวน vesicle | ลด docking site และจำนวน vesicle | เพิ่ม K⁺ channel และจำนวน vesicle
+42| Amygdala | Striatum | Neocortex
+43| EPSP แรงผลัก Zn²⁺ ออก | IPSP แรงดึง Mg²⁺ เข้า | Glutamate จับแล้วผลัก Ca²⁺ ออก
+44| NMDA receptor เพิ่มขึ้น | Glutamate reuptake เพิ่มขึ้น | GABA receptor ลดลง
+45| Mammillothalamic pathway | Mesolimbic pathway | Nigrostriatal pathway
+46| ACh จาก septum ยับยั้ง LTP ใน hippocampus | ACh จาก raphe ช่วย LTP ใน hippocampus | ACh จาก septum ช่วย LTP ใน cerebellum
+47| เปลี่ยน skill memory ระยะสั้นเป็นระยะยาว | เก็บ declarative long-term ไว้ถาวร | เก็บความจำทางอารมณ์จาก conditioning
+48| จำสิ่งที่เกิดก่อนบาดเจ็บไม่ได้ | จำทักษะที่เคยฝึกไว้ไม่ได้ | จำใบหน้าคนคุ้นเคยไม่ได้
+49| Anterograde amnesia | Global amnesia | Transient amnesia
+50| Mammillary bodies | Anterior nucleus of thalamus | Amygdala |= Primary visual area
+@c14
+0| Motivation และ behavior | Emotion และ mood | Learning และ memory |= Fine motor coordination
+1| คุมพฤติกรรม rage และ fear | คุม reward และ punishment | คุม motivation และ sexual drive
+2| Septum | Amygdala | Anterior nucleus of thalamus
+3| Mesocortical pathway | Nigrostriatal pathway | Tuberoinfundibular pathway
+4| Hippocampus → mammillary body | Amygdala → anterior nucleus ของ thalamus | Septum → ventromedial nucleus ของ hypothalamus
+5| Hippocampus → mammillary body | Anterior thalamus → cingulate gyrus | Mammillary body → midbrain tegmentum
+6| Mammillothalamic tract | Fornix | Stria terminalis
+7| Preoptic & anterior hypothalamus | Ventromedial & arcuate nucleus | Supraoptic & paraventricular nucleus
+8| Preoptic area | Lateral hypothalamus | Suprachiasmatic nucleus
+9| Vasodilation, sweating | Vasoconstriction, sweating | Vasodilation, shivering
+10| Cytokine และ PGE2 ลด thermal set point | Cytokine กระตุ้น preoptic ให้ระบายความร้อน | PGE2 ยับยั้ง posterior hypothalamus ไม่ให้สั่น
+11| Plasma osmolarity สูง กระตุ้น VMN | Plasma osmolarity ต่ำ กระตุ้น SON | Plasma volume สูง กระตุ้น SON
+12| Supraoptic nucleus | Ventromedial nucleus | Paraventricular nucleus
+13| Area postrema | Median eminence | Suprachiasmatic nucleus
+14| Plasma osmolarity สูงหรือ plasma volume ต่ำ | มี estrogen สูงก่อนไข่ตก หรือตั้งครรภ์ระยะแรก | หัวเด็กถึงปากมดลูก แต่ไม่ใช่ขณะเด็กดูดนม
+15| กินไม่หยุดจนอ้วนมาก | กินน้ำมากแต่ไม่กินอาหาร | กินปกติแต่ดุร้ายขึ้น
+16| VMN ให้กระตุ้นศูนย์หิว | Lateral hypothalamus ให้ยับยั้ง VMN | Arcuate nucleus ให้กระตุ้นศูนย์หิว
+17| Axon ยาวผ่าน infundibulum | Hypothalamohypophysial tract | Systemic circulation ผ่านหัวใจ
+18| Dopamine | GnRH | Prolactin
+19| DA เป็น PRF จึงกระตุ้น prolactin มากขึ้น | DA เป็น PIF จึงยับยั้ง prolactin มากขึ้น | DA เป็น GHIH จึงขาดการยับยั้ง GH
+20| Superior cervical ganglion ถูกยับยั้ง | SCN กระตุ้น raphe nuclei โดยตรง | แสงกระตุ้น retinohypothalamic tract
+21| Rage และ hunger | Fear และ hunger | Reward และ thirst
+22| กินดื่มน้อย และสงบ | กินดื่มน้อย และ rage | กินดื่มมาก และสงบ
+23| Medial forebrain bundle | Septal area | Lateral hypothalamus
+24| Reward | Satiety | Tranquility
+25| ถูกยับยั้งด้วย reward กระตุ้นนานไม่เป็นอันตราย | ยับยั้ง reward ไม่ได้ แต่กระตุ้นนานอาจตาย | ยับยั้ง reward ได้ แต่ tranquilizer ไม่มีผล
+26| ขนตั้ง ตาหรี่ ม่านตาหด กางเล็บ | ขนราบ ตาเบิก ม่านตาขยาย หดเล็บ | ขนตั้ง ตาเบิก ม่านตาหด หัวใจเต้นช้า
+27| Ventromedial nucleus | Lateral hypothalamus | Septal area
+28| ยับยั้ง punishment center แต่กระตุ้น reward | กระตุ้นทั้ง reward และ punishment center | ยับยั้ง reward center แต่กระตุ้น punishment
+29| กระตุ้นผ่าน reward center | กระตุ้นผ่าน satiety center | ทำให้เกิด habituation
+30| Hippocampus มี neurogenesis เพิ่ม | Hippocampus มี excitability เกิน | Hippocampus มี 5-HT สูงขึ้น
+31| Memory loss, หลอน และ intention tremor | ชักทั้งตัว หมดสติ และหยุดหายใจ | เหม่อนิ่ง กระพริบตา และ spike-dome
+32| ตรงข้ามกับกระตุ้น hypothalamus | เหมือนกระตุ้น hippocampus | เหมือนกระตุ้น cerebellum
+33| กลัวมาก ไม่อยากรู้ และ sexual drive ลด | ดุร้าย กินมาก และ sexual drive ลด | ไม่กลัว แต่จำเหตุการณ์ใหม่ไม่ได้
+34| Reward center | Satiety center | Rage-inhibiting center
+35| Anxiety | Alzheimer’s disease | Epilepsy
+36| Dopamine และ GABA | 5-HT และ opioid | NE และ dopamine
+37| Klüver-Bucy syndrome | Sham feeding | Anterograde amnesia
+38| Temporal lobe | Parietal lobe | Amygdala
+39| Affection → cognition → expression | Cognition → expression → affection | Expression → affection → cognition
+40| Motor และ sensory cortex | ANS และ cerebellum | Hormone และ hippocampus
+41| เลือดเลี้ยง prefrontal มากเกินไป | 5-HT ใน limbic system สูงเกินไป | Dopamine ใน nucleus accumbens ลดลง
+42| อาการทางกายทำให้อารมณ์เปลี่ยน | อารมณ์ผิดปกติจากโรคของ limbic | แกล้งป่วยเพื่อเลี่ยงความรับผิดชอบ
+43| VTA → nucleus accumbens, amygdala | SNc → caudate, putamen | Locus coeruleus → frontal cortex
+44| Mania, insomnia | Schizophrenia, hallucination | Depression, hypersexuality
+45| ยับยั้งการหลั่ง 5-HT แล้ว 5-HT สะสมตามมา | กระตุ้นหลั่ง DA แล้วเกิด DA เกินตามมา | กระตุ้น 5-HT receptor จน receptor เพิ่มขึ้น
+46| Mania | Schizophrenia | Anxiety
+@c15
+0| Transmission | Modulation | Conduction
+1| แปลงสิ่งกระตุ้นเป็น receptor potential | นำสัญญาณตาม axon ไป higher center | แปลความหมายของสัญญาณที่ cortex
+2| Touch, pressure, stretch, sound | Light, temperature, pH, taste | Smell, vibration, O₂, heat
+3| Nociceptor | Mechanoreceptor | Photoreceptor
+4| Ligand-gated channel | Receptor tyrosine kinase | cGMP-gated channel
+5| แรงกระตุ้นน้อยที่สุดที่แยกจากแรงเดิมได้ | แรงกระตุ้นน้อยที่สุดที่ทำให้รู้สึกปวด | แรงกระตุ้นที่ receptor เริ่มปรับตัว
+6| เป็น graded potential | ไม่ propagate ไปตาม axon | รวมกันได้ (summation)
+7| Modality, intensity, threshold, duration | Modality, adaptation, location, duration | Intensity, location, duration, threshold
+8| Dermatome | Sensory unit | Receptor density
+9| Frequency coding | Labeled line coding | Temporal coding
+10| Lateral inhibition | Frequency coding | Central sensitization
+11| CN III, VII, IX, X | CN V, VII, VIII, XII | CN II, V, IX, X
+12| Thalamus | Dorsal root ganglion | Primary somatosensory cortex
+13| นิ้วก้อย | นิ้วกลาง | หัวไหล่
+14| C5–C6 | T9–T10 | L1–L2
+15| Golgi tendon organ | Meissner’s corpuscle | Joint receptor
+16| Pain และ temperature | Touch และ pressure | Motor to muscle spindle
+17| Hairy skin (แขน ขา) | Subcutaneous tissue (ชั้นลึก) | Joint capsule (ข้อต่อ)
+18| Fine touch, pressure · RA | Vibration, tap · RA | Skin stretch, pressure · RA
+20| Rapidly adapting | Phasic adapting | Non-adapting
+21| Stereognosis | Two-point discrimination | Kinesthesia
+22| Aβ · ventral spinothalamic | Aδ · dorsal column–medial lemniscus | Aδ · lateral spinothalamic
+23| Dorsal horn ใน spinal cord | Dorsal root ganglion ข้าง spinal cord | VPL nucleus ใน thalamus
+24| จำนวนและความเร็วของ C fiber | ชนิดและ threshold ของ nociceptor | ระดับการ adapt ของ receptor
+25| Cerebellum ผ่าน DCML | Cortex 3,1,2 ผ่าน spinocerebellar tract | Thalamus ผ่าน spinothalamic tract
+26| Proprioception, vision, hearing | Touch, vision, vestibular | Proprioception, touch, vestibular
+27| ซ้ายอ่อนแรง+เสียปวด/ร้อน · ขวาเสีย proprioception | ขวาอ่อนแรง+เสีย proprioception · ซ้ายเสียปวด/ร้อน | ขวาอ่อนแรง+เสียปวด/ร้อน · ซ้ายเสีย proprioception
+28| Vermis ของ cerebellum | Lateral spinothalamic tract | Primary motor cortex
+29| Lateral spinothalamic tract | Dorsal column–medial lemniscus | Dorsal spinocerebellar tract
+30| 25–30 °C | 36–40 °C | 20–25 °C
+31| C (unmyelinated) | Aβ (myelinated) | B (myelinated)
+32| Sensory decussation ของ medulla | Pyramidal decussation ของ medulla | Dorsal root entry zone ของ spinal cord
+33| Phasic response | Rapidly adapting response | Off response
+34| ความรู้สึกปวดที่เกิดขึ้นเมื่อ cortex แปลผลข้อมูลแล้ว | การปรับลดสัญญาณปวดที่ dorsal horn โดยสมอง | การปวดจากระบบประสาทเองโดยไม่มีตัวกระตุ้น
+35| TRP และ nicotinic | ASIC และ NMDA | AMPA และ NMDA
+36| Substance P, GABA และ glycine | Glutamate, enkephalin และ CGRP | Substance P, 5-HT และ NE
+37| Substantia gelatinosa · glutamate | Nucleus proprius · substance P | Periaqueductal gray · GABA
+38| กระตุ้น SG ทำให้ประตูปิด | กระตุ้น SG ทำให้ประตูเปิด | ยับยั้ง SG ทำให้ประตูปิด
+39| กระตุ้น Aβ ให้เปิดประตูปวดที่ dorsal horn | กระตุ้น Aδ ให้ปิดประตูปวดที่ dorsal horn | ยับยั้ง Aβ ให้ปิดประตูปวดที่ thalamus
+40| Raphe magnus nucleus | Substantia gelatinosa | Locus coeruleus
+41| α2 adrenergic receptor | GABA-A receptor | NK1 receptor
+42| α1 adrenergic | β2 adrenergic | μ-opioid
+43| C · sharp บอกตำแหน่งได้ชัด | Aδ · burning บอกตำแหน่งไม่ชัด | C · burning บอกตำแหน่งไม่ชัด
+44| Aδ fiber | Aβ fiber | B fiber
+45| Somatosensory cortex เพียงบริเวณเดียว | Thalamus, cerebellum และ basal ganglia | Occipital, temporal และ cerebellum
+46| Bradykinin, enkephalin | GABA, prostaglandin | Endorphin, histamine
+47| ความปวดจาก nociceptor ถูกกระตุ้นโดยการบาดเจ็บ | ความปวดจากการอักเสบที่ปล่อย prostaglandin | ความปวดจากอวัยวะภายในที่ร้าวไปผิวหนัง
+48| Stroke, multiple sclerosis | เบาหวาน type II, stroke | ยาเคมีบำบัด, spinal cord injury
+49| ปวดต่อสิ่งที่ปกติไม่ทำให้ปวด | ปวดน้อยกว่าปกติต่อสิ่งกระตุ้น | ปวดที่ตำแหน่งอื่นที่ไม่ใช่ต้นเหตุ
+50| CN VII demyelination → ectopic firing | CN V nociceptor ถูก prostaglandin กระตุ้น | CN V ถูกตัดขาด → สูญเสีย sensation
+51| Diabetic neuropathy | Referred pain | Facial nerve palsy
+52| Neuropathic pain | Hyperalgesia | Phantom pain
+53| CN VII (facial) | CN IX (glossopharyngeal) | CN III (oculomotor)
+54| Spinal trigeminal nucleus | Trigeminal ganglion | VPM of thalamus
+@c16
+0| Involuntary movement | Automatic movement | Postural movement
+1| Gross และ involuntary movement | Voluntary movement ที่เริ่มคำสั่งแรก | Automatic และ associated movement
+2| วางแผนการเคลื่อนไหวแบบ bilateral | ประมวล sensory แล้วส่งต่อให้ area 6 | ปรับความละเอียดของการเคลื่อนไหว
+3| รับคำสั่งจาก area 4 · คุมกล้ามเนื้อนิ้วมือ | ประมวล sensory ส่ง area 8 · คุมลูกตา | รับ sensory จาก area 4 · คุม distal muscle
+4| Sensory area, red nucleus, olive | Thalamus, retina, vestibular nuclei | Basal ganglia, spinal cord, cochlea
+5| Internal capsule → corona radiata → cerebral peduncle → pyramid | Corona radiata → cerebral peduncle → internal capsule → pyramid | Corona radiata → internal capsule → pyramid → cerebral peduncle
+6| Tegmentum ของ midbrain | Basal pons | Ventral white commissure ของ cord
+7| Unilateral | Ipsilateral | Contralateral
+8| ซ้าย เพราะ tract ไม่ข้ามที่ pyramid | ขวา เพราะ tract ข้ามที่ internal capsule | ซ้าย เพราะ tract ข้ามไปแล้วที่ pons
+9| กล้ามเนื้อลำตัวและไหล่ | กล้ามเนื้อคอและหลัง | กล้ามเนื้อต้นแขน
+10| CN 1–2, 8, n. solitarius | CN 3–4, 8–10, n. ambiguus | CN 2–5, 11, n. solitarius
+12| Loss of taste ทั้งลิ้น | Trigeminal neuralgia | Ptosis
+13| Vestibular nucleus | Superior colliculus | Inferior olive
+14| Positive feedback | Feedforward | Tonic feedback
+15| Spindle หย่อน → feedback → ยับยั้ง α | GTO ตึง → feedback → กระตุ้น α เพิ่ม | Spindle ยืด → feedback → ยับยั้ง γ
+16| Vestibulospinal / tectospinal | Spinocerebellar / olivospinal | Deep cerebellar / vestibular
+17| Axial muscle อ่อนแรง | Distal muscle หดเกร็ง | Distal muscle อ่อนแรง
+18| ควบคุม involuntary automatic movement | ยับยั้ง motor neuron ไม่ให้ทำงานเร็วเกิน | ประสานจังหวะและ timing ของการเคลื่อนไหว
+19| Putamen และ globus pallidus | Caudate nucleus และ globus pallidus | Caudate nucleus และ subthalamic nucleus
+20| Caudate และ globus pallidus ส่วนใน | Putamen และ claustrum | Thalamus และ hypothalamus
+21| Equilibrium ของลำตัวและขา | Flexion ของกล้ามเนื้อแขนขา | Extension ของกล้ามเนื้อต้านแรงโน้มถ่วง
+22| กระตุ้น motor neuron ให้ส่งสัญญาณเร็วขึ้น | ส่งคำสั่งตรงไป motor neuron ใน cord | เปรียบเทียบคำสั่งกับการเคลื่อนไหวจริง
+23| D2 · GABA/enkephalin | D1 · GABA/enkephalin | D2 · GABA/substance P
+24| Thalamus ถูกกระตุ้นมากขึ้น | Thalamus พ้นจากการยับยั้ง | Thalamus ทำงานเท่าเดิม
+25| Direct pathway | Nigrostriatal pathway | Mesolimbic pathway
+26| กระตุ้น direct และยับยั้ง indirect | กระตุ้นทั้ง direct และ indirect | ยับยั้งทั้ง direct และ indirect
+27| Learned pattern of movement | Equilibrium and posture | Timing and sequence of movement
+28| ลืมซีกขวา วาดซีกขวาเล็กกว่า | ลืมซีกซ้าย วาดซีกขวาเล็กกว่า | วาดครบสองซีก แต่สลับซ้ายขวา
+29| Athetosis | Chorea | Hypokinesia
+30| Putamen | Subthalamic nucleus | Substantia nigra
+31| Globus pallidus | Subthalamic nucleus | Substantia nigra
+32| Mask face และ hypotonia | Intention tremor และ shuffling gait | Chorea และ rigidity
+33| BG ยับยั้ง thalamus น้อยลง → cortex ↑ | BG กระตุ้น thalamus มากขึ้น → cortex ↑ | BG กระตุ้น direct pathway → cortex ↓
+34| L-dopa, D2 antagonist | Haloperidol, anticholinergic | AChE inhibitor, L-dopa
+35| EPS จาก DA เพิ่มในวงจร basal ganglia | EPS จาก ACh ลดในวงจร basal ganglia | Ataxia จาก DA ลดใน cerebellum
+36| อาเจียนและกระตุ้นการหลั่งน้ำนม | ท้องผูกและกระตุ้นการหลั่งน้ำนม | ลดอาเจียนและยับยั้งการหลั่งน้ำนม
+37| Autosomal recessive | X-linked recessive | X-linked dominant
+38| ถูกยับยั้งมากขึ้น | ถูกกระตุ้นน้อยลง | ทำงานเท่าเดิม
+39| Parkinson’s disease | Alzheimer’s disease | Sydenham’s chorea
+40| Coordinating movement | Equilibrium | Muscle tone |= Initiating voluntary movement
+41| Spinocerebellar tract | Corticopontine tract | Trigeminal system
+42| กล้ามเนื้อปลายแขนขา | กล้ามเนื้อมือและนิ้ว | กล้ามเนื้อใบหน้า
+43| Collateral ของ corticospinal tract | Vestibular nuclei และหูชั้นใน | Golgi tendon organ ผ่าน motor cortex |= Muscle spindle และ peripheral receptor
+44| Plan & program ของการเคลื่อนไหว | Timing ของมือและนิ้ว | Learned motor pattern
+45| Glutamate | Aspartate | Glycine
+46| Climbing fiber → parallel fiber | Granular cell → climbing fiber | Basket cell → parallel fiber
+47| Resting tremor | Hemiballismus | Rigidity
+48| Mossy fiber ปรับ sensitivity ของ Purkinje | Climbing fiber ปรับ sensitivity ของ granule cell | Parallel fiber ปรับ sensitivity ของ deep nuclei
+49| Posture และ equilibrium | Muscle tone และ eye movement | Turn on-off ของ agonist
+50| Basal ganglia | Dorsal column | Substantia nigra
+51| กะระยะการเคลื่อนไหวผิด | ทรงตัวไม่ได้เมื่อหลับตา | มือสั่นเมื่อเคลื่อนเข้าใกล้เป้า
+@c17
+0| 2 ช่อง | 4 ช่อง | 5 ช่อง
+1| Round window | Helicotrema | Cochlear duct
+2| Modiolus | Ampulla | Round window
+3| Endolymph และ CSF | Stria vascularis | Blood plasma และ endolymph
+4| Scala tympani และ cochlear duct | Scala vestibuli และ scala tympani | Scala media และ middle ear
+5| 20–2,000 Hz | 200–20,000 Hz | 2–20,000 Hz
+6| เสียงผ่านหูชั้นนอกโดยไม่ต้องใช้ ossicles | bone conduction กระตุ้นเฉพาะ hair cell ที่ apex | air conduction ส่งตรงถึง cochlear nerve
+7| 17 เท่า | 1.3 เท่า | 10 เท่า
+8| Base | ส่วนกลางของ basilar membrane | ใกล้ oval window
+9| เสียงความถี่ต่ำ | เสียงความถี่กลาง | เสียงดังมากทุกความถี่
+10| Voltage-gated Na⁺ channel เปิด | K⁺ ไหลออกจนเกิด hyperpolarization | Stereocilia เอนออกจาก kinocilium |= Voltage-gated Ca²⁺ channel เปิด
+11| Vestibular nerve (CN 8) | Facial nerve (CN 7) | Glossopharyngeal nerve (CN 9)
+12| Endolymph ใน cochlear duct | Perilymph ใน scala vestibuli | Endolymph ใน scala tympani
+13| Vestibular ganglion | Geniculate ganglion | Cochlear nucleus
+14| Lateral geniculate nucleus | Ventral posterior nucleus | Anterior nucleus
+15| Pons | Midbrain | Thalamus
+16| ได้ยินทางอากาศหรือกระดูกดังกว่ากัน | ได้ยินทางกระดูกนานกว่าทางอากาศไหม | ได้ยินเสียงสูงหรือเสียงต่ำชัดกว่ากัน
+17| ขวา (ข้างที่เสีย) | เท่ากันทั้งสองข้าง | ขวาก่อนแล้วย้ายไปซ้าย |= ซ้าย (ข้างที่ดี)
+18| Left sensorineural hearing loss | Right sensorineural hearing loss | Right conductive hearing loss
+19| AC > BC และไม่ใช่ complete deafness | BC > AC และเป็น complete deafness | AC และ BC ลดลงเท่ากันทั้งคู่
+20| Presbycusis | Acoustic neurilemmoma | Ototoxic drug
+21| Penicillins | Macrolides | Cephalosporins
+22| Conductive hearing loss จาก otitis media | Sensorineural hearing loss จาก presbycusis | Conductive hearing loss จาก otosclerosis
+23| Endolymph เพิ่มผิดปกติจนกด hair cell | Ossicles ยึดติดกันจนสั่นไม่ได้ | Hair cell เสื่อมจากเสียงดังซ้ำ ๆ
+24| Perilymph เพิ่มผิดปกติ | Endolymph ลดลงผิดปกติ | หินปูนหลุดจาก macula
+25| Utricle, saccule, cochlear duct | Semicircular canals, organ of Corti | Saccule, cochlea, semicircular canals
+26| Angular acceleration · หมุนศีรษะ | Linear acceleration · หมุนศีรษะ | Angular acceleration · ก้มเงย
+27| Crista ampullaris | Organ of Corti | Otolithic membrane
+28| 2 เส้นสั้น | หลายเส้นเรียงแถว | ไม่มีเมื่อโตเต็มที่
+29| Otolithic membrane เบากว่า endolymph | Otolithic membrane หนักเท่ากับ endolymph | Cupula หนักกว่า otolithic membrane
+30| มากกว่า endolymph | น้อยกว่า endolymph | เท่ากับ otolithic membrane
+31| Crista ampullaris ของ semicircular canal | Organ of Corti ของ cochlear duct | Cochlear nerve ที่ไปยัง medulla
+32| ให้ตาเคลื่อนไปทางเดียวกับศีรษะขณะหมุน | ให้ศีรษะตั้งตรงขณะร่างกายเอียง | ให้ตาทั้งสองเข้าหากันเมื่อมองวัตถุใกล้
+33| Brainstem circuits | Superior colliculus | Cerebral cortex
+34| ซ้าย | ขวาแล้วกลับซ้าย | ซ้ายแล้วกลับขวา
+35| ขวา | ไปข้างหน้า | ไปข้างหลัง
+36| กระตุ้น hair cell ทั้งสองฝั่งเท่ากัน จึงเกิด nystagmus | กระตุ้น hair cell ฝั่งที่หมุนไป จึงตอบสนองต่อเนื่อง | ยับยั้ง hair cell ทั้งสองฝั่ง จึงเกิด slow phase
+37| Doll’s eye negative brainstem ยังปกติ | Doll’s eye positive brainstem เสียแล้ว | Doll’s eye negative brainstem เสียแล้ว
+38| หน้ามืดจะเป็นลมเมื่อลุกเร็ว | เดินเซโดยไม่รู้สึกหมุน | คลื่นไส้เมื่ออยู่บนยานพาหนะ
+39| หินปูนหลุดเข้า cochlear duct | Endolymph คั่งใน semicircular canal | หินปูนเกาะ ossicles ในหูชั้นกลาง
+@c18
+0| Sapid compounds | สารที่ไม่ระเหยในอากาศ | Glutamate ในอากาศ
+1| ของเหลวและ pheromone | สารละลายในน้ำลาย | สารระเหยเฉพาะที่เป็น pheromone
+2| การเลือกอาหาร · รสชาติ | การสืบพันธุ์ · การทรงตัว | การหลับตื่น · อาณาเขต
+3| Olfactory epithelium, nerve | Olfactory cell, Bowman’s gland | Olfactory nerve, cribriform plate
+4| Basal cell | Granule cell | Sustentacular cell
+5| Glomerulus ใน olfactory tract | Lamina propria ใน olfactory epithelium | Pyriform area ใน temporal lobe
+6| Von Ebner’s gland | Goblet cell | Sublingual gland
+7| Mitral cell | Tufted cell | Pyramidal cell ของ uncus
+8| Golf → AC → ↑cAMP → K⁺ ไหลออก | Golf → PLC → ↑IP₃ → Ca²⁺ จาก ER | Gs → GC → ↑cGMP → Na⁺/Ca²⁺ เข้า
+9| Hyperpolarization | Repolarization | Action potential ที่ cilia
+10| Hypothalamus | Orbitofrontal cortex | Insular cortex
+11| Uncus, insula และ area 43 | Entorhinal, solitary nucleus | VPM, limen insulae และ uncus
+12| Somatic response จากระบบรับกลิ่น | Visceral response จากระบบรับรส | Conditioned response จาก cerebellum
+13| การเสียการรับรส | การรับกลิ่นผิดเพี้ยนไป | การรับกลิ่นไวเกินปกติ
+14| Orbital plate of frontal | Petrous part of temporal | Body of sphenoid
+15| Lingual tonsil | Von Ebner’s gland | Filiform keratin
+16| Crista papillae | Uniform papillae | Cupuliform papillae
+17| Bipolar neuron | Pseudo-unipolar neuron | Modified glial cell
+18| Regenerate ไม่ได้ | มี axon ของตัวเอง | เป็น neuron ตัวที่ 1
+19| ลิ้น กระพุ้งแก้ม และริมฝีปาก | ลิ้น หลอดลม และเพดาน | เพดาน เหงือก และ epiglottis
+20| GSA | GVE | SSA
+21| Golf | Gαq | Transducin
+22| เปิด K⁺ channel | เปิด Na⁺ channel | ปิด Ca²⁺ channel
+23| Gustducin → ↑cAMP | Gαq → ↑IP₃ | mGluR4 → ↓cAMP
+24| เข้าผ่าน voltage-gated channel | ปล่อยจาก ER ผ่าน cAMP | เข้าผ่าน ionotropic glutamate receptor
+25| mGluR4 และ Gustducin-coupled receptor | NMDA receptor และ Na⁺ selective channel | Gαq-coupled receptor และ cAMP-gated channel
+26| Umami · gustducin | Salt · mGluR4 | Salt · Na⁺ channel
+27| cAMP | cGMP | DAG
+28| cAMP ในเซลล์เพิ่ม → depolarization | IP₃ ในเซลล์เพิ่ม → depolarization | K⁺ channel เปิด → hyperpolarization
+29| Nucleus ambiguus | Spinal trigeminal nucleus | Inferior salivatory nucleus
+30| VPL | MGB | Anterior nucleus
+31| Occipital | Superior temporal | Prefrontal
+32| Bell’s palsy | ต่อมน้ำลายอักเสบ | อายุมาก
+33| CN IX ที่นำรสถูกกระทบ | CN V ที่นำสัมผัสลิ้นถูกกระทบ | CN I ที่นำกลิ่นถูกกระทบ
+34| CN V | CN IX | CN VIII
+@c19
+0| Photoreception, hearing, reflexes | Photoreception, balance, smell | Photoreception, taste, posture
+1| Inferior oblique | Superior rectus | Lateral rectus
+2| สร้าง aqueous humor | สร้าง melanin ให้ iris | สร้าง vitreous humor
+3| Sympathetic ผ่าน α1 | Sympathetic ผ่าน β2 | Somatic motor fiber
+4| α1 adrenergic | α2 adrenergic | M3 muscarinic
+5| 3 ชนิด | 4 ชนิด | 5 ชนิด
+6| Bipolar cell | Amacrine cell | Photoreceptor cell
+7| Bipolar และ ganglion | Ganglion และ amacrine | Amacrine และ bipolar
+8| Amacrine cell | Horizontal cell | Pigment cell
+9| จุดที่มี rod หนาแน่นที่สุด | จุดที่ optic nerve ออกจากตา | จุดที่ไวต่อแสงสลัวที่สุด
+10| Glaucoma | Retinitis pigmentosa | Retinal detachment
+11| Cornea → lens → aqueous humor → vitreous humor | Cornea → vitreous humor → lens → aqueous humor | Aqueous humor → cornea → lens → vitreous humor
+12| Ciliary muscle หด เอ็นตึง lens แบน | Ciliary muscle คลาย เอ็นหย่อน lens นูน | Ciliary muscle คลาย เอ็นตึง lens แบน
+13| Water, crystallin, melanin | Water, mucin, lipid | Water, keratin, elastin
+14| Ciliary process | Nasolacrimal duct | Central retinal vein
+15| เลี้ยง retina ผ่าน choroid | หล่อลื่นผิวนอกของ cornea | คงรูปส่วนหลังของลูกตา
+16| Ciliary หด → outflow ลดลง | Ciliary คลาย → outflow ดีขึ้น | Ciliary process → สร้างมากขึ้น
+17| Block β2 เพิ่ม outflow | กระตุ้น α2 ลดการสร้าง aqueous | Block β2 เพิ่มการสร้าง aqueous
+18| เพิ่มการสร้าง aqueous · เพิ่ม IOP | ลดการสร้าง aqueous · เพิ่ม IOP | เพิ่มการสร้าง aqueous · ลด IOP
+19| Scotopic, acuity, color | Photopic, sensitivity, movement | Scotopic, sensitivity, achromatic
+20| ไวต่อแสงสูงและหนาแน่นใน fovea | ไวต่อแสงต่ำและไม่มีใน fovea | ไวต่อแสงสูงและแยกสีได้
+21| Night blindness และเสียการมองเห็นตรงกลาง | ตาบอดสีและเสียการมองเห็นรอบนอก | Day blindness และเสีย visual acuity
+22| Stereoscopic vision | Scotopic vision | Mesopic vision
+23| Action potential | Graded hyperpolarization | All-or-none depolarization
+24| เพิ่มขึ้นเพราะเซลล์ depolarize | ลดลงเพราะเซลล์ depolarize | เพิ่มขึ้นเพราะเซลล์ hyperpolarize
+25| Temporal retina | Superior retina | Inferior retina
+26| Right optic tract | Left optic nerve | Right optic radiation
+27| แปลผลข้อมูล object recognition, reading, face | ส่งข้อมูล light reflex, eye movement, position | ปรับข้อมูล circadian rhythm, melatonin, sleep
+28| Pupillary reflex, color vision | Eye movement, circadian rhythm | Color vision, object recognition
+29| Pupillary reflex | Color vision | Visual acuity
+30| กลับบนล่าง แต่ซ้ายขวาเหมือนเดิม | กลับซ้ายขวา แต่บนล่างเหมือนเดิม | เหมือนกันทั้งบนล่างและซ้ายขวา
+31| Cornea โค้งไม่สม่ำเสมอ | กระบอกตาสองข้างยาวไม่เท่ากัน | Ciliary muscle หดเกร็งค้าง
+32| Right temporal hemianopia | Left nasal hemianopia | Bitemporal hemianopia
+33| Left homonymous inferior quadrantanopia | Right homonymous superior quadrantanopia | Right homonymous inferior quadrantanopia
+34| Rt homonymous hemianopia (macular sparing) | Lt homonymous superior quadrantanopia (Meyer’s loop) | Lt homonymous hemianopia (optic tract lesion)
+35| Cone มาก rod เล็กน้อย | Rod อย่างเดียว | Cone อย่างเดียว
+36| Ishihara plate test | Tonometry | Perimetry test
+38| รูม่านตาข้างตรงข้ามขยาย | รูม่านตาข้างเดียวกันหดเล็ก | รูม่านตาสองข้างหดเล็ก
+39| มองวัตถุใกล้ ง่วง ผ่อนคลาย | ที่สว่าง เครียด โกรธ | ที่สลัว ผ่อนคลาย หลับ
+40| Pretectal area | Lateral geniculate body | Suprachiasmatic nucleus
+41| Lateral rectus | Superior oblique | Inferior rectus
+42| วิตามินซี | วิตามินดี | วิตามินอี
+43| ความดันลูกตาต่ำจน retina หลุดลอก | ความดันลูกตาสูงกด lens จนขุ่น | หลอดเลือด retina รั่วจนกด optic nerve
+44| มี cone เพียง 1 ชนิด | มี cone 3 ชนิด แต่ทำงานลดลง 1 ชนิด | มี rod และ cone อย่างละ 1 ชนิด
+45| โค้งมาก หรือกระบอกตายาว | โค้งน้อย หรือกระบอกตายาว | โค้งมาก หรือกระบอกตาสั้น
+46| Hyperopia | Cataract | Astigmatism
+47| Lens โค้งมากเกินทุกแนว | กระบอกตายาวกว่าปกติ | Lens แข็งตัวตามอายุ

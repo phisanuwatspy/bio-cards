@@ -1,0 +1,214 @@
+@c10|Neurotransmitter & ANS|จาก synapse ถึงอวัยวะ|Tyrosine~Ganglion|Tryptophan~Ciliary muscle
+#วงจร NT|1 · จาก AP ถึง termination
+Ca²⁺ เปิดประตู|AP มาถึงปลายประสาท → voltage-gated Ca²⁺ channel เปิด → Ca²⁺ เข้า cell|11 Action potential > 12 Ca²⁺ influx|voltage-gated : เปิด channel
+Exocytosis|Ca²⁺ กระตุ้นให้ vesicle หลอมกับ membrane (SNAP/SNARE) แล้วหลั่ง NT|12 > 13 Exocytosis|SNARE : กระตุ้น ; 13 > 23 NT ใน cleft : หลั่ง
+จับ receptor|NT จับ receptor จำเพาะ: ionotropic เป็น channel เอง · metabotropic ผ่าน second messenger|23 = 22 Ionotropic|channel : จับ ; 23 = 33 Metabotropic|cAMP · IP₃ : จับ
+หมดฤทธิ์|Termination มี 3 ทาง: reuptake · enzyme · diffusion|31 Reuptake|NE · DA · 5-HT x> 23 : เก็บกลับ ; 42 AChE|ย่อย ACh x> 23 : ย่อย
+เบรกตัวเอง|Autoreceptor บน presynaptic เช่น α2 ยับยั้งไม่ให้หลั่ง NT มากเกิน|21 Autoreceptor|α2 x> 12 : ลดการหลั่ง
+#Catecholamine|2 · สร้างและจับ receptor
+เริ่มจาก tyrosine|Tyrosine hydroxylase เปลี่ยน tyrosine เป็น DOPA เป็นขั้น rate-limiting|11 Tyrosine > 12 DOPA : rate-limiting
+Dopamine|DOPA decarboxylase เปลี่ยน DOPA เป็น dopamine|12 > 13 Dopamine : decarboxylase
+NE และ E|DBH ใน vesicle สร้าง NE · PNMT ที่ adrenal medulla สร้าง epinephrine|13 > 23 Norepinephrine : DBH ; 23 > 33 Epinephrine|adrenal medulla : PNMT
+α และ β|α1 หลอดเลือดหด · β1 หัวใจแรงและเร็ว · β2 หลอดลมขยาย|23 = 22 α1|หลอดเลือดหด : จับ ; 23 = 32 β1|หัวใจเร็ว : จับ ; 33 = 43 β2|หลอดลมขยาย : จับ
+ทำลาย|MAO และ COMT ทำลาย catecholamine ได้ VMA ใน urine|31 MAO · COMT > 41 VMA|ใน urine : ได้
+#โครง ANS|3 · 2-neuron chain
+Preganglionic|Preganglionic neuron ทุกตัวทั้ง sympathetic และ parasympathetic หลั่ง ACh|11 Preganglionic > 12 ACh : หลั่ง
+N2 ที่ ganglion|ACh จับ nicotinic N2 receptor ที่ autonomic ganglia|12 = 13 N2 receptor|ganglion : จับ
+Parasympathetic|Postganglionic parasympathetic หลั่ง ACh ไปจับ muscarinic receptor|13 > 23 Post para : กระตุ้น ; 23 = 33 Muscarinic|M1–M5 : ACh
+Sympathetic|Postganglionic sympathetic ส่วนใหญ่หลั่ง NE ไปจับ α และ β receptor|13 > 22 Post sym : กระตุ้น ; 22 = 32 α · β receptor : NE
+ข้อยกเว้น|ต่อมเหงื่อเป็น sympathetic แต่ใช้ ACh|22 = 21 ต่อมเหงื่อ|ใช้ ACh : ยกเว้น
+#ผลต่ออวัยวะ|4 · Sym vs Para
+ตา|Sympathetic → radial muscle หด → mydriasis · parasympathetic → circular muscle หด → miosis|11 Sympathetic > 12 Mydriasis : radial m. ; 31 Parasympathetic > 32 Miosis : circular m.
+หัวใจ|Sympathetic เพิ่ม HR ผ่าน β1 · parasympathetic ลด HR ผ่าน M2|11 > 22 Heart rate : β1 ; 31 x> 22 : M2
+ทางเดินอาหาร|Parasympathetic เพิ่ม peristalsis และ secretion ผ่าน M3|31 > 42 GI motility : M3
+ยา|Atropine ปิด muscarinic receptor ผลของ parasympathetic จึงหายไป|41 Atropine x> 31 : ปิด M
+Enteric|Enteric nervous system มี myenteric และ submucosal plexus ทำงานเองได้|43 Enteric NS o 33 Myenteric plexus ; 43 > 42 : คุมได้เอง
+@c11|Spinal Cord & Reflex|จากสิ่งกระตุ้นถึงการตอบสนอง|Muscle spindle~Glycine|Nociceptor~Clonus
+#Reflex arc|1 · 5 ส่วนของ reflex
+รับ|Sensory receptor รับสิ่งกระตุ้นแล้วส่งเข้า afferent neuron|11 Receptor > 12 Afferent neuron : ส่งสัญญาณ
+รวม|Afferent เข้า central integration ใน spinal cord|12 > 13 Integration|spinal cord : เข้า cord
+สั่ง|ส่งต่อไป efferent neuron แล้วถึง effector|13 > 23 Efferent neuron : สั่ง ; 23 > 22 Effector|กล้ามเนื้อ · ต่อม : ตอบสนอง
+2 แบบ|Reflex แบ่งเป็น somatic motor reflex และ autonomic reflex|31 Reflex o 32 Somatic ; 31 o 42 Autonomic
+#Stretch reflex|2 · Monosynaptic
+ถูกยืด|กล้ามเนื้อถูกยืด → muscle spindle ถูกกระตุ้น ส่งทาง Ia fiber|11 Muscle stretch > 12 Muscle spindle|รับความยาว : กระตุ้น ; 12 > 13 Ia fiber : ส่ง
+หดตัว|Ia synapse ตรงกับ α motor neuron → กล้ามเนื้อมัดเดิมหด|13 > 22 α motor neuron : monosynaptic ; 22 > 32 Extrafusal muscle|หดตัว : สั่งหด
+มัดตรงข้ามคลาย|แขนงของ Ia ไป Renshaw cell หลั่ง glycine ยับยั้งกล้ามเนื้อมัดตรงข้าม|13 > 23 Renshaw cell|glycine : แขนง ; 23 x> 33 กล้ามเนื้อตรงข้าม : คลาย
+γ motor neuron|γ motor neuron เลี้ยง intrafusal muscle ทำให้ spindle ไวอยู่เสมอ|31 γ motor neuron > 21 Intrafusal muscle : สั่ง ; 21 > 12 : ปรับความไว
+#GTO และ withdrawal|3 · ป้องกันอันตราย
+GTO|กล้ามเนื้อหดแรง → tension สูง → GTO ส่งทาง Ib fiber|11 Muscle tension > 12 GTO|ที่ tendon : กระตุ้น ; 12 > 13 Ib fiber : ส่ง
+Inverse stretch|Ib กระตุ้น inhibitory interneuron ยับยั้ง motor neuron มัดเดิม|13 > 23 Inhibitory interneuron : กระตุ้น ; 23 x> 22 Motor neuron|มัดเดียวกัน : ยับยั้ง
+Withdrawal|Nociceptor ถูกกระตุ้น → flexor ข้างเดียวกันหด ดึงขาหนี|31 Nociceptor > 32 Flexor หด|ข้างเดียวกัน : polysynaptic
+Crossed extensor|พร้อมกันนั้น extensor ขาข้างตรงข้ามหดเพื่อรับน้ำหนัก|31 > 42 Extensor หด|ข้างตรงข้าม : ข้ามฝั่ง
+#UMN vs LMN|4 · หาตำแหน่งรอยโรค
+UMN คุมอยู่|ปกติ UMN จากสมองคอยยับยั้ง reflex ของ spinal cord|11 UMN|pyramidal tract x> 12 Spinal reflex : คุมไว้
+UMN lesion|UMN เสีย → ขาดการยับยั้ง → hyperreflexia, spasticity, clonus|21 UMN lesion > 22 Hyperreflexia : disinhibition ; 22 = 23 Clonus : พบร่วม
+LMN lesion|LMN เสีย → reflex arc ขาด → hyporeflexia และ flaccid|31 LMN lesion > 32 Hyporeflexia : arc ขาด ; 32 = 33 Flaccid : พบร่วม
+Spinal shock|ไขสันหลังถูกตัดขาด ระยะแรกไม่มี reflex ต่อมากลับมาเป็น hyperreflexia|41 Spinal shock > 42 ไม่มี reflex : ระยะแรก ; 42 > 43 Reflex ไวเกิน : ต่อมา
+@c12|RAS · EEG · Sleep|สวิตช์ตื่นและหลับ|Alpha wave~Orexin|Beta wave~VLPO
+#RAS|1 · ระบบปลุกสมอง
+ARAS|ARAS ส่งสัญญาณขึ้นไปทำให้ cortex ตื่นตัว|11 ARAS|reticular formation > 12 Thalamus : ส่งขึ้น ; 12 > 13 Cortex ตื่นตัว : กระตุ้น
+ACh|PPT/LDT และ basal forebrain หลั่ง ACh ทำให้ตื่น|21 PPT · LDT > 22 ACh : หลั่ง ; 22 > 13 : awakeness
+Monoamine|Locus coeruleus หลั่ง NE · raphe nuclei หลั่ง 5-HT|31 Locus coeruleus > 32 NE : หลั่ง ; 41 Raphe nuclei > 42 5-HT : หลั่ง
+เสีย RAS|RAS เสียหาย → coma|23 RAS damage > 33 Coma : ทำให้เกิด
+#EEG|2 · อ่านคลื่นสมอง
+2 แบบ|Synchronized → สูงและช้า · desynchronized → เตี้ยและเร็ว|21 Synchronized > 22 คลื่นสูง ช้า : ได้ ; 11 Desynchronized > 12 คลื่นเตี้ย เร็ว : ได้
+ตื่น|Alpha 8–13 Hz ตอนพักหลับตา · beta มากกว่า 14 Hz ตอนใช้สมาธิ|12 = 13 Beta|> 14 Hz : เช่น ; 23 Alpha|8–13 Hz x> 13 : ลืมตา alpha หาย
+หลับ|Theta 4–7 Hz และ delta ช้ากว่า พบใน NREM|22 = 32 Theta|4–7 Hz : เช่น ; 32 > 33 Delta|ช้าที่สุด : หลับลึกขึ้น
+Epilepsy|Neuron excitability สูงเกิน → brain wave เพิ่มควบคุมไม่ได้|41 Excitability สูง > 42 Epilepsy : ทำให้เกิด
+#Sleep stage|3 · NREM กับ REM
+NREM 1–2|Stage 1 alpha ช้าลง · stage 2 มี sleep spindle และ K complex|11 Stage 1|alpha ช้าลง > 12 Stage 2|spindle · K complex : ลึกขึ้น
+NREM 3–4|Stage 3 theta · stage 4 delta เป็น deep sleep|12 > 13 Stage 3–4|theta · delta : ลึกขึ้น
+Growth hormone|Deep sleep หลั่ง growth hormone ซ่อมแซมร่างกาย|13 > 23 Growth hormone : หลั่ง
+REM|REM: EEG เหมือนตื่น ตาเคลื่อนเร็ว ฝัน แต่ไม่มี muscle tone|31 REM sleep = 32 EEG เหมือนตื่น : ลักษณะ ; 31 x> 42 Muscle tone : หายไป
+#Flip-flop|4 · สวิตช์หลับตื่น
+Orexin|Orexin จาก lateral hypothalamus กระตุ้น arousal system|11 Lateral hypothalamus > 12 Orexin : หลั่ง ; 12 > 13 Arousal system : กระตุ้น
+VLPO|VLPO หลั่ง GABA และ galanin|31 VLPO > 32 GABA · galanin : หลั่ง
+ยับยั้งกัน|GABA จาก VLPO ยับยั้ง arousal system ทำให้หลับ|32 x> 13 : ปิดสวิตช์ตื่น ; 32 > 33 หลับ : ทำให้
+Narcolepsy|Narcolepsy: เสีย muscle tone หรือเข้า REM ฉับพลัน|42 Narcolepsy = 43 เข้า REM ฉับพลัน : ลักษณะ
+@c13|Cortex · Language · Memory|จากรับภาพถึงจำได้|Layer 4~Amygdala|Area 17~Conditioning
+#Cortex|1 · ชั้นและ area
+รับเข้า|Thalamus ส่งข้อมูลเข้า cortex ชั้น 4|11 Thalamus > 12 Layer 4|afferent : ส่งเข้า
+ส่งออก|Pyramidal cell ชั้น 5 ส่งไป brain stem และ spinal cord|22 Layer 5|pyramidal cell > 23 Brain stem · cord : ส่งออก
+Primary area|3, 1, 2 รับสัมผัส · 17 รับภาพ · 41, 42 รับเสียง · 4 สั่งเคลื่อนไหว|31 Primary area o 32 3, 1, 2|รับสัมผัส ; 31 o 42 17|รับภาพ
+Association|Area 5, 7 แปลสัมผัส เสียแล้วเกิด astereognosis · 18, 19 เสียแล้วเกิด visual agnosia|32 > 33 Area 5, 7|stereognosis : แปลผล ; 42 > 43 Area 18, 19|แปลภาพ : แปลผล
+#ภาษา|2 · ฟัง พูด อ่าน
+ฟัง|Area 41, 42 รับเสียง ส่งไป Wernicke (22) เพื่อเข้าใจ|21 Area 41, 42 > 22 Wernicke 22 : เข้าใจ
+พูด|Wernicke ส่งต่อไป Broca (44, 45) แล้วไป motor 4|22 > 23 Broca 44, 45 : ส่งต่อ ; 23 > 13 Motor 4 : สั่งพูด
+อ่าน|17 → 18, 19 → 39, 40 → Wernicke|41 Area 17–19 > 31 Area 39, 40|angular : เห็นคำ ; 31 > 22 : แปลงคำ
+Aphasia|Wernicke เสีย → fluent aphasia · Broca เสีย → non-fluent aphasia|32 Fluent aphasia = 22 : เสียที่ ; 33 Non-fluent aphasia = 23 : เสียที่
+#Learning|3 · Conditioning
+เชื่อมสิ่งเร้า|Unconditioned stimulus เช่นอาหาร ทำให้ตอบสนองเอง|11 อาหาร|unconditioned > 12 น้ำลายไหล : ตามธรรมชาติ
+ฝึก|สั่นกระดิ่งก่อนให้อาหารซ้ำ ๆ|21 กระดิ่ง|conditioned = 11 : ให้คู่กัน ; 21 > 12 : หลังฝึก
+หายไป|สั่นบ่อยโดยไม่ให้อาหาร → internal inhibition → ไม่ตอบสนอง|32 Internal inhibition x> 12 : ไม่ตอบสนอง
+Reward|เกิดยากถ้าไม่เกี่ยวกับ reward/punishment center|23 Reward center > 13 Learning : ช่วยให้เกิด
+#Memory|4 · จำและลืม
+Consolidation|Rehearsal และ REM sleep ช่วยเปลี่ยน short-term เป็น long-term|11 Short-term|1–2 นาที > 13 Long-term : consolidation
+Hippocampus|Hippocampus เปลี่ยน declarative short-term เป็น long-term|22 Hippocampus > 13 : ทำให้จำได้
+Amnesia|Hippocampus เสีย → anterograde amnesia จำเรื่องใหม่ไม่ได้|32 Hippocampus เสีย > 33 จำใหม่ไม่ได้|anterograde : ทำให้
+Non-declarative|Skill อยู่ที่ striatum · emotional conditioning อยู่ที่ amygdala|41 Skill · habit = 42 Striatum : เก็บที่
+@c14|Limbic & Hypothalamus|ศูนย์คุมอารมณ์และสมดุล|Oxytocin~Shivering|Fornix~Satiety center
+#อุณหภูมิ|1 · Heat loss vs heat gain
+ร้อน|Preoptic area สั่ง vasodilation และ sweating|11 Preoptic area > 12 Vasodilation : สั่ง ; 11 > 22 Sweating : สั่ง
+ระบายร้อน|ทั้งสองทำให้เสียความร้อน อุณหภูมิลดลง|12 > 13 Heat loss : ทำให้ ; 22 > 13 : ทำให้
+หนาว|Posterior hypothalamus สั่ง vasoconstriction และ shivering|31 Posterior hypothalamus > 32 Shivering : สั่ง ; 32 > 33 Heat gain : ทำให้
+ไข้|การติดเชื้อ → cytokine → set point สูงขึ้น → หนาวสั่น|41 Infection > 42 Cytokine : หลั่ง ; 42 > 43 Set point สูง : ทำให้
+#กินและดื่ม|2 · หิวกับอิ่ม
+หิว|Lateral hypothalamus เป็น feeding center ทำลายแล้วไม่อยากอาหาร|11 Lateral hypothalamus > 12 หิว อยากกิน : กระตุ้น
+อิ่ม|Ventromedial nucleus เป็น satiety center ทำลายแล้วอ้วน|31 Ventromedial nucleus > 32 อิ่ม : กระตุ้น
+น้ำตาลสูง|Glucose สูงกระตุ้นศูนย์อิ่ม ซึ่งยับยั้งศูนย์หิว|41 Glucose สูง > 31 : กระตุ้น ; 31 x> 11 : ยับยั้ง
+Oxytocin|PVN ส่งไป posterior pituitary หลั่ง oxytocin → มดลูกบีบ|23 PVN > 33 Oxytocin|posterior pituitary : หลั่ง ; 33 > 43 มดลูกบีบ : ทำให้
+#Reward|3 · รางวัลและการลงโทษ
+Reward|MFB และ nucleus accumbens อยู่ใน reward center|11 Reward center o 12 MFB|mesolimbic ; 11 o 22 N. accumbens
+Punishment|Periventricular nucleus เกี่ยวกับ fear และ punishment|31 Periventricular n. > 32 Fear : กระตุ้น
+กระตุ้นต่างแรง|Lateral hypothalamus: กระตุ้นอ่อน = reward · แรง = rage|23 Lateral hypothalamus > 13 Reward : อ่อน ; 23 > 33 Rage : แรง
+#Limbic|4 · อารมณ์และความจำ
+Papez circuit|Hippocampus ส่งทาง fornix ไป mammillary body|11 Hippocampus > 12 Mammillary body : fornix
+ต่อไป thalamus|Mammillary body ส่งไป anterior nucleus ของ thalamus|12 > 13 Thalamus|anterior nucleus : ส่ง
+Amygdala|Amygdala ประมวล fear และ aggression เชื่อมกับ hypothalamus|31 Amygdala > 32 Fear · aggression : ประมวล ; 31 = 22 Hypothalamus : เชื่อมสองทาง
+Emotion|Emotion = cognition + affection + expression|42 Emotion o 33 Cognition ; 42 o 43 Expression
+@c15|Somatosensory & Pain|จากผิวหนังถึง cortex|Pacinian~Substance P|Merkel~TRP channel
+#Receptor|1 · ตัวรับที่ผิวหนัง
+แปลงสัญญาณ|Stimulus เปิด ion channel → receptor potential ซึ่งเป็น graded|11 Stimulus > 12 Receptor potential|graded : เปิด channel ; 12 > 13 AP|all-or-none : threshold
+ปรับตัวเร็ว|Meissner และ Pacinian เป็น rapidly adapting|21 Rapidly adapting o 22 Meissner|touch ; 21 o 32 Pacinian|vibration
+ปรับตัวช้า|Merkel และ Ruffini เป็น slowly adapting|41 Slowly adapting o 42 Merkel|fine touch ; 41 o 43 Ruffini|skin stretch
+Intensity|Stimulus แรงขึ้น → AP ถี่ขึ้น แต่ amplitude เท่าเดิม|13 = 23 Frequency coding : บอกความแรง
+#Fine touch|2 · Dorsal column
+ขึ้น cord|Aβ fiber เข้า DRG แล้วขึ้น dorsal column ข้างเดิม|11 Fine touch|Aβ > 12 Dorsal column|ข้างเดิม : 1st neuron
+Medulla|Synapse ที่ dorsal column nuclei ใน medulla แล้วไขว้|12 > 13 Dorsal column nuclei|medulla : ขึ้นไป ; 13 > 23 Decussation : 2nd neuron
+Thalamus|3rd neuron ที่ VPL ของ thalamus|23 > 33 VPL|thalamus : medial lemniscus
+Cortex|ส่งไป area 3, 1, 2|33 > 32 Area 3, 1, 2 : 3rd neuron
+#Pain|3 · Spinothalamic
+Nociceptor|เนื้อเยื่อเสียหาย → nociceptor ส่งทาง Aδ และ C fiber|11 Tissue damage > 12 Nociceptor : กระตุ้น ; 12 > 13 Aδ · C fiber : ส่ง
+ไขว้ที่ cord|เข้า dorsal horn แล้วข้าม ventral white commissure|13 > 23 Dorsal horn : หลั่ง substance P ; 23 > 33 Lateral spinothalamic : ไขว้ที่ cord
+ขึ้นสมอง|ขึ้น VPL แล้วไป area 3, 1, 2|33 > 32 VPL|thalamus : ขึ้นไป ; 32 > 31 Area 3, 1, 2 : รับรู้ปวด
+Prostaglandin|Prostaglandin ลด threshold ของ nociceptor ทำให้ปวดง่ายขึ้น|22 Prostaglandin > 12 : ไวขึ้น
+#ชนิดของ pain|4 · Nociceptive vs neuropathic
+Nociceptive|เกิดจากการทำลายเนื้อเยื่อ มี bradykinin, histamine|11 Tissue damage > 12 Bradykinin · histamine : หลั่ง ; 12 > 13 Nociceptive pain : ทำให้
+Neuropathic|เกิดจากพยาธิสภาพของ somatosensory system เอง|31 Nerve lesion > 32 Neuropathic pain : ทำให้
+สาเหตุ|เบาหวานและ carpal tunnel ทำให้เกิด peripheral neuropathy|41 Diabetes > 31 : ทำลาย nerve
+อาการ|Burning, tingling, hyperalgesia|32 = 33 Burning · tingling : ลักษณะ
+@c16|Motor · Basal ganglia · Cerebellum|สั่ง ปรับ และประสานการเคลื่อนไหว|Pyramid~Climbing fiber|Red nucleus~Purkinje cell
+#Corticospinal|1 · ทางสั่งการ
+เริ่มที่ cortex|Area 4, 6 ส่งผ่าน internal capsule|11 Area 4, 6 > 12 Internal capsule : 1st neuron
+Pyramid|ผ่าน cerebral peduncle และ pons ลงมาถึง pyramid ที่ medulla|12 > 13 Pyramid|medulla : ลงมา
+ไขว้|80% ไขว้เป็น lateral corticospinal · 20% เป็น ventral|13 > 23 Lateral CST|80% ไขว้ : decussation ; 13 > 22 Ventral CST|20% : ไปสองข้าง
+ถึงกล้ามเนื้อ|Synapse กับ α motor neuron แล้วสั่งกล้ามเนื้อ|23 > 33 α motor neuron : 2nd neuron ; 33 > 32 Skeletal muscle : สั่งหด
+#Basal ganglia|2 · Direct กับ indirect
+โครงสร้าง|Striatum = caudate + putamen|11 Striatum o 12 Caudate ; 11 o 21 Putamen
+Direct|Direct pathway (D1) ทำให้ thalamus ถูกกระตุ้น → movement เพิ่ม|22 Direct|D1 > 23 Thalamus : เปิด
+Indirect|Indirect pathway (D2) ผ่าน GPe → STN → GPi ทำให้ thalamus ถูกยับยั้ง|32 Indirect|D2 x> 23 : ปิด
+Dopamine|DA กระตุ้น direct และยับยั้ง indirect|31 Dopamine > 22 : D1 ; 31 x> 32 : D2
+ผล|Thalamus กระตุ้น motor cortex ให้เคลื่อนไหว|23 > 33 Movement : กระตุ้น
+#Disorders|3 · Parkinson กับโรคอื่น
+DA หาย|DA neuron ที่ substantia nigra เสื่อม → DA ต่ำ|11 Substantia nigra เสื่อม > 12 DA ต่ำ : ทำให้
+Thalamus ถูกกด|DA ต่ำ ACh เด่น → thalamus ถูกยับยั้งมากขึ้น|12 x> 13 Thalamus : ถูกกด
+Parkinson|Rigidity, resting tremor, hypokinesia, postural instability|12 > 22 Parkinson : ทำให้เกิด ; 22 o 23 Resting tremor
+ตำแหน่งอื่น|Subthalamic เสีย → hemiballismus · putamen เสีย → chorea|31 Subthalamic เสีย > 32 Hemiballismus : ทำให้เกิด ; 41 Putamen เสีย > 42 Chorea : ทำให้เกิด
+#Cerebellum|4 · ตัวประสาน
+Input|Mossy fiber จาก pons ผ่าน granule cell และ parallel fiber ไป Purkinje|11 Mossy fiber > 12 Granule cell : กระตุ้น ; 12 > 13 Purkinje cell|GABA : parallel fiber
+Climbing fiber|Climbing fiber จาก inferior olive กระตุ้น Purkinje แรงมาก|21 Inferior olive > 22 Climbing fiber : ส่ง ; 22 > 13 : complex spike
+Purkinje ยับยั้ง|Purkinje หลั่ง GABA ยับยั้ง deep cerebellar nuclei|13 x> 23 Deep nuclei : GABA
+ประสาน|Deep nuclei ส่งผลให้การเคลื่อนไหวไม่ overshoot|23 > 33 Coordination : ปรับ
+เสียแล้ว|Cerebellum เสีย → เคลื่อนไหวไม่ประสาน แต่ไม่ paralysis|31 Cerebellar lesion x> 33 : ทำให้เสีย
+@c17|Hearing & Balance|จากคลื่นเสียงถึงสมอง|Utricle~Round window|Ampulla~Earwax
+#Cochlea|1 · นำเสียงเข้า
+Ossicles|เสียงสั่นแก้วหู → ossicles ขยายแรง → oval window|11 แก้วหู > 12 Ossicles : สั่น ; 12 > 13 Oval window : ขยายแรง
+Perilymph|Oval window ดัน perilymph ใน scala vestibuli|13 > 23 Perilymph|Na⁺ สูง : ดัน
+Basilar membrane|คลื่น perilymph ทำให้ basilar membrane สั่น|23 > 22 Basilar membrane : ทำให้สั่น
+Pitch|ความถี่สูงสั่นที่ base · ความถี่ต่ำสั่นที่ apex|22 = 31 Base|เสียงสูง : ตำแหน่ง ; 22 = 32 Apex|เสียงต่ำ : ตำแหน่ง
+#Hair cell|2 · แปลงเป็นสัญญาณ
+Stereocilia|Basilar membrane ขยับ → stereocilia เอน → เปิด K⁺ channel|11 Stereocilia เอน > 12 K⁺ influx|จาก endolymph : tip link เปิด
+Depolarize|K⁺ เข้า → depolarization → Ca²⁺ เข้า|12 > 13 Depolarization : ทำให้ ; 13 > 23 Ca²⁺ influx : เปิด channel
+Glutamate|Ca²⁺ ทำให้หลั่ง glutamate ไป cochlear nerve|23 > 22 Glutamate : หลั่ง ; 22 > 21 CN VIII|cochlear nerve : กระตุ้น
+ทางเดิน|Cochlear nuclei → inferior colliculus → medial geniculate → area 41, 42|31 Cochlear nuclei > 32 Inferior colliculus : ส่ง ; 32 > 33 Medial geniculate : ส่ง ; 33 > 43 Area 41, 42 : ส่ง
+#Hearing loss|3 · Weber และ Rinne
+Conductive|Earwax, otitis media ทำให้เสียงผ่านไม่ได้|11 Earwax · otitis > 12 Conductive loss : ทำให้เกิด
+ผลตรวจ|Weber ดังข้างที่เสีย · Rinne ลบ (BC > AC)|12 = 13 Weber ข้างเสีย : ผล ; 12 = 23 Rinne ลบ|BC > AC : ผล
+Sensorineural|Hair cell หรือ cochlear nerve เสีย|31 Hair cell เสีย > 32 Sensorineural loss : ทำให้เกิด
+ผลตรวจ|Weber ดังข้างที่ดี · Rinne ยังบวก (AC > BC)|32 = 33 Weber ข้างดี : ผล ; 32 = 43 Rinne บวก|AC > BC : ผล
+#Balance|4 · ทรงตัวและ VOR
+Otolith|Utricle และ saccule รับ linear acceleration|11 Otolithic organs o 12 Utricle ; 11 o 22 Saccule
+Semicircular|Semicircular canals 3 วง รับการหมุนศีรษะ|31 Semicircular canals > 32 Vestibular nuclei : หมุนศีรษะ
+VOR|Vestibular nuclei → oculomotor nuclei → ตาหมุนสวนศีรษะ|32 > 33 Oculomotor nuclei : ส่ง ; 33 > 43 VOR|ภาพคงที่ : ทำให้เกิด
+Nystagmus|Slow phase จาก vestibular · quick phase จาก brainstem|42 Nystagmus o 41 Slow phase ; 43 = 42 : เกี่ยวกัน
+@c18|Smell & Taste|จากโมเลกุลถึงความรู้สึก|Mitral cell~Gustducin|Uncus~Epiglottis
+#Smell|1 · Olfactory transduction
+Odorant|Odorant จับ receptor แล้วกระตุ้น Golf|11 Odorant = 12 Receptor : จับ ; 12 > 13 Golf : กระตุ้น
+cAMP|Golf → adenylyl cyclase → cAMP เพิ่ม|13 > 23 Adenylyl cyclase : กระตุ้น ; 23 > 22 cAMP : สร้าง
+Depolarize|cAMP เปิด channel ให้ Na⁺ และ Ca²⁺ เข้า → depolarization|22 > 21 Na⁺ · Ca²⁺ influx : เปิด ; 21 > 31 Depolarization : ทำให้
+#ทางเดินกลิ่น|2 · CN I
+Bulb|Olfactory nerve ผ่าน cribriform plate ไป olfactory bulb|11 Olfactory neuron|bipolar > 12 Olfactory bulb : CN I
+Mitral cell|Mitral cell ส่งทาง olfactory tract ไป uncus และ entorhinal|12 o 22 Mitral cell ; 22 > 23 Uncus · entorhinal : olfactory tract
+Hippocampus|ต่อไป hippocampal formation → visceral response|23 > 33 Hippocampus : ส่ง
+Anosmia|Cribriform plate หัก → olfactory nerve ขาด → anosmia|31 Cribriform fracture > 32 Anosmia : ทำให้เกิด
+#Taste|3 · 5 รส
+เค็ม เปรี้ยว|Salty และ sour ผ่าน Na⁺ selective channel|11 Salty · sour > 12 Na⁺ channel : ผ่าน
+หวาน|Sweet ใช้ gustducin → cAMP → ปิด K⁺ channel|21 Sweet > 22 cAMP|gustducin : เพิ่ม
+ขม|Bitter ใช้ Gαq → IP₃ → Ca²⁺ จาก ER|31 Bitter > 32 IP₃|Gαq : เพิ่ม
+ผลร่วม|ทุกทางเพิ่ม Ca²⁺ ใน cell → depolarization และหลั่ง transmitter|12 > 23 Ca²⁺ เพิ่ม : ทำให้ ; 22 > 23 : ทำให้ ; 32 > 23 : จาก ER
+#ทางเดินรส|4 · CN VII IX X
+เข้า medulla|CN VII, IX, X เข้า solitary nucleus|11 CN VII · IX · X > 12 Solitary nucleus : ส่ง
+Thalamus|Solitary nucleus ส่งไป VPM ของ thalamus|12 > 13 VPM|thalamus : ส่ง
+Cortex|VPM ส่งไป area 43|13 > 23 Area 43|gustatory : ส่ง
+Taste cell|Taste bud มี taste cell ซึ่งเป็น epithelial cell ไม่ใช่ neuron สร้างใหม่ได้|31 Taste bud o 32 Taste cell|สร้างใหม่ได้
+@c19|Vision|จากแสงถึงภาพ|Canal of Schlemm~Rhodopsin|Vitreous humor~Area 17
+#โฟกัส|1 · Accommodation
+มองใกล้|Ciliary muscle หด → suspensory ligament หย่อน|11 มองใกล้ > 12 Ciliary muscle หด : CN III ; 12 > 13 Ligament หย่อน : ทำให้
+Lens นูน|Ligament หย่อน → lens นูน → หักเหมากขึ้น|13 > 23 Lens นูน : ทำให้
+Myopia|ลูกตายาว ภาพตกหน้า retina แก้ด้วยเลนส์เว้า|31 Myopia > 32 ภาพหน้า retina : ทำให้ ; 33 เลนส์เว้า x> 32 : แก้
+Hyperopia|ลูกตาสั้น ภาพตกหลัง retina แก้ด้วยเลนส์นูน|41 Hyperopia > 42 ภาพหลัง retina : ทำให้ ; 43 เลนส์นูน x> 42 : แก้
+#Aqueous humor|2 · Glaucoma
+สร้าง|Ciliary body สร้าง aqueous humor|11 Ciliary body > 12 Aqueous humor : สร้าง
+ระบาย|ไหลผ่าน pupil ไป trabecular meshwork และ canal of Schlemm|12 > 13 Trabecular meshwork : ไหล ; 13 > 23 Canal of Schlemm : ระบาย
+อุดตัน|ระบายไม่ได้ → IOP สูง → กด optic nerve|31 ท่ออุดตัน x> 23 : ปิดทาง ; 31 > 32 IOP สูง : ทำให้
+Glaucoma|IOP สูงทำลาย optic nerve = glaucoma|32 > 33 Glaucoma : กด optic nerve
+#Rod vs Cone|3 · Photoreceptor
+Rod|Rod ไวแสง ใช้กลางคืน มี rhodopsin|11 Rod = 12 Scotopic|กลางคืน : ใช้ ; 11 o 21 Rhodopsin
+Cone|Cone 3 ชนิด เห็นสีและคมชัด อยู่มากใน fovea|31 Cone = 32 Photopic|สี · ความคม : ใช้ ; 41 Fovea o 31
+แสงทำ hyperpolarize|แสง → photoreceptor hyperpolarization|13 แสง > 23 Hyperpolarization : ทำให้
+ขาด vitamin A|ขาด vitamin A → night blindness|33 ขาด vitamin A > 43 Night blindness : ทำให้เกิด
+#Visual pathway|4 · ข้ามที่ chiasm
+Chiasm|Optic nerve ไป optic chiasm ซึ่งใย nasal retina ข้ามฝั่ง|11 Optic nerve > 12 Optic chiasm : CN II ; 12 > 13 Optic tract : nasal ข้าม
+LGB|Optic tract → LGB → area 17|13 > 23 LGB|thalamus : ส่ง ; 23 > 33 Area 17 : ส่ง
+Chiasm เสีย|กด optic chiasm → bitemporal hemianopia|22 กด chiasm > 32 Bitemporal hemianopia : ทำให้เกิด
+Light reflex|แสง → CN II → pretectal → Edinger-Westphal → CN III → miosis|41 Pretectal > 42 Edinger-Westphal : ส่ง ; 42 > 43 Miosis : CN III

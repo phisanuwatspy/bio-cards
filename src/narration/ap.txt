@@ -434,3 +434,237 @@
 -|ครบทั้ง 9 บทแล้วค่ะ / เก่งมากเลย
 0|จุดที่ออกสอบ มีดาวกำกับไว้ / อยู่ในบท 1 3 4 และ 5
 1|ถ้ายังไม่แน่ใจบทไหน แตะชื่อบทด้านล่างได้เลย / แล้วเจอกันในข้อสอบนะคะ
+
+# คำถามท้ายฉาก (สร้างจาก src/recall ด้วย voice.py)
+#q-ap
+-|ถ้าถามว่า physiology ศึกษาอะไร จะตอบว่าอะไรคะ
+#a-ap
+-|หน้าที่และการทำงานของร่างกายค่ะ
+#q-levels
+-|ไล่ระดับจาก chemical ไปถึง organism ได้ไหมคะ
+#a-levels
+-|chemical / cellular / tissue / organ / system / แล้วเป็น organism ค่ะ
+#q-water
+-|ICF คิดเป็นกี่เปอร์เซ็นต์ของน้ำหนักตัวคะ
+#a-water
+-|{40%=สี่สิบเปอร์เซ็นต์} ค่ะ
+#q-homeo
+-|สามส่วนของระบบรักษาสมดุล มีอะไรบ้างคะ
+#a-homeo
+-|sensor / ศูนย์ควบคุม / และ effector ค่ะ
+#q-negfb
+-|พออากาศเย็น หลอดเลือดที่ผิวหนังทำอะไรคะ
+#a-negfb
+-|หดตัว / เพื่อลดการเสียความร้อนค่ะ
+#q-posfb
+-|ยกตัวอย่าง positive feedback สองอย่างได้ไหมคะ
+#a-posfb
+-|การแข็งตัวของเลือด / กับการคลอดค่ะ
+#q-mem
+-|lipid ชนิดใดมีมากที่สุดในเยื่อหุ้ม cell คะ
+#a-mem
+-|phospholipid ค่ะ
+#q-mprot
+-|integral protein ต่างจาก peripheral protein อย่างไรคะ
+#a-mprot
+-|integral ฝังหรือทะลุเยื่อหุ้ม / ส่วน peripheral แค่เกาะที่ผิวค่ะ
+#q-organ
+-|organelle ใดใช้ catalase ทำลาย hydrogen peroxide คะ
+#a-organ
+-|peroxisome ค่ะ
+#q-traffic
+-|Golgi รับของด้านไหน และส่งออกด้านไหนคะ
+#a-traffic
+-|รับด้าน cis / ส่งออกด้าน trans ค่ะ
+#q-cyto
+-|kinesin กับ dynein เดินไปทางไหนคะ
+#a-cyto
+-|kinesin ไปขั้วบวก / dynein กลับมาขั้วลบค่ะ
+#q-perm
+-|ระหว่าง ethanol กับ glucose / ตัวไหนแพร่ผ่าน bilayer ได้เองคะ
+#a-perm
+-|ethanol ค่ะ
+#q-fick
+-|ถ้าเยื่อหุ้มหนาขึ้น อัตราการแพร่จะเป็นอย่างไรคะ
+#a-fick
+-|ช้าลงค่ะ / เพราะแปรผกผันกับความหนา
+#q-tonic
+-|NaCl กี่ millimolar จึงเป็น isotonic คะ
+#a-tonic
+-|{150=ร้อยห้าสิบ} millimolar ค่ะ
+#q-chtr
+-|จับสารแล้วเปลี่ยนรูปร่าง / คือ channel หรือ transporter คะ
+#a-chtr
+-|transporter ค่ะ
+#q-pump
+-|หนึ่งรอบของปั๊ม / โซเดียมออกกี่ตัว โพแทสเซียมเข้ากี่ตัวคะ
+#a-pump
+-|โซเดียมออกสาม / โพแทสเซียมเข้าสองค่ะ
+#q-sglt
+-|glucose เข้า cell ลำไส้เป็น active แบบไหนคะ
+#a-sglt
+-|secondary active ค่ะ
+#q-kin
+-|competitive inhibitor ทำให้ Km กับ Vmax เปลี่ยนอย่างไรคะ
+#a-kin
+-|Km เพิ่ม / Vmax เท่าเดิมค่ะ
+#q-glut
+-|GLUT เบอร์ไหนต้องรอ insulin คะ
+#a-glut
+-|GLUT4 ค่ะ
+#q-comm
+-|agonist กับ antagonist ต่างกันอย่างไรคะ
+#a-comm
+-|agonist จับแล้วเกิดผล / antagonist จับแล้วไม่เกิดผลค่ะ
+#q-gpcr
+-|GPCR ร้อยผ่านเยื่อหุ้มกี่รอบคะ
+#a-gpcr
+-|{7=เจ็ด} รอบค่ะ
+#q-galpha
+-|Gα ตัวไหนกระตุ้น phospholipase C คะ
+#a-galpha
+-|Gαq ค่ะ
+#q-camp
+-|caffeine ทำให้ cAMP เพิ่มขึ้นได้อย่างไรคะ
+#a-camp
+-|มันยับยั้ง PDE / ซึ่งเป็นตัวทำลาย cAMP ค่ะ
+#q-ip3
+-|IP3 ไปทำอะไรที่ ER คะ
+#a-ip3
+-|สั่งให้ปล่อย Ca²⁺ ออกมาค่ะ
+#q-rtk
+-|ต่อจาก Ras สัญญาณส่งไปที่ใครคะ
+#a-rtk
+-|MAP kinase ค่ะ
+#q-jak
+-|NO ทำให้กล้ามเนื้อเรียบคลายตัว ผ่าน second messenger ตัวไหนคะ
+#a-jak
+-|cGMP ค่ะ
+#q-nuc
+-|สัญญาณแบบใดเดินเข้า cell ไปจับ receptor ข้างในได้คะ
+#a-nuc
+-|ตัวเล็กและละลายในไขมัน / เช่น steroid ค่ะ
+#q-rmp
+-|ขณะพัก ข้างใน cell เป็นบวกหรือลบ / และประมาณเท่าไรคะ
+#a-rmp
+-|เป็นลบ / ประมาณลบ {70=เจ็ดสิบ} mV ค่ะ
+#q-nernst
+-|ที่ค่า Nernst / แรงสองแรงใดเท่ากันพอดีคะ
+#a-nernst
+-|แรงจากความเข้มข้น / กับแรงไฟฟ้าค่ะ
+#q-ghk
+-|Em จะถูกดึงไปใกล้ค่าของ ion แบบไหนคะ
+#a-ghk
+-|ion ที่ผ่านเยื่อหุ้มได้ง่ายที่สุดค่ะ
+#q-krmp
+-|hyperkalemia ทำให้ cell เกิดอะไรคะ
+#a-krmp
+-|depolarization ค่ะ
+#q-donnan
+-|ฝั่งที่มี protein ประจุลบ / โพแทสเซียมจะมากหรือน้อยกว่าอีกฝั่งคะ
+#a-donnan
+-|มากกว่าค่ะ / ส่วน chloride จะน้อยกว่า
+#q-neuron
+-|ใครสร้าง myelin นอกสมอง และในสมองคะ
+#a-neuron
+-|นอกสมองคือ Schwann cell / ในสมองคือ oligodendroglia ค่ะ
+#q-allnone
+-|กระตุ้นแรงกว่า threshold มาก ๆ / action potential จะใหญ่ขึ้นไหมคะ
+#a-allnone
+-|ไม่ใหญ่ขึ้นค่ะ / เพราะเป็นแบบ all or none
+#q-phases
+-|ช่วงขาขึ้นและขาลง เกิดจาก ion ตัวไหนคะ
+#a-phases
+-|ขาขึ้น โซเดียมเข้า / ขาลง โพแทสเซียมออกค่ะ
+#q-refr
+-|ช่วง absolute กับ relative ต่างกันอย่างไรคะ
+#a-refr
+-|absolute กระตุ้นอย่างไรก็ไม่ติด / relative ติดได้ถ้าแรงพอค่ะ
+#q-salt
+-|ใน axon ที่มี myelin / สัญญาณเกิดใหม่ที่ตรงไหนคะ
+#a-salt
+-|node of Ranvier ค่ะ
+#q-fiber
+-|เส้นใยชนิดใดช้าที่สุด และเพราะอะไรคะ
+#a-fiber
+-|C ค่ะ / เพราะไม่มี myelin
+#q-degen
+-|axon ส่วนปลายที่เสื่อมหลังถูกตัด เรียกว่าอะไรคะ
+#a-degen
+-|Wallerian degeneration ค่ะ
+#q-syn
+-|ion ตัวไหนไหลเข้า แล้วทำให้ vesicle หลอมกับเยื่อหุ้มคะ
+#a-syn
+-|Ca²⁺ ค่ะ
+#q-ionmet
+-|nicotinic กับ muscarinic / ตัวไหนเป็น ionotropic คะ
+#a-ionmet
+-|nicotinic ค่ะ
+#q-sum
+-|หลายปลายประสาทส่งพร้อมกัน เรียกว่า summation แบบไหนคะ
+#a-sum
+-|spatial summation ค่ะ
+#q-inhib
+-|pre-synaptic inhibition ทำให้เกิดอะไรขึ้นคะ
+#a-inhib
+-|ปลายประสาทหลั่งสารน้อยลงค่ะ
+#q-nmj
+-|botulinum ทำให้กล้ามเนื้ออ่อนแรงได้อย่างไรคะ
+#a-nmj
+-|ห้ามไม่ให้ปล่อย ACh ค่ะ
+#q-mg
+-|antibody ของ myasthenia gravis กับ Lambert-Eaton / ไปที่ไหนคะ
+#a-mg
+-|ตัวแรกไปที่ nicotinic receptor / ตัวหลังไปที่ช่อง Ca²⁺ ค่ะ
+#q-org
+-|cranial nerve กับ spinal nerve มีอย่างละกี่คู่คะ
+#a-org
+-|{12=สิบสอง} คู่ / กับ {31=สามสิบเอ็ด} คู่ค่ะ
+#q-mening
+-|CSF อยู่ในช่องไหนคะ
+#a-mening
+-|subarachnoid space ค่ะ
+#q-lobes
+-|Broca กับ Wernicke อยู่ lobe ไหนคะ
+#a-lobes
+-|Broca อยู่ frontal / Wernicke อยู่ temporal ค่ะ
+#q-deep
+-|ความรู้สึกใดไม่ผ่าน thalamus คะ
+#a-deep
+-|กลิ่นค่ะ
+#q-stem
+-|cranial nerve คู่ที่ {9=เก้า} ถึง {12=สิบสอง} อยู่ที่ส่วนไหนคะ
+#a-stem
+-|medulla ค่ะ
+#q-cord
+-|เจาะน้ำไขสันหลังที่ระดับไหน และเพราะอะไรคะ
+#a-cord
+-|{L3=แอลสาม} ถึง {L4=แอลสี่} / เพราะพ้นตัวไขสันหลังไปแล้วค่ะ
+#q-demand
+-|สมองขาดออกซิเจนได้กี่นาที ก่อน cell เริ่มตายคะ
+#a-demand
+-|{3–5=สามถึงห้า} นาทีค่ะ
+#q-willis
+-|middle meningeal artery ขาด / จะเกิดเลือดออกแบบไหนคะ
+#a-willis
+-|epidural hematoma ค่ะ
+#q-veins
+-|เลือดดำของสมองออกไปทางเส้นไหนคะ
+#a-veins
+-|internal jugular vein ค่ะ
+#q-autoreg
+-|คาร์บอนไดออกไซด์สูงขึ้น หลอดเลือดสมองจะทำอย่างไรคะ
+#a-autoreg
+-|ขยายตัวค่ะ
+#q-bbb
+-|กำแพงของ blood brain barrier คือ cell อะไรคะ
+#a-bbb
+-|endothelial cell / ที่ยึดกันด้วย tight junction ค่ะ
+#q-cvo
+-|ส่วนไหนชิมเลือดหาสารพิษ แล้วสั่งอาเจียนคะ
+#a-cvo
+-|area postrema ค่ะ
+#q-csf
+-|CSF สร้างที่ไหน และซึมกลับที่ไหนคะ
+#a-csf
+-|สร้างที่ choroid plexus / ซึมกลับที่ arachnoid villi ค่ะ

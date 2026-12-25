@@ -244,7 +244,7 @@ const IC={
   star:`<path d="M0 -10 L3 -3 L10 0 L3 3 L0 10 L-3 3 L-10 0 L-3 -3Z" fill="#fff"/>`
 };
 const rowsP=(rows,x=640,y0=88,dy=88,w=300)=>rows.map(([a,b,c],i)=>P(x,y0+i*dy,`<rect x="${-w/2}" y="-34" width="${w}" height="68" rx="14" fill="#1f2a5c" stroke="${c}" stroke-width="2.5"/><rect x="${-w/2+8}" y="-22" width="6" height="44" rx="3" fill="${c}"/>${ptext(-w/2+24,b?-5:6,a,'pt')}${b?ptext(-w/2+24,19,b,'pt2'):''}`,`row r${i}`)).join('');
-/* window.__rowT = เวลาที่แต่ละแถวถูกพูดถึงในเสียงพากย์ (cine-3.js) */
+/* window.__rowT = เวลาที่แต่ละแถวถูกพูดถึงในเสียงพากย์ (cine-4.js) */
 const showRows=(H,ts)=>{const T=window.__rowT,fix=!!T&&T.length===ts.length;(fix?T:ts).forEach((t,i)=>H.A(`.r${i}`,[{transform:'translateX(40px)',opacity:0},{transform:'translateX(0px)',opacity:1}],{t,fix,d:500,e:'cubic-bezier(.2,.8,.3,1)'}))};
 const tx=(x,y,t,size=16,anchor='start',fill='#f4f1ff',w=500)=>`<text x="${x}" y="${y}" text-anchor="${anchor}" style="font-family:var(--display);font-size:${size}px;fill:${fill};font-weight:${w}">${t}</text>`;
 const sup=(b,s)=>`${b}<tspan dy="-7" style="font-size:70%">${s}</tspan><tspan dy="7"></tspan>`;
@@ -745,7 +745,7 @@ function show(i,dir=1){
   progA.onfinish=()=>{if(!playing)return;const adv=()=>{if(!playing)return;if(cur<SC.length-1)show(cur+1);else{playing=false;setPlayIcon()}};if(window.__cineHold&&window.__cineHold(adv))return;adv();};
   if(reduce)progA.finish();
   if(!playing&&!reduce){anims.forEach(a=>a.pause());progA.pause()}
-  renderCard(s,dir);window.__curScene={i,s,n:SC.length,playing,nx:SC[i+1]&&SC[i+1].key};try{window.dispatchEvent(new CustomEvent('scene',{detail:window.__curScene}))}catch(e){}
+  renderCard(s,dir);window.__curScene={i,s,lec:typeof lecOf==='function'?lecOf(s.ch):s.lec,n:SC.length,playing,nx:SC[i+1]&&SC[i+1].key};try{window.dispatchEvent(new CustomEvent('scene',{detail:window.__curScene}))}catch(e){}
   count.textContent=`ฉาก ${i+1} / ${SC.length}`;
   [...dots.children].forEach(d=>d.setAttribute('aria-current',+d.dataset.l===lecOf(s.ch)?'true':'false'));
   stage.setAttribute('aria-label',`ฉาก ${i+1}: ${s.title}`);
@@ -800,7 +800,7 @@ function fit(){
 addEventListener('resize',fit);fit();
 setPlayIcon();
 window.__pause=()=>{if(playing)setPlaying(false)};
-/* เลื่อนภาพทั้งฉากให้ตรงเวลา ms (cine-3.js เรียกเมื่อเสียงเริ่มช้าหรือสะดุด) */
+/* เลื่อนภาพทั้งฉากให้ตรงเวลา ms (cine-4.js เรียกเมื่อเสียงเริ่มช้าหรือสะดุด) */
 window.__syncScene=ms=>{if(reduce||!progA||!playing)return;const c=progA.currentTime;if(c==null||Math.abs(c-ms)<180||(progA.playState==='finished'&&c<=ms))return;
   anims.concat(progA).forEach(a=>{try{const e=a.effect.getComputedTiming().endTime;if(e===Infinity||(a.playState==='finished'&&e<=ms)||(c>ms&&a!==progA&&a.effect.getTiming().delay<=a.currentTime))return; /* แถวที่โผล่แล้วไม่ย้อนกลับ */a.currentTime=Math.min(ms,e)}catch(x){}});};
 window.__replayScene=()=>{fit();show(cur,1)};
@@ -809,7 +809,6 @@ start();
 if(document.fonts&&document.fonts.ready)document.fonts.ready.then(()=>{if(curEl)fitBanners(curEl)});
 })();
 </script>
-<script src="narr-1.js"></script>
-<script src="cine-3.js"></script>
+<script src="recall-1.js"></script><script src="recall-oc-1.js"></script><script src="narr-1.js?v=2"></script><script src="cine-4.js"></script>
 </body>
 </html>

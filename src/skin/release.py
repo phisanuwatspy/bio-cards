@@ -23,6 +23,10 @@ for a in APPS:
     for p in glob.glob(d+'**/*.html',recursive=True):
         s=rd(p);t=re.sub(r'(skin-(?:page|sim)-1\.css)(?:\?v=\d+)?"',rf'\1?v={key}"',s)
         if t!=s: wr(p,t)
+    for p in glob.glob(d+'**/*.html',recursive=True):  # คลังข้อสอบ: ชื่อไฟล์เดิม จึงต้องเปลี่ยนเลขกันแคช
+        s=rd(p);t=re.sub(r'((?<![\w-])(?:(?:xk2-)?bank-[a-z]+\d+(?:-\d)?|c\d\d-(?:\d|add\d*))\.js)(?:\?v=\d+)?"',rf'\1?v={key}"',s)
+        t=re.sub(r'(CID\+"-1\.js)(?:\?v=\d+)?"',rf'\1?v={key}"',t)
+        if t!=s: wr(p,t)
     s=rd(d+'sw.js')
     s=re.sub(r'(VERSION *= *")([a-z]+\d?(?:-[a-z]+)*)-[^"]*"',rf'\1\2-{key}"',s,count=1)
     if 'skin-hub-' not in s:

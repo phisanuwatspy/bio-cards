@@ -12,7 +12,7 @@ html body .chip{border-color:transparent;box-shadow:0 0 0 1px var(--sk-line);col
 html body .chip:hover:not([aria-selected="true"]){background:var(--sk-soft);color:var(--ink)}
 html body .chip[aria-selected="true"]{background:var(--sk);color:#fff;border-color:transparent;box-shadow:none}
 html body .chip[aria-selected="true"] b,html body .chip[aria-selected="true"] .an{color:#fff;opacity:.9}
-html body .chip[aria-selected="true"] .tg{background:rgba(255,255,255,.2);color:#fff}
+html body .chip[aria-selected="true"] .tg{background:rgba(0,0,0,.2);color:#fff}
 html body .chip:focus-visible{outline:3px solid color-mix(in srgb,var(--sk) 45%,var(--surface));outline-offset:2px}
 /* การ์ดและกล่อง */
 html body .card,html body .player,html body .stage:not(#stage),html body .scope,html body .xk .xk-card,html body .quad,html body .why:has(.badge){border-color:var(--sk-line);border-radius:22px;box-shadow:var(--sk-lift)}

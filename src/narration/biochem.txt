@@ -118,3 +118,69 @@
 1|@2 พอใส่ครบ ก็เรียกว่า holoenzyme
 2|@3 coenzyme หลายตัวมาจาก vitamin B / NAD มาจาก B3 และ FAD มาจาก B2
 3|สองตัวนี้พาอิเล็กตรอน / ส่วน PLP ย้ายหมู่ amino และ CoA ย้ายหมู่ acyl
+
+# คำถามท้ายฉาก (สร้างจาก src/recall ด้วย voice.py)
+#q-water
+-|แรงดูดระหว่างโมเลกุลของน้ำ เรียกว่าอะไรคะ
+#a-water
+-|hydrogen bond ค่ะ
+#q-buffer
+-|มีกรดยิงเข้ามา ใครเป็นคนรับ H⁺ คะ
+#a-buffer
+-|ตัวเกลือ A⁻ ค่ะ
+#q-isomer
+-|ผสม enantiomer ครึ่งต่อครึ่ง เรียกว่าอะไรคะ
+#a-isomer
+-|racemic mixture ค่ะ
+#q-ring
+-|OH ที่ C1 อยู่ล่าง กับอยู่บน / คือแบบไหนคะ
+#a-ring
+-|อยู่ล่างคือ {α=แอลฟา} / อยู่บนคือ {β=เบต้า} ค่ะ
+#q-disac
+-|น้ำตาลคู่ตัวไหนเป็น non-reducing sugar คะ
+#a-disac
+-|sucrose ค่ะ
+#q-poly
+-|หยด iodine ลงบน amylose / ได้สีอะไรคะ
+#a-poly
+-|สีน้ำเงินค่ะ
+#q-fa
+-|กรดไขมันที่มีพันธะคู่แบบ cis / เป็นของแข็งหรือของเหลวคะ
+#a-fa
+-|ของเหลวค่ะ / เพราะหางงอ
+#q-sapon
+-|triglyceride หนึ่งตัว ได้สบู่กี่โมเลกุลคะ
+#a-sapon
+-|{3=สาม} โมเลกุลค่ะ
+#q-lipo
+-|lipoprotein ตัวไหนเบาที่สุด และตัวไหนหนักที่สุดคะ
+#a-lipo
+-|chylomicron เบาที่สุด / HDL หนักที่สุดค่ะ
+#q-aa
+-|จุดที่ประจุหักล้างกันพอดี เรียกว่าอะไรคะ
+#a-aa
+-|{pI=พีไอ} ค่ะ
+#q-fold
+-|{α=แอลฟา} helix กับ {β=เบต้า} sheet / ยึดด้วยแรงอะไรคะ
+#a-fold
+-|hydrogen bond ค่ะ
+#q-denat
+-|protein เสียสภาพ / โครงสร้างระดับไหนยังอยู่คะ
+#a-denat
+-|ระดับที่หนึ่งค่ะ / คือลำดับ amino acid
+#q-enz
+-|enzyme ทำให้ปฏิกิริยาเร็วขึ้นได้อย่างไรคะ
+#a-enz
+-|ลดพลังงานกระตุ้นค่ะ
+#q-kin
+-|Km ต่ำ แปลว่าอะไรคะ
+#a-kin
+-|จับ substrate ได้เก่งค่ะ
+#q-inhib
+-|competitive inhibitor แก้ได้ด้วยอะไรคะ
+#a-inhib
+-|เพิ่ม substrate ค่ะ
+#q-coenz
+-|NAD กับ FAD / มาจาก vitamin B อะไรคะ
+#a-coenz
+-|NAD มาจาก B3 / FAD มาจาก B2 ค่ะ

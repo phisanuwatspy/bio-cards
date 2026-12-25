@@ -1,0 +1,339 @@
+## c10
+# cyc
+1 NT ที่สร้างเสร็จถูกเก็บไว้ที่ไหน | vesicle | cleft | nucleus
+2 AP มาถึงแล้ว channel ใดเปิด | Ca²⁺ | Cl⁻ | K⁺
+3 vesicle เกาะ membrane ผ่าน protein กลุ่มใด | SNAP/SNARE | GPCR | tubulin
+4 vesicle ปล่อย NT ออกสู่ที่ใด | synaptic cleft | กระแสเลือด | cytoplasm
+5 receptor ที่เปิด channel ทันทีคือแบบใด | ionotropic | metabotropic | autoreceptor
+6 ข้อใดเป็นวิธีหยุดฤทธิ์ NT | reuptake | exocytosis | Ca²⁺ influx
+# ach
+1 choline รวมกับอะไรจึงได้ ACh | acetyl-CoA | tyrosine | glutamate
+2 ion ใดกระตุ้นให้ปล่อย ACh | Ca²⁺ | K⁺ | Mg²⁺
+3 receptor ของ ACh ที่เป็น ionotropic คือ | nicotinic | muscarinic | adrenergic
+4 AChE ย่อย ACh แล้วได้อะไร | choline + acetate | DOPA + CO₂ | glycine + GABA
+# cat
+1 DOPA decarboxylase เปลี่ยน DOPA เป็นอะไร | dopamine | NE | tyrosine
+2 DBH อยู่ที่ไหนของ cell | ใน vesicle | ใน cleft | ใน nucleus
+3 PNMT พบที่ใด | adrenal medulla | cerebellum | retina
+4 วิธีหมดฤทธิ์ที่สำคัญที่สุดคืออะไร | reuptake | MAO | COMT
+# oth
+1 glutamate มาจับแล้ว NMDA เปิดเลยไหม | ยังไม่เปิด | เปิดทันที | เปิดครึ่งเดียว
+2 receptor ใดเปิดก่อนให้ Na⁺ เข้า | AMPA | NMDA | GABA-A
+3 depolarize แล้ว ion ใดหลุดจากช่อง NMDA | Mg²⁺ | Zn²⁺ | Cl⁻
+4 ion ใดที่เข้าทาง NMDA เป็นกุญแจของ LTP | Ca²⁺ | Cl⁻ | H⁺
+# ans
+1 post fiber ของ sympathetic หลั่งอะไรเป็นหลัก | NE | GABA | serotonin
+2 pre fiber ของ parasympathetic สั้นหรือยาว | ยาว | สั้น | ไม่มี pre fiber
+3 post fiber ของ parasympathetic จับ receptor ใด | muscarinic | nicotinic | adrenergic
+4 adrenal medulla หลั่งอะไรมากที่สุด | epinephrine | ACh | dopamine
+# eff
+* เลื่อนไปฝั่ง sympathetic แล้วหัวใจจะเป็นอย่างไร | เต้นเร็วขึ้น | เต้นช้าลง | เท่าเดิม
+= cyc NT properties,NT cycle
+= ach ACh
+= cat Catecholamine,Dopamine
+= oth Serotonin,Histamine,Amino acid NT,Peptide/NO
+= ans ANS structure,ANS NT
+= eff ANS effects,ANS drugs
+## c11
+# arc
+1 cell body ของ afferent neuron อยู่ที่ไหน | dorsal root ganglion | ventral horn ของ cord | postcentral gyrus
+2 สัญญาณถูกประมวลผลที่ไหน | gray matter | motor cortex | กล้ามเนื้อ
+3 motor neuron ออกจาก cord ทางไหน | ventral root | dorsal root | dorsal column
+4 ส่วนสุดท้ายของ reflex arc คืออะไร | effector | receptor | interneuron
+# recp
+1 ยืดกล้ามเนื้อแล้ว fiber ใดยิงถี่ | Ia จาก spindle | Ib จาก GTO | C fiber
+2 แรงตึงที่เอ็นเพิ่ม อะไรยิงถี่ | GTO | spindle | Pacinian
+3 กระตุ้น γ อย่างเดียว Ia จะเป็นอย่างไร | เพิ่มขึ้น | เงียบ | เท่าเดิม
+4 กระตุ้น α อย่างเดียว spindle จะเป็นอย่างไร | หย่อน | ตึงขึ้น | ฉีกขาด
+# str
+1 spindle ส่งสัญญาณทาง fiber ใด | Ia | Ib | Aδ
+2 Ia ต่อกับ α motoneuron แบบใด | monosynaptic | polysynaptic | gap junction
+3 กล้ามเนื้อมัดใดหดจนขาเตะ | quadriceps | hamstrings | gastrocnemius
+4 ขณะนั้น hamstrings ทำอะไร | คลาย | หดพร้อมกัน | สั่นเป็นจังหวะ
+# clin
+1 กล้ามเนื้อถูกยืด ตัวรับใดถูกกระตุ้น | spindle | GTO | nociceptor
+2 gastrocnemius หดแล้วเท้าเป็นอย่างไร | กระดกลง | กระดกขึ้น | ไม่ขยับ
+3 พอกล้ามเนื้อคลาย จะเกิดอะไรต่อ | ถูกยืดใหม่ | หยุดทันที | เอ็นฉีก
+4 clonus พบใน lesion แบบใด | UMN | LMN | NMJ
+# gto
+1 reflex นี้ผ่าน interneuron กี่ตัว | หลายตัว | ไม่มีเลย | ตัวเดียว
+2 ขาข้างที่เหยียบตะปู มัดใดหด | flexor | extensor | ไม่มีมัดใด
+3 ขาอีกข้าง มัดใดหด | extensor | flexor | ไม่มีมัดใด
+4 ความรู้สึกเจ็บเกิดเมื่อไร | หลัง reflex | ก่อน reflex | ไม่รู้สึกเลย
+# exam
+1 เสีย UMN แล้ว reflex เป็นอย่างไร | ไวเกิน | หายไป | ปกติ
+2 เสีย LMN แล้วกล้ามเนื้อเป็นอย่างไร | อ่อนและลีบ | เกร็งแข็ง | โตขึ้น
+= arc Reflex arc,Motor neuron
+= recp Muscle receptors
+= str Stretch reflex
+= clin Clinical,Spinal shock
+= gto Golgi tendon,Withdrawal,Other reflexes
+= exam UMN LMN,Clinical exam
+## c12
+# ras
+1 locus coeruleus หลั่งอะไร | NE | ACh | GABA
+2 raphe nuclei หลั่งอะไร | 5-HT | DA | histamine
+3 VTA หลั่งอะไร | DA | NE | orexin
+4 TMN หลั่งอะไร | histamine | ACh | 5-HT
+5 orexin มาจากที่ใด | lateral hypothalamus | basal forebrain | raphe nuclei
+6 RAS เสียหายหนักจะเกิดอะไร | coma | insomnia | mania
+# eeg
+* เลื่อนไปทางหลับลึก คลื่นจะเป็นอย่างไร | ช้าและสูง | ถี่และเตี้ย | แบนราบ
+# slp
+1 หลับลึก stage 3–4 คลื่นเด่นคืออะไร | delta | beta | alpha
+2 ใน REM muscle tone เป็นอย่างไร | หายไป | สูงขึ้น | ปกติ
+3 รอบหลัง ๆ ของคืน REM เป็นอย่างไร | ยาวขึ้น | สั้นลง | หายไป
+# sw
+1 ตื่นนาน ๆ สารใดสะสม | adenosine | orexin | histamine
+2 VLPO หลั่งอะไรเพื่อให้หลับ | GABA + galanin | NE + 5-HT | ACh + DA
+3 NT ใดทำงานใน REM | ACh | NE | 5-HT
+4 นาฬิกาชีวิตอยู่ที่ใด | SCN | VTA | TMN
+# dis
+* ระดับที่ลึกที่สุดของการไม่รู้สึกตัวคืออะไร | coma | stupor | confusion
+# epi
+1 grand mal มีคลื่นผิดปกติที่ใด | สองซีก | ซีกเดียว | ไม่มีเลย
+2 absence มี EEG รูปแบบใด | spike and dome | K complex | sleep spindle
+3 partial seizure ยังมีสติไหม | มีสติ | หมดสติทันที | coma
+4 psychomotor มาจากส่วนใด | temporal lobe | occipital lobe | cerebellum
+= ras RAS
+= eeg EEG
+= slp Sleep
+= sw Sleep-wake
+= dis Consciousness,Consciousness level,Sleep disorders
+= epi Epilepsy
+## c13
+# brod
+1 primary somatosensory คือ area ใด | 3, 1, 2 | 17 | 41, 42
+2 primary visual คือ area ใด | 17 | 4 | 22
+3 primary auditory คือ area ใด | 41, 42 | 18, 19 | 5, 7
+4 Broca คือ area ใด | 44, 45 | 39, 40 | 9–12
+5 area 9–12 เกี่ยวกับอะไร | บุคลิกภาพ | การได้ยิน | การมองเห็น
+# hemi
+1 ซีกใดเด่นเรื่องอารมณ์ | ขวา | ซ้าย | เท่ากันทั้งคู่
+2 ซีกใดรู้ชื่อของวัตถุ | ซ้าย | ขวา | เท่ากันทั้งคู่
+3 การมองภาพรวมเป็นของซีกใด | ขวา | ซ้าย | เท่ากันทั้งคู่
+4 สองซีกคุยกันผ่านอะไร | corpus callosum | internal capsule | fornix
+# learn
+1 กระดิ่งในการทดลองนี้เป็นสิ่งเร้าแบบใด | conditioned | unconditioned | internal
+2 จับคู่ซ้ำแล้ว สั่นกระดิ่งอย่างเดียวจะเกิดอะไร | น้ำลายไหล | ไม่ตอบสนอง | หลับ
+3 สั่นกระดิ่งบ่อยแต่ไม่ให้อาหาร จะเป็นอย่างไร | หยุดตอบสนอง | น้ำลายมากขึ้น | เหมือนเดิม
+4 มีสิ่งอื่นแทรกแล้วไม่ตอบสนอง เรียกว่าอะไร | external inhibition | internal inhibition | potentiation
+# lang
+1 ทางเชื่อม Wernicke กับ Broca คืออะไร | arcuate fasciculus | corpus callosum | fornix
+2 area ใดสั่งกล้ามเนื้อที่ใช้พูด | 4 | 17 | 22
+3 การอ่านต้องผ่านส่วนใดก่อนถึง Wernicke | angular gyrus | hippocampus | cerebellum
+4 เสีย Wernicke แล้วการพูดเป็นอย่างไร | คล่องแต่ไม่รู้เรื่อง | ช้าแต่รู้เรื่อง | พูดได้ปกติดี
+5 เสีย Broca แล้วความเข้าใจเป็นอย่างไร | ยังเข้าใจ | ไม่เข้าใจ | จำหน้าไม่ได้
+6 ทางเชื่อมเสีย เรียก aphasia แบบใด | conduction | sensory | motor
+# mem
+1 กระตุ้นถี่ ๆ แล้ว ion ใดหลุดจาก NMDA | Mg²⁺ | Na⁺ | Cl⁻
+2 NMDA เปิดแล้ว ion สำคัญที่เข้ามาคืออะไร | Ca²⁺ | Mg²⁺ | Cl⁻
+3 Ca²⁺ ทำให้ receptor ใดเพิ่มขึ้น | AMPA | GABA-A | nicotinic
+4 หลัง LTP กระตุ้นครั้งเดียวจะได้ EPSP อย่างไร | ใหญ่ขึ้น | เล็กลง | เท่าเดิม
+= brod Cortex layers,Specific areas
+= hemi Hemispheres
+= learn Learning
+= lang Language
+= mem Memory,Amnesia
+## c14
+# anat
+1 fornix พาสัญญาณไปที่ใด | mammillary body | cerebellum | occipital lobe
+2 จาก mammillary body ไปที่ใดต่อ | thalamus | amygdala | medulla
+3 จาก thalamus ส่งต่อไปที่ใด | cingulate gyrus | precentral gyrus | insula
+4 ขั้นสุดท้ายหลัง affection คืออะไร | expression | cognition | sensation
+# hypo
+* อุณหภูมิกายสูงเกิน set point ร่างกายจะทำอะไร | หลั่งเหงื่อ | หนาวสั่น | หลอดเลือดผิวหด
+# rwd
+* กระตุ้น lateral hypothalamus แรงมาก จะเป็นอย่างไร | โกรธและก้าวร้าว | หลับลึก | อิ่มและสงบ
+# str
+1 ส่วนใดเฝ้าระวังภัยและความกลัว | amygdala | septal area | hippocampus
+2 ศูนย์แรงจูงใจและรางวัลคือส่วนใด | nucleus accumbens | amygdala | mammillary body
+3 ทำลาย septal area แล้วเกิดอะไร | septal rage | anosmia | ataxia
+4 orbitofrontal cortex ทำหน้าที่ใด | ยับยั้งก้าวร้าว | รับภาพ | สร้างคำพูด
+# emo
+1 ระบบใดทำให้เกิดความรู้สึก | limbic system | cerebellum | brainstem
+2 ส่วนใดสั่ง ANS ให้แสดงออก | hypothalamus | thalamus | striatum
+3 5-HT ที่คุม mood มาจากที่ใด | raphe nuclei | VTA | locus coeruleus
+4 NE และ 5-HT ต่ำ ทำให้เกิดอะไร | depression | schizophrenia | mania
+5 DA สูงใน limbic เกี่ยวกับโรคใด | schizophrenia | Parkinson | depression
+= anat Limbic
+= hypo Hypothalamus
+= rwd Behavior
+= str Limbic structures
+= emo Emotion
+## c15
+# proc
+* สิ่งเร้าแรงขึ้น AP จะเปลี่ยนอย่างไร | ถี่ขึ้น | สูงขึ้น | กว้างขึ้น
+# rec
+1 Meissner ปรับตัวเร็วหรือช้า | เร็ว (RA) | ช้า (SA) | ไม่ปรับตัว
+2 Merkel's disk รับความรู้สึกใด | fine touch | vibration | temperature
+3 Pacinian รับความรู้สึกใด | vibration | pain | temperature
+4 Ruffini รับอะไร | การยืดผิวหนัง | ความร้อน | ขนขยับ
+5 ทำไมจึงไม่รู้สึกถึงเสื้อที่ใส่อยู่ | adaptation | convergence | summation
+# path
+1 DCML ข้ามฝั่งที่ใด | medulla | spinal cord | thalamus
+2 DCML แวะ nucleus ใดของ thalamus | VPL | LGB | MGB
+3 spinothalamic ข้ามฝั่งที่ใด | spinal cord | medulla | pons
+4 ตัดครึ่งซีกขวา ขาข้างใดเสีย pain | ซ้าย | ขวา | ทั้งสองข้าง
+# temp
+* จุ่มมือในน้ำร้อนจัด receptor ใดทำงาน | pain receptor | cold receptor | Pacinian
+# pain
+1 ปวดแหลมและชัด ส่งทาง fiber ใด | Aδ | C | Ib
+2 ถูบริเวณที่เจ็บ กระตุ้น fiber ใด | Aβ | C | Ia
+3 ทางลงจาก PAG ใช้สารใดจับ μ-opioid | enkephalin | glutamate | substance P
+4 ส่วนใดให้อารมณ์แก่ความปวด | limbic | cerebellum | medulla
+# neuro
+1 สัญญาณจากหัวใจเข้า cord ร่วมกับผิวหนังส่วนใด | แขนซ้าย | ขาขวา | ใบหน้า
+2 สมองแปลความปวดจากหัวใจเป็นปวดที่ใด | แขนซ้าย | ท้อง | หลังศีรษะ
+3 neuropathic pain เกิดจากอะไรเสีย | ระบบประสาท | ผิวหนัง | กล้ามเนื้อ
+= proc Processing,Receptor potential,Attributes
+= rec Receptors,Fine touch
+= path Pathway,Proprioception
+= temp Crude touch,Temperature
+= pain Pain
+= neuro Neuropathic,Head
+## c16
+# path
+1 เส้นใยจาก cortex มัดรวมผ่านที่ใด | internal capsule | corpus callosum | fornix
+2 เส้นใยลงไปรวมเป็นอะไรที่ medulla | pyramid | olive | tectum
+3 เส้นใยข้ามฝั่งที่ pyramid ประมาณเท่าไร | 80% | 20% | 50%
+4 ปลายทางสั่งกล้ามเนื้อฝั่งใด | ตรงข้าม cortex | เดียวกับ cortex | สองฝั่งเท่ากัน
+# post
+1 จะขยับตัว สมองกระตุ้นส่วนใดให้เบรก | medullary reticular | pontine reticular | vestibular
+2 การยับยั้งลดลงใน Parkinson เกิดอะไร | rigidity | atrophy | flaccid
+# bg
+1 indirect pathway ทำให้การเคลื่อนไหวเป็นอย่างไร | ลดลง | เพิ่มขึ้น | เท่าเดิม
+2 DA กระตุ้น receptor ใดของ direct pathway | D1 | D2 | D3
+# dis
+* DA ต่ำเมื่อเทียบกับ ACh จะเป็นอย่างไร | เคลื่อนไหวน้อย | เคลื่อนไหวมาก | ปกติ
+# cb
+1 mossy fiber ส่งทางอ้อมไปที่ cell ใดก่อน | granular cell | Purkinje | motor neuron
+2 Purkinje ใช้ NT ใดยับยั้ง deep nucleus | GABA | glutamate | ACh
+3 fiber ใดส่งสัญญาณเมื่อทำพลาด | climbing | mossy | parallel
+# cbd
+* cerebellum เสีย แตะจมูกตัวเองจะเป็นอย่างไร | สั่นและเลยเป้า | แม่นเหมือนเดิม | ยกแขนไม่ขึ้น
+= path Motor overview,Motor cortex,Corticospinal,Corticobulbar
+= post Rubrospinal,Feedback,Posture,Pyramidal function
+= bg Basal ganglia
+= dis BG disorders
+= cb Cerebellum
+= cbd Cerebellum
+## c17
+# cochlea
+1 กระดูกชิ้นใดดันที่ oval window | stapes | malleus | incus
+2 ของเหลวใน scala vestibuli คืออะไร | perilymph | endolymph | CSF
+* เสียงสูงทำให้ basilar membrane สั่นที่ใด | ใกล้ฐาน (base) | ใกล้ยอด (apex) | ตลอดเส้น
+# hair
+1 stereocilia เอน อะไรถูกดึงจนช่องเปิด | tip link | otolith | cupula
+2 ion ใดไหลเข้า hair cell แล้ว depolarize | K⁺ | Na⁺ | Cl⁻
+3 จากนั้น channel ใดที่ฐาน cell เปิด | Ca²⁺ | Cl⁻ | H⁺
+4 hair cell หลั่ง NT ใด | glutamate | GABA | ACh
+# hl
+1 conductive ข้างซ้าย Weber ดังข้างใด | ซ้าย | ขวา | เท่ากัน
+2 Rinne ของหูซ้ายที่เป็น conductive ได้ผลใด | ลบ | บวก | ทดสอบไม่ได้
+3 sensorineural ข้างซ้าย Weber ดังข้างใด | ขวา | ซ้าย | เท่ากัน
+4 หูอื้อจาก aminoglycoside สงสัยแบบใด | sensorineural | conductive | ขี้หูอุดตัน
+# vest
+1 otolith รับความเร่งแบบใด | เส้นตรง | เชิงมุม | ไม่รับความเร่ง
+2 เริ่มหมุนศีรษะ อะไรไหลตามไม่ทัน | endolymph | otolith | perilymph
+3 หมุนด้วยความเร็วคงที่ cupula เป็นอย่างไร | ตั้งตรง | เอนตลอด | หลุดออก
+# vor
+1 หมุนซ้าย ตาจะค่อย ๆ กลอกไปทางใด | ขวา | ซ้าย | ขึ้นบน
+2 quick phase กระตุกไปทางใด | ซ้าย | ขวา | ลงล่าง
+3 หมุนซ้าย ขาข้างใดหดช่วยทรงตัว | ซ้าย | ขวา | ไม่มีข้างใด
+4 หยุดหมุนทันที จะเซไปทางใด | ซ้าย | ขวา | ไม่เซ
+5 หันศีรษะแล้วตาเคลื่อนสวนทาง แปลว่าอะไร | brainstem ยังดี | brainstem เสีย | หูหนวก
+= cochlea Cochlea,Conduction
+= hair Hair cell,Pathway
+= hl Tuning fork,Hearing loss
+= vest Vestibular
+= vor VOR,Vertigo
+## c18
+# olf
+1 โมเลกุลกลิ่นจับ receptor บน cell ใด | olfactory neuron | taste cell | mitral cell
+2 Golf กระตุ้น enzyme ใด | adenylyl cyclase | phospholipase C | phosphodiesterase
+3 cAMP ทำให้ ion ใดไหลเข้า | Na⁺ และ Ca²⁺ | Cl⁻ และ HCO₃⁻ | K⁺ และ H⁺
+4 axon ลอดผ่านรูของกระดูกใด | cribriform plate | foramen magnum | optic canal
+5 กลิ่นเข้า cortex โดยไม่ผ่านส่วนใด | thalamus | olfactory bulb | uncus
+# gus
+1 รสเค็มใช้ channel ของ ion ใด | Na⁺ | Mg²⁺ | Cl⁻
+2 รสขมใช้ G protein ใด | Gαq | Gαi | Golf
+3 umami จับ receptor ของอะไร | glutamate | GABA | ACh
+4 รสไปสิ้นสุดที่ cortex ส่วนใด | insula | occipital | precentral
+= olf Olfactory
+= gus Gustatory
+## c19
+# eye
+1 aqueous ไหลผ่านอะไรสู่ anterior chamber | pupil | lens | retina
+2 aqueous ระบายออกทางใด | canal of Schlemm | optic nerve | vitreous
+3 glaucoma เสียลานสายตาส่วนใดก่อน | ขอบนอก | ตรงกลาง | ทั้งหมดพร้อมกัน
+# ret
+1 แสงไปเปลี่ยนรูปสารใดใน rod | rhodopsin | melanin | glutamate
+2 photoreceptor ถูกแสงแล้วเป็นอย่างไร | hyperpolarize | depolarize | เกิด AP
+3 การหลั่ง glutamate จะเป็นอย่างไร | น้อยลง | มากขึ้น | เท่าเดิม
+4 cell ใดยิง AP เป็นตัวแรก | ganglion | bipolar | rod
+# path
+* ตัดที่ optic chiasm ลานสายตาหายแบบใด | ด้านนอกทั้งสองตา | ตาเดียวทั้งหมด | ไม่หายเลย
+# refl
+1 สัญญาณไปถึง Edinger-Westphal กี่ข้าง | สองข้าง | ข้างเดียว | ไม่ถึงเลย
+2 คำสั่งหดม่านตาออกทางเส้นใด | CN III | CN II | CN VII
+3 ส่องไฟตาขวา ม่านตาซ้ายเป็นอย่างไร | หดด้วย | ขยาย | ไม่เปลี่ยน
+* เพิ่มแสงแล้วรูม่านตาเป็นอย่างไร | เล็กลง | กว้างขึ้น | เท่าเดิม
+# dz
+* สายตาสั้น ภาพตกที่ใด | หน้า retina | หลัง retina | บน retina พอดี
+= eye Eye structure,Aqueous
+= ret Retina,Photoreceptor
+= path Pathway,Visual field
+= refl Reflex
+= dz Eye disease,Refraction,Acuity
+## sim
+& ans 2 | ใส่ atropine ขณะ parasympathetic แรง GI จะเป็นอย่างไร | ทำงานน้อยลง | ทำงานมากขึ้น | เท่าเดิม | atropine ปิด muscarinic คำสั่งของ parasympathetic จึงไปไม่ถึง
+& reflex 1 | เคาะเบาแต่ขาเตะแรงเกิน แปลว่าเสียที่ใด | UMN | LMN | กล้ามเนื้อ | ขาดการยับยั้งจากสมอง reflex จึงไวเกิน
+& eeg 2 | ระยะใด EEG เหมือนตื่น แต่ muscle tone หาย | REM | stage 2 | stage 4 | REM คลื่น desynchronized แต่กล้ามเนื้อไม่มีแรง
+& lang 2 | ฟังเข้าใจ พูดได้ แต่พูดตามไม่ได้ เสียที่ใด | arcuate fasciculus | Broca | Wernicke | ทางเชื่อมเสีย = conduction aphasia
+& hypo 1 | มี pyrogen แล้ว set point จะเป็นอย่างไร | สูงขึ้น | ต่ำลง | เท่าเดิม | set point สูงขึ้น ร่างกายจึงสร้างความร้อนจนมีไข้
+& cord 1 | ตัดครึ่งซีกซ้าย ขาข้างใดเสีย pain | ขวา | ซ้าย | ทั้งสองข้าง | spinothalamic ข้ามฝั่งตั้งแต่ใน cord
+& bg 0 | DA ต่ำมาก การเคลื่อนไหวจะเป็นอย่างไร | น้อยลง | มากขึ้น | เท่าเดิม | DA ช่วยเปิดทาง direct เมื่อขาดจึงเกิด hypokinesia
+& ear 0 | เสียงความถี่ต่ำ สั่นมากที่ส่วนใด | apex | base | oval window | basilar membrane ใกล้ apex รับเสียงต่ำ
+& taste 1 | ปิด G protein แล้วรสใดยังรับได้ | เค็ม | หวาน | ขม | รสเค็มใช้ ion channel โดยตรง
+& eye 0 | มองใกล้ ciliary muscle ต้องทำอย่างไร | หดตัว | คลายตัว | ไม่เปลี่ยน | ciliary muscle หด lens จึงนูนขึ้น
+## film
+@n10a สารสื่อประสาทหมดฤทธิ์ได้กี่ทาง อะไรบ้างคะ | สามทางค่ะ / ดูดกลับ / ย่อยทิ้ง / และปล่อยให้ฟุ้งไป
+@n10b atropine ปิดประตูไหนของ ACh คะ | ปิด muscarinic ค่ะ / ไม่ได้ปิด nicotinic
+@n10c ขั้นไหนคุมความเร็วของการสร้าง catecholamine คะ | tyrosine เปลี่ยนเป็น DOPA ค่ะ
+@n10d คันเร่งหลัก และเบรกหลักของสมอง คือสารอะไรคะ | คันเร่งคือ glutamate / เบรกคือ GABA กับ glycine ค่ะ
+@n10e ต่อมไหนเป็น sympathetic แต่หลั่ง ACh คะ | ต่อมเหงื่อค่ะ
+@n10f salbutamol กับ propranolol / ออกฤทธิ์ที่ไหนคะ | salbutamol กดปุ่มเบต้าสอง / propranolol ปิดเบต้าหนึ่งค่ะ
+@n11a ตัวเซลล์ของเส้นประสาทรับความรู้สึก อยู่ที่ไหนคะ | dorsal root ganglion ค่ะ
+@n11b spindle กับ GTO / วัดอะไรคะ | spindle วัดความยาว / GTO วัดแรงตึงค่ะ
+@n11c เหยียบตะปูข้างหนึ่ง / ขาอีกข้างทำอะไรคะ | เหยียดรับน้ำหนักค่ะ / เรียกว่า crossed extensor
+@n11d Babinski กับ clonus / บอกว่าเสียที่ไหนคะ | UMN ค่ะ
+@n12a RAS เสียหายหนัก จะเกิดอะไรขึ้นคะ | coma ค่ะ
+@n12b คลื่นสมองแบบไหนช้าและสูงที่สุดคะ | delta ค่ะ / คือหลับลึก
+@n12c นอนละเมอ เกิดในช่วงไหนคะ | NREM ค่ะ / ไม่ใช่ REM
+@n12d ยิ่งตื่นนาน สารอะไรยิ่งสะสมคะ | adenosine ค่ะ
+@n12e คลื่น spike and dome / เป็นลมชักแบบไหนคะ | absence ค่ะ
+@n13a เขต {17=สิบเจ็ด} กับ {4=สี่} / ทำหน้าที่อะไรคะ | เขต {17=สิบเจ็ด} รับภาพ / เขต {4=สี่} สั่งการเคลื่อนไหวค่ะ
+@n13b เห็นของ แต่ไม่รู้ว่าคืออะไร / เสียที่เขตไหนคะ | เขต {18=สิบแปด} กับ {19=สิบเก้า} ค่ะ
+@n13c พูดคล่องแต่ไม่รู้เรื่อง / เสียที่ส่วนไหนคะ | Wernicke ค่ะ
+@n13d hippocampus เสียแล้วจำเรื่องใหม่ไม่ได้ / เรียกว่าอะไรคะ | anterograde amnesia ค่ะ
+@n14a ศูนย์หิวกับศูนย์อิ่ม อยู่ที่ไหนคะ | หิวคือ lateral / อิ่มคือ VMN ค่ะ
+@n14b ทำไมตอนเป็นไข้ใหม่ ๆ เราจึงรู้สึกหนาวคะ | เพราะ set point ถูกเลื่อนให้สูงขึ้นค่ะ
+@n14c กระตุ้น lateral hypothalamus เบากับแรง / ต่างกันอย่างไรคะ | เบาคือพอใจ / แรงคือโกรธค่ะ
+@n14d amygdala เสียทั้งสองข้าง / เรียกว่าอะไรคะ | Klüver-Bucy ค่ะ / จะไม่กลัวอะไรเลย
+@n15a ความรู้สึกหนึ่งอย่าง เดินทางสี่ขั้น อะไรบ้างคะ | transduction / transmission / modulation / และ perception ค่ะ
+@n15b ตัวรับแรงสั่นที่อยู่ลึกที่สุด ชื่ออะไรคะ | Pacinian ค่ะ
+@n15c DCML กับ spinothalamic / ข้ามฝั่งที่ไหนคะ | DCML ข้ามที่ medulla / spinothalamic ข้ามในไขสันหลังค่ะ
+@n15d ทำไมลูบแล้วจึงหายเจ็บคะ | เส้นเอเบต้าสั่ง SG ให้ปิดประตูความปวดค่ะ
+@n16a เส้นใยข้ามฝั่งที่ pyramid กี่เปอร์เซ็นต์คะ | แปดสิบเปอร์เซ็นต์ค่ะ
+@n16b dopamine ช่วยให้เราขยับได้สองทาง ทางไหนบ้างคะ | เร่ง direct pathway / และกด indirect pathway ค่ะ
+@n16c Parkinson เกิดจากส่วนไหนเสื่อมคะ | substantia nigra ค่ะ / ทำให้ dopamine ต่ำ
+@n16d สั่นตอนพัก กับสั่นตอนจะหยิบของ / เสียที่ไหนคะ | สั่นตอนพักคือ Parkinson / สั่นตอนหยิบของคือ cerebellum ค่ะ
+@n17a เสียงสูงกับเสียงต่ำ ทำให้ basilar membrane สั่นตรงไหนคะ | เสียงสูงอยู่ที่ฐาน / เสียงต่ำอยู่ที่ปลายค่ะ
+@n17b conductive hearing loss / Weber ดังข้างไหนคะ | ข้างที่เสียค่ะ
+@n17c หมุนตัว ใช้ส่วนไหนรับรู้คะ | semicircular canal ค่ะ
+@n18a กระดูกส่วนไหนแตก แล้วจะไม่ได้กลิ่นคะ | cribriform plate ค่ะ
+@n18b รสไหนใช้ {IP₃=ไอพีทรี} คะ | รสขมค่ะ
+@n19a มองใกล้ กล้ามเนื้อ ciliary ทำอะไร และ lens เป็นอย่างไรคะ | กล้ามเนื้อหด / lens นูนขึ้นค่ะ
+@n19b พอแสงมา photoreceptor เกิดอะไรขึ้นคะ | hyperpolarization ค่ะ / แล้วหลั่ง glutamate น้อยลง
+@n19c เนื้องอก pituitary กดตรงกลาง chiasm / จะเสียภาพส่วนไหนคะ | ด้านนอกทั้งสองข้างค่ะ

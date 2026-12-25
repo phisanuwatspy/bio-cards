@@ -270,13 +270,13 @@ aside.index .dot{width:22px;height:22px;border-radius:50%;border:2px solid var(-
 aside.index .dot.done{background:var(--ok);border-color:var(--ok)}
 aside.index .ti{font:600 14.5px/1.35 var(--font-body)}
 aside.index .ts{display:block;font-size:12.5px;color:var(--muted);line-height:1.35}
-.player{background:var(--surface);border:1px solid var(--line);border-radius:20px;overflow:hidden;display:grid}
+.player{background:var(--surface);border:1px solid var(--line);border-radius:20px;overflow:hidden;display:grid;grid-template-columns:minmax(0,1fr)}
 .phead{padding:16px 20px;border-bottom:1px solid var(--line);display:grid;gap:4px}
 .phead .k{font:600 12.5px/1.4 var(--font-mono);color:var(--eosin)}
 .phead h3{font-size:22px}
 .pbar{height:5px;background:var(--sunk);border-radius:3px;overflow:hidden;margin-top:6px}
 .pbar i{display:block;height:100%;background:var(--hema);transition:width .4s}
-.pbody{padding:20px;display:grid;gap:14px;min-height:280px;align-content:start}
+.pbody{padding:20px;display:grid;grid-template-columns:minmax(0,1fr);gap:14px;min-height:280px;align-content:start}
 .pbody .ill{background:var(--sunk);border-radius:14px;padding:10px;display:grid;place-items:center}
 .pbody .ill svg{max-width:100%;height:auto;max-height:240px}
 .tutorline{display:grid;grid-template-columns:40px minmax(0,1fr);gap:12px;align-items:start}
@@ -370,7 +370,7 @@ body.examlock .tabs{display:none}
 .foot{margin-top:30px;color:var(--muted);font-size:13px}
 
 @media (max-width:860px){
-  .tlayout{grid-template-columns:1fr}
+  .tlayout{grid-template-columns:minmax(0,1fr)}
   aside.index{position:static;max-height:none;display:flex;overflow-x:auto;gap:6px;padding-bottom:4px}
   aside.index h4{display:none}
   aside.index button{flex:none;grid-template-columns:22px auto;max-width:240px}
@@ -546,15 +546,16 @@ canvas.kin{display:block;width:100%;margin-top:10px;background:var(--surface);bo
 .starbox b{color:#7A5A00;margin-right:4px}
 
 </style>
-<script src="connect-data-1.js?v=1"></script><script src="connect-1.js"></script>
-<script src="kt-data-2.js"></script><script src="kt-2.js"></script>
-<script src="anim-1.js"></script><script src="anim-data-1.js"></script>
-<link rel="stylesheet" href="../skin-page-1.css?v=25120317">
+<script>window.RC_CH="s05"</script><script src="../recall-1.js"></script><script src="../recall-step-1.js"></script><script src="../recall-bc-1.js"></script>
+<script src="connect-data-1.js?v=1"></script><script src="connect-2.js"></script>
+<script src="kt-data-2.js"></script><script src="kt-3.js"></script>
+<script src="anim-2.js"></script><script src="anim-data-1.js"></script>
+<link rel="stylesheet" href="../skin-page-1.css?v=25121908">
 </head>
 <body>
 <div class="wrap">
   <header class="hero">
-    <p class="eyebrow">Biochemistry · บท 5</p><span class="pver">V.25 ธ.ค. 03:17</span><script>if(window.parent!==window)document.currentScript.previousElementSibling.remove();</script>
+    <p class="eyebrow">Biochemistry · บท 5</p><span class="pver">V.25 ธ.ค. 19:08</span><script>if(window.parent!==window)document.currentScript.previousElementSibling.remove();</script>
     <h1><span>Enzyme</span></h1>
     <p class="sub">เอนไซม์ · 6 classes · จลนศาสตร์ · inhibitor · การควบคุม · cofactor และ coenzyme</p>
     <p class="srcline">ที่มา: ไฟล์ ชีวเคมี · เอนไซม์ (Enzyme) · เลขสไลด์ = เลขหน้าในไฟล์ PDF (74 หน้า)</p>
@@ -612,7 +613,7 @@ function dsteps(svg,i){
 function stepCard(el,svgHTML,caps,onStep,ms){
   el.insertAdjacentHTML("beforeend",`${svgHTML}<div class="info stinfo" aria-live="polite"></div><div class="sc-ctl" style="margin-top:10px"></div>`);
   const svg=el.querySelector("svg"),info=el.querySelector(".stinfo"),ctl=el.querySelector(".sc-ctl");
-  return stepper(ctl,caps.length,i=>{dsteps(svg,i);info.innerHTML=caps[i];if(onStep)onStep(i,svg);},{ms:ms||3200});
+  return stepper(ctl,caps.length,i=>{dsteps(svg,i);info.innerHTML=caps[i];if(i&&!info["s"+i]){info["s"+i]=1;RC.cloze(info);}if(onStep)onStep(i,svg);},{ms:ms||3200});
 }
 const pick2=(id,on)=>id;
 
@@ -860,7 +861,7 @@ BUILD.coenz=el=>{
 };
 
 LABS.push({id:"kt",t:"สรุปกันตาย",n:"★"});BUILD.kt=el=>KTR.render(el,KT.s05,{accent:"#2B7A3E",key:"bc05-kt2"});
-LABS.push({id:"conn",t:"It all connected",n:"∞"});BUILD.conn=el=>CX.render(el,CXD.s05,{accent:"#2B7A3E",href:id=>"#lab-"+id});
+LABS.push({id:"conn",t:"It all connected",n:"∞"});BUILD.conn=el=>CX.render(el,CXD.s05,{c:"s05",accent:"#2B7A3E",href:id=>"#lab-"+id});
 
 const labNav=$("#labNav"), labView=$("#labView");
 labNav.innerHTML=LABS.map((l,i)=>`<button type="button" class="chip" role="tab" data-lab="${l.id}" aria-selected="false"><b>${l.n||i+1}</b>${esc(l.t)}</button>`).join("");
@@ -871,7 +872,8 @@ function showLab(id){
   if(!LABS.some(l=>l.id===id))id=LABS[0].id;
   labCur=id;store.set("bc5-lab",id);
   $$("#labNav [data-lab]").forEach(b=>b.setAttribute("aria-selected",String(b.dataset.lab===id)));
-  if(!built[id]){const s=document.createElement("div");s.className="view";s.dataset.lab=id;labView.appendChild(s);BUILD[id](s);if(window.ANM&&window.ANMD&&ANMD["s05"]&&ANMD["s05"][id])try{ANM.mount(s.querySelector(".vh")||s.firstElementChild,ANMD["s05"][id],"#2B7A3E");}catch(e){console.error(e)}
+  if(!built[id]){const s=document.createElement("div");s.className="view";s.dataset.lab=id;labView.appendChild(s);BUILD[id](s);if(window.ANM&&window.ANMD&&ANMD["s05"]&&ANMD["s05"][id])try{ANM.mount(s.querySelector(".vh")||s.firstElementChild,ANMD["s05"][id],"#2B7A3E",{c:"s05",ask:RCS.F("anim","s05")[id],sl:RCS.F("slide","s05")[id]});}catch(e){console.error(e)}
+    if(window.RCS)try{RCS.view(s,{c:"s05",id,labs:LABS,accent:"#2B7A3E"});}catch(e){console.error(e)}
     const i=LABS.findIndex(l=>l.id===id);
     s.insertAdjacentHTML("beforeend",`<div class="pgnav">${i>0?`<a class="btn" href="#lab-${LABS[i-1].id}"><small>← ก่อนหน้า</small>${esc(LABS[i-1].t)}</a>`:"<span></span>"}${i<LABS.length-1?`<a class="btn pri" href="#lab-${LABS[i+1].id}"><small>ถัดไป →</small>${esc(LABS[i+1].t)}</a>`:`<a class="btn pri" href="#exam"><small>จบบทแล้ว →</small>ไปสอบบทนี้</a>`}</div>`);
     built[id]=s;}
@@ -1157,12 +1159,15 @@ function renderStep(){
   else if(st.t==="sum"){body=`<div class="tutorline"><div class="av" aria-hidden="true">✓</div><div class="bubble"><b>สรุปบท ${les.k}</b><ul class="pts">${st.pts.map(p=>`<li>${p}</li>`).join("")}</ul></div></div>`;}
   else{
     if(!qs||qs.k!==les.k+"-"+si){qs={k:les.k+"-"+si,ord:shuffle([...st.o.keys()]),wrong:[],done:false};}
-    body=`<p class="qtxt">${st.q}</p><div class="opts" id="opts">${qs.ord.map((oi,j)=>`<button type="button" data-o="${oi}" class="${qs.done&&oi===st.a?"ok":qs.wrong.includes(oi)?"ng":""}" ${qs.done||qs.wrong.includes(oi)?"disabled":""}><span class="L">${LET[j]}</span><span>${st.o[oi]}</span></button>`).join("")}</div><div id="qfb" aria-live="polite"></div>`;
+    body=`<p class="qtxt">${st.q}</p><div class="opts" id="opts">${qs.ord.map((oi,j)=>`<button type="button" data-o="${oi}" class="${qs.done&&oi===st.a?"ok":qs.wrong.includes(oi)?"ng":""}" ${qs.done||qs.wrong.includes(oi)?"disabled":""}><span class="L">${LET[j]}</span><span>${st.o[oi]}</span></button>`).join("")}${qs.done?"":`<button type="button" data-o="-1" style="border-style:dashed"><span class="L">?</span><span>ไม่แน่ใจ ขอดูเฉลย</span></button>`}</div><div id="qfb" aria-live="polite"></div>`;
   }
   $("#tMain").innerHTML=`<div class="player"><div class="phead"><span class="k">บท ${les.k} · ขั้น ${si+1}/${n}</span><h3>${esc(les.title)}</h3><div class="pbar"><i style="width:${(si+1)/n*100}%"></i></div></div>
   <div class="pbody">${body}</div>
   <div class="pfoot"><button class="btn" type="button" id="tPrev" ${si===0?"disabled":""}>← ย้อน</button><button class="btn pri" type="button" id="tNext">${si===n-1?(tcur===L.length-1?"จบ Tutor ✓":"บทถัดไป →"):"ถัดไป →"}</button></div></div>`;
   if(st.t==="q")wireQ(st);
+  if(window.RCS){const nb=$("#tNext"),free=!!prog.done[les.k];
+    if(st.t==="ex"){nb.disabled=!free;RCS.points($$("#tMain .pbody>p"),{key:les.k+"-"+si,free,s:st.s,done(){nb.disabled=false;}});}
+    else if(st.t==="sum"){const b=$("#tMain .pbody");b.innerHTML="";RC.tell(b,{t:les.title,pts:st.pts,c:RCS.cid(),s:st.s});}}
   $("#tPrev").onclick=()=>{si--;qs=null;renderStep();};
   $("#tNext").onclick=()=>{
     if(si<n-1){si++;qs=null;renderStep();return;}
@@ -1178,10 +1183,12 @@ function wireQ(st){
   else if(qs.wrong.length===1)fb.innerHTML=`<p class="fb hint"><b>คำใบ้</b> ${st.hint}</p>`;
   $$("#opts button").forEach(b=>b.onclick=()=>{
     const oi=+b.dataset.o;
-    if(oi===st.a){qs.done=true;}
+    if(oi<0){qs.wrong.push(-1);qs.done=true;}
+    else if(oi===st.a){qs.done=true;}
     else{qs.wrong.push(oi);if(qs.wrong.length>=2)qs.done=true;}
+    if(qs.done&&window.RC){RC.put({q:st.q,o:[st.o[st.a],...st.o.filter((_,z)=>z!==st.a)],e:st.why,c:RCS.cid(),s:st.s},qs.wrong.length?(qs.wrong.includes(-1)?"skip":"no"):"ok");if(!qs.wrong.length)RC.xp(2);}
     renderStep();
-    if(qs.done&&qs.wrong.length&&sample){const box=document.createElement("div");box.className="aiask";box.innerHTML=`<button class="btn" type="button">ให้ติวเตอร์อธิบายอีกแบบ</button><div class="ans" hidden></div>`;$("#qfb").appendChild(box);$("button",box).onclick=()=>explainAgain(box,st,qs.wrong);}
+    if(qs.done&&qs.wrong.length&&!qs.wrong.includes(-1)&&sample){const box=document.createElement("div");box.className="aiask";box.innerHTML=`<button class="btn" type="button">ให้ติวเตอร์อธิบายอีกแบบ</button><div class="ans" hidden></div>`;$("#qfb").appendChild(box);$("button",box).onclick=()=>explainAgain(box,st,qs.wrong);}
   });
 }
 window.M12.renderTutor=()=>{renderTutor();fabVis();};
@@ -1190,8 +1197,8 @@ window.M12.renderTutor=()=>{renderTutor();fabVis();};
 
 </script>
 <style id="hub-embed">html.embedded .modebar{display:none!important}html.embedded .tabs:has(#labNav[hidden]){display:none}html.embedded aside.index{top:calc(env(safe-area-inset-top,0px) + 12px);max-height:calc(100vh - 24px)}</style>
-<script src="xk2-bank-s05.js?v=3"></script><script src="exam-kit-8.js"></script>
-<script>(function(){function go(){if(!window.XK||!window.XK_BANK)return;XK.mount({host:"#examView",id:"s05",title:"Enzyme",bank:window.XK_BANK,accent:"#2B7A3E",src:"ชีวเคมี · เอนไซม์ (Enzyme)",hide:[".tabs", "#fab", "#chat", ".hero"]});}if(document.readyState==="loading")document.addEventListener("DOMContentLoaded",go);else go();})();</script>
+<script src="xk2-bank-s05.js?v=25121908"></script><script src="exam-kit-9.js"></script>
+<script>(function(){function go(){if(!window.XK||!window.XK_BANK)return;XK.mount({host:"#examView",id:"bc05",title:"Enzyme",bank:window.XK_BANK,accent:"#2B7A3E",src:"ชีวเคมี · เอนไซม์ (Enzyme)",hide:[".tabs", "#fab", "#chat", ".hero"]});}if(document.readyState==="loading")document.addEventListener("DOMContentLoaded",go);else go();})();</script>
 <script>window.HLK={"en": ["catalyst", "active site", "catalytic site", "activation energy", "Ea", "Ribozyme", "Abzyme", "Lock and key", "Induced fit", "specificity", "EC", "Oxidoreductase", "Transferase", "Hydrolase", "Lyase", "Isomerase", "Ligase", "Michaelis-Menten", "Km", "Vmax", "kcat", "turnover number", "Lineweaver-Burk", "first order", "zero order", "optimum pH", "optimum temperature", "specific activity", "katal", "inhibitor", "competitive", "noncompetitive", "uncompetitive", "mixed", "irreversible", "allosteric", "allosteric site", "sigmoid", "feedback inhibition", "zymogen", "isozyme", "phosphorylation", "cofactor", "coenzyme", "apoenzyme", "holoenzyme", "prosthetic group", "metalloenzyme", "NAD⁺", "FAD", "TPP", "PLP", "Coenzyme A", "Biotin", "THF"], "th": ["สารตั้งต้น", "ผลิตภัณฑ์", "ตัวยับยั้ง", "พลังงานกระตุ้น"], "css": ".slide{background:none!important;color:var(--muted)!important;opacity:.7;font:500 11px/1.5 var(--font-mono)!important;padding:0!important;margin-left:6px!important}\nheader.hero > .eyebrow,header.hero > h1,header.hero > .sub,header.hero .keyline > span{display:none!important}\nhtml.hub-exam header.hero{display:none!important}\nhtml.hub-exam footer,html.hub-exam .foot{display:none!important}"};</script><script src="hl-kit-3.js"></script>
 </body>
 </html>

@@ -1,0 +1,186 @@
+## s01
+# bio
+1 ชีวโมเลกุลมีกี่กลุ่มหลัก | 4 | 3 | 6
+2 ปฏิกิริยาเคมีในเซลล์เรียกรวมว่าอะไร | metabolism | homeostasis | osmosis
+3 ปฏิกิริยาในสิ่งมีชีวิตเกือบทั้งหมดต้องอาศัยอะไร | เอนไซม์ | แสง | ไขมัน
+4 ชีวโมเลกุลทำงานได้ดีในสภาพใด | ในน้ำ | ในไขมัน | ในที่แห้ง
+# water
+1 H ของน้ำโมเลกุลหนึ่งดึงดูดอะตอมใดของอีกโมเลกุล | O | H | ไม่ดึงดูดเลย
+2 ผลึก NaCl ยึดกันด้วยพันธะใด | ionic | hydrogen | covalent
+3 ด้านใดของน้ำหันเข้าหา Na⁺ | O | H | ทั้งสองด้าน
+4 สารที่มีทั้งส่วนชอบน้ำและไม่ชอบน้ำเรียกว่าอะไร | amphiphilic | hydrophilic | hydrophobic
+# ph
+* pH ลดลง 1 หน่วย [H⁺] จะเป็นอย่างไร | เพิ่ม 10 เท่า | ลด 10 เท่า | เพิ่ม 2 เท่า
+# buffer
+1 เติมกรดลง buffer คือเติมอะไร | H⁺ | OH⁻ | Na⁺
+2 ตัวใดดักจับ H⁺ | A⁻ | HA | H₂O
+3 เติมเบส ตัวใดจะต้องออกมารับมือ | HA | A⁻ | Na⁺
+4 HA รับมือกับ OH⁻ แล้วได้อะไร | A⁻ + น้ำ | H₂ + O₂ | HA เพิ่มขึ้น
+5 buffer ดีที่สุดเมื่อ [A⁻] : [HA] เป็นเท่าไร | 1 : 1 | 10 : 1 | 1 : 100
+6 pH ปกติของเลือดคือเท่าไร | 7.4 | 7.0 | 7.8
+# isomer
+1 คู่ภาพในกระจกเรียกว่าอะไร | enantiomer | diastereomer | conformer
+2 เลื่อนสองตัวมาซ้อนกันได้ไหม | ซ้อนไม่ได้ | ซ้อนพอดี | ได้ถ้ากลับหัว
+3 enantiomer ต่างกันที่สมบัติใด | ทิศบิดแสง | จุดเดือด | มวลโมเลกุล
+4 ผสม 1 : 1 แล้วบิดแสงอย่างไร | ไม่บิดแสง | บิดไปทางขวา | บิดไปทางซ้าย
+5 stereoisomer ที่ไม่ใช่ภาพในกระจกเรียกว่าอะไร | diastereomer | enantiomer | racemic
+# config
+1 หมู่ใด priority สูงสุด | –OH | –CHO | –H
+2 H ต้องชี้ไปทางใด | ด้านหลัง | ด้านหน้า | ด้านบน
+3 วนตามเข็มนาฬิกาคือแบบใด | R | S | L
+4 สลับหมู่ 2 กับ 3 แล้วได้แบบใด | S | R | ไม่เปลี่ยน
+5 D/L ดู –OH ที่ chiral C ตัวใด | ตัวสุดท้าย | ตัวแรก | ตัวกลาง
+## s02
+# basic
+1 น้ำตาล 5 C เรียกว่าอะไร | pentose | hexose | triose
+2 glucose เป็นน้ำตาลแบบใด | aldohexose | ketohexose | aldopentose
+3 ย้าย C=O ไปที่ C2 จะได้น้ำตาลแบบใด | ketose | aldose | pentose
+4 glucose มี chiral C กี่ตัว | 4 | 3 | 6
+5 oligosaccharide มีกี่หน่วย | 2–10 | 1 | มากกว่า 100
+# iso
+1 –OH ของ C ตัวใดไปจับกับ C1 | C5 | C2 | C6
+2 C1 หลังปิดวงเรียกว่าอะไร | anomeric C | α-carbon | carbonyl C
+3 –OH ที่ C1 อยู่ด้านล่าง คือแบบใด | α | β | L
+4 –OH ที่ C1 อยู่ด้านบน คือแบบใด | β | α | D
+5 α กับ β เปลี่ยนไปมาในน้ำเรียกว่าอะไร | mutarotation | oxidation | hydrolysis
+# deriv
+1 ออกซิไดซ์ที่ C1 ได้กรดแบบใด | aldonic | uronic | aldaric
+2 ออกซิไดซ์ที่ C6 ได้กรดแบบใด | uronic | aldonic | aldaric
+3 ออกซิไดซ์ทั้งสองปลายได้กรดแบบใด | aldaric | aldonic | uronic
+4 รีดิวซ์ C=O ของน้ำตาลได้อะไร | sugar alcohol | amino sugar | sugar acid
+5 แทน –OH ด้วย –NH₂ ได้อะไร | amino sugar | deoxy sugar | sugar ester
+6 แทน –OH ด้วย –H ได้อะไร | deoxy sugar | amino sugar | glycoside
+7 ส่วนที่ไม่ใช่น้ำตาลของ glycoside เรียกว่าอะไร | aglycone | anomer | epimer
+# di
+1 ต่อน้ำตาล 2 ตัวแล้วปล่อยอะไรออกมา | น้ำ | CO₂ | O₂
+2 maltose เป็น reducing sugar เพราะอะไร | anomeric –OH ยังว่าง | มี glucose สองตัว | ละลายน้ำได้ดี
+3 lactose ประกอบด้วยน้ำตาลใด | Gal + Glc | Glc + Fru | Glc + Glc
+4 sucrose ให้ผลกับ Benedict อย่างไร | ไม่เปลี่ยนสี | แดงอิฐ | น้ำเงินเข้ม
+# poly
+1 เอนไซม์ใดเข้าไปตัด starch | amylase | lipase | pepsin
+2 amylase ตัดพันธะใดได้ | α(1→4) | β(1→4) | peptide
+3 cellulose ถูก amylase ย่อยไหม | ย่อยไม่ได้ | ย่อยได้หมด | ย่อยได้ครึ่งเดียว
+4 amylose + I₂ ได้สีใด | น้ำเงิน | แดงอิฐ | เหลือง
+5 แขนงของ amylopectin เกิดจากพันธะใด | α(1→6) | β(1→4) | α(1→1)
+# test
+* น้ำตาลใดไม่ให้ผลกับ Benedict | sucrose | glucose | lactose
+## s03
+# basic
+1 น้ำมันเป็นสารมีขั้วหรือไม่ | ไม่มีขั้ว | มีขั้ว | มีประจุ
+2 น้ำมันในหลอดน้ำจะเป็นอย่างไร | แยกชั้น | ละลายหมด | ตกตะกอนก้น
+3 น้ำมันละลายได้ดีในอะไร | chloroform | น้ำ | น้ำเกลือ
+4 ลิพิดที่มีทั้งส่วนมีขั้วและไม่มีขั้วเรียกว่าอะไร | amphipathic | hydrophilic | isotonic
+# fa
+* เพิ่มพันธะคู่ จุดหลอมเหลวจะเป็นอย่างไร | ต่ำลง | สูงขึ้น | เท่าเดิม
+# class
+1 glycerol + FA 3 สาย ได้อะไร | TG | wax | steroid
+2 wax ใช้อะไรแทน glycerol | แอลกอฮอล์สายยาว | น้ำตาลสายยาว | กรดอะมิโน
+3 phosphoglyceride อยู่ในกลุ่มใด | compound | simple | derived
+4 fatty acid ที่ได้จากการย่อย อยู่ในกลุ่มใด | derived | simple | compound
+5 terpene ต่อมาจากหน่วยใด | isoprene | glycerol | glucose
+# memb
+1 ที่ผิวน้ำ หางของ phospholipid ชี้ไปทางใด | ขึ้นอากาศ | ลงในน้ำ | นอนราบกับน้ำ
+2 หางหลบเข้ากลางเป็นก้อนกลม เรียกว่าอะไร | micelle | bilayer | liposome
+3 เรียงสองชั้น หันหางเข้าหากัน เรียกว่าอะไร | bilayer | micelle | monolayer
+4 ใช้ sonication แล้วได้ถุงชื่ออะไร | liposome | micelle | lysosome
+# ster
+1 bile acid สร้างที่อวัยวะใด | ตับ | ถุงน้ำดี | ลำไส้เล็ก
+2 bile acid ช่วยไขมันอย่างไร | แตกเป็นหยดเล็ก | รวมเป็นก้อนใหญ่ | เปลี่ยนเป็นน้ำตาล
+3 steroid hormone เข้าเซลล์อย่างไร | ผ่าน membrane เอง | ใช้ pump | ทาง ion channel
+4 receptor ของ steroid อยู่ที่ใด | ภายในเซลล์ | ผิวเซลล์ | ในเลือด
+5 vitamin D₃ สร้างที่ผิวหนังเมื่อได้อะไร | แสงแดด | ความร้อน | น้ำ
+# react
+1 จะตัดพันธะ ester ให้ได้สบู่ ต้องเติมอะไร | ด่าง (KOH) | กรด (HCl) | น้ำตาล
+2 TG 1 โมเลกุลให้สบู่กี่โมเลกุล | 3 | 1 | 2
+3 สารใดทำสบู่ไม่ได้ | steroid | TG | wax
+4 เติม H₂ ที่พันธะคู่เรียกว่าอะไร | hydrogenation | hydrolysis | oxidation
+5 หลังเติม H₂ ไขมันจะเป็นอย่างไร | แข็งขึ้น | เหลวขึ้น | ละลายน้ำ
+## s04
+# aa
+1 amino acid มีหมู่สำคัญสองหมู่ใด | –NH₂ และ –COOH | –OH และ –CHO | –SH และ –CH₃
+2 กรดอะมิโน 20 ชนิดต่างกันที่ใด | หมู่ R | หมู่ amino | หมู่ carboxyl
+3 R = H คือกรดอะมิโนใด | glycine | alanine | serine
+4 กลุ่ม aromatic ดูดกลืนแสงที่กี่ nm | 280 | 260 | 540
+5 lysine อยู่ในกลุ่มใด | เบส | กรด | aromatic
+6 Asp และ Glu มีประจุใด | ลบ | บวก | ไม่มีประจุ
+7 essential amino acid ต้องได้จากที่ใด | อาหาร | ตับสร้าง | ไตสร้าง
+# charge
+* pH ต่ำกว่า pI กรดอะมิโนมีประจุใด | บวก | ลบ | เป็นศูนย์
+# rxn
+* สารใดใช้ทดสอบกรดอะมิโนแล้วได้สีม่วง | ninhydrin | iodine | Benedict
+# pep
+1 สร้าง peptide bond แล้วปล่อยอะไร | น้ำ | CO₂ | NH₃
+2 กรดอะมิโน 2 ตัวต่อกันเรียกว่าอะไร | dipeptide | tripeptide | protein
+3 กรดอะมิโน 3 ตัว มี peptide bond กี่พันธะ | 2 | 3 | 1
+4 เขียนชื่อ peptide จากปลายใด | N → C | C → N | ปลายใดก็ได้
+5 polypeptide มีกรดอะมิโนประมาณกี่ตัว | 10–100 | 2–3 | มากกว่า 1,000
+# struct
+1 α-helix เป็นโครงสร้างระดับใด | 2° | 1° | 3°
+2 พับทั้งสายเป็นรูป 3 มิติ คือระดับใด | 3° | 2° | 4°
+3 disulfide เกิดจากอะตอมใดจับกัน | S–S | O–O | N–H
+4 hemoglobin มีกี่ subunit | 4 | 2 | 1
+5 denaturation ไม่ทำลายโครงสร้างระดับใด | 1° | 2° | 4°
+# denat
+* เติมเกลือมากเกินไป โปรตีนจะเป็นอย่างไร | ตกตะกอน | ละลายดีขึ้น | ไม่เปลี่ยน
+## s05
+# basic
+1 S จับกับ E แล้วได้อะไร | ES complex | product | cofactor
+2 S เปลี่ยนเป็น P ที่ส่วนใดของ E | active site | allosteric site | ปลาย N
+3 ปล่อย P แล้ว E เป็นอย่างไร | กลับเหมือนเดิม | ถูกใช้หมด | เสียสภาพ
+4 เอนไซม์ทำให้เร็วขึ้นโดยลดอะไร | Ea | ΔG | อุณหภูมิ
+# class
+2 กลุ่มที่ย้ายหมู่ฟังก์ชันคือ class ใด | transferase | hydrolase | lyase
+4 กลุ่มที่ใช้น้ำสลายพันธะคือ class ใด | hydrolase | ligase | isomerase
+6 กลุ่มที่ตัดพันธะโดยไม่ใช้น้ำคือ class ใด | lyase | hydrolase | transferase
+8 กลุ่มที่จัดเรียงภายในโมเลกุลคือ class ใด | isomerase | ligase | lyase
+10 กลุ่มที่เชื่อม 2 โมเลกุลคือ class ใด | ligase | lyase | hydrolase
+11 class สุดท้ายนี้ใช้พลังงานจากอะไร | ATP | น้ำ | แสง
+# kin
+1 [S] ต่ำ เพิ่ม S แล้ว V เป็นอย่างไร | เพิ่มตาม | คงที่ | ลดลง
+2 ที่ [S] = Km ค่า V เป็นเท่าไร | Vmax/2 | Vmax | 0
+3 [S] สูงมาก เพิ่ม S อีก V เป็นอย่างไร | แทบไม่เพิ่ม | เพิ่มเป็น 2 เท่า | ลดลง
+4 Km ต่ำ แปลว่า affinity เป็นอย่างไร | สูง | ต่ำ | ไม่เกี่ยวกัน
+# factor
+* pepsin ทำงานดีที่สุดที่ pH เท่าไร | 2 | 7 | 9
+# inhib
+1 competitive inhibitor จับที่ใด | active site | allosteric site | ES complex
+2 เพิ่ม [S] มาก ๆ จะแก้ได้ไหม | แก้ได้ | แก้ไม่ได้ | ยิ่งแย่ลง
+3 noncompetitive จับที่ใด | allosteric site | active site | substrate
+4 uncompetitive จับกับอะไร | ES complex | E เปล่า | product
+5 irreversible จับด้วยพันธะใด | covalent | hydrogen | ionic
+6 competitive ทำให้ค่าใดเพิ่มขึ้น | Km | Vmax | ทั้งสองค่า
+# reg
+1 อะไรตัดชิ้น pro ของ pepsinogen | กรด H⁺ | เบส | NAD⁺
+2 pepsinogen ถูกตัดแล้วได้อะไร | pepsin | trypsin | renin
+3 enterokinase ปลด zymogen ตัวใด | trypsinogen | pepsinogen | prothrombin
+4 trypsin ไปตัดตัวใดต่อ | chymotrypsinogen | enterokinase | pepsin
+5 เอนไซม์โครงสร้างต่างแต่เร่งปฏิกิริยาเดียวกันเรียกว่าอะไร | isozyme | zymogen | ribozyme
+# coenz
+1 apoenzyme + cofactor ได้อะไร | holoenzyme | zymogen | isozyme
+2 substrate ส่งอะไรให้ NAD⁺ | H⁻ (2e⁻) | phosphate | น้ำ
+3 NAD⁺ รับแล้วกลายเป็นอะไร | NADH | NADP⁺ | FAD
+4 coenzyme ทำหน้าที่ใด | ขนส่ง e⁻ / หมู่ | สร้างโปรตีน | ย่อยแป้ง
+5 NAD⁺ มาจากวิตามินใด | B3 | B1 | B12
+## film
+@water แรงดูดระหว่างโมเลกุลของน้ำ เรียกว่าอะไรคะ | hydrogen bond ค่ะ
+@buffer มีกรดยิงเข้ามา ใครเป็นคนรับ H⁺ คะ | ตัวเกลือ A⁻ ค่ะ
+@isomer ผสม enantiomer ครึ่งต่อครึ่ง เรียกว่าอะไรคะ | racemic mixture ค่ะ
+@ring OH ที่ C1 อยู่ล่าง กับอยู่บน / คือแบบไหนคะ | อยู่ล่างคือ {α=แอลฟา} / อยู่บนคือ {β=เบต้า} ค่ะ
+@disac น้ำตาลคู่ตัวไหนเป็น non-reducing sugar คะ | sucrose ค่ะ
+@poly หยด iodine ลงบน amylose / ได้สีอะไรคะ | สีน้ำเงินค่ะ
+@fa กรดไขมันที่มีพันธะคู่แบบ cis / เป็นของแข็งหรือของเหลวคะ | ของเหลวค่ะ / เพราะหางงอ
+@sapon triglyceride หนึ่งตัว ได้สบู่กี่โมเลกุลคะ | {3=สาม} โมเลกุลค่ะ
+@lipo lipoprotein ตัวไหนเบาที่สุด และตัวไหนหนักที่สุดคะ | chylomicron เบาที่สุด / HDL หนักที่สุดค่ะ
+@aa จุดที่ประจุหักล้างกันพอดี เรียกว่าอะไรคะ | {pI=พีไอ} ค่ะ
+@fold {α=แอลฟา} helix กับ {β=เบต้า} sheet / ยึดด้วยแรงอะไรคะ | hydrogen bond ค่ะ
+@denat protein เสียสภาพ / โครงสร้างระดับไหนยังอยู่คะ | ระดับที่หนึ่งค่ะ / คือลำดับ amino acid
+@enz enzyme ทำให้ปฏิกิริยาเร็วขึ้นได้อย่างไรคะ | ลดพลังงานกระตุ้นค่ะ
+@kin Km ต่ำ แปลว่าอะไรคะ | จับ substrate ได้เก่งค่ะ
+@inhib competitive inhibitor แก้ได้ด้วยอะไรคะ | เพิ่ม substrate ค่ะ
+@coenz NAD กับ FAD / มาจาก vitamin B อะไรคะ | NAD มาจาก B3 / FAD มาจาก B2 ค่ะ
+## sim
+& buffer 1 | หยดกรดลง buffer มากเกินไป pH จะเป็นอย่างไร | เปลี่ยนมาก | คงที่เสมอ | กลับเป็น 7 | A⁻ ถูกใช้จนหมด จึงรับ H⁺ ต่อไม่ได้
+& sugar 0 | จะรู้ชนิดของน้ำตาลในหลอด ควรทำอย่างไร | ใช้หลายการทดสอบ | ดูสีของหลอด | ทดสอบอย่างเดียว | การทดสอบเดียวตัดตัวเลือกได้ไม่ครบ
+& fat 1 | มีพันธะคู่แต่ยังแข็ง ต้องเป็นพันธะแบบใด | trans | cis | ไม่มีทางเป็นได้ | สาย trans เกือบตรง จึงอัดกันแน่นได้
+& pi 0 | กรดอะมิโนหยดเดินในสนามไฟฟ้าที่ pH ใด | pH = pI | pH 7 เสมอ | pH 14 | ที่ pI ประจุรวมเป็นศูนย์
+& mm 1 | เพิ่ม [S] มาก ๆ จะชนะ inhibitor แบบใด | competitive | noncompetitive | irreversible | S แย่ง active site กลับมาได้

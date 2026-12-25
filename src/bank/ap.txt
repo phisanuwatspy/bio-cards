@@ -1,0 +1,416 @@
+# A&P 01–09 · ตัวลวงแบบเปลี่ยนจุดเดียว ต้องแม่นจริงจึงตอบได้
+@c01
+0| วิชาที่ศึกษารูปร่างและโครงสร้างของ cell เนื้อเยื่อ อวัยวะ และระบบในร่างกาย | วิชาที่ศึกษาโครงสร้างของ cell และเนื้อเยื่อที่ต้องดูผ่านกล้องจุลทรรศน์ | วิชาที่ศึกษาโครงสร้างของอวัยวะและระบบที่เปลี่ยนไปเมื่อร่างกายเกิดโรค
+1| Gross anatomy | Developmental anatomy | Cell physiology
+2| Developmental anatomy | Microscopic anatomy | Cytology
+3| Pathological anatomy | Systemic physiology | Developmental anatomy
+4| Cellular → Chemical → Tissue → Organ → System → Organism | Chemical → Tissue → Cellular → Organ → System → Organism | Chemical → Cellular → Tissue → System → Organ → Organism
+5| 36 kg และ 12 kg | 24 kg และ 9 kg | 36 kg และ 3 kg
+6| 12 kg | 32 kg | 4 kg
+8| 30 kg | 10 kg | 7.5 kg
+9| Plasma มีปริมาตรมากกว่า interstitial fluid และถูกสิ่งแวดล้อมภายนอกกระทบก่อน | Plasma สัมผัสกับ cell ส่วนใหญ่ของร่างกายโดยตรงและแลกเปลี่ยนสารกับ ICF | Plasma มีปริมาตรมากที่สุดในช่องน้ำทั้งหมดและไหลเวียนไปทั่วร่างกาย
+10| Impermeable membrane | Freely permeable membrane | Basement membrane
+11| การควบคุมตัวแปรทางสรีรวิทยาให้คงที่อยู่ที่ค่าเดียว | การปรับตัวแปรทางสรีรวิทยาให้เท่ากับสิ่งแวดล้อม | การเร่งตัวแปรทางสรีรวิทยาให้ห่างจาก set point
+13| ตอบสนองเร็ว แต่ผลการตอบสนองอยู่ไม่นาน | ตอบสนองช้า และผลการตอบสนองหมดเร็วกว่า | ตอบสนองเร็ว และผลการตอบสนองอยู่นานกว่า
+14| temperature 37 °C และ PO₂ 40 mmHg | PCO₂ 100 mmHg และปริมาตรเลือด 5 L | blood pressure 120/80 mmHg และ PCO₂ 100 mmHg
+15| อุณหภูมิอากาศที่เปลี่ยนไป | pathogen ที่เข้าสู่ร่างกาย | toxin จากสิ่งแวดล้อมรอบตัว
+16| Sensor (receptor) | Effector | Afferent pathway
+17| Efferent pathway | Effector pathway | Response pathway
+18| ทำให้ตัวแปรลดลงทุกครั้งที่ระบบถูกกระตุ้น | ปรับตัวแปรไปในทิศเดียวกับการเปลี่ยนแปลง | ปรับ set point ไปในทิศตรงข้ามกับตัวแปร
+19| skin blood vessel ขยายตัว ขดตัว และสั่น | skin blood vessel หดตัว และหลั่งเหงื่อ | skin blood vessel ขยายตัว และหลั่งเหงื่อ
+20| Heat loss ลดลง | Heat loss เพิ่มขึ้น | Set point เพิ่มขึ้น
+21| Baroreceptors ถูกกระตุ้น → brain → heart เพิ่มอัตราการเต้น → BP ลดลง | Baroreceptors ถูกยับยั้ง → brain → heart ลดอัตราการเต้น → BP ลดลง | Baroreceptors ถูกกระตุ้น → brain → blood vessel หดตัว → BP ลดลง
+22| การหดของ skin blood vessel เมื่ออากาศเย็น | การลด heart rate เมื่อ blood pressure สูงขึ้น | การคุม concentration ของ electrolytes ในเลือด
+23| Oxytocin | Fibrinogen | Prostacyclin
+24| เมื่อ oxytocin ขึ้นถึงระดับสูงสุด | เมื่อ cervix ถูกยืดออกจนสุด | เมื่อ uterus เริ่มหดตัวเป็นจังหวะ
+25| Stretch receptor ที่ blood vessel | Oxytocin receptor ที่ uterus | Baroreceptor ที่ cervix
+26| ดึงตัวแปรกลับเข้าสู่ set point ให้เร็วขึ้น | ลดขนาดการเปลี่ยนแปลงของตัวแปรลง | คงตัวแปรให้อยู่ในช่วงปกติที่แคบ
+27| คงที่ตลอดวัน แต่เปลี่ยนได้เมื่อเกิดโรค | เปลี่ยนตามค่าของตัวแปรที่ receptor วัดได้ทุกครั้ง | เป็นค่าที่ effector กำหนดแล้วส่งกลับไป control center
+28| มีความแม่นยำมาก ช่วงปกติจะกว้าง | มีความแม่นยำน้อย ช่วงปกติจะแคบ | มีความไวน้อยลง ช่วงปกติจะแคบ
+29| สิ่งที่รับเข้ามากกว่าสิ่งที่เสียไปเล็กน้อย | ความสมดุลระหว่างปริมาณ ICF กับ ECF | ความเท่ากันของ concentration ใน ICF กับ ECF
+30| รักษา internal environment ภายใน cell ให้เท่ากับนอก cell | รักษา external environment ของร่างกายให้คงที่ | รักษา intracellular fluid ให้มีปริมาตรมากกว่า plasma
+32| 42 L | 14 L | 10.5 L
+33| 10.5 L | 14 L | 7 L
+34| Error signal จาก control center | ความเครียดทางจิตใจ | ระดับ glucose ในเลือดที่ลดลง |= Set point จาก control center
+35| Set point ถูกปรับใหม่จนกลับสู่ปกติ | Positive feedback ชดเชยจนกลับสู่ปกติ | Effector ทำงานเพิ่มจนกลับสู่ปกติ
+36| Receptor | Effector | Efferent pathway
+37| ประสาทตอบสนองเร็วและนาน endocrine gland ช้าและสั้น | ประสาทตอบสนองช้าแต่นาน endocrine gland เร็วแต่สั้น | ประสาทและ endocrine gland เร็วเท่ากัน แต่ประสาทนานกว่า
+38| skin blood vessel หดตัวและหลั่งเหงื่อ | skin blood vessel ขยายและสั่น | skin blood vessel หดตัวและขดตัว
+39| ลด HR และหด blood vessel BP จึงลดลง | เพิ่ม HR และขยาย blood vessel BP จึงลดลง | เพิ่ม HR และหด blood vessel BP จึงลดลง
+40| เมื่อค่าตัวแปรกลับสู่ set point เดิม | เมื่อ effector ทำงานถึงระดับสูงสุด | เมื่อ control center หยุดสร้าง error signal
+41| Stretch receptor ที่ ovary | Baroreceptor ที่ cervix | Oxytocin receptor ที่ uterus
+@c02
+0| Mitochondria, ribosome, peroxisome | Golgi apparatus, centriole, lysosome | ER, Golgi apparatus, cytoskeleton
+2| Phospholipid monolayer | Glycolipid bilayer | Cholesterol bilayer
+3| หันออกหาน้ำทั้งสองด้านของ bilayer | หันเข้าหา cytoplasm ทั้งสองชั้น | หันไปทางเดียวกันทั้งสองชั้น
+4| Phospholipid 75%, cholesterol 5%, glycolipid 20% | Phospholipid 50%, cholesterol 45%, glycolipid 5% | Phospholipid 20%, cholesterol 75%, glycolipid 5%
+5| Membrane ขาดการจดจำกันระหว่าง cell | Membrane ขาดชั้นที่กั้นสารละลายน้ำ | Membrane ขาดช่องทางผ่านของ ion
+6| พลิกข้ามชั้นของ bilayer (flip) | หมุนรอบแกนตัวเอง (rotate) | ไหลไปตามระนาบของ bilayer (flow) |= ยืดทะลุ bilayer จากชั้นนอกถึงชั้นใน (span)
+7| Gap junction ใน cell เยื่อบุผิว | Desmosome ใน cell เยื่อบุผิว | Hemidesmosome ใน cell เยื่อบุผิว
+8| Peripheral protein | Associated protein | Glycolipid
+9| Transporter | Receptor | Cell identity marker
+10| Endogenous ligand ที่จับ receptor | Exogenous ligand ที่จับ transporter | Endogenous ligand ที่จับ channel
+11| Cell identity marker | Receptor | Membrane enzyme
+12| มีเยื่อหุ้ม 2 ชั้น และ inner membrane ต่อกับ rough ER | มีเยื่อหุ้ม 2 ชั้น และ outer membrane ต่อกับ smooth ER | มีเยื่อหุ้มชั้นเดียว และต่อกับ rough ER
+13| DNA + rRNA | rRNA + histone | mRNA + histone
+14| 60S + 40S = 80S | 50S + 30S = 80S | 40S + 30S = 70S
+15| cell คนใช้ ribosome ขนาด 70S ซึ่งไม่มี 30S | cell คนใช้ ribosome ขนาด 80S ซึ่งมี 50S กับ 30S | cell คนใช้ ribosome ขนาด 80S ซึ่งไม่มี 40S
+16| Rough ER | Golgi apparatus | Cytosol
+17| มี circular DNA ที่ถ่ายทอดทางแม่ | Inner membrane พับเป็น cristae | มีเยื่อหุ้ม 2 ชั้นและมี matrix ตรงกลาง |= มี circular DNA ที่ถ่ายทอดทางพ่อ
+18| Rough ER | Golgi apparatus | Peroxisome
+19| สังเคราะห์ protein แล้วส่งต่อให้ ER | สังเคราะห์ lipid และ steroid hormone | ย่อย molecule เก่าด้วย enzyme ที่ pH 5
+20| Regulated pathway | Receptor-mediated pathway | Retrograde pathway
+21| ปั๊ม H⁺ ออกจน pH ประมาณ 5.0 | ปั๊ม H⁺ เข้าไปจน pH ประมาณ 7.0 | ปั๊ม OH⁻ เข้าไปจน pH ประมาณ 5.0
+22| Autolysis | Phagocytosis | Apoptosis
+23| ทำลาย H₂O₂ ด้วย catalase | Metabolism ของ purine และ alcohol | ใช้ O₂ ออกซิไดซ์ fatty acid |= ใช้ O₂ สร้าง ATP ให้ cell
+24| liver และ skeletal muscle | kidney และ pancreas | spleen และ kidney
+25| Intermediate filaments | Microtubules | Thick filaments
+26| Type III | Type IV | Type II
+27| Dimer ของ α- และ β-actin | Monomer ของ α-tubulin | Dimer ของ α- และ γ-tubulin
+28| 9 doublets + 2 central (9+2) | 9 doublets (9+0) | 9 triplets + 2 central (9+2)
+29| Dynein (retrograde) | Dynein (orthograde) | Kinesin (retrograde)
+30| Cytosol และ nucleus | Organelles และ nucleus | Cytosol และ cell membrane
+31| Ribosome, centriole, lysosome | Centriole, cilia, peroxisome | Cytoskeleton, ribosome, Golgi
+32| ทุก cell มี organelle ครบ แต่จำนวนต่างกัน | ทุก cell ต้องมี nucleus แต่ไม่ต้องมี mitochondria | cell ชนิดเดียวกันมี organelle ต่างชนิดกันได้
+33| เป็นรอยต่อระหว่าง ICF และ ECF | ควบคุมสารที่เข้าออก cell | มี receptor รับสัญญาณจากนอก cell |= ดัดแปลงและบรรจุ protein ส่งออก
+34| เพิ่มความแข็งแรงให้ membrane | ขนส่ง carbohydrate เข้าสู่ cell | กั้น ion ไม่ให้ผ่าน bilayer
+35| Integral protein | Transmembrane protein | Intrinsic protein
+36| Glycolipid | Lipoprotein | Proteoglycan ใน cytosol
+37| Ligand-gated | Mechanical-gated | Phosphorylation-gated
+38| Symport | Uniport | Primary pump
+39| Antiport | Uniport | Primary pump
+40| Receptor | Cell adhesion | Membrane enzyme
+41| Integrin (cell adhesion) | Aquaporin (channel) | Insulin receptor (receptor) |= MHC (identity marker)
+42| Receptor | Transporter | Cell adhesion
+43| มีเยื่อหุ้ม 2 ชั้น และมี rRNA | ไม่มีเยื่อหุ้ม และมี lysozyme | มีเยื่อหุ้มชั้นเดียว และมี rRNA
+44| Smooth ER | Golgi apparatus | Plasma membrane
+45| Ribosome ตัวเดียวแปลรหัส mRNA หลายเส้น | Ribosome หลายตัวเรียงบน mRNA คนละเส้น | Ribosome หลายตัวเรียงบน DNA เส้นเดียวกัน
+46| Free ribosome ใน cytosol | Ribosome บน Golgi apparatus | Ribosome ใน mitochondria
+47| เพิ่มพื้นที่ผิวของ outer membrane | เพิ่มปริมาตรของ matrix | เพิ่มพื้นที่เก็บ circular DNA
+48| skeletal muscle cell ที่พักอยู่ | white fat cell | Red blood cell
+49| มี ribosome และสร้าง lipid | ไม่มี ribosome และสร้าง protein | มี ribosome และสร้าง protein
+50| Plasma membrane | Secretory vesicle | Lysosome
+51| Constitutive pathway | Receptor-mediated pathway | Autocrine pathway
+52| Lysosome ย่อย organelle เก่าเพื่อนำกลับมาใช้ | Lysosome รวมกับ phagosome เพื่อย่อย pathogen | Peroxisome แตกและย่อย cell ตัวเองหลัง cell ตาย
+53| ใช้ O₂ และผลิต ATP | ผลิต ATP โดยไม่ใช้ O₂ | ไม่ใช้ O₂ และไม่ผลิต ATP
+54| Lysosome | Mitochondria | Golgi apparatus
+55| คงรูปร่างของ cell | เคลื่อนย้าย organelle ใน cell | แยก chromosome ขณะแบ่ง cell |= สร้าง ATP ให้ motor protein
+56| F-actin หลายสายแตกเป็น monomer | α- และ β-tubulin ต่อกันเป็นสาย | G-actin หลายหน่วยต่อกันเป็นท่อ
+57| Microfilament | Microtubule | Thick filament
+58| เป็นจุดเริ่มสร้าง microfilament ของ cilium | เป็น motor protein ที่ทำให้ cilium โบก | เป็นแกน 9+2 ที่อยู่ภายใน cilium
+59| Astral microtubules | Polar microtubules | Axonemal microtubules
+60| การหดตัวของ actin ขณะแบ่ง cytoplasm | การจำลอง DNA ก่อนแบ่ง cell | การคลุกเคล้า lipid ใน smooth ER
+55e| Cytoskeleton คงรูปร่าง เคลื่อนย้าย organelle และแยก chromosome · การสร้าง ATP เป็นหน้าที่ของ mitochondria
+33e| Cell membrane เป็นรอยต่อ ควบคุมสารเข้าออก และมี receptor · การดัดแปลงและบรรจุ protein ส่งออกเป็นหน้าที่ของ Golgi
+@c03
+0| C₆H₁₂O₆ | K⁺ | Glucose-6-phosphate
+2| Passive แต่จำเพาะ (specific) | Passive และมีการอิ่มตัว (saturation) | ไม่จำเพาะ แต่ใช้ ATP โดยตรง
+4| ความหนาของ membrane เพิ่มขึ้น | Concentration gradient ลดลง | Viscosity ของตัวกลางลดลง
+5| CO₂, O₂, steroid | Ethanol, urea, H₂O | Steroid, N₂, ethanol
+7| จาก A ไป B | จาก B ไป A แล้วหยุดเมื่อปริมาตรเท่ากัน | สองทางเท่ากันจึงไม่มี net flux
+8| Urea ผ่าน membrane ไม่ได้ | Urea แตกตัวเป็น 2 particle | Urea มีประจุจึงถูกผลักออก
+9| cell บวมเล็กน้อย | cell เหี่ยวเล็กน้อย | cell บวมจนแตก
+10| cell บวมแต่ไม่แตก | cell ไม่เปลี่ยนแปลง | cell แตก (lysed)
+11| Equilibrium potential | Diffusion coefficient | Tonicity ของสารละลาย
+12| ไม่ใช้ ATP | ไปตาม concentration gradient | หยุดเมื่อถึงสมดุล
+13| Voltage-gated channel | Mechanical-gated channel | Phosphorylation-gated channel
+14| Channel | Pore | Gap junction
+15| Antiport | Uniport | Primary pump
+16| Channel > Pore > Carrier | Pore > Carrier > Channel | Channel > Carrier > Pore
+17| 2 Na⁺ ออก แลก 3 K⁺ เข้า | 3 Na⁺ เข้า แลก 2 K⁺ ออก | 3 Na⁺ ออก แลก 3 K⁺ เข้า
+18| K⁺ นอก cell = 0 | Na⁺ ใน cell = 0 | ได้รับ digitalis |= Na⁺ ใน cell เพิ่มขึ้น
+19| Primary active และ secondary active | Secondary active และ facilitated diffusion | Facilitated diffusion และ primary active
+20| 10% | 25% | 60%
+21| มีการสร้าง vesicle และไม่ต้องใช้พลังงาน | มีการดื่มของเหลวนอก cell เข้าเป็น vesicle เล็ก | มี clathrin-coated pit และจำเพาะผ่าน receptor
+22| Clathrin และ adaptin | SNAREs และ caveolin | Clathrin และ dynamin
+23| Apical membrane | ทั้ง apical และ basolateral เท่ากัน | Brush border membrane
+24| Transcellular ผ่าน tight junction และ paracellular ผ่าน aquaporins | Transcellular ผ่าน aquaporins และ paracellular ผ่าน gap junction | Transcellular ผ่าน Na⁺/K⁺ pump และ paracellular ผ่าน tight junction
+25| concentration ของ substrate ที่ให้ความเร็วเท่ากับ Vmax | ความเร็วของการขนส่งเมื่อ substrate เท่ากับ ½ Vmax | concentration ของ substrate ครึ่งหนึ่งของจุดที่อิ่มตัว
+26| Transporter Y เพราะ affinity สูงกว่า | Transporter Y เพราะยังไม่อิ่มตัว | Transporter X เพราะ Vmax สูงกว่า
+27| เพิ่มจำนวน GLUT4 บนเยื่อหุ้ม ทำให้ Km ลด | เพิ่ม affinity ของ GLUT4 ทำให้ Km ลด | เพิ่มความเร็วต่อ GLUT4 หนึ่งตัว ทำให้ Vmax เพิ่ม
+28| เป็น competitive antagonist ที่จับตำแหน่งเดียวกับ substrate | เป็น non-competitive antagonist ที่แก้ได้ด้วยการเพิ่ม substrate | เป็น competitive antagonist ที่จับคนละตำแหน่งกับ substrate
+29| ~45 µM | ~180 µM | ~900 µM
+30| GLUT1 | GLUT2 | GLUT4
+31| GLUT1 | GLUT3 | GLUT4
+32| A เป็น hyperosmotic ต่อ B และน้ำเคลื่อนจาก A ไป B | A เป็น hypoosmotic ต่อ B และน้ำเคลื่อนจาก B ไป A | A เป็น hypoosmotic ต่อ B และน้ำเคลื่อนจาก A ไป B
+35| Isoosmotic และ isotonic cell คงเดิม | Isoosmotic แต่ hypertonic cell เหี่ยว | Hypoosmotic และ hypotonic cell บวม
+36| Osmolarity นับเฉพาะ solute ที่ผ่าน membrane ไม่ได้ | Tonicity นับ solute ทุกตัวที่ละลายอยู่ | Tonicity นับเฉพาะ solute ที่ผ่าน membrane ได้
+37| เหมือนได้ isotonic saline น้ำอยู่ใน ECF | เหมือนได้น้ำเปล่า น้ำออกจาก cell | เหมือนได้ hypertonic น้ำออกจาก cell
+38| ตัวกลางมีความหนืดลดลง | membrane บางลง | molecule มีรัศมีเล็กลง
+39| ส่วน concentration และส่วนความดัน | ส่วนไฟฟ้าและส่วน osmolarity | ส่วนไฟฟ้าและส่วน ATP
+40| เป็นเส้นโค้ง อิ่มตัวที่ Vmax | เป็นเส้นตรง แล้วหักคงที่ | เป็นเส้นโค้งรูปตัว S
+41| Nicotinic Na⁺ channel ที่ muscle | IP₃-gated Ca²⁺ channel บน ER | Voltage-gated Na⁺ channel ที่ axon
+42| Phosphatase เติม phosphate ให้ channel เปิดหรือปิด | Kinase ตัด phosphate ให้ channel เปิดหรือปิด | ATP จับ channel แล้วทำให้เปลี่ยนรูปโดยไม่ใช้ kinase
+43| Pore เปิดปิดเป็นช่วง carrier เปิดต่อเนื่องสองด้าน | Pore ต้องจับสารแล้วเปลี่ยนรูป carrier เปิดต่อเนื่อง | Pore ขนส่งช้ากว่า carrier เพราะไม่จับกับสาร
+44| Uniporter และ symporter | Antiporter และ uniporter | Primary pump และ symporter
+45| Lipid raft ที่มี cholesterol และ clathrin | Coated pit ที่มี clathrin และ adaptin | Coated pit ที่มี clathrin และ caveolin
+46| Desmosome | Tight junction | Adherens junction
+48| Inhibitor จับ transporter ได้ไม่ดี | Inhibitor มี Vmax สูงขึ้น | Transporter จับ substrate ได้ดี
+49| 45 µM | 180 µM | 900 µM
+50| เพิ่ม concentration ของ inhibitor | ลด concentration ของ substrate | เพิ่ม affinity ของ inhibitor
+@c04
+0| Paracrine | Neurocrine | Autocrine
+1| Tight junction | Desmosome | Synaptic cleft
+2| จับ receptor ได้แต่ไม่ทำให้เกิดผล และเป็น endogenous เท่านั้น | จับ receptor แล้วเกิดผลเหมือน agonist แต่เป็น exogenous เท่านั้น | ไม่จับ receptor แต่ลดผลของ agonist และเป็น exogenous เท่านั้น
+3| Cyclic GMP | Inositol triphosphate | Diacylglycerol
+4| cAMP กระตุ้นการสลาย glycogen | ACh กระตุ้นการเปิด ion channel | Ca²⁺ กระตุ้นการหลั่ง neurotransmitter
+5| α:β:γ:δ = 1:2:1:1 | α:β:γ:δ = 2:2:1:1 | α:β:γ:δ = 1:1:1:2
+6| มี 7 transmembrane domains และจับ G protein ด้านนอก cell | มี 5 transmembrane domains และจับ G protein ด้านใน cell | มี 7 transmembrane domains และมีฤทธิ์ tyrosine kinase ด้านใน
+7| GTP หลุดออกและ GDP เข้ามาจับแทน | GDP ถูกเติม phosphate กลายเป็น GTP | GTP ถูกตัดเป็น GDP แล้วรวมกับ βγ
+8| GTPase activity ใน Gβγ เปลี่ยน GTP เป็น GDP | GEF ทำให้ Gα ปล่อย GDP แล้วจับ GTP | Phosphodiesterase เปลี่ยน GTP เป็น GMP
+9| กระตุ้น phospholipase C ให้ตัด PIP₂ | ทำให้ IP₃ และ DAG เพิ่มขึ้น | ทำให้ Ca²⁺ ถูกปล่อยจาก ER |= กระตุ้น adenylyl cyclase ให้สร้าง cAMP
+10| Gαs | Gαq | Gαo
+11| cAMP ที่เพิ่มขึ้น | cAMP ที่ลดลง | cGMP ที่เพิ่มขึ้น
+12| cAMP ลดลง | ATP เพิ่มขึ้น | 5′-AMP เพิ่มขึ้น
+13| กระตุ้น PDE ทำให้ cAMP สูงขึ้น bronchi ขยาย | ยับยั้ง PDE ทำให้ cAMP ลดลง bronchi ขยาย | กระตุ้น β₂ receptor ทำให้ cAMP สูงขึ้น bronchi ขยาย
+14| Protein kinase C | Protein kinase G | CaM kinase
+15| เติม phosphate ให้ target protein | ตัด phosphate ออกจาก cAMP | ย้าย phosphate จาก ATP ไป target protein
+16| Protein kinase A | Protein kinase G | CaM kinase
+17| Ca²⁺ pump บน ER และ Ca²⁺ pump บน plasma membrane | Na⁺/Ca²⁺ exchanger บน plasma membrane และ Ca²⁺ pump บน ER | Ca²⁺ pump บน plasma membrane และการเก็บใน mitochondria
+18| Calmodulin | Troponin T | Tropomyosin
+19| Gαt กระตุ้น PDE → cGMP ลด → channel เปิด → depolarization | Gαt ยับยั้ง PDE → cGMP เพิ่ม → channel เปิด → depolarization | Gαt กระตุ้น AC → cAMP เพิ่ม → channel ปิด → hyperpolarization
+20| Gαolf → AC → cAMP เปิด cation channel ให้ K⁺ ออก | Gαolf → PDE → cGMP ลด cation channel ปิด | Gαolf → PLC → IP₃ เปิด cation channel ให้ Na⁺ เข้า
+21| Tyrosine kinase-associated receptor | G protein-coupled receptor | Receptor serine/threonine kinase
+22| Autotransphosphorylation แล้ว receptor dimerization | Grb2 จับ phosphotyrosine แล้ว SOS กระตุ้น Ras | Receptor dimerization แล้ว JAK phosphorylate receptor
+23| JAK-STAT cascade | Phospholipase C | Protein kinase A
+24| เป็น GAP ให้ Ras สลาย GTP เป็น GDP | เป็น adaptor ที่จับ phosphotyrosine | เป็น GEF ให้ Ras ปล่อย GTP และจับ GDP
+25| STAT | Grb2 | Receptor เอง
+26| กระตุ้น receptor guanylyl cyclase ทำให้ cGMP เพิ่มขึ้น | กระตุ้น soluble guanylyl cyclase ทำให้ cGMP ลดลง | ยับยั้ง phosphodiesterase ทำให้ cGMP เพิ่มขึ้น
+27| Vasodilation และลดการขับ Na⁺ และน้ำทาง kidney | Vasoconstriction และเพิ่มการขับ Na⁺ และน้ำทาง kidney | Vasoconstriction และลดการขับ Na⁺ และน้ำทาง kidney
+28| เป็น transcription factor และทำงานเป็น tetramer | เป็น tyrosine kinase และทำงานเป็น dimer | เป็น second messenger และทำงานใน nucleus
+29| จับกับ inhibitory protein และถูกปล่อยเมื่อถูก phosphorylate | จับกับ RXR บน DNA และทำงานเมื่อ ligand จับ | จับกับ DNA แบบ homodimer รอ ligand มาจับ
+30| Glucocorticoid receptor (GR) | Mineralocorticoid receptor (MR) | Androgen receptor (AR)
+31| Autocrine | Endocrine | Contact dependent
+32| Paracrine | Neurocrine | Contact dependent
+33| Specificity, competition, diffusion | Specificity, irreversibility, saturation | Competition, saturation, transcription
+35| Exogenous agonist | Endogenous antagonist | Endogenous agonist |= Exogenous antagonist
+36| G protein-coupled receptor | Receptor tyrosine kinase | Receptor guanylyl cyclase
+37| Ligand → receptor → enzyme → G protein → second messenger | Ligand → G protein → receptor → enzyme → second messenger | Ligand → receptor → G protein → second messenger → enzyme
+38| Ligand จับด้านในแล้ว channel เปิดทันที | Ligand จับแล้วใช้ G protein เปิด channel | Ligand จับแล้วใช้ second messenger เปิด channel
+39| Glutamate และ GABA | Glycine และ GABA | Glutamate และ Mg²⁺
+40| GABA-A receptor ซึ่งเป็น K⁺ channel | GABA-B receptor ซึ่งเป็น GPCR | Glycine receptor ซึ่งเป็น Cl⁻ channel
+41| α, β, δ | α, γ, δ | α, β, ε
+42| ค้างอยู่ในสภาพ inactive นานผิดปกติ | จับ GDP แน่นจนแลก GTP ไม่ได้ | แยกจาก βγ ไม่ได้แม้มี ligand
+43| Olfactory neuron ยับยั้ง adenylyl cyclase | Olfactory neuron กระตุ้น phospholipase C | Olfactory neuron กระตุ้น phosphodiesterase
+44| Adenylyl cyclase และการสร้าง cAMP | Phospholipase C และการปล่อย Ca²⁺ | Phosphodiesterase และการสลาย cGMP
+45| Family I = Gi, Golf | Family II = Gs, Go, Gt | Family III = Gt, Gq
+46| GTP | AMP | ADP
+47| PKA phosphorylate STAT ใน nucleus | PKC phosphorylate CREB ใน nucleus | cAMP จับ CREB โดยตรงใน nucleus
+48| TSH | ACTH | PTH
+49| เพิ่ม Na⁺ excretion | ลด water reabsorption | เพิ่ม glucose reabsorption
+50| IP₃ และ Ca²⁺ | DAG และ cAMP | IP₂ และ arachidonic acid
+51| จับ IP₃ receptor ที่ plasma membrane แล้วเปิด Ca²⁺ channel | จับ IP₃ receptor ที่ ER แล้วยับยั้ง Ca²⁺ pump | จับ calmodulin ที่ ER แล้วปล่อย Ca²⁺
+52| น้อยกว่า 10⁻³ M เทียบกับประมาณ 10⁻⁷ M | น้อยกว่า 10⁻⁵ M เทียบกับประมาณ 10⁻⁴ M | มากกว่า 10⁻³ M เทียบกับประมาณ 10⁻⁷ M
+53| กระตุ้นการหดตัวของ muscle | กระตุ้น exocytosis ของ vesicle | ควบคุมการเจริญของตัวอ่อน |= กระตุ้น GPCR จากด้านใน cell
+54| Ca²⁺-troponin C และ CaM kinase | Ca²⁺-calmodulin และ protein kinase A | Ca²⁺-DAG และ protein kinase C
+55| ดึง receptor เข้าไปเก็บใน cell | ลดจำนวน receptor บนผิว cell | สร้าง inhibitory protein ขวางสัญญาณ |= เพิ่มจำนวน receptor บนผิว cell
+56| Signal amplification ของ cAMP | Non-competitive antagonism ที่ β₂ | Up-regulation ของ GPCR
+57| Ligand มากแต่ให้ผลเท่าเดิมเพราะ receptor อิ่มตัว | Ligand น้อยแต่ receptor เพิ่มจำนวนเพื่อชดเชย | Ligand หลายชนิดให้ผลผ่าน second messenger เดียว
+58| Receptor guanylyl cyclase | Receptor serine/threonine kinase | Receptor tyrosine phosphatase |= Tyrosine kinase-associated receptor
+59| Receptor tyrosine kinase | Receptor serine/threonine kinase | Receptor tyrosine phosphatase
+60| สร้าง docking site ให้ G protein | ทำให้ receptor แยกเป็น monomer | สร้าง docking site ให้ ligand ตัวต่อไป
+61| รวมเป็น dimer แล้วจับ Ras กระตุ้น MAP kinase cascade | แยกเป็น monomer แล้วเข้า nucleus กระตุ้น transcription | รวมเป็น dimer แล้วกลับไป phosphorylate JAK
+62| Ras-MAP kinase | cGMP-PKG | Smad
+63| Glutamine โดย NO synthase | Citrulline โดย NO synthase | Arginine โดย guanylyl cyclase
+64| ให้ NO เพิ่ม cAMP ทำให้ blood vessel ขยาย | ให้ NO ลด cGMP ทำให้ blood vessel ขยาย | ให้ NO เพิ่ม Ca²⁺ ทำให้ blood vessel ขยาย
+65| Homodimer กับ VDR | Heterodimer กับ RAR | Monomer กับ hsp90
+66| Growth hormone | Epinephrine | Parathyroid hormone
+67| Nuclear receptor ที่ยังไม่รู้ว่า gene เป้าหมายคืออะไร | Nuclear receptor ที่จับ DNA แบบ monomer | Nuclear receptor ที่ทำงานได้โดยไม่ต้องจับ DNA
+68| ทำให้ phosphorylate protein เดิมผ่าน kinase | จับ membrane receptor ได้แน่นกว่า peptide hormone | ทำให้ second messenger สลายช้าลงใน cytosol
+@c05
+0| ภายใน cell เป็นบวกเมื่อเทียบกับภายนอก cell | ภายใน cell มีศักย์เท่ากับภายนอก cell | ภายใน cell เป็นลบเพราะ Na⁺ เข้า cell ขณะพัก
+1| ความต่าง concentration ของ permeant ion | Donnan equilibrium | Electrogenic pump |= Exocytosis ของ vesicle
+2| concentration ของ ion ทั้งสองฝั่งเท่ากัน จึงไม่มี net flux | ion เข้าและออกจนประจุสองฝั่งเท่ากัน จึงไม่มีศักย์ | Pump ขน ion สวนกับการรั่วพอดี จึงไม่มี net flux |= แรงจาก concentration เท่ากับแรงไฟฟ้า จึงไม่มี net flux
+4| −61.5 mV | +104.5 mV | −104.5 mV
+5| +18.5 mV | −37 mV | −61.5 mV
+7| concentration ของ ion | Permeability ของ ion | Faraday constant
+8| ลบมากขึ้น 61.5 mV | ลบน้อยลง 18.5 mV | ลบมากขึ้น 6.15 mV
+9| K⁺ | Cl⁻ | Na⁺ และ Cl⁻
+10| เข้า cell เพราะ Eₘ บวกกว่า E_K | ออกจาก cell เพราะ Eₘ ลบกว่า E_K | เข้า cell เพราะ Eₘ ลบกว่า E_K
+11| Eₘ ที่ผลรวมกระแสของทุก ion เป็นศูนย์ขณะพัก | Eₘ ที่ voltage-gated channel ของ ion นั้นเปิด | Eₘ สูงสุดที่ทำได้ขณะเกิด action potential
+13| ion ที่มี concentration gradient สูงที่สุด | ion ที่มี concentration ใน cell สูงที่สุด | ion ที่ Na⁺/K⁺ pump ขนส่งมากที่สุด
+14| ขณะพัก Na⁺/K⁺ pump ขน K⁺ เข้า cell มากที่สุด | ขณะพัก concentration ของ K⁺ สองฝั่งเท่ากัน | ขณะพัก membrane มี permeability ต่อ Na⁺ สูงที่สุด
+15| เกิด electrical gradient ด้านในเป็นบวก ต้านการไหลออกของ K⁺ | เกิด electrical gradient ด้านในเป็นลบ เร่งการไหลออกของ K⁺ | เกิด concentration gradient ใหม่ ดึง K⁺ กลับจนสองฝั่งเท่ากัน
+16| RMP เกิดจาก K⁺ และ Na⁺ และขณะพัก permeability ต่อ Cl⁻ น้อยมาก | RMP เกิดจาก Na⁺ และ Cl⁻ และขณะพัก permeability ต่อ K⁺ น้อยมาก | RMP เกิดจาก K⁺ และ Cl⁻ และขณะพัก permeability ต่อ Na⁺ สูงมาก
+17| Hyperpolarization (ลบมากขึ้น) | Repolarization (กลับสู่ค่าเดิม) | ไม่เปลี่ยน (gradient เท่าเดิม)
+18| ลบน้อยลง (depolarization) | ลบน้อยลง (hyperpolarization) | ลบมากขึ้น (depolarization)
+19| มี permeant ion เพียงชนิดเดียวใน 2 ด้านของ membrane | มี pump ขนส่ง ion ไปด้านใดด้านหนึ่งของ membrane | มี permeant ion เท่ากันทั้งสองด้านของ membrane
+20| Cl⁻ ใน cell มากกว่านอก cell | K⁺ ใน cell เท่ากับนอก cell | น้ำเคลื่อนออกจาก cell
+21| Concentration gradient ของ K⁺ | Osmotic gradient | Primary active transport
+22| 1.5 | 9 | 24
+23| Pump 2 Na⁺ ออก 3 K⁺ เข้า ทำให้ภายในเป็นลบ | Pump 3 Na⁺ เข้า 2 K⁺ ออก ทำให้ภายในเป็นบวก | Pump 3 Na⁺ ออก 2 K⁺ เข้า ทำให้ภายในเป็นบวก
+24| ค่อย ๆ hyperpolarize เพราะ K⁺ สะสมใน cell เพิ่มขึ้น | คงเดิม เพราะ RMP เกิดจากการแพร่ของ K⁺ อย่างเดียว | ค่อย ๆ hyperpolarize เพราะ Na⁺ ไม่ถูกปั๊มออก
+25| ศักย์ภายในลบน้อยลง เช่น −70 → −50 mV | ศักย์ภายในกลับทิศ เช่น −70 → +30 mV | ศักย์กลับสู่ RMP เช่น +30 → −70 mV |= ศักย์ภายในลบมากขึ้น เช่น −70 → −90 mV
+26| Na⁺ เข้า cell → hyperpolarization | Na⁺ ออกจาก cell → hyperpolarization | Na⁺ ออกจาก cell → depolarization
+27| Depolarization | Repolarization | Overshoot
+28| 25 °C | 20 °C | 0 °C
+29| ประจุบวกใน cell เพิ่มขึ้นสุทธิ 1 | ประจุบวกใน cell ลดลงสุทธิ 3 | ประจุบวกใน cell ลดลงสุทธิ 5
+30| Membrane fluidity | Membrane asymmetry | Free permeability
+31| Membrane potential ที่ ion นั้นเคลื่อนที่เข้า cell มากที่สุด | Membrane potential ที่ concentration ของ ion นั้นเท่ากันสองฝั่ง | Membrane potential ที่ channel ของ ion นั้นปิดทั้งหมด
+33| −61.5 mV | +61.5 mV | −104.5 mV
+34| ลบมากขึ้นประมาณ 18.5 mV | ลบน้อยลงประมาณ 61.5 mV | ลบมากขึ้นประมาณ 61.5 mV
+36| มี K⁺ รั่วเข้า cell เล็กน้อย | มี Na⁺ รั่วออกจาก cell เล็กน้อย | มี Ca²⁺ รั่วออกจาก cell เล็กน้อย
+37| RMP ลบมากขึ้น เกิด hyperpolarization | RMP ลบน้อยลง เกิด hyperpolarization | RMP ลบมากขึ้น เกิด depolarization
+@c06
+1| Dendrite | Cell body (soma) | Axon terminal
+2| Excitability | Refractoriness | Subnormal period
+3| เกิด accommodation จาก K⁺ channel inactivation | เกิด refractory period จาก Na⁺ channel ที่ยังเปิดอยู่ | เกิด hyperpolarization จาก Cl⁻ channel ที่เปิด
+4| Graded และมี summation | มี summation แต่ไม่มี threshold | ขนาดลดลงตามระยะทางที่นำไป
+5| ระยะเวลาตั้งแต่เริ่ม depolarization จนถึง overshoot | ระยะเวลาตั้งแต่เกิด AP จนกระตุ้นซ้ำได้อีกครั้ง | ระยะเวลาของตัวกระตุ้นที่สั้นที่สุดที่ทำให้เกิด AP
+6| 6 m/s | 0.06 m/s | 16.7 m/s
+7| เกิด AP ที่มีขนาดเล็กลง | เกิด AP ขนาดปกติแต่ช้าลง | ไม่เกิดการเปลี่ยนศักย์ใด ๆ
+8| nerve แต่ละเส้นในมัดมี AP ขนาดแปรตามตัวกระตุ้น | nerve แต่ละเส้นในมัดมี refractory period ไม่เท่ากัน | nerve แต่ละเส้นในมัดเกิด local response แทน AP
+10| ความแรงของตัวกระตุ้นที่ต่ำที่สุดที่ให้ amplitude สูงสุด | ระยะเวลาสั้นที่สุดที่กระตุ้นด้วยความแรง 2 เท่าแล้วเกิด AP | ระยะเวลาสั้นที่สุดที่กระตุ้นด้วยความแรงต่ำสุดแล้วเกิด AP
+11| ลดความแรง | คงความแรงเดิมไว้ | ลดแล้วเพิ่มความถี่
+12| Voltage-gated Na⁺ channel เปิด Na⁺ ออกจาก cell | Voltage-gated K⁺ channel เปิด K⁺ เข้า cell | Voltage-gated Ca²⁺ channel เปิด Ca²⁺ เข้า cell
+13| เปิดเร็วและปิดเร็ว ทำให้เกิด depolarization | เปิดช้าแต่ปิดเร็ว ทำให้เกิด overshoot | เปิดเร็วแต่ปิดช้า ทำให้เกิด accommodation
+14| Na⁺ channel ยังเปิดอยู่ ทำให้ Na⁺ เข้าต่อ | K⁺ channel ปิดเร็ว ทำให้ K⁺ ค้างใน cell | Cl⁻ channel ยังเปิดอยู่ ทำให้ Cl⁻ เข้าต่อ
+15| Voltage-gated Na⁺ channel เปิด K⁺ channel ปิด | Voltage-gated Na⁺ channel ปิด K⁺ channel เปิด | Voltage-gated Na⁺ channel ถูก inactivate
+16| K⁺ channel ที่ยังเปิดอยู่ | Na⁺ channel activation | Cl⁻ channel ที่เปิดค้าง
+17| เกิด AP ได้ถ้าใช้ suprathreshold stimuli | เกิด AP ได้แต่มีขนาดเล็กกว่าปกติ | เกิด AP ได้ง่ายกว่าปกติเพราะใกล้ threshold
+18| ทำให้ AP เคลื่อนได้สองทิศทางจากจุดกระตุ้น | ทำให้ AP รวมกันได้เมื่อกระตุ้นถี่ขึ้น | ทำให้ AP เคลื่อนเร็วขึ้นเมื่อ axon ยาวขึ้น
+19| Saltatory conduction | Action potential summation | Latent addition
+21| มี voltage-gated K⁺ channel อยู่หนาแน่นกว่า Na⁺ channel | มี membrane capacitance สูงกว่าส่วนที่มี myelin หุ้ม | มี Na⁺/K⁺ pump อยู่หนาแน่นแทน voltage-gated channel
+22| เพิ่ม membrane capacitance และลด membrane resistance | ลดทั้ง membrane capacitance และ membrane resistance | เพิ่มทั้ง membrane capacitance และ membrane resistance
+23| AP ลดลงตามระยะ แต่ local response มีขนาดเท่าเดิม | Local response และ AP ลดลงตามระยะเหมือนกัน | Local response และ AP มีขนาดเท่าเดิมทุกระยะ
+24| เส้นใยในมัดมี threshold ไม่เท่ากัน จึงเกิด AP ซ้ำหลายครั้ง | เส้นใยในมัดนำกระแสเร็วเท่ากัน แต่มี amplitude ไม่เท่ากัน | เส้นใยในมัดมี refractory period ยาว จึงเกิด AP สลับกัน
+26| Aδ fiber | Aβ fiber | B fiber
+28| Chromatolysis | Retrograde degeneration | Transneuronal degeneration
+29| การเปลี่ยนแปลงใน axon ส่วนปลายที่ myelin สลายตัว | การเปลี่ยนแปลงใน cell body ที่ Nissl body รวมตัวแน่น | การเปลี่ยนแปลงที่ปลาย axon ซึ่งงอก growth cone
+30| Kinesin | Myosin | Tubulin
+34| Monophasic action potential | Compound action potential | Local response ที่ลดตามระยะ
+35| Threshold stimuli | Supramaximal stimuli | Submaximal stimuli
+36| AP ของเส้นใยแต่ละเส้นใหญ่ขึ้น | AP ของเส้นใยแต่ละเส้นนานขึ้น | เส้นใยแต่ละเส้นนำกระแสเร็วขึ้น
+39| Negative feedback | Feedforward control | Tonic control
+40| Na⁺ ใน cell และ K⁺ นอก cell ต่ำ ยับยั้ง pump ไว้ | K⁺ ใน cell และ Na⁺ นอก cell สูง กระตุ้น pump ทำงาน | Na⁺ ใน cell และ K⁺ นอก cell สูง ยับยั้ง pump ไว้
+41| Na⁺ activation gate ปิด และ K⁺ เข้า cell | Na⁺ inactivation gate เปิด และ K⁺ ออกนอก cell | Na⁺ ออกนอก cell ผ่าน Na⁺ channel เดิม
+43| Somatic motor | Motor to muscle spindle | Postganglionic autonomic
+44| C นำความเจ็บแรก Aδ นำ pain ตามมา | Aβ นำความเจ็บแรก Aδ นำ pain ตามมา | Aδ นำความเจ็บแรก B นำ pain ตามมา
+45| Microglia | Schwann cell | Satellite cell
+46| Cell body ของ neuron เดิมที่ dorsal root ganglion | Schwann cell ที่เรียงตัวเป็นท่อนำทางให้ axon | Node of Ranvier ของ axon เส้นที่อยู่ข้างเคียงกัน
+@c07
+0| Synaptic cleft แคบแต่มี synaptic delay | มี gap junction และใช้ neurotransmitter | ไม่มี synaptic delay แต่ส่งได้ทางเดียว |= มี gap junction และไม่มี synaptic delay
+3| Ligand-gated Ca²⁺ channel | Voltage-gated K⁺ channel | Ligand-gated Na⁺ channel
+4| หลั่งเพิ่มขึ้น | หลั่งเท่าเดิม | หลั่งช้าลงแต่เท่าเดิม
+5| Synaptobrevin | Synaptophysin | Syntaxin
+6| Axon terminal แล้วเก็บใน vesicle | Axon terminal แล้วขนส่งไป cell body | Cell body แล้วแพร่ไปตาม axon
+7| Receptor กระตุ้น G protein แล้วจึงเปิด ion channel | Receptor กระตุ้น second messenger แล้วเปิด ion channel | Receptor ปิด ion channel ผ่าน protein kinase |= Receptor เป็น ion channel ที่เปิดเมื่อ NT จับ
+8| G protein ปิด K⁺ channel → depolarization | G protein เปิด Na⁺ channel → depolarization | G protein เปิด Ca²⁺ channel → hyperpolarization
+9| Evoked release ของ vesicle เมื่อ AP มาถึง | Spontaneous opening ของ Na⁺ channel แบบสุ่ม | Spontaneous release ของ Ca²⁺ จาก terminal
+10| ปริมาณ neurotransmitter ที่หลั่งต่อ 1 AP | จำนวน vesicle ที่หลั่งพร้อมกันต่อ 1 AP | ปริมาณ Ca²⁺ ที่ทำให้หลั่ง 1 vesicle
+11| EPSP (depolarization) | IPSP (depolarization) | EPSP (hyperpolarization)
+12| มีขนาดใหญ่พอ แต่ axon hillock ไม่มี Na⁺ channel | มีขนาดคงที่ แต่อยู่ในช่วง refractory period | มีขนาดเล็กเพราะเป็น hyperpolarization ที่ dendrite
+13| การรวม EPSP จากหลาย synapse ที่เกิดพร้อมกัน | การรวม EPSP กับ IPSP ที่เกิดในเวลาเดียวกัน | การรวม AP ที่เกิดซ้ำ ๆ จนมีขนาดใหญ่ขึ้น
+14| หักล้างกัน จึงไม่เกิด AP แม้ผลรวมถึง threshold | รวมกันเป็น EPSP ใหญ่ขึ้น จึงเกิด AP ง่ายขึ้น | แยกกันทำงาน แต่ละตัวต้องถึง threshold ของตัวเอง
+15| Dendritic spine | Cell body (soma) | Node of Ranvier แรก
+16| EPSP ที่ไปถึงเล็กกว่า เพราะนำได้ช้าและลดลงมาก | EPSP ที่ไปถึงใหญ่กว่า เพราะมี threshold ต่ำกว่า | EPSP ที่ไปถึงเท่ากัน เพราะเป็นแบบ all-or-none
+17| มี threshold แต่ไม่มี refractory period | ไม่มี threshold แต่มี refractory period | ไม่มี summation และไม่มี threshold
+18| Post-synaptic terminal ไม่มี ligand-gated Na⁺ channel | Post-synaptic terminal มี voltage-gated Na⁺ channel มาก | Post-synaptic terminal ไม่มี voltage-gated K⁺ channel
+19| 100–110 mV | 10–100 µV | 10–60 mV
+20| Pre-synaptic inhibition | Pre-synaptic facilitation | Spatial summation
+21| Axon terminal ที่ถูกยับยั้งหลั่ง NT ชนิดยับยั้งมากขึ้น | Post-synaptic neuron เกิด IPSP จาก Cl⁻ ที่ไหลเข้า | Post-synaptic neuron มี receptor ของ NT น้อยลง
+22| เปิด K⁺ channel ทำให้ Ca²⁺ เข้ามากและหลั่ง NT มาก | ปิด Cl⁻ channel ทำให้ Ca²⁺ เข้ามากและหลั่ง NT มาก | ปิด K⁺ channel ทำให้ Ca²⁺ เข้าน้อยและหลั่ง NT มาก
+23| Nicotinic receptor (N2) ซึ่งเป็น ligand-gated channel | Muscarinic receptor (M2) ซึ่งเป็น GPCR | Muscarinic receptor (M3) ซึ่งเป็น GPCR |= Nicotinic receptor (N1) ซึ่งเป็น ligand-gated channel
+24| มีชนิดยับยั้งด้วยและเกิด summation ได้ | มีเฉพาะชนิดกระตุ้นและเกิด summation ไม่ได้ | มีเฉพาะชนิดกระตุ้นและเป็น all-or-none
+25| Physostigmine | Botulinum toxin | Tetrodotoxin
+28| Antibody ต่อ nicotinic receptor ทำให้ receptor เพิ่มขึ้น | Antibody ต่อ voltage-gated Ca²⁺ channel ทำให้ ACh ลดลง | Antibody ต่อ acetylcholinesterase ทำให้ ACh ลดลง
+29| Lambert-Eaton syndrome | Botulism | Parkinson’s disease
+30| Antibody ต่อ nicotinic receptor ทำให้ ACh จับได้ลดลง | Antibody ต่อ voltage-gated Na⁺ channel ทำให้ AP ลดลง | Antibody ต่อ acetylcholinesterase ทำให้ ACh สลายลดลง
+31| ส่วนโป่งของปลายประสาท somatic ที่สัมผัส motor end plate | ส่วนยื่นคล้ายปุ่มของ dendrite ที่รับ NT จาก axon | ส่วนเว้าของ axon ที่ไม่มี myelin และมี Na⁺ channel
+32| Active zone | Synaptic bouton | Synaptic cleft
+33| Post-synaptic membrane ดึง NT เข้าเพื่อหยุดสัญญาณ | Pre-synaptic terminal หลั่ง NT ซ้ำเพื่อเสริมสัญญาณ | Synaptic cleft ย่อย NT ด้วย enzyme เพื่อหยุดสัญญาณ
+34| Ligand-gated channel | Tight junction | Desmosome
+36| Nerve terminal แล้วเก็บเข้า vesicle ในที่เดียวกัน | Nerve terminal แล้วขนผ่าน microtubule ไป cell body | Cell body แล้วขนผ่าน microfilament ไปปลาย dendrite
+38| EPSP จาก depolarization | IPSP จาก depolarization | EPSP จาก hyperpolarization
+39| Dendrite ใหญ่ทำให้ EPSP ถึง axon hillock น้อยกว่า | Dendrite เล็กทำให้ EPSP ถึง axon hillock เร็วกว่า | Dendrite เล็กทำให้ EPSP ถึง axon hillock มากกว่า
+40| Synaptic bouton | Postsynaptic density | Varicosity
+41| Block voltage-gated K⁺ channel | Block voltage-gated Ca²⁺ channel | Block nicotinic receptor
+42| กล้ามเนื้อต้นขา ทำให้ลุกยาก | กล้ามเนื้อหายใจ ทำให้หายใจลำบาก | กล้ามเนื้อมือ ทำให้กำของไม่แน่น |= กล้ามเนื้อใบหน้า ทำให้ ptosis และ diplopia
+@c08
+0| Cranial nerves 12 คู่ และ brainstem | Spinal nerves 31 คู่ และ spinal cord | Cranial nerves 10 คู่ และ spinal nerves 33 คู่ |= Cranial nerves 12 คู่ และ spinal nerves 31 คู่
+2| Endoneurium | Epineurium | Neurilemma
+3| Smooth ER | Golgi apparatus | Neurofilament
+4| Dura mater | Pia mater | Perineurium
+5| ระหว่าง dura กับ arachnoid mater | ระหว่าง arachnoid กับ pia mater | ระหว่าง dura mater กับกะโหลก
+7| Pons, midbrain และ medulla | Midbrain, cerebellum และ pons | Thalamus, pons และ medulla
+8| มิติสัมพันธ์ ดนตรี และศิลปะ | อารมณ์และการจดจำใบหน้า | จินตนาการและการรับรู้ภาพรวม
+11| Cortex บริเวณเดียวกันของ hemisphere ซ้ายกับขวา | Cortex กับ brainstem และ spinal cord | Cortex กับ thalamus และ basal ganglia
+14| 4 (precentral gyrus) | 6 (premotor cortex) | 5, 7 (superior parietal lobule) |= 3, 1, 2 (postcentral gyrus)
+15| ภาษาและการเข้าใจคำพูด | vision และการจดจำวัตถุ | hearing และ memory |= รับรสและรับรู้ภายในร่างกาย
+16| Putamen และ globus pallidus | Caudate nucleus และ globus pallidus | Putamen และ claustrum
+17| Alzheimer’s disease และ Parkinson’s disease | Cerebellar ataxia และ Huntington’s disease | Alzheimer’s disease และ cerebellar ataxia
+18| การสร้าง ACh ส่งไป cortex | ความจำผ่าน Papez circuit | ความหิวและความอิ่ม
+22| Pons | Medulla oblongata | Diencephalon
+23| Auditory reflex | Vestibular reflex | Gustatory relay
+24| Sensory decussation ใน medulla | Middle cerebellar peduncle ใน pons | Cerebral peduncle ใน midbrain
+26| Pons | Midbrain | Hypothalamus
+27| Basal ganglia | Substantia nigra | Thalamus
+28| แขนและมือ | คอและไหล่ | หน้าอกและหลัง
+30| Sympathetic ganglion | Parasympathetic ganglion | Autonomic ganglion
+32| Somatic และ autonomic | Sympathetic และ somatic | Sensory และ parasympathetic
+33| Bipolar neuron | Pseudo-unipolar neuron | Unipolar neuron
+35| Schwann cell | Astrocyte | Satellite cell
+37| แบ่งตัวไม่ได้ | ส่ง action potential ได้ | มีจำนวนน้อยกว่า neuron
+38| ระบาย CSF จาก 4th ventricle สู่ central canal | สร้าง CSF ร่วมกับ choroid plexus | ระบาย CSF เข้า inferior sagittal sinus
+41| Midbrain | Hindbrain | Telencephalon
+47| 22 | 4 | 41, 42
+48| 18 | 41 | 3, 1, 2
+49| Premotor cortex | Primary motor cortex | Insular cortex
+50| Caudate และ putamen | Caudate และ globus pallidus | Putamen และ claustrum
+52| Dopamine · Parkinson’s disease | Acetylcholine · Parkinson’s disease | Dopamine · Alzheimer’s disease
+53| ความหิวและความอิ่ม | Body temperature | การกระหายน้ำ
+54| การหลั่ง melatonin ผ่าน pineal | การนอนหลับผ่าน suprachiasmatic | ความอยากอาหารผ่าน arcuate
+55| จุดไขว้ของ oculomotor nerve หน้า midbrain | จุดไขว้ของ olfactory tract หน้า thalamus | จุดไขว้ของ optic radiation หลัง thalamus
+56| Proprioception | Fine touch และ vibration | Proprioception และ fine touch
+57| pain และ temperature | Proprioception และ temperature | hearing และ balance
+58| pain และ temperature | Proprioception และ pain | Crude touch และ temperature
+59| คุมการเคลื่อนไหวที่ตั้งใจทำผ่าน corticospinal tract | นำ proprioception ขึ้นไป thalamus และ cortex | คุมการเคลื่อนไหวละเอียดของนิ้วมือโดยตรง
+61| Midbrain กับ cerebellum | Medulla กับ cerebellum | Midbrain กับ thalamus
+62| ศูนย์ควบคุมการ vomiting | ศูนย์ควบคุม heart rate | ศูนย์ visual reflex
+66| ศูนย์ควบคุมจังหวะการหายใจ | จุดตรวจ osmolality ของเลือด | จุดสิ้นสุดของ fasciculus gracilis
+67| Anterior lobe | Posterior lobe | Cerebellar hemisphere
+69| Glutamate ไปยัง deep cerebellar nuclei | GABA ไปยัง motor cortex โดยตรง | Glutamate ไปยัง granule cell
+71| 31: C7, T12, L5, S5, Co2 | 31: C8, T12, L4, S5, Co2 | 33: C8, T12, L5, S5, Co3
+72| Filum terminale | Dorsal root ganglion | Lumbosacral enlargement
+73| Somatic motor neuron | Sensory relay neuron | Interneuron ของ reflex
+74| Motor ลงจาก brain | Pain และ temperature ขึ้น brain | Autonomic ลงไปอวัยวะ
+76| Myotome | Fascicle | Plexus
+77| III, V, IX, X | III, VII, X, XII | V, VII, IX, X
+78| CN I, II, VII | CN I, V, VIII | CN II, VIII, IX
+@c09
+0| 15% | 40% | 10%
+1| ขนส่งโดย carrier ต้องอาศัย insulin และ glycogen สำรองน้อย | ขนส่งโดย carrier ไม่อาศัย insulin และ glycogen สำรองมาก | ขนส่งแบบ simple diffusion และ glycogen สำรองน้อย |= ขนส่งโดย carrier ไม่อาศัย insulin และ glycogen สำรองน้อย
+2| 30–60 วินาที | 10–15 นาที | 20–30 นาที
+3| Subclavian artery | Basilar artery | External carotid artery
+4| Middle cerebral artery | Anterior cerebral artery | Anterior inferior cerebellar artery
+5| Occipital lobe, midbrain และ choroid plexus | ด้าน medial ของ frontal และ parietal lobe | Occipital, temporal lobe และ thalamus |= Frontal, temporal, parietal lobe ด้านข้าง
+6| Basilar artery ที่ระดับ midbrain | Posterior cerebral ที่ระดับ pons | Anterior spinal ที่ระดับ medulla
+8| แยกเลือดซ้ายกับขวาไม่ให้ปนกันเมื่อบางเส้นอุดตัน | เพิ่มแรงดันเลือดให้ brain ทนต่อการอุดตันได้ | ระบายเลือดดำออกทางอื่นเมื่อ sinus อุดตัน |= เป็นทางอ้อมให้เลือดไปเลี้ยง brain เมื่อบางเส้นอุดตัน
+9| Subdural hematoma | Subarachnoid hemorrhage | Intracerebral hemorrhage
+10| ขนาดเล็ก มี anastomosis มาก เลี้ยง brain ด้านใน | ขนาดใหญ่ เป็น end arteries เลี้ยง brain ด้านนอก | ขนาดเล็ก เป็น end arteries เลี้ยง cortex ด้านนอก
+11| มี valve และระบายเข้า dural venous sinus | ไม่มี valve และระบายเข้า external jugular vein | มี valve และระบายเข้า internal jugular vein |= ไม่มี valve และระบายเข้า dural venous sinus
+12| Sagittal sinus → confluence → sigmoid → transverse → IJV | Sagittal sinus → transverse → confluence → sigmoid → IJV | Sagittal sinus → sigmoid → confluence → transverse → IJV |= Sagittal sinus → confluence → transverse → sigmoid → IJV
+13| 40–120 mmHg | 80–220 mmHg | 60–120 mmHg
+14| CBF ลดลง เสี่ยง brain ขาดเลือดและหมดสติ | CBF คงที่ เพราะ blood vessel หดตัวชดเชยได้ | CBF เพิ่มขึ้น แต่ไม่เสี่ยง brain edema
+15| Vasoconstriction | ขนาดคงเดิม | ขยายแล้วหดสลับกัน
+16| Vasodilation → CBF เพิ่มขึ้น | Vasoconstriction → CBF เพิ่มขึ้น | Vasodilation → CBF ลดลง
+17| CBF เพิ่มขึ้น | CBF คงที่ | CBF ลดแล้วเพิ่มเกินเดิม
+18| ขยายตัวเล็กน้อยผ่าน β₂-receptor | หดตัวเล็กน้อยผ่าน M₃-receptor | หดตัวรุนแรงผ่าน α₁-receptor
+20| PCO₂ ต่ำและ vasoconstriction ใน brain | Osmolality ปกติและ MAP 100 mmHg | การใช้ glucose ของ brain ที่เพิ่มขึ้น
+21| Simple diffusion | Facilitated diffusion | Paracellular diffusion
+22| มีขนาดเล็กและมีประจุ ผ่านทาง tight junction | ละลายใน lipid แต่ต้องใช้ GLUT1 ช่วยขนส่ง | ละลายน้ำได้ดี ผ่านด้วย receptor-mediated transcytosis
+23| ไม่มี BBB blood vessel เป็น continuous capillary | มี BBB blood vessel เป็น fenestrated capillary | มี BBB หนากว่าส่วนอื่นเพราะติดกับ ventricle
+25| Cerebral aqueduct | Foramen of Magendie | Foramen of Luschka
+26| 3rd v. → foramen of Monro → 4th v. → foramen of Magendie → cisterna magna | 3rd v. → cerebral aqueduct → 4th v. → foramen of Monro → cisterna magna | 4th v. → cerebral aqueduct → 3rd v. → foramen of Magendie → cisterna magna
+27| การสร้าง CSF เป็น passive filtration ที่อาศัยความดันเลือด | การดูดกลับ CSF เป็น active process ที่อาศัย carbonic anhydrase | การสร้าง CSF เป็น active secretion ที่อาศัย acetylcholinesterase
+28| Hydrocephalus | Subdural hematoma | ภาวะปกติของ CSF
+29| มีเลือดคั่งในช่อง subarachnoid มากเกินไป | มี CSF ใน ventricle น้อยกว่าปกติ | มีน้ำคั่งใน brain cell จนบวม
+30| 2–5% | 8–10% | 25–30%
+31| 30–60 วินาที | 10–15 นาที | 20–30 นาที
+32| Superior sagittal sinus | Cavernous sinus | Sigmoid sinus
+34| Internal carotid artery | Posterior cerebral artery | Basilar artery
+35| 3 ปัจจัย | 4 ปัจจัย | 6 ปัจจัย
+37| Tight junction อย่างเดียว เป็น blood-brain barrier | Desmosome และ gap junction เป็น blood-brain barrier | Tight และ gap junction เป็นที่ดูด CSF กลับ
+39| Protein และ K⁺ ใน CSF สูงกว่า | Glucose และ Ca²⁺ ใน CSF สูงกว่า | Cl⁻ และ Mg²⁺ ใน CSF ต่ำกว่า
+40| ช่วยให้ brain ลอยตัวรับแรงกระแทก | กำจัด CO₂ และ lactate | ขนส่ง hormone เช่น leptin |= ให้ glycogen สำรองแก่ neuron
+41| ความดัน CSF ต่ำกว่าความดันใน venous sinus | Arachnoid villi ใช้ ATP ปั๊ม CSF เข้า sinus | Osmolarity ของ CSF ต่ำกว่าเลือดใน sinus มาก

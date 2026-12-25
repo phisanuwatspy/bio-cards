@@ -24,7 +24,7 @@ iframe{position:absolute;inset:0;width:100%;height:100%;border:0;background:var(
 iframe[hidden]{display:none}
 @media (max-width:460px){.seg button{padding:8px 9px;font-size:13px;gap:5px}.seg button svg{width:15px;height:15px}}
 </style>
-<link rel="stylesheet" href="skin-page-1.css?v=25120317">
+<link rel="stylesheet" href="skin-page-1.css?v=25121908">
 </head>
 <body>
 <div class="app">
@@ -42,10 +42,10 @@ const q=new URLSearchParams(location.search);
 const c=(q.get("c")||"s01").toLowerCase(),lec=+(q.get("lec")||c.slice(1));
 document.documentElement.style.setProperty("--a",PAL[c]||"#2B5A9A");
 const ls={get(k){try{return localStorage.getItem(k)}catch(e){return null}},set(k,v){try{localStorage.setItem(k,v)}catch(e){}}};
-const SRC={tpat:"map/p"+lec+".html?v=2",mind:"mind.html?v=25120317&c="+c,cog:"cog.html?v=25120317&c="+c};
+const SRC={tpat:"map/p"+lec+".html?v=2",mind:"mind.html?v=25121908&c="+c,cog:"cog.html?v=25121908&c="+c};
 const frames={},stage=document.getElementById("stage"),btns=[...document.querySelectorAll(".seg button")];
-let sub=q.get("s")||ls.get("ap-map-sub")||"tpat";if(!SRC[sub])sub="tpat";
-function show(s){sub=s;ls.set("ap-map-sub",s);
+let sub=q.get("s")||ls.get("bc-map-sub")||"tpat";if(!SRC[sub])sub="tpat";
+function show(s){sub=s;ls.set("bc-map-sub",s);
   btns.forEach(b=>b.setAttribute("aria-selected",String(b.dataset.s===s)));
   if(!frames[s]){const f=document.createElement("iframe");f.title={tpat:"แผนที่ TPAT1",mind:"Mind map",cog:"Cognitive map"}[s];f.src=SRC[s];stage.appendChild(f);frames[s]=f;}
   Object.entries(frames).forEach(([k,f])=>f.hidden=k!==s);

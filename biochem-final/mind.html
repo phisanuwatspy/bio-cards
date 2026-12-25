@@ -52,7 +52,7 @@ svg{display:block;margin:auto}
   .panel{left:10px;right:10px;width:auto;bottom:10px;max-height:52vh}
 }
 </style>
-<link rel="stylesheet" href="skin-page-1.css?v=25120317">
+<link rel="stylesheet" href="skin-page-1.css?v=25121908">
 </head>
 <body>
 <div class="app">
@@ -89,7 +89,7 @@ const svg=$("svg"),wrap=$("wrap"),panel=$("panel"),pb=$("pb");
 const NS="http://www.w3.org/2000/svg";
 const esc=s=>String(s).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"})[c]);
 const store={get(k){try{return localStorage.getItem("bf-"+k)}catch(e){return null}},set(k,v){try{localStorage.setItem("bf-"+k,v)}catch(e){}}};
-let blankMM=false,revealed=new Set();let showNote=store.get("mm-note")==="1",zoom=1,fitZoom=1,userZoomed=false;
+let blankMM=store.get("bf-mm-blank")!=="0",revealed=new Set();let showNote=store.get("mm-note")==="1",zoom=1,fitZoom=1,userZoomed=false;
 let collapsed=new Set();let LESSONS=null;
 const ctx=document.createElement("canvas").getContext("2d");
 function tw(t,size,weight){ctx.font=(weight||500)+" "+size+"px "+getComputedStyle(document.body).fontFamily;return ctx.measureText(t).width;}
@@ -228,10 +228,12 @@ function paint(){
   $("ttl").textContent=view==="all"?"Biochem Final 6–14":ch[2];
   document.documentElement.style.setProperty("--a",view==="all"?"#1F6F6B":ch[3]);
   if($("hint"))$("hint").textContent=view==="all"?"แตะชื่อบทเพื่อดูหัวข้อ · แตะวงกลมเพื่อกาง/หุบ":"แตะกิ่งเพื่อกาง/หุบ · แตะคำเพื่อดูคำอธิบาย";
+  paintBlank();
 }
 $("vCh").onclick=()=>{if(view==="ch")return;view="ch";collapsed=narrow()?new Set(MM[chId].b.map((x,i)=>chId+"-"+i)):new Set();userZoomed=false;panel.hidden=true;paint();render();requestAnimationFrame(centerRoot);};
 $("vAll").onclick=()=>{if(view==="all")return;view="all";collapsed=new Set(CHS.map(c=>c[0]));userZoomed=false;panel.hidden=true;paint();render();requestAnimationFrame(centerRoot);};
-$("bBlank").onclick=()=>{blankMM=!blankMM;revealed=new Set();panel.hidden=true;$("bBlank").setAttribute("aria-pressed",String(blankMM));$("bBlank").textContent=blankMM?"เลิก Blank-Sheet":"Blank-Sheet";if($("hint"))$("hint").textContent=blankMM?"นึกคำของแต่ละกิ่งก่อน แล้วแตะ ? เพื่อเปิด":"";render();};
+function paintBlank(){$("bBlank").setAttribute("aria-pressed",String(blankMM));$("bBlank").textContent=blankMM?"แสดงคำตอบทั้งหมด":"ซ่อนคำตอบ";if(blankMM&&$("hint"))$("hint").textContent="นึกใจความของแต่ละคำก่อน แล้วแตะเพื่อเปิด";}
+$("bBlank").onclick=()=>{blankMM=!blankMM;store.set("bf-mm-blank",blankMM?"1":"0");revealed=new Set();panel.hidden=true;paint();render();};
 $("bNote").onclick=()=>{showNote=!showNote;store.set("mm-note",showNote?"1":"0");paint();render();};
 $("bAll").onclick=()=>{const M=model();const anyClosed=M.b.some(b=>collapsed.has(b.id));collapsed=anyClosed?new Set():new Set(M.b.map(b=>b.id));$("bAll").textContent=anyClosed?"หุบทั้งหมด":"กางทั้งหมด";render();};
 $("bIn").onclick=()=>{zoom=Math.min(2,zoom*1.2);userZoomed=true;applyZoom();};

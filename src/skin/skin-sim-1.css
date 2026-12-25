@@ -6,3 +6,5 @@ html body .mis li,html body .reagent{border-radius:14px}
 html body .pill.ok{background:#1C7F46}
 html body .pill.bad{background:#B4322A}
 html body .pill.warn{background:#8F5A00}
+
+.hd .eb{color:color-mix(in srgb,var(--a) 88%,#000)}

@@ -1,0 +1,579 @@
+@bf06
+1| Base + pentose + sulfate | Base + hexose + phosphate | Pentose + phosphate + amino acid
+2| Nucleoside ไม่มีหมู่ pentose | Nucleoside ไม่มี nitrogen base | Nucleoside มีหมู่ phosphate เพิ่ม
+3| Adenine และ Cytosine | Guanine และ Thymine | Cytosine และ Uracil
+5| O. Avery | E. Chargaff | F. Griffith
+6| มีสมบัติเป็นเบสอ่อน | พบในนิวเคลียสและเป็นกลาง | มีหมู่ carboxyl เหมือนกรดอะมิโน
+7| 1–2 หมู่ | 2–4 หมู่ | 1–5 หมู่
+8| Phosphodiester bond | Phosphoester bond | N-glycosidic bond
+9| สารประกอบพลังงานต่ำ | สารสื่อสัญญาณลำดับที่สอง | สารตั้งต้นของฮอร์โมน
+10| Adenine + deoxyribose + phosphate 3 หมู่ | Adenine + ribose + phosphate 2 หมู่ | Adenosine + ribose + phosphate 3 หมู่
+11| Cytosine | Hypoxanthine | Xanthine
+12| 280 nm | 230 nm | 320 nm
+13| เป็นกรดอ่อน | เป็นกลาง | เป็นเบสแก่
+14| ตำแหน่ง RNA ภายในเซลล์ | ตำแหน่ง histone ภายในเซลล์ | ปริมาณ ribose ภายในเซลล์
+15| เขียว | น้ำเงิน | ส้มแดง
+17| เขียว | ม่วงแดง | เหลือง
+18| CuSO₄ ในสารละลายด่างที่อุณหภูมิสูง | FeCl₃ ในสารละลายด่างที่อุณหภูมิห้อง | Diphenylamine ในสารละลายกรดที่อุณหภูมิสูง
+19| น้ำเงิน | ม่วงแดง | เหลือง
+21| 1.9 | 12.4 | 7.4
+22| Diphenylamine reaction | Feulgen stain | Molisch reaction
+23| RNA | rRNA | ATP
+24| cADP | GTP | cCMP
+25| NAD⁺ และ Biotin | FAD และ PLP | TPP และ Lipoic acid
+26| ATP และ cAMP | GTP และ NAD⁺ | UDP และ CDP
+27| 5′-deoxyribonucleoside | 3′-ribonucleotide | 2′-ribonucleoside
+28| N-glycosidic linkage | Phosphoanhydride linkage | Hydrogen bond
+29| Phosphate | Pentose | Phosphodiester linkage
+30| 2′ และ 5′ | 1′ และ 3′ | 3′ และ 3′
+31| เกลียวคู่เวียนซ้าย | เกลียวเดี่ยวเวียนขวา | เกลียวคู่ไม่มีทิศทาง
+34| A + T = G + C | A + C = G + T ในสายเดี่ยว | A = G และ T = C
+36| 30% | 40% | 60%
+37| 18% | 36% | 41%
+38| 0.92 | 1.00 | 1.18
+39| Watson และ Crick | Meselson และ Stahl | Hershey และ Chase
+40| 1951 | 1949 | 1955
+43| 5′-CTGA-3′ | 3′-GACT-5′ | 3′-TCAG-5′
+44| Parallel | Complementary | Semiconservative
+45| Nitrogen base | Deoxyribose | หมู่ –OH ที่ 3′
+46| เพิ่มขึ้น | เท่าเดิม | เพิ่มขึ้นเฉพาะที่ GC สูง
+47| DNA ที่เคยดูดกลืนแสงได้มาก กลับดูดกลืนได้น้อยลง | DNA ที่ดูดกลืนแสง 260 nm เปลี่ยนไปดูดกลืน 280 nm | DNA ที่แยกสายแล้ว กลับมาจับคู่ได้มากขึ้น
+48| สารละลาย DNA ดูดกลืนแสงได้มากกว่าที่ควรจะเป็น | สารละลาย DNA ดูดกลืนแสงที่ความยาวคลื่นสั้นลง | สารละลาย DNA หนืดน้อยกว่าที่ควรจะเป็น
+49| ลดลง | เท่าเดิม | เพิ่มขึ้นแล้วกลับเท่าเดิม
+50| การตัดพันธะ phosphodiester ของ DNA | การจับคู่ของ DNA สองสายที่แยกกัน | การตัดเบสออกจากน้ำตาลของ DNA
+51| Denaturation (melting) | Hybridization (cleavage) | Supercoiling (packing)
+52| อุณหภูมิที่ DNA เริ่มแยกสาย | อุณหภูมิที่ DNA แยกสายหมด | อุณหภูมิที่ DNA จับคู่ได้เร็วที่สุด
+53| GC 45% | AT 45% | AT 60%
+54| สาย Y มี Tm สูงกว่าสาย X | Tm เท่ากัน เพราะ A = T ทั้งคู่ | สาย X มี GC ต่ำกว่าสาย Y
+55| สายเดี่ยว ไม่มีการจับคู่เบสภายในสาย | สายคู่แบบ antiparallel คล้าย DNA | สายคู่ บางชนิดแยกเป็นสายเดี่ยวเป็นช่วง
+56| mRNA | tRNA | snRNA
+57| mRNA | rRNA 16S | rRNA 18S
+58| 15% | 80% | 25%
+60| UAA | GUG | AGU
+61| UAA | UAG | UGA |= UGG
+62| Tryptophan | Isoleucine | Serine
+64| Double helix | L-shape | Hairpin
+65| 30S + 40S | 40S + 60S | 20S + 50S
+66| 30S + 50S | 40S + 50S | 30S + 60S
+67| S เป็นหน่วยมวล แต่โปรตีนบางส่วนหลุดตอนประกอบ | S เป็นหน่วยความยาว จึงซ้อนทับกันบางส่วน | S เป็นหน่วยประจุ จึงหักล้างกันตอนประกอบ
+68| P site | E site | Peptidyl site
+69| A site | P site | Aminoacyl site
+70| DNA พันรอบ rRNA | RNA พันรอบ histone | DNA จับกับ SSB
+71| ช่วงหนึ่งของ RNA ที่แปลเป็นโปรตีนและถูกสลายได้ | โปรตีนที่ DNA พันรอบและแสดงออกเป็นลักษณะ | เบส 3 ตัวของ DNA ที่กำหนดกรดอะมิโน 1 ตัว
+72| ด่างและความร้อน | กรดที่อุณหภูมิห้อง | เกลือเข้มข้นและความเย็น
+73| Levulinic acid | Glucose | Phenylhydrazone
+74| Thin Layer Chromatography | HPLC | Ion exchange chromatography |= SDS-PAGE
+75| 280 nm | 230 nm | 320 nm
+76| มีประจุบวกจาก –NH₂ | มีประจุลบจากเบส | มีประจุลบจาก –OH ของน้ำตาล
+77| ประจุสุทธิต่อมวล | สัดส่วน GC | ลำดับเบส
+78| 1,000–2,000 bp | > 2,000 bp | 500–1,000 bp
+79| Polyacrylamide gel | SDS-polyacrylamide gel | Paper chromatography
+80| ขั้วบวก | กลางเจล | ขั้วบวกถ้าชิ้นเล็ก
+81| 900 bp เคลื่อนที่ได้ไกลกว่า | เคลื่อนที่ได้เท่ากัน เพราะประจุต่อมวลเท่ากัน | 900 bp อยู่ใกล้ขั้วบวกกว่า
+82| หมู่ phosphate ในกรดนิวคลีอิกดูดกลืนแสงสูงสุดที่ความยาวคลื่นนี้ | น้ำตาลในกรดนิวคลีอิกดูดกลืนแสงสูงสุดที่ความยาวคลื่นนี้ | โปรตีนที่ปนอยู่ดูดกลืนแสงสูงสุดที่ความยาวคลื่นนี้
+83| Annealing ของ primer | Extension ของ DNA | Renaturation ของ DNA
+@bf07
+0| การถ่ายทอดข้อมูลพันธุกรรมจากโปรตีนไป RNA และ DNA | การถ่ายทอดข้อมูลพันธุกรรมจาก RNA ไป DNA และโปรตีน | การถ่ายทอดข้อมูลพันธุกรรมจาก DNA ไปโปรตีนโดยตรง
+2| Transcription | Replication | Transformation
+4| Coding DNA | Chimeric DNA | Satellite DNA
+5| Reverse transcriptase | RNA polymerase | Primase
+6| Bacteriophage | Adenovirus | Influenza virus
+7| DNA ลูกโมเลกุลหนึ่งเป็นสายเดิม 2 สาย อีกโมเลกุลเป็นสายใหม่ 2 สาย | DNA ลูกแต่ละโมเลกุลเป็นสายใหม่ทั้ง 2 สาย | DNA ลูกแต่ละสายมีช่วงเดิมและช่วงใหม่สลับกัน
+8| Hershey และ Chase | Jacob และ Monod | Watson และ Crick
+9| Zn²⁺ | Ca²⁺ | Mn²⁺
+10| dAMP, dTMP, dGMP, dCMP | ATP, UTP, GTP, CTP | dATP, dUTP, dGTP, dCTP
+11| 3′ → 5′ | 5′ → 3′ บน leading และ 3′ → 5′ บน lagging | ทิศเดียวกับ helicase
+12| 3′-α-P ของ dNTP กับ 5′-OH ของสายที่กำลังสร้าง | 5′-γ-P ของ dNTP กับ 3′-OH ของสายที่กำลังสร้าง | 5′-α-P ของ dNTP กับ 2′-OH ของสายที่กำลังสร้าง
+13| DNA polymerase I | DNA polymerase II | DNA polymerase IV
+14| DNA polymerase II | DNA polymerase III | DNA ligase
+15| ตัด RNA primer แล้วเติม DNA แทน | เชื่อมชิ้น DNA ที่ขาดออกจากกัน | ตัด DNA จากปลาย 5′ เพื่อซ่อมแซม
+16| Proofreading และตัดเบสผิด | เชื่อม nick และซ่อมแซม DNA | สร้าง RNA primer และต่อ DNA
+17| DnaB | DnaC | SSB
+18| คลาย supercoil ที่อยู่หน้า replication fork | ป้องกันสาย DNA เดี่ยวกลับมาจับคู่กัน | จับ oriC แล้วสร้าง RNA primer สายสั้น
+19| DNA topoisomerase I | DNA helicase | DNA ligase
+20| แยก DNA เกลียวคู่ออกเป็นสายเดี่ยว | คลาย supercoil ของ DNA สายคู่ | ป้องกัน DNA สายคู่แยกเป็นสายเดี่ยว
+21| 100–200 nucleotide | 1–3 nucleotide | 1,000–2,000 nucleotide
+22| Helicase | RNA replicase | DNA polymerase I
+23| Leading strand | Coding strand | Sense strand
+24| 10–60 nucleotide | 100–200 nucleotide | 10,000–20,000 nucleotide
+25| DNA polymerase I | DNA gyrase | Primase
+26| RNA primer ที่ไม่ถูกตัดออก | สายแม่แบบที่ไม่ถูกแยก | Supercoil ที่ไม่ถูกคลาย
+27| เมื่อ fork สองทางแยกออกจากกันบน DNA วงปิด | เมื่อ DNA polymerase พบลำดับ G–C สูง | เมื่อ ρ protein จับที่ปลายสาย DNA ใหม่
+28| α และ β | β และ γ | γ และ δ
+29| สร้าง DNA ใน mitochondria | สร้าง leading strand | สร้าง lagging strand
+30| ซ่อมแซม DNA ในนิวเคลียส | สร้าง leading strand ในนิวเคลียส | สร้าง RNA primer ในไมโทคอนเดรีย
+31| การแยก DNA สองสายที่ replication fork | การป้องกันสายเดี่ยวกลับมาจับคู่ | การต่อ Okazaki fragments เข้าด้วยกัน
+32| เกิด adenine dimer | เกิด guanine dimer | เกิด uracil dimer
+33| Purine ↔ pyrimidine หรือ pyrimidine ↔ purine | Purine → หายไป หรือ pyrimidine → หายไป | A ↔ T หรือ G ↔ C ตามคู่เบสที่จับกัน
+35| Transversion | Frameshift | Insertion
+36| Transition หรือ transversion | Nonsense หรือ missense | Inversion หรือ silent
+37| Codon กลายเป็น start codon ได้ polypeptide 2 สาย | Codon กลายเป็นของกรดอะมิโนอื่น polypeptide ยาวเท่าเดิม | Stop codon หายไป ได้ polypeptide ยาวขึ้น
+40| Semiconservative repair | Transition-excision repair | Okazaki-ligation repair
+41| dATP, dUTP, dGTP, dCTP | AMP, UMP, GMP, CMP | ATP, TTP, GTP, CTP
+42| ต้องใช้ RNA primer ในการเริ่มสร้าง | ต้องใช้ DNA primer ในการเริ่มสร้าง | ไม่ต้องใช้ DNA แม่แบบในการสร้าง
+43| Coding strand หรือ sense strand | Non-coding strand หรือ sense strand | Coding strand หรือ antisense strand
+44| สายแม่แบบ | cDNA ที่คู่กับ mRNA | Anticodon ของ tRNA
+45| 5′-UACGAU-3′ | 3′-AUGCUA-5′ | 5′-UAGCAU-3′
+46| α₂ββ′ω | α₂β₂γσ | αββ′ω₂ρ
+47| mRNA | tRNA | 5S rRNA
+48| mRNA และ rRNA 5S | tRNA และ mRNA | rRNA 18S และ 28S
+49| Goldberg-Hogness box | CAAT box | Shine-Dalgarno box
+50| Pribnow box | GC box | Shine-Dalgarno box
+51| 5′ → 3′ | 3′ → 5′ แล้วย้อนกลับ | ทิศเดียวกับ RNA ที่สร้าง
+52| Hairpin loop ที่มี A–T สูงตามด้วย G 4–8 ตัว | Hairpin loop ที่มี G–C สูงตามด้วย A 4–8 ตัว | Clover leaf ที่มี G–C สูงตามด้วย U 4–8 ตัว
+53| Translation | DNA replication | RNA replication
+54| A site | E site | Aminoacyl site
+55| ATP | UTP | CTP
+56| P site | E site | Peptidyl site
+58| E site | A site | Exit tunnel
+59| Elongation factors | Aminoacyl-tRNA | Initiation factors
+60| เติม H₂O ที่ amino end | เติม GTP ที่ carboxyl end | เติม –NH₂ ที่ carboxyl end
+62| Met-Lys-Pro | Tyr-Lys-Pro | Met-Phe-Ala
+63| 8 | 10 | 12
+64| 5′-CGU-3′ | 3′-GCA-5′ | 3′-CGT-5′
+65| ต่างกันที่จำนวนเบสใน codon | ต่างกันที่ลำดับ initiation และ elongation | ต่างกันที่ชนิดของพันธะ peptide |= เหมือนกันทั้งสองกลุ่ม
+67| ระดับการทำงานของเอนไซม์ | ระดับเซลล์และอวัยวะ | ระดับการดัดแปลงโปรตีน
+68| Inducible gene | Repressible gene | Structural gene
+69| Replication control และ transcriptional control | Induction control และ repression control | Translational control และ post-translational control
+70| RNA polymerase | Inducer | CAP-cAMP
+71| Repressor | Inducer | Ribosome
+72| Inducer | RNA polymerase | Co-repressor
+73| Catabolic operon ควบคุมแบบ repression | Anabolic operon ควบคุมแบบ induction | Anabolic operon ควบคุมแบบ repression
+74| Anabolic operon ควบคุมแบบ induction | Catabolic operon ควบคุมแบบ repression | Catabolic operon ควบคุมแบบ induction
+75| Galactoside permease | Galactoside transacetylase | α-galactosidase
+76| ตัด lactose ในเซลล์ | เปลี่ยน lactose เป็น allolactose | นำ glucose ออกจากเซลล์
+77| Galactose | CAP-cAMP | Glucose
+78| ปิด เพราะ co-repressor จับ repressor | ปิด เพราะ allolactose จับ operator | เปิด เพราะ CAP-cAMP จับ promoter
+79| Repressor หลุดจาก operator และ CAP-cAMP หลุดจาก promoter | Repressor จับ operator และ CAP-cAMP ช่วยที่ promoter | Repressor หลุดจาก promoter และ CAP-cAMP จับที่ operator
+80| cAMP ต่ำ CAP จับ promoter | cAMP สูง CAP หลุดจาก promoter | cAMP สูง CAP จับ promoter
+81| Glucose สูง → cAMP สูง → CAP จับ operator | Glucose ต่ำ → cAMP ต่ำ → CAP หลุดจาก promoter | Glucose สูง → allolactose ต่ำ → CAP หลุดจาก operator
+82| สร้างเอนไซม์ของ lac operon ไม่ได้แม้มี lactose | สร้างเอนไซม์ของ lac operon ได้เฉพาะเมื่อมี lactose | สร้างแต่ permease โดยไม่สร้าง β-galactosidase
+83| trpR, trpE, trpD, trpC, trpB | trpP, trpO, trpL, trpE, trpD | trpA, trpB, trpC, trpR, trpL
+84| Inducer จับ aporepressor | Co-repressor จับ operator โดยตรง | Co-activator จับ RNA polymerase
+85| เปิด เพราะ co-repressor จับ operator | ปิด เพราะ aporepressor จับ operator | ปิด เพราะ RNA polymerase จับ promoter ไม่ได้
+86| Premature termination จาก 1 hairpin | Transcription ต่อจนจบจาก 2 hairpins | Transcription ต่อจนจบจาก 1 hairpin
+87| Initiation ของ translation | Termination ของ translation | Elongation ของ transcription
+88| RNA replicase | RNA polymerase | DNA polymerase γ
+@bf08
+1| CO₂ ในบรรยากาศ | HCO₃⁻ ในน้ำ | สารอนินทรีย์
+2| Oxidation–reduction | สารอินทรีย์ | ความร้อน
+3| แสงอาทิตย์ | การตรึง CO₂ | ความร้อนจากสิ่งแวดล้อม
+8| รับพลังงานจากสิ่งแวดล้อม แต่ไม่แลกเปลี่ยนสารกับภายนอก | รับสารจากสิ่งแวดล้อม และเก็บของเสียไว้ใช้เป็นพลังงาน | สร้างสารและพลังงานเองในเซลล์ แล้วปล่อยของเสียออก
+9| ATP | Electrons | สารตั้งต้นสำหรับการสังเคราะห์ |= Coenzyme
+10| −3.3 kcal/mol | +7.3 kcal/mol | −12.0 kcal/mol
+11| Simple diffusion | Oxidation ของสารอาหาร | การแพร่ผ่าน channel
+12| Proton (H⁺) | Hydrogen atom | Superoxide ion |= Hydride ion (H⁻)
+13| NAD⁺ / NADPH | FMN / FADH₂ | ATP / ADP
+14| Flavin adenine dinucleotide | Pyridoxal phosphate | Thiamine monophosphate
+15| Acyl carrier | Electron carrier | One-carbon carrier
+16| FAD และ FMN | NAD⁺ และ FAD | NADP⁺ และ FMN
+17| NAD⁺ และ NADP⁺ | FAD และ NAD⁺ | FMN และ TPP
+18| Lipoamide | Biocytin | Tetrahydrofolate
+19| Carboxylase | Decarboxylase ที่ใช้ TPP | Acyltransferase
+21| CO₂ ให้ dehydrogenase | Acyl ให้ carboxylase | One carbon ให้ carboxylase
+22| Pyridoxal phosphate | Thiamine pyrophosphate | Methylcobalamin
+23| ADP | NAD⁺ | FADH₂
+24| สลายสารโมเลกุลใหญ่เป็นผลิตภัณฑ์สุดท้ายด้วย reduction | สังเคราะห์สารโมเลกุลใหญ่จากสารโมเลกุลเล็กด้วย reduction | สังเคราะห์สารโมเลกุลเล็กจากสารอนินทรีย์ด้วย oxidation
+25| ใช้พลังงาน | สะสมพลังงานในรูปสารโมเลกุลใหญ่ | ΔG รวมเป็นบวก
+26| ATP และ CO₂ | e⁻ และ O₂ | Glucose และ glycogen
+27| Building blocks → common degradation product | Common degradation product → end products | Building block molecules → large biomolecules
+28| Large biomolecules → building blocks | Common degradation product → simple end products | Common degradation product → building blocks
+29| Stage II | Stage III | Stage II และ III
+30| Amino acids, monosaccharides, fatty acids ที่ดูดซึมจากอาหาร | CO₂, H₂O และ NH₃ ที่เป็น end products | Glycogen, triacylglycerol และ protein ที่สะสมไว้
+31| ADP และ NAD⁺ | ATP และ NAD⁺ | ADP และ FADH₂
+32| Catabolism | Amphibolism | Isomerization
+33| หลายสิบปฏิกิริยาเป็นเส้นตรงแยกกัน เร่งด้วยเอนไซม์ | หลายร้อยปฏิกิริยาเป็นร่างแห เร่งด้วย coenzyme | หลายร้อยปฏิกิริยาแยกอิสระ เร่งด้วยฮอร์โมน
+34| Cyclic | Spiral | Branched
+35| มีการใช้ชุดเอนไซม์เดิมซ้ำ | ได้ผลิตภัณฑ์หลายชนิดจากสารเดียว | มีสารตั้งต้นหลายชนิดรวมเป็นหนึ่ง
+37| สร้างสารตัวกลางเดิมกลับคืนทุกรอบ | ผลิตภัณฑ์เป็น substrate ของขั้นถัดไป | ใช้เอนไซม์ต่างชุดกันในแต่ละรอบ
+38| β-oxidation และ urea cycle | FA synthesis และ glycolysis | Krebs cycle และ β-oxidation
+40| Spiral | Cyclic | Branched
+41| Phosphoryl group | Acyl group | Proton
+42| NAD⁺/NADH | NADP⁺/NADPH | FAD/FADH₂
+43| Phosphoryl transfer | Glycosyl transfer | Isomerization
+44| Group transfer | Ligation | Oxidation–reduction
+46| ตัดพันธะ C ด้วยการเติมน้ำแบบ hydrolysis | สร้างพันธะ C โดยใช้พลังงานจาก ATP | ย้ายหมู่ฟังก์ชันจากสารหนึ่งไปอีกสารหนึ่ง
+47| Ligation | Hydrolysis | Isomerization
+48| ขั้นที่เร็วที่สุดซึ่งกำหนดความเร็วของวิถี | ขั้นสุดท้ายซึ่งกำหนดปริมาณผลิตภัณฑ์ของวิถี | ขั้นที่ผันกลับได้ซึ่งกำหนดทิศทางของวิถี
+49| Substrate, hormone และ gene | Coenzyme, แสง และ pH | Enzyme, O₂ และ CO₂
+50| Phosphorylation และ dephosphorylation | Allosteric activation และ inhibition | Compartmentation และ multienzyme complex
+51| จุดสุดท้ายของวิถี | จุดกึ่งกลางของวิถี | จุดที่ผันกลับได้ของวิถี
+52| การเติม/ดึงหมู่ methyl ด้วย synthase/lyase | การเติม/ดึงหมู่ phosphoryl ด้วย isomerase/ligase | การจับ/ปล่อย effector ที่ allosteric site
+53| Protein kinase | Phosphorylase | Phosphotransferase
+54| ปริมาณของเอนไซม์ | กิจกรรมของเอนไซม์ | ความจำเพาะของเอนไซม์
+55| Feed forward inhibition | Feedback activation | Covalent modification
+56| Feedback activation | Feed forward inhibition | Induction
+57| Activator และ inhibitor ที่จับใน active site | Kinase และ phosphatase ที่เติม phosphate | Inducer และ repressor ที่จับบน DNA
+58| Universal electron carrier | Universal methyl donor | Universal acyl carrier
+59| ใช้พลังงานจาก ATP ขับปฏิกิริยาที่ ΔG เป็นลบ | ใช้ปฏิกิริยาที่ ΔG เป็นบวกเพื่อสร้าง ATP | รวมปฏิกิริยาที่ ΔG เป็นบวก 2 ปฏิกิริยาเข้าด้วยกัน
+60| +4.0 kcal/mol | −10.6 kcal/mol | −7.3 kcal/mol
+61| ต้องเติมพลังงาน (endergonic) | เกิดได้เองแต่ดูดพลังงาน (endergonic) | ต้องเติมพลังงาน (exergonic)
+62| > 1 | = 1 | เท่ากับ 0
+63| สมดุล Keq = 0 | สมดุล Keq > 1 | ไปข้างหน้า Keq = 1
+64| ΔG เป็นบวก ปฏิกิริยาย้อนกลับ | ΔG เป็นลบ ปฏิกิริยาย้อนกลับ | ΔG เป็นบวก ปฏิกิริยาไปข้างหน้า
+66| Photosynthesis | Glucose + Pi → G6P | Glycogen synthesis
+67| 2 โมเลกุล | 3 โมเลกุล | 4 โมเลกุล
+68| การสร้าง ATP จาก H⁺ gradient ผ่าน ATP synthase | การสร้าง ATP จาก NADH และ FADH₂ ผ่าน ETC | การสร้าง ATP จาก e⁻ ที่แสงกระตุ้นใน chloroplast
+69| NADH | Glucose-6-phosphate | Acetyl carnitine
+70| NADPH และ FAD | PEP และ 1,3-BPG | GTP และ creatine phosphate
+71| Cytoplasm | Chloroplast | Peroxisome
+72| Mitochondria | Peroxisome | Cytoplasm
+74| Substrate-level phosphorylation | Photophosphorylation | Lactic acid fermentation
+75| Oxidative phosphorylation | Photophosphorylation | Aerobic respiration
+76| Substrate-level phosphorylation ใน β-oxidation | Oxidative phosphorylation จาก NADH ของ glycolysis | Substrate-level phosphorylation ใน ETC
+77| Alanine aminotransferase | Acetyl CoA carboxylase | Succinate dehydrogenase
+78| Aminotransferase ที่ใช้ TPP | Carboxylase ที่ใช้ biotin | α-KG dehydrogenase ที่ใช้ TPP
+79| Allosteric control | Induction และ repression | Compartmentation
+80| Krebs cycle เป็น spiral ส่วน β-oxidation เป็น cyclic | Krebs cycle เป็น cyclic ส่วน β-oxidation เป็น linear | Krebs cycle เป็น linear ส่วน β-oxidation เป็น spiral
+@bf09
+1| ต่อมน้ำลายและกระเพาะอาหาร | ตับและตับอ่อน | กระเพาะอาหารและลำไส้เล็ก
+2| Glucose | Sucrose | Galactose
+4| Glucose และ glucose | Galactose และ fructose | Mannose และ glucose
+5| Maltase | α-Amylase | Trehalase
+6| Sucrase | Isomaltase | Trehalase
+7| Entner-Doudoroff pathway | Pentose phosphate pathway | Calvin-Benson pathway
+8| 2 pyruvate, 4 ATP, 2 NADH | 2 pyruvate, 2 ATP, 2 FADH₂ | 2 acetyl CoA, 2 ATP, 2 NADH
+11| 1,3-BPG และ 3-PG | PEP และ 2-PG | F1,6-BP และ G3P
+12| G3P และ 3-PG | DHAP และ PEP | 1,3-BPG และ DHAP
+14| ATP, citrate และ fructose-2,6-bisphosphate | ATP, alanine และ acetyl CoA | AMP, citrate และ glucose-6-phosphate
+15| AMP, ADP และ alanine | ATP, fructose-1,6-BP และ acetyl CoA | AMP, citrate และ glucose-6-P
+16| Allosteric inhibitor | Competitive inhibitor | Coenzyme
+17| Hexokinase, PFK, aldolase | PFK, enolase, pyruvate kinase | Hexokinase, G3P dehydrogenase, pyruvate kinase
+18| เร่งขึ้น เพราะ PFK ถูกกระตุ้น | ชะลอลง เพราะ aldolase ถูกยับยั้ง | เร่งขึ้น เพราะ pyruvate kinase ถูกกระตุ้น
+19| Fructose-1-phosphate | Fructose-1,6-bisphosphate | Fructose-2,6-bisphosphate
+20| UDP-glucose pyrophosphorylase | UDP-glucose dehydrogenase | Gal-1-P uridyl transferase
+21| Lactate | Acetaldehyde | Oxaloacetate
+23| Acetyl CoA + CO₂ + NAD⁺ + H₂O | Acetyl CoA + O₂ + NADH + H⁺ | Acetaldehyde + CO₂ + NADH + H⁺
+24| NAD⁺ + H⁺ | NADPH + H⁺ | FADH₂
+25| ออกกำลังกายเบาจนเซลล์มีออกซิเจนเพิ่ม | พักหลังออกกำลังกายจนเซลล์ได้ออกซิเจนคืน | อดอาหารจนกล้ามเนื้อใช้ fatty acid
+26| Pyruvate dehydrogenase แล้ว alcohol dehydrogenase | Pyruvate decarboxylase แล้ว lactate dehydrogenase | Alcohol dehydrogenase แล้ว pyruvate decarboxylase
+27| PLP | Biotin | NAD⁺
+28| Acetaldehyde + NADH | Acetyl CoA + CO₂ | Ethanol + CO₂
+29| สร้าง NADH กลับคืนให้ glycolysis ดำเนินต่อ | สร้าง ATP เพิ่มจาก pyruvate ที่เหลืออยู่ | สร้าง acetyl CoA ให้ Krebs cycle ดำเนินต่อ
+30| เบียร์และโยเกิร์ต | แหนมและไวน์ | ขนมปังและเบียร์
+31| CO₂ จาก lactic acid fermentation | Ethanol จาก alcohol fermentation | CO₂ จาก Krebs cycle
+32| Inner mitochondrial membrane | Intermembrane space | Cytosol
+35| 2 และ 1 | 1 และ 2 | 4 และ 2
+37| Fumarate → malate | Malate → oxaloacetate | Succinyl CoA → succinate
+38| Succinate → fumarate | α-Ketoglutarate → succinyl CoA | Malate → oxaloacetate
+39| Otto Meyerhof | Peter Mitchell | Carl Cori
+40| เยื่อหุ้มชั้นนอก | Intermembrane space | Matrix
+45| H₂O | Cytochrome c | CoQ
+46| Matrix | Cytosol | เยื่อหุ้มชั้นนอก
+47| ATP translocase | Cytochrome oxidase | Adenylate kinase
+49| NADH | NADPH | FMNH₂
+50| Cyanide และ citrate | Carbon monoxide และ malate | Lactate และ carbon dioxide
+51| CO ยับยั้ง glycolysis จึงสร้าง pyruvate ให้ Krebs cycle ไม่ได้ | CO เร่ง ETC จน NADH หมดและสร้าง ATP ต่อไม่ได้ | CO ยับยั้ง PDH จึงเปลี่ยน pyruvate เป็น acetyl CoA ไม่ได้
+52| 36 | 34 | 40
+57| Pyruvate oxidation 4 และ Krebs cycle 2 | Glycolysis 2 และ Krebs cycle 4 | Pyruvate oxidation 3 และ Krebs cycle 3
+58| 38 ATP เทียบกับ 4 ATP | 34 ATP เทียบกับ 2 ATP | 38 ATP เทียบกับ 6 ATP
+59| NADH และ ribose-5-phosphate | NADPH และ glucose-1-phosphate | ATP และ ribulose-5-phosphate
+60| สลาย fatty acid และ sterol | สร้าง ATP ผ่าน ETC | สลาย glucose เป็น pyruvate
+61| 6-Phosphogluconate dehydrogenase | Glucose-6-phosphatase | Phosphohexose isomerase
+62| 3C และใช้ TPP | 2C และใช้ PLP | 3C และใช้ biotin
+64| ระดับ NAD⁺ | ระดับ ATP | ระดับ AMP
+65| NADH | FADH₂ | Ribose-5-P
+66| การสร้าง glucose จาก glycogen ที่สะสมในตับ | การสร้าง glycogen จากสารที่ไม่ใช่คาร์โบไฮเดรต | การสร้าง pyruvate จาก glucose ในภาวะขาด O₂
+67| Lactate และ acetyl CoA | Alanine และ leucine | Acetyl CoA และ glycerol
+68| 2 NADH, 2 ATP, 2 GTP | 2 NADH, 6 ATP, 4 GTP | 2 FADH₂, 4 ATP, 2 GTP
+69| Glucose และ alanine | Glucose และ glutamine | Pyruvate และ lactate
+70| Pyruvate dehydrogenase | Pyruvate carboxylase | Alanine aminotransferase
+71| มี 1 ขั้นไม่ผันกลับ ต้อง bypass ด้วยเอนไซม์อื่น | มี 3 ขั้นไม่ผันกลับ แต่ใช้เอนไซม์เดิมทำงานย้อนได้ | ทุกขั้นผันกลับไม่ได้ จึงใช้เอนไซม์ต่างกันครบทุกขั้น
+72| Oxidative deamination | Decarboxylation | Hydrolysis
+73| สัตว์เลี้ยงลูกด้วยนม และนก | สัตว์เลื้อยคลาน และปลา | แมลง และสัตว์น้ำบางชนิด
+74| Peroxisome ของสัตว์ | Mitochondria | Chloroplast
+75| Oxaloacetate | Pyruvate | α-Ketoglutarate
+76| 680 nm | 650 nm | 730 nm
+77| PS II ได้ ATP | PS I ได้ NADPH | PS I และ PS II ได้ O₂ |= PS I ได้ ATP
+78| NADPH และ ATP แต่ไม่มี O₂ | ATP และ O₂ แต่ไม่มี NADPH | NADH, ATP และ CO₂
+79| PEP carboxylase | Transketolase | Carbonic anhydrase
+80| PEP | 3-PGA | Ribose-5-P
+81| 12 ATP และ 18 NADPH | 18 ATP และ 18 NADPH | 12 ATP และ 12 NADPH
+82| ข้าวและข้าวโพด | อ้อยและสับปะรด | ข้าวสาลีและถั่วเหลือง
+83| Rubisco เก็บเป็น malate ใน vacuole | PEP carboxylase เก็บเป็น starch ใน chloroplast | Rubisco เก็บเป็น PGA ใน chloroplast
+84| Rubisco จับ O₂ ทำให้ตรึง CO₂ และ glucose เพิ่มขึ้น | PEP carboxylase จับ O₂ ทำให้ตรึง CO₂ ลดลง | Rubisco จับ CO₂ มากเกิน ทำให้สร้าง O₂ ลดลง
+85| Non-reducing end ได้ glucose อิสระ | Reducing end ได้ glucose-1-phosphate | Reducing end ได้ glucose-6-phosphate
+86| 2 หน้าที่: transferase และ α1→4 glucosidase | 2 หน้าที่: phosphorylase และ α1→6 glucosidase | 1 หน้าที่: α1→6 glucosidase
+87| Glycogen synthase | UDP-glucose 4-epimerase | Phosphoglucomutase
+88| 2–3 หน่วย | 11–12 หน่วย | 24–30 หน่วย
+89| Galactokinase ที่ไต | UDP-glucose pyrophosphorylase | Fructose-1-P aldolase
+90| Galactonate | Sorbitol | UDP-galactose
+91| Sorbitol dehydrogenase | Galactokinase | Phosphofructokinase
+92| หลีกเลี่ยงผลไม้และให้ fructose-free formula | หลีกเลี่ยงโปรตีนและให้ phenylalanine-free formula | ให้นมแม่ต่อได้และเสริม lactase ก่อนมื้อนม
+@bf11
+0| ได้ ผ่าน lacteal โดยตรง | ได้ เมื่อรวมกับ bile salts | ไม่ได้ ต้องจับ albumin ก่อน
+1| Fatty acids + cholesterol | Acyl-CoA + glycerol | Fatty acids + glycerol-3-P
+2| ย่อยพันธะ ester ของ TAG ให้เป็น fatty acid | จับ lipase ให้เปลี่ยนจาก zymogen เป็นรูปว่องไว | พา fatty acid ผ่านเยื่อหุ้ม mitochondria
+3| Pentose phosphate pathway | Ketogenesis | β-oxidation
+4| Mitochondrial matrix | Intermembrane space | Peroxisome
+5| Acyl-CoA + GDP + Pi | Acyl-CoA + ADP + Pi | Acyl-AMP + CoA + Pi
+6| สร้าง TAG จาก fatty acid เพื่อเก็บใน lipoprotein | ย่อย cholesteryl ester ใน HDL ให้เป็น cholesterol | ย่อย phospholipid ของเยื่อหุ้มเซลล์ให้เป็น fatty acid
+7| Hepatocytes ในรูป cholesterol | Myocytes ในรูป acyl-carnitine | Adipocytes ในรูป free fatty acid
+8| Creatine | Coenzyme A | Acyl carrier protein
+9| Matrix เปลี่ยน acyl-carnitine เป็น acyl-CoA | ผิวนอกของเยื่อชั้นใน เปลี่ยน fatty acid เป็น acyl-CoA | ผิวในของเยื่อชั้นใน เปลี่ยน acyl-CoA เป็น acyl-carnitine
+10| ผิวนอกของเยื่อชั้นใน เปลี่ยน acyl-CoA เป็น acyl-carnitine | Matrix เปลี่ยน fatty acid อิสระเป็น acyl-CoA | Cytosol เปลี่ยน acyl-carnitine เป็น fatty acid
+11| Carnitine acyltransferase II | Acyl-CoA dehydrogenase | Acyl-CoA synthetase
+12| เพิ่มขึ้น เพราะ malonyl CoA กระตุ้น CAT I | ลดลง เพราะ malonyl CoA ยับยั้ง thiolase | เพิ่มขึ้น เพราะ malonyl CoA เป็น substrate
+13| Cytosol | Microsome | Golgi apparatus
+15| 3 | 5 | 6
+16| FADH₂ 1, NADPH 1, acetyl CoA 1 | FADH₂ 2, NADH 1, acetyl CoA 1 | FADH₂ 1, NADH 1, malonyl CoA 1
+17| 15 | 10 | 14
+20| 129 | 131 | 146
+21| 130 | 129 | 132
+33| NADH ลดลง 1 โมเลกุล | FADH₂ ลดลง 2 โมเลกุล | Acetyl CoA ลดลง 1 โมเลกุล
+34| Malonyl-CoA | Succinyl-CoA | Butyryl-CoA
+35| Fumarate | α-Ketoglutarate | Oxaloacetate
+36| Coenzyme Q | TPP | PLP
+37| พืชน้ำมัน เนยขาว และไข่แดง | ปลาน้ำจืด นมแม่ และน้ำมันหมู | ธัญพืช น้ำมันมะกอก และเนื้อไก่
+38| นำ FA เข้า mitochondria 2 โดย propionyl ไม่ใช้พลังงาน | นำ FA เข้า mitochondria 1 + succinyl → fumarate 1 | นำ FA เข้า mitochondria 1 + acetyl CoA → malonyl 1
+40| Microsome | Chloroplast | Mitochondria
+41| Isocitrate → α-KG + CO₂ | Isocitrate → malate + acetyl-CoA | Isocitrate → fumarate + glyoxylate
+42| Glyoxylate + succinyl-CoA → malate | OAA + acetyl-CoA → malate | Glyoxylate + acetyl-CoA → citrate
+43| Fumarate | Oxaloacetate | Isocitrate
+44| เปลี่ยนสาร 4C เป็น 2C เพื่อนำไปสร้างกรดไขมัน | เปลี่ยนสาร 2C เป็น CO₂ เพื่อให้ได้ ATP | เปลี่ยนสาร 2C เป็น ketone bodies เพื่อส่งออก
+45| Mitochondria | Peroxisome | Golgi apparatus
+46| Pyruvate | Acyl-carnitine | Oxaloacetate
+47| Acetyl CoA synthetase | Pyruvate carboxylase | Malonyl transacylase
+48| CO₂ และ GTP | HCO₃⁻ และ NADPH | HCO₃⁻ และ GTP
+49| CoA | Carnitine | Biotin
+50| Acetyl ACP + acetyl ACP → acetoacetyl ACP + H₂O | Malonyl ACP + malonyl ACP → acetoacetyl ACP + 2CO₂ | Acetyl CoA + malonyl CoA → butyryl ACP + CO₂
+51| Condensation → dehydration → reduction → reduction | Reduction → condensation → dehydration → reduction | Condensation → oxidation → hydration → oxidation
+52| 8 acetyl CoA, 14 ATP, 7 NADPH | 7 acetyl CoA, 8 ATP, 14 NADPH | 8 acetyl CoA, 8 ATP, 16 NADPH
+53| Thiolase | Transacylase | Dehydratase
+54| NADH/NAD⁺ | FADH₂/FAD | FMNH₂/FMN
+55| Separate enzymes | Membrane-bound enzymes | Single catalytic RNA
+56| Degradation ใช้ ACP ส่วน synthesis ใช้ CoA | Degradation ใช้ NADPH ส่วน synthesis ใช้ NAD⁺ | Degradation เกิดใน cytosol ส่วน synthesis เกิดใน mitochondria
+57| C18 (stearate) | C14 (myristate) | C20 (arachidate)
+58| Citrate | Acetyl CoA | ATP
+59| Glyoxysome | Cytosol | Lysosome
+60| O₂ และ FADH₂ | H₂O₂ และ NADPH | H₂O และ NAD⁺
+61| Oleic และ linoleic acid | Linolenic และ stearic acid | Palmitic และ oleic acid
+62| ไม่มี desaturase ที่สร้างพันธะคู่ที่ C-9 | ไม่มี elongase ที่ต่อสายเกิน C-16 | ไม่มี desaturase ที่ใช้ NADPH และ O₂
+63| Acetoacetate, acetyl CoA, acetone | β-Hydroxybutyrate, butyrate, acetone | Acetoacetate, HMG-CoA, mevalonate
+64| หลังกินคาร์โบไฮเดรตสูง | ได้รับ insulin | มี glycogen ในตับสูง
+65| HMG-CoA reductase | HMG-CoA lyase | Acetoacetyl-CoA thiolase
+66| การสร้าง purine | การสร้าง glycogen | การสร้าง phospholipid
+67| Dehydration | Reduction | Deamination
+68| NADPH | FADH₂ | FMNH₂
+69| ละลายน้ำง่ายและมีฤทธิ์เป็นด่าง | ให้พลังงานต่อกรัมน้อยกว่า glycogen | ระเหยง่ายและถูกขับทางลมหายใจ
+70| Acetoacetate | β-Hydroxybutyrate | Acetaldehyde
+71| Dihydroxyacetone | Glyceraldehyde-3-P | Phosphatidyl choline
+72| Glycerol-3-P → 1,2-DAG → phosphatidic acid → TAG | Phosphatidic acid → glycerol-3-P → 1,2-DAG → TAG | Glycerol-3-P → phosphatidic acid → TAG → 1,2-DAG
+73| Choline, glycine, serine, glucose | Ethanolamine, serine, sphingosine, ceramide | Choline, inositol, galactose, acetyl-CoA
+74| ATP, NADH, CO₂ และ HMG-CoA | GTP, NADPH, O₂ และ malonyl-CoA | ATP, FADH₂, O₂ และ succinyl-CoA
+75| Farnesyl pyrophosphate | Squalene | Geranyl pyrophosphate
+76| 27 | 25 | 35
+77| 2 ATP และ 3 NADPH | 3 ATP และ 3 NADPH | 2 ATP และ 2 NADPH
+78| Mevalonyl CoA | Malonyl CoA | Succinyl CoA
+79| Palmitoyl-CoA | Glucagon | Epinephrine
+80| Epinephrine และ insulin | Insulin และ glucagon | Insulin และ leptin
+81| เพิ่มขึ้น เพราะเสริมผลของ citrate ที่ acetyl-CoA carboxylase | ลดลง เพราะกระตุ้น citrate ให้จับ acetyl-CoA carboxylase | เพิ่มขึ้น เพราะเป็นสารตั้งต้นของ fatty acid synthase
+82| β-Glucosidase | Hexosaminidase A | α-Galactosidase
+83| Sphingomyelinase | Hexosaminidase A | β-Galactosidase
+84| ต้อกระจกและตัวเหลือง | ปัสสาวะดำและข้ออักเสบ | ผื่นผิวหนังและไตวาย
+@bf12
+0| เป็นหน่วยย่อยของโปรตีน | เป็นสารให้พลังงาน | เป็นสารตั้งต้นสร้าง heme, GSH, histamine |= เป็นตัวพา electron ใน ETC โดยตรง
+1| ทำให้โปรตีนเสียสภาพ และเปลี่ยน trypsinogen เป็น trypsin | ทำให้โปรตีนพับตัวแน่นขึ้น และเปลี่ยน pepsinogen เป็น pepsin | ตัดพันธะเปปไทด์ และเปลี่ยน pepsin เป็น pepsinogen
+3| Pepsin | Chymotrypsin | Aminopeptidase
+4| Enterokinase | Pepsin | Carboxypeptidase
+5| ด้าน C ของ Phe, Tyr | ด้าน N ของ Lys, Arg | ด้าน C ของ Asp, Glu
+6| ด้าน N ของ Phe, Trp, Tyr | ด้าน C ของ Lys, Arg, His | ด้าน C ของ Gly, Ala, Val
+7| ปลาย C | กลางสายที่ Lys | กลางสายที่ Phe
+8| ปลาย N | กลางสายที่ Arg | กลางสายที่ Tyr
+9| Tetra- และ pentapeptide | Oligo- และ polypeptide | Pentapeptide ขึ้นไป
+10| Ala และ Lys-Phe-Gly | Ala-Lys-Phe และ Gly | Ala, Lys และ Phe-Gly
+13| Alanine + α-KG ⇌ pyruvate + glutamate | Aspartate + pyruvate ⇌ OAA + alanine | Aspartate + glutamate ⇌ OAA + α-KG
+14| Aspartate + α-KG ⇌ OAA + glutamate | Alanine + OAA ⇌ pyruvate + aspartate | Alanine + glutamate ⇌ pyruvate + α-KG
+15| Mitochondrial matrix | Peroxisome | Endoplasmic reticulum
+16| Glutamine synthetase | Alanine aminotransferase | Glutaminase
+17| Cytoplasm ให้ NH₃ | Mitochondria ให้ urea | Cytoplasm ให้ glutamine
+18| FAD หรือ FMN | PLP หรือ PMP | TPP หรือ CoA
+19| GDP และ ADP | GTP และ ADP | ATP และ leucine
+20| L-amino acid ใช้ PLP | D-amino acid ใช้ PLP | L-amino acid ใช้ biotin
+21| TPP | FAD | THF
+22| Glu + NH₃ → Gln + H₂O | Glu + H₂O → α-KG + NH₃ | Asn + H₂O → Asp + NH₃
+23| ปล่อย NH₃ แล้วส่ง keto acid เข้า urea cycle | ไม่ปล่อย NH₃ แต่ย้ายหมู่คาร์บอกซิลไปให้ keto acid | ปล่อย NH₃ แล้วเติมกลับให้ amino acid อีกตัว
+24| ไต | ตับอ่อน | กระเพาะอาหาร
+25| Aspartate | Citrulline | Arginine
+26| Asparagine | Citrulline | Ornithine
+27| Glu + NH₃ + NADH → Gln + NAD⁺ + H₂O | Gln + H₂O + ATP → Glu + NH₃ + ADP | α-KG + NH₃ + ATP → Gln + ADP + Pi
+28| ปลาน้ำจืด | นกและไก่ | งูและกิ้งก่า
+29| ไต | ผิวหนัง | ลำไส้
+31| ไต | ลำไส้เล็ก | กล้ามเนื้อ
+32| Carbamoyl phosphate synthetase II | Ornithine transcarbamoylase | Argininosuccinate synthetase
+33| Cytosol | Intermembrane space | Peroxisome
+34| HCO₃⁻, glutamine และ 1 ATP | HCO₃⁻, aspartate และ 2 ATP | CO₂, NH₄⁺ และ 2 GTP
+35| Arginine | Argininosuccinate | Aspartate
+36| Asparagine | Glutamine | Alanine
+37| Fumarate และ ornithine | Succinate และ arginine | Malate และ citrulline
+38| Arginine → citrulline + NH₃ | Arginine + H₂O → urea + citrulline | Argininosuccinate → urea + fumarate
+41| NH₄⁺ และ glutamate | Glutamine และ aspartate | NH₄⁺ และ alanine
+42| Citric acid cycle → succinate → OAA | Citric acid cycle → citrate → α-KG | Glyoxylate cycle → malate → pyruvate
+44| ตับสร้าง urea จาก NH₃ ได้มากขึ้น | ตับเปลี่ยน urea กลับเป็น NH₃ มากขึ้น | ไตเปลี่ยน NH₃ เป็น urea ได้ลดลง
+50| Methylcobalamin | Tetrahydrofolate | Homocysteine
+51| ขนหน่วยคาร์บอน 2 อะตอม | ขนหมู่ amino 1 หมู่ | ขน electron 1 คู่
+53| Amino acid ที่สลายแล้วนำไปสร้าง ketone bodies ได้ | Amino acid ที่ร่างกายสร้างขึ้นเองจาก glucose | Amino acid ที่จับกับ glucose เป็น glycoprotein
+54| Leucine และ isoleucine | Lysine และ threonine | Phenylalanine และ tyrosine
+55| Leucine | Lysine | Valine
+56| Glucose และ glycogen | Ketone bodies และ glucose | Pyruvate และ oxaloacetate
+57| Alanine | Isoleucine | Valine
+58| Amino acid ที่ร่างกายสร้างได้ แต่ไม่พอในวัยเด็ก | Amino acid ที่ร่างกายสร้างได้จากสารตัวกลางของ TCA | Amino acid ที่ร่างกายสร้างไม่ได้ แต่ไม่จำเป็นต้องได้จากอาหาร
+59| Aspartate, asparagine, methionine | Serine, glycine, cysteine | Glutamate, proline, arginine
+60| Erythrose-4-phosphate | Oxaloacetate | 3-Phosphoglycerate
+61| Pyruvate + ribose-5-P | OAA + erythrose-4-P | PEP + ribose-5-P
+63| ผู้สูงอายุ | ผู้ใหญ่ที่อดอาหาร | สัตว์ที่ตั้งท้อง
+64| Feedback inhibition ที่ขั้นสุดท้าย | Feed-forward activation ที่ committed step | Covalent modification ที่ขั้นสุดท้าย
+69| Deamination | Transamination | Carboxylation
+70| Arginine + glycine | Lysine + methionine | Ornithine + serine
+71| Tryptophan | Threonine | Histidine
+72| Gln-Cys-Gly | Glu-Cys-Ala | Asp-Cys-Gly
+73| ตัวออกซิไดซ์ สร้าง peroxide | ตัวให้หมู่ methyl กับ DNA | ตัวพา NH₃ ไปยังตับ
+77| Phenylalanine hydroxylase | Homogentisate oxidase | Dopamine β-hydroxylase
+78| Tyrosinase | Tyrosine hydroxylase | Homogentisate oxidase
+79| กลิ่นน้ำเชื่อมเมเปิล | กลิ่นผลไม้ | กลิ่นคาวปลา
+80| Leucine, lysine, threonine | Phenylalanine, tyrosine, tryptophan | Isoleucine, methionine, cysteine
+81| ปัสสาวะมีกลิ่นคล้ายน้ำเชื่อมเมเปิล | ปัสสาวะมีกลิ่นอับและผิวสีจาง | ปัสสาวะเปลี่ยนเป็นสีแดงเมื่อโดนแสง
+83| Saccharin | Sucralose | Acesulfame K
+@bf13
+0| NAD, FAD, TPP, PLP | NADP, CoA, biotin, THF | FAD, CoA, PLP, lipoic acid
+1| CDP-glucose | GDP-mannose | UDP-galactose
+2| cAMP และ ATP | cGMP และ GTP | AMP และ GMP
+3| ไม่ถูกย่อย และยังจับกับโปรตีนเป็นเกลียวคู่ตามเดิม | ถูกย่อยเป็น oligonucleotide โดยกรดและ pepsin | ถูกย่อยเป็น nucleoside โดย nuclease ในกระเพาะ
+4| ผนังลำไส้เล็ก | ตับและถุงน้ำดี | กระเพาะอาหาร
+5| Xanthine | Allantoin | Urea
+6| Guanine deaminase | Adenosine deaminase | Uricase
+7| หมู่ไฮดรอกซิล | หมู่เมทิล | หมู่คาร์บอนิล
+8| สร้าง ATP แต่ไม่สร้าง e⁻ | สร้าง e⁻ แต่ไม่สร้าง ATP | สร้างทั้ง ATP และ e⁻
+9| Xanthinuria | Orotic aciduria | Renal lithiasis จาก APRT
+11| Uric acid หรือ allantoin | Allantoin หรือ xanthine | β-Alanine หรือ NH₃
+12| Cytosine และ uracil | Thymine และ uracil | Adenine และ cytosine
+13| เติม O₂ ที่พันธะคู่ทำให้วงแหวนแตก | ดึง H-atom ออกจากวงแหวนให้เกิดพันธะคู่ | ตัดน้ำตาล ribose ออกแล้วเติม O₂
+15| ไต | ลำไส้เล็ก | ม้าม
+16| ผลิตภัณฑ์ละลายน้ำได้น้อย ตกผลึกเร็ว | ผลิตภัณฑ์ละลายในไขมัน เก็บสะสมได้ | ผลิตภัณฑ์ถูกเปลี่ยนเป็น uric acid แล้วขับออก
+17| Fumarate | α-Ketoglutarate | Acetyl CoA
+18| Purine สร้าง ATP ได้ ส่วน pyrimidine ไม่สร้าง | Purine ได้ β-alanine ส่วน pyrimidine ได้ uric acid | Purine ผลิตภัณฑ์ละลายน้ำดีกว่า pyrimidine
+20| Amino acid, CO₂ และ one-carbon unit | Ribose-5-P, ATP และ amino acid | Uric acid หรือ xanthine ที่เหลือจากการสลาย
+21| เบสและ nucleoside ที่ได้จากการสลาย RNA | Fatty acid, คาร์บอน 2 อะตอม และ NH₃ | Glucose, ketone bodies และ CO₂
+22| Salvage pathway | Reverse transcription | Purine nucleotide cycle
+23| Ribose-1-P + ATP | Ribose-5-P + GTP | Ribulose-5-P + ATP
+24| Adenosine + ATP → AMP + ADP | Guanine + PRPP → GMP + PPi | Adenine + ribose-1-P → adenosine + Pi
+25| Adenine/guanine + PRPP → AMP/GMP | Hypoxanthine/xanthine + O₂ → uric acid | Uracil/cytosine + PRPP → UMP/CMP
+26| 6 ขั้นตอน ในไซโทพลาสซึม | 11 ขั้นตอน ในไมโทคอนเดรีย | 9 ขั้นตอน ในไซโทพลาสซึม
+27| XMP | OMP | AMP
+28| Gln 1, Asp 2, Gly 1 | Gln 2, Asp 2 | Gln 1, Asp 1, Gly 2
+30| N⁵,N¹⁰-methylene THF | S-adenosylmethionine | N⁵-methyl THF
+31| Glutamine และ GTP | Aspartate และ ATP | Glutamine และ ATP
+32| Aspartate และ GTP | Glutamine และ GTP | Aspartate และ ATP
+33| Cori cycle | Glyoxylate cycle | Krebs cycle
+34| GMP | XMP | CMP
+35| Uridine + ADP → UMP + AMP | Uridine + PRPP → UMP + PPi | Uracil + ATP → UMP + ADP
+36| Carbamoyl aspartate | Dihydroorotate | Orotate
+37| NH₄⁺ + HCO₃⁻ ใน mitochondria | Gln + HCO₃⁻ ใน mitochondria | Asp + HCO₃⁻ ใน cytosol
+38| Glutamine | Glycine | Ornithine
+39| Dihydroorotate | Carbamoyl aspartate | Hypoxanthine
+40| Ribose-5-P | ATP | Carbamoyl phosphate
+41| Deamination | Dehydrogenation | Phosphorylation
+42| Aspartate และ GTP | Glutamine และ GTP | NH₄⁺ และ NADPH
+43| Purine สร้างวงก่อนแล้วต่อกับ PRPP ส่วน pyrimidine สร้างวงบน PRPP | Purine ได้ UMP เป็นตัวแรก ส่วน pyrimidine ได้ IMP เป็นตัวแรก | Purine ใช้ carbamoyl phosphate ส่วน pyrimidine ใช้ glycine เป็นแกน
+44| CPS I – pyrimidine · CPS II – urea cycle | CPS I – urea cycle · CPS II – purine | CPS I – purine · CPS II – pyrimidine
+45| GTP | PRPP | Phosphocreatine
+46| Nucleoside monophosphate kinase | Nucleotide pyrophosphorylase | Nucleoside phosphorylase
+47| Reduction ที่ตำแหน่ง C3 | Oxidation ที่ตำแหน่ง C2 | Reduction ที่ตำแหน่ง C5
+48| NADH | FADH₂ | FMNH₂
+49| Dihydrofolate reductase | Ribonucleotide reductase | Deoxyuridine kinase
+50| Formyl-THF | SAM | Methyl-cobalamin
+51| FH₄ → FH₂ ด้วย DHFR | FH₂ → FH₄ ด้วย thymidylate synthase | FH₄ → formyl-FH₄ ด้วย DHFR
+52| หมู่ methyl ที่ C-6 | หมู่ amino ที่ C-4 | หมู่ carbonyl ที่ C-5
+53| Thymidylate synthase | Ribonucleotide reductase | Folate synthase
+54| วัณโรค | โรคเกาต์ | เริม
+55| ยับยั้ง DHFR ของคนมากกว่าของแบคทีเรีย | ยับยั้ง thymidylate synthase ของแบคทีเรีย | ยับยั้ง xanthine oxidase ของแบคทีเรีย
+56| dUMP | FdTMP | UMP
+57| Dihydrofolate reductase | Ribonucleotide reductase | OMP decarboxylase
+58| Adenosine | Cytidine | Thymidine
+59| เกาต์ และนิ่วในไต | มะเร็ง และเนื้องอก | วัณโรค และปอดบวม
+60| Xanthosine | Adenine | Thymidine
+62| ให้เซลล์มะเร็งขาด FH₄ มากขึ้น แม้ DHFR ถูกยับยั้ง | ให้เซลล์ปกติมี FH₂ ใช้ เพื่อเร่งการทำงานของ DHFR | ให้เซลล์ปกติมี dUMP ใช้ แม้ TS ถูกยับยั้ง
+63| ยับยั้ง DHFR ของแบคทีเรียและของคนได้เท่ากัน | ยับยั้ง TS ของแบคทีเรียได้มากกว่าของคน | ยับยั้ง xanthine oxidase ของแบคทีเรียได้มากกว่าของคน
+65| 5-FU และ acyclovir | Methotrexate และ allopurinol | Acyclovir และ trimethoprim
+66| Xanthine | Calcium oxalate | Calcium pyrophosphate
+67| ความผิดปกติของ PRPP synthetase | ได้รับอาหารที่มีพิวรีนสูง | ไตมีความผิดปกติในการดูดซึม |= ขาดเอนไซม์ xanthine oxidase
+69| X-linked dominant | Autosomal recessive | Autosomal dominant
+74| โตช้า megaloblastic anemia และ uric acid ในปัสสาวะ | ทำร้ายตัวเอง ปัญญาอ่อน และ uric acid สูงในเลือด | ติดเชื้อง่าย ภูมิคุ้มกันต่ำ และ T/B lymphocyte น้อย
+75| ให้ adenine หรือ guanine | ให้ orotate หรือ aspartate | ให้ hypoxanthine หรือ xanthine
+76| Hypoxanthine/guanine ถูกกู้คืนมากเกิน จึงถูกสลายเป็น uric acid | Adenine ไม่ถูกกู้คืนเป็น AMP จึงถูกสลายเป็น uric acid | PRPP ลดลง จึงเร่ง de novo ให้สร้าง uric acid
+78| มนุษย์ ลิง และนก | ปลาและสัตว์ครึ่งบกครึ่งน้ำ | สัตว์เลื้อยคลานและนก
+80| การสังเคราะห์ RNA | การสังเคราะห์โปรตีน | การสังเคราะห์ CoA
+67e| สาเหตุ gout: PRPP synthetase ผิดปกติ · อาหารพิวรีนสูง · ไตผิดปกติ · ถ้าขาด xanthine oxidase จะสร้าง uric acid ได้น้อยลง (xanthinuria)
+@bf14
+0| การศึกษาความสัมพันธ์ระหว่างยีนกับสิ่งมีชีวิต | การศึกษาองค์ประกอบทางเคมีและการแปรรูปอาหาร | การศึกษาความสัมพันธ์ระหว่างอาหารกับสิ่งแวดล้อม
+1| น้ำดื่ม | หมากฝรั่ง | สีผสมอาหาร
+2| เนื้อสัตว์ ไข่ นม ถั่ว | ผักใบเขียวและผักอื่นๆ | ผลไม้และน้ำผลไม้
+4| คาร์โบไฮเดรต ไขมัน วิตามิน | โปรตีน ไขมัน เกลือแร่ | คาร์โบไฮเดรต โปรตีน น้ำ
+7| Pectin | Lignin | Hemicellulose
+8| α-1,4-glycosidic linkage | α-1,6-glycosidic linkage | N-glycosidic linkage
+9| ถูกย่อยช้าในลำไส้เล็ก ได้ glucose เท่าแป้งทั่วไป | ไม่ถูกย่อยในลำไส้เล็ก มีสมบัติคล้ายน้ำตาลเชิงเดี่ยว | ถูกย่อยในกระเพาะ มีสมบัติคล้ายใยอาหาร
+10| ปริมาณคาร์โบไฮเดรตต่อหน่วยบริโภคเทียบกับ glucose | อัตราการหลั่ง insulin หลังมื้ออาหารเทียบกับ glucose | อัตราและปริมาณการลดน้ำตาลในเลือดเทียบกับ sucrose
+11| เพิ่มระดับน้ำตาลได้เร็วและให้พลังงานทันที | ลดการหลั่ง insulin จนน้ำตาลสูงคงที่ | รักษาระดับโปรตีนในเลือดและป้องกันโลหิตจาง
+12| Diglyceride | Phospholipid | Free fatty acid
+13| Saturated FA มากกว่า unsaturated FA | Unsaturated FA และ cholesterol สูง | Saturated FA และ EPA/DHA สูง
+14| 18:3, n-6 | 18:2, n-6 | 18:1, n-9
+15| ลดการสร้าง TG และ apoA จึงลด HDL | เพิ่มการสร้าง apoB จึงเพิ่ม VLDL, LDL | ลดการสร้าง cholesterol แต่เพิ่ม VLDL
+16| 20:5, n-3 | 22:5, n-6 | 22:6, n-6
+17| Esterification | Saponification | Halogenation
+18| เพิ่ม HDL เสี่ยงความดันสูงและโรคหัวใจ | ลด LDL แต่เสี่ยงเบาหวานและโรคตับ | เพิ่ม LDL แต่ลดความเสี่ยงโรคหัวใจ
+20| 48 g | 90 g | 72 g
+21| หมูสามชั้นและไข่แดง | น้ำมันมะพร้าวและกะทิ | เนยเทียมและเนยขาว
+22| Vita + Mineral | Vital + Amino acid | Vita + Imine
+23| Vitamin A และ C | Vitamin B complex และ E | Vitamin B complex และ K
+24| เป็น coenzyme สะสมในไขมันได้นาน พิษน้อย | เป็น hormone ขับออกทางปัสสาวะยาก พิษมาก | ไม่เป็น coenzyme ขับออกทางน้ำดี พิษน้อย
+25| ปากนกกระจอก | Pellagra | โรคลักปิดลักเปิด
+26| Avidin ในไข่ดิบ และ tannin ในใบชา | Thiaminase ในปลาร้า และ phytate ในข้าวซ้อมมือ | Oxalate ในผักโขม และ caffeine ในกาแฟ
+27| Pellagra | เหน็บชา | โลหิตจางแบบ megaloblastic
+28| B2 | B6 | B1
+29| Vitamin B2 | Vitamin B6 | Niacin
+30| Folate | Vitamin B6 | Vitamin B2
+31| Vitamin B12 | Vitamin B1 | Folate
+32| Vitamin K | Vitamin B2 | Vitamin A
+33| คนที่กินข้าวซ้อมมือเป็นประจำและดื่มชาบ่อย | คนที่กินข้าวขาวเป็นประจำและกินหมูบ่อย | คนที่กินไข่ดิบเป็นประจำและดื่มนมบ่อย
+34| A, C, E, K | B, D, E, K | A, B, D, E
+35| ทนความร้อนได้ดีกว่าวิตามินละลายน้ำ | ดูดซึมพร้อมไขมันในอาหาร | เก็บสะสมในไขมันได้ |= ทำหน้าที่เป็น coenzyme เป็นหลัก
+36| Glycerol | Pyrimidine | Sphingosine
+38| Vitamin B2 | Vitamin E | Vitamin C
+39| กระดูกเปราะ (osteomalacia) | กระดูกพรุน (osteoporosis) | ลักปิดลักเปิด (scurvy)
+40| เม็ดเลือดแดงตัวใหญ่ผิดปกติ ชาปลายมือปลายเท้า | เลือดแข็งตัวช้า มีจ้ำเลือดตามผิวหนัง | เม็ดเลือดแดงตัวเล็กซีด เหนื่อยง่าย
+41| Vitamin E | Vitamin C | Vitamin D
+43| Vitamin E | Vitamin A | Folate
+44| Hypervitaminosis D | Night blindness | Megaloblastic anemia
+45| Organic ไม่ให้พลังงาน จำเป็น ถูกทำลายง่าย | Inorganic ให้พลังงาน จำเป็น ไม่ถูกทำลาย | Inorganic ไม่ให้พลังงาน ไม่จำเป็น ถูกทำลายง่าย
+46| 0.1–15 mg | 3–10 g | 20–50 mg
+47| Phosphorus (P) | Magnesium (Mg) | Calcium (Ca)
+48| ทองแดง (Cu) | สังกะสี (Zn) | โคบอลต์ (Co)
+49| ฟลูออรีน (F) | เหล็ก (Fe) | แมงกานีส (Mn)
+50| Na, K, Ca, Cl | Ca, P, Mg, F | Fe, Na, K, I
+52| Ca, P, F | Na, Cl, I | K, Fe, Zn
+53| ฟลูออรีน (F) | โพแทสเซียม (K) | ไอโอดีน (I)
+54| 3–4 แก้ว | 10–12 แก้ว | 13–15 แก้ว
+55| เป็นตัวทำละลาย | ควบคุมอุณหภูมิร่างกาย | ขนส่งสารอาหาร |= เป็นแหล่งพลังงาน
+56| 1 calorie (cal) | 100 Calorie (Cal) | 1,000 Calorie (Cal)
+57| Indirect calorimeter | Spectrophotometer | Kjeldahl apparatus
+58| อัตราการหายใจออกของ N₂ | อัตราการเต้นของหัวใจ | อัตราการขับปัสสาวะ
+59| BMR − physical activity | BMR + น้ำหนักตัว | พลังงานจากอาหาร − BMR
+60| 2,005 kcal | 1,980 kcal | 2,230 kcal
+61| ไม่เพียงพอ ขาด 105 kcal | เพียงพอ เกินมา 205 kcal | เพียงพอ เกินมา 5 kcal
+62| 1,595 kcal | 1,770 kcal | 1,620 kcal
+63| 295 kcal | 315 kcal | 405 kcal
+64| 180 kcal | 305 kcal | 260 kcal
+65| เพิ่มขึ้น 50 kcal | ลดลง 40 kcal | ลดลง 90 kcal
+66| 2,000 kcal | 2,500 kcal | 1,650 kcal
+67| 265 kcal | 330 kcal | 230 kcal
+70| ไขมัน 5 g, 20 kcal | ไขมัน 10 g, 90 kcal | ไขมัน 3 g, 27 kcal
+71| กินอาหารครบ 5 หมู่ แต่ละหมู่ให้หลากหลาย | หลีกเลี่ยงอาหารรสหวานจัดและเค็มจัด | งดหรือลดเครื่องดื่มแอลกอฮอล์ |= กินวิตามินเสริมเป็นประจำทุกวัน
+72| วัยรุ่นหญิง ชายวัยทำงานทั่วไป | หญิงวัยทำงาน ผู้สูงอายุ | เด็กวัยเรียน ผู้ป่วยพักฟื้น
+73| พลังงาน โปรตีน ไขมัน โซเดียม | พลังงาน น้ำตาล ใยอาหาร โซเดียม | คาร์โบไฮเดรต น้ำตาล ไขมัน โซเดียม
+74| ประกาศกระทรวงสาธารณสุข ฉบับที่ 182 (พ.ศ. 2541) | ประกาศกระทรวงสาธารณสุข ฉบับที่ 337 (พ.ศ. 2559) | ประกาศกระทรวงสาธารณสุข ฉบับที่ 373 (พ.ศ. 2522)
+75| กึ่งกลางระหว่างสะดือกับกระดูกซี่โครงล่างสุด | แนวเดียวกับขอบบนของกระดูกเชิงกราน | แนวที่แคบที่สุดระหว่างสะดือกับลิ้นปี่
+77| โปรตีน | ไขมันจำเป็น | วิตามินบี
+78| Kwashiorkor & hypervitaminosis A | Marasmus & beri-beri | Obesity & rickets
+79| ศึกษาความสัมพันธ์ระหว่างอาหารกับการกลายพันธุ์ของพืช | ศึกษาความสัมพันธ์ระหว่างยีนกับการแพ้ยา | ศึกษาความสัมพันธ์ระหว่างอาหารกับจุลินทรีย์ในลำไส้
+80| อายุ 20 ปีขึ้นไป · ปัสสาวะหรือเส้นผม | อายุ 15 ปีขึ้นไป · กระพุ้งแก้มหรือเลือด | อายุ 35 ปีขึ้นไป · กระพุ้งแก้มหรือน้ำลาย
+35e| วิตามินที่เป็น coenzyme คือกลุ่มที่ละลายในน้ำ (B complex) · กลุ่มละลายไขมันสะสมได้ กินมากเป็นพิษ

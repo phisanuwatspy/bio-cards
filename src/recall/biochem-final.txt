@@ -1,0 +1,176 @@
+## bf06
+# 0
+1 base + pentose เรียกว่าอะไร | nucleoside | nucleotide | nucleic acid
+2 เติม phosphate 1 ตัวแล้วได้อะไร | nucleotide | nucleoside | base
+3 phosphate ต่อกันเองด้วยพันธะใด | anhydride | glycosidic | peptide
+4 มี phosphate 3 ตัวเรียกว่าอะไร | NTP | NDP | NMP
+5 ตัด phosphate ปลายของ ATP ออกแล้วเกิดอะไร | ปล่อยพลังงาน | ใช้พลังงาน | ได้ ribose
+# 1
+1 G กับ C จับกันด้วย H-bond กี่พันธะ | 3 | 2 | 1
+2 สองสายของ DNA วางตัวอย่างไร | สวนทางกัน | ทิศเดียวกัน | ตั้งฉากกัน
+3 ให้ความร้อนแล้ว DNA เป็นอย่างไร | แยกเป็นสายเดี่ยว | แตกเป็น base | จับแน่นขึ้น
+4 ลดอุณหภูมิช้า ๆ แล้วเกิดอะไร | จับคู่กลับ | แยกตลอดไป | กลายเป็น RNA
+# 2
+1 DNA มีประจุใด | ลบ | บวก | เป็นกลาง
+2 เปิดไฟแล้ว DNA วิ่งไปทางใด | ขั้วบวก | ขั้วลบ | ไม่ขยับ
+3 ชิ้นแบบใดวิ่งได้ไกลกว่า | ชิ้นเล็ก | ชิ้นใหญ่ | ไกลเท่ากัน
+## bf07
+# 0
+1 เอนไซม์ใดแยกสาย DNA | helicase | ligase | primase
+2 จุดเริ่มของสายใหม่ต้องมีอะไร | RNA primer | stop codon | poly A
+3 leading strand สร้างแบบใด | ต่อเนื่อง | เป็นท่อน ๆ | ไม่ต้องใช้ primer
+4 ท่อนสั้น ๆ บน lagging strand ชื่ออะไร | Okazaki | exon | codon
+5 เอนไซม์ใดเชื่อมรอยต่อ | DNA ligase | helicase | gyrase
+# 1
+1 aa-tRNA ตัวถัดไปเข้าที่ site ใด | A | P | E
+2 พันธะที่เชื่อมกรดอะมิโนคืออะไร | peptide | hydrogen | ester
+3 ribosome เลื่อนครั้งละเท่าไร | 1 codon | 1 base | 2 codon
+4 tRNA ตัวใหม่เข้ามาแล้ว สาย polypeptide เป็นอย่างไร | ยาวขึ้น | สั้นลง | หลุดออก
+5 เจอ stop codon แล้วอะไรเข้ามา | release factor | Met-tRNA | primase
+# 2
+1 ไม่มี lactose repressor จับที่ใด | operator | promoter | lacZ
+2 lactose เปลี่ยนเป็นอะไรไปจับ repressor | allolactose | glucose | cAMP
+3 repressor หลุดแล้วเกิดอะไร | ถอดรหัสได้ | หยุดถอดรหัส | DNA ขาด
+4 glucose หมด cAMP จะเป็นอย่างไร | เพิ่มขึ้น | ลดลง | เท่าเดิม
+5 สภาวะใดเปิด operon เต็มที่ | มี lac ไม่มี glu | มี lac มี glu | ไม่มี lac มี glu
+## bf08
+# 0
+1 stage I ย่อยอาหารเป็นอะไร | หน่วยย่อย | acetyl CoA | CO₂
+2 stage II ได้ตัวกลางร่วมชื่ออะไร | acetyl CoA | citrate | lactate
+3 stage ใดได้ ATP มากที่สุด | III | II | I
+4 anabolism ใช้พลังงานจากอะไร | ATP และ NADPH | CO₂ และ NH₃ | แสงเท่านั้น
+# 1
+1 substrate-level ADP ได้ phosphate จากอะไร | สารพลังงานสูง | ATP synthase | แสง
+2 oxidative e⁻ ถูกส่งเข้าที่ใด | ETC | glycolysis | ribosome
+3 photophosphorylation เกิดที่ใด | chloroplast | mitochondria | nucleus
+## bf09
+# 0
+1 hexokinase เปลี่ยน glucose เป็นอะไร | G6P | F1,6BP | G3P
+2 จุดคุมหลักของ glycolysis คือเอนไซม์ใด | PFK | LDH | CPS I
+3 F1,6BP แตกเป็น 3C กี่ตัว | 2 | 1 | 3
+4 G3P DH ให้อะไร | NADH | FADH₂ | GTP
+5 glycolysis ได้ ATP สุทธิเท่าไร | 2 | 4 | 36
+# 1
+1 isocitrate → α-KG ปล่อยอะไร | CO₂ + NADH | GTP | FADH₂
+2 α-KG เปลี่ยนต่อเป็นอะไร | succinyl-CoA | malate | citrate
+3 succinyl-CoA → succinate ได้อะไร | GTP | NADH | CO₂
+4 succinate DH ให้อะไร | FADH₂ | NADH | GTP
+5 malate เปลี่ยนเป็นอะไรเพื่อเริ่มรอบใหม่ | OAA | fumarate | pyruvate
+6 1 glucose หมุน Krebs กี่รอบ | 2 | 1 | 6
+# 2
+1 FADH₂ ส่ง e⁻ ให้ complex ใด | II | I | IV
+2 ตัวรับ e⁻ สุดท้ายคืออะไร | O₂ | NAD⁺ | H₂O
+3 complex ใดไม่ปั๊ม H⁺ | II | I | III
+4 H⁺ ไหลกลับผ่านอะไรแล้วได้ ATP | ATP synthase | complex I | cyt c
+5 cyanide บล็อก complex ใด | IV | I | II
+# 3
+1 ขาด O₂ pyruvate กลายเป็นอะไร | lactate | acetyl CoA | citrate
+2 lactate ถูกส่งไปที่อวัยวะใด | ตับ | ไต | สมอง
+3 ตับเปลี่ยน lactate กลับเป็น glucose ด้วยวิถีใด | gluconeogenesis | glycolysis | ketogenesis
+4 glucose จากตับกลับไปที่ใด | กล้ามเนื้อ | กระดูก | ลำไส้
+## bf11
+# 0
+1 CAT I ให้ผลผลิตใด | acyl-carnitine | acetyl CoA | malonyl CoA
+2 อะไรพา acyl-carnitine เข้า matrix | translocase | GLUT4 | ATP synthase
+3 CAT II เปลี่ยนกลับเป็นอะไร | acyl-CoA | glycerol | ketone
+4 ใน matrix acyl-CoA เข้าสู่วิถีใด | β-oxidation | glycolysis | urea cycle
+5 สารใดยับยั้ง CAT I | malonyl CoA | carnitine | NADH
+# 1
+1 แต่ละรอบตัดออกมาเป็นอะไร | acetyl CoA | CO₂ | pyruvate
+2 แต่ละรอบสายสั้นลงกี่ C | 2 | 1 | 4
+3 C16 ต้องหมุนกี่รอบ | 7 | 8 | 16
+4 palmitate ให้ ATP สุทธิเท่าไร | 130 | 36 | 96
+# 2
+1 สายที่กำลังสร้างเกาะอยู่บนอะไร | ACP | tRNA | carnitine
+2 ขั้น reduction ใช้อะไร | NADPH | NADH | FADH₂
+3 ครบ 7 รอบได้กรดไขมันใด | palmitate C16 | stearate C18 | acetate C2
+4 การสร้างกรดไขมันเกิดที่ใด | cytosol | matrix | nucleus
+## bf12
+# 0
+1 ALT ใช้ coenzyme ใด | PLP | TPP | FAD
+2 –NH₂ ไปรวมที่กรดอะมิโนใด | glutamate | alanine | aspartate
+3 GDH ทำให้ glutamate ปล่อยอะไร | NH₃ | CO₂ | ATP
+4 NH₃ ไปเข้าวิถีใดที่ตับ | urea cycle | Krebs cycle | Cori cycle
+# 1
+1 CPS I สร้างสารใด | carbamoyl-P | citrulline | arginine
+2 รวมกับ ornithine แล้วได้อะไร | citrulline | arginine | fumarate
+3 citrulline ออกไปที่ใด | cytosol | เลือด | nucleus
+4 N ตัวที่สองมาจากอะไร | aspartate | alanine | glycine
+5 argininosuccinate แยกเป็น arginine กับอะไร | fumarate | citrate | urea
+6 arginase ให้ urea กับอะไร | ornithine | citrulline | aspartate
+## bf13
+# 0
+1 adenine เสีย NH₂ แล้วได้อะไร | hypoxanthine | uracil | thymine
+2 xanthine oxidase ให้ผลผลิตสุดท้ายใด | uric acid | urea | IMP
+3 uric acid เกินจนเป็นผลึกในข้อ คือโรคใด | gout | scurvy | rickets
+4 allopurinol ยับยั้งเอนไซม์ใด | xanthine oxidase | thymidylate synthase | arginase
+# 1
+1 purine สร้างวงบนอะไร | PRPP | ACP | tRNA
+2 purine ได้ nucleotide ตัวแรกคืออะไร | IMP | UMP | TMP
+3 pyrimidine สร้างวงใดก่อนต่อ PRPP | orotate | hypoxanthine | xanthine
+4 ต่อ PRPP แล้วได้ nucleotide ใด | UMP | IMP | GMP
+# 2
+1 dUMP รับ CH₃ แล้วเป็นอะไร | dTMP | dCMP | UTP
+2 เอนไซม์ใดเปลี่ยน FH₂ กลับเป็น FH₄ | DHFR | CPS II | LDH
+3 methotrexate บล็อกเอนไซม์ใด | DHFR | PFK | ligase
+4 5-FU บล็อกเอนไซม์ใด | thymidylate synthase | xanthine oxidase | DHFR
+## bf14
+# 0
+1 carbohydrate ให้กี่ kcal/g | 4 | 9 | 7
+2 fat ให้กี่ kcal/g | 9 | 4 | 7
+3 protein ให้กี่ kcal/g | 4 | 9 | 0
+4 vitamin ให้กี่ kcal/g | 0 | 4 | 9
+# 1
+1 B และ C ส่วนเกินไปที่ใด | ปัสสาวะ | ไขมัน | กระดูก
+2 A D E K ดูดซึมพร้อมอะไร | ไขมัน | น้ำตาล | น้ำเปล่า
+3 กิน A หรือ D มากเกินจะเป็นอย่างไร | เป็นพิษ | ขับทิ้งหมด | ไม่มีผล
+4 ขาด vitamin C เป็นโรคใด | scurvy | rickets | เหน็บชา
+## film
+@b06a nucleoside ต่างจาก nucleotide ตรงไหนคะ | nucleoside ไม่มี phosphate ค่ะ
+@b06b A จับ T กี่เส้น และ G จับ C กี่เส้นคะ | A กับ T สองเส้น / G กับ C สามเส้นค่ะ
+@b06c แยกสาย DNA แล้วดูดแสงมากขึ้น เรียกว่าอะไรคะ | hyperchromism ค่ะ
+@b06d RNA ชนิดไหนมีมากที่สุดคะ | rRNA ค่ะ
+@b07a ท่อนสั้นๆ ที่สร้างทีละท่อน ชื่ออะไรคะ | Okazaki ค่ะ
+@b07b กลายพันธุ์แล้วเป็นรหัสหยุด เรียกว่าอะไรคะ | nonsense ค่ะ
+@b07c การสร้าง RNA ต้องใช้ primer ไหมคะ | ไม่ต้องค่ะ
+@b07d เจอรหัสหยุด อะไรเข้ามาปลดสายคะ | release factor ค่ะ
+@b07e lac operon เปิดเต็มที่เมื่อไรคะ | มี lactose / และ glucose หมดค่ะ
+@b07f tryptophan มีมากแล้ว trp operon เปิดหรือปิดคะ | ปิดค่ะ
+@b08a รื้อของใหญ่ให้เล็ก แล้วได้พลังงาน เรียกว่าอะไรคะ | catabolism ค่ะ
+@b08b วิถีไหนเป็นวงกลมบ้างคะ | Krebs กับ urea cycle ค่ะ
+@b08c ย้าย phosphate มาสร้าง ATP ตรงๆ เรียกว่าแบบไหนคะ | substrate-level ค่ะ
+@b08d วิตามิน B6 กลายเป็นอะไร และใช้ทำอะไรคะ | เป็น PLP / ใช้ย้ายหมู่ amino ค่ะ
+@b09a glycolysis ได้ ATP สุทธิกี่ตัวคะ | {2=สอง} ตัวค่ะ
+@b09b กล้ามเนื้อขาดออกซิเจน pyruvate กลายเป็นอะไรคะ | lactate ค่ะ
+@b09c acetyl-CoA รวมกับ OAA แล้วได้อะไรคะ | citrate ค่ะ
+@b09d ใครรับอิเล็กตรอนเป็นตัวสุดท้ายคะ | ออกซิเจนค่ะ / แล้วกลายเป็นน้ำ
+@b09e pentose phosphate ให้อะไรสองอย่างคะ | NADPH กับ ribose ค่ะ
+@b09f เอนไซม์ไหนตัดปลายกิ่งของ glycogen คะ | phosphorylase ค่ะ
+@b09g lactose intolerance ขาดเอนไซม์อะไรคะ | lactase ค่ะ
+@b11a บัตรผ่านเข้า mitochondria ของกรดไขมัน คืออะไรคะ | carnitine ค่ะ
+@b11b กรดไขมัน {16=สิบหก} คาร์บอน / ได้กี่ชิ้น และหั่นกี่ครั้งคะ | {8=แปด} ชิ้น / หั่น {7=เจ็ด} ครั้งค่ะ
+@b11c สร้างกรดไขมันเกิดที่ไหน และใช้อะไรคะ | ใน cytosol / ใช้ ACP กับ NADPH ค่ะ
+@b11d ketone สร้างที่อวัยวะไหนคะ | ตับค่ะ
+@b11e ตอนอิ่ม hormone ตัวไหนปิด lipase คะ | insulin ค่ะ
+@b12a ALT เปลี่ยน alanine เป็นอะไรคะ | pyruvate ค่ะ
+@b12b ไนโตรเจนตัวที่สองของ urea มาจากอะไรคะ | aspartate ค่ะ
+@b12c กรดอะมิโนที่เป็น ketogenic อย่างเดียว มีอะไรบ้างคะ | leucine กับ lysine ค่ะ
+@b12d serotonin สร้างจากกรดอะมิโนตัวไหนคะ | tryptophan ค่ะ
+@b12e PKU ย่อยกรดอะมิโนตัวไหนไม่ได้คะ | phenylalanine ค่ะ
+@b13a purine สลายแล้วได้อะไรคะ | uric acid ค่ะ
+@b13b purine กับ pyrimidine / ตัวไหนทำวงให้เสร็จก่อนคะ | pyrimidine ค่ะ
+@b13c methotrexate ปิดเอนไซม์ตัวไหนคะ | DHFR ค่ะ
+@b13d allopurinol ปิดเอนไซม์ตัวไหนคะ | xanthine oxidase ค่ะ
+@b14a ไขมันหนึ่งกรัม ให้กี่กิโลแคลอรีคะ | เก้าค่ะ
+@b14b ขาด B1 เป็นโรคอะไรคะ | เหน็บชาค่ะ
+@b14c วิตามินตัวไหนละลายในไขมันบ้างคะ | A D E และ K ค่ะ
+@b14d ขาดธาตุอะไรแล้วเป็นคอพอกคะ | ไอโอดีนค่ะ
+## sim
+& melt 0 | DNA ที่มี GC มากขึ้น จะแยกสายที่อุณหภูมิใด | สูงขึ้น | ต่ำลง | เท่าเดิม | G≡C มี H-bond 3 พันธะ จึงแยกยากกว่า
+& lac 0 | operon จะเปิดเต็มที่ในสภาวะใด | มี lac ไม่มี glu | มี lac มี glu | ไม่มี lac มี glu | lactose ปลด repressor และ cAMP สูงช่วย CAP จับ
+& couple 0 | G → G6P มี ΔG เป็นบวก จะเดินหน้าได้อย่างไร | จับคู่กับ ATP | เพิ่มเวลา | เพิ่มน้ำ | พลังงานจาก ATP ทำให้ ΔG รวมติดลบ
+& yield 2 | uncoupler ทำให้ ATP เป็นอย่างไร | ลดลง | เพิ่มขึ้น | เท่าเดิม | H⁺ รั่วกลับโดยไม่ผ่าน ATP synthase จึงได้ความร้อนแทน
+& beta 2 | เพิ่งกินข้าว β-oxidation จะเป็นอย่างไร | ช้าลง | เร็วขึ้น | เท่าเดิม | malonyl CoA สูง จึงยับยั้ง CAT I
+& urea 0 | ถ้า carbamoyl-P คั่ง ปัญหาอยู่ขั้นใด | รวมกับ ornithine | สร้าง urea | ตัด arginine | carbamoyl-P ต้องรวมกับ ornithine เป็น citrulline จึงคั่งเมื่อขั้นนี้เสีย
+& uric 2 | allopurinol ลด uric acid โดยทำอะไร | ยับยั้งเอนไซม์ | เร่งการขับ | ละลายผลึก | ยับยั้ง xanthine oxidase จึงสร้าง uric acid น้อยลง
+& kcal 0 | สารอาหารใดเพิ่ม kcal เร็วที่สุดต่อกรัม | fat | protein | carbohydrate | fat ให้ 9 kcal/g ส่วนอีกสองตัวให้ 4

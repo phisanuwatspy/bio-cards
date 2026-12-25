@@ -1,0 +1,145 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>A&amp;P 01–09 · Sim Lab</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Thai+Looped:wght@400;500;600;700&family=IBM+Plex+Mono:wght@500;600&display=swap">
+<style>
+:root{--bg:#F4F2EE;--surface:#FFFFFF;--ink:#1B2233;--muted:#5E6678;--line:#E2DED6;--soft:#EFECE6;--a:#9A5B12;--ok:#1C7F46;--okBg:#E3F3E9;--bad:#B4322A;--badBg:#FBE6E4;--ease:cubic-bezier(.22,1,.36,1);--mono:"IBM Plex Mono",ui-monospace,Menlo,monospace}
+*{box-sizing:border-box}
+html,body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.5 "IBM Plex Sans Thai Looped",system-ui,sans-serif;-webkit-text-size-adjust:100%}
+button{font:inherit;color:inherit}
+[hidden]{display:none!important}
+.wrap{max-width:1180px;margin:0 auto;padding:16px 16px 40px;position:relative}
+.ver{position:absolute;top:8px;right:16px;font-size:11px;color:var(--muted);opacity:.75}
+.hd{display:flex;flex-wrap:wrap;align-items:flex-end;gap:10px 18px;margin:6px 0 14px}
+.hd .eb{font:600 11.5px/1 var(--mono);letter-spacing:.12em;text-transform:uppercase;color:var(--a)}
+.hd h1{margin:4px 0 0;font-size:clamp(21px,3vw,28px);line-height:1.2}
+.hd p{margin:2px 0 0;color:var(--muted);font-size:14px}
+.seg{display:inline-flex;gap:4px;padding:4px;border-radius:14px;background:var(--soft);margin-left:auto;max-width:100%;overflow-x:auto}
+.seg button{border:0;background:transparent;padding:8px 14px;border-radius:10px;font-weight:600;color:var(--muted);cursor:pointer;white-space:nowrap}
+.seg button[aria-selected=true]{background:var(--surface);color:var(--a);box-shadow:0 1px 4px rgba(0,0,0,.08)}
+.lab{display:grid;grid-template-columns:minmax(0,1.55fr) minmax(280px,1fr);gap:14px;align-items:start}
+@media (max-width:860px){.lab{grid-template-columns:1fr}.seg{margin-left:0}}
+.card{background:var(--surface);border:1px solid var(--line);border-radius:20px;padding:14px;box-shadow:0 18px 40px -34px rgba(27,34,51,.5)}
+.stage{position:relative;border-radius:16px;overflow:hidden;background:radial-gradient(120% 120% at 20% 10%,#1d2750 0%,#121836 60%,#0b1026 100%);aspect-ratio:16/10;touch-action:none;user-select:none;-webkit-user-select:none}
+.stage svg,.stage canvas{position:absolute;inset:0;width:100%;height:100%;display:block}
+.stage .tag{position:absolute;right:12px;top:10px;font:600 11px/1 var(--mono);letter-spacing:.1em;color:#cdd3f5;background:rgba(255,255,255,.08);padding:6px 9px;border-radius:8px}
+.big{display:flex;flex-wrap:wrap;gap:6px;margin-top:10px;min-height:30px}
+.pill{display:inline-flex;align-items:center;gap:6px;padding:5px 10px;border-radius:999px;background:rgba(10,14,34,.72);color:#fff;font-size:13px;backdrop-filter:blur(4px)}
+.pill b{font-family:var(--mono);font-weight:600}
+.pill.ok{background:rgba(28,127,70,.85)}.pill.bad{background:rgba(180,50,42,.88)}.pill.warn{background:rgba(200,130,10,.9)}
+.side{display:grid;gap:12px}
+.ctl h3,.mis h3,.why h3{margin:0 0 8px;font-size:15px}
+.row{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.sl{display:grid;grid-template-columns:118px minmax(0,1fr) 46px;gap:8px;align-items:center;margin:6px 0;font-size:14px}
+.sl label{font-weight:600}
+.sl output{font:600 13px var(--mono);text-align:right;color:var(--a)}
+input[type=range]{width:100%;accent-color:var(--a);height:28px}
+.btn{border:1.5px solid var(--line);background:var(--surface);border-radius:12px;padding:8px 12px;font-weight:600;cursor:pointer;transition:border-color .2s,background .2s,transform .12s;min-height:40px}
+.btn:hover{border-color:var(--a)}.btn:active{transform:scale(.97)}
+.btn.pri{background:var(--a);border-color:var(--a);color:#fff}
+.btn[aria-pressed=true]{background:color-mix(in srgb,var(--a) 14%,#fff);border-color:var(--a);color:color-mix(in srgb,var(--a) 85%,#000)}
+.btn:focus-visible,.seg button:focus-visible{outline:2px solid var(--a);outline-offset:2px}
+.chips{display:flex;flex-wrap:wrap;gap:6px}
+.chip{border:1.5px solid var(--line);background:#fff;border-radius:999px;padding:6px 12px;font-size:13.5px;font-weight:600;cursor:pointer}
+.chip[aria-pressed=true]{border-color:var(--a);background:color-mix(in srgb,var(--a) 12%,#fff);color:color-mix(in srgb,var(--a) 85%,#000)}
+.mis ol{margin:0;padding:0;list-style:none;display:grid;gap:6px}
+.mis li{display:flex;gap:10px;align-items:flex-start;padding:8px 10px;border-radius:12px;background:var(--soft);font-size:14px;line-height:1.45;transition:background .3s}
+.mis li i{flex:none;display:grid;place-items:center;width:24px;height:24px;border-radius:50%;border:2px solid var(--line);font-style:normal;font-size:13px;background:#fff}
+.mis li.done{background:var(--okBg)}.mis li.done i{background:var(--ok);border-color:var(--ok);color:#fff}
+.mis .xp{margin-top:8px;font-size:13px;color:var(--muted)}
+.why{font-size:14px;line-height:1.6}
+.why p{margin:0 0 6px}.why .src{font-size:12px;color:var(--muted)}
+.fb{min-height:24px;font-size:14px;margin-top:6px}
+.fb.ok{color:var(--ok)}.fb.bad{color:var(--bad)}
+.shake{animation:shk .45s}
+@keyframes shk{20%{transform:translateX(-6px)}40%{transform:translateX(6px)}60%{transform:translateX(-4px)}80%{transform:translateX(4px)}}
+.burst{position:fixed;inset:0;pointer-events:none;z-index:50}
+.toastx{position:fixed;left:50%;bottom:24px;transform:translateX(-50%);z-index:60;background:#1B2233;color:#fff;padding:10px 16px;border-radius:14px;font-size:14px;box-shadow:0 16px 30px -12px rgba(0,0,0,.45);animation:tin .35s var(--ease)}
+@keyframes tin{from{opacity:0;transform:translate(-50%,10px)}}
+.wells{display:grid;grid-template-columns:repeat(4,1fr);gap:8px}
+.reagent{display:grid;gap:4px;justify-items:center;padding:8px 4px;border-radius:12px;border:1.5px dashed var(--line);background:#fff;cursor:pointer;font-size:13px;font-weight:600}
+.reagent[disabled]{opacity:.5;cursor:default}
+.legend{font-size:12.5px;color:var(--muted)}
+@media (prefers-reduced-motion:reduce){*{animation-duration:.01ms!important;transition-duration:.01ms!important}}
+.stage{aspect-ratio:640/420}.stage svg text{font-family:"IBM Plex Sans Thai Looped",system-ui,sans-serif}
+.sl{grid-template-columns:minmax(96px,132px) minmax(0,1fr) auto}.sl output{min-width:46px}.pk{margin:10px 0 2px}.pk>b{display:block;font-size:14px;margin-bottom:6px}
+.stage .big{display:none}#seg{display:none}
+</style>
+<link rel="stylesheet" href="skin-page-1.css?v=25121908">
+<link rel="stylesheet" href="skin-sim-1.css?v=25121908">
+</head>
+<body>
+<div class="wrap">
+  <span class="ver" id="ver">V.25 ธ.ค. 19:08</span>
+  <div class="hd">
+    <div><div class="eb" id="eb">SIM LAB</div><h1 id="h1"></h1><p id="hp"></p></div>
+    <div class="seg" id="seg" role="tablist" aria-label="เลือก simulator"></div>
+  </div>
+  <div class="lab">
+    <div class="card"><div class="stage" id="stage"></div><div id="pillbox"></div><div class="fb" id="fb" aria-live="polite"></div></div>
+    <div class="side">
+      <div class="card" id="poe"></div>
+      <div class="card ctl" id="ctl"></div>
+      <div class="card mis"><h3>🎯 ภารกิจ</h3><ol id="mis"></ol><div class="xp" id="xp"></div></div>
+      <div class="card why" id="why"></div>
+    </div>
+  </div>
+</div>
+<script src="recall-1.js"></script>
+<script src="recall-ap-1.js"></script>
+<script src="sim-kit-1.js"></script>
+<script src="sim-data-1.js"></script>
+<script>
+(function(){
+"use strict";
+const q=new URLSearchParams(location.search);
+const CID=(q.get("c")||"c01").toLowerCase();
+const ACC={"c01": "#B0412D", "c02": "#A85A1B", "c03": "#86660F", "c04": "#5A7A2A", "c05": "#327566", "c06": "#2B5A9A", "c07": "#6748AE", "c08": "#894587", "c09": "#A83A5E"};
+document.documentElement.style.setProperty("--a",ACC[CID]||"#B0412D");
+const $=id=>document.getElementById(id);
+const LS={get(k,d){try{const v=localStorage.getItem(k);return v==null?d:JSON.parse(v)}catch(e){return d}},set(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}}};
+const NS="http://www.w3.org/2000/svg";
+const el=(t,a,p)=>{const e=document.createElementNS(NS,t);if(a)for(const k in a)e.setAttribute(k,a[k]);if(p)p.appendChild(e);return e;};
+const clamp=(v,a,b)=>Math.max(a,Math.min(b,v));
+const rnd=(a,b)=>a+Math.random()*(b-a);
+let raf=0,stopFns=[];
+function loop(fn){let last=performance.now();const tick=t=>{const dt=Math.min(.05,(t-last)/1000);last=t;fn(dt,t);raf=requestAnimationFrame(tick);};raf=requestAnimationFrame(tick);}
+function stop(){cancelAnimationFrame(raf);raf=0;stopFns.forEach(f=>{try{f()}catch(e){}});stopFns=[];}
+function toast(m){const t=document.createElement("div");t.className="toastx";t.textContent=m;document.body.appendChild(t);setTimeout(()=>t.remove(),2600);}
+function confetti(){if(matchMedia("(prefers-reduced-motion: reduce)").matches)return;const c=document.createElement("canvas");c.className="burst";c.width=innerWidth;c.height=innerHeight;document.body.appendChild(c);const x=c.getContext("2d");const P=[...Array(110)].map(()=>({x:innerWidth/2,y:innerHeight*.45,vx:rnd(-7,7),vy:rnd(-11,-3),r:rnd(3,6),c:["#FFCF4A","#FF7EB6","#5AA9FF","#3DDC97",ACC[CID]][Math.floor(rnd(0,5))],a:rnd(0,6)}));let n=0;(function f(){x.clearRect(0,0,c.width,c.height);P.forEach(p=>{p.x+=p.vx;p.y+=p.vy;p.vy+=.32;p.a+=.2;x.save();x.translate(p.x,p.y);x.rotate(p.a);x.fillStyle=p.c;x.fillRect(-p.r,-p.r/2,p.r*2,p.r);x.restore();});if(++n<90)requestAnimationFrame(f);else c.remove();})();}
+function beep(f=880,d=.12,type="sine",v=.06){try{const A=beep.ac||(beep.ac=new (window.AudioContext||window.webkitAudioContext)());if(A.state==="suspended")A.resume();const o=A.createOscillator(),g=A.createGain();o.type=type;o.frequency.value=f;g.gain.setValueAtTime(v,A.currentTime);g.gain.exponentialRampToValueAtTime(.0001,A.currentTime+d);o.connect(g).connect(A.destination);o.start();o.stop(A.currentTime+d);}catch(e){}}
+/* ---------- missions + XP ---------- */
+const MK="anp-sim-"+CID;
+let MS=LS.get(MK,{});
+let curSim=null;
+function renderMissions(){const s=curSim;$("mis").innerHTML=s.missions.map((m,i)=>`<li class="${MS[s.id+"|"+i]?"done":""}"><i>${MS[s.id+"|"+i]?"✓":i+1}</i><span>${m}</span></li>`).join("");
+  const all=SIMS[CID].reduce((a,x)=>a+x.missions.length,0),done=Object.keys(MS).length;$("xp").textContent=`ทำแล้ว ${done}/${all} ภารกิจในบทนี้ · ภารกิจละ +25 XP`;}
+function complete(i){const k=curSim.id+"|"+i;verdict(i);if(MS[k])return;MS[k]=Date.now();LS.set(MK,MS);renderMissions();confetti();beep(660,.1);setTimeout(()=>beep(990,.18),110);toast("🎯 ภารกิจสำเร็จ! +25 XP");
+  try{const ev=LS.get("anp-xplog",[]);ev.push({t:Date.now(),k:"sim",c:CID,x:25});LS.set("anp-xplog",ev.slice(-400));if(parent!==window&&parent.__xpRefresh)parent.__xpRefresh();}catch(e){}}
+/* ทายก่อนทดลอง แล้วให้ Sim เป็นคนเฉลย */
+let guess=null;
+function poe(){const x=((window.RQ||{}).sim||{})[curSim.id],h=$("poe");guess=null;if(!x){h.hidden=true;return;}h.hidden=false;RC.css();const ord=RC.shuffle([0,1,2]);
+  h.innerHTML=`<div class="rc"><span class="rc-k">ทายก่อนทดลอง</span><p class="rc-q">${x.q}</p><div class="rc-o">${ord.map(i=>`<button type="button" data-i="${i}">${x.o[i]}</button>`).join("")}</div></div>`;
+  h.querySelectorAll("[data-i]").forEach(b=>b.onclick=()=>{guess=+b.dataset.i;h.innerHTML=`<div class="rc"><span class="rc-k">ทายไว้ว่า “${x.o[guess]}”</span><p class="rc-h">ลองทำภารกิจที่ ${x.m+1} ให้สำเร็จ แล้วจะรู้ว่าทายถูกไหม</p><div class="rc-b"><button type="button">ขอดูเฉลยเลย</button></div></div>`;h.querySelector("button").onclick=()=>verdict(x.m);});}
+function verdict(i){const x=((window.RQ||{}).sim||{})[curSim.id],h=$("poe");if(!x||i!==x.m||guess==null)return;const ok=guess===0;RC.put({q:x.q,o:x.o,e:x.e,c:CID},ok?"ok":"no");if(ok)RC.xp(2);
+  h.innerHTML=`<div class="rc"><span class="rc-v ${ok?"y":"n"}">${ok?"ทายถูก":"ทายไว้ว่า “"+x.o[guess]+"” แต่ที่จริงคือ “"+x.o[0]+"”"}</span><div>${x.e}</div></div>`;guess=null;}
+function fb(m,ok){const f=$("fb");f.textContent=m||"";f.className="fb"+(ok===true?" ok":ok===false?" bad":"");}
+function why(html,src){$("why").innerHTML=`<h3>💡 สิ่งที่กำลังเห็น</h3>${html}<p class="src">${src}</p>`;}
+const SIMS={};Object.keys(window.SIMS).forEach(k=>SIMS[k]=[window.SIMS[k]].map(x=>({id:x.id,name:x.name,sub:x.sub,missions:x.missions.map(m=>m[0]),mount(){const st=window.simMount(x,{$,fb,why,complete});loop(dt=>st(dt));}})));
+const sims=SIMS[CID]||SIMS["c01"];
+const TT={"c01": "บท 01 · Homeostasis", "c02": "บท 02 · Cell Structure", "c03": "บท 03 · Membrane Transport", "c04": "บท 04 · Cell Signaling", "c05": "บท 05 · Membrane Potential", "c06": "บท 06 · Action Potential", "c07": "บท 07 · Synapse & NMJ", "c08": "บท 08 · Nervous System Anatomy", "c09": "บท 09 · Cerebral Circulation"};
+$("eb").textContent="SIM LAB · "+(TT[CID]||"");
+const seg=$("seg");seg.innerHTML=sims.map((s,i)=>`<button type="button" role="tab" data-i="${i}">${s.name}</button>`).join("");
+function open(i){stop();curSim=sims[i];LS.set("anp-sim-last-"+CID,i);seg.querySelectorAll("button").forEach((b,k)=>b.setAttribute("aria-selected",String(k===i)));$("h1").textContent=curSim.name;$("hp").textContent=curSim.sub;fb("");$("pillbox").innerHTML="";curSim.mount();const pl=$("pills");if(pl)$("pillbox").appendChild(pl);renderMissions();poe();
+ try{const s=LS.get("app-seen-"+CID,{});s.sim=1;LS.set("app-seen-"+CID,s);}catch(e){}}
+seg.onclick=e=>{const b=e.target.closest("button");if(b)open(+b.dataset.i);};
+open(Math.min(LS.get("anp-sim-last-"+CID,0)||0,sims.length-1));
+})();
+</script>
+</body>
+</html>

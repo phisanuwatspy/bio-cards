@@ -6,7 +6,7 @@ absolute แอบโซลูท|ACh เอซีเอช|ACTH เอซีท
 aldehyde แอลดีไฮด์|aldohexose แอลโดเฮกโซส|aldosterone แอลโดสเตอโรน|alkane แอลเคน|alkene แอลคีน|alkyne แอลไคน์|alkyl แอลคิล|alkoxide แอลคอกไซด์|alkylamine แอลคิลเอมีน
 amide เอไมด์|amine เอมีน|amino อะมิโน|aminolysis อะมิโนไลซิส|ammonia แอมโมเนีย|ammonium แอมโมเนียม|amphiphilic แอมฟิฟิลิก|amygdala อะมิกดาลา|amylopectin อะไมโลเพกทิน|amylose อะไมโลส
 angiotensin แองจิโอเทนซิน|anhydride แอนไฮไดรด์|aniline แอนิลีน|anion แอนไอออน|apoenzyme อะโพเอนไซม์|arachnoid อะแร็กนอยด์|subarachnoid ซับอะแร็กนอยด์|area แอเรีย|aromatic อะโรมาติก|autoimmune ออโตอิมมูน
-beta เบต้า|benzene เบนซีน|bilayer ไบเลเยอร์|blood บลัด|bodies บอดี้|body บอดี้|bromide โบรไมด์|bromopropane โบรโมโพรเพน|buffer บัฟเฟอร์|butane บิวเทน|baroreceptor แบโรรีเซปเตอร์
+organelle ออแกเนลล์|millimolar มิลลิโมลาร์|inhibition อินฮิบิชัน|inhibitor อินฮิบิเตอร์|hearing เฮียริง|loss ลอส|photoreceptor โฟโตรีเซปเตอร์|elimination อีลิมิเนชัน|para พารา|beta เบต้า|benzene เบนซีน|bilayer ไบเลเยอร์|blood บลัด|bodies บอดี้|body บอดี้|bromide โบรไมด์|bromopropane โบรโมโพรเพน|buffer บัฟเฟอร์|butane บิวเทน|baroreceptor แบโรรีเซปเตอร์
 caffeine คาเฟอีน|calcitonin แคลซิโทนิน|calcitriol แคลซิไทรออล|calmodulin แคลโมดูลิน|cAMP ไซคลิกเอเอ็มพี|cGMP ไซคลิกจีเอ็มพี|Ca²⁺ แคลเซียม|carbanion คาร์แบนไอออน|carbocation คาร์โบแคทไอออน|cation แคทไอออน
 carbohydrate คาร์โบไฮเดรต|carbon คาร์บอน|carboxyl คาร์บอกซิล|carboxylate คาร์บอกซิเลต|carboxylic คาร์บอกซิลิก|CaSR ซีเอเอสอาร์|catecholamine แคทีโคลามีน|cellular เซลลูลาร์|cellulose เซลลูโลส|cell เซลล์
 centriole เซนทริโอล|cerebellum ซีรีเบลลัม|cerebrum ซีรีบรัม|chiral ไครัล|chloride คลอไรด์|chlorine คลอรีน|cholesterol คอเลสเตอรอล|choroid คอรอยด์|chromatolysis โครมาโทไลซิส|chronaxie โครแนกซี|chylomicron ไคโลไมครอน
