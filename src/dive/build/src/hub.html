@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<title>Dive · เภสัช 6 วิชา</title>
+<title>Dive · เภสัช 6 วิชา</title><link rel="artifact-thumbnail" href="dive-cover.jpg">
 <meta name="claude:search" content="Study hub for a pharmacy academic competition: six subjects, 141 chapters, in Thai with English terms. Pick a subject, a group, and a chapter, then switch between story film, Explore, Tutor, maps, exam, simulator and boss tabs. Includes a daily plan and mock exams.">
 <meta name="theme-color" content="#f4f2ee">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -19,7 +19,8 @@ svg.i{width:22px;height:22px;flex:none;fill:none;stroke:currentColor;stroke-widt
 :focus-visible{outline:2px solid var(--brand);outline-offset:2px}
 /* ---------- home ---------- */
 #home{height:100%;overflow:auto;position:relative}
-.hero{color:#fff;background:linear-gradient(120deg,#A5603C,#7C3F25 70%);padding:calc(var(--st) + 14px) calc(var(--sr) + 24px) 14px calc(var(--sl) + 24px);position:relative}
+.mk{flex:none;width:52px;height:52px;border-radius:13px;box-shadow:0 0 0 1.5px #ffffff59}
+.hero{color:#fff;background:linear-gradient(105deg,transparent 52%,#d8fbff24 52.2%,#d8fbff0a 60%,transparent 60.2%,transparent 68%,#d8fbff1c 68.2%,#d8fbff08 73%,transparent 73.2%),linear-gradient(120deg,#0E6E93,#0B3F70 50%,#0A2450);padding:calc(var(--st) + 14px) calc(var(--sr) + 24px) 14px calc(var(--sl) + 24px);position:relative}
 .hin{max-width:1180px;margin:0 auto;display:flex;align-items:center;gap:18px}.hin h1{margin:0;font-size:27px;line-height:1.15}.hin p{margin:0;color:#FFEEE4;font-size:14.5px}.hin .sp{flex:1}
 .ver{position:absolute;top:calc(var(--st) + 6px);right:calc(var(--sr) + 14px);font-size:11.5px;color:#FFEEE4}
 .st{display:flex;align-items:center;gap:10px;margin-right:0;margin-top:10px}.st b{font-size:15px}.st i{display:block;width:120px;height:7px;border-radius:9px;background:rgba(255,255,255,.24);overflow:hidden}.st i u{display:block;height:100%;background:var(--gold);border-radius:9px}.st span{font-size:13.5px;color:#FFEEE4}
@@ -40,7 +41,7 @@ svg.i{width:22px;height:22px;flex:none;fill:none;stroke:currentColor;stroke-widt
 @media(max-width:1320px){.sj button{font-size:13px;gap:7px;padding:6px 8px}.sj svg{width:21px;height:21px;flex:none}}
 @media(max-width:900px){.sj{grid-template-columns:repeat(3,minmax(0,1fr))}}
 @media(max-width:1000px){.gd{grid-template-columns:repeat(2,minmax(0,1fr))}.gm{grid-template-columns:200px minmax(0,1fr);gap:14px}}
-@media(max-width:700px){.hin{gap:10px}.hin h1{font-size:23px}.hin .st i{width:64px}.hero,.main{padding-left:calc(var(--sl) + 14px);padding-right:calc(var(--sr) + 14px)}.main{padding-top:10px}.st b{font-size:13.5px;white-space:nowrap}.st span{display:none}
+@media(max-width:700px){#cnt{white-space:nowrap;font-size:12.5px}.hin .st{gap:6px}.hin .st i{width:36px!important}.mk{width:42px;height:42px;border-radius:11px}.hin{gap:10px}.hin h1{font-size:23px}.hin .st i{width:64px}.hero,.main{padding-left:calc(var(--sl) + 14px);padding-right:calc(var(--sr) + 14px)}.main{padding-top:10px}.st b{font-size:13.5px;white-space:nowrap}.st span{display:none}
 .tri{grid-template-columns:repeat(3,minmax(0,1fr));gap:6px}.tri .rs:not(.r){flex-direction:column;justify-content:center;text-align:center;gap:2px;padding:6px 4px}.tri .rs:not(.r) .no{width:28px;height:28px}.tri .rs:not(.r) b{font-size:13.5px}.tri .r{grid-column:1/-1}.rs{min-height:54px;padding:6px 10px;gap:9px;border-radius:15px}.rs .no{width:34px;height:34px;border-radius:10px;font-size:14px}.rs b{font-size:14.5px}.rs small{font-size:12px}
 .sj{grid-template-columns:repeat(3,minmax(0,1fr));gap:6px;margin-top:8px}.sj button{flex-direction:column;justify-content:center;text-align:center;min-height:54px;font-size:12.5px;gap:2px;padding:5px 4px;border-radius:13px}.sj svg{width:21px;height:21px}.sj small{display:none}
 .gm{grid-template-columns:minmax(0,1fr);gap:8px;margin-top:8px}.gt{grid-auto-flow:column;grid-auto-columns:max-content;gap:6px;overflow-x:auto;margin-inline:-14px;padding-inline:14px;scrollbar-width:none;position:relative}.gt::-webkit-scrollbar{display:none}.gt button{min-height:38px;background:color-mix(in srgb,var(--c) 12%,#fff);font-size:14.5px;gap:7px}
@@ -50,7 +51,7 @@ svg.i{width:22px;height:22px;flex:none;fill:none;stroke:currentColor;stroke-widt
 </head>
 <body>
 <section id="home" hidden>
-  <header class="hero"><span class="ver">__VER__</span><div class="hin"><div><h1>Dive</h1><p id="cnt"></p></div><span class="sp"></span><div class="st" id="stat"></div></div></header>
+  <header class="hero"><span class="ver">__VER__</span><div class="hin"><img class="mk" src="dive-mark.svg" alt="" width="52" height="52"><div><h1>Dive</h1><p id="cnt"></p></div><span class="sp"></span><div class="st" id="stat"></div></div></header>
   <div class="main"><div class="tri" id="tri"></div><div class="sj" id="sj" role="tablist" aria-label="วิชา"></div>
   <div class="gm"><div class="gt" id="gt" role="tablist" aria-label="กลุ่มบท"></div><div class="gd" id="gd" role="tabpanel"></div></div>
   <p class="ft"><label>วันแข่ง <input type="date" id="ed"></label><button type="button" data-go="d3">ภาพ 3D</button></p></div>

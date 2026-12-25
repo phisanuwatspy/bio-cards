@@ -113,3 +113,5 @@ for(const k in HUB){const D=O+`h/${k}/`,vd=D+'voice/';if(!fs.existsSync(vd))cont
 /* ---------- 5 เปลือก hub ---------- */
 fs.writeFileSync(O+'index.html',rd(R+'dh/src/hub.html').replace('/*CSS*/',()=>{const h=rd(R+'f2/index.html');return h.slice(h.indexOf('/* ---------- study'),h.indexOf('</style>'))}).replace(/__VER__/g,VER));
 const c={};T.forEach(t=>c[t.b]=(c[t.b]||0)+1);console.log('บท',T.length,c,'· x มี Explore',Object.values(XT).filter(x=>x.lab).length,'boss',Object.values(XT).filter(x=>x.n>=12).length,'· ไฟล์รวม',walk(O).length);
+
+['dive-mark.svg','dive-cover.jpg'].forEach(f=>fs.copyFileSync('/home/claude/bio-cards/src/dive/'+f,O+f));
