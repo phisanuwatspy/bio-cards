@@ -3,7 +3,7 @@
 (function(){
 "use strict";
 const C=window.CH;if(!C)return;
-const VER="V.25 ธ.ค. 03:39";
+const VER="V.25 ธ.ค. 15:29";
 const $=(s,r)=>(r||document).querySelector(s),$$=(s,r)=>[...(r||document).querySelectorAll(s)];
 const ls={get(k){try{return localStorage.getItem(k)}catch(e){return null}},set(k,v){try{localStorage.setItem(k,v)}catch(e){}}};
 const esc=t=>String(t).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
@@ -64,9 +64,9 @@ function buildTopics(){
   const lv=$("#labView"),head=$(".lab-h",lv);
   let cxc=null;
   if(window.CX&&window.CXD&&window.CXD[C.id]){cxc=document.createElement("div");cxc.className="card cxcard";lv.appendChild(cxc);
-    try{CX.render(cxc,window.CXD[C.id],{accent:C.accent,href:id=>"#"+id});}catch(e){console.error(e);cxc.remove();cxc=null;}
+    try{CX.render(cxc,window.CXD[C.id],{accent:C.accent,c:C.id,href:id=>"#"+id});}catch(e){console.error(e);cxc.remove();cxc=null;}
     if(cxc)cxc.addEventListener("click",e=>{const a=e.target.closest("a[href^='#t']");if(!a)return;e.preventDefault();const i=+a.getAttribute("href").slice(2);if(!(i>=0&&i<L.length))return;
-      cur=i;si=0;ans={};ls.set(K+"les",cur);renderTutor();mode("tutor");scrollTo({top:0});});}
+      cur=i;si=0;pi=0;ans={};ls.set(K+"les",cur);renderTutor();mode("tutor");scrollTo({top:0});});}
   let crc=null;
   if(window.CRAM&&window.CRD&&window.CRD[C.id]){crc=document.createElement("div");crc.className="card crcard";lv.appendChild(crc);
     try{CRAM.render(crc,window.CRD[C.id],{accent:C.accent,key:C.id});}catch(e){console.error(e);crc.remove();crc=null;}}
@@ -86,7 +86,7 @@ function buildTopics(){
   }
   labNav.onclick=e=>{const b=e.target.closest("[data-t]");if(b)show(+b.dataset.t,true);};
   if(cxc)cxc.addEventListener("click",e=>{const a=e.target.closest("a[href^='#']");if(!a)return;const id=decodeURIComponent(a.getAttribute("href").slice(1));const j=topics.findIndex(c=>c.id===id||c.querySelector("[id='"+id+"']"));if(j<0)return;e.preventDefault();show(j,true);});
-  pg.onclick=e=>{const b=e.target.closest("[data-g],[data-go]");if(!b)return;if(b.dataset.go){mode("tutor");scrollTo({top:0});}else show(tcur0+ +b.dataset.g,true);};
+  pg.onclick=e=>{const b=e.target.closest("[data-g],[data-go]");if(!b)return;const g=topics[tcur0].querySelector("[data-gate]");if(g&&!g.dataset.done&&!g.dataset.w&&b.dataset.g!=="-1"){g.dataset.w="1";g.scrollIntoView({block:"center",behavior:"smooth"});b.innerHTML="<span>ข้ามด่านนี้</span> →";return;}if(b.dataset.go){mode("tutor");scrollTo({top:0});}else show(tcur0+ +b.dataset.g,true);};
   show(+(ls.get(K+"topic")||0)||0,false);
 }
 
@@ -98,7 +98,8 @@ let si=0,ans={};
 const tv=$("#tutorView");
 function shuffle(a){a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]];}return a;}
 const slideOf=l=>l.s?String(l.s).split(" · ")[0]:"";
-const stepsOf=l=>1+((l.q&&l.q.length)||0);
+const NQ=l=>(l.q&&l.q.length)||0,stepsOf=l=>2+NQ(l);   // เนื้อหา (นึกทีละจุด) · คำถาม · เล่ากลับ
+let pi=0;
 function saveDone(){ls.set(K+"done",JSON.stringify(done));}
 function renderTutor(){
   const total=L.filter((_,i)=>done[i]).length;
@@ -108,7 +109,7 @@ function renderTutor(){
     <h4>บท ${C.no} · ${C.title}</h4>
     ${L.map((l,i)=>`<button type="button" data-k="${i}"${cur===i?' aria-current="true"':""}><span class="dot ${done[i]?"done":""}">${done[i]?"✓":""}</span><span><span class="ti">${i+1}. ${l.t}${l.star&&l.star.length?" ⭐":""}</span><span class="ts">${esc(slideOf(l))}</span></span></button>`).join("")}
   </aside><div id="tMain"></div></div>`;
-  $("aside.index",tv).onclick=e=>{const b=e.target.closest("[data-k]");if(!b)return;cur=b.dataset.k==="home"?null:+b.dataset.k;si=0;ans={};ls.set(K+"les",cur==null?"home":cur);renderTutor();topOf();};
+  $("aside.index",tv).onclick=e=>{const b=e.target.closest("[data-k]");if(!b)return;cur=b.dataset.k==="home"?null:+b.dataset.k;si=0;pi=0;ans={};ls.set(K+"les",cur==null?"home":cur);renderTutor();topOf();};
   if(cur===null)renderHome();else renderStep();
   const ac=$("aside.index [aria-current]",tv);if(ac&&getComputedStyle($("aside.index",tv)).display==="flex")$("aside.index",tv).scrollLeft=ac.offsetLeft-12;
 }
@@ -116,38 +117,54 @@ function topOf(){const r=tv.getBoundingClientRect();if(r.top<0)scrollTo({top:scr
 function renderHome(){
   const nx=L.findIndex((_,i)=>!done[i]),any=Object.keys(done).length;
   $("#tMain").innerHTML=`<div class="player"><div class="phead"><span class="k">เริ่มที่นี่</span><h3>ติวเตอร์ ${C.title}</h3></div><div class="pbody">
-    <div class="tutorline"><div class="av" aria-hidden="true">✦</div><div class="bubble"><p>สวัสดีครับ ผมจะพาเรียน บท ${C.no} ทีละบทย่อย อ่านสรุปสั้น ๆ แล้วตอบคำถามเช็กความเข้าใจ${C.sub?` · หัวข้อ: ${C.sub}`:""}</p></div></div>
+    <div class="tutorline"><div class="av" aria-hidden="true">✦</div><div class="bubble"><p>สวัสดีครับ ผมจะพาเรียน บท ${C.no} ทีละบทย่อย ผมจะซ่อนคำสำคัญไว้ให้นึกก่อนทุกจุด แล้วปิดท้ายด้วยการให้คุณเล่ากลับ${C.sub?` · หัวข้อ: ${C.sub}`:""}</p></div></div>
     <div class="row"><button class="btn pri" type="button" id="tStart">${nx<0?"ทบทวนตั้งแต่บทย่อยแรก":"เริ่ม "+(nx+1)+". "+L[nx].t} →</button>${any?`<button class="btn" type="button" id="tReset">ล้างความคืบหน้า</button>`:""}</div>
     <div class="chcards">${L.map((l,i)=>`<button type="button" data-c="${i}"><span class="n">${i+1}</span><b>${l.t}${l.star&&l.star.length?" ⭐":""}</b><span class="small muted">${done[i]?"ผ่านแล้ว":esc(slideOf(l))}</span><span class="bar"><i style="width:${done[i]?100:0}%"></i></span></button>`).join("")}</div>
   </div></div>`;
-  $("#tStart").onclick=()=>{cur=nx<0?0:nx;si=0;ans={};ls.set(K+"les",cur);renderTutor();topOf();};
+  $("#tStart").onclick=()=>{cur=nx<0?0:nx;si=0;pi=0;ans={};ls.set(K+"les",cur);renderTutor();topOf();};
   const r=$("#tReset");if(r)r.onclick=()=>{done={};saveDone();renderTutor();};
-  $(".chcards",tv).onclick=e=>{const b=e.target.closest("[data-c]");if(!b)return;cur=+b.dataset.c;si=0;ans={};ls.set(K+"les",cur);renderTutor();topOf();};
+  $(".chcards",tv).onclick=e=>{const b=e.target.closest("[data-c]");if(!b)return;cur=+b.dataset.c;si=0;pi=0;ans={};ls.set(K+"les",cur);renderTutor();topOf();};
 }
 function renderStep(){
   const l=L[cur],n=stepsOf(l);si=Math.min(si,n-1);
   let body="";
+  const P=l.pts||[],free=done[cur];
   if(si===0){
-    body=`<p class="meta">${esc(l.s||"")}</p>${l.fig?`<div class="fig">${l.fig}</div>`:""}<ul class="pts">${(l.pts||[]).map(p=>`<li>${p}</li>`).join("")}</ul>
-    ${l.an?`<div class="ana"><span class="ic" aria-hidden="true">💡</span><div><b>${l.an.t||"จำง่าย ๆ"}</b>${l.an.b}</div></div>`:""}
-    ${l.star&&l.star.length?`<div class="tip"><b>⭐ จุดที่อาจารย์บอกว่าออกสอบ</b><ul>${l.star.map(x=>`<li>${x}</li>`).join("")}</ul></div>`:""}`;
+    const full=pi>=P.length;
+    body=`<p class="meta">${esc(l.s||"")}</p>${l.fig?`<div class="fig">${l.fig}</div>`:""}<p class="muted" style="font-size:14.5px;margin:0">${full?"ครบทุกจุดแล้ว":`จุดที่ ${Math.min(pi+1,P.length)}/${P.length} · นึกคำที่ซ่อนไว้ก่อน แล้วค่อยเปิด`}</p><ul class="pts">${P.slice(0,pi+1).map((p,i)=>`<li data-p="${i}">${p}</li>`).join("")}</ul>
+    <div class="rc" id="tAsk"></div>
+    ${full&&l.an?`<div class="ana"><span class="ic" aria-hidden="true">💡</span><div><b>${l.an.t||"จำง่าย ๆ"}</b>${l.an.b}</div></div>`:""}
+    ${full&&l.star&&l.star.length?`<div class="tip"><b>⭐ จุดที่อาจารย์บอกว่าออกสอบ</b><ul>${l.star.map(x=>`<li>${x}</li>`).join("")}</ul></div>`:""}`;
+  }else if(si===n-1){
+    body=`<div id="tTell"></div>`;
   }else{
     const qi=si-1,q=l.q[qi];
     if(!ans[qi])ans[qi]={ord:shuffle(q.o.map((_,k)=>k)),pick:null};
     const A=ans[qi];
     body=`<div class="tutorline"><div class="av" aria-hidden="true">?</div><div class="bubble"><b>เช็กความเข้าใจ ${qi+1}/${l.q.length}</b><p>${q.q}</p></div></div>
-    <div class="opts">${A.ord.map((k,j)=>`<button type="button" data-o="${k}"${A.pick!=null?" disabled":""} class="${A.pick!=null?(k===q.a?"ok":k===A.pick?"ng":""):""}"><span class="L">${"กขคง"[j]||j+1}</span><span>${q.o[k]}</span></button>`).join("")}</div>
-    ${A.pick!=null?`<div class="why">${A.pick===q.a?"<b style='color:var(--ok)'>ถูกต้อง</b> · ":"<b style='color:var(--bad)'>ยังไม่ใช่</b> · "}${q.e}</div>`:""}`;
+    <div class="opts">${A.ord.map((k,j)=>`<button type="button" data-o="${k}"${A.pick!=null?" disabled":""} class="${A.pick!=null?(k===q.a?"ok":k===A.pick?"ng":""):""}"><span class="L">${"กขคง"[j]||j+1}</span><span>${q.o[k]}</span></button>`).join("")}${A.pick==null?`<button type="button" data-o="-1" style="border-style:dashed"><span class="L">?</span><span>ไม่แน่ใจ ขอดูเฉลย</span></button>`:""}</div>
+    ${A.pick!=null?`<div class="why">${A.pick===q.a?"<b style='color:var(--ok)'>ถูกต้อง</b> · ": (A.pick<0?"<b>เก็บไว้ถามอีกพรุ่งนี้</b> · ":"<b style='color:var(--bad)'>ยังไม่ใช่ เก็บไว้ถามอีกพรุ่งนี้</b> · ")}${q.e}</div>`:""}`;
   }
   const last=si===n-1;
   $("#tMain").innerHTML=`<div class="player"><div class="phead"><span class="k">บทย่อย ${cur+1} · ขั้น ${si+1}/${n}</span><h3>${l.t}</h3><div class="pbar"><i style="width:${(si+1)/n*100}%"></i></div></div>
   <div class="pbody">${body}</div>
   <div class="pfoot"><button class="btn" type="button" id="tPrev"${si===0&&cur===0?" disabled":""}>← ย้อน</button><button class="btn pri" type="button" id="tNext">${last?(cur===L.length-1?"ไปทำข้อสอบ →":"บทย่อยถัดไป →"):"ถัดไป →"}</button></div></div>`;
-  $$(".opts button",tv).forEach(b=>b.onclick=()=>{const qi=si-1;ans[qi].pick=+b.dataset.o;if(Object.keys(ans).length>=l.q.length&&Object.values(ans).every(a=>a.pick!=null)){done[cur]=1;saveDone();}renderTutor();});
-  $("#tPrev").onclick=()=>{if(si>0)si--;else if(cur>0){cur--;si=stepsOf(L[cur])-1;ans={};ls.set(K+"les",cur);}renderTutor();topOf();};
+  if(si===0){const box=$("#tAsk"),li=$$(".pts li[data-p]",tv),cu=li[pi];
+    if(pi>=P.length)box.remove();
+    else{const nc=RC.cloze(cu),fwd=r=>{if(r&&nc)RC.put({q:RC.strip(P[pi].replace(/<b>.*?<\/b>/g,"____")),a:P[pi],c:C.id,s:l.s},r);pi++;renderStep();const x=$$(".pts li[data-p]",tv)[pi];if(x)x.scrollIntoView({block:"nearest",behavior:"smooth"});};
+      const btn=h=>{box.innerHTML=`<div class="rc-b">${h}</div>`;},grade=()=>{btn(`<button type="button" class="pri" data-r="ok">นึกออก</button><button type="button" data-r="no">ยังนึกไม่ออก</button>`);$$("[data-r]",box).forEach(b=>b.onclick=()=>fwd(b.dataset.r));};
+      const all=free?`<button type="button" data-all>เปิดทั้งหมด</button>`:"";
+      if(!nc){btn(`<button type="button" class="pri" data-x>จุดต่อไป</button>`+all);box.querySelector("[data-x]").onclick=()=>fwd();}
+      else{btn(`<button type="button" class="pri" data-x>เปิดคำที่ซ่อน</button>`+all);box.querySelector("[data-x]").onclick=()=>{RC.openAll(cu);grade();};
+        cu.addEventListener("rcz",()=>{if(!cu.querySelector(".rcz:not(.open)"))grade();});}
+      const al=box.querySelector("[data-all]");if(al)al.onclick=()=>{pi=P.length;renderStep();};}
+    $("#tNext").disabled=pi<P.length&&!free;}
+  if(si===n-1&&si>0)RC.tell($("#tTell"),{t:l.t,pts:P,c:C.id,s:l.s});
+  $$(".opts button",tv).forEach(b=>b.onclick=()=>{const qi=si-1;ans[qi].pick=+b.dataset.o;{const q=l.q[qi],ok=ans[qi].pick===q.a;RC.put({q:q.q,o:[q.o[q.a],...q.o.filter((_,z)=>z!==q.a)],e:q.e,c:C.id,s:l.s},ok?"ok":ans[qi].pick<0?"skip":"no");}if(Object.keys(ans).length>=l.q.length&&Object.values(ans).every(a=>a.pick!=null)){done[cur]=1;saveDone();}renderTutor();});
+  $("#tPrev").onclick=()=>{if(si>0)si--;else if(cur>0){cur--;si=0;pi=0;ans={};ls.set(K+"les",cur);}renderTutor();topOf();};
   $("#tNext").onclick=()=>{if(!last){si++;renderTutor();topOf();return;}
     if(!(l.q&&l.q.length)){done[cur]=1;saveDone();}
-    if(cur<L.length-1){cur++;si=0;ans={};ls.set(K+"les",cur);renderTutor();topOf();}else{renderTutor();mode("exam");scrollTo({top:0});}};
+    if(cur<L.length-1){cur++;si=0;pi=0;ans={};ls.set(K+"les",cur);renderTutor();topOf();}else{renderTutor();mode("exam");scrollTo({top:0});}};
   if(window.HLK_RUN)window.HLK_RUN($("#tMain"));
 }
 if(L.length)renderTutor();

@@ -1,6 +1,7 @@
-"""สร้าง voice/*.mp3 + narr-1.js ของแต่ละวิชา: python build.py <app>
+"""สร้าง voice/*.mp3 + narr-1.js ของแต่ละวิชา: python build.py <app> [คำนำหน้าฉาก …]
+ใส่คำนำหน้า (เช่น q- a- หรือ e26a) = อัดเฉพาะฉากนั้นแล้วเติมลงไฟล์คิวเดิม ไม่แตะเสียงอื่น
 ต้องมี: pip install pythaitts lameenc (เสียง MakHamTTS Paradee, Apache-2.0)"""
-import sys, json, pathlib, warnings
+import sys, json, pathlib, subprocess, warnings
 from concurrent.futures import ThreadPoolExecutor
 warnings.filterwarnings("ignore")
 import numpy as np, lameenc
@@ -17,7 +18,16 @@ def trim(a, th=.012, pad=.03):
     p = int(pad * SR)
     return a[max(0, i[0] - p): i[-1] + p] if len(i) else a
 
-def main(app):
+MASTER = {"ap-final2"}                         # แอปที่ปรับเสียงให้ดังเท่ากันด้วย ffmpeg หลังอัด
+AF = ("highpass=f=75,equalizer=f=220:t=q:w=1:g=1.5,equalizer=f=3200:t=q:w=1.2:g=1.5,deesser=i=0.3,"
+      "acompressor=threshold=-20dB:ratio=2.5:attack=8:release=120:makeup=2,loudnorm=I=-16:TP=-1.5:LRA=7")
+
+def master(f):
+    t = f.with_suffix(".tmp.mp3")
+    subprocess.run(["ffmpeg", "-v", "error", "-y", "-i", str(f), "-af", AF, "-ac", "1", "-ar", str(SR), "-b:a", "56k", str(t)], check=True)
+    t.replace(f)
+
+def main(app, only=()):
     spd, PH, LN = PACE.get(app, (1.0, .10, .38))
     m, out, dropped = MakHamTTSParadee(intra_op_threads=1), {}, set()
     vd = ROOT / app / "voice"; vd.mkdir(exist_ok=True)
@@ -50,13 +60,18 @@ def main(app):
         if sorted(R) != list(range(len(R))): R = {}
         if R: rec["r"] = [R[i] for i in range(len(R))]
         return key, rec
-    with ThreadPoolExecutor(4) as pool: out.update(pool.map(scene, load(app).items()))
+    jf = ROOT / app / JS.get(app, "narr-1.js")
+    todo = {k: v for k, v in load(app).items() if not only or k.startswith(tuple(only))}
+    if only: old = jf.read_text("utf8"); out.update(json.loads(old[old.index("window.NARR=") + 12:].strip().rstrip(";")))
+    with ThreadPoolExecutor(4) as pool: out.update(pool.map(scene, todo.items()))
+    if app in MASTER:
+        for k in todo: master(vd / f"{k}.mp3")
     js = ("/* บทพากย์ · NARR.<scene>={d:ความยาว(วินาที), l:[[แถวการ์ด|null, เริ่ม, [[เริ่ม, ข้อความ],…]],…], r:[เวลาที่แถวในภาพโผล่]} · "
           "สร้างจาก src/narration/%s.txt ด้วย src/narration/build.py */\nwindow.NARR={\n" % app
           + ",\n".join(json.dumps(k) + ":" + json.dumps(v, ensure_ascii=False, separators=(",", ":")) for k, v in out.items()) + "\n};\n")
-    (ROOT / app / JS.get(app, "narr-1.js")).write_text(js, "utf8")
+    jf.write_text(js, "utf8")
     ds = [v["d"] for v in out.values()]
     print(app, len(ds), "clips", round(sum(ds) / 60, 1), "min", "max", max(ds), max(out, key=lambda k: out[k]["d"]), "MB", round(sum(f.stat().st_size for f in vd.glob("*.mp3")) / 1e6, 1), "dropped", dropped)
 
 if __name__ == "__main__":
-    main(sys.argv[1])
+    main(sys.argv[1], sys.argv[2:])

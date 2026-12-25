@@ -1,10 +1,10 @@
-/* โหมดหนังสั้น v3 · เสียงพากย์ที่อัดไว้ (voice/<scene>.mp3 + คิวเวลาใน NARR) + ซับตรงกับเสียง + ไฮไลต์แถวการ์ด + letterbox + SFX
+/* โหมดหนังสั้น v4 · จบฉากแล้วหยุดถาม (RQ.film + RC) · เสียงพากย์ที่อัดไว้ (voice/<scene>.mp3 + คิวเวลาใน NARR) + ซับตรงกับเสียง + ไฮไลต์แถวการ์ด + letterbox + SFX
    ฟัง event 'scene' / 'playstate' · __cineDur = ความยาวฉาก · __cineHold(adv) = รอพากย์จบก่อนเปลี่ยนฉาก · __cineRows(key) = เวลาที่แถวในภาพโผล่ */
 (function(){
 "use strict";
 const stage=document.getElementById('stage');if(!stage)return;
 const LS={get(k,d){try{const v=localStorage.getItem(k);return v==null?d:JSON.parse(v)}catch(e){return d}},set(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}}};
-let cfg=Object.assign({film:true,voice:true,sfx:true},LS.get('ap2-cine',{}));const RATES=[1,1.15,1.3,.85];if(!RATES.includes(cfg.spd))cfg.spd=1;
+let cfg=Object.assign({film:true,voice:true,sfx:true,ask:true},LS.get('ap2-cine',{}));const RATES=[1,1.15,1.3,.85];if(!RATES.includes(cfg.spd))cfg.spd=1;
 const css=`
 .cine-bar{position:absolute;left:0;right:0;height:0;background:#000;z-index:6;transition:height .7s cubic-bezier(.6,0,.2,1);pointer-events:none}
 .cine-bar.t{top:0}.cine-bar.b{bottom:0}
@@ -35,6 +35,10 @@ const css=`
 .cine-sub span{opacity:.5;transition:opacity .2s}.cine-sub span.sp{opacity:1}
 .facts .f{transition:background .3s,box-shadow .3s;border-radius:8px}
 .facts .f{position:relative}.facts .f.now{background:rgba(255,255,255,.07);box-shadow:0 0 0 7px rgba(255,255,255,.07)}.facts .f.now::before{content:'';position:absolute;left:-12px;top:0;bottom:0;width:4px;border-radius:4px;background:var(--c,#ffcf4a)}
+.cine-ask{position:absolute;inset:0;z-index:12;display:grid;align-content:safe center;justify-items:center;overflow:auto;padding:14px 18px;background:#0A0E24;cursor:default;text-align:left}
+.cine-ask>.rc{width:min(100%,580px);font-size:18px}.cine-ask .rc-q{font-size:22px}.cine-ask .rc-h{font-size:16px}
+.asking .facts{filter:blur(8px);pointer-events:none;user-select:none;-webkit-user-select:none}
+@media (max-width:900px){.cine-ask{padding:8px 12px}.cine-ask .rc{gap:7px;font-size:14.5px;line-height:1.45}.cine-ask .rc-q{font-size:15.5px}.cine-ask .rc-h{font-size:13.5px}.cine-ask .rc-a{padding:8px 12px}.cine-ask .rc button{padding:6px 12px}}
 .cine-ctl button.spd{font:600 13px/1 var(--display,sans-serif)}
 `;
 const st=document.createElement('style');st.textContent=css;document.head.appendChild(st);
@@ -42,7 +46,7 @@ const bt=document.createElement('div');bt.className='cine-bar t';const bb=docume
 const sub=document.createElement('div');sub.className='cine-sub';sub.setAttribute('aria-live','polite');
 const ttl=document.createElement('div');ttl.className='cine-title';ttl.innerHTML='<div><small></small><b></b></div>';
 const ctl=document.createElement('div');ctl.className='cine-ctl';
-ctl.innerHTML='<button type="button" data-k="film" title="โหมดหนังสั้น (letterbox + ซับ)" aria-label="โหมดหนังสั้น">🎬</button><button type="button" data-k="voice" title="เสียงพากย์" aria-label="เสียงพากย์">🔊</button><button type="button" data-k="sfx" title="เสียงประกอบ" aria-label="เสียงประกอบ">✨</button><button type="button" class="spd" data-k="spd" title="ความเร็วเสียงพากย์" aria-label="ความเร็วเสียงพากย์"></button>';
+ctl.innerHTML='<button type="button" data-k="film" title="โหมดหนังสั้น (letterbox + ซับ)" aria-label="โหมดหนังสั้น">🎬</button><button type="button" data-k="voice" title="เสียงพากย์" aria-label="เสียงพากย์">🔊</button><button type="button" data-k="sfx" title="เสียงประกอบ" aria-label="เสียงประกอบ">✨</button><button type="button" data-k="ask" title="หยุดถามท้ายฉาก" aria-label="หยุดถามท้ายฉาก"><b style="font:700 18px/1 sans-serif">?</b></button><button type="button" class="spd" data-k="spd" title="ความเร็วเสียงพากย์" aria-label="ความเร็วเสียงพากย์"></button>';
 const toast=document.createElement('div');toast.className='cine-toast';
 [bt,bb,sub,ttl,toast].forEach(e=>stage.appendChild(e));
 /* ซับอยู่ใต้ภาพเสมอ ไม่บังตัวหนังสือในภาพ (เต็มจอก็อยู่ใต้ภาพ) */
@@ -74,7 +78,16 @@ const spd=()=>cfg.voice?cfg.spd:1;let spd0=1;   // ความเร็วต�
 const keyOf=s=>s&&s.key||'';
 window.__cineDur=s=>{const c=N[keyOf(s)];if(!c||(!cfg.voice&&!cfg.film))return 0;return Math.round((c.d/spd()+LEAD+.7)*1000);};
 window.__cineRows=k=>{const c=N[k];if(!c||!c.r||(!cfg.voice&&!cfg.film))return null;return c.r.map(t=>Math.max(200,Math.round((LEAD+t/spd()-.15)*1000)));};
-window.__cineHold=adv=>{if(done||!cue)return false;pending=adv;return true;};
+window.__cineHold=adv=>{if(done||!cue)return askEnd(adv);pending=adv;return true;};
+/* จบฉาก: ปิดภาพและการ์ด ให้นึกคำตอบเองก่อน แล้วค่อยไปฉากต่อไป */
+let asked=-1,box=null;
+function speak(k){if(!cfg.voice||blocked||!N[k])return;const my=sid;load(k).then(u=>{if(my!==sid||!box)return;aud.src=u;aud.defaultPlaybackRate=aud.playbackRate=cfg.spd;return aud.play();}).catch(()=>{});}
+function closeAsk(){if(box){box.remove();box=null;}document.documentElement.classList.remove('asking');}
+function askEnd(adv){if(box)return true;const q=((window.RQ||{}).film||{})[key];if(!cfg.ask||!q||!window.RC||asked===sid)return false;
+  asked=sid;mode='ask';paintSub(-1);box=document.createElement('div');box.className='cine-ask';box.onclick=e=>e.stopPropagation();stage.appendChild(box);document.documentElement.classList.add('asking');
+  RC.ask(box,{q:q[0],a:q[1],c:'c'+key.slice(1,3)},{dark:1,k:'หยุดนึกก่อนไปต่อ',next:'ฉากต่อไป →',reveal(){document.documentElement.classList.remove('asking');speak('a-'+key);}},()=>{try{aud.pause()}catch(e){}closeAsk();if(playing)adv();else{const b=document.getElementById('play');b&&b.click();}});
+  speak('q-'+key);return true;}
+const leave=p=>{if(!askEnd(p))p();};
 /* ยืดจังหวะภาพให้ยาวเท่าเสียง (เลื่อนเวลาเริ่ม ไม่ทำให้ท่าทางช้าลง) */
 window.__cineStretch=(s,list)=>{const c=N[keyOf(s)];if(!c||(!cfg.voice&&!cfg.film))return;let m=0;const fin=[];
   list.forEach(a=>{if(a.__fix)return;const t=a.effect.getTiming();if(t.iterations!==Infinity)m=Math.max(m,t.delay);fin.push([a,t.delay]);});
@@ -86,7 +99,7 @@ function paintSub(i){if(i===curL)return;curL=i;curP=-1;const L=cue&&cue.l[i];
   sub.innerHTML='<p></p>';L[2].forEach((p,j)=>{const e=document.createElement('span');e.textContent=(j?' ':'')+p[1];sub.firstChild.appendChild(e);});sub.classList.add('on');}
 function at(t){if(!cue)return;let i=-1;for(let j=0;j<cue.l.length;j++)if(t>=cue.l[j][1]-.05)i=j;paintSub(i);
   if(i>=0){const P=cue.l[i][2];let p=0;for(let j=0;j<P.length;j++)if(t>=P[j][0]-.05)p=j;if(p!==curP){curP=p;[...sub.querySelectorAll('span')].forEach((e,j)=>e.classList.toggle('sp',j<=p));}}}
-function finish(){done=true;const my=sid;setTimeout(()=>{if(my!==sid)return;paintSub(-1);if(pending&&playing){const p=pending;pending=null;p();}},450);}
+function finish(){done=true;const my=sid;setTimeout(()=>{if(my!==sid)return;paintSub(-1);if(pending&&playing){const p=pending;pending=null;leave(p);}},450);}
 function tick(ts){raf=requestAnimationFrame(tick);const dt=Math.min(.25,(ts-last)/1000);last=ts;if(!playing||!cue||done)return;
   if(lead>0){lead-=dt;if(lead<=0)begin();return;}
   if(mode==='wait'||mode==='audio')window.__syncScene&&window.__syncScene((LEAD+(mode==='audio'?aud.currentTime:vt)/spd0)*1000);
@@ -100,7 +113,7 @@ function begin(){const my=sid;if(!cfg.voice||blocked){mode='clock';return;}
     mode='clock';});}
 aud.addEventListener('ended',()=>{if(mode==='audio'&&!done){at(cue.d);finish();}});
 function reset(){sid++;pending=null;mode='';vt=0;curL=-2;curP=-1;try{aud.pause()}catch(e){}}
-addEventListener('scene',e=>{const {s,nx}=e.detail;reset();key=keyOf(s);cue=N[key]||null;playing=e.detail.playing!==false;paintSub(-1);
+addEventListener('scene',e=>{const {s,nx}=e.detail;closeAsk();reset();key=keyOf(s);cue=N[key]||null;playing=e.detail.playing!==false;paintSub(-1);
   done=!cue||(!cfg.voice&&!cfg.film);lead=LEAD;spd0=spd();
   clearTimeout(barT);[bt,bb].forEach(x=>x.classList.toggle('in',!!cfg.film));barT=setTimeout(()=>[bt,bb].forEach(x=>x.classList.remove('in')),2000); /* แถบดำขึ้นเฉพาะตอนโชว์ชื่อฉาก ไม่บังตัวหนังสือขอบภาพ */
   if(cfg.film){ttl.style.setProperty('--tc',s.color||'#ffcf4a');ttl.querySelector('small').textContent=s.tag||'';ttl.querySelector('b').textContent=s.title||'';ttl.classList.remove('show');void ttl.offsetWidth;ttl.classList.add('show');}
@@ -117,9 +130,11 @@ addEventListener('click',e=>{if(eatClick){eatClick=false;e.stopPropagation();e.p
 ctl.addEventListener('click',e=>{e.stopPropagation();const b=e.target.closest('button');if(!b)return;const k=b.dataset.k;ac();
   if(k==='spd'){cfg.spd=RATES[(RATES.indexOf(cfg.spd)+1)%RATES.length];LS.set('ap2-cine',cfg);paint();aud.defaultPlaybackRate=aud.playbackRate=cfg.spd;return;}
   cfg[k]=!cfg[k];LS.set('ap2-cine',cfg);paint();
+  if(k==='voice'&&box){blocked=false;if(cfg.voice)speak('q-'+key);else try{aud.pause()}catch(e){}return;}
   if(k==='voice'){blocked=false;if(cfg.voice){note('เปิดเสียงพากย์แล้ว · iPhone ต้องปิดโหมดเงียบ');if(cue&&(done||mode==='clock')){if(done){done=false;vt=0;curL=-2;}lead=0;begin();}}
-    else if(mode==='audio'||mode==='wait'){vt=mode==='audio'?aud.currentTime:vt;try{aud.pause()}catch(err){}mode='clock';if(!cfg.film){done=true;paintSub(-1);if(pending&&playing){const p=pending;pending=null;p();}}}}
+    else if(mode==='audio'||mode==='wait'){vt=mode==='audio'?aud.currentTime:vt;try{aud.pause()}catch(err){}mode='clock';if(!cfg.film){done=true;paintSub(-1);if(pending&&playing){const p=pending;pending=null;leave(p);}}}}
   if(k==='film'&&!cfg.film&&!cfg.voice){done=true;paintSub(-1);}
+  if(k==='ask')note(cfg.ask?'จบฉากแล้วจะหยุดถาม 1 ข้อ':'ปิดคำถามท้ายฉากแล้ว');
   if(k==='sfx'&&cfg.sfx)chime();});
 addEventListener('pagehide',()=>{try{aud.pause()}catch(e){}});
 document.addEventListener('visibilitychange',()=>{if(document.hidden&&window.__pause)window.__pause();});

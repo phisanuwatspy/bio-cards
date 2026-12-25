@@ -82,7 +82,7 @@
   function legend(used){return '<div class="kt-leg"><span>ป้ายประเภท:</span>'+Object.keys(TG).filter(function(t){return used[t]}).map(function(t){return '<span class="tg '+t+'">'+TG[t]+'</span>'}).join('')+'</div>'}
   /* shared behaviour for one root holding one or many chapters ("units") */
   function wire(root,units,hideKey){
-    var hide=!!LS.get(hideKey),todo=false;
+    var hide=LS.get(hideKey)==null?true:!!LS.get(hideKey),todo=false;
     function q(s){return root.querySelector(s)}
     function unitOf(el){var c=el.closest('[data-unit]');return units[c?+c.getAttribute('data-unit'):0]}
     function sync(){root.classList.toggle('hide',hide);var hb=q('[data-k=hide]');hb.textContent=hide?'แสดงคำตอบทั้งหมด':'ซ่อนคำตอบ (ทดสอบตัวเอง)';hb.setAttribute('aria-pressed',String(hide));

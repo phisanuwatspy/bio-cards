@@ -565,7 +565,7 @@ function fit(){
 addEventListener('resize',fit);fit();
 setPlayIcon();
 window.__pause=()=>{if(playing)setPlaying(false)};
-/* เลื่อนภาพทั้งฉากให้ตรงเวลา ms (cine-3.js เรียกเมื่อเสียงเริ่มช้าหรือสะดุด) */
+/* เลื่อนภาพทั้งฉากให้ตรงเวลา ms (cine-4.js เรียกเมื่อเสียงเริ่มช้าหรือสะดุด) */
 window.__syncScene=ms=>{if(reduce||!progA||!playing)return;const c=progA.currentTime;if(c==null||Math.abs(c-ms)<180||(progA.playState==='finished'&&c<=ms))return;
   anims.concat(progA).forEach(a=>{try{const e=a.effect.getComputedTiming().endTime;if(e===Infinity||(a.playState==='finished'&&e<=ms)||(c>ms&&a!==progA&&a.effect.getTiming().delay<=a.currentTime))return; /* แถวที่โผล่แล้วไม่ย้อนกลับ */a.currentTime=Math.min(ms,e)}catch(x){}});};
 window.__replayScene=()=>{fit();show(cur,1)};
@@ -574,6 +574,6 @@ start();
 if(document.fonts&&document.fonts.ready)document.fonts.ready.then(()=>{if(curEl)fitBanners(curEl)});
 })();
 </script>
-<script src="narr-f2-3.js"></script><script src="cine-3.js?v=4"></script>
+<script src="recall-1.js"></script><script src="recall-f2-1.js"></script><script src="narr-f2-3.js"></script><script src="cine-4.js"></script>
 </body>
 </html>

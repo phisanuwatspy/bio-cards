@@ -1,4 +1,4 @@
-/* ▶ Animations in Explore · A&P Final 2 · บท 26–27 · ANS.cNN=[{tp,t,svg,steps,ctl?}] (see anim-kit-2.js) · facts from each chapter's own topics */
+/* ▶ Animations in Explore · A&P Final 2 · บท 26–27 · ANS.cNN=[{tp,t,svg,steps,ctl?}] (see anim-kit-3.js) · facts from each chapter's own topics */
 window.ANS=window.ANS||{};
 (function(){
 const T=(x,y,t,o)=>{o=o||{};return `<text x="${x}" y="${y}" font-size="${o.fs||13}" font-weight="${o.fw||600}" fill="${o.c||"#E8EEF7"}" text-anchor="${o.a||"middle"}"${o.id?` id="${o.id}"`:""}${o.h?' style="opacity:0"':""}>${t}</text>`;};

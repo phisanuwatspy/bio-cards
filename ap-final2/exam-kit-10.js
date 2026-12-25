@@ -402,7 +402,7 @@ function mount(opt){
   function finish(timeout){
     clearInterval(tick);E.done=true;
     const n=E.qs.length,c=E.cfg;let s=0;
-    E.qs.forEach((it,k)=>{if(same(E.ans[k],B[it.i].a))s++;});
+    E.qs.forEach((it,k)=>{const q=B[it.i],good=same(E.ans[k],q.a);if(good)s++;if(window.RC&&typeof q.a==="number"&&q.o&&(E.ring||(E.ans[k]!=null&&E.ans[k]!==-1&&E.ans[k]!=="")))RC.put({q:q.q,o:[q.o[q.a],...q.o.filter((_,z)=>z!==q.a)],e:q.e,c:opt.id,s:q.s},good?"ok":"no");});
     const p=Math.round(s/n*100),d=new Date();
     const hist=st.get(K+"hist",[]);
     hist.unshift({d:`${d.getDate()}/${d.getMonth()+1} ${String(d.getHours()).padStart(2,"0")}:${String(d.getMinutes()).padStart(2,"0")}`,s,n,p,ty:TY[c.type],m:c.mode,sec:c.sec,r:pack(E)});

@@ -59,7 +59,7 @@
         return '<li class="cx-step'+(i===n-1?' cx-last':'')+'"'+(i?' hidden':'')+'><span class="cx-dot" aria-hidden="true">'+(i+1)+'</span><div class="cx-body"><p class="cx-f">'+s.f+'</p>'+
           '<div class="cx-meta">'+(s.go||[]).map(function(g){return lk(g[0],'→ '+g[1])}).join('')+(s.src?'<span class="cx-src">'+esc(s.src)+'</span>':'')+'</div>'+
           (s.why?'<p class="cx-why">เพราะฉะนั้น… '+s.why+'</p>':'')+'</div></li>'}).join('')+'</ol>'+
-      '<div class="cx-aha" hidden><b>อ๋อ!</b> <span>'+D.aha+'</span></div>'+
+      '<div class="cx-ask" hidden></div><div class="cx-aha" hidden><b>อ๋อ!</b> <span>'+D.aha+'</span></div>'+
       '<div class="cx-btns"><button type="button" class="cx-btn" data-cx="next">ต่อไป</button><button type="button" class="cx-btn gh" data-cx="all">ดูทั้งหมด</button><button type="button" class="cx-btn gh" data-cx="reset">เริ่มใหม่</button>'+(o.after||'')+'</div></div>';
     el.innerHTML=h;
     var root=el.querySelector('.cx'),steps=[].slice.call(root.querySelectorAll('.cx-step')),aha=root.querySelector('.cx-aha'),
@@ -72,9 +72,12 @@
     }
     function into(t){if(!t||!t.scrollIntoView)return;var r=t.getBoundingClientRect();if(r.bottom>innerHeight-20||r.top<0)try{t.scrollIntoView({block:'nearest',behavior:'smooth'})}catch(e){}}
     root.addEventListener('click',function(e){var b=e.target.closest('[data-cx]');if(!b)return;var a=b.getAttribute('data-cx');
-      if(a==='next'){shown=Math.min(n+1,shown+1);upd(true);into(shown>n?nb:steps[shown-1]);}
-      else if(a==='all'){shown=n+1;upd(true);into(aha);}
-      else if(a==='reset'){shown=1;upd(false);into(root);}
+      if(a==='next'){var q=root.querySelector('.cx-ask'),adv=function(){q.hidden=true;q.innerHTML='';nb.hidden=false;shown=Math.min(n+1,shown+1);upd(true);into(shown>n?nb:steps[shown-1])};
+        if(!window.RC||shown>=n){adv();return}
+        var it=D.steps[shown],prev=D.steps[shown-1],pool=D.steps.slice(shown+1).concat(D.steps.slice(0,Math.max(0,shown-1))).map(function(s){return s.f});
+        nb.hidden=true;q.hidden=false;RC.ask(q,{q:'แล้วอะไรเกิดต่อ'+(prev.why?' · '+prev.why:''),o:[it.f].concat(RC.shuffle(pool.slice(0,3)).slice(0,2)),c:o.c||''},{k:'ทายขั้น '+(shown+1)+' / '+n,quick:1},function(r){setTimeout(adv,r==='ok'?400:1200)});into(q);}
+      else if(a==='all'){root.querySelector('.cx-ask').hidden=true;nb.hidden=false;shown=n+1;upd(true);into(aha);}
+      else if(a==='reset'){root.querySelector('.cx-ask').hidden=true;nb.hidden=false;shown=1;upd(false);into(root);}
     });
     upd(false);
   }

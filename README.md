@@ -174,10 +174,12 @@ Anatomy & Physiology Final 2 · บท 26–29 (Skeletal · Joints · Muscle · 
 
 เปิดใช้งาน: https://phisanuwatspy.github.io/bio-cards/ap-final2/
 
-- หน้าบท: `ap-final2/cNN-x2.html` · เนื้อหา + ข้อสอบ `ap-final2/cNN-1.js` · engine `ap-final2/ap2-kit-1.js` · `gen-2.js` · animation ใน Explore `anim-kit-2.js` + `anim-f2-1.js` (บท 26–27) · `anim-f2-2.js` (บท 28–29) · `ap-3.css` · `exam-kit-9.js`
-- แผนที่: `ap-final2/maptab.html` · `ap-final2/map/pN.html` (p0 = แผนที่รวม 4 บท) · Mind map `mm-data-f2-1.js` · Cognitive map `cog-data-f2-1.js` · ดู `watch.html` + `cine-3.js` (คิวเวลา `narr-f2-3.js` · ไฟล์เสียง `voice/*.mp3` สร้างด้วย PyThaiTTS เสียง Paradee, Apache-2.0)
+- หน้าบท: `ap-final2/cNN-x3.html` · เนื้อหา + ข้อสอบ `ap-final2/cNN-1.js` · engine `ap-final2/ap2-kit-2.js` · `gen-3.js` · animation ใน Explore `anim-kit-3.js` + `anim-f2-1.js` (บท 26–27) · `anim-f2-2.js` (บท 28–29) · `ap-3.css` · `exam-kit-10.js`
+- แผนที่: `ap-final2/maptab.html` · `ap-final2/map/pN.html` (p0 = แผนที่รวม 4 บท) · Mind map `mm-data-f2-1.js` · Cognitive map `cog-data-f2-1.js` · ดู `watch.html` + `cine-4.js` (คิวเวลา `narr-f2-3.js` · ไฟล์เสียง `voice/*.mp3` สร้างด้วย PyThaiTTS เสียง Paradee, Apache-2.0)
+- Active recall: `recall-1.js` (ระบบกลาง `RC.ask` · `RC.put` · `RC.cloze` · `RC.tell`) + `recall-f2-1.js` (คำถามก่อนเปิดขั้นใน animation · ท้ายฉากหนัง · ก่อนทดลองใน Sim) · ข้อที่พลาดถามซ้ำ 1 · 3 · 7 วันใน `review.html` (`#review`)
+- เสียงถามท้ายฉาก `voice/q-*.mp3` และเฉลย `voice/a-*.mp3` · อัดเฉพาะส่วนนี้ `python src/narration/build.py ap-final2 q- a-`
 - Simulator `ap-final2/sim.html?c=cNN` · Boss fight `ap-final2/boss.html?c=cNN`
-- ป้ายเวอร์ชัน: `.ver` ใน `ap-final2/index.html`, `sim.html`, `boss.html` และ `VER` ใน `ap-final2/ap2-kit-1.js`
+- ป้ายเวอร์ชัน: `.ver` ใน `ap-final2/index.html`, `sim.html`, `boss.html` และ `VER` ใน `ap-final2/ap2-kit-2.js`
 - ติดตั้งเป็นแอปได้ (Add to Home Screen) · แก้แล้ว bump `VERSION` ใน `ap-final2/sw.js`
 - แก้บทพากย์: `src/narration/ap-final2.txt` · คำอ่าน `src/narration/say.py` + `terms_msk.py` (กระดูก/กล้ามเนื้อ/เลือด) · อัดใหม่ `python src/narration/build.py ap-final2` · ตรวจเสียง `python src/narration/check.py ap-final2`
 

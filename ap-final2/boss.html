@@ -78,7 +78,7 @@ canvas.cf{position:fixed;inset:0;pointer-events:none;z-index:40}
 <body>
 <div class="flash" id="flash"></div>
 <div class="wrap">
-  <span class="ver">V.25 ธ.ค. 03:39</span>
+  <span class="ver">V.25 ธ.ค. 15:29</span>
   <div class="arena" id="arena">
     <div class="top"><div class="bn"><small id="bk">BOSS</small><span id="bname"></span></div><div class="hp" aria-label="HP บอส"><i id="hpi"></i><b id="hpb"></b></div></div>
     <div class="stagebox" id="sb"><svg class="boss" id="boss" viewBox="0 0 240 220" aria-hidden="true"></svg></div>
@@ -88,6 +88,7 @@ canvas.cf{position:fixed;inset:0;pointer-events:none;z-index:40}
   <div id="play" hidden></div>
   <div class="end" id="end" hidden></div>
 </div>
+<script src="recall-1.js"></script>
 <script>window.__noKit=true;</script>
 <script id="dataS"></script>
 <script>
@@ -127,6 +128,7 @@ function dmgPop(v,crit){const d=document.createElement("div");d.className="dmg"+
 function answer(o){if(answered)return;answered=true;clearInterval(timer);const Q=Qs[qi],ok=o===Q.a,fast=(performance.now()-t0)/1000<7;
  $("play").querySelectorAll(".opts button").forEach(b=>{b.disabled=true;const v=+b.dataset.o;if(v===Q.a)b.classList.add("ok");else if(v===o)b.classList.add("ng");});
  const boss=$("boss");boss.classList.remove("hit","atk");void boss.offsetWidth;
+ if(window.RC)RC.put({q:Q.q,o:[Q.o[Q.a],...Q.o.filter((_,z)=>z!==Q.a)],e:Q.e,c:CID,s:Q.s},ok?"ok":"no");
  if(ok){right++;combo++;best=Math.max(best,combo);const v=Math.round((10+Math.min(combo,6)*2)*(fast?1.5:1));hp-=v;boss.classList.add("hit");dmgPop(v,fast);snd(fast?990:660,.15,"square",.05,fast?1500:800);$("mouth").setAttribute("d","M98 155 Q120 140 142 155");}
  else{combo=0;hearts--;boss.classList.add("atk");$("flash").classList.remove("on");void $("flash").offsetWidth;$("flash").classList.add("on");$("arena").classList.remove("shake");void $("arena").offsetWidth;$("arena").classList.add("shake");snd(160,.4,"sawtooth",.06,70);miss.push(Q);$("mouth").setAttribute("d","M95 145 Q120 162 145 145");}
  paintBar();
