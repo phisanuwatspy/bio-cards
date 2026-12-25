@@ -72,8 +72,9 @@ const ui = { el, md, esc, mv, nf, shuf, btn, row, seg, slider, drill, set live(f
 let runT = 0, token = 0;
 const srcTag = s => s.src ? `<span>${s.src}</span>` : '<span>ความรู้มาตรฐาน ยังไม่ใช่สไลด์อาจารย์</span>';
 function calm(n) { live = null; busy = false; clearTimeout(runT); lastT = S1 = ''; cfg.calm && cfg.calm(n); }
+const HB3 = (() => { try { return window.parent !== window && parent.D3 ? parent : null; } catch (e) { return null; } })(), LK = (n, pre) => { if (!HB3) return []; const L = HB3.D3[D.id]; return (L ? L.st[n - 1].c : []).map(c => { const t = HB3.HUBT.find(t => t.id === c[0]); return btn(pre + 'บท ' + t.no + (t.s === L.s ? '' : ' ' + t.sh) + ' · ' + c[2], () => HB3.HUBTOPIC(...c), 1); }); };
 function station(n) {
-  const s = D.data.stations[n - 1], my = ++token; calm(n); cfg.SC[n].set(); M.last = n; const h = el(`<div><h2>${esc(s.t)}</h2><div class="meta"><span>${esc(s.en)}</span>${srcTag(s)}${s.star ? `<span class="star">อาจารย์ใบ้ ${s.star}</span>` : ''}</div></div>`); h.querySelector('.meta').append(hear()); pane.replaceChildren(h); pane.scrollTop = 0;
+  const s = D.data.stations[n - 1], my = ++token; calm(n); cfg.SC[n].set(); M.last = n; const h = el(`<div><h2>${esc(s.t)}</h2><div class="meta"><span>${esc(s.en)}</span>${srcTag(s)}${s.star ? `<span class="star">อาจารย์ใบ้ ${s.star}</span>` : ''}</div></div>`); h.querySelector('.meta').append(hear()); const lk = LK(n, ''); if (lk.length) { const d = el('<div class="lk3"><span>เรียนเรื่องนี้ใน</span></div>'); d.append(...lk); h.append(d); } pane.replaceChildren(h); pane.scrollTop = 0;
   const q = el(`<p class="ask">${esc(s.q)}</p>`), o = el('<div class="opts"></div>'); pane.append(q, o);
   const reveal = () => o.querySelectorAll('button').forEach(x => { x.disabled = true; if (x.dataset.i === '0') x.classList.add('ok'); });
   shuf(s.o.map((t, i) => [t, i])).forEach(([t, i]) => { const b = el(`<button>${esc(t)}</button>`); b.dataset.i = i; b.onclick = () => { reveal(); if (i) b.classList.add('no'); pane.append(el(`<p class="re ${i ? 'no' : 'ok'}">${s.re[i ? 1 : 0]}</p>`)); play(s, my); }; o.append(b); });
@@ -89,7 +90,7 @@ function after(s, my, end) {
   if (end) end(); M.d[s.id] = 1; const [t, g, f] = cfg.PLAY[s.id], b = el(`<section class="box"><h3>${t}</h3><p class="goal">${g}</p></section>`); let done = false;
   f(b, msg => { if (done || my !== token) return; done = true; const G = b.querySelector('.goal'); G.className = 'goal done'; G.textContent = msg ? 'สำเร็จ · ' + msg : 'สำเร็จ'; });
   const nx = D.data.stations[s.id]; pane.append(b, el(`<p class="an">${esc(s.an)}</p>`)); if (s.x) pane.append(el(`<p class="x">ข้อมูลเสริม · ${esc(s.x)}</p>`)); pane.append(el(`<p class="keep">${esc(s.keep)}</p>`));
-  pane.append(row(btn(nx ? 'สถานีต่อไป · ' + esc(nx.t) : 'อธิบายกลับด้วยคำตัวเอง', () => sub(nx ? 's' + nx.id : 'teach')), btn('ลองข้อสอบเรื่องนี้', () => quiz(ofSt(s.id), 'learn', () => sub('s' + s.id)), 1))); b.scrollIntoView({ block: 'start', behavior: 'smooth' }); save();
+  pane.append(row(btn(nx ? 'สถานีต่อไป · ' + esc(nx.t) : 'อธิบายกลับด้วยคำตัวเอง', () => sub(nx ? 's' + nx.id : 'teach')), btn('ลองข้อสอบเรื่องนี้', () => quiz(ofSt(s.id), 'learn', () => sub('s' + s.id)), 1), LK(s.id, 'กลับไปเรียน ')[0])); b.scrollIntoView({ block: 'start', behavior: 'smooth' }); save();
 }
 const ofSt = n => D.data.bank.map((q, i) => i).filter(i => D.data.bank[i][0] === n), sub = r => go(D.id + '-' + r);
 
@@ -192,7 +193,7 @@ function world3() {
 function home() {
   leave(); $('#sub').textContent = 'ภาพ 3D 6 เรื่อง'; homeCards(); const h = DIVE.home.build(); E.mount(h); requestAnimationFrame(() => h.place(hq));
 }
-if (!hq.querySelector('.orb')) hq.querySelector('div').innerHTML = IDS.map(id => { const w = DIVE.worlds[id]; return `<button class="orb" data-w="${id}"><span class="gl"></span><strong>${w.th}</strong><span class="tp">${w.topic}</span><em><i></i></em><small></small></button>`; }).join('');
+if (!hq.querySelector('.orb')) hq.querySelector('div').innerHTML = IDS.map(id => { const w = DIVE.worlds[id]; return `<button class="orb" data-w="${id}"><span class="gl"></span><strong>${w.th}</strong><span class="tp">${w.topic}</span>${HB3 && HB3.D3[id] ? `<span class="tp3">บท ${HB3.HUBT.filter(t => t.s === HB3.D3[id].s && HB3.D3[id].st.some(s => s.c.some(c => c[0] === t.id))).map(t => t.no).join(" · ")}</span>` : ""}<em><i></i></em><small></small></button>`; }).join('');
 hq.onclick = e => { if (e.target.closest('#torace')) return go('race'); const b = e.target.closest('.orb'); if (b) enter(b.dataset.w); }; hq.onpointerover = e => { const b = e.target.closest('.orb'); if (E.cur && E.cur.hover) E.cur.hover(b ? b.dataset.w : null); };
 let entering = false;
 function enter(id) { if (entering) return; entering = true; hush(); if (E.cur.isHome) E.cur.zoom(id); hq.classList.add('out'); E.fade(() => { entering = false; hq.classList.remove('out'); go(id); }, E.still ? 60 : 1700); }
