@@ -68,7 +68,7 @@ function openTopic(i,noScroll){
     CX.render(h,window.CXD[ID],{c:ID,accent:CH.accent,href:id=>"#t-"+id});}
   else{
     const head=document.createElement("div");head.className="vh fxin";
-    head.innerHTML='<h2>'+esc(t.h||t.t)+'</h2>'+(t.lede?'<p class="lede">'+rt(t.lede)+'</p>':'');v.appendChild(head);
+    head.innerHTML='<h2>'+esc(t.h||t.t)+'</h2>'+(t.lede?'<p class="lede">'+rt(t.lede)+'</p>':'');v.appendChild(head);IXB(v,(IXD[ID]||{})[t.id],CH.accent);
     ANL.filter(sc=>sc.at===t.id).forEach(sc=>{const box=document.createElement("div");box.className="blk anim fxin";
       box.innerHTML='<div class="anim-h"><span class="anim-tag">▶ Animation</span><h3>'+esc(sc.t)+'</h3>'+SL(sc.s)+'</div>';v.appendChild(box);
       if(window.ANIM){try{MOUNTED.push(ANIM.mount(box,sc,{accent:CH.accent,motion:MOTION,c:ID,ask:(((window.RQ||{}).anim||{})[ID]||[])[ANL.indexOf(sc)]}));const hd=box.querySelector('.an-hd');if(hd)hd.remove();}catch(e){console.error(e)}}

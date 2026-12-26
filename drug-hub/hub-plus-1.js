@@ -74,8 +74,7 @@ function frame(k,f,id){let w;try{w=f.contentWindow;if(!w||!w.document)return}cat
   if(k==="watch"){const hit=d=>{if(d&&d.n)mark("w",id,d.i,d.n);};if(w.__curScene)hit(w.__curScene);w.addEventListener("scene",e=>hit(e.detail));}
   if(k==="learn"){const d=w.document,m=d.getElementById("motionOn"),v=H.ls.get(K("motion"));
     if(m&&v!=null&&m.checked!==(v==="1")){m.checked=v==="1";m.dispatchEvent(new w.Event("change"));}
-    const rm=d.getElementById("rmOn");if(rm)rm.addEventListener("click",()=>H.ls.set(K("motion"),"1"));
-    d.addEventListener("click",e=>{const x=e.target.closest&&e.target.closest(".ix");if(x)x.classList.toggle("open");});}}
+    const rm=d.getElementById("rmOn");if(rm)rm.addEventListener("click",()=>H.ls.set(K("motion"),"1"));}}
 function sync(d,id,tab){if(!d||tab!=="lab"||!id)return;const c=[...d.querySelectorAll("#labNav button")];if(c.length<2)return;const i=c.findIndex(b=>b.getAttribute("aria-selected")==="true"||b.getAttribute("aria-current")==="true");if(i>=0)mark("l",id,i,c.length);}
 
 /* ---------- พาไปที่หัวข้อ ---------- */

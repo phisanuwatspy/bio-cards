@@ -13,14 +13,14 @@ const CSS=`.kls{display:grid;gap:3px;margin-top:6px}.kls .kl{display:block;posit
 .kt-how{display:grid;gap:2px;margin:-6px 0 14px;padding:10px 14px;border-radius:12px;background:#fff;border:1px solid #E3E8F0;font-size:14.5px;color:#33415C;line-height:1.6}.kt-how b{color:#0F1B2D}
 .kbr{display:block;height:.3em}`;
 const D=document,st=D.createElement("style");st.textContent=CSS;(D.head||D.documentElement).appendChild(st);
-const SEL=".xk-why,.cx-f,.ix>*:nth-child(n+2)>:last-child,.ixb>*:nth-child(n+2)>:last-child";
+const SEL=".xk-why,.cx-f,.ix>*>:last-child,.ixb>*>:last-child";
 function brk(e){const w=D.createTreeWalker(e,4),N=[];let n,d=0;while(n=w.nextNode())N.push(n);N.forEach(n=>{if(n.parentElement.closest("small,.src,.hk-src,button,i,svg")){return;}const s=n.nodeValue,f=D.createDocumentFragment();let b=0,hit=0;for(let i=0;i<s.length;i++){const c=s[i];if("([".includes(c))d++;else if(")]".includes(c))d=Math.max(0,d-1);else if(!d&&s.startsWith(" · ",i)&&!/^(log|ln|√|สไลด์|หน้า )/.test(s.slice(i+3))){f.append(s.slice(b,i));const k=D.createElement("span");k.className="kbr";f.append(k);b=i+3;i+=2;hit=1;}}if(hit){f.append(s.slice(b));n.replaceWith(f);}});}
 function run(){
  D.querySelectorAll(".kt-a:not([data-kl])").forEach(a=>{a.dataset.kl=1;const q=a.parentElement.querySelector(".kt-q"),tg=q&&q.querySelector(".tg");const cue=q?[...q.childNodes].filter(x=>x!==tg).map(x=>x.textContent).join(""):"";
   const h=a.innerHTML.replace(/<\/?(b|strong|mark)\b[^>]*>/g,"");let L=M[nm(cue)+"|"+nm(a.textContent)];if(L){L=L.slice();if(L[0][0]==="#"){const t=L.shift().slice(1);[...q.childNodes].forEach(x=>x!==tg&&x.remove());q.append(t);}}else L=lines(h);
   if(L.length>1){a.classList.add("kls");a.innerHTML=html(L);}else if(L[0]&&L[0]!==h.trim())a.textContent=L[0];});
  D.querySelectorAll(".kt").forEach(k=>{if(k.querySelector(".kt-how"))return;const h=k.querySelector(".kt-bar");if(!h)return;const p=D.createElement("div");p.className="kt-how";p.innerHTML="<span><b>1 บรรทัด</b> = 1 เรื่องที่ต้องจำ</span><span><b>ตัวสี</b> = คำสำคัญในประโยคนั้น</span>";h.before(p);const c=k.querySelector(".kt-a b");if(c)p.lastChild.firstChild.style.color=getComputedStyle(c).color;});
- D.querySelectorAll(SEL).forEach(e=>{if(e.dataset.kl===e.textContent.length+"")return;brk(e);e.dataset.kl=e.textContent.length;});
+ D.querySelectorAll(SEL).forEach(e=>{if(e.dataset.kl===e.textContent.length+"")return;brk(e);if(e.closest(".ix,.ixb")){const w=D.createTreeWalker(e,4);let n;while(n=w.nextNode())if(n.data.includes(" · "))n.data=n.data.replace(/ · /g,", ");}e.dataset.kl=e.textContent.length;});
  D.querySelectorAll("iframe[title]").forEach(f=>{f.setAttribute("aria-label",f.title);f.removeAttribute("title");});
 }
 let t=0;const go=()=>{if(!t)t=setTimeout(()=>{t=0;run();},0);};

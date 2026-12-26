@@ -36,7 +36,7 @@ function mode(m){
   $$(".modebar [data-mode-go]").forEach(b=>b.setAttribute("aria-selected",String(b.dataset.modeGo===m)));
   $$("main>section").forEach(s=>s.hidden=s.dataset.v!==m);
   ls.set(K+"mode",m);
-  if(m==="lab"&&!labDone){labDone=true;try{C.lab&&C.lab($("#labView"))}catch(e){console.error(e)}}
+  if(m==="lab"&&!labDone){labDone=true;try{C.lab&&C.lab($("#labView"));introBox()}catch(e){console.error(e)}}
 }
 let labDone=false;
 $$(".modebar [data-mode-go]").forEach(b=>b.addEventListener("click",()=>{const was=b.getAttribute("aria-selected")==="true";mode(b.dataset.modeGo);if(!was)scrollTo({top:0});}));
@@ -114,6 +114,21 @@ window.AP={$,$$,esc,shuffle,
     on(opts[0].k);return s;
   }
 };
+/* กล่องแนะนำหัวข้อ 3 แถว */
+function introBox(){const st=document.createElement("style");st.textContent=`
+.ix{background:color-mix(in srgb,var(--a) 8%,#fff);border-radius:18px;padding:6px 0;margin:4px 0 14px;overflow:hidden}
+.ix>div{display:grid;grid-template-columns:132px minmax(0,1fr);gap:4px 14px;align-items:baseline;border-top:1px dashed color-mix(in srgb,var(--a) 26%,transparent);padding:12px 18px}
+.ix>div:first-child{border-top:0}
+.ix>div>b{color:color-mix(in srgb,var(--a) 84%,#000);font-size:14px;font-weight:600;line-height:1.6}
+.ix>div>span{font-size:16px;line-height:1.65;color:var(--ink);min-width:0}
+.ix ul{margin:0;padding:0;list-style:none;display:grid;gap:4px}
+.ix li{position:relative;padding-left:.95em}
+.ix li::before{content:"";position:absolute;left:.12em;top:.66em;width:.34em;height:.34em;border-radius:50%;background:var(--a);opacity:.6}
+.ix-try{margin:-4px 0 16px;padding:0 18px;font-size:15px;line-height:1.6;color:var(--muted)}
+.ix-try b{color:var(--ink);font-weight:600}
+@media(max-width:560px){.ix>div{grid-template-columns:1fr;padding:10px 16px}.ix-try{padding:0 16px}}
+`;document.head.appendChild(st);const X=(window.IXD||{})[C.id]||{};
+Object.keys(X).forEach(id=>{const c=document.querySelector("#labView>#"+id),h=c&&$("h3",c);if(!h)return;h.insertAdjacentHTML("afterend",`<div class="ix" role="note">${["หัวข้อนี้บอกอะไร","นึกภาพแบบนี้","เชื่อมกับ"].map((l,i)=>`<div><b>${l}</b><span>${X[id][i]}</span></div>`).join("")}</div>`);});}
 /* initial mode */
 const m0=ls.get(K+"mode");
 mode(["lab","tutor","exam"].includes(m0)?m0:"lab");

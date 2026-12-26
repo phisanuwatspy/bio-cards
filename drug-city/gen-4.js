@@ -10,12 +10,15 @@
 "use strict";
 const C=window.CH;if(!C||!C.topics)return;
 const CSS=`
-.ix{display:grid;gap:0;margin:2px 0 14px;border:1px solid color-mix(in srgb,var(--a) 28%,var(--line));border-radius:14px;overflow:hidden;background:color-mix(in srgb,var(--a) 5%,#fff)}
-.ix>div{display:grid;grid-template-columns:132px minmax(0,1fr);gap:10px;padding:9px 14px;border-top:1px dashed color-mix(in srgb,var(--a) 22%,var(--line));font-size:15px;line-height:1.55}
+.ix{background:color-mix(in srgb,var(--a) 8%,#fff);border-radius:18px;padding:6px 0;margin:4px 0 18px;overflow:hidden}
+.ix>div{display:grid;grid-template-columns:132px minmax(0,1fr);gap:4px 14px;align-items:baseline;padding:12px 18px;border-top:1px dashed color-mix(in srgb,var(--a) 26%,transparent);font-size:16px;line-height:1.65}
 .ix>div:first-child{border-top:0}
+.ix ul{margin:0;padding:0;list-style:none;display:grid;gap:4px}
+.ix li{position:relative;padding-left:.95em}
+.ix li::before{content:"";position:absolute;left:.12em;top:.66em;width:.34em;height:.34em;border-radius:50%;background:var(--a);opacity:.6}
 .anbox{margin:0 0 18px}
-.ix>div>b{color:color-mix(in srgb,var(--a) 82%,#000);font-size:13.5px;padding-top:1px}
-@media (max-width:560px){.ix>div{grid-template-columns:1fr;gap:2px}}
+.ix>div>b{color:color-mix(in srgb,var(--a) 84%,#000);font-size:14px;font-weight:600;line-height:1.6}
+@media (max-width:560px){.ix>div{grid-template-columns:1fr;padding:10px 16px}}
 .gb{margin-top:16px}
 .gb>h4{font-size:16px;margin:0 0 8px;color:color-mix(in srgb,var(--a) 82%,#000)}
 .fl{display:flex;flex-wrap:wrap;align-items:center;gap:6px 4px}
@@ -130,9 +133,11 @@ const R={
   an(el,b){el.className="ana";el.innerHTML=`<span class="ic" aria-hidden="true">💡</span><div><b>${b.t||"นึกภาพแบบนี้"}</b>${b.b}</div>`;},
   p(el,b){el.innerHTML=`<p>${b.b}</p>`;}
 };
+/* ข้อเท็จจริงหลายข้อในกล่องแนะนำ แยกบรรทัดละข้อ */
+const IXF=t=>{t=t.replace(/\([^()]*\)/g,m=>m.replace(/ · /g,", "));const q=t.split(" · ");if(q.length<2)return t;const m=/^([^<:]*:) (.+)$/.exec(q[0]);if(m)q[0]=m[2];return (m?m[1]:"")+"<ul>"+q.map(x=>"<li>"+x+"</li>").join("")+"</ul>";};
 C.lab=function(host){
   host.innerHTML=`<div class="lab-h"><h2>ลองเล่น: ${C.labTitle||C.title}</h2><p>${C.labSub||"ทายก่อนเปิดเสมอ ผิดได้ไม่เป็นไร ข้อที่พลาดจะกลับมาถามใหม่"}</p></div>`+
-    C.topics.map((t,i)=>`<div class="card" id="${t.id}"><h3 style="font-size:19px;margin-bottom:10px">${i+1} · ${t.t}</h3>${t.ix?`<div class="ix"><div><b>หัวข้อนี้บอกอะไร</b><span>${t.ix[0]}</span></div><div><b>นึกภาพแบบนี้</b><span>${t.ix[1]}</span></div><div><b>เชื่อมกับ</b><span>${t.ix[2]}</span></div></div>`:""}<div class="anbox" data-an="${t.id}"></div><div data-bk></div><div class="gate" data-gate="${t.id}"></div>${t.src?`<p class="muted" style="font-size:12.5px;margin-top:12px">${esc(t.src)}</p>`:""}</div>`).join("");
+    C.topics.map((t,i)=>`<div class="card" id="${t.id}"><h3 style="font-size:19px;margin-bottom:10px">${i+1} · ${t.t}</h3>${t.ix?`<div class="ix"><div><b>หัวข้อนี้บอกอะไร</b><span>${IXF(t.ix[0])}</span></div><div><b>นึกภาพแบบนี้</b><span>${IXF(t.ix[1])}</span></div><div><b>เชื่อมกับ</b><span>${IXF(t.ix[2])}</span></div></div>`:""}<div class="anbox" data-an="${t.id}"></div><div data-bk></div><div class="gate" data-gate="${t.id}"></div>${t.src?`<p class="muted" style="font-size:12.5px;margin-top:12px">${esc(t.src)}</p>`:""}</div>`).join("");
   C.topics.forEach(t=>{const box=host.querySelector(`#${t.id} [data-bk]`);
     (t.b||[]).forEach(b=>{const w=document.createElement("div");w.className="gb";if(b.t&&!["warn","an"].includes(b.k))w.innerHTML=`<h4>${b.t}</h4>`;const el=document.createElement("div");w.appendChild(el);box.appendChild(w);
       try{(R[b.k]||R.p)(el,b);}catch(e){console.error(e);}});});

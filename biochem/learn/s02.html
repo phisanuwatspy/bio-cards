@@ -547,10 +547,10 @@ canvas.kin{display:block;width:100%;margin-top:10px;background:var(--surface);bo
 
 </style>
 <script>window.RC_CH="s02"</script><script src="../recall-1.js"></script><script src="../recall-step-1.js"></script><script src="../recall-bc-1.js"></script>
-<script src="connect-data-1.js?v=1"></script><script src="connect-2.js"></script>
+<script src="connect-data-1.js?v=1"></script><script src="intro-data-1.js?v=2"></script><script src="connect-2.js"></script>
 <script src="kt-data-2.js"></script><script src="kt-3.js"></script>
 <script src="anim-2.js"></script><script src="anim-data-1.js"></script>
-<link rel="stylesheet" href="../skin-page-1.css?v=26121439">
+<link rel="stylesheet" href="../skin-page-1.css?v=26122045">
 </head>
 <body>
 <div class="wrap">
@@ -820,7 +820,7 @@ function showLab(id){
   if(!LABS.some(l=>l.id===id))id=LABS[0].id;
   labCur=id;store.set("bc2-lab",id);
   $$("#labNav [data-lab]").forEach(b=>b.setAttribute("aria-selected",String(b.dataset.lab===id)));
-  if(!built[id]){const s=document.createElement("div");s.className="view";s.dataset.lab=id;labView.appendChild(s);BUILD[id](s);if(window.ANM&&window.ANMD&&ANMD["s02"]&&ANMD["s02"][id])try{ANM.mount(s.querySelector(".vh")||s.firstElementChild,ANMD["s02"][id],"#94650F",{c:"s02",ask:RCS.F("anim","s02")[id],sl:RCS.F("slide","s02")[id]});}catch(e){console.error(e)}
+  if(!built[id]){const s=document.createElement("div");s.className="view";s.dataset.lab=id;labView.appendChild(s);BUILD[id](s);IXB(s,(IXD["s02"]||{})[id],"#94650F");if(window.ANM&&window.ANMD&&ANMD["s02"]&&ANMD["s02"][id])try{ANM.mount(s.querySelector(".vh")||s.firstElementChild,ANMD["s02"][id],"#94650F",{c:"s02",ask:RCS.F("anim","s02")[id],sl:RCS.F("slide","s02")[id]});}catch(e){console.error(e)}
     if(window.RCS)try{RCS.view(s,{c:"s02",id,labs:LABS,accent:"#94650F"});}catch(e){console.error(e)}
     const i=LABS.findIndex(l=>l.id===id);
     s.insertAdjacentHTML("beforeend",`<div class="pgnav">${i>0?`<a class="btn" href="#lab-${LABS[i-1].id}"><small>← ก่อนหน้า</small>${esc(LABS[i-1].t)}</a>`:"<span></span>"}${i<LABS.length-1?`<a class="btn pri" href="#lab-${LABS[i+1].id}"><small>ถัดไป →</small>${esc(LABS[i+1].t)}</a>`:`<a class="btn pri" href="#exam"><small>จบบทแล้ว →</small>ไปสอบบทนี้</a>`}</div>`);

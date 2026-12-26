@@ -124,20 +124,25 @@ let topics=[],tcur0=0;
 function buildTopics(){
   const lv=$("#labView"),head=$(".lab-h",lv);
   const EX=window.EXI||{},EXC=EX[C.id]||{};
-  const exiBox=d=>`<div class="exi"><div class="exi-h">หัวข้อนี้สื่ออะไร</div><div class="exi-r"><span class="exi-k">ใจความ</span><p>${d[0]}</p></div><div class="exi-r"><span class="exi-k">นึกภาพ</span><p>${d[1]}</p></div><div class="exi-r"><span class="exi-k">ลองทำ</span><p>${d[2]}</p></div></div>`;
+  /* กล่องแนะนำหัวข้อ 3 แถว: ข้อเท็จจริงหลายข้อแยกบรรทัดละข้อ */
+  const fmt=t=>{t=t.replace(/\([^()]*\)/g,m=>m.replace(/ · /g,", "));const q=t.split(" · ");if(q.length<2)return t;const m=/^([^<:]*(?:<b>[^<:]*<\/b>[^<:]*)*:) (.+)$/.exec(q[0]);if(m)q[0]=m[2];return (m?m[1]:"")+"<ul>"+q.map(x=>"<li>"+x+"</li>").join("")+"</ul>";};
+  const exiBox=(d,ln)=>`<div class="ix" role="note"><div><b>หัวข้อนี้บอกอะไร</b><span>${fmt(d[0])}</span></div><div><b>นึกภาพแบบนี้</b><span>${fmt(d[1])}</span></div><div><b>เชื่อมกับ</b><span>${ln}</span></div></div><p class="ix-try"><b>ลองทำ</b> ${d[2].replace(/ · /g,", ")}</p>`;
   if(!document.getElementById("exicss")){const st=document.createElement("style");st.id="exicss";st.textContent=`
-.exi{background:var(--a2);border-radius:14px;padding:12px 14px;margin:2px 0 16px}
-.exi-h{font-size:12.5px;font-weight:700;color:var(--a);margin-bottom:6px}
-.exi-r{display:grid;grid-template-columns:62px minmax(0,1fr);gap:8px;align-items:baseline;padding:4px 0}
-.exi-r+.exi-r{border-top:1px dashed var(--a3)}
-.exi-k{font-size:12px;font-weight:700;color:var(--muted)}
-.exi-r p{margin:0;font-size:15px;line-height:1.6;color:var(--ink)}
-.exi-r p b{color:var(--a)}
-@media(max-width:420px){.exi-r{grid-template-columns:1fr;gap:2px}}
+.ix{background:color-mix(in srgb,var(--a) 8%,#fff);border-radius:18px;padding:6px 0;margin:4px 0 14px;overflow:hidden}
+.ix>div{display:grid;grid-template-columns:132px minmax(0,1fr);gap:4px 14px;align-items:baseline;border-top:1px dashed color-mix(in srgb,var(--a) 26%,transparent);padding:12px 18px}
+.ix>div:first-child{border-top:0}
+.ix>div>b{color:color-mix(in srgb,var(--a) 84%,#000);font-size:14px;font-weight:600;line-height:1.6}
+.ix>div>span{font-size:16px;line-height:1.65;color:var(--ink);min-width:0}
+.ix ul{margin:0;padding:0;list-style:none;display:grid;gap:4px}
+.ix li{position:relative;padding-left:.95em}
+.ix li::before{content:"";position:absolute;left:.12em;top:.66em;width:.34em;height:.34em;border-radius:50%;background:var(--a);opacity:.6}
+.ix-try{margin:-4px 0 16px;padding:0 18px;font-size:15px;line-height:1.6;color:var(--muted)}
+.ix-try b{color:var(--ink);font-weight:600}
+@media(max-width:560px){.ix>div{grid-template-columns:1fr;padding:10px 16px}.ix-try{padding:0 16px}}
 `;document.head.appendChild(st);}
-  $$(":scope>.card[id]",lv).forEach(c=>{const d=EXC[c.id];if(!d||$(".exi",c))return;const h=$("h3",c);if(h)h.insertAdjacentHTML("afterend",exiBox(d));else c.insertAdjacentHTML("afterbegin",exiBox(d));});
+  $$(":scope>.card[id]",lv).forEach(c=>{const d=EXC[c.id];if(!d||$(".ix",c))return;const bx=exiBox(d,EX._ln[C.id][c.id]);const h=$("h3",c);if(h)h.insertAdjacentHTML("afterend",bx);else c.insertAdjacentHTML("afterbegin",bx);});
   let ktc=null;const KD=window.KT&&window.KT[C.id];
-  if(KD){ktc=document.createElement("div");ktc.className="card ktcard";lv.appendChild(ktc);try{renderKT(ktc,KD);if(EX._kt){const h=$("h3",ktc);h&&h.insertAdjacentHTML("afterend",exiBox(EX._kt));}}catch(e){console.error(e);ktc.remove();ktc=null;}}
+  if(KD){ktc=document.createElement("div");ktc.className="card ktcard";lv.appendChild(ktc);try{renderKT(ktc,KD);if(EX._kt){const h=$("h3",ktc);h&&h.insertAdjacentHTML("afterend",exiBox(EX._kt,"รวมทุกหัวข้อของบทนี้ ข้อไหนลืมให้กลับไปดูหัวข้อนั้น"));}}catch(e){console.error(e);ktc.remove();ktc=null;}}
   let cxc=null;
   if(window.CX&&window.CXD&&window.CXD[C.id]){cxc=document.createElement("div");cxc.className="card cxcard";lv.appendChild(cxc);
     try{CX.render(cxc,window.CXD[C.id],{accent:C.accent,href:id=>"#"+id});}catch(e){console.error(e);cxc.remove();cxc=null;}

@@ -79,9 +79,6 @@ html body .mswitch input:checked{background:var(--sk)}
 html body .mswitch input:checked::after{transform:translateX(16px)}
 html body .mswitch input:focus-visible{outline:3px solid color-mix(in srgb,var(--sk) 45%,var(--surface));outline-offset:2px}
 /* กล่องข้อมูล: พื้นสีอ่อน ไม่มีแถบข้าง */
-html body .ix{border:0;border-radius:18px;background:var(--sk-soft);padding:6px 0}
-html body .ix-r{border-top-color:color-mix(in srgb,var(--sk) 13%,transparent);padding:11px 18px}
-html body .ix-k{font-size:13.5px;font-weight:600}
 html body .an-cap{border:0;border-radius:16px;background:var(--sk-soft);padding:13px 16px}
 html body .anbox{border:0;border-radius:18px;background:var(--sk-soft);padding:14px 18px}
 html body .kt-grp{border:0;border-radius:20px;box-shadow:0 0 0 1px color-mix(in srgb,var(--gc) 26%,var(--line))}
@@ -154,12 +151,13 @@ html.embedded .lab-h{display:none}
 }
 html body .tlede{margin-bottom:10px}
 html body #tStart{white-space:normal;text-align:left;line-height:1.4}
-/* มือถือ: กล่องแนะนำหัวข้อเห็นใจความก่อน แตะเพื่อดูการเปรียบเทียบและเรื่องที่เชื่อมกัน */
-@media (max-width:640px){
-  html.embedded body .ix{cursor:pointer;position:relative}
-  html.embedded body .ix:not(.open)>div~div{display:none}
-  html.embedded body .ix:not(.open)::after{content:"ดูภาพเปรียบเทียบ และเรื่องที่เชื่อมกัน";display:block;padding:0 14px 10px;font-size:14px;font-weight:600;color:color-mix(in srgb,var(--sk) 84%,#000)}
-}
+/* กล่องแนะนำหัวข้อ 3 แถว เห็นครบเสมอทุกขนาดจอ */
+html body .ix{--ixc:var(--ix,var(--sk));display:block;border:0;border-radius:18px;background:color-mix(in srgb,var(--ixc) 8%,#fff);padding:6px 0;margin:4px 0 18px;overflow:hidden}
+html body .ix>div{display:grid;grid-template-columns:132px minmax(0,1fr);gap:4px 14px;align-items:baseline;border-top:1px dashed color-mix(in srgb,var(--ixc) 26%,transparent);padding:12px 18px;margin:0}
+html body .ix>div:first-child{border-top:0}
+html body .ix>div>:first-child{color:color-mix(in srgb,var(--ixc) 84%,#000);font-size:14px;font-weight:600;line-height:1.6;padding:0}
+html body .ix>div>:last-child{margin:0;font-size:16px;font-weight:400;line-height:1.65;color:var(--ink);min-width:0}
+@media (max-width:560px){html body .ix>div{grid-template-columns:1fr;padding:10px 16px}}
 @media (max-width:640px){
   html body .chcards button:has(>.n){grid-template-columns:30px minmax(0,1fr);gap:1px 12px;padding:13px 16px;align-items:start}
   html body .chcards button>.n{grid-row:1/span 3;font-size:20px;line-height:1.35}

@@ -495,8 +495,8 @@ svg text{font-family:var(--font-body)}
 a.slide{text-decoration:underline;text-decoration-style:dotted;text-underline-offset:3px;cursor:pointer}
 </style>
 <script>window.RC_CH="s06"</script><script src="../recall-1.js"></script><script src="../recall-step-1.js"></script><script src="../recall-oc-1.js"></script>
-<script src="anx-2.js"></script><script src="anx-s06.js"></script><script src="kt-data-2.js"></script><script src="kt-4.js"></script><script src="connect-data-1.js"></script><script src="connect-2.js"></script>
-<link rel="stylesheet" href="../skin-page-1.css?v=26121439">
+<script src="anx-2.js"></script><script src="anx-s06.js"></script><script src="kt-data-2.js"></script><script src="kt-4.js"></script><script src="connect-data-1.js"></script><script src="intro-data-1.js?v=3"></script><script src="connect-2.js"></script>
+<link rel="stylesheet" href="../skin-page-1.css?v=26122045">
 </head>
 <body>
 <div class="wrap">
@@ -555,7 +555,7 @@ function showLab(id){
   if(!LABS.some(l=>l.id===id))id=LABS[0].id;
   labCur=id;store.set(KEY+"lab",id);
   $$("#labNav [data-lab]").forEach(b=>b.setAttribute("aria-selected",String(b.dataset.lab===id)));
-  if(!built[id]){const s=document.createElement("div");s.className="view";s.dataset.lab=id;labView.appendChild(s);BUILD[id](s);if(window.ANX)ANX.mount(s,"s06",id,"#3D6AA8");
+  if(!built[id]){const s=document.createElement("div");s.className="view";s.dataset.lab=id;labView.appendChild(s);BUILD[id](s);if(window.ANX)ANX.mount(s,"s06",id,"#3D6AA8");{const x=(IXD["s06"]||{})[id],q=D.secs.find(v=>v.id===id);if(x)IXB(s,[x[0],"<b>"+q.an[0]+"</b><br>"+q.an[1],x[2]],"#3D6AA8");}
     if(window.RCS)try{RCS.view(s,{c:"s06",id,labs:LABS,accent:"#3D6AA8"});}catch(e){console.error(e)}
     const i=LABS.findIndex(l=>l.id===id);
     s.insertAdjacentHTML("beforeend",`<div class="pgnav">${i>0?`<a class="btn" href="#lab-${LABS[i-1].id}"><small>← ก่อนหน้า</small>${esc(LABS[i-1].t)}</a>`:"<span></span>"}${i<LABS.length-1?`<a class="btn pri" href="#lab-${LABS[i+1].id}"><small>ถัดไป →</small>${esc(LABS[i+1].t)}</a>`:`<a class="btn pri" href="#exam"><small>พร้อมแล้ว →</small>ไปสอบบทนี้</a>`}</div>`);
@@ -642,7 +642,6 @@ const vh=(h,lede)=>`<div class="vh"><h2>${h}</h2>${lede?`<p class="lede">${lede}
 D.secs.forEach((S,si)=>{BUILD[S.id]=el=>{
   let h=vh(`${si+1}. ${S.t}`,`${S.lede} ${SL(S.s)}`);
   h+=`<div class="card sumcard"><h3>สรุปสั้น</h3><ul class="pts">${S.pts.map(p=>`<li>${p}</li>`).join("")}</ul></div>`;
-  if(S.an)h+=`<div class="anbox"><b>💡 ${S.an[0]}</b><p class="small" style="margin-top:4px">${S.an[1]}</p></div>`;
   if(S.warn)h+=WARN(S.warn);
   (S.anim||[]).forEach((a,k)=>{h+=`<div class="card"><h3>กดดูทีละขั้น</h3><p class="small muted">กด ถัดไป → หรือปุ่มลูกศรบนคีย์บอร์ด · บางอันกด “ดูแบบ 3D” ได้</p><div data-anim="${k}"></div></div>`;});
   if(S.mols&&S.mols.length)h+=`<div class="card"><h3>โมเดล 3D</h3><p class="small muted">เลือกโมเลกุล แล้วลากเพื่อหมุนดูได้ทุกมุม</p><div class="molchips" role="group" aria-label="เลือกโมเลกุล"></div><div class="v3wrap"></div></div>`;

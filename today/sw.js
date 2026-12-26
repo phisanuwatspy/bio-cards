@@ -1,5 +1,5 @@
 // Offline cache for the "today" page. Bump VERSION on every change (src/skin/release.py does it).
-const VERSION = "today-26122035";
+const VERSION = "today-26122046";
 const FILES = ["index.html", "today-1.css", "today-1.js", "data-1.js", "recall-all-1.js", "lines-1.js", "manifest.webmanifest", "today-icon-192.png", "today-icon-512.png", "today-touch-180.png", "hub-one-1.css", "hub-one-1.js", "night-page-1.js", "night-ink-1.js"];
 self.addEventListener("install", e => {
   e.waitUntil(caches.open(VERSION).then(c => c.addAll(["./", ...FILES])).then(() => self.skipWaiting()));
