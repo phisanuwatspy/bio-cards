@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+<meta charset="utf-8"><script src="lines-1.js?v=26121439"></script>
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#182449">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="วันนี้">
+<link rel="apple-touch-icon" sizes="180x180" href="today-touch-180.png">
+<link rel="icon" type="image/png" sizes="192x192" href="today-icon-192.png">
+<link rel="manifest" href="manifest.webmanifest">
+<title>วันนี้ ทบทวนรวม 8 วิชา</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Thai+Looped:wght@400;500;600;700&display=swap">
+<link rel="stylesheet" href="today-1.css?v=26121439">
+</head>
+<body>
+<div id="home">
+  <header class="top"><div class="in"><span class="ver">V.26 ธ.ค. 14:39</span>
+    <p class="date" id="date"></p>
+    <h1>วันนี้</h1>
+    <p class="streak" id="streak"></p>
+  </div></header>
+  <main>
+    <section class="card start" id="start" aria-live="polite"></section>
+    <a class="card cont" id="cont" hidden></a>
+    <section class="card"><div class="hd"><h2>เลือกวิชาที่จะทบทวน</h2><button type="button" class="lk" id="allBtn"></button></div>
+      <div id="list"></div>
+    </section>
+    <details class="card more" id="more"><summary>คะแนนเดิมไม่ขึ้น หรืออยู่ในอีกแอป</summary>
+      <p>คะแนนเก็บแยกตามเครื่องและเบราว์เซอร์ บน iPhone แอปที่ติดตั้งแยกกันก็เก็บแยกกันด้วย</p>
+      <ol><li>เปิดแอปวิชาเดิม กด ตั้งค่า แล้วกด บันทึกไฟล์สำรอง</li><li>ทำให้ครบทุกวิชาที่ติดตั้งแยกไว้</li><li>กลับมาหน้านี้ แล้วเลือกไฟล์ทั้งหมดพร้อมกัน</li></ol>
+      <button type="button" class="btn" id="pick">เลือกไฟล์สำรอง</button><input type="file" id="file" accept=".json,application/json,text/plain" multiple hidden>
+      <div id="imp" aria-live="polite"></div>
+    </details>
+  </main>
+</div>
+<div id="play" hidden>
+  <header class="bar"><button type="button" class="btn sm" id="quit">พอแค่นี้</button><div class="pb" id="pb" role="progressbar" aria-label="ความคืบหน้า" aria-valuemin="0"><i></i></div><span id="cnt"></span></header>
+  <main><section class="card q" id="v"></section></main>
+</div>
+<script src="data-1.js?v=26121439"></script>
+<script src="recall-all-1.js?v=26121439"></script>
+<script src="today-1.js?v=26121439"></script>
+<script>if("serviceWorker" in navigator&&location.protocol==="https:"){addEventListener("load",()=>navigator.serviceWorker.register("sw.js").catch(()=>{}));}</script>
+</body>
+</html>

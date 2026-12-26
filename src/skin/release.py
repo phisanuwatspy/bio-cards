@@ -2,7 +2,8 @@
 import os,re,glob,datetime,sys
 R=os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 APPS=['ap','ap-mid2','ap-final1','orchem','orchem-final','biochem','biochem-final','ap-final2']
-APPS=sys.argv[1:] or APPS
+TODAY=not sys.argv[1:] or 'today' in sys.argv  # หน้า "วันนี้" รวมทุกวิชา
+APPS=[a for a in sys.argv[1:] if a!='today'] if sys.argv[1:] else APPS
 MON='ม.ค. ก.พ. มี.ค. เม.ย. พ.ค. มิ.ย. ก.ค. ส.ค. ก.ย. ต.ค. พ.ย. ธ.ค.'.split()
 n=datetime.datetime.now(datetime.timezone(datetime.timedelta(hours=7)))
 lab=f'V.{n.day} {MON[n.month-1]} {n:%H:%M}';key=f'{n:%d%m%H%M}'
@@ -33,4 +34,9 @@ for a in APPS:
         css=', '.join(f'"{os.path.basename(x)}"' for x in sorted(glob.glob(d+'skin-*.css')))
         s=re.sub(r'(const FILES *= *\[)',lambda m:m[1]+css+', ',s,count=1)
     wr(d+'sw.js',s);print(a,'labels in',c,'files',re.search(r'VERSION *= *"[^"]*"',s)[0],'ignoreSearch' in s,l[-150:])
+if TODAY:
+    p=f'{R}/today/index.html';s=rd(p)
+    s=re.sub(r'V\.\d{1,2} (?:'+'|'.join(map(re.escape,MON))+r')(?: \d\d:\d\d)?',lab,s)
+    wr(p,re.sub(r'((?:today-1\.(?:js|css)|data-1\.js|recall-all-1\.js|lines-1\.js))(?:\?v=\d+)?"',rf'\1?v={key}"',s))
+    p=f'{R}/today/sw.js';wr(p,re.sub(r'(VERSION *= *")today-[^"]*"',rf'\1today-{key}"',rd(p),count=1));print('today')
 print(lab)

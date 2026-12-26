@@ -41,7 +41,15 @@ function resume(){const r=$("resume");let l=null;try{l=JSON.parse(H.ls.get(H.las
   r.innerHTML='<span class="no">'+t.no+'</span><span class="tx"><small>'+lead+' · '+esc(t.sh)+'</small><b>'+nextTx(n)+'</b></span><span class="go">'+svg("go")+'</span>';
   r.onclick=()=>H.go(t.id,n.k);}
 function weakList(){const o=[];H.T.forEach(t=>{const s=(H.J(H.xk(t.id)+"stat",null)||{}).s||{};Object.entries(s).forEach(([k,v])=>{if(v[1]>=2&&v[0]/v[1]<.7)o.push({t,k,p:Math.round(v[0]/v[1]*100),c:v[0],n:v[1]});});});return o.sort((a,b)=>a.p-b.p||b.n-a.n);}
+/* ทางไปหน้า "วันนี้" ที่รวมทุกวิชา: มีเฉพาะบนเว็บที่ทุกวิชาอยู่ที่เดียวกัน (artifact แยกกัน จึงไม่แสดง) */
+const WEB=/github\.io$|^localhost$/.test(location.hostname),PRES=["anp-","apmg-","apfg-","ap2-","ocg-","ocfg-","bcg-","bfg-"];
+function today(){if(!WEB)return;const n=document.querySelector("#home .now");if(!n)return;let a=$("hpToday");
+  if(!a){a=document.createElement("a");a.id="hpToday";a.className="hp-all";a.href="../today/";n.after(a);}
+  const x=new Date(),t=Math.floor((x.getTime()-x.getTimezoneOffset()*6e4)/864e5);let d=0,k=0;
+  PRES.forEach(p=>{const c=Object.values(H.J(p+"rc",{})||{}).filter(v=>v.due<=t).length;d+=c;if(c)k++;});
+  a.innerHTML='<span><b>ทบทวนรวมทุกวิชา</b> <small>'+(d?d+" ข้อ จาก "+k+" วิชา":"จัดชุดตามเวลาที่มี")+'</small></span>'+svg("go");}
 function home(){
+  today();
   const tl=$("hpTools");if(tl&&!tl.dataset.on){tl.dataset.on=1;tl.innerHTML=[["search","ค้นหา"],["help","วิธีเรียน"],["gear","ตั้งค่า"]].map(([k,l])=>'<button type="button" data-k="'+k+'">'+svg(k)+'<span>'+l+'</span></button>').join("");
     tl.onclick=e=>{const b=e.target.closest("[data-k]");if(b)({search:searchUI,help:helpUI,gear:setUI})[b.dataset.k]();};}
   const st=$("hpStart"),fresh=!H.T.some(t=>started(t.id));
@@ -70,7 +78,7 @@ function nudge(id,k){const n=next(id),e=$("hpNext");if(!e)return;clearTimeout(nt
   nt=setTimeout(()=>{e.hidden=true;},10000);}
 
 /* ---------- เชื่อมกับหน้าใน iframe ---------- */
-function frame(k,f,id){let w;try{w=f.contentWindow;if(!w||!w.document)return}catch(e){return}
+function frame(k,f,id){save("today-last",{a:H.app,t:Date.now()});let w;try{w=f.contentWindow;if(!w||!w.document)return}catch(e){return}
   if(k==="watch"){const hit=d=>{if(d&&d.n)mark("w",id,d.i,d.n);};if(w.__curScene)hit(w.__curScene);w.addEventListener("scene",e=>hit(e.detail));}
   if(k==="learn"){const d=w.document,m=d.getElementById("motionOn"),v=H.ls.get(K("motion"));
     if(m&&v!=null&&m.checked!==(v==="1")){m.checked=v==="1";m.dispatchEvent(new w.Event("change"));}

@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <html lang="th">
 <head>
-<meta charset="utf-8"><script src="lines-1.js?v=26120044"></script>
+<meta charset="utf-8"><script src="lines-1.js?v=26121439"></script>
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="theme-color" content="#121a3d">
 <meta name="apple-mobile-web-app-capable" content="yes">
@@ -173,13 +173,13 @@ main iframe[hidden]{display:none}
 @media (max-width:380px){.tab{font-size:10px}.tab svg.i{width:19px;height:19px}}
 @media (prefers-reduced-motion:reduce){*{animation-duration:.01ms!important;transition-duration:.01ms!important}}
 </style>
-<link rel="stylesheet" href="skin-hub-f2-1.css?v=26120044">
-<link rel="stylesheet" href="hub-plus-1.css?v=26120044">
-<script src="hub-plus-1.js?v=26120044"></script>
+<link rel="stylesheet" href="skin-hub-f2-1.css?v=26121439">
+<link rel="stylesheet" href="hub-plus-1.css?v=26121439">
+<script src="hub-plus-1.js?v=26121439"></script>
 </head>
 <body>
 <section id="home" hidden>
-  <header class="hero"><canvas id="fx" aria-hidden="true"></canvas><span class="ver">V.26 ธ.ค. 00:44</span>
+  <header class="hero"><canvas id="fx" aria-hidden="true"></canvas><span class="ver">V.26 ธ.ค. 14:39</span>
     <div class="hin">
       <div class="kick">Anatomy &amp; Physiology · Final 2</div>
       <h1>Bone · Joint · Muscle · <em>Blood</em></h1>
@@ -361,7 +361,7 @@ let cur=null,tab=null,frames={},examLock=false;
 const MODE={};T.forEach(t=>MODE[t.id]={sel:".modebar button[data-mode-go]",m:e=>e.dataset.modeGo});
 const kind=k=>LEARN[k]?"learn":k;
 const FILE=id=>id+"-x3.html";
-function srcFor(k,t){return k==="learn"?FILE(t.id)+"?v=26120044":k==="watch"?"watch.html?v=26120044&lec="+t.lec:k==="sim"?"sim.html?v=26120044&c="+t.id:k==="boss"?"boss.html?v=26120044&c="+t.id:"maptab.html?v=26120044&c="+t.id+"&lec="+t.lec;}
+function srcFor(k,t){return k==="learn"?FILE(t.id)+"?v=26121439":k==="watch"?"watch.html?v=26121439&lec="+t.lec:k==="sim"?"sim.html?v=26121439&c="+t.id:k==="boss"?"boss.html?v=26121439&c="+t.id:"maptab.html?v=26121439&c="+t.id+"&lec="+t.lec;}
 function frame(k){
   if(frames[k])return frames[k];
   const t=byId(cur),f=document.createElement("iframe");
@@ -455,7 +455,7 @@ function route(){
   booted=true;
 }
 addEventListener("hashchange",route);
-HP.init({v:"26120044",app:"ap-final2",pre:"ap2-",T,TABS,J,ls,best,seen,go,toast,last:"ap2-last",rc:rcStat,n:{"c26":[9,7],"c27":[9,7],"c28":[11,9],"c29":[12,10]},eg:"osteoclast",sym:[["สไลด์ 12","เลขหน้าในไฟล์สไลด์ของบทนั้น"],["⭐","จุดที่สไลด์หรืออาจารย์เน้นไว้"]],motion:true,
+HP.init({v:"26121439",app:"ap-final2",pre:"ap2-",T,TABS,J,ls,best,seen,go,toast,last:"ap2-last",rc:rcStat,n:{"c26":[9,7],"c27":[9,7],"c28":[11,9],"c29":[12,10]},eg:"osteoclast",sym:[["สไลด์ 12","เลขหน้าในไฟล์สไลด์ของบทนั้น"],["⭐","จุดที่สไลด์หรืออาจารย์เน้นไว้"]],motion:true,
   xk:id=>"xk-"+id+"-",tdone:id=>Object.keys(J("ap2-"+id+"-done",{})||{}).length,boss:id=>J("ap2-boss-"+id,{})||{},sim:id=>Object.keys(J("ap2-sim-"+id,{})||{}).length,
   cur:()=>cur,frames:()=>frames,locked:()=>examLock,closeMenu:()=>openMenu(false),refresh:()=>{if(home.hidden)renderGame();else renderHome();}});
 route();

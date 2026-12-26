@@ -210,3 +210,12 @@ A&P · Biochem & Genetics · Micro & Immuno · Pharmacology · Pharmacognosy · 
 - `dive/` สร้างอัตโนมัติ ห้ามแก้ตรง ๆ: `python3 src/dive/gh.py <โฟลเดอร์ out>` (ใส่ป้ายเวอร์ชัน, `sw.js` VERSION, manifest และแยกคะแนนจากแอปอื่นด้วยคีย์ `dive:`)
 - ต้นฉบับบทที่เขียนใหม่: `src/dive/build/` (`t/` ความสัมพันธ์ · `q/` ข้อสอบ · `src/` หน้าเว็บ) · บทพากย์และตัวอัดเสียง `src/dive/narration/` + คำอ่าน `src/narration/sayx.py`
 - ติดตั้งเป็นแอปได้ (Add to Home Screen)
+
+## วันนี้ (ทบทวนรวม 8 วิชา)
+
+รวมข้อที่ถึงกำหนดทบทวนของทั้ง 8 วิชา ถามคละวิชาตามเวลาที่มี (5, 15, 30 นาที) ผลที่ตอบกลับไปขึ้นในวิชานั้นด้วย
+
+เปิดใช้งาน: https://phisanuwatspy.github.io/bio-cards/today/
+
+- ข้อมูลบทและชื่อ key สร้างด้วย `python3 src/today/build.py` (รันใหม่เมื่อเพิ่มบทหรือเปลี่ยนชื่อไฟล์คลังข้อสอบ)
+- ป้ายเวอร์ชัน: `python3 src/skin/release.py` รวมหน้านี้แล้ว
