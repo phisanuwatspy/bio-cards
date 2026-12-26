@@ -188,14 +188,16 @@ main iframe[hidden]{display:none}
 @media (max-width:380px){.tab{font-size:10px}.tab svg.i{width:19px;height:19px}}
 @media (prefers-reduced-motion:reduce){*{animation-duration:.01ms!important;transition-duration:.01ms!important}}
 </style>
+<link rel="stylesheet" href="hub-one-1.css?v=26121609">
+<script src="hub-one-1.js?v=26121609"></script><script src="night-page-1.js?v=26121609"></script>
 </head>
 <body>
 <section id="home" hidden>
-  <header class="hero"><canvas id="fx" aria-hidden="true"></canvas><span class="ver">V.26 ธ.ค.</span>
+  <header class="hero"><canvas id="fx" aria-hidden="true"></canvas><span class="ver">V.26 ธ.ค. 16:09</span>
     <div class="hin">
-      <div class="kick">DRUG CITY · Study Hub</div>
+      <div class="kick">DRUG CITY, Study Hub</div>
       <h1>เมืองยา <em>ทีละหมวด</em></h1>
-      <p class="lead">หมวด 01–16 จาก DRUG CITY Animated · ดูหนังสั้นมีเสียงบรรยาย · Explore · Tutor · แผนที่ · สอบ · ลองเล่น Simulator แล้วไปปราบ Boss เก็บ XP</p>
+      <p class="lead">หมวด 01–16 จาก DRUG CITY Animated, ดูหนังสั้นมีเสียงบรรยาย, Explore, Tutor, แผนที่, สอบ, ลองเล่น Simulator แล้วไปปราบ Boss เก็บ XP</p>
       <div class="stats" id="stats"></div>
     </div>
   </header>
@@ -203,12 +205,12 @@ main iframe[hidden]{display:none}
     <button type="button" class="resume" id="resume" hidden></button>
     <button type="button" class="resume rev" id="rev"></button>
         <div class="grid" id="grid"></div>
-    <button type="button" class="resume" id="ovbtn" onclick="location.hash='#overview'">🗺️ <b>แผนที่รวมทุกหมวด</b> · ยาข้ามหมวดที่ตีกันผ่าน CYP ไต 5-HT การชัก และเลือดออก</button>
+    <button type="button" class="resume" id="ovbtn" onclick="location.hash='#overview'">🗺️ <b>แผนที่รวมทุกหมวด</b>, ยาข้ามหมวดที่ตีกันผ่าน CYP ไต 5-HT การชัก และเลือดออก</button>
     <div class="duo">
       <div class="panel"><h3>🎯 ภารกิจวันนี้</h3><div class="quest" id="quest"></div></div>
       <div class="panel"><h3>🏅 เหรียญ</h3><div class="badges" id="badges"></div></div>
     </div>
-    <p class="tip">กดเลข 1–7 บนคีย์บอร์ดเพื่อสลับโหมด · ความคืบหน้าและ XP เก็บในอุปกรณ์นี้ · ที่มา: <a href="https://claude.ai/artifact/FbMm8nLhVzbcjyMBEpLHvF" target="_blank" rel="noopener">DRUG CITY Animated</a> หมวด MSK · Infection · Psychiatry · Endocrine · Respiratory · Cardiovascular · Gastrointestinal · Reproductive · Steroids · Neurology · Eye · Emergency · Urology · Nutrition · Dermatology · Oncology · ขนาดยาจริงให้ยึดฉลากและแหล่งอ้างอิงทางคลินิก</p>
+    <p class="tip">กดเลข 1–7 บนคีย์บอร์ดเพื่อสลับโหมด, ความคืบหน้าและ XP เก็บในอุปกรณ์นี้, ที่มา: <a href="https://claude.ai/artifact/FbMm8nLhVzbcjyMBEpLHvF" target="_blank" rel="noopener">DRUG CITY Animated</a> หมวด MSK, Infection, Psychiatry, Endocrine, Respiratory, Cardiovascular, Gastrointestinal, Reproductive, Steroids, Neurology, Eye, Emergency, Urology, Nutrition, Dermatology, Oncology, ขนาดยาจริงให้ยึดฉลากและแหล่งอ้างอิงทางคลินิก</p>
   </div>
 </section>
 
@@ -288,7 +290,7 @@ function game(){let xp=0,exams=0,perfect=false,ticks=0,tutor=0,modes=0,allModes=
 const TITLE=lv=>lv>=12?"ปรมาจารย์ยา":lv>=8?"เภสัชกรประจำเมือง":lv>=5?"ผู้ช่วยเภสัชกร":lv>=3?"นักสืบยา":"นักศึกษาฝึกหัด";
 function renderGame(){const g=game();const f=(g.xp-g.lo)/(g.hi-g.lo);
   $("stats").innerHTML=`<div class="lvl"><svg viewBox="0 0 64 64"><circle cx="32" cy="32" r="27" fill="none" stroke="rgba(255,255,255,.15)" stroke-width="6"/><circle cx="32" cy="32" r="27" fill="none" stroke="#FFCF4A" stroke-width="6" stroke-linecap="round" stroke-dasharray="169.6" stroke-dashoffset="${(169.6*(1-f)).toFixed(1)}"/></svg><b>${g.lv}</b><small>LEVEL</small></div>
-   <div class="xpt"><b>${TITLE(g.lv)}</b><span>${g.xp} XP · อีก ${g.hi-g.xp} XP ถึงเลเวล ${g.lv+1}</span><div class="xpbar"><i style="width:${(f*100).toFixed(1)}%"></i></div></div>
+   <div class="xpt"><b>${TITLE(g.lv)}</b><span>${g.xp} XP, อีก ${g.hi-g.xp} XP ถึงเลเวล ${g.lv+1}</span><div class="xpbar"><i style="width:${(f*100).toFixed(1)}%"></i></div></div>
    <div class="streak"><b>🔥 ${g.st}</b><span>วันติดกัน</span></div>`;
   const Q=[[g.examToday,"ทำข้อสอบในแท็บ สอบ 1 ชุด","+ตามคะแนน"],[g.simToday,"ทำภารกิจใน Sim สำเร็จ 1 อย่าง","+25"],[g.bossToday,"สู้ Boss 1 ครั้ง","+40 ขึ้นไป"]];
   const rs=rcStat();Q.unshift([rs.due===0&&rs.today>0,rs.due?"ทบทวนข้อที่เคยพลาด "+rs.due+" ข้อ":"ตอบคำถามดึงความจำในแท็บไหนก็ได้","+2 ขึ้นไป"]);
@@ -327,7 +329,7 @@ function renderHome(){
     const b=best(t.id),s=seen(t.id),n=TABS.filter(x=>s[x[0]]).length,bo=J("dcity-boss-"+t.id,{}),ms=Object.keys(J("dcity-sim-"+t.id,{})).length;
     const el=document.createElement("button");el.type="button";el.className="card";el.style.setProperty("--c","var("+t.c+")");el.style.setProperty("--k",k);
     el.innerHTML='<div class="top"><span class="no">'+t.no+'</span><span class="emo" aria-hidden="true">'+t.e+'</span></div>'+
-      '<div><b class="t">'+t.sh+(t.st?' ⭐':'')+'</b><span class="th">'+t.th+'</span></div>'+
+      '<div><b class="t">'+t.sh+(t.st?' ⭐':'')+'</b><span class="th">'+t.th.replace(/ · /g,", ")+'</span></div>'+
       '<div class="meta">'+(b!=null?'<span class="pill">สอบสูงสุด '+b+'%</span>':'<span class="pill">ยังไม่สอบ</span>')+'<span class="pill">Boss '+("★".repeat(bo.stars||0)+"☆".repeat(3-(bo.stars||0)))+'</span>'+(ms?'<span class="pill">Sim '+ms+'</span>':'')+'</div>'+
       '<div class="bar" title="เปิดแล้ว '+n+'/7 โหมด"><i style="--p:'+(n/7*100)+'%"></i></div>';
     el.onclick=()=>go(t.id,lastTab(t.id));
@@ -341,7 +343,7 @@ function renderHome(){
   if(last&&byId(last.id)){
     const t=byId(last.id),tb=TABS.find(x=>x[0]===last.tab)||TABS[0];
     r.hidden=false;r.style.setProperty("--c","var("+t.c+")");
-    r.innerHTML='<span class="no">'+t.no+'</span><span class="tx"><small>เรียนต่อจากครั้งก่อน</small><b>'+t.sh+' · '+tb[1]+'</b></span><span class="go"><svg class="i" viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span>';
+    r.innerHTML='<span class="no">'+t.no+'</span><span class="tx"><small>เรียนต่อจากครั้งก่อน</small><b>'+t.sh+', '+tb[1]+'</b></span><span class="go"><svg class="i" viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span>';
     r.onclick=()=>go(t.id,tb[0]);
   }else r.hidden=true;
   heroFx();
@@ -384,7 +386,7 @@ const MODE={};T.forEach(t=>MODE[t.id]={sel:".modebar button[data-mode-go]",m:e=>
 const kind=k=>LEARN[k]?"learn":k;
 /* ข้อที่เคยพลาดจากทุกแท็บ (recall-1.js เก็บไว้ที่ dcity-rc) */
 function rcStat(){const d=new Date(),t=Math.floor((d.getTime()-d.getTimezoneOffset()*6e4)/864e5),v=Object.values(J("dcity-rc",{})||{}),y=J("dcity-rcday",{})||{};return {all:v.length,due:v.filter(x=>x.due<=t).length,next:v.length?Math.min(...v.map(x=>x.due))-t:0,today:y.d===t?y.n:0};}
-function revCard(){const s=rcStat(),b=$("rev");if(!b)return;b.innerHTML='<span class="no">'+s.due+'</span><span class="tx"><small>ทบทวนวันนี้</small><b>'+(s.due?s.due+' ข้อที่เคยพลาด กลับมาถามใหม่':s.all?'ไม่มีข้อค้าง · ชุดถัดไปอีก '+Math.max(1,s.next)+' วัน':'ข้อที่พลาดจะมารอที่นี่')+'</b></span><span class="go">→</span>';b.onclick=()=>{location.hash="review";};}
+function revCard(){const s=rcStat(),b=$("rev");if(!b)return;b.innerHTML='<span class="no">'+s.due+'</span><span class="tx"><small>ทบทวนวันนี้</small><b>'+(s.due?s.due+' ข้อที่เคยพลาด กลับมาถามใหม่':s.all?'ไม่มีข้อค้าง ชุดถัดไปอีก '+Math.max(1,s.next)+' วัน':'ข้อที่พลาดจะมารอที่นี่')+'</b></span><span class="go">→</span>';b.onclick=()=>{location.hash="review";};}
 const FILE=id=>id+"-x2.html";
 function srcFor(k,t){return k==="learn"?FILE(t.id):k==="watch"?"watch.html?v=18&lec="+t.lec:k==="sim"?"sim.html?v=18&c="+t.id:k==="boss"?"boss.html?v=17&c="+t.id:"maptab.html?v=17&c="+t.id+"&lec="+t.lec;}
 function frame(k){

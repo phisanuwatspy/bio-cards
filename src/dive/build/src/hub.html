@@ -6,7 +6,7 @@
 <title>Dive · เภสัช 6 วิชา</title><link rel="artifact-thumbnail" href="dive-cover.jpg">
 <meta name="claude:search" content="Study hub for a pharmacy academic competition: six subjects, 141 chapters, in Thai with English terms. Pick a subject, a group, and a chapter, then switch between story film, Explore, Tutor, maps, exam, simulator and boss tabs. Includes a daily plan and mock exams.">
 <meta name="theme-color" content="#f4f2ee">
-<script src="h/core.js"></script>
+<script src="h/core.js"></script><script src="h/night-page-1.js"></script>
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Thai+Looped:wght@400;500;600;700&family=IBM+Plex+Mono:wght@500;600&display=swap">
 <style>
@@ -100,6 +100,28 @@ main,main iframe{background:var(--bg)}
 @media(max-width:560px){.sub svg.i{display:none}}
 @media(max-width:700px){.tri{grid-template-columns:repeat(2,minmax(0,1fr))}.tri .r{grid-column:auto}.tri .rs,.tri .rs:not(.r){flex-direction:row;justify-content:flex-start;text-align:left;gap:9px;padding:8px 10px}.sj button{font-size:14px}.cd{padding:9px 12px}.cd .no{grid-row:1/4}}
 /* ---------- กลางคืน: พื้นเข้มโทนอุ่น ---------- */
+/* เมนูร่างกาย */
+.vh{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+.sech{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:8px 16px;margin-bottom:12px}.sech .sec{margin:0}
+.vw{display:flex;gap:4px;margin:0;padding:4px;border:0;border-radius:16px;background:var(--soft)}.vw label{position:relative;cursor:pointer}.vw input{position:absolute;inset:0;opacity:0;margin:0;cursor:pointer}
+.vw span{display:grid;place-items:center;min-height:44px;padding:0 18px;border-radius:12px;font-weight:600}.vw :checked+span{background:var(--surface);box-shadow:var(--el)}.vw :focus-visible+span{outline:3px solid #7E93D6;outline-offset:2px}
+.bd{display:grid;grid-template-columns:clamp(250px,21vw,360px) clamp(230px,17vw,300px) minmax(0,1fr);gap:20px;margin-top:16px;align-items:start}.bd[hidden]{display:none}
+#bf{width:100%;max-height:min(720px,calc(100dvh - 250px));border-radius:24px;background:var(--surface);box-shadow:var(--el);padding:14px 0;box-sizing:border-box;cursor:pointer}
+#bf .sk *{fill:color-mix(in srgb,var(--ink) 13%,var(--mx))}#bf .sk path[stroke-width]{fill:none;stroke:color-mix(in srgb,var(--ink) 13%,var(--mx));stroke-linecap:round;stroke-linejoin:round}
+#bf .sk.on *{fill:color-mix(in srgb,var(--c) 42%,var(--mx))}#bf .sk.on path[stroke-width]{fill:none;stroke:color-mix(in srgb,var(--c) 42%,var(--mx))}
+#bf g:not(.sk){fill:color-mix(in srgb,var(--c) 58%,var(--mx));stroke:var(--mx);stroke-width:2.5;transition:fill .15s}#bf g:not(.sk):hover{fill:color-mix(in srgb,var(--c) 80%,var(--mx))}#bf g:not(.sk).on{fill:var(--c);stroke:var(--gold,#FFCF4A);stroke-width:4}
+#bf .ln{fill:none;stroke:var(--mx);stroke-width:2.5;stroke-linecap:round;opacity:.8;pointer-events:none}
+.ol{display:grid;gap:0}.ol button{display:flex;align-items:center;gap:10px;min-height:44px;padding:6px 12px;border:0;border-radius:14px;background:none;color:var(--ink);font:600 15.5px/1.35 inherit;font-family:inherit;text-align:left;cursor:pointer}
+.ol i{flex:none;width:12px;height:12px;border-radius:50%;background:var(--c)}.ol small{margin-left:auto;font-size:13.5px;font-weight:600;color:#A32E1C;white-space:nowrap}.ol button:hover{background:color-mix(in srgb,var(--c) 9%,var(--mx))}.ol [aria-selected=true],.ol [aria-selected=true]:hover{background:var(--c);color:#fff}.ol [aria-selected=true] i{background:#fff}.ol [aria-selected=true] small{color:#fff}
+.op{min-width:0}.op h3{margin:0 0 4px;font-size:23px;line-height:1.4}.op h4{margin:20px 0 10px;font-size:16.5px;line-height:1.45}.op h3+h4{margin-top:8px}
+.op .gd{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr))}
+.dl{display:flex;flex-wrap:wrap;gap:8px}.dl button{min-height:44px;padding:6px 14px;border:0;border-radius:13px;background:var(--surface);box-shadow:var(--el);color:var(--ink);font:500 15.5px/1.35 inherit;font-family:inherit;cursor:pointer}.dl button:hover{background:color-mix(in srgb,var(--c) 9%,var(--mx))}.dl [aria-expanded=true]{background:var(--c)!important;color:#fff}
+.dd{flex-basis:100%;padding:16px 18px;border-radius:18px;background:var(--surface);box-shadow:var(--el);line-height:1.7}.dd b{display:block;font-size:18px}.dd p{margin:2px 0 0;color:var(--muted)}.dd p+p{color:var(--ink);margin:6px 0 12px}.dd button{background:var(--c);color:#fff;font-weight:600;box-shadow:none}.dd button:hover{background:color-mix(in srgb,var(--c) 86%,#000)}
+:is(.ol,.dl) button:focus-visible{outline:3px solid #7E93D6;outline-offset:2px}
+@media(max-width:1000px){.bd{grid-template-columns:minmax(0,34%) minmax(0,1fr);gap:14px}#bf{max-height:600px}.op{grid-column:1/-1;scroll-margin-top:12px}}
+@media(max-width:560px){.sech{align-items:stretch}.vw{width:100%}.vw label{flex:1}.vw span{padding:0 8px}.ol button{padding:6px 9px;font-size:15px;gap:8px}.op .gd{grid-template-columns:minmax(0,1fr)}}
+.nt #bf g:not(.sk){fill:color-mix(in srgb,var(--c) 62%,#E9C9B4)}.nt #bf g:not(.sk):hover,.nt #bf g:not(.sk).on{fill:color-mix(in srgb,var(--c) 70%,#fff)}.nt #bf .sk *{fill:#4A3D34}.nt #bf .sk path[stroke-width]{fill:none;stroke:#4A3D34}.nt #bf .sk.on *{fill:#5E7896}.nt #bf .sk.on path[stroke-width]{fill:none;stroke:#5E7896}
+.nt .ol small{color:#FFA993}.nt :is(.ol,.dl) [aria-selected=true],.nt .ol [aria-selected=true]:hover,.nt .dl [aria-expanded=true],.nt .dd button{background:color-mix(in srgb,var(--c) 55%,#28201B)!important;color:#fff}.nt .ol i{background:color-mix(in srgb,var(--c) 60%,#fff)}
 html.nt{color-scheme:dark;--bg:#1B1613;--surface:#28201B;--mx:#28201B;--ink:#F5EBE1;--muted:#C4B2A2;--line:#41352D;--soft:#352A24;--brand:#F0B27A;--gold:#F2BE74;--el:0 0 0 1px #41352D}
 .nt .first{background:radial-gradient(70% 90% at 88% -10%,#8A4B2755,transparent 60%),linear-gradient(135deg,#3D2A20,#2A1E18 50%,#1B1613)}
 /* จอกว้าง: ส่วนเลือกเองเต็มทั้งกว้างและสูง */
@@ -118,8 +140,26 @@ html.nt{color-scheme:dark;--bg:#1B1613;--surface:#28201B;--mx:#28201B;--ink:#F5E
 <section id="home" hidden>
   <div class="first"><header class="hero"><span class="ver">__VER__</span><div class="hin"><img class="mk" src="dive-mark.svg" alt="" width="52" height="52"><div><h1>Dive</h1><p id="cnt"></p></div><span class="sp"></span><div class="st" id="stat"></div></div></header>
   <div class="now" id="now"></div><p class="cue">เลื่อนลงเพื่อเลือกบทเอง<svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></p></div>
-  <div class="main"><h2 class="sec">เลือกเอง</h2><div class="tri" id="tri"></div><div class="sj" id="sj" role="tablist" aria-label="วิชา"></div>
+  <div class="main"><div class="sech"><h2 class="sec">เลือกเอง</h2><fieldset class="vw" id="vw"><legend class="vh">เลือกบทตาม</legend><label><input type="radio" name="vw" value="s"><span>ตามวิชา</span></label><label><input type="radio" name="vw" value="b"><span>ตามร่างกาย</span></label></fieldset></div><div class="tri" id="tri"></div><div class="sj" id="sj" role="tablist" aria-label="วิชา"></div>
   <div class="gm"><div class="gt" id="gt" role="tablist" aria-label="กลุ่มบท"></div><div class="gd" id="gd" role="tabpanel"></div></div>
+  <div class="bd" id="bd" hidden>
+    <svg id="bf" viewBox="196 18 368 886" aria-hidden="true">
+      <g class="sk" data-o="whole"><path d="M338,512L331,700L327,858M422,512L429,700L433,858" stroke-width="60"/><path d="M296,206C264,214 252,236 250,264L242,380L234,512M464,206C496,214 508,236 510,264L518,380L526,512" stroke-width="44"/><ellipse cx="232" cy="544" rx="19" ry="30"/><ellipse cx="528" cy="544" rx="19" ry="30"/><ellipse cx="318" cy="884" rx="32" ry="14"/><ellipse cx="442" cy="884" rx="32" ry="14"/><rect x="361" y="128" width="38" height="56"/><ellipse cx="380" cy="88" rx="46" ry="56"/><path d="M300,184C325,172 352,170 380,170C408,170 435,172 460,184C482,194 490,214 490,240L484,330C480,380 470,418 462,448C476,478 482,504 478,532L282,532C278,504 284,478 298,448C290,418 280,380 276,330L270,240C270,214 278,194 300,184Z"/></g>
+      <g data-o="brain"><path d="M380,42C398,38 418,50 419,68C420,84 406,90 380,90C354,90 340,84 341,68C342,50 362,38 380,42Z"/><path class="ln" d="M380,44V89M356,58q10,4 6,14M404,58q-10,4 -6,14"/></g>
+      <g data-o="eyes"><ellipse cx="363" cy="106" rx="9" ry="6"/><ellipse cx="397" cy="106" rx="9" ry="6"/></g>
+      <g data-o="thyroid"><path d="M380,163C374,150 362,146 362,158C362,170 372,176 380,168C388,176 398,170 398,158C398,146 386,150 380,163Z"/></g>
+      <g data-o="lungs"><path d="M364,204C346,200 314,226 306,276C302,304 304,318 312,318C330,318 354,310 364,300Z"/><path d="M396,204C414,200 446,226 454,276C458,304 456,318 448,318C430,318 406,310 396,300Z"/><path class="ln" d="M380,184V226L364,246M380,226L396,246"/></g>
+      <g data-o="heart"><path d="M398,258C408,244 434,250 432,274C430,296 410,310 394,318C382,306 372,290 376,272C379,258 392,252 398,258Z"/></g>
+      <g data-o="gut"><path d="M300,340C330,326 372,328 386,340C380,362 344,380 312,376C300,370 296,352 300,340Z"/><path d="M398,338C420,328 446,344 440,366C434,386 410,390 398,380C408,368 404,352 398,338Z"/><path d="M338,404H422Q440,404 440,422V452Q440,472 420,472H340Q320,472 320,452V422Q320,404 338,404Z"/><path class="ln" d="M336,422H424M336,438H424M336,454H424"/></g>
+      <g data-o="adrenal"><path d="M294,388L307,370L320,388Z"/><path d="M440,388L453,370L466,388Z"/></g>
+      <g data-o="kidney"><ellipse cx="305" cy="412" rx="13" ry="21"/><ellipse cx="455" cy="412" rx="13" ry="21"/><ellipse cx="380" cy="490" rx="19" ry="12"/></g>
+      <g data-o="repro"><path d="M380,532C364,524 360,508 370,507C376,506 380,512 380,514C380,512 384,506 390,507C400,508 396,524 380,532Z"/></g>
+      <g data-o="joint"><circle cx="331" cy="700" r="17"/><circle cx="429" cy="700" r="17"/><circle cx="290" cy="212" r="13"/><circle cx="470" cy="212" r="13"/><circle cx="328" cy="848" r="12"/><circle cx="432" cy="848" r="12"/></g>
+      <g data-o="skin"><rect x="225" y="412" width="32" height="52" rx="12"/><path class="ln" d="M233,428h16M233,438h16M233,448h16"/></g>
+    </svg>
+    <div class="ol" id="ol" role="tablist" aria-label="อวัยวะ"></div>
+    <div class="op" id="op" role="tabpanel"></div>
+  </div>
   <p class="ft"><label>วันแข่ง <input type="date" id="ed"></label><label>แสงหน้าจอ <select id="lt"><option value="auto">มืดเองหลัง 19:00</option><option value="light">สว่าง</option><option value="dark">มืด</option></select></label><button type="button" data-go="d3">ภาพ 3D</button></p></div>
 </section>
 <section id="study" hidden>
@@ -135,7 +175,7 @@ html.nt{color-scheme:dark;--bg:#1B1613;--surface:#28201B;--mx:#28201B;--ink:#F5E
   <main id="stage"><div class="loading" id="loading"><div class="dots"><i></i><i></i><i></i></div></div></main>
 </section>
 <div class="toast" id="toast" hidden></div>
-<script src="hub.js"></script><script src="h/mem.js"></script>
+<script src="hub.js"></script><script src="h/mem.js"></script><script src="h/body.js"></script>
 <script>
 (function(){
 "use strict";
@@ -184,14 +224,32 @@ function renderHome(){
   row(lt.c,"r",lt.no,L?"เรียนต่อจากครั้งก่อน":"เริ่มที่นี่",lt.sh+", "+TABS.find(x=>x[0]===k)[1],()=>go(lt.id,k));
   const DU=MEM.due().length;now(R,DU);
   row("#2360AE","",ico("recall"),DU?"ถึงเวลา "+DU+" ใบ":"การ์ดถามตอบ","ทวนวันนี้",()=>location.hash="recall");row("#695C54","",ico("plan"),left==null?"จัดให้ถึงวันแข่ง":left?"เหลือ "+left+" บท":"ครบแล้ววันนี้","แผนวันนี้",()=>location.hash="plan");row("#8e4a2a","",ico("exam"),mk.length?"สูงสุด "+Math.max(...mk)+"%":"100 ข้อ 100 นาที","สอบรวม 6 วิชา",()=>location.hash="mock");
-  $("sj").innerHTML=S6.map((s,i)=>{const A=T.filter(t=>t.s===i+1);return '<button type="button" role="tab" data-s="'+(i+1)+'" style="--c:'+SC[i]+'" aria-selected="'+(cs===i+1)+'"><svg class="i" viewBox="0 0 24 24" aria-hidden="true">'+SI[i]+'</svg><span>'+esc(SN[i])+'<small>'+A.filter(t=>done(t,R)).length+"/"+A.length+' บท</small></span></button>'}).join("");paint(R);
+  $("sj").innerHTML=S6.map((s,i)=>{const A=T.filter(t=>t.s===i+1);return '<button type="button" role="tab" data-s="'+(i+1)+'" style="--c:'+SC[i]+'" aria-selected="'+(cs===i+1)+'"><svg class="i" viewBox="0 0 24 24" aria-hidden="true">'+SI[i]+'</svg><span>'+esc(SN[i])+'<small>'+A.filter(t=>done(t,R)).length+"/"+A.length+' บท</small></span></button>'}).join("");paint(R);paintView();
 }
 const SN=["A&P","Biochem & Gene","Micro & Immuno","Pharmacology","Pharmacognosy","Analysis"];
 function paint(R){R=R||RS();const G=S6[cs-1].g;home.querySelector(".gm").style.setProperty("--c",SC[cs-1]);const A=T.filter(t=>t.s===cs);let g=cg[cs];if(g==null||g>=G.length){const f=A.find(t=>!done(t,R));g=f?f.g:0;}
   const gt=$("gt");gt.innerHTML=G.map((x,i)=>{const B=A.filter(t=>t.g===i);return '<button type="button" role="tab" data-g="'+i+'" aria-selected="'+(i===g)+'"><span>'+esc(x)+'</span><i>'+B.filter(t=>done(t,R)).length+"/"+B.length+'</i></button>'}).join("");
   const on=gt.children[g];if(on&&gt.scrollWidth>gt.clientWidth)gt.scrollLeft=on.offsetLeft-(gt.clientWidth-on.offsetWidth)/2;
-  const gd=$("gd"),M=mem();gd.innerHTML="";A.filter(t=>t.g===g).forEach(t=>{const b=best(t,R),m=C.memText(M[t.id]),e=document.createElement("button");e.type="button";e.className="cd";e.style.setProperty("--c",t.c);
-    e.innerHTML='<span class="no">'+t.no+'</span><b>'+esc(t.sh)+'</b><span class="h">'+esc(nd(t.th))+'</span><span class="m '+m[0]+'">'+m[1]+'</span><span class="q">'+(b!=null?"สูงสุด "+b+"%":"")+'</span>';e.onclick=()=>go(t.id);gd.appendChild(e);});}
+  const gd=$("gd"),M=mem();gd.innerHTML="";A.filter(t=>t.g===g).forEach(t=>gd.appendChild(card(t,R,M)));}
+function card(t,R,M){const b=best(t,R),m=C.memText(M[t.id]),e=document.createElement("button");e.type="button";e.className="cd";e.style.setProperty("--c",t.c);
+  e.innerHTML='<span class="no">'+t.no+'</span><b>'+esc(t.sh)+'</b><span class="h">'+esc(nd(t.th))+'</span><span class="m '+m[0]+'">'+m[1]+'</span><span class="q">'+(b!=null?"สูงสุด "+b+"%":"")+'</span>';e.onclick=()=>go(t.id);return e;}
+/* ---------- เมนูร่างกาย ---------- */
+const BO=window.BODY.O;let vw=ls.get("dive-view")==="b"?"b":"s",org=BO.some(o=>o.id===ls.get("dive-org"))?ls.get("dive-org"):"heart",DR=null,DRW=null;
+/* โหลดรายชื่อยาครั้งแรกที่เปิดมุมมองร่างกาย · โหลดไม่ได้ก็ยังเลือกบทได้ */
+const loadDR=()=>DRW=DRW||fetch("h/body.json").then(r=>{if(!r.ok)throw 0;return r.json();}).then(d=>{DR=d;paintOrg();}).catch(()=>{DRW=null;const e=$("dl");if(e){e.innerHTML='<p>โหลดรายชื่อยาไม่ได้ </p><button type="button">ลองใหม่</button>';e.querySelector("button").onclick=loadDR;}});
+function paintView(){const b=vw==="b";$("sj").hidden=home.querySelector(".gm").hidden=b;$("bd").hidden=!b;$("vw").querySelectorAll("input").forEach(i=>i.checked=i.value===vw);if(b){paintBody();if(!DR)loadDR();}}
+function paintBody(){const M=mem(),n=o=>o.ap.concat(o.rx).reduce((v,i)=>v+((M[i]&&M[i].due)||0),0);
+  $("ol").innerHTML=BO.map(o=>{const k=n(o);return '<button type="button" role="tab" data-o="'+o.id+'" style="--c:'+o.c+'"><i></i><span>'+esc(o.n)+'</span>'+(k?'<small>ทวน '+k+'</small>':'')+'</button>'}).join("");BO.forEach(o=>$("bf").querySelector('[data-o="'+o.id+'"]').style.setProperty("--c",o.c));paintOrg();}
+function paintOrg(){const o=BO.find(x=>x.id===org),R=RS(),M=mem(),p=$("op");document.querySelectorAll("#ol button").forEach(b=>{const on=b.dataset.o===org;b.setAttribute("aria-selected",on);b.tabIndex=on?0:-1;});$("bf").querySelectorAll("[data-o]").forEach(g=>g.classList.toggle("on",g.dataset.o===org));
+  p.style.setProperty("--c",o.c);p.innerHTML='<h3>'+esc(o.n)+'</h3><h4>บท A&amp;P</h4><div class="gd"></div><h4>บทยา</h4><div class="gd"></div><h4>ยาที่ออกฤทธิ์ตรงนี้ แตะเพื่อดูกลไก</h4><div class="dl" id="dl">กำลังโหลด</div>';
+  [o.ap,o.rx].forEach((L,i)=>L.forEach(id=>p.querySelectorAll(".gd")[i].appendChild(card(by(id),R,M))));
+  if(!DR)return;const dl=$("dl"),L=window.BODY.drugs(o,T,DR);dl.innerHTML="";
+  L.forEach(x=>{const b=document.createElement("button");b.type="button";b.textContent=x.d[0];b.setAttribute("aria-expanded","false");b.onclick=()=>{const was=b.getAttribute("aria-expanded")==="true",q=dl.querySelector(".dd");if(q)q.remove();dl.querySelectorAll("[aria-expanded=true]").forEach(y=>y.setAttribute("aria-expanded","false"));if(was)return;b.setAttribute("aria-expanded","true");const t=by(x.t),e=document.createElement("div");e.className="dd";e.innerHTML="<b>"+esc(x.d[0])+"</b><p>"+esc(x.d[1])+"</p><p>"+esc(x.d[2])+'</p><button type="button">เปิดบท '+esc(t.sh)+"</button>";e.querySelector("button").onclick=()=>go(t.id);b.after(e);};dl.appendChild(b);});}
+function setOrg(id,jump){org=id;ls.set("dive-org",id);paintOrg();if(jump&&matchMedia("(max-width:1000px)").matches)$("op").scrollIntoView({block:"start",behavior:matchMedia("(prefers-reduced-motion:reduce)").matches?"auto":"smooth"});}
+$("vw").onchange=e=>{vw=e.target.value;ls.set("dive-view",vw);paintView();};
+$("ol").onclick=e=>{const b=e.target.closest("button");if(b)setOrg(b.dataset.o,true);};
+$("ol").onkeydown=e=>{const d={ArrowDown:1,ArrowRight:1,ArrowUp:-1,ArrowLeft:-1}[e.key];if(!d)return;e.preventDefault();const i=(BO.findIndex(o=>o.id===org)+d+BO.length)%BO.length;setOrg(BO[i].id);$("ol").children[i].focus();};
+$("bf").onclick=e=>{const g=e.target.closest("[data-o]"),k=g&&g.dataset.o;if(k&&k!=="whole")return setOrg(k,true);const m=$("bf").getScreenCTM(),p=new DOMPoint(e.clientX,e.clientY).matrixTransform(m.inverse());setOrg(window.BODY.near(p.x,p.y),true);};
 $("sj").onclick=e=>{const b=e.target.closest("button");if(!b)return;cs=+b.dataset.s;ls.set("dive-sj",cs);[...$("sj").children].forEach(x=>x.setAttribute("aria-selected",x===b));paint();};
 $("gt").onclick=e=>{const b=e.target.closest("button");if(!b)return;cg[cs]=+b.dataset.g;ls.set("dive-grp",JSON.stringify(cg));paint();};
 home.querySelector(".ft").onclick=e=>{if(e.target.closest("button"))location.hash="3d";};
@@ -216,7 +274,7 @@ chapBtn.onclick=()=>openMenu(menu.hidden);scrim.onclick=()=>openMenu(false);$("h
 document.addEventListener("keydown",e=>{if(e.key==="Escape"&&!menu.hidden){openMenu(false);chapBtn.focus();return;}if(study.hidden||!cur||e.altKey||e.ctrlKey||e.metaKey)return;const L=tabsOf(by(cur)),n=+e.key;if(n>=1&&n<=L.length&&!/INPUT|TEXTAREA/.test((document.activeElement||{}).tagName||""))setTab(L[n-1][0]);});
 let cur=null,tab=null,frames={},examLock=false,pendingMode=null;const kind=k=>LEARN[k]?"learn":k;
 const MD=t=>t.m?{sel:t.m[0],m:e=>t.m[1]==="id"?e.id.replace("tab-",""):e.dataset[t.m[1]]}:{sel:".modebar button[data-mode-go]",m:e=>e.dataset.modeGo};
-function frame(k){if(frames[k])return frames[k];const t=by(cur),f=document.createElement("iframe");f.setAttribute("aria-label",t.sh+" · "+k);f.className="ld";f.setAttribute("allow","fullscreen; clipboard-write; autoplay");f.setAttribute("allowfullscreen","");f.addEventListener("load",()=>{f.classList.remove("ld");if(frames[kind(tab)]===f)loading.hidden=true;if(k==="learn")wireLearn(f);});f.src=t.u[k];stage.appendChild(f);frames[k]=f;return f;}
+function frame(k){if(frames[k])return frames[k];const t=by(cur),f=document.createElement("iframe");f.setAttribute("aria-label",t.sh+" · "+k);f.className="ld";f.setAttribute("allow","fullscreen; clipboard-write; autoplay");f.setAttribute("allowfullscreen","");window.NIGHTPAGE(f);f.addEventListener("load",()=>{f.classList.remove("ld");if(frames[kind(tab)]===f)loading.hidden=true;if(k==="learn")wireLearn(f);});f.src=t.u[k];stage.appendChild(f);frames[k]=f;return f;}
 function dropFrames(){Object.values(frames).forEach(f=>f.remove());frames={};examLock=false;$("homeBtn").disabled=chapBtn.disabled=false;[...tabBtns,...grpBtns].forEach(b=>b.disabled=false);}
 function childDoc(){try{const f=frames.learn;return f&&f.contentDocument&&f.contentDocument.readyState!=="loading"&&f.contentDocument.body?f.contentDocument:null}catch(e){return null}}
 const locked=d=>!!(d&&d.body&&d.body.classList.contains("xk-lock"));
@@ -232,7 +290,7 @@ function setTab(k){const t=by(cur);if(!t||!has(t,k))return;if(examLock&&k!==tab)
 /* ---------- หน้า ---------- */
 function menuFor(t){menu.innerHTML="";T.filter(x=>x.s===t.s&&x.g===t.g).forEach(x=>{const b=document.createElement("button");b.type="button";b.setAttribute("role","menuitem");b.style.setProperty("--c",x.c);b.innerHTML='<span class="no">'+x.no+'</span><span class="t">'+esc(x.sh)+"<small>"+esc(nd(x.th))+"</small></span>";if(x.id===t.id)b.setAttribute("aria-current","true");b.onclick=()=>{openMenu(false);if(x.id!==cur)go(x.id,tab);};menu.appendChild(b);});}
 function showStudy(id,k){study.classList.remove("solo");const t=by(id);k=okTab(t,k);if(cur!==id){dropFrames();cur=id;menuFor(t);}home.hidden=true;study.hidden=false;openMenu(false);study.style.setProperty("--c",t.c);chapBtn.style.setProperty("--c",t.c);$("chapNo").textContent=t.no;$("chapNm").textContent=t.sh;chapBtn.style.display="";tabsEl.style.display="";$("ovt").hidden=true;cs=t.s;cg[t.s]=t.g;ls.set("dive-sj",cs);ls.set("dive-grp",JSON.stringify(cg));document.title=t.no+" · "+t.sh;setTab(k);}
-function showRace(h,n,src){study.classList.add("solo");dropFrames();cur=null;tab=null;home.hidden=true;study.hidden=false;openMenu(false);chapBtn.style.display="none";tabsEl.style.display="none";$("ovt").hidden=false;$("ovt").textContent=n;document.title=n;const f=document.createElement("iframe");f.className="ld";f.setAttribute("aria-label",n);f.addEventListener("load",()=>{f.classList.remove("ld");loading.hidden=true;});f.src=src||"race.html#"+h;stage.appendChild(f);frames.race=f;loading.hidden=false;}
+function showRace(h,n,src){study.classList.add("solo");dropFrames();cur=null;tab=null;home.hidden=true;study.hidden=false;openMenu(false);chapBtn.style.display="none";tabsEl.style.display="none";$("ovt").hidden=false;$("ovt").textContent=n;document.title=n;const f=document.createElement("iframe");f.className="ld";f.setAttribute("aria-label",n);window.NIGHTPAGE(f);f.addEventListener("load",()=>{f.classList.remove("ld");loading.hidden=true;});f.src=src||"race.html#"+h;stage.appendChild(f);frames.race=f;loading.hidden=false;}
 function showHome(){dropFrames();cur=null;tab=null;study.hidden=true;home.hidden=false;renderHome();document.title="Dive · เภสัช 6 วิชา";}
 const sib=i=>{const t=by(cur);if(!t)return null;const L=T.filter(x=>x.b===t.b).sort((a,b)=>a.i-b.i);return L.find(x=>x.i===i+1)||null;};
 window.__show=i=>{if(i==null){location.hash="home";return;}const x=sib(i);if(x)go(x.id,"watch");};window.__mind=i=>{const x=sib(i);if(!x)return;["ap-","apf-","ap2-","ap3-","bc-","dcity-","bio-"].forEach(p=>ls.set(p+"map-sub","mind"));if(cur===x.id&&frames.map){try{frames.map.contentWindow.__setSub("mind")}catch(e){}setTab("map");}else go(x.id,"map");};

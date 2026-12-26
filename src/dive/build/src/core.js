@@ -12,7 +12,7 @@ window.CORE={isNight,memOf,memText,nextOf};
 if(typeof document==="undefined")return;
 /* กลางคืน: ใส่คลาส nt ที่ <html> · เช็กซ้ำทุกครึ่งนาทีและเมื่อกลับมาที่หน้า */
 const K="dive-theme",R=document.documentElement,mode=()=>{try{const m=localStorage.getItem(K);return m==="light"||m==="dark"?m:"auto"}catch(e){return "auto"}};
-function apply(){const n=isNight(mode(),new Date().getHours());R.classList.toggle("nt",n);const m=document.querySelector('meta[name="theme-color"]');if(m)m.content=n?"#1B1613":"#0B3A6E";}
-window.NIGHT={mode,apply,set(m){try{localStorage.setItem(K,m)}catch(e){}apply();}};
+function apply(){const n=isNight(mode(),new Date().getHours());const was=R.classList.contains("nt");R.classList.toggle("nt",n);const m=document.querySelector('meta[name="theme-color"]');if(m)m.content=n?"#1B1613":"#0B3A6E";if(was!==n)dispatchEvent(new Event("night"));}
+window.NIGHT={mode,apply,on:()=>R.classList.contains("nt"),set(m){try{localStorage.setItem(K,m)}catch(e){}apply();}};
 apply();document.addEventListener("DOMContentLoaded",apply);setInterval(apply,30000);document.addEventListener("visibilitychange",apply);addEventListener("storage",apply);
 })();

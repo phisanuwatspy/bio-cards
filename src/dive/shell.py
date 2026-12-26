@@ -16,9 +16,17 @@ s = one(s, "<head>", "<head>" + SHIM); s = one(s, "</head>", HEAD + "\n</head>")
 (OUT / "index.html").write_text(s[:j] + REG + "\n" + s[j:], "utf8")
 r = (SRC / "recall.html").read_text("utf8").replace("__VER__", LAB); r = one(r, "<head>", "<head>" + SHIM)
 (OUT / "h/recall.html").write_text(one(r, "</head>", '<script src="skin.js"></script>\n</head>'), "utf8")
-JS = ["core.js", "mem.js"]
-for f in JS: (OUT / "h" / f).write_text((SRC / f).read_text("utf8"), "utf8")
-w = (CUR / "sw.js").read_text("utf8"); m = re.search(r"^const FILES=(\[.*\]);$", w, re.M); F = json.loads(m[1]); F += [f"h/{f}" for f in JS if f"h/{f}" not in F]
+JS = ["core.js", "mem.js", "body.js"]
+# เมนูร่างกาย: รายชื่อยามาจากการ์ดยาของ DRUG CITY ไม่พิมพ์ซ้ำ
+plain = lambda t: re.sub(r"<[^>]+>", "", json.loads('"%s"' % t)).replace("&lt;", "<").replace("&gt;", ">").replace("&amp;", "&").replace(" · ", ", ")
+DRUGS = {}
+for i in range(1, 17):
+    L = re.findall(r'\{k:"[^"]*",n:"((?:[^"\\]|\\.)*)",c:"((?:[^"\\]|\\.)*)",m:"((?:[^"\\]|\\.)*)"', (ROOT / f"drug-city/c{i:02d}-drugs-1.js").read_text("utf8"))
+    assert len(L) == 20, (i, len(L)); DRUGS[f"c{i:02d}"] = [[plain(x) for x in d] for d in L]
+(OUT / "h/body.json").write_text(json.dumps(DRUGS, ensure_ascii=False, separators=(",", ":")), "utf8")
+JS.append("night-page-1.js")  # ใช้ร่วมกับหน้ารวมทุกวิชา ต้นฉบับอยู่ src/skin/
+for f in JS: (OUT / "h" / f).write_text((SRC / f if (SRC / f).exists() else ROOT / "src/skin" / f).read_text("utf8"), "utf8")
+w = (CUR / "sw.js").read_text("utf8"); m = re.search(r"^const FILES=(\[.*\]);$", w, re.M); F = json.loads(m[1]); F += [f"h/{f}" for f in JS + ["body.json"] if f"h/{f}" not in F]
 w = w.replace(m[0], "const FILES=%s;" % json.dumps(F, ensure_ascii=False)); w = re.sub(r'VERSION="[^"]*"', f'VERSION="dive-{n:%d%m%y%H%M}"', w, count=1)
 (OUT / "sw.js").write_text(w, "utf8")
 print(LAB, OUT)

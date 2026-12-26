@@ -210,6 +210,9 @@ A&P · Biochem & Genetics · Micro & Immuno · Pharmacology · Pharmacognosy · 
 - `dive/` สร้างอัตโนมัติ ห้ามแก้ตรง ๆ: `python3 src/dive/gh.py <โฟลเดอร์ out>` (ใส่ป้ายเวอร์ชัน, `sw.js` VERSION, manifest และแยกคะแนนจากแอปอื่นด้วยคีย์ `dive:`)
 - แก้เฉพาะหน้าแรก แถบเมนู หรือหน้าทวน: แก้ `src/dive/build/src/` (`hub.html`, `recall.html`, `core.js`, `mem.js`) แล้วรัน `python3 src/dive/shell.py` ซึ่ง bump `sw.js` ให้ด้วย
 - ความจำก้อนเดียว: `mem.js` อ่านกล่อง `<pre>rc` ของ DRUG CITY และ 8 วิชา แล้วเขียนผลกลับกล่องเดิม ถ้าแก้ `put()` ใน `recall-1.js` ต้องแก้ `mark()` ใน `mem.js` ให้ตรงกัน (เทสต์จะฟ้อง)
+- เมนูร่างกาย: `body.js` จับคู่อวัยวะกับบทและยา ส่วน `h/body.json` สร้างจาก `drug-city/cNN-drugs-1.js` ทุกครั้งที่รัน `shell.py` เทสต์ `osascript -l JavaScript src/dive/test/body.test.js`
+- กลางคืนในหน้าบท: `src/skin/night-page-1.js` กลับสีหน้าใน iframe แล้วคืนสีให้รูปกับจอที่มืดอยู่แล้ว ถ้าเพิ่มจอมืดแบบใหม่ในหน้าบท ให้ใส่ `data-dark` ที่กล่องนั้น
+- หน้าตาเดียวกันทุกหน้ารวมวิชา: แก้ `src/skin/hub-one-1.css` แล้วรัน `python3 src/skin/one.py` (คัดลอกลงทุกแอป เปลี่ยนเลขกันแคช และ bump `sw.js`) ค่าแสงหน้าจอใช้คีย์เดียวกันทั้งเว็บ `dive:dive-theme`
 - เทสต์ตรรกะ: `osascript -l JavaScript src/dive/test/core.test.js` และ `osascript -l JavaScript src/dive/test/mem.test.js`
 - ต้นฉบับบทที่เขียนใหม่: `src/dive/build/` (`t/` ความสัมพันธ์ · `q/` ข้อสอบ · `src/` หน้าเว็บ) · บทพากย์และตัวอัดเสียง `src/dive/narration/` + คำอ่าน `src/narration/sayx.py`
 - ติดตั้งเป็นแอปได้ (Add to Home Screen)
