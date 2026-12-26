@@ -17,7 +17,12 @@ const ROLE={
   t([L,c,h]){if(c<.045)return L<.74?[cl(.972-Math.max(0,L-.25)*.42,.78,.972),.007,H]:[L,c,h];return L<.8?[cl(.81+(L-.5)*.12,.8,.86),Math.min(c*.9,.12),h]:[L,c,h];},
   l([L,c,h]){if(c<.045)return L>.6?[.325+(1-L)*.45,.018,H]:L<.3?[.62,.03,H]:[.5,.03,H];return L>.8?[.44,Math.min(c,.06),h]:[cl(L,.6,.7),Math.min(c,.12),h];},
   s([L,c,h]){return c<.05&&L<.5?[0,0,0]:L>.8?[.325+(1-L)*.45,.018,H]:[L*.6,c*.6,h];},
-  f(x){const[L,c,h]=x;if(c<.045)return L<.62?ROLE.t(x):ROLE.b(x);return L>.84?ROLE.b(x):[cl(L,.55,.74),Math.min(c,.13),h];}};
+  /* f = พื้นรูปทรง (ต้องรับตัวหนังสือขาวได้) k = เส้นของรูป */
+  f(x){const[L,c,h]=x;if(c<.045)return L<.35?ROLE.t(x):L<.62?[.555,.02,H]:ROLE.b(x);return L>.84?ROLE.b(x):[h>60&&h<115?.42:cl(L-.04,.44,.51),Math.min(c,.13),h];},
+  /* u = ตัวหนังสือที่ระบุสีในรูปเอง (สีเข้มจัดมักวางบนพื้นสี) r = กล่องหรือวงกลมใหญ่ที่เข้มจัด มักมีตัวหนังสือขาวอยู่ข้างใน */
+  u(x){const[L,c,h]=x;return c>=.045&&L<.41?[.94,Math.min(c*.4,.045),h]:ROLE.t(x);},
+  r(x){return x[1]<.045&&x[0]<.35?[.42,.02,H]:ROLE.f(x);},
+  k(x){const[L,c,h]=x;if(c<.045)return L<.62?ROLE.t(x):ROLE.b(x);return L>.84?ROLE.b(x):[cl(L,.6,.74),Math.min(c,.13),h];}};
 const NAMED={white:[1,1,1],black:[0,0,0],red:[1,0,0],gold:[1,.843,0]};
 function parse(s){s=s.toLowerCase();if(NAMED[s])return[...NAMED[s],1];if(s[0]==="#"){let h=s.slice(1);if(h.length<5)h=[...h].map(x=>x+x).join("");return[0,2,4,6].map(i=>i<h.length?parseInt(h.substr(i,2),16)/255:1);}
   const m=s.match(/-?[\d.]+%?/g);if(!m||m.length<3)return null;const n=(x,k)=>x.endsWith("%")?parseFloat(x)/100:parseFloat(x)/k,a=m[3]===undefined?1:n(m[3],1);
@@ -32,28 +37,33 @@ function engine(pg){const memo={};
   const val=(s,r)=>{if(/url\(/.test(s))return s;let o="",i=0;s=s.replace(TOK,m=>one(m,r));
     /* var(--x) → ชุดของหน้าที่นั้น ถ้าไม่มีก็ใช้ตัวเดิม */
     for(;;){const j=s.indexOf("var(",i);if(j<0){o+=s.slice(i);break;}let d=0,k=j+3;for(;k<s.length;k++){if(s[k]==="(")d++;else if(s[k]===")"&&!--d)break;}const x=s.slice(j+4,k),c=x.indexOf(","),nm=(c<0?x:x.slice(0,c)).trim(),fb=c<0?"":x.slice(c+1);
-      o+=s.slice(i,j)+(/^--n[btlsf]-/.test(nm)?s.slice(j,k+1):`var(--n${r}-${nm.slice(2)},var(${nm}${c<0?"":","+val(fb,r)}))`);i=k+1;}
+      o+=s.slice(i,j)+(/^--n[btlsfk]-/.test(nm)?s.slice(j,k+1):`var(--n${r==="u"?"t":r==="r"?"f":r}-${nm.slice(2)},var(${nm}${c<0?"":","+val(fb,r)}))`);i=k+1;}
     return o;};
   return{val};}
 const PROP=/^(?:--|background|color$|border(?!-(?:radius|collapse|spacing|top-left|top-right|bottom-left|bottom-right|start|end))|outline|box-shadow|text-shadow|fill$|stroke$|caret-color|accent-color|text-decoration|-webkit-text-fill-color|stop-color|column-rule)/;
-const roleOf=(p,sel)=>/^background/.test(p)?"b":/^(color|caret|-webkit-text-fill|text-decoration)/.test(p)?"t":/^(border|outline|column|accent)/.test(p)?"l":/shadow/.test(p)?"s":/text|tspan/.test(sel)?"t":"f";
+const roleOf=(p,sel)=>/^background/.test(p)?"b":/^(color|caret|-webkit-text-fill|text-decoration)/.test(p)?"t":/^(border|outline|column|accent)/.test(p)?"l":/shadow/.test(p)?"s":p==="stroke"?"k":/text|tspan/.test(sel)?"t":"f";
 function split(css){const o=[];let d=0,q="",s=0;for(let i=0;i<=css.length;i++){const c=css[i];if(q){if(c===q)q="";continue;}if(c==='"'||c==="'")q=c;else if(c==="(")d++;else if(c===")")d--;else if((c===";"&&!d)||i===css.length){const t=css.slice(s,i),k=t.indexOf(":");if(k>0)o.push([t.slice(0,k).trim(),t.slice(k+1).trim()]);s=i+1;}}return o;}
 const HASC=/#[0-9a-f]{3,8}\b|rgba?\(|hsla?\(|color|var\(--|(?<![\w-])(?:white|black)(?![\w-])/i;
 /* จอภาพเคลื่อนไหวที่มืดอยู่แล้วไม่แตะ */
 const STAGE=".an-stage,.sg,[data-dark],canvas",SKIP=/\.an-(?:stage|svg)|\.sg\b|\.kt-x/;
 function decls(css,sel,E,imp){let o="";for(const[p,v0]of split(css)){if(!PROP.test(p))continue;let v=v0,im=imp||"";if(/!important\s*$/.test(v)){v=v.replace(/\s*!important\s*$/,"");im=" !important";}
-    if(p.startsWith("--")){if(HASC.test(v)&&!/^--(?:font|mono|serif|fd|fb|fm)/.test(p)&&!/url\(/.test(v))for(const r of"btlsf")o+=`--n${r}-${p.slice(2)}:${E.val(v,r)}${im};`;continue;}
+    if(p.startsWith("--")){if(HASC.test(v)&&!/^--(?:font|mono|serif|fd|fb|fm)/.test(p)&&!/url\(/.test(v))for(const r of"btlsfk")o+=`--n${r}-${p.slice(2)}:${E.val(v,r)}${im};`;continue;}
     o+=`${p}:${E.val(v,roleOf(p,sel))}${im};`;}return o;}
 /* อ่านจากข้อความ CSS จริง เพราะ cssText ของเบราว์เซอร์ทำค่า border ที่ใช้ var() หาย */
 function rules(css,E,keep){let o="",i=0;const n=css.length;while(i<n){let a=i,q="";for(;i<n;i++){const c=css[i];if(q){if(c==="\\")i++;else if(c===q)q="";continue;}if(c==='"'||c==="'")q=c;else if(c==="{"||c===";")break;}
     if(i>=n)break;const sel=css.slice(a,i).trim();if(css[i]===";"){i++;continue;}let d=1,b=++i;q="";for(;i<n&&d;i++){const c=css[i];if(q){if(c==="\\")i++;else if(c===q)q="";continue;}if(c==='"'||c==="'")q=c;else if(c==="{")d++;else if(c==="}")d--;}
     const body=css.slice(b,i-1);if(sel[0]==="@"){if(/^@(?:media|supports|container|layer)/.test(sel)&&!/print|prefers-color-scheme/.test(sel)){const x=rules(body,E,keep);if(x)o+=sel+"{"+x+"}\n";}continue;}
-    if(SKIP.test(sel)||(keep&&!keep.test(sel)))continue;const x=decls(body,sel,E);if(x)o+=sel+"{"+x+"}\n";}return o;}
+    if(SKIP.test(sel)||(keep&&!keep.test(sel)))continue;const x=decls(body,sel,E);if(x)o+=sel+"{"+x+"}\n";
+    /* คลาสเดียวกันอาจใช้กับตัวหนังสือในรูป ซึ่งต้องสว่างกว่าพื้นรูปทรง */
+    const m=!/text|tspan|:(?:before|after)/.test(sel)&&body.match(/(?:^|[;{\s])fill\s*:\s*([^;}]+)/);if(m&&HASC.test(m[1])){const im=/!important/.test(m[1])?"!important":"";o+=cut(sel).map(q=>q+":is(text,tspan)").join(",")+"{fill:"+E.val(m[1].replace("!important","").trim(),"t")+im+"}\n";}}return o;}
+function cut(q){const o=[];let d=0,s=0;for(let i=0;i<=q.length;i++){const c=q[i];if(c==="("||c==="[")d++;else if(c===")"||c==="]")d--;else if((c===","&&!d)||i===q.length){o.push(q.slice(s,i).trim());s=i+1;}}return o;}
 const RAW={};
 function raw(x){const e=x.ownerNode;let t="";if(e&&e.tagName==="STYLE")t=e.textContent;else if(x.href){if(RAW[x.href]===undefined){RAW[x.href]="";if(new URL(x.href).origin===location.origin)try{const r=new XMLHttpRequest();r.open("GET",x.href,false);r.send();if(r.status<400)RAW[x.href]=r.responseText;}catch(z){}}t=RAW[x.href];}return t.replace(/\/\*[\s\S]*?\*\//g,"");}
 /* รายละเอียดที่เลือกเอง: ไฮไลต์เป็นตัวหนังสือสีทอง จุดนำหน้าเป็นสีประจำบท */
 const EXTRA=`html:root:root{color-scheme:dark!important}body{-webkit-font-smoothing:antialiased}img{filter:brightness(.93)}`+
   `html body :is(.hk,mark,.hl):not(#z){background:none!important;box-shadow:none!important;color:#FFD877!important;font-weight:600}html .ln-i::before{background:var(--nt-sk,var(--nt-a,#8FD8FA))!important;opacity:1!important}`;
+/* รูปที่ไม่ได้ระบุสี เบราว์เซอร์ใช้สีดำ จึงตั้งสีเริ่มต้นเป็นขาวนวล (ความสำคัญต่ำสุด สีที่ระบุไว้ชนะเสมอ) */
+const BASE=`:where(svg:not([fill],.an-svg,.an-stage *,.sg,.sg *,[data-dark] *)){fill:#F3F7FC}:where(mask,clipPath){fill:#000}\n`;
 const S=new WeakMap();
 window.NIGHTINK=function(d,on,keep){let s=S.get(d);const w=d.defaultView;if(!w)return;
   if(!on){if(s){s.on=false;s.mo.disconnect();s.a.disabled=s.b.disabled=true;}return;}
@@ -63,10 +73,10 @@ window.NIGHTINK=function(d,on,keep){let s=S.get(d);const w=d.defaultView;if(!w)r
     /* สีพื้นหน้าเดิม ใช้แยกพื้นหน้าออกจากการ์ด */
     const bg=x=>{const p=parse(w.getComputedStyle(x).backgroundColor);return p&&p[3]>.5?p:null;};const ap=d.getElementById("app");s.E=engine((ap&&bg(ap))||bg(d.body)||bg(d.documentElement));}
   s.keep=keep;const E=s.E;
-  function sheet(){let o="";for(const x of d.styleSheets){if(x.ownerNode===s.a||x.ownerNode===s.b)continue;const c=rules(raw(x),E,s.keep);o+=x.media&&x.media.mediaText?`@media ${x.media.mediaText}{${c}}`:c;}s.a.textContent=o+EXTRA;if(d.documentElement.lastChild!==s.b)d.documentElement.append(s.a,s.b);/* ท้ายสุด เพราะบางหน้ามีสไตล์ใน body */}
+  function sheet(){let o="";for(const x of d.styleSheets){if(x.ownerNode===s.a||x.ownerNode===s.b)continue;const c=rules(raw(x),E,s.keep);o+=x.media&&x.media.mediaText?`@media ${x.media.mediaText}{${c}}`:c;}s.a.textContent=(s.keep?"":BASE)+o+EXTRA;if(d.documentElement.lastChild!==s.b)d.documentElement.append(s.a,s.b);/* ท้ายสุด เพราะบางหน้ามีสไตล์ใน body */}
   function inline(e){if(s.keep||!e.getAttribute)return;const st=e.getAttribute("style")||"",at=["fill","stroke","stop-color"].map(k=>[k,e.getAttribute(k)]).filter(x=>x[1]&&x[1]!=="none"&&!/^url|currentcolor|transparent/i.test(x[1]));let k="";
-    if((HASC.test(st)||at.length)&&!e.closest(STAGE)){const sel=e.tagName.toLowerCase(),a=at.map(([p,v])=>{const inS=new RegExp("(^|;)\\s*"+p+"\\s*:").test(st);return inS?"":`${p}:${E.val(v,/text|tspan/.test(sel)?"t":"f")};`}).join(""),b=decls(st,sel,E," !important");k=a+"|"+b;if(k==="|")k="";
-      if(k&&!s.ids[k]){const id=s.ids[k]=++s.n;s.b.append(d.createTextNode((a?`:where([data-nx="${id}"]){${a}}`:"")+(b?`[data-nx="${id}"]{${b}}`:"")+"\n"));}}
+    if((HASC.test(st)||at.length)&&!e.closest(STAGE+",mask")){const sel=e.tagName.toLowerCase(),big=(sel==="rect"&&+e.getAttribute("height")>=16&&+e.getAttribute("width")>=16)||(/circle|ellipse/.test(sel)&&+(e.getAttribute("r")||e.getAttribute("rx"))>=9),a=at.map(([p,v])=>{const inS=new RegExp("(^|;)\\s*"+p+"\\s*:").test(st);return inS?"":`${p}:${E.val(v,p==="stroke"?"k":/text|tspan/.test(sel)?"u":big?"r":"f")};`}).join(""),b=decls(st,sel,E," !important");k=a+"|"+b+(b||a?"|"+/^(?:g|svg|a)$/.test(sel):"");if(k==="|")k="";
+      if(k&&!s.ids[k]){const id=s.ids[k]=++s.n,gf=/^(?:g|svg|a)$/.test(sel)&&((split(st).find(x=>x[0]==="fill")||[])[1]||e.getAttribute("fill")),gt=gf&&HASC.test(gf)?`:where([data-nx="${id}"]) :where(text:not([fill],[style*="fill"])){fill:${E.val(gf.replace(/!important/,""),"t")}}`:"";s.b.append(d.createTextNode((a?`:where([data-nx="${id}"]){${a}}`:"")+(b?`[data-nx="${id}"]{${b}}`:"")+gt+"\n"));}}
     const v=k?String(s.ids[k]):null;if(v!==e.getAttribute("data-nx")){if(v)e.setAttribute("data-nx",v);else e.removeAttribute("data-nx");}}
   s.a.disabled=s.b.disabled=false;s.on=true;sheet();d.querySelectorAll("[style],[fill],[stroke],[stop-color]").forEach(inline);
   s.mo.observe(d.documentElement,{subtree:true,childList:true,attributes:true,attributeFilter:["style","fill","stroke"]});s.a.disabled=false;s.b.disabled=!!keep;};

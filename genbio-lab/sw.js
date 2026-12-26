@@ -1,5 +1,5 @@
 /* Genbio Lab · network-first cache */
-const VERSION="gbl-26122020";
+const VERSION="gbl-26122035";
 const FILES=["./", "c01-1.js", "c01-b2.js", "c01-x1.html", "c04-1.js", "c04-b2.js", "c04-x1.html", "c05-1.js", "c05-b2.js", "c05-x1.html", "c06-1.js", "c06-b2.js", "c06-x1.html", "c07-1.js", "c07-b2.js", "c07-x1.html", "c08-1.js", "c08-b2.js", "c08-x1.html", "c09-1.js", "c09-b2.js", "c09-x1.html", "cog-data-gb1.js", "cog.html", "connect-2.js", "connect-data-gb2.js", "exam-kit-8.js", "gb-1.css", "gb-icon-192.png", "gb-kit-10.js", "gb-touch-180.png", "hl-kit-3.js", "kt-data-gb2.js", "exi-data-gb1.js", "icon-512.png", "icon-maskable-512.png", "index.html", "manifest.webmanifest", "map/p0.html", "map/p1.html", "map/p2.html", "map/p3.html", "map/p4.html", "map/p5.html", "map/p6.html", "map/p7.html", "map/theme-gb1.css", "maptab.html", "mind.html", "mm-data-gb2.js", "watch.html", "hub-one-1.css", "hub-one-1.js", "night-page-1.js", "night-ink-1.js"];
 self.addEventListener("install",e=>{self.skipWaiting();e.waitUntil(caches.open(VERSION).then(c=>c.addAll(FILES).catch(()=>{})));});
 self.addEventListener("activate",e=>{e.waitUntil(caches.keys().then(ks=>Promise.all(ks.filter(k=>k.startsWith("gbl-")&&k!==VERSION).map(k=>caches.delete(k)))).then(()=>self.clients.claim()));});
