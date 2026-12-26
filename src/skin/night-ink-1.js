@@ -2,7 +2,7 @@
    window.NIGHTINK(doc,on) · สไตล์เดิมไม่ถูกแก้ ปิดแล้วกลับเป็นหน้าสว่างเดิมทุกจุด */
 (function(){
 "use strict";
-const H=262,cl=(x,a,b)=>Math.min(b,Math.max(a,x));
+const H=250,cl=(x,a,b)=>Math.min(b,Math.max(a,x));
 /* ---------- sRGB <-> OKLCH ---------- */
 const lin=x=>x<=.04045?x/12.92:((x+.055)/1.055)**2.4,gam=x=>x<=.0031308?12.92*x:1.055*x**(1/2.4)-.055;
 function toLch([r,g,b]){r=lin(r);g=lin(g);b=lin(b);const l=Math.cbrt(.4122214708*r+.5363325363*g+.0514459929*b),m=Math.cbrt(.2119034982*r+.6806995451*g+.1073969566*b),s=Math.cbrt(.0883024619*r+.2817188376*g+.6299787005*b);
@@ -10,13 +10,13 @@ function toLch([r,g,b]){r=lin(r);g=lin(g);b=lin(b);const l=Math.cbrt(.4122214708
 function toRgb([L,c,h]){for(;;){const A=c*Math.cos(h*Math.PI/180),B=c*Math.sin(h*Math.PI/180),l=(L+.3963377774*A+.2158037573*B)**3,m=(L-.1055613458*A-.0638541728*B)**3,s=(L-.0894841775*A-1.291485548*B)**3;
   const v=[4.0767416621*l-3.3077115913*m+.2309699292*s,-1.2684380046*l+2.6097574011*m-.3413193965*s,-.0041960863*l-.7034186147*m+1.707614701*s];if(c<.004||v.every(x=>x>-.002&&x<1.002))return v.map(x=>Math.round(cl(gam(cl(x,0,1)),0,1)*255));c*=.93;}}
 /* ---------- สีใหม่ตามหน้าที่ ---------- */
-const PAGE=[.2,.032,H],SURF=.272;
+const PAGE=[.183,.018,H],SURF=.222;
 const ROLE={
-  b([L,c,h]){if(L<.4)return[L,Math.max(c,.02),c<.01?H:h];if(c<.032)return [Math.min(SURF+(1-L)*.95,.42),.036,H];
-    if(L>.84)return[SURF+.035+(1-L)*.6,Math.min(.05,c*.8+.016),h>70&&h<112?72:h];if(L>.64)return[.44,Math.min(c,.09),h>70&&h<112?70:h];return[cl(L,.44,.53),Math.min(c,.13),h];},
-  t([L,c,h]){if(c<.045)return L<.74?[cl(.955-Math.max(0,L-.2)*.4,.76,.955),.012,H]:[L,c,h];return L<.8?[cl(.8+(L-.5)*.12,.79,.85),Math.min(c*.85,.115),h]:[L,c,h];},
-  l([L,c,h]){if(c<.045)return L>.6?[.385+(1-L)*.45,.036,H]:L<.3?[.62,.03,H]:[.5,.03,H];return L>.8?[.44,Math.min(c,.06),h]:[cl(L,.6,.7),Math.min(c,.12),h];},
-  s([L,c,h]){return c<.05&&L<.5?[0,0,0]:L>.8?[.385+(1-L)*.45,.036,H]:[L*.6,c*.6,h];},
+  b([L,c,h]){if(L<.4)return[L,Math.max(c,.02),c<.01?H:h];if(c<.032)return [Math.min(SURF+(1-L)*.85,.37),.018,H];
+    if(L>.84)return[SURF+.022+(1-L)*.5,Math.min(.024,c*.5+.012),h>70&&h<112?72:h];if(L>.64)return[.44,Math.min(c,.09),h>70&&h<112?70:h];return[cl(L,.44,.53),Math.min(c,.13),h];},
+  t([L,c,h]){if(c<.045)return L<.74?[cl(.972-Math.max(0,L-.25)*.42,.78,.972),.007,H]:[L,c,h];return L<.8?[cl(.81+(L-.5)*.12,.8,.86),Math.min(c*.9,.12),h]:[L,c,h];},
+  l([L,c,h]){if(c<.045)return L>.6?[.325+(1-L)*.45,.018,H]:L<.3?[.62,.03,H]:[.5,.03,H];return L>.8?[.44,Math.min(c,.06),h]:[cl(L,.6,.7),Math.min(c,.12),h];},
+  s([L,c,h]){return c<.05&&L<.5?[0,0,0]:L>.8?[.325+(1-L)*.45,.018,H]:[L*.6,c*.6,h];},
   f(x){const[L,c,h]=x;if(c<.045)return L<.62?ROLE.t(x):ROLE.b(x);return L>.84?ROLE.b(x):[cl(L,.55,.74),Math.min(c,.13),h];}};
 const NAMED={white:[1,1,1],black:[0,0,0],red:[1,0,0],gold:[1,.843,0]};
 function parse(s){s=s.toLowerCase();if(NAMED[s])return[...NAMED[s],1];if(s[0]==="#"){let h=s.slice(1);if(h.length<5)h=[...h].map(x=>x+x).join("");return[0,2,4,6].map(i=>i<h.length?parseInt(h.substr(i,2),16)/255:1);}
@@ -51,9 +51,9 @@ function rules(css,E,keep){let o="",i=0;const n=css.length;while(i<n){let a=i,q=
     if(SKIP.test(sel)||(keep&&!keep.test(sel)))continue;const x=decls(body,sel,E);if(x)o+=sel+"{"+x+"}\n";}return o;}
 const RAW={};
 function raw(x){const e=x.ownerNode;let t="";if(e&&e.tagName==="STYLE")t=e.textContent;else if(x.href){if(RAW[x.href]===undefined){RAW[x.href]="";if(new URL(x.href).origin===location.origin)try{const r=new XMLHttpRequest();r.open("GET",x.href,false);r.send();if(r.status<400)RAW[x.href]=r.responseText;}catch(z){}}t=RAW[x.href];}return t.replace(/\/\*[\s\S]*?\*\//g,"");}
-/* รายละเอียดที่เลือกเอง: ไฮไลต์เป็นตัวหนังสือสีทอง ตัวหนังสือหนาขึ้นเล็กน้อย */
-const EXTRA=`html{color-scheme:dark}body{font-weight:500;-webkit-font-smoothing:auto}img{filter:brightness(.93)}`+
-  `html body :is(.hk,mark,.hl):not(#z){background:none!important;box-shadow:none!important;color:#FFD877!important;font-weight:600}`;
+/* รายละเอียดที่เลือกเอง: ไฮไลต์เป็นตัวหนังสือสีทอง จุดนำหน้าเป็นสีประจำบท */
+const EXTRA=`html{color-scheme:dark}body{-webkit-font-smoothing:antialiased}img{filter:brightness(.93)}`+
+  `html body :is(.hk,mark,.hl):not(#z){background:none!important;box-shadow:none!important;color:#FFD877!important;font-weight:600}html .ln-i::before{background:var(--nt-sk,var(--nt-a,#8FD8FA))!important;opacity:1!important}`;
 const S=new WeakMap();
 window.NIGHTINK=function(d,on,keep){let s=S.get(d);const w=d.defaultView;if(!w)return;
   if(!on){if(s){s.on=false;s.mo.disconnect();s.a.disabled=s.b.disabled=true;}return;}
