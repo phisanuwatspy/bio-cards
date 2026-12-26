@@ -3,8 +3,8 @@
 html:root{--bg:#F5F7FB;--surface:#fff;--ink:#0F1B2D;--muted:#52607A;--line:#E3E8F0;--soft:#EBF0F7;--brand:#0B4F86;--a:#0B4F86;--gold:#FFCF4A;--mx:#fff;--deep:#0B3A6E;--due:#A32E1C;
   --el:0 0 0 1px rgba(15,27,45,.045),0 1px 2px rgba(15,27,45,.05),0 14px 30px -22px rgba(15,27,45,.36);--lift:var(--el);--mono:"IBM Plex Sans Thai Looped",sans-serif;
   --sea:radial-gradient(70% 160% at 88% -20%,#2BB6CF66,transparent 60%),linear-gradient(115deg,#0C5F8C,#0B3A6E 48%,#081C42)}
-html.nt:root{color-scheme:dark;--bg:#1B1613;--surface:#28201B;--ink:#F5EBE1;--muted:#D8CABD;--line:#41352D;--soft:#352A24;--brand:#F0B27A;--a:#F0B27A;--gold:#F2BE74;--mx:#28201B;--deep:#2A1E18;--due:#FFA993;--el:0 0 0 1px #41352D;
-  --sea:radial-gradient(70% 90% at 88% -10%,#8A4B2755,transparent 60%),linear-gradient(135deg,#3D2A20,#2A1E18 50%,#1B1613)}
+html.nt:root{color-scheme:dark;--bg:#0C131B;--surface:#141C26;--ink:#F3F7FC;--muted:#B3BFCC;--line:#2B3744;--soft:#1D2733;--brand:#8FD8FA;--a:#8FD8FA;--gold:#FFCF4A;--mx:#141C26;--deep:#0E1D2B;--due:#FFA993;--el:0 0 0 1px #2B3744;
+  --sea:radial-gradient(70% 90% at 88% -10%,#2BB6CF55,transparent 60%),linear-gradient(135deg,#12324A,#0E1D2B 50%,#0C131B)}
 body{line-height:1.6}
 /* หัวหน้า */
 .hero,.top:where(header){background:var(--sea)}.hero{padding-top:calc(var(--st) + 26px);padding-bottom:78px}.hero::after,.hero canvas{display:none}
@@ -44,18 +44,18 @@ main#stage,main#stage iframe{background:var(--bg)}
 /* แสงหน้าจอ */
 .one-lt{display:flex;flex-wrap:wrap;align-items:center;gap:6px 12px;font-size:15px;color:var(--muted)}.one-lt select{min-height:44px;padding:6px 12px;border:0;border-radius:12px;background:var(--surface);color:var(--ink);box-shadow:var(--el);font:inherit}
 /* กลางคืน */
-.nt :is(.hero p.lead,.hero .ver,.xpt span,.streak span,.hin>.hd p,.date,.streak,.ver){color:#E3D3C4}
-.nt :is(#home .card .no,.menu .no,.chap .no,.no){background:color-mix(in srgb,var(--c,#8A6A50) 45%,#28201B);color:#fff}.nt :is(.main,.hin)>#resume .no,.nt .now #resume .no{background:#2A1E18;color:var(--gold)}
-.nt #home .grid .card:not(:has(.ring)) .no{background:color-mix(in srgb,var(--c) 45%,#28201B);color:#fff}
+.nt :is(.hero p.lead,.hero .ver,.xpt span,.streak span,.hin>.hd p,.date,.streak,.ver){color:#CBD7EA}
+.nt :is(#home .card .no,.menu .no,.chap .no,.no){background:color-mix(in srgb,var(--c,#4C6A96) 45%,#141C26);color:#fff}.nt :is(.main,.hin)>#resume .no,.nt .now #resume .no{background:#1B2233;color:var(--gold)}
+.nt #home .grid .card:not(:has(.ring)) .no{background:color-mix(in srgb,var(--c) 45%,#141C26);color:#fff}
 .nt :is(#home .card .k,.wk-t b,.card .meta .nx){color:color-mix(in srgb,var(--c) 45%,#fff)}.nt #home .card .meta .st{color:#F2C56B}
 .nt :is(#home .card span.th,.sec-h span,.panel h3 span,.hp-st span,.hp-all small,.wk-t span,.qrow.done span,.bdg){color:var(--muted)}.nt .qrow small{color:#F2C56B}.nt .bdg.on .e{background:#5A4520}
-.nt .hp-st i{background:#5A4030;color:#fff}.nt :is(.tab,.sub){color:#DCCCBD}.nt .tab[aria-selected=true]{background:color-mix(in srgb,var(--c,#8A6A50) 55%,#28201B);color:#fff}.nt .tab[aria-selected=true] svg{color:#fff}
-.nt :is(.tag b,.wk-b .pri,.hp-next .pri,.hp-bt .pri,.hp-im .pri){background:#7A5238;color:#fff}.nt .row .due{background:color-mix(in srgb,var(--c) 55%,#28201B)}.nt .pb{background:var(--soft)}
+.nt .hp-st i{background:#25435A;color:#fff}.nt :is(.tab,.sub){color:#C3CFE3}.nt .tab[aria-selected=true]{background:color-mix(in srgb,var(--c,#4C6A96) 55%,#141C26);color:#fff}.nt .tab[aria-selected=true] svg{color:#fff}
+.nt :is(.tag b,.wk-b .pri,.hp-next .pri,.hp-bt .pri,.hp-im .pri){background:#2A6288;color:#fff}.nt .row .due{background:color-mix(in srgb,var(--c) 55%,#141C26)}.nt .pb{background:var(--soft)}
 /* จอนอก iframe ที่กำหนดพื้นขาวไว้ตายตัว: ทบทวนในหน้า วันนี้ เมนูบท ข้อความเตือน แผ่นตั้งค่า */
 html.nt:root{--ok:#93D8A8;--ok-soft:#24402E;--bad:#FFA993;--bad-soft:#4C2A22}
 html.nt .rc :is(button,textarea){background:var(--soft);color:var(--ink)}html.nt .rc button.ok{background:var(--ok-soft)}html.nt .rc button.ng{background:var(--bad-soft)}html.nt .rc button.un{color:var(--muted)}
-html.nt .rc button.pri{background:var(--gold);border-color:var(--gold);color:#2A1E18}html.nt .rc-a{background:var(--soft);border-color:var(--line)}html.nt .rc-k{color:var(--gold)}
-html.nt .menu :is(button:hover,button:focus-visible,button[aria-current=true]){background:color-mix(in srgb,var(--c) 30%,#28201B);color:var(--ink)}
-html.nt #home .card .ring i{color:color-mix(in srgb,var(--c) 45%,#fff)}html.nt .toast{background:#F5EBE1;color:#1B1613}html.nt .xpchip b{color:#2A1E18}html.nt .hp-msg.ok{color:var(--ok)}html.nt .hp-msg.bad{color:var(--bad)}html.nt .hp-ot a:hover{background:var(--soft)}
+html.nt .rc button.pri{background:var(--gold);border-color:var(--gold);color:#1B2233}html.nt .rc-a{background:var(--soft);border-color:var(--line)}html.nt .rc-k{color:var(--gold)}
+html.nt .menu :is(button:hover,button:focus-visible,button[aria-current=true]){background:color-mix(in srgb,var(--c) 30%,#141C26);color:var(--ink)}
+html.nt #home .card .ring i{color:color-mix(in srgb,var(--c) 45%,#fff)}html.nt .toast{background:#F3F7FC;color:#0C131B}html.nt .xpchip b{color:#1B2233}html.nt .hp-msg.ok{color:var(--ok)}html.nt .hp-msg.bad{color:var(--bad)}html.nt .hp-ot a:hover{background:var(--soft)}
 @media(max-width:560px){#home .grid{grid-template-columns:minmax(0,1fr);gap:10px}}
 @media(prefers-reduced-motion:reduce){#home *{animation:none!important;transition:none!important}}

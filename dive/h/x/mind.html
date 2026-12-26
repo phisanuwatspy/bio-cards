@@ -306,7 +306,7 @@ $("bAll").onclick=()=>{const M=model();const anyClosed=M.b.some(b=>collapsed.has
 $("bIn").onclick=()=>{zoom=Math.min(2,zoom*1.2);userZoomed=true;applyZoom();};
 $("bOut").onclick=()=>{zoom=Math.max(.3,zoom/1.2);userZoomed=true;applyZoom();};
 $("bFit").onclick=()=>{zoom=fitZoom;userZoomed=true;applyZoom();wrap.scrollTo({left:0,top:0});};
-let rt;addEventListener("resize",()=>{clearTimeout(rt);rt=setTimeout(render,150);});
+let rt;addEventListener("resize",()=>{clearTimeout(rt);rt=setTimeout(render,150);});if(document.fonts&&document.fonts.addEventListener)document.fonts.addEventListener("loadingdone",()=>{clearTimeout(rt);rt=setTimeout(render,60);});/* ฟอนต์มาช้า วัดความกว้างกล่องใหม่ */
 document.addEventListener("keydown",e=>{if(e.key==="Escape")$("px").click();});
 const narrow=()=>(wrap.clientWidth||innerWidth)<1000;
 if(view==="all")collapsed=new Set(CHS.map(c=>c[0]));else if(narrow())collapsed=new Set(MM[chId].b.map((x,i)=>chId+"-"+i));

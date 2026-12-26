@@ -13,9 +13,11 @@ const docOf=f=>{try{const d=f.contentDocument;return d&&d.body?d:null}catch(e){r
 /* หน้าแผนวันนี้ สอบรวม และภาพ 3D เป็นหน้าเดียวกันที่สลับสว่างกับมืดที่ #app */
 const isDark=d=>lum(d.defaultView.getComputedStyle(d.getElementById("app")||d.body).color)>.6;
 function tint(f){const d=docOf(f),on=window.NIGHT.on();if(!d||d.defaultView.NIGHT)return;if(d.__dark===undefined)d.__dark=isDark(d);
+  /* หน้าที่สลับสว่างกับมืดเองที่ #app: ปิดสีกลางคืนก่อนวัดสีจริงใหม่ */
+  const ap=d.getElementById("app");if(ap&&!ap.__nx){ap.__nx=1;new MutationObserver(()=>{window.NIGHTINK(d,false);d.__dark=isDark(d);tint(f);}).observe(ap,{attributes:true,attributeFilter:["class"]});}
   d.querySelectorAll(".stage").forEach(e=>{if(e.__st)return;e.__st=1;const s=d.defaultView.getComputedStyle(e),c=(s.backgroundImage.match(/rgba?\([^)]*\)/g)||[s.backgroundColor]).pop(),a=c.match(/[\d.]+/g)||[];if((a[3]===undefined||+a[3]>.6)&&lum(c)<.35)e.dataset.dark="";});
   /* หน้าที่มืดเอง (ดู, Boss) เปลี่ยนเฉพาะการ์ดคำถาม */
-  window.NIGHTINK(d,on,d.__dark?/\.(?:qcard|qmeta|qt|opts|ex|rev)\b/:null);
+  window.NIGHTINK(d,on,d.__dark?/\.(?:qcard|qmeta|qt|opts|ex|rev|next)\b/:null);
   const sub=()=>d.querySelectorAll("iframe").forEach(x=>{if(!x.__nx){x.__nx=1;x.addEventListener("load",()=>tint(x));}tint(x);});sub();
   if(!d.__nx){d.__nx=1;new MutationObserver(m=>{if(m.some(r=>[...r.addedNodes].some(n=>n.nodeType===1&&(n.tagName==="IFRAME"||n.querySelector("iframe")))))sub();}).observe(d.body,{childList:true,subtree:true});}}
 const L=new Set();

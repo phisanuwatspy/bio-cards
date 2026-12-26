@@ -13,7 +13,7 @@ function toRgb([L,c,h]){for(;;){const A=c*Math.cos(h*Math.PI/180),B=c*Math.sin(h
 const PAGE=[.183,.018,H],SURF=.222;
 const ROLE={
   b([L,c,h]){if(L<.4)return[L,Math.max(c,.02),c<.01?H:h];if(c<.032)return [Math.min(SURF+(1-L)*.85,.37),.018,H];
-    if(L>.84)return[SURF+.022+(1-L)*.5,Math.min(.024,c*.5+.012),h>70&&h<112?72:h];if(L>.64)return[.44,Math.min(c,.09),h>70&&h<112?70:h];return[cl(L,.44,.53),Math.min(c,.13),h];},
+    if(L>.84)return[SURF+.022+(1-L)*.5,Math.min(.024,c*.5+.012),h>70&&h<112?72:h];if(L>.64)return[.415,Math.min(c,.09),h>70&&h<112?70:h];return[cl(L,.44,.53),Math.min(c,.13),h];},
   t([L,c,h]){if(c<.045)return L<.74?[cl(.972-Math.max(0,L-.25)*.42,.78,.972),.007,H]:[L,c,h];return L<.8?[cl(.81+(L-.5)*.12,.8,.86),Math.min(c*.9,.12),h]:[L,c,h];},
   l([L,c,h]){if(c<.045)return L>.6?[.325+(1-L)*.45,.018,H]:L<.3?[.62,.03,H]:[.5,.03,H];return L>.8?[.44,Math.min(c,.06),h]:[cl(L,.6,.7),Math.min(c,.12),h];},
   s([L,c,h]){return c<.05&&L<.5?[0,0,0]:L>.8?[.325+(1-L)*.45,.018,H]:[L*.6,c*.6,h];},
@@ -52,7 +52,7 @@ function rules(css,E,keep){let o="",i=0;const n=css.length;while(i<n){let a=i,q=
 const RAW={};
 function raw(x){const e=x.ownerNode;let t="";if(e&&e.tagName==="STYLE")t=e.textContent;else if(x.href){if(RAW[x.href]===undefined){RAW[x.href]="";if(new URL(x.href).origin===location.origin)try{const r=new XMLHttpRequest();r.open("GET",x.href,false);r.send();if(r.status<400)RAW[x.href]=r.responseText;}catch(z){}}t=RAW[x.href];}return t.replace(/\/\*[\s\S]*?\*\//g,"");}
 /* รายละเอียดที่เลือกเอง: ไฮไลต์เป็นตัวหนังสือสีทอง จุดนำหน้าเป็นสีประจำบท */
-const EXTRA=`html{color-scheme:dark}body{-webkit-font-smoothing:antialiased}img{filter:brightness(.93)}`+
+const EXTRA=`html:root:root{color-scheme:dark!important}body{-webkit-font-smoothing:antialiased}img{filter:brightness(.93)}`+
   `html body :is(.hk,mark,.hl):not(#z){background:none!important;box-shadow:none!important;color:#FFD877!important;font-weight:600}html .ln-i::before{background:var(--nt-sk,var(--nt-a,#8FD8FA))!important;opacity:1!important}`;
 const S=new WeakMap();
 window.NIGHTINK=function(d,on,keep){let s=S.get(d);const w=d.defaultView;if(!w)return;
@@ -61,13 +61,13 @@ window.NIGHTINK=function(d,on,keep){let s=S.get(d);const w=d.defaultView;if(!w)r
     s.mo=new MutationObserver(ms=>{let css=false;for(const m of ms){if(m.type==="attributes"){inline(m.target);continue;}m.addedNodes.forEach(n=>{if(n.nodeType!==1||n===s.a||n===s.b)return;if(/^(STYLE|LINK)$/.test(n.tagName)){css=true;if(n.tagName==="LINK")n.addEventListener("load",later);}else{inline(n);n.querySelectorAll("[style],[fill],[stroke],[stop-color]").forEach(inline);if(n.querySelector("style"))css=true;}});if(m.target.tagName==="STYLE"&&m.target!==s.a&&m.target!==s.b)css=true;}if(css)later();});
     let t;const later=()=>{clearTimeout(t);t=setTimeout(()=>{if(s.on)sheet();},30);};s.later=later;S.set(d,s);
     /* สีพื้นหน้าเดิม ใช้แยกพื้นหน้าออกจากการ์ด */
-    const bg=x=>{const p=parse(w.getComputedStyle(x).backgroundColor);return p&&p[3]>.5?p:null;};s.E=engine(bg(d.body)||bg(d.documentElement));}
-  const E=s.E;
-  function sheet(){let o="";for(const x of d.styleSheets){if(x.ownerNode===s.a||x.ownerNode===s.b)continue;const c=rules(raw(x),E,keep);o+=x.media&&x.media.mediaText?`@media ${x.media.mediaText}{${c}}`:c;}s.a.textContent=o+EXTRA;if(d.documentElement.lastChild!==s.b)d.documentElement.append(s.a,s.b);/* ท้ายสุด เพราะบางหน้ามีสไตล์ใน body */}
-  function inline(e){if(keep||!e.getAttribute)return;const st=e.getAttribute("style")||"",at=["fill","stroke","stop-color"].map(k=>[k,e.getAttribute(k)]).filter(x=>x[1]&&x[1]!=="none"&&!/^url|currentcolor|transparent/i.test(x[1]));let k="";
+    const bg=x=>{const p=parse(w.getComputedStyle(x).backgroundColor);return p&&p[3]>.5?p:null;};const ap=d.getElementById("app");s.E=engine((ap&&bg(ap))||bg(d.body)||bg(d.documentElement));}
+  s.keep=keep;const E=s.E;
+  function sheet(){let o="";for(const x of d.styleSheets){if(x.ownerNode===s.a||x.ownerNode===s.b)continue;const c=rules(raw(x),E,s.keep);o+=x.media&&x.media.mediaText?`@media ${x.media.mediaText}{${c}}`:c;}s.a.textContent=o+EXTRA;if(d.documentElement.lastChild!==s.b)d.documentElement.append(s.a,s.b);/* ท้ายสุด เพราะบางหน้ามีสไตล์ใน body */}
+  function inline(e){if(s.keep||!e.getAttribute)return;const st=e.getAttribute("style")||"",at=["fill","stroke","stop-color"].map(k=>[k,e.getAttribute(k)]).filter(x=>x[1]&&x[1]!=="none"&&!/^url|currentcolor|transparent/i.test(x[1]));let k="";
     if((HASC.test(st)||at.length)&&!e.closest(STAGE)){const sel=e.tagName.toLowerCase(),a=at.map(([p,v])=>{const inS=new RegExp("(^|;)\\s*"+p+"\\s*:").test(st);return inS?"":`${p}:${E.val(v,/text|tspan/.test(sel)?"t":"f")};`}).join(""),b=decls(st,sel,E," !important");k=a+"|"+b;if(k==="|")k="";
       if(k&&!s.ids[k]){const id=s.ids[k]=++s.n;s.b.append(d.createTextNode((a?`:where([data-nx="${id}"]){${a}}`:"")+(b?`[data-nx="${id}"]{${b}}`:"")+"\n"));}}
     const v=k?String(s.ids[k]):null;if(v!==e.getAttribute("data-nx")){if(v)e.setAttribute("data-nx",v);else e.removeAttribute("data-nx");}}
   s.a.disabled=s.b.disabled=false;s.on=true;sheet();d.querySelectorAll("[style],[fill],[stroke],[stop-color]").forEach(inline);
-  s.mo.observe(d.documentElement,{subtree:true,childList:true,attributes:true,attributeFilter:["style","fill","stroke"]});s.a.disabled=s.b.disabled=false;};
+  s.mo.observe(d.documentElement,{subtree:true,childList:true,attributes:true,attributeFilter:["style","fill","stroke"]});s.a.disabled=false;s.b.disabled=!!keep;};
 })();
