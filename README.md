@@ -225,3 +225,15 @@ A&P · Biochem & Genetics · Micro & Immuno · Pharmacology · Pharmacognosy · 
 
 - ข้อมูลบทและชื่อ key สร้างด้วย `python3 src/today/build.py` (รันใหม่เมื่อเพิ่มบทหรือเปลี่ยนชื่อไฟล์คลังข้อสอบ)
 - ป้ายเวอร์ชัน: `python3 src/skin/release.py` รวมหน้านี้แล้ว
+
+## แผนที่ยาในร่างกาย
+
+ร่างกาย 3 มิติ 299 ตัวยา กดเข้าออกจากอวัยวะถึงระดับอะตอม · ทายยา · อ๋อ! · ดูยาเดินทาง · ข้อมูลใช้สอบ · ไทย/EN · โหมดมืด/สว่าง · เสียงพากย์ทุกหน้า
+
+เปิดใช้งาน: https://phisanuwatspy.github.io/bio-cards/drug-map/
+
+- ไฟล์ต้นฉบับ: `src/drug-map/` (หน้าเว็บ `src.html` · `holo.css` · `holo.js` · เสียง `voice.js` · คิวเวลา `cues*.json`)
+- Build: `python3 ghbuild.py "27 ธ.ค."` (ต้องมีโฟลเดอร์ `voice/` จาก `drug-map/voice/` อยู่ข้างสคริปต์)
+- ข้อมูลใช้สอบ: `drug-map/exam-1.json` (ไทย มาจาก DRUG CITY) · `drug-map/exam-en-1.json` (อังกฤษ)
+- เสียงเก็บไว้ในเครื่องเมื่อเคยฟังแล้ว · แก้ไฟล์เสียงต้องเปลี่ยนชื่อไฟล์
+- เสียงไทย: PyThaiTTS (Paradee, Apache-2.0) · เสียงอังกฤษ: Kokoro v1.0 (af_heart, Apache-2.0)

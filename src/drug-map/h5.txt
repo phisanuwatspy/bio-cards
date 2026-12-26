@@ -1,0 +1,161 @@
+2034|altered taste for weeks
+2035|chronic or active liver disease
+2036|*accumulates in keratin* (stays in nails for weeks)
+2037|inhibits *CYP2D6*
+2038|nails 250 mg/day × *6 weeks (fingers) / 12 weeks (toes)*
+2039|tinea pedis cream BID × 1–2 weeks
+2040|check LFT before oral use
+2041|infertility
+2042|bladder cancer (long term)
+2043|severe bone marrow suppression
+2044|urinary outflow obstruction
+2045|*Mesna → binds acrolein* (prevention)
+2046|allopurinol → more marrow suppression
+2047|enzyme inducer → more activation
+2048|IV or oral
+2049|yields *acrolein*, excreted in urine
+2050|*drink 2–3 L of water/day*
+2051|*encephalopathy* (treat with methylene blue)
+2052|Aprepitant → encephalopathy may increase
+2053|activated by CYP3A4
+2054|*always give mesna*
+2055|mesna ≥ 60% of the ifosfamide dose
+2056|*testicular cancer* (curable)
+2057|lung cancer
+2058|bladder, head and neck, ovarian cancer
+2059|*nephrotoxicity*
+2060|*hearing loss*
+2061|*most emetogenic of all*
+2062|CrCl < 60 (relative)
+2063|hearing impairment
+2064|Aminoglycoside loop diuretic → more ear and kidney damage
+2065|IV with *NSS hydration*
+2066|*Mg²⁺ loss*
+2067|antiemetics *NK1 + 5-HT₃ + dexamethasone*
+2068|*thrombocytopenia* (dose-limiting)
+2069|allergy after repeated cycles
+2070|less nausea than cisplatin
+2071|nephrotoxic drugs → more toxicity
+2072|*Calvert: dose = AUC × (GFR + 25)*
+2073|Calvert: dose (mg) = AUC × (GFR + 25)
+2074|ovarian AUC 5–6 every 3 weeks
+2075|gastric, pancreatic cancer
+2076|*cold-triggered tingling* (acute)
+2077|cumulative neuropathy
+2078|temporary difficulty swallowing
+2079|severe kidney damage
+2080|NSS or chloride solutions → drug degrades
+2081|*mix in D5W only* (not NSS)
+2082|*avoid cold water and cold air after the infusion*
+2083|*cumulative-dose cardiomyopathy*
+2084|*vesicant*, tissue necrosis if it leaks
+2085|red urine (harmless)
+2086|cumulative dose limit reached
+2087|severe liver damage
+2088|*Trastuzumab → more heart damage*
+2089|*dexrazoxane → protects the heart*
+2090|paclitaxel → doxorubicin levels rise
+2091|reduce dose in jaundice
+2092|check LVEF
+2093|gastric cancer
+2094|cardiotoxicity (higher cumulative limit)
+2095|severe cardiac dysfunction
+2096|recent MI
+2097|Trastuzumab → cardiotoxicity
+2098|*AML induction* (with cytarabine)
+2099|cardiotoxicity
+2100|*marked marrow suppression*
+2101|existing heart failure
+2102|severe liver or kidney damage
+2103|other cardiotoxic drugs → additive
+2104|AML 7+3: 60–90 mg/m² day 1–3
+2105|ovarian cancer
+2106|*hypersensitivity (Cremophor)* → needs premedication
+2107|doxorubicin → cardiotoxicity (order of infusion)
+2108|weekly or every 3 weeks
+2109|*Cremophor* solvent
+2110|weekly 80 mg/m²
+2111|every 3 weeks 175 mg/m² over 3 h
+2112|*metastatic prostate cancer*
+2113|NSCLC, gastric cancer
+2114|*fluid retention* (give dexamethasone first)
+2115|nail changes
+2116|breast 75–100 mg/m² every 3 weeks
+2117|prostate 75 mg/m² + prednisone
+2118|dexamethasone for 3 days around each dose
+2119|childhood cancers (Wilms' neuroblastoma)
+2120|*Neuropathy* (dose-limiting), *constipation*
+2121|ileus
+2122|*intrathecal injection (fatal)*
+2123|other neurotoxic drugs
+2124|*IV only: intrathecal injection is fatal*
+2125|label “IV only”
+2126|*marrow suppression* (dose-limiting)
+2127|neuropathy (less)
+2128|intrathecal injection
+2129|severe granulocytopenia
+2130|strong CYP3A4 inhibitor → more toxicity
+2131|ABVD 6 mg/m² day 1 and 15
+2132|*secondary AML*
+2133|*hypotension if infused fast*
+2134|IV or oral (F ~50%)
+2135|renal and hepatic excretion
+2136|IV 50–120 mg/m² day 1–3 or 5
+2137|oral dose ~2 times the IV dose
+2138|*infuse ≥ 30–60 min*
+2139|pancreatic cancer (FOLFIRINOX)
+2140|*early (cholinergic) and late diarrhea*
+2141|Atazanavir (inhibits UGT1A1) → high SN-38
+2142|*UGT1A1* clears SN-38
+2143|*early diarrhea → atropine*
+2144|*late diarrhea → high-dose loperamide at once*
+2145|GI, pancreatic, head and neck cancer
+2146|actinic keratosis (cream)
+2147|mucositis, diarrhea
+2148|*coronary spasm*
+2149|*DPD deficiency (test DPYD)*
+2150|*leucovorin → more effect and more toxicity*
+2151|*DPD breaks down 80%*
+2152|FOLFOX 400 mg/m² bolus + 2,400 mg/m² over 46 h
+2153|with leucovorin
+2154|*test DPYD first*
+2155|metastatic breast cancer
+2156|DPD deficiency
+2157|with sorivudine brivudine
+2158|*brivudine → blocks DPD, fatal*
+2159|oral BID *within 30 min after food*
+2160|reduce dose by renal function
+2161|1,000–1,250 mg/m² BID day 1–14 every 3 weeks
+2162|CrCl 30–50 use 75%
+2163|cape-citabine = prodrug of 5-FU
+2164|*pancreatic cancer*
+2165|bladder, ovarian, breast cancer
+2166|*flu-like fever*
+2167|pneumonitis
+2168|HUS (uncommon)
+2169|*radiotherapy → radiosensitization*, severe toxicity
+2170|IV over 30 min weekly
+2171|phosphorylated inside cells
+2172|pancreatic 1,000 mg/m² over 30 min weekly
+2173|*infusing over 60 min raises toxicity*
+2174|ALL, CNS lymphoma
+2175|ectopic pregnancy, GTN (low to medium dose)
+2176|*crystal renal failure → toxic levels*
+2177|mucositis
+2178|*pleural effusion, ascites* (third space)
+2179|*NSAID PPI penicillin → less MTX excreted → toxicity*
+2180|*glucarpidase → rescue in renal failure*
+2181|*leucovorin rescue at 24 h*
+2182|*urine pH ≥ 7*
+2183|leucovorin from 24 h
+2184|check levels at 24 48 72 h until < 0.05–0.1 µmol/L
+2185|edema, swelling around the eyes
+2186|BCR-ABL PCR every 3 months
+2187|HER2+ gastric cancer
+2188|*cardiotoxicity, LVEF falls (usually reversible)*
+2189|infusion reactions
+2190|low amniotic fluid (pregnancy)
+2191|symptomatic heart failure, LVEF < 50%
+2192|*Anthracycline → more heart damage* (avoid giving together)
+2193|IV every 3 weeks (or SC)
+2194|*check LVEF every 3 months*

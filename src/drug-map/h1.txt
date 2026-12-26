@@ -1,0 +1,547 @@
+0|mild to moderate pain
+1|first choice in pregnancy and dengue
+2|*Hepatotoxicity* in overdose (NAPQI)
+3|caution: regular alcohol, malnutrition
+4|Regular alcohol → more NAPQI
+5|Warfarin → high INR with sustained high doses
+6|mainly glucuronide/sulfate
+7|5–10% via *CYP2E1*
+8|para = 1,4 position
+9|inflammatory pain
+10|bronchospasm in aspirin-allergic patients
+11|severe renal or heart failure
+12|suspected dengue
+13|Lithium rises
+14|~99% albumin bound
+15|OTC max 1,200 mg/day
+16|sprains (gel)
+17|*Photoallergy* from the gel
+18|sun exposure on treated skin
+19|late pregnancy
+20|Methotrexate cleared more slowly
+21|~99% protein bound
+22|Gel applied thinly 2–4 times daily
+23|sun protection during use and for 2 weeks after
+24|edema, high BP
+25|muscle and joint pain
+26|*MI/stroke* risk up
+27|high first-pass, F ~50%
+28|only ~6% of gel reaches the blood
+29|di-clo = 2 Cl atoms
+30|closes a *PDA* in newborns (IV)
+31|kidney injury, high K⁺
+32|Triamterene → high K⁺ and AKI
+33|enters the CNS
+34|Gout 50 mg TID until better, then taper
+35|-metacin = indomethacin-type NSAID
+36|chronic OA/RA/AS, not first-line
+37|*more GI bleeding than most NSAIDs*
+38|acute pain
+39|reassess at 14 days
+40|less GI upset than non-selective NSAIDs
+41|Methotrexate more toxic
+42|OA/RA in patients at GI risk
+43|MI/stroke risk up
+44|edema, high BP
+45|Fluconazole inhibits CYP2C9 → levels ~2 times higher
+46|*higher BP* than other coxibs
+47|*uncontrolled hypertension*
+48|Contraceptive pill → ethinylestradiol rises
+49|no sulfonamide group
+50|Weak opioid + SNRI
+51|moderate to severe pain
+52|with a neuropathic component
+53|epilepsy
+54|with MAOI
+55|Strong opioid
+56|severe pain
+57|breathlessness in palliative care
+58|existing respiratory depression
+59|always give a laxative
+60|Morpheus, god of dreams
+61|asthma/COPD exacerbation
+62|systemic fungal infection
+63|live vaccines during high-dose use
+64|diabetes drugs need a higher dose
+65|t½ 2–4 h but biological effect 12–36 h
+66|the active form
+67|*taper* if used over 3 weeks
+68|Δ1 diene makes it ~4 times stronger than cortisol
+69|Pred Forte (eye)
+70|*asthma exacerbation*
+71|COPD exacerbation (5 days)
+72|insomnia, mood changes
+73|heartburn
+74|systemic fungal infection
+75|asthma exacerbation 40–50 mg × 5 days
+76|*short course needs no taper*
+77|autoimmune and rheumatic disease
+78|asthma/COPD exacerbation
+79|*steroid-induced diabetes*
+80|mood changes
+81|NSAID → ulcer
+82|5–60 mg/day in the morning
+83|*taper if used > 3 weeks*
+84|Gout flare (start within 36 h)
+85|prophylaxis when starting ULT
+86|*diarrhea* = first sign of toxicity
+87|renal or hepatic impairment + strong CYP3A4/P-gp inhibitor
+88|*Clarithromycin* → fatal toxicity
+89|1.2 mg then 0.6 mg 1 h later
+90|Colchicum autumnale (a flower)
+91|prevents tumor lysis
+92|flare when starting
+93|previous allopurinol allergy
+94|*Azathioprine/6-MP* → cut to ¼–⅓
+95|t½ 1–2 h but oxypurinol 15–23 h
+96|start 100 mg/day, add 100 mg every 2–4 wk until urate < 6 mg/dL
+97|allo = different
+98|Gout when allopurinol cannot be used
+99|flare when starting
+100|with azathioprine/6-MP
+101|caution in heart disease
+102|*Azathioprine/6-MP* → severe marrow suppression, never combine
+103|hepatic UGT + CYP
+104|no adjustment in mild to moderate CKD
+105|40 mg OD → 80 mg if urate is not < 6 in 2 wk
+106|RA mainstay
+107|hepatotoxicity
+108|liver disease/heavy drinking
+109|NSAID/PPI → slower clearance (high dose)
+110|t½ 3–10 h but *polyglutamate* stays in cells
+111|7.5–25 mg *once weekly* + folic acid 5 mg/wk on a different day
+112|mild RA
+113|long QT
+114|existing retinal disease
+115|caution with QT-prolonging drugs
+116|QT-prolonging drugs
+117|Antacid 4 h apart
+118|works in 2–6 months
+119|≤ 5 mg/kg/day actual body weight
+120|baseline eye exam, then yearly after 5 years
+121|*Agranulocytosis* in the first 3 months
+122|orange urine
+123|reversible low sperm count
+124|Azathioprine more toxic
+125|< 15% absorbed intact
+126|start 500 mg/day, raise weekly to 2–3 g/day
+127|RA instead of MTX
+128|severe immunodeficiency
+129|MTX → liver damage
+130|*Cholestyramine* speeds elimination
+131|can persist up to 2 years
+132|rash (especially *EBV/mononucleosis*)
+133|penicillin anaphylaxis
+134|Allopurinol → more rash
+135|Methotrexate cleared slowly
+136|CrCl < 30 extend the interval
+137|prevents rheumatic fever
+138|seizures at very high doses
+139|*Jarisch–Herxheimer* in syphilis
+140|*never give benzathine IV*
+141|Probenecid → penicillin levels rise
+142|Tetracycline → antagonism
+143|Pen V oral
+144|*benzathine IM* lasts for weeks
+145|Penicillium = a mold
+146|G = benzyl (acid-labile)
+147|V = phenoxymethyl (acid-stable, oral)
+148|Otitis/sinusitis after amoxicillin failure
+149|*animal or human bites*
+150|*diarrhea* (from clavulanate)
+151|previous jaundice from clavulanate
+152|t½ ~1 h for both
+153|children 25–45 mg/kg/day (as amoxicillin)
+154|-ulanate = salt form
+155|Warfarin INR changes
+156|~95% protein bound
+157|1 h before or 2 h after food
+158|jaundiced newborns
+159|newborns on *IV calcium*
+160|severe β-lactam allergy
+161|*IV calcium in newborns* → fatal precipitate
+162|~40% biliary + renal excretion
+163|*Encephalopathy · seizures* if not reduced in renal failure
+164|reduce dose in renal impairment
+165|Aminoglycoside / loop diuretic → more nephrotoxicity
+166|*adjust for renal function*
+167|uncomplicated UTI *including pregnancy*
+168|strep pharyngitis in place of penicillin
+169|drug allergy (cross-reaction with penicillin < 2%)
+170|previous severe cephalosporin allergy
+171|Metformin levels rise
+172|resistant meningitis
+173|seizures (less than imipenem)
+174|*Valproate* levels crash → seizures
+175|*long QT*
+176|hearing loss at high doses
+177|caution in liver disease
+178|QT-prolonging drugs → torsades
+179|Antacid lowers the peak
+180|weak CYP3A4 inhibition
+181|azi = aza (N in the ring)
+182|MAC in HIV
+183|*colchicine* in renal or hepatic impairment
+184|*Colchicine* → fatal toxicity
+185|Pseudomonas (oral)
+186|pregnancy (cartilage)
+187|*Antacid/Ca/Fe/Zn* → less absorbed, separate by 2–6 h
+188|Steroid → tendon rupture
+189|oral ≈ IV
+190|*bound by Ca/Mg/Fe*
+191|uncomplicated UTI 250 mg BID × 3 days (if no alternative)
+192|*CAP with comorbidities*
+193|sinusitis (second choice)
+194|*blood sugar swings*
+195|adjust for renal function
+196|2 h apart from antacid/iron
+197|levo = S-isomer of ofloxacin
+198|intra-abdominal anaerobes
+199|*alcohol* during use and for 48–72 h after
+200|enters CSF and abscesses
+201|*esophageal ulcers*
+202|tooth discoloration
+203|long-term use in children < 8 years
+204|*bound by Ca/Fe/Mg*
+205|biliary excretion
+206|take with a full glass of water, sit upright
+207|-cycline = 4-ring tetracycline
+208|permanent *ototoxicity*
+209|caution in renal impairment
+210|Loop diuretic → more hearing loss
+211|Vancomycin → more kidney injury
+212|genta = gentian violet
+213|skin *Community MRSA*
+214|dental/anaerobic infection
+215|previous C. difficile colitis
+216|Erythromycin antagonizes it (same binding site)
+217|*penetrates bone well*
+218|hepatic metabolism
+219|150–450 mg q6–8h (max 1.8 g/day oral)
+220|report diarrhea promptly
+221|*PJP* treatment and prevention
+222|skin MRSA
+223|hemolysis in G6PD
+224|*near term* (kernicterus)
+225|*Warfarin* INR very high
+226|1:5 ratio
+227|PJP prevention 480–960 mg OD
+228|drink plenty of water
+229|Phenytoin (inhibits CYP2C9/3A4)
+230|enters CSF
+231|post-exposure prophylaxis
+232|nausea and vomiting (take with food)
+233|neuropsychiatric effects in children
+234|*Live influenza vaccine* → vaccine works less well
+235|*start within 48 h*
+236|prevention 75 mg OD × 10 days
+237|-tami- = from shikimic acid
+238|*peripheral neuropathy* (low B6)
+239|acute liver disease
+240|previous INH hepatitis
+241|Rifampicin → more liver injury
+242|t½ 1–4 h by *NAT2 acetylator* status
+243|CYP inhibitor
+244|always give *pyridoxine*
+245|*early suicidal thoughts in < 25 years*
+246|low Na⁺ in older adults
+247|MAOI within *5 weeks*
+248|take in the morning
+249|strong *CYP2D6* inhibitor
+250|20 mg in the morning (max 60–80)
+251|continue ≥ 6 months after recovery
+252|*after MI*
+253|early anxiety and suicidal thoughts in < 25 years
+254|OD with food
+255|weak CYP2D6 inhibition
+256|*worst Discontinuation syndrome*
+257|congenital heart defects (first trimester)
+258|metoprolol rises → bradycardia
+259|nonlinear PK
+260|*taper slowly*
+261|*dose-dependent long QT*
+262|QT-prolonging drugs → torsades
+263|omeprazole raises levels (CYP2C19)
+264|few interactions
+265|older adults 5–10 mg
+266|drowsiness (most in the SSRI class)
+267|strong *CYP1A2* and 2C19 inhibitor
+268|> 150 mg in divided doses
+269|Depression with fatigue
+270|relieves sexual dysfunction from SSRIs
+271|*seizures (dose-related)*
+272|raised blood pressure
+273|*epilepsy*
+274|abrupt alcohol or benzodiazepine withdrawal
+275|drugs that lower the seizure threshold
+276|CYP2D6 inhibitor
+277|smoking cessation 150 mg × 3 days then BID
+278|Depression with *insomnia* and *poor appetite, weight loss*
+279|drowsiness (*more at low dose*)
+280|increased appetite, weight gain
+281|alcohol/benzodiazepine → heavy drowsiness
+282|take at bedtime
+283|*Metabolic syndrome*: weight, glucose, lipids
+284|smoking/carbamazepine → lower levels
+285|*smoking lowers levels* (CYP1A2)
+286|IM injection available
+287|monitor metabolic effects
+288|-zapine = tricyclic azepine (clozapine family)
+289|add-on in depression
+290|*Akathisia* (restlessness)
+291|impulsive behavior such as gambling
+292|Dementia psychosis (higher mortality)
+293|CYP2D6 inhibitor (fluoxetine) → *halve the dose*
+294|monthly LAI available
+295|-prazole (here) = quinolinone-piperazine, not a PPI
+296|intractable nausea (palliative)
+297|long QT (IV)
+298|QT-prolonging drugs → torsades
+299|oral
+300|monthly depot decanoate
+301|IV needs ECG monitoring
+302|irritability in autism
+303|*highest Prolactin* of the 2nd generation
+304|EPS at high doses
+305|Dementia psychosis (stroke)
+306|antihypertensives → hypotension
+307|t½ ~20 h (including 9-OH)
+308|2-weekly LAI available
+309|*psychosis in Parkinson's*
+310|Dementia psychosis
+311|QT-prolonging drugs
+312|lowers suicide risk
+313|*toxicity: coarse tremor, confusion, ataxia*
+314|nephrogenic DI (polyuria)
+315|severe renal impairment
+316|dehydration/low-salt diet
+317|first-trimester pregnancy
+318|*Thiazide · ACEi/ARB · NSAID* → toxic lithium levels
+319|target level *0.6–1.0 mmol/L*
+320|sample 12 h after the dose
+321|renal excretion, handled like *Na⁺*
+322|check level, eGFR, TSH, Ca²⁺
+323|lithos = stone
+324|-ium = element
+325|generalized epilepsy
+326|migraine prevention
+327|*Neural tube defect, low IQ*
+328|*women of childbearing age/pregnancy* (unless no alternative)
+329|high Lamotrigine → SJS
+330|*carbapenem → valproate drops → seizures*
+331|aspirin → more free valproate
+332|target level 50–100 mg/L
+333|highly protein bound
+334|*generalized seizures* (absence, myoclonic, tonic-clonic)
+335|migraine prevention
+336|*Neural tube defect, lower IQ*
+337|*hepatotoxicity* (children < 2 years)
+338|*women of childbearing age* (unless no alternative + PPP)
+339|*meropenem → valproate drops*
+340|acute anxiety
+341|alcohol withdrawal in *liver disease*
+342|drowsiness, forgetfulness, falls
+343|dependence, seizures if stopped abruptly
+344|severe respiratory failure
+345|acute angle-closure glaucoma
+346|*Opioid → fatal respiratory depression*
+347|alcohol → CNS depression
+348|*glucuronidation only, no CYP*
+349|no active metabolite
+350|oral/IV/IM/sublingual
+351|use ≤ 2–4 weeks
+352|*dependence, rebound anxiety*
+353|drowsiness, poor memory
+354|respiratory depression with opioids
+355|*dose-related BP rise*
+356|sweating
+357|uncontrolled hypertension
+358|check blood pressure
+359|*hepatitis (with alcohol)*
+360|heavy drinking/liver disease
+361|uncontrolled glaucoma
+362|enteric-coated capsule (destroyed by acid)
+363|fibromyalgia, chronic back pain
+364|*hepatotoxicity*
+365|raised blood pressure
+366|liver disease, heavy drinking
+367|depression (now rarely used)
+368|*Overdose: wide QRS, arrhythmia*
+369|after MI
+370|enlarged prostate
+371|other anticholinergics
+372|*narrow therapeutic index*
+373|migraine and tension headache prevention
+374|insomnia with pain
+375|*arrhythmia in overdose*
+376|orthostatic hypotension
+377|recent MI, arrhythmia
+378|*far below the antidepressant dose*
+379|opioid use disorder (after detox)
+380|*Precipitated withdrawal* if opioids are still present
+381|*current opioid use* including opioid painkillers
+382|acute hepatitis
+383|Opioid painkillers → no effect, and forcing high doses → overdose
+384|monthly IM injection available
+385|needs *7–10 opioid-free days* first
+386|check LFT
+387|*low B12* long term
+388|acute illness with hypoxia, sepsis, shock
+389|stop before *iodinated contrast*
+390|contrast media → AKI → lactic acidosis
+391|not metabolized
+392|stop on sick days
+393|*genital candidiasis*
+394|dehydration, early creatinine rise
+395|*stop 3 days before surgery*
+396|less glucose lowering at low eGFR
+397|10 mg OD (25 mg to lower glucose)
+398|eGFR < 45 lowers glucose less but still protects heart and kidney
+399|lowers CV events
+400|genital candidiasis
+401|*amputation, fracture* (CANVAS)
+402|*foot ulcers* (caution)
+403|100 mg before breakfast → 300 mg if eGFR ≥ 60
+404|*CKD even without diabetes* (DAPA-CKD)
+405|regardless of food
+406|10 mg OD for every indication
+407|CKD start if eGFR ≥ 25
+408|Type 2 diabetes (add-on)
+409|older adults at risk of hypoglycemia
+410|joint pain
+411|nasal congestion
+412|previous pancreatitis (caution)
+413|digoxin slightly higher
+414|~80% excreted unchanged by the kidney
+415|*adjust dose by eGFR*
+416|weight neutral
+417|paired with metformin
+418|*raised liver enzymes* → check LFT
+419|angioedema with ACEi
+420|previous pancreatitis
+421|hydrolysis (no CYP)
+422|50 mg BID (OD with SU)
+423|Type 2 diabetes with insulin resistance
+424|bladder cancer
+425|full effect in 6–12 weeks
+426|TSH suppression after thyroid cancer surgery
+427|overdose: *AF, palpitations*
+428|anxiety, insomnia, tremor
+429|*untreated adrenal insufficiency*
+430|not for weight loss
+431|*Ca, Fe, PPI* → less absorbed (separate by 4 h)
+432|enzyme inducers raise the dose needed
+433|take 30–60 min before breakfast
+434|check TSH after 6–8 weeks
+435|preparation for surgery
+436|*Agranulocytosis*: sore throat + fever
+437|itchy rash
+438|*first trimester* (use PTU)
+439|Warfarin INR falls once euthyroid
+440|digoxin rises once euthyroid
+441|concentrates in the thyroid
+442|works in 4–6 weeks
+443|Graves 10–30 mg/day then adjust
+444|theophylline levels change once euthyroid
+445|t½ 4–6 h (as methimazole)
+446|15–40 mg/day at first → 5–15 mg
+447|diabetes (pre-meal / sliding scale)
+448|lasts 6–8 h
+449|*can be given IV*
+450|inject 30 min before food
+451|regular = unmodified
+452|Basal insulin in type 1 and type 2
+453|hypoglycemia (less at night than NPH)
+454|injection site irritation
+455|*do not mix with other insulins*
+456|never IV or in DKA
+457|flat ~24 h
+458|OD at the same time
+459|no peak
+460|start 10 units or 0.2 unit/kg once daily at the same time
+461|adjust 2 units every 3 days by fasting glucose
+462|arg = 2 arginines (B31–32)
+463|lasts 3–5 h
+464|used in pumps
+465|by carb ratio / sliding scale
+466|inject 0–15 min before food
+467|*must eat after injecting*
+468|asp = aspartic acid at B28
+469|*esophagitis, ulcers*
+470|*cannot sit upright for 30 min*
+471|esophageal stricture/achalasia
+472|*stays in bone > 10 years*
+473|take in the morning on an empty stomach with a full glass of plain water, stay upright and fast 30 min
+474|drug holiday after 5 years if low risk
+475|severe Osteoporosis, high fracture risk
+476|transient high Ca
+477|orthostatic hypotension (first dose)
+478|osteosarcoma in rats
+479|open epiphyses
+480|previous bone radiation, bone cancer
+481|Digoxin → high Ca causes toxicity
+482|older label limit *24 months*
+483|follow with an antiresorptive drug
+484|high Ca from parathyroid carcinoma
+485|*low Ca* (tingling, seizures)
+486|CYP2D6 substrates (TCA, flecainide) rise
+487|*strong CYP2D6 inhibitor*
+488|adjust every 2–4 weeks
+489|check Ca within 1 week
+490|diarrhea from carcinoid/VIPoma
+491|*gallstones*
+492|diarrhea, fatty stools
+493|high or low blood sugar
+494|insulin dose needs adjusting
+495|SC TID or monthly LAR
+496|IV infusion for bleeding
+497|stops lactation
+498|*heart valve fibrosis* (high dose)
+499|impulsive behavior
+500|heart valve disease
+501|stop lactation 1 mg single dose
+502|echo when cumulative dose is high
+503|preferred SU in mild renal impairment and older adults
+504|severe hepatic or renal impairment
+505|β-blocker masks symptoms
+506|*inactive metabolites*
+507|severe renal or hepatic impairment
+508|max 8 mg (usually ≤ 4 mg)
+509|*skip the dose if breakfast is skipped*
+510|*Reliever* for asthma and COPD
+511|exercise-induced asthma
+512|*high K⁺* (nebulized)
+513|fine tremor
+514|*Non-selective β-blocker* → bronchoconstriction, no response
+515|lasts 4–6 h
+516|MDI 100–200 µg as needed
+517|severe attack 4–10 puffs via spacer every 20 min × 3
+518|use > 2 times weekly = poor control
+519|acute asthma
+520|excess low K⁺
+521|nebulize 10–20 mg to lower K⁺
+522|high K⁺ *10–20 mg nebulized* (4–8 times the asthma dose)
+523|low K⁺, hyperglycemia
+524|*Tocolysis > 48–72 h* (maternal heart risk)
+525|inhaled, oral or SC
+526|inhale 500 µg as needed
+527|Asthma maintenance (*only with ICS*)
+528|*asthma deaths if used without ICS*
+529|monotherapy in asthma
+530|use as a reliever
+531|not a reliever
+532|Maintenance *and reliever* (with budesonide = MART)
+533|QT-prolonging drugs
+534|lasts 12 h
+535|runny nose (nasal spray)
+536|*acute glaucoma if mist enters the eye*
+537|Other anticholinergics add to the effect
+538|do not combine with tiotropium
+539|*COPD maintenance mainstay*
+540|enlarged prostate (caution)
+541|*never with ipratropium*
+542|COPD with high eosinophils
+543|Crohn's (oral)
+544|*oral thrush*
+545|hoarseness
+546|pneumonia (COPD)

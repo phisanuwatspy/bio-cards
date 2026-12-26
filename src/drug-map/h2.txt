@@ -1,0 +1,499 @@
+547|bone loss at high doses
+548|untreated pulmonary TB (caution)
+549|*rinse the mouth after every dose*
+550|*ileocecal Crohn's*
+551|asthma (inhaled)
+552|oral thrush (inhaled)
+553|HPA suppression (less)
+554|*severe cirrhosis* (first-pass lost)
+555|*Ketoconazole ritonavir grapefruit* → excess systemic steroid
+556|form released in the ileum/colon
+557|inhaled and oral forms
+558|COPD (with LABA)
+559|oral thrush
+560|untreated respiratory infection
+561|ketoconazole → more systemic steroid
+562|rinse the mouth
+563|slower growth in children (high dose)
+564|strong CYP3A4 inhibitor → more systemic steroid (less than fluticasone)
+565|HFA fine particles
+566|strong CYP3A4 inhibitor → slight rise
+567|inhale 100–400 µg BID
+568|nasal spray 1–2 sprays BID
+569|insulin needs a higher dose
+570|5 times stronger than hydrocortisone
+571|infuse over ≥ 30 min
+572|arrhythmia (fast infusion)
+573|oral form available
+574|Pulse 500–1,000 mg IV × 3 days (*infuse ≥ 30–60 min*)
+575|MART 1 inhalation BID + as needed
+576|*max 12 inhalations/day*
+577|*neuropsychiatric effects*: nightmares, agitation, suicidal thoughts
+578|OD *in the evening*
+579|chewable tablet for children
+580|adults 10 mg in the evening
+581|6–14 years 5 mg chewable
+582|inhibits CYP2C9
+583|take 1 h before or 2 h after food
+584|apnea of prematurity (caffeine)
+585|uncontrolled Arrhythmia
+586|epilepsy
+587|rifampicin/smoking → lower levels
+588|t½ ~8 h (highly variable)
+589|narrow TI
+590|smokers need higher doses
+591|check level 5 days after a change
+592|mild to moderate pain (with paracetamol)
+593|*respiratory depression in ultra-rapid metabolizers*
+594|Benzodiazepine/alcohol → CNS depression
+595|cough 15–30 mg every 4–6 h
+596|pain 30–60 mg every 4 h (max 240 mg/day)
+597|kodeia = poppy head (Greek)
+598|dry cough without sputum
+599|dissociation when misused
+600|productive cough
+601|t½ 2–4 h (poor metabolizer up to 24 h)
+602|cough with thick sputum
+603|sore throat (lozenge)
+604|*severe skin reactions* (rare)
+605|taste changes
+606|slightly raises antibiotic levels in the lung
+607|metabolite of bromhexine
+608|30 mg TID (or SR 75 mg OD)
+609|drink plenty of water
+610|stop if a rash appears
+611|COPD with sputum
+612|*GI bleeding* (rare)
+613|*active gastric ulcer*
+614|none significant
+615|no free thiol
+616|750 mg TID then 375–500 mg TID
+617|severe asthma/croup (nebulized)
+618|arrhythmia, chest pain
+619|anxiety, tremor
+620|*no absolute contraindication in anaphylaxis*
+621|*β-blocker → resistant anaphylaxis, give glucagon*
+622|IM outer thigh
+623|repeat every 5–15 min
+624|Anaphylaxis *0.5 mg IM* (1 mg/mL), children 0.01 mg/kg, repeat every 5 min
+625|epi = above
+626|*Cardiac arrest* (VF/pVT after the 3rd shock · asystole/PEA as early as possible)
+627|bradycardic shock (infusion)
+628|*tachyarrhythmia, myocardial ischemia*
+629|very high BP
+630|tissue necrosis if it extravasates
+631|no absolute contraindication in arrest or anaphylaxis
+632|β-blocker → unopposed α, hypertension
+633|TCA MAOI → stronger response
+634|infuse 0.05–0.5 µg/kg/min
+635|epi + nephrine = above the kidney
+636|after stenting (DAPT)
+637|*GI bleeding*
+638|aspirin-induced asthma
+639|*Ibuprofen* blocks the antiplatelet effect
+640|t½ 15–20 min but the effect lasts 7–10 days
+641|ACS chew 150–300 mg at once
+642|spir = Spiraea (a plant source of salicylate)
+643|primary and secondary ASCVD prevention
+644|LDL down by 50% or more
+645|after ischemic stroke
+646|slightly more diabetes
+647|active liver disease
+648|pregnancy and breastfeeding (stop)
+649|large amounts of grapefruit
+650|*take at any time of day*
+651|ator = brand-specific name
+652|edema in CKD, nephrotic syndrome
+653|*low K⁺, low Mg²⁺*
+654|dehydration, high creatinine
+655|*tinnitus* (fast IV)
+656|anuria
+657|severe low K⁺/Na⁺
+658|sulfonamide allergy (caution)
+659|Aminoglycoside → hearing loss
+660|*digoxin* → low K⁺, toxicity
+661|F 10–100% (variable)
+662|onset 1 h (oral), 5 min (IV)
+663|lasts ~6 h
+664|oral 20–80 mg 1–2 times daily (morning)
+665|mild edema
+666|*low K⁺, low Na⁺*
+667|high uric acid → gout
+668|high glucose and lipids
+669|*weak if eGFR < 30*
+670|*hypertension* (preferred thiazide)
+671|*lowers K⁺ more than HCTZ*
+672|severe low K⁺
+673|binds carbonic anhydrase in RBCs
+674|*HFrEF* (RALES · lowers mortality)
+675|ascites in cirrhosis
+676|*gynecomastia in men*
+677|effect builds over several days
+678|check K⁺ within 1 week
+679|spiro (ring) + lactone
+680|hirsutism, acne in women
+681|resistant hypertension, HFrEF
+682|gynecomastia
+683|Conn's 100–400 mg before surgery
+684|maintenance 25–100 mg
+685|*HFrEF* after MI
+686|diabetes with albuminuria
+687|*leave 36 h with sacubitril*
+688|creatinine may rise ≤ 30%
+689|ACE inhibitor (active drug itself)
+690|HF after MI
+691|diabetic kidney disease
+692|reduce dose if CrCl < 30
+693|*lowers cardiac risk* (HOPE)
+694|proteinuric CKD
+695|cough
+696|first-dose hypotension
+697|*aliskiren in diabetes: contraindicated*
+698|ramiprilat terminal t½ > 50 h
+699|2.5 → 10 mg once daily (HOPE dose)
+700|check creatinine, K⁺
+701|hypertension (cough on ACEi)
+702|*hypertension with gout* (lowers urate)
+703|*fetal harm*
+704|t½ 2 h (E-3174 6–9 h via CYP2C9)
+705|fetal harm
+706|with aliskiren in diabetes
+707|food reduces absorption
+708|*wait 36 h after stopping ACEi*
+709|hypertension (24 h control, covers early morning)
+710|lowers cardiac risk (ONTARGET)
+711|*biliary obstruction*, severe liver disease
+712|do not combine with ACEi
+713|β₁-selective blocker (water soluble)
+714|hypertension (not first-line alone)
+715|rate control
+716|fatigue, cold hands
+717|severe bradycardia
+718|clonidine (stopping) → hypertensive surge
+719|insulin → masks symptoms
+720|excreted unchanged by the kidney
+721|*taper over 1–2 weeks*
+722|β₁-selective blocker (lipid soluble)
+723|after MI, angina
+724|AF rate control
+725|HF worsens if titrated too fast
+726|severe bradycardia, AV block
+727|decompensated HF
+728|*start low go slow*, double every 2 weeks
+729|β₁-selective blocker (most β₁-selective)
+730|bronchoconstriction (less, but still caution)
+731|diabetes drugs → masks symptoms
+732|*orthostatic hypotension*
+733|HFrEF 3.125 mg BID → 25 mg BID (50 mg BID if > 85 kg)
+734|carbazole + *-dilol* (vasodilating β-blocker)
+735|*ankle swelling* (dose-related)
+736|headache, flushing
+737|gum overgrowth
+738|slow onset, full effect in 1–2 weeks
+739|hypertension in pregnancy
+740|*reflex tachycardia* (IR)
+741|ankle swelling
+742|*sublingual IR in hypertensive urgency or ACS*
+743|grapefruit → higher levels
+744|rifampicin → lower levels
+745|use once-daily *ER* for hypertension
+746|*AF/SVT rate control*
+747|constipation (less than verapamil)
+748|CYP3A4 substrate *and inhibitor*
+749|cluster headache prevention
+750|*marked constipation*
+751|HF worsens
+752|inhibits *CYP3A4 and P-gp*
+753|prevents NSAID ulcers
+754|*low Mg²⁺*, low B12
+755|*Clopidogrel* not activated (CYP2C19)
+756|ketoconazole, iron less absorbed
+757|t½ ~1 h but effect > 24 h
+758|*take 30–60 min before breakfast*
+759|review and step down after 4–8 weeks
+760|*upper GI bleeding* (IV after endoscopy)
+761|less CYP2C19 variation
+762|IV available
+763|*stress ulcer prevention* (IV)
+764|*fewest Clopidogrel interactions*
+765|headache
+766|nighttime acid
+767|urticaria (add-on)
+768|*does not inhibit CYP* (unlike cimetidine)
+769|BID or at bedtime
+770|rapid tolerance (tachyphylaxis)
+771|ulcer 40 mg at bedtime
+772|halve the dose if CrCl < 50
+773|heartburn, dyspepsia
+774|*aluminum builds up in CKD*
+775|severe renal failure (long-term use)
+776|*Tetracycline · fluoroquinolone* chelation → 2–4 h apart
+777|iron, levothyroxine less absorbed
+778|barely absorbed
+779|works in 15–30 min
+780|1–3 h after food and at bedtime
+781|10–20 mL or 1–2 tablets after food and at bedtime
+782|dyspepsia
+783|*high Mg²⁺ in CKD*
+784|weakness, reduced reflexes
+785|antacid at small doses
+786|laxative at large doses
+787|laxative 30–60 mL at bedtime
+788|duodenal ulcer
+789|stress ulcer prevention
+790|aluminum builds up in CKD
+791|bezoar (tube feeding)
+792|chronic renal failure (long-term use)
+793|*FQ digoxin levothyroxine* less absorbed → 2 h apart
+794|*needs acid to work*
+795|1 g QID (before food and at bedtime)
+796|postpartum hemorrhage
+797|labor induction
+798|*miscarriage, birth defects*
+799|uterine bleeding
+800|*pregnancy* (for gastric use)
+801|women of childbearing age without contraception
+802|Mg antacids → more diarrhea
+803|ulcer prevention 200 µg 2–4 times daily with food
+804|nausea and vomiting
+805|diabetic gastroparesis
+806|migraine nausea
+807|*EPS, acute dystonia* (young women)
+808|bowel obstruction, perforation, bleeding
+809|*crosses the BBB*
+810|10 mg up to TID
+811|halve the dose in renal impairment
+812|*nausea from Parkinson's drugs*
+813|*long QT, sudden death*
+814|long QT, heart disease
+815|*strong CYP3A4 inhibitor*
+816|moderate to severe liver disease
+817|little crosses the BBB
+818|*before UGIB endoscopy* (clears blood)
+819|*CYP3A4 inhibitor*
+820|Gastroparesis 50–250 mg TID before food (short term)
+821|250 mg IV 30 min before endoscopy
+822|tolerance within days
+823|erythro = red
+824|*chemotherapy-induced nausea*
+825|vomiting in childhood gastroenteritis
+826|*long QT* (IV)
+827|congenital Long QT
+828|oral, ODT, IV
+829|chemotherapy 8 mg BID
+830|acute non-infectious diarrhea
+831|*QT/arrhythmia in overdose*
+832|*bloody stools or fever* (dysentery)
+833|P-gp inhibitor (quinidine) → opioid effects in the brain
+834|4 mg then 2 mg after each loose stool
+835|4 mg then 2 mg after each loose stool
+836|acute diarrhea in adults and children (with ORS)
+837|ACEi use (caution: angioedema)
+838|always with ORS
+839|bowel preparation
+840|opioid-induced constipation
+841|acute abdominal pain
+842|*milk, antacid* dissolve the coating → abdominal pain
+843|rectal 15–60 min
+844|enteric-coated tablet
+845|rectal 10 mg
+846|bis (two) + acodyl
+847|*opioid-induced constipation*
+848|melanosis coli (harmless)
+849|electrolyte imbalance (long-term use)
+850|digoxin toxicity if K⁺ is low
+851|take at bedtime, works in 6–12 h
+852|senna = the senna plant
+853|chronic constipation
+854|bloating, flatulence
+855|dehydration, high Na⁺
+856|antibiotics (neomycin) may reduce fermentation
+857|works in 24–48 h
+858|not absorbed
+859|HE 30–45 mL 2–4 times daily for 2–3 soft stools/day
+860|chronic constipation (*adults and children*)
+861|fecal impaction
+862|electrolyte shifts (large volume)
+863|bowel obstruction, perforation
+864|oral drugs taken with bowel prep are less absorbed
+865|works in 1–3 days
+866|bowel prep uses a large volume
+867|1–3 sachets (13 g) per day
+868|fecal impaction 8 sachets/day ≤ 3 days
+869|*Ulcerative colitis* (induction and maintenance)
+870|proctitis (suppository)
+871|*Interstitial nephritis* → check creatinine
+872|pH- or time-dependent release
+873|acts in the colon
+874|UC induction 2.4–4.8 g/day
+875|maintenance 1.2–2.4 g/day
+876|proctitis 1 g rectally at bedtime
+877|combined contraceptive pill
+878|cycle control, dysmenorrhea
+879|*VTE, venous clots*
+880|breast tenderness
+881|*migraine with aura*
+882|*smokers aged ≥ 35 years*
+883|< 6 weeks postpartum while breastfeeding
+884|*Rifampicin · carbamazepine* → contraceptive failure
+885|20–35 µg per day (with progestin)
+886|start on day 1 of the cycle, or any day + condoms for 7 days
+887|(in combined pills)
+888|2nd generation
+889|contraception (COC, POP, IUD, implant)
+890|*heavy menstrual bleeding* (LNG-IUD)
+891|spotting
+892|current breast cancer
+893|unexplained vaginal bleeding
+894|Enzyme inducer → less effective
+895|implant 3–5 years
+896|POP 30 µg once daily at the same time (≤ 3 h late)
+897|1st generation
+898|*delays periods*
+899|abnormal uterine bleeding
+900|previous VTE (high dose)
+901|liver tumor
+902|TID to stop bleeding
+903|partly converted to EE
+904|delay periods 5 mg TID *start 3 days before the expected date*
+905|nor = lacks C-19
+906|depot Progestin injection
+907|contraception (3-month injection)
+908|*bone density loss*
+909|irregular bleeding → amenorrhea
+910|*delayed return of fertility*
+911|osteoporosis risk (caution in teenagers)
+912|fertility returns up to 10 months later
+913|up to 14 weeks is allowed; later than that, test for pregnancy first
+914|4th generation (anti-mineralocorticoid)
+915|more VTE than LNG pills
+916|renal or adrenal insufficiency
+917|once daily with EE
+918|3 mg + EE 20–30 µg per day
+919|usually 24/4
+920|dysmenorrhea, heavy periods
+921|stroke (migraine with aura)
+922|migraine with aura
+923|smoking ≥ 35 years
+924|*Rifampicin* → failure
+925|*lamotrigine falls*
+926|missed-pill rules
+927|1 tablet a day at the same time
+928|*1 missed pill*: take it now and carry on
+929|*≥ 2 missed*: condoms for 7 days ± emergency pill
+930|emergency contraception
+931|emergency contraception within 72 h
+932|irregular bleeding
+933|already pregnant (no effect, but not harmful)
+934|*Enzyme inducer → use 3 mg* or a copper IUD
+935|within 72 h (best < 24 h)
+936|1.5 mg as soon as possible (≤ 72 h)
+937|repeat if vomiting within 3 h
+938|emergency contraception up to 120 h
+939|uterine fibroids (restricted)
+940|late period
+941|liver injury (fibroid treatment)
+942|severe liver disease
+943|*progestin pills → less effective (wait 5 days)*
+944|*up to 120 h*
+945|wait 5 days before starting the pill
+946|ovulation induction
+947|anovulatory infertility (PCOS)
+948|male hypogonadism (off-label)
+949|*OHSS, multiple pregnancy*
+950|hot flashes
+951|*blurred vision → stop*
+952|ovarian cysts (not PCOS)
+953|day 3–7 or 5–9 of the cycle
+954|max 6 cycles
+955|monitor ovulation
+956|*ER+ breast cancer* (postmenopausal)
+957|ovulation induction in PCOS (off-label)
+958|premenopausal (cancer, unless ovaries are suppressed)
+959|estrogen opposes it
+960|cancer 2.5 mg/day × 5 years
+961|ovulation 2.5–7.5 mg day 3–7
+962|check bone density
+963|LH-like
+964|Trigger ovulation in IVF/IUI
+965|undescended testes
+966|multiple pregnancy
+967|injection site pain
+968|hormone-dependent tumors
+969|*false-positive pregnancy test for ~10 days*
+970|single injection as the trigger
+971|egg retrieval ~36 h after the injection
+972|ovarian stimulation in IVF
+973|sperm production in hypogonadotropic hypogonadism
+974|injection site reactions
+975|primary ovarian failure
+976|ovarian/uterine tumors
+977|Clomiphene → stronger response
+978|daily SC injection
+979|adjust by ultrasound and E2
+980|IVF 75–300 IU SC per day
+981|adjust by ultrasound
+982|delayed puberty in boys
+983|*infertility, testicular atrophy*
+984|prostate or breast cancer
+985|men who want children
+986|insulin needs fall
+987|injected esters last days to weeks
+988|gel
+989|high first-pass if oral
+990|converted to DHT and E2
+991|gel 50–100 mg/day
+992|*BPH* (large prostate)
+993|male pattern hair loss (1 mg)
+994|low Libido, erectile dysfunction
+995|*PSA halves → multiply by 2 before interpreting*
+996|*pregnant or possibly pregnant women must not handle broken tablets*
+997|results in 6–12 months
+998|*BPH with a large prostate* (> 30–40 mL)
+999|with an α-blocker
+1000|ED, low libido
+1001|*PSA halves* (multiply by 2 before interpreting)
+1002|women of childbearing age (handling)
+1003|works after 6 months
+1004|works in 6–12 months
+1005|*with an α-blocker*: symptoms ease at once, the gland shrinks later
+1006|BPH (with tamsulosin)
+1007|sexual dysfunction
+1008|PSA down 50%
+1009|women and children
+1010|contact in pregnancy
+1011|steady state ~6 months
+1012|*wait 6 months after stopping before donating blood*
+1013|BPH with a large prostate
+1014|with tamsulosin
+1015|sexual problems
+1016|breast tenderness
+1017|with tamsulosin 0.5/0.4 mg
+1018|*pregnant women must not handle capsules*
+1019|bedwetting, nocturia
+1020|*low Na⁺ → seizures*
+1021|excessive water intake
+1022|*NSAID SSRI carbamazepine* → lower Na⁺
+1023|oral, sublingual, nasal, IV
+1024|lasts 6–12 h
+1025|*no fluids from 1 h before to 8 h after*
+1026|bedwetting in children
+1027|age > 65 with nocturia (caution)
+1028|low Na⁺, heart failure
+1029|sublingual or oral at bedtime
+1030|*no fluids 1 h before – 8 h after*
+1031|*check Na⁺ before, at 1 week and 1 month*
+1032|labor induction/augmentation
+1033|*prevents and treats postpartum hemorrhage (first-line)*
+1034|uterine hyperstimulation, fetal distress
+1035|*water intoxication* (ADH-like)
+1036|hypotension (fast IV bolus)
+1037|fetal distress
+1038|cephalopelvic disproportion
+1039|previous classical cesarean (caution)
+1040|Prostaglandin → stronger contractions
+1041|works within minutes
+1042|PPH prevention *10 IU IM* after delivery of the baby
+1043|treatment IV 20–40 IU/L
+1044|oxy (swift) + tocin (birth)
+1045|postpartum hemorrhage from uterine atony

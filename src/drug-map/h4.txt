@@ -1,0 +1,486 @@
+1548|VF/pVT (alternative to amiodarone)
+1549|local anesthetic
+1550|nerve pain (patch)
+1551|*numb mouth → seizures* (toxicity)
+1552|cardiac arrest (LAST)
+1553|amide anesthetic allergy
+1554|infuse 1–4 mg/min
+1555|plain anesthetic *max 4.5 mg/kg*
+1556|with adrenaline *7 mg/kg*
+1557|-caine = local anesthetic
+1558|fetal brain protection (< 32 weeks)
+1559|*lost reflexes → respiratory arrest* (toxicity)
+1560|muscle relaxants → longer paralysis
+1561|*check patellar reflex, RR, urine output*
+1562|antidote = calcium gluconate
+1563|opioid-depressed newborn
+1564|*acute withdrawal* (agitation, vomiting)
+1565|none in life-threatening overdose
+1566|opioid painkillers → pain returns
+1567|*t½ ~1 h (shorter than most opioids)*
+1568|can be given IM, IN
+1569|repeat q2–3 min
+1570|0.4 mg IV/IM (or 4 mg IN), repeat q2–3 min
+1571|opioid-dependent: titrate 0.04 mg
+1572|infuse ⅔ of the waking dose per hour
+1573|reverses BZD after *procedures*
+1574|*seizures* (BZD dependence or TCA co-ingestion)
+1575|withdrawal, agitation
+1576|*Unknown overdose / TCA present*
+1577|chronic BZD use
+1578|epilepsy controlled with BZD
+1579|mucolytic
+1580|contrast nephropathy (debated)
+1581|bronchospasm (nebulized)
+1582|nausea, vomiting (oral)
+1583|none in paracetamol toxicity
+1584|Activated charcoal → less oral NAC absorbed
+1585|IV 20–21 h (or SNAP 12 h)
+1586|*start within 8 h*
+1587|also used as a mucolytic
+1588|*reaction: pause, then restart slower*
+1589|*Methanol poisoning* (blindness)
+1590|injection site irritation
+1591|Ethanol → each inhibits the other
+1592|removed by hemodialysis
+1593|q4h during hemodialysis
+1594|Methanol poisoning (if no fomepizole)
+1595|*intoxication, CNS depression*
+1596|load on the liver
+1597|disulfiram or metronidazole use
+1598|CNS depressants → heavy drowsiness
+1599|oral or IV 10%
+1600|check levels often
+1601|keep the level at 100–150 mg/dL
+1602|needs ICU care
+1603|*severe hypoglycemia*
+1604|with insulin for high K⁺
+1605|*phlebitis, tissue necrosis if it leaks*
+1606|recurrent hypoglycemia
+1607|intracranial bleeding (caution)
+1608|Sulfonylurea overdose → recurrent hypoglycemia → octreotide
+1609|used at once
+1610|large vein (irritant)
+1611|*give thiamine first in alcohol dependence*
+1612|*high K⁺* (while waiting)
+1613|high K⁺ with ECG changes
+1614|*hypoglycemia (up to 6 h)*
+1615|K⁺ rebounds
+1616|starts in 15 min, lasts 4–6 h
+1617|check glucose every hour
+1618|with ECG changes give calcium gluconate first
+1619|*high K⁺ with ECG changes*
+1620|bradycardia, arrhythmia (fast injection)
+1621|*worsens digoxin toxicity*
+1622|Ceftriaxone (newborns) → precipitates
+1623|*NaHCO₃ → precipitates in the same line*
+1624|cardiac effect lasts 30–60 min
+1625|safe via a peripheral vein (unlike chloride)
+1626|high K⁺ *10% 10–30 mL IV over 5–10 min*
+1627|repeat if the ECG is still abnormal
+1628|*first drug when the ECG changes*
+1629|*TCA overdose* (wide QRS)
+1630|salicylate poisoning (alkalinizes urine)
+1631|severe acidosis, high K⁺
+1632|high Na⁺, fluid overload
+1633|low K⁺, lower ionized Ca²⁺
+1634|low Ca²⁺ (relative)
+1635|Calcium → precipitates in the same line
+1636|catecholamine → inactivated in the same line
+1637|buffers at once
+1638|alkaline urine: infuse to urine pH 7.5–8.5
+1639|helps distal ureteral stones pass (MET)
+1640|*Floppy iris syndrome* in cataract surgery
+1641|retrograde or absent ejaculation
+1642|dizziness on standing
+1643|previous orthostatic hypotension
+1644|planned cataract surgery (tell the eye surgeon)
+1645|strong CYP3A4 inhibitor → higher levels
+1646|other α-blockers → avoid
+1647|0.4 mg once daily after the same meal
+1648|0.4 mg once daily, 30 min after the same meal
+1649|*do not crush the capsule*
+1650|tell the eye surgeon before cataract surgery
+1651|*distal ureteral stones 5–10 mm*
+1652|after shock wave lithotripsy
+1653|dizziness, orthostatic hypotension
+1654|abnormal ejaculation
+1655|*infection with obstruction* (needs drainage)
+1656|severe hypotension
+1657|0.4 mg once daily for up to 4 weeks
+1658|with a painkiller
+1659|0.4 mg/day up to 4 weeks + NSAID
+1660|*fever + obstructing stone = emergency*
+1661|*no ejaculate (very common)*
+1662|slight hypotension
+1663|severe renal or hepatic impairment
+1664|strong CYP3A4 inhibitor
+1665|*acute urinary retention* (catheter removal trial)
+1666|slightly long QT
+1667|moderate to severe hepatic impairment
+1668|10 mg XL after the evening meal
+1669|catheter removal trial 10 mg for 2–3 days
+1670|*fewer ejaculation problems than tamsulosin*
+1671|*BPH with hypertension*
+1672|resistant hypertension (add-on)
+1673|before pheochromocytoma surgery
+1674|*fainting after the first dose*
+1675|previous fainting while urinating
+1676|alone for hypertension (ALLHAT: heart failure)
+1677|antihypertensives → additive
+1678|titrate slowly
+1679|start *1 mg at bedtime*
+1680|double every 1–2 weeks to 4–8 mg
+1681|*first-dose hypotension*
+1682|verapamil → more hypotension
+1683|titrate 1 → 10 mg
+1684|*several missed days: restart the titration*
+1685|*blue-tinted vision* (PDE6)
+1686|*hypotension with nitrates*
+1687|*Nitrates in any form*
+1688|recent MI or stroke, unstable angina
+1689|*Nitrate → severe hypotension (24 h apart)*
+1690|30–60 min before
+1691|slowed by fatty food
+1692|ED 50 mg 1 h before (25–100)
+1693|*erection > 4 h = emergency*
+1694|*BPH* (5 mg daily)
+1695|*back pain, muscle pain* (PDE11)
+1696|hypotension with nitrates
+1697|*Nitrate (48 h apart)*
+1698|lasts up to 36 h
+1699|5 mg daily form available
+1700|not affected by food
+1701|as needed 10–20 mg ≥ 30 min before
+1702|daily 2.5–5 mg
+1703|heavy sweating
+1704|*confusion, poor memory in older adults*
+1705|Other anticholinergics → added burden
+1706|*donepezil → cancels the effect*
+1707|*avoid in frail older adults*
+1708|long QT (high dose)
+1709|urinary or gastric retention
+1710|QT-prolonging drugs → long QT
+1711|hepatic or renal impairment max 5 mg
+1712|dry mouth (less than oxybutynin)
+1713|dry eyes
+1714|strong CYP3A4 inhibitor → max 4 mg
+1715|*OAB in older adults* or memory concerns
+1716|with an antimuscarinic
+1717|*raised blood pressure*
+1718|pharyngitis
+1719|severe uncontrolled hypertension (≥ 180/110)
+1720|moderate *CYP2D6 inhibitor*
+1721|*measure blood pressure*
+1722|Digoxin → monitor levels
+1723|few interactions
+1724|*ED not responding to a PDE5 inhibitor*
+1725|keeps the ductus arteriosus open in newborns
+1726|*erection > 4 h*
+1727|penile pain, fibrosis
+1728|apnea in newborns (IV)
+1729|Sickle cell, priapism risk
+1730|penile deformity
+1731|penile implant
+1732|anticoagulants → bleeding at the site
+1733|acts locally within minutes
+1734|intracavernosal 5–20 µg
+1735|urethral pellet
+1736|IV in newborns
+1737|inject 2.5–20 µg (titrate in clinic)
+1738|≤ 3 times weekly, ≥ 24 h apart
+1739|calcium oxalate stones with low citrate
+1740|*uric acid stones* (dissolves them)
+1741|abdominal pain, ulcer (tablets)
+1742|high K⁺, renal failure
+1743|delayed gastric emptying, stricture
+1744|UTI from urease-producing bacteria
+1745|anticholinergic → GI ulcers
+1746|Citrate → HCO₃⁻ in the liver
+1747|target urine pH 6–7
+1748|15–30 mEq BID with food and water
+1749|target pH 6–7
+1750|*check K⁺ in CKD*
+1751|*mucus in a neobladder*
+1752|catheter blocked by mucus
+1753|bladder irritation
+1754|bladder instillation
+1755|hold for 30–60 min
+1756|instill 20–60 mL by protocol, hold for 30–60 min
+1757|daily to once weekly
+1758|vitamin A deficiency, night blindness, xerophthalmia
+1759|*measles in children* (lowers mortality)
+1760|bone loss
+1761|high dose in pregnancy
+1762|Isotretinoin acitretin → additive toxicity
+1763|stored in the liver for months
+1764|needs dietary fat
+1765|*teratogenic at high doses*
+1766|childhood measles 200,000 IU × 2 days (WHO)
+1767|*pregnant women max ~10,000 IU/day*
+1768|avoid large amounts of liver
+1769|vitamin D deficiency, rickets, osteomalacia
+1770|*osteoporosis* (with calcium)
+1771|digoxin → arrhythmia if Ca²⁺ is high
+1772|enzyme inducer → lower vitamin D
+1773|once daily or once weekly
+1774|take with a fatty meal
+1775|maintenance 800–2,000 IU/day
+1776|deficiency 50,000 IU once weekly × 8 weeks
+1777|*use calcitriol instead in severe CKD*
+1778|Neuropathy, ataxia from vitamin E deficiency (fat malabsorption)
+1779|hemolysis in premature infants
+1780|NASH in selected patients
+1781|vitamin K deficiency or anticoagulants (high dose)
+1782|needs bile and fat
+1783|carried by lipoproteins
+1784|*high dose > 400 IU does not prevent heart disease*
+1785|*Warfarin overdose*
+1786|prevents bleeding in newborns
+1787|coagulopathy from malabsorption
+1788|*Anaphylactoid with fast IV injection*
+1789|warfarin resistance for days (high dose)
+1790|rapid IV push
+1791|IM in severe coagulopathy (hematoma)
+1792|oral or slow IV
+1793|IV lowers INR in 6–12 h
+1794|newborn 1 mg IM at birth
+1795|INR 4.5–10 without bleeding 1–2.5 mg oral
+1796|severe bleeding *5–10 mg slow IV ≥ 20 min + PCC*
+1797|prevents refeeding syndrome
+1798|Loop diuretic → more thiamine lost
+1799|t½ ~1.5 h (stores last 2–3 weeks)
+1800|IV/IM in deficiency
+1801|excess leaves in the urine
+1802|prevention 100 mg/day
+1803|*give before glucose in alcohol dependence*
+1804|*prevents isoniazid neuropathy*
+1805|pregnancy nausea (with doxylamine)
+1806|seizures from B6 deficiency
+1807|*Sensory neuropathy at high doses* (> 100 mg/day long term)
+1808|Levodopa (without carbidopa) → less effect
+1809|isoniazid → prevents B6 deficiency
+1810|10–50 mg with INH
+1811|active form pyridoxal phosphate
+1812|with INH 10–50 mg/day
+1813|pregnancy nausea 10–25 mg TID
+1814|after gastric or ileal resection
+1815|*low K⁺ early in treatment*
+1816|acne, itching
+1817|*Metformin PPI → B12 deficiency*
+1818|folic acid alone → masks B12 deficiency
+1819|t½ ~6 days (stores last years)
+1820|IM 1,000 µg in pernicious anemia
+1821|high oral doses work
+1822|needs intrinsic factor (from food)
+1823|Pernicious anemia 1,000 µg IM every other day for 2 weeks, then every 3 months
+1824|*prevents neural tube defects* (start before pregnancy)
+1825|with methotrexate
+1826|*masks B12 deficiency* (neuropathy continues)
+1827|untreated B12 deficiency
+1828|Phenytoin → phenytoin levels fall, and phenytoin lowers folate
+1829|methotrexate → less toxicity
+1830|0.4 mg before pregnancy
+1831|5 mg for high risk or anemia
+1832|*0.4 mg/day ≥ 1 month before pregnancy*
+1833|5 mg if a previous child had an NTD, antiepileptic use, obesity
+1834|folic acid (folium = leaf)
+1835|*Scurvy* (bleeding gums)
+1836|helps iron absorption
+1837|wound healing in deficiency
+1838|hemolysis in G6PD (high-dose IV)
+1839|glucose meter → false readings (high-dose IV)
+1840|*saturable absorption*
+1841|excess leaves in the urine as oxalate
+1842|*high doses barely help colds*
+1843|*osteoporosis* (with vitamin D)
+1844|heartburn (antacid)
+1845|*Levothyroxine FQ tetracycline → less absorbed, 4 h apart*
+1846|PPI → less carbonate absorbed
+1847|take *with food* (needs acid)
+1848|≤ 500 mg elemental per dose
+1849|*on a PPI → switch to citrate*
+1850|osteoporosis in *PPI users* and older adults
+1851|calcium supplement for people with past stones
+1852|*less constipation than carbonate*
+1853|high Ca²⁺ (overdose)
+1854|aluminum antacids → more Al absorbed
+1855|with or without food
+1856|needs more tablets
+1857|*suits people on a PPI or H₂RA, or without stomach acid*
+1858|weakness
+1859|~4% absorbed
+1860|laxative at high doses
+1861|*correct Mg²⁺ first in resistant low K⁺*
+1862|digoxin users at risk of arrhythmia
+1863|K⁺ loss from diuretics
+1864|*high K⁺ → arrhythmia*
+1865|GI ulcers (tablets)
+1866|phlebitis (IV)
+1867|anticholinergic → ulcers (tablets)
+1868|fully absorbed
+1869|SR or liquid form with food
+1870|*IV ≤ 10 mmol/h* via a peripheral vein
+1871|supplement in pregnancy
+1872|CKD anemia (with ESA)
+1873|*overdose is fatal in children*
+1874|anemia not caused by iron deficiency
+1875|*Calcium antacid PPI tea → less absorbed*
+1876|levothyroxine FQ tetracycline → those drugs are less absorbed
+1877|vitamin C → more absorbed
+1878|once daily or *every other day*
+1879|empty stomach + vitamin C
+1880|*hepcidin* limits absorption
+1881|no excretion pathway
+1882|60–65 mg elemental once daily or every other day
+1883|*continue 3 months after Hb is normal*
+1884|anemia in pregnancy
+1885|*overdose is toxic in children*
+1886|*compare products by elemental iron, not salt weight*
+1887|iron deficiency when *ferrous salts are not tolerated*
+1888|mild abdominal pain
+1889|can be taken with food
+1890|less irritation
+1891|*check Hb at 4 weeks*
+1892|*acute diarrhea in children* (with ORS)
+1893|zinc deficiency (acrodermatitis)
+1894|Wilson's disease (blocks Cu absorption)
+1895|*copper deficiency, anemia* (long term)
+1896|iron → each reduces the other's absorption
+1897|the body regulates its own balance
+1898|childhood diarrhea 10–20 mg × 10–14 days
+1899|*severe high TG* (> 500 mg/dL)
+1900|lowers cardiac risk (icosapent ethyl, selected patients)
+1901|fishy burps, abdominal pain
+1902|fish allergy (caution)
+1903|anticoagulants → more bleeding
+1904|built into cell membranes
+1905|2–4 g/day for TG
+1906|high TG *2–4 g EPA/DHA/day*
+1907|with food to reduce burping
+1908|*drug doses are far higher than typical supplements*
+1909|*prevents antibiotic-associated diarrhea*
+1910|acute infectious diarrhea (some strains)
+1911|IBS (some strains)
+1912|bloating, gas
+1913|*bloodstream infection in immunocompromised patients*
+1914|severely immunocompromised, central venous catheter (caution)
+1915|critical illness
+1916|antibiotics → kill bacterial probiotics (2 h apart)
+1917|antifungals → kill S. boulardii
+1918|stays only briefly
+1919|take daily during and after antibiotics
+1920|take apart from antibiotics (bacterial strains)
+1921|start with the antibiotic, continue 1–2 weeks after
+1922|*effect depends on the strain*
+1923|statin muscle pain (weak evidence)
+1924|add-on in heart failure
+1925|*Warfarin → INR falls* (vitamin K-like structure)
+1926|slowly absorbed
+1927|100–300 mg/day with fat
+1928|statin myalgia, weak evidence
+1929|Atopic dermatitis on the *face and eyelids*
+1930|steroid-sparing maintenance
+1931|early *burning*
+1932|flushing with alcohol
+1933|skin infection (herpes)
+1934|immunocompromised
+1935|sunlight, UV → avoid
+1936|very little absorbed
+1937|adults 0.1% BID → 2 times weekly for maintenance
+1938|mild to moderate Atopic dermatitis on the face
+1939|warm, burning feeling
+1940|skin infection
+1941|infection at the application site
+1942|suitable for the face
+1943|Plaque psoriasis on the trunk and scalp
+1944|irritation (avoid the face)
+1945|*high Ca²⁺* with heavy use
+1946|severe kidney or liver disease
+1947|*Salicylic acid → destroys calcipotriol*
+1948|apply BID
+1949|rapid liver metabolism
+1950|high Ca²⁺ (heavy use)
+1951|face, flexures
+1952|Ca²⁺ disorders
+1953|Other topical steroids → additive
+1954|once daily ≤ 4 weeks, then 2 times weekly for maintenance
+1955|maintenance 2 times weekly
+1956|vit D + steroid combination
+1957|sun-aged skin
+1958|irritation, peeling, redness
+1959|photosensitivity
+1960|*teratogenic, contraindicated in pregnancy*
+1961|eczematous skin
+1962|BPO at the same time → heavy irritation
+1963|photosensitizing drugs → sunburn
+1964|0.05–0.1% at bedtime
+1965|converted to tazarotenic acid
+1966|comedonal and inflammatory acne
+1967|acne maintenance
+1968|dryness, irritation (first weeks)
+1969|*early acne flare*
+1970|eczematous or sunburned skin
+1971|exfoliating scrubs → more irritation
+1972|*stable to light and BPO*
+1973|*pea-sized amount for the whole face*
+1974|use sunscreen
+1975|results in 8–12 weeks
+1976|comedonal acne
+1977|sun-aged skin, melasma (with HQ)
+1978|APL (oral)
+1979|Retinoid dermatitis (redness, peeling)
+1980|eczema, sunburn
+1981|*BPO → oxidizes tretinoin* (apply at different times)
+1982|*destroyed by light and BPO*
+1983|aged skin 0.05–0.1%
+1984|mild to moderate acne
+1985|*with topical antibiotics* to prevent resistance
+1986|dryness, irritation
+1987|*bleaches hair and fabric*
+1988|contact dermatitis (uncommon)
+1989|Tretinoin → destroyed
+1990|dapsone gel → orange skin
+1991|*2.5% works as well as 10%*, less irritation
+1992|inflammatory acne (with BPO)
+1993|bacterial vaginosis (vaginal cream)
+1994|C. difficile colitis (uncommon)
+1995|*resistance if used alone*
+1996|previous C. difficile
+1997|topical Erythromycin → antagonism
+1998|~4–5% absorbed
+1999|acne 1% BID with BPO
+2000|acne (with BPO or zinc)
+2001|prevents newborn conjunctivitis (ointment)
+2002|dryness, burning
+2003|*high resistance*
+2004|topical Clindamycin → antagonism
+2005|with BPO or zinc
+2006|bacterial vaginosis (vaginal gel)
+2007|mild irritation, dryness
+2008|metallic taste (vaginal)
+2009|Warfarin → high INR (vaginal, small effect)
+2010|works in 3–9 weeks
+2011|head lice (lotion)
+2012|burning, itching (uncommon)
+2013|dry skin
+2014|for up to 4 months
+2015|*scabies* (treat the whole household)
+2016|lice (1%)
+2017|*itching continues for weeks after treatment*
+2018|chrysanthemum allergy (caution)
+2019|5% cream *from the neck down*
+2020|wash off after 8–14 h
+2021|< 2% absorbed
+2022|scabies 5% from the neck down (infants and older adults: scalp too), wash off after 8–14 h
+2023|*repeat after 7 days*
+2024|lice 1%
+2025|*Seborrheic dermatitis*, dandruff
+2026|*tinea versicolor* (pityriasis versicolor)
+2027|ringworm, skin candida
+2028|hair texture changes
+2029|*hepatitis (oral form, no longer used)*
+2030|oral form for skin disease (hepatotoxicity)
+2031|oral form: many CYP3A4 interactions
+2032|*nail fungus* (oral)
+2033|tinea pedis corporis cruris (cream)

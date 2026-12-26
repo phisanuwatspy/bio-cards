@@ -1,0 +1,502 @@
+1046|coronary spasm
+1047|*before the baby is delivered*
+1048|triptan → vasoconstriction
+1049|sustained contraction
+1050|PPH 0.2 mg IM/slow IV, repeat every 2–4 h
+1051|only after delivery of the baby
+1052|ergo (ergot) + metrine (uterus)
+1053|*refractory postpartum hemorrhage*
+1054|second-trimester termination
+1055|active heart, lung, kidney or liver disease
+1056|Oxytocin → stronger contractions
+1057|short t½
+1058|250 µg deep IM every 15–90 min
+1059|max 2 mg (8 doses)
+1060|*high Prolactin / prolactinoma* (pregnancy data available)
+1061|fibrosis (long-term ergot use)
+1062|uncontrolled hypertension, pre-eclampsia
+1063|*use to stop postpartum lactation* (stroke, MI)
+1064|*Adrenal insufficiency* (replacement)
+1065|add-on in anaphylaxis, severe asthma
+1066|edema, low K⁺
+1067|*HPA suppression*
+1068|live vaccines (immunosuppressive doses)
+1069|oral in 2–3 divided doses
+1070|IV in crisis
+1071|replacement 15–25 mg/day in 2–3 doses
+1072|*sick days: double the dose*
+1073|vasopressor-refractory septic shock
+1074|high Na⁺, low K⁺
+1075|none in adrenal crisis
+1076|Insulin → needs rise
+1077|has mineralocorticoid activity
+1078|Adrenal crisis *100 mg IV at once* then 200 mg/24 h
+1079|*do not wait for the cortisol result*
+1080|inflammatory and autoimmune disease
+1081|asthma exacerbation
+1082|cancer regimens
+1083|HPA suppression
+1084|*severe liver failure* (cannot be activated)
+1085|t½ ~3 h (as prednisolone)
+1086|potency 4
+1087|*use prednisolone in liver failure*
+1088|pred + -one (11-keto, inactive form)
+1089|*tumor-related cerebral edema*
+1090|fetal lungs before delivery
+1091|chemotherapy nausea
+1092|hypoxic COVID-19
+1093|*strong HPA suppression*
+1094|*dexamethasone itself induces CYP3A4*
+1095|crosses the placenta
+1096|cerebral edema 10 mg IV then 4 mg q6h
+1097|antenatal 6 mg IM q12h × 4
+1098|*fetal lung maturation* (24–34 weeks)
+1099|joint and soft tissue injection
+1100|topical (valerate)
+1101|maternal hyperglycemia
+1102|*neonatal hypoglycemia*
+1103|systemic infection (caution)
+1104|antenatal IM 12 mg × 2
+1105|potency 25
+1106|antenatal *12 mg IM × 2, 24 h apart*
+1107|joint injection by joint size
+1108|inflammatory disease
+1109|Cushingoid (less weight gain)
+1110|systemic infection
+1111|*strong CYP3A4 inhibitor → cut the dose by ⅔*
+1112|inflammation 6–90 mg/day
+1113|oxazoline derivative of prednisolone
+1114|weak (class VII)
+1115|mild eczema *on the face and skin folds*
+1116|infant rash, diaper rash
+1117|skin thinning (low)
+1118|*masks fungal infection* (tinea incognito)
+1119|untreated bacterial, viral or fungal skin infection
+1120|safe on the face
+1121|apply thinly 1–2 times daily
+1122|1 FTU = 2 palms
+1123|face max 1–2 weeks
+1124|mild Eczema on the *face and flexures*
+1125|infant eczema, diaper rash
+1126|insect bites
+1127|skin thinning (very low at this potency)
+1128|*tinea incognito* if applied over fungus
+1129|untreated skin infection
+1130|measure in *FTU*
+1131|adult face and neck ≈ 2.5 FTU
+1132|short-term use
+1133|lowest potency
+1134|potent (class III–V)
+1135|moderate to severe Eczema
+1136|psoriasis (trunk)
+1137|*skin thinning, striae*
+1138|telangiectasia
+1139|HPA suppression if applied widely
+1140|long-term use on the face or folds
+1141|infected skin, rosacea
+1142|occlusion → more absorbed
+1143|not on the face
+1144|no long-term use on the face
+1145|psoriasis of the trunk and scalp (lotion)
+1146|rosacea-like rash on the face
+1147|HPA suppression over large areas
+1148|face, groin long term
+1149|use lotion on the scalp
+1150|super potent (class I)
+1151|thick resistant Psoriasis, palms and soles
+1152|*systemic absorption → Cushing's, HPA suppression*
+1153|glaucoma if near the eye
+1154|*face, groin, armpits*
+1155|infected skin
+1156|occlusion → systemic absorption
+1157|then weekends only
+1158|thick Psoriasis on palms and soles
+1159|genital *lichen sclerosus*
+1160|systemic absorption causing *Cushing's*
+1161|glaucoma (around the eyes)
+1162|face, flexures (except lichen sclerosus)
+1163|Occlusion → more systemic effects
+1164|local depot
+1165|keloid, alopecia areata
+1166|skin thinning and pale spots at the site
+1167|more pain after the injection
+1168|temporary rise in glucose
+1169|*septic joint*
+1170|same joint > 3–4 times/year
+1171|*Ritonavir → Cushing's* from the injection
+1172|Depot lasts for weeks
+1173|joint and lesion injection
+1174|joint injection 10–40 mg by size
+1175|*≤ 3–4 times/year per joint*
+1176|Eczema and psoriasis of the trunk
+1177|*keloid* and *alopecia areata* (intralesional)
+1178|skin atrophy and pale spots at the site
+1179|long-term use on the face
+1180|occlusion → more potent
+1181|intralesional 10–40 mg/mL
+1182|intralesional every 4–6 weeks
+1183|orthostatic hypotension
+1184|salt-wasting CAH
+1185|digoxin → toxicity if K⁺ is low
+1186|retains Na⁺ ~125 times more than cortisol
+1187|adjust by BP, K⁺ and renin
+1188|nosebleed (nasal spray)
+1189|inhale BID
+1190|2 sprays per nostril per day
+1191|inhale 100–500 µg BID
+1192|*less oral thrush than others*
+1193|nasal irritation
+1194|potent (topical, nasal, inhaled)
+1195|*allergic rhinitis, nasal polyps*
+1196|nosebleed
+1197|long-term use on the face
+1198|Ritonavir → more systemic exposure
+1199|cream/ointment once daily
+1200|nasal spray once daily
+1201|skin: once daily
+1202|nose: 2 sprays per nostril per day
+1203|burning
+1204|acne-like rash
+1205|little systemic absorption
+1206|apply once daily
+1207|*medical abortion* (+ misoprostol)
+1208|hyperglycemia in Cushing's
+1209|fetal death in utero
+1210|*heavy bleeding*
+1211|*ectopic pregnancy*
+1212|adrenal failure
+1213|long-term steroid use
+1214|corticosteroid effect is blocked
+1215|200 mg then *misoprostol in 24–48 h*
+1216|*adrenocortical cancer*
+1217|refractory Cushing's
+1218|*Adrenal insufficiency → needs replacement*
+1219|lethargy, ataxia
+1220|*with spironolactone* (blocks the effect)
+1221|*strong CYP3A4 inducer*
+1222|stored in fat
+1223|target level 14–20 mg/L
+1224|start 1–2 g/day, adjust to a level of 14–20 mg/L
+1225|*give hydrocortisone replacement* (often high dose)
+1226|*Alzheimer's dementia* (mild to severe)
+1227|*bradycardia, syncope*
+1228|vivid dreams, insomnia
+1229|muscle cramps
+1230|anticholinergic → cancels the effect
+1231|succinylcholine → longer paralysis
+1232|*vivid dreams → move to the morning*
+1233|*moderate to severe Alzheimer's*
+1234|severe renal impairment (adjust dose)
+1235|Amantadine ketamine dextromethorphan → additive NMDA effect
+1236|drugs that alkalinize urine → higher levels
+1237|alkaline urine slows excretion
+1238|memantine (adamantane, like amantadine)
+1239|*Parkinson's* (most effective)
+1240|non-selective MAOI
+1241|previous melanoma (caution)
+1242|high-protein food → less enters the brain
+1243|*protein competes for the transporter*
+1244|carbidopa does not enter the brain
+1245|take apart from high-protein meals
+1246|*never stop abruptly*
+1247|early Parkinson's (younger patients)
+1248|*impulse control disorder* (gambling, shopping)
+1249|*sudden sleep attacks*
+1250|psychosis (caution)
+1251|early Parkinson's
+1252|add to levodopa for wearing-off
+1253|hallucinations with levodopa
+1254|t½ ~10 h (effect lasts for weeks)
+1255|metabolized to amphetamine
+1256|5 mg in the morning (or 5 mg morning and noon)
+1257|Parkinson's with *wearing-off* (with levodopa)
+1258|*orange-brown urine* (harmless)
+1259|non-selective MAOI → hypertensive crisis
+1260|200 mg with every levodopa dose
+1261|does not enter the brain
+1262|*chest tightness, coronary spasm*
+1263|tingling, hot flush
+1264|medication-overuse headache
+1265|*coronary artery disease, stroke*, PAD
+1266|uncontrolled hypertension
+1267|*ergotamine → 24 h apart*
+1268|oral, SC, nasal
+1269|may repeat once after 2 h
+1270|oral 50–100 mg, repeat after 2 h (max 300 mg)
+1271|*migraine prevention*
+1272|thyrotoxicosis symptoms
+1273|prevents variceal bleeding
+1274|stage fright
+1275|*bronchospasm in asthma*
+1276|marked bradycardia, AV block
+1277|acute heart failure
+1278|crosses the BBB
+1279|*taper when stopping*
+1280|peripheral edema
+1281|*respiratory depression with opioids*
+1282|misuse
+1283|*saturable absorption* (non-linear)
+1284|excreted unchanged by the kidney
+1285|*adjust by CrCl*
+1286|taper over ≥ 1 week
+1287|gaba + pentin (GABA-like structure)
+1288|*dependence, misuse*
+1289|alcohol, benzodiazepine → CNS depression
+1290|*SJS/TEN with HLA-B*15:02*
+1291|double vision, ataxia
+1292|*HLA-B*15:02 positive* (test Thai and other Asian patients)
+1293|bone marrow suppression
+1294|*contraceptive pill → failure*
+1295|*test HLA-B*15:02 first*
+1296|*low Na⁺ (more than CBZ)*
+1297|dizziness, double vision
+1298|contraceptive pill → less effective
+1299|weaker enzyme inducer
+1300|*check Na⁺*
+1301|*Status epilepticus* (second-line IV)
+1302|focal and tonic-clonic seizures
+1303|gum overgrowth
+1304|hirsutism, coarse face, SJS
+1305|pregnancy (relative)
+1306|Warfarin → complex INR changes
+1307|contraceptive pill → failure
+1308|t½ ~22 h (dose-dependent)
+1309|*zero-order* in the therapeutic range
+1310|level 10–20 mg/L (correct for albumin)
+1311|strong inducer
+1312|maintenance 300–400 mg/day
+1313|*raise the dose in small steps*
+1314|focal and generalized seizures
+1315|bipolar depression prevention
+1316|seizures in women of childbearing age
+1317|*SJS/TEN* (fast titration, with valproate)
+1318|previous rash from lamotrigine
+1319|*Valproate → high lamotrigine → halve the dose*
+1320|t½ ~30 h (*× 2 with valproate*)
+1321|titrate slowly over weeks
+1322|*with valproate: 25 mg every other day*
+1323|missed > 5 t½: restart the titration
+1324|weight loss (with phentermine)
+1325|*word-finding difficulty, slow thinking*
+1326|*kidney stones*, metabolic acidosis
+1327|weight loss, tingling
+1328|pregnancy (cleft lip)
+1329|previous kidney stones (caution)
+1330|contraceptive pill → less effective at > 200 mg
+1331|mostly renal excretion
+1332|weak CYP3A4 inducer at > 200 mg
+1333|*drink plenty of water*
+1334|*status epilepticus* (second-line IV)
+1335|seizures in pregnancy (low risk)
+1336|*irritability, aggression, depression*
+1337|very few Interactions
+1338|*no CYP metabolism*
+1339|renal excretion (adjust dose)
+1340|adjust by CrCl
+1341|focal seizures (add-on or alone)
+1342|*fewer behavioral problems than levetiracetam*
+1343|levetiracetam → no added benefit
+1344|same dose IV
+1345|*do not combine with levetiracetam*
+1346|*bronchospasm* (systemic absorption)
+1347|stinging, dry eyes
+1348|uncontrolled heart failure
+1349|starts working in 30 min
+1350|*absorbed systemically through the tear duct*
+1351|*close the eyes and press the inner corner 1–2 min*
+1352|*permanent darkening of the iris*
+1353|longer lashes, less fat around the eyes
+1354|red eyes
+1355|previous herpetic keratitis (caution)
+1356|another PG analog → less effect when combined
+1357|thimerosal → precipitates (5 min apart)
+1358|ester prodrug (corneal esterase)
+1359|peak effect 8–12 h
+1360|*remove contact lenses, reinsert after 15 min*
+1361|refrigerate before opening
+1362|*more red eyes than latanoprost*
+1363|darker iris
+1364|longer lashes
+1365|another PG analog → eye pressure rises again
+1366|1 drop at bedtime
+1367|BAK-free formula for sensitive eyes
+1368|*thin eyelashes* (cosmetic)
+1369|*red eyes (most common)*
+1370|darker iris and eyelids
+1371|another PG analog → less effect
+1372|lashes: apply to the upper lid margin
+1373|Open-angle glaucoma (add-on)
+1374|burning
+1375|*bitter taste*
+1376|corneal edema (damaged endothelium)
+1377|2% TID (BID with timolol)
+1378|binds carbonic anhydrase in red cells
+1379|1 drop 2% TID (BID with timolol)
+1380|5 min apart from other eye drops
+1381|*blurred vision after the drop* (suspension)
+1382|bitter taste
+1383|allergy
+1384|*shake before use*
+1385|altitude sickness, IIH
+1386|kidney stones
+1387|*tingling in fingers and around the mouth*
+1388|low K⁺, severe kidney or liver disease
+1389|high-dose Aspirin → acidosis, toxicity
+1390|lithium → more lithium excreted
+1391|oral or IV
+1392|Angle closure 500 mg IV/oral then 250 mg q6h
+1393|altitude sickness 125 mg BID
+1394|*check K⁺*
+1395|prevents pressure spikes after laser
+1396|rosacea redness (gel)
+1397|*apnea in infants*
+1398|with MAOI
+1399|MAOI TCA → altered response
+1400|CNS depressants → more drowsiness
+1401|*crosses the BBB in children*
+1402|*prevents pressure spikes after laser*
+1403|short-term add-on
+1404|diagnosis of Horner's
+1405|*allergy is common* (long-term use)
+1406|lid retraction, dilated pupil
+1407|severe cardiovascular disease
+1408|used around laser procedures
+1409|1 drop 1%, 1 h before and after laser
+1410|*Acute angle-closure* (before laser)
+1411|presbyopia (low dose)
+1412|dry mouth in Sjögren's (oral)
+1413|*brow ache*, blurred vision
+1414|poor night vision
+1415|retinal detachment (rare)
+1416|lasts 4–8 h
+1417|Angle closure 1–2% 1 drop, may repeat
+1418|electrolyte imbalance
+1419|severe heart failure, pulmonary edema
+1420|active intracranial bleeding
+1421|Lithium → more lithium excreted
+1422|stays in the plasma
+1423|*dilates the pupil for retinal exams*
+1424|blurred vision, glare
+1425|*angle-closure* (narrow angle)
+1426|stinging
+1427|narrow angle
+1428|Phenylephrine → additive effect (used together)
+1429|0.5–1% 1 drop, repeat after 5 min
+1430|*no driving until vision clears, 4–6 h*
+1431|*refraction in children* (cycloplegic refraction)
+1432|uveitis pain
+1433|*CNS toxicity in children* (ataxia, hallucinations)
+1434|Down syndrome, spastic children (caution)
+1435|lasts up to 24 h
+1436|1 drop 1%, repeat after 5 min, measure at 30–60 min
+1437|pupil dilation (with tropicamide)
+1438|decongestant
+1439|*hypertension* (10% in infants)
+1440|rebound redness
+1441|β-blocker → higher BP
+1442|pupil dilation 2.5% 1 drop
+1443|decongestant 0.25–1% short term
+1444|*Uveitis* (prevents synechiae)
+1445|lazy eye (penalization)
+1446|*myopia control in children (0.01%)*
+1447|light sensitivity, blurred vision for days
+1448|*systemic toxicity in children* (hot, dry, red, confused)
+1449|Other anticholinergics → additive effect
+1450|0.01% for myopia control
+1451|lasts 7–14 days
+1452|myopia 0.01% at bedtime
+1453|lazy eye 1% on weekends
+1454|*symptomatic bradycardia*
+1455|dries secretions before surgery
+1456|*confusion in older adults*
+1457|hot, dry, red skin
+1458|angle-closure glaucoma (outside emergencies)
+1459|organophosphate: double q5 min
+1460|organophosphate 1–2 mg *double until the lungs are dry*
+1461|keratitis (Pseudomonas, contact lenses)
+1462|with dexamethasone
+1463|allergy, eyelid swelling
+1464|slow corneal healing
+1465|viral or fungal keratitis
+1466|other eye drops → 5 min apart
+1467|ointment at bedtime
+1468|severe: q1h at first
+1469|*Bacterial keratitis (corneal ulcer)*
+1470|contact lens infection
+1471|white corneal deposits (cipro)
+1472|penetrates the cornea well
+1473|Keratitis q15–30 min at first then q1h
+1474|*prevents newborn conjunctivitis*
+1475|blurred vision (ointment)
+1476|0.5% ointment
+1477|newborn prophylaxis, single dose
+1478|newborn: apply once
+1479|inflammation after surgery
+1480|severe eye allergy
+1481|*raised eye pressure* (steroid responder)
+1482|*herpes or fungal flare*
+1483|fungal or mycobacterial eye infection
+1484|glaucoma drugs → less effective if eye pressure rises
+1485|1% *suspension* (shake)
+1486|q1h then taper
+1487|Uveitis 1 drop q1h then taper
+1488|after surgery QID, taper over weeks
+1489|*shake*
+1490|*pain and inflammation after cataract surgery*
+1491|prevents CME
+1492|allergic itching
+1493|*corneal melt* (long-term use)
+1494|slow healing
+1495|Steroid eye drops → more corneal healing problems
+1496|after cataract surgery 1 drop QID for 2 weeks
+1497|*stop if the corneal surface breaks down*
+1498|*Septic shock (first-line vasopressor)*
+1499|*tissue necrosis if it leaks* (treat with phentolamine)
+1500|gut and digital ischemia
+1501|uncorrected hypovolemia (relative)
+1502|linezolid → stronger effect
+1503|continuous infusion
+1504|*central line* preferred
+1505|titrate to *MAP ≥ 65*
+1506|target MAP ≥ 65 mmHg
+1507|*give fluids first*
+1508|nor + epinephrine (no methyl)
+1509|symptomatic bradycardia (second-line)
+1510|cardiogenic shock (selected cases)
+1511|*more tachyarrhythmia than norepinephrine*
+1512|uncorrected tachyarrhythmia, VF
+1513|infuse µg/kg/min
+1514|effect changes with dose
+1515|*norepinephrine is better in septic shock*
+1516|variceal bleeding (like terlipressin)
+1517|*gut and digital ischemia*
+1518|myocardial ischemia
+1519|coronary artery disease (caution)
+1520|*fixed 0.03 unit/min*
+1521|works even in acidosis
+1522|Septic shock 0.03 U/min fixed
+1523|lets norepinephrine be reduced
+1524|unmasks atrial flutter
+1525|*seconds of asystole*
+1526|*bronchospasm*
+1527|flushing, chest tightness, sense of doom
+1528|*Dipyridamole → stronger effect, reduce dose*
+1529|*t½ < 10 seconds*
+1530|6 mg rapid IV push + flush
+1531|then 12 mg
+1532|large vein close to the heart
+1533|*6 mg rapid IV push + flush 20 mL* → 12 mg (repeat 12 mg)
+1534|*shock-refractory VF/pVT*
+1535|AF (rhythm or rate control)
+1536|*pulmonary fibrosis*
+1537|hypo- or hyperthyroidism
+1538|blue-gray skin, photosensitivity
+1539|corneal deposits
+1540|bradycardia, AV block (no pacemaker)
+1541|iodine allergy, thyroid disease (caution)
+1542|*Warfarin → high INR, halve the dose*
+1543|QT-prolonging drugs → torsades
+1544|huge Vd, contains iodine
+1545|inhibits CYP3A4/2C9, P-gp
+1546|maintenance 100–200 mg/day
+1547|check TFT, LFT, CXR

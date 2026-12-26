@@ -1,0 +1,4729 @@
+{
+ "drugs": {
+  "5-FU": {
+   "m": "-",
+   "tag": "Thymidylate synthase",
+   "det": "Inhibits TS; DPD (DPYD) deficiency → severe toxicity",
+   "tgt": "Nucleotide enzymes",
+   "b": "DNA building blocks",
+   "a": "Folate & precursors",
+   "fam": "Nucleotide-synthesis blockers",
+   "I": true,
+   "cats": [
+    "ONC"
+   ]
+  },
+  "Acetazolamide": {
+   "m": "-",
+   "tag": "Systemic",
+   "det": "Oral/IV: acute glaucoma, altitude sickness; acidosis, tingling, kidney stones",
+   "tgt": "Carbonic anhydrase",
+   "b": "HCO₃⁻",
+   "a": "CO₂ + H₂O",
+   "fam": "Carbonic anhydrase inhibitors",
+   "I": true,
+   "cats": [
+    "EYE"
+   ]
+  },
+  "Adapalene": {
+   "m": "+",
+   "tag": "3rd gen, RAR-β/γ",
+   "det": "Stable with light and benzoyl peroxide; gentlest",
+   "tgt": "RAR / RXR",
+   "b": "Skin turnover",
+   "a": "Retinoid",
+   "fam": "Retinoid receptors",
+   "I": true,
+   "cats": [
+    "DERM"
+   ]
+  },
+  "Adenosine": {
+   "m": "+",
+   "tag": "A₁ agonist, t½ < 10 s",
+   "det": "Briefly blocks the AV node to end SVT; rapid IV push with a flush; transient flushing and chest tightness; caution in asthma",
+   "tgt": null,
+   "b": null,
+   "a": null,
+   "fam": null,
+   "I": false,
+   "cats": [
+    "EM"
+   ]
+  },
+  "Alendronate": {
+   "m": "r",
+   "tag": "Stop osteoclasts",
+   "det": "Binds bone, blocks FPP synthase; fasting, full glass of water, upright 30 min",
+   "tgt": "",
+   "b": "Bone & calcium",
+   "a": "",
+   "fam": "Calcium & bone",
+   "I": true,
+   "cats": [
+    "END"
+   ]
+  },
+  "Alfuzosin": {
+   "m": "-",
+   "tag": "Tissue-uroselective",
+   "det": "Concentrates in the prostate rather than being receptor-selective",
+   "tgt": "α₁ receptor",
+   "b": "Smooth-muscle tone",
+   "a": "Noradrenaline",
+   "fam": "α₁-blockers",
+   "I": true,
+   "cats": [
+    "URO"
+   ]
+  },
+  "Allopurinol": {
+   "m": "-",
+   "tag": "Purine analog",
+   "det": "Active oxypurinol is renally cleared → dose by kidney function; HLA-B*5801 → SJS/TEN (screen Thai patients)",
+   "tgt": "Xanthine oxidase",
+   "b": "Uric acid",
+   "a": "Hypoxanthine",
+   "fam": "Xanthine oxidase inhibitors",
+   "I": true,
+   "cats": [
+    "MSK"
+   ]
+  },
+  "Alprazolam": {
+   "m": "+",
+   "tag": "Short, CYP3A4",
+   "det": "Interdose anxiety; dependence and withdrawal seizures",
+   "tgt": "GABA-A (BZD site)",
+   "b": "Neuron calmed",
+   "a": "Cl⁻",
+   "fam": "GABA-A benzodiazepine site",
+   "I": true,
+   "cats": [
+    "PSY"
+   ]
+  },
+  "Alprostadil": {
+   "m": "+",
+   "tag": "PGE₁, local",
+   "det": "Intracavernosal/urethral — erection without stimulation; keeps the ductus open in neonates",
+   "tgt": "EP / FP receptor",
+   "b": "Organ-specific effect",
+   "a": "PG analog",
+   "fam": "Prostaglandin analogs",
+   "I": true,
+   "cats": [
+    "URO"
+   ]
+  },
+  "Aluminum hydroxide": {
+   "m": "r",
+   "tag": "Neutralize (Al)",
+   "det": "Instant; constipation, binds phosphate",
+   "tgt": "",
+   "b": "Ulcer heals",
+   "a": "",
+   "fam": "Acid & ulcer control",
+   "I": true,
+   "cats": [
+    "GI"
+   ]
+  },
+  "Ambroxol": {
+   "m": "r",
+   "tag": "Secretolytic",
+   "det": "More watery mucus and more surfactant",
+   "tgt": "",
+   "b": "Cough & sputum controlled",
+   "a": "",
+   "fam": "Cough & mucus",
+   "I": true,
+   "cats": [
+    "RESP"
+   ]
+  },
+  "Amiodarone": {
+   "m": "-",
+   "tag": "Mainly K⁺ (class III)",
+   "det": "Also Na⁺/Ca²⁺/β; thyroid, lung, liver, grey skin; t½ ~50 days",
+   "tgt": "Voltage-gated Na⁺ channel",
+   "b": "Repetitive firing",
+   "a": "Na⁺",
+   "fam": "Na⁺ channel blockers",
+   "I": true,
+   "cats": [
+    "EM"
+   ]
+  },
+  "Amitriptyline": {
+   "m": "-",
+   "tag": "TCA, 'dirty'",
+   "det": "Also H₁, M, α₁, Na⁺ channels → sedation, dryness, hypotension; overdose widens QRS",
+   "tgt": "Reuptake transporters",
+   "b": "Reuptake",
+   "a": "5-HT / NE",
+   "fam": "Antidepressants",
+   "I": true,
+   "cats": [
+    "PSY",
+    "NEURO"
+   ]
+  },
+  "Amlodipine": {
+   "m": "-",
+   "tag": "DHP, vessels",
+   "det": "t½ 30–50 h; ankle edema (diuretics don't fix it); safe in HF",
+   "tgt": "Ca²⁺ channel",
+   "b": "Contraction · release",
+   "a": "Ca²⁺",
+   "fam": "Ca²⁺ channel modulators",
+   "I": true,
+   "cats": [
+    "CVS"
+   ]
+  },
+  "Amoxicillin": {
+   "m": "-",
+   "tag": "Aminopenicillin",
+   "det": "Some Gram-negatives; good oral absorption",
+   "tgt": "PBP (transpeptidase)",
+   "b": "Cross-linked wall",
+   "a": "Peptidoglycan",
+   "fam": "β-lactams",
+   "I": true,
+   "cats": [
+    "INF"
+   ]
+  },
+  "Amoxicillin-clavulanate": {
+   "m": "-",
+   "tag": "+ β-lactamase inhibitor",
+   "det": "Covers enzyme producers and anaerobes; more diarrhea",
+   "tgt": "PBP (transpeptidase)",
+   "b": "Cross-linked wall",
+   "a": "Peptidoglycan",
+   "fam": "β-lactams",
+   "I": true,
+   "cats": [
+    "INF"
+   ]
+  },
+  "Apraclonidine": {
+   "m": "+",
+   "tag": "Short-term, peri-laser",
+   "det": "Some α₁ effect; rapid tachyphylaxis",
+   "tgt": "α₂ receptor",
+   "b": "Less aqueous humour",
+   "a": "Agonist",
+   "fam": "α₂-agonist eye drops",
+   "I": true,
+   "cats": [
+    "EYE"
+   ]
+  },
+  "Aripiprazole": {
+   "m": "~",
+   "tag": "Partial agonist",
+   "det": "Doesn't fully shut D₂ → no prolactin rise, few metabolic effects; akathisia",
+   "tgt": "D₂ receptor",
+   "b": "D₂ signal",
+   "a": "Dopamine",
+   "fam": "Dopamine D₂ antagonists",
+   "I": true,
+   "cats": [
+    "PSY"
+   ]
+  },
+  "Aspirin": {
+   "m": "-",
+   "tag": "Irreversible COX-1",
+   "det": "Acetylates COX-1 permanently → a low dose blocks platelets for their whole 7–10-day life",
+   "tgt": "COX-1 / COX-2",
+   "b": "Prostaglandins",
+   "a": "Arachidonic acid",
+   "fam": "COX inhibitors",
+   "I": true,
+   "cats": [
+    "CVS"
+   ]
+  },
+  "Atenolol": {
+   "m": "-",
+   "tag": "β₁, hydrophilic",
+   "det": "Renally cleared, few CNS effects",
+   "tgt": "β₁ receptor",
+   "b": "Rate & force",
+   "a": "Noradrenaline",
+   "fam": "β-blockers",
+   "I": true,
+   "cats": [
+    "CVS"
+   ]
+  },
+  "Atorvastatin": {
+   "m": "-",
+   "tag": "HMG-CoA reductase inhibitor",
+   "det": "Blocks liver cholesterol synthesis → more LDL receptors → LDL falls; myopathy risk rises with CYP3A4 inhibitors such as clarithromycin",
+   "tgt": null,
+   "b": null,
+   "a": null,
+   "fam": null,
+   "I": false,
+   "cats": [
+    "CVS"
+   ]
+  },
+  "Atropine": {
+   "m": "-",
+   "tag": "Long, non-selective",
+   "det": "Eye 1–2 weeks; IV for bradycardia (M₂) and organophosphate poisoning",
+   "tgt": "Muscarinic receptor",
+   "b": "Parasympathetic effect",
+   "a": "Acetylcholine",
+   "fam": "Muscarinic receptors",
+   "I": true,
+   "cats": [
+    "EYE",
+    "EM"
+   ]
+  },
+  "Azithromycin": {
+   "m": "-",
+   "tag": "50S, long t½",
+   "det": "3–5 days is enough; little CYP3A4 effect",
+   "tgt": "Bacterial 70S ribosome",
+   "b": "Protein",
+   "a": "mRNA",
+   "fam": "Ribosome blockers",
+   "I": true,
+   "cats": [
+    "INF"
+   ]
+  },
+  "Beclomethasone": {
+   "m": "+",
+   "tag": "Lung-activated prodrug",
+   "det": "Esterases in the lung convert it to BMP",
+   "tgt": "Airway GR",
+   "b": "Less airway inflammation",
+   "a": "Inhaled steroid",
+   "fam": "Glucocorticoids — inhaled & nasal",
+   "I": true,
+   "cats": [
+    "RESP",
+    "STEROID"
+   ]
+  },
+  "Benzoyl peroxide": {
+   "m": "-",
+   "tag": "Oxidizing antibacterial",
+   "det": "Kills C. acnes without building resistance and is mildly comedolytic; bleaches fabric and hair; irritation",
+   "tgt": null,
+   "b": null,
+   "a": null,
+   "fam": null,
+   "I": false,
+   "cats": [
+    "DERM"
+   ]
+  },
+  "Betamethasone": {
+   "m": "+",
+   "tag": "~25×, long, no MC",
+   "det": "Like dexamethasone; fetal lung maturation",
+   "tgt": "Glucocorticoid receptor",
+   "b": "Inflammation genes off",
+   "a": "Steroid",
+   "fam": "Glucocorticoids — systemic",
+   "I": true,
+   "cats": [
+    "STEROID"
+   ]
+  },
+  "Betamethasone valerate": {
+   "m": "+",
+   "tag": "Potent",
+   "det": "Thick psoriasis and eczema",
+   "tgt": "Skin / eye GR",
+   "b": "Calmer skin",
+   "a": "Topical steroid",
+   "fam": "Glucocorticoids — skin & eye",
+   "I": true,
+   "cats": [
+    "STEROID",
+    "DERM"
+   ]
+  },
+  "Bimatoprost": {
+   "m": "+",
+   "tag": "Prostamide",
+   "det": "Biggest IOP drop, most redness",
+   "tgt": "EP / FP receptor",
+   "b": "Organ-specific effect",
+   "a": "PG analog",
+   "fam": "Prostaglandin analogs",
+   "I": true,
+   "cats": [
+    "EYE"
+   ]
+  },
+  "Bisacodyl": {
+   "m": "r",
+   "tag": "Stimulant (nerves)",
+   "det": "Enteric-coated — not with milk or antacids; suppository works in 15–60 min",
+   "tgt": "",
+   "b": "Bowel movement",
+   "a": "",
+   "fam": "Laxatives",
+   "I": true,
+   "cats": [
+    "GI"
+   ]
+  },
+  "Bisoprolol": {
+   "m": "-",
+   "tag": "Most β₁-selective",
+   "det": "Once daily; HF",
+   "tgt": "β₁ receptor",
+   "b": "Rate & force",
+   "a": "Noradrenaline",
+   "fam": "β-blockers",
+   "I": true,
+   "cats": [
+    "CVS"
+   ]
+  },
+  "Brimonidine": {
+   "m": "+",
+   "tag": "Long-term use",
+   "det": "Also ↑uveoscleral outflow; avoid under 2 years (CNS and breathing depression)",
+   "tgt": "α₂ receptor",
+   "b": "Less aqueous humour",
+   "a": "Agonist",
+   "fam": "α₂-agonist eye drops",
+   "I": true,
+   "cats": [
+    "EYE"
+   ]
+  },
+  "Brinzolamide": {
+   "m": "-",
+   "tag": "Suspension drop",
+   "det": "Less stinging, brief blurred vision",
+   "tgt": "Carbonic anhydrase",
+   "b": "HCO₃⁻",
+   "a": "CO₂ + H₂O",
+   "fam": "Carbonic anhydrase inhibitors",
+   "I": true,
+   "cats": [
+    "EYE"
+   ]
+  },
+  "Brivaracetam": {
+   "m": "-",
+   "tag": "15–30× affinity",
+   "det": "Fewer mood effects; CYP2C19",
+   "tgt": "SV2A",
+   "b": "Transmitter burst",
+   "a": "Vesicle",
+   "fam": "SV2A ligands",
+   "I": true,
+   "cats": [
+    "NEURO"
+   ]
+  },
+  "Bromocriptine": {
+   "m": "+",
+   "tag": "Short-acting ergot",
+   "det": "Daily, more nausea and hypotension; lots of pregnancy data",
+   "tgt": "Pituitary D₂",
+   "b": "Prolactin brake on",
+   "a": "Agonist",
+   "fam": "Dopamine D₂ agonists",
+   "I": true,
+   "cats": [
+    "REPRO"
+   ]
+  },
+  "Budesonide": {
+   "m": "+",
+   "tag": "High first-pass",
+   "det": "Acts locally in the gut (Crohn's) with little systemic effect",
+   "tgt": "Glucocorticoid receptor",
+   "b": "Inflammation genes off",
+   "a": "Steroid",
+   "fam": "Glucocorticoids — systemic",
+   "I": true,
+   "cats": [
+    "RESP",
+    "STEROID"
+   ]
+  },
+  "Budesonide/Formoterol": {
+   "m": "+",
+   "tag": "ICS + fast LABA",
+   "det": "Controller and reliever in one inhaler (SMART)",
+   "tgt": "Airway GR",
+   "b": "Less airway inflammation",
+   "a": "Inhaled steroid",
+   "fam": "Glucocorticoids — inhaled & nasal",
+   "I": true,
+   "cats": [
+    "RESP"
+   ]
+  },
+  "Bupropion": {
+   "m": "-",
+   "tag": "NDRI",
+   "det": "No serotonin → no sexual ADRs; smoking cessation; lowers the seizure threshold",
+   "tgt": "Reuptake transporters",
+   "b": "Reuptake",
+   "a": "5-HT / NE",
+   "fam": "Antidepressants",
+   "I": true,
+   "cats": [
+    "PSY"
+   ]
+  },
+  "Cabergoline": {
+   "m": "+",
+   "tag": "Long-acting",
+   "det": "Once–twice weekly, less nausea; first-line for prolactinoma; valve fibrosis at high doses",
+   "tgt": "Pituitary D₂",
+   "b": "Prolactin brake on",
+   "a": "Agonist",
+   "fam": "Dopamine D₂ agonists",
+   "I": true,
+   "cats": [
+    "END"
+   ]
+  },
+  "Calcipotriol": {
+   "m": "+",
+   "tag": "Topical, already active",
+   "det": "Little effect on blood calcium; psoriasis",
+   "tgt": "Vitamin D receptor",
+   "b": "Ca²⁺ absorbed · skin calmer",
+   "a": "Vitamin D",
+   "fam": "Vitamin D receptor",
+   "I": true,
+   "cats": [
+    "DERM"
+   ]
+  },
+  "Calcipotriol-betamethasone": {
+   "m": "+",
+   "tag": "Vitamin D + steroid",
+   "det": "Combination for psoriasis",
+   "tgt": "Skin / eye GR",
+   "b": "Calmer skin",
+   "a": "Topical steroid",
+   "fam": "Glucocorticoids — skin & eye",
+   "I": true,
+   "cats": [
+    "DERM"
+   ]
+  },
+  "Calcium carbonate": {
+   "m": "r",
+   "tag": "Ca 40%",
+   "det": "Needs acid — take with food; constipation",
+   "tgt": "",
+   "b": "Bone & calcium",
+   "a": "",
+   "fam": "Calcium & bone",
+   "I": true,
+   "cats": [
+    "NUT"
+   ]
+  },
+  "Calcium citrate": {
+   "m": "r",
+   "tag": "Ca 21%",
+   "det": "No acid needed → PPI users, stone formers",
+   "tgt": "",
+   "b": "Bone & calcium",
+   "a": "",
+   "fam": "Calcium & bone",
+   "I": true,
+   "cats": [
+    "NUT"
+   ]
+  },
+  "Calcium gluconate": {
+   "m": "r",
+   "tag": "Membrane stabilizer",
+   "det": "Doesn't lower K⁺; raises the cardiac threshold within minutes — give first if the ECG changes",
+   "tgt": "",
+   "b": "Heart protected",
+   "a": "",
+   "fam": "Hyperkalemia rescue",
+   "I": true,
+   "cats": [
+    "EM"
+   ]
+  },
+  "Canagliflozin": {
+   "m": "-",
+   "tag": "Some SGLT1 too",
+   "det": "Past amputation and fracture signal",
+   "tgt": "SGLT2",
+   "b": "Glucose reabsorbed",
+   "a": "Glucose + Na⁺",
+   "fam": "SGLT2 inhibitors",
+   "I": true,
+   "cats": [
+    "END"
+   ]
+  },
+  "Capecitabine": {
+   "m": "-",
+   "tag": "Oral 5-FU prodrug",
+   "det": "Activated preferentially in tumour; hand-foot syndrome",
+   "tgt": "Nucleotide enzymes",
+   "b": "DNA building blocks",
+   "a": "Folate & precursors",
+   "fam": "Nucleotide-synthesis blockers",
+   "I": true,
+   "cats": [
+    "ONC"
+   ]
+  },
+  "Carbamazepine": {
+   "m": "-",
+   "tag": "Strong inducer",
+   "det": "Induces itself and others; HLA-B*1502 → SJS (screen Thai patients); low Na⁺; trigeminal neuralgia",
+   "tgt": "Voltage-gated Na⁺ channel",
+   "b": "Repetitive firing",
+   "a": "Na⁺",
+   "fam": "Na⁺ channel blockers",
+   "I": true,
+   "cats": [
+    "NEURO"
+   ]
+  },
+  "Carbimazole": {
+   "m": "-",
+   "tag": "Prodrug",
+   "det": "Converted to methimazole (10 mg ≈ 6 mg methimazole)",
+   "tgt": "Thyroid peroxidase",
+   "b": "T4 / T3",
+   "a": "Iodide + tyrosine",
+   "fam": "Thionamides",
+   "I": true,
+   "cats": [
+    "END"
+   ]
+  },
+  "Carbocisteine": {
+   "m": "r",
+   "tag": "Mucoregulator",
+   "det": "Rebalances mucin types inside goblet cells",
+   "tgt": "",
+   "b": "Cough & sputum controlled",
+   "a": "",
+   "fam": "Cough & mucus",
+   "I": true,
+   "cats": [
+    "RESP"
+   ]
+  },
+  "Carboplatin": {
+   "m": "-",
+   "tag": "Marrow",
+   "det": "Less renal/ear toxicity; thrombocytopenia; AUC (Calvert) dosing",
+   "tgt": "Cross-link",
+   "b": "Unwinding & copying",
+   "a": "DNA strands",
+   "fam": "DNA cross-linkers",
+   "I": true,
+   "cats": [
+    "ONC"
+   ]
+  },
+  "Carboprost": {
+   "m": "+",
+   "tag": "PGF₂α, IM",
+   "det": "Postpartum hemorrhage; avoid in asthma",
+   "tgt": "EP / FP receptor",
+   "b": "Organ-specific effect",
+   "a": "PG analog",
+   "fam": "Prostaglandin analogs",
+   "I": true,
+   "cats": [
+    "REPRO"
+   ]
+  },
+  "Carvedilol": {
+   "m": "-",
+   "tag": "β + α₁",
+   "det": "Also vasodilates; HF; take with food, orthostasis",
+   "tgt": "β₁ receptor",
+   "b": "Rate & force",
+   "a": "Noradrenaline",
+   "fam": "β-blockers",
+   "I": true,
+   "cats": [
+    "CVS"
+   ]
+  },
+  "Cefepime": {
+   "m": "-",
+   "tag": "4th gen",
+   "det": "Pseudomonas; neurotoxic if it accumulates in CKD",
+   "tgt": "PBP (transpeptidase)",
+   "b": "Cross-linked wall",
+   "a": "Peptidoglycan",
+   "fam": "β-lactams",
+   "I": true,
+   "cats": [
+    "INF"
+   ]
+  },
+  "Ceftriaxone": {
+   "m": "-",
+   "tag": "3rd gen, once daily",
+   "det": "Meningitis, gonorrhea; Ca²⁺ precipitates in neonates, biliary sludge",
+   "tgt": "PBP (transpeptidase)",
+   "b": "Cross-linked wall",
+   "a": "Peptidoglycan",
+   "fam": "β-lactams",
+   "I": true,
+   "cats": [
+    "INF"
+   ]
+  },
+  "Celecoxib": {
+   "m": "-",
+   "tag": "COX-2 selective",
+   "det": "Kinder to the stomach but ↑thrombosis; sulfonamide group (sulfa allergy caution)",
+   "tgt": "COX-1 / COX-2",
+   "b": "Prostaglandins",
+   "a": "Arachidonic acid",
+   "fam": "COX inhibitors",
+   "I": true,
+   "cats": [
+    "MSK"
+   ]
+  },
+  "Cephalexin": {
+   "m": "-",
+   "tag": "1st-gen cephalosporin",
+   "det": "Gram-positive skin infections; oral",
+   "tgt": "PBP (transpeptidase)",
+   "b": "Cross-linked wall",
+   "a": "Peptidoglycan",
+   "fam": "β-lactams",
+   "I": true,
+   "cats": [
+    "INF"
+   ]
+  },
+  "Chlorthalidone": {
+   "m": "r",
+   "tag": "DCT, long-acting",
+   "det": "t½ 40–60 h; better BP control than HCTZ",
+   "tgt": "",
+   "b": "Na⁺ + water out",
+   "a": "",
+   "fam": "Diuretics along the nephron",
+   "I": true,
+   "cats": [
+    "CVS"
+   ]
+  },
+  "Ciclesonide": {
+   "m": "+",
+   "tag": "Soft prodrug",
+   "det": "Activated in the lung → less oral thrush; once daily",
+   "tgt": "Airway GR",
+   "b": "Less airway inflammation",
+   "a": "Inhaled steroid",
+   "fam": "Glucocorticoids — inhaled & nasal",
+   "I": true,
+   "cats": [
+    "STEROID"
+   ]
+  },
+  "Cinacalcet": {
+   "m": "r",
+   "tag": "Lower PTH",
+   "det": "Sensitizes the CaSR (secondary HPT in CKD); hypocalcemia",
+   "tgt": "",
+   "b": "Bone & calcium",
+   "a": "",
+   "fam": "Calcium & bone",
+   "I": true,
+   "cats": [
+    "END"
+   ]
+  },
+  "Ciprofloxacin": {
+   "m": "-",
+   "tag": "Bacterial gyrase",
+   "det": "Best for Gram-negatives and Pseudomonas; CYP1A2 inhibitor",
+   "tgt": "Topoisomerase",
+   "b": "Re-joined DNA",
+   "a": "Supercoiled DNA",
+   "fam": "Topoisomerase poisons",
+   "I": true,
+   "cats": [
+    "INF"
+   ]
+  },
+  "Cisplatin": {
+   "m": "-",
+   "tag": "Kidney · ear · emesis",
+   "det": "Hydration + Mg; the most emetogenic",
+   "tgt": "Cross-link",
+   "b": "Unwinding & copying",
+   "a": "DNA strands",
+   "fam": "DNA cross-linkers",
+   "I": true,
+   "cats": [
+    "ONC"
+   ]
+  },
+  "Clarithromycin": {
+   "m": "-",
+   "tag": "50S, CYP3A4 blocker",
+   "det": "Colchicine and statin toxicity; H. pylori",
+   "tgt": "Bacterial 70S ribosome",
+   "b": "Protein",
+   "a": "mRNA",
+   "fam": "Ribosome blockers",
+   "I": true,
+   "cats": [
+    "INF"
+   ]
+  },
+  "Clindamycin": {
+   "m": "-",
+   "tag": "50S, anaerobes",
+   "det": "Cuts toxin production; highest C. diff risk; topical with BPO for acne",
+   "tgt": "Bacterial 70S ribosome",
+   "b": "Protein",
+   "a": "mRNA",
+   "fam": "Ribosome blockers",
+   "I": true,
+   "cats": [
+    "INF"
+   ]
+  },
+  "Clindamycin topical": {
+   "m": "-",
+   "tag": "50S, anaerobes",
+   "det": "Cuts toxin production; highest C. diff risk; topical with BPO for acne",
+   "tgt": "Bacterial 70S ribosome",
+   "b": "Protein",
+   "a": "mRNA",
+   "fam": "Ribosome blockers",
+   "I": true,
+   "cats": [
+    "DERM"
+   ]
+  },
+  "Clobetasol propionate": {
+   "m": "+",
+   "tag": "Super-potent (class I)",
+   "det": "Max 2 weeks; never on the face",
+   "tgt": "Skin / eye GR",
+   "b": "Calmer skin",
+   "a": "Topical steroid",
+   "fam": "Glucocorticoids — skin & eye",
+   "I": true,
+   "cats": [
+    "STEROID",
+    "DERM"
+   ]
+  },
+  "Clomiphene": {
+   "m": "r",
+   "tag": "ER block (hypothalamus)",
+   "det": "Brain senses low estrogen → ↑GnRH/FSH; thick mucus, thin endometrium",
+   "tgt": "",
+   "b": "FSH ↑ → ovulation",
+   "a": "",
+   "fam": "Ovulation induction",
+   "I": true,
+   "cats": [
+    "REPRO"
+   ]
+  },
+  "Cloxacillin": {
+   "m": "-",
+   "tag": "Penicillinase-resistant",
+   "det": "MSSA",
+   "tgt": "PBP (transpeptidase)",
+   "b": "Cross-linked wall",
+   "a": "Peptidoglycan",
+   "fam": "β-lactams",
+   "I": true,
+   "cats": [
+    "INF"
+   ]
+  },
+  "Codeine": {
+   "m": "+",
+   "tag": "CYP2D6 prodrug",
+   "det": "Becomes morphine; ultra-rapid metabolizers at risk; not under 12",
+   "tgt": "μ-opioid receptor",
+   "b": "Pain ↓ · cough ↓ · gut slows",
+   "a": "Opioid",
+   "fam": "Opioid system",
+   "I": true,
+   "cats": [
+    "RESP"
+   ]
+  },
+  "Colchicine": {
+   "m": "-",
+   "tag": "Stops assembly",
+   "det": "In neutrophils → they can't migrate (gout); narrow TI, diarrhea is the first sign",
+   "tgt": "Microtubule",
+   "b": "Dynamic spindle",
+   "a": "Tubulin",
+   "fam": "Microtubule poisons",
+   "I": true,
+   "cats": [
+    "MSK"
+   ]
+  },
+  "Combined OC": {
+   "m": "+",
+   "tag": "ER + PR",
+   "det": "Enzyme inducers (rifampicin, carbamazepine) cause failure",
+   "tgt": "ER / PR",
+   "b": "No LH surge",
+   "a": "Estrogen / progestin",
+   "fam": "Sex-steroid receptors",
+   "I": true,
+   "cats": [
+    "REPRO"
+   ]
+  },
+  "CoQ10": {
+   "m": "r",
+   "tag": "Electron transport",
+   "det": "Statins reduce its synthesis",
+   "tgt": "",
+   "b": "Metabolism runs",
+   "a": "",
+   "fam": "Vitamin cofactors",
+   "I": true,
+   "cats": [
+    "NUT"
+   ]
+  },
+  "Cyclopentolate": {
+   "m": "-",
+   "tag": "24 h cycloplegia",
+   "det": "Refraction in children; CNS effects possible",
+   "tgt": "Muscarinic receptor",
+   "b": "Parasympathetic effect",
+   "a": "Acetylcholine",
+   "fam": "Muscarinic receptors",
+   "I": true,
+   "cats": [
+    "EYE"
+   ]
+  },
+  "Cyclophosphamide": {
+   "m": "-",
+   "tag": "CYP-activated prodrug",
+   "det": "Acrolein → hemorrhagic cystitis (mesna + fluids)",
+   "tgt": "Cross-link",
+   "b": "Unwinding & copying",
+   "a": "DNA strands",
+   "fam": "DNA cross-linkers",
+   "I": true,
+   "cats": [
+    "ONC"
+   ]
+  },
+  "Dapagliflozin": {
+   "m": "-",
+   "tag": "HF/CKD even without DM",
+   "det": "DAPA-HF, DAPA-CKD",
+   "tgt": "SGLT2",
+   "b": "Glucose reabsorbed",
+   "a": "Glucose + Na⁺",
+   "fam": "SGLT2 inhibitors",
+   "I": true,
+   "cats": [
+    "END"
+   ]
+  },
+  "Daunorubicin": {
+   "m": "-",
+   "tag": "Leukemia anthracycline",
+   "det": "Mainly AML",
+   "tgt": "Topoisomerase",
+   "b": "Re-joined DNA",
+   "a": "Supercoiled DNA",
+   "fam": "Topoisomerase poisons",
+   "I": true,
+   "cats": [
+    "ONC"
+   ]
+  },
+  "Deflazacort": {
+   "m": "+",
+   "tag": "Oxazoline prodrug",
+   "det": "6 mg ≈ 5 mg prednisolone; claimed bone/glucose sparing; DMD",
+   "tgt": "Glucocorticoid receptor",
+   "b": "Inflammation genes off",
+   "a": "Steroid",
+   "fam": "Glucocorticoids — systemic",
+   "I": true,
+   "cats": [
+    "STEROID"
+   ]
+  },
+  "Desmopressin": {
+   "m": "+",
+   "tag": "V₂-selective, long",
+   "det": "Central DI, enuresis, nocturia; ↑vWF/VIII; hyponatremia",
+   "tgt": "V₁ / V₂ receptor",
+   "b": "Vessel tone · water kept",
+   "a": "Vasopressin",
+   "fam": "Vasopressin receptors",
+   "I": true,
+   "cats": [
+    "REPRO",
+    "URO"
+   ]
+  },
+  "Dexamethasone": {
+   "m": "+",
+   "tag": "~25×, long, no MC",
+   "det": "Cerebral edema, fetal lung maturation, chemo antiemesis",
+   "tgt": "Glucocorticoid receptor",
+   "b": "Inflammation genes off",
+   "a": "Steroid",
+   "fam": "Glucocorticoids — systemic",
+   "I": true,
+   "cats": [
+    "STEROID"
+   ]
+  },
+  "Dextromethorphan": {
+   "m": "x",
+   "tag": "Not μ (NMDA/σ-1)",
+   "det": "Morphinan relative acting on the cough centre; serotonin syndrome with SSRIs",
+   "tgt": "μ-opioid receptor",
+   "b": "Pain ↓ · cough ↓ · gut slows",
+   "a": "Opioid",
+   "fam": "Opioid system",
+   "I": true,
+   "cats": [
+    "RESP"
+   ]
+  },
+  "Dextrose 50%": {
+   "m": "x",
+   "tag": "The opposite: rescue",
+   "det": "Treats acute hypoglycemia (in alcohol use, give thiamine before or with it)",
+   "tgt": "Insulin receptor",
+   "b": "Glucose into cells",
+   "a": "Insulin",
+   "fam": "Insulins",
+   "I": true,
+   "cats": [
+    "EM"
+   ]
+  },
+  "Diclofenac": {
+   "m": "-",
+   "tag": "COX-2 leaning",
+   "det": "Leans toward COX-2 → CV risk close to coxibs; more hepatotoxicity",
+   "tgt": "COX-1 / COX-2",
+   "b": "Prostaglandins",
+   "a": "Arachidonic acid",
+   "fam": "COX inhibitors",
+   "I": true,
+   "cats": [
+    "MSK"
+   ]
+  },
+  "Diltiazem": {
+   "m": "-",
+   "tag": "Non-DHP, heart + vessels",
+   "det": "AF rate control; moderate CYP3A4 inhibitor",
+   "tgt": "Ca²⁺ channel",
+   "b": "Contraction · release",
+   "a": "Ca²⁺",
+   "fam": "Ca²⁺ channel modulators",
+   "I": true,
+   "cats": [
+    "CVS"
+   ]
+  },
+  "Docetaxel": {
+   "m": "-",
+   "tag": "Stops disassembly",
+   "det": "Fluid retention (dexamethasone premed), neutropenia, nail changes",
+   "tgt": "Microtubule",
+   "b": "Dynamic spindle",
+   "a": "Tubulin",
+   "fam": "Microtubule poisons",
+   "I": true,
+   "cats": [
+    "ONC"
+   ]
+  },
+  "Domperidone": {
+   "m": "-",
+   "tag": "Peripheral only",
+   "det": "Doesn't cross the BBB → no EPS, but QT (watch CYP3A4 inhibitors)",
+   "tgt": "D₂ receptor",
+   "b": "D₂ signal",
+   "a": "Dopamine",
+   "fam": "Dopamine D₂ antagonists",
+   "I": true,
+   "cats": [
+    "GI"
+   ]
+  },
+  "Donepezil": {
+   "m": "+",
+   "tag": "Indirect (AChE block)",
+   "det": "More ACh in the brain in Alzheimer's; bradycardia, vivid dreams",
+   "tgt": "Muscarinic receptor",
+   "b": "Parasympathetic effect",
+   "a": "Acetylcholine",
+   "fam": "Muscarinic receptors",
+   "I": true,
+   "cats": [
+    "NEURO"
+   ]
+  },
+  "Dopamine": {
+   "m": "r",
+   "tag": "Dose-dependent",
+   "det": "Low D₁ → mid β₁ → high α₁; more arrhythmia than norepinephrine",
+   "tgt": "",
+   "b": "Blood pressure ↑",
+   "a": "",
+   "fam": "Vasopressors & adrenergic agonists",
+   "I": true,
+   "cats": [
+    "EM"
+   ]
+  },
+  "Dorzolamide": {
+   "m": "-",
+   "tag": "Solution drop",
+   "det": "Stings; bitter taste",
+   "tgt": "Carbonic anhydrase",
+   "b": "HCO₃⁻",
+   "a": "CO₂ + H₂O",
+   "fam": "Carbonic anhydrase inhibitors",
+   "I": true,
+   "cats": [
+    "EYE"
+   ]
+  },
+  "Doxazosin": {
+   "m": "-",
+   "tag": "Non-selective, long",
+   "det": "BPH and hypertension",
+   "tgt": "α₁ receptor",
+   "b": "Smooth-muscle tone",
+   "a": "Noradrenaline",
+   "fam": "α₁-blockers",
+   "I": true,
+   "cats": [
+    "URO"
+   ]
+  },
+  "Doxorubicin": {
+   "m": "-",
+   "tag": "Topo II + intercalation",
+   "det": "Plus free radicals → cumulative cardiotoxicity (~450–550 mg/m²)",
+   "tgt": "Topoisomerase",
+   "b": "Re-joined DNA",
+   "a": "Supercoiled DNA",
+   "fam": "Topoisomerase poisons",
+   "I": true,
+   "cats": [
+    "ONC"
+   ]
+  },
+  "Doxycycline": {
+   "m": "-",
+   "tag": "30S, bacteriostatic",
+   "det": "Chelation, photosensitivity, esophagitis (water, sit up); not under 8",
+   "tgt": "Bacterial 70S ribosome",
+   "b": "Protein",
+   "a": "mRNA",
+   "fam": "Ribosome blockers",
+   "I": true,
+   "cats": [
+    "INF"
+   ]
+  },
+  "Drospirenone": {
+   "m": "-",
+   "tag": "Anti-MR progestin",
+   "det": "Derived from spironolactone; ↑K⁺ risk with ACEi",
+   "tgt": "Mineralocorticoid receptor",
+   "b": "Na⁺ kept, K⁺ lost",
+   "a": "Aldosterone",
+   "fam": "Mineralocorticoid receptor",
+   "I": true,
+   "cats": [
+    "REPRO"
+   ]
+  },
+  "Duloxetine": {
+   "m": "-",
+   "tag": "SNRI, balanced",
+   "det": "Neuropathic pain, fibromyalgia; avoid in liver disease / heavy drinking",
+   "tgt": "Reuptake transporters",
+   "b": "Reuptake",
+   "a": "5-HT / NE",
+   "fam": "Antidepressants",
+   "I": true,
+   "cats": [
+    "PSY",
+    "NEURO"
+   ]
+  },
+  "Dutasteride": {
+   "m": "-",
+   "tag": "Type I + II",
+   "det": "Deeper DHT drop; t½ ~5 weeks (no blood donation for 6 months)",
+   "tgt": "5α-reductase",
+   "b": "DHT",
+   "a": "Testosterone",
+   "fam": "5α-reductase inhibitors",
+   "I": true,
+   "cats": [
+    "REPRO",
+    "URO"
+   ]
+  },
+  "Empagliflozin": {
+   "m": "-",
+   "tag": "CV death ↓",
+   "det": "EMPA-REG; HF and CKD",
+   "tgt": "SGLT2",
+   "b": "Glucose reabsorbed",
+   "a": "Glucose + Na⁺",
+   "fam": "SGLT2 inhibitors",
+   "I": true,
+   "cats": [
+    "END"
+   ]
+  },
+  "Enalapril": {
+   "m": "-",
+   "tag": "Prodrug, IV form",
+   "det": "Activated to enalaprilat in the liver; enalaprilat is available IV",
+   "tgt": "ACE",
+   "b": "Angiotensin II",
+   "a": "Angiotensin I",
+   "fam": "ACE inhibitors",
+   "I": true,
+   "cats": [
+    "CVS"
+   ]
+  },
+  "Entacapone": {
+   "m": "r",
+   "tag": "COMT block",
+   "det": "Peripheral, only with levodopa; extends 'on' time; orange urine",
+   "tgt": "",
+   "b": "Brain dopamine ↑",
+   "a": "",
+   "fam": "Parkinson dopamine boosters",
+   "I": true,
+   "cats": [
+    "NEURO"
+   ]
+  },
+  "Epinephrine": {
+   "m": "+",
+   "tag": "α + β",
+   "det": "Bronchodilates and constricts vessels — first-line in anaphylaxis",
+   "tgt": "β receptor",
+   "b": "cAMP → relaxation",
+   "a": "Agonist",
+   "fam": "β-agonists",
+   "I": true,
+   "cats": [
+    "RESP",
+    "EM"
+   ]
+  },
+  "Epirubicin": {
+   "m": "-",
+   "tag": "Doxorubicin epimer",
+   "det": "Less cardiotoxic per dose → higher cumulative limit",
+   "tgt": "Topoisomerase",
+   "b": "Re-joined DNA",
+   "a": "Supercoiled DNA",
+   "fam": "Topoisomerase poisons",
+   "I": true,
+   "cats": [
+    "ONC"
+   ]
+  },
+  "Ergometrine": {
+   "m": "r",
+   "tag": "5-HT₂ & α agonist",
+   "det": "Strong uterine contraction, vasoconstriction; avoid in hypertension / pre-eclampsia",
+   "tgt": "",
+   "b": "Serotonin signal",
+   "a": "",
+   "fam": "Serotonin receptors",
+   "I": true,
+   "cats": [
+    "REPRO"
+   ]
+  },
+  "Erythromycin": {
+   "m": "-",
+   "tag": "50S + motilin",
+   "det": "Also a prokinetic; eye ointment for neonatal prophylaxis",
+   "tgt": "Bacterial 70S ribosome",
+   "b": "Protein",
+   "a": "mRNA",
+   "fam": "Ribosome blockers",
+   "I": true,
+   "cats": [
+    "GI"
+   ]
+  },
+  "Erythromycin oint.": {
+   "m": "-",
+   "tag": "50S + motilin",
+   "det": "Also a prokinetic; eye ointment for neonatal prophylaxis",
+   "tgt": "Bacterial 70S ribosome",
+   "b": "Protein",
+   "a": "mRNA",
+   "fam": "Ribosome blockers",
+   "I": true,
+   "cats": [
+    "EYE"
+   ]
+  },
+  "Erythromycin topical": {
+   "m": "-",
+   "tag": "50S + motilin",
+   "det": "Also a prokinetic; eye ointment for neonatal prophylaxis",
+   "tgt": "Bacterial 70S ribosome",
+   "b": "Protein",
+   "a": "mRNA",
+   "fam": "Ribosome blockers",
+   "I": true,
+   "cats": [
+    "DERM"
+   ]
+  },
+  "Escitalopram": {
+   "m": "-",
+   "tag": "SSRI, cleanest",
+   "det": "Few interactions; dose-related QT",
+   "tgt": "Reuptake transporters",
+   "b": "Reuptake",
+   "a": "5-HT / NE",
+   "fam": "Antidepressants",
+   "I": true,
+   "cats": [
+    "PSY"
+   ]
+  },
+  "Esomeprazole": {
+   "m": "-",
+   "tag": "S-isomer",
+   "det": "Slower clearance → higher exposure at the same dose",
+   "tgt": "H⁺/K⁺-ATPase",
+   "b": "Gastric acid",
+   "a": "K⁺ in",
+   "fam": "Proton pump inhibitors",
+   "I": true,
+   "cats": [
+    "GI"
+   ]
+  },
+  "Ethanol": {
+   "m": "-",
+   "tag": "Competing substrate",
+   "det": "Cheap, but needs level monitoring; sedation, hypoglycemia",
+   "tgt": "Alcohol dehydrogenase",
+   "b": "Toxic acids",
+   "a": "Methanol / EG",
+   "fam": "Alcohol dehydrogenase blockers",
+   "I": true,
+   "cats": [
+    "EM"
+   ]
+  },
+  "Ethinylestradiol": {
+   "m": "+",
+   "tag": "ER agonist",
+   "det": "Resists liver breakdown; main risk VTE",
+   "tgt": "ER / PR",
+   "b": "No LH surge",
+   "a": "Estrogen / progestin",
+   "fam": "Sex-steroid receptors",
+   "I": true,
+   "cats": [
+    "REPRO"
+   ]
+  },
+  "Etoposide": {
+   "m": "-",
+   "tag": "Human topo II",
+   "det": "Hypotension if infused fast; secondary AML",
+   "tgt": "Topoisomerase",
+   "b": "Re-joined DNA",
+   "a": "Supercoiled DNA",
+   "fam": "Topoisomerase poisons",
+   "I": true,
+   "cats": [
+    "ONC"
+   ]
+  },
+  "Etoricoxib": {
+   "m": "-",
+   "tag": "Highly COX-2 selective",
+   "det": "More selective than celecoxib → raises blood pressure more",
+   "tgt": "COX-1 / COX-2",
+   "b": "Prostaglandins",
+   "a": "Arachidonic acid",
+   "fam": "COX inhibitors",
+   "I": true,
+   "cats": [
+    "MSK"
+   ]
+  },
+  "Famotidine": {
+   "m": "-",
+   "tag": "H₂ receptor",
+   "det": "Blocks only histamine-driven acid; weaker; no CYP inhibition; renal dosing",
+   "tgt": "",
+   "b": "Ulcer heals",
+   "a": "",
+   "fam": "Acid & ulcer control",
+   "I": true,
+   "cats": [
+    "GI"
+   ]
+  },
+  "Febuxostat": {
+   "m": "-",
+   "tag": "Non-purine",
+   "det": "Little renal adjustment needed; boxed warning for cardiovascular death",
+   "tgt": "Xanthine oxidase",
+   "b": "Uric acid",
+   "a": "Hypoxanthine",
+   "fam": "Xanthine oxidase inhibitors",
+   "I": true,
+   "cats": [
+    "MSK"
+   ]
+  },
+  "Ferrous fumarate": {
+   "m": "+",
+   "tag": "Fe 33%",
+   "det": "More iron per tablet",
+   "tgt": "Gut absorption",
+   "b": "Body store",
+   "a": "Salt tablet",
+   "fam": "Mineral salts",
+   "I": true,
+   "cats": [
+    "NUT"
+   ]
+  },
+  "Ferrous sulfate": {
+   "m": "+",
+   "tag": "Fe 20%",
+   "det": "Cheap, GI upset; empty stomach with vitamin C",
+   "tgt": "Gut absorption",
+   "b": "Body store",
+   "a": "Salt tablet",
+   "fam": "Mineral salts",
+   "I": true,
+   "cats": [
+    "NUT"
+   ]
+  },
+  "Fesoterodine": {
+   "m": "-",
+   "tag": "Esterase prodrug",
+   "det": "Same 5-HMT, without needing CYP2D6",
+   "tgt": "Muscarinic receptor",
+   "b": "Parasympathetic effect",
+   "a": "Acetylcholine",
+   "fam": "Muscarinic receptors",
+   "I": true,
+   "cats": [
+    "URO"
+   ]
+  },
+  "Finasteride": {
+   "m": "-",
+   "tag": "Type II only",
+   "det": "t½ ~6–8 h; 1 mg for hair loss, 5 mg for BPH",
+   "tgt": "5α-reductase",
+   "b": "DHT",
+   "a": "Testosterone",
+   "fam": "5α-reductase inhibitors",
+   "I": true,
+   "cats": [
+    "REPRO",
+    "URO"
+   ]
+  },
+  "Fluconazole": {
+   "m": "-",
+   "tag": "Triazole, systemic",
+   "det": "Oral/IV, good CSF entry; inhibits CYP2C9/3A4 (warfarin, statins)",
+   "tgt": "Fungal sterol enzymes",
+   "b": "Ergosterol",
+   "a": "Squalene / lanosterol",
+   "fam": "Ergosterol-synthesis antifungals",
+   "I": true,
+   "cats": [
+    "INF"
+   ]
+  },
+  "Fludrocortisone": {
+   "m": "+",
+   "tag": "Strong agonist",
+   "det": "Salt and water retention; Addison's, orthostatic hypotension",
+   "tgt": "Mineralocorticoid receptor",
+   "b": "Na⁺ kept, K⁺ lost",
+   "a": "Aldosterone",
+   "fam": "Mineralocorticoid receptor",
+   "I": true,
+   "cats": [
+    "STEROID"
+   ]
+  },
+  "Flumazenil": {
+   "m": "-",
+   "tag": "Antagonist",
+   "det": "Reverses BZDs; can trigger seizures in chronic users or TCA overdose",
+   "tgt": "GABA-A (BZD site)",
+   "b": "Neuron calmed",
+   "a": "Cl⁻",
+   "fam": "GABA-A benzodiazepine site",
+   "I": true,
+   "cats": [
+    "EM"
+   ]
+  },
+  "Fluoroquinolone drops": {
+   "m": "-",
+   "tag": "FQ eye drop",
+   "det": "Keratitis and conjunctivitis",
+   "tgt": "Topoisomerase",
+   "b": "Re-joined DNA",
+   "a": "Supercoiled DNA",
+   "fam": "Topoisomerase poisons",
+   "I": true,
+   "cats": [
+    "EYE"
+   ]
+  },
+  "Fluoxetine": {
+   "m": "-",
+   "tag": "SSRI, longest t½",
+   "det": "Norfluoxetine lasts 1–2 weeks → little withdrawal; activating; strong CYP2D6 inhibitor",
+   "tgt": "Reuptake transporters",
+   "b": "Reuptake",
+   "a": "5-HT / NE",
+   "fam": "Antidepressants",
+   "I": true,
+   "cats": [
+    "PSY"
+   ]
+  },
+  "Fluticasone": {
+   "m": "+",
+   "tag": "~100% first-pass",
+   "det": "Potent; with ritonavir (CYP3A4 block) → Cushing's",
+   "tgt": "Airway GR",
+   "b": "Less airway inflammation",
+   "a": "Inhaled steroid",
+   "fam": "Glucocorticoids — inhaled & nasal",
+   "I": true,
+   "cats": [
+    "RESP"
+   ]
+  },
+  "Fluticasone propionate": {
+   "m": "+",
+   "tag": "~100% first-pass",
+   "det": "Potent; with ritonavir (CYP3A4 block) → Cushing's",
+   "tgt": "Airway GR",
+   "b": "Less airway inflammation",
+   "a": "Inhaled steroid",
+   "fam": "Glucocorticoids — inhaled & nasal",
+   "I": true,
+   "cats": [
+    "STEROID"
+   ]
+  },
+  "Fluvoxamine": {
+   "m": "-",
+   "tag": "SSRI, CYP1A2 block",
+   "det": "OCD; raises theophylline and clozapine",
+   "tgt": "Reuptake transporters",
+   "b": "Reuptake",
+   "a": "5-HT / NE",
+   "fam": "Antidepressants",
+   "I": true,
+   "cats": [
+    "PSY"
+   ]
+  },
+  "Folic acid": {
+   "m": "r",
+   "tag": "DNA synthesis",
+   "det": "Megaloblastic without neuro signs; folate alone masks B12 deficiency",
+   "tgt": "",
+   "b": "Metabolism runs",
+   "a": "",
+   "fam": "Vitamin cofactors",
+   "I": true,
+   "cats": [
+    "NUT"
+   ]
+  },
+  "Follitropin alfa": {
+   "m": "r",
+   "tag": "Direct FSH",
+   "det": "Recombinant FSH stimulates the follicles",
+   "tgt": "",
+   "b": "FSH ↑ → ovulation",
+   "a": "",
+   "fam": "Ovulation induction",
+   "I": true,
+   "cats": [
+    "REPRO"
+   ]
+  },
+  "Fomepizole": {
+   "m": "-",
+   "tag": "Direct inhibitor",
+   "det": "Predictable dosing, no intoxication; expensive",
+   "tgt": "Alcohol dehydrogenase",
+   "b": "Toxic acids",
+   "a": "Methanol / EG",
+   "fam": "Alcohol dehydrogenase blockers",
+   "I": true,
+   "cats": [
+    "EM"
+   ]
+  },
+  "Formoterol": {
+   "m": "+",
+   "tag": "LABA, fast onset",
+   "det": "Onset 1–3 min like a SABA → reliever in SMART",
+   "tgt": "β receptor",
+   "b": "cAMP → relaxation",
+   "a": "Agonist",
+   "fam": "β-agonists",
+   "I": true,
+   "cats": [
+    "RESP"
+   ]
+  },
+  "Furosemide": {
+   "m": "r",
+   "tag": "Loop (NKCC2)",
+   "det": "Strongest; low K⁺, Ca²⁺ lost, ototoxic if pushed fast",
+   "tgt": "",
+   "b": "Na⁺ + water out",
+   "a": "",
+   "fam": "Diuretics along the nephron",
+   "I": true,
+   "cats": [
+    "CVS"
+   ]
+  },
+  "Gabapentin": {
+   "m": "-",
+   "tag": "α₂δ subunit",
+   "det": "Doesn't plug the pore — less transmitter release; saturable absorption, three times daily",
+   "tgt": "Ca²⁺ channel",
+   "b": "Contraction · release",
+   "a": "Ca²⁺",
+   "fam": "Ca²⁺ channel modulators",
+   "I": true,
+   "cats": [
+    "NEURO"
+   ]
+  },
+  "Gemcitabine": {
+   "m": "-",
+   "tag": "Deoxycytidine analog",
+   "det": "Inhibits ribonucleotide reductase and is built into DNA",
+   "tgt": "Nucleotide enzymes",
+   "b": "DNA building blocks",
+   "a": "Folate & precursors",
+   "fam": "Nucleotide-synthesis blockers",
+   "I": true,
+   "cats": [
+    "ONC"
+   ]
+  },
+  "Gentamicin": {
+   "m": "-",
+   "tag": "30S, bactericidal",
+   "det": "Concentration-dependent (once daily); nephro- and ototoxic; synergy with β-lactams",
+   "tgt": "Bacterial 70S ribosome",
+   "b": "Protein",
+   "a": "mRNA",
+   "fam": "Ribosome blockers",
+   "I": true,
+   "cats": [
+    "INF"
+   ]
+  },
+  "Gliclazide": {
+   "m": "-",
+   "tag": "2nd gen",
+   "det": "Lower hypoglycemia risk; elderly or mild CKD",
+   "tgt": "K-ATP channel (SUR1)",
+   "b": "K⁺ out (β-cell at rest)",
+   "a": "K⁺",
+   "fam": "Sulfonylureas",
+   "I": true,
+   "cats": [
+    "END"
+   ]
+  },
+  "Glimepiride": {
+   "m": "-",
+   "tag": "3rd gen",
+   "det": "Once daily, potent",
+   "tgt": "K-ATP channel (SUR1)",
+   "b": "K⁺ out (β-cell at rest)",
+   "a": "K⁺",
+   "fam": "Sulfonylureas",
+   "I": true,
+   "cats": [
+    "END"
+   ]
+  },
+  "Haloperidol": {
+   "m": "-",
+   "tag": "Tight D₂, 1st gen",
+   "det": "High EPS; QT risk when given IV",
+   "tgt": "D₂ receptor",
+   "b": "D₂ signal",
+   "a": "Dopamine",
+   "fam": "Dopamine D₂ antagonists",
+   "I": true,
+   "cats": [
+    "PSY"
+   ]
+  },
+  "hCG": {
+   "m": "r",
+   "tag": "LH-like trigger",
+   "det": "Mimics the LH surge to release the egg",
+   "tgt": "",
+   "b": "FSH ↑ → ovulation",
+   "a": "",
+   "fam": "Ovulation induction",
+   "I": true,
+   "cats": [
+    "REPRO"
+   ]
+  },
+  "Hydrochlorothiazide": {
+   "m": "r",
+   "tag": "DCT (NCC)",
+   "det": "Low K⁺/Na⁺, Ca²⁺ retained, ↑urate, ↑glucose",
+   "tgt": "",
+   "b": "Na⁺ + water out",
+   "a": "",
+   "fam": "Diuretics along the nephron",
+   "I": true,
+   "cats": [
+    "CVS"
+   ]
+  },
+  "Hydrocortisone": {
+   "m": "+",
+   "tag": "Physiologic, GC = MC",
+   "det": "True cortisol, GC:MC 1:1, short; Addison's, stress dosing, adrenal crisis",
+   "tgt": "Glucocorticoid receptor",
+   "b": "Inflammation genes off",
+   "a": "Steroid",
+   "fam": "Glucocorticoids — systemic",
+   "I": true,
+   "cats": [
+    "STEROID",
+    "EM"
+   ]
+  },
+  "Hydrocortisone cream": {
+   "m": "+",
+   "tag": "Mild (class VII)",
+   "det": "Safe on the face and in children",
+   "tgt": "Skin / eye GR",
+   "b": "Calmer skin",
+   "a": "Topical steroid",
+   "fam": "Glucocorticoids — skin & eye",
+   "I": true,
+   "cats": [
+    "STEROID",
+    "DERM"
+   ]
+  },
+  "Hydroxychloroquine": {
+   "m": "-",
+   "tag": "Antimalarial DMARD",
+   "det": "Raises lysosomal pH and dampens TLR signalling → mild immunomodulation in SLE and RA; yearly eye screening for retinopathy",
+   "tgt": null,
+   "b": null,
+   "a": null,
+   "fam": null,
+   "I": false,
+   "cats": [
+    "MSK"
+   ]
+  },
+  "Ibuprofen": {
+   "m": "-",
+   "tag": "Short t½ propionic",
+   "det": "Propionic acid, t½ ~2 h; the safest non-selective NSAID for short courses",
+   "tgt": "COX-1 / COX-2",
+   "b": "Prostaglandins",
+   "a": "Arachidonic acid",
+   "fam": "COX inhibitors",
+   "I": true,
+   "cats": [
+    "MSK"
+   ]
+  },
+  "Ifosfamide": {
+   "m": "-",
+   "tag": "More acrolein",
+   "det": "Mesna always; encephalopathy (methylene blue); tubular toxicity",
+   "tgt": "Cross-link",
+   "b": "Unwinding & copying",
+   "a": "DNA strands",
+   "fam": "DNA cross-linkers",
+   "I": true,
+   "cats": [
+    "ONC"
+   ]
+  },
+  "Imatinib": {
+   "m": "-",
+   "tag": "BCR-ABL tyrosine kinase inhibitor",
+   "det": "Blocks the ATP site of BCR-ABL in CML and KIT in GIST; fluid retention and edema; CYP3A4 interactions",
+   "tgt": null,
+   "b": null,
+   "a": null,
+   "fam": null,
+   "I": false,
+   "cats": [
+    "ONC"
+   ]
+  },
+  "Indomethacin": {
+   "m": "-",
+   "tag": "Very potent",
+   "det": "Acute gout, closes PDA in neonates; frequent CNS effects (headache, dizziness)",
+   "tgt": "COX-1 / COX-2",
+   "b": "Prostaglandins",
+   "a": "Arachidonic acid",
+   "fam": "COX inhibitors",
+   "I": true,
+   "cats": [
+    "MSK"
+   ]
+  },
+  "Insulin aspart": {
+   "m": "+",
+   "tag": "Rapid",
+   "det": "Onset 10–20 min; inject right before eating",
+   "tgt": "Insulin receptor",
+   "b": "Glucose into cells",
+   "a": "Insulin",
+   "fam": "Insulins",
+   "I": true,
+   "cats": [
+    "END"
+   ]
+  },
+  "Insulin glargine": {
+   "m": "+",
+   "tag": "Basal, peakless",
+   "det": "~24 h; never mix in the same syringe",
+   "tgt": "Insulin receptor",
+   "b": "Glucose into cells",
+   "a": "Insulin",
+   "fam": "Insulins",
+   "I": true,
+   "cats": [
+    "END"
+   ]
+  },
+  "Insulin-dextrose": {
+   "m": "r",
+   "tag": "Na⁺/K⁺-ATPase (insulin)",
+   "det": "Pushes K⁺ into cells; dextrose prevents hypoglycemia",
+   "tgt": "",
+   "b": "Heart protected",
+   "a": "",
+   "fam": "Hyperkalemia rescue",
+   "I": true,
+   "cats": [
+    "EM"
+   ]
+  },
+  "Ipratropium": {
+   "m": "-",
+   "tag": "SAMA (airway)",
+   "det": "4× daily; with a SABA in acute attacks",
+   "tgt": "Muscarinic receptor",
+   "b": "Parasympathetic effect",
+   "a": "Acetylcholine",
+   "fam": "Muscarinic receptors",
+   "I": true,
+   "cats": [
+    "RESP"
+   ]
+  },
+  "Irinotecan": {
+   "m": "-",
+   "tag": "Human topo I",
+   "det": "Early cholinergic diarrhea (atropine) + late diarrhea (high-dose loperamide); UGT1A1*28",
+   "tgt": "Topoisomerase",
+   "b": "Re-joined DNA",
+   "a": "Supercoiled DNA",
+   "fam": "Topoisomerase poisons",
+   "I": true,
+   "cats": [
+    "ONC"
+   ]
+  },
+  "Iron polysaccharide": {
+   "m": "+",
+   "tag": "Complexed iron",
+   "det": "Gentler on the stomach",
+   "tgt": "Gut absorption",
+   "b": "Body store",
+   "a": "Salt tablet",
+   "fam": "Mineral salts",
+   "I": true,
+   "cats": [
+    "NUT"
+   ]
+  },
+  "Isoniazid": {
+   "m": "-",
+   "tag": "Mycolic-acid synthesis block",
+   "det": "Prodrug activated by mycobacterial KatG; hepatotoxicity and peripheral neuropathy (give vitamin B6); slow acetylators reach higher levels",
+   "tgt": null,
+   "b": null,
+   "a": null,
+   "fam": null,
+   "I": false,
+   "cats": [
+    "INF"
+   ]
+  },
+  "Ivermectin cream": {
+   "m": "+",
+   "tag": "Glu-gated Cl⁻",
+   "det": "Demodex mites in rosacea",
+   "tgt": "Parasite nerve channel",
+   "b": "Paralysis",
+   "a": "Ions",
+   "fam": "Mite-killing channel openers",
+   "I": true,
+   "cats": [
+    "DERM"
+   ]
+  },
+  "Ketoconazole": {
+   "m": "-",
+   "tag": "Imidazole, topical",
+   "det": "Cream or shampoo (oral form is hepatotoxic and a strong CYP3A4 inhibitor)",
+   "tgt": "Fungal sterol enzymes",
+   "b": "Ergosterol",
+   "a": "Squalene / lanosterol",
+   "fam": "Ergosterol-synthesis antifungals",
+   "I": true,
+   "cats": [
+    "DERM"
+   ]
+  },
+  "Ketoprofen": {
+   "m": "-",
+   "tag": "Potent propionic",
+   "det": "Like ibuprofen but more potent; common as gel or patch",
+   "tgt": "COX-1 / COX-2",
+   "b": "Prostaglandins",
+   "a": "Arachidonic acid",
+   "fam": "COX inhibitors",
+   "I": true,
+   "cats": [
+    "MSK"
+   ]
+  },
+  "Ketorolac drops": {
+   "m": "-",
+   "tag": "NSAID eye drop",
+   "det": "Post-cataract inflammation and macular edema",
+   "tgt": "COX-1 / COX-2",
+   "b": "Prostaglandins",
+   "a": "Arachidonic acid",
+   "fam": "COX inhibitors",
+   "I": true,
+   "cats": [
+    "EYE"
+   ]
+  },
+  "Lactulose": {
+   "m": "r",
+   "tag": "Osmotic (fermented)",
+   "det": "Bloating; acidifies the colon, traps NH₃ → hepatic encephalopathy",
+   "tgt": "",
+   "b": "Bowel movement",
+   "a": "",
+   "fam": "Laxatives",
+   "I": true,
+   "cats": [
+    "GI"
+   ]
+  },
+  "Lamotrigine": {
+   "m": "-",
+   "tag": "Slow titration",
+   "det": "Rash/SJS if titrated fast; valproate doubles its level; bipolar depression",
+   "tgt": "Voltage-gated Na⁺ channel",
+   "b": "Repetitive firing",
+   "a": "Na⁺",
+   "fam": "Na⁺ channel blockers",
+   "I": true,
+   "cats": [
+    "NEURO"
+   ]
+  },
+  "Latanoprost": {
+   "m": "+",
+   "tag": "PGF₂α eye prodrug",
+   "det": "↑uveoscleral outflow; once at night",
+   "tgt": "EP / FP receptor",
+   "b": "Organ-specific effect",
+   "a": "PG analog",
+   "fam": "Prostaglandin analogs",
+   "I": true,
+   "cats": [
+    "EYE"
+   ]
+  },
+  "Leflunomide": {
+   "m": "-",
+   "tag": "DHODH (pyrimidine)",
+   "det": "Blocks pyrimidine synthesis in T-cells; very long t½ → cholestyramine washout; teratogen",
+   "tgt": "Nucleotide enzymes",
+   "b": "DNA building blocks",
+   "a": "Folate & precursors",
+   "fam": "Nucleotide-synthesis blockers",
+   "I": true,
+   "cats": [
+    "MSK"
+   ]
+  },
+  "Letrozole": {
+   "m": "r",
+   "tag": "Aromatase block",
+   "det": "Truly lowers estrogen → ↑FSH; now first-line in PCOS",
+   "tgt": "",
+   "b": "FSH ↑ → ovulation",
+   "a": "",
+   "fam": "Ovulation induction",
+   "I": true,
+   "cats": [
+    "REPRO"
+   ]
+  },
+  "Levetiracetam": {
+   "m": "-",
+   "tag": "Renal, few DDIs",
+   "det": "Irritability, aggression",
+   "tgt": "SV2A",
+   "b": "Transmitter burst",
+   "a": "Vesicle",
+   "fam": "SV2A ligands",
+   "I": true,
+   "cats": [
+    "NEURO"
+   ]
+  },
+  "Levodopa-carbidopa": {
+   "m": "r",
+   "tag": "Precursor + DDC block",
+   "det": "Levodopa crosses the BBB to become dopamine; carbidopa blocks DDC outside the brain → less nausea",
+   "tgt": "",
+   "b": "Brain dopamine ↑",
+   "a": "",
+   "fam": "Parkinson dopamine boosters",
+   "I": true,
+   "cats": [
+    "NEURO"
+   ]
+  },
+  "Levofloxacin": {
+   "m": "-",
+   "tag": "Respiratory FQ",
+   "det": "More topo IV → covers pneumococcus",
+   "tgt": "Topoisomerase",
+   "b": "Re-joined DNA",
+   "a": "Supercoiled DNA",
+   "fam": "Topoisomerase poisons",
+   "I": true,
+   "cats": [
+    "INF"
+   ]
+  },
+  "Levonorgestrel": {
+   "m": "+",
+   "tag": "2nd-gen progestin",
+   "det": "More androgenic, but lowest VTE risk in COCs",
+   "tgt": "ER / PR",
+   "b": "No LH surge",
+   "a": "Estrogen / progestin",
+   "fam": "Sex-steroid receptors",
+   "I": true,
+   "cats": [
+    "REPRO"
+   ]
+  },
+  "Levothyroxine": {
+   "m": "+",
+   "tag": "Synthetic T4",
+   "det": "Thyroid hormone replacement; take on an empty stomach, 4 h apart from calcium or iron; titrate by TSH every 6–8 weeks",
+   "tgt": null,
+   "b": null,
+   "a": null,
+   "fam": null,
+   "I": false,
+   "cats": [
+    "END"
+   ]
+  },
+  "Lidocaine": {
+   "m": "-",
+   "tag": "Class Ib / anesthetic",
+   "det": "Ventricular arrhythmia; local max 4.5 mg/kg (7 with adrenaline)",
+   "tgt": "Voltage-gated Na⁺ channel",
+   "b": "Repetitive firing",
+   "a": "Na⁺",
+   "fam": "Na⁺ channel blockers",
+   "I": true,
+   "cats": [
+    "EM"
+   ]
+  },
+  "Lisinopril": {
+   "m": "-",
+   "tag": "Active, renal",
+   "det": "Active as given, no liver step; water-soluble, renally cleared",
+   "tgt": "ACE",
+   "b": "Angiotensin II",
+   "a": "Angiotensin I",
+   "fam": "ACE inhibitors",
+   "I": true,
+   "cats": [
+    "CVS"
+   ]
+  },
+  "Lithium": {
+   "m": "r",
+   "tag": "IMPase / GSK-3β",
+   "det": "Narrow TI (0.6–1.2 mEq/L); handled like Na⁺ → thiazides, ACEi, NSAIDs, dehydration cause toxicity",
+   "tgt": "",
+   "b": "Mood stable",
+   "a": "",
+   "fam": "Mood stabilizers",
+   "I": true,
+   "cats": [
+    "PSY"
+   ]
+  },
+  "LNG emergency pill": {
+   "m": "+",
+   "tag": "High-dose progestin",
+   "det": "Best within 72 h; delays ovulation",
+   "tgt": "ER / PR",
+   "b": "No LH surge",
+   "a": "Estrogen / progestin",
+   "fam": "Sex-steroid receptors",
+   "I": true,
+   "cats": [
+    "REPRO"
+   ]
+  },
+  "Loperamide": {
+   "m": "+",
+   "tag": "Gut-only agonist",
+   "det": "P-gp pumps it out of the brain",
+   "tgt": "μ-opioid receptor",
+   "b": "Pain ↓ · cough ↓ · gut slows",
+   "a": "Opioid",
+   "fam": "Opioid system",
+   "I": true,
+   "cats": [
+    "GI"
+   ]
+  },
+  "Lorazepam": {
+   "m": "+",
+   "tag": "Glucuronidation only",
+   "det": "No active metabolites → safe in liver disease; IV/IM for status epilepticus",
+   "tgt": "GABA-A (BZD site)",
+   "b": "Neuron calmed",
+   "a": "Cl⁻",
+   "fam": "GABA-A benzodiazepine site",
+   "I": true,
+   "cats": [
+    "PSY"
+   ]
+  },
+  "Losartan": {
+   "m": "-",
+   "tag": "AT₁ (shortest)",
+   "det": "First ARB, active metabolite; uricosuric",
+   "tgt": "",
+   "b": "Angiotensin II effects ↓",
+   "a": "",
+   "fam": "Renin–angiotensin blockers",
+   "I": true,
+   "cats": [
+    "CVS"
+   ]
+  },
+  "Macrogol / PEG": {
+   "m": "r",
+   "tag": "Osmotic (not fermented)",
+   "det": "Less bloating; bowel prep",
+   "tgt": "",
+   "b": "Bowel movement",
+   "a": "",
+   "fam": "Laxatives",
+   "I": true,
+   "cats": [
+    "GI"
+   ]
+  },
+  "Magnesium hydroxide": {
+   "m": "r",
+   "tag": "Neutralize (Mg)",
+   "det": "Fast; diarrhea (balances Al); caution in CKD",
+   "tgt": "",
+   "b": "Ulcer heals",
+   "a": "",
+   "fam": "Acid & ulcer control",
+   "I": true,
+   "cats": [
+    "GI"
+   ]
+  },
+  "Magnesium oxide": {
+   "m": "+",
+   "tag": "Mg, poorly absorbed",
+   "det": "Diarrhea",
+   "tgt": "Gut absorption",
+   "b": "Body store",
+   "a": "Salt tablet",
+   "fam": "Mineral salts",
+   "I": true,
+   "cats": [
+    "NUT"
+   ]
+  },
+  "Magnesium sulfate": {
+   "m": "-",
+   "tag": "Physiologic blocker",
+   "det": "Eclampsia, torsades, severe asthma; also blocks NMDA",
+   "tgt": "Ca²⁺ channel",
+   "b": "Contraction · release",
+   "a": "Ca²⁺",
+   "fam": "Ca²⁺ channel modulators",
+   "I": true,
+   "cats": [
+    "EM"
+   ]
+  },
+  "Mannitol": {
+   "m": "r",
+   "tag": "Whole tubule (osmotic)",
+   "det": "IV for raised intracranial or intraocular pressure",
+   "tgt": "",
+   "b": "Na⁺ + water out",
+   "a": "",
+   "fam": "Diuretics along the nephron",
+   "I": true,
+   "cats": [
+    "EYE"
+   ]
+  },
+  "Medroxyprogesterone": {
+   "m": "+",
+   "tag": "Depot injection",
+   "det": "Every 12–13 weeks; bone loss, slow return of fertility",
+   "tgt": "ER / PR",
+   "b": "No LH surge",
+   "a": "Estrogen / progestin",
+   "fam": "Sex-steroid receptors",
+   "I": true,
+   "cats": [
+    "REPRO"
+   ]
+  },
+  "Meloxicam": {
+   "m": "-",
+   "tag": "Preferential COX-2",
+   "det": "Oxicam with COX-2 preference → less GI injury than piroxicam; once daily",
+   "tgt": "COX-1 / COX-2",
+   "b": "Prostaglandins",
+   "a": "Arachidonic acid",
+   "fam": "COX inhibitors",
+   "I": true,
+   "cats": [
+    "MSK"
+   ]
+  },
+  "Memantine": {
+   "m": "-",
+   "tag": "Fast off-rate",
+   "det": "Spares normal signalling; moderate–severe Alzheimer's; renal",
+   "tgt": "NMDA receptor",
+   "b": "Excitation",
+   "a": "Ca²⁺ (glutamate)",
+   "fam": "NMDA antagonists",
+   "I": true,
+   "cats": [
+    "NEURO"
+   ]
+  },
+  "Meropenem": {
+   "m": "-",
+   "tag": "Carbapenem",
+   "det": "Broadest, ESBL-stable; crashes valproate levels",
+   "tgt": "PBP (transpeptidase)",
+   "b": "Cross-linked wall",
+   "a": "Peptidoglycan",
+   "fam": "β-lactams",
+   "I": true,
+   "cats": [
+    "INF"
+   ]
+  },
+  "Mesalazine": {
+   "m": "-",
+   "tag": "Colon-local 5-ASA",
+   "det": "Acts on the colonic mucosa (COX/LOX + NF-κB) in ulcerative colitis",
+   "tgt": "COX-1 / COX-2",
+   "b": "Prostaglandins",
+   "a": "Arachidonic acid",
+   "fam": "COX inhibitors",
+   "I": true,
+   "cats": [
+    "GI"
+   ]
+  },
+  "Metformin": {
+   "m": "r",
+   "tag": "Liver",
+   "det": "Less hepatic glucose output; no hypo or weight gain; stop if eGFR < 30; low B12",
+   "tgt": "",
+   "b": "Blood glucose ↓",
+   "a": "",
+   "fam": "Glucose-lowering",
+   "I": true,
+   "cats": [
+    "END"
+   ]
+  },
+  "Methimazole": {
+   "m": "-",
+   "tag": "Active drug",
+   "det": "Once daily",
+   "tgt": "Thyroid peroxidase",
+   "b": "T4 / T3",
+   "a": "Iodide + tyrosine",
+   "fam": "Thionamides",
+   "I": true,
+   "cats": [
+    "END"
+   ]
+  },
+  "Methotrexate": {
+   "m": "-",
+   "tag": "Weekly DMARD",
+   "det": "Once weekly in RA; at low dose mainly ↑adenosine (anti-inflammatory); give folic acid",
+   "tgt": "Nucleotide enzymes",
+   "b": "DNA building blocks",
+   "a": "Folate & precursors",
+   "fam": "Nucleotide-synthesis blockers",
+   "I": true,
+   "cats": [
+    "MSK"
+   ]
+  },
+  "Methotrexate high-dose": {
+   "m": "-",
+   "tag": "Full DHFR block",
+   "det": "Oncology dosing needs leucovorin rescue + urine alkalinization",
+   "tgt": "Nucleotide enzymes",
+   "b": "DNA building blocks",
+   "a": "Folate & precursors",
+   "fam": "Nucleotide-synthesis blockers",
+   "I": true,
+   "cats": [
+    "ONC"
+   ]
+  },
+  "Methylprednisolone": {
+   "m": "+",
+   "tag": "5×, IV pulse",
+   "det": "Less MC; high-dose IV pulses",
+   "tgt": "Glucocorticoid receptor",
+   "b": "Inflammation genes off",
+   "a": "Steroid",
+   "fam": "Glucocorticoids — systemic",
+   "I": true,
+   "cats": [
+    "RESP",
+    "STEROID"
+   ]
+  },
+  "Metoclopramide": {
+   "m": "-",
+   "tag": "Central + gut",
+   "det": "Prokinetic, crosses the BBB → EPS / tardive dyskinesia; short courses only",
+   "tgt": "D₂ receptor",
+   "b": "D₂ signal",
+   "a": "Dopamine",
+   "fam": "Dopamine D₂ antagonists",
+   "I": true,
+   "cats": [
+    "GI"
+   ]
+  },
+  "Metoprolol": {
+   "m": "-",
+   "tag": "β₁, lipophilic",
+   "det": "CYP2D6; succinate form for HF",
+   "tgt": "β₁ receptor",
+   "b": "Rate & force",
+   "a": "Noradrenaline",
+   "fam": "β-blockers",
+   "I": true,
+   "cats": [
+    "CVS"
+   ]
+  },
+  "Metronidazole": {
+   "m": "+",
+   "tag": "Systemic",
+   "det": "Anaerobes + protozoa (Giardia, Trichomonas); metallic taste, disulfiram-like with alcohol, ↑INR",
+   "tgt": "Anaerobic reduction",
+   "b": "Radicals → DNA damage",
+   "a": "Nitro drug",
+   "fam": "Nitroimidazoles",
+   "I": true,
+   "cats": [
+    "INF"
+   ]
+  },
+  "Metronidazole gel": {
+   "m": "+",
+   "tag": "Rosacea",
+   "det": "Works more as anti-inflammatory/antioxidant than antimicrobial",
+   "tgt": "Anaerobic reduction",
+   "b": "Radicals → DNA damage",
+   "a": "Nitro drug",
+   "fam": "Nitroimidazoles",
+   "I": true,
+   "cats": [
+    "DERM"
+   ]
+  },
+  "Mifepristone": {
+   "m": "-",
+   "tag": "PR & GR antagonist",
+   "det": "Pregnancy termination with misoprostol; also Cushing's",
+   "tgt": "ER / PR",
+   "b": "No LH surge",
+   "a": "Estrogen / progestin",
+   "fam": "Sex-steroid receptors",
+   "I": true,
+   "cats": [
+    "STEROID"
+   ]
+  },
+  "Mirabegron": {
+   "m": "+",
+   "tag": "β₃ bladder",
+   "det": "Detrusor relaxes, bladder holds more; ↑BP, CYP2D6 inhibitor",
+   "tgt": "β receptor",
+   "b": "cAMP → relaxation",
+   "a": "Agonist",
+   "fam": "β-agonists",
+   "I": true,
+   "cats": [
+    "URO"
+   ]
+  },
+  "Mirtazapine": {
+   "m": "x",
+   "tag": "α₂ antagonist",
+   "det": "Releases NE/5-HT instead of blocking reuptake; sleep, appetite, weight gain",
+   "tgt": "Reuptake transporters",
+   "b": "Reuptake",
+   "a": "5-HT / NE",
+   "fam": "Antidepressants",
+   "I": true,
+   "cats": [
+    "PSY"
+   ]
+  },
+  "Misoprostol": {
+   "m": "+",
+   "tag": "PGE₁, oral",
+   "det": "↑mucus ↓acid (NSAID ulcer prevention); uterotonic — never for GI use in pregnancy",
+   "tgt": "EP / FP receptor",
+   "b": "Organ-specific effect",
+   "a": "PG analog",
+   "fam": "Prostaglandin analogs",
+   "I": true,
+   "cats": [
+    "GI"
+   ]
+  },
+  "Mitotane": {
+   "m": "-",
+   "tag": "Adrenolytic",
+   "det": "Toxic to the adrenal cortex → lowers cortisol in adrenocortical carcinoma; needs glucocorticoid replacement; strong CYP3A4 inducer",
+   "tgt": null,
+   "b": null,
+   "a": null,
+   "fam": null,
+   "I": false,
+   "cats": [
+    "STEROID"
+   ]
+  },
+  "Mometasone furoate": {
+   "m": "+",
+   "tag": "Potent, once daily",
+   "det": "Used nasally, inhaled and on the skin",
+   "tgt": "Airway GR",
+   "b": "Less airway inflammation",
+   "a": "Inhaled steroid",
+   "fam": "Glucocorticoids — inhaled & nasal",
+   "I": true,
+   "cats": [
+    "STEROID",
+    "DERM"
+   ]
+  },
+  "Montelukast": {
+   "m": "-",
+   "tag": "Once daily, evening",
+   "det": "Food-independent; neuropsychiatric warning (nightmares, depression)",
+   "tgt": "CysLT1 receptor",
+   "b": "Bronchoconstriction",
+   "a": "Leukotrienes",
+   "fam": "Leukotriene receptor antagonists",
+   "I": true,
+   "cats": [
+    "RESP"
+   ]
+  },
+  "Morphine": {
+   "m": "+",
+   "tag": "Full agonist",
+   "det": "The reference opioid; M6G builds up in renal failure",
+   "tgt": "μ-opioid receptor",
+   "b": "Pain ↓ · cough ↓ · gut slows",
+   "a": "Opioid",
+   "fam": "Opioid system",
+   "I": true,
+   "cats": [
+    "MSK"
+   ]
+  },
+  "N-acetylcysteine": {
+   "m": "r",
+   "tag": "Thiol mucolytic",
+   "det": "Breaks mucus disulfide bonds; glutathione precursor for paracetamol overdose; bladder instillation",
+   "tgt": "",
+   "b": "Cough & sputum controlled",
+   "a": "",
+   "fam": "Cough & mucus",
+   "I": true,
+   "cats": [
+    "EM"
+   ]
+  },
+  "NAC bladder": {
+   "m": "r",
+   "tag": "Thiol mucolytic",
+   "det": "Breaks mucus disulfide bonds; glutathione precursor for paracetamol overdose; bladder instillation",
+   "tgt": "",
+   "b": "Cough & sputum controlled",
+   "a": "",
+   "fam": "Cough & mucus",
+   "I": true,
+   "cats": [
+    "URO"
+   ]
+  },
+  "Naloxone": {
+   "m": "-",
+   "tag": "Short antagonist",
+   "det": "IV/IN; wears off before many opioids → re-sedation, keep watching",
+   "tgt": "μ-opioid receptor",
+   "b": "Pain ↓ · cough ↓ · gut slows",
+   "a": "Opioid",
+   "fam": "Opioid system",
+   "I": true,
+   "cats": [
+    "EM"
+   ]
+  },
+  "Naltrexone": {
+   "m": "-",
+   "tag": "Oral, long antagonist",
+   "det": "Less craving for alcohol/opioids; precipitates withdrawal if opioids are still used",
+   "tgt": "μ-opioid receptor",
+   "b": "Pain ↓ · cough ↓ · gut slows",
+   "a": "Opioid",
+   "fam": "Opioid system",
+   "I": true,
+   "cats": [
+    "PSY"
+   ]
+  },
+  "Naproxen": {
+   "m": "-",
+   "tag": "Long t½, CV-friendliest",
+   "det": "t½ ~14 h → twice daily; lowest cardiovascular risk among NSAIDs",
+   "tgt": "COX-1 / COX-2",
+   "b": "Prostaglandins",
+   "a": "Arachidonic acid",
+   "fam": "COX inhibitors",
+   "I": true,
+   "cats": [
+    "MSK"
+   ]
+  },
+  "Nifedipine": {
+   "m": "-",
+   "tag": "DHP, fast",
+   "det": "Reflex tachycardia; tocolysis, Raynaud's",
+   "tgt": "Ca²⁺ channel",
+   "b": "Contraction · release",
+   "a": "Ca²⁺",
+   "fam": "Ca²⁺ channel modulators",
+   "I": true,
+   "cats": [
+    "CVS"
+   ]
+  },
+  "Norepinephrine": {
+   "m": "r",
+   "tag": "α₁ > β₁",
+   "det": "Mainly vasoconstriction — first-line in septic shock",
+   "tgt": "",
+   "b": "Blood pressure ↑",
+   "a": "",
+   "fam": "Vasopressors & adrenergic agonists",
+   "I": true,
+   "cats": [
+    "EM"
+   ]
+  },
+  "Norethisterone": {
+   "m": "+",
+   "tag": "1st-gen progestin",
+   "det": "Used to delay periods; some androgenic effect",
+   "tgt": "ER / PR",
+   "b": "No LH surge",
+   "a": "Estrogen / progestin",
+   "fam": "Sex-steroid receptors",
+   "I": true,
+   "cats": [
+    "REPRO"
+   ]
+  },
+  "Octreotide": {
+   "m": "+",
+   "tag": "Somatostatin analog",
+   "det": "Suppresses GH, insulin, glucagon and gut hormones; acromegaly, carcinoid diarrhoea, variceal bleeding; gallstones with long use",
+   "tgt": null,
+   "b": null,
+   "a": null,
+   "fam": null,
+   "I": false,
+   "cats": [
+    "END"
+   ]
+  },
+  "Olanzapine": {
+   "m": "-",
+   "tag": "Metabolic heavy",
+   "det": "Weight gain, diabetes, lipids; sedation",
+   "tgt": "D₂ receptor",
+   "b": "D₂ signal",
+   "a": "Dopamine",
+   "fam": "Dopamine D₂ antagonists",
+   "I": true,
+   "cats": [
+    "PSY"
+   ]
+  },
+  "Omega-3": {
+   "m": "+",
+   "tag": "Fish-oil fatty acids",
+   "det": "EPA/DHA cut hepatic triglyceride synthesis; high doses for very high TG; fishy burps, mild bleeding tendency",
+   "tgt": null,
+   "b": null,
+   "a": null,
+   "fam": null,
+   "I": false,
+   "cats": [
+    "NUT"
+   ]
+  },
+  "Omeprazole": {
+   "m": "-",
+   "tag": "Racemic prototype",
+   "det": "Heavily CYP2C19-dependent and inhibits it → less clopidogrel activation",
+   "tgt": "H⁺/K⁺-ATPase",
+   "b": "Gastric acid",
+   "a": "K⁺ in",
+   "fam": "Proton pump inhibitors",
+   "I": true,
+   "cats": [
+    "GI"
+   ]
+  },
+  "Ondansetron": {
+   "m": "-",
+   "tag": "5-HT₃ block",
+   "det": "Chemo and post-op vomiting; QT, constipation",
+   "tgt": "",
+   "b": "Serotonin signal",
+   "a": "",
+   "fam": "Serotonin receptors",
+   "I": true,
+   "cats": [
+    "GI"
+   ]
+  },
+  "Oseltamivir": {
+   "m": "-",
+   "tag": "Neuraminidase inhibitor",
+   "det": "Prodrug that stops new influenza virions leaving infected cells; most useful within 48 h of symptoms; reduce dose in renal impairment",
+   "tgt": null,
+   "b": null,
+   "a": null,
+   "fam": null,
+   "I": false,
+   "cats": [
+    "INF"
+   ]
+  },
+  "Oxaliplatin": {
+   "m": "-",
+   "tag": "Cold neuropathy",
+   "det": "Acute cold-triggered neuropathy; colorectal (FOLFOX)",
+   "tgt": "Cross-link",
+   "b": "Unwinding & copying",
+   "a": "DNA strands",
+   "fam": "DNA cross-linkers",
+   "I": true,
+   "cats": [
+    "ONC"
+   ]
+  },
+  "Oxcarbazepine": {
+   "m": "-",
+   "tag": "Keto-analog",
+   "det": "Less induction, more hyponatremia",
+   "tgt": "Voltage-gated Na⁺ channel",
+   "b": "Repetitive firing",
+   "a": "Na⁺",
+   "fam": "Na⁺ channel blockers",
+   "I": true,
+   "cats": [
+    "NEURO"
+   ]
+  },
+  "Oxybutynin": {
+   "m": "-",
+   "tag": "OAB, enters brain",
+   "det": "Confusion in the elderly; patch causes less dry mouth",
+   "tgt": "Muscarinic receptor",
+   "b": "Parasympathetic effect",
+   "a": "Acetylcholine",
+   "fam": "Muscarinic receptors",
+   "I": true,
+   "cats": [
+    "URO"
+   ]
+  },
+  "Oxytocin": {
+   "m": "r",
+   "tag": "Oxytocin receptor",
+   "det": "First-line; high doses act like ADH → water intoxication; IV bolus hypotension",
+   "tgt": "",
+   "b": "Uterine contraction",
+   "a": "",
+   "fam": "Uterotonics",
+   "I": true,
+   "cats": [
+    "REPRO"
+   ]
+  },
+  "Paclitaxel": {
+   "m": "-",
+   "tag": "Stops disassembly",
+   "det": "Cremophor hypersensitivity → premedicate; neuropathy",
+   "tgt": "Microtubule",
+   "b": "Dynamic spindle",
+   "a": "Tubulin",
+   "fam": "Microtubule poisons",
+   "I": true,
+   "cats": [
+    "ONC"
+   ]
+  },
+  "Pantoprazole": {
+   "m": "-",
+   "tag": "Fewest DDIs, IV",
+   "det": "Least interaction-prone; IV form widely used in GI bleeding",
+   "tgt": "H⁺/K⁺-ATPase",
+   "b": "Gastric acid",
+   "a": "K⁺ in",
+   "fam": "Proton pump inhibitors",
+   "I": true,
+   "cats": [
+    "GI"
+   ]
+  },
+  "Paracetamol": {
+   "m": "-",
+   "tag": "CNS-only COX",
+   "det": "Weak COX inhibition only in the brain → fever and pain relief, almost no anti-inflammatory effect, spares the stomach",
+   "tgt": "COX-1 / COX-2",
+   "b": "Prostaglandins",
+   "a": "Arachidonic acid",
+   "fam": "COX inhibitors",
+   "I": true,
+   "cats": [
+    "MSK"
+   ]
+  },
+  "Paroxetine": {
+   "m": "-",
+   "tag": "SSRI, anticholinergic",
+   "det": "Worst withdrawal, CYP2D6 inhibitor; avoid in pregnancy",
+   "tgt": "Reuptake transporters",
+   "b": "Reuptake",
+   "a": "5-HT / NE",
+   "fam": "Antidepressants",
+   "I": true,
+   "cats": [
+    "PSY"
+   ]
+  },
+  "Penicillin G / V": {
+   "m": "-",
+   "tag": "Narrow",
+   "det": "Streptococci, syphilis; G injected, V oral",
+   "tgt": "PBP (transpeptidase)",
+   "b": "Cross-linked wall",
+   "a": "Peptidoglycan",
+   "fam": "β-lactams",
+   "I": true,
+   "cats": [
+    "INF"
+   ]
+  },
+  "Permethrin": {
+   "m": "x",
+   "tag": "Holds mite channels open",
+   "det": "The opposite trick: mite Na⁺ channels stay open → paralysis; barely absorbed by humans",
+   "tgt": "Voltage-gated Na⁺ channel",
+   "b": "Repetitive firing",
+   "a": "Na⁺",
+   "fam": "Na⁺ channel blockers",
+   "I": true,
+   "cats": [
+    "DERM"
+   ]
+  },
+  "Phenylephrine": {
+   "m": "r",
+   "tag": "Pure α₁",
+   "det": "Dilates pupils without cycloplegia, decongests, raises BP (reflex bradycardia)",
+   "tgt": "",
+   "b": "Blood pressure ↑",
+   "a": "",
+   "fam": "Vasopressors & adrenergic agonists",
+   "I": true,
+   "cats": [
+    "EYE"
+   ]
+  },
+  "Phenytoin": {
+   "m": "-",
+   "tag": "Zero-order kinetics",
+   "det": "Saturable, narrow TI; gum overgrowth, hirsutism, teratogen",
+   "tgt": "Voltage-gated Na⁺ channel",
+   "b": "Repetitive firing",
+   "a": "Na⁺",
+   "fam": "Na⁺ channel blockers",
+   "I": true,
+   "cats": [
+    "NEURO"
+   ]
+  },
+  "Pilocarpine": {
+   "m": "+",
+   "tag": "M₃ agonist",
+   "det": "Miosis opens the drainage angle — acute angle closure",
+   "tgt": "Muscarinic receptor",
+   "b": "Parasympathetic effect",
+   "a": "Acetylcholine",
+   "fam": "Muscarinic receptors",
+   "I": true,
+   "cats": [
+    "EYE"
+   ]
+  },
+  "Pimecrolimus": {
+   "m": "-",
+   "tag": "Milder cream",
+   "det": "Mild–moderate eczema",
+   "tgt": "Calcineurin",
+   "b": "IL-2 → T-cell",
+   "a": "Ca²⁺ signal",
+   "fam": "Topical calcineurin inhibitors",
+   "I": true,
+   "cats": [
+    "DERM"
+   ]
+  },
+  "Pioglitazone": {
+   "m": "r",
+   "tag": "Muscle & fat (PPAR-γ)",
+   "det": "↑insulin sensitivity; edema, avoid in HF, fractures",
+   "tgt": "",
+   "b": "Blood glucose ↓",
+   "a": "",
+   "fam": "Glucose-lowering",
+   "I": true,
+   "cats": [
+    "END"
+   ]
+  },
+  "Piroxicam": {
+   "m": "-",
+   "tag": "Oxicam, t½ ~50 h",
+   "det": "Once daily, but among the harshest NSAIDs on the stomach",
+   "tgt": "COX-1 / COX-2",
+   "b": "Prostaglandins",
+   "a": "Arachidonic acid",
+   "fam": "COX inhibitors",
+   "I": true,
+   "cats": [
+    "MSK"
+   ]
+  },
+  "Potassium chloride": {
+   "m": "+",
+   "tag": "K⁺",
+   "det": "Slow-release to avoid esophageal injury; caution with ACEi/spironolactone",
+   "tgt": "Gut absorption",
+   "b": "Body store",
+   "a": "Salt tablet",
+   "fam": "Mineral salts",
+   "I": true,
+   "cats": [
+    "NUT"
+   ]
+  },
+  "Potassium citrate": {
+   "m": "+",
+   "tag": "Urine citrate",
+   "det": "Binds urinary Ca²⁺ and alkalinizes → stone prevention",
+   "tgt": "Gut absorption",
+   "b": "Body store",
+   "a": "Salt tablet",
+   "fam": "Mineral salts",
+   "I": true,
+   "cats": [
+    "URO"
+   ]
+  },
+  "Pramipexole": {
+   "m": "r",
+   "tag": "D₂/D₃ agonist",
+   "det": "Non-ergot, renally cleared; sudden sleep attacks, impulse-control problems (gambling)",
+   "tgt": "",
+   "b": "Brain dopamine ↑",
+   "a": "",
+   "fam": "Parkinson dopamine boosters",
+   "I": true,
+   "cats": [
+    "NEURO"
+   ]
+  },
+  "Prednisolone": {
+   "m": "+",
+   "tag": "4×, the workhorse",
+   "det": "4× hydrocortisone, slight MC, intermediate duration",
+   "tgt": "Glucocorticoid receptor",
+   "b": "Inflammation genes off",
+   "a": "Steroid",
+   "fam": "Glucocorticoids — systemic",
+   "I": true,
+   "cats": [
+    "MSK",
+    "RESP",
+    "STEROID"
+   ]
+  },
+  "Prednisolone acetate": {
+   "m": "+",
+   "tag": "Eye drop",
+   "det": "Watch for raised IOP, cataract, HSV keratitis flare",
+   "tgt": "Skin / eye GR",
+   "b": "Calmer skin",
+   "a": "Topical steroid",
+   "fam": "Glucocorticoids — skin & eye",
+   "I": true,
+   "cats": [
+    "EYE"
+   ]
+  },
+  "Prednisone": {
+   "m": "+",
+   "tag": "Liver-activated prodrug",
+   "det": "Needs hepatic conversion → use prednisolone in liver disease",
+   "tgt": "Glucocorticoid receptor",
+   "b": "Inflammation genes off",
+   "a": "Steroid",
+   "fam": "Glucocorticoids — systemic",
+   "I": true,
+   "cats": [
+    "STEROID"
+   ]
+  },
+  "Pregabalin": {
+   "m": "-",
+   "tag": "α₂δ, linear",
+   "det": "Predictable absorption, more potent, twice daily",
+   "tgt": "Ca²⁺ channel",
+   "b": "Contraction · release",
+   "a": "Ca²⁺",
+   "fam": "Ca²⁺ channel modulators",
+   "I": true,
+   "cats": [
+    "NEURO"
+   ]
+  },
+  "Probiotics": {
+   "m": "+",
+   "tag": "Live microbes",
+   "det": "Restore gut flora; may reduce antibiotic-associated diarrhoea; take about 2 h apart from antibiotics; avoid in severe immunosuppression",
+   "tgt": null,
+   "b": null,
+   "a": null,
+   "fam": null,
+   "I": false,
+   "cats": [
+    "NUT"
+   ]
+  },
+  "Propranolol": {
+   "m": "-",
+   "tag": "Non-selective, lipophilic",
+   "det": "Migraine, tremor, thyroid storm, varices; avoid in asthma",
+   "tgt": "β₁ receptor",
+   "b": "Rate & force",
+   "a": "Noradrenaline",
+   "fam": "β-blockers",
+   "I": true,
+   "cats": [
+    "NEURO"
+   ]
+  },
+  "Quetiapine": {
+   "m": "-",
+   "tag": "Very loose D₂",
+   "det": "Lowest EPS → psychosis in Parkinson's; very sedating",
+   "tgt": "D₂ receptor",
+   "b": "D₂ signal",
+   "a": "Dopamine",
+   "fam": "Dopamine D₂ antagonists",
+   "I": true,
+   "cats": [
+    "PSY"
+   ]
+  },
+  "Rabeprazole": {
+   "m": "-",
+   "tag": "Least CYP2C19",
+   "det": "Partly non-enzymatic metabolism → less genotype effect, fast onset",
+   "tgt": "H⁺/K⁺-ATPase",
+   "b": "Gastric acid",
+   "a": "K⁺ in",
+   "fam": "Proton pump inhibitors",
+   "I": true,
+   "cats": [
+    "GI"
+   ]
+  },
+  "Racecadotril": {
+   "m": "+",
+   "tag": "Indirect (enkephalinase)",
+   "det": "Natural enkephalins last longer → less secretion, no rebound constipation",
+   "tgt": "μ-opioid receptor",
+   "b": "Pain ↓ · cough ↓ · gut slows",
+   "a": "Opioid",
+   "fam": "Opioid system",
+   "I": true,
+   "cats": [
+    "GI"
+   ]
+  },
+  "Ramipril": {
+   "m": "-",
+   "tag": "Prodrug, tissue ACE",
+   "det": "Strong tissue-ACE binding; cardioprotection data (HOPE)",
+   "tgt": "ACE",
+   "b": "Angiotensin II",
+   "a": "Angiotensin I",
+   "fam": "ACE inhibitors",
+   "I": true,
+   "cats": [
+    "CVS"
+   ]
+  },
+  "Regular insulin": {
+   "m": "r",
+   "tag": "Direct insulin",
+   "det": "No ceiling; highest hypoglycemia risk",
+   "tgt": "",
+   "b": "Blood glucose ↓",
+   "a": "",
+   "fam": "Glucose-lowering",
+   "I": true,
+   "cats": [
+    "END"
+   ]
+  },
+  "Risperidone": {
+   "m": "-",
+   "tag": "D₂ + 5-HT₂A",
+   "det": "Highest prolactin of the 2nd gen; EPS at higher doses",
+   "tgt": "D₂ receptor",
+   "b": "D₂ signal",
+   "a": "Dopamine",
+   "fam": "Dopamine D₂ antagonists",
+   "I": true,
+   "cats": [
+    "PSY"
+   ]
+  },
+  "Salbutamol": {
+   "m": "+",
+   "tag": "SABA",
+   "det": "Onset 5 min, lasts 4–6 h; high-dose nebulizer shifts K⁺ into cells",
+   "tgt": "β receptor",
+   "b": "cAMP → relaxation",
+   "a": "Agonist",
+   "fam": "β-agonists",
+   "I": true,
+   "cats": [
+    "RESP",
+    "EM"
+   ]
+  },
+  "Salmeterol": {
+   "m": "+",
+   "tag": "LABA, slow onset",
+   "det": "Exosite-anchored, 12 h, onset ~20 min → never a reliever",
+   "tgt": "β receptor",
+   "b": "cAMP → relaxation",
+   "a": "Agonist",
+   "fam": "β-agonists",
+   "I": true,
+   "cats": [
+    "RESP"
+   ]
+  },
+  "Selegiline": {
+   "m": "r",
+   "tag": "MAO-B block",
+   "det": "Irreversible; loses selectivity at high doses → tyramine reaction",
+   "tgt": "",
+   "b": "Brain dopamine ↑",
+   "a": "",
+   "fam": "Parkinson dopamine boosters",
+   "I": true,
+   "cats": [
+    "NEURO"
+   ]
+  },
+  "Senna": {
+   "m": "r",
+   "tag": "Stimulant (prodrug)",
+   "det": "Activated by colonic bacteria, 6–12 h; melanosis coli",
+   "tgt": "",
+   "b": "Bowel movement",
+   "a": "",
+   "fam": "Laxatives",
+   "I": true,
+   "cats": [
+    "GI"
+   ]
+  },
+  "Sertraline": {
+   "m": "-",
+   "tag": "SSRI, heart-safe",
+   "det": "Safe after MI, common in breastfeeding; diarrhea",
+   "tgt": "Reuptake transporters",
+   "b": "Reuptake",
+   "a": "5-HT / NE",
+   "fam": "Antidepressants",
+   "I": true,
+   "cats": [
+    "PSY"
+   ]
+  },
+  "Sildenafil": {
+   "m": "-",
+   "tag": "PDE5, short",
+   "det": "Lasts ~4 h; take 30–60 min before, fatty meals delay it; some PDE6 → blue-tinted vision",
+   "tgt": "Phosphodiesterase",
+   "b": "Inactive AMP / GMP",
+   "a": "cAMP / cGMP",
+   "fam": "Phosphodiesterase inhibitors",
+   "I": true,
+   "cats": [
+    "URO"
+   ]
+  },
+  "Silodosin": {
+   "m": "-",
+   "tag": "Most α₁A-selective",
+   "det": "Most retrograde ejaculation",
+   "tgt": "α₁ receptor",
+   "b": "Smooth-muscle tone",
+   "a": "Noradrenaline",
+   "fam": "α₁-blockers",
+   "I": true,
+   "cats": [
+    "URO"
+   ]
+  },
+  "Sitagliptin": {
+   "m": "-",
+   "tag": "Once daily, renal",
+   "det": "Renally cleared — reduce the dose in CKD",
+   "tgt": "DPP-4",
+   "b": "Inactive GLP-1",
+   "a": "Active GLP-1",
+   "fam": "DPP-4 inhibitors",
+   "I": true,
+   "cats": [
+    "END"
+   ]
+  },
+  "Sodium bicarbonate": {
+   "m": "r",
+   "tag": "Corrects acidosis",
+   "det": "Shifts K⁺ in when acidotic; also TCA QRS widening and urine alkalinization",
+   "tgt": "",
+   "b": "Heart protected",
+   "a": "",
+   "fam": "Hyperkalemia rescue",
+   "I": true,
+   "cats": [
+    "EM"
+   ]
+  },
+  "Solifenacin": {
+   "m": "-",
+   "tag": "OAB, M₃-selective",
+   "det": "Long t½, once daily",
+   "tgt": "Muscarinic receptor",
+   "b": "Parasympathetic effect",
+   "a": "Acetylcholine",
+   "fam": "Muscarinic receptors",
+   "I": true,
+   "cats": [
+    "URO"
+   ]
+  },
+  "Spironolactone": {
+   "m": "-",
+   "tag": "Antagonist",
+   "det": "↑K⁺; anti-androgen → gynecomastia; HF, ascites, acne",
+   "tgt": "Mineralocorticoid receptor",
+   "b": "Na⁺ kept, K⁺ lost",
+   "a": "Aldosterone",
+   "fam": "Mineralocorticoid receptor",
+   "I": true,
+   "cats": [
+    "CVS",
+    "STEROID"
+   ]
+  },
+  "Sucralfate": {
+   "m": "r",
+   "tag": "Coat the ulcer",
+   "det": "Needs acid to form its gel → separate from PPIs/antacids; contains Al",
+   "tgt": "",
+   "b": "Ulcer heals",
+   "a": "",
+   "fam": "Acid & ulcer control",
+   "I": true,
+   "cats": [
+    "GI"
+   ]
+  },
+  "Sulfasalazine": {
+   "m": "-",
+   "tag": "Prodrug: 5-ASA + SP",
+   "det": "Gut bacteria split it into 5-ASA (acts in gut) + sulfapyridine (acts in RA joints, causes most ADRs)",
+   "tgt": "COX-1 / COX-2",
+   "b": "Prostaglandins",
+   "a": "Arachidonic acid",
+   "fam": "COX inhibitors",
+   "I": true,
+   "cats": [
+    "MSK"
+   ]
+  },
+  "Sumatriptan": {
+   "m": "r",
+   "tag": "5-HT₁B/₁D agonist",
+   "det": "Cranial vessels constrict, less CGRP; avoid in coronary disease",
+   "tgt": "",
+   "b": "Serotonin signal",
+   "a": "",
+   "fam": "Serotonin receptors",
+   "I": true,
+   "cats": [
+    "NEURO"
+   ]
+  },
+  "Tacrolimus oint.": {
+   "m": "-",
+   "tag": "Stronger",
+   "det": "Moderate–severe eczema",
+   "tgt": "Calcineurin",
+   "b": "IL-2 → T-cell",
+   "a": "Ca²⁺ signal",
+   "fam": "Topical calcineurin inhibitors",
+   "I": true,
+   "cats": [
+    "DERM"
+   ]
+  },
+  "Tadalafil": {
+   "m": "-",
+   "tag": "PDE5, long",
+   "det": "Up to 36 h; daily dosing for BPH; PDE11 → back pain",
+   "tgt": "Phosphodiesterase",
+   "b": "Inactive AMP / GMP",
+   "a": "cAMP / cGMP",
+   "fam": "Phosphodiesterase inhibitors",
+   "I": true,
+   "cats": [
+    "URO"
+   ]
+  },
+  "Tamsulosin": {
+   "m": "-",
+   "tag": "α₁A-selective",
+   "det": "Little BP drop; helps pass distal ureteric stones; floppy iris in cataract surgery",
+   "tgt": "α₁ receptor",
+   "b": "Smooth-muscle tone",
+   "a": "Noradrenaline",
+   "fam": "α₁-blockers",
+   "I": true,
+   "cats": [
+    "URO"
+   ]
+  },
+  "Tamsulosin (stone)": {
+   "m": "-",
+   "tag": "α₁A-selective",
+   "det": "Little BP drop; helps pass distal ureteric stones; floppy iris in cataract surgery",
+   "tgt": "α₁ receptor",
+   "b": "Smooth-muscle tone",
+   "a": "Noradrenaline",
+   "fam": "α₁-blockers",
+   "I": true,
+   "cats": [
+    "URO"
+   ]
+  },
+  "Tazarotene": {
+   "m": "+",
+   "tag": "3rd gen prodrug",
+   "det": "Psoriasis and acne; clearly teratogenic",
+   "tgt": "RAR / RXR",
+   "b": "Skin turnover",
+   "a": "Retinoid",
+   "fam": "Retinoid receptors",
+   "I": true,
+   "cats": [
+    "DERM"
+   ]
+  },
+  "Telmisartan": {
+   "m": "-",
+   "tag": "AT₁ (longest)",
+   "det": "t½ ~24 h, biliary; partial PPAR-γ",
+   "tgt": "",
+   "b": "Angiotensin II effects ↓",
+   "a": "",
+   "fam": "Renin–angiotensin blockers",
+   "I": true,
+   "cats": [
+    "CVS"
+   ]
+  },
+  "Terazosin": {
+   "m": "-",
+   "tag": "Non-selective",
+   "det": "Needs gradual titration",
+   "tgt": "α₁ receptor",
+   "b": "Smooth-muscle tone",
+   "a": "Noradrenaline",
+   "fam": "α₁-blockers",
+   "I": true,
+   "cats": [
+    "URO"
+   ]
+  },
+  "Terbinafine": {
+   "m": "-",
+   "tag": "Squalene epoxidase",
+   "det": "Earlier step → fungicidal; concentrates in nails",
+   "tgt": "Fungal sterol enzymes",
+   "b": "Ergosterol",
+   "a": "Squalene / lanosterol",
+   "fam": "Ergosterol-synthesis antifungals",
+   "I": true,
+   "cats": [
+    "DERM"
+   ]
+  },
+  "Terbutaline": {
+   "m": "+",
+   "tag": "SABA, SC form",
+   "det": "Subcutaneous option; short-term tocolysis",
+   "tgt": "β receptor",
+   "b": "cAMP → relaxation",
+   "a": "Agonist",
+   "fam": "β-agonists",
+   "I": true,
+   "cats": [
+    "RESP"
+   ]
+  },
+  "Teriparatide": {
+   "m": "r",
+   "tag": "Build bone",
+   "det": "Intermittent PTH is anabolic; max 2 years",
+   "tgt": "",
+   "b": "Bone & calcium",
+   "a": "",
+   "fam": "Calcium & bone",
+   "I": true,
+   "cats": [
+    "END"
+   ]
+  },
+  "Testosterone": {
+   "m": "+",
+   "tag": "Replacement",
+   "det": "Hypogonadism; ↑hematocrit, suppresses sperm production",
+   "tgt": "Androgen receptor",
+   "b": "Androgen effects",
+   "a": "Testosterone / DHT",
+   "fam": "Androgen axis",
+   "I": true,
+   "cats": [
+    "REPRO"
+   ]
+  },
+  "Theophylline": {
+   "m": "-",
+   "tag": "Non-selective + adenosine",
+   "det": "PDE3/4 + adenosine block → bronchodilation; narrow TI, depends on CYP1A2",
+   "tgt": "Phosphodiesterase",
+   "b": "Inactive AMP / GMP",
+   "a": "cAMP / cGMP",
+   "fam": "Phosphodiesterase inhibitors",
+   "I": true,
+   "cats": [
+    "RESP"
+   ]
+  },
+  "Timolol": {
+   "m": "-",
+   "tag": "Eye drop",
+   "det": "Lowers aqueous humour; nasal absorption skips the liver → bronchospasm possible",
+   "tgt": "β₁ receptor",
+   "b": "Rate & force",
+   "a": "Noradrenaline",
+   "fam": "β-blockers",
+   "I": true,
+   "cats": [
+    "EYE"
+   ]
+  },
+  "Tiotropium": {
+   "m": "-",
+   "tag": "LAMA (airway)",
+   "det": "Leaves M₃ very slowly → once daily in COPD",
+   "tgt": "Muscarinic receptor",
+   "b": "Parasympathetic effect",
+   "a": "Acetylcholine",
+   "fam": "Muscarinic receptors",
+   "I": true,
+   "cats": [
+    "RESP"
+   ]
+  },
+  "TMP-SMX": {
+   "m": "-",
+   "tag": "Bacterial DHPS → DHFR",
+   "det": "Sequential block in bacteria, which must make their own folate; humans get folate from food",
+   "tgt": "Nucleotide enzymes",
+   "b": "DNA building blocks",
+   "a": "Folate & precursors",
+   "fam": "Nucleotide-synthesis blockers",
+   "I": true,
+   "cats": [
+    "INF"
+   ]
+  },
+  "Tobramycin": {
+   "m": "-",
+   "tag": "30S, drop / inhaled",
+   "det": "Pseudomonas",
+   "tgt": "Bacterial 70S ribosome",
+   "b": "Protein",
+   "a": "mRNA",
+   "fam": "Ribosome blockers",
+   "I": true,
+   "cats": [
+    "EYE"
+   ]
+  },
+  "Tolterodine": {
+   "m": "-",
+   "tag": "OAB, bladder-selective",
+   "det": "CYP2D6 makes the active 5-HMT",
+   "tgt": "Muscarinic receptor",
+   "b": "Parasympathetic effect",
+   "a": "Acetylcholine",
+   "fam": "Muscarinic receptors",
+   "I": true,
+   "cats": [
+    "URO"
+   ]
+  },
+  "Topiramate": {
+   "m": "-",
+   "tag": "Partial CAI",
+   "det": "Antiepileptic with weak CA block among its mechanisms → same stones, tingling, acidosis",
+   "tgt": "Carbonic anhydrase",
+   "b": "HCO₃⁻",
+   "a": "CO₂ + H₂O",
+   "fam": "Carbonic anhydrase inhibitors",
+   "I": true,
+   "cats": [
+    "NEURO"
+   ]
+  },
+  "Tramadol": {
+   "m": "+",
+   "tag": "Weak μ + SNRI",
+   "det": "Via CYP2D6; seizures, serotonin syndrome",
+   "tgt": "μ-opioid receptor",
+   "b": "Pain ↓ · cough ↓ · gut slows",
+   "a": "Opioid",
+   "fam": "Opioid system",
+   "I": true,
+   "cats": [
+    "MSK"
+   ]
+  },
+  "Trastuzumab": {
+   "m": "-",
+   "tag": "Anti-HER2 antibody",
+   "det": "Binds HER2 on HER2-positive breast and gastric cancer cells; cardiotoxicity (check LVEF), worse with anthracyclines",
+   "tgt": null,
+   "b": null,
+   "a": null,
+   "fam": null,
+   "I": false,
+   "cats": [
+    "ONC"
+   ]
+  },
+  "Travoprost": {
+   "m": "+",
+   "tag": "Full FP agonist",
+   "det": "Slightly stronger than latanoprost",
+   "tgt": "EP / FP receptor",
+   "b": "Organ-specific effect",
+   "a": "PG analog",
+   "fam": "Prostaglandin analogs",
+   "I": true,
+   "cats": [
+    "EYE"
+   ]
+  },
+  "Tretinoin": {
+   "m": "+",
+   "tag": "1st gen, all RARs",
+   "det": "Most irritating; breaks down in light (apply at night)",
+   "tgt": "RAR / RXR",
+   "b": "Skin turnover",
+   "a": "Retinoid",
+   "fam": "Retinoid receptors",
+   "I": true,
+   "cats": [
+    "DERM"
+   ]
+  },
+  "Triamcinolone": {
+   "m": "+",
+   "tag": "Depot injection",
+   "det": "5×, no MC; intra-articular or intralesional depot",
+   "tgt": "Glucocorticoid receptor",
+   "b": "Inflammation genes off",
+   "a": "Steroid",
+   "fam": "Glucocorticoids — systemic",
+   "I": true,
+   "cats": [
+    "STEROID",
+    "DERM"
+   ]
+  },
+  "Tropicamide": {
+   "m": "-",
+   "tag": "4–6 h mydriasis",
+   "det": "Fundus exam; weak cycloplegia",
+   "tgt": "Muscarinic receptor",
+   "b": "Parasympathetic effect",
+   "a": "Acetylcholine",
+   "fam": "Muscarinic receptors",
+   "I": true,
+   "cats": [
+    "EYE"
+   ]
+  },
+  "Ulipristal": {
+   "m": "~",
+   "tag": "SPRM (mixed)",
+   "det": "Works up to 120 h, even after LH starts rising",
+   "tgt": "ER / PR",
+   "b": "No LH surge",
+   "a": "Estrogen / progestin",
+   "fam": "Sex-steroid receptors",
+   "I": true,
+   "cats": [
+    "REPRO"
+   ]
+  },
+  "Valproate": {
+   "m": "-",
+   "tag": "Broad: Na⁺ + Ca²⁺ + GABA",
+   "det": "Severe teratogen, hepatotoxic, pancreatitis, enzyme inhibitor",
+   "tgt": "Voltage-gated Na⁺ channel",
+   "b": "Repetitive firing",
+   "a": "Na⁺",
+   "fam": "Na⁺ channel blockers",
+   "I": true,
+   "cats": [
+    "PSY",
+    "NEURO"
+   ]
+  },
+  "Valsartan": {
+   "m": "-",
+   "tag": "AT₁ + sacubitril",
+   "det": "ARNI partner in heart failure",
+   "tgt": "",
+   "b": "Angiotensin II effects ↓",
+   "a": "",
+   "fam": "Renin–angiotensin blockers",
+   "I": true,
+   "cats": [
+    "CVS"
+   ]
+  },
+  "Vasopressin": {
+   "m": "r",
+   "tag": "V₁, non-adrenergic",
+   "det": "Still works in acidosis; second agent in shock",
+   "tgt": "",
+   "b": "Blood pressure ↑",
+   "a": "",
+   "fam": "Vasopressors & adrenergic agonists",
+   "I": true,
+   "cats": [
+    "EM"
+   ]
+  },
+  "Venlafaxine": {
+   "m": "-",
+   "tag": "SNRI, dose-dependent",
+   "det": "SSRI-like at low dose, adds NET at high → ↑BP; harsh withdrawal",
+   "tgt": "Reuptake transporters",
+   "b": "Reuptake",
+   "a": "5-HT / NE",
+   "fam": "Antidepressants",
+   "I": true,
+   "cats": [
+    "PSY"
+   ]
+  },
+  "Verapamil": {
+   "m": "-",
+   "tag": "Non-DHP, heart",
+   "det": "Constipation; CYP3A4/P-gp inhibitor (digoxin, statins)",
+   "tgt": "Ca²⁺ channel",
+   "b": "Contraction · release",
+   "a": "Ca²⁺",
+   "fam": "Ca²⁺ channel modulators",
+   "I": true,
+   "cats": [
+    "CVS"
+   ]
+  },
+  "Vibegron": {
+   "m": "+",
+   "tag": "β₃, cleaner",
+   "det": "More selective, little BP rise, no CYP inhibition",
+   "tgt": "β receptor",
+   "b": "cAMP → relaxation",
+   "a": "Agonist",
+   "fam": "β-agonists",
+   "I": true,
+   "cats": [
+    "URO"
+   ]
+  },
+  "Vildagliptin": {
+   "m": "-",
+   "tag": "Twice daily, LFTs",
+   "det": "Cleared by hydrolysis; monitor liver enzymes",
+   "tgt": "DPP-4",
+   "b": "Inactive GLP-1",
+   "a": "Active GLP-1",
+   "fam": "DPP-4 inhibitors",
+   "I": true,
+   "cats": [
+    "END"
+   ]
+  },
+  "Vinblastine": {
+   "m": "-",
+   "tag": "Stops assembly",
+   "det": "Main ADR is myelosuppression",
+   "tgt": "Microtubule",
+   "b": "Dynamic spindle",
+   "a": "Tubulin",
+   "fam": "Microtubule poisons",
+   "I": true,
+   "cats": [
+    "ONC"
+   ]
+  },
+  "Vincristine": {
+   "m": "-",
+   "tag": "Stops assembly",
+   "det": "Neuropathy, constipation/ileus, little marrow toxicity; fatal if given intrathecally",
+   "tgt": "Microtubule",
+   "b": "Dynamic spindle",
+   "a": "Tubulin",
+   "fam": "Microtubule poisons",
+   "I": true,
+   "cats": [
+    "ONC"
+   ]
+  },
+  "Vitamin A": {
+   "m": "+",
+   "tag": "Dietary retinol",
+   "det": "Becomes retinoic acid; deficiency → night blindness, excess → liver toxicity, ↑ICP",
+   "tgt": "RAR / RXR",
+   "b": "Skin turnover",
+   "a": "Retinoid",
+   "fam": "Retinoid receptors",
+   "I": true,
+   "cats": [
+    "NUT"
+   ]
+  },
+  "Vitamin B1": {
+   "m": "r",
+   "tag": "TPP",
+   "det": "Pyruvate dehydrogenase; give before glucose in alcohol use (Wernicke)",
+   "tgt": "",
+   "b": "Metabolism runs",
+   "a": "",
+   "fam": "Vitamin cofactors",
+   "I": true,
+   "cats": [
+    "NUT"
+   ]
+  },
+  "Vitamin B12": {
+   "m": "r",
+   "tag": "DNA + myelin",
+   "det": "Deficiency → megaloblastic anemia + neuro signs (metformin, PPIs cause it)",
+   "tgt": "",
+   "b": "Metabolism runs",
+   "a": "",
+   "fam": "Vitamin cofactors",
+   "I": true,
+   "cats": [
+    "NUT"
+   ]
+  },
+  "Vitamin B6": {
+   "m": "r",
+   "tag": "PLP",
+   "det": "Neurotransmitter synthesis; prevents isoniazid neuropathy",
+   "tgt": "",
+   "b": "Metabolism runs",
+   "a": "",
+   "fam": "Vitamin cofactors",
+   "I": true,
+   "cats": [
+    "NUT"
+   ]
+  },
+  "Vitamin C": {
+   "m": "r",
+   "tag": "Collagen, antioxidant",
+   "det": "Boosts iron absorption",
+   "tgt": "",
+   "b": "Metabolism runs",
+   "a": "",
+   "fam": "Vitamin cofactors",
+   "I": true,
+   "cats": [
+    "NUT"
+   ]
+  },
+  "Vitamin D3": {
+   "m": "+",
+   "tag": "Needs 2 activations",
+   "det": "Liver 25-hydroxylation then kidney 1α before it works",
+   "tgt": "Vitamin D receptor",
+   "b": "Ca²⁺ absorbed · skin calmer",
+   "a": "Vitamin D",
+   "fam": "Vitamin D receptor",
+   "I": true,
+   "cats": [
+    "NUT"
+   ]
+  },
+  "Vitamin E": {
+   "m": "r",
+   "tag": "Membrane antioxidant",
+   "det": "High doses ↑bleeding",
+   "tgt": "",
+   "b": "Metabolism runs",
+   "a": "",
+   "fam": "Vitamin cofactors",
+   "I": true,
+   "cats": [
+    "NUT"
+   ]
+  },
+  "Vitamin K1": {
+   "m": "r",
+   "tag": "Clotting factors",
+   "det": "Factors II, VII, IX, X; reverses warfarin",
+   "tgt": "",
+   "b": "Metabolism runs",
+   "a": "",
+   "fam": "Vitamin cofactors",
+   "I": true,
+   "cats": [
+    "NUT"
+   ]
+  },
+  "Zafirlukast": {
+   "m": "-",
+   "tag": "Twice daily, fasting",
+   "det": "Hepatotoxicity; CYP2C9 inhibitor (warfarin)",
+   "tgt": "CysLT1 receptor",
+   "b": "Bronchoconstriction",
+   "a": "Leukotrienes",
+   "fam": "Leukotriene receptor antagonists",
+   "I": true,
+   "cats": [
+    "RESP"
+   ]
+  },
+  "Zinc sulfate": {
+   "m": "+",
+   "tag": "Zn",
+   "det": "GI upset; long use lowers copper",
+   "tgt": "Gut absorption",
+   "b": "Body store",
+   "a": "Salt tablet",
+   "fam": "Mineral salts",
+   "I": true,
+   "cats": [
+    "NUT"
+   ]
+  }
+ },
+ "stories": [
+  {
+   "id": "aspirin",
+   "t": "Why aspirin's effect on platelets lasts a week",
+   "s": [
+    "The highlighted acetyl ester is aspirin's “weapon”",
+    "It hands that acetyl to COX-1 for good — that enzyme never works again",
+    "Platelets have no nucleus, so they can't make new COX — only new platelets can"
+   ],
+   "a": "So the effect lasts the platelet's 7–10-day life: stop it days before surgery, and a low daily dose is enough"
+  },
+  {
+   "id": "bblock",
+   "t": "Why propranolol gives nightmares but atenolol rarely does",
+   "s": [
+    "Both block β₁ in the heart → slower, softer beats",
+    "Atenolol carries many polar groups (amide, alcohol, amine): water-loving",
+    "Propranolol has a fat-loving two-ring naphthalene (highlighted)",
+    "Fat-loving drugs reach the brain: useful for migraine and tremor, but they disturb sleep"
+   ],
+   "a": "Water- vs fat-loving atoms decide whether a drug reaches the brain — and water-soluble atenolol leaves via the kidney, so dose it by kidney function"
+  },
+  {
+   "id": "amio",
+   "t": "Why the heart drug amiodarone upsets the thyroid",
+   "s": [
+    "Amiodarone holds two iodine atoms (purple) — about 39% of its weight",
+    "Thyroid hormone T4 also carries iodine — four atoms on a similar frame",
+    "The iodine load and hormone-like shape disturb both making and using thyroid hormone"
+   ],
+   "a": "So amiodarone can cause both hypo- and hyperthyroidism — check TSH regularly"
+  },
+  {
+   "id": "quat",
+   "t": "Why ipratropium doesn't confuse you but atropine can",
+   "s": [
+    "Atropine's nitrogen has three arms: it can drop its charge and slip through membranes",
+    "Ipratropium has a fourth arm → a permanent positive charge",
+    "Both block M₃ so the airway opens"
+   ],
+   "a": "The permanent charge keeps ipratropium in the lungs, out of blood and brain — atropine gets in and can confuse the elderly"
+  },
+  {
+   "id": "ldopa",
+   "t": "Why Parkinson's is treated with levodopa, not dopamine",
+   "s": [
+    "Dopamine is very polar (catechol + charged amine): it can't cross the blood–brain barrier",
+    "Levodopa = dopamine + a carboxylic acid → an amino acid the LAT1 transporter carries into the brain",
+    "In the brain, DDC snips the acid off — dopamine right where it's needed",
+    "Carbidopa (hydrazine highlighted) blocks DDC but can't enter the brain → it stops the conversion only outside"
+   ],
+   "a": "So more levodopa reaches the brain with less nausea — and a high-protein meal can blunt it, since dietary amino acids compete for the same transporter"
+  },
+  {
+   "id": "ppi",
+   "t": "Why omeprazole is taken 30–60 min before a meal",
+   "s": [
+    "Omeprazole is a prodrug: the highlighted S=O is where acid switches it on",
+    "It gathers in the acidic parietal cell, gets converted, and binds the proton pump for good",
+    "But it can only catch pumps that are switched on"
+   ],
+   "a": "Meals switch the pumps on, so take it before eating to arrive as they open — and the permanent bond makes the effect outlast the blood level"
+  },
+  {
+   "id": "sulfa",
+   "t": "Why so many different drugs raise the sulfa-allergy question",
+   "s": [
+    "Sulfamethoxazole has a sulfonamide plus an NH₂ on its benzene ring (arylamine)",
+    "The diuretic furosemide carries a sulfonamide too",
+    "So does the painkiller celecoxib"
+   ],
+   "a": "That's why we ask about sulfa allergy — but severe reactions to sulfa antibiotics are tied to parts only they have, such as the arylamine, which furosemide and celecoxib lack, so cross-reactions are uncommon"
+  },
+  {
+   "id": "pred",
+   "t": "Why liver patients get prednisolone, not prednisone",
+   "s": [
+    "In prednisone the highlighted spot is a ketone (C=O) — this form fits the receptor poorly",
+    "In prednisolone the same spot is −OH — the active form",
+    "It grips GR and goes into the nucleus to switch off inflammatory genes"
+   ],
+   "a": "The liver must add two hydrogens, turning C=O into −OH, before prednisone works — with liver disease, give prednisolone directly"
+  },
+  {
+   "id": "nalox",
+   "t": "How naloxone reverses morphine",
+   "s": [
+    "Morphine has a small methyl on its nitrogen (highlighted)",
+    "Morphine switches μ on → pain relief, but high doses stop breathing",
+    "Naloxone keeps nearly the same frame, but with an allyl on nitrogen (plus a couple of small tweaks)"
+   ],
+   "a": "The shared frame grips μ tightly but the new arm doesn't switch it on, so it pushes morphine out — yet it wears off sooner than many opioids, so watch for re-sedation"
+  },
+  {
+   "id": "coxib",
+   "t": "Why celecoxib spares the stomach but strains the heart",
+   "s": [
+    "Ibuprofen is small with an acid group: it fits both COX-1 and COX-2",
+    "Celecoxib's sulfonamide pokes into a side pocket that only COX-2 has",
+    "So it blocks COX-2 (inflammation) and leaves stomach-protecting COX-1 alone"
+   ],
+   "a": "Safer stomach — but vessel COX-2 makes clot-preventing prostacyclin while platelets still make thromboxane, so the balance tips toward clots"
+  },
+  {
+   "id": "chel",
+   "t": "Why doxycycline and ciprofloxacin don't mix with milk or antacids",
+   "s": [
+    "Doxycycline lines up oxygens (highlighted C=O and −OH) like a claw that grips metal ions",
+    "Milk, calcium, antacids and iron release 2+ and 3+ ions (Ca²⁺, Mg²⁺, Al³⁺, Fe²⁺)",
+    "Ciprofloxacin has the same claw: a C=O right beside an acid group",
+    "In the gut, drug and metal lock into a big complex that can't be absorbed, so far less antibiotic reaches the blood"
+   ],
+   "a": "So take them at least 2 hours apart from milk, antacids, calcium and iron (some need longer) — and the same claw grabs calcium in growing teeth and bone, which is why tetracyclines can permanently stain children's teeth"
+  },
+  {
+   "id": "para",
+   "t": "How N-acetylcysteine rescues the liver after a paracetamol overdose",
+   "s": [
+    "Paracetamol has −OH and −NH−C=O on opposite sides of a benzene ring. At normal doses the liver tags the −OH with glucuronide or sulfate and flushes it out safely",
+    "A small share is turned by CYP enzymes (such as CYP2E1) into toxic NAPQI. Glutathione normally mops it up — but in overdose glutathione runs out and NAPQI destroys liver cells",
+    "N-acetylcysteine carries an −SH (thiol, highlighted): raw material for new glutathione, and it helps clear NAPQI"
+   ],
+   "a": "NAC works best within 8 hours of the overdose — and heavy drinkers or malnourished people have less glutathione in reserve, so their livers are at higher risk"
+  },
+  {
+   "id": "metf",
+   "t": "Why metformin rarely causes hypoglycemia but gliclazide can",
+   "s": [
+    "Gliclazide is a sulfonylurea — sulfonyl plus urea, highlighted",
+    "It shuts K-ATP channels on pancreatic β-cells, forcing insulin out even when blood sugar is already low",
+    "Metformin is a tiny biguanide with five nitrogens: positively charged in the body and very water-soluble",
+    "It cuts sugar output from the liver without pushing the pancreas to release insulin"
+   ],
+   "a": "Alone, metformin rarely drops sugar too low, while sulfonylureas are risky when a meal is skipped — and because water-soluble metformin leaves unchanged through the kidney, failing kidneys let it build up (lactic acidosis risk): avoid it when eGFR is below 30"
+  },
+  {
+   "id": "blac",
+   "t": "Why amoxicillin is paired with clavulanate",
+   "s": [
+    "Amoxicillin's core is a 4-membered β-lactam ring (highlighted), bent so tight it's ready to spring open",
+    "The ring opens and grips PBP, the enzyme bacteria use to build their wall, for good → the wall fails and the cell bursts. But resistant bacteria make β-lactamase, which cuts this same ring first",
+    "Clavulanate carries a β-lactam too but barely kills bacteria itself — it's bait that jams β-lactamase for good"
+   ],
+   "a": "Clavulanate sacrifices itself so amoxicillin can kill β-lactamase makers again, as in sinusitis or animal bites — the trade-off is more diarrhea with clavulanate on board"
+  },
+  {
+   "id": "acei",
+   "t": "Why ACE inhibitors cause a dry cough but losartan rarely does",
+   "s": [
+    "Enalapril carries an ester (highlighted): a prodrug the liver must cut into enalaprilat before it works",
+    "Lisinopril's acid groups are ready to go: they grip the zinc (Zn²⁺) inside ACE",
+    "Blocking ACE → less angiotensin II, relaxed vessels, lower pressure. But ACE has a second job: breaking down bradykinin",
+    "Losartan leaves ACE alone and blocks the AT₁ receptor directly; its tetrazole ring (highlighted) stands in for an acid"
+   ],
+   "a": "With ACE blocked, bradykinin builds up in the airways → a dry cough in roughly 1 in 10 people (and, rarely, angioedema) — losartan doesn't touch bradykinin, so it's the switch when an ACE inhibitor causes cough"
+  },
+  {
+   "id": "mtx",
+   "t": "Why methotrexate for arthritis is once weekly, with folic acid",
+   "s": [
+    "Folic acid has a double-ring head (pteridine, highlighted) and a glutamate tail; cells need folate to build DNA",
+    "Methotrexate looks almost the same, except for an −NH₂ in place of C=O and a −CH₃ on a nitrogen (highlighted)",
+    "It grips the enzyme DHFR tighter than real folate, slowing fast-dividing immune cells (low doses also raise anti-inflammatory adenosine)"
+   ],
+   "a": "Fast-dividing normal cells, like the mouth lining and bone marrow, get hit too — folic acid is added to cut mouth sores and side effects. And it's once a week: taking it daily by mistake can wipe out the bone marrow and kill"
+  },
+  {
+   "id": "vit",
+   "t": "Why too much vitamin A, D, E or K can be toxic, but B and C rarely are",
+   "s": [
+    "Vitamin A is a long carbon chain with a single −OH (highlighted) → fat-loving",
+    "Vitamin D3 too: 27 carbons and just one −OH",
+    "Vitamin C is small and covered in −OH groups (highlighted) → water-loving"
+   ],
+   "a": "Fat-loving vitamins are stored in liver and fat for a long time, so excess builds up to toxic levels — take them with a fatty meal for absorption. Water-loving ones spill into urine (B12 is the exception: the liver stores years' worth)"
+  },
+  {
+   "id": "lash",
+   "t": "Why a glaucoma eye drop makes eyelashes grow",
+   "s": [
+    "Latanoprost is prostaglandin F2α with an ester tip (highlighted): fat-loving enough to cross the cornea, where enzymes cut it into the active acid",
+    "It switches on FP receptors and opens the uveoscleral outflow: more fluid drains, eye pressure falls",
+    "Bimatoprost is a close cousin, with an amide tip instead of an ester"
+   ],
+   "a": "Prostaglandin receptors in the lash follicles get switched on too → longer, thicker lashes, enough that bimatoprost is sold as a lash serum — but it can permanently darken the iris, so warn patients, especially when only one eye is treated"
+  },
+  {
+   "id": "meth",
+   "t": "Why alcohol is an antidote for methanol poisoning",
+   "s": [
+    "The real poison isn't methanol but formic acid, made from it by alcohol dehydrogenase (ADH) in the liver — it damages the optic nerve, possibly causing permanent blindness, and acidifies the blood",
+    "Ethanol (CH₃CH₂OH) differs from methanol (CH₃OH) by one carbon, so it uses the same ADH — and ADH prefers ethanol many times over",
+    "Fomepizole (pyrazole ring highlighted) blocks ADH directly, without intoxication"
+   ],
+   "a": "With ADH occupied, methanol isn't turned into formic acid and is cleared slowly by breath, urine or dialysis — the same trick treats ethylene glycol (antifreeze) poisoning"
+  },
+  {
+   "id": "lith",
+   "t": "Why lithium users must beware of dehydration and diuretics",
+   "s": [
+    "Lithium's active part is the Li⁺ ion — same column of the periodic table as Na⁺, same charge, similar size",
+    "In the brain, Li⁺ tunes signalling inside neurons (inositol, GSK-3) to steady bipolar mood — but the safe blood range is very narrow",
+    "The kidney reabsorbs Li⁺ along with Na⁺, mostly in the proximal tubule. When you're short of water or salt, it holds on to more Na⁺ — and more Li⁺ with it",
+    "A thiazide wastes Na⁺ in the distal tubule, so the body compensates by reabsorbing more upstream — pulling Li⁺ back too"
+   ],
+   "a": "So lithium levels spike with heavy sweating, diarrhea, vomiting, a low-salt diet, or starting a thiazide, ACE inhibitor or NSAID → coarse tremor, vomiting, confusion. Check blood levels regularly and keep well hydrated"
+  },
+  {
+   "id": "spiro",
+   "t": "Why the diuretic spironolactone can cause breast growth in men",
+   "s": [
+    "Spironolactone has a four-ring steroid frame (highlighted), like aldosterone",
+    "So it takes aldosterone's seat in the collecting duct → Na⁺ and water out, K⁺ kept in",
+    "Testosterone uses the same frame, so spironolactone blocks androgen receptors too"
+   ],
+   "a": "Male hormones are blocked, so estrogen effects win → tender breast growth, and irregular periods in women — the same effect is used to treat acne and excess hair in women. Check K⁺, since levels can climb too high"
+  },
+  {
+   "id": "lope",
+   "t": "Why loperamide is an opioid that doesn't make you high",
+   "s": [
+    "Morphine grips μ receptors in the brain (pain relief, euphoria) and in the gut (constipation)",
+    "Loperamide grips μ too, but it's big, with three benzene rings (highlighted), and is a target of the P-glycoprotein pump",
+    "In the gut it switches μ on → slower movement, more water reabsorbed, less diarrhea"
+   ],
+   "a": "P-glycoprotein pumps in the gut wall and the blood–brain barrier throw it back out, so very little reaches blood or brain — morphine's constipation comes from this same receptor. But huge overdoses, or P-gp-blocking drugs, can make it toxic to the heart"
+  }
+ ],
+ "sites": {
+  "k1": "Glomerulus · filtrate",
+  "k2": "Proximal tubule",
+  "k3": "Thick ascending limb",
+  "k4": "Distal tubule",
+  "k5": "Collecting duct",
+  "k6": "Ureter & urine",
+  "k7": "Bladder",
+  "k8": "Prostate",
+  "k9": "Erectile tissue",
+  "b1": "Axon Na⁺ channel",
+  "b2": "Ca²⁺ channel (α₂δ)",
+  "b3": "Vesicles (SV2A)",
+  "b4": "Dopamine precursor",
+  "b5": "Transmitter-destroying enzymes",
+  "b6": "Reuptake transporter",
+  "b7": "Presynaptic α₂",
+  "b8": "D₂ receptor",
+  "b9": "GABA-A receptor",
+  "b10": "NMDA receptor",
+  "b11": "μ-opioid (reward)",
+  "b12": "Inside-the-cell signalling",
+  "b13": "Cranial vessel (migraine)",
+  "e1": "Ciliary body (makes fluid)",
+  "e2": "Trabecular meshwork",
+  "e3": "Uveoscleral outflow",
+  "e4": "Iris muscles",
+  "e5": "Cornea & conjunctiva",
+  "e6": "Vitreous",
+  "t1": "Thyroid follicle",
+  "t2": "Pituitary",
+  "t3": "Pancreatic β-cell",
+  "t4": "Liver",
+  "t5": "Muscle & fat",
+  "t6": "Kidney tubule",
+  "t7": "Bone & parathyroid",
+  "l1": "β₂ on smooth muscle",
+  "l2": "M₃ on smooth muscle",
+  "l3": "Inside muscle cells (PDE)",
+  "l4": "Inflammatory cells in the wall",
+  "l5": "Mast cells · leukotrienes",
+  "l6": "Mucus in the lumen",
+  "l7": "Brainstem cough centre",
+  "h1": "β₁ in the heart",
+  "h2": "AV node (Ca²⁺ channel)",
+  "h3": "Vessel smooth muscle",
+  "h4": "RAAS at the vessel wall",
+  "h5": "Platelets in the coronary",
+  "h6": "Liver (cholesterol)",
+  "h7": "Kidney (diuretics)",
+  "g1": "Proton pump (parietal cell)",
+  "g2": "H₂ receptor",
+  "g3": "Stomach lining",
+  "g4": "Acid in the stomach",
+  "g5": "Stomach emptying",
+  "g6": "Vomiting centre · 5-HT₃",
+  "g7": "Small bowel",
+  "g8": "Colon",
+  "a1": "Fasciculata (cortisol)",
+  "a2": "Glomerulosa (aldosterone)",
+  "a3": "GR in target cells",
+  "a4": "Steroids in the airways",
+  "a5": "Steroids on the skin",
+  "r1": "Hypothalamus–pituitary",
+  "r2": "Ovary · follicle growth",
+  "r3": "Ovary · ovulation stopped",
+  "r4": "Uterine muscle",
+  "r5": "Testis & prostate",
+  "j1": "Synovium (COX → prostaglandins)",
+  "j2": "Immune cells in the joint (RA)",
+  "j3": "Urate crystals & neutrophils (gout)",
+  "j4": "Pain pathway to the brain",
+  "s1": "Epidermal cells",
+  "s2": "Follicle · acne",
+  "s3": "Inflammatory cells in the dermis",
+  "s4": "Fungus on the surface",
+  "s5": "Mites & scabies",
+  "s6": "Facial vessels (rosacea)"
+ },
+ "sys": {
+  "NEURO": "Neurology",
+  "PSY": "Psychiatry",
+  "EYE": "Eye",
+  "END": "Endocrine",
+  "RESP": "Respiratory",
+  "CVS": "Cardiovascular",
+  "GI": "GI",
+  "STEROID": "Steroids",
+  "URO": "Urology",
+  "REPRO": "Reproductive",
+  "MSK": "Musculoskeletal",
+  "DERM": "Dermatology",
+  "INF": "Infection",
+  "ONC": "Oncology",
+  "NUT": "Nutrition",
+  "EM": "Emergency"
+ },
+ "org": {},
+ "nav": {
+  "brain": {
+   "t": "Brain",
+   "n": 37,
+   "m": {
+    "s": "Where two neurons meet; most neuro and psych drugs act here",
+    "k": [
+     [
+      "b1",
+      "Axon Na⁺ channel",
+      "Neurons firing abnormally fast (seizures) are blocked first"
+     ],
+     [
+      "b2",
+      "Ca²⁺ channel (α₂δ)",
+      "Less Ca²⁺ entry, less transmitter, less nerve pain"
+     ],
+     [
+      "b3",
+      "Vesicles (SV2A)",
+      "Holds vesicles back during rapid firing"
+     ],
+     [
+      "b4",
+      "Dopamine precursor",
+      "L-DOPA enters the brain and becomes dopamine"
+     ],
+     [
+      "b5",
+      "Transmitter-destroying enzymes",
+      "MAO-B and COMT break dopamine, AChE breaks acetylcholine; blocking them keeps transmitter around"
+     ],
+     [
+      "b6",
+      "Reuptake transporter",
+      "Blocks 5-HT/NE/DA reuptake so more stays in the cleft"
+     ],
+     [
+      "b7",
+      "Presynaptic α₂",
+      "The neuron's own brake; blocking it releases more NE/5-HT"
+     ],
+     [
+      "b8",
+      "D₂ receptor",
+      "Antipsychotics block D₂; some Parkinson drugs stimulate it"
+     ],
+     [
+      "b9",
+      "GABA-A receptor",
+      "The Cl⁻ channel opens more often; the neuron calms"
+     ],
+     [
+      "b10",
+      "NMDA receptor",
+      "Plugs overactive glutamate channels"
+     ],
+     [
+      "b11",
+      "μ-opioid (reward)",
+      "Blocking it reduces craving for alcohol and opioids"
+     ],
+     [
+      "b12",
+      "Inside-the-cell signalling",
+      "Lithium tunes IMPase and GSK-3β to steady mood"
+     ],
+     [
+      "b13",
+      "Cranial vessel (migraine)",
+      "Triptans constrict vessels; propranolol prevents attacks"
+     ]
+    ]
+   }
+  },
+  "eyes": {
+   "t": "Eyes",
+   "n": 20,
+   "m": {
+    "s": "Eye pressure = fluid made vs fluid drained; each drop class works on one side",
+    "k": [
+     [
+      "e1",
+      "Ciliary body (makes fluid)",
+      "Aqueous humour is made here; β-blockers, CA inhibitors and α₂ agonists cut production"
+     ],
+     [
+      "e2",
+      "Trabecular meshwork",
+      "A small pupil pulls the angle open so fluid drains"
+     ],
+     [
+      "e3",
+      "Uveoscleral outflow",
+      "PG analogues open the back-door route through the ciliary muscle"
+     ],
+     [
+      "e4",
+      "Iris muscles",
+      "Blocking M₃ or stimulating α₁ dilates the pupil"
+     ],
+     [
+      "e5",
+      "Cornea & conjunctiva",
+      "Antibiotic and anti-inflammatory drops on the eye surface"
+     ],
+     [
+      "e6",
+      "Vitreous",
+      "Osmotic drugs pull water out during an acute attack"
+     ]
+    ]
+   }
+  },
+  "thyroid": {
+   "t": "Thyroid · endocrine glands",
+   "n": 20,
+   "m": {
+    "s": "Hormones are made in one gland and act on target organs",
+    "k": [
+     [
+      "t1",
+      "Thyroid follicle",
+      "TPO builds T4/T3 here; block it or replace T4"
+     ],
+     [
+      "t2",
+      "Pituitary",
+      "Somatostatin analogues suppress GH; D₂ agonists suppress prolactin"
+     ],
+     [
+      "t3",
+      "Pancreatic β-cell",
+      "SUs force insulin release; DPP-4 inhibitors prolong incretins"
+     ],
+     [
+      "t4",
+      "Liver",
+      "The liver releases less glucose"
+     ],
+     [
+      "t5",
+      "Muscle & fat",
+      "Insulin moves glucose into cells; PPAR-γ boosts sensitivity"
+     ],
+     [
+      "t6",
+      "Kidney tubule",
+      "SGLT2 blocked; glucose leaves in urine"
+     ],
+     [
+      "t7",
+      "Bone & parathyroid",
+      "Stop osteoclasts, build bone, or lower PTH"
+     ]
+    ]
+   }
+  },
+  "lungs": {
+   "t": "Lungs & airways",
+   "n": 20,
+   "m": {
+    "s": "Airway cross-section: muscle ring outside, inflammatory cells in the wall, mucus inside",
+    "k": [
+     [
+      "l1",
+      "β₂ on smooth muscle",
+      "β₂ → more cAMP → the airway relaxes and widens"
+     ],
+     [
+      "l2",
+      "M₃ on smooth muscle",
+      "Acetylcholine tightens the airway; blocking M₃ opens it"
+     ],
+     [
+      "l3",
+      "Inside muscle cells (PDE)",
+      "Blocks PDE so cAMP lasts, and blocks adenosine"
+     ],
+     [
+      "l4",
+      "Inflammatory cells in the wall",
+      "Steroids switch off inflammatory genes; the wall swells less"
+     ],
+     [
+      "l5",
+      "Mast cells · leukotrienes",
+      "Leukotrienes tighten the airway; these block CysLT1"
+     ],
+     [
+      "l6",
+      "Mucus in the lumen",
+      "Thins mucus so it clears more easily"
+     ],
+     [
+      "l7",
+      "Brainstem cough centre",
+      "Suppresses the cough centre directly"
+     ]
+    ]
+   }
+  },
+  "heart": {
+   "t": "Heart & vessels",
+   "n": 20,
+   "m": {
+    "s": "Conduction, heart muscle, arterioles and the organs that help set blood pressure",
+    "k": [
+     [
+      "h1",
+      "β₁ in the heart",
+      "Noradrenaline drives the heart via β₁; blocking it slows and softens beats"
+     ],
+     [
+      "h2",
+      "AV node (Ca²⁺ channel)",
+      "Non-DHPs slow AV conduction to control AF rate"
+     ],
+     [
+      "h3",
+      "Vessel smooth muscle",
+      "DHPs let less Ca²⁺ in; vessels relax and pressure falls"
+     ],
+     [
+      "h4",
+      "RAAS at the vessel wall",
+      "ACE makes angiotensin II, which binds AT₁ and tightens vessels"
+     ],
+     [
+      "h5",
+      "Platelets in the coronary",
+      "Permanently blocks platelet COX-1 so clots form less"
+     ],
+     [
+      "h6",
+      "Liver (cholesterol)",
+      "Blocks cholesterol synthesis so blood LDL falls"
+     ],
+     [
+      "h7",
+      "Kidney (diuretics)",
+      "Removes salt and water; see the kidney view for each segment"
+     ]
+    ]
+   }
+  },
+  "gut": {
+   "t": "Liver, stomach & gut",
+   "n": 20,
+   "m": {
+    "s": "From the acid stomach down to the bowels, plus the vomiting centre",
+    "k": [
+     [
+      "g1",
+      "Proton pump (parietal cell)",
+      "Shuts the last step of acid making — the strongest"
+     ],
+     [
+      "g2",
+      "H₂ receptor",
+      "Histamine signals acid release; blocking it cuts some acid"
+     ],
+     [
+      "g3",
+      "Stomach lining",
+      "Adds mucus or coats the ulcer against acid"
+     ],
+     [
+      "g4",
+      "Acid in the stomach",
+      "Antacids neutralize acid on contact"
+     ],
+     [
+      "g5",
+      "Stomach emptying",
+      "Blocking D₂ or stimulating motilin speeds emptying"
+     ],
+     [
+      "g6",
+      "Vomiting centre · 5-HT₃",
+      "Blocks 5-HT₃ at the CTZ and vagus"
+     ],
+     [
+      "g7",
+      "Small bowel",
+      "Slows movement or secretion to stop diarrhoea"
+     ],
+     [
+      "g8",
+      "Colon",
+      "Stimulates contraction, draws water in, or calms the lining"
+     ]
+    ]
+   }
+  },
+  "adrenal": {
+   "t": "Adrenal cortex",
+   "n": 20,
+   "m": {
+    "s": "Each cortex layer makes its own steroid; synthetic steroids act on receptors in target cells",
+    "k": [
+     [
+      "a1",
+      "Fasciculata (cortisol)",
+      "Where cortisol is made; long steroid use makes it shrink (HPA suppression)"
+     ],
+     [
+      "a2",
+      "Glomerulosa (aldosterone)",
+      "Aldosterone acts on MR in the kidney; drugs mimic or block it"
+     ],
+     [
+      "a3",
+      "GR in target cells",
+      "Steroids enter, bind GR and switch off inflammatory genes in the nucleus"
+     ],
+     [
+      "a4",
+      "Steroids in the airways",
+      "Inhaled to act locally"
+     ],
+     [
+      "a5",
+      "Steroids on the skin",
+      "Applied locally; potency matched to the site"
+     ]
+    ]
+   }
+  },
+  "kidney": {
+   "t": "Kidneys & bladder",
+   "n": 20,
+   "m": {
+    "s": "Filtrate runs from the glomerulus along the tubule; each segment has its own drug target",
+    "k": [
+     [
+      "k1",
+      "Glomerulus · filtrate",
+      "Osmotic drugs are filtered and drag water along the whole tubule"
+     ],
+     [
+      "k2",
+      "Proximal tubule",
+      "Reabsorbs glucose via SGLT2 and bicarbonate via carbonic anhydrase"
+     ],
+     [
+      "k3",
+      "Thick ascending limb",
+      "NKCC2 reabsorbs the most salt, so blocking it gives the strongest diuresis"
+     ],
+     [
+      "k4",
+      "Distal tubule",
+      "NCC reabsorbs Na⁺/Cl⁻ and helps keep calcium"
+     ],
+     [
+      "k5",
+      "Collecting duct",
+      "Aldosterone (MR) swaps Na⁺ for K⁺; ADH (V₂) inserts water channels"
+     ],
+     [
+      "k6",
+      "Ureter & urine",
+      "Relaxes the ureter to pass stones; alkalinizes urine to prevent them"
+     ],
+     [
+      "k7",
+      "Bladder",
+      "M₃ contracts the detrusor; β₃ relaxes it"
+     ],
+     [
+      "k8",
+      "Prostate",
+      "α₁ tightens the bladder neck; DHT makes the gland grow"
+     ],
+     [
+      "k9",
+      "Erectile tissue",
+      "cGMP or PGE₁ relaxes smooth muscle so blood can fill it"
+     ]
+    ]
+   }
+  },
+  "repro": {
+   "t": "Reproductive organs",
+   "n": 20,
+   "m": {
+    "s": "The brain drives the ovary via LH/FSH; the uterus contracts; the male side has testis and prostate",
+    "k": [
+     [
+      "r1",
+      "Hypothalamus–pituitary",
+      "Trick the brain (more FSH), suppress prolactin, or replace ADH"
+     ],
+     [
+      "r2",
+      "Ovary · follicle growth",
+      "More FSH, then hCG to trigger ovulation"
+     ],
+     [
+      "r3",
+      "Ovary · ovulation stopped",
+      "Contraceptive hormones suppress LH; no ovulation, thick mucus"
+     ],
+     [
+      "r4",
+      "Uterine muscle",
+      "Contracts the uterus after birth to stop bleeding"
+     ],
+     [
+      "r5",
+      "Testis & prostate",
+      "Replace testosterone or stop its conversion to DHT"
+     ]
+    ]
+   }
+  },
+  "joint": {
+   "t": "Joints & bones",
+   "n": 20,
+   "m": {
+    "s": "Inflamed lining, immune cells, urate crystals and the nerve carrying pain",
+    "k": [
+     [
+      "j1",
+      "Synovium (COX → prostaglandins)",
+      "NSAIDs block COX; fewer prostaglandins, less pain and swelling"
+     ],
+     [
+      "j2",
+      "Immune cells in the joint (RA)",
+      "DMARDs and steroids calm the immune attack on the joint"
+     ],
+     [
+      "j3",
+      "Urate crystals & neutrophils (gout)",
+      "Make less uric acid, or stop neutrophils moving in"
+     ],
+     [
+      "j4",
+      "Pain pathway to the brain",
+      "Reduces pain centrally rather than joint inflammation"
+     ]
+    ]
+   }
+  },
+  "skin": {
+   "t": "Skin",
+   "n": 20,
+   "m": {
+    "s": "Cross-section: epidermis, dermis, hair follicle, vessels and what lives on the surface",
+    "k": [
+     [
+      "s1",
+      "Epidermal cells",
+      "Retinoids and vitamin D normalize cell growth and turnover (psoriasis)"
+     ],
+     [
+      "s2",
+      "Follicle · acne",
+      "Unclogs the follicle and kills C. acnes"
+     ],
+     [
+      "s3",
+      "Inflammatory cells in the dermis",
+      "Steroids and calcineurin inhibitors quiet T-cells; the rash settles"
+     ],
+     [
+      "s4",
+      "Fungus on the surface",
+      "Blocks fungal ergosterol synthesis"
+     ],
+     [
+      "s5",
+      "Mites & scabies",
+      "Jams the mite's nerve channels → paralysis"
+     ],
+     [
+      "s6",
+      "Facial vessels (rosacea)",
+      "Calms inflammation in rosacea"
+     ]
+    ]
+   }
+  },
+  "whole": {
+   "t": "Whole body · via the bloodstream",
+   "n": 80,
+   "m": null
+  }
+ }
+}

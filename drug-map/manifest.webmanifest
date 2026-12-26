@@ -1,0 +1,30 @@
+{
+ "name": "แผนที่ยาในร่างกาย",
+ "short_name": "แผนที่ยา",
+ "description": "299 ตัวยา ร่างกาย 3 มิติ เสียงพากย์ไทยและอังกฤษ",
+ "lang": "th",
+ "start_url": "./",
+ "scope": "./",
+ "display": "standalone",
+ "orientation": "any",
+ "background_color": "#050b14",
+ "theme_color": "#050b14",
+ "icons": [
+  {
+   "src": "dmap-icon-192.png",
+   "sizes": "192x192",
+   "type": "image/png"
+  },
+  {
+   "src": "icon-512.png",
+   "sizes": "512x512",
+   "type": "image/png"
+  },
+  {
+   "src": "icon-maskable-512.png",
+   "sizes": "512x512",
+   "type": "image/png",
+   "purpose": "maskable"
+  }
+ ]
+}
