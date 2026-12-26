@@ -26,7 +26,7 @@ body{line-height:1.6}
 /* การ์ดแบบเดิม (เลข ข้อความ แถบ) วางเป็นแถวเดียวกับการ์ดของ Dive */
 #home .grid .card:not(:has(.ring)){display:grid;grid-template-columns:46px minmax(0,1fr);gap:2px 14px;align-content:start;padding:15px 16px}
 #home .grid .card:not(:has(.ring))>.top{display:contents}#home .grid .card:not(:has(.ring)) .emo{display:none}
-#home .grid .card:not(:has(.ring)) .no{grid-column:1;grid-row:1/span 4;width:46px;height:46px;border-radius:14px;font-size:15px;background:color-mix(in srgb,var(--c) 11%,var(--mx));color:var(--c);box-shadow:none}
+#home .grid .card:not(:has(.ring)) .no{grid-column:1;grid-row:1/span 4;width:46px;height:46px;border-radius:14px;font-size:15px;background:color-mix(in srgb,var(--c) 11%,var(--mx));color:color-mix(in srgb,var(--c) 88%,#000);box-shadow:none}
 #home .grid .card:not(:has(.ring))>div:not(.top){grid-column:2}#home .grid .card:not(:has(.ring)) .meta{grid-column:2;order:3;gap:2px 12px;margin-top:4px}#home .card .pill{padding:0;background:none;font-size:13.5px;color:var(--muted)}#home .grid .card:not(:has(.ring)) .bar{order:4;margin-top:8px;height:5px;background:var(--soft)}
 .ring{background:conic-gradient(var(--c) calc(var(--p,0)*1%),var(--soft) 0)}.ring i{background:var(--surface)}
 .panel{padding:18px}.panel h3{font-size:17px}.qrow{background:none;border-radius:0;border-top:1px solid var(--line);font-size:15px}.qrow:first-child{border-top:0}.qrow i{background:var(--surface)}
@@ -51,5 +51,11 @@ main#stage,main#stage iframe{background:var(--bg)}
 .nt :is(#home .card span.th,.sec-h span,.panel h3 span,.hp-st span,.hp-all small,.wk-t span,.qrow.done span,.bdg){color:var(--muted)}.nt .qrow small{color:#F2C56B}.nt .bdg.on .e{background:#5A4520}
 .nt .hp-st i{background:#5A4030;color:#fff}.nt :is(.tab,.sub){color:#DCCCBD}.nt .tab[aria-selected=true]{background:color-mix(in srgb,var(--c,#8A6A50) 55%,#28201B);color:#fff}.nt .tab[aria-selected=true] svg{color:#fff}
 .nt :is(.tag b,.wk-b .pri,.hp-next .pri,.hp-bt .pri,.hp-im .pri){background:#7A5238;color:#fff}.nt .row .due{background:color-mix(in srgb,var(--c) 55%,#28201B)}.nt .pb{background:var(--soft)}
+/* จอนอก iframe ที่กำหนดพื้นขาวไว้ตายตัว: ทบทวนในหน้า วันนี้ เมนูบท ข้อความเตือน แผ่นตั้งค่า */
+html.nt:root{--ok:#93D8A8;--ok-soft:#24402E;--bad:#FFA993;--bad-soft:#4C2A22}
+html.nt .rc :is(button,textarea){background:var(--soft);color:var(--ink)}html.nt .rc button.ok{background:var(--ok-soft)}html.nt .rc button.ng{background:var(--bad-soft)}html.nt .rc button.un{color:var(--muted)}
+html.nt .rc button.pri{background:var(--gold);border-color:var(--gold);color:#2A1E18}html.nt .rc-a{background:var(--soft);border-color:var(--line)}html.nt .rc-k{color:var(--gold)}
+html.nt .menu :is(button:hover,button:focus-visible,button[aria-current=true]){background:color-mix(in srgb,var(--c) 30%,#28201B);color:var(--ink)}
+html.nt #home .card .ring i{color:color-mix(in srgb,var(--c) 45%,#fff)}html.nt .toast{background:#F5EBE1;color:#1B1613}html.nt .xpchip b{color:#2A1E18}html.nt .hp-msg.ok{color:var(--ok)}html.nt .hp-msg.bad{color:var(--bad)}html.nt .hp-ot a:hover{background:var(--soft)}
 @media(max-width:560px){#home .grid{grid-template-columns:minmax(0,1fr);gap:10px}}
 @media(prefers-reduced-motion:reduce){#home *{animation:none!important;transition:none!important}}
