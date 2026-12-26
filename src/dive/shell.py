@@ -16,11 +16,9 @@ s = one(s, "<head>", "<head>" + SHIM); s = one(s, "</head>", HEAD + "\n</head>")
 (OUT / "index.html").write_text(s[:j] + REG + "\n" + s[j:], "utf8")
 r = (SRC / "recall.html").read_text("utf8").replace("__VER__", LAB); r = one(r, "<head>", "<head>" + SHIM)
 (OUT / "h/recall.html").write_text(one(r, "</head>", '<script src="skin.js"></script>\n</head>'), "utf8")
-core = SRC / "core.js"
-if core.exists():
-    (OUT / "h/core.js").write_text(core.read_text("utf8"), "utf8")
-    w = (CUR / "sw.js").read_text("utf8"); m = re.search(r"^const FILES=(\[.*\]);$", w, re.M); F = json.loads(m[1])
-    if "h/core.js" not in F: F.append("h/core.js")
-    w = w.replace(m[0], "const FILES=%s;" % json.dumps(F, ensure_ascii=False)); w = re.sub(r'VERSION="[^"]*"', f'VERSION="dive-{n:%d%m%y%H%M}"', w, count=1)
-    (OUT / "sw.js").write_text(w, "utf8")
+JS = ["core.js", "mem.js"]
+for f in JS: (OUT / "h" / f).write_text((SRC / f).read_text("utf8"), "utf8")
+w = (CUR / "sw.js").read_text("utf8"); m = re.search(r"^const FILES=(\[.*\]);$", w, re.M); F = json.loads(m[1]); F += [f"h/{f}" for f in JS if f"h/{f}" not in F]
+w = w.replace(m[0], "const FILES=%s;" % json.dumps(F, ensure_ascii=False)); w = re.sub(r'VERSION="[^"]*"', f'VERSION="dive-{n:%d%m%y%H%M}"', w, count=1)
+(OUT / "sw.js").write_text(w, "utf8")
 print(LAB, OUT)
