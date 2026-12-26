@@ -3,7 +3,7 @@
 "use strict";
 const K="dive:dive-theme",R=document.documentElement,mode=()=>{try{const m=localStorage.getItem(K);return m==="light"||m==="dark"?m:"auto"}catch(e){return "auto"}};
 function apply(){const m=mode(),h=new Date().getHours(),n=m==="dark"||(m!=="light"&&(h>=19||h<6)),was=R.classList.contains("nt");R.classList.toggle("nt",n);
-  const t=document.querySelector('meta[name="theme-color"]');if(t)t.content=n?"#1B1613":"#0B3A6E";if(was!==n)dispatchEvent(new Event("night"));}
+  const t=document.querySelector('meta[name="theme-color"]');if(t)t.content=n?"#0F1726":"#0B3A6E";if(was!==n)dispatchEvent(new Event("night"));}
 window.NIGHT={mode,apply,on:()=>R.classList.contains("nt"),set(m){try{localStorage.setItem(K,m)}catch(e){}apply();}};
 apply();setInterval(apply,30000);document.addEventListener("visibilitychange",apply);addEventListener("storage",apply);
 document.addEventListener("DOMContentLoaded",()=>{apply();
