@@ -208,6 +208,8 @@ A&P · Biochem & Genetics · Micro & Immuno · Pharmacology · Pharmacognosy · 
 เปิดใช้งาน: https://phisanuwatspy.github.io/bio-cards/dive/
 
 - `dive/` สร้างอัตโนมัติ ห้ามแก้ตรง ๆ: `python3 src/dive/gh.py <โฟลเดอร์ out>` (ใส่ป้ายเวอร์ชัน, `sw.js` VERSION, manifest และแยกคะแนนจากแอปอื่นด้วยคีย์ `dive:`)
+- แก้เฉพาะหน้าแรก แถบเมนู หรือหน้าทวน: แก้ `src/dive/build/src/` (`hub.html`, `recall.html`, `core.js`) แล้วรัน `python3 src/dive/shell.py` ซึ่ง bump `sw.js` ให้ด้วย
+- เทสต์ตรรกะ (กลางคืน ความจำต่อบท บทถัดไป): `osascript -l JavaScript src/dive/test/core.test.js`
 - ต้นฉบับบทที่เขียนใหม่: `src/dive/build/` (`t/` ความสัมพันธ์ · `q/` ข้อสอบ · `src/` หน้าเว็บ) · บทพากย์และตัวอัดเสียง `src/dive/narration/` + คำอ่าน `src/narration/sayx.py`
 - ติดตั้งเป็นแอปได้ (Add to Home Screen)
 

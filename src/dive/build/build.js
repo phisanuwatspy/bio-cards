@@ -110,7 +110,7 @@ const T=ID.t.slice().sort((a,b)=>a.s-b.s||a.no-b.no).map(t=>{const f=find(t);con
  for(const s in DK)fs.writeFileSync(O+`h/dk${s}.json`,J(DK[s]).replace('หนา 75 nm · phospho','หนา 7.5 nm · phospho'));console.log('การ์ดทวน',T.reduce((a,t)=>a+DK[t.s][t.id].c.length,0),'ไม่มีการ์ด',no.join(' '));
  /* จัดหมวดเร็ว */
  {const SQ=require(R+'dh/sq/chk.js'),by={};T.forEach(t=>{if(!SQ[t.id])throw new Error('จัดหมวด '+t.id);(by[t.s]=by[t.s]||{})[t.id]=SQ[t.id];});for(const s in by)fs.writeFileSync(O+`h/sq${s}.json`,J(by[s]));fs.writeFileSync(O+'h/sort.html',rd(R+'dh/src/sort.html').replace('__VER__',VER));}
- fs.copyFileSync(R+'dh/src/rec.js',O+'h/rec.js');fs.writeFileSync(O+'h/recall.html',rd(R+'dh/src/recall.html').replace('__VER__',VER));
+ fs.copyFileSync(R+'dh/src/rec.js',O+'h/rec.js');fs.copyFileSync(R+'dh/src/core.js',O+'h/core.js');fs.writeFileSync(O+'h/recall.html',rd(R+'dh/src/recall.html').replace('__VER__',VER));
  /* ข้อสอบที่ตอบผิดเข้าคิวทวน */
  let n=0;walk(O+'h').filter(f=>/exam-kit-\d+\.js$/.test(f)).forEach(f=>{let s=rd(O+'h/'+f);if(!s.includes('hist.unshift({d:'))return;s=s.replace('hist.unshift({d:',"try{window.RCW&&RCW(E.qs.map((it,k)=>[B[it.i],same(E.ans[k],B[it.i].a)]))}catch(e){}hist.unshift({d:");s=rep(s,'function mount(opt){','function mount(opt){try{window.FXA&&FXA(opt.bank)}catch(e){}');fs.writeFileSync(O+'h/'+f,s);n++;});console.log('exam kit',n);}
 /* ภาพ 3D ↔ บท: ชื่อสถานีอ่านจากโลกจริง */

@@ -1,0 +1,22 @@
+/* รัน: osascript -l JavaScript src/dive/test/core.test.js  (จากรากของ repo) */
+ObjC.import("Foundation");
+const src=ObjC.unwrap($.NSString.stringWithContentsOfFileEncodingError("src/dive/build/src/core.js",4,null));
+const window={};if(src)new Function("window",src)(window);const C=window.CORE||{};
+const R=[];const t=(n,f)=>{try{f();R.push("ok   "+n)}catch(e){R.push("FAIL "+n+" : "+e.message)}};
+const eq=(a,b)=>{a=JSON.stringify(a);b=JSON.stringify(b);if(a!==b)throw new Error("ได้ "+a+" ต้องเป็น "+b)};
+t("อัตโนมัติมืด 19:00 ถึง 05:59",()=>eq([18,19,23,0,5,6,12].map(h=>C.isNight("auto",h)),[false,true,true,true,true,false,false]));
+t("เลือกเองชนะเวลา",()=>eq([C.isNight("light",22),C.isNight("dark",12)],[false,true]));
+t("ค่าที่ไม่รู้จักนับเป็นอัตโนมัติ",()=>eq([C.isNight(null,20),C.isNight("x",12)],[true,false]));
+const S={a:{c:"ap01",d:9},b:{c:"ap01",d:10},c:{c:"ap01",d:11},d:{c:"ap02",d:11},e:{c:"ap03",d:15}},M=C.memOf?C.memOf(S,10):{};
+t("นับใบต่อบท",()=>eq(M,{ap01:{n:3,due:2,near:1},ap02:{n:1,due:0,near:1},ap03:{n:1,due:0,near:0}}));
+t("ข้อความความจำ",()=>eq(["ap01","ap02","ap03","ap04"].map(i=>C.memText(M[i])),[["due","ถึงเวลาทวน 2 ใบ"],["near","ใกล้ลืม 1 ใบ"],["ok","ยังจำได้"],["none","ยังไม่เคยทวน"]]));
+t("ข้อมูลว่างหรือเสียไม่พัง",()=>{eq(C.memOf({},10),{});eq(C.memOf(null,10),{});eq(C.memOf({x:null},10),{})});
+const T=["a","b","c"].map(id=>({id})),dn=o=>x=>o.includes(x.id),id=x=>x&&x.id;
+t("บทล่าสุดที่ยังค้างในแผนมาก่อน",()=>eq(id(C.nextOf(T,["b","c"],"c",dn([]))),"c"));
+t("บทล่าสุดไม่อยู่ในแผน ใช้แผน",()=>eq(id(C.nextOf(T,["b","c"],"a",dn([]))),"b"));
+t("แผนวันนี้ครบแล้ว ใช้บทล่าสุดที่ค้าง",()=>eq(id(C.nextOf(T,["b"],"c",dn(["b"]))),"c"));
+t("ไม่มีแผน บทล่าสุดเสร็จแล้ว ใช้บทแรกที่ค้าง",()=>eq(id(C.nextOf(T,null,"a",dn(["a"]))),"b"));
+t("ผู้ใช้ใหม่ได้บทแรก",()=>eq(id(C.nextOf(T,null,null,dn([]))),"a"));
+t("ครบทุกบทได้ null",()=>eq(C.nextOf(T,["a"],"a",dn(["a","b","c"])),null));
+t("แผนมีบทที่ถูกถอดออก",()=>eq(id(C.nextOf(T,["zz","b"],null,dn([]))),"b"));
+R.push(R.some(x=>x.startsWith("FAIL"))?"มีเทสต์ไม่ผ่าน":"ผ่านทั้งหมด "+R.length);R.join("\n");
