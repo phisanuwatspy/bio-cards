@@ -9,5 +9,5 @@ apply();setInterval(apply,30000);document.addEventListener("visibilitychange",ap
 document.addEventListener("DOMContentLoaded",()=>{apply();
   const st=document.getElementById("stage");if(st&&window.NIGHTPAGE){const add=n=>{if(n.tagName==="IFRAME")window.NIGHTPAGE(n);};[...st.children].forEach(add);new MutationObserver(m=>m.forEach(r=>r.addedNodes.forEach(add))).observe(st,{childList:true});}
   const box=document.querySelector("#home .main,#home main")||document.querySelector("#home .hin");if(!box)return;const l=document.createElement("label");l.className="one-lt";l.innerHTML='แสงหน้าจอ <select><option value="auto">มืดเองหลัง 19:00</option><option value="light">สว่าง</option><option value="dark">มืด</option></select>';
-  const s=l.querySelector("select");s.value=mode();s.onchange=()=>window.NIGHT.set(s.value);addEventListener("storage",()=>{s.value=mode();});box.appendChild(l);});
+  const s=l.querySelector("select");s.value=mode();s.onchange=()=>window.NIGHT.set(s.value);addEventListener("storage",()=>{s.value=mode();});addEventListener("night",()=>{s.value=mode();});box.appendChild(l);});
 })();

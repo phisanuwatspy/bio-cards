@@ -194,7 +194,7 @@ main,main iframe{background:var(--bg)}
 @media(max-width:560px){.sech{align-items:stretch}.vw{width:100%}.vw label{flex:1}.vw span{padding:0 8px}.ol button{padding:6px 9px;font-size:15px;gap:8px}.op .gd{grid-template-columns:minmax(0,1fr)}}
 .nt #bf g:not(.sk){fill:color-mix(in srgb,var(--c) 62%,#E9C9B4)}.nt #bf g:not(.sk):hover,.nt #bf g:not(.sk).on{fill:color-mix(in srgb,var(--c) 70%,#fff)}.nt #bf .sk *{fill:#4A3D34}.nt #bf .sk path[stroke-width]{fill:none;stroke:#4A3D34}.nt #bf .sk.on *{fill:#5E7896}.nt #bf .sk.on path[stroke-width]{fill:none;stroke:#5E7896}
 .nt .ol small{color:#FFA993}.nt :is(.ol,.dl) [aria-selected=true],.nt .ol [aria-selected=true]:hover,.nt .dl [aria-expanded=true],.nt .dd button{background:color-mix(in srgb,var(--c) 55%,#28201B)!important;color:#fff}.nt .ol i{background:color-mix(in srgb,var(--c) 60%,#fff)}
-html.nt{color-scheme:dark;--bg:#1B1613;--surface:#28201B;--mx:#28201B;--ink:#F5EBE1;--muted:#C4B2A2;--line:#41352D;--soft:#352A24;--brand:#F0B27A;--gold:#F2BE74;--el:0 0 0 1px #41352D}
+html.nt{color-scheme:dark;--bg:#1B1613;--surface:#28201B;--mx:#28201B;--ink:#F5EBE1;--muted:#D8CABD;--line:#41352D;--soft:#352A24;--brand:#F0B27A;--gold:#F2BE74;--el:0 0 0 1px #41352D}
 .nt .first{background:radial-gradient(70% 90% at 88% -10%,#8A4B2755,transparent 60%),linear-gradient(135deg,#3D2A20,#2A1E18 50%,#1B1613)}
 /* จอกว้าง: ส่วนเลือกเองเต็มทั้งกว้างและสูง */
 @media(min-width:1001px){.hin,.main{max-width:none}.hin{padding-inline:clamp(0px,1.5vw,40px)}.main{box-sizing:border-box;min-height:100%;display:flex;flex-direction:column;padding-inline:calc(var(--sl) + clamp(24px,3vw,64px)) calc(var(--sr) + clamp(24px,3vw,64px))}.gm{flex:1;align-items:stretch;grid-template-columns:clamp(226px,17vw,320px) minmax(0,1fr)}.gt{align-content:start}.gd{grid-template-columns:repeat(auto-fit,minmax(270px,1fr));align-content:start}}
@@ -328,7 +328,7 @@ $("bf").onclick=e=>{const g=e.target.closest("[data-o]"),k=g&&g.dataset.o;if(k&&
 $("sj").onclick=e=>{const b=e.target.closest("button");if(!b)return;cs=+b.dataset.s;ls.set("dive-sj",cs);[...$("sj").children].forEach(x=>x.setAttribute("aria-selected",x===b));paint();};
 $("gt").onclick=e=>{const b=e.target.closest("button");if(!b)return;cg[cs]=+b.dataset.g;ls.set("dive-grp",JSON.stringify(cg));paint();};
 home.querySelector(".ft").onclick=e=>{if(e.target.closest("button"))location.hash="3d";};
-$("lt").value=window.NIGHT.mode();$("lt").onchange=e=>window.NIGHT.set(e.target.value);
+$("lt").value=window.NIGHT.mode();$("lt").onchange=e=>window.NIGHT.set(e.target.value);addEventListener("night",()=>{$("lt").value=window.NIGHT.mode();});
 $("ed").onchange=e=>{const v=e.target.value;if(!/^\d{4}-\d\d-\d\d$/.test(v))return;const R=RS();R.date=v;R.dat=Date.now();const D=(R.days||{})[dk()];if(D&&!D.t.some(i=>R.done&&R.done[i]))delete R.days[dk()];ls.set("dive-race-v1",JSON.stringify(R));renderHome();};
 function go(id,tab){const t=by(id);if(!t)return;location.hash=id+"-"+okTab(t,tab||ls.get("dive-tab-"+id)||"lab");}
 window.HUBGO=id=>go(id);
