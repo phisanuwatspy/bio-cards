@@ -181,7 +181,7 @@ main iframe[hidden]{display:none}
 </head>
 <body>
 <section id="home" hidden>
-  <header class="hero"><canvas id="fx" aria-hidden="true"></canvas><span class="ver">V.26 ธ.ค. 20:46</span>
+  <header class="hero"><canvas id="fx" aria-hidden="true"></canvas><span class="ver">V.27 ธ.ค. 20:02</span>
     <div class="hin">
       <div class="kick">Anatomy &amp; Physiology · Final 2</div>
       <h1>Bone · Joint · Muscle · <em>Blood</em></h1>
@@ -282,6 +282,7 @@ function renderGame(){const g=game();const f=(g.xp-g.lo)/(g.hi-g.lo);
   HP.tick();
   return g;}
 function levelUp(lv){const d=document.createElement("div");d.className="lvup";d.innerHTML=`<div><small style="letter-spacing:.2em;color:#FFCF4A">LEVEL UP</small><b>${lv}</b><p style="margin:6px 0 0">${TITLE(lv)}</p></div>`;d.onclick=()=>d.remove();document.body.appendChild(d);setTimeout(()=>d.remove(),2600);}
+window.__xpNow=()=>{const g=game();return {xp:g.xp,lv:g.lv,lo:g.lo,hi:g.hi,st:g.st,days:J("ap2-days",[])}};
 window.__xpRefresh=()=>{try{renderGame()}catch(e){}};
 
 /* ---------- hero particles ---------- */
@@ -363,7 +364,7 @@ let cur=null,tab=null,frames={},examLock=false;
 const MODE={};T.forEach(t=>MODE[t.id]={sel:".modebar button[data-mode-go]",m:e=>e.dataset.modeGo});
 const kind=k=>LEARN[k]?"learn":k;
 const FILE=id=>id+"-x3.html";
-function srcFor(k,t){return k==="learn"?FILE(t.id)+"?v=26121439":k==="watch"?"watch.html?v=26121439&lec="+t.lec:k==="sim"?"sim.html?v=26121439&c="+t.id:k==="boss"?"boss.html?v=26121439&c="+t.id:"maptab.html?v=26121439&c="+t.id+"&lec="+t.lec;}
+function srcFor(k,t){return k==="learn"?FILE(t.id)+"?v=27122002":k==="watch"?"watch.html?v=26121439&lec="+t.lec:k==="sim"?"sim.html?v=26121439&c="+t.id:k==="boss"?"boss.html?v=27122002&c="+t.id:"maptab.html?v=26121439&c="+t.id+"&lec="+t.lec;}
 function frame(k){
   if(frames[k])return frames[k];
   const t=byId(cur),f=document.createElement("iframe");
@@ -435,7 +436,7 @@ function showOverview(){
   f.src="map/p0.html?v=1";stage.appendChild(f);frames.over=f;loading.hidden=false;
   document.title="แผนที่รวม · A&P Final 2";
 }
-function showReview(){showOverview();$("ovt").textContent="ทบทวนวันนี้";const f=frames.over;f.title="ทบทวนวันนี้";f.src="review.html?v=1";document.title="ทบทวนวันนี้ · A&P Final 2";}
+function showReview(){showOverview();$("ovt").textContent="ทบทวนวันนี้";const f=frames.over;f.title="ทบทวนวันนี้";f.src="review.html?v=2";document.title="ทบทวนวันนี้ · A&P Final 2";}
 function showHome(){HP.closeNext();dropFrames();cur=null;tab=null;study.hidden=true;home.hidden=false;renderHome();document.title="A&P Final 2 · เรียนครบในที่เดียว";}
 window.__mind=i=>{if(!T[i])return;ls.set("ap2-map-sub","mind");if(cur===T[i].id&&frames.map){try{frames.map.contentWindow.__setSub("mind")}catch(e){}setTab("map");}else go(T[i].id,"map");};
 window.__show=i=>{if(i==null)location.hash="home";else if(T[i])go(T[i].id,"watch");};
