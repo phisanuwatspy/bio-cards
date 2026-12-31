@@ -82,18 +82,16 @@ const hero=()=>CARDS[S.hero]||Object.values(CARDS).find(c=>c.n==='Paracetamol');
 /* ---------- หน้าแรก ---------- */
 function home(){
   const own_=Object.keys(S.ok).filter(k=>CARDS[k]).length,tot=Object.keys(CARDS).length,q=Object.values(CARDS).reduce((a,c)=>a+okq(c).length,0);
-  const find=(s,c)=>Object.values(CARDS).find(x=>x.s===s&&x.c===c),fan=[find('orchem','o07'),hero(),find('ap','a31'),find('biochem','b08')];
-  show(`<div class="page home" data-p="home"><div class="in"><div class="hero"><div><h1>ศึกการ์ดเภสัช</h1>
-  <p class="lead">ตอบคำถามให้ถูกเพื่อเรียกตัวละครและร่ายเวท การ์ดทุกใบมีความสามารถของตัวเอง ใบที่ตอบผิดจะกลับมาให้แก้มือ</p>
-  <div class="mode" role="group" aria-label="โหมด">${[['run','ลุยด่าน','สู้มอนสเตอร์'],['duel','ดวลกับบอต','ผู้เล่นอีกคน'],['friend','สู้กับเพื่อน','เล่นสองคน']].map(([k,t,d])=>`<button data-m="${k}" aria-pressed="${S.mode===k}">${t}<small>${d}</small></button>`).join('')}</div>
+  /* ปกวาดครั้งเดียว เปลี่ยนโหมดแล้ววาดใหม่เฉพาะปุ่ม ภาพจึงไม่กะพริบ */
+  if(!app.firstChild||app.firstChild.dataset.p!=='home')show(`<div class="cover" data-p="home">${ART.scene}<div class="ui"><h1 aria-label="ศึกการ์ดเภสัช">${ART.logo}</h1><div class="pan"></div></div></div>`);
+  sheet.hidden=true;app.querySelector('.pan').innerHTML=`<p class="lead">ตอบถูก การ์ดจึงออกฤทธิ์ เรียกตัวละครและร่ายเวทสู้กับโรค</p>
+  <div class="mode" role="group" aria-label="โหมด">${[['run','ลุยด่าน','สู้กับโรค'],['duel','ดวลกับบอต','ผู้เล่นอีกคน'],['friend','สู้กับเพื่อน','เล่นสองคน']].map(([k,t,d])=>`<button data-m="${k}" aria-pressed="${S.mode===k}">${t}<small>${d}</small></button>`).join('')}</div>
   <div class="seg" role="group" aria-label="${S.mode==='friend'?'วิธีเล่นกับเพื่อน':S.mode==='duel'?'ความเก่งของบอต':'ความยาวของรอบ'}">${S.mode==='friend'?[['l','เครื่องเดียวกัน','ผลัดกันเล่น'],['o','คนละเครื่อง',LINK?'ส่งลิงก์ให้เพื่อน':'เปิดพร้อมกันบน claude.ai']].map(([k,t,d])=>`<button data-fm="${k}" aria-pressed="${S.fm===k}">${t}<small>${d}</small></button>`).join(''):S.mode==='duel'?[1,2,3].map(n=>`<button data-bl="${n}" aria-pressed="${S.bl===n}">${BOTS[n].l}<small>ตอบถูกราว ${Math.round(BOTS[n].acc*100)}%</small></button>`).join(''):[[1,'1 ด่าน'],[3,'3 ด่าน'],[5,'5 ด่าน']].map(([n,t])=>`<button data-len="${n}" aria-pressed="${S.len===n}">${t}</button>`).join('')}</div>
-  <div class="act">${RUN?`<button class="btn hot" id="cont">${RUN.duel?'ดวลต่อ':`เล่นต่อ ด่าน ${RUN.st+1}`}</button><button class="btn pap" id="new">เริ่มรอบใหม่</button>`:`<button class="btn hot" id="new">เริ่มเล่น</button>`}<button class="btn" id="deck">เลือกบท</button><button class="btn" id="book">สมุดการ์ด</button></div></div>
-  <div class="fan" aria-hidden="true">${fan.map((c,i)=>card(c,{k:i-1.5})).join('')}</div></div>
-  <div class="roles">${[['ch','ตัวละคร',['drug','ap'],'ยาและ A&P','ยืนในสนามได้ 3 ตัว ตีให้ทุกจบเทิร์นและรับดาเมจแทนเรา'],['sp','เวท',['orchem','biochem'],'Orchem และ Biochem','ออกฤทธิ์ทันทีแล้วเข้ากองทิ้ง พลิกเกมหรือหนุนทีม']].map(([k,n,ss,w,d])=>`<div class="role ${k}"><div class="rp">${ss.map(x=>`<i style="--c:var(--${x})">${svg(x==='drug'?pic(hero()):ART.topic[SUB[x].a])}</i>`).join('')}</div><div><b>${n}</b><strong>${esc(w)}</strong><span>${d}</span></div></div>`).join('')}</div>
-  <div class="nums"><span><b>${own_}</b>จาก ${tot} การ์ดที่สะสมได้</span><span><b>${q.toLocaleString()}</b>ข้อที่เคยตอบถูก</span><span><b>${Object.keys(S.miss).length}</b>ข้อรอแก้มือ</span><span><b>${S.wins}</b>รอบที่ชนะ</span><span><b>${S.dw||0}</b>ครั้งที่ชนะบอต</span></div></div></div>`);
+  <div class="act">${RUN?`<button class="btn hot" id="cont">${RUN.duel?'ดวลต่อ':`เล่นต่อ ด่าน ${RUN.st+1}`}</button><button class="btn pap" id="new">เริ่มรอบใหม่</button>`:`<button class="btn hot" id="new">เริ่มเล่น</button>`}</div><div class="act sm"><button class="btn" id="deck">เลือกบท</button><button class="btn" id="book">สมุดการ์ด</button><button class="btn" id="hw">วิธีเล่น</button></div>
+  <div class="nums"><span><b>${own_}</b>จาก ${tot} การ์ดที่สะสมได้</span><span><b>${q.toLocaleString()}</b>ข้อที่เคยตอบถูก</span><span><b>${Object.keys(S.miss).length}</b>ข้อรอแก้มือ</span><span><b>${S.wins}</b>รอบที่ชนะ</span><span><b>${S.dw||0}</b>ครั้งที่ชนะบอต</span></div>`;
   app.querySelectorAll('[data-len]').forEach(b=>b.onclick=()=>{S.len=+b.dataset.len;save();home();app.querySelector(`[data-len="${S.len}"]`).focus()});
   for(const [a,k,f] of [['m','mode',String],['bl','bl',Number],['fm','fm',String]])app.querySelectorAll(`[data-${a}]`).forEach(b=>b.onclick=()=>{const v=b.dataset[a];S[k]=f(v);save();home();app.querySelector(`[data-${a}="${v}"]`).focus()});
-  on('cont',()=>RUN.pick?reward():RUN.hold?pass():battle());on('new',start);on('deck',deck);on('book',()=>book());
+  on('cont',()=>RUN.pick?reward():RUN.hold?pass():battle());on('new',start);on('deck',deck);on('book',()=>book());on('hw',how);
 }
 
 /* ---------- เลือกบท ---------- */
@@ -598,7 +596,7 @@ async function newer(){if(!VER)return false;try{const c=new AbortController(),t=
   const v=(/game\.js\?v=(\w+)/.exec(h)||[])[1];if(!v||v===VER||sessionStorage.getItem('sukcard-v')===v)return false;sessionStorage.setItem('sukcard-v',v);location.reload();return true}catch(e){return false}}
 document.addEventListener('visibilitychange',()=>{if(!document.hidden&&$('new')&&sheet.hidden)newer()});
 async function boot(){
-  show(`<div class="page"><div class="in mid"><h1>ศึกการ์ดเภสัช</h1><p id="lt">กำลังแจกการ์ด</p><div class="load"><i id="lb"></i></div></div></div>`);
+  show(`<div class="cover" data-p="home">${ART.scene}<div class="ui"><h1 aria-label="ศึกการ์ดเภสัช">${ART.logo}</h1><div class="pan"><p id="lt">กำลังแจกการ์ด</p><div class="load"><i id="lb"></i></div></div></div></div>`);
   if(await newer())return;
   try{const fs=['chapters','art',...SK,'links'];let n=0;
     const g=await Promise.all(fs.map(async f=>{const r=await fetch(f+'.json'+(VER&&'?v='+VER));if(!r.ok)throw Error(f);const j=await r.json();$('lb').style.width=(++n/fs.length*100)+'%';return j}));

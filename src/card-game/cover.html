@@ -1,0 +1,8 @@
+<!DOCTYPE html><html lang="th"><meta charset="utf-8"><title>ภาพปก</title>
+<!-- ที่มาของ card-game/cover.jpg และ icon-*.png ใช้ฉากเดียวกับหน้าแรกของเกม สร้างใหม่ด้วย src/card-game/cover.sh -->
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Thai+Looped:wght@500;600&family=Mitr:wght@500;600&display=block">
+<link rel="stylesheet" href="../../card-game/style.css">
+<style>*{animation:none!important}.og .stage{height:106%;bottom:-4%;right:1%}.og .ui{background:linear-gradient(90deg,#071f27e6 0,#071f2799 26%,#071f2700 46%);padding:0 44px;justify-content:center}.og h1{width:540px}.og p{font:500 32px/1.4 var(--h);margin-top:26px}
+.ic .al,.ic .bits,.ic .ui{display:none}.ic .stage{width:176vw;height:auto;left:-45vw;top:-50vw;right:auto;bottom:auto;translate:none}</style>
+<body><div class="cover"></div><script src="../../card-game/bodies.js"></script><script src="../../card-game/art.js"></script>
+<script>const c=document.querySelector('.cover');c.classList.add(location.hash==='#icon'?'ic':'og');c.innerHTML=ART.scene+`<div class="ui"><h1>${ART.logo}</h1><p>เกมการ์ด 730 ใบ<br>ยา, A&amp;P, Orchem, Biochem</p></div>`</script></body></html>
