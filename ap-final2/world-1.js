@@ -102,6 +102,8 @@ const SND={on:false,ac:null,out:null,
 const SP='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9.5v5h3.5L12 18.5v-13L7.5 9.5z"/>',ON=SP+'<path d="M15.5 9a4 4 0 0 1 0 6M18 6.5a7.5 7.5 0 0 1 0 11"/></svg>',OFF=SP+'<path d="m16 9.5 5 5M21 9.5l-5 5"/></svg>';
 const BT=new Set();
 function mkBtn(doc){const b=doc.createElement("button");b.type="button";b.className="wd-snd";b.onclick=e=>{e.stopPropagation();SND.set(!SND.on);};BT.add(b);return b;}
+function mkPlay(doc){const b=doc.createElement("button");b.type="button";b.className="wd-play";b.innerHTML='<svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="7"/><path d="M12 2v5M12 17v5M2 12h5M17 12h5"/></svg>เล่น';b.setAttribute("aria-label","เล่นหาให้เจอในภาพนี้");b.onclick=e=>{e.stopPropagation();play();};return b;}
+const play=()=>{if(window.FIND&&cid&&!H.locked())FIND.open(cid,lvl);};
 function btns(){BT.forEach(b=>{if(!b.isConnected&&b.dataset.w){BT.delete(b);return;}b.dataset.w=1;b.innerHTML=SND.on?ON:OFF;const t=SND.on?"ปิดเสียงคลอ":"เปิดเสียงคลอ";b.setAttribute("aria-label",t);b.title=t;b.setAttribute("aria-pressed",String(SND.on));});}
 
 /* ---------- เวที ---------- */
@@ -114,17 +116,17 @@ const CSS=`#wda{position:absolute;inset:0;width:100%;height:100%;z-index:2;point
 .wd-rul>span::before{content:"";position:absolute;left:7px;top:11px;width:6px;height:6px;border-radius:50%;background:currentColor;opacity:.55}
 .wd-rul>span.on{color:var(--ink);font-weight:700}.wd-rul>span.on::before{background:var(--c);opacity:1;transform:scale(1.5)}
 .nt .wd-rul>span.on::before{background:#F2C56B}
-.wd-snd{display:grid;place-items:center;width:44px;height:44px;padding:0;border:0;border-radius:14px;cursor:pointer;background:var(--surface);color:var(--ink)}.wd-rul .wd-snd{margin-top:6px;box-shadow:0 0 0 1px var(--line)}
+.wd-snd{display:grid;place-items:center;width:44px;height:44px;padding:0;border:0;border-radius:14px;cursor:pointer;background:var(--surface);color:var(--ink)}.wd-play{display:flex;align-items:center;gap:6px;min-height:44px;padding:0 13px 0 10px;border:0;border-radius:14px;background:#FFCF4A;color:#1B2140;font:700 15px/1 "IBM Plex Sans Thai Looped",sans-serif;cursor:pointer}.wd-rul .wd-play{margin-top:8px}.wd-rul .wd-snd{margin-top:6px;box-shadow:0 0 0 1px var(--line)}
 .wd-snd svg{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round}
 @media(max-width:1040px) and (min-height:521px){#study.wd-min .tabs{transform:translateY(110%)}#study .tabs{transition:transform .3s cubic-bezier(.22,1,.36,1)}#study.wd-min main{margin-bottom:0}}`;
 const SCSS=`.wd-st{position:relative;height:112px;overflow:hidden;background:#0A1130;color:#fff;font-family:"IBM Plex Sans Thai Looped",sans-serif;border-radius:20px;margin:10px 0 8px}.wd-st canvas{position:absolute;inset:0;width:100%;height:100%;display:block}
 .wd-st::after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,rgba(7,11,32,.92) 0%,rgba(7,11,32,.8) 56%,rgba(7,11,32,.06) 88%)}
-.wd-st div{position:absolute;z-index:1;left:18px;right:74px;top:50%;transform:translateY(-50%);display:grid;gap:1px;text-shadow:0 0 5px #070B20,0 0 5px #070B20,0 1px 2px #070B20}.wd-st small{font-size:13px;line-height:1.4;color:#D3DCF2}.wd-st b{font-size:21px;line-height:1.25;color:#fff}
-.wd-st .wd-snd{position:absolute;z-index:1;right:14px;bottom:14px;display:grid;place-items:center;width:44px;height:44px;padding:0;border:0;border-radius:14px;background:rgba(12,18,48,.72);color:#fff;cursor:pointer}.wd-st .wd-snd svg{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round}
+.wd-st div{position:absolute;z-index:1;left:18px;right:96px;top:50%;transform:translateY(-50%);display:grid;gap:1px;text-shadow:0 0 5px #070B20,0 0 5px #070B20,0 1px 2px #070B20}.wd-st small{font-size:13px;line-height:1.4;color:#D3DCF2}.wd-st b{font-size:21px;line-height:1.25;color:#fff}
+.wd-st{cursor:pointer}.wd-play svg{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round}.wd-st .wd-play{position:absolute;z-index:1;right:10px;top:9px;display:flex;align-items:center;gap:6px;height:44px;padding:0 13px 0 10px;border:0;border-radius:14px;background:#FFCF4A;color:#1B2140;font:700 15px/1 "IBM Plex Sans Thai Looped",sans-serif;cursor:pointer}.wd-st .wd-snd{position:absolute;z-index:1;right:10px;bottom:9px;display:grid;place-items:center;width:44px;height:44px;padding:0;border:0;border-radius:14px;background:rgba(12,18,48,.72);color:#fff;cursor:pointer}.wd-st .wd-snd svg{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round}
 html.hub-exam .wd-st{display:none}html.wd-on .ver{top:auto!important;position:static!important;display:block;text-align:right;padding:0 16px 4px}`;
 function dom(){const s=document.createElement("style");s.textContent=CSS;document.head.appendChild(s);
   am=document.createElement("canvas");am.id="wda";am.setAttribute("aria-hidden","true");
-  rul=document.createElement("div");rul.className="wd-rul";rul.hidden=true;rul.appendChild(mkBtn(document));document.getElementById("stage").append(am,rul);
+  rul=document.createElement("div");rul.className="wd-rul";rul.hidden=true;rul.append(mkPlay(document),mkBtn(document));document.getElementById("stage").append(am,rul);
   addEventListener("resize",()=>{look();if(!raf)kick();});addEventListener("night",kick);document.addEventListener("visibilitychange",()=>{SND.tick();kick();});
   ["pointerdown","keydown"].forEach(t=>addEventListener(t,()=>setTimeout(SND.tick,0),true));
   setInterval(()=>{look();SND.tick();},400);btns();}
@@ -144,7 +146,7 @@ function look(){const id=H.cur(),tab=H.tab(),on=!!W[id]&&(tab==="lab"||tab==="tu
   if(d&&!d.__wdS){d.__wdS=1;let y0=0;d.defaultView.addEventListener("scroll",()=>{const y=d.defaultView.scrollY,ed=d.documentElement.scrollHeight-d.defaultView.innerHeight;if(Math.abs(y-y0)<10)return;const t=H.tab();st.classList.toggle("wd-min",(t==="lab"||t==="tutor")&&!!W[H.cur()]&&y>y0&&y>140&&y<ed-90);y0=y;},{passive:true});}
   if((wr||strip)&&!raf)kick();}
 function put(d,wr){if(strip&&strip.d===d&&strip.e.isConnected)return;if(!d.getElementById("wdS")){const s=d.createElement("style");s.id="wdS";s.dataset.dark="";s.textContent=SCSS;d.head.appendChild(s);}
-  const e=d.createElement("div");e.className="wd-st";e.dataset.dark="";e.innerHTML='<canvas aria-hidden="true"></canvas><div><small>ตอนนี้อยู่ที่</small><b></b><small></small></div>';e.appendChild(mkBtn(d));d.body.insertBefore(e,d.body.firstChild);d.documentElement.classList.add("wd-on");strip={d,e,c:e.querySelector("canvas"),l:-1};btns();}
+  const e=d.createElement("div");e.className="wd-st";e.dataset.dark="";e.innerHTML='<canvas aria-hidden="true"></canvas><div><small>ตอนนี้อยู่ที่</small><b></b><small></small></div>';e.append(mkPlay(d),mkBtn(d));e.onclick=play;d.body.insertBefore(e,d.body.firstChild);d.documentElement.classList.add("wd-on");strip={d,e,c:e.querySelector("canvas"),l:-1};btns();}
 
 /* ---------- วนวาด ---------- */
 function kick(){cancelAnimationFrame(raf);raf=requestAnimationFrame(loop);}
@@ -159,5 +161,6 @@ function loop(t){raf=0;if(document.hidden)return;const k=t/1000;
 const steps=id=>{if(!id)return[];const s=window.HP.state(id);return["watch","lab","tutor","exam","boss"].map(k=>s[k].d);};
 
 window.WORLD={init(h){H=h;SND.on=H.ls.get(H.pre+"wd-snd")==="1";dom();},
-  dbg:()=>({lvl,zNow,mar,snd:SND.ac&&SND.ac.state,gain:SND.out&&SND.out.gain.value,on:SND.on}),paint,scene,PAL,W};
+  dbg:()=>({lvl,zNow,mar,snd:SND.ac&&SND.ac.state,gain:SND.out&&SND.out.gain.value,on:SND.on}),paint,scene,PAL,W,
+  still(c,id,i,o){const q=W[id].s[i],cx=o.cx==null?c.clientWidth/2:o.cx;if(q.f)scene(c,q,{pal:PAL.dark,k:o.k,cx,base:o.s});else paint(c,i,{pal:PAL.dark,k:o.k,cx,base:o.s,lit:[]});}};
 })();
