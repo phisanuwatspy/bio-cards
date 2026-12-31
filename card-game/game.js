@@ -531,10 +531,16 @@ function endV(r,w){const L=r.pv==='l',pc=(a,b)=>`ตอบถูก ${a} จา�
   on('ag',()=>{S.mode='friend';S.fm=r.pv;start()});on('hm',home)}
 
 /* ---------- โหลด ---------- */
+/* รุ่นของเกมมาจาก ?v= ใน index.html: ถ้าบนเว็บใหม่กว่าให้โหลดหน้าใหม่เอง (รุ่นละครั้ง กันวนซ้ำ) */
+const VER=((document.querySelector('script[src*="game.js?v="]')||{}).src||'').split('?v=')[1]||'';
+async function newer(){if(!VER)return false;try{const c=new AbortController(),t=setTimeout(()=>c.abort(),2500),h=await (await fetch(location.pathname,{cache:'no-cache',signal:c.signal})).text();clearTimeout(t);
+  const v=(/game\.js\?v=(\w+)/.exec(h)||[])[1];if(!v||v===VER||sessionStorage.getItem('sukcard-v')===v)return false;sessionStorage.setItem('sukcard-v',v);location.reload();return true}catch(e){return false}}
+document.addEventListener('visibilitychange',()=>{if(!document.hidden&&$('new')&&sheet.hidden)newer()});
 async function boot(){
   show(`<div class="page"><div class="in mid"><h1>ศึกการ์ดเภสัช</h1><p id="lt">กำลังแจกการ์ด</p><div class="load"><i id="lb"></i></div></div></div>`);
+  if(await newer())return;
   try{const fs=['chapters','art',...SK];let n=0;
-    const g=await Promise.all(fs.map(async f=>{const r=await fetch(f+'.json');if(!r.ok)throw Error(f);const j=await r.json();$('lb').style.width=(++n/fs.length*100)+'%';return j}));
+    const g=await Promise.all(fs.map(async f=>{const r=await fetch(f+'.json'+(VER&&'?v='+VER));if(!r.ok)throw Error(f);const j=await r.json();$('lb').style.width=(++n/fs.length*100)+'%';return j}));
     CH=g[0];CH.forEach(c=>CHM[c.c]=c);ART_D=Object.fromEntries(g[1]);SK.forEach((s,i)=>g[i+2].forEach(c=>{c.s=s;c.n=c.n.replace(/\s*⭐/g,'');CARDS[c.i]=c;c.q.forEach(q=>BYQ[q[0]]=c.i)}));
     /* ข้อมูลเปลี่ยนรุ่น: ตัดสิ่งที่ไม่มีแล้วออกจากคิวแก้มือ และทิ้งรอบที่อ้างถึงการ์ดที่หายไป */
     for(const k in S.miss)if(!BYQ[k])delete S.miss[k];
