@@ -190,9 +190,11 @@ function turn(){const b=RUN.b,f=trait();b.turn++;act=0;deal();
 /* ---------- สนามรบ ---------- */
 /* act: 0 เราเล่น, 1 บอตเล่น, 2 กำลังตีหรือศัตรูขยับ */
 const EN=()=>RUN.pv?esc(RUN.en):'บอต',FACE=v=>RUN.pv?svg(pic(CARDS[RUN.eh])):svg(ART.bot(RUN.duel,BOTS[RUN.duel].c),v);
+/* NT ผลของการ์ดใบล่าสุด ขึ้นตรงแถบข้อความกลางจอหลังปิดคำถาม กล่องเฉลยจึงมีแต่ความรู้ */
+let NT=null;const note=(t,x,k)=>{NT={t,x,k}};
 let sel=-1,peek=-1,rep=0,lock=false,act=0;
 const SHELF=`<svg class="shelf" viewBox="0 0 1000 400" preserveAspectRatio="xMidYMax slice" aria-hidden="true"><g fill="#0f4c53"><rect x="-600" y="128" width="2200" height="12"/><rect x="-600" y="262" width="2200" height="12"/></g><g fill="#2a7a7d" opacity=".55">${Array.from({length:44},(_,i)=>{const x=-590+i*50,h=[62,84,48,74,56][i%5],w=[34,26,38,30,24][i%5],y=i%2?128:262;return `<rect x="${x}" y="${y-h}" width="${w}" height="${h}" rx="7"/><rect x="${x+w*.2}" y="${y-h-11}" width="${w*.6}" height="14" rx="4"/><rect x="${x+4}" y="${y-h*.62}" width="${w-8}" height="${h*.34}" fill="#bfe0d2" opacity=".5"/>`}).join('')}</g><rect x="-600" y="352" width="2200" height="60" fill="#0a3639"/><rect x="-600" y="344" width="2200" height="10" fill="#2a7a7d"/></svg>`;
-function battle(){sel=-1;peek=-1;lock=!!RUN.wt;act=RUN.wt?1:0;busyR=false;const f=RUN.foes[RUN.st],D=RUN.duel;
+function battle(){NT=null;sel=-1;peek=-1;lock=!!RUN.wt;act=RUN.wt?1:0;busyR=false;const f=RUN.foes[RUN.st],D=RUN.duel;
   show(`<div class="bat" data-p="bat"><div class="hud"><button class="ib" id="out">พักไว้</button><div class="way" aria-label="${D?`ดวลกับ${EN()}`:`ด่าน ${RUN.st+1} จาก ${RUN.n}`}">${D?`<b>${RUN.pv==='l'?`ตาของ ${esc(RUN.nm)}`:RUN.pv?`ดวลกับ ${EN()}`:'ดวลกับบอต'}</b>`:Array.from({length:RUN.n},(_,i)=>`<i class="${i<RUN.st?'on':i===RUN.st?'now':''}"></i>`).join('')}</div><button class="ib" id="how">วิธีเล่น</button></div>
   <div class="field ${D?'duel':''}">${SHELF}<div class="who" id="foe"><div class="say" id="fi"></div><div class="spr"><div class="bob"><div id="fs" style="height:100%">${D?FACE('0 0 240 220'):svg(ART.foe(f.b,f.c),'0 0 240 220')}</div></div></div><div class="tag" id="ft"></div></div>
   ${D?`<div class="team" id="foes">${[0,1,2].map(i=>`<div class="slot" id="v${i}"><div class="ui"></div></div>`).join('')}</div>`:''}
@@ -226,8 +228,8 @@ function paint(){if(fl)return flip(paint);const b=RUN.b,f=RUN.foes[RUN.st],i=b.i
   const msg=s?`<b>${esc(c.n)}</b>${c.a.k?`<p>ตัวละคร โจมตี ${stat(c,m).k} เลือด ${stat(c,m).h}</p>`:''}${abT(c,m)}${full?`<p class="wn">สนามเต็ม ใบนี้จะแทน ${esc(CARDS[b.team[rep].i].n)} แตะตัวอื่นเพื่อเปลี่ยน</p>`:''}`
     :pu?`<b>${peek>2?esc(pc.n):esc(pc.a.n)}</b><p>${peek>2?'ของ'+EN():esc(pc.n)} โจมตี ${pa} เลือด ${pu.h}/${pu.m}</p>${pu.sil?'<p>ความสามารถถูกปิด</p>':abT(pc,pu.p)}`
     :act===1?`<p>${RUN.pv?`รอ ${EN()} เล่น`:'ตาของบอต'}</p>`
-    :`<p>${[b.cat>1?`ใบถัดไปแรง ×${b.cat}`:'',b.di?`ใบถัดไปถูกลง ${b.di} ATP`:'',b.hi?`โจทย์ถัดไปตัดตัวลวง ${b.hi} ข้อ`:'',b.combo>1?`ตอบถูกติดกัน ${b.combo} ข้อ แรงขึ้น ${Math.min(b.combo,5)*10}%`:''].filter(Boolean).join('<br>')||'แตะการ์ดหรือตัวละครเพื่อดูความสามารถ'}</p>`;
-  $('ctl').innerHTML=`<div class="atp" aria-label="ATP ${b.atp}"><span>ATP</span>${b.atp>6?`<strong>${b.atp}</strong>`:Array.from({length:Math.max(3,b.atp)},(_,k)=>`<i class="${k<b.atp?'on':''}"></i>`).join('')}</div><div class="msg ${s||pu?'tip':''}">${msg}</div>${s?`<button class="btn hot" id="use" ${cost(c)>b.atp?'disabled':''}>ใช้ ${cost(c)} ATP</button>`:`<button class="btn pap" id="end">จบเทิร์น</button>`}`;
+    :`${NT?`<b>${esc(NT.t)}</b><strong>${esc(NT.x)}</strong>`:''}<p>${[b.cat>1?`ใบถัดไปแรง ×${b.cat}`:'',b.di?`ใบถัดไปถูกลง ${b.di} ATP`:'',b.hi?`โจทย์ถัดไปตัดตัวลวง ${b.hi} ข้อ`:'',b.combo>1?`ตอบถูกติดกัน ${b.combo} ข้อ แรงขึ้น ${Math.min(b.combo,5)*10}%`:''].filter(Boolean).join('<br>')||(NT?'':'แตะการ์ดหรือตัวละครเพื่อดูความสามารถ')}</p>`,nt=NT&&!s&&!pu&&act!==1;
+  $('ctl').innerHTML=`<div class="atp" aria-label="ATP ${b.atp}"><span>ATP</span>${b.atp>6?`<strong>${b.atp}</strong>`:Array.from({length:Math.max(3,b.atp)},(_,k)=>`<i class="${k<b.atp?'on':''}"></i>`).join('')}</div><div class="msg ${s||pu?'tip':nt?'nt '+NT.k:''}" ${nt?'role="status"':''}>${msg}</div>${s?`<button class="btn hot" id="use" ${cost(c)>b.atp?'disabled':''}>ใช้ ${cost(c)} ATP</button>`:`<button class="btn pap" id="end">จบเทิร์น</button>`}`;
   const n=b.hand.length;$('hand').style.setProperty('--n',n);$('hand').toggleAttribute('data-few',n<4);
   $('hand').innerHTML=b.hand.map((x,k)=>{const C=CARDS[x.i],w=cost(C);return card(C,{lv:qOf(x.q)[1],re:x.re,m:power(x),c:w,tag:'button',k:k-(n-1)/2,cls:(k===sel?'sel ':'')+(w>b.atp?'dim ':''),at:`data-k="${k}" aria-label="${KIND(C)} ${esc(C.n)} ใช้ ${w} ATP ${esc(abS(C,power(x)))}"`})}).join('');
   $('hand').querySelectorAll('[data-k]').forEach(e=>e.onclick=()=>{if(lock)return;const k=+e.dataset.k;if(k===sel&&!$('use').disabled)return play();sel=k===sel?-1:k;peek=-1;
@@ -279,8 +281,9 @@ async function play(){
   /* จ่าย ATP และเก็บใบนี้เป็น "ยังไม่ตอบ" ไว้ก่อน ปิดหน้าไปกลางคันก็เล่นต่อได้ */
   b.draw.splice(Math.min(2,b.draw.length),0,x);saveRun();
   const bad=tr==='virus'||tr==='boss';
-  const good=await question(c,x.q,{fog:tr==='fog',re:x.re,hi,win:`${c.a.n}<small>${abS(c,m)}</small>`,lose:bad?'เสียเลือด 3':tr==='heal'?f.n+'ฟื้นเลือด 5':''});
-  if(RUN!==R||!$('hand'))return;b.draw.splice(b.draw.indexOf(x),1);RUN.all++;const ev={i:x.i,q:x.q,a:ansA,m:+m.toFixed(4),r};
+  const good=await question(c,x.q,{fog:tr==='fog',re:x.re,hi});
+  if(RUN!==R||!$('hand'))return;
+  if(good)note(c.a.n,abS(c,m),'s-'+c.s);else note('การ์ดไม่ออกฤทธิ์',[bad?'เสียเลือด 3':tr==='heal'?f.n+'ฟื้นเลือด 5':'','ใบนี้จะกลับมาให้แก้มือ'].filter(Boolean).join(', '),'n');b.draw.splice(b.draw.indexOf(x),1);RUN.all++;const ev={i:x.i,q:x.q,a:ansA,m:+m.toFixed(4),r};
   if(good){RUN.right++;b.combo++;b.cat=1;const was=b.team.slice();
     if(CHAR(c.s)){const u=enter(x,m,r);await wait(300);if(RUN!==R||!$('hand'))return;fire(u,'s')}
     else{b.disc.push({i:x.i,q:x.q,re:0});cast(c);await wait(520);if(RUN!==R||!$('hand'))return;run(c.a.x[0][1],m)}
@@ -299,7 +302,7 @@ async function assault(bot,gone){const b=RUN.b,P=f=>bot?flip(f):f(),over=()=>b.h
     P(()=>{swing(u);if(!b.team.includes(u))return;fire(u,'t');u.k+=pas(u,'gr');const h=pas(u,'rg');if(h)u.h=Math.min(u.m,u.h+h)});paint();await wait(230);if(gone())return false}
   if(!over()&&P(()=>{b.mwk=0;const n=b.po;if(n){b.hp=Math.max(0,b.hp-n);pop('foe','พิษ -'+n);b.po--}if(b.vu)b.vu--;return n})){paint();await wait(300);if(gone())return false}
   paint();return true}
-async function endTurn(){if(lock)return;lock=true;act=2;sel=peek=-1;const b=RUN.b,i=b.int,R=RUN,gone=()=>RUN!==R||!$('hand');b.disc.push(...b.hand);b.hand=[];paint();await wait(200);if(gone())return;
+async function endTurn(){if(lock)return;NT=null;lock=true;act=2;sel=peek=-1;const b=RUN.b,i=b.int,R=RUN,gone=()=>RUN!==R||!$('hand');b.disc.push(...b.hand);b.hand=[];paint();await wait(200);if(gone())return;
   if(!await assault(0,gone))return;
   if(RUN.pv==='o'){RUN.wt=1;pub(null,1)}
   if(b.hp<=0)return win();if(RUN.hp<=0)return lose();
@@ -465,6 +468,15 @@ async function echo(c,v,gone){const q=qOf(v.q),ok=v.a===0,b=RUN.b,m=v.m;
   paint();await wait(450)}
 
 /* ---------- คำถาม ---------- */
+/* แถวข้อมูลยาที่ช่วยอธิบายข้อนี้: ต้องมีคำตรงกับคำตอบ ถ้าไม่มี ให้ดูชนิดคำถามเฉพาะข้อที่ถามถึงยาตัวนี้ ไม่เข้าข่ายเลยก็ไม่แสดง */
+function factOf(c,q){if(!c.f)return null;const tk=s=>new Set((s.toLowerCase().match(/[a-zα-ω][a-z0-9α-ω₀-₉⁺]{2,}|[0-9][0-9.,–]*|[ก-๙]{4,}/g)||[]).filter(x=>!/^(mg|the|and|ครั้ง|วันละ|วันละครั้ง|\d)$/.test(x))),n=c.n.toLowerCase().split(/[\s(/]/)[0],a=tk(q[3][0]);a.delete(n);
+  const hit=c.f.map(([h,l])=>[[...tk(l.join(' '))].filter(x=>a.has(x)).length,h,l]).sort((x,y)=>y[0]-x[0])[0];if(hit[0])return hit.slice(1);
+  if(!(q[2]+q[3][0]).toLowerCase().includes(n))return null;
+  const K=[['กลไก',/เหตุใด|ทำไม|กลไก|receptor|ยับยั้ง|จับ|ออกฤทธิ์/i],['ขนาดยา',/ขนาด/],['ห้ามหรือระวัง',/ห้าม/],['ผลข้างเคียง',/ข้างเคียง/]],g=K.find(k=>k[1].test(q[2]));return g?c.f.find(f=>f[0]===g[0]):null}
+/* กล่องเฉลย: คำตอบตัวใหญ่ > เหตุผล > ข้อมูลยา */
+function key1(c,q,pick){const w=q[4].split('\n').filter(x=>x&&x!==q[3][0]),f0=factOf(c,q),fl2=f0?f0[1].filter(x=>!w.includes(x)):[],f=fl2.length?[f0[0],fl2]:null,li=l=>l.length>1?`<ul>${l.map(x=>`<li>${esc(x)}</li>`).join('')}</ul>`:esc(l[0]);
+  return `<b class="hd1">${pick?'ยังไม่ใช่':'ถูกต้อง'}</b><div class="key"><span>คำตอบ</span><strong>${esc(q[3][0])}</strong></div>${pick?`<div class="you"><span>คุณเลือก</span> ${esc(q[3][pick])}</div>`:''}
+  <dl>${w.length?`<dt>${q[4].length<=16?'คำสำคัญ':'อธิบาย'}</dt><dd>${li(w)}</dd>`:''}${f?`<dt>${esc(f[0])}<small>${esc(c.n)}</small></dt><dd>${li(f[1])}</dd>`:''}</dl>`}
 function question(c,id,o={}){return new Promise(res=>{
   const q=qOf(id),op=mix([0,...mix([1,2,3]).slice(o.hi||0)]);let done=false;
   sheet.onclick=null;
@@ -476,7 +488,7 @@ function question(c,id,o={}){return new Promise(res=>{
   const open=()=>{$('fog').hidden=true;$('op').hidden=false;bs[0].focus({preventScroll:true})};
   const pick=b=>{if(done)return;done=true;const ok=b.dataset.a==='0';bs.forEach(x=>{x.disabled=true;if(x.dataset.a==='0')x.classList.add('y')});if(!ok)b.classList.add('n');
     ansA=+b.dataset.a;const l=okq(c);if(!o.end&&RUN&&RUN.gu);else if(ok){if(!l.includes(id))l.push(id);S.ok[c.i]=l.join('.');delete S.miss[id]}else S.miss[id]=c.i;save();
-    $('wy').innerHTML=`<div class="why ${ok?'y':'n'}" role="status"><b>${ok?(o.win?'ถูกต้อง: '+o.win:'ถูกต้อง'):'ยังไม่ใช่'}</b>${ok?'':[o.lose,o.end?'':'ใบนี้จะกลับมาให้แก้มือ'].filter(Boolean).map(x=>`<p>${esc(x)}</p>`).join('')}<p>${br(q[4])}</p></div><button class="btn ${ok?'hot':''}" id="nx">ไปต่อ</button>`;
+    $('wy').innerHTML=`<div class="why ${ok?'y':'n'}" role="status">${key1(c,q,ok?0:ansA)}</div><button class="btn ${ok?'hot':''}" id="nx">ไปต่อ</button>`;
     on('nx',()=>fin(ok));$('nx').focus({preventScroll:true});$('nx').scrollIntoView({block:'nearest'})};
   bs.forEach(b=>b.onclick=()=>pick(b));on('ff',open);on('qt',()=>fin(null));
   const key=e=>{if(bs[e.key-1]&&!$('op').hidden)pick(bs[e.key-1])};document.addEventListener('keydown',key);

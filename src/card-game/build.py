@@ -14,7 +14,7 @@ tag=lambda s:html.unescape(re.sub(r'</?(b|i|u|em|strong|span|sub|sup|br|small)\b
 def inl(s):   # ข้อความบรรทัดเดียว: จุดกลางเป็นจุลภาค
     s=tag(s);return re.sub(r'\s+·\s+','; ' if ', ' in s else ', ',s)
 def lines(s): # ข้อเท็จจริงหลายข้อ: บรรทัดละข้อ
-    return [x.strip() for x in re.split(r'\s+·\s+',tag(s)) if x.strip()]
+    return [x.strip() for x in re.split(r'\s+·\s+',tag(s)) if x.strip() and not re.fullmatch(r'ข้อมูลเสริม|เชื่อมกับหมวด \d+',x.strip())]
 LV={'rec':0,'ana':1,'app':1}
 seen=set()
 def Q(q,o,e,t):
