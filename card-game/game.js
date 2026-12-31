@@ -3,7 +3,7 @@
           a:{n:ชื่อความสามารถ,c:ATP,x:[[จังหวะ,[[ผล,ค่า]]]],k:พลังโจมตี,h:เลือด}} ตัวละครมี k,h ส่วนเวทไม่มี (เขียนที่ src/card-game/ab-*.txt)
    เซฟ: S.ok[การ์ด]="รหัสข้อ.รหัสข้อ" ข้อที่เคยตอบถูก · S.miss[รหัสข้อ]=การ์ด ข้อที่ยังค้าง */
 {
-const REL='1 ม.ค. 05:55'; // วันของรุ่นนี้ stamp.py เขียนให้เอง วันไหนมีหลายรุ่นจะมีเวลาต่อท้าย
+const REL='1 ม.ค. 06:41'; // วันของรุ่นนี้ stamp.py เขียนให้เอง วันไหนมีหลายรุ่นจะมีเวลาต่อท้าย
 const $=i=>document.getElementById(i),app=$('app'),sheet=$('sheet');
 const esc=s=>String(s).replace(/[&<>"']/g,m=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[m]));
 const br=s=>esc(s).replace(/\n/g,'<br>');
@@ -83,13 +83,18 @@ const hero=()=>CARDS[S.hero]||Object.values(CARDS).find(c=>c.n==='Paracetamol');
 /* ---------- เสียงและแรงกระแทก ---------- */
 /* เสียงสร้างสดทั้งหมด ไม่มีไฟล์ · เบราว์เซอร์ยอมให้มีเสียงหลังแตะครั้งแรกเท่านั้น */
 let AC=null,OUT=null,sfT={};const WD=window.WORLD||null;
+/* Safari บน Mac จำช่องส่งเสียงของแท็บไว้ตามอัตราเสียง แล้วหยิบช่องเดิมมาใช้แม้โหลดหน้าใหม่ ถ้าช่องนั้นเสีย เกมจะเล่นอยู่แต่เงียบสนิท
+   จึงขออัตราที่แท็บนี้ยังไม่เคยใช้ทุกครั้ง จะได้ช่องใหม่ และทิ้งช่องเก่าเมื่อกลับมาหลังหายไปเกินหนึ่งนาทีหรือเปิดลำโพงใหม่ */
+const MSF=!!navigator.audioSession&&!navigator.maxTouchPoints,srate=()=>{let n;try{n=+sessionStorage.cgr||0;sessionStorage.cgr=(n+1)%400}catch(e){n=rnd(400)}return{sampleRate:48000-n}};
+let HT=0,RNW=0;
+function renew(){const c=AC;RNW=0;if(!c||!MSF)return;ambOff();AC=OUT=NZ=MB=RV=null;setTimeout(()=>{try{c.close().catch(()=>{})}catch(e){}},500)}
 /* playback: iPhone ที่เปิดสวิตช์เงียบอยู่ก็ยังได้ยิน (Safari 16.4 ขึ้นไป) */
-function audio(){if(!S.snd)return null;try{if(navigator.audioSession&&navigator.audioSession.type!=='playback')navigator.audioSession.type='playback'}catch(e){}try{if(!AC){const K=window.AudioContext||window.webkitAudioContext;if(!K)return null;AC=new K();OUT=bus(AC)}if(AC.state!=='running'&&AC.state!=='closed'){const r=AC.resume();if(r&&r.catch)r.catch(()=>{})}}catch(e){return null}return AC}
+function audio(){if(!S.snd)return null;try{if(navigator.audioSession&&navigator.audioSession.type!=='playback')navigator.audioSession.type='playback'}catch(e){}try{if(!AC){const K=window.AudioContext||window.webkitAudioContext;if(!K)return null;AC=MSF?new K(srate()):new K();OUT=bus(AC)}if(AC.state!=='running'&&AC.state!=='closed'){const r=AC.resume();if(r&&r.catch)r.catch(()=>{})}}catch(e){return null}return AC}
 const bus=c=>{const g=c.createGain(),k=c.createDynamicsCompressor();g.gain.value=.42;g.connect(k);k.connect(c.destination);return g};
 /* แตะครั้งแรกที่ไหนก็ได้ เพลงเริ่ม · iPhone พักเสียงตอนสลับแอป จึงปลุกใหม่ทุกครั้งที่แตะหรือกลับมา */
-const wake=e=>{const t=e.target&&e.target.closest?e.target.closest('button'):null;if(!S.snd||(t&&t.matches('#vol,#snd')))return;audio();if(!AB)mus();if(e.type==='click'&&t&&!t.closest('.opts'))sfx('tap')};
+const wake=e=>{const t=e.target&&e.target.closest?e.target.closest('button'):null;if(!S.snd||(t&&t.matches('#vol,#snd')))return;if(RNW)renew();audio();if(!AB)mus();if(e.type==='click'&&t&&!t.closest('.opts'))sfx('tap')};
 for(const e of ['pointerdown','touchend','click','keydown'])document.addEventListener(e,wake,{capture:true,passive:true});
-document.addEventListener('visibilitychange',()=>{if(!document.hidden&&AC)audio()});
+document.addEventListener('visibilitychange',()=>{if(document.hidden){HT=Date.now();return}if(HT&&Date.now()-HT>6e4)RNW=1;if(AC)audio()});
 /* ton(ความถี่, เริ่ม, นาน, ชนิดคลื่น, ดัง, ความถี่ปลายทาง) nz คือเสียงซ่า */
 const kit=(c,o)=>({ton(f,t,d,w='triangle',v=.3,f2){const s=c.createOscillator(),g=c.createGain(),a=c.currentTime+t;s.type=w;s.frequency.setValueAtTime(f,a);if(f2)s.frequency.exponentialRampToValueAtTime(f2,a+d);g.gain.setValueAtTime(.0001,a);g.gain.exponentialRampToValueAtTime(v,a+.012);g.gain.exponentialRampToValueAtTime(.0001,a+d);s.connect(g);g.connect(o);s.start(a);s.stop(a+d+.03)},
   nz(t,d,v=.3,fc=1200,fc2){const n=Math.ceil(c.sampleRate*d),b=c.createBuffer(1,n,c.sampleRate),x=b.getChannelData(0);for(let i=0;i<n;i++)x[i]=(Math.random()*2-1)*(1-i/n);const s=c.createBufferSource(),f=c.createBiquadFilter(),g=c.createGain(),a=c.currentTime+t;f.type='lowpass';f.frequency.setValueAtTime(fc,a);if(fc2)f.frequency.exponentialRampToValueAtTime(fc2,a+d);g.gain.value=v;s.buffer=b;s.connect(f);f.connect(g);g.connect(o);s.start(a)}});
@@ -172,7 +177,7 @@ function home(){
   <div class="nums"><span><b>${own_}</b>จาก ${tot} การ์ดที่สะสมได้</span><span><b>${q.toLocaleString()}</b>ข้อที่เคยตอบถูก</span><span><b>${Object.keys(S.miss).length}</b>ข้อรอแก้มือ</span><span><b>${S.wins}</b>รอบที่ชนะ</span><span><b>${S.dw||0}</b>ครั้งที่ชนะบอต</span></div>`;
   app.querySelectorAll('[data-len]').forEach(b=>b.onclick=()=>{S.len=+b.dataset.len;save();home();app.querySelector(`[data-len="${S.len}"]`).focus()});
   for(const [a,k,f] of [['m','mode',String],['bl','bl',Number],['fm','fm',String]])app.querySelectorAll(`[data-${a}]`).forEach(b=>b.onclick=()=>{const v=b.dataset[a];S[k]=f(v);save();home();app.querySelector(`[data-${a}="${v}"]`).focus()});
-  fsl();vol();on('vol',()=>{if(S.snd&&AB){S.snd=0;ambOff()}else{S.snd=1;mus();sfx('ok')}save();vol()});on('full',()=>{const r=document.fullscreenElement?document.exitFullscreen():document.documentElement.requestFullscreen({navigationUI:'hide'});if(r&&r.catch)r.catch(()=>toast('เบราว์เซอร์นี้เปิดเต็มจอไม่ได้'))});
+  fsl();vol();on('vol',()=>{if(S.snd&&AB){S.snd=0;ambOff()}else{S.snd=1;renew();mus();sfx('ok')}save();vol()});on('full',()=>{const r=document.fullscreenElement?document.exitFullscreen():document.documentElement.requestFullscreen({navigationUI:'hide'});if(r&&r.catch)r.catch(()=>toast('เบราว์เซอร์นี้เปิดเต็มจอไม่ได้'))});
   on('cont',()=>RUN.pick?reward():RUN.hold?pass():battle());on('new',start);on('deck',deck);on('book',()=>book());on('hw',()=>how());fresher();
 }
 
@@ -299,7 +304,7 @@ function battle(){NT=null;sel=-1;peek=-1;lock=!!RUN.wt;act=RUN.wt?1:0;busyR=fals
   <div class="who" id="me"><div class="tag" id="mt"></div></div></div>
   <div class="ctl" id="ctl"></div><div class="hand" id="hand"></div></div>`);
   /* พักระหว่างบอตเล่นหรือกำลังตี: กลับไปจุดที่บันทึกล่าสุด */
-  on('out',()=>{if(act){RUN=JSON.parse(SV);act=0}home()});on('how',()=>how());const sb=()=>spk($('snd'),S.snd);sb();on('snd',()=>{S.snd=S.snd?0:1;save();sb();if(S.snd){mus();sfx('ok')}else ambOff()});
+  on('out',()=>{if(act){RUN=JSON.parse(SV);act=0}home()});on('how',()=>how());const sb=()=>spk($('snd'),S.snd);sb();on('snd',()=>{S.snd=S.snd?0:1;save();sb();if(S.snd){renew();mus();sfx('ok')}else ambOff()});
   paint();if(wk){WD.mount($('wld'),wk,{beat:thump,eye:()=>$('fs'),slow:()=>!sheet.hidden});wset()}
   const rules=()=>{const k=RUN.pv?'sf':'sd',sn=S.seen;if(sn!==3||(D&&!S[k])){S.seen=3;const fst=sn!==2||(D&&!S[k]);if(D)S[k]=1;save();how(!fst)}};
   /* ปิดเกมไปตอนเลือดหมด กลับมาตอบโจทย์ชี้ชะตาข้อเดิม */
