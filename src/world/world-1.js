@@ -1,8 +1,6 @@
-/* world-1 · โลกของบทเรียน: ดำดิ่งจากร่างกายลงไปถึงเซลล์ (ต้นแบบ บท 26) · ต้นฉบับ: src/world/
-   WORLD.init({J,ls,cur,tab,frames,locked,pre,day})  ผูกกับหน้ารวม
-   WORLD.enter(id,tab,done)  เข้าบท: ครั้งแรกของวันเล่นเต็ม ครั้งต่อไปเล่นสั้น · done เรียกเมื่อใกล้จบ (ดูต้องรอ ไม่งั้นเสียงพากย์จะเริ่มก่อน)
-   WORLD.move(id,from,to)    เปลี่ยนแท็บ: กล้องเลื่อนไปชั้นของแท็บนั้น
-   WORLD.leave(id)           กลับหน้าแรก: ซูมออก ส่วนที่เรียนแล้วสว่าง
+/* world-1 · โลกของบทเรียน: ฉากประจำหัวข้อ บอกว่าอยู่ส่วนไหนของร่างกาย (ต้นแบบ บท 26) · ต้นฉบับ: src/world/
+   ไม่มีภาพเปิด ไม่มีซูมคั่น: เปลี่ยนหัวข้อแล้วฉากเปลี่ยนทันที ไม่บังและไม่หน่วงการใช้งาน
+   WORLD.init({J,ls,cur,tab,frames,locked,pre})  ผูกกับหน้ารวม
    ภาพทุกชั้นเป็นภาพร่างช่วยจำตำแหน่ง ไม่ใช่ภาพตามสัดส่วนจริง */
 (function(){
 "use strict";
@@ -100,14 +98,10 @@ function mkBtn(doc){const b=doc.createElement("button");b.type="button";b.classN
 function btns(){BT.forEach(b=>{if(!b.isConnected&&b.dataset.w){BT.delete(b);return;}b.dataset.w=1;b.innerHTML=SND.on?ON:OFF;const t=SND.on?"ปิดเสียงคลอ":"เปิดเสียงคลอ";b.setAttribute("aria-label",t);b.title=t;b.setAttribute("aria-pressed",String(SND.on));});}
 
 /* ---------- เวที ---------- */
-let H=null,cv,am,cap,rul,film=null,lvl=0,zNow=0,raf=0,last=0,mar=0,strip=null;
+let H=null,am,rul,lvl=0,zNow=0,raf=0,last=0,mar=0,strip=null;
 const red=()=>matchMedia("(prefers-reduced-motion: reduce)").matches||H.ls.get(H.pre+"hp-motion")==="0";
 const dark=()=>document.documentElement.classList.contains("nt");
-const CSS=`#wd{position:fixed;inset:0;width:100%;height:100%;z-index:3;pointer-events:none;opacity:0;transition:opacity .3s}
-#wda{position:absolute;inset:0;width:100%;height:100%;z-index:2;pointer-events:none;opacity:0;transition:opacity .5s}#wda.on{opacity:.8}#wd.film{z-index:40;opacity:1;transition:opacity .16s}#wd.out{opacity:0;transition:opacity .5s}
-#wdc{position:fixed;inset:0;z-index:41;display:grid;align-content:end;justify-items:center;text-align:center;color:#fff;padding:0 24px calc(var(--sb,0px) + 9vh);cursor:pointer;transition:opacity .35s;font-family:"IBM Plex Sans Thai Looped",sans-serif}
-#wdc[hidden]{display:none}#wdc b{font-size:clamp(27px,5vw,42px);line-height:1.2;font-weight:700;text-shadow:0 2px 18px #060A1E}#wdc span{font-size:17px;line-height:1.5;color:#E6ECFA;text-shadow:0 1px 10px #060A1E,0 0 3px #060A1E}#wdc small{margin-top:20px;font-size:14px;color:#C9D4EE;text-shadow:0 1px 8px #060A1E}
-#wdc div{display:grid;gap:2px}#wdc div.in{animation:wdin .4s both}@keyframes wdin{from{opacity:0;transform:translateY(10px)}}
+const CSS=`#wda{position:absolute;inset:0;width:100%;height:100%;z-index:2;pointer-events:none;opacity:0;transition:opacity .5s}#wda.on{opacity:.8}#wd.out{opacity:0;transition:opacity .5s}
 .wd-rul{position:absolute;z-index:4;left:0;top:18px;display:grid;gap:2px;justify-items:start;padding-left:12px;font-size:13px;line-height:1.35;color:var(--ink)}
 .wd-rul[hidden]{display:none}.wd-rul>span{position:relative;padding:5px 7px 5px 19px;border-radius:9px;background:color-mix(in srgb,var(--surface) 88%,transparent);color:var(--muted);max-width:104px}
 .wd-rul>span::before{content:"";position:absolute;left:7px;top:11px;width:6px;height:6px;border-radius:50%;background:currentColor;opacity:.55}
@@ -122,10 +116,9 @@ const SCSS=`.wd-st{position:relative;height:112px;overflow:hidden;background:#0A
 .wd-st .wd-snd{position:absolute;z-index:1;right:14px;bottom:14px;display:grid;place-items:center;width:44px;height:44px;padding:0;border:0;border-radius:14px;background:rgba(12,18,48,.72);color:#fff;cursor:pointer}.wd-st .wd-snd svg{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round}
 html.hub-exam .wd-st{display:none}html.wd-on .ver{top:auto!important;position:static!important;display:block;text-align:right;padding:0 16px 4px}`;
 function dom(){const s=document.createElement("style");s.textContent=CSS;document.head.appendChild(s);
-  cv=document.createElement("canvas");cv.id="wd";cv.setAttribute("aria-hidden","true");am=document.createElement("canvas");am.id="wda";am.setAttribute("aria-hidden","true");cap=document.createElement("div");cap.id="wdc";cap.hidden=true;document.body.append(cv,cap);
+  am=document.createElement("canvas");am.id="wda";am.setAttribute("aria-hidden","true");
   rul=document.createElement("div");rul.className="wd-rul";rul.hidden=true;rul.innerHTML=NAME.map(n=>'<span>'+n[0]+'</span>').join("");rul.appendChild(mkBtn(document));document.getElementById("stage").append(am,rul);
-  cap.onclick=()=>stop(true);addEventListener("keydown",e=>{if(film&&film.cap&&!/^(Meta|Control|Alt|Shift)$/.test(e.key)){e.preventDefault();e.stopImmediatePropagation();stop(true);}},true);
-  addEventListener("resize",()=>{look();if(!raf)kick();});addEventListener("night",()=>{if(!film)kick();});document.addEventListener("visibilitychange",()=>{SND.tick();kick();});
+  addEventListener("resize",()=>{look();if(!raf)kick();});addEventListener("night",kick);document.addEventListener("visibilitychange",()=>{SND.tick();kick();});
   ["pointerdown","keydown"].forEach(t=>addEventListener(t,()=>setTimeout(SND.tick,0),true));
   setInterval(()=>{look();SND.tick();},400);btns();}
 
@@ -136,7 +129,7 @@ function look(){const id=H.cur(),tab=H.tab(),on=!!W[id]&&(tab==="lab"||tab==="tu
   if(on)try{const f=H.frames().learn;d=f&&!f.classList.contains("ld")?f.contentDocument:null;}catch(e){}
   const wr=d&&d.querySelector(".wrap");mar=wr?Math.floor(wr.getBoundingClientRect().left):0;const wide=mar>=116,st=document.getElementById("study");
   if(!on||!wide)st.classList.toggle("wd-min",on&&st.classList.contains("wd-min"));
-  const l=on?level(id,tab):null;if(l!=null&&l!==lvl){lvl=l;}
+  const l=on?level(id,tab):null;if(l!=null&&l!==lvl){lvl=l;[am,strip&&strip.c].forEach(c=>{if(c&&c.animate&&!red())c.animate([{opacity:.15},{}],{duration:220});});kick();}
   rul.hidden=!(wr&&wide);if(!rul.hidden)[...rul.querySelectorAll("span")].forEach((e,i)=>e.classList.toggle("on",i===lvl));
   if(wr&&!wide)put(d,wr);else if(strip&&strip.d.documentElement){strip.e.remove();try{strip.d.documentElement.classList.remove("wd-on")}catch(e){}strip=null;}
   if(strip&&strip.l!==lvl){strip.l=lvl;strip.e.querySelector("b").textContent=NAME[lvl][0];strip.e.querySelector("small:last-of-type").textContent=NAME[lvl][1];}
@@ -149,32 +142,14 @@ function put(d,wr){if(strip&&strip.d===d&&strip.e.isConnected)return;if(!d.getEl
 /* ---------- วนวาด ---------- */
 function kick(){cancelAnimationFrame(raf);raf=requestAnimationFrame(loop);}
 function loop(t){raf=0;if(document.hidden)return;const k=t/1000;
-  if(film){const f=film,p=cl((t-(f.t0||(f.t0=t)))/f.ms,0,1),e=p*p*p*(p*(p*6-15)+10);zNow=lerp(f.a,f.b,e);paint(cv,zNow,{pal:f.pal||PAL.dark,k,vig:!f.pal,lit:f.lit});
-    if(f.cap){const i=cl(Math.round(zNow),0,4);if(i!==f.i){f.i=i;if(!f.text)say(NAME[i][0],NAME[i][1]);}}
-    if(f.done&&t-f.t0>f.ms-(f.lead||0)){const d=f.done;f.done=null;d();}
-    if(p>=1&&t-f.t0>f.ms+(f.hold||0)){stop();return;}raf=requestAnimationFrame(loop);return;}
   const amb=am.classList.contains("on"),sv=strip&&strip.e.isConnected&&!strip.d.documentElement.classList.contains("hub-exam")&&strip.d.defaultView.scrollY<130&&/^(lab|tutor)$/.test(H.tab()||"");
   if(!amb&&!strip)return;const still=red();
-  if(t-last>33||still){const dt=Math.min(.5,(t-last)/1000);last=t;zNow=still||Math.abs(lvl-zNow)<.004?lvl:zNow+(lvl-zNow)*(1-Math.exp(-dt/.55));const kk=still?0:k;
-    if(amb)paint(am,zNow+(still?0:Math.sin(k*.12)*.05),{pal:dark()?PAL.dark:PAL.light,k:kk,cx:am.clientWidth-mar*.5,base:mar*(zNow<1?lerp(1.12,.8,cl(zNow,0,1)):.8)});
-    if(sv){const c=strip.c,w=c.clientWidth;paint(c,zNow+(still?0:Math.sin(k*.12)*.05),{pal:PAL.dark,k:kk,cx:w*.7,base:zNow<1?lerp(165,60,cl(zNow,0,1)):60});}}
+  if(t-last>33||still){last=t;zNow=lvl;const kk=still?0:k;
+    if(amb)paint(am,zNow+(still?0:Math.sin(k*.12)*.05),{pal:dark()?PAL.dark:PAL.light,k:kk,lit:steps(H.cur()),cx:am.clientWidth-mar*.5,base:mar*(zNow<1?lerp(1.12,.8,cl(zNow,0,1)):.8)});
+    if(sv){const c=strip.c,w=c.clientWidth;paint(c,zNow+(still?0:Math.sin(k*.12)*.05),{pal:PAL.dark,k:kk,lit:steps(H.cur()),cx:w*.7,base:zNow<1?lerp(165,60,cl(zNow,0,1)):60});}}
   if(!still)raf=requestAnimationFrame(loop);}
-function say(b,s){const o=cap.querySelector("div");if(o)o.remove();const d=document.createElement("div");d.className="in";d.innerHTML='<b></b><span></span>';d.children[0].textContent=b;d.children[1].textContent=s;cap.prepend(d);}
-function play(f){if(film&&film.done){const d=film.done;film=null;d();}film=f;cv.className="film";cap.style.opacity=1;cap.hidden=!f.cap;cap.innerHTML=f.cap?'<small>แตะเพื่อข้าม</small>':"";if(f.text)say(f.text[0],f.text[1]);kick();
-  clearTimeout(f.g);f.g=setTimeout(()=>{if(film===f)stop();},f.ms+(f.hold||0)+900);}   // แท็บถูกพักอยู่ก็ไม่ค้าง
-function stop(){const f=film;if(!f)return;film=null;clearTimeout(f.g);if(f.done)f.done();cv.className="film out";cap.style.opacity=0;const my=f;zNow=f.b;
-  setTimeout(()=>{if(film)return;cap.hidden=true;cv.className="";look();kick();},480);}
-const steps=id=>{const s=window.HP.state(id);return["watch","lab","tutor","exam","boss"].map(k=>s[k].d);};
+const steps=id=>{if(!id)return[];const s=window.HP.state(id);return["watch","lab","tutor","exam","boss"].map(k=>s[k].d);};
 
-window.WORLD={has:id=>!!W[id],
-  init(h){H=h;SND.on=H.ls.get(H.pre+"wd-snd")==="1";dom();},
-  enter(id,tab,done){if(!W[id]||red()){done();return;}const key=H.pre+"wd-day",m=H.J(key,{})||{},full=m[id]!==H.day;
-    if(full){m[id]=H.day;H.ls.set(key,JSON.stringify(m));}
-    const to=full?4:level(id,tab)||0,wait=tab==="watch";if(!wait)done();
-    play({a:full?-.25:to>0?0:-.5,b:to,ms:full?3900:950,hold:full?350:0,cap:full,lit:steps(id),done:wait?done:null,lead:0});},
-  move(id,a,b){if(!W[id]||red()||film)return;const x=level(id,a),y=level(id,b);if(y==null||x==null)return;const z=a==="lab"||a==="tutor"?lvl:x;
-    play({a:z===y?y-.3:z,b:y,ms:620,pal:dark()?null:PAL.light,lit:steps(id)});},
-  leave(id){SND.tick();document.getElementById("study").classList.remove("wd-min");if(!W[id]||red())return;const p=window.HP.pct(id),k=H.pre+"wd-all-"+id,all=p>=100&&!H.ls.get(k);if(all)H.ls.set(k,"1");
-    play({a:all?4:Math.max(1,cl(zNow,0,4)),b:0,ms:all?3200:900,hold:all?1900:500,cap:true,lit:steps(id),text:all?["เรียนครบบท 26 แล้ว","ทุกส่วนของโครงร่างสว่างครบแล้ว"]:["Skeletal system",p?"เรียนบทนี้แล้ว "+p+"%":"ส่วนที่เรียนจบแล้วจะสว่างขึ้น"]});},
-  dbg:()=>({film:!!film,lvl,zNow,mar,snd:SND.ac&&SND.ac.state,gain:SND.out&&SND.out.gain.value,on:SND.on}),paint,PAL};
+window.WORLD={init(h){H=h;SND.on=H.ls.get(H.pre+"wd-snd")==="1";dom();},
+  dbg:()=>({lvl,zNow,mar,snd:SND.ac&&SND.ac.state,gain:SND.out&&SND.out.gain.value,on:SND.on}),paint,PAL};
 })();
