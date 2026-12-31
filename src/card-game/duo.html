@@ -17,7 +17,7 @@ window.enter=()=>{for(const k of [0,1]){const d=D(k);if(d.getElementById('hm'))d
 function step(k,acc){const d=D(k),$=i=>d.getElementById(i),sh=$('sheet');if(!sh)return;const ct=d.querySelector('.cut');if(ct){if(!ct.L){ct.L=1;if(/ใช้ท่าไม้ตาย/.test(ct.innerText))ultS[k]++}return ct.click()}
  if(!sh.hidden){if($('cl'))return $('cl').click();if($('nx'))return $('nx').click();const o=[...sh.querySelectorAll('[data-a]:not(:disabled)')];if(o.length&&late&&!sh.querySelector('.rush')){const w=D(k).defaultView,q=$('tm');if(q.L===undefined){q.L=Math.random()<late;if(q.L){lateN[k]++;const N=w.Date.now;w.Date.now=()=>N.call(w.Date)+31000;const iv=setInterval(()=>{if(!q.isConnected||$('nx')){w.Date.now=N;clearInterval(iv)}},5)}}if(q.L)return}if(o.length)(Math.random()<acc?o.find(x=>x.dataset.a==='0'):o.find(x=>x.dataset.a!=='0')).click();return}
  if(!$('hand'))return;if($('bt')){if(/หมดเวลา/.test($('bt').textContent)&&!$('bt').L){$('bt').L=1;seenN[k]++}return $('bt').click()}if($('ult')){ultN[k]++;return $('ult').click()}const u=$('use');if(u&&!u.disabled)return u.click();
- const c=[...d.querySelectorAll('.hand .card:not(.dim):not(.sel)')];if(c.length)c[Math.floor(Math.random()*c.length)].click();else if($('end')&&!$('end').disabled)$('end').click()}
+ const c=[...d.querySelectorAll('.hand .card:not(.dim):not(.sel)')];if(c.length)c[Math.floor(Math.random()*c.length)].click();else if($('end')&&!$('end').disabled&&!$('end').matches('.au'))$('end').click()}
 /* lt = สัดส่วนข้อที่ปล่อยให้หมดเวลา · lateN ฝั่งที่หมดเวลา seenN ฝั่งที่เห็นเพื่อนหมดเวลา */
 /* ultN ฝั่งที่ใช้ท่าไม้ตาย ultS ฝั่งที่เห็นเพื่อนใช้ */
 let late=0,lateN=[0,0],seenN=[0,0],ultN=[0,0],ultS=[0,0];

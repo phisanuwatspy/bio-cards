@@ -261,3 +261,6 @@ button.card{transition:transform .18s}
 @media(max-height:480px){.say{right:126px}.duel #foe .nm{font-size:13px;line-height:1.15;gap:1px 6px}.duel #foe .mug{display:none}.duel #foe .tag{padding:4px 8px}.duel #foe .tag p{line-height:1.25;margin-top:2px}.duel #foe .bar{height:9px;margin-top:2px}}
 @media(max-height:480px){.duel #foe .nm:has(.sh) .mug+span{display:none}}
 @media(max-height:480px) and (max-width:760px){.field:not(.duel){grid-template-columns:minmax(0,132px) auto minmax(0,1fr)}.field:not(.duel) .team{--u:min(18vh,68px);gap:9px}.duel{grid-template-columns:minmax(0,112px) auto auto minmax(0,112px);gap:10px}.duel .team{--u:min(16vh,58px)}.say{font-size:13px;max-width:150px}#me .mug{display:none}.duel #foe .tag p{font-size:12px;line-height:1.15}.duel #foe .tag:has(.sh) p{display:none}.say{bottom:76px}.tag .sh{font-size:12px;padding:0 4px}}
+
+/* ATP หมด: แถบบนปุ่มจบเทิร์นวิ่งเต็มแล้วจบเอง */
+#end.au{position:relative;overflow:hidden}#end.au::after{content:"";position:absolute;left:0;right:0;bottom:0;height:6px;background:var(--hot);transform-origin:left;animation:auf var(--t,2s) linear both}@keyframes auf{from{transform:scaleX(0)}}

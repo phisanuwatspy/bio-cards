@@ -3,7 +3,7 @@
           a:{n:ชื่อความสามารถ,c:ATP,x:[[จังหวะ,[[ผล,ค่า]]]],k:พลังโจมตี,h:เลือด}} ตัวละครมี k,h ส่วนเวทไม่มี (เขียนที่ src/card-game/ab-*.txt)
    เซฟ: S.ok[การ์ด]="รหัสข้อ.รหัสข้อ" ข้อที่เคยตอบถูก · S.miss[รหัสข้อ]=การ์ด ข้อที่ยังค้าง */
 {
-const REL='1 ม.ค. 04:21'; // วันของรุ่นนี้ stamp.py เขียนให้เอง วันไหนมีหลายรุ่นจะมีเวลาต่อท้าย
+const REL='1 ม.ค. 04:33'; // วันของรุ่นนี้ stamp.py เขียนให้เอง วันไหนมีหลายรุ่นจะมีเวลาต่อท้าย
 const $=i=>document.getElementById(i),app=$('app'),sheet=$('sheet');
 const esc=s=>String(s).replace(/[&<>"']/g,m=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[m]));
 const br=s=>esc(s).replace(/\n/g,'<br>');
@@ -291,7 +291,12 @@ function paint(){if(fl)return flip(paint);const b=RUN.b,f=RUN.foes[RUN.st],i=b.i
   $('hand').innerHTML=b.hand.map((x,k)=>{const C=CARDS[x.i],w=cost(C);return card(C,{lv:qOf(x.q)[1],re:x.re,m:power(x),c:w,tag:'button',k:k-(n-1)/2,w:hint(C,x.q)?1:0,cls:(k===sel?'sel ':'')+(w>b.atp?'dim ':'')+mark(C),at:`data-k="${k}" aria-label="${KIND(C)} ${esc(C.n)} ใช้ ${w} ATP ${esc(abS(C,power(x)))}"`})}).join('');
   $('hand').querySelectorAll('[data-k]').forEach(e=>e.onclick=()=>{if(lock)return;const k=+e.dataset.k;if(k===sel&&!$('use').disabled)return play(full?1:0);sel=k===sel?-1:k;peek=-1;
     if(sel>=0)rep=b.team.reduce((a,u,j)=>u.h<b.team[a].h?j:a,0);paint();const z=$('hand').children[k];if(z)z.focus({preventScroll:true})});
-  on('use',()=>play(full?1:0));on('rp',()=>play(0));on('end',endTurn);on('ult',ult);if(act&&$('end'))$('end').disabled=true}
+  on('use',()=>play(full?1:0));on('rp',()=>play(0));on('end',endTurn);on('ult',ult);if(act&&$('end'))$('end').disabled=true;autoE()}
+/* ATP หมด: จบเทิร์นเองหลังให้เวลาอ่านผลของใบล่าสุด แถบบนปุ่มบอกว่าเหลืออีกเท่าไร กดปุ่มเพื่อจบทันทีก็ได้
+   รอผู้เล่นถ้าท่าไม้ตายพร้อม มีใบที่ใช้ 0 ATP หรือกำลังแตะดูการ์ด */
+let ATM=0;const spent=()=>{const b=RUN&&RUN.b;return !!b&&!!$('end')&&!lock&&!act&&!RUN.wt&&b.atp<=0&&(b.ug|0)<UG&&b.hp>0&&RUN.hp>0&&sel<0&&peek<0&&!b.hand.some(x=>cost(CARDS[x.i])<=0)};
+function autoE(){clearTimeout(ATM);const e=$('end');if(!e)return;e.classList.remove('au');if(!spent())return;const t=1800+600*Math.min(3,NT&&NT.l?NT.l.length:0);
+  void e.offsetWidth;e.style.setProperty('--t',t+'ms');e.classList.add('au');ATM=setTimeout(()=>{if(!spent())return;if(!sheet.hidden||document.hidden)return autoE();endTurn(1)},t)}
 const duelMsg=()=>{const b=RUN.b;if(RUN.pv==='o'&&away)return 'หลุดการเชื่อมต่อ รอกลับมา';if(act===1)return 'กำลังเลือกการ์ด';if(b.stun)return 'ทีมขยับไม่ได้ 1 เทิร์น';const n=flip(()=>b.team.reduce((a,u)=>a+atk(u),0));return n?`เทิร์นหน้าทีมจะตีรวม ${Math.max(0,n-b.wk)}`:RUN.pv?'ยังไม่มีตัวละครในสนาม':'ตาคุณแล้ว'};
 const side=w=>!fl?w:w==='me'?'foe':w==='foe'?'me':w==='mt'?'fs':w==='fs'?'mt':w;
 function pop(w,t){w=side(w);const e=$(w);if(!e)return;const d=document.createElement('div'),n=e.querySelectorAll(':scope>.pop').length;d.className='pop';d.textContent=t;d.style.marginLeft=[0,46,-46,80,-80][n%5]+'px';e.append(d);setTimeout(()=>d.remove(),1000)}
@@ -389,7 +394,7 @@ async function play(sp){
     if(bad)hurt(3);if(tr==='heal'){b.hp=Math.min(b.max,b.hp+5);pop('foe','+5')}all('w')}
   if(RUN.pv==='o')pub(ev);paint();saveRun();
   if(b.hp<=0)return win();if(RUN.hp<=0)return lose(0);
-  await wait(350);if(RUN===R&&$('mt'))lock=false;
+  await wait(350);if(RUN===R&&$('mt')){lock=false;autoE()}
 }
 /* ท่าไม้ตาย: ทบทวน 3 ข้อจากรอบนี้แบบเร็ว ถูกกี่ข้อทีมตีเท่านั้นครั้ง ถูกครบครั้งสุดท้ายแรงสองเท่า */
 async function ult(){const b=RUN.b,R=RUN,H=RUN.pv?CARDS[RUN.hr]:hero(),gone=()=>RUN!==R||!$('hand');if(lock||act||(b.ug|0)<UG)return;lock=true;sel=peek=-1;b.ug=0;saveRun();paint();sfx('ult');buzz(40);
@@ -412,8 +417,9 @@ async function assault(bot,gone){const b=RUN.b,P=f=>bot?flip(f):f(),over=()=>b.h
     P(()=>{swing(u);if(!b.team.includes(u))return;fire(u,'t');u.k+=pas(u,'gr');const h=pas(u,'rg');if(h)u.h=Math.min(u.m,u.h+h)});paint();await wait(230);if(gone())return false}
   if(!over()&&P(()=>{b.mwk=0;const n=b.po;if(n){b.hp=Math.max(0,b.hp-n);pop('foe','พิษ -'+n);b.po--}if(b.vu)b.vu--;return n})){paint();await wait(300);if(gone())return false}
   paint();return true}
-async function endTurn(){if(lock)return;NT=null;lock=true;act=2;sel=peek=-1;const b=RUN.b,i=b.int,R=RUN,gone=()=>RUN!==R||!$('hand');b.disc.push(...b.hand);b.hand=[];paint();await wait(200);if(gone())return;
-  if(!await assault(0,gone))return;
+/* k 1 คือจบเอง: คงผลของใบล่าสุดไว้ให้อ่านต่อจนทีมเราตีเสร็จ */
+async function endTurn(k){if(lock)return;if(k!==1)NT=null;lock=true;act=2;sel=peek=-1;const b=RUN.b,i=b.int,R=RUN,gone=()=>RUN!==R||!$('hand');b.disc.push(...b.hand);b.hand=[];paint();await wait(200);if(gone())return;
+  if(!await assault(0,gone))return;NT=null;
   if(RUN.pv==='o'){RUN.wt=1;pub(null,1)}
   if(b.hp<=0)return win();if(RUN.hp<=0)return lose(1);
   if(RUN.pv==='l'){swapR();turn();RUN.hold=1;saveRun();return pass()}
@@ -640,7 +646,7 @@ function how(nw){const N=`<dt>ตอบไว</dt><dd>ตอบถูกก่�
   <dt>ศัตรูคือโรค</dt><dd>ในโหมดลุยด่าน ยาที่รักษาโรคนั้นโจมตีเพิ่มและทำให้โรคอ่อนแรงลง ยาที่ห้ามใช้ทำให้โรคแรงขึ้น<br>คิดจากชื่อยาก่อนใช้ ยาที่เคยตอบถูกแล้วจะมีป้ายบอก</dd>
   <dt>ความสามารถมาจากอะไร</dt><dd>โจมตีและพิษ: ฆ่าเชื้อ ทำลายเซลล์ หรือปฏิกิริยาเคมี<br>ลดแรงศัตรู: ลดปวด ลดอักเสบ หรือยับยั้งกลไกของโรค<br>เกราะและตัวกัน: ปกป้อง เคลือบ หรือเก็บน้ำและเกลือ<br>ฟื้นเลือด: เติมสิ่งที่ขาด ซ่อมแซม หรือขยายหลอดลม<br>แรงขึ้น: กระตุ้นตัวรับ<br>พังเกราะ: ขับออก ละลาย หรือเปิดทางระบาย<br>จบเทิร์น: ออกฤทธิ์ยาว<br>เมื่อล้ม: ส่วนใหญ่เป็น prodrug ที่ต้องถูกเปลี่ยนก่อน</dd>
   <dt>สถานะศัตรู</dt><dd>พิษ: เสียเลือดเท่าจำนวนพิษทุกจบเทิร์น แล้วพิษลดลง 1<br>เปราะ: เจ็บเพิ่ม 50%<br>กวาด: โดนตัวละครทุกตัวและเรา</dd>
-  <dt>ATP</dt><dd>มี 3 ต่อเทิร์น เลขมุมซ้ายบนคือจำนวนที่ใช้</dd>
+  <dt>ATP</dt><dd>มี 3 ต่อเทิร์น เลขมุมซ้ายบนคือจำนวนที่ใช้<br>ใช้หมดแล้วจบเทิร์นให้เอง แต่จะรอก่อนถ้าท่าไม้ตายพร้อม หรือมีใบที่ใช้ 0 ATP</dd>
   <dt>แรงขึ้นเมื่อไร</dt><dd>ข้อยาก แรงขึ้น 30%<br>ตอบถูกติดกัน ข้อละ 10% สูงสุด 50%<br>แก้มือข้อที่เคยผิด 50%<br>ดาวความชำนาญ ดวงละ 10%</dd>
   <dt>ตอบผิด</dt><dd>การ์ดไม่ออกฤทธิ์ และกลับเข้ากองใกล้ ๆ ให้แก้มือ</dd>`}</dl>
   <div class="row"><button class="btn hot" id="cl">เข้าใจแล้ว</button></div></div>`;sheet.hidden=false;sheet.scrollTop=0;sheet.onclick=null;on('cl',()=>{sheet.hidden=true});$('cl').focus({preventScroll:true})}
