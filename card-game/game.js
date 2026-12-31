@@ -3,7 +3,7 @@
           a:{n:ชื่อความสามารถ,c:ATP,x:[[จังหวะ,[[ผล,ค่า]]]],k:พลังโจมตี,h:เลือด}} ตัวละครมี k,h ส่วนเวทไม่มี (เขียนที่ src/card-game/ab-*.txt)
    เซฟ: S.ok[การ์ด]="รหัสข้อ.รหัสข้อ" ข้อที่เคยตอบถูก · S.miss[รหัสข้อ]=การ์ด ข้อที่ยังค้าง */
 {
-const REL='1 ม.ค. 05:40'; // วันของรุ่นนี้ stamp.py เขียนให้เอง วันไหนมีหลายรุ่นจะมีเวลาต่อท้าย
+const REL='1 ม.ค. 05:51'; // วันของรุ่นนี้ stamp.py เขียนให้เอง วันไหนมีหลายรุ่นจะมีเวลาต่อท้าย
 const $=i=>document.getElementById(i),app=$('app'),sheet=$('sheet');
 const esc=s=>String(s).replace(/[&<>"']/g,m=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[m]));
 const br=s=>esc(s).replace(/\n/g,'<br>');
@@ -85,7 +85,7 @@ const hero=()=>CARDS[S.hero]||Object.values(CARDS).find(c=>c.n==='Paracetamol');
 let AC=null,OUT=null,sfT={};const WD=window.WORLD||null;
 /* playback: iPhone ที่เปิดสวิตช์เงียบอยู่ก็ยังได้ยิน (Safari 16.4 ขึ้นไป) */
 function audio(){if(!S.snd)return null;try{if(navigator.audioSession&&navigator.audioSession.type!=='playback')navigator.audioSession.type='playback'}catch(e){}try{if(!AC){const K=window.AudioContext||window.webkitAudioContext;if(!K)return null;AC=new K();OUT=bus(AC)}if(AC.state!=='running'&&AC.state!=='closed'){const r=AC.resume();if(r&&r.catch)r.catch(()=>{})}}catch(e){return null}return AC}
-const bus=c=>{const g=c.createGain(),k=c.createDynamicsCompressor();g.gain.value=.55;g.connect(k);k.connect(c.destination);return g};
+const bus=c=>{const g=c.createGain(),k=c.createDynamicsCompressor();g.gain.value=.42;g.connect(k);k.connect(c.destination);return g};
 /* แตะครั้งแรกที่ไหนก็ได้ เพลงเริ่ม · iPhone พักเสียงตอนสลับแอป จึงปลุกใหม่ทุกครั้งที่แตะหรือกลับมา */
 const wake=e=>{const t=e.target&&e.target.closest?e.target.closest('button'):null;if(!S.snd||(t&&t.matches('#vol,#snd')))return;audio();if(!AB)mus();if(e.type==='click'&&t&&!t.closest('.opts'))sfx('tap')};
 for(const e of ['pointerdown','touchend','click','keydown'])document.addEventListener(e,wake,{capture:true,passive:true});
@@ -93,7 +93,7 @@ document.addEventListener('visibilitychange',()=>{if(!document.hidden&&AC)audio(
 /* ton(ความถี่, เริ่ม, นาน, ชนิดคลื่น, ดัง, ความถี่ปลายทาง) nz คือเสียงซ่า */
 const kit=(c,o)=>({ton(f,t,d,w='triangle',v=.3,f2){const s=c.createOscillator(),g=c.createGain(),a=c.currentTime+t;s.type=w;s.frequency.setValueAtTime(f,a);if(f2)s.frequency.exponentialRampToValueAtTime(f2,a+d);g.gain.setValueAtTime(.0001,a);g.gain.exponentialRampToValueAtTime(v,a+.012);g.gain.exponentialRampToValueAtTime(.0001,a+d);s.connect(g);g.connect(o);s.start(a);s.stop(a+d+.03)},
   nz(t,d,v=.3,fc=1200,fc2){const n=Math.ceil(c.sampleRate*d),b=c.createBuffer(1,n,c.sampleRate),x=b.getChannelData(0);for(let i=0;i<n;i++)x[i]=(Math.random()*2-1)*(1-i/n);const s=c.createBufferSource(),f=c.createBiquadFilter(),g=c.createGain(),a=c.currentTime+t;f.type='lowpass';f.frequency.setValueAtTime(fc,a);if(fc2)f.frequency.exponentialRampToValueAtTime(fc2,a+d);g.gain.value=v;s.buffer=b;s.connect(f);f.connect(g);g.connect(o);s.start(a)}});
-const SFX={tap:k=>k.ton(880,0,.07,'triangle',.3,620),dive:k=>{k.nz(0,1.1,.7,240,3200);k.ton(330,0,1,'sine',.35,58)},card:k=>k.nz(0,.12,.9,2600,700),hit:k=>{k.nz(0,.14,.8,1500,300);k.ton(170,0,.16,'sine',.8,55)},big:k=>{k.nz(0,.34,.8,1100,120);k.ton(130,0,.4,'sine',.8,34)},
+const SFX={tap:k=>k.ton(740,0,.08,'sine',.2,560),dive:k=>{k.nz(0,1.1,.7,240,3200);k.ton(330,0,1,'sine',.35,58)},card:k=>k.nz(0,.12,.9,2600,700),hit:k=>{k.nz(0,.14,.8,1500,300);k.ton(170,0,.16,'sine',.8,55)},big:k=>{k.nz(0,.34,.8,1100,120);k.ton(130,0,.4,'sine',.8,34)},
   /* ตอบถูกติดกันยิ่งมาก เสียงยิ่งสูง */
   ok:(k,n)=>{const p=2**(Math.min(n||1,8)/12);[523,659,784].forEach((f,i)=>k.ton(f*p,i*.07,.26,'triangle',.5))},fast:k=>[784,988,1175,1568].forEach((f,i)=>k.ton(f,i*.05,.26,'triangle',.46)),
   no:k=>{k.ton(233,0,.2,'sawtooth',.16,196);k.ton(175,.16,.34,'sawtooth',.16,116)},tick:k=>k.ton(1150,0,.06,'square',.3),
@@ -102,15 +102,19 @@ const SFX={tap:k=>k.ton(880,0,.07,'triangle',.3,620),dive:k=>{k.nz(0,1.1,.7,240,
   fate:k=>[0,.24,.95,1.19].forEach((t,i)=>k.ton(i%2?58:72,t,.22,'sine',.9,38)),boss:k=>{[82,87].forEach(f=>k.ton(f,0,1.2,'sawtooth',.18));k.ton(41,0,1.2,'sine',.6);k.nz(0,.5,.3,400,80)},
   win:k=>[523,659,784,1047,784,1047].forEach((f,i)=>k.ton(f,[0,.12,.24,.36,.54,.66][i],i>4?.7:.22,'triangle',.3)),lose:k=>[392,349,311,233].forEach((f,i)=>k.ton(f,i*.2,.4,'triangle',.26))};
 /* ---------- เพลงและเสียงบรรยากาศ ---------- */
-/* AT เสียงของอวัยวะ: ชนิดตัวกรอง ความถี่ ความคม ความดัง จังหวะขึ้นลงต่อวินาที ลึกแค่ไหน เสียงแทรก เสียงเครื่องดนตรี */
-const AT={flow:['lowpass',420,.8,.5,.9,.55,'','triangle'],air:['bandpass',900,.7,.8,.24,.92,'','sine'],gut:['lowpass',260,1.5,.5,.35,.5,'bub','triangle'],nrv:['bandpass',1900,2,.08,.13,.6,'zap','square'],calm:['bandpass',600,.6,.3,.09,.8,'drop','sine'],fire:['lowpass',620,.7,.4,.5,.4,'crk','sawtooth'],wet:['lowpass',480,1,.32,.17,.6,'drop','sine'],room:['lowpass',150,.8,.2,.07,.3,'','sine']},
+/* AT เสียงของอวัยวะ: ชนิดตัวกรอง ความถี่ ความคม ความดัง จังหวะขึ้นลงต่อวินาที ลึกแค่ไหน เสียงแทรก */
+const AT={flow:['lowpass',420,.8,.5,.9,.55,''],air:['bandpass',900,.7,.8,.24,.92,''],gut:['lowpass',260,1.5,.5,.35,.5,'bub'],nrv:['bandpass',1900,2,.08,.13,.6,'zap'],calm:['bandpass',600,.6,.3,.09,.8,'drop'],fire:['lowpass',620,.7,.4,.5,.4,'crk'],wet:['lowpass',480,1,.32,.17,.6,'drop'],room:['lowpass',150,.8,.2,.07,.3,'']},
+  /* EP เสียงเปียโนนุ่มของแต่ละที่: เสียงแทรกสูงกี่เท่า ดังแค่ไหน โน้ตยาวกี่วินาที */
+  EP={flow:[2,.22,1.8],air:[2,.1,2.4],gut:[4,.14,1.1],nrv:[3,.14,1.5],calm:[2,.12,2.6],fire:[2,.28,1.7],wet:[4,.1,1.8],room:[2,.22,2],menu:[2,.2,2.2]},
   AK={bp:'flow',sugar:'flow',sepsis:'flow',hf:'flow',pale:'flow',lung:'air',skin:'air',acid:'gut',fit:'nrv',mood:'calm',pain:'fire',stone:'wet',cancer:'wet',eye:'wet',germ:'wet'},
-  /* คอร์ด: เสียงเบส แล้วโน้ตสี่ตัว (เลขโน้ต MIDI) ill ตอนอวัยวะป่วย well ตอนใกล้หาย room ห้องยา menu หน้าอื่น ๆ */
-  ACH={ill:[[45,57,60,64,69],[41,57,60,65,69],[50,57,62,65,69],[40,56,59,64,68]],well:[[48,60,64,67,72],[43,59,62,67,71],[45,60,64,69,72],[41,60,65,69,72]],room:[[48,59,64,67,71],[45,60,64,67,72],[50,60,65,69,72],[43,59,62,65,71]],menu:[[48,60,64,67,72],[43,59,62,67,71],[45,60,64,69,72],[41,60,65,69,72],[48,60,64,67,72],[43,59,62,67,71],[41,60,65,69,72],[43,59,62,67,71]]},
-  /* ทำนองหน้าแรก 8 ห้อง ห้องละ 8 จังหวะ 0 คือเงียบ */
-  MEL=[72,0,76,0,79,0,76,74, 74,0,0,71,74,0,79,0, 76,0,72,0,69,0,72,76, 77,0,76,74,72,0,0,0, 79,0,76,0,72,0,76,79, 81,0,79,0,74,0,71,74, 77,0,81,0,79,77,76,74, 74,0,76,0,74,0,71,0],
-  ARP=[[1,2,3,4,3,2,3,4],[1,3,2,4,1,3,2,4],[4,3,2,1,2,3,4,3]],hz=m=>440*2**((m-69)/12);
-let AB=null,NZ=null,MB=null;
+  /* คอร์ด: เสียงเบส แล้วโน้ตสี่ตัว (เลขโน้ต MIDI) โน้ตข้างเคียงขยับน้อยที่สุด เสียงจึงไหล · ill ตอนอวัยวะป่วย well ตอนใกล้หาย room ห้องยา menu หน้าอื่น ๆ */
+  ACH={ill:[[45,55,60,64,67],[41,57,60,64,69],[48,55,57,62,64],[40,55,59,62,67]],well:[[48,55,57,62,64],[47,55,59,62,64],[45,55,60,64,67],[41,57,60,64,67]],room:[[50,53,57,60,64],[43,53,57,60,64],[48,55,57,62,64],[45,55,60,64,67]],menu:[[48,55,57,62,64],[45,55,60,64,67],[41,57,60,64,67],[43,57,60,62,65],[40,55,59,62,67],[45,55,60,64,67],[50,53,57,60,62],[43,53,57,60,62]]},
+  /* ทำนอง ห้องละ 8 ครึ่งจังหวะ 0 คือปล่อยให้โน้ตก่อนหน้าก้องต่อ · MEL หน้าแรก 16 ห้องแล้วพัก 8 · MEB ในศึก 8 ห้องแล้วพัก 8 ใช้ได้กับทุกชุดคอร์ด */
+  MEL=[76,0,0,79,0,0,74,0, 72,0,0,0,0,0,69,0, 72,0,0,76,0,0,74,72, 74,0,0,0,0,0,0,0, 76,0,0,79,0,0,83,0, 81,0,0,0,0,0,79,0, 77,0,0,76,0,0,72,0, 74,0,0,0,0,0,67,69,
+    72,0,76,0,79,0,0,0, 76,0,0,74,0,0,72,0, 69,0,72,0,76,0,0,0, 74,0,0,72,0,0,69,0, 67,0,71,0,74,0,0,0, 72,0,0,76,0,0,81,0, 79,0,0,77,0,0,76,0, 74,0,0,0,0,0,0,0],
+  MEB=[69,0,0,72,0,0,76,0, 74,0,0,69,0,0,0,0, 67,0,0,72,0,0,74,0, 74,0,0,0,0,0,0,0, 76,0,0,79,0,0,76,0, 74,0,0,0,0,0,69,0, 72,0,0,76,0,0,74,0, 76,0,0,0,0,0,0,0],
+  ARP=[[1,0,3,2,0,4,3,0],[1,3,0,2,4,0,3,2],[2,0,1,3,0,2,4,0],[1,2,3,4,0,3,2,0]],hz=m=>440*2**((m-69)/12);
+let AB=null,NZ=null,MB=null,RV=null;
 /* เพลงที่เข้ากับหน้าที่เปิดอยู่ หน้ารับการ์ดกับหน้าส่งเครื่องเล่นเพลงของศึกต่อ */
 function mus(){const p=app.firstChild&&app.firstChild.dataset?app.firstChild.dataset.p:'',in_=p==='bat'||p==='pass'||p==='rw';if(in_&&p!=='bat'&&AB&&AB.k!=='menu')return;ambOn(in_&&RUN?wkey()||'night':'menu')}
 const vol=()=>{const e=$('vol');if(e)e.textContent=S.snd&&AB?'ปิดเสียง':'เปิดเสียง'};
@@ -118,26 +122,32 @@ function ambOff(){const a=AB;AB=null;vol();if(!a)return;clearInterval(a.iv);try{
 function ambOn(k){if(AB&&AB.k===k)return;ambOff();const c=audio();if(!c)return;try{
   /* เสียงซ่าทุ้มยาว 4 วินาที วนต่อกันได้ไม่สะดุด: ท้ายที่เกินมาค่อย ๆ กลืนเข้ากับต้น */
   if(!NZ){const r=c.sampleRate,n=r*4,m=r>>2,b=c.createBuffer(1,n,r),x=b.getChannelData(0),y=new Float32Array(n+m);let v=0;for(let i=0;i<n+m;i++){v=(v+.04*(Math.random()*2-1))/1.02;y[i]=v*6}for(let i=0;i<n;i++)x[i]=i<m?y[i]*i/m+y[n+i]*(1-i/m):y[i];NZ=b}
-  const mn=k==='menu',[ty,fc,q,v,rt,dp,ex,wv]=AT[AK[k]||'room'],o=c.createGain(),s=c.createBufferSource(),f=c.createBiquadFilter(),g=c.createGain(),l=c.createOscillator(),lg=c.createGain(),bd=c.createGain(),lp=c.createBiquadFilter();
+  const mn=k==='menu',[ty,fc,q,v,rt,dp,ex]=AT[AK[k]||'room'],ep=EP[mn?k:AK[k]||'room'],o=c.createGain(),s=c.createBufferSource(),f=c.createBiquadFilter(),g=c.createGain(),l=c.createOscillator(),lg=c.createGain(),bd=c.createGain(),lp=c.createBiquadFilter();
   /* เพลงมีตัวคุมยอดเสียงของตัวเอง แยกจาก SFX เสียงตีจึงยังหนักเท่าเดิม */
-  if(!MB){MB=c.createDynamicsCompressor();for(const [n,v] of [['threshold',-12],['knee',10],['ratio',8],['attack',.004],['release',.16]])MB[n].value=v;MB.connect(c.destination)}
-  o.gain.value=0;o.connect(MB);s.buffer=NZ;s.loop=true;f.type=ty;f.frequency.value=fc;f.Q.value=q;g.gain.value=v*(1-dp/2);l.frequency.value=rt;lg.gain.value=v*dp/2;l.connect(lg);lg.connect(g.gain);s.connect(f);f.connect(g);g.connect(bd);bd.gain.value=mn?0:.16;bd.connect(o);s.start();l.start();lp.type='lowpass';lp.frequency.value=1500;lp.connect(o);
-  const kt=kit(c,o),me=AB={c,o,s,l,kt,k,nt:0,st:0,ar:rnd(3),iv:0};
-  const pad=(ch,t,d)=>{for(const [i,m] of ch.entries()){if(!i)continue;const w=c.createOscillator(),e=c.createGain();w.type='triangle';w.frequency.value=hz(m);w.detune.value=i%2?5:-5;e.gain.setValueAtTime(.0001,t);e.gain.linearRampToValueAtTime(.04,t+d*.35);e.gain.linearRampToValueAtTime(.0001,t+d*1.15);w.connect(e);e.connect(lp);w.start(t);w.stop(t+d*1.15+.05)}};
-  /* ทีละครึ่งจังหวะ: เบส กลอง โน้ตไล่ และทำนอง · ตอนตอบคำถามเหลือแค่คอร์ดกับเบส จะได้คิดออก */
-  const play_=(n,t,d)=>{const b=!mn&&RUN&&RUN.b,on_=AK[k],set=mn?ACH.menu:!on_?ACH.room:b&&b.hp<=b.max*.45?ACH.well:ACH.ill,ch=set[(n>>3)%set.length],i=n%8,at=t-c.currentTime,qs=!sheet.hidden&&!mn,cg=b&&!RUN.duel&&b.hp>0&&b.int&&b.int.t==='charge',bs=b&&!RUN.duel&&RUN.foes[RUN.st].s&&b.hp>0;
-    if(!i){pad(ch,t,d*8);if(!(n%32))me.ar=rnd(3)}
-    if(i===0||i===4||(i===3&&!qs)||(bs&&!(i%2)))kt.ton(hz(ch[0]),at,d*(i%4?1.2:2.4),'triangle',i%4?.09:.13);
-    if(qs)return;
-    if(!(i%4)||(cg&&!(i%2)))kt.ton(120,at,.13,'sine',mn?.12:.16,48);if(i%2)kt.nz(at,.04,mn||!on_?.035:.02,7000);
-    if(cg)kt.ton(hz(ch[0]+12),at,d*.8,'sawtooth',.035);
-    if(on_||i%2===0||!mn&&i===3)kt.ton(hz(ch[ARP[me.ar][i]]+(on_?12:mn?0:12)),at,d*1.7,on_?wv:'triangle',on_?{sine:.075,triangle:.06,square:.016,sawtooth:.018}[wv]:.05);
-    if(mn){const m=MEL[n%64];if(m){kt.ton(hz(m),at,d*2.4,'triangle',.11);kt.ton(hz(m+12),at,d*1.2,'sine',.025)}}};
-  me.iv=setInterval(()=>{if(AB!==me||c.state!=='running')return;const t=c.currentTime,b=RUN&&RUN.b,bs=!mn&&b&&!RUN.duel&&RUN.foes[RUN.st]&&RUN.foes[RUN.st].s,d=30/(mn?104:!AK[k]?84:bs?116:96);o.gain.setTargetAtTime(document.hidden?0:sheet.hidden||mn?1.5:.8,t,.25);if(document.hidden){me.nt=0;return}
+  if(!MB){MB=c.createDynamicsCompressor();for(const [n,v] of [['threshold',-12],['knee',10],['ratio',8],['attack',.004],['release',.16]])MB[n].value=v;MB.connect(c.destination);
+    /* เสียงก้องของห้อง 2.4 วินาที สร้างจากเสียงซ่าที่ค่อย ๆ หายและค่อย ๆ ทุ้ม */
+    const r=c.sampleRate,n=Math.ceil(r*2.4),b=c.createBuffer(2,n,r),w=c.createGain();for(let h=0;h<2;h++){const x=b.getChannelData(h);let v=0;for(let i=0;i<n;i++){const u=i/n;v+=(Math.random()*2-1-v)*(.5-.38*u);x[i]=v*(1-u)**3}}RV=c.createConvolver();RV.buffer=b;w.gain.value=.42;RV.connect(w);w.connect(MB)}
+  o.gain.value=0;o.connect(MB);o.connect(RV);s.buffer=NZ;s.loop=true;f.type=ty;f.frequency.value=fc;f.Q.value=q;g.gain.value=v*(1-dp/2);l.frequency.value=rt;lg.gain.value=v*dp/2;l.connect(lg);lg.connect(g.gain);s.connect(f);f.connect(g);g.connect(bd);bd.gain.value=mn?0:.12;bd.connect(o);s.start();l.start();lp.type='lowpass';lp.frequency.value=2300;lp.connect(o);
+  const kt=kit(c,o),me=AB={c,o,s,l,kt,k,nt:0,st:0,ar:rnd(4),ch:null,iv:0};
+  /* คอร์ดยาวลอยอยู่ข้างหลัง ค่อย ๆ ดังแล้วค่อย ๆ หาย ซ้อนกับห้องถัดไป */
+  const pad=(ch,t,d)=>{for(let i=1;i<5;i++)for(const u of [-6,6]){const w=c.createOscillator(),e=c.createGain();w.type='triangle';w.frequency.value=hz(ch[i]);w.detune.value=u;e.gain.setValueAtTime(0,t);e.gain.linearRampToValueAtTime(.011,t+d*.4);e.gain.linearRampToValueAtTime(0,t+d*1.25);w.connect(e);e.connect(lp);w.start(t);w.stop(t+d*1.25+.05)}};
+  /* โน้ตเปียโนหนึ่งตัว: หัวเสียงนุ่ม แล้วค่อย ๆ จาง เวลาและน้ำหนักเหลื่อมกันนิดเดียวเหมือนคนเล่น */
+  const key=(m,t,v,l)=>{t+=Math.random()*.012;v*=.88+Math.random()*.24;for(const [h,a,z] of [[1,v,l],[ep[0],v*ep[1],l*.45]]){const w=c.createOscillator(),e=c.createGain();w.type=h===1?'triangle':'sine';w.frequency.value=hz(m)*h;e.gain.setValueAtTime(0,t);e.gain.linearRampToValueAtTime(a,t+.016);e.gain.setTargetAtTime(0,t+.016,z/3.2);w.connect(e);e.connect(lp);w.start(t);w.stop(t+z*1.9)}};
+  /* ทีละครึ่งจังหวะ: เบส โน้ตไล่ ทำนอง และกลองเบามาก · ตอนตอบคำถามเหลือแค่คอร์ดกับเบส จะได้คิดออก */
+  const play_=(n,t0,d)=>{const b=!mn&&RUN&&RUN.b,i=n%8,br=n>>3,t=t0+(i%2?d*.14:0),qs=!sheet.hidden&&!mn,fo=b&&!RUN.duel&&b.hp>0,cg=fo&&b.int&&b.int.t==='charge',bs=fo&&RUN.foes[RUN.st].s;
+    if(!i||!me.ch){const set=mn?ACH.menu:!AK[k]?ACH.room:b&&b.hp<=b.max*.45?ACH.well:ACH.ill;me.ch=set[br%set.length];pad(me.ch,t,d*8);if(!(br%4))me.ar=rnd(4)}
+    const ch=me.ch,roll=v=>{for(let j=1;j<5;j++)key(ch[j],t+j*.035,v,2.4)};
+    if(!i)key(ch[0],t,.1,2.8);else if(!qs&&(i===5||(bs&&!(i%2))))key(ch[0],t,.05,1.3);
+    if(qs){if(!i)roll(.024);return}
+    if(!i||(cg&&!(i%2))||(bs&&i===4))kt.ton(84,t-c.currentTime,.17,'sine',.07,46);if(i===4)kt.nz(t-c.currentTime,.1,.012,2400);
+    if(cg)key(ch[0]+12,t,.035,.6);
+    const m=mn?br%24<16?MEL[n%192]:0:br%16<8?MEB[n%64]:0,a=ARP[me.ar][i];if(m)key(m,t,.085,ep[2]*1.2);
+    if(mn&&br%24<16){if(!i)roll(.03);else if(i===5){key(ch[2],t,.02,1.8);key(ch[4],t+.03,.02,1.8)}}else if(a)key(ch[a],t,.045,ep[2])};
+  me.iv=setInterval(()=>{if(AB!==me||c.state!=='running')return;const t=c.currentTime,b=RUN&&RUN.b,bs=!mn&&b&&!RUN.duel&&RUN.foes[RUN.st]&&RUN.foes[RUN.st].s,d=30/(mn?76:!AK[k]?72:bs?92:82);o.gain.setTargetAtTime(document.hidden?0:mn?.62:sheet.hidden?.52:.42,t,.25);if(document.hidden){me.nt=0;return}
     if(me.nt<t){me.nt=t+.06}while(me.nt<t+.55){play_(me.st++,me.nt,d);me.nt+=d}
-    if(!ex||mn||Math.random()>.08)return;if(ex==='drop')kt.ton(700+rnd(900),0,.32,'sine',.06,420);else if(ex==='bub')for(let i=0;i<3;i++)kt.ton(180+rnd(160),i*.09,.11,'sine',.12,380+rnd(200));else if(ex==='zap')for(let i=0;i<4;i++)kt.nz(i*.045,.03,.1,6000);else kt.nz(0,.05,.12,2600)},180);vol()}catch(e){AB=null}}
+    if(!ex||mn||Math.random()>.05)return;if(ex==='drop')kt.ton(700+rnd(900),0,.32,'sine',.035,420);else if(ex==='bub')for(let i=0;i<3;i++)kt.ton(180+rnd(160),i*.09,.11,'sine',.07,380+rnd(200));else if(ex==='zap')for(let i=0;i<4;i++)kt.nz(i*.045,.03,.03,5000);else kt.nz(0,.05,.05,2400)},180);vol()}catch(e){AB=null}}
 /* เสียงหัวใจเต้นตามจังหวะเดียวกับฉาก ดังขึ้นตอนบอส ตอนศัตรูชาร์จ และตอนเลือดเราเหลือน้อย */
-function thump(d){const a=AB,b=RUN&&RUN.b;if(!a||!b||a.c.state!=='running'||document.hidden)return;const f=RUN.foes[RUN.st],v=RUN.hp<=MX()*.3?.34:!RUN.duel&&(f.s||(b.int&&b.int.t==='charge'))?.22:AK[a.k]==='flow'?.12:0;if(v)try{a.kt.ton(110,0,.15,'sine',v,50);a.kt.ton(88,d*.3,.17,'sine',v*.7,44)}catch(e){}}
+function thump(d){const a=AB,b=RUN&&RUN.b;if(!a||!b||a.c.state!=='running'||document.hidden)return;const f=RUN.foes[RUN.st],v=RUN.hp<=MX()*.3?.3:!RUN.duel&&(f.s||(b.int&&b.int.t==='charge'))?.18:AK[a.k]==='flow'?.08:0;if(v)try{a.kt.ton(110,0,.15,'sine',v,50);a.kt.ton(88,d*.3,.17,'sine',v*.7,44)}catch(e){}}
 function sfx(n,x){const t=performance.now();if(t-(sfT[n]||-99)<70)return;sfT[n]=t;if(WD)WD.fx(n);const c=audio();if(c&&c.state!=='closed')try{SFX[n](kit(c,OUT),x)}catch(e){}}
 const buzz=ms=>{if(S.snd&&navigator.vibrate&&(!navigator.userActivation||navigator.userActivation.hasBeenActive))try{navigator.vibrate(ms)}catch(e){}};
 function quake(){const e=app.querySelector('.field');if(!e)return;e.classList.remove('quake');void e.offsetWidth;e.classList.add('quake');setTimeout(()=>e.classList.remove('quake'),460);sfx('big');buzz(60)}
