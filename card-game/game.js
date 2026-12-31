@@ -3,6 +3,7 @@
           a:{n:ชื่อความสามารถ,c:ATP,x:[[จังหวะ,[[ผล,ค่า]]]],k:พลังโจมตี,h:เลือด}} ตัวละครมี k,h ส่วนเวทไม่มี (เขียนที่ src/card-game/ab-*.txt)
    เซฟ: S.ok[การ์ด]="รหัสข้อ.รหัสข้อ" ข้อที่เคยตอบถูก · S.miss[รหัสข้อ]=การ์ด ข้อที่ยังค้าง */
 {
+const REL='1 ม.ค. 2570 03:24'; // เวลาของรุ่นนี้ stamp.py เขียนให้เอง
 const $=i=>document.getElementById(i),app=$('app'),sheet=$('sheet');
 const esc=s=>String(s).replace(/[&<>"']/g,m=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[m]));
 const br=s=>esc(s).replace(/\n/g,'<br>');
@@ -83,7 +84,7 @@ const hero=()=>CARDS[S.hero]||Object.values(CARDS).find(c=>c.n==='Paracetamol');
 function home(){
   const own_=Object.keys(S.ok).filter(k=>CARDS[k]).length,tot=Object.keys(CARDS).length,q=Object.values(CARDS).reduce((a,c)=>a+okq(c).length,0);
   /* ปกวาดครั้งเดียว เปลี่ยนโหมดแล้ววาดใหม่เฉพาะปุ่ม ภาพจึงไม่กะพริบ */
-  if(!app.firstChild||app.firstChild.dataset.p!=='home')show(`<div class="cover" data-p="home">${ART.scene}<div class="cvu"><h1 aria-label="ศึกการ์ดเภสัช">${ART.logo}</h1><div class="pan"></div></div></div>`);
+  if(!app.firstChild||app.firstChild.dataset.p!=='home')show(`<div class="cover" data-p="home">${ART.scene}<p class="ver">V.${REL}</p><div class="cvu"><h1 aria-label="ศึกการ์ดเภสัช">${ART.logo}</h1><div class="pan"></div></div></div>`);
   sheet.hidden=true;app.querySelector('.pan').innerHTML=`<p class="lead">ตอบถูก การ์ดจึงออกฤทธิ์ เรียกตัวละครและร่ายเวทสู้กับโรค</p>
   <div class="mode" role="group" aria-label="โหมด">${[['run','ลุยด่าน','สู้กับโรค'],['duel','ดวลกับบอต','ผู้เล่นอีกคน'],['friend','สู้กับเพื่อน','เล่นสองคน']].map(([k,t,d])=>`<button data-m="${k}" aria-pressed="${S.mode===k}">${t}<small>${d}</small></button>`).join('')}</div>
   <div class="seg" role="group" aria-label="${S.mode==='friend'?'วิธีเล่นกับเพื่อน':S.mode==='duel'?'ความเก่งของบอต':'ความยาวของรอบ'}">${S.mode==='friend'?[['l','เครื่องเดียวกัน','ผลัดกันเล่น'],['o','คนละเครื่อง',LINK?'ส่งลิงก์ให้เพื่อน':'เปิดพร้อมกันบน claude.ai']].map(([k,t,d])=>`<button data-fm="${k}" aria-pressed="${S.fm===k}">${t}<small>${d}</small></button>`).join(''):S.mode==='duel'?[1,2,3].map(n=>`<button data-bl="${n}" aria-pressed="${S.bl===n}">${BOTS[n].l}<small>ตอบถูกราว ${Math.round(BOTS[n].acc*100)}%</small></button>`).join(''):[[1,'1 ด่าน'],[3,'3 ด่าน'],[5,'5 ด่าน']].map(([n,t])=>`<button data-len="${n}" aria-pressed="${S.len===n}">${t}</button>`).join('')}</div>
@@ -609,7 +610,7 @@ async function newer(){if(!VER)return false;try{const c=new AbortController(),t=
   const v=(/game\.js\?v=(\w+)/.exec(h)||[])[1];if(!v||v===VER||sessionStorage.getItem('sukcard-v')===v)return false;sessionStorage.setItem('sukcard-v',v);location.reload();return true}catch(e){return false}}
 document.addEventListener('visibilitychange',()=>{if(!document.hidden&&$('new')&&sheet.hidden)newer()});
 async function boot(){
-  show(`<div class="cover" data-p="home">${ART.scene}<div class="cvu"><h1 aria-label="ศึกการ์ดเภสัช">${ART.logo}</h1><div class="pan"><p id="lt">กำลังแจกการ์ด</p><div class="load"><i id="lb"></i></div></div></div></div>`);
+  show(`<div class="cover" data-p="home">${ART.scene}<p class="ver">V.${REL}</p><div class="cvu"><h1 aria-label="ศึกการ์ดเภสัช">${ART.logo}</h1><div class="pan"><p id="lt">กำลังแจกการ์ด</p><div class="load"><i id="lb"></i></div></div></div></div>`);
   if(await newer())return;
   try{const fs=['chapters','art',...SK,'links'];let n=0;
     const g=await Promise.all(fs.map(async f=>{const r=await fetch(f+'.json'+(VER&&'?v='+VER));if(!r.ok)throw Error(f);const j=await r.json();$('lb').style.width=(++n/fs.length*100)+'%';return j}));

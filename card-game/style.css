@@ -66,6 +66,8 @@ button.card{transition:transform .18s}
 .act{display:flex;flex-wrap:wrap;gap:12px;margin-top:18px}
 .cover .btn.hot{font-size:22px;min-height:58px;padding:10px 34px;border-radius:16px}.act.sm{margin-top:14px}
 .nums{display:flex;flex-wrap:wrap;gap:4px 18px;font-size:14px;margin-top:18px}.nums b{font:600 18px/1.3 var(--h);margin-right:5px}
+/* เลขรุ่นมุมขวาบน */
+.ver{position:absolute;z-index:1;top:calc(var(--st) + 8px);right:calc(env(safe-area-inset-right,0px) + 10px);margin:0;padding:2px 9px;border-radius:99px;background:#071f27b3;color:#fff6e4;font-size:13px;line-height:1.4;font-variant-numeric:tabular-nums;pointer-events:none}
 /* จอคอมและแท็บเล็ตแนวนอน: เมนูอยู่กลางจอ บอสจ้องอยู่เหนือเมนู ทีมยืนขนาบสองข้าง · --pw ครึ่งความกว้างเมนู */
 .mg{transform:translate(4px,4px)}
 @media(min-aspect-ratio:1/1) and (min-height:481px){[data-p=home]{--pw:270px}
