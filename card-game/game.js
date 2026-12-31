@@ -3,7 +3,7 @@
           a:{n:ชื่อความสามารถ,c:ATP,x:[[จังหวะ,[[ผล,ค่า]]]],k:พลังโจมตี,h:เลือด}} ตัวละครมี k,h ส่วนเวทไม่มี (เขียนที่ src/card-game/ab-*.txt)
    เซฟ: S.ok[การ์ด]="รหัสข้อ.รหัสข้อ" ข้อที่เคยตอบถูก · S.miss[รหัสข้อ]=การ์ด ข้อที่ยังค้าง */
 {
-const REL='1 ม.ค. 05:29'; // วันของรุ่นนี้ stamp.py เขียนให้เอง วันไหนมีหลายรุ่นจะมีเวลาต่อท้าย
+const REL='1 ม.ค. 05:40'; // วันของรุ่นนี้ stamp.py เขียนให้เอง วันไหนมีหลายรุ่นจะมีเวลาต่อท้าย
 const $=i=>document.getElementById(i),app=$('app'),sheet=$('sheet');
 const esc=s=>String(s).replace(/[&<>"']/g,m=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[m]));
 const br=s=>esc(s).replace(/\n/g,'<br>');
@@ -161,7 +161,7 @@ function home(){
   app.querySelectorAll('[data-len]').forEach(b=>b.onclick=()=>{S.len=+b.dataset.len;save();home();app.querySelector(`[data-len="${S.len}"]`).focus()});
   for(const [a,k,f] of [['m','mode',String],['bl','bl',Number],['fm','fm',String]])app.querySelectorAll(`[data-${a}]`).forEach(b=>b.onclick=()=>{const v=b.dataset[a];S[k]=f(v);save();home();app.querySelector(`[data-${a}="${v}"]`).focus()});
   fsl();vol();on('vol',()=>{if(S.snd&&AB){S.snd=0;ambOff()}else{S.snd=1;mus();sfx('ok')}save();vol()});on('full',()=>{const r=document.fullscreenElement?document.exitFullscreen():document.documentElement.requestFullscreen({navigationUI:'hide'});if(r&&r.catch)r.catch(()=>toast('เบราว์เซอร์นี้เปิดเต็มจอไม่ได้'))});
-  on('cont',()=>RUN.pick?reward():RUN.hold?pass():battle());on('new',start);on('deck',deck);on('book',()=>book());on('hw',()=>how());
+  on('cont',()=>RUN.pick?reward():RUN.hold?pass():battle());on('new',start);on('deck',deck);on('book',()=>book());on('hw',()=>how());fresher();
 }
 
 /* ---------- เลือกบท ---------- */
@@ -739,9 +739,12 @@ function endV(r,w){const L=r.pv==='l',pc=(a,b)=>`ตอบถูก ${a} จา�
 /* ---------- โหลด ---------- */
 /* รุ่นของเกมมาจาก ?v= ใน index.html: ถ้าบนเว็บใหม่กว่าให้โหลดหน้าใหม่เอง (รุ่นละครั้ง กันวนซ้ำ) */
 const VER=((document.querySelector('script[src*="game.js?v="]')||{}).src||'').split('?v=')[1]||'';
-async function newer(){if(!VER)return false;try{const c=new AbortController(),t=setTimeout(()=>c.abort(),2500),h=await (await fetch(location.pathname,{cache:'no-cache',signal:c.signal})).text();clearTimeout(t);
-  const v=(/game\.js\?v=(\w+)/.exec(h)||[])[1];if(!v||v===VER||sessionStorage.getItem('sukcard-v')===v)return false;sessionStorage.setItem('sukcard-v',v);location.reload();return true}catch(e){return false}}
-document.addEventListener('visibilitychange',()=>{if(!document.hidden&&$('new')&&sheet.hidden)newer()});
+let NV=0;
+async function newer(q){if(!VER)return false;NV=Date.now();try{const c=new AbortController(),t=setTimeout(()=>c.abort(),2500),h=await (await fetch(location.pathname,{cache:'no-cache',signal:c.signal})).text();clearTimeout(t);
+  const v=(/game\.js\?v=(\w+)/.exec(h)||[])[1];if(!v||v===VER||sessionStorage.getItem('sukcard-v')===v||(q&&!idle()))return false;sessionStorage.setItem('sukcard-v',v);location.reload();return true}catch(e){return false}}
+/* แท็บที่เปิดค้างไว้อาจไม่เคยถูกซ่อนเลย จึงเช็กทุกนาทีและทุกครั้งที่กลับหน้าแรกด้วย · โหลดใหม่เฉพาะตอนอยู่หน้าแรก ไม่ขัดกลางศึก */
+const idle=()=>!document.hidden&&!!$('new')&&sheet.hidden,fresher=()=>{if(idle()&&Date.now()-NV>2e4)newer(1)};
+document.addEventListener('visibilitychange',fresher);setInterval(fresher,6e4);
 async function boot(){
   show(`<div class="cover" data-p="home">${ART.scene}${CNR()}<div class="cvu"><h1 aria-label="ศึกการ์ดเภสัช">${ART.logo}</h1><div class="pan"><p id="lt">กำลังแจกการ์ด</p><div class="load"><i id="lb"></i></div></div></div></div>`);
   if(await newer())return;
