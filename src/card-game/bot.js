@@ -5,7 +5,10 @@ window.bot=async(rounds,acc,len)=>{const st=window.setTimeout;const T0=window.__
   for(let k=0;k<3000;k++){await z(4);const sh=$('sheet');
    if(!sh.hidden){if($('cl')){$('cl').click();continue}if($('ff')&&$('op').hidden)$('ff').click();if($('nx')){$('nx').click();continue}const o=[...sh.querySelectorAll('[data-a]')];if(o.length){q++;(Math.random()<acc?o.find(x=>x.dataset.a==='0'):o.find(x=>x.dataset.a!=='0')).click()}continue}
    if($('ag'))break;const p=document.querySelector('.pick [data-i]');if(p){p.click();continue}
-   if(!$('hand'))continue;if($('bt')){$('bt').click();continue}const u=$('use');if(u&&!u.disabled){u.click();continue}
+   if(!$('hand'))continue;/* การ์ดต้องเต็มช่องในสนาม และการ์ดในมือต้องไม่ล้นจอ */
+   for(const e of document.querySelectorAll('.slot .unit'))if(e.offsetWidth<e.closest('.slot').offsetWidth*.9)errs.push('การ์ดในสนามถูกบีบ '+e.offsetWidth);
+   for(const e of document.querySelectorAll('.hand .card')){const r=e.getBoundingClientRect();if(r.width&&(r.left<-1||r.right>innerWidth+1))errs.push('การ์ดในมือล้นจอ '+Math.round(r.left)+' '+Math.round(r.right))}
+  if($('bt')){$('bt').click();continue}const u=$('use');if(u&&!u.disabled){u.click();continue}
    const c=[...document.querySelectorAll('.hand .card:not(.dim):not(.sel)')],tm=document.querySelectorAll('.unit').length;
    const at=/(โจมตี|กวาดทุกตัว) (\d+)/.exec($('fi').textContent),pri=e=>{const l=e.getAttribute('aria-label'),ch=e.classList.contains('k-ch');if(/ATP \+|จั่ว|ใบต่อไป/.test(l)&&!ch)return 0;if(ch)return tm<3?1:5;if(/เกราะ|หยุด|ลดแรง/.test(l))return at&&at[2]>7?1.5:3;return 2};
    if(c.length){c.sort((a,b)=>pri(a)-pri(b))[0].click();idle=0}else if($('end')&&!$('end').disabled){$('end').click();turns++}else if(++idle>500){errs.push('ค้าง '+$('app').innerText.slice(0,200));break}}
