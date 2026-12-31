@@ -80,11 +80,11 @@ for c in out['drug']:
 assert not W,('why.txt มีรหัสที่ไม่พบ',list(W))
 import sys;sys.path.insert(0,R+'/src/card-game');import abil
 for k,v in out.items(): abil.add(v,k)
-import link;TH=link.add(out)
+import link;TH=link.add(out,'-v' in sys.argv)
 dup=abil.check(out);assert not dup,'\n'.join(map(str,dup))
 ids=[c['i'] for v in out.values() for c in v];assert len(ids)==len(set(ids))
 def w(f,a): open(O+f,'w',encoding='utf-8').write('[\n'+',\n'.join(json.dumps(x,ensure_ascii=False,separators=(',',':')) for x in a)+'\n]\n')
 for k,v in out.items(): w(k+'.json',v);print(k,len(v),'การ์ด',sum(len(c['q']) for c in v),'ข้อ',os.path.getsize(O+k+'.json')//1024,'KB','น้อยสุด',min(len(c['q']) for c in v))
-w('art.json',[[k,v] for k,v in art.items()]);w('chapters.json',CH);w('themes.json',TH);print(len(CH),'บท')
+w('art.json',[[k,v] for k,v in art.items()]);w('chapters.json',CH);open(O+'links.json','w',encoding='utf-8').write(json.dumps(TH,ensure_ascii=False,separators=(',',':')));print(len(CH),'บท')
 allt=json.dumps(out,ensure_ascii=False);print('จุดกลางที่เหลือ',allt.count(' · '),'แท็ก',collections.Counter(re.findall(r'</?[a-zA-Z]+[^>]{0,20}>',allt)).most_common(8))
 print(max((len(c['n']),c['n']) for v in out.values() for c in v))

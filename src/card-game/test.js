@@ -23,7 +23,7 @@ window.cardTest=async()=>{const src=await (await fetch('/card-game/game.js?t='+D
  b=set();for(let i=0;i<3;i++)G.enter(mk(P[i]),1,0);G.enter(mk(P[5]),1,1);t('สนามเต็มแทนช่องที่เลือก',b.team.length===3&&b.team[1].i===P[5].i);
  /* ดวล: ทุกใบใช้ได้ทั้งสองฝั่ง และสลับฝั่งแล้วสถานะต้องกลับที่เดิม */
  const S0=JSON.parse(localStorage['card-game-1']);localStorage['card-game-1']=JSON.stringify({...S0,mode:'duel',bl:3});let nd=0;
- (0,eval)(src.slice(0,k)+`window.G={CARDS,run,enter,fire,all,swing,stat,CHAR,boot,start,atk,pas,flip,worth,get RUN(){return RUN},set RUN(v){RUN=v}};`+src.slice(k).replace('link();',''));await new Promise(r=>setTimeout(r,2500));
+ (0,eval)(src.slice(0,k)+`window.G={CARDS,RL,get LK(){return LK},boost,planB,treat,fits,harms,give,run,enter,fire,all,swing,stat,CHAR,boot,start,atk,pas,flip,worth,get RUN(){return RUN},set RUN(v){RUN=v}};`+src.slice(k).replace('link();',''));await new Promise(r=>setTimeout(r,2500));
  const C2=Object.values(G.CARDS),P2=C2.filter(c=>G.CHAR(c.s)),pl2=P2.find(c=>c.i===pl.i),dset=()=>{G.start();const b=G.RUN.b;b.hp=b.max=40;G.RUN.hp=30;b.hand=[];b.e.hand=[];G.enter(mk(pl2),1,0);G.flip(()=>G.enter(mk(pl2),1,0));return b};
  for(const c of C2)for(const bot of [0,1]){const b=dset(),d=f=>bot?G.flip(f):f();try{const v=d(()=>G.worth({...mk(c)}));if(!Number.isFinite(v))bad.push('ดวล '+c.n+' คะแนนเพี้ยน');
    if(G.CHAR(c.s)){const u=d(()=>G.enter(mk(c),1,0));for(const [t] of c.a.x)if(t!=='p')d(()=>G.fire(u,t));for(let i=0;i<3;i++)d(()=>b.team.includes(u)&&G.swing(u));G.flip(()=>{});for(let i=0;i<3;i++)d(()=>G.flip(()=>b.team[0]&&G.swing(b.team[0])))}else d(()=>G.run(c.a.x[0][1],1));
@@ -31,4 +31,14 @@ window.cardTest=async()=>{const src=await (await fetch('/card-game/game.js?t='+D
  {const b=dset(),e=b.et[0],h=e.h;G.run([['dm',h+4]],1);t('ดวล: ส่วนเกินทะลุ',b.hp===36&&!b.et.length&&b.e.fall===pl2.i);G.flip(()=>G.run([['dm',5]],1));t('ดวล: บอตตีทีมเราก่อน',b.team[0]?b.team[0].h===b.team[0].m-5&&G.RUN.hp===30:true);
   const s1=JSON.stringify(G.RUN);G.flip(()=>{});t('ดวล: สลับแล้วกลับที่เดิม',s1===JSON.stringify(G.RUN));G.flip(()=>G.run([['po',3],['wk',2],['st',1]],1));t('ดวล: สถานะติดฝั่งเรา',b.mpo===3&&b.mwk===2&&b.mst===1&&b.po===0);
   const g=dset();const gi=P2.find(c=>c.a.x.some(([t,l])=>t==='p'&&l.some(e=>e[0]==='th')));G.flip(()=>{g.team=[];G.enter(mk(gi),1,0).by=0});const me=g.team[0],n=G.flip(()=>G.pas(g.team[0],'th'));g.et[0].h=g.et[0].m=50;const mh=me.h=20;G.swing(me);t('ดวล: หนามโดนตัวที่ตี',me.h===mh-n)}
- G.RUN=null;localStorage['card-game-1']=JSON.stringify(S0);localStorage.removeItem('card-game-1-run');return {ผ่าน:n,ดวล:nd,พบ:bad.length,bad:bad.slice(0,25)}};
+ /* ความสัมพันธ์: ทุกคู่ที่เป็นตัวละครทั้งสองใบ เล่น A แล้ว B ต้องแข็งขึ้นหรืออ่อนลงตามชนิด ทั้งฝั่งเราและฝั่งบอต */
+ let nr=0;const D=G.CARDS;for(const i in G.RL)for(const j in G.RL[i]){const [k]=G.RL[i][j],A=D[i],B=D[j];if(!G.CHAR(B.s))continue;for(const bot of [0,1]){const d=f=>bot?G.flip(f):f(),b=dset();b.team=[];b.et=[];
+   const near=k==='+'||k==='!'||k==='x',far=k==='-'||k==='x';
+   for(const foe of [0,1]){if(foe?!far:!near)continue;b.team=[];b.et=[];d(()=>foe?G.flip(()=>G.enter(mk(B),1,0)):G.enter(mk(B),1,0));const u=(bot?!foe:foe)?b.et[0]:b.team[0],[k0,m0]=[u.k,u.m];
+    const l=d(()=>G.boost(A,G.CHAR(A.s)?G.enter(mk(A),1,0):null));nr++;const w=k==='+'?[k0+2,m0+4]:[Math.max(1,k0-2),Math.max(1,m0-3)];
+    if(u.k!==w[0]||u.m!==w[1]||u.h<1||u.h>u.m||!l.length)bad.push(`คู่ ${k} ${A.n} → ${B.n} ได้ ${u.k}/${u.m} ควรได้ ${w}`)}}}
+ /* โรค: ยาตรงโรคตีเพิ่ม โรคอ่อนลง ยาผิดโรคทำให้แรงขึ้น */
+ localStorage['card-game-1']=JSON.stringify({...S0,mode:'run'});G.RUN=null;let nf=0;
+ for(const f of G.LK.f)for(const c of C2){if(G.CARDS[c.i].s!=='drug'||!(G.fits(c,f)||G.harms(c,f)))continue;const R={hp:30,st:0,foes:[f],b:{team:[],hp:90,max:99,blk:0,atk:6,vu:0,po:0,int:{t:'atk',n:6}}};G.RUN=R;G.treat(c,1);nf++;
+   if(G.fits(c,f)&&G.harms(c,f))bad.push(f.n+' ทั้งตรงและผิด '+c.n);if(G.fits(c,f)?!(R.b.hp===85&&R.b.atk===5&&R.b.int.n===5):!(R.b.hp===90&&R.b.atk===7&&R.b.int.n===7))bad.push('โรค '+f.n+' '+c.n+' '+JSON.stringify(R.b))}
+ G.RUN=null;localStorage['card-game-1']=JSON.stringify(S0);localStorage.removeItem('card-game-1-run');return {ผ่าน:n,ดวล:nd,คู่:nr,โรค:nf,พบ:bad.length,bad:bad.slice(0,25)}};

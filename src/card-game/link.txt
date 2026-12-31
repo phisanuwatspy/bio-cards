@@ -476,33 +476,210 @@ Resonance|+water
 ปฏิกิริยา|+rx
 diazonium|+ring dna
 สมบัติ|+water
-# &การ์ด & การ์ด|เหตุผล    การ์ดเขียนเป็น บท:ขึ้นต้นชื่อ
+# ---------- ความสัมพันธ์ ----------
+# การ์ดเขียน บท:ชื่อ,ชื่อ;บท:ชื่อ  (ตรงทั้งชื่อก่อน ไม่มีจึงดูจากต้นชื่อ)  หรือ %กลุ่ม
+# &A & B  เสริมกัน   -A > B  A ต้าน B (B ฝั่งตรงข้ามอ่อนลง)   !A > B  ยาตีกัน (B ในทีมเดียวกันอ่อนลง)   xA > B  ทั้งสองแบบ   ~A > B  ต้านกันไปมา
+%opioid=d01:Morphine,Tramadol;d05:Codeine
+%benzo=d03:Lorazepam,Alprazolam
+%b2=d05:Salbutamol,Terbutaline,Salmeterol,Formoterol,Budesonide/Formoterol;d12:Salbutamol
+%b1sel=d06:Atenolol,Metoprolol,Bisoprolol
+%nsbb=d06:Carvedilol;d10:Propranolol;d11:Timolol
+%antimus=d05:Ipratropium,Tiotropium;d11:Tropicamide,Cyclopentolate,Atropine;d12:Atropine;d13:Oxybutynin,Solifenacin,Tolterodine,Fesoterodine;d03:Amitriptyline;d10:Amitriptyline
+%d2block=d03:Haloperidol,Risperidone,Olanzapine;d07:Metoclopramide
+%dopa=d10:Levodopa,Pramipexole;d04:Cabergoline;d08:Bromocriptine
+%nsaid=d01:Ibuprofen,Ketoprofen,Naproxen,Diclofenac,Indomethacin,Piroxicam,Meloxicam,Celecoxib,Etoricoxib
+%acei=d06:Enalapril,Lisinopril,Ramipril
+%arb=d06:Losartan,Valsartan,Telmisartan
+%diur=d06:Furosemide,Hydrochlorothiazide,Chlorthalidone
+%cation=d07:Aluminum,Magnesium;d14:Calcium carbonate,Calcium citrate,Magnesium oxide,Ferrous sulfate,Ferrous fumarate
+%iron=d14:Ferrous sulfate,Ferrous fumarate,Iron
+%ppi=d07:Omeprazole,Esomeprazole,Pantoprazole,Rabeprazole
+%induce=d10:Carbamazepine,Phenytoin,Oxcarbazepine
+%ocp=d08:Ethinylestradiol,Levonorgestrel,Levonorgestrel ฉุกเฉิน,Norethisterone,Drospirenone,Combined
+%progestin=d08:Levonorgestrel,Levonorgestrel ฉุกเฉิน,Norethisterone,Medroxy,Drospirenone
+%steroid=d01:Prednisolone;d05:Prednisolone,Methylprednisolone;d09:Hydrocortisone,Prednisolone,Prednisone,Methylprednisolone,Dexamethasone,Betamethasone,Deflazacort;d12:Hydrocortisone
+%insulin=d04:Regular,Insulin glargine,Insulin aspart
+%su=d04:Gliclazide,Glimepiride
+%sglt2=d04:Empagliflozin,Canagliflozin,Dapagliflozin
+%dpp4=d04:Sitagliptin,Vildagliptin
+%antidm=%insulin;%su;%sglt2;%dpp4;d04:Metformin,Pioglitazone
+%ssri=d03:Fluoxetine,Sertraline,Paroxetine,Escitalopram,Fluvoxamine
+%snri=d03:Venlafaxine,Duloxetine;d10:Duloxetine
+%betalactam=d02:Amoxicillin,Penicillin,Amoxicillin-clavulanate,Cloxacillin,Ceftriaxone,Cefepime,Cephalexin,Meropenem
+%ribo=d02:Azithromycin,Clarithromycin,Doxycycline,Gentamicin,Clindamycin;d11:Tobramycin,Erythromycin;d15:Clindamycin,Erythromycin
+%fq=d02:Ciprofloxacin,Levofloxacin;d11:Fluoroquinolone
+%abx=%betalactam;%ribo;%fq;d02:Metronidazole,TMP
+%alpha1=d13:Tamsulosin,Tamsulosin (นิ่ว),Silodosin,Alfuzosin,Doxazosin,Terazosin
+%pde5=d13:Sildenafil,Tadalafil
+%nablock=d10:Carbamazepine,Oxcarbazepine,Phenytoin,Lamotrigine;d12:Lidocaine
+%aed=d10:Carbamazepine,Oxcarbazepine,Phenytoin,Lamotrigine,Valproate,Topiramate,Levetiracetam,Brivaracetam;d03:Valproate,Lorazepam
+%dnahit=d16:Cyclophosphamide,Ifosfamide,Cisplatin,Carboplatin,Oxaliplatin,Doxorubicin,Epirubicin,Daunorubicin,Etoposide,Irinotecan,Gemcitabine
+%chemo=%dnahit;d16:Paclitaxel,Docetaxel,Vinblastine,5-FU,Methotrexate
+%tubulin=d16:Paclitaxel,Docetaxel,Vincristine,Vinblastine;d01:Colchicine
+%aqueous=d11:Timolol,Dorzolamide,Brinzolamide,Acetazolamide,Brimonidine,Apraclonidine
+%glauc=%aqueous;d11:Latanoprost,Travoprost,Bimatoprost,Pilocarpine
+%dhp=d06:Amlodipine,Nifedipine
+%nondhp=d06:Diltiazem,Verapamil
+%pressor=d12:Epinephrine,Norepinephrine,Dopamine,Vasopressin
+# แย่งตัวรับหรือฤทธิ์ตรงข้ามกัน
+xd12:Naloxone;d03:Naltrexone > %opioid|แย่งจับ μ receptor กับ opioid
+xd12:Flumazenil > %benzo|แย่งที่ benzodiazepine บน GABA-A
+x%nsbb > %b2|ปิด β₂ ที่ยาขยายหลอดลมต้องใช้
+x%nsbb > d05:Epinephrine;d12:Epinephrine|ปิด β receptor ที่ epinephrine ต้องใช้
+x%antimus > d10:Donepezil;d11:Pilocarpine;a10:ACh|ปิด muscarinic receptor ที่ ACh ต้องใช้
+x%d2block > %dopa|ปิด D₂ ที่ dopamine ต้องใช้
+xd09:Mifepristone > %progestin|ปิด progesterone receptor
+xd09:Mifepristone > %steroid|ปิด glucocorticoid receptor
+xd08:Ulipristal > %progestin|แย่งจับ progesterone receptor
+xd06:Spironolactone;d09:Spironolactone > d09:Fludrocortisone;a23:Aldosterone|ปิดตัวรับ aldosterone
+x%steroid > %antidm|Steroid ทำให้น้ำตาลในเลือดสูงขึ้น
+xd08:Testosterone > a42:Male|Testosterone จากภายนอกกดการสร้างอสุจิ
+-d08:Finasteride,Dutasteride;d13:Finasteride,Dutasteride > d08:Testosterone;a42:Male;a23:Androgen|กัน testosterone ไม่ให้เปลี่ยนเป็น DHT
+-d12:Calcium > %dhp;%nondhp;d12:Magnesium|Ca²⁺ ใช้แก้พิษ CCB และ Mg²⁺
+~a24:Glucagon > a24:Insulin actions;%insulin|Insulin กับ glucagon ออกฤทธิ์ตรงข้ามกัน
+~a25:Calcitonin > a25:Bone|Calcitonin ลด Ca²⁺ ส่วน PTH เพิ่ม Ca²⁺
+~a12:Sleep > a12:RAS|หลับกับตื่น
+~a01:Negative > a01:Positive|ดึงกลับ กับเร่งต่อ
+~a29:Fibrinolysis > a29:Coagulation|สร้างลิ่มเลือด กับละลายลิ่มเลือด
+# ยาตีกัน
+!%nsaid > %acei;%arb;%diur|NSAID ทำให้ยาลดความดันและยาขับปัสสาวะได้ผลน้อยลง
+!%nsaid;%acei;d06:Hydrochlorothiazide,Chlorthalidone > d03:Lithium|ไตขับ lithium ได้น้อยลงจนเป็นพิษ
+!%nsaid > d01:Methotrexate;d16:Methotrexate|ไตขับ methotrexate ได้น้อยลง
+!d02:TMP > d01:Methotrexate;d16:Methotrexate|ต้าน folate ซ้ำกัน เสี่ยงกดไขกระดูก
+!d01:Ibuprofen > d06:Aspirin|แย่งที่ COX-1 บนเกล็ดเลือด
+!%cation;d07:Sucralfate > d02:Ciprofloxacin,Levofloxacin,Doxycycline|จับกับยาในลำไส้จนดูดซึมไม่ได้
+!%cation;d07:Sucralfate > d04:Levothyroxine|ลดการดูดซึม levothyroxine ต้องกินห่างกัน
+!d14:Calcium carbonate,Calcium citrate,Magnesium oxide > d04:Alendronate|ลดการดูดซึม alendronate ต้องกินห่างกัน
+!d14:Calcium carbonate > %iron|Ca²⁺ ลดการดูดซึมเหล็ก
+!%iron > d10:Levodopa|เหล็กจับ levodopa ลดการดูดซึม
+!%ppi;d07:Famotidine > %iron;d14:Calcium carbonate|กรดในกระเพาะลดลง จึงดูดซึมได้น้อยลง
+!%induce > %ocp|เร่ง CYP3A4 ยาคุมจึงได้ผลน้อยลง
+!d10:Carbamazepine,Phenytoin > d10:Lamotrigine;d03:Quetiapine;d02:Doxycycline|เร่งเอนไซม์ตับ ระดับยาจึงตก
+!d08:Ethinylestradiol,Combined > d10:Lamotrigine|Estrogen เร่งการกำจัด lamotrigine
+!d03:Valproate;d10:Valproate > d10:Lamotrigine|ยับยั้งการกำจัด lamotrigine เสี่ยงผื่นรุนแรง
+!d02:Meropenem > d03:Valproate;d10:Valproate|Carbapenem ทำให้ระดับ valproate ตกเร็ว
+!d02:Clarithromycin > d01:Colchicine;d06:Atorvastatin|ยับยั้ง CYP3A4 ระดับยาจึงสูงจนเป็นพิษ
+!d02:Ciprofloxacin;d03:Fluvoxamine > d05:Theophylline|ยับยั้ง CYP1A2 ระดับ theophylline จึงสูงเกิน
+!%nondhp > %b1sel;d06:Carvedilol;d10:Propranolol|กดหัวใจซ้ำกัน เสี่ยงหัวใจเต้นช้า
+!d03:Fluoxetine,Paroxetine > d01:Tramadol;d05:Codeine|ยับยั้ง CYP2D6 ยาจึงไม่ถูกปลุกฤทธิ์
+!d10:Selegiline > %ssri;%snri;d01:Tramadol|เสี่ยง serotonin syndrome
+!%acei;%arb;d06:Spironolactone > d14:Potassium|เสี่ยง K⁺ สูง
+!d06:Furosemide > d02:Gentamicin|พิษต่อหูเพิ่มขึ้น
+!d02:Gentamicin > d16:Cisplatin|พิษต่อไตและหูซ้ำกัน
+!%benzo > %opioid|กดการหายใจซ้ำกัน
+!d12:Ethanol > d02:Metronidazole|เสี่ยงหน้าแดง คลื่นไส้ แบบ disulfiram
+!%pde5 > %alpha1|เสี่ยงความดันตก
+!%betalactam;%fq;d02:Clindamycin > d14:Probiotics|ยาฆ่าเชื้อฆ่าจุลินทรีย์ดีไปด้วย
+!d02:Doxycycline > d02:Penicillin,Amoxicillin|ยาหยุดเชื้อโตทำให้ penicillin ฆ่าเชื้อได้น้อยลง
+!d02:Azithromycin,Clarithromycin > d02:Clindamycin|แย่งจับ 50S ที่เดียวกัน
+!d15:Erythromycin > d15:Clindamycin|แย่งจับ 50S ที่เดียวกัน
+!d16:Doxorubicin > d16:Trastuzumab|พิษต่อหัวใจซ้ำกัน
+# ยากับกลไกของร่างกายที่มันยับยั้ง
+-%acei;%arb > a23:Aldosterone;a33:Blood|ตัดวงจร RAAS
+-%b1sel;%nsbb > a32:Cardiac;a31:Heart;a23:Catecholamines|ปิด β₁ ที่หัวใจ
+-%nondhp;d12:Adenosine,Amiodarone > a31:Heart|ชะลอการนำไฟฟ้าที่ AV node
+-%dhp > a33:Blood;a28:Smooth|ปิด Ca²⁺ channel หลอดเลือดจึงคลาย
+-%ppi > a03:Active;a37:Digestion|ปิดปั๊ม H⁺/K⁺-ATPase
+-d07:Famotidine,Aluminum,Magnesium > a37:Digestion|ลดกรดในกระเพาะ
+-%diur;%sglt2 > a40:Renal|ปิดการดูดกลับที่ท่อไต
+-d07:Loperamide;d01:Morphine;%antimus > a36:GI|ลำไส้บีบตัวช้าลง
+-d06:Aspirin > a29:Vascular|ปิด TXA₂ เกล็ดเลือดจึงเกาะกันยาก
+-%nsaid;%steroid;d05:Montelukast,Zafirlukast > a25:Eicosanoids|ตัดสาย eicosanoid
+-%steroid;d15:Tacrolimus,Pimecrolimus > a29:White,Immunity|กดภูมิคุ้มกัน
+-%steroid > a21:ACTH;a23:Cortisol|ป้อนกลับไปกด ACTH
+-d09:Mitotane > a23:Cortisol,โครงสร้าง|ทำลายเปลือกต่อมหมวกไต
+-d04:Methimazole,Carbimazole > a22:การสร้าง,TSH,Thyroid|ปิด TPO ที่ใช้สร้าง T3 และ T4
+-d04:Levothyroxine > a21:TSH;a22:การควบคุม|T4 ป้อนกลับไปกด TSH
+-d04:Cabergoline;d08:Bromocriptine > a21:Prolactin|กระตุ้น D₂ เบรกการหลั่ง prolactin
+-d04:Octreotide > a21:GH;a24:Islet|Somatostatin กดการหลั่งฮอร์โมน
+-d04:Alendronate,Cinacalcet > a25:Bone;a26:Remodeling|ลดการสลายกระดูก
+-%ocp > a21:Gonadotropins;a43:Female|กด FSH และ LH จึงไม่ตกไข่
+-%nablock > a06:AP,Mechanism,Propagation|ตรึง Na⁺ channel
+-%aed > a12:Epilepsy|กันชัก
+-%benzo > a12:RAS;a14:Emotion|เสริม GABA จึงสงบลง
+-d03:Haloperidol,Olanzapine,Risperidone,Quetiapine > a14:Behavior|ปิด D₂ ในวงจรรางวัล
+-%dopa;d10:Selegiline,Entacapone > a16:BG|เติม dopamine ที่ขาดใน Parkinson
+-d10:Donepezil,Memantine > a13:Amnesia|ช่วยความจำใน Alzheimer
+-%opioid;%nsaid;d01:Paracetamol;d12:Lidocaine > a15:Pain|ลดสัญญาณปวด
+-d10:Gabapentin,Pregabalin,Duloxetine,Amitriptyline,Carbamazepine > a15:Neuropathic|ยารักษาปวดประสาท
+-%nsaid;d01:Paracetamol > a27:ข้อต่อสำคัญ|ลดปวดใน osteoarthritis
+-%glauc > a19:Eye disease|ลดความดันตาในต้อหิน
+-%aqueous > a19:Aqueous|ลดการสร้าง aqueous
+-d11:Tropicamide,Cyclopentolate,Phenylephrine,Atropine > a19:Reflex|ม่านตาขยายจนหดไม่ได้
+-%antidm > a24:Hypo|ลดน้ำตาลในเบาหวาน
+-d04:Metformin;%insulin > b09:Gluconeogenesis|ลดการสร้างน้ำตาลที่ตับ
+-d06:Atorvastatin > b11:TAG;a23:Steroidogenesis|ปิด HMG-CoA reductase จึงสร้าง cholesterol น้อยลง
+-%ribo > b07:Translation|หยุดการแปลรหัสของเชื้อ
+-%fq;%dnahit > b07:DNA replication|ขัดการคัดลอก DNA
+-%dnahit > b06:DNA|จับหรือตัดสาย DNA
+-%chemo;d01:Methotrexate > a29:Hemopoiesis|กดไขกระดูก
+-%tubulin > a02:Microtubules|รบกวน microtubule
+-d01:Methotrexate;d16:Methotrexate;d02:TMP > b13:สังเคราะห์ purine|ตัด folate ที่ใช้สร้าง purine
+-d01:Leflunomide;d16:5-FU,Capecitabine,Gemcitabine > b13:สังเคราะห์ pyrimidine|ขัดการสร้าง pyrimidine
+-d01:Allopurinol,Febuxostat > b13:สลาย purine,โรค|ปิด xanthine oxidase จึงเกิด uric acid น้อยลง
+-a09:BBB > d12:Dopamine;d02:Penicillin,Gentamicin|ผ่านกำแพงเลือดสมองได้ยาก
+# เวทกับสิ่งที่มันทำลาย
+-b04:การเสียสภาพ > %insulin;d16:Trastuzumab;a02:Membrane proteins;a29:Plasma;d08:Follitropin,hCG|โปรตีนเสียสภาพเมื่อเจอความร้อนหรือกรด
+-b05:ตัวยับยั้ง > a37:Digestion;a02:Peroxisome;a29:Coagulation|ยับยั้งเอนไซม์
+-o13:Ester > %betalactam;d06:Aspirin|ไฮโดรไลซ์วง β-lactam และ ester
+-o11:Oxidation > d12:Ethanol|Oxidize ethanol เป็น acetaldehyde
+-o01:กรด–เบส;b01:บัฟเฟอร์ > a37:Digestion|สะเทินกรดในกระเพาะ
+# เสริมกันเป็นกลุ่ม
+&%opioid & d07:Bisacodyl,Senna,Macrogol|ยาระบายกันท้องผูกจาก opioid
+&%nsaid & %ppi;d07:Misoprostol|กันแผลในกระเพาะจาก NSAID
+&d10:Donepezil & a13:Memory|เพิ่ม ACh ช่วยความจำ
+&%b2;d05:Theophylline & a04:cAMP|เพิ่ม cAMP หลอดลมจึงคลาย
+&%pde5 & a04:Guanylyl|ยืดอายุ cGMP
+&%su & a24:การหลั่ง|ปิด K-ATP channel ให้ β-cell หลั่ง insulin
+&%dpp4 & a24:Incretin|ยืดอายุ GLP-1 และ GIP
+&%insulin & a24:Insulin actions;b09:Glycolysis|พา glucose เข้าเซลล์ไปใช้
+&d08:Desmopressin,Oxytocin & a21:ADH|เลียนแบบฮอร์โมนจาก pituitary หลัง
+&d08:hCG,Follitropin,Clomiphene & a43:Female;a21:Gonadotropins|กระตุ้นการตกไข่
+&d07:Metoclopramide,Domperidone,Erythromycin,Bisacodyl & a36:GI|เร่งการบีบตัวของทางเดินอาหาร
+&d11:Latanoprost,Travoprost,Bimatoprost & a19:Aqueous|เพิ่มการระบายทาง uveoscleral
+&%ssri & a10:Serotonin|ปิด SERT ให้ serotonin อยู่นานขึ้น
+&%benzo & a10:Amino|เสริมฤทธิ์ GABA
+&%pressor & a33:Blood|ดันความดันขึ้น
+&d12:Epinephrine,Dopamine & a32:Cardiac|กระตุ้น β₁ หัวใจบีบแรงขึ้น
+&d04:Levothyroxine & a22:กลไก,ผลทาง|T4 เปลี่ยนเป็น T3 แล้วเร่ง metabolism
+&d04:Teriparatide & a25:Bone;a26:Bone cells|กระตุ้น osteoblast เมื่อให้เป็นจังหวะ
+&%iron;d14:Vitamin B12,Folic & a29:Hemopoiesis|วัตถุดิบสร้างเม็ดเลือด
+&d14:Vitamin A & a19:Photoreceptor|สร้าง rhodopsin
+&%steroid & b07:Transcription;a04:Nuclear|จับตัวรับแล้วไปคุมการอ่านยีน
+&%steroid & b03:Steroid|โครงสร้างสี่วงของ steroid
+&d14:Vitamin B1,Vitamin B6,Vitamin B12,Folic,CoQ10,Zinc & b05:Cofactor|เป็น cofactor หรือ coenzyme
+&d14:Vitamin A,Vitamin D3,Vitamin E,Vitamin K1 & b14:วิตามินละลายไขมัน|วิตามินละลายในไขมัน
+&d14:Vitamin B1,Vitamin B6,Vitamin B12,Folic,Vitamin C & b14:วิตามินละลายน้ำ|วิตามินละลายในน้ำ
+&d14:Calcium carbonate,Calcium citrate,Magnesium oxide,Potassium,Ferrous sulfate,Zinc & b14:เกลือแร่|เกลือแร่ที่ร่างกายต้องได้
+&d14:Vitamin B6 & b12:Deamination|PLP ช่วยย้ายหมู่ amino
+&d14:Vitamin C & a26:หน้าที่;a30:Tissue|ใช้สร้าง collagen
+&a37:Digestion & b05:เอนไซม์;b12:บทบาท;b11:การย่อย|เอนไซม์ย่อยอาหาร
+&a38:Liver & b12:Urea;b11:Ketone|เกิดที่ตับ
+&a24:Glucagon & b09:Gluconeogenesis;b11:Ketone|ทำงานตอนอดอาหาร
+&a35:Gas & b09:ETC|O₂ เป็นตัวรับ electron ตัวสุดท้าย
+&a03:Active;a28:พลังงาน & b08:สร้าง|ใช้ ATP
+&d07:Aluminum,Magnesium;d12:Sodium & o01:กรด–เบส|เบสสะเทินกรด
+&d02:Levofloxacin;d01:Naproxen;d03:Escitalopram;d07:Esomeprazole;d05:Dextromethorphan;d10:Levodopa & o09:Chirality|ใช้ enantiomer เดียว
+&d08:Levonorgestrel,Norethisterone;d10:Selegiline;d15:Terbinafine & o06:โครงสร้าง|มีพันธะสามในโมเลกุล
+&%acei;%arb & %dhp|ลดความดันคนละกลไก
+&%acei & %b1sel;d06:Carvedilol|ใช้คู่กันใน HFrEF
+&%b1sel;d06:Carvedilol & d04:Empagliflozin|ลดการตายใน HFrEF ทั้งคู่
+&%betalactam & d02:Azithromycin|ใช้คู่กันในปอดบวมจากชุมชน
+# คู่ที่ใช้ร่วมกัน
 &d10:Levodopa & d10:Entacapone|Entacapone กัน COMT ไม่ให้ทำลาย levodopa
 &d10:Levodopa & d10:Selegiline|Selegiline ชะลอการสลาย dopamine ที่ได้จาก levodopa
-&d10:Levodopa & a16:BG|เติม dopamine ที่ขาดใน Parkinson
 &d10:Donepezil & d10:Memantine|ใช้ร่วมกันใน Alzheimer ระยะปานกลางถึงรุนแรง
 &d10:Donepezil & a10:ACh|ยับยั้งเอนไซม์ที่สลาย ACh
-&d10:Carbamazepine & a06:Mechanism|ตรึง Na⁺ channel ที่ใช้สร้าง action potential
 &d02:Penicillin & d02:Gentamicin|เปิดผนังเซลล์ให้ aminoglycoside เข้าไปได้
 &d07:Omeprazole & d02:Clarithromycin|สูตรกำจัด H. pylori
 &d07:Omeprazole & d02:Amoxicillin|สูตรกำจัด H. pylori
 &d02:Clarithromycin & d02:Amoxicillin|สูตรกำจัด H. pylori
-&d07:Omeprazole & a03:Active|H⁺/K⁺-ATPase คือปั๊มแบบ active transport
 &d02:Isoniazid & d14:Vitamin B6|B6 กันปลายประสาทอักเสบจาก isoniazid
-&d02:Azithromycin & b07:Translation|จับ 50S หยุดการแปลรหัส
-&d02:Ciprofloxacin & b07:DNA replication|ตรึง DNA gyrase ที่ใช้ตอนคัดลอก DNA
-&d02:TMP & b13:สังเคราะห์ purine|ตัด folate ที่ใช้สร้าง purine
-&d02:Amoxicillin & o13:Ester|β-lactam คือ amide ในวง
 &d01:Methotrexate & d14:Folic|Folic acid ลดผลข้างเคียงของ methotrexate
-&d01:Leflunomide & b13:สังเคราะห์ pyrimidine|ปิด DHODH ในทางสร้าง pyrimidine
-&d01:Allopurinol & b13:สลาย purine|ปิด xanthine oxidase ขั้นท้ายของทางนี้
 &d01:Paracetamol & d12:N-acetyl|NAC แก้พิษ paracetamol เกินขนาด
-&d01:Morphine & a15:Pain|กระตุ้น μ receptor กดสัญญาณปวด
 &d16:5-FU & d16:Oxaliplatin|สูตร FOLFOX
 &d16:5-FU & d16:Irinotecan|สูตร FOLFIRI
-&d16:5-FU & b13:สังเคราะห์ pyrimidine|ปิด thymidylate synthase ขั้นสร้าง dTMP
 &d16:Paclitaxel & d16:Carboplatin|สูตรคู่ที่ใช้ในมะเร็งรังไข่และปอด
-&d16:Paclitaxel & a02:Microtubules|ตรึง microtubule ไม่ให้สลาย
 &d16:Doxorubicin & d16:Cyclophosphamide|สูตร AC ในมะเร็งเต้านม
 &d16:Gemcitabine & d16:Cisplatin|สูตร GC ในมะเร็งกระเพาะปัสสาวะ
 &d16:Etoposide & d16:Cisplatin|สูตร EP ในมะเร็งปอดชนิดเซลล์เล็ก
@@ -518,23 +695,13 @@ diazonium|+ring dna
 &d06:Bisoprolol & d04:Dapagliflozin|ลดการตายใน HFrEF ทั้งคู่
 &d06:Valsartan & d06:Amlodipine|ARB คู่ CCB ลดความดัน และลดอาการบวม
 &d06:Furosemide & d06:Spironolactone|ขับน้ำเสริมกัน และช่วยเก็บ K⁺
-&d06:Furosemide & a40:Renal|ปิด NKCC2 ที่ loop of Henle
-&d06:Losartan & a23:Aldosterone|ปิดปลายทางของ RAAS
-&d06:Verapamil & a31:Heart|ชะลอการนำไฟฟ้าที่ AV node
-&d06:Metoprolol & a32:Cardiac|ลด HR จึงลด cardiac output
-&d06:Atorvastatin & b11:TAG|ปิด HMG-CoA reductase ในทางสร้าง cholesterol
-&d06:Aspirin & a29:Vascular|ปิด TXA₂ ทำให้เกล็ดเลือดเกาะกันยาก
 &d06:Aspirin & o11:Substitution|Aspirin เป็น ester ของ salicylic acid
 &d04:Metformin & d04:Empagliflozin|ลดน้ำตาลคนละกลไก
 &d04:Metformin & d04:Sitagliptin|ลดน้ำตาลคนละกลไก
-&d04:Metformin & b09:Gluconeogenesis|ลดการสร้างน้ำตาลที่ตับ
 &d04:Insulin glargine & d04:Insulin aspart|สูตร basal-bolus
 &d04:Regular insulin & a24:Insulin actions|พา GLUT4 ขึ้นมารับ glucose
 &d04:Glimepiride & a24:การหลั่ง|ปิด K-ATP channel ให้ β-cell หลั่ง insulin
 &d04:Sitagliptin & a24:Incretin|ยืดอายุ GLP-1 และ GIP
-&d04:Dapagliflozin & a40:Renal|ปิด SGLT2 ที่ท่อไตส่วนต้น
-&d04:Methimazole & a22:การสร้าง|ปิด TPO ที่ใช้สร้าง T3 และ T4
-&d04:Levothyroxine & a22:กลไก|T4 ต้องเปลี่ยนเป็น T3 ก่อนออกฤทธิ์
 &d04:Alendronate & d14:Vitamin D3|รักษากระดูกพรุนต้องได้ vitamin D พอ
 &d14:Vitamin D3 & a25:Calcitriol|ปลุกที่ตับและไตจนเป็น calcitriol
 &d14:Vitamin D3 & d14:Calcium carbonate|Vitamin D ช่วยดูดซึม Ca²⁺
@@ -545,7 +712,6 @@ diazonium|+ring dna
 &d15:Benzoyl & d15:Adapalene|สูตรคู่รักษาสิว
 &d11:Timolol & d11:Dorzolamide|ลดการสร้างน้ำในตาสองกลไก
 &d11:Timolol & d11:Latanoprost|ลดการสร้าง คู่กับเพิ่มการระบาย
-&d11:Latanoprost & a19:Aqueous|เพิ่มการระบายทาง uveoscleral
 &d11:Tropicamide & d11:Phenylephrine|ขยายม่านตาสองกลไก
 &d11:Mannitol & a03:Osmosis|ดึงน้ำด้วยแรง osmosis
 &d14:Ferrous sulfate & d14:Vitamin C|Vitamin C ช่วยดูดซึมเหล็ก
@@ -557,14 +723,13 @@ diazonium|+ring dna
 &d03:Fluoxetine & d03:Olanzapine|ใช้คู่กันในซึมเศร้าที่ดื้อยา
 &d03:Sertraline & a10:Serotonin|ปิด SERT ให้ serotonin อยู่ใน synapse นานขึ้น
 &d03:Lorazepam & a10:Amino|เสริมฤทธิ์ GABA ที่ GABA-A
-&d03:Escitalopram & o09:R,S|เป็น S-enantiomer ของ citalopram
+&d03:Escitalopram & o09:R|เป็น S-enantiomer ของ citalopram
 &d07:Esomeprazole & o09:Optical|เป็น S-enantiomer ของ omeprazole
 &d07:Metoclopramide & a36:GI|เร่งการเคลื่อนไหวของกระเพาะ
 &d07:Lactulose & b12:ขนส่ง|เปลี่ยน NH₃ เป็น NH₄⁺ ให้ขับออก
 &d08:Clomiphene & d08:hCG|กระตุ้น follicle แล้วจุดการตกไข่
 &d08:Follitropin & d08:hCG|เลี้ยง follicle แล้วจุดการตกไข่
 &d08:Ethinylestradiol & o06:โครงสร้าง|หมู่ ethinyl คือพันธะสาม
-&d08:Combined & a43:Female|กด FSH และ LH จึงไม่ตกไข่
 &d12:Norepinephrine & d12:Vasopressin|พยุงความดันใน septic shock
 &d12:Norepinephrine & d12:Hydrocortisone|ใช้ร่วมกันใน septic shock ที่ดื้อยา
 &d12:Calcium & d12:Insulin|กันหัวใจ แล้วไล่ K⁺ เข้าเซลล์

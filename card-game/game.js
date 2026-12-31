@@ -31,7 +31,9 @@ async function link(){try{if(!window.claude||!claude.use)return;const [db,user]=
   cloud=d;if(Object.keys(S.ok).length)push();if(ready&&app.firstChild&&app.firstChild.dataset.p==='home')home()}catch(e){}}
 
 /* ---------- การ์ด ---------- */
-const TH={};
+const TH={},RL={};let LK=null;
+function setLK(l){LK=l;l.t.forEach(([k,n,a,h])=>TH[k]={n,b:[a,h]});const put=(i,j,k,w)=>{if(i===j)return;const m=RL[i]=RL[i]||{},o=m[j];m[j]=[!o||o[0]===k?k:o[0]==='+'||k==='+'?o[0]:'x',o?o[1]:w]};
+  l.r.forEach(([k,A,B,w])=>A.forEach(i=>B.forEach(j=>{put(i,j,k,w);if(k==='+')put(j,i,k,w)})));FOES.length=BOSS.length=0;l.f.forEach(f=>(f.s?BOSS:FOES).push(f))}
 const okq=c=>(S.ok[c.i]||'').split('.').filter(Boolean),own=c=>c.i in S.ok;
 const star=c=>{const n=okq(c).filter(x=>BYQ[x]===c.i).length,m=c.q.length;return !n?0:n>=m?3:n>=m/2?2:1};
 const pic=c=>c.s==='drug'?ART.drug(ART_D[c.i]||''):ART.topic[c.c]||ART.topic[SUB[c.s].a];
@@ -54,7 +56,7 @@ const TR={s:['เมื่อลงสนาม',''],t:['ทุกจบเท�
 const SC=new Set(['dm','bk','he','ha','hf','da','dc','dh','ex','rd']),val=(k,n,m)=>SC.has(k)?Math.max(1,Math.round(n*m)):n;
 /* fl: ตอนนี้กำลังคิดแทนบอต (สลับมุมมองด้วย flip) */
 let fl=0;
-const TD={st:['ตัวละครฝ่ายตรงข้ามไม่ตี 1 เทิร์น','หยุดศัตรู'],si:['ปิดความสามารถตัวละครฝ่ายตรงข้ามที่อยู่ในสนาม','ปิดสกิล'],im:['เวทและความสามารถตีไม่โดน','หลบเวท']};
+const TD={st:['ตัวละครฝ่ายตรงข้ามไม่ตี 1 เทิร์น','หยุดศัตรู'],si:['ปิดความสามารถทีมตรงข้ามที่อยู่ในสนาม','ปิดสกิล'],im:['เวทและความสามารถตีไม่โดน','หลบเวท']};
 const inD=()=>RUN&&RUN.duel&&app.firstChild&&app.firstChild.dataset.p==='bat';
 const base=c=>fl||(inD()&&RUN.pv)?1:1+star(c)*.1,wd=(t,k)=>(t==='p'&&TP[k])||(TD[k]&&inD()&&TD[k].map(x=>()=>x))||T[k];
 const abT=(c,m=base(c))=>c.a.x.map(([t,l])=>`<p>${TR[t][0]?`<i>${TR[t][0]}</i> `:''}${l.map(([k,n])=>wd(t,k)[0](val(k,n,m))).join(', ')}</p>`).join('');
@@ -64,8 +66,8 @@ const ATK=n=>`<span class="ak"><svg viewBox="0 0 40 40" aria-hidden="true"><path
 const HP=n=>`<span class="hl"><svg viewBox="0 0 40 40" aria-hidden="true"><path d="M20 37C4 25 2 18 2 13 2 6 7 3 11.500 3 15 3 18 5 20 8c2-3 5-5 8.500-5C33 3 38 6 38 13c0 5-2 12-18 24z" fill="#1c7f4d" stroke="#fff6e4" stroke-width="2.5" stroke-linejoin="round"/></svg><b>${n}</b></span>`;
 const stars=c=>`<span class="stars" aria-label="ความชำนาญ ${star(c)} จาก 3 ดาว">${[1,2,3].map(i=>`<i class="${i<=star(c)?'on':''}"></i>`).join('')}</span>`;
 /* การ์ดสองประเภท: ตัวละครกรอบกระดาษมีพลังโจมตีกับเลือด เวทกรอบเข้มช่องภาพกลม · o.hide ซ่อนความสามารถตอนถามคำถาม */
-function card(c,o={}){const t=o.tag||'div',ch=CHAR(c.s),m=o.m||base(c),s=ch&&stat(c,m),tg=o.re?'แก้มือ':o.lv?'ข้อยาก':'',w=Math.max(...c.n.split(/[\s,–-]+/).map(w=>w.replace(/[\u0e31\u0e34-\u0e3a\u0e47-\u0e4e]/g,'').length));
-  return `<${t} class="card s-${c.s} ${ch?'k-ch':'k-sp'} ${o.cls||''}" ${o.at||''} ${o.k!=null?`style="--k:${o.k}"`:''}><span class="cost">${o.c!=null?o.c:c.a.c}</span>${tg?`<span class="tg">${tg}</span>`:stars(c)}<span class="pic">${svg(pic(c))}</span>${ch?ATK(s.k)+HP(s.h):`<span class="band">เวท</span>`}<b class="nme" style="--z:${Math.min(1,12.5/w).toFixed(2)}"><span>${esc(c.n)}</span></b><span class="fx"><span>${o.hide?'ตอบถูกแล้วออกฤทธิ์':abS(c,m)}</span></span></${t}>`}
+function card(c,o={}){const t=o.tag||'div',wd=o.hide?'':o.w===0?'':c.a.w||'',ch=CHAR(c.s),m=o.m||base(c),s=ch&&stat(c,m),tg=o.re?'แก้มือ':o.lv?'ข้อยาก':'',w=Math.max(...c.n.split(/[\s,–-]+/).map(w=>w.replace(/[\u0e31\u0e34-\u0e3a\u0e47-\u0e4e]/g,'').length));
+  return `<${t} class="card s-${c.s} ${ch?'k-ch':'k-sp'} ${wd?'wd ':''}${o.cls||''}" ${o.at||''} ${o.k!=null?`style="--k:${o.k}"`:''}><span class="cost">${o.c!=null?o.c:c.a.c}</span>${tg?`<span class="tg">${tg}</span>`:stars(c)}<span class="pic">${svg(pic(c))}</span>${ch?ATK(s.k)+HP(s.h):`<span class="band">เวท</span>`}<b class="nme" style="--z:${Math.min(1,12.5/w).toFixed(2)}"><span>${esc(c.n)}</span></b><span class="fx">${wd?`<b>${esc(wd)}</b>`:''}<span>${o.hide?'ตอบถูกแล้วออกฤทธิ์':abS(c,m)}</span></span></${t}>`}
 const abBox=(c,m)=>`<div class="ab"><b>${esc(c.a.n)}</b>${abT(c,m)}</div>`;
 const pool=s=>Object.values(CARDS).filter(c=>(!s||c.s===s)&&!S.off.includes(c.c));
 /* เลือกคำถาม: ข้อที่ค้าง > ข้อที่ยังไม่เคยถูก > ข้อเก่า */
@@ -122,7 +124,12 @@ function book(){
   app.querySelectorAll('[data-s]').forEach(b=>b.onclick=()=>{BK.s=b.dataset.s;BK.c='';book()});
   app.querySelectorAll('[data-i]').forEach(b=>b.onclick=()=>detail(CARDS[b.dataset.i],b));
 }
-const kinBox=(c,has)=>`<div class="ab"><b>เสริมพลังให้ใคร</b>${c.t.map(t=>`<p>สาย${esc(TH[t].n)} ${bfT(TH[t].b)}</p>`).join('')}${(c.z||[]).map(([i,w])=>`<p><i>คู่พิเศษ</i> ${esc(CARDS[i].n)} ${bfT(PB)}${has?`<br>${esc(w)}`:''}</p>`).join('')}</div>`;
+/* ความสัมพันธ์ทั้งหมดของใบนี้ รวมเป็นกลุ่มตามเหตุผล */
+function kinBox(c,has){const nm=l=>{const n=[...new Set(l.filter(i=>i!==c.i).map(i=>CARDS[i].n))];return esc(n.slice(0,5).join(', '))+(n.length>5?` และอีก ${n.length-5} ใบ`:'')},o={g:[],e:[],w:[],v:[]};
+  for(const [k,A,B,w] of LK.r){const a=A.includes(c.i),b=B.includes(c.i);if(!a&&!b)continue;const t=l=>{const n=nm(l);return n?`<p>${n}${has?`<small>${esc(w)}</small>`:''}</p>`:''};
+    if(k==='+')o.g.push(t(a?B:A));else{if(a)(k==='!'?o.w:o.e).push(t(B));if(b)o.v.push(t(A))}}
+  const sec=(h,l,x='')=>l.join('')?`<div class="rl ${x}"><b>${h}</b>${l.join('')}</div>`:'',ds=(f,h,x)=>{const l=has&&c.s==='drug'?LK.f.filter(d=>f(c,d)).map(d=>d.n):[];return l.length?`<div class="rl ${x}"><b>${h}</b><p>${esc(l.join(', '))}</p></div>`:''};
+  return ds(fits,'เก่งกับโรค','g')+ds(harms,'ไม่เหมาะกับโรค','w')+sec(`เสริมกับ (${bfT(PB)})`,o.g,'g')+sec(`ต้าน (${bfT(NB)})`,o.e,'e')+sec('ตีกัน ทำให้ใบนี้ของทีมเราอ่อนลง',o.w,'w')+sec('อ่อนลงเมื่อเจอ',o.v,'w')+`<div class="rl"><b>สาย</b><p>${c.t.map(t=>`${esc(TH[t].n)} ${bfT(TH[t].b)}`).join('<br>')}</p></div>`}
 function detail(c,back){
   const ok=okq(c),ch=CHM[c.c],has=own(c);
   sheet.innerHTML=`<div class="ask det" role="dialog" aria-modal="true" aria-label="${esc(c.n)}"><div class="hd">${card(c,{cls:has?'':'lock'})}<div><h2>${esc(c.n)}</h2><p>${esc(c.k||'')}</p><p style="color:var(--soft)">${esc(SUB[c.s].n)} บท ${esc(ch.n)} ${esc(ch.t)}</p></div></div>
@@ -137,16 +144,7 @@ function detail(c,back){
 }
 
 /* ---------- ศัตรู ---------- */
-const FOES=[
- {n:'ไวรัสสับสน',b:'virus',c:'#7ccf5a',tr:'virus',d:'ตอบผิดแล้วเสียเลือด 3'},
- {n:'หมอกขี้ลืม',b:'ghost',c:'#a9b8ff',tr:'fog',d:'ตัวเลือกถูกบัง ต้องนึกคำตอบก่อน'},
- {n:'ไฟลนก้น',b:'flame',c:'#ff8a3d',tr:'grow',d:'โจมตีแรงขึ้นทุกเทิร์น'},
- {n:'คริสตัลตัวลวง',b:'crystal',c:'#6fd3e8',tr:'armor',d:'เริ่มศึกพร้อมเกราะ'},
- {n:'ไฮดราหลายบท',b:'hydra',c:'#58c08a',tr:'heal',d:'ตอบผิดแล้วมันฟื้นเลือด 5'},
- {n:'สมองล้า',b:'brain',c:'#ff9db0',tr:'fog',d:'ตัวเลือกถูกบัง ต้องนึกคำตอบก่อน'},
- {n:'ตาจับผิด',b:'eye',c:'#ffd24d',tr:'virus',d:'ตอบผิดแล้วเสียเลือด 3'},
- {n:'โกเลมชีทหนา',b:'golem',c:'#c9a27a',tr:'armor',d:'เริ่มศึกพร้อมเกราะ'}];
-const BOSS=[{n:'ไททันไฟนอล',b:'titan',c:'#f2553d',tr:'boss',d:'แรงขึ้นทุกเทิร์น ตอบผิดแล้วเสียเลือด 3'},{n:'คราเคนกองชีท',b:'kraken',c:'#9a7bf0',tr:'boss',d:'แรงขึ้นทุกเทิร์น ตอบผิดแล้วเสียเลือด 3'}];
+const FOES=[],BOSS=[]; /* โรคจาก links.json */
 /* บอตสามระดับ: acc โอกาสตอบถูก, sm โอกาสเลือกใบที่ดีที่สุด, lz โอกาสหยุดเล่นทั้งที่ ATP เหลือ */
 const BOTS=[null,{n:'บอตมือใหม่',l:'ง่าย',c:'#7cc6b0',acc:.45,sm:.1,lz:.4},{n:'บอตเพื่อนร่วมรุ่น',l:'กลาง',c:'#ffc44d',acc:.6,sm:.4,lz:.25},{n:'บอตท็อปเซค',l:'เก่ง',c:'#b79bff',acc:.8,sm:.8,lz:.05}];
 const LV={1:[[50,8]],3:[[28,5],[47,8],[78,9]],5:[[28,5],[41,7],[55,8],[72,9],[106,10]]};
@@ -154,18 +152,25 @@ const MAX=50,DHP=40,MX=()=>RUN.duel?DHP:MAX;
 
 /* ---------- เริ่มรอบ ---------- */
 /* สำรับ 12 ใบ ของเราหยิบใบที่ค้างแก้มือก่อน ของบอตสุ่มจากบทเดียวกับที่เราเปิดไว้ */
+let DK1=[];
 function build(bot){
   const base={drug:4,ap:3,biochem:3,orchem:2};if(S.focus){base[S.focus]+=3;for(const s of SK)if(s!==S.focus&&base[s]>2)base[s]--}
   /* เลือกสายของรอบนี้สองสาย ราวครึ่งสำรับมาจากสายนั้นและคู่พิเศษของมัน บัฟจึงเกิดได้จริง ที่เหลือสุ่มทั่วไป */
-  const sd=mix(pool('drug')).slice(0,2),ts=new Set(sd.map(c=>c.t[rnd(c.t.length)])),zs=new Set(sd.flatMap(c=>[c.i,...(c.z||[]).map(z=>z[0])]));
-  const lean=(p,n)=>{const a=p.filter(c=>zs.has(c.i)),k=p.filter(c=>!zs.has(c.i)&&c.t.some(t=>ts.has(t))),t=[...a,...k].slice(0,n);return [...t,...p.filter(c=>!t.includes(c))]};
+  const sd=mix(pool('drug')).slice(0,2),ts=new Set(sd.map(c=>c.t[rnd(c.t.length)])),zs=new Set(sd.flatMap(c=>[c.i,...Object.keys(RL[c.i]||{}).filter(i=>RL[c.i][i][0]==='+')]));
+  /* สำรับของอีกฝ่าย: ใส่ใบที่ต้านกันกับสำรับแรกไว้บ้าง จะได้มีจังหวะเนิฟกัน */
+  const cs=new Set();if(bot)for(const i of DK1)for(const j in RL[i]||{})if('-x'.includes(RL[i][j][0]))cs.add(j);if(bot)for(const j in RL)for(const i of DK1)if(RL[j][i]&&'-x'.includes(RL[j][i][0]))cs.add(j);
+  const lean=(p,n)=>{const v=p.filter(c=>cs.has(c.i)).slice(0,1),a=p.filter(c=>zs.has(c.i)&&!v.includes(c)),k=p.filter(c=>!zs.has(c.i)&&!v.includes(c)&&c.t.some(t=>ts.has(t))),t=[...v,...a,...k].slice(0,n);return [...t,...p.filter(c=>!t.includes(c))]};
   const d=[];for(const s of SK){const p=lean(mix(pool(s)),Math.ceil(base[s]/2)),m=new Set(bot?[]:Object.values(S.miss));
     d.push(...[...p.filter(c=>m.has(c.i)).slice(0,2),...p.filter(c=>!m.has(c.i))].slice(0,base[s]).map(c=>c.i))}
-  return d}
+  if(!bot)DK1=d;return d}
+/* เลือกโรคที่สำรับนี้มียารักษาอยู่บ้าง แต่ยังสุ่มพอให้ไม่ซ้ำเดิม */
+const foesFor=(dk,l)=>l.map(f=>[dk.reduce((a,i)=>a+(CARDS[i].s==='drug'&&f.y.includes(i)?1:0),0)+Math.random()*4,f]).sort((x,y)=>y[0]-x[0]).map(x=>x[1]);
+/* ให้มียารักษาโรคที่จะเจออย่างน้อยโรคละใบ: สลับกับยาที่ไม่ตรงโรคไหนเลย */
+function cure(dk,f){for(const z of f.slice(0,3)){if(dk.some(i=>z.y.includes(i)))continue;const k=dk.findIndex(i=>CARDS[i].s==='drug'&&!f.some(y=>y.y.includes(i))),c=mix(pool('drug')).find(c=>z.y.includes(c.i)&&!dk.includes(c.i));if(k>=0&&c)dk[k]=c.i}return dk}
 function start(){
   if(S.mode==='friend')return S.fm==='o'?lobby():names();
-  const duel=S.mode==='duel'?S.bl:0,n=duel?1:S.len;let f=mix(FOES).slice(0,n);if(duel)f=[{n:BOTS[duel].n,tr:'',d:`ตอบถูกราว ${Math.round(BOTS[duel].acc*100)}%`}];else f[n-1]=n>1?BOSS[rnd(2)]:f[n-1];
-  RUN={v:2,n,st:0,hp:duel?DHP:MAX,deck:build(),foes:f,used:[],right:0,all:0,miss:[],got:[],b:null,pick:null};
+  const duel=S.mode==='duel'?S.bl:0,n=duel?1:S.len;const dk=build();let f=foesFor(dk,FOES).slice(0,n);if(duel)f=[{n:BOTS[duel].n,tr:'',d:`ตอบถูกราว ${Math.round(BOTS[duel].acc*100)}%`}];else{if(n>1)f[n-1]=foesFor(dk,BOSS)[0];cure(dk,f)}
+  RUN={v:2,n,st:0,hp:duel?DHP:MAX,deck:dk,foes:f,used:[],right:0,all:0,miss:[],got:[],b:null,pick:null};
   if(duel)Object.assign(RUN,{duel,bd:build(1),br:0,ba:0});S.runs++;save();newFight();battle();
 }
 /* ศึก b: team ตัวละครในสนาม [{i,k,h,m,p พลัง,by,th,q}] · nat/ndr ATP กับการ์ดที่ยกไปเทิร์นหน้า · im เทิร์นที่ศัตรูต้านการหยุด */
@@ -216,6 +221,17 @@ const atk=u=>u.k+RUN.b.team.reduce((a,v)=>a+(v===u?0:pas(v,'au')),0);
 const cost=c=>Math.max(0,c.a.c-RUN.b.di);
 /* พลังตอนใช้: ดาว × ข้อยาก × คอมโบ × แก้มือ × ตัวเร่ง */
 const power=x=>base(CARDS[x.i])*(qOf(x.q)[1]?1.3:1)*(1+Math.min(RUN.b.combo,5)*.1)*(x.re?1.5:1)*RUN.b.cat;
+/* ก่อนเล่น: บอกว่าจะเสริมหรือเนิฟใครในสนาม ส่วนตรงโรคหรือไม่ บอกเฉพาะยาที่เคยตอบถูกแล้ว ใบใหม่ให้คิดเอง */
+function preT(c,tm){const l=planB(c,tm),g=(q,me)=>l.filter(x=>x.q===q&&!!x.me===!!me),p=(k,t)=>`<p class="${k}">${t}</p>`,o=[],f=RUN.foes[RUN.st];
+  const up=[...g('+'),...g('t')];if(up.length)o.push(p('kn',`<i>เสริม</i> ${up.map(x=>`${esc(x.d.n)} ${bfT(x.b)}`).join(', ')}`));
+  if(g('-').length)o.push(p('ne',`<i>เนิฟ</i> ${esc(nmL(g('-')))} ${bfT(NB)}`));if(g('!').length)o.push(p('wn',`ตีกัน ทำให้ ${esc(nmL(g('!')))} ${bfT(NB)}`));
+  const v=[...g('-',1),...g('!',1)];if(v.length)o.push(p('wn',`ใบนี้จะอ่อนลงเพราะ ${esc(nmL(v))}`));
+  if(!RUN.duel&&own(c)&&c.s==='drug'){if(fits(c,f))o.push(p('kn','<i>ตรงโรค</i> ใช้กับศัตรูตัวนี้ได้ผลดี'));else if(harms(c,f))o.push(p('wn','ไม่เหมาะกับโรคนี้ ศัตรูจะแรงขึ้น'))}
+  return o.join('')}
+/* คำสั้นของยา (ลดปวด ฆ่าเชื้อ …) เห็นได้ก่อนตอบ ยกเว้นโจทย์ถามกลุ่มยาหรือข้อบ่งใช้ หรือคำตอบมีคำนั้น */
+const HNT={};
+function hint(c,id){if(id in HNT)return HNT[id];const w=c.a.w;if(!w)return HNT[id]='';const q=qOf(id),a=q[3][0];let y=/กลุ่มยา|กลุ่มใด|ใช้(รักษา|เมื่อ|ใน|เพื่อ|กับ|ทำ|บรรเทา|ป้องกัน)|ข้อบ่งใช้|รักษา|ประโยชน์|ผลใด|ออกฤทธิ์อย่างไร/.test(q[2]);
+  for(let k=0;k+4<=w.length&&!y;k++)y=a.includes(w.slice(k,k+4));return HNT[id]=y?'':w}
 function paint(){if(fl)return flip(paint);const b=RUN.b,f=RUN.foes[RUN.st],i=b.int,D=RUN.duel,H=RUN.pv?CARDS[RUN.hr]:hero();if(!$('hand'))return;
   const chip=(n,t,c)=>n?`<span class="sh ${c||''}">${t}</span>`:'';
   $('mt').innerHTML=`<div class="nm"><i class="mug">${svg(pic(H))}</i><span>${esc(RUN.pv?RUN.nm:H.n)}</span>${chip(b.my,'เกราะ '+b.my)}${chip(b.mpo,'พิษ '+b.mpo,'po')}${chip(b.mvu,'เปราะ '+b.mvu,'vu')}${chip(b.mwk,'แรงลด '+b.mwk,'vu')}${chip(b.mst,'ทีมขยับไม่ได้','vu')}<span>${RUN.hp}/${MX()}</span></div><div class="bar"><i style="width:${RUN.hp/MX()*100}%"></i></div>`;
@@ -224,20 +240,20 @@ function paint(){if(fl)return flip(paint);const b=RUN.b,f=RUN.foes[RUN.st],i=b.i
   $('fi').className='say'+(b.stun?'':i.t==='atk'||i.t==='area'?' at':'');$('fi').textContent=D?duelMsg():b.stun?'ขยับไม่ได้ 1 เทิร์น':i.t==='atk'?`จะโจมตี ${hit}`:i.t==='area'?`จะกวาดทุกตัว ${hit}`:i.t==='def'?`จะตั้งเกราะ ${i.n}`:'กำลังชาร์จท่าใหญ่';
   const s=b.hand[sel],c=s&&CARDS[s.i],full=c&&CHAR(c.s)&&b.team.length===3,fr=front();if(full&&rep>2)rep=0;
   for(let k=0;k<3;k++){const u=b.team[k],e=$('u'+k).firstChild,C=u&&CARDS[u.i];
-    e.innerHTML=u?`<button class="unit s-${C.s} ${full&&k===rep?'out':''} ${k===peek?'pk':''} ${c&&!(full&&k===rep)&&kin(c,C)?'kin':''}" data-u="${k}" aria-label="${esc(C.n)} โจมตี ${atk(u)} เลือด ${u.h}"><span class="up">${svg(pic(C))}</span>${ATK(atk(u))}${HP(u.h)}<b class="nme"><span>${esc(C.n)}</span></b>${full&&k===rep?'<em>จะถูกแทน</em>':u===fr?'<em>ด่านหน้า</em>':''}</button>`:'<div class="emp">ว่าง</div>'}
+    e.innerHTML=u?`<button class="unit s-${C.s} ${full&&k===rep?'out':''} ${k===peek?'pk':''} ${c&&!(full&&k===rep)?mark1(c,u,0):''}" data-u="${k}" aria-label="${esc(C.n)} โจมตี ${atk(u)} เลือด ${u.h}"><span class="up">${svg(pic(C))}</span>${ATK(atk(u))}${HP(u.h)}<b class="nme"><span>${esc(C.n)}</span></b>${full&&k===rep?'<em>จะถูกแทน</em>':u===fr?'<em>ด่านหน้า</em>':''}</button>`:'<div class="emp">ว่าง</div>'}
   if(D){const ef=flip(front);for(let k=0;k<3;k++){const u=b.et[k],C=u&&CARDS[u.i],a=u&&flip(()=>atk(u));
-    $('v'+k).firstChild.innerHTML=u?`<button class="unit s-${C.s} ${k+3===peek?'pk':''}" data-u="${k+3}" aria-label="ของ${EN()} ${esc(C.n)} โจมตี ${a} เลือด ${u.h}"><span class="up">${svg(pic(C))}</span>${ATK(a)}${HP(u.h)}<b class="nme"><span>${esc(C.n)}</span></b>${u===ef?'<em>ด่านหน้า</em>':''}</button>`:'<div class="emp">ว่าง</div>'}
+    $('v'+k).firstChild.innerHTML=u?`<button class="unit s-${C.s} ${k+3===peek?'pk':''} ${c?mark1(c,u,1):''}" data-u="${k+3}" aria-label="ของ${EN()} ${esc(C.n)} โจมตี ${a} เลือด ${u.h}"><span class="up">${svg(pic(C))}</span>${ATK(a)}${HP(u.h)}<b class="nme"><span>${esc(C.n)}</span></b>${u===ef?'<em>ด่านหน้า</em>':''}</button>`:'<div class="emp">ว่าง</div>'}
     $('foes').querySelectorAll('[data-u]').forEach(e=>e.onclick=()=>{if(lock&&!(RUN.wt&&!busyR))return;const k=+e.dataset.u;peek=k===peek?-1:k;sel=-1;paint();const z=$('v'+(k-3)).querySelector('button');if(z)z.focus({preventScroll:true})})}
   $('team').querySelectorAll('[data-u]').forEach(e=>e.onclick=()=>{if(lock&&!(RUN.wt&&!busyR))return;const k=+e.dataset.u;if(full){rep=k}else{peek=k===peek?-1:k;sel=-1}paint();const z=$('u'+k).querySelector('button');if(z)z.focus({preventScroll:true})});
   const pu=peek>2?b.et&&b.et[peek-3]:b.team[peek],pc=pu&&CARDS[pu.i],m=s&&power(s),pa=pu&&(peek>2?flip(()=>atk(pu)):atk(pu));
   /* ชื่อความสามารถมักใบ้คำตอบ จึงเผยหลังตอบถูกแล้วเท่านั้น */
-  const msg=s?`<b>${esc(c.n)}</b>${c.a.k?`<p>ตัวละคร โจมตี ${stat(c,m).k} เลือด ${stat(c,m).h}</p>`:''}${abT(c,m)}${(()=>{const l=plan(c,b.team.filter((u,k)=>!(full&&k===rep)));return l.length?`<p class="kn"><i>เสริม</i> ${l.map(x=>`${esc(x.d.n)} ${bfT(x.b)}`).join(', ')}</p>`:''})()}${full?`<p class="wn">สนามเต็ม ใบนี้จะแทน ${esc(CARDS[b.team[rep].i].n)} แตะตัวอื่นเพื่อเปลี่ยน</p>`:''}`
+  const msg=s?`<b>${esc(c.n)}${hint(c,s.q)?`: ${esc(hint(c,s.q))}`:''}</b>${abT(c,m)}${s?preT(c,b.team.filter((u,k)=>!(full&&k===rep))):''}${full?`<p class="wn">สนามเต็ม ใบนี้จะแทน ${esc(CARDS[b.team[rep].i].n)} แตะตัวอื่นเพื่อเปลี่ยน</p>`:''}`
     :pu?`<b>${peek>2?esc(pc.n):esc(pc.a.n)}</b><p>${peek>2?'ของ'+EN():esc(pc.n)} โจมตี ${pa} เลือด ${pu.h}/${pu.m}</p>${pu.sil?'<p>ความสามารถถูกปิด</p>':abT(pc,pu.p)}`
     :act===1?`<p>${RUN.pv?`รอ ${EN()} เล่น`:'ตาของบอต'}</p>`
-    :`${NT?`<b>${esc(NT.t)}</b><strong>${esc(NT.x)}</strong>${NT.l?`<em>${NT.l.split('|').map(esc).join('<br>')}</em>`:''}`:''}<p>${[b.cat>1?`ใบถัดไปแรง ×${b.cat}`:'',b.di?`ใบถัดไปถูกลง ${b.di} ATP`:'',b.hi?`โจทย์ถัดไปตัดตัวลวง ${b.hi} ข้อ`:'',b.combo>1?`ตอบถูกติดกัน ${b.combo} ข้อ แรงขึ้น ${Math.min(b.combo,5)*10}%`:''].filter(Boolean).join('<br>')||(NT?'':'แตะการ์ดหรือตัวละครเพื่อดูความสามารถ')}</p>`,nt=NT&&!s&&!pu&&act!==1;
-  $('ctl').innerHTML=`<div class="atp" aria-label="ATP ${b.atp}"><span>ATP</span>${b.atp>6?`<strong>${b.atp}</strong>`:Array.from({length:Math.max(3,b.atp)},(_,k)=>`<i class="${k<b.atp?'on':''}"></i>`).join('')}</div><div class="msg ${s||pu?'tip':nt?'nt '+NT.k:''}" ${nt?'role="status"':''}>${msg}</div>${s?`<button class="btn hot" id="use" ${cost(c)>b.atp?'disabled':''}>ใช้ ${cost(c)} ATP</button>`:`<button class="btn pap" id="end">จบเทิร์น</button>`}`;
+    :`${NT?`<b>${esc(NT.t)}</b><strong>${esc(NT.x)}</strong>${(NT.l||[]).map(([a,w])=>`<em>${esc(a)}${w?`<small>${esc(w)}</small>`:''}</em>`).join('')}`:''}<p>${[b.cat>1?`ใบถัดไปแรง ×${b.cat}`:'',b.di?`ใบถัดไปถูกลง ${b.di} ATP`:'',b.hi?`โจทย์ถัดไปตัดตัวลวง ${b.hi} ข้อ`:'',b.combo>1?`ตอบถูกติดกัน ${b.combo} ข้อ แรงขึ้น ${Math.min(b.combo,5)*10}%`:''].filter(Boolean).join('<br>')||(NT?'':'แตะการ์ดหรือตัวละครเพื่อดูความสามารถ')}</p>`,nt=NT&&!s&&!pu&&act!==1;
+  $('ctl').innerHTML=`<div class="atp" aria-label="ATP ${b.atp}"><span>ATP</span>${b.atp>6?`<strong>${b.atp}</strong>`:Array.from({length:Math.max(3,b.atp)},(_,k)=>`<i class="${k<b.atp?'on':''}"></i>`).join('')}</div><div class="msg ${s?'tip hc':pu?'tip':nt?'nt '+NT.k:''}" ${nt?'role="status"':''}>${msg}</div>${s?`<button class="btn hot" id="use" ${cost(c)>b.atp?'disabled':''}>ใช้ ${cost(c)} ATP</button>`:`<button class="btn pap" id="end">จบเทิร์น</button>`}`;
   const n=b.hand.length;$('hand').style.setProperty('--n',n);$('hand').toggleAttribute('data-few',n<4);
-  $('hand').innerHTML=b.hand.map((x,k)=>{const C=CARDS[x.i],w=cost(C);return card(C,{lv:qOf(x.q)[1],re:x.re,m:power(x),c:w,tag:'button',k:k-(n-1)/2,cls:(k===sel?'sel ':'')+(w>b.atp?'dim ':'')+(b.team.some(u=>kin(C,CARDS[u.i]))?'kin ':''),at:`data-k="${k}" aria-label="${KIND(C)} ${esc(C.n)} ใช้ ${w} ATP ${esc(abS(C,power(x)))}"`})}).join('');
+  $('hand').innerHTML=b.hand.map((x,k)=>{const C=CARDS[x.i],w=cost(C);return card(C,{lv:qOf(x.q)[1],re:x.re,m:power(x),c:w,tag:'button',k:k-(n-1)/2,w:hint(C,x.q)?1:0,cls:(k===sel?'sel ':'')+(w>b.atp?'dim ':'')+mark(C),at:`data-k="${k}" aria-label="${KIND(C)} ${esc(C.n)} ใช้ ${w} ATP ${esc(abS(C,power(x)))}"`})}).join('');
   $('hand').querySelectorAll('[data-k]').forEach(e=>e.onclick=()=>{if(lock)return;const k=+e.dataset.k;if(k===sel&&!$('use').disabled)return play();sel=k===sel?-1:k;peek=-1;
     if(sel>=0)rep=b.team.reduce((a,u,j)=>u.h<b.team[a].h?j:a,0);paint();const z=$('hand').children[k];if(z)z.focus({preventScroll:true})});
   on('use',play);on('end',endTurn);if(act&&$('end'))$('end').disabled=true}
@@ -281,15 +297,38 @@ function run(l,m,o={}){const b=RUN.b,tm=b.team,up=(u,n)=>{u.h=Math.min(u.m,u.h+n
 /* ตัวละครลงสนาม: สนามเต็มให้แทนตัวที่เลือกไว้ */
 function enter(x,m,r){const b=RUN.b,c=CARDS[x.i],s=stat(c,m),u={i:x.i,q:x.q,k:s.k,h:s.h,m:s.h,p:m,by:0};u.by=pas(u,'by');
   if(b.team.length>=3){const o=b.team[r]||b.team[0];b.disc.push({i:o.i,q:o.q,re:0});b.team[b.team.indexOf(o)]=u}else b.team.push(u);paint();anim(uid(u),'in');return u}
-/* สายความรู้: ใบที่เพิ่งใช้เสริมตัวละครในสนามที่อยู่สายเดียวกัน (โจมตีหรือเลือดสูงสุดตามสาย)
-   คู่พิเศษคือคู่ที่ใช้ร่วมกันจริง ได้ทั้งโจมตี +2 และเลือด +4 · ตัวละครที่ลงใหม่ได้บัฟกลับหนึ่งครั้ง */
-const same=(a,b)=>a.t.find(t=>b.t.includes(t)),pairOf=(a,b)=>(a.z||[]).find(z=>z[0]===b.i),kin=(a,b)=>a!==b&&(pairOf(a,b)||same(a,b));
-const PB=[2,4],bfT=([k,h])=>[k?`โจมตี +${k}`:'',h?`เลือด +${h}`:''].filter(Boolean).join(' ');
-/* แผนบัฟของการ์ด c กับทีม ใช้ทั้งตอนแสดงก่อนเล่นและตอนออกฤทธิ์จริง */
-const plan=(c,tm)=>tm.map(u=>{const d=CARDS[u.i];if(d===c)return null;const z=pairOf(c,d),t=same(c,d);return z?{u,d,b:PB,w:z[1],p:1}:t?{u,d,b:TH[t].b,t}:null}).filter(Boolean);
-const give=(u,[k,h])=>{u.k+=k;u.m+=h;u.h+=h;pop(uid(u),[k?'แรง +'+k:'',h?'เลือด +'+h:''].filter(Boolean).join(' '));anim(uid(u),'kin')};
-function boost(c,me){const l=plan(c,RUN.b.team.filter(u=>u!==me));l.forEach(x=>give(x.u,x.b));if(me&&l.length)give(me,(l.find(x=>x.p)||l[0]).b);return l}
-const boostT=l=>{const p=l.find(x=>x.p),x=p||l[0];return !x?'':p?`คู่พิเศษกับ ${x.d.n} ${bfT(x.b)}|${x.w}`:`สาย${TH[x.t].n} เสริม ${l.filter(y=>!y.p).map(y=>y.d.n).join(', ')} ${bfT(x.b)}`};
+/* ความสัมพันธ์ของการ์ด RL[A][B]=[ชนิด,เหตุผล]: + เสริมกัน, - A ต้าน B ฝั่งตรงข้าม, ! A ทำให้ B ในทีมเดียวกันอ่อนลง (ยาตีกัน), x ทั้งสองแบบ
+   ไม่มีความสัมพันธ์เฉพาะแต่อยู่สายเดียวกัน ได้บัฟเล็กตามสาย · ลงก่อนหรือหลังให้ผลเหมือนกัน */
+const same=(a,b)=>a.t.find(t=>b.t.includes(t)),rel=(a,b,k)=>{const r=RL[a.i]&&RL[a.i][b.i];return r&&k.includes(r[0])?r:null};
+const PB=[2,4],NB=[-2,-3],sg=n=>n>0?'+'+n:'−'+-n,bfT=([k,h])=>[k?`โจมตี ${sg(k)}`:'',h?`เลือด ${sg(h)}`:''].filter(Boolean).join(' ');
+/* แผนผลของการ์ด c ต่อสนาม ใช้ทั้งตอนแสดงก่อนเล่นและตอนออกฤทธิ์จริง · q ชนิด, me=1 คือใบ c เองเป็นฝ่ายอ่อนลง */
+function plan(c,tm,et){const l=[];let r;
+  for(const u of tm){const d=CARDS[u.i];if(d===c)continue;
+    if(r=rel(c,d,'!x'))l.push({q:'!',u,d,b:NB,w:r[1]});else if(r=rel(d,c,'!x'))l.push({q:'!',me:1,d,b:NB,w:r[1]});
+    else if(r=rel(c,d,'+'))l.push({q:'+',u,d,b:PB,w:r[1]});else if(r=same(c,d))l.push({q:'t',u,d,b:TH[r].b,t:r})}
+  for(const u of et||[]){const d=CARDS[u.i];if(r=rel(c,d,'-x'))l.push({q:'-',u,d,b:NB,w:r[1]});if(r=rel(d,c,'-x'))l.push({q:'-',me:1,d,b:NB,w:r[1]})}
+  return l}
+const planB=(c,tm=RUN.b.team)=>plan(c,tm,RUN.duel?RUN.b.et:null);
+const give=(u,[k,h])=>{u.k=Math.max(1,u.k+k);u.m=Math.max(1,u.m+h);u.h=Math.max(1,Math.min(u.m,u.h+h));pop(uid(u),[k?'แรง '+sg(k):'',h?'เลือด '+sg(h):''].filter(Boolean).join(' '));anim(uid(u),k<0?'hit':'kin')};
+/* คืนรายการผล ให้ผู้เรียกแสดงข้อความ · เวทที่โดนต้านเหลือพลังครึ่งเดียว (ดู weak) */
+function boost(c,me){const l=planB(c,RUN.b.team.filter(u=>u!==me));
+  for(const x of l)if(!x.me)x.q==='-'?flip(()=>give(x.u,x.b)):give(x.u,x.b);
+  if(me){const g=l.find(x=>x.q==='+')||l.find(x=>x.q==='t');if(g)give(me,g.b);if(l.some(x=>x.me))give(me,NB)}return l}
+/* อีกฝ่ายเนิฟทีมเรา หรือโดนทีมเราต้าน: บอกสั้น ๆ ว่าเพราะอะไร */
+const tell=(c,l)=>{const a=l.filter(x=>x.q==='-');if(a.length)toast(a[0].me?`${a[0].d.n} ของเราต้าน ${c.n}`:`${c.n} ต้าน ${nmL(a.filter(x=>!x.me))} ของเรา`)};
+const weak=l=>l.some(x=>x.me)?.5:1;
+/* กรอบสี: เขียวเสริมหรือเนิฟศัตรูได้ แดงตีกันหรือโดนต้าน */
+const mark=c=>{const l=planB(c);return l.some(x=>x.q==='!'||x.me)?'bad ':l.length?'kin ':''},mark1=(c,u,foe)=>{const l=foe?plan(c,[],[u]):plan(c,[u]);return !l.length?'':foe?(l.some(x=>!x.me)?'ner':'bad'):l[0].q==='!'?'bad':'kin'};
+const nmL=l=>[...new Set(l.map(x=>x.d.n))].join(', ');
+/* ข้อความหลังออกฤทธิ์: บอกสิ่งที่เกิดและเหตุผล เอาเรื่องเฉพาะก่อน เรื่องสายทีหลัง */
+function boostT(l,c){const o=[],f=(q,me)=>l.filter(x=>x.q===q&&!!x.me===!!me),ad=(a,t)=>{if(a.length)o.push([t(a),a[0].w])};
+  ad(f('-'),a=>`ต้าน ${nmL(a)} ${bfT(NB)}`);ad(f('-',1),a=>`โดน ${nmL(a)} ต้าน ใบนี้อ่อนลง`);ad(f('!'),a=>`ตีกัน ทำให้ ${nmL(a)} ${bfT(NB)}`);ad(f('!',1),a=>`ตีกันกับ ${nmL(a)} ใบนี้อ่อนลง`);ad(f('+'),a=>`เสริม ${nmL(a)} ${bfT(PB)}`);
+  const t=f('t');if(!o.length&&t.length)o.push([`สาย${TH[t[0].t].n} เสริม ${nmL(t)} ${bfT(t[0].b)}`]);return o.slice(0,2)}
+/* โรค: ยาดูจากข้อบ่งใช้และข้อห้ามจริง ส่วน A&P กับเวทดูจากสายความรู้ */
+const fits=(c,f)=>!!f.y&&(c.s==='drug'?f.y.includes(c.i):c.t.some(t=>f.t.includes(t))),harms=(c,f)=>!!f.x&&f.x.includes(c.i);
+function treat(c,m){const b=RUN.b,f=RUN.foes[RUN.st];if(RUN.duel||!f.y)return null;const lo=n=>{b.atk=Math.max(2,b.atk+n);if(b.int&&(b.int.t==='atk'||b.int.t==='area'))b.int.n=Math.max(1,b.int.n+n)};
+  if(fits(c,f)){const D=c.s==='drug',n=Math.round((D?5:3)*m);hitFoe(n);if(D)lo(-1);return [D?`ตรงโรค โจมตีเพิ่ม ${n} และ${f.n}แรงลดลง 1`:`ความรู้ตรงโรค โจมตีเพิ่ม ${n}`]}
+  if(harms(c,f)){lo(1);return [`ไม่เหมาะกับโรคนี้ ${f.n}แรงขึ้น 1`]}return null}
 async function play(){
   if(lock||sel<0)return;const b=RUN.b,x=b.hand[sel],c=CARDS[x.i],w=cost(c);if(w>b.atp)return;lock=true;
   const f=RUN.foes[RUN.st],R=RUN,r=rep,m=power(x),hi=b.hi,tr=trait();b.hand.splice(sel,1);sel=-1;b.atp-=w;b.di=0;b.hi=0;
@@ -300,8 +339,8 @@ async function play(){
   if(RUN!==R||!$('hand'))return;
   if(good)note(c.a.n,abS(c,m),'s-'+c.s);else note('การ์ดไม่ออกฤทธิ์',[bad?'เสียเลือด 3':tr==='heal'?f.n+'ฟื้นเลือด 5':'','ใบนี้จะกลับมาให้แก้มือ'].filter(Boolean).join(', '),'n');b.draw.splice(b.draw.indexOf(x),1);RUN.all++;const ev={i:x.i,q:x.q,a:ansA,m:+m.toFixed(4),r};
   if(good){RUN.right++;b.combo++;b.cat=1;const was=b.team.slice();
-    if(CHAR(c.s)){const u=enter(x,m,r);await wait(300);if(RUN!==R||!$('hand'))return;NT.l=boostT(boost(c,u));fire(u,'s')}
-    else{b.disc.push({i:x.i,q:x.q,re:0});cast(c);await wait(520);if(RUN!==R||!$('hand'))return;NT.l=boostT(boost(c));run(c.a.x[0][1],m)}
+    if(CHAR(c.s)){const u=enter(x,m,r);await wait(300);if(RUN!==R||!$('hand'))return;const l=boost(c,u);NT.l=[treat(c,m),...boostT(l,c)].filter(Boolean);fire(u,'s')}
+    else{b.disc.push({i:x.i,q:x.q,re:0});cast(c);await wait(520);if(RUN!==R||!$('hand'))return;const l=boost(c);NT.l=[treat(c,m),...boostT(l,c)].filter(Boolean);run(c.a.x[0][1],m*weak(l))}
     was.forEach(u=>{if(b.team.includes(u))fire(u,'r')});
   }else{b.combo=0;b.cat=1;x.re=1;b.draw.splice(Math.min(2,b.draw.length),0,x);if(!RUN.miss.includes(x.q))RUN.miss.push(x.q);
     if(bad)hurt(3);if(tr==='heal'){b.hp=Math.min(b.max,b.hp+5);pop('foe','+5')}all('w')}
@@ -337,7 +376,7 @@ function worth(x){const b=RUN.b,c=CARDS[x.i],m=power(x),t=b.team.length,need=DHP
   const W={dm:1,bk:Math.min(1,.4+b.et.length*.2),he:need>4?1:.1,ha:t*.5,hf:b.team.some(u=>u.m-u.h>2)?.7:.1,dr:2.5,at:2.5,po:1.7,wk:b.et.length?.9:.1,st:b.et.length*3,vu:3,ak:b.blk?2:0,bf:t*1.6,bh:t*1.4,b1:t?1.6:0,nx:b.atp>1?.5:.1,hi:1,di:b.atp>1?1.5:.3,da:t,dc:Math.max(1,b.combo),dh:b.hand.length-1,ex:b.hp*2<DHP?1:.5,si:b.et.length*2.2,rv:b.fall&&t<3?7:2,mx:b.po,px:b.po,rl:b.team.reduce((a,u)=>a+atk(u),0),tt:t*1.5,rd:1,th:t*1.5,cl:1.5+b.mpo*2+b.mvu*3+b.mwk};
   for(const [g,l] of c.a.x)for(const [k,n] of l)v+=(W[k]||1.5)*val(k,n,m)*({s:1,c:1,p:1,t:2,r:1.5,w:.6,h:1.3,d:.5}[g]);
   if(CHAR(c.s)){const s=stat(c,m);v+=s.k*1.8+s.h*.8;if(t<3)v+=10-t*3;else v-=Math.min(...b.team.map(u=>u.k*1.8+u.h*.8))+4}
-  for(const l of plan(c,b.team))v+=l.b[0]*1.8+l.b[1]*.6;
+  for(const l of planB(c))v+=(l.b[0]*1.8+l.b[1]*.6)*(l.q==='-'&&!l.me?-1:1);
   return v/(cost(c)+.6)}
 const pickB=sm=>{const b=RUN.b,l=b.hand.filter(x=>cost(CARDS[x.i])<=b.atp).map(x=>[worth(x),x]).filter(y=>y[0]>0).sort((p,q)=>q[0]-p[0]);return l.length?(Math.random()<sm?l[0]:l[rnd(l.length)])[1]:null};
 /* แถบโชว์ใบที่บอตเล่น พร้อมโจทย์และคำตอบของมัน แตะเพื่อข้าม */
@@ -349,8 +388,8 @@ async function botTurn(gone){const b=RUN.b,L=BOTS[RUN.duel];act=1;flip(deal);pai
     await showB(`${h}<span class="bq"><em>${esc(L.n)}ใช้${KIND(c)}</em><strong>${esc(q[2])}</strong><span class="an ${good?'y':'n'}"><b>${good?'ตอบถูก':'ตอบผิด'}</b> ${esc(a)}</span>${good?'':`<span class="an y"><b>เฉลย</b> ${esc(q[3][0])}</span>`}<small>แตะเพื่อไปต่อ</small></span>`,good?3800:5200);
     if(gone())return false;const e=$('bt');if(e)e.remove();
     if(good){const was=flip(()=>{b.combo++;return b.team.slice()});
-      if(CHAR(c.s)){const u=flip(()=>enter(x,m,b.team.reduce((a,v,j)=>v.h+v.k*2<b.team[a].h+b.team[a].k*2?j:a,0)));await wait(300);if(gone())return false;flip(()=>{boost(c,u);fire(u,'s')})}
-      else{flip(()=>b.disc.push({i:x.i,q:x.q,re:0}));cast(c);await wait(520);if(gone())return false;flip(()=>{boost(c);run(c.a.x[0][1],m)})}
+      if(CHAR(c.s)){const u=flip(()=>enter(x,m,b.team.reduce((a,v,j)=>v.h+v.k*2<b.team[a].h+b.team[a].k*2?j:a,0)));await wait(300);if(gone())return false;flip(()=>{tell(c,boost(c,u));fire(u,'s')})}
+      else{flip(()=>b.disc.push({i:x.i,q:x.q,re:0}));cast(c);await wait(520);if(gone())return false;flip(()=>{const l=boost(c);tell(c,l);run(c.a.x[0][1],m*weak(l))})}
       flip(()=>was.forEach(u=>{if(b.team.includes(u))fire(u,'r')}))}
     else flip(()=>{b.combo=0;x.re=1;b.draw.splice(Math.min(2,b.draw.length),0,x);all('w')});
     paint();await wait(450);if(gone())return false;if(b.hp<=0||RUN.hp<=0)return true}
@@ -479,8 +518,8 @@ let busyR=false;
 async function echo(c,v,gone){const q=qOf(v.q),ok=v.a===0,b=RUN.b,m=v.m;
   await showB(`${card(c,{lv:q[1],m})}<span class="bq"><em>${esc(RUN.en)}ใช้${KIND(c)}</em><strong>${esc(q[2])}</strong><span class="an ${ok?'y':'n'}"><b>${ok?'ตอบถูก':'ตอบผิด'}</b> ${v.a===LATE?'หมดเวลา':esc(q[3][v.a])}</span>${ok?'':`<span class="an y"><b>เฉลย</b> ${esc(q[3][0])}</span>`}<small>แตะเพื่อไปต่อ</small></span>`,Q.length?1500:ok?3800:5200);
   if(gone())return;const e=$('bt');if(e)e.remove();
-  if(!ok)flip(()=>all('w'));else if(CHAR(c.s)){const u=flip(()=>enter({i:v.i,q:v.q},m,[0,1,2].includes(v.r)?v.r:0));await wait(300);if(gone())return;flip(()=>{boost(c,u);fire(u,'s')})}
-  else{cast(c);await wait(520);if(gone())return;flip(()=>{boost(c);run(c.a.x[0][1],m)})}
+  if(!ok)flip(()=>all('w'));else if(CHAR(c.s)){const u=flip(()=>enter({i:v.i,q:v.q},m,[0,1,2].includes(v.r)?v.r:0));await wait(300);if(gone())return;flip(()=>{tell(c,boost(c,u));fire(u,'s')})}
+  else{cast(c);await wait(520);if(gone())return;flip(()=>{const l=boost(c);tell(c,l);run(c.a.x[0][1],m*weak(l))})}
   paint();await wait(450)}
 
 /* ---------- คำถาม ---------- */
@@ -520,7 +559,11 @@ function how(){sheet.innerHTML=`<div class="ask det" role="dialog" aria-modal="t
   <dt>เวลา</dt><dd>ข้อละ ${TSEC} วินาที หมดเวลานับว่าตอบผิด</dd>
   <dt>ตัวละคร</dt><dd>ยาและ A&P กรอบสีครีม มีพลังโจมตีและเลือด<br>ยืนในสนามได้ 3 ตัว ตีศัตรูเองทุกจบเทิร์น<br>ตัวที่อยู่ด่านหน้ารับดาเมจแทนเรา ส่วนที่เกินทะลุมาถึงเรา</dd>
   <dt>เวท</dt><dd>Orchem และ Biochem กรอบเข้มภาพกลม ออกฤทธิ์ทันทีครั้งเดียว</dd>
-  <dt>บัฟจากการ์ดที่เกี่ยวข้องกัน</dt><dd>ใช้การ์ดที่อยู่สายเดียวกับตัวละครในสนาม เช่น สายหัวใจและหลอดเลือด ตัวนั้นจะแรงขึ้นหรืออึดขึ้น<br>คู่พิเศษคือคู่ที่ใช้ร่วมกันจริงหรือเป็นกลไกเดียวกัน ได้${bfT(PB)}<br>การ์ดในมือที่เสริมทีมได้มีขอบเขียว</dd>
+  <dt>เสริมกัน</dt><dd>การ์ดที่ใช้ร่วมกันจริงหรือช่วยกันตามกลไก เช่น Levodopa กับ Entacapone ได้${bfT(PB)}<br>ใบอื่นที่อยู่สายเดียวกันได้บัฟเล็ก</dd>
+  <dt>ต้าน</dt><dd>การ์ดที่ยับยั้งกันจริงจะเนิฟอีกฝ่าย ${bfT(NB)} เช่น Naloxone เนิฟ Morphine<br>ใช้กับการ์ดของฝ่ายตรงข้ามในโหมดดวล เวทที่โดนต้านเหลือพลังครึ่งเดียว</dd>
+  <dt>ยาตีกัน</dt><dd>การ์ดในทีมเดียวกันที่ไม่ควรใช้ด้วยกันจะอ่อนลง เช่น แคลเซียมกับ ciprofloxacin</dd>
+  <dt>สีขอบการ์ดในมือ</dt><dd>เขียว: เสริมทีมหรือเนิฟศัตรูได้<br>แดง: จะตีกันหรือโดนต้าน</dd>
+  <dt>ศัตรูคือโรค</dt><dd>ในโหมดลุยด่าน ยาที่รักษาโรคนั้นโจมตีเพิ่มและทำให้โรคอ่อนแรงลง ยาที่ห้ามใช้ทำให้โรคแรงขึ้น<br>คิดจากชื่อยาก่อนใช้ ยาที่เคยตอบถูกแล้วจะมีป้ายบอก</dd>
   <dt>ความสามารถมาจากอะไร</dt><dd>โจมตีและพิษ: ฆ่าเชื้อ ทำลายเซลล์ หรือปฏิกิริยาเคมี<br>ลดแรงศัตรู: ลดปวด ลดอักเสบ หรือยับยั้งกลไกของโรค<br>เกราะและตัวกัน: ปกป้อง เคลือบ หรือเก็บน้ำและเกลือ<br>ฟื้นเลือด: เติมสิ่งที่ขาด ซ่อมแซม หรือขยายหลอดลม<br>แรงขึ้น: กระตุ้นตัวรับ<br>พังเกราะ: ขับออก ละลาย หรือเปิดทางระบาย<br>จบเทิร์น: ออกฤทธิ์ยาว<br>เมื่อล้ม: ส่วนใหญ่เป็น prodrug ที่ต้องถูกเปลี่ยนก่อน</dd>
   <dt>สถานะศัตรู</dt><dd>พิษ: เสียเลือดเท่าจำนวนพิษทุกจบเทิร์น แล้วพิษลดลง 1<br>เปราะ: เจ็บเพิ่ม 50%<br>กวาด: โดนตัวละครทุกตัวและเรา</dd>
   <dt>ATP</dt><dd>มี 3 ต่อเทิร์น เลขมุมซ้ายบนคือจำนวนที่ใช้</dd>
@@ -532,7 +575,7 @@ function how(){sheet.innerHTML=`<div class="ask det" role="dialog" aria-modal="t
 async function win(){anim('fs','die');const R=RUN;
   if(RUN.st===RUN.n-1){await wait(900);return finish(true)}
   RUN.st++;RUN.hp=Math.min(MAX,RUN.hp+15);const have=new Set(RUN.deck),w=S.focus?[S.focus,...mix(SK.filter(s=>s!==S.focus)).slice(0,2)]:mix(SK).slice(0,3);
-  RUN.pick=w.map(s=>{const p=mix(pool(s).filter(c=>!have.has(c.i)));return (p.find(c=>!own(c))||p[0]||mix(pool(s))[0]).i});saveRun();await wait(900);if(RUN===R&&$('hand'))reward()}
+  RUN.pick=w.map(s=>{const p=mix(pool(s).filter(c=>!have.has(c.i)));const z=s==='drug'&&p.find(c=>fits(c,RUN.foes[RUN.st]));return (z||p.find(c=>!own(c))||p[0]||mix(pool(s))[0]).i});saveRun();await wait(900);if(RUN===R&&$('hand'))reward()}
 function reward(){show(`<div class="page"><div class="in mid"><h1>ผ่านด่าน ${RUN.st}</h1><p>ฟื้นเลือด 15 แล้วเลือกการ์ด 1 ใบเข้าสำรับ</p><div class="pick">${RUN.pick.map(i=>{const c=CARDS[i];return `<button class="opt" data-i="${i}">${card(c)}<span class="ot"><em>${KIND(c)} ${esc(SUB[c.s].n)}</em>${abBox(c)}</span></button>`}).join('')}</div><p>ด่านต่อไป: ${RUN.foes[RUN.st].n}<br>${RUN.foes[RUN.st].d}</p></div></div>`);
   app.querySelectorAll('[data-i]').forEach(b=>b.onclick=()=>{const i=b.dataset.i;RUN.deck.push(i);RUN.got.push(i);if(!(i in S.ok))S.ok[i]='';save();RUN.pick=null;newFight();battle()})}
 async function lose(){saveRun();await wait(700);finish(false)}
@@ -557,9 +600,9 @@ document.addEventListener('visibilitychange',()=>{if(!document.hidden&&$('new')&
 async function boot(){
   show(`<div class="page"><div class="in mid"><h1>ศึกการ์ดเภสัช</h1><p id="lt">กำลังแจกการ์ด</p><div class="load"><i id="lb"></i></div></div></div>`);
   if(await newer())return;
-  try{const fs=['chapters','art',...SK,'themes'];let n=0;
+  try{const fs=['chapters','art',...SK,'links'];let n=0;
     const g=await Promise.all(fs.map(async f=>{const r=await fetch(f+'.json'+(VER&&'?v='+VER));if(!r.ok)throw Error(f);const j=await r.json();$('lb').style.width=(++n/fs.length*100)+'%';return j}));
-    CH=g[0];g[g.length-1].forEach(([k,n,a,h])=>TH[k]={n,b:[a,h]});CH.forEach(c=>CHM[c.c]=c);ART_D=Object.fromEntries(g[1]);SK.forEach((s,i)=>g[i+2].forEach(c=>{c.s=s;c.n=c.n.replace(/\s*⭐/g,'');CARDS[c.i]=c;c.q.forEach(q=>BYQ[q[0]]=c.i)}));
+    CH=g[0];setLK(g[g.length-1]);CH.forEach(c=>CHM[c.c]=c);ART_D=Object.fromEntries(g[1]);SK.forEach((s,i)=>g[i+2].forEach(c=>{c.s=s;c.n=c.n.replace(/\s*⭐/g,'');CARDS[c.i]=c;c.q.forEach(q=>BYQ[q[0]]=c.i)}));
     /* ข้อมูลเปลี่ยนรุ่น: ตัดสิ่งที่ไม่มีแล้วออกจากคิวแก้มือ และทิ้งรอบที่อ้างถึงการ์ดที่หายไป */
     for(const k in S.miss)if(!BYQ[k])delete S.miss[k];
     if(RUN&&(RUN.v!==2||!RUN.b||[...RUN.b.team,...(RUN.b.et||[])].some(u=>!CARDS[u.i])||(RUN.duel&&[...RUN.bd.map(i=>CARDS[i]&&CARDS[i].q[0][0]),...RUN.b.e.hand.map(x=>x.q),...RUN.b.e.draw.map(x=>x.q),...RUN.b.e.disc.map(x=>x.q)].some(q=>!BYQ[q]))||RUN.deck.some(i=>!CARDS[i])||[...RUN.b.hand,...RUN.b.draw,...RUN.b.disc].some(x=>!BYQ[x.q])||RUN.miss.some(q=>!BYQ[q])))RUN=null;
