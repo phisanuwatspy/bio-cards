@@ -3,7 +3,7 @@
           a:{n:ชื่อความสามารถ,c:ATP,x:[[จังหวะ,[[ผล,ค่า]]]],k:พลังโจมตี,h:เลือด}} ตัวละครมี k,h ส่วนเวทไม่มี (เขียนที่ src/card-game/ab-*.txt)
    เซฟ: S.ok[การ์ด]="รหัสข้อ.รหัสข้อ" ข้อที่เคยตอบถูก · S.miss[รหัสข้อ]=การ์ด ข้อที่ยังค้าง */
 {
-const REL='1 ม.ค. 05:51'; // วันของรุ่นนี้ stamp.py เขียนให้เอง วันไหนมีหลายรุ่นจะมีเวลาต่อท้าย
+const REL='1 ม.ค. 05:55'; // วันของรุ่นนี้ stamp.py เขียนให้เอง วันไหนมีหลายรุ่นจะมีเวลาต่อท้าย
 const $=i=>document.getElementById(i),app=$('app'),sheet=$('sheet');
 const esc=s=>String(s).replace(/[&<>"']/g,m=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[m]));
 const br=s=>esc(s).replace(/\n/g,'<br>');
@@ -117,7 +117,9 @@ const AT={flow:['lowpass',420,.8,.5,.9,.55,''],air:['bandpass',900,.7,.8,.24,.92
 let AB=null,NZ=null,MB=null,RV=null;
 /* เพลงที่เข้ากับหน้าที่เปิดอยู่ หน้ารับการ์ดกับหน้าส่งเครื่องเล่นเพลงของศึกต่อ */
 function mus(){const p=app.firstChild&&app.firstChild.dataset?app.firstChild.dataset.p:'',in_=p==='bat'||p==='pass'||p==='rw';if(in_&&p!=='bat'&&AB&&AB.k!=='menu')return;ambOn(in_&&RUN?wkey()||'night':'menu')}
-const vol=()=>{const e=$('vol');if(e)e.textContent=S.snd&&AB?'ปิดเสียง':'เปิดเสียง'};
+/* รูปลำโพง: มีคลื่น = มีเสียงอยู่ กากบาท = เงียบ ใช้ทั้งหน้าแรกและในศึก */
+const spk=(e,on)=>{e.innerHTML=`<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 9v6h4l6 5V4L7 9z" fill="currentColor"/>${on?'<path d="M16 8.5c1.8 2 1.8 5 0 7M18.5 6c3.3 3.5 3.3 8.5 0 12"':'<path d="M16.5 9.5l5 5M21.5 9.5l-5 5"'} fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>`;e.setAttribute('aria-label',on?'ปิดเสียง':'เปิดเสียง')},
+  vol=()=>{const e=$('vol');if(e)spk(e,S.snd&&AB)};
 function ambOff(){const a=AB;AB=null;vol();if(!a)return;clearInterval(a.iv);try{a.o.gain.cancelScheduledValues(a.c.currentTime);a.o.gain.setTargetAtTime(0,a.c.currentTime,.25)}catch(e){}setTimeout(()=>{try{a.s.stop();a.l.stop();a.o.disconnect()}catch(e){}},1500)}
 function ambOn(k){if(AB&&AB.k===k)return;ambOff();const c=audio();if(!c)return;try{
   /* เสียงซ่าทุ้มยาว 4 วินาที วนต่อกันได้ไม่สะดุด: ท้ายที่เกินมาค่อย ๆ กลืนเข้ากับต้น */
@@ -158,7 +160,7 @@ function cut(k,t,x,pic,ms){return new Promise(r=>{const f=app.querySelector('.ba
 
 /* ---------- หน้าแรก ---------- */
 /* มุมบนของปก: เลขรุ่น ปุ่มเสียง และปุ่มเต็มจอเฉพาะเครื่องที่ทำได้ */
-const CNR=()=>`<p class="ver">V.${REL}</p><div class="cnr"><button class="fsb" id="vol">เปิดเสียง</button>${document.fullscreenEnabled?'<button class="fsb" id="full">เต็มจอ</button>':''}</div>`,fsl=()=>{const e=$('full');if(e)e.textContent=document.fullscreenElement?'ออกจากเต็มจอ':'เต็มจอ'};document.addEventListener('fullscreenchange',fsl);
+const CNR=()=>`<p class="ver">V.${REL}</p><div class="cnr"><button class="fsb spk" id="vol" aria-label="เปิดเสียง"></button>${document.fullscreenEnabled?'<button class="fsb" id="full">เต็มจอ</button>':''}</div>`,fsl=()=>{const e=$('full');if(e)e.textContent=document.fullscreenElement?'ออกจากเต็มจอ':'เต็มจอ'};document.addEventListener('fullscreenchange',fsl);
 function home(){
   const own_=Object.keys(S.ok).filter(k=>CARDS[k]).length,tot=Object.keys(CARDS).length,q=Object.values(CARDS).reduce((a,c)=>a+okq(c).length,0);
   /* ปกวาดครั้งเดียว เปลี่ยนโหมดแล้ววาดใหม่เฉพาะปุ่ม ภาพจึงไม่กะพริบ */
@@ -297,7 +299,7 @@ function battle(){NT=null;sel=-1;peek=-1;lock=!!RUN.wt;act=RUN.wt?1:0;busyR=fals
   <div class="who" id="me"><div class="tag" id="mt"></div></div></div>
   <div class="ctl" id="ctl"></div><div class="hand" id="hand"></div></div>`);
   /* พักระหว่างบอตเล่นหรือกำลังตี: กลับไปจุดที่บันทึกล่าสุด */
-  on('out',()=>{if(act){RUN=JSON.parse(SV);act=0}home()});on('how',()=>how());const sb=()=>{const e=$('snd');e.innerHTML=`<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 9v6h4l6 5V4L7 9z" fill="currentColor"/>${S.snd?'<path d="M16 8.500c1.800 2 1.800 5 0 7M18.500 6c3.300 3.500 3.300 8.500 0 12"':'<path d="M16.500 9.500l5 5M21.500 9.500l-5 5"'} fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>`;e.setAttribute('aria-label',S.snd?'ปิดเสียง':'เปิดเสียง')};sb();on('snd',()=>{S.snd=S.snd?0:1;save();sb();if(S.snd){mus();sfx('ok')}else ambOff()});
+  on('out',()=>{if(act){RUN=JSON.parse(SV);act=0}home()});on('how',()=>how());const sb=()=>spk($('snd'),S.snd);sb();on('snd',()=>{S.snd=S.snd?0:1;save();sb();if(S.snd){mus();sfx('ok')}else ambOff()});
   paint();if(wk){WD.mount($('wld'),wk,{beat:thump,eye:()=>$('fs'),slow:()=>!sheet.hidden});wset()}
   const rules=()=>{const k=RUN.pv?'sf':'sd',sn=S.seen;if(sn!==3||(D&&!S[k])){S.seen=3;const fst=sn!==2||(D&&!S[k]);if(D)S[k]=1;save();how(!fst)}};
   /* ปิดเกมไปตอนเลือดหมด กลับมาตอบโจทย์ชี้ชะตาข้อเดิม */
