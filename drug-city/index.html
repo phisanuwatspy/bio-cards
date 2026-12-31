@@ -189,7 +189,7 @@ main iframe[hidden]{display:none}
 @media (prefers-reduced-motion:reduce){*{animation-duration:.01ms!important;transition-duration:.01ms!important}}
 </style>
 <link rel="stylesheet" href="hub-one-1.css?v=26122046">
-<script src="hub-one-1.js?v=26122046"></script><script src="night-ink-1.js?v=26122046"></script><script src="night-page-1.js?v=26122046"></script>
+<script src="hub-one-1.js?v=26122046"></script><script src="voice-host-1.js?v=1"></script><script src="night-ink-1.js?v=26122046"></script><script src="night-page-1.js?v=26122046"></script>
 </head>
 <body>
 <section id="home" hidden>
@@ -388,7 +388,7 @@ const kind=k=>LEARN[k]?"learn":k;
 function rcStat(){const d=new Date(),t=Math.floor((d.getTime()-d.getTimezoneOffset()*6e4)/864e5),v=Object.values(J("dcity-rc",{})||{}),y=J("dcity-rcday",{})||{};return {all:v.length,due:v.filter(x=>x.due<=t).length,next:v.length?Math.min(...v.map(x=>x.due))-t:0,today:y.d===t?y.n:0};}
 function revCard(){const s=rcStat(),b=$("rev");if(!b)return;b.innerHTML='<span class="no">'+s.due+'</span><span class="tx"><small>ทบทวนวันนี้</small><b>'+(s.due?s.due+' ข้อที่เคยพลาด กลับมาถามใหม่':s.all?'ไม่มีข้อค้าง ชุดถัดไปอีก '+Math.max(1,s.next)+' วัน':'ข้อที่พลาดจะมารอที่นี่')+'</b></span><span class="go">→</span>';b.onclick=()=>{location.hash="review";};}
 const FILE=id=>id+"-x2.html";
-function srcFor(k,t){return k==="learn"?FILE(t.id):k==="watch"?"watch.html?v=18&lec="+t.lec:k==="sim"?"sim.html?v=18&c="+t.id:k==="boss"?"boss.html?v=17&c="+t.id:"maptab.html?v=17&c="+t.id+"&lec="+t.lec;}
+function srcFor(k,t){return k==="learn"?FILE(t.id):k==="watch"?"watch.html?v=31122128&lec="+t.lec:k==="sim"?"sim.html?v=18&c="+t.id:k==="boss"?"boss.html?v=17&c="+t.id:"maptab.html?v=17&c="+t.id+"&lec="+t.lec;}
 function frame(k){
   if(frames[k])return frames[k];
   const t=byId(cur),f=document.createElement("iframe");

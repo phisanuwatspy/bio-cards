@@ -115,7 +115,7 @@ html.embed .app{grid-template-rows:minmax(0,1fr) auto;grid-template-areas:"stage
 @media (max-width:600px),(orientation:portrait){html.embed .app{grid-template-rows:auto auto auto;grid-template-areas:"stage" "ctl" "card"}}
 </style>
 <script src="../skin.js"></script>
-</head>
+<script src="../voice-host-1.js?v=1"></script></head>
 <body>
 <div class="app">
   <header class="top">
@@ -3275,7 +3275,7 @@ function placeSub(){const wr=stage.parentNode;if(sub.parentNode!==wr||sub.previo
 placeSub();new MutationObserver(()=>{if(sub.parentNode!==stage.parentNode)placeSub()}).observe(document.body,{childList:true,subtree:true});
 window.__subH=()=>sub.offsetHeight+10;
 const row=document.querySelector('.controls .row');if(row){ctl.classList.add('in');const dots=row.querySelector('.dots');row.insertBefore(ctl,dots||null);}else stage.appendChild(ctl);
-let barT=0,tt=0;function note(m){toast.textContent=m;toast.classList.add('on');clearTimeout(tt);tt=setTimeout(()=>toast.classList.remove('on'),3200);}
+let barT=0,tt=0;function note(m,stay){toast.textContent=m;toast.classList.add('on');clearTimeout(tt);if(!stay)tt=setTimeout(()=>toast.classList.remove('on'),3200);}
 function paint(){document.documentElement.classList.toggle('film',!!cfg.film);ctl.querySelectorAll('button').forEach(b=>{if(b.dataset.k!=='spd')b.setAttribute('aria-pressed',String(!!cfg[b.dataset.k]));else b.textContent=cfg.spd+'×'});}
 paint();
 /* ---------- sound ---------- */
@@ -3286,7 +3286,7 @@ function whoosh(){const a=ac();if(!a||!cfg.sfx)return;const n=a.sampleRate*.6,bu
 function chime(){const a=ac();if(!a||!cfg.sfx)return;[[660,0],[990,.09],[1320,.18]].forEach(([fr,t])=>{const o=a.createOscillator(),g=a.createGain();o.type='sine';o.frequency.value=fr;const t0=a.currentTime+t+.25;g.gain.setValueAtTime(0,t0);g.gain.linearRampToValueAtTime(.07,t0+.02);g.gain.exponentialRampToValueAtTime(.001,t0+1.1);o.connect(g).connect(a.destination);o.start(t0);o.stop(t0+1.2);});}
 /* ---------- เสียงพากย์ ---------- */
 const N=window.NARR||{},LEAD=1.1;                     // วินาทีที่เว้นไว้ให้ชื่อฉากขึ้นก่อน
-const aud=new Audio();aud.preload='auto';aud.playsInline=true;try{aud.preservesPitch=aud.webkitPreservesPitch=true}catch(e){}
+/* voice-host */const VH=window.__VH,ME={},AL=new AbortController();VH.own=ME;const aud=VH.a;   // ตัวเล่นของ hub ใช้ร่วมกันทุกบท ไม่ถูกล็อกใหม่
 const blobs=new Map(),VP={};
 function load(k){if(!k||!N[k])return Promise.reject(new Error('no voice'));
   if(!blobs.has(k)){const vb=N[k].b,f=vb[0]+'.bin.mp3';const p=(VP[f]=VP[f]||fetch(f).then(r=>{if(!r.ok)throw new Error(r.status);return r.arrayBuffer()}).catch(e=>{delete VP[f];throw e})).then(b=>b.slice(vb[1],vb[1]+vb[2])).then(b=>URL.createObjectURL(new Blob([b],{type:'audio/mpeg'})));blobs.set(k,p);
@@ -3314,16 +3314,26 @@ function finish(){done=true;const my=sid;setTimeout(()=>{if(my!==sid)return;pain
 function tick(ts){raf=requestAnimationFrame(tick);const dt=Math.min(.25,(ts-last)/1000);last=ts;if(!playing||!cue||done)return;
   if(lead>0){lead-=dt;if(lead<=0)begin();return;}
   if(mode==='wait'||mode==='audio')window.__syncScene&&window.__syncScene((LEAD+(mode==='audio'?aud.currentTime:vt)/spd0)*1000);
-  if(mode==='audio'){at(aud.currentTime);}else if(mode==='clock'){vt+=dt;at(vt);if(vt>=cue.d)finish();}}
+  if(mode==='audio'){at(aud.currentTime);stall(dt);}else if(mode==='clock'){vt+=dt;at(vt);if(vt>=cue.d)finish();}}
 function begin(){const my=sid;if(!cfg.voice||blocked){mode='clock';return;}
   mode='wait';load(key).then(u=>{if(my!==sid||mode!=='wait')return;if(aud.src!==u)aud.src=u;aud.defaultPlaybackRate=aud.playbackRate=cfg.spd;try{aud.currentTime=vt}catch(e){}
-    if(!playing){mode='audio';return;}
+    if(!playing){mode='hold';return;}
     return aud.play().then(()=>{if(my!==sid){return;}mode='audio';if(!playing)aud.pause();});})
   .catch(e=>{if(my!==sid)return;if(e&&e.name==='AbortError'){if(playing)setTimeout(()=>{if(my===sid&&mode==='wait')begin()},150);return;}
-    if(e&&e.name==='NotAllowedError'){blocked=true;note('แตะที่ภาพหนึ่งครั้งเพื่อเปิดเสียงพากย์');}else note('โหลดเสียงพากย์ไม่ได้ · แสดงเฉพาะซับ');
+    if(e&&e.name==='NotAllowedError'){blocked=true;note('แตะที่ภาพหนึ่งครั้งเพื่อเปิดเสียงพากย์',1);}else note('โหลดเสียงพากย์ไม่ได้ · แสดงเฉพาะซับ');
     mode='clock';});}
-aud.addEventListener('ended',()=>{if(mode==='audio'&&!done){at(cue.d);finish();}});
-function reset(){sid++;pending=null;mode='';vt=0;curL=-2;curP=-1;try{aud.pause()}catch(e){}}
+aud.addEventListener('ended',()=>{if(VH.own===ME&&mode==='audio'&&!done&&aud.ended){at(cue.d);finish();}},{signal:AL.signal});
+/* ระบบหยุดเสียงเอง (สายเข้า ถอดหูฟัง แอปอื่นแย่งเสียง): เพิ่งเริ่มฉากให้ลองเล่นต่อ 1 ครั้ง ไม่งั้นหยุดภาพตาม จะได้ไม่เล่นต่อแบบไม่มีเสียง */
+let tries=0,still=0,seen=-1;
+function halt(){note('เสียงถูกหยุด กดเล่นเพื่อฟังต่อ',1);if(window.__pause)window.__pause();}
+function outside(){const my=sid;setTimeout(()=>{if(VH.own!==ME||my!==sid||mode!=='audio'||done||aud.ended)return;
+  if(playing&&aud.paused){if(aud.currentTime<1.5&&!tries++)aud.play().catch(halt);else halt();}
+  else if(!playing&&!aud.paused){const b=document.getElementById('play');if(b)b.click();}},300);}
+aud.addEventListener('pause',outside,{signal:AL.signal});aud.addEventListener('play',outside,{signal:AL.signal});
+/* เสียงค้าง (บอกว่าเล่นอยู่แต่เวลาไม่เดิน 3 วินาที): โหลดใหม่จากจุดเดิม 1 ครั้ง */
+function stall(dt){if(aud.paused||aud.ended||aud.currentTime!==seen){seen=aud.currentTime;still=0;return;}
+  still+=dt;if(still<3)return;still=0;if(tries>1){halt();return;}tries=2;vt=aud.currentTime;blobs.delete(key);try{aud.pause()}catch(e){}begin();}
+function reset(){sid++;tries=0;still=0;seen=-1;pending=null;mode='';vt=0;curL=-2;curP=-1;try{aud.pause()}catch(e){}}
 addEventListener('scene',e=>{const {s,nx}=e.detail;reset();key=keyOf(s);cue=N[key]||null;playing=e.detail.playing!==false;paintSub(-1);
   done=!cue||(!cfg.voice&&!cfg.film);lead=LEAD;spd0=spd();
   clearTimeout(barT);[bt,bb].forEach(x=>x.classList.toggle('in',!!cfg.film));barT=setTimeout(()=>[bt,bb].forEach(x=>x.classList.remove('in')),2000); /* แถบดำขึ้นเฉพาะตอนโชว์ชื่อฉาก ไม่บังตัวหนังสือขอบภาพ */
@@ -3332,10 +3342,11 @@ addEventListener('scene',e=>{const {s,nx}=e.detail;reset();key=keyOf(s);cue=N[ke
   if(cfg.voice&&cue){load(key).catch(()=>{});if(nx)setTimeout(()=>{if(cfg.voice)load(nx).catch(()=>{})},3000);}});
 addEventListener('playstate',e=>{playing=!!e.detail;if(!cue||done){return;}
   if(!playing){if(mode==='audio')aud.pause();}
-  else if(mode==='audio'){aud.play().catch(()=>{vt=aud.currentTime;mode='clock';});}});
+  else if(mode==='hold')begin();
+  else if(mode==='audio'){toast.classList.remove('on');const my=sid;aud.play().catch(e=>{if(my!==sid||(e&&e.name==='AbortError'))return;vt=aud.currentTime;mode='clock';if(e&&e.name==='NotAllowedError'){blocked=true;note('แตะที่ภาพหนึ่งครั้งเพื่อเปิดเสียงพากย์',1);}});}});
 /* แตะครั้งแรกหลังเบราว์เซอร์บล็อกเสียง: เปิดเสียงต่อจากจุดเดิม ไม่ใช่หยุดภาพ */
 addEventListener('pointerdown',e=>{if(!blocked||!cfg.voice)return;if(e.target.closest&&e.target.closest('.cine-ctl'))return;blocked=false;toast.classList.remove('on');
-  if(stage.contains(e.target))eatClick=true;},true);
+  if(stage.contains(e.target)&&!box)eatClick=true;},true);
 addEventListener('click',e=>{if(eatClick){eatClick=false;e.stopPropagation();e.preventDefault();if(cue&&!done&&mode==='clock')begin();}
   else if(cfg.voice&&!blocked&&cue&&!done&&mode==='clock'&&playing&&stage.contains(e.target)===false&&!(e.target.closest&&e.target.closest('.cine-ctl')))begin();},true);
 ctl.addEventListener('click',e=>{e.stopPropagation();const b=e.target.closest('button');if(!b)return;const k=b.dataset.k;ac();
@@ -3345,7 +3356,7 @@ ctl.addEventListener('click',e=>{e.stopPropagation();const b=e.target.closest('b
     else if(mode==='audio'||mode==='wait'){vt=mode==='audio'?aud.currentTime:vt;try{aud.pause()}catch(err){}mode='clock';if(!cfg.film){done=true;paintSub(-1);if(pending&&playing){const p=pending;pending=null;p();}}}}
   if(k==='film'&&!cfg.film&&!cfg.voice){done=true;paintSub(-1);}
   if(k==='sfx'&&cfg.sfx)chime();});
-addEventListener('pagehide',()=>{try{aud.pause()}catch(e){}});
+addEventListener('pagehide',e=>{if(VH.own===ME)try{aud.pause()}catch(x){}if(!e.persisted)AL.abort();});
 document.addEventListener('visibilitychange',()=>{if(document.hidden&&window.__pause)window.__pause();});
 window.__cineDbg=()=>({key,mode,t:mode==='audio'?aud.currentTime:vt,line:curL,ph:curP,done,blocked,lead,paused:aud.paused});
 raf=requestAnimationFrame(t=>{last=t;tick(t)});

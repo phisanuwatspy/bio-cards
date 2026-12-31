@@ -177,7 +177,7 @@ main iframe[hidden]{display:none}
 <link rel="stylesheet" href="hub-plus-1.css?v=26120446">
 <script src="hub-plus-1.js?v=26122045"></script>
 <link rel="stylesheet" href="hub-one-1.css?v=26122046">
-<script src="hub-one-1.js?v=26122046"></script><script src="night-ink-1.js?v=26122046"></script><script src="night-page-1.js?v=26122046"></script>
+<script src="hub-one-1.js?v=26122046"></script><script src="voice-host-1.js?v=1"></script><script src="night-ink-1.js?v=26122046"></script><script src="night-page-1.js?v=26122046"></script>
 </head>
 <body>
 <section id="home" hidden>
@@ -367,7 +367,7 @@ let cur=null,tab=null,frames={},examLock=false;
 const MODE={};T.forEach(t=>MODE[t.id]={sel:".modebar button[data-mode-go]",m:e=>e.dataset.modeGo});
 const kind=k=>LEARN[k]?"learn":k;
 const FILE=id=>id+"-x2.html";
-function srcFor(k,t){return k==="learn"?FILE(t.id)+"?v=26120446":k==="watch"?"watch.html?v=26120446&lec="+t.lec:k==="sim"?"sim.html?v=26120446&c="+t.id:k==="boss"?"boss.html?v=26120446&c="+t.id:"maptab.html?v=26120446&c="+t.id+"&lec="+t.lec;}
+function srcFor(k,t){return k==="learn"?FILE(t.id)+"?v=26120446":k==="watch"?"watch.html?v=31122128&lec="+t.lec:k==="sim"?"sim.html?v=26120446&c="+t.id:k==="boss"?"boss.html?v=26120446&c="+t.id:"maptab.html?v=26120446&c="+t.id+"&lec="+t.lec;}
 function frame(k){
   if(frames[k])return frames[k];
   const t=byId(cur),f=document.createElement("iframe");
