@@ -1,0 +1,580 @@
+# สายความรู้และคู่พิเศษ อ่านโดย link.py
+# =คีย์|ชื่อสาย|โจมตี เลือด ที่ใบในสายเดียวกันได้
+=pain|ปวดและอักเสบ|0 3
+=germ|เชื้อโรคและภูมิคุ้มกัน|1 0
+=nt|สารสื่อประสาท|1 0
+=volt|ไฟฟ้าของเซลล์|1 0
+=brain|สมองและประสาท|0 3
+=sugar|น้ำตาลและพลังงาน|1 0
+=horm|ฮอร์โมน|1 0
+=lung|การหายใจ|0 3
+=heart|หัวใจและหลอดเลือด|1 0
+=lipid|ไขมันและเยื่อหุ้มเซลล์|0 3
+=gut|ทางเดินอาหาร|0 3
+=water|น้ำ เกลือ และไต|0 3
+=acid|กรดเบส|0 3
+=bone|กระดูกและกล้ามเนื้อ|0 3
+=dna|DNA และการแบ่งเซลล์|1 0
+=enz|เอนไซม์และโปรตีน|1 0
+=blood|เลือด|0 3
+=sex|ระบบสืบพันธุ์|1 0
+=eye|ดวงตา|0 3
+=skin|ผิวหนัง|0 3
+=iso|ไอโซเมอร์|1 0
+=acyl|หมู่ carbonyl|1 0
+=ring|วงแหวน aromatic|1 0
+=rx|ปฏิกิริยาแทนที่|1 0
+=pi|พันธะคู่และพันธะสาม|1 0
+=amine|Amine|1 0
+# @บท|สายประจำบท   แล้วบรรทัดถัดไป regex ชื่อการ์ด|สายของใบนั้น (+ คือเพิ่มจากของบท)
+@d01|pain
+Paracetamol|+brain
+Ibuprofen|+ring iso
+Naproxen|+ring iso
+Ketoprofen|+ring iso
+Diclofenac|+ring amine
+Indomethacin|+ring
+Celecoxib|+enz ring
+Etoricoxib|+enz
+Tramadol|+nt brain
+Morphine|+nt brain
+Prednisolone|+horm germ
+Colchicine|+bone dna
+Allopurinol|bone dna enz
+Febuxostat|bone dna enz
+Methotrexate|+dna germ
+Hydroxychloroquine|+germ
+Sulfasalazine|+gut
+Leflunomide|+dna germ
+Piroxicam|+enz
+Meloxicam|+enz
+@d02|germ
+Amoxicillin|+acyl
+Penicillin|+acyl
+Cloxacillin|+acyl
+Cef|+acyl
+Ceph|+acyl
+Meropenem|+acyl
+Azithro|+enz
+Clarithro|+enz gut
+Cipro|+dna ring
+Levoflox|+dna iso
+Metronidazole|+dna gut
+Doxy|+enz
+Gentamicin|+enz
+Clinda|+enz
+TMP|+dna enz
+Fluconazole|+lipid
+Oseltamivir|+enz lung
+Isoniazid|+lung
+@d03|nt brain
+Escitalopram|+iso
+Valproate|+volt
+Lithium|+water
+Lorazepam|+volt
+Alprazolam|+volt
+Mirtazapine|+gut
+Duloxetine|+pain
+Amitriptyline|+pain amine
+Sertraline|+amine
+Fluoxetine|+amine
+@d04|horm
+Metformin|sugar
+gliflozin|sugar water
+gliptin|sugar enz
+Pioglitazone|sugar lipid
+[Ii]nsulin|+sugar
+Alendronate|bone
+Teriparatide|+bone
+Cinacalcet|+bone
+Gliclazide|sugar volt
+Glimepiride|sugar volt
+Cabergoline|+nt
+Methimazole|+enz
+Carbimazole|+enz
+@d05|lung
+Salbutamol|+amine
+sone|+pain
+Predniso|+pain horm
+Methylpred|+pain horm
+Budesonide|+pain
+lukast|+pain
+Ipratropium|+nt
+Tiotropium|+nt
+Codeine|+nt
+Dextro|+nt iso
+Epinephrine|+heart nt
+Theophylline|+heart
+@d06|heart
+Aspirin|+blood acyl rx
+Atorva|+lipid enz
+Furosemide|+water
+thia|+water
+Chlorthal|+water
+Spirono|+water horm
+pril|+enz water
+sartan|+horm
+olol|+nt
+Carvedilol|+nt
+Diltiazem|+volt
+Verapamil|+volt
+Amlodipine|+bone
+Nifedipine|+bone
+@d07|gut
+prazole|+acid enz
+Esomeprazole|+acid iso enz
+Famotidine|+acid
+hydroxide|+acid
+Metoclopramide|+nt
+Domperidone|+nt
+Erythromycin|+germ
+Ondansetron|+nt
+Loperamide|+nt
+Racecadotril|+enz
+Misoprostol|+pain sex
+Lactulose|+sugar
+Macrogol|+water
+Mesalazine|+pain
+@d08|sex horm
+Ethinyl|+pi
+Levonorgestrel|+pi
+Norethisterone|+pi
+Drospirenone|+water
+Letrozole|+enz
+steride|+enz
+Desmopressin|water horm
+Bromocriptine|+nt
+Carboprost|sex lipid
+Ergometrine|sex
+@d09|horm pain
+Fludro|horm water
+Spirono|horm water
+Mifepristone|horm sex
+Mitotane|horm
+cream|+skin
+valerate|+skin
+Clobetasol|+skin
+Mometasone|+skin
+Budesonide|+gut
+Beclo|+lung
+Ciclesonide|+lung
+Fluticasone|+lung
+@d10|brain nt
+Donepezil|+enz
+Selegiline|+enz pi
+Entacapone|+enz
+Levodopa|+iso
+Sumatriptan|+pain heart
+Propranolol|+heart
+Amitrip|+pain
+Gabapentin|+pain
+Pregabalin|+pain
+Duloxetine|+pain
+Carbamazepine|brain volt
+Oxcarb|brain volt
+Phenytoin|brain volt
+Lamotrigine|brain volt
+Valproate|+volt
+Topiramate|+volt
+racetam|+volt
+@d11|eye
+Timolol|+nt
+zolamide|+acid water enz
+Brimonidine|+nt
+Apraclonidine|+nt
+Pilocarpine|+nt
+Mannitol|water brain
+Tropicamide|+nt
+Cyclopentolate|+nt
+Phenylephrine|+nt
+Atropine|+nt
+Tobramycin|+germ
+Fluoroquinolone|+germ dna
+Erythromycin|+germ
+Prednisolone|+pain
+Ketorolac|+pain
+prost|+lipid
+@d12|heart
+Epinephrine|+nt lung
+Norepinephrine|+nt
+Dopamine|+nt
+Vasopressin|+horm water
+Atropine|+nt
+Amiodarone|+volt
+Lidocaine|+volt pain
+Adenosine|+volt
+Magnesium|+volt water
+Naloxone|nt brain
+Flumazenil|nt brain
+N-acetyl|enz gut
+Fomepizole|enz acid
+Ethanol|enz acid
+Dextrose|sugar
+Insulin|sugar volt water
+Salbutamol|lung volt water
+Calcium|+volt water
+bicarbonate|acid water
+Hydrocortisone|horm heart
+@d13|water
+Tamsulosin|+nt
+osin|+nt
+steride|horm sex enz
+Sildenafil|heart sex enz
+Tadalafil|heart sex enz
+Oxybutynin|+nt
+Solifenacin|+nt iso
+terodine|+nt
+begron|+nt
+Desmopressin|+horm
+Alprostadil|sex heart lipid
+Potassium|+acid
+NAC|+gut
+@d14|blood
+Vitamin A|eye skin pi lipid
+Vitamin D3|bone lipid horm
+Vitamin E|lipid skin
+Vitamin K1|blood lipid enz
+Vitamin B1$|sugar enz
+Vitamin B6|enz nt amine
+Vitamin B12|+dna
+Folic|+dna
+Vitamin C|skin blood
+Calcium|bone
+Magnesium|bone water
+Potassium|volt water
+Zinc|enz skin
+Omega|lipid pi heart
+Probiotics|gut germ
+CoQ10|sugar lipid
+@d15|skin
+Hydrocortisone|+pain
+Triamcinolone|+pain
+betamethasone|+pain
+Betamethasone|+pain
+Clobetasol|+pain
+Mometasone|+pain
+Tacrolimus|+germ
+Pimecrolimus|+germ
+Tazarotene|+dna
+Adapalene|+dna ring
+Tretinoin|+dna pi
+Benzoyl|+germ
+Clinda|+germ
+Erythro|+germ
+Metro|+germ
+Ivermectin|+germ volt
+Permethrin|+germ volt
+Ketocon|+germ lipid
+Terbina|+germ lipid pi
+@d16|dna
+phosphamide|+rx
+platin|+rx
+rubicin|+ring
+Methotrexate|+enz
+Capecitabine|+enz
+Imatinib|+enz blood
+Trastuzumab|+germ enz
+Daunorubicin|+blood
+Etoposide|+enz
+Irinotecan|+enz
+5-FU|+enz
+@a01|horm
+Body water|water
+Anatomy|bone horm
+@a02|lipid
+Nucleus|dna
+Ribosome|dna enz
+Golgi|enz lipid
+Peroxisome|lipid enz
+Cytoskeleton|bone dna
+Microtubules|dna
+@a03|water lipid
+Kinetics|water enz
+Inhibitors|water enz
+@a04|horm nt
+Nuclear|horm dna
+RTK|sugar enz horm
+Guanylyl|heart nt
+Ca²|+bone
+cAMP|horm lung heart
+@a05|volt water
+@a06|volt brain
+@a07|nt bone
+Transmission|nt volt
+PSP|nt volt
+@a08|brain
+PNS|+nt
+@a09|brain blood
+CSF|brain water
+Autoregulation|brain heart
+Arterial|brain heart
+@a10|nt
+Catechol|+heart amine
+Serotonin|+amine brain
+Amino|+brain
+ANS|+heart
+@a11|brain bone
+@a12|brain
+EEG|+volt
+Epilepsy|+volt nt
+RAS|+nt
+@a13|brain
+@a14|brain
+Hypothalamus|+horm
+Behavior|+nt
+@a15|brain
+Pain|+pain
+Neuropathic|+pain
+Receptors|+volt
+Temperature|+skin
+Fine|+skin
+@a16|brain bone
+[Bb]asal|brain nt
+BG|brain nt
+@a17|brain
+@a18|brain gut
+@a19|eye brain
+Aqueous|eye water
+Photoreceptor|eye volt
+@a20|horm
+@a21|horm
+Gonado|+sex
+Prolactin|+sex
+ADH|+water sex
+GH|+bone
+@a22|horm
+การสร้าง T3|+enz
+@a23|horm
+Catechol|+nt heart
+α/β|nt heart lung
+Steroido|+lipid
+Cortisol|+pain
+Aldo|+water heart
+Androgen|+sex
+@a24|horm sugar
+การหลั่ง|+volt
+@a25|bone horm
+EPO|blood horm heart
+Eico|pain lipid
+Pineal|horm brain
+@a26|bone
+Remodel|+horm
+@a27|bone
+@a28|bone
+Excitation|+volt
+Triad|+volt nt
+พลังงาน|+sugar
+Smooth|+heart
+Cardiac|+heart volt
+@a29|blood
+White|+germ
+Immunity|+germ
+Coag|+enz
+Plasma|+enz
+Fibrin|+enz
+@a30|skin
+@a31|heart volt
+@a32|heart
+@a33|heart
+@a34|lung
+@a35|lung blood
+@a36|gut
+@a37|gut enz
+@a38|gut lipid
+@a39|water
+@a40|water
+@a41|acid lung water
+@a42|sex horm
+@a43|sex horm
+@b01|water
+pH|acid
+บัฟเฟอร์|acid blood
+ไอโซเมอร์|iso
+D/L|iso
+ชีวเคมี|enz
+@b02|sugar
+ไอโซเมอร์|+iso
+สมบัติ|+acyl
+@b03|lipid
+Steroid|+horm
+กรดไขมัน|+pi
+Lipoprotein|+heart
+@b04|enz
+โครงสร้างกรด|+amine
+ประจุ|+acid
+เปปไทด์|+acyl
+@b05|enz
+@b06|dna
+ความสำคัญ|+sugar
+@b07|dna
+Translation|+enz germ
+Operon|+germ sugar
+@b08|sugar
+@b09|sugar
+การย่อย|+gut
+@b11|lipid sugar
+การย่อย|lipid gut
+TAG|lipid heart horm
+FA synth|lipid enz
+@b12|amine
+การย่อย|gut enz
+Glucogenic|+sugar
+กลุ่ม|+sugar
+สารชีวภาพ|+nt blood
+โรค|+brain enz
+@b13|dna
+สลาย purine|+bone enz
+โรค|+bone
+NDP|+sugar
+@b14|sugar
+วิตามินละลายไขมัน|lipid
+วิตามินละลายน้ำ|enz blood
+เกลือแร่|water bone volt
+@o01|acyl
+กรด|acid
+สภาพขั้ว|water lipid
+Orbital|pi
+Formal|rx
+พันธะเคมี|water rx
+สูตร|iso
+@o02|acyl
+Benzene|ring
+การจำแนก|ring pi
+@o03|rx
+@o04|lipid
+Conformation|iso
+Isomer|iso
+@o05|pi
+Cis|+iso
+@o06|pi
+กรด|+acid
+Hydrogenation|+iso
+@o07|ring
+@o08|pi
+Isomer|iso
+ประเภท|rx
+กลไก|rx
+การแตก|rx
+@o09|iso
+@o10|rx
+Elimination|+pi
+@o11|water
+กรด|acid ring
+Dehydration|pi
+Substitution|rx acyl
+Oxidation|acyl enz
+@o12|acyl
+H₂O|+sugar
+Oxidation|+sugar
+Amine|+amine enz
+@o13|acyl
+กรด–เบส|+acid
+substitution|+rx
+Resonance|+water
+@o14|amine
+เบส|+acid
+ปฏิกิริยา|+rx
+diazonium|+ring dna
+สมบัติ|+water
+# &การ์ด & การ์ด|เหตุผล    การ์ดเขียนเป็น บท:ขึ้นต้นชื่อ
+&d10:Levodopa & d10:Entacapone|Entacapone กัน COMT ไม่ให้ทำลาย levodopa
+&d10:Levodopa & d10:Selegiline|Selegiline ชะลอการสลาย dopamine ที่ได้จาก levodopa
+&d10:Levodopa & a16:BG|เติม dopamine ที่ขาดใน Parkinson
+&d10:Donepezil & d10:Memantine|ใช้ร่วมกันใน Alzheimer ระยะปานกลางถึงรุนแรง
+&d10:Donepezil & a10:ACh|ยับยั้งเอนไซม์ที่สลาย ACh
+&d10:Carbamazepine & a06:Mechanism|ตรึง Na⁺ channel ที่ใช้สร้าง action potential
+&d02:Penicillin & d02:Gentamicin|เปิดผนังเซลล์ให้ aminoglycoside เข้าไปได้
+&d07:Omeprazole & d02:Clarithromycin|สูตรกำจัด H. pylori
+&d07:Omeprazole & d02:Amoxicillin|สูตรกำจัด H. pylori
+&d02:Clarithromycin & d02:Amoxicillin|สูตรกำจัด H. pylori
+&d07:Omeprazole & a03:Active|H⁺/K⁺-ATPase คือปั๊มแบบ active transport
+&d02:Isoniazid & d14:Vitamin B6|B6 กันปลายประสาทอักเสบจาก isoniazid
+&d02:Azithromycin & b07:Translation|จับ 50S หยุดการแปลรหัส
+&d02:Ciprofloxacin & b07:DNA replication|ตรึง DNA gyrase ที่ใช้ตอนคัดลอก DNA
+&d02:TMP & b13:สังเคราะห์ purine|ตัด folate ที่ใช้สร้าง purine
+&d02:Amoxicillin & o13:Ester|β-lactam คือ amide ในวง
+&d01:Methotrexate & d14:Folic|Folic acid ลดผลข้างเคียงของ methotrexate
+&d01:Leflunomide & b13:สังเคราะห์ pyrimidine|ปิด DHODH ในทางสร้าง pyrimidine
+&d01:Allopurinol & b13:สลาย purine|ปิด xanthine oxidase ขั้นท้ายของทางนี้
+&d01:Paracetamol & d12:N-acetyl|NAC แก้พิษ paracetamol เกินขนาด
+&d01:Morphine & a15:Pain|กระตุ้น μ receptor กดสัญญาณปวด
+&d16:5-FU & d16:Oxaliplatin|สูตร FOLFOX
+&d16:5-FU & d16:Irinotecan|สูตร FOLFIRI
+&d16:5-FU & b13:สังเคราะห์ pyrimidine|ปิด thymidylate synthase ขั้นสร้าง dTMP
+&d16:Paclitaxel & d16:Carboplatin|สูตรคู่ที่ใช้ในมะเร็งรังไข่และปอด
+&d16:Paclitaxel & a02:Microtubules|ตรึง microtubule ไม่ให้สลาย
+&d16:Doxorubicin & d16:Cyclophosphamide|สูตร AC ในมะเร็งเต้านม
+&d16:Gemcitabine & d16:Cisplatin|สูตร GC ในมะเร็งกระเพาะปัสสาวะ
+&d16:Etoposide & d16:Cisplatin|สูตร EP ในมะเร็งปอดชนิดเซลล์เล็ก
+&d16:Cisplatin & d07:Ondansetron|กันคลื่นไส้อาเจียนจาก cisplatin
+&d16:Cyclophosphamide & o10:SN2|N7 ของ guanine เป็น nucleophile เข้าแทนที่
+&d05:Salbutamol & d05:Ipratropium|ขยายหลอดลมสองกลไกตอนหอบกำเริบ
+&d05:Fluticasone & d05:Salmeterol|ICS คู่ LABA คุมหืด
+&d05:Tiotropium & d05:Formoterol|LAMA คู่ LABA ใน COPD
+&d05:Salbutamol & a04:cAMP|β₂ เพิ่ม cAMP หลอดลมจึงคลาย
+&d06:Enalapril & d06:Hydrochlorothiazide|ลดความดันเสริมกัน และช่วยถ่วงดุล K⁺
+&d06:Losartan & d06:Hydrochlorothiazide|ลดความดันเสริมกัน และช่วยถ่วงดุล K⁺
+&d06:Enalapril & d06:Bisoprolol|ลดการตายใน HFrEF ทั้งคู่
+&d06:Bisoprolol & d04:Dapagliflozin|ลดการตายใน HFrEF ทั้งคู่
+&d06:Valsartan & d06:Amlodipine|ARB คู่ CCB ลดความดัน และลดอาการบวม
+&d06:Furosemide & d06:Spironolactone|ขับน้ำเสริมกัน และช่วยเก็บ K⁺
+&d06:Furosemide & a40:Renal|ปิด NKCC2 ที่ loop of Henle
+&d06:Losartan & a23:Aldosterone|ปิดปลายทางของ RAAS
+&d06:Verapamil & a31:Heart|ชะลอการนำไฟฟ้าที่ AV node
+&d06:Metoprolol & a32:Cardiac|ลด HR จึงลด cardiac output
+&d06:Atorvastatin & b11:TAG|ปิด HMG-CoA reductase ในทางสร้าง cholesterol
+&d06:Aspirin & a29:Vascular|ปิด TXA₂ ทำให้เกล็ดเลือดเกาะกันยาก
+&d06:Aspirin & o11:Substitution|Aspirin เป็น ester ของ salicylic acid
+&d04:Metformin & d04:Empagliflozin|ลดน้ำตาลคนละกลไก
+&d04:Metformin & d04:Sitagliptin|ลดน้ำตาลคนละกลไก
+&d04:Metformin & b09:Gluconeogenesis|ลดการสร้างน้ำตาลที่ตับ
+&d04:Insulin glargine & d04:Insulin aspart|สูตร basal-bolus
+&d04:Regular insulin & a24:Insulin actions|พา GLUT4 ขึ้นมารับ glucose
+&d04:Glimepiride & a24:การหลั่ง|ปิด K-ATP channel ให้ β-cell หลั่ง insulin
+&d04:Sitagliptin & a24:Incretin|ยืดอายุ GLP-1 และ GIP
+&d04:Dapagliflozin & a40:Renal|ปิด SGLT2 ที่ท่อไตส่วนต้น
+&d04:Methimazole & a22:การสร้าง|ปิด TPO ที่ใช้สร้าง T3 และ T4
+&d04:Levothyroxine & a22:กลไก|T4 ต้องเปลี่ยนเป็น T3 ก่อนออกฤทธิ์
+&d04:Alendronate & d14:Vitamin D3|รักษากระดูกพรุนต้องได้ vitamin D พอ
+&d14:Vitamin D3 & a25:Calcitriol|ปลุกที่ตับและไตจนเป็น calcitriol
+&d14:Vitamin D3 & d14:Calcium carbonate|Vitamin D ช่วยดูดซึม Ca²⁺
+&d13:Finasteride & d13:Tamsulosin|หดต่อมและคลายคอกระเพาะปัสสาวะใน BPH
+&d13:Mirabegron & d13:Solifenacin|คุมกระเพาะปัสสาวะไวเกินสองกลไก
+&d13:Sildenafil & a04:Guanylyl|ยืดอายุ cGMP
+&d15:Benzoyl & d15:Clindamycin|ลดการดื้อยาของเชื้อสิว
+&d15:Benzoyl & d15:Adapalene|สูตรคู่รักษาสิว
+&d11:Timolol & d11:Dorzolamide|ลดการสร้างน้ำในตาสองกลไก
+&d11:Timolol & d11:Latanoprost|ลดการสร้าง คู่กับเพิ่มการระบาย
+&d11:Latanoprost & a19:Aqueous|เพิ่มการระบายทาง uveoscleral
+&d11:Tropicamide & d11:Phenylephrine|ขยายม่านตาสองกลไก
+&d11:Mannitol & a03:Osmosis|ดึงน้ำด้วยแรง osmosis
+&d14:Ferrous sulfate & d14:Vitamin C|Vitamin C ช่วยดูดซึมเหล็ก
+&d14:Ferrous sulfate & a29:RBC|เหล็กอยู่กลาง heme
+&d14:Vitamin B12 & d14:Folic|ทำงานคู่กันในการสร้าง DNA
+&d14:Vitamin K1 & a29:Coagulation|เติม γ-carboxyl ให้ factor II VII IX X
+&d14:Vitamin B1 & b09:ชะตา|TPP เป็น coenzyme ของ pyruvate dehydrogenase
+&d14:CoQ10 & b09:ETC|ขนส่ง electron ใน ETC
+&d03:Fluoxetine & d03:Olanzapine|ใช้คู่กันในซึมเศร้าที่ดื้อยา
+&d03:Sertraline & a10:Serotonin|ปิด SERT ให้ serotonin อยู่ใน synapse นานขึ้น
+&d03:Lorazepam & a10:Amino|เสริมฤทธิ์ GABA ที่ GABA-A
+&d03:Escitalopram & o09:R,S|เป็น S-enantiomer ของ citalopram
+&d07:Esomeprazole & o09:Optical|เป็น S-enantiomer ของ omeprazole
+&d07:Metoclopramide & a36:GI|เร่งการเคลื่อนไหวของกระเพาะ
+&d07:Lactulose & b12:ขนส่ง|เปลี่ยน NH₃ เป็น NH₄⁺ ให้ขับออก
+&d08:Clomiphene & d08:hCG|กระตุ้น follicle แล้วจุดการตกไข่
+&d08:Follitropin & d08:hCG|เลี้ยง follicle แล้วจุดการตกไข่
+&d08:Ethinylestradiol & o06:โครงสร้าง|หมู่ ethinyl คือพันธะสาม
+&d08:Combined & a43:Female|กด FSH และ LH จึงไม่ตกไข่
+&d12:Norepinephrine & d12:Vasopressin|พยุงความดันใน septic shock
+&d12:Norepinephrine & d12:Hydrocortisone|ใช้ร่วมกันใน septic shock ที่ดื้อยา
+&d12:Calcium & d12:Insulin|กันหัวใจ แล้วไล่ K⁺ เข้าเซลล์
+&d12:Sodium & a41:Acid|เติม HCO₃⁻ สะเทินกรด
+&a24:Glucagon & b09:Glycogen|Glucagon สั่งสลาย glycogen ที่ตับ
+&a35:Gas & b01:บัฟเฟอร์|CO₂ กับ HCO₃⁻ เป็นบัฟเฟอร์หลักของเลือด
+&a28:พลังงาน & b08:ATP|กล้ามเนื้อหดได้ด้วย ATP
+&a10:Catecholamine & b12:สารชีวภาพ|สร้างจาก tyrosine
+&a29:RBC & b12:สารชีวภาพ|Heme สร้างจาก glycine
+&a23:Steroidogenesis & b03:Steroid|เริ่มจาก cholesterol สี่วง
+&a02:Ribosome & b07:Translation|ที่ทำงานของการแปลรหัส
+&a02:Nucleus & b07:Transcription|DNA ถูกถอดเป็น RNA ในนิวเคลียส
+&a37:Digestion & b09:ภาพรวม|เริ่มย่อยแป้งด้วย amylase

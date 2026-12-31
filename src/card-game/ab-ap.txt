@@ -12,7 +12,7 @@ Mem|ประตูและตัวรับบนเยื่อ|1|s dr1 bk1;
 Nuc|เก็บพิมพ์เขียวไว้|2|p gd;d dr2
 Rib|แปล mRNA เป็นโปรตีน|2|t b11;s he2
 Gol|แพ็กของส่งออก|2|s dr1 di1
-Per|จัดการ H₂O₂|1|s ak bk1
+Per|จัดการ H₂O₂|1|s cl1 bk1
 Cyt|โครงค้ำทั้งเซลล์|2|s bh2;p rg1
 Mic|รางวิ่งของ kinesin|1|s di1 bk1
 ภาพ|เมืองจิ๋วทำงานพร้อมกัน|2|s ha1 bk3
@@ -199,7 +199,7 @@ Blo|คุมเจ็ดสิบถึงร้อย|1|t he1;h he1
 การ|ปิด K-ATP แล้วหลั่ง|1|s he2;d he2
 Inc|GLP-1 ช่วยหลังมื้ออาหาร|2|s di1 he3
 Ins|เก็บทุกอย่างเข้าคลัง|2|s ha2 bk2
-Glu|ปล่อย glucose ยามอด|2|s at1 dm1;w at1
+Glu|ปล่อย glucose ยามอด|2|s at1;w at1
 Hyp|หวานเกินหรือต่ำเกิน|1|s dm3;d vu1
 @a25
 Cal|กล้ามเนื้อและกระดูก|1|s bk2 b11
@@ -245,7 +245,7 @@ Whi|neutrophil ถึงก่อนใคร|2|s dm5;t dm1
 Imm|จำผู้บุกรุกได้|3|w dm4;t dm2
 Vas|เกล็ดเลือดอุดรอยรั่ว|2|p gd;h hf1
 Coa|thrombin สร้างใย fibrin|3|p gd;t bk2
-Fib|plasmin ละลายลิ่ม|2|s ak dm3 he1
+Fib|plasmin ละลายลิ่ม|2|s ak dr1 he1
 @a30
 Tis|เกราะชั้นแรกของร่างกาย|2|p gd rg1;s bk1
 @a31
@@ -261,11 +261,11 @@ Gas|แลก O₂ กับ CO₂|2|s at1 he2
 @a36
 GI |บีบไล่เป็นลูกคลื่น|2|t dm1;s dr1
 @a37
-Dig|ย่อยให้เล็กก่อนดูดซึม|2|s dm3 he3
+Dig|ย่อยให้เล็กก่อนดูดซึม|2|s he4 di1
 @a38
-Liv|ล้างพิษและสร้างน้ำดี|3|p ar1;t he2
+Liv|ล้างพิษและสร้างน้ำดี|3|p ar1;t cl1 he2
 @a39
-Kid|กรองวันละ 180 ลิตร|2|t dm1 bk1;p rg1
+Kid|กรองวันละ 180 ลิตร|2|t cl1 bk1;p rg1
 @a40
 Ren|ดูดกลับเกือบทั้งหมด|2|t he1 hf1;s bk1
 @a41

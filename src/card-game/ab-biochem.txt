@@ -51,7 +51,7 @@ Tra|AUG เริ่ม UAA หยุด|2|bf1 dr1
 Ope|lac เปิดเมื่อมี lactose|3|at2 dr2 dm2
 @b08
 แหล|กินแสงหรือกินสาร|1|at1 he2
-ผลผ|รวมที่ acetyl-CoA|2|he4 dm4 dr1
+ผลผ|รวมที่ acetyl-CoA|2|he4 at1 dr1 di1
 Cat|สลายได้ สร้างใช้|1|dm3 he3
 รูป|เส้นตรง วงกลม เกลียว|1|dr1 bk2 dm1
 ปฏิ|หกท่าพื้นฐาน|2|rd5 bk2
@@ -60,14 +60,14 @@ ATP|พันธะพลังงานสูง|2|at3
 สร้|สามทางได้ ATP|3|at3 dr1 dm3
 @b09
 ภาพ|amylase เริ่มในปาก|1|dm4 he2
-Gly|สิบขั้นได้สุทธิ 2 ATP|2|at2 dm5
+Gly|สิบขั้นได้สุทธิ 2 ATP|2|at2 nx5
 ชะต|มีหรือไม่มีออกซิเจน|1|at1 dm3
 Kre|วงล้อ citrate|2|at1 tt dm1
 ETC|ปั๊ม H⁺ หมุน ATP synthase|3|at3 dm9
 สรุ|รวมยอดทั้งเซลล์|2|at2 bk3 he1
 Pen|NADPH กับ ribose|2|ha2 dr1 bk1
 Glu|ย้อนทางสร้าง glucose|2|he9
-Pho|แสงแยกน้ำ|2|at1 he5
+Pho|แสงแยกน้ำ|2|he4 at1 bk2
 Gly|แตกกิ่งเก็บ ตัดกิ่งใช้|2|he4 bk4
 โรค|ขาดเอนไซม์แล้วคั่ง|2|po4
 @b11
@@ -77,23 +77,23 @@ Car|บัตรผ่านเข้า matrix|2|di2 dr1
 คำน|นับรอบให้ครบ|2|dh2 at1
 Gly|ทางลัดของพืช|2|dm6 di1 he2
 FA |ต่อทีละสอง C|2|bh1 bk4 he1
-Ket|เชื้อเพลิงยามอด|2|at1 dm5 he1
+Ket|เชื้อเพลิงยามอด|2|at1 he4 hf2
 TAG|เก็บ สร้างเยื่อ สร้างฮอร์โมน|3|bh2 bf1 bk4
-ภาพ|สมดุลสร้างสลายไขมัน|2|dm5 he4
+ภาพ|สมดุลสร้างสลายไขมัน|2|at1 he3 bk3
 @b12
 บทบ|pepsin ถึง trypsin|2|dm5 hf3 he1
-Dea|ถอดหมู่ amino|2|si dm3 he4
-ขนส|glutamine แบก NH₃|1|ak hf2 bk1
-Ure|ทิ้ง N สองอะตอม|3|po4 he5
+Dea|ถอดหมู่ amino|2|ak he4 at1
+ขนส|glutamine แบก NH₃|1|cl1 hf2 bk1
+Ure|ทิ้ง N สองอะตอม|3|cl1 he7 ha2
 การ|แยกย้ายเข้า Krebs|2|dm3 at1 dr1
-Glu|ไปทางน้ำตาลหรือ ketone|2|he5 dm4
+Glu|ไปทางน้ำตาลหรือ ketone|2|he5 at1
 การ|จำเป็นต้องกินเข้าไป|2|bh2 dr1
 สาร|กลายเป็น dopamine และ heme|2|b13 he2
 โรค|PKU ห้าม phenylalanine|2|po3 wk2
 @b13
 ควา|หน่วยเก็บรหัสพันธุกรรม|1|dr1 dm1 hf2
 สลา|จบที่ uric acid|2|th3 dm2
-สลา|จบที่ละลายน้ำได้|1|ak dm2 he2
+สลา|จบที่ละลายน้ำได้|1|cl1 he3
 สัง|ต่อวงบน ribose|2|b13 dr1
 สัง|สร้างวงก่อนต่อน้ำตาล|2|b12 bk2 dr1
 NDP|เติมฟอสเฟตให้ครบสาม|1|at1 nx5
