@@ -6,9 +6,11 @@ TODAY=not sys.argv[1:] or 'today' in sys.argv  # หน้า "วันนี�
 APPS=[a for a in sys.argv[1:] if a!='today'] if sys.argv[1:] else APPS
 MON='ม.ค. ก.พ. มี.ค. เม.ย. พ.ค. มิ.ย. ก.ค. ส.ค. ก.ย. ต.ค. พ.ย. ธ.ค.'.split()
 n=datetime.datetime.now(datetime.timezone(datetime.timedelta(hours=7)))
-lab=f'V.{n.day} {MON[n.month-1]} {n:%H:%M}';key=f'{n:%d%m%H%M}'
+DAY=f'V.{n.day} {MON[n.month-1]}';key=f'{n:%d%m%H%M}'
 rd=lambda p:open(p,encoding='utf-8',newline='').read()
 def wr(p,s): open(p,'w',encoding='utf-8',newline='').write(s)
+# วันเดียวมีหลายรุ่นค่อยใส่เวลาต่อท้าย
+lab=f'{DAY} {n:%H:%M}' if any(re.search(re.escape(DAY)+r'(?!\d)',rd(f'{R}/{a}/index.html')) for a in APPS) else DAY
 for a in APPS:
     d=f'{R}/{a}/';c=0
     for p in glob.glob(d+'**/*.html',recursive=True)+glob.glob(d+'*.js')+glob.glob(d+'learn/*.js'):
