@@ -84,9 +84,15 @@ function paint(cv,z,o){const g=cv.getContext("2d"),d=Math.min(cv.id==="wd"?1.5:2
   const e=Math.pow(3,(z%1+1)%1);g.fillStyle=c.dust;for(const p of DUST){const m=(p[2]+k*.006*(p[3]+.3)+z*.9)%1,q=.15+m*1.1;g.globalAlpha=Math.sin(m*Math.PI)*.5;g.beginPath();g.arc(w/2+p[0]*w*q,h/2+p[1]*h*q,.7+p[3]*1.9*q,0,TAU);g.fill();}
   g.globalAlpha=1;if(o.vig){const V=g.createRadialGradient(w/2,h/2,Math.min(w,h)*.35,w/2,h/2,Math.max(w,h)*.72);V.addColorStop(0,"rgba(6,9,28,0)");V.addColorStop(1,"rgba(6,9,28,.72)");g.fillStyle=V;g.fillRect(0,0,w,h);}}
 
-/* ฉากเดี่ยว บท 27–29 */
-function scene(cv,q,o){const g=cv.getContext("2d"),d=Math.min(2,window.devicePixelRatio||1),w=cv.clientWidth,h=cv.clientHeight;if(!w||!h)return;
-  if(cv.width!==Math.round(w*d)||cv.height!==Math.round(h*d)){cv.width=Math.round(w*d);cv.height=Math.round(h*d);}
+/* แผนที่ชิ้นส่วน: วาดฉากซ้ำแบบขาวดำ ชิ้นที่ g.tag ตรง = ขาว สีโปร่งไม่บัง */
+function tagMask(cv,q,o,tag){const c=document.createElement("canvas"),P=CanvasRenderingContext2D.prototype,g=c.getContext("2d",{willReadFrequently:true}),F=Object.getOwnPropertyDescriptor(P,"fillStyle"),R=Object.getOwnPropertyDescriptor(P,"strokeStyle"),want=tag.split(" ");c.width=cv.width;c.height=cv.height;let fv="#000",sv="#000";g.tag="";
+  Object.defineProperty(g,"fillStyle",{get:()=>fv,set:v=>{fv=v}});Object.defineProperty(g,"strokeStyle",{get:()=>sv,set:v=>{sv=v}});const gh=v=>typeof v==="string"&&/^rgba\(.*,\s*0?\.[0-4]\d*\)$/.test(v);
+  for(const m of["fill","fillRect","fillText","stroke"])g[m]=(...a)=>{const f=m[0]==="f";if(gh(f?fv:sv))return;(f?F:R).set.call(g,want.includes(g.tag)?"#fff":"#000");P[m].apply(g,a);};
+  scene(cv,q,o,g);return P.getImageData.call(g,0,0,c.width,c.height).data;}
+/* ฉากเดี่ยว */
+/* o.deco = ภาพประกอบเล็กๆ: ไม่เขียนข้อความในกล่อง เพราะอ่านไม่ออกหรือโดนปุ่มบัง */
+function scene(cv,q,o,g0){const g=g0||cv.getContext("2d");g.deco=o.deco;const d=Math.min(2,window.devicePixelRatio||1),w=cv.clientWidth,h=cv.clientHeight;if(!w||!h)return;
+  if(!g0&&(cv.width!==Math.round(w*d)||cv.height!==Math.round(h*d))){cv.width=Math.round(w*d);cv.height=Math.round(h*d);}g.tag="";
   const c=o.pal,s=o.base,x0=o.x0||0;g.setTransform(d,0,0,d,0,0);g.globalAlpha=1;const G=g.createLinearGradient(0,0,0,h);G.addColorStop(0,c.bg2);G.addColorStop(1,c.bg);g.fillStyle=G;g.fillRect(0,0,w,h);
   g.save();g.beginPath();g.rect(x0,0,w-x0,h);g.clip();g.translate(o.cx,h/2);g.scale(s,s);g.lineCap="butt";g.lineJoin="round";q.f(g,c,o.k,{x0:(x0-o.cx)/s,x1:(w-o.cx)/s,y0:-h/2/s,y1:h/2/s},{L0});g.restore();}
 
@@ -133,7 +139,7 @@ function dom(){const s=document.createElement("style");s.textContent=CSS;documen
 
 /* แท็บและหัวข้อตอนนี้ → ชั้นของโลก */
 function level(id,tab){const w=W[id];if(!w)return null;const v=w[tab];if(v==null)return null;if(!Array.isArray(v))return v;
-  try{const d=H.frames().learn.contentDocument,q=tab==="lab"?[...d.querySelectorAll("#labNav button")].findIndex(b=>b.getAttribute("aria-selected")==="true"):+((d.querySelector('#tutorView aside [aria-current="true"]')||{dataset:{}}).dataset.k);return v[q]==null?0:v[q];}catch(e){return 0}}
+  try{const d=H.frames().learn.contentDocument,q=tab==="lab"?[...d.querySelectorAll("#labNav button")].findIndex(b=>b.getAttribute("aria-selected")==="true"):[...d.querySelectorAll("#tutorView aside [data-k],#tutorView aside [data-i]")].filter(b=>b.dataset.k!=="home").findIndex(b=>b.getAttribute("aria-current")==="true");return v[q]==null?0:v[q];}catch(e){return 0}}
 function look(){const id=H.cur(),tab=H.tab(),on=!!W[id]&&(tab==="lab"||tab==="tutor");let d=null;
   if(on)try{const f=H.frames().learn;d=f&&!f.classList.contains("ld")?f.contentDocument:null;}catch(e){}
   const wr=d&&d.querySelector(".wrap");mar=wr?Math.floor(wr.getBoundingClientRect().left):0;const wide=mar>=116,st=document.getElementById("study");
@@ -154,13 +160,14 @@ function loop(t){raf=0;if(document.hidden)return;const k=t/1000;
   const amb=am.classList.contains("on"),sv=strip&&strip.e.isConnected&&strip.d.defaultView&&!strip.d.documentElement.classList.contains("hub-exam")&&strip.d.defaultView.scrollY<130&&/^(lab|tutor)$/.test(H.tab()||"");
   if(!amb&&!strip)return;const still=red();
   if(t-last>33||still){last=t;zNow=lvl;const kk=still?0:k;
-    const q=cid&&W[cid].s[lvl];if(q&&q.f){if(amb)scene(am,q,{pal:dark()?PAL.dark:PAL.light,k:kk,x0:am.clientWidth-mar,cx:am.clientWidth-mar*.48,base:mar*q.m});if(sv){const w=strip.c.clientWidth;scene(strip.c,q,{pal:PAL.dark,k:kk,cx:w*.72,base:q.b});}}
+    const q=cid&&W[cid].s[lvl];if(q&&q.f){if(amb)scene(am,q,{pal:dark()?PAL.dark:PAL.light,k:kk,x0:am.clientWidth-mar,cx:am.clientWidth-mar*.48,base:mar*q.m,deco:1});if(sv){const w=strip.c.clientWidth;scene(strip.c,q,{pal:PAL.dark,k:kk,cx:w*.72,base:q.b,deco:1});}}
     else{if(amb)paint(am,zNow+(still?0:Math.sin(k*.12)*.05),{pal:dark()?PAL.dark:PAL.light,k:kk,lit:steps(H.cur()),cx:am.clientWidth-mar*.5,base:mar*(zNow<1?lerp(1.12,.8,cl(zNow,0,1)):.8)});
     if(sv){const c=strip.c,w=c.clientWidth;paint(c,zNow+(still?0:Math.sin(k*.12)*.05),{pal:PAL.dark,k:kk,lit:steps(H.cur()),cx:w*.7,base:zNow<1?lerp(165,60,cl(zNow,0,1)):60});}}}
   if(!still)raf=requestAnimationFrame(loop);}
 const steps=id=>{if(!id)return[];const s=window.HP.state(id);return["watch","lab","tutor","exam","boss"].map(k=>s[k].d);};
 
 window.WORLD={init(h){H=h;SND.on=H.ls.get(H.pre+"wd-snd")==="1";dom();},
-  dbg:()=>({lvl,zNow,mar,snd:SND.ac&&SND.ac.state,gain:SND.out&&SND.out.gain.value,on:SND.on}),paint,scene,PAL,W,
-  still(c,id,i,o){const q=W[id].s[i],cx=o.cx==null?c.clientWidth/2:o.cx;if(q.f)scene(c,q,{pal:PAL.dark,k:o.k,cx,base:o.s});else paint(c,i,{pal:PAL.dark,k:o.k,cx,base:o.s,lit:[]});}};
+  dbg:()=>({lvl,zNow,mar,snd:SND.ac&&SND.ac.state,gain:SND.out&&SND.out.gain.value,on:SND.on}),paint,scene,PAL,W,get pre(){return H.pre},
+  tagMask(c,id,i,o,tag){return tagMask(c,W[id].s[i],{pal:PAL.dark,k:o.k,cx:c.clientWidth/2,base:o.s},tag);},
+  still(c,id,i,o){const q=W[id].s[i],cx=o.cx==null?c.clientWidth/2:o.cx;if(q.f)scene(c,q,{pal:PAL.dark,k:o.k,cx,base:o.s,deco:o.deco});else paint(c,i,{pal:PAL.dark,k:o.k,cx,base:o.s,lit:[]});}};
 })();

@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <html lang="th">
 <head>
-<meta charset="utf-8"><script src="lines-1.js?v=01010426"></script>
+<meta charset="utf-8"><script src="lines-1.js?v=01010602"></script>
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="theme-color" content="#4A2413">
 <meta name="apple-mobile-web-app-capable" content="yes">
@@ -174,15 +174,15 @@ main iframe[hidden]{display:none}
 @media (prefers-reduced-motion:reduce){*{animation-duration:.01ms!important;transition-duration:.01ms!important}}
 #docOv{position:fixed;inset:0;z-index:55;background:var(--bg)}#docOv iframe{border:0;width:100%;height:100%;display:block}
 </style>
-<link rel="stylesheet" href="skin-hub-f2-1.css?v=01010426">
-<link rel="stylesheet" href="hub-plus-1.css?v=01010426">
-<script src="hub-plus-1.js?v=01010426"></script>
+<link rel="stylesheet" href="skin-hub-f2-1.css?v=01010602">
+<link rel="stylesheet" href="hub-plus-1.css?v=01010602">
+<script src="hub-plus-1.js?v=01010602"></script>
 <link rel="stylesheet" href="hub-one-1.css?v=26122046">
-<script src="hub-one-1.js?v=26122046"></script><script src="voice-host-1.js?v=1"></script><script src="night-ink-1.js?v=26122046"></script><script src="night-page-1.js?v=26122046"></script>
+<script src="hub-one-1.js?v=26122046"></script><script src="voice-host-1.js?v=1"></script><script src="world-kit-1.js?v=01010602"></script><script src="world-orchem-final-1.js?v=01010602"></script><script src="world-1.js?v=01010602"></script><script src="recall-1.js?v=1"></script><script src="world-find-1.js?v=01010602"></script><script src="night-ink-1.js?v=26122046"></script><script src="night-page-1.js?v=26122046"></script>
 </head>
 <body>
 <section id="home" hidden>
-  <header class="hero"><canvas id="fx" aria-hidden="true"></canvas><span class="ver">V.1 ม.ค.</span>
+  <header class="hero"><canvas id="fx" aria-hidden="true"></canvas><span class="ver">V.1 ม.ค. 06:02</span>
     <div class="hin">
       <div class="kick">Organic Chemistry · Final</div>
       <h1>Chiral · C–X · C=O · <em>Amine</em></h1>
@@ -326,7 +326,7 @@ function renderHome(){
   g.appendChild(m);
   HP.resume();
   $("cnt").textContent="เริ่มแล้ว "+T.filter(t=>HP.started(t.id)).length+" / "+T.length+" บท";
-  revCard();HP.home();
+  revCard();HP.home();if(window.FIND)FIND.home();
   heroFx();
 }
 /* ข้อที่เคยพลาดจากทุกแท็บ (recall-1.js เก็บไว้ที่ ocfg-rc) */
@@ -369,7 +369,7 @@ let cur=null,tab=null,frames={},examLock=false;
 const MODE={};T.forEach(t=>MODE[t.id]={sel:".modebar button[data-mode-go]",m:e=>e.dataset.modeGo});
 const kind=k=>LEARN[k]?"learn":k;
 
-function srcFor(k,t){return k==="learn"?"learn/"+t.id+".html?v=01010426":k==="watch"?"watch.html?v=01010426&lec="+t.lec:k==="sim"?"sim.html?v=01010426&c="+t.id:k==="boss"?"boss.html?v=01010426&c="+t.id:"maptab.html?v=01010426&c="+t.id+"&lec="+t.lec;}
+function srcFor(k,t){return k==="learn"?"learn/"+t.id+".html?v=01010602":k==="watch"?"watch.html?v=01010602&lec="+t.lec:k==="sim"?"sim.html?v=01010602&c="+t.id:k==="boss"?"boss.html?v=01010602&c="+t.id:"maptab.html?v=01010602&c="+t.id+"&lec="+t.lec;}
 function frame(k){
   if(frames[k])return frames[k];
   const t=byId(cur),f=document.createElement("iframe");
@@ -469,7 +469,8 @@ function route(){
   booted=true;
 }
 addEventListener("hashchange",route);
-HP.init({v:"01010426",app:"orchem-final",pre:"ocfg-",T,TABS,J,ls,best,seen,go,toast,last:"ocf-last",rc:rcStat,n:{"s09":[8,6],"s10":[8,6],"s11":[9,7],"s12":[8,6],"s13":[8,6],"s14":[7,5]},eg:"SN2",sym:[["ไฟล์ · หน้า","หน้าในไฟล์ PDF เอกสารประกอบการสอน แตะเพื่อเปิดดู"],["ข้อมูลเสริม","ไม่อยู่ในเอกสาร เพิ่มเพื่อให้เข้าใจง่ายขึ้น"]],motion:true,
+WORLD.init({J,ls,pre:"ocfg-",cur:()=>cur,tab:()=>tab,frames:()=>frames,locked:()=>examLock});
+HP.init({v:"01010602",app:"orchem-final",pre:"ocfg-",T,TABS,J,ls,best,seen,go,toast,last:"ocf-last",rc:rcStat,n:{"s09":[8,6],"s10":[8,6],"s11":[9,7],"s12":[8,6],"s13":[8,6],"s14":[7,5]},eg:"SN2",sym:[["ไฟล์ · หน้า","หน้าในไฟล์ PDF เอกสารประกอบการสอน แตะเพื่อเปิดดู"],["ข้อมูลเสริม","ไม่อยู่ในเอกสาร เพิ่มเพื่อให้เข้าใจง่ายขึ้น"]],motion:true,
   xk:id=>"xk-ocf-"+id+"-",tdone:id=>Object.keys((J("oc0"+((+id.slice(1))-1)+"-tutor",{})||{}).done||{}).length,boss:id=>J("ocfg-boss-"+id,{})||{},sim:id=>Object.keys(J("ocfg-sim-"+id,{})||{}).length,
   cur:()=>cur,frames:()=>frames,locked:()=>examLock,closeMenu:()=>openMenu(false),refresh:()=>{if(home.hidden)renderGame();else renderHome();}});
 route();
