@@ -1,6 +1,6 @@
 // คอนโซลของหน้าเกม (localhost): ใช้ความสามารถทุกใบจริง 730 ใบในสนามจำลอง แล้วเทียบกับสถานะที่ควรได้  await cardTest()
 window.cardTest=async()=>{const src=await (await fetch('/card-game/game.js?t='+Date.now())).text();
- localStorage['card-game-1']=JSON.stringify({...JSON.parse(localStorage['card-game-1']||'{}'),mode:'run'});const k=src.lastIndexOf('boot();link();');(0,eval)(src.slice(0,k)+`window.G={CARDS,run,enter,fire,all,strike,sweep,swing,turn,power,stat,base,abT,abS,CHAR,boot,start,atk,pas,get RUN(){return RUN},set RUN(v){RUN=v},flip,hitFoe,worth,cost,set act(v){act=v}};`+src.slice(k).replace('link();',''));
+ localStorage['card-game-1']=JSON.stringify({...JSON.parse(localStorage['card-game-1']||'{}'),mode:'run'});const k=src.lastIndexOf('boot();link();');(0,eval)(src.slice(0,k)+`window.G={CARDS,run,enter,fire,all,strike,sweep,swing,turn,power,stat,base,abT,abS,CHAR,boot,start,atk,pas,get RUN(){return RUN},set RUN(v){RUN=v},flip,hitFoe,worth,cost,crack,again_,gain,UG,BYQ,set act(v){act=v}};`+src.slice(k).replace('link();',''));
  await new Promise(r=>setTimeout(r,2500));const bad=[],t=(n,c)=>{if(!c)bad.push(n)};
  const num=()=>{const b=G.RUN.b,l=[G.RUN.hp,b.hp,b.my,b.atp,b.po,b.wk,b.vu,b.cat,b.di,b.nat,b.ndr,...b.team.flatMap(u=>[u.k,u.h,u.m])];return l.every(Number.isFinite)&&l.every(x=>x>=0)};
  const set=()=>{G.start();const b=G.RUN.b;b.hp=b.max=500;G.RUN.hp=30;b.po=2;b.blk=0;b.my=0;b.sil=0;return b};
@@ -21,9 +21,14 @@ window.cardTest=async()=>{const src=await (await fetch('/card-game/game.js?t='+D
  b=set();b.blk=5;G.run([['dm',8]],1);t('เกราะศัตรู',b.hp===497);
  b=set();G.run([['st',1]],1);b.stun=0;G.run([['st',1]],1);t('หยุดซ้ำไม่ได้',b.stun===0);
  b=set();for(let i=0;i<3;i++)G.enter(mk(P[i]),1,0);G.enter(mk(P[5]),1,1);t('สนามเต็มแทนช่องที่เลือก',b.team.length===3&&b.team[1].i===P[5].i);
+ /* ขัดท่าใหญ่ แถบท่าไม้ตาย และโจทย์ทบทวน */
+ b=set();b.int={t:'charge',n:0};b.cb=2;b.vu=0;t('ขัดท่า: ข้อแรกยังไม่พอ',!G.crack(1)&&b.cb===1&&b.int.t==='charge');t('ขัดท่า: ครบสองข้อ',G.crack(1)&&b.int.t==='broke'&&b.vu===1&&b.nb===1);t('ขัดท่า: ขัดซ้ำไม่ได้',!G.crack(2)&&b.vu===1);
+ b.int={t:'atk',n:9};b.cb=2;t('ขัดท่า: ไม่ได้ชาร์จก็ขัดไม่ได้',!G.crack(2)&&b.int.t==='atk');
+ b.ug=G.UG-1;G.gain(2);t('แถบท่าไม้ตายไม่เกินเต็ม',b.ug===G.UG);
+ {const qs=C.slice(0,8).map(c=>c.q[0][0]);G.RUN.sn=qs.slice();G.RUN.miss=[qs[0]];G.RUN.gu=1;G.RUN.ru=[];const l=G.again_(3);t('โจทย์ทบทวน 3 ข้อไม่ซ้ำ',l.length===3&&new Set(l).size===3&&l.every(q=>G.BYQ[q]));t('โจทย์ทบทวนมีข้อที่พลาด',l.includes(qs[0]));t('โจทย์ทบทวนมาจากรอบนี้',l.every(q=>qs.includes(q)));t('โจทย์ทบทวนเลี่ยงข้อที่เพิ่งตอบ',!l.includes(qs[7]));G.RUN.sn=[];G.RUN.miss=[];t('ยังไม่เคยตอบก็มีโจทย์ให้',G.again_(3).length===3)}
  /* ดวล: ทุกใบใช้ได้ทั้งสองฝั่ง และสลับฝั่งแล้วสถานะต้องกลับที่เดิม */
  const S0=JSON.parse(localStorage['card-game-1']);localStorage['card-game-1']=JSON.stringify({...S0,mode:'duel',bl:3});let nd=0;
- (0,eval)(src.slice(0,k)+`window.G={CARDS,RL,get LK(){return LK},boost,planB,treat,fits,harms,give,lend,aid,onE,weak,run,enter,fire,all,swing,stat,CHAR,boot,start,atk,pas,flip,worth,get RUN(){return RUN},set RUN(v){RUN=v}};`+src.slice(k).replace('link();',''));await new Promise(r=>setTimeout(r,2500));
+ (0,eval)(src.slice(0,k)+`window.G={CARDS,RL,get LK(){return LK},boost,planB,treat,fits,harms,give,lend,aid,onE,weak,run,enter,fire,all,swing,stat,CHAR,boot,start,atk,pas,flip,worth,enc,dec,get RUN(){return RUN},set RUN(v){RUN=v}};`+src.slice(k).replace('link();',''));await new Promise(r=>setTimeout(r,2500));
  const C2=Object.values(G.CARDS),P2=C2.filter(c=>G.CHAR(c.s)),pl2=P2.find(c=>c.i===pl.i),dset=()=>{G.start();const b=G.RUN.b;b.hp=b.max=40;G.RUN.hp=30;b.hand=[];b.e.hand=[];G.enter(mk(pl2),1,0);G.flip(()=>G.enter(mk(pl2),1,0));return b};
  for(const c of C2)for(const bot of [0,1]){const b=dset(),d=f=>bot?G.flip(f):f();try{const v=d(()=>G.worth({...mk(c)}));if(!Number.isFinite(v))bad.push('ดวล '+c.n+' คะแนนเพี้ยน');
    if(G.CHAR(c.s)){const u=d(()=>G.enter(mk(c),1,0));for(const [t] of c.a.x)if(t!=='p')d(()=>G.fire(u,t));for(let i=0;i<3;i++)d(()=>b.team.includes(u)&&G.swing(u));G.flip(()=>{});for(let i=0;i<3;i++)d(()=>G.flip(()=>b.team[0]&&G.swing(b.team[0])))}else d(()=>G.run(c.a.x[0][1],1));
@@ -31,6 +36,7 @@ window.cardTest=async()=>{const src=await (await fetch('/card-game/game.js?t='+D
  {const b=dset(),e=b.et[0],h=e.h;G.run([['dm',h+4]],1);t('ดวล: ส่วนเกินทะลุ',b.hp===36&&!b.et.length&&b.e.fall===pl2.i);G.flip(()=>G.run([['dm',5]],1));t('ดวล: บอตตีทีมเราก่อน',b.team[0]?b.team[0].h===b.team[0].m-5&&G.RUN.hp===30:true);
   const s1=JSON.stringify(G.RUN);G.flip(()=>{});t('ดวล: สลับแล้วกลับที่เดิม',s1===JSON.stringify(G.RUN));G.flip(()=>G.run([['po',3],['wk',2],['st',1]],1));t('ดวล: สถานะติดฝั่งเรา',b.mpo===3&&b.mwk===2&&b.mst===1&&b.po===0);
   const g=dset();const gi=P2.find(c=>c.a.x.some(([t,l])=>t==='p'&&l.some(e=>e[0]==='th')));G.flip(()=>{g.team=[];G.enter(mk(gi),1,0).by=0});const me=g.team[0],n=G.flip(()=>G.pas(g.team[0],'th'));g.et[0].h=g.et[0].m=50;const mh=me.h=20;G.swing(me);t('ดวล: หนามโดนตัวที่ตี',me.h===mh-n)}
+ {const b=dset();b.ug=7;b.e.ug=3;G.flip(()=>t('ดวล: แถบท่าไม้ตายสลับฝั่ง',b.ug===3&&b.e.ug===7));t('ดวล: แถบกลับที่เดิม',b.ug===7&&b.e.ug===3);const s=G.enc(),d=G.dec(JSON.parse(JSON.stringify(s)));t('ดวล: ส่งแถบไปอีกเครื่อง',d.b.ug===7&&d.b.e.ug===3);delete s.u;t('ดวล: รับสถานะแบบเก่าได้',G.dec(s).b.ug===0)}
  /* ความสัมพันธ์: ทุกคู่ที่เป็นตัวละครทั้งสองใบ เล่น A แล้ว B ต้องแข็งขึ้นหรืออ่อนลงตามชนิด ทั้งฝั่งเราและฝั่งบอต */
  let nr=0;const D=G.CARDS;for(const i in G.RL)for(const j in G.RL[i]){const [k]=G.RL[i][j],A=D[i],B=D[j];if(!G.CHAR(B.s))continue;for(const bot of [0,1]){const d=f=>bot?G.flip(f):f(),b=dset();b.team=[];b.et=[];
    const near=k==='+'||k==='!'||k==='x',far=k==='-'||k==='x';
