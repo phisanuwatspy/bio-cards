@@ -72,6 +72,12 @@ for k in range(1,15):
     q=[y for y in (Q(z[2],z[3],z[4],'rec') for z in r if z[1]==t['id']) if y]
     half=(len(q)+1)//2;hs=lines(t['h'])
     out['ap'].append({'i':ch+'main','c':ch,'n':t['t'],'q':q})
+# คำอธิบายที่เขียนเพิ่มให้ข้อยาที่เฉลยเดิมมีแค่คำสำคัญ: why.txt บรรทัดละข้อ "รหัส บรรทัด1|บรรทัด2"
+W=dict(l.split(' ',1) for l in open(R+'/src/card-game/why.txt',encoding='utf-8').read().splitlines() if l)
+for c in out['drug']:
+    for q in c['q']:
+        if q[0] in W: q[4]=W.pop(q[0]).replace('|','\n')
+assert not W,('why.txt มีรหัสที่ไม่พบ',list(W))
 import sys;sys.path.insert(0,R+'/src/card-game');import abil
 for k,v in out.items(): abil.add(v,k)
 dup=abil.check(out);assert not dup,'\n'.join(map(str,dup))
