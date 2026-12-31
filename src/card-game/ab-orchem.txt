@@ -1,0 +1,94 @@
+@o01
+Orb|ผสม sp³ sp² sp|1|b11 di1
+พัน|ดึง electron เข้าหา|1|dm3 wk2
+For|นับประจุให้ถูก|1|hi2 bk2 dm1
+สภา|ขั้วเหมือนละลายกัน|1|dr1 bk3
+กรด|โปรตอนเปลี่ยนมือ|1|dm3 nx5
+สูต|วาดเส้นหักให้อ่านออก|1|dr1 hi1
+พื้|C ต่อกันได้ไม่สิ้นสุด|1|da3
+@o02
+กฎก|เลขน้อยสุดมาก่อน|1|di1 dr1
+Ben|ortho meta para|2|dm3 dm3 dm3
+ชื่|ชื่อเล่นกับชื่อจริง|1|rd3
+หมู|ติดหมู่ฟังก์ชัน|1|b12 bk2
+การ|แยกสายโซ่กับวง|1|dr2
+@o03
+การ|ผ่าพันธะ homolysis|2|ak dm9
+Int|carbocation ชั่วพริบตา|1|vu1 nx5
+Nuc|ผู้ให้เข้าหาผู้รับ|2|dm7 dr1
+กลไ|ลูกศรโค้งนำทาง|2|dr2 nx5
+ประ|เพิ่ม ตัด แทนที่ จัดใหม่|2|dm4 bk4 he2
+@o04
+โคร|σ หมุนได้อิสระ|1|di2 dm1
+Con|staggered เสถียรกว่า|1|bk6
+ปฏิ|เผาไหม้สมบูรณ์|3|dm16 at1
+สมบ|ยิ่งยาวยิ่งเดือดสูง|1|dh1
+Iso|สูตรเดียวหลายหน้า|1|rd3 he2
+@o05
+โคร|π ล็อกไม่ให้หมุน|2|st dm1
+Cis|ข้างเดียวหรือตรงข้าม|1|dm3 bk3
+Ele|Markovnikov ชี้ทาง|2|dm8 nx5
+Oxi|ozone ผ่ากลาง|2|ak dm6 vu1
+@o06
+โคร|พันธะสามแท่งตรง|2|dm3 b13 bk2
+Hyd|Lindlar หยุดกลางทาง|2|dm5 wk5
+Add|enol กลายเป็น ketone|2|dm6 di1 hi1
+ควา|acetylide พุ่งเข้าใส่|2|dm9 bk2
+สมบ|แท่งตรงซ้อนกันแน่น|1|bk4 di1
+@o07
+Aro|สี่เอ็นบวกสอง|2|bk8 nx5
+การ|ให้เลขรอบวงแหวน|1|hi1 bk4
+พัน|เสถียรเกินคาด|2|bk11
+Ele|ยอมเสีย aromatic ชั่วคราว|3|dm14 vu1
+5 ป|ห้าอาวุธของ benzene|3|dm4 dm4 dm4 dm4 dm4
+ผลข|นำทางไป ortho para|1|nx10
+@o08
+เที|เดี่ยว คู่ สาม|2|dm2 dm4 dm6
+Iso|พลิกตัวหาท่าสบาย|1|bk3 dr1 dm1
+ปฏิ|radical เป็นลูกโซ่|2|dc3 dm3
+ปฏิ|เติมสองรอบ|2|dm6 dm6
+การ|ทางผ่านที่ไม่เสถียร|1|vu2
+ประ|เลือก reagent ให้ถูก|2|dr2 hi2
+การ|electron มากไปน้อย|2|rl dm3
+@o09
+Iso|ต่อเหมือนแต่วางต่าง|2|rd5 di1
+Chi|ซ้อนภาพกระจกไม่ได้|2|tt bk4
+Per|ฉายลงกระดาษแบน|1|hi1 dm3
+R,S|หมุนตามเข็มนาฬิกา|2|b12 dm5
+Opt|หักล้างกันพอดี|2|si dm2
+หลา|กลับแค่บางศูนย์|2|dm4 wk4 dr1
+@o10
+โคร|C–X มีขั้วพร้อมแตก|1|dm2 vu1
+SN2|เข้าหลังพลิกร่ม|2|dm12
+SN1|รอ carbocation เกิดก่อน|2|po3 dm3
+Eli|ดึง H ทิ้ง X|2|dm7 ak di1
+SN |ศึกชิงเส้นทาง|3|dc4 dm8
+Gri|Grignard จู่โจม carbonyl|2|dm10 b11
+@o11
+โคร|1° 2° 3°|1|dm1 dm2 dm3
+สมบ|จับมือด้วย H-bond|2|bk6 ha2
+กรด|phenoxide มี resonance|1|bk3 dm2 wk1
+Deh|เขย่าน้ำออก|2|ak dm5 dr1
+Sub|ขุ่นไวบอกชนิด|2|hi2 dm5
+Oxi|PCC หยุดที่ aldehyde|2|wk4 dm5
+Eth|เฉื่อยแต่ไวไฟ|1|bk2 po2
+@o12
+Car|C บวก O ลบ|1|vu1 dm3
+Nuc|hemiacetal สู่ acetal|2|dm4 dm4 bk3
+HCN|ต่อ C เพิ่มอีกตัว|2|dm6 bh1
+Ami|imine จาก 1° enamine จาก 2°|2|dm5 po2
+Oxi|กระจกเงินของ Tollens|2|th2 dm4
+α-H|enolate สร้างพันธะใหม่|3|rl b12 dm2
+@o13
+ตระ|ห้าพี่น้อง acyl|2|da3 dr1
+Res|dimer จับคู่แน่น|2|bk7 b11
+ควา|ปล่อยฟอง CO₂|1|dm2 ak bk2
+Nuc|เข้าแทนที่ผ่าน tetrahedral|2|dm8 bk3
+Aci|ว่องไวที่สุดในตระกูล|3|dm20
+Est|saponification ได้สบู่|2|ak bk4 dm4
+@o14
+ชนิ|นับ C ที่เกาะ N|1|da2 bk1
+สมบ|กลิ่นคาวฟุ้ง|1|wk3 po1
+ควา|lone pair พร้อมรับ H⁺|1|bk4 wk1
+ปฏิ|Hinsberg แยกสามชนิด|3|dm5 dm5 po3
+กรด|diazonium ระเบิดได้|3|px2 dm10

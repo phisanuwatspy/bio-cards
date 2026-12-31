@@ -1,0 +1,276 @@
+@a01
+Ana|โครงสร้างคู่หน้าที่|1|s bk1 dm2
+Bod|หกสิบเปอร์เซ็นต์คือน้ำ|1|p rg1;s he1
+Hom|รักษาสมดุลไว้|2|t he1 bk1;w he1
+Fee|วงจรป้อนกลับ|1|r bk1;s wk1
+Neg|ดึงกลับสู่ค่าปกติ|2|h he1 bk1;w bk1
+Pos|ยิ่งบีบยิ่งแรง|2|p gr1;s dm3
+@a02
+Com|ครบทุกออร์แกเนลล์|1|s hf1 bk1
+Mem|เลื่อนไหลเป็นของเหลว|1|p gd;h bk1
+Mem|ประตูและตัวรับบนเยื่อ|1|s dr1 bk1;d bk1
+Nuc|เก็บพิมพ์เขียวไว้|2|p gd;d dr2
+Rib|แปล mRNA เป็นโปรตีน|2|t b11;s he2
+Gol|แพ็กของส่งออก|2|s dr1 di1
+Per|จัดการ H₂O₂|1|s ak bk1
+Cyt|โครงค้ำทั้งเซลล์|2|s bh2;p rg1
+Mic|รางวิ่งของ kinesin|1|s di1 bk1
+ภาพ|เมืองจิ๋วทำงานพร้อมกัน|2|s ha1 bk3
+@a03
+Sim|ซึมไปตามความเข้มข้น|1|p pi
+Osm|น้ำไหลหาตัวละลาย|1|t hf1;s ak
+Ton|บวม เหี่ยว หรือพอดี|1|s vu1
+Tra|เปลี่ยนรูปพาข้าม|1|s dr1 hf1 dm1
+Act|ปั๊มสวนทางด้วย ATP|2|t dm2;d at1
+Kin|อิ่มตัวที่ Vmax|1|p gr1;w dm1
+Inh|แย่งที่บน transporter|1|s wk1 vu1
+ภาพ|เลือกให้ผ่านเฉพาะบางตัว|2|p gd im;s bk2
+@a04
+Com|ส่งข่าวใกล้ไกล|1|s dr1 wk1
+Rec|รู้จักเฉพาะคู่ของตน|1|p pi;s bk1
+Lig|เปิดในเสี้ยววินาที|1|s dm3
+GPC|เจ็ดรอบทะลุเยื่อ|2|s b11 dr1 dm2
+Gα |สวิตช์ s i q|2|s b11 wk2
+cAM|ขยายสัญญาณ|2|r b11
+Ca²|คลื่นแคลเซียม|2|s bf1;d dm2
+RTK|จับคู่แล้วเติมฟอสเฟต|2|s b12 bk1
+Gua|cGMP ผ่อนคลาย|1|s he2 wk2
+Nuc|เข้านิวเคลียสสั่งยีน|2|t bh1;d b12
+ภาพ|สัญญาณต่อเป็นทอด|2|s dr1;r dm1
+@a05
+Ner|คำนวณจุดสมดุล|1|s hi1 dm1
+Mul|หลาย ion ถ่วงกัน|1|s dm1 bk1 he1
+RMP|พักที่ลบเจ็ดสิบ|1|p gd;t bk1
+Don|โปรตีนติดค้างข้างใน|1|p th1
+Hyp|ใกล้หรือไกล threshold|1|s b11 wk1
+ภาพ|แบตเตอรีของเซลล์|2|s at1;t bk1
+@a06
+Pro|ทั้งหมดหรือไม่เลย|2|s dm7;d st
+AP:|พุ่งขึ้นแล้วดิ่งลง|2|s dm5 vu1
+Sti|แรงพอจึงยิง|1|r dm1;s hi1
+Mec|Na⁺ เข้า K⁺ ออก|1|s dm2;d bk2
+Ref|ยิงซ้ำยังไม่ได้|2|s st bk1
+Pro|กระโดดข้าม node|1|s di1 dm1
+Fib|ยิ่งใหญ่ยิ่งไว|1|s dr1 dm3
+Deg|Wallerian สลายปลาย|1|d dm4
+ภาพ|กระแสไม่มีถอยหลัง|2|t dm1;p pi
+@a07
+Syn|ช่องว่างที่เชื่อมกัน|1|s b11 bk1
+Tra|Ca²⁺ เข้า ถุงแตก|2|s dm5 dr1
+PSP|บวกลบรวมกันก่อนยิง|1|r wk1
+NMJ|สั่งกล้ามเนื้อหดตัว|1|s b12 dm1
+Dis|MG เหนื่อยเมื่อใช้ซ้ำ|1|s wk3;h dm1;d wk1
+ภาพ|ส่งต่อไม่ขาดสาย|2|p gr1;r he1
+@a08
+Ner|neuron กับเพื่อน glia|1|p rg1;d hf3
+Men|สามชั้นหุ้มสมอง|2|p gd ar1
+Lob|สี่กลีบสี่หน้าที่|2|s dm2 bk2 he2 dr1
+Bas|เลือกท่าที่จะทำ|1|s di1 wk1
+Die|สถานีถ่ายทอด|1|s dr1;d dr1
+Bra|คุมลมหายใจและชีพจร|2|p gd;t he1
+Cer|ปรับท่าให้พอดี|1|p gr1;s hi1
+Spi|ทางด่วนขึ้นลง|2|t bk1 dm1
+PNS|สายที่ออกจากแกนกลาง|1|s dm1 dr1;d dm1
+ภาพ|ศูนย์บัญชาการ|2|s bf1 bk2
+@a09
+Blo|เลือดสิบห้าเปอร์เซ็นต์|1|t he1;p gd rg1
+Art|วงแหวน Willis สำรองทาง|2|p gd;d ha3
+Ven|ไหลลง dural sinus|1|s ak he1
+Aut|คุมเลือดให้คงที่|2|p ar1;t he1
+BBB|กำแพงเลือดสมอง|2|p gd ar1 im
+CSF|เบาะน้ำกันกระแทก|1|h bk2;p rg1
+ภาพ|สมองขาดเลือดไม่ได้|2|s he4;w bk2
+@a10
+NT |สร้าง เก็บ หลั่ง เลิก|1|t dm1;d dr1
+ACh|ทั้งกระตุ้นทั้งชะลอ|1|s wk2 dm1 b11
+Cat|จาก tyrosine สู่ epinephrine|2|s b12;p gr1
+Ser|จาก tryptophan สู่อารมณ์|1|r he1;s wk1
+Ami|glutamate เร่ง GABA เบรก|2|s dm5 wk3
+ANS|สอง neuron ต่อกัน|1|s bk1 dr1
+ANS|ปลายทางใช้คนละสาร|2|s dm2 he2 dr1
+ANS|สู้หรือพัก|2|s bf1;d he4
+ANS|agonist กับ antagonist|2|s vu1 wk2 dm2
+ภาพ|ซิมพาเทติกตื่นตัว|2|s b13 wk1
+@a11
+Ref|ห้าสถานีในพริบตา|1|h dm2
+Mot|ทางออกสุดท้าย|1|s dm3 bk1
+Mus|spindle วัดความยาว|1|h dr1
+Str|เข่ากระตุก|1|h dm1 bk1
+Cli|เคาะแล้วแปลผล|1|s hi1 vu1
+Wit|ชักมือหนีของร้อน|1|p by;d dm2
+UMN|แข็งเกร็งหรืออ่อนปวกเปียก|2|s wk5;d wk2
+ภาพ|ไม่ต้องรอสมองสั่ง|2|h dm3
+@a12
+RAS|ปลุกให้ตื่นทั้งสมอง|1|s b11 di1
+EEG|อ่านคลื่นสมอง|1|s hi1 wk1
+Sle|หลับลึกซ่อมแซม|2|t hf2 he1
+Sle|นาฬิกา 24 ชั่วโมง|2|t he1 hf1;d bk1
+Epi|คลื่นชักลุกลาม|2|s dm8;h dm1
+ภาพ|จาก beta ลงสู่ delta|1|s wk1 bk1;t hf1
+@a13
+Cor|หกชั้นเรียงกัน|2|p gd;s bh2 bk1
+Spe|แผนที่ Brodmann|1|s hi1 bk2
+Lea|ยิ่งใช้ยิ่งแข็งแรง|2|r b11 bk1
+Lan|Broca พูด Wernicke เข้าใจ|2|s dr1 hi1 bk1
+Mem|ย้ายจากสั้นไปยาว|2|r dr1
+Amn|จำของใหม่ไม่ได้|1|w dr1
+@a14
+Lim|วงจรอารมณ์|1|r he1 bk1
+Hyp|ศูนย์คุม homeostasis|2|t hf1 bk1;p rg1
+Beh|แรงจูงใจและรางวัล|2|r dm2
+Lim|amygdala กับ hippocampus|2|s wk3;r hi1
+Emo|กลัวก่อนคิด|1|s wk2;h wk1
+@a15
+Pro|กรองสัญญาณก่อนถึงสมอง|1|p im;s hi1
+Att|ชนิด ตำแหน่ง แรง เวลา|1|s hi1 he1
+Pat|สาม neuron ถึง cortex|2|s dm1 dr2
+Rec|แปลงสิ่งเร้าเป็นไฟฟ้า|1|h at1
+Fin|Meissner กับ Merkel|1|s hi2 dm1
+Pro|รู้ตำแหน่งโดยไม่มอง|1|p gr1;s hi1 bk1
+Tem|ร้อนเย็นคนละเส้น|1|s dm1 wk1 bk1
+Pai|เจ็บไวและเจ็บหน่วง|2|h dm2;t dm1
+Neu|ปวดแม้ไม่มีแผล|2|t dm1;w dm3
+ภาพ|จากผิวหนังถึง homunculus|2|s hi2 dr1
+@a16
+Cor|ไขว้ที่ medulla|2|s dm7;p pi
+Bas|ทางตรงเร่ง ทางอ้อมเบรก|2|s b12 wk3
+BG |สั่นหรือสะบัด|1|h dm1;d wk2
+Cer|แก้ท่าระหว่างทาง|1|w hi1;s bk1
+ภาพ|วางแผน สั่ง ปรับ|2|s bf1;w bk1
+@a17
+Coc|แยกเสียงสูงต่ำ|1|s hi1;t dm1
+Con|ค้อน ทั่ง โกลน ขยายเสียง|2|s b13;h bk1
+Hea|นำเสียงหรือประสาทเสีย|1|s wk2;w wk1
+Ves|รู้การหมุนและเอียง|1|p by;s bk1
+VOR|ตานิ่งแม้หัวขยับ|2|p pi im;s b11
+ภาพ|ทั้งฟังทั้งทรงตัว|2|s bk3 hi1;t bk1
+@a18
+Olf|ทางลัดไม่ผ่าน thalamus|1|p im pi;s dm1
+Gus|ห้ารสบนลิ้น|1|s he1 dm1 hi1
+@a19
+Eye|รวมแสงให้ตกจอ|1|s dm1 hi1 b11
+Ret|สิบชั้นรับแสง|2|s bh1 hi1 dr1
+Aqu|ผลิตและระบายให้สมดุล|1|t bk1;d ak
+Pho|rod ในมืด cone เห็นสี|2|s hi1 dm3;d hi1
+Pat|ไขว้ที่ optic chiasm|1|s dm1 dr1 wk1
+Vis|หารอยโรคจากลานสายตา|1|s vu1 bk1
+Ref|ส่องข้างเดียวหดสองข้าง|1|s wk1;h dm1
+Eye|ต้อหินต้อกระจก|1|s vu1 dm1
+ภาพ|จากกระจกตาถึง occipital|2|p pi;s hi1 dm3
+@a20
+Ner|ไวแต่สั้น ช้าแต่นาน|2|s dm3;t he1
+ต่อ|เครือข่ายไร้ท่อ|1|s ha1
+ชนิ|peptide steroid amine|2|s dm2 he2 bk2 wk1
+เก็|เกาะโปรตีนไปในเลือด|1|p rg1;d he2
+การ|หยุดเมื่อพอ|2|t he1;h bk1
+กลไ|ผิวเซลล์หรือในนิวเคลียส|2|s b11 dr1;d b11
+ผลต|ออกฤทธิ์ไกลจากต้นทาง|2|p pi;t dm1;d dm3
+End|primary หรือ secondary|1|s hi1;w he1
+@a21
+Hyp|ท่อ portal สั่งตรง|2|s di1 dr1 bk1
+โคร|หน้าสร้าง หลังเก็บ|1|s bk1;d dr1
+Rel|ตัวเร่งและตัวห้าม|2|s b12 wk1;d wk1
+ACT|POMC ตัดได้หลายชิ้น|2|p ar1;d ha2
+TSH|เร่ง thyroid ทั้งต่อม|2|p gr1;s di1
+Gon|LH คู่ FSH|2|s bf1;t hf1
+GH |โตผ่าน IGF-1|2|t bh1 b11
+Pro|น้ำนมไหลเมื่อเบรกหลุด|1|t hf1;w hf1
+ADH|เก็บน้ำและบีบตัว|2|t bk1;r dm1
+@a22
+Fol|เก็บ colloid ไว้ใช้|1|p gd;d at1
+การ|จับ iodine ต่อ tyrosine|2|s dm3 bk1;p gr1
+TSH|ดึง iodine เข้าต่อม|1|s di1 he1
+การ|มีแค่ free ที่ออกฤทธิ์|1|p by;s dm1
+กลไ|T4 เปลี่ยนเป็น T3|2|p gr1;d b13
+การ|T3 T4 ย้อนไปห้าม TSH|1|h he1;s wk1
+ผลท|เร่ง metabolism ทั้งตัว|2|s bf1 at1
+Thy|Graves หรือ Hashimoto|2|h dm1 wk1;s dm2
+@a23
+โคร|เกลือ น้ำตาล เพศ|2|s bk2 he2 b11
+Cat|ฉุกเฉินใน 2 วินาที|2|s dm3 b12
+α/β|หดหรือคลายตามตัวรับ|2|s vu1 bk3
+Ste|เริ่มจาก cholesterol|2|t b11;s bk1
+Cor|ฮอร์โมนรับมือความเครียด|2|p ar1;w he1
+Ald|RAAS ดึง Na⁺ กลับ|2|w bk3;s bk2
+And|ขาด 21-hydroxylase|2|p gr1;h b11
+@a24
+Isl|β α δ อยู่เกาะเดียวกัน|1|s he2 bk1 dm1
+Blo|คุมเจ็ดสิบถึงร้อย|1|t he1;h he1
+การ|ปิด K-ATP แล้วหลั่ง|1|s he2;d he2
+Inc|GLP-1 ช่วยหลังมื้ออาหาร|2|s di1 he3
+Ins|เก็บทุกอย่างเข้าคลัง|2|s ha2 bk2
+Glu|ปล่อย glucose ยามอด|2|s at1 dm1;w at1
+Hyp|หวานเกินหรือต่ำเกิน|1|s dm3;d vu1
+@a25
+Cal|กล้ามเนื้อและกระดูก|1|s bk2 b11
+Bon|PTH สลายเอา Ca²⁺|2|s dm3 bk3
+Cal|vitamin D ที่ตื่นแล้ว|2|t bk1;s b11
+Cal|ลด Ca²⁺ ในเลือด|1|s wk2;d bk2
+Pin|melatonin ยามมืด|1|t hf1;s wk1
+EPO|ไตสั่งสร้างเม็ดเลือด|2|s bh1 bk2;d bh1
+Eic|จาก arachidonic acid|2|s dm2 wk2;h dm1
+@a26
+หน้|ค้ำจุนและปกป้อง|2|p gd;s bh1 bk1
+Bon|osteoblast สร้าง osteoclast สลาย|2|t bk1 dm1;d bk1
+Ost|วงซ้อนรอบ Haversian|2|p gd th1;s bk1
+ชนิ|ยาว สั้น แบน|1|p gd;s bh1
+Int|สร้างจากเยื่อหรือกระดูกอ่อน|2|t bh1;s bk2
+การ|callus ประสานรอยหัก|2|d rv
+Rem|แข็งแรงตามแรงที่ลง|2|h b11;p rg1
+@a27
+Car|ลื่นและยืดหยุ่น|1|p by;d bk1
+Mob|นิ่ง ขยับน้อย ขยับมาก|1|s bk2 di1
+Fib|เย็บติดไม่ขยับ|2|p gd th1;d bk2
+Car|หมอนรองกันกระแทก|2|p gd;h bk1;s bk2
+โคร|น้ำไขข้อหล่อลื่น|1|p rg1 im
+Syn|หมุนได้หกแบบ|2|s dm1 bk1 he1 dr1
+ข้อ|สึกไปตามอายุ|1|p th1;h wk1
+@a28
+3 ช|ลาย เรียบ หัวใจ|2|s b12 bk2;p rg1
+Ana|actin เลื่อนบน myosin|2|p gr1;s b11
+Tri|T-tubule ส่งถึง SR|1|s b11 dm1
+Exc|Ca²⁺ จับ troponin C|2|s b13 dm1
+Twi|กระตุกรวมเป็น tetanus|2|p gr1;r b11
+พลั|วิ่งทนหรือวิ่งเร็ว|2|s at1 b11
+ยาแ|dantrolene หยุดความร้อน|2|s wk3 hf2
+Smo|calmodulin หดช้าแต่นาน|2|t wk1;p th1
+Car|intercalated disc เต้นพร้อมกัน|3|s bf1;p au1
+@a29
+องค|ขนส่งทั่วร่างกาย|1|s hf1 dr1
+Pla|albumin อุ้มน้ำไว้|1|h bk1;s he1
+Hem|กำเนิดจาก stem cell|3|s dr2;t bh1
+RBC|แบก O₂ สี่โมเลกุล|2|s at1 hf2
+Blo|O ให้ได้ทุกคน|2|s ha3;d hf2
+Whi|neutrophil ถึงก่อนใคร|2|s dm5;t dm1
+Imm|จำผู้บุกรุกได้|3|w dm4;t dm2
+Vas|เกล็ดเลือดอุดรอยรั่ว|2|p gd;h hf1
+Coa|thrombin สร้างใย fibrin|3|p gd;t bk2
+Fib|plasmin ละลายลิ่ม|2|s ak dm3 he1
+@a30
+Tis|เกราะชั้นแรกของร่างกาย|2|p gd rg1;s bk1
+@a31
+Hea|SA node นำจังหวะ|3|p au1;t he1
+@a32
+Car|SV คูณ HR|3|s bf1 he4
+@a33
+Blo|CO คูณ TPR|2|s bk4 b11
+@a34
+Lun|กะบังลมดึงลมเข้า|2|t hf1 he1
+@a35
+Gas|แลก O₂ กับ CO₂|2|s at1 he2
+@a36
+GI |บีบไล่เป็นลูกคลื่น|2|t dm1;s dr1
+@a37
+Dig|ย่อยให้เล็กก่อนดูดซึม|2|s dm3 he3
+@a38
+Liv|ล้างพิษและสร้างน้ำดี|3|p ar1;t he2
+@a39
+Kid|กรองวันละ 180 ลิตร|2|t dm1 bk1;p rg1
+@a40
+Ren|ดูดกลับเกือบทั้งหมด|2|t he1 hf1;s bk1
+@a41
+Aci|ปอดเร็ว ไตช้า|2|h bk1;t he1;s wk2
+@a42
+Mal|spermatogenesis ไม่เคยหยุด|2|p gr1;t dm1
+@a43
+Fem|LH surge กลางรอบ|3|s b12 ha3;t hf1

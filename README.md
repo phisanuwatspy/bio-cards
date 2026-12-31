@@ -237,3 +237,18 @@ A&P · Biochem & Genetics · Micro & Immuno · Pharmacology · Pharmacognosy · 
 - ข้อมูลใช้สอบ: `drug-map/exam-1.json` (ไทย มาจาก DRUG CITY) · `drug-map/exam-en-1.json` (อังกฤษ)
 - เสียงเก็บไว้ในเครื่องเมื่อเคยฟังแล้ว · แก้ไฟล์เสียงต้องเปลี่ยนชื่อไฟล์
 - เสียงไทย: PyThaiTTS (Paradee, Apache-2.0) · เสียงอังกฤษ: Kokoro v1.0 (af_heart, Apache-2.0)
+
+## ศึกการ์ดเภสัช
+
+เปิดใช้งาน: https://phisanuwatspy.github.io/bio-cards/card-game/
+
+เกมจัดสำรับสู้บอส 730 การ์ด (ยา 320, A&P 233, Orchem 80, Biochem 97) ตอบคำถามบนการ์ดถูกจึงออกฤทธิ์ ยาและ A&P เป็นตัวละคร ส่วน Orchem และ Biochem เป็นเวท ทุกใบมีความสามารถไม่ซ้ำกัน คำถาม 6,229 ข้อจากคลังเดิมของทุกวิชา
+
+- โหมดดวลกับบอต: บอตใช้โค้ดกติกาชุดเดียวกับเราผ่าน `flip()` ใน `game.js` ปรับความเก่งที่ `BOTS` (acc ตอบถูก, sm เลือกใบดี, lz หยุดก่อน ATP หมด)
+- โหมดสู้กับเพื่อน (`RUN.pv`): เครื่องเดียวกันสลับฝั่งด้วย `swapR()` ส่วนคนละเครื่องใช้ capability `room` ของ claude.ai ส่งสถานะผ่าน presence ส่วนบน GitHub Pages ใช้ `relay()` ที่หน้าตาเหมือนกัน ส่งข้อมูลเข้ารหัสผ่านตัวกลาง MQTT สาธารณะ (`HUBS`) ด้วยลิงก์ `?room=รหัส` ทดสอบสองเครื่องจำลองที่ `/src/card-game/duo.html` แล้ว `await duo(3,.7)`
+- หน้าเกม: `card-game/` (`game.js`, `style.css`, `art.js` ตัวละครประจำบท, `bodies.js` ศัตรู)
+- ข้อมูลการ์ด `card-game/*.json` สร้างอัตโนมัติ ห้ามแก้ตรง ๆ: `python3 src/card-game/build.py` (รันใหม่เมื่อแก้คลังข้อสอบ)
+- ความสามารถรายใบ: แก้ที่ `src/card-game/ab-{drug,ap,orchem,biochem}.txt` (ชื่อการ์ด|ชื่อความสามารถ|ATP|โค้ด) แล้วรัน `build.py` ซึ่งจะหยุดถ้าความสามารถซ้ำ ความหมายโค้ดอยู่ที่ `T` ใน `game.js` ส่วนงบพลังอยู่ที่ `src/card-game/abil.py`
+- ทดสอบความสามารถครบทุกใบ: วาง `src/card-game/test.js` ในคอนโซล แล้ว `await cardTest()`
+- บอตเล่นเองเพื่อหาบั๊กและดูความยาก: วาง `src/card-game/bot.js` ในคอนโซล แล้ว `await bot(6,.75,3)` หรือดวล `await bot(6,.75,'d2')`
+- ความคืบหน้า: localStorage `card-game-1` และบน claude.ai เก็บใน db ส่วนตัวของผู้เล่นด้วย

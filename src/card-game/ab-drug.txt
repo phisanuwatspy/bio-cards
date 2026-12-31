@@ -1,0 +1,338 @@
+# ชื่อการ์ด (ขึ้นต้น)|ชื่อความสามารถ|ATP|โค้ด     ลำดับเดียวกับ drug.json
+# จังหวะ: s ลงสนาม  t จบเทิร์น  d ล้ม  r ตอบถูก  w ตอบผิด  h ถูกตี  p ติดตัว   ผล: ดู EFF ใน abil.py
+@d01
+Para|ลดไข้ในสมอง|1|s wk3;t he1
+Ibup|ปิด COX ชั่วคราว|1|s wk4
+Keto|ดับปวดรอบทิศ|2|s dm3 wk3
+Napr|กดยาวข้ามวัน|2|t wk2
+Dicl|เอนไปทาง COX-2|2|s dm5;w bk2
+Indo|ปิดท่อ PDA|3|s dm6 wk5
+Piro|ครึ่งชีวิต 50 ชั่วโมง|3|t wk2 dm1
+Melo|เลือก COX-2 ที่ขนาดต่ำ|2|s wk3;p rg1
+Cele|ลอดช่อง Val-523|2|p pi;s wk4
+Etor|กุญแจ methylsulfone|2|p pi;s dm4 wk2
+Tram|สองทางระงับปวด|2|s wk2;r he1
+Morp|กุญแจ μ เต็มแรง|3|s wk6 he4
+Pred|ปิดสวิตช์ NF-κB|2|p ar1;s wk2
+Colc|ขวางทาง neutrophil|1|h wk2
+Allo|ปลอมเป็น hypoxanthine|2|t bk2
+Febu|อุดช่อง xanthine oxidase|2|t bk1;s ak
+Meth|ปล่อย adenosine สงบศึก|2|t po1 he1
+Hydr|ทำ lysosome ให้เป็นด่าง|2|p rg1;t wk1
+Sulf|รอแบคทีเรียตัดพันธะ azo|2|d dm6 he4
+Lefl|อด pyrimidine|2|s vu1;t po1
+@d02
+Amox|เจาะกำแพง PBP|1|s dm4
+Peni|นักล่า Gram บวก|1|s dm2;p pi
+Amox|โล่กัน β-lactamase|2|s ak dm5;p by
+Clox|เกราะ isoxazolyl|2|p gd by
+Ceft|ทะลุถึงน้ำไขสันหลัง|2|s dm6;p pi
+Cefe|พุ่งผ่าน porin|2|s dm4 dr1
+Ceph|รุ่นแรกมือไว|1|s dm3;d dm2
+Mero|กวาดเชื้อดื้อยา|3|s ak dm10
+Azit|สะสมในเนื้อเยื่อ|2|t dm2
+Clar|อุดอุโมงค์โปรตีน|2|s vu1 dm3
+Cipr|ตรึง DNA gyrase|2|s po3
+Levo|มือปราบปอดบวม|3|s po3 dm5
+Metr|จู่โจมในที่ไร้ออกซิเจน|2|s ex10
+Doxy|กัน tRNA เข้าที่|2|s wk3 po2
+Gent|อ่านรหัสผิดเพี้ยน|3|s dm6 po2
+Clin|หยุดโรงงานสารพิษ|2|s wk4 dm3
+TMP|ปิด folate สองชั้น|2|s dm4 vu1
+Fluc|รื้อ ergosterol|1|s po2
+Osel|ขังไวรัสไว้ที่ผิวเซลล์|2|s st
+Ison|ปลุกด้วย KatG|2|h po2
+@d03
+Fluo|ค้างนานหลายสัปดาห์|2|t he2
+Sert|เติม serotonin ให้ทีม|2|s ha2;t he1
+Paro|ปิด SERT แรงสุด|2|s he7
+Esci|S-enantiomer ตัวจริง|1|r he1
+Fluv|แตะ sigma-1|2|s he3 dr1
+Bupr|จุดไฟ dopamine|2|s bf1
+Mirt|หลับสบาย เจริญอาหาร|2|s bh3
+Olan|สงบทั้ง D₂ และ 5-HT₂A|3|s wk4;t wk1
+Arip|ปรับ dopamine ให้พอดี|2|s wk2 b12
+Halo|ล็อก D₂|2|s wk5
+Risp|คุมสองตัวรับ|2|s wk3 dm4
+Quet|จับหลวม หลุดไว|2|s wk2;d dr2
+Lith|เส้นบางระหว่างยากับพิษ|2|p rg2;h dm1
+Valp|เสริม GABA ให้นิ่ง|2|t wk1;s bk3
+Lora|เปิด Cl⁻ บ่อยขึ้น|3|s st dm2
+Alpr|คลายกังวลฉับพลัน|1|s wk2 bk2
+Venl|เพิ่มขนาด ได้ NE|2|p gr1
+Dulo|เบรกความปวดขาลง|2|h bk2
+Amit|ปิดประตูเก็บกลับสองบาน|3|s he4 wk2;r he1
+Nalt|ตัดความสุขจากเหล้า|2|s si
+@d04
+Metf|เบรกตับสร้างน้ำตาล|1|t he1
+Empa|ทิ้งกลูโคสทางปัสสาวะ|2|t he1 dm1
+Cana|ปิด SGLT2 แถม SGLT1|2|s dm4;t dm1
+Dapa|ปกป้องไตและหัวใจ|2|p ar1
+Sita|ยื้ออายุ GLP-1|2|r bk1
+Vild|หลุดจาก DPP-4 ช้า|2|t bk1 he1
+Piog|เรียก PPAR-γ|2|s bh2 bk3
+Levo|เร่งเครื่องทั้งร่างกาย|3|s bf1 dr1
+Meth|หยุดโรงงาน TPO|2|s wk3 ak
+Carb|แปลงร่างเป็น methimazole|1|d wk4
+Regu|เปิดประตู GLUT4|1|s at1
+Glar|ตะกอนใต้ผิวหนัง|2|t he1;p rg1
+Aspa|ออกตัวเร็วกว่าใคร|1|s dr1
+Alen|เคลือบกระดูก|2|s bk5;p th1
+Teri|กระตุ้นเป็นจังหวะ|2|t bh1
+Cina|หลอกเซนเซอร์แคลเซียม|2|s wk3 dr1
+Octr|ปิดก๊อกฮอร์โมน|3|s st wk2
+Cabe|เบรก prolactin ยาวนาน|2|s wk2;t wk1
+Glic|บีบ β-cell|2|s at1 dm2
+Glim|ปิด K-ATP วันละครั้ง|2|s at1 bk2
+@d05
+Salb|เปิดหลอดลมทันใจ|1|s hf5
+Terb|คลายสองที่ หลอดลมและมดลูก|1|s hf3 bk2
+Salm|หางยาวยึดเยื่อหุ้ม|2|t hf3
+Form|เร็วแบบ SABA นานแบบ LABA|2|s hf4;t hf1
+Ipra|กั้น vagus ที่หลอดลม|1|s bk3 he1
+Tiot|เกาะ M₃ ทั้งวัน|2|t bk1 hf1
+Bude|ปิดยีนอักเสบในปอด|2|p ar1;s hf2
+Flut|ซึมลึกอยู่นาน|2|p ar1 rg1
+Becl|esterase ปลดล็อกในปอด|2|d ha4
+Pred|กดอักเสบทั้งร่างกาย|3|p ar1;s wk4
+Meth|กู้หอบรุนแรงทางหลอดเลือด|3|s wk5 hf4
+Bude|SMART ทั้งคุมทั้งแก้|3|s hf5;p ar1
+Mont|ปิด CysLT1 ก่อนนอน|2|h he2
+Zafi|กัน leukotriene แบบมีเงื่อนไข|2|h he1 bk1;s hf2
+Theo|หน้าต่างรักษาแคบ|2|s b13;h dm2
+Code|รอ CYP2D6 แปลง|1|d he4
+Dext|กดไอไม่พึ่ง opioid|1|s wk2 hi1
+Ambr|ปลุก surfactant|1|s hf2 dr1
+Carb|ปรับเสมหะให้ไหล|1|s ak hf2
+Epin|แก้แพ้รุนแรงใน 1 เข็ม|3|s ha4 bk4
+@d06
+Aspi|ล็อกเกล็ดเลือดถาวร|1|s wk1;p pi
+Ator|ตัดสายพาน cholesterol|2|t bk1;p rg1
+Furo|เทน้ำออกที่ loop|2|s ak dm6
+Hydr|ขับ Na⁺ ที่ปลายท่อ|1|s ak dm2
+Chlo|ขับยาวข้ามวัน|2|s ak;t dm1 bk1
+Spir|เก็บ K⁺ ไว้กับตัว|2|s bk4;p rg1
+Enal|ปิดทาง angiotensin II|2|s wk3;t bk1
+Lisi|ไม่ง้อตับ|1|s wk2 ak
+Rami|ซึมถึง ACE ในเนื้อเยื่อ|2|s wk4 bk3
+Losa|ปิด AT₁ ไม่ทำให้ไอ|2|h bk1 he1
+Vals|เลือกเฉพาะ AT₁|2|s wk3;h bk1
+Telm|ARB ที่ยืนระยะที่สุด|2|t wk1 bk1
+Aten|คุมชีพจรด้วย β₁|1|p gd;s wk1
+Meto|ชะลอหัวใจให้พัก|2|p gd;s wk4
+Biso|เลือก β₁ แม่นสุด|2|p gd rg1;s wk2
+Carv|ปิดทั้ง β และ α₁|3|p gd;t wk2
+Amlo|คลายหลอดเลือดช้า ๆ|2|t wk1 he1
+Nife|ขยายหลอดเลือดแดงฉับพลัน|2|s wk6
+Dilt|ครึ่งหัวใจ ครึ่งหลอดเลือด|2|s wk3 bk4
+Vera|ชะลอ AV node|3|s st bk2
+@d07
+Omep|ปิดปั๊มกรดถาวร|2|p by;t bk1
+Esom|แฝด S ที่อยู่นานกว่า|2|p by;t he1
+Pant|ไม่ยุ่งกับ CYP|2|p by im;s bk3
+Rabe|กระตุ้นไวที่สุด|2|p by;s dr1
+Famo|แย่งที่นั่ง H₂|1|s bk4
+Alum|สะเทินกรดแบบอืด ๆ|1|p gd;s bk2
+Magn|สะเทินกรดแล้วระบายต่อ|1|s bk2 dm2
+Sucr|แปะแผลเหมือนปูน|2|p gd th1
+Miso|คืนเกราะ prostaglandin|2|s bk5 hf3
+Meto|ดันอาหารลงหยุดอาเจียน|1|s dr1 he1
+Domp|ทำงานนอกสมอง|1|p im;s dr1
+Eryt|ปลุก motilin|1|s dr1 dm1
+Onda|ปิดสวิตช์คลื่นไส้|2|p rg1;w he3
+Lope|เบรกลำไส้ P-gp กันสมอง|1|p gd im
+Race|ถนอม enkephalin|1|h he1
+Bisa|ปลุก myenteric plexus|1|s dm3 di1
+Senn|แบคทีเรียช่วยปลุกฤทธิ์|1|d dm5
+Lact|ดักแอมโมเนียด้วยกรด|2|s po2;t he1
+Macr|พอลิเมอร์อุ้มน้ำ|1|p rg1;s dm1
+Mesa|ดูแลผิวลำไส้เฉพาะที่|2|t ha1
+@d08
+Ethi|ethinyl ทนตับ|1|p gd rg1
+Levo|รุ่นสองแรงแอนโดรเจน|1|p gr1;s b11 bk1
+Nore|ทำเยื่อบุให้บาง|1|s wk1 bk2
+Medr|เข็มเดียวสามเดือน|3|p gr1;t bk2
+Dros|ลูกหลาน spironolactone|2|s ak bk4
+Comb|ป้อนกลับสองชั้น|2|s si bk1
+Levo|เลื่อน LH surge|2|s st hi1
+Ulip|เลื่อนไข่ได้ถึงวันที่ห้า|3|s st bk3 hi1
+Clom|หลอกสมองว่า estrogen หมด|2|s dr2
+Letr|ตัดสาย aromatase|2|s wk3 b11
+hCG|จุดระเบิดการตกไข่|2|s b13
+Foll|เลี้ยง follicle ทั้งฝูง|3|s bh2 bf1
+Test|พลังแอนโดรเจน|3|s bf1;p gr1
+Fina|หด DHT ที่ต่อมลูกหมาก|1|t wk1
+Duta|ปิด 5α-reductase ทั้งคู่|2|t wk1;s wk3
+Desm|แทรก aquaporin-2|1|s he3 bk1
+Oxyt|บีบเป็นจังหวะ|2|r dm1
+Ergo|บีบเกร็งไม่ปล่อย|2|s dm4;p th1
+Carb|PGF₂α บีบสุดแรง|2|s dm7
+Brom|ปิดน้ำนมจาก pituitary|1|s wk2 he1
+@d09
+Hydr|cortisol ตัวจริง|1|s bk2 he2
+Pred|แรงสี่เท่า|2|p ar1;s he2
+Pred|ตับปลุกให้ตื่น|1|d bk5
+Meth|กดอักเสบ เกลือไม่คั่ง|2|p ar1;s dm3
+Dexa|แรงยาวไม่คั่งเกลือ|3|p ar2
+Beta|เร่งปอดทารก|2|s hf6 dr1
+Defl|เบากว่าเรื่องน้ำหนัก|2|p ar1;d dr1
+Hydr|ทาบาง ๆ ปลอดภัย|1|t hf1
+Beta|ทาแรงผื่นยอมแพ้|2|s dm3 wk2;t hf1
+Clob|แรงที่สุดในตู้ยา|3|s dm8 wk4
+Tria|คลังยาในข้อ|2|t hf2;p rg1
+Flud|เลียนแบบ aldosterone|2|s bk6 he1
+Spir|steroid ที่ต้าน steroid|2|s ak wk3 bk2
+Bude|ผ่านตับแล้วหายตัว|2|p by;s hf3
+Flut|จับ receptor แน่น|2|p ar1 pi
+Becl|17-BMP ตัวจริงในปอด|1|d hf6
+Cicl|ไม่ออกฤทธิ์ในปาก|2|p im;d ha3
+Mome|วันละครั้งพอ|2|t hf1 bk1;s wk1
+Mife|ปิดสองตัวรับ|3|s si wk4
+Mito|ทำลายเปลือกต่อมหมวกไต|3|t po2
+@d10
+Done|ยื้อ ACh ให้ความจำ|2|s hi2;t bk1
+Mema|อุด NMDA ที่เปิดค้าง|2|p ar1;s hi1
+Levo|ขึ้นรถ LAT1 เข้าสมอง|2|s at1 b12
+Pram|กระตุ้น D₂ เอง|2|p gr1;s dr1
+Sele|กันบ้าน dopamine|1|p gr1;s bk1
+Enta|เพื่อนคู่ใจ levodopa|1|s b11 dr1
+Suma|หดหลอดเลือดหยุดไมเกรน|2|s wk5 he1
+Prop|เข้าสมองคุมสั่น|2|p gd;s wk3
+Amit|ขนาดต่ำลดปวดประสาท|2|t wk1;r bk1
+Gaba|อุด α₂δ ปลายประสาท|1|s wk3
+Preg|อุด α₂δ แรงกว่า|2|s wk5;t wk1
+Dulo|เสริมด่านยับยั้งความปวด|2|h wk1 bk1
+Carb|ตรึง Na⁺ channel|2|p gr1;s wk2
+Oxca|รูปคีโตยาตีกันน้อย|2|p im;s wk4
+Phen|อิ่มตัวแล้วพุ่ง|3|p gr2
+Lamo|เพิ่มขนาดทีละนิด|1|p gr1 rg1
+Valp|กันชักหลายทาง|3|s wk3 bk3;t wk1
+Topi|หลายกลไกในเม็ดเดียว|2|s wk2 dm2 dr1
+Leve|จับ SV2A บนถุง|2|s wk5;p im
+Briv|SV2A แรงกว่าหลายเท่า|2|s wk5 dr1
+@d11
+Timo|ลดการสร้างน้ำตา aqueous|1|s wk2;t bk1
+Lata|เปิดทาง uveoscleral|2|t dm1 hf1
+Trav|FP agonist เต็มที่|2|s dm3;t dm1
+Bima|เปิดสองทางระบาย|2|s ak dm2;t dm1
+Dorz|ลด bicarbonate ในตา|1|s wk2 dm1
+Brin|หยอดแล้วแสบน้อยกว่า|1|s wk2 hf1
+Acet|ปิด carbonic anhydrase ทั้งตัว|2|s wk4 ak
+Brim|ลดสร้าง เพิ่มระบาย|2|s wk3 dm2
+Apra|ไม่ข้าม BBB|1|p im;s wk2
+Pilo|หดม่านตาเปิดมุม|2|s vu1;p pi
+Mann|ดึงน้ำออกจากสมอง|3|s ak dm9
+Trop|เปิดม่านตาแป๊บเดียว|1|s hi2
+Cycl|พักการเพ่ง|2|s hi2 wk2
+Phen|ดึง dilator ให้กว้าง|1|s hi1 dm2
+Atro|ขยายยาวเป็นสัปดาห์|2|s hi1;t wk1
+Tobr|หยอดฆ่าเชื้อ Gram ลบ|1|s dm3 po1
+Fluo|กวาด Pseudomonas|2|s dm5 po1
+Eryt|ป้ายตาเด็กแรกเกิด|1|p by
+Pred|ซึมผ่านกระจกตา|2|s hf5 wk2
+Keto|ลดบวมหลังผ่าต้อ|1|s wk1 hf2
+@d12
+Epin|ปั๊มหัวใจให้กลับมา|3|s rv bf1
+Nore|พยุงความดันตัวแรก|2|s bk7
+Dopa|เปลี่ยนบทตามขนาด|2|p gr1;s bk2
+Vaso|หดหลอดเลือดผ่าน V₁|2|s bk5 dm2
+Atro|เร่งหัวใจที่เต้นช้า|2|s dr1 at1
+Aden|หยุดหัวใจหนึ่งจังหวะ|2|s st;d dm2
+Amio|ปิดหลายช่องอยู่นานมาก|3|t wk2;p rg1
+Lido|ชาและคุมจังหวะ|2|s wk3 vu1
+Magn|กันชักครรภ์เป็นพิษ|2|s bk4 wk4
+Nalo|เตะ opioid หลุดจาก μ|2|s si dm2
+Flum|ปลุกจาก benzodiazepine|2|s si dr1
+N-ac|เติม glutathione จับ NAPQI|2|s he5;p ar1
+Fome|กันเมทานอลกลายเป็นพิษ|2|p by;s bk2
+Etha|แย่งที่ ADH|1|s bk3;w he1
+Dext|น้ำตาลเข้าเส้น|2|s at2
+Insu|ไล่ K⁺ เข้าเซลล์|2|s dm3 at1
+Salb|β₂ ดัน K⁺ เข้าเซลล์|1|s hf2 dm2
+Calc|ยกกำแพง threshold|1|s bk5
+Sodi|สะเทินกรดในเลือด|2|s ak bk5
+Hydr|ทดแทน cortisol ยามวิกฤต|3|s he6 bk6
+@d13
+Tams|คลายคอกระเพาะปัสสาวะ|1|s dm2 dr1
+Tams|ส่งนิ่วออกจากท่อไต|2|s dm3 ak dr1
+Silo|เลือก α₁A 160 เท่า|2|p pi;s dm5
+Alfu|สะสมในต่อมลูกหมาก|2|p gr1;s dm2
+Doxa|ลดทั้งความดันและ BPH|2|s wk4 dm2 hf1
+Tera|เริ่มขนาดต่ำก่อนนอน|1|s wk1;p gr1
+Fina|หดต่อมช้าแต่ชัวร์|2|t dm1 wk1
+Duta|DHT หายเกินเก้าสิบ|3|t dm2 wk1
+Sild|ยืดอายุ cGMP|2|s b14
+Tada|ออกฤทธิ์สุดสัปดาห์|2|t b11
+Oxyb|สยบบีบตัวกะทันหัน|1|s wk3;h dm1
+Soli|เลือก M₃ วันละครั้ง|2|s wk2;h bk1
+Tolt|ชอบกระเพาะมากกว่าปาก|1|s wk2 bk1 hf1
+Feso|ไม่ขึ้นกับ CYP2D6|2|p im;d wk5
+Mira|เพิ่มความจุด้วย β₃|2|s bh1 dr1
+Vibe|β₃ ไร้เงื่อนไข|2|p im;s bh2
+Desm|นอนยาวไม่ลุกฉี่|1|s bk2;d he2
+Alpr|cAMP สูงเปิดหลอดเลือด|2|s b12 he3
+Pota|กันผลึกนิ่วโต|1|t bk1
+NAC|ตัด disulfide ของมูก|2|s ak po2
+@d14
+Vita|มองเห็นในที่มืด|1|s hi1 bk1
+Vita|ปลุกสองครั้งที่ตับและไต|2|p gr1;s bk3
+Vita|หยุดอนุมูลในเยื่อหุ้ม|1|h bk1
+Vita|เติม γ-carboxyl ให้แข็งตัว|1|s bk3 hf1
+Vita|TPP จุดเตาพลังงาน|1|s at1;d at1
+Vita|PLP ย้ายหมู่ amino|1|r dm1;s he1
+Vita|หมุนเวียน folate|2|s dr1;t hf1
+Foli|THF ส่ง one-carbon|1|s b11 he1
+Vita|สาน collagen|1|s hf3;w bk1
+Calc|กินพร้อมอาหาร|1|p gd;d bk3
+Calc|ไม่ต้องพึ่งกรด|1|p gd;s bk1
+Magn|เติม Mg²⁺|1|s bk1 wk1
+Pota|เติม K⁺ อย่างใจเย็น|1|s he2;h he1
+Ferr|เข้าทาง DMT1|1|s b12
+Ferr|เหล็กเข้มกว่า|2|s b13 bk1
+Iron|เหล็กในเสื้อคลุม|1|p by rg1
+Zinc|ช่วยเอนไซม์สามร้อยชนิด|1|r bk1;s he1
+Omeg|ลด triglyceride|1|t he1;d he1
+Prob|แย่งที่เกาะเชื้อร้าย|2|p gd;t po1
+CoQ1|ส่งต่อ electron|2|t at1
+@d15
+Hydr|อ่อนโยนกับผิวหน้า|1|s hf4
+Tria|ฉีดแผลเป็นนูน|2|s hf3 wk3
+Beta|แรงคุมสะเก็ด|2|s wk3 dm2;p rg1
+Clob|ไม่เกินสองสัปดาห์|2|s dm9;h dm2
+Mome|ทาครั้งเดียวต่อวัน|2|s wk2;t hf1
+Tacr|ปิด calcineurin|2|t wk1;p im
+Pime|จับ macrophilin-12|2|h wk1 he1
+Calc|สั่ง keratinocyte ให้ช้าลง|2|s wk3;p ar1
+Calc|คู่หูสะเก็ดเงิน|3|s wk3 hf3;p ar1
+Taza|เลือก RAR-β และ γ|2|t dm1;d dm3
+Adap|เปิดรูขุมขน|1|s ak dm1
+Tret|ผลัดเซลล์ผิวรุ่นแรก|2|p gr1;h dm1
+Benz|ระเบิด ROS|2|s dm4;h dm1
+Clin|หยุดสิว 50S|1|s wk1 dm2
+Eryt|จับคู่กันดื้อยา|1|s dm2;r dm1
+Metr|สยบแก้มแดง|1|s wk2;d hf2
+Iver|อัมพาตไร Demodex|3|s st po2
+Perm|เปิด Na⁺ ค้างจนหิดล้ม|2|s po2 dm3
+Keto|เยื่อหุ้มรั่ว|2|s vu1 po1
+Terb|squalene ท่วมเซลล์|2|s po2;p pz1
+@d16
+Cycl|ตับปลุก mustard|3|s po4 dm3
+Ifos|คู่ขากับ mesna|3|s po4;p by
+Cisp|เชื่อมขวาง guanine|3|s dm9;h dm1
+Carb|เบาไตกว่าแต่แรงเท่า|3|s dm7 bk3
+Oxal|DACH หลบการซ่อม|3|s dm6 vu1
+Doxo|แทรกกลางเบส|3|p pz2
+Epir|แฝดเบาหัวใจ|2|p pz1;s dm2
+Daun|ปราบ leukemia เฉียบพลัน|3|p pz1;s ex12
+Pacl|ตรึง microtubule ไม่ให้สลาย|3|s st vu1
+Doce|taxane แรงจับสองเท่า|3|s vu2 dm4
+Vinc|ห้ามประกอบ spindle|2|s wk2 po2
+Vinb|กดไขกระดูกมากกว่า|2|s dm4 po2
+Etop|ค้าง topoisomerase II|2|t po1;s dm2
+Irin|SN-38 ดัก topo I|3|t po1;d dm8
+5-FU|ล็อก thymidylate synthase|2|s po2 vu1
+Cape|แปลงร่างสามขั้น|2|p gr1;t po1
+Gemc|ซ่อนเบสปลอมใน DNA|2|d po5
+Meth|ปิด DHFR เต็มขนาด|3|s mx2 po3
+Imat|ยึดช่อง ATP ของ BCR-ABL|3|s si po3
+Tras|จับ HER2 เรียกภูมิ|3|p gd;t dm3

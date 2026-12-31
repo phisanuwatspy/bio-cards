@@ -1,0 +1,34 @@
+// คอนโซลของหน้าเกม (localhost): ใช้ความสามารถทุกใบจริง 730 ใบในสนามจำลอง แล้วเทียบกับสถานะที่ควรได้  await cardTest()
+window.cardTest=async()=>{const src=await (await fetch('/card-game/game.js?t='+Date.now())).text();
+ localStorage['card-game-1']=JSON.stringify({...JSON.parse(localStorage['card-game-1']||'{}'),mode:'run'});const k=src.lastIndexOf('boot();link();');(0,eval)(src.slice(0,k)+`window.G={CARDS,run,enter,fire,all,strike,sweep,swing,turn,power,stat,base,abT,abS,CHAR,boot,start,atk,pas,get RUN(){return RUN},set RUN(v){RUN=v},flip,hitFoe,worth,cost,set act(v){act=v}};`+src.slice(k).replace('link();',''));
+ await new Promise(r=>setTimeout(r,2500));const bad=[],t=(n,c)=>{if(!c)bad.push(n)};
+ const num=()=>{const b=G.RUN.b,l=[G.RUN.hp,b.hp,b.my,b.atp,b.po,b.wk,b.vu,b.cat,b.di,b.nat,b.ndr,...b.team.flatMap(u=>[u.k,u.h,u.m])];return l.every(Number.isFinite)&&l.every(x=>x>=0)};
+ const set=()=>{G.start();const b=G.RUN.b;b.hp=b.max=500;G.RUN.hp=30;b.po=2;b.blk=0;b.my=0;b.sil=0;return b};
+ const C=Object.values(G.CARDS),P=C.filter(c=>G.CHAR(c.s)),mk=c=>({i:c.i,q:c.q[0][0],re:0});let n=0;
+ for(const c of C){const b=set();G.enter(mk(P[0]),1,0);const snap=()=>JSON.stringify([G.RUN.hp,b.hp,b.my,b.atp,b.po,b.wk,b.vu,b.cat,b.di,b.hi,b.sil,b.stun,b.nat,b.ndr,b.blk,b.team,b.hand.map(x=>x.q)]);
+  try{b.blk=3;b.team[0].h=1;t(c.n+' ข้อความว่าง',G.abT(c)&&!/undefined|NaN/.test(G.abT(c)+G.abS(c)));
+   if(G.CHAR(c.s)){const u=G.enter(mk(c),1,0);for(const [k] of c.a.x){if(k==='p')continue;u.h=Math.max(1,u.h-1);const s=snap();G.fire(u,k);if(s===snap())bad.push(c.n+' ไม่มีผล '+k)}G.swing(u);G.strike(9);G.strike(9);G.sweep(9)}
+   else{const s=snap();G.run(c.a.x[0][1],1);if(s===snap()&&!/^(อัล|กา)/.test(c.n))bad.push(c.n+' ไม่มีผล '+JSON.stringify(c.a.x))}
+   t(c.n+' ตัวเลขเพี้ยน',num());n++}catch(e){bad.push(c.n+' '+e)}}
+ /* กติกาหลัก */
+ const by=(k,tr='p')=>P.find(c=>c.a.x.some(([t,l])=>t===tr&&l.some(e=>e[0]===k)));
+ let b=set();G.strike(10);t('ไม่มีตัวละคร เราโดนเต็ม',G.RUN.hp===20);
+ b=set();b.my=4;G.strike(10);t('เกราะกันก่อน',G.RUN.hp===24);
+ b=set();const pl=P.find(c=>c.a.x.every(([t])=>t==='s'));let u=G.enter(mk(pl),1,0);u.h=3;G.strike(10);t('ส่วนเกินทะลุถึงเรา',G.RUN.hp===23&&!b.team.length&&b.fall===pl.i);
+ b=set();G.enter(mk(pl),1,0);u=G.enter(mk(by('gd')),1,0);u.by=0;const h=u.h;G.strike(1);t('ตัวกันรับแทน',u.h===h-1||G.pas(u,'ar'));
+ b=set();u=G.enter(mk(by('by')),1,0);G.strike(5);t('กันครั้งแรก',u.h===u.m&&G.RUN.hp===30);
+ b=set();b.vu=1;G.run([['dm',10]],1);t('เปราะ ×1.5',b.hp===485);
+ b=set();b.blk=5;G.run([['dm',8]],1);t('เกราะศัตรู',b.hp===497);
+ b=set();G.run([['st',1]],1);b.stun=0;G.run([['st',1]],1);t('หยุดซ้ำไม่ได้',b.stun===0);
+ b=set();for(let i=0;i<3;i++)G.enter(mk(P[i]),1,0);G.enter(mk(P[5]),1,1);t('สนามเต็มแทนช่องที่เลือก',b.team.length===3&&b.team[1].i===P[5].i);
+ /* ดวล: ทุกใบใช้ได้ทั้งสองฝั่ง และสลับฝั่งแล้วสถานะต้องกลับที่เดิม */
+ const S0=JSON.parse(localStorage['card-game-1']);localStorage['card-game-1']=JSON.stringify({...S0,mode:'duel',bl:3});let nd=0;
+ (0,eval)(src.slice(0,k)+`window.G={CARDS,run,enter,fire,all,swing,stat,CHAR,boot,start,atk,pas,flip,worth,get RUN(){return RUN},set RUN(v){RUN=v}};`+src.slice(k).replace('link();',''));await new Promise(r=>setTimeout(r,2500));
+ const C2=Object.values(G.CARDS),P2=C2.filter(c=>G.CHAR(c.s)),pl2=P2.find(c=>c.i===pl.i),dset=()=>{G.start();const b=G.RUN.b;b.hp=b.max=40;G.RUN.hp=30;b.hand=[];b.e.hand=[];G.enter(mk(pl2),1,0);G.flip(()=>G.enter(mk(pl2),1,0));return b};
+ for(const c of C2)for(const bot of [0,1]){const b=dset(),d=f=>bot?G.flip(f):f();try{const v=d(()=>G.worth({...mk(c)}));if(!Number.isFinite(v))bad.push('ดวล '+c.n+' คะแนนเพี้ยน');
+   if(G.CHAR(c.s)){const u=d(()=>G.enter(mk(c),1,0));for(const [t] of c.a.x)if(t!=='p')d(()=>G.fire(u,t));for(let i=0;i<3;i++)d(()=>b.team.includes(u)&&G.swing(u));G.flip(()=>{});for(let i=0;i<3;i++)d(()=>G.flip(()=>b.team[0]&&G.swing(b.team[0])))}else d(()=>G.run(c.a.x[0][1],1));
+   const l=[G.RUN.hp,b.hp,b.my,b.blk,b.po,b.mpo,b.wk,b.mwk,b.vu,b.mvu,...b.team.flatMap(u=>[u.k,u.h]),...b.et.flatMap(u=>[u.k,u.h])];if(!l.every(x=>Number.isFinite(x)&&x>=0)||b.team.length>3||b.et.length>3||[...b.team,...b.et].some(u=>u.h<=0))bad.push('ดวล '+c.n+' สถานะเพี้ยน '+l);nd++}catch(e){bad.push('ดวล '+c.n+' '+e)}}
+ {const b=dset(),e=b.et[0],h=e.h;G.run([['dm',h+4]],1);t('ดวล: ส่วนเกินทะลุ',b.hp===36&&!b.et.length&&b.e.fall===pl2.i);G.flip(()=>G.run([['dm',5]],1));t('ดวล: บอตตีทีมเราก่อน',b.team[0]?b.team[0].h===b.team[0].m-5&&G.RUN.hp===30:true);
+  const s1=JSON.stringify(G.RUN);G.flip(()=>{});t('ดวล: สลับแล้วกลับที่เดิม',s1===JSON.stringify(G.RUN));G.flip(()=>G.run([['po',3],['wk',2],['st',1]],1));t('ดวล: สถานะติดฝั่งเรา',b.mpo===3&&b.mwk===2&&b.mst===1&&b.po===0);
+  const g=dset();const gi=P2.find(c=>c.a.x.some(([t,l])=>t==='p'&&l.some(e=>e[0]==='th')));G.flip(()=>{g.team=[];G.enter(mk(gi),1,0).by=0});const me=g.team[0],n=G.flip(()=>G.pas(g.team[0],'th'));g.et[0].h=g.et[0].m=50;const mh=me.h=20;G.swing(me);t('ดวล: หนามโดนตัวที่ตี',me.h===mh-n)}
+ G.RUN=null;localStorage['card-game-1']=JSON.stringify(S0);localStorage.removeItem('card-game-1-run');return {ผ่าน:n,ดวล:nd,พบ:bad.length,bad:bad.slice(0,25)}};
