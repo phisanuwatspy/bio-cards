@@ -19,5 +19,5 @@ v=h.hexdigest()[:8];s=rd('index.html');t=REL.search(g)[1]
 if not t or f'game.js?v={v}"' not in s:
     last=REL.search(subprocess.run(['git','-C',C,'show','HEAD:./game.js'],capture_output=True,check=True).stdout.decode())
     t=label(datetime.now(timezone(timedelta(hours=7))),last[1] if last else '');open(C+'game.js','w',encoding='utf-8').write(REL.sub(f"const REL='{t}'",g))
-s,n=re.subn(r'((?:src|href)="(?:style\.css|bodies\.js|art\.js|game\.js))(?:\?v=\w+)?"',lambda m:f'{m[1]}?v={v}"',s);assert n==4,n
+s,n=re.subn(r'((?:src|href)="(?:style\.css|bodies\.js|art\.js|world\.js|game\.js))(?:\?v=\w+)?"',lambda m:f'{m[1]}?v={v}"',s);assert n==5,n
 open(C+'index.html','w',encoding='utf-8').write(s);print('รุ่น',v,'V.'+t)

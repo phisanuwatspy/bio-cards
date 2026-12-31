@@ -264,3 +264,32 @@ button.card{transition:transform .18s}
 
 /* ATP หมด: แถบบนปุ่มจบเทิร์นวิ่งเต็มแล้วจบเอง */
 #end.au{position:relative;overflow:hidden}#end.au::after{content:"";position:absolute;left:0;right:0;bottom:0;height:6px;background:var(--hot);transform-origin:left;animation:auf var(--t,2s) linear both}@keyframes auf{from{transform:scaleX(0)}}
+/* ---------- โลกในร่างกาย (ฉากวาดใน world.js) ---------- */
+.bat{isolation:isolate}.wld{position:absolute;inset:0;z-index:-1;pointer-events:none;overflow:hidden}.wld canvas{display:block;width:100%;height:100%}.field .wld{z-index:0}
+.inb{background:#12181f}.inb>.wld::after{content:"";position:absolute;inset:0;background:linear-gradient(rgba(6,14,20,.5),rgba(6,14,20,0) 16%,rgba(6,14,20,0) 42%,rgba(6,14,20,.62) 72%,rgba(6,14,20,.8))}
+.inb .ib{background:rgba(6,16,22,.66)}.inb .emp{background:rgba(6,16,22,.42);border-color:rgba(255,246,228,.55);color:#fff6e4}.inb .way i{background:rgba(6,16,22,.6);box-shadow:0 0 0 1.5px rgba(255,246,228,.5)}.inb .way i.on{background:var(--paper)}.inb .way i.now{background:var(--hot)}
+.inb .atp i:not(.on){background:rgba(6,16,22,.6);box-shadow:inset 0 0 0 2px rgba(255,246,228,.35)}
+.inb .spr svg{filter:drop-shadow(0 0 1px rgba(255,255,255,.55)) drop-shadow(0 8px 12px rgba(0,0,0,.45))}
+/* ระหว่างตอบคำถามยังเห็นโลกข้างหลัง */
+#app:has(.inb)~#sheet{background:rgba(4,14,20,.6)}
+.tlk{position:absolute;z-index:4;left:50%;bottom:calc(var(--th) + 12px);translate:-50% 0;width:max-content;max-width:min(100%,320px);background:rgba(8,16,24,.86);color:#fff;border-radius:12px;padding:6px 14px;font:500 15.5px/1.45 var(--h);text-align:center;pointer-events:none;animation:tlk 3.2s both}@keyframes tlk{0%{transform:translateY(10px);opacity:0}8%,86%{transform:none;opacity:1}100%{opacity:0}}
+.ban.hl{white-space:normal;width:min(94vw,620px);animation-duration:2.3s;z-index:9}.ban.hl b{font-size:clamp(26px,6.8vw,46px)}
+.trp{position:absolute;inset:0;z-index:14;display:grid;grid-template-columns:auto minmax(0,400px);justify-content:center;align-items:center;gap:clamp(20px,5vw,72px);padding:calc(var(--st) + 12px) 22px calc(var(--sb) + 12px);background:radial-gradient(circle at 38% 45%,#14505a,#071c25 70%);color:var(--paper);text-align:left;overflow:hidden;animation:cin .3s}.trp:focus-visible{outline-offset:-6px}
+.trp.bs{background:radial-gradient(circle at 38% 45%,#5a1a2c,#14060f 72%)}
+.trp .tb{height:min(78vh,620px);aspect-ratio:200/432;transform-origin:var(--x) var(--y)}.bdy{display:block;height:100%;width:100%;overflow:visible}
+.trk{stroke-dasharray:1;animation:trk 1.5s .25s ease-in-out both}@keyframes trk{from{stroke-dashoffset:1}to{stroke-dashoffset:0}}
+.png{transform-box:fill-box;transform-origin:center;animation:png 1.3s 1.5s ease-out infinite both}@keyframes png{0%{transform:scale(.7);opacity:0}25%{opacity:1}100%{transform:scale(3.2);opacity:0}}
+.hrt{transform-box:fill-box;transform-origin:center;animation:hrt .95s ease-in-out infinite}@keyframes hrt{20%{transform:scale(1.16)}40%{transform:none}}
+.trp .tt{display:flex;flex-direction:column;align-items:flex-start;gap:8px;min-width:0;animation:tin .5s .9s both}@keyframes tin{from{transform:translateX(24px);opacity:0}}
+.trp .tt>i{font:500 16px/1.4 var(--h);font-style:normal;background:rgba(0,0,0,.35);border-radius:99px;padding:2px 14px}.trp .tt>b{font:600 clamp(30px,5.2vw,50px)/1.2 var(--h);color:#ffd65c;overflow-wrap:anywhere}.trp .tt>em{font-style:normal;font-size:18px;line-height:1.6;text-wrap:balance}
+.trp .tf{display:flex;align-items:center;gap:12px;font:500 18px/1.35 var(--h);margin-top:4px}.trp .tf svg{width:84px;height:77px;flex:none;overflow:visible}.trp .tt>small{font-size:15px;opacity:.85;margin-top:6px}
+.trp.go{animation:tgo .85s ease-in both;pointer-events:none}@keyframes tgo{45%{opacity:1}100%{opacity:0}}.trp.go .tb{animation:tzm .85s cubic-bezier(.6,0,.9,.5) both}@keyframes tzm{to{transform:scale(13)}}.trp.go .tt{animation:tou .25s both}@keyframes tou{to{opacity:0}}
+@media(max-width:640px) and (min-height:481px){.trp{grid-template-columns:minmax(0,1fr);grid-template-rows:auto auto;align-content:center;justify-items:center;text-align:center;gap:14px}.trp .tb{height:min(48vh,420px)}.trp .tt{align-items:center;max-width:360px;gap:6px;animation-name:tiu}@keyframes tiu{from{transform:translateY(18px);opacity:0}}.trp .tt>em{font-size:16.5px;line-height:1.55}.trp .tf svg{width:60px;height:55px}.trp .tf{font-size:16.5px;margin-top:0}}
+@media(max-height:480px){.trp .tb{height:86vh}.trp .tt{gap:4px}.trp .tt>b{font-size:28px}.trp .tt>em{font-size:15.5px;line-height:1.5}.trp .tf svg{width:52px;height:48px}.trp .tf{font-size:16px;margin-top:0}.trp .tt>small{margin-top:0}}
+@media(max-width:760px) and (min-height:481px){.tlk{font-size:15px;bottom:auto;top:calc(100% + 2px);background:#0b1720;box-shadow:0 0 0 2px rgba(255,246,228,.35)}.tlk::before{content:"";position:absolute;left:50%;top:-8px;margin-left:-7px;border:7px solid transparent;border-bottom-color:#0b1720;border-top:0}}
+@media(max-height:480px){.tlk{font-size:14px;padding:4px 10px;left:auto;right:0;translate:none;max-width:none;bottom:calc(var(--th) + 46px)}}
+.fin{display:flex;align-items:center;justify-content:center;gap:26px}.fin .bdy{width:auto;height:190px}
+.fsb{position:absolute;z-index:2;top:calc(var(--st) + 4px);left:calc(env(safe-area-inset-left,0px) + 8px);min-height:44px;padding:4px 14px;border-radius:99px;color:#fff6e4;font-size:14.5px;background:#071f27b3}
+@media(prefers-reduced-motion:reduce){.trk{stroke-dashoffset:0;animation:none}.png,.hrt,.trp .tb,.trp .tt,.tlk,.pop{animation:none!important}.ban{animation:none;transform:rotate(-4deg)}}
+/* จอเตี้ยมาก: คืนที่ให้ตัวศัตรู */
+@media(max-width:560px) and (max-height:720px){.ctl .msg{min-height:60px}.field:not(.duel) .team{--u:min(25vw,12vh)}}

@@ -3,7 +3,7 @@
           a:{n:ชื่อความสามารถ,c:ATP,x:[[จังหวะ,[[ผล,ค่า]]]],k:พลังโจมตี,h:เลือด}} ตัวละครมี k,h ส่วนเวทไม่มี (เขียนที่ src/card-game/ab-*.txt)
    เซฟ: S.ok[การ์ด]="รหัสข้อ.รหัสข้อ" ข้อที่เคยตอบถูก · S.miss[รหัสข้อ]=การ์ด ข้อที่ยังค้าง */
 {
-const REL='1 ม.ค. 04:33'; // วันของรุ่นนี้ stamp.py เขียนให้เอง วันไหนมีหลายรุ่นจะมีเวลาต่อท้าย
+const REL='1 ม.ค. 04:56'; // วันของรุ่นนี้ stamp.py เขียนให้เอง วันไหนมีหลายรุ่นจะมีเวลาต่อท้าย
 const $=i=>document.getElementById(i),app=$('app'),sheet=$('sheet');
 const esc=s=>String(s).replace(/[&<>"']/g,m=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[m]));
 const br=s=>esc(s).replace(/\n/g,'<br>');
@@ -82,14 +82,14 @@ const hero=()=>CARDS[S.hero]||Object.values(CARDS).find(c=>c.n==='Paracetamol');
 
 /* ---------- เสียงและแรงกระแทก ---------- */
 /* เสียงสร้างสดทั้งหมด ไม่มีไฟล์ · เบราว์เซอร์ยอมให้มีเสียงหลังแตะครั้งแรกเท่านั้น */
-let AC=null,OUT=null,sfT={};
+let AC=null,OUT=null,sfT={};const WD=window.WORLD||null;
 function audio(){if(!S.snd)return null;try{if(!AC){const K=window.AudioContext||window.webkitAudioContext;if(!K)return null;AC=new K();OUT=bus(AC)}if(AC.state==='suspended')AC.resume()}catch(e){return null}return AC}
 const bus=c=>{const g=c.createGain(),k=c.createDynamicsCompressor();g.gain.value=.4;g.connect(k);k.connect(c.destination);return g};
 document.addEventListener('pointerdown',audio);
 /* ton(ความถี่, เริ่ม, นาน, ชนิดคลื่น, ดัง, ความถี่ปลายทาง) nz คือเสียงซ่า */
 const kit=(c,o)=>({ton(f,t,d,w='triangle',v=.3,f2){const s=c.createOscillator(),g=c.createGain(),a=c.currentTime+t;s.type=w;s.frequency.setValueAtTime(f,a);if(f2)s.frequency.exponentialRampToValueAtTime(f2,a+d);g.gain.setValueAtTime(.0001,a);g.gain.exponentialRampToValueAtTime(v,a+.012);g.gain.exponentialRampToValueAtTime(.0001,a+d);s.connect(g);g.connect(o);s.start(a);s.stop(a+d+.03)},
   nz(t,d,v=.3,fc=1200,fc2){const n=Math.ceil(c.sampleRate*d),b=c.createBuffer(1,n,c.sampleRate),x=b.getChannelData(0);for(let i=0;i<n;i++)x[i]=(Math.random()*2-1)*(1-i/n);const s=c.createBufferSource(),f=c.createBiquadFilter(),g=c.createGain(),a=c.currentTime+t;f.type='lowpass';f.frequency.setValueAtTime(fc,a);if(fc2)f.frequency.exponentialRampToValueAtTime(fc2,a+d);g.gain.value=v;s.buffer=b;s.connect(f);f.connect(g);g.connect(o);s.start(a)}});
-const SFX={card:k=>k.nz(0,.12,.9,2600,700),hit:k=>{k.nz(0,.14,.8,1500,300);k.ton(170,0,.16,'sine',.8,55)},big:k=>{k.nz(0,.34,.8,1100,120);k.ton(130,0,.4,'sine',.8,34)},
+const SFX={dive:k=>{k.nz(0,1.1,.7,240,3200);k.ton(330,0,1,'sine',.35,58)},card:k=>k.nz(0,.12,.9,2600,700),hit:k=>{k.nz(0,.14,.8,1500,300);k.ton(170,0,.16,'sine',.8,55)},big:k=>{k.nz(0,.34,.8,1100,120);k.ton(130,0,.4,'sine',.8,34)},
   /* ตอบถูกติดกันยิ่งมาก เสียงยิ่งสูง */
   ok:(k,n)=>{const p=2**(Math.min(n||1,8)/12);[523,659,784].forEach((f,i)=>k.ton(f*p,i*.07,.24,'triangle',.3))},fast:k=>[784,988,1175,1568].forEach((f,i)=>k.ton(f,i*.05,.26,'triangle',.28)),
   no:k=>{k.ton(233,0,.2,'sawtooth',.16,196);k.ton(175,.16,.34,'sawtooth',.16,116)},tick:k=>k.ton(1150,0,.06,'square',.3),
@@ -97,19 +97,40 @@ const SFX={card:k=>k.nz(0,.12,.9,2600,700),hit:k=>{k.nz(0,.14,.8,1500,300);k.ton
   ult:k=>{k.nz(0,.5,.3,300,5000);k.ton(110,0,.5,'sawtooth',.2,440);[392,523,659,784].forEach(f=>k.ton(f,.5,.8,'triangle',.22));k.ton(65,.5,.7,'sine',.4,45)},
   fate:k=>[0,.24,.95,1.19].forEach((t,i)=>k.ton(i%2?58:72,t,.22,'sine',.9,38)),boss:k=>{[82,87].forEach(f=>k.ton(f,0,1.2,'sawtooth',.18));k.ton(41,0,1.2,'sine',.6);k.nz(0,.5,.3,400,80)},
   win:k=>[523,659,784,1047,784,1047].forEach((f,i)=>k.ton(f,[0,.12,.24,.36,.54,.66][i],i>4?.7:.22,'triangle',.3)),lose:k=>[392,349,311,233].forEach((f,i)=>k.ton(f,i*.2,.4,'triangle',.26))};
-function sfx(n,x){const t=performance.now();if(t-(sfT[n]||-99)<70)return;sfT[n]=t;const c=audio();if(c&&c.state!=='closed')try{SFX[n](kit(c,OUT),x)}catch(e){}}
+/* เสียงบรรยากาศ: เสียงของอวัยวะนั้น (เลือดไหล ลมหายใจ ฟองกรด) กับคอร์ดช้า ๆ ที่สว่างขึ้นเมื่ออวัยวะดีขึ้น
+   AT ชนิดตัวกรอง ความถี่ ความคม ความดัง จังหวะขึ้นลงต่อวินาที ลึกแค่ไหน เสียงแทรก */
+const AT={flow:['lowpass',330,.8,.5,.9,.55,''],air:['bandpass',720,.7,.62,.24,.92,''],gut:['lowpass',210,1.5,.5,.35,.5,'bub'],nrv:['bandpass',1900,2,.05,.13,.6,'zap'],calm:['bandpass',480,.6,.22,.09,.8,'drop'],fire:['lowpass',520,.7,.34,.5,.4,'crk'],wet:['lowpass',420,1,.26,.17,.6,'drop'],room:['lowpass',150,.8,.34,.07,.3,'']},
+  AK={bp:'flow',sugar:'flow',sepsis:'flow',hf:'flow',pale:'flow',lung:'air',skin:'air',acid:'gut',fit:'nrv',mood:'calm',pain:'fire',stone:'wet',cancer:'wet',eye:'wet',germ:'wet'},
+  ACH={ill:[[110,165,196,262],[98,147,175,233],[87,131,175,208],[82,123,165,208]],well:[[131,196,262,330],[98,196,247,294],[110,165,262,330],[87,175,220,262]],room:[[131,196,247,330],[110,165,196,262],[147,175,220,262],[98,147,175,247]]};
+let AB=null,NZ=null;
+function ambOff(){const a=AB;AB=null;if(!a)return;clearInterval(a.iv);try{a.o.gain.cancelScheduledValues(a.c.currentTime);a.o.gain.setTargetAtTime(0,a.c.currentTime,.25)}catch(e){}setTimeout(()=>{try{a.s.stop();a.l.stop();a.o.disconnect()}catch(e){}},1500)}
+function ambOn(k){ambOff();const c=audio();if(!c)return;try{
+  /* เสียงซ่าทุ้มยาว 4 วินาที วนต่อกันได้ไม่สะดุด: ท้ายที่เกินมาค่อย ๆ กลืนเข้ากับต้น */
+  if(!NZ){const r=c.sampleRate,n=r*4,m=r>>2,b=c.createBuffer(1,n,r),x=b.getChannelData(0),y=new Float32Array(n+m);let v=0;for(let i=0;i<n+m;i++){v=(v+.04*(Math.random()*2-1))/1.02;y[i]=v*6}for(let i=0;i<n;i++)x[i]=i<m?y[i]*i/m+y[n+i]*(1-i/m):y[i];NZ=b}
+  const [ty,fc,q,v,rt,dp,ex]=AT[AK[k]||'room'],o=c.createGain(),s=c.createBufferSource(),f=c.createBiquadFilter(),g=c.createGain(),l=c.createOscillator(),lg=c.createGain(),lp=c.createBiquadFilter();
+  o.gain.value=0;o.connect(OUT);s.buffer=NZ;s.loop=true;f.type=ty;f.frequency.value=fc;f.Q.value=q;g.gain.value=v*(1-dp/2);l.frequency.value=rt;lg.gain.value=v*dp/2;l.connect(lg);lg.connect(g.gain);s.connect(f);f.connect(g);g.connect(o);s.start();l.start();lp.type='lowpass';lp.frequency.value=950;lp.connect(o);
+  const kt=kit(c,o),me=AB={c,o,s,l,kt,k,at:0,n:rnd(4),iv:0};
+  /* คอร์ดหนึ่งยาว 8 วินาที ค่อย ๆ ดังแล้วค่อย ๆ หาย ซ้อนกับคอร์ดถัดไป */
+  const pad=()=>{const b=RUN&&RUN.b;if(!b)return;const ch=ACH[AK[k]?b.hp>b.max*.45?'ill':'well':'room'][me.n++%4],t=c.currentTime,cg=b.int&&b.int.t==='charge';for(const [i,h] of ch.entries()){const w=c.createOscillator(),e=c.createGain();w.type=i?'triangle':'sine';w.frequency.value=h;w.detune.value=(i%2?5:-5);e.gain.setValueAtTime(.0001,t);e.gain.linearRampToValueAtTime(i?.085:.16,t+2.6);e.gain.linearRampToValueAtTime(.0001,t+8);w.connect(e);e.connect(lp);w.start(t);w.stop(t+8.1)}if(cg)kt.ton(55,0,5,'sawtooth',.12,73)};
+  me.iv=setInterval(()=>{if(AB!==me||c.state!=='running')return;const t=c.currentTime;o.gain.setTargetAtTime(document.hidden?0:sheet.hidden?.32:.16,t,.35);if(document.hidden)return;if(t>me.at){me.at=t+6;pad()}
+    if(!ex||Math.random()>.16)return;if(ex==='drop')kt.ton(700+rnd(900),0,.32,'sine',.34,420);else if(ex==='bub')for(let i=0;i<3;i++)kt.ton(130+rnd(120),i*.09,.11,'sine',.6,300+rnd(160));else if(ex==='zap')for(let i=0;i<4;i++)kt.nz(i*.045,.03,.6,6000);else kt.nz(0,.05,.7,2600)},350)}catch(e){AB=null}}
+/* เสียงหัวใจเต้นตามจังหวะเดียวกับฉาก ดังขึ้นตอนบอส ตอนศัตรูชาร์จ และตอนเลือดเราเหลือน้อย */
+function thump(d){const a=AB,b=RUN&&RUN.b;if(!a||!b||a.c.state!=='running'||document.hidden)return;const f=RUN.foes[RUN.st],v=RUN.hp<=MX()*.3?1.5:!RUN.duel&&(f.s||(b.int&&b.int.t==='charge'))?1:AK[a.k]==='flow'?.5:0;if(v)try{a.kt.ton(92,0,.15,'sine',v,46);a.kt.ton(74,d*.3,.17,'sine',v*.7,40)}catch(e){}}
+function sfx(n,x){const t=performance.now();if(t-(sfT[n]||-99)<70)return;sfT[n]=t;if(WD)WD.fx(n);const c=audio();if(c&&c.state!=='closed')try{SFX[n](kit(c,OUT),x)}catch(e){}}
 const buzz=ms=>{if(S.snd&&navigator.vibrate&&(!navigator.userActivation||navigator.userActivation.hasBeenActive))try{navigator.vibrate(ms)}catch(e){}};
 function quake(){const e=app.querySelector('.field');if(!e)return;e.classList.remove('quake');void e.offsetWidth;e.classList.add('quake');setTimeout(()=>e.classList.remove('quake'),460);sfx('big');buzz(60)}
 /* ป้ายใหญ่กลางสนาม แสดงแล้วหายเอง */
-function ban(t,x,k){const f=app.querySelector('.field');if(!f)return;const o=f.querySelector('.ban');if(o)o.remove();const d=document.createElement('div');d.className='ban '+(k||'');d.innerHTML=`<b>${esc(t)}</b>${x?`<span>${esc(x)}</span>`:''}`;f.append(d);setTimeout(()=>d.remove(),1500)}
+function ban(t,x,k,ms=1500){const f=app.querySelector('.field');if(!f)return;const o=f.querySelector('.ban');if(o)o.remove();const d=document.createElement('div');d.className='ban '+(k||'');d.innerHTML=`<b>${esc(t)}</b>${x?`<span>${esc(x)}</span>`:''}`;f.append(d);setTimeout(()=>d.remove(),ms)}
 /* ฉากคั่นเต็มจอ แตะเพื่อข้าม */
 function cut(k,t,x,pic,ms){return new Promise(r=>{const f=app.querySelector('.bat');if(!f)return r();const e=document.createElement('button');e.className='cut '+k;e.innerHTML=`<span class="cb"><i>${pic}</i><span><b>${esc(t)}</b><em>${esc(x)}</em></span></span>`;f.append(e);let d=0;const go=()=>{if(!d){d=1;e.remove();r()}};e.onclick=go;setTimeout(go,ms)})}
 
 /* ---------- หน้าแรก ---------- */
+/* มุมบนของปก: เลขรุ่น กับปุ่มเต็มจอเฉพาะเครื่องที่ทำได้ */
+const CNR=()=>`<p class="ver">V.${REL}</p>${document.fullscreenEnabled?'<button class="fsb" id="full">เต็มจอ</button>':''}`,fsl=()=>{const e=$('full');if(e)e.textContent=document.fullscreenElement?'ออกจากเต็มจอ':'เต็มจอ'};document.addEventListener('fullscreenchange',fsl);
 function home(){
   const own_=Object.keys(S.ok).filter(k=>CARDS[k]).length,tot=Object.keys(CARDS).length,q=Object.values(CARDS).reduce((a,c)=>a+okq(c).length,0);
   /* ปกวาดครั้งเดียว เปลี่ยนโหมดแล้ววาดใหม่เฉพาะปุ่ม ภาพจึงไม่กะพริบ */
-  if(!app.firstChild||app.firstChild.dataset.p!=='home')show(`<div class="cover" data-p="home">${ART.scene}<p class="ver">V.${REL}</p><div class="cvu"><h1 aria-label="ศึกการ์ดเภสัช">${ART.logo}</h1><div class="pan"></div></div></div>`);
+  if(!app.firstChild||app.firstChild.dataset.p!=='home')show(`<div class="cover" data-p="home">${ART.scene}${CNR()}<div class="cvu"><h1 aria-label="ศึกการ์ดเภสัช">${ART.logo}</h1><div class="pan"></div></div></div>`);
   sheet.hidden=true;app.querySelector('.pan').innerHTML=`<p class="lead">ตอบถูก การ์ดจึงออกฤทธิ์ เรียกตัวละครและร่ายเวทสู้กับโรค</p>
   <div class="mode" role="group" aria-label="โหมด">${[['run','ลุยด่าน','สู้กับโรค'],['duel','ดวลกับบอต','ผู้เล่นอีกคน'],['friend','สู้กับเพื่อน','เล่นสองคน']].map(([k,t,d])=>`<button data-m="${k}" aria-pressed="${S.mode===k}">${t}<small>${d}</small></button>`).join('')}</div>
   <div class="seg" role="group" aria-label="${S.mode==='friend'?'วิธีเล่นกับเพื่อน':S.mode==='duel'?'ความเก่งของบอต':'ความยาวของรอบ'}">${S.mode==='friend'?[['l','เครื่องเดียวกัน','ผลัดกันเล่น'],['o','คนละเครื่อง',LINK?'ส่งลิงก์ให้เพื่อน':'เปิดพร้อมกันบน claude.ai']].map(([k,t,d])=>`<button data-fm="${k}" aria-pressed="${S.fm===k}">${t}<small>${d}</small></button>`).join(''):S.mode==='duel'?[1,2,3].map(n=>`<button data-bl="${n}" aria-pressed="${S.bl===n}">${BOTS[n].l}<small>ตอบถูกราว ${Math.round(BOTS[n].acc*100)}%</small></button>`).join(''):[[1,'1 ด่าน'],[3,'3 ด่าน'],[5,'5 ด่าน']].map(([n,t])=>`<button data-len="${n}" aria-pressed="${S.len===n}">${t}</button>`).join('')}</div>
@@ -117,6 +138,7 @@ function home(){
   <div class="nums"><span><b>${own_}</b>จาก ${tot} การ์ดที่สะสมได้</span><span><b>${q.toLocaleString()}</b>ข้อที่เคยตอบถูก</span><span><b>${Object.keys(S.miss).length}</b>ข้อรอแก้มือ</span><span><b>${S.wins}</b>รอบที่ชนะ</span><span><b>${S.dw||0}</b>ครั้งที่ชนะบอต</span></div>`;
   app.querySelectorAll('[data-len]').forEach(b=>b.onclick=()=>{S.len=+b.dataset.len;save();home();app.querySelector(`[data-len="${S.len}"]`).focus()});
   for(const [a,k,f] of [['m','mode',String],['bl','bl',Number],['fm','fm',String]])app.querySelectorAll(`[data-${a}]`).forEach(b=>b.onclick=()=>{const v=b.dataset[a];S[k]=f(v);save();home();app.querySelector(`[data-${a}="${v}"]`).focus()});
+  fsl();on('full',()=>{const r=document.fullscreenElement?document.exitFullscreen():document.documentElement.requestFullscreen({navigationUI:'hide'});if(r&&r.catch)r.catch(()=>toast('เบราว์เซอร์นี้เปิดเต็มจอไม่ได้'))});
   on('cont',()=>RUN.pick?reward():RUN.hold?pass():battle());on('new',start);on('deck',deck);on('book',()=>book());on('hw',()=>how());
 }
 
@@ -235,20 +257,35 @@ const EN=()=>RUN.pv?esc(RUN.en):'บอต',FACE=v=>RUN.pv?svg(pic(CARDS[RUN.eh]
 let NT=null;const note=(t,x,k)=>{NT={t,x,k}};
 let sel=-1,peek=-1,rep=0,lock=false,act=0;
 const SHELF=`<svg class="shelf" viewBox="0 0 1000 400" preserveAspectRatio="xMidYMax slice" aria-hidden="true"><g fill="#0f4c53"><rect x="-600" y="128" width="2200" height="12"/><rect x="-600" y="262" width="2200" height="12"/></g><g fill="#2a7a7d" opacity=".55">${Array.from({length:44},(_,i)=>{const x=-590+i*50,h=[62,84,48,74,56][i%5],w=[34,26,38,30,24][i%5],y=i%2?128:262;return `<rect x="${x}" y="${y-h}" width="${w}" height="${h}" rx="7"/><rect x="${x+w*.2}" y="${y-h-11}" width="${w*.6}" height="14" rx="4"/><rect x="${x+4}" y="${y-h*.62}" width="${w-8}" height="${h*.34}" fill="#bfe0d2" opacity=".5"/>`}).join('')}</g><rect x="-600" y="352" width="2200" height="60" fill="#0a3639"/><rect x="-600" y="344" width="2200" height="10" fill="#2a7a7d"/></svg>`;
-function battle(){NT=null;sel=-1;peek=-1;lock=!!RUN.wt;act=RUN.wt?1:0;busyR=false;const f=RUN.foes[RUN.st],D=RUN.duel;
-  show(`<div class="bat" data-p="bat"><div class="hud"><button class="ib" id="out">พักไว้</button><div class="way" aria-label="${D?`ดวลกับ${EN()}`:`ด่าน ${RUN.st+1} จาก ${RUN.n}`}">${D?`<b>${RUN.pv==='l'?`ตาของ ${esc(RUN.nm)}`:RUN.pv?`ดวลกับ ${EN()}`:'ดวลกับบอต'}</b>`:Array.from({length:RUN.n},(_,i)=>`<i class="${i<RUN.st?'on':i===RUN.st?'now':''}"></i>`).join('')}</div><button class="ib sd" id="snd"></button><button class="ib" id="how">วิธีเล่น</button></div>
-  <div class="field ${D?'duel':''}">${SHELF}<div class="who" id="foe"><div class="say" id="fi"></div><div class="spr"><div class="bob"><div id="fs" style="height:100%">${D?FACE('0 0 240 220'):svg(ART.foe(f.b,f.c),'0 0 240 220')}</div></div></div><div class="tag" id="ft"></div></div>
+function battle(){NT=null;sel=-1;peek=-1;lock=!!RUN.wt;act=RUN.wt?1:0;busyR=false;const f=RUN.foes[RUN.st],D=RUN.duel,wk=wkey(),wl=wk?'<div class="wld" id="wld"></div>':'';
+  show(`<div class="bat ${wk&&!D?'inb':''}" data-p="bat">${D?'':wl}<div class="hud"><button class="ib" id="out">พักไว้</button><div class="way" aria-label="${D?`ดวลกับ${EN()}`:`ด่าน ${RUN.st+1} จาก ${RUN.n}`}">${D?`<b>${RUN.pv==='l'?`ตาของ ${esc(RUN.nm)}`:RUN.pv?`ดวลกับ ${EN()}`:'ดวลกับบอต'}</b>`:Array.from({length:RUN.n},(_,i)=>`<i class="${i<RUN.st?'on':i===RUN.st?'now':''}"></i>`).join('')}</div><button class="ib sd" id="snd"></button><button class="ib" id="how">วิธีเล่น</button></div>
+  <div class="field ${D?'duel':''}">${wk&&!D?'':SHELF}${D?wl:''}<div class="who" id="foe"><div class="say" id="fi"></div><div class="spr"><div class="bob"><div id="fs" style="height:100%">${D?FACE('0 0 240 220'):svg(ART.foe(f.b,f.c),'0 0 240 220')}</div></div></div><div class="tag" id="ft"></div></div>
   ${D?`<div class="team" id="foes">${[0,1,2].map(i=>`<div class="slot" id="v${i}"><div class="ui"></div></div>`).join('')}</div>`:''}
   <div class="team" id="team">${[0,1,2].map(i=>`<div class="slot" id="u${i}"><div class="ui"></div></div>`).join('')}</div>
   <div class="who" id="me"><div class="tag" id="mt"></div></div></div>
   <div class="ctl" id="ctl"></div><div class="hand" id="hand"></div></div>`);
   /* พักระหว่างบอตเล่นหรือกำลังตี: กลับไปจุดที่บันทึกล่าสุด */
-  on('out',()=>{if(act){RUN=JSON.parse(SV);act=0}home()});on('how',()=>how());const sb=()=>{const e=$('snd');e.innerHTML=`<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 9v6h4l6 5V4L7 9z" fill="currentColor"/>${S.snd?'<path d="M16 8.500c1.800 2 1.800 5 0 7M18.500 6c3.300 3.500 3.300 8.500 0 12"':'<path d="M16.500 9.500l5 5M21.500 9.500l-5 5"'} fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>`;e.setAttribute('aria-label',S.snd?'ปิดเสียง':'เปิดเสียง')};sb();on('snd',()=>{S.snd=S.snd?0:1;save();sb();sfx('ok')});
-  paint();const k=RUN.pv?'sf':'sd',sn=S.seen;if(sn!==3||(D&&!S[k])){S.seen=3;const fst=sn!==2||(D&&!S[k]);if(D)S[k]=1;save();how(!fst)}
+  on('out',()=>{if(act){RUN=JSON.parse(SV);act=0}home()});on('how',()=>how());const sb=()=>{const e=$('snd');e.innerHTML=`<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 9v6h4l6 5V4L7 9z" fill="currentColor"/>${S.snd?'<path d="M16 8.500c1.800 2 1.800 5 0 7M18.500 6c3.300 3.500 3.300 8.500 0 12"':'<path d="M16.500 9.500l5 5M21.500 9.500l-5 5"'} fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>`;e.setAttribute('aria-label',S.snd?'ปิดเสียง':'เปิดเสียง')};sb();on('snd',()=>{S.snd=S.snd?0:1;save();sb();sfx('ok');if(S.snd&&wk)ambOn(wk);else ambOff()});
+  paint();if(wk){WD.mount($('wld'),wk,{beat:thump,stop:ambOff,eye:()=>$('fs'),slow:()=>!sheet.hidden});ambOn(wk);wset()}
+  const rules=()=>{const k=RUN.pv?'sf':'sd',sn=S.seen;if(sn!==3||(D&&!S[k])){S.seen=3;const fst=sn!==2||(D&&!S[k]);if(D)S[k]=1;save();how(!fst)}};
   /* ปิดเกมไปตอนเลือดหมด กลับมาตอบโจทย์ชี้ชะตาข้อเดิม */
   if(RUN.hp<=0&&!RUN.pv){lock=true;lose(1);return}
-  if(!D&&RUN.n>1&&RUN.st===RUN.n-1&&!RUN.bi&&sheet.hidden){RUN.bi=1;saveRun();sfx('boss');cut('foe','ด่านสุดท้าย',f.n,svg(ART.foe(f.b,f.c),'0 0 240 220'),1900)}
+  if(D)rules();else opening(f).then(ok=>{if(ok)rules()});
   if(RUN.pv==='o'){Q=[];away=false;if(LINK&&RUN.rm)enterRoom(RUN.rm.code,!!RUN.rm.host);announce();tick()}}
+/* ---------- โลกในร่างกาย ---------- */
+/* ฉากและแผนที่อยู่ใน world.js · wkey คีย์ฉากของศึกนี้ ว่างถ้าโหลดฉากไม่ได้หรือเป็นรอบเก่าที่ไม่มีคีย์โรค */
+const wkey=()=>!WD?'':RUN.duel?'night':WD.has(RUN.foes[RUN.st].k)?RUN.foes[RUN.st].k:'';
+/* ยิ่งศัตรูเลือดน้อย ฉากยิ่งกลับเป็นปกติ */
+function wset(){if(!WD||!RUN||!RUN.b)return;const b=RUN.b;WD.set({ill:RUN.duel?1:b.hp/b.max,hp:RUN.hp/MX(),chg:!RUN.duel&&!b.stun&&b.int&&b.int.t==='charge',turn:act===1})}
+/* โรคพูด: 0 เปิดตัว 1 ชาร์จ 2 ใกล้แพ้ */
+function quip(n){const p=$('foe'),k=!RUN.duel&&wkey();if(!p||!k)return;const o=p.querySelector('.tlk'),d=document.createElement('div');if(o)o.remove();d.className='tlk';d.textContent=WD.ORG[k].say[n];d.style.setProperty('--th',$('ft').offsetHeight+'px');p.append(d);setTimeout(()=>d.remove(),3200)}
+/* เดินทางไปอวัยวะของด่านนี้บนแผนที่ร่างกาย แตะเพื่อเข้าไปทันที */
+function trip(f){return new Promise(r=>{const B=app.querySelector('.bat'),o=WD.ORG[f.k],ls=RUN.n>1&&RUN.st===RUN.n-1,e=document.createElement('button');e.className='trp'+(ls?' bs':'');
+  e.innerHTML=`<span class="tb" style="--x:${o.p[0]/2}%;--y:${(o.p[1]+16)/4.32}%">${WD.body(RUN.foes.map(x=>x.k),RUN.st)}</span><span class="tt"><i>${ls?'ด่านสุดท้าย':RUN.n>1?`ด่าน ${RUN.st+1} จาก ${RUN.n}`:'เข้าสู่ร่างกายคนไข้'}</i><b>${esc(o.n)}</b><em>${esc(o.d)}</em><span class="tf">${svg(ART.foe(f.b,f.c),'0 0 240 220')}<span>${esc(f.n)}</span></span><small>แตะเพื่อเข้าไป</small></span>`;
+  B.append(e);e.focus({preventScroll:true});sfx(ls?'boss':'chg');let d=0;const go=()=>{if(d)return;d=1;if(!e.isConnected)return r();e.classList.add('go');sfx('dive');WD.arrive();setTimeout(()=>{e.remove();r()},850)};e.onclick=go;setTimeout(go,5200)})}
+/* เปิดศึก: เดินทาง แล้วโรคพูดเปิดตัว คืน true ถ้ายังอยู่ในศึกเดิม */
+async function opening(f){const R=RUN,st=RUN.st,b=RUN.b,ls=RUN.n>1&&st===RUN.n-1;if(RUN.tv!==st+1){const go=b.turn===1&&wkey()&&RUN.foes.every(x=>WD.has(x.k));RUN.tv=st+1;if(ls&&!go&&!RUN.bi&&sheet.hidden){RUN.bi=1;saveRun();sfx('boss');cut('foe','ด่านสุดท้าย',f.n,svg(ART.foe(f.b,f.c),'0 0 240 220'),1900)}
+    if(go){RUN.bi=ls?1:RUN.bi;saveRun();await trip(f);if(RUN!==R||!$('hand')||RUN.st!==st)return false;quip(0)}}return true}
 const front=()=>{const t=RUN.b.team;return t.find(u=>pas(u,'gd'))||t[0]};
 const pas=(u,k)=>{if(u.sil)return 0;for(const [t,l] of CARDS[u.i].a.x)if(t==='p')for(const e of l)if(e[0]===k)return e[1];return 0};
 const atk=u=>u.k+RUN.b.team.reduce((a,v)=>a+(v===u?0:pas(v,'au')),0);
@@ -291,7 +328,8 @@ function paint(){if(fl)return flip(paint);const b=RUN.b,f=RUN.foes[RUN.st],i=b.i
   $('hand').innerHTML=b.hand.map((x,k)=>{const C=CARDS[x.i],w=cost(C);return card(C,{lv:qOf(x.q)[1],re:x.re,m:power(x),c:w,tag:'button',k:k-(n-1)/2,w:hint(C,x.q)?1:0,cls:(k===sel?'sel ':'')+(w>b.atp?'dim ':'')+mark(C),at:`data-k="${k}" aria-label="${KIND(C)} ${esc(C.n)} ใช้ ${w} ATP ${esc(abS(C,power(x)))}"`})}).join('');
   $('hand').querySelectorAll('[data-k]').forEach(e=>e.onclick=()=>{if(lock)return;const k=+e.dataset.k;if(k===sel&&!$('use').disabled)return play(full?1:0);sel=k===sel?-1:k;peek=-1;
     if(sel>=0)rep=b.team.reduce((a,u,j)=>u.h<b.team[a].h?j:a,0);paint();const z=$('hand').children[k];if(z)z.focus({preventScroll:true})});
-  on('use',()=>play(full?1:0));on('rp',()=>play(0));on('end',endTurn);on('ult',ult);if(act&&$('end'))$('end').disabled=true;autoE()}
+  on('use',()=>play(full?1:0));on('rp',()=>play(0));on('end',endTurn);on('ult',ult);if(act&&$('end'))$('end').disabled=true;wset();
+  if(!D&&b.hp>0){if(b.hp<=b.max*.3&&!b.sl){b.sl=1;quip(2)}else if(i.t==='charge'&&b.sc!==b.turn){b.sc=b.turn;quip(1)}}autoE()}
 /* ATP หมด: จบเทิร์นเองหลังให้เวลาอ่านผลของใบล่าสุด แถบบนปุ่มบอกว่าเหลืออีกเท่าไร กดปุ่มเพื่อจบทันทีก็ได้
    รอผู้เล่นถ้าท่าไม้ตายพร้อม มีใบที่ใช้ 0 ATP หรือกำลังแตะดูการ์ด */
 let ATM=0;const spent=()=>{const b=RUN&&RUN.b;return !!b&&!!$('end')&&!lock&&!act&&!RUN.wt&&b.atp<=0&&(b.ug|0)<UG&&b.hp>0&&RUN.hp>0&&sel<0&&peek<0&&!b.hand.some(x=>cost(CARDS[x.i])<=0)};
@@ -641,6 +679,7 @@ function how(nw){const N=`<dt>ตอบไว</dt><dd>ตอบถูกก่�
   <dt>เวท</dt><dd>Orchem และ Biochem กรอบเข้มภาพกลม ออกฤทธิ์ทันทีครั้งเดียว</dd>
   <dt>เสริมกัน</dt><dd>การ์ดที่ใช้ร่วมกันจริงหรือช่วยกันตามกลไก เช่น Levodopa กับ Entacapone ได้${bfT(PB)}<br>ใบอื่นที่อยู่สายเดียวกันได้บัฟเล็ก</dd>
   <dt>ต้าน</dt><dd>การ์ดที่ยับยั้งกันจริงจะเนิฟอีกฝ่าย ${bfT(NB)} เช่น Naloxone เนิฟ Morphine<br>ใช้กับการ์ดของฝ่ายตรงข้ามในโหมดดวล เวทที่โดนต้านเหลือพลังครึ่งเดียว</dd>
+  ${RUN&&RUN.duel?'':'<dt>ฉากหลัง</dt><dd>สู้กันในอวัยวะที่โรคนั้นเกิดจริง<br>ยิ่งศัตรูเลือดน้อย อวัยวะยิ่งกลับเป็นปกติ</dd>'}
   <dt>ยาตีกัน</dt><dd>การ์ดในทีมเดียวกันที่ไม่ควรใช้ด้วยกันจะอ่อนลง เช่น แคลเซียมกับ ciprofloxacin</dd>
   <dt>สีขอบการ์ดในมือ</dt><dd>เขียว: เสริมทีมหรือเนิฟศัตรูได้<br>แดง: จะตีกันหรือโดนต้าน</dd>
   <dt>ศัตรูคือโรค</dt><dd>ในโหมดลุยด่าน ยาที่รักษาโรคนั้นโจมตีเพิ่มและทำให้โรคอ่อนแรงลง ยาที่ห้ามใช้ทำให้โรคแรงขึ้น<br>คิดจากชื่อยาก่อนใช้ ยาที่เคยตอบถูกแล้วจะมีป้ายบอก</dd>
@@ -652,11 +691,11 @@ function how(nw){const N=`<dt>ตอบไว</dt><dd>ตอบถูกก่�
   <div class="row"><button class="btn hot" id="cl">เข้าใจแล้ว</button></div></div>`;sheet.hidden=false;sheet.scrollTop=0;sheet.onclick=null;on('cl',()=>{sheet.hidden=true});$('cl').focus({preventScroll:true})}
 
 /* ---------- จบศึก ---------- */
-async function win(){anim('fs','die');quake();const R=RUN;
-  if(RUN.st===RUN.n-1){await wait(900);return finish(true)}
+async function win(){anim('fs','die');quake();$('fi').style.visibility='hidden';const R=RUN,wk=!RUN.duel&&wkey(),T=wk?2300:900;if(wk){const o=WD.ORG[wk];WD.cure();ban(o.say[3],RUN.st===RUN.n-1?'คนไข้หายป่วยแล้ว':'ผ่านด่าน '+(RUN.st+1),'bk hl',2300)}
+  if(RUN.st===RUN.n-1){await wait(T);if(RUN!==R)return;return finish(true)}
   RUN.st++;RUN.hp=Math.min(MAX,RUN.hp+15);const have=new Set(RUN.deck),w=S.focus?[S.focus,...mix(SK.filter(s=>s!==S.focus)).slice(0,2)]:mix(SK).slice(0,3);
-  RUN.pick=w.map(s=>{const p=mix(pool(s).filter(c=>!have.has(c.i)));const z=s==='drug'&&p.find(c=>fits(c,RUN.foes[RUN.st]));return (z||p.find(c=>!own(c))||p[0]||mix(pool(s))[0]).i});saveRun();await wait(900);if(RUN===R&&$('hand'))reward()}
-function reward(){show(`<div class="page"><div class="in mid"><h1>ผ่านด่าน ${RUN.st}</h1><p>ฟื้นเลือด 15 แล้วเลือกการ์ด 1 ใบเข้าสำรับ</p><div class="pick">${RUN.pick.map(i=>{const c=CARDS[i];return `<button class="opt" data-i="${i}">${card(c)}<span class="ot"><em>${KIND(c)} ${esc(SUB[c.s].n)}</em>${abBox(c)}</span></button>`}).join('')}</div><p>ด่านต่อไป: ${RUN.foes[RUN.st].n}<br>${RUN.foes[RUN.st].d}</p></div></div>`);
+  RUN.pick=w.map(s=>{const p=mix(pool(s).filter(c=>!have.has(c.i)));const z=s==='drug'&&p.find(c=>fits(c,RUN.foes[RUN.st]));return (z||p.find(c=>!own(c))||p[0]||mix(pool(s))[0]).i});saveRun();await wait(T);if(RUN===R&&$('hand'))reward()}
+function reward(){show(`<div class="page"><div class="in mid"><h1>ผ่านด่าน ${RUN.st}</h1><p>ฟื้นเลือด 15 แล้วเลือกการ์ด 1 ใบเข้าสำรับ</p><div class="pick">${RUN.pick.map(i=>{const c=CARDS[i];return `<button class="opt" data-i="${i}">${card(c)}<span class="ot"><em>${KIND(c)} ${esc(SUB[c.s].n)}</em>${abBox(c)}</span></button>`}).join('')}</div><p>ด่านต่อไป: ${RUN.foes[RUN.st].n}<br>${WD&&WD.has(RUN.foes[RUN.st].k)?`รออยู่ที่${WD.ORG[RUN.foes[RUN.st].k].n}<br>`:''}${RUN.foes[RUN.st].d}</p></div></div>`);
   app.querySelectorAll('[data-i]').forEach(b=>b.onclick=()=>{const i=b.dataset.i;RUN.deck.push(i);RUN.got.push(i);if(!(i in S.ok))S.ok[i]='';save();RUN.pick=null;newFight();battle()})}
 /* เลือดหมดครั้งแรกของรอบ: ได้โจทย์ชี้ชะตา 1 ข้อจากข้อที่พลาดในรอบนี้ ตอบถูกแล้วสู้ต่อ · nt 1 คือเริ่มเทิร์นใหม่ให้ */
 async function lose(nt){const R=RUN,gone=()=>RUN!==R||!$('hand');saveRun();await wait(700);if(RUN!==R)return;if(R.lc||R.pv)return finish(false);if(gone())return;
@@ -664,7 +703,7 @@ async function lose(nt){const R=RUN,gone=()=>RUN!==R||!$('hand');saveRun();await
   const ok=await question(CARDS[BYQ[q]],q,{fate:1});if(gone())return;R.lc=1;R.all++;if(ok)R.right++;else if(!R.miss.includes(q))R.miss.push(q);if(!ok)return finish(false);
   R.hp=FATE;act=0;pop('me','+'+FATE);ban('ลุกขึ้นสู้ต่อ',`เลือดกลับมา ${FATE}`,'bk');sfx('brk');note('รอดแล้ว','โจทย์ชี้ชะตาใช้ได้รอบละครั้งเดียว','s-ap');if(nt)turn();else saveRun();paint();await wait(350);if(!gone()){lock=false;paint()}}
 function finish(w){if(!RUN)return;const r=RUN,pc=r.all?Math.round(r.right/r.all*100):0;if(r.pv){sfx(w||r.pv==='l'?'win':'lose');save();RUN=null;saveRun();return endV(r,w)}sfx(w?'win':'lose');if(w){if(r.duel)S.dw=(S.dw||0)+1;else S.wins++;S.best=Math.max(S.best,pc)}save();RUN=null;saveRun();
-  show(`<div class="page"><div class="in mid"><svg viewBox="-3 -3 126 126" width="170" height="170" aria-hidden="true">${pic(hero())}</svg><h1>${w?'ชนะแล้ว':'แพ้รอบนี้'}</h1><p>${w?`ปราบ${r.foes[r.n-1].n}สำเร็จ`:`${r.foes[r.st].n}ยังเหลือเลือด ${r.b.hp}`}<br>${r.duel?'เรา':''}ตอบถูก ${r.right} จาก ${r.all} ข้อ (${pc}%)${r.mc>2?`<br>ถูกติดกันสูงสุด ${r.mc} ข้อ`:''}${r.duel&&r.ba?`<br>บอตตอบถูก ${r.br} จาก ${r.ba} ข้อ (${Math.round(r.br/r.ba*100)}%)`:''}</p>
+  show(`<div class="page"><div class="in mid"><div class="fin"><svg viewBox="-3 -3 126 126" width="170" height="170" aria-hidden="true">${pic(hero())}</svg>${w&&!r.duel&&WD&&r.foes.every(x=>WD.has(x.k))?WD.body(r.foes.map(x=>x.k),r.n):''}</div><h1>${w?'ชนะแล้ว':'แพ้รอบนี้'}</h1><p>${w?`ปราบ${r.foes[r.n-1].n}สำเร็จ`:`${r.foes[r.st].n}ยังเหลือเลือด ${r.b.hp}`}<br>${r.duel?'เรา':''}ตอบถูก ${r.right} จาก ${r.all} ข้อ (${pc}%)${r.mc>2?`<br>ถูกติดกันสูงสุด ${r.mc} ข้อ`:''}${r.duel&&r.ba?`<br>บอตตอบถูก ${r.br} จาก ${r.ba} ข้อ (${Math.round(r.br/r.ba*100)}%)`:''}</p>
   <div class="act" style="justify-content:center"><button class="btn hot" id="ag">${r.duel?'ดวลอีกครั้ง':'เล่นอีกรอบ'}</button><button class="btn" id="hm">หน้าแรก</button></div>
   ${r.miss.length?`<h2 style="margin-top:20px">ข้อที่พลาดในรอบนี้</h2><p>ข้อที่ยังแก้มือไม่ได้จะถูกหยิบมาใส่สำรับรอบหน้าก่อน</p><div class="miss">${r.miss.map(id=>{const q=qOf(id);return `<div>${esc(q[2])}<b>${esc(q[3][0])}</b>${br(q[4])}</div>`}).join('')}</div>`:''}</div></div>`);
   on('ag',()=>{S.mode=r.duel?'duel':'run';start()});on('hm',home)}
@@ -682,7 +721,7 @@ async function newer(){if(!VER)return false;try{const c=new AbortController(),t=
   const v=(/game\.js\?v=(\w+)/.exec(h)||[])[1];if(!v||v===VER||sessionStorage.getItem('sukcard-v')===v)return false;sessionStorage.setItem('sukcard-v',v);location.reload();return true}catch(e){return false}}
 document.addEventListener('visibilitychange',()=>{if(!document.hidden&&$('new')&&sheet.hidden)newer()});
 async function boot(){
-  show(`<div class="cover" data-p="home">${ART.scene}<p class="ver">V.${REL}</p><div class="cvu"><h1 aria-label="ศึกการ์ดเภสัช">${ART.logo}</h1><div class="pan"><p id="lt">กำลังแจกการ์ด</p><div class="load"><i id="lb"></i></div></div></div></div>`);
+  show(`<div class="cover" data-p="home">${ART.scene}${CNR()}<div class="cvu"><h1 aria-label="ศึกการ์ดเภสัช">${ART.logo}</h1><div class="pan"><p id="lt">กำลังแจกการ์ด</p><div class="load"><i id="lb"></i></div></div></div></div>`);
   if(await newer())return;
   try{const fs=['chapters','art',...SK,'links'];let n=0;
     const g=await Promise.all(fs.map(async f=>{const r=await fetch(f+'.json'+(VER&&'?v='+VER));if(!r.ok)throw Error(f);const j=await r.json();$('lb').style.width=(++n/fs.length*100)+'%';return j}));
