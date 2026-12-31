@@ -453,7 +453,7 @@ function collect(){const p=opp(),g=p&&G(p);if(g&&g.st&&g.s>RUN.s&&(!Q.length||g.
 /* เล่นภาพตาของเพื่อนซ้ำบนเครื่องเรา แล้วทับด้วยสถานะจริงที่เพื่อนส่งมา */
 async function pump(){if(pumping||!Q.length||!RUN||!RUN.wt||!$('hand'))return;pumping=true;const R=RUN,gone=()=>RUN!==R||!$('hand');let go=true;
   try{const g=Q.shift(),d=g.s>RUN.s&&dec(g.st);
-    if(d){const v=g.ev,c=v&&typeof v==='object'&&typeof v.i==='string'&&Object.hasOwn(CARDS,v.i)&&BYQ[v.q]===v.i&&[0,1,2,3].includes(v.a)&&v.m>0&&v.m<99&&CARDS[v.i];peek=-1;
+    if(d){const v=g.ev,c=v&&typeof v==='object'&&typeof v.i==='string'&&Object.hasOwn(CARDS,v.i)&&BYQ[v.q]===v.i&&[0,1,2,3,LATE].includes(v.a)&&v.m>0&&v.m<99&&CARDS[v.i];peek=-1;
       try{if(g.s===RUN.s+1&&(c||g.t)){busyR=true;if(c)await echo(c,v,gone);else{act=2;await assault(1,gone)}}}catch(e){console.error(e)}
       if(gone())return;act=1;take(d);RUN.s=g.s;busyR=false;
       const over=RUN.hp<=0?-1:RUN.b.hp<=0?1:0;if(over){RUN.wt=0;saveRun();paint();go=false;return over<0?lose():win()}
@@ -461,7 +461,7 @@ async function pump(){if(pumping||!Q.length||!RUN||!RUN.wt||!$('hand'))return;pu
   }finally{busyR=false;pumping=false;if(go&&Q.length)setTimeout(pump,0)}}
 let busyR=false;
 async function echo(c,v,gone){const q=qOf(v.q),ok=v.a===0,b=RUN.b,m=v.m;
-  await showB(`${card(c,{lv:q[1],m})}<span class="bq"><em>${esc(RUN.en)}ใช้${KIND(c)}</em><strong>${esc(q[2])}</strong><span class="an ${ok?'y':'n'}"><b>${ok?'ตอบถูก':'ตอบผิด'}</b> ${esc(q[3][v.a])}</span>${ok?'':`<span class="an y"><b>เฉลย</b> ${esc(q[3][0])}</span>`}<small>แตะเพื่อไปต่อ</small></span>`,Q.length?1500:ok?3800:5200);
+  await showB(`${card(c,{lv:q[1],m})}<span class="bq"><em>${esc(RUN.en)}ใช้${KIND(c)}</em><strong>${esc(q[2])}</strong><span class="an ${ok?'y':'n'}"><b>${ok?'ตอบถูก':'ตอบผิด'}</b> ${v.a===LATE?'หมดเวลา':esc(q[3][v.a])}</span>${ok?'':`<span class="an y"><b>เฉลย</b> ${esc(q[3][0])}</span>`}<small>แตะเพื่อไปต่อ</small></span>`,Q.length?1500:ok?3800:5200);
   if(gone())return;const e=$('bt');if(e)e.remove();
   if(!ok)flip(()=>all('w'));else if(CHAR(c.s)){const u=flip(()=>enter({i:v.i,q:v.q},m,[0,1,2].includes(v.r)?v.r:0));await wait(300);if(gone())return;flip(()=>fire(u,'s'))}
   else{cast(c);await wait(520);if(gone())return;flip(()=>run(c.a.x[0][1],m))}
@@ -475,27 +475,33 @@ function factOf(c,q){if(!c.f)return null;const tk=s=>new Set((s.toLowerCase().ma
   const K=[['กลไก',/เหตุใด|ทำไม|กลไก|receptor|ยับยั้ง|จับ|ออกฤทธิ์/i],['ขนาดยา',/ขนาด/],['ห้ามหรือระวัง',/ห้าม/],['ผลข้างเคียง',/ข้างเคียง/]],g=K.find(k=>k[1].test(q[2]));return g?c.f.find(f=>f[0]===g[0]):null}
 /* กล่องเฉลย: คำตอบตัวใหญ่ > เหตุผล > ข้อมูลยา */
 function key1(c,q,pick){const w=q[4].split('\n').filter(x=>x&&x!==q[3][0]),f0=factOf(c,q),fl2=f0?f0[1].filter(x=>!w.includes(x)):[],f=fl2.length?[f0[0],fl2]:null,li=l=>l.length>1?`<ul>${l.map(x=>`<li>${esc(x)}</li>`).join('')}</ul>`:esc(l[0]);
-  return `<b class="hd1">${pick?'ยังไม่ใช่':'ถูกต้อง'}</b><div class="key"><span>คำตอบ</span><strong>${esc(q[3][0])}</strong></div>${pick?`<div class="you"><span>คุณเลือก</span> ${esc(q[3][pick])}</div>`:''}
+  return `<b class="hd1">${pick===LATE?'หมดเวลา':pick?'ยังไม่ใช่':'ถูกต้อง'}</b><div class="key"><span>คำตอบ</span><strong>${esc(q[3][0])}</strong></div>${q[3][pick]&&pick?`<div class="you"><span>คุณเลือก</span> ${esc(q[3][pick])}</div>`:''}
   <dl>${w.length?`<dt>${q[4].length<=16?'คำสำคัญ':'อธิบาย'}</dt><dd>${li(w)}</dd>`:''}${f?`<dt>${esc(f[0])}<small>${esc(c.n)}</small></dt><dd>${li(f[1])}</dd>`:''}</dl>`}
+/* เวลาต่อข้อ (วินาที) นับจากเวลาจริง สลับแอปไปแล้วเวลายังเดิน · ตอบไม่ทันนับเป็นผิด ส่งเป็นคำตอบหมายเลข LATE */
+const TSEC=30,LATE=4;
 function question(c,id,o={}){return new Promise(res=>{
   const q=qOf(id),op=mix([0,...mix([1,2,3]).slice(o.hi||0)]);let done=false;
   sheet.onclick=null;
-  sheet.innerHTML=`<div class="ask" role="dialog" aria-modal="true" aria-label="คำถามของการ์ด">${card(c,{lv:q[1],re:o.re,hide:true})}<div><p class="meta">${esc(c.n)}, ${esc(SUB[c.s].n)} บท ${esc(CHM[c.c].n)} ${esc(CHM[c.c].t)}</p><h2>${esc(q[2])}</h2>
+  sheet.innerHTML=`<div class="ask" role="dialog" aria-modal="true" aria-label="คำถามของการ์ด">${card(c,{lv:q[1],re:o.re,hide:true})}<div><div class="tm" id="tm" role="timer"><span>เหลือเวลา <b>${TSEC}</b> วินาที</span><i><u></u></i></div><p class="meta">${esc(c.n)}, ${esc(SUB[c.s].n)} บท ${esc(CHM[c.c].n)} ${esc(CHM[c.c].t)}</p><h2>${esc(q[2])}</h2>
   ${o.fog?`<div class="fog" id="fog"><p>หมอกบังตัวเลือกไว้ นึกคำตอบในใจก่อน</p><button class="btn hot" id="ff">นึกออกแล้ว ดูตัวเลือก</button></div>`:''}
   <div class="opts" id="op" ${o.fog?'hidden':''}>${op.map((k,i)=>`<button data-a="${k}"><i>${i+1}</i><span>${esc(q[3][k])}</span></button>`).join('')}</div><div id="wy"></div>${o.end?'<div class="row"><button class="btn" id="qt">หยุดฝึก</button></div>':''}</div></div>`;
   sheet.hidden=false;sheet.scrollTop=0;
-  const bs=[...sheet.querySelectorAll('[data-a]')],fin=v=>{document.removeEventListener('keydown',key);sheet.hidden=true;res(v)};
+  const bs=[...sheet.querySelectorAll('[data-a]')],fin=v=>{clearInterval(iv);document.removeEventListener('keydown',key);sheet.hidden=true;res(v)};
   const open=()=>{$('fog').hidden=true;$('op').hidden=false;bs[0].focus({preventScroll:true})};
-  const pick=b=>{if(done)return;done=true;const ok=b.dataset.a==='0';bs.forEach(x=>{x.disabled=true;if(x.dataset.a==='0')x.classList.add('y')});if(!ok)b.classList.add('n');
-    ansA=+b.dataset.a;const l=okq(c);if(!o.end&&RUN&&RUN.gu);else if(ok){if(!l.includes(id))l.push(id);S.ok[c.i]=l.join('.');delete S.miss[id]}else S.miss[id]=c.i;save();
+  const pick=b=>{if(done)return;done=true;clearInterval(iv);$('tm').classList.add('off');const ok=!!b&&b.dataset.a==='0';bs.forEach(x=>{x.disabled=true;if(x.dataset.a==='0')x.classList.add('y')});if(b&&!ok)b.classList.add('n');
+    ansA=b?+b.dataset.a:LATE;const l=okq(c);if(!o.end&&RUN&&RUN.gu);else if(ok){if(!l.includes(id))l.push(id);S.ok[c.i]=l.join('.');delete S.miss[id]}else S.miss[id]=c.i;save();
     $('wy').innerHTML=`<div class="why ${ok?'y':'n'}" role="status">${key1(c,q,ok?0:ansA)}</div><button class="btn ${ok?'hot':''}" id="nx">ไปต่อ</button>`;
     on('nx',()=>fin(ok));$('nx').focus({preventScroll:true});$('nx').scrollIntoView({block:'nearest'})};
   bs.forEach(b=>b.onclick=()=>pick(b));on('ff',open);on('qt',()=>fin(null));
   const key=e=>{if(bs[e.key-1]&&!$('op').hidden)pick(bs[e.key-1])};document.addEventListener('keydown',key);
+  const end=Date.now()+TSEC*1000,tm=$('tm'),iv=setInterval(()=>{if(!tm.isConnected||sheet.hidden){clearInterval(iv);document.removeEventListener('keydown',key);return}
+    const ms=Math.max(0,end-Date.now()),n=Math.ceil(ms/1000);tm.querySelector('b').textContent=n;tm.querySelector('u').style.transform=`scaleX(${ms/TSEC/1000})`;tm.classList.toggle('hot',n<=10);
+    if(!ms){if(o.fog)open();pick(null)}},200);
   (o.fog?$('ff'):bs[0]).focus({preventScroll:true});bs[0].blur();
 })}
 function how(){sheet.innerHTML=`<div class="ask det" role="dialog" aria-modal="true" aria-label="วิธีเล่น"><h2>วิธีเล่น</h2>
   <dl style="margin-top:14px">${RUN&&RUN.pv?`<dt>สู้กับเพื่อน</dt><dd>ทั้งสองฝ่ายมีสำรับ ATP และสนาม 3 ตัวเท่ากัน เลือดคนละ ${DHP}<br>คนที่เริ่มทีหลังได้ ATP เพิ่ม 1 ในเทิร์นแรก<br>ต้องตีด่านหน้าของเพื่อนก่อน ส่วนที่เกินจึงทะลุถึงตัวเพื่อน<br>ดาวความชำนาญไม่เพิ่มพลังในโหมดนี้ จะได้สู้กันอย่างเท่าเทียม<br>${RUN.pv==='l'?'จบเทิร์นแล้วส่งเครื่องให้เพื่อน':'ตอนเพื่อนเล่น คุณจะเห็นโจทย์และคำตอบของเพื่อน<br>ถ้าใครหลุด เปิดเกมใหม่แล้วกดดวลต่อได้'}</dd>`:RUN&&RUN.duel?`<dt>ดวลกับบอต</dt><dd>บอตมีสำรับ ATP และสนาม 3 ตัวเหมือนเรา เลือด ${DHP} เท่ากัน เราเริ่มก่อน<br>บอตต้องตอบคำถามเหมือนกัน ตอบผิดการ์ดก็ไม่ออกฤทธิ์<br>ต้องตีด่านหน้าของบอตก่อน ส่วนที่เกินจึงทะลุถึงตัวบอต<br>แตะตัวละครของบอตเพื่อดูความสามารถ</dd>`:""}<dt>ใช้การ์ด</dt><dd>แตะการ์ดหนึ่งครั้งเพื่อดูความสามารถ แตะซ้ำหรือกดปุ่มใช้เพื่อเปิดคำถาม<br>ตอบถูกการ์ดจึงออกฤทธิ์</dd>
+  <dt>เวลา</dt><dd>ข้อละ ${TSEC} วินาที หมดเวลานับว่าตอบผิด</dd>
   <dt>ตัวละคร</dt><dd>ยาและ A&P กรอบสีครีม มีพลังโจมตีและเลือด<br>ยืนในสนามได้ 3 ตัว ตีศัตรูเองทุกจบเทิร์น<br>ตัวที่อยู่ด่านหน้ารับดาเมจแทนเรา ส่วนที่เกินทะลุมาถึงเรา</dd>
   <dt>เวท</dt><dd>Orchem และ Biochem กรอบเข้มภาพกลม ออกฤทธิ์ทันทีครั้งเดียว</dd>
   <dt>สถานะศัตรู</dt><dd>พิษ: เสียเลือดเท่าจำนวนพิษทุกจบเทิร์น แล้วพิษลดลง 1<br>เปราะ: เจ็บเพิ่ม 50%<br>กวาด: โดนตัวละครทุกตัวและเรา</dd>
