@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <html lang="th">
 <head>
-<meta charset="utf-8"><script src="lines-1.js?v=01010602"></script>
+<meta charset="utf-8"><script src="lines-1.js?v=01010651"></script>
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="theme-color" content="#152B4E">
 <meta name="apple-mobile-web-app-capable" content="yes">
@@ -173,15 +173,15 @@ main iframe[hidden]{display:none}
 @media (prefers-reduced-motion:reduce){*{animation-duration:.01ms!important;transition-duration:.01ms!important}}
 
 </style>
-<link rel="stylesheet" href="skin-hub-f2-1.css?v=01010602">
-<link rel="stylesheet" href="hub-plus-1.css?v=01010602">
-<script src="hub-plus-1.js?v=01010602"></script>
+<link rel="stylesheet" href="skin-hub-f2-1.css?v=01010651">
+<link rel="stylesheet" href="hub-plus-1.css?v=01010651">
+<script src="hub-plus-1.js?v=01010651"></script>
 <link rel="stylesheet" href="hub-one-1.css?v=26122046">
-<script src="hub-one-1.js?v=26122046"></script><script src="voice-host-1.js?v=1"></script><script src="world-kit-1.js?v=01010602"></script><script src="world-ap-1.js?v=01010602"></script><script src="world-1.js?v=01010602"></script><script src="recall-1.js?v=1"></script><script src="world-find-1.js?v=01010602"></script><script src="night-ink-1.js?v=26122046"></script><script src="night-page-1.js?v=26122046"></script>
+<script src="hub-one-1.js?v=26122046"></script><script src="voice-host-1.js?v=1"></script><script src="world-kit-1.js?v=01010651"></script><script src="world-ap-1.js?v=01010651"></script><script src="world-1.js?v=01010651"></script><script src="recall-1.js?v=1"></script><script src="world-find-1.js?v=01010651"></script><script src="night-ink-1.js?v=26122046"></script><script src="night-page-1.js?v=26122046"></script>
 </head>
 <body>
 <section id="home" hidden>
-  <header class="hero"><canvas id="fx" aria-hidden="true"></canvas><span class="ver">V.1 ม.ค. 06:02</span>
+  <header class="hero"><canvas id="fx" aria-hidden="true"></canvas><span class="ver">V.1 ม.ค. 06:51</span>
     <div class="hin">
       <div class="kick">Anatomy &amp; Physiology · 01–09</div>
       <h1>Cell · Signal · Potential · <em>Brain</em></h1>
@@ -370,11 +370,11 @@ let cur=null,tab=null,frames={},examLock=false;
 const MODE={};T.forEach(t=>MODE[t.id]={sel:".modebar button[data-mode-go]",m:e=>e.dataset.modeGo});
 const kind=k=>LEARN[k]?"learn":k;
 const FILE=id=>id+"-x13.html";
-function srcFor(k,t){return k==="learn"?FILE(t.id)+"?v=01010602":k==="watch"?"watch.html?v=01010602&lec="+t.lec:k==="sim"?"sim.html?v=01010602&c="+t.id:k==="boss"?"boss.html?v=01010602&c="+t.id:"maptab.html?v=01010602&c="+t.id+"&lec="+t.lec;}
+function srcFor(k,t){return k==="learn"?FILE(t.id)+"?v=01010651":k==="watch"?"watch.html?v=01010651&lec="+t.lec:k==="sim"?"sim.html?v=01010651&c="+t.id:k==="boss"?"boss.html?v=01010651&c="+t.id:"maptab.html?v=01010651&c="+t.id+"&lec="+t.lec;}
 function frame(k){
   if(frames[k])return frames[k];
   const t=byId(cur),f=document.createElement("iframe");
-  f.title=t.sh+" · "+k;f.className="ld";f.setAttribute("allow","fullscreen; clipboard-write; autoplay");f.setAttribute("allowfullscreen","");
+  f.setAttribute("aria-label",t.sh+", "+k);f.className="ld";f.setAttribute("allow","fullscreen; clipboard-write; autoplay");f.setAttribute("allowfullscreen","");
   f.addEventListener("load",()=>{f.classList.remove("ld");if(frames[kind(tab)]===f)loading.hidden=true;if(k==="learn")wireLearn(f);HP.frame(k,f,t.id);});
   f.src=srcFor(k,t);stage.appendChild(f);frames[k]=f;return f;
 }
@@ -427,7 +427,7 @@ function showStudy(id,k){
   if(cur!==id){dropFrames();cur=id;}
   home.hidden=true;study.hidden=false;openMenu(false);cancelAnimationFrame(fxRaf);
   study.style.setProperty("--c","var("+t.c+")");
-  chapBtn.style.setProperty("--c","var("+t.c+")");$("chapNo").textContent=t.no;$("chapNm").textContent=t.sh;chapBtn.title="บท "+t.no+" · "+t.th;
+  chapBtn.style.setProperty("--c","var("+t.c+")");$("chapNo").textContent=t.no;$("chapNm").textContent=t.sh;chapBtn.title="บท "+t.no+": "+t.th;
   chapBtn.style.display="";tabsEl.style.display="";$("ovt").hidden=true;
   menu.querySelectorAll("button").forEach(b=>b.dataset.id===id?b.setAttribute("aria-current","true"):b.removeAttribute("aria-current"));
   document.title="บท "+t.no+" · "+t.sh;
@@ -437,12 +437,12 @@ function showOverview(){
   dropFrames();cur=null;tab=null;
   home.hidden=true;study.hidden=false;openMenu(false);cancelAnimationFrame(fxRaf);
   chapBtn.style.display="none";tabsEl.style.display="none";$("ovt").hidden=false;
-  const f=document.createElement("iframe");f.className="ld";f.title="แผนที่รวม";f.setAttribute("allow","fullscreen");
+  const f=document.createElement("iframe");f.className="ld";f.setAttribute("aria-label","แผนที่รวม");f.setAttribute("allow","fullscreen");
   f.addEventListener("load",()=>{f.classList.remove("ld");loading.hidden=true;});
   f.src="map/p0.html?v=3";stage.appendChild(f);frames.over=f;loading.hidden=false;
   document.title="แผนที่รวม 9 บท · A&P 01–09";
 }
-function showReview(){showOverview();$("ovt").textContent="ทบทวนวันนี้";const f=frames.over;f.title="ทบทวนวันนี้";f.src="review.html?v=2";document.title="ทบทวนวันนี้ · A&P 01–09";}
+function showReview(){showOverview();$("ovt").textContent="ทบทวนวันนี้";const f=frames.over;f.setAttribute("aria-label","ทบทวนวันนี้");f.src="review.html?v=2";document.title="ทบทวนวันนี้ · A&P 01–09";}
 function showHome(){HP.closeNext();dropFrames();cur=null;tab=null;study.hidden=true;home.hidden=false;renderHome();document.title="A&P 01–09 · เรียนครบในที่เดียว";}
 window.__mind=i=>{if(!T[i])return;ls.set("ap-map-sub","mind");if(cur===T[i].id&&frames.map){try{frames.map.contentWindow.__setSub("mind")}catch(e){}setTab("map");}else go(T[i].id,"map");};
 window.__show=i=>{if(i==null)location.hash="home";else if(T[i])go(T[i].id,"watch");};
@@ -466,7 +466,7 @@ function route(){
 }
 addEventListener("hashchange",route);
 WORLD.init({J,ls,pre:"anp-",cur:()=>cur,tab:()=>tab,frames:()=>frames,locked:()=>examLock});
-HP.init({v:"01010602",app:"ap",pre:"anp-",T,TABS,J,ls,best,seen,go,toast,last:"app-last",rc:rcStat,n:{"c01":[7,7],"c02":[7,6],"c03":[9,8],"c04":[8,8],"c05":[7,6],"c06":[7,7],"c07":[7,7],"c08":[8,10],"c09":[7,7]},eg:"Na⁺ channel",sym:[["สไลด์ 12","เลขหน้าในไฟล์สไลด์ของบทนั้น"],["⭐","จุดที่สไลด์หรืออาจารย์เน้นไว้"]],motion:true,
+HP.init({v:"01010651",app:"ap",pre:"anp-",T,TABS,J,ls,best,seen,go,toast,last:"app-last",rc:rcStat,n:{"c01":[7,7],"c02":[7,6],"c03":[9,8],"c04":[8,8],"c05":[7,6],"c06":[7,7],"c07":[7,7],"c08":[8,10],"c09":[7,7]},eg:"Na⁺ channel",sym:[["สไลด์ 12","เลขหน้าในไฟล์สไลด์ของบทนั้น"],["⭐","จุดที่สไลด์หรืออาจารย์เน้นไว้"]],motion:true,
   xk:id=>"xk-"+id+"-",tdone:id=>Object.keys(J("ap-"+id+"-done",{})||{}).length,boss:id=>J("anp-boss-"+id,{})||{},sim:id=>Object.keys(J("anp-sim-"+id,{})||{}).length,
   cur:()=>cur,frames:()=>frames,locked:()=>examLock,closeMenu:()=>openMenu(false),refresh:()=>{if(home.hidden)renderGame();else renderHome();}});
 route();

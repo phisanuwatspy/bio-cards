@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <html lang="th">
 <head>
-<meta charset="utf-8"><script src="lines-1.js?v=01010602"></script>
+<meta charset="utf-8"><script src="lines-1.js?v=01010651"></script>
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="theme-color" content="#0E3735">
 <meta name="apple-mobile-web-app-capable" content="yes">
@@ -174,15 +174,15 @@ main iframe[hidden]{display:none}
 @media (prefers-reduced-motion:reduce){*{animation-duration:.01ms!important;transition-duration:.01ms!important}}
 .xs{background:var(--surface);border:1px solid var(--line);border-radius:22px;padding:0 18px}.xs summary{cursor:pointer;padding:15px 0;font-weight:600;list-style:none}.xs summary::-webkit-details-marker{display:none}.xs summary::after{content:"▾";float:right;color:var(--muted)}.xs[open] summary::after{content:"▴"}.xsb{display:grid;gap:8px;padding:0 0 14px;font-size:14.5px}.xsb p{margin:0}.xsb ul{margin:0;padding-left:20px;display:grid;gap:3px}.xsb span{color:var(--muted)}
 </style>
-<link rel="stylesheet" href="skin-hub-f2-1.css?v=01010602">
-<link rel="stylesheet" href="hub-plus-1.css?v=01010602">
-<script src="hub-plus-1.js?v=01010602"></script>
+<link rel="stylesheet" href="skin-hub-f2-1.css?v=01010651">
+<link rel="stylesheet" href="hub-plus-1.css?v=01010651">
+<script src="hub-plus-1.js?v=01010651"></script>
 <link rel="stylesheet" href="hub-one-1.css?v=26122046">
-<script src="hub-one-1.js?v=26122046"></script><script src="voice-host-1.js?v=1"></script><script src="world-kit-1.js?v=01010602"></script><script src="world-biochem-final-1.js?v=01010602"></script><script src="world-1.js?v=01010602"></script><script src="recall-1.js?v=1"></script><script src="world-find-1.js?v=01010602"></script><script src="night-ink-1.js?v=26122046"></script><script src="night-page-1.js?v=26122046"></script>
+<script src="hub-one-1.js?v=26122046"></script><script src="voice-host-1.js?v=1"></script><script src="world-kit-1.js?v=01010651"></script><script src="world-biochem-final-1.js?v=01010651"></script><script src="world-1.js?v=01010651"></script><script src="recall-1.js?v=1"></script><script src="world-find-1.js?v=01010651"></script><script src="night-ink-1.js?v=26122046"></script><script src="night-page-1.js?v=26122046"></script>
 </head>
 <body>
 <section id="home" hidden>
-  <header class="hero"><canvas id="fx" aria-hidden="true"></canvas><span class="ver">V.1 ม.ค. 06:02</span>
+  <header class="hero"><canvas id="fx" aria-hidden="true"></canvas><span class="ver">V.1 ม.ค. 06:51</span>
     <div class="hin">
       <div class="kick">Biochemistry · Final</div>
       <h1>DNA · Energy · Metabolism · <em>Nutrition</em></h1>
@@ -380,11 +380,11 @@ let cur=null,tab=null,frames={},examLock=false;
 const MODE={};T.forEach(t=>MODE[t.id]={sel:".modebar button[data-mode-go]",m:e=>e.dataset.modeGo});
 const kind=k=>LEARN[k]?"learn":k;
 
-function srcFor(k,t){return k==="learn"?"learn/"+t.id+".html?v=01010602":k==="watch"?"watch.html?v=01010602&lec="+(T.findIndex(x=>x.id===t.id)+1):k==="sim"?"sim.html?v=01010602&c="+t.id:k==="boss"?"boss.html?v=01010602&c="+t.id:"mind.html?v=01010602&c="+t.id;}
+function srcFor(k,t){return k==="learn"?"learn/"+t.id+".html?v=01010651":k==="watch"?"watch.html?v=01010651&lec="+(T.findIndex(x=>x.id===t.id)+1):k==="sim"?"sim.html?v=01010651&c="+t.id:k==="boss"?"boss.html?v=01010651&c="+t.id:"mind.html?v=01010651&c="+t.id;}
 function frame(k){
   if(frames[k])return frames[k];
   const t=byId(cur),f=document.createElement("iframe");
-  f.title=t.sh+" · "+k;f.className="ld";f.setAttribute("allow","fullscreen; clipboard-write; autoplay");f.setAttribute("allowfullscreen","");
+  f.setAttribute("aria-label",t.sh+", "+k);f.className="ld";f.setAttribute("allow","fullscreen; clipboard-write; autoplay");f.setAttribute("allowfullscreen","");
   f.addEventListener("load",()=>{f.classList.remove("ld");if(frames[kind(tab)]===f)loading.hidden=true;if(k==="learn")wireLearn(f);HP.frame(k,f,t.id);});
   f.src=srcFor(k,t);stage.appendChild(f);frames[k]=f;return f;
 }
@@ -437,7 +437,7 @@ function showStudy(id,k){
   if(cur!==id){dropFrames();cur=id;}
   home.hidden=true;study.hidden=false;openMenu(false);cancelAnimationFrame(fxRaf);
   study.style.setProperty("--c","var("+t.c+")");
-  chapBtn.style.setProperty("--c","var("+t.c+")");$("chapNo").textContent=t.no;$("chapNm").textContent=t.sh;chapBtn.title="บท "+t.no+" · "+t.th;
+  chapBtn.style.setProperty("--c","var("+t.c+")");$("chapNo").textContent=t.no;$("chapNm").textContent=t.sh;chapBtn.title="บท "+t.no+": "+t.th;
   chapBtn.style.display="";tabsEl.style.display="";$("ovt").hidden=true;
   menu.querySelectorAll("button").forEach(b=>b.dataset.id===id?b.setAttribute("aria-current","true"):b.removeAttribute("aria-current"));
   document.title="บท "+t.no+" · "+t.sh;
@@ -447,19 +447,19 @@ function showOverview(){
   dropFrames();cur=null;tab=null;
   home.hidden=true;study.hidden=false;openMenu(false);cancelAnimationFrame(fxRaf);
   chapBtn.style.display="none";tabsEl.style.display="none";$("ovt").hidden=false;
-  const f=document.createElement("iframe");f.className="ld";f.title="แผนที่รวม";f.setAttribute("allow","fullscreen");
+  const f=document.createElement("iframe");f.className="ld";f.setAttribute("aria-label","แผนที่รวม");f.setAttribute("allow","fullscreen");
   f.addEventListener("load",()=>{f.classList.remove("ld");loading.hidden=true;});
   $("ovt").textContent="Mind map รวม 8 บท";f.src="mind.html?r=1&c=bf06&v=all";stage.appendChild(f);frames.over=f;loading.hidden=false;
   document.title="Mind map รวม 8 บท · Biochem Final";
 }
-function showReview(){showOverview();$("ovt").textContent="ทบทวนวันนี้";const f=frames.over;f.title="ทบทวนวันนี้";f.src="review.html?v=2";document.title="ทบทวนวันนี้ · Biochem Final";}
+function showReview(){showOverview();$("ovt").textContent="ทบทวนวันนี้";const f=frames.over;f.setAttribute("aria-label","ทบทวนวันนี้");f.src="review.html?v=2";document.title="ทบทวนวันนี้ · Biochem Final";}
 function showHome(){HP.closeNext();dropFrames();cur=null;tab=null;study.hidden=true;home.hidden=false;renderHome();document.title="Biochem Final · เรียนครบในที่เดียว";}
 window.__mind=i=>{if(!T[i])return;ls.set("bf-map-sub","mind");if(cur===T[i].id&&frames.map){try{frames.map.contentWindow.__setSub("mind")}catch(e){}setTab("map");}else go(T[i].id,"map");};
 window.__show=i=>{if(i==null)location.hash="home";else if(T[i])go(T[i].id,"watch");};
 
 function showCram(){dropFrames();cur=null;tab=null;home.hidden=true;study.hidden=false;openMenu(false);cancelAnimationFrame(fxRaf);
   chapBtn.style.display="none";tabsEl.style.display="none";$("ovt").hidden=false;$("ovt").textContent="สรุปกันตาย 8 บท";
-  const f=document.createElement("iframe");f.className="ld";f.title="สรุปกันตาย";f.addEventListener("load",()=>{f.classList.remove("ld");loading.hidden=true;});
+  const f=document.createElement("iframe");f.className="ld";f.setAttribute("aria-label","สรุปกันตาย");f.addEventListener("load",()=>{f.classList.remove("ld");loading.hidden=true;});
   f.src="cram.html?r=3";stage.appendChild(f);frames.over=f;loading.hidden=false;document.title="สรุปกันตาย · Biochem Final";}
 
 /* ---------- routing ---------- */
@@ -481,7 +481,7 @@ function route(){
 }
 addEventListener("hashchange",route);
 WORLD.init({J,ls,pre:"bfg-",cur:()=>cur,tab:()=>tab,frames:()=>frames,locked:()=>examLock});
-HP.init({v:"01010602",app:"biochem-final",pre:"bfg-",T,TABS,J,ls,best,seen,go,toast,last:"bf-app-last",rc:rcStat,n:{"bf06":[8,9],"bf07":[9,13],"bf08":[10,9],"bf09":[14,12],"bf11":[12,10],"bf12":[11,10],"bf13":[11,9],"bf14":[10,10]},eg:"glycolysis",sym:[["ข้อมูลเสริม","ไม่อยู่ในสไลด์ เพิ่มให้เข้าใจง่ายขึ้น"],["⭐","ตรงกับแนวข้อสอบปลายภาค"],["สไลด์ 12","เลขหน้าในไฟล์ PDF ของบทนั้น"]],motion:false,
+HP.init({v:"01010651",app:"biochem-final",pre:"bfg-",T,TABS,J,ls,best,seen,go,toast,last:"bf-app-last",rc:rcStat,n:{"bf06":[8,9],"bf07":[9,13],"bf08":[10,9],"bf09":[14,12],"bf11":[12,10],"bf12":[11,10],"bf13":[11,9],"bf14":[10,10]},eg:"glycolysis",sym:[["ข้อมูลเสริม","ไม่อยู่ในสไลด์ เพิ่มให้เข้าใจง่ายขึ้น"],["⭐","ตรงกับแนวข้อสอบปลายภาค"],["สไลด์ 12","เลขหน้าในไฟล์ PDF ของบทนั้น"]],motion:false,
   xk:id=>"xk-"+id+"-",tdone:id=>(J("bf-"+id+"-tdone",[])||[]).length,boss:id=>J("bfg-boss-"+id,{})||{},sim:id=>Object.keys(J("bfg-sim-"+id,{})||{}).length,
   cur:()=>cur,frames:()=>frames,locked:()=>examLock,closeMenu:()=>openMenu(false),refresh:()=>{if(home.hidden)renderGame();else renderHome();}});
 route();
