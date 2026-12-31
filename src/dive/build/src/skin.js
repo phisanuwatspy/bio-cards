@@ -71,6 +71,12 @@ html.dv-l,html.dv-l body{background:#F5F7FB!important}
 .dv-l body .phead,.dv-l body .pfoot{border-color:#EDF1F7}
 /* ไฮไลต์คำ: ขีดใต้นุ่ม อ่านต่อเนื่อง */
 .dv-l body mark.hk{background:linear-gradient(#FFE79A,#FFE79A) center/100% 86% no-repeat;border-radius:0;padding:0 .1em;margin:0 .03em;-webkit-box-decoration-break:clone;box-decoration-break:clone}
+/* ข้อสอบ: ตัวเลือกที่กดต้องเห็นชัด และต่างจากแค่ชี้เมาส์ */
+html.dv body .xk .xk-c:hover:not([aria-disabled="true"]):not(.xk-sel){border-color:var(--line)}
+@media(hover:hover){html.dv body .xk .xk-c:hover:not([aria-disabled="true"]):not(.xk-sel){background:#F3F6FB}}
+html.dv body .xk .xk-c.xk-c.xk-c.xk-c.xk-sel{border-color:var(--cc);background:color-mix(in srgb,var(--cc) 20%,#fff);box-shadow:inset 0 0 0 2px var(--cc);font-weight:600}
+html.dv body .xk .xk-c.xk-c.xk-c.xk-c.xk-sel .xk-L{background:var(--cc);color:#fff;border-radius:50%;min-width:26px;height:26px;display:inline-grid;place-items:center;line-height:1}
+html.dv body .xk .xk-c.xk-c.xk-c.xk-c.xk-sel::after{content:"✓ เลือกแล้ว";grid-column:2;justify-self:start;margin-top:2px;font-size:13px;font-weight:700;line-height:1.5;color:var(--deep,var(--cc))}
 /* แผนที่ */
 .dv-l body .seg,.dv-l body .mode{border-color:transparent;background:#E9EEF6;border-radius:14px;padding:4px}.dv-l body :is(.seg,.mode) button{border-radius:11px}
 /* ฉากเปิดบทมีชื่ออยู่แล้ว ไม่ต้องมีป้ายชื่อทับซ้ำ */
