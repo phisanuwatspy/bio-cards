@@ -379,3 +379,8 @@ button.card{transition:transform .18s}
 .field:not(.duel) #foe{max-width:none;height:100%}.field:not(.duel) .team{--u:min(15.5vw,17vh,120px);gap:10px;align-self:center;flex-direction:row-reverse}.bat:not(:has(.duel)) .ctl{flex-wrap:nowrap}.bat:not(:has(.duel)) .ctl .msg{order:0;flex:1;min-height:56px}}
 @media(min-width:561px) and (max-width:760px) and (min-height:481px) and (max-height:660px){.bat:not(:has(.duel)) .hand{--w:clamp(84px,18vh,116px)}}
 .field:not(.duel) .team{z-index:2}
+.sh.mn{background:#c2397c}.unit em.tw{background:#8a4bd0}.tag p b{font-weight:600;color:#b8321c}
+.hand .card.hid{filter:brightness(.16) blur(1.5px);cursor:not-allowed}.hand .card.hid:hover{transform:translateY(calc(var(--k)*var(--k)*2.5px)) rotate(calc(var(--k)*2.2deg));z-index:auto}
+.ban.rn{--b:#ff8a78;white-space:normal;width:min(94vw,620px);animation-duration:2.3s}.ban.rn b{font-size:clamp(25px,6.4vw,44px)}
+.tell.kw ul{margin:0;padding-left:1.2em}.tell.kw li{margin:6px 0;line-height:1.55}.tell.kw p{margin:8px 0 2px;font-weight:500;color:#b8321c}
+.trp .tf u{display:block;text-decoration:none;font-size:.82em;font-weight:400;opacity:.85}

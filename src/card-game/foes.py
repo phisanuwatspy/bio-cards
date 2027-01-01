@@ -1,29 +1,91 @@
-"""ศัตรูในโหมดลุยด่านคือโรค: ยาที่ตรงโรคดูจาก "ใช้เมื่อ" ยาที่ผิดโรคดูจาก "ห้ามหรือระวัง" ในข้อมูลยาเดิม
-คีย์ ชื่อ ตัว สี ลักษณะ คำอธิบาย สาย(ใช้กับ A&P และเวท) regexใช้เมื่อ ยาที่เพิ่ม regexห้าม ยาผิดโรคที่เพิ่ม ยาที่ตัดออก"""
-V=('virus','ตอบผิดแล้วเสียเลือด 3');G=('fog','ตัวเลือกถูกบัง ต้องนึกคำตอบก่อน');U=('grow','โจมตีแรงขึ้นทุกเทิร์น');A=('armor','เริ่มศึกพร้อมเกราะ');H=('heal','ตอบผิดแล้วมันฟื้นเลือด 5');B=('boss','แรงขึ้นทุกเทิร์น ตอบผิดแล้วเสียเลือด 3')
+"""ศัตรูในโหมดลุยด่านคือโรคจริงที่นักศึกษาเภสัชต้องรู้ ร่างโกรธ (เลือดต่ำกว่าครึ่ง) คือภาวะแทรกซ้อนของโรคนั้น
+k คีย์ (ห้ามเปลี่ยน เซฟของผู้เล่นและไฟล์ภาพผูกกับคีย์นี้) · n ชื่อโรค · al ฉายา · b ตัว · c สี · s 1 คือบอสใหญ่ ตอบผิดเสียเลือด 3 เสมอ · t สาย (ใช้กับ A&P และเวท)
+tr d ความสามารถร่างปกติ · rt rn rd ความสามารถร่างโกรธกับชื่อภาวะแทรกซ้อน · {k} ในข้อความคือชื่อกลุ่มยาที่หยุดความสามารถได้ (kl) ตัวยาอยู่ใน kc
+use regex จากช่อง "ใช้เมื่อ" · plus ยาที่เพิ่ม · cut ยาที่ตัดออก · ci regex จาก "ห้ามหรือระวัง" · no ยาผิดโรคที่เพิ่ม · xcut ตัดออกจากยาผิดโรค
+g เรื่องที่ต้องรู้ 3 ข้อ โชว์หลังจบด่าน · กติกาของแต่ละความสามารถอยู่ใน game.js ค้นคำว่า AIL"""
 F=[
-('germ','เชื้อดื้อยา','virus','#7ccf5a',V,'germ','','%abx','','%steroid',''),
-('mood','หมอกซึมเศร้า','ghost','#a9b8ff',G,'nt','[Dd]epress|ซึมเศร้า|GAD|[Pp]anic|OCD','','ซึมเศร้า|[Dd]epress|ฆ่าตัวตาย','d05:Montelukast;d10:Levetiracetam;d07:Metoclopramide',''),
-('pain','ข้ออักเสบลุกเป็นไฟ','flame','#ff8a3d',U,'pain','','%nsaid;d01:Paracetamol,Tramadol,Morphine,Prednisolone,Methotrexate,Hydroxychloroquine,Sulfasalazine,Leflunomide;d09:Triamcinolone,Betamethasone,Prednisolone','','d02:Ciprofloxacin,Levofloxacin;d08:Letrozole',''),
-('stone','ผลึกเกาต์และนิ่ว','crystal','#6fd3e8',A,'acid','[Gg]out|นิ่ว|uric','','[Gg]out|uric','d06:Aspirin,Furosemide,Chlorthalidone','d06:Hydrochlorothiazide'),
-('cancer','เซลล์มะเร็งแบ่งตัว','hydra','#58c08a',H,'dna','','d16:Cyclophosphamide,Ifosfamide,Cisplatin,Carboplatin,Oxaliplatin,Doxorubicin,Epirubicin,Daunorubicin,Paclitaxel,Docetaxel,Vincristine,Vinblastine,Etoposide,Irinotecan,5-FU,Capecitabine,Gemcitabine,Methotrexate,Imatinib,Trastuzumab;d08:Letrozole;d09:Mitotane','มะเร็ง','',''),
-('fit','สมองลัดวงจร','brain','#ff9db0',G,'volt','ชัก(?!นำ)|[Ee]pilep|[Ee]clampsia','','ชัก|[Ee]pilep|[Ss]eizure','',''),
-('eye','ต้อหินตาเดียว','eye','#ffd24d',V,'eye','[Gg]laucoma|ocular hypertension|กันความดันตา','d11:Pilocarpine','ต้อหิน|[Gg]laucoma|มุมปิด|มุมตาแคบ|มุมแคบ','d11:Prednisolone',''),
-('bp','โกเลมความดันสูง','golem','#c9a27a',A,'heart','ความดันสูง|^ความดัน(?!ตก|ต่ำ|ใน)','d06:Metoprolol','ความดันสูง|ความดันคุมไม่ได้|[Hh]ypertension','d12:Norepinephrine,Epinephrine,Vasopressin,Dopamine;%nsaid','d08:Ergometrine'),
-('lung','หอบหืดตัวตีบ','ghost','#8fd6c8',U,'lung','หอบ|COPD|[Aa]sthma','','หอบ|[Aa]sthma|COPD','%nsbb;d01:Morphine','d01:Morphine'),
-('sugar','ก้อนน้ำตาลล้น','crystal','#ffb25e',H,'sugar','','%antidm','','%steroid;d12:Dextrose',''),
-('acid','กรดไหลย้อน','flame','#b7d94c',V,'gut','GERD|แผลกระเพาะ|แผลลำไส้เล็ก|แสบร้อนกลางอก|อาหารไม่ย่อย|Zollinger','','แผลในกระเพาะ|แผลกระเพาะ|GI bleed|หลอดอาหาร|[Pp]eptic|PUD|GERD','%nsaid;d06:Aspirin',''),
-('skin','ผื่นคันหนังหนา','golem','#e59a86',U,'skin','[Ee]czema|[Pp]soriasis|สิว|ผื่น|[Dd]ermatitis|rosacea|หิด|กลาก|เกลื้อน','','สิว|rosacea|[Pp]soriasis','d10:Lamotrigine,Carbamazepine;d01:Allopurinol','d08:Combined'),
-('pale','โลหิตจางซีดเซียว','ghost','#f3d9d0',H,'blood','anemia|โลหิตจาง|ขาดเหล็ก','%iron','โลหิตจาง|anemia|กดไขกระดูก|ไขกระดูก','%chemo','')]
-BOSS=[
-('hf','ไททันหัวใจล้มเหลว','titan','#f2553d',B,'heart','HF|heart failure|หัวใจล้มเหลว','','[Hh]eart failure|HF|หัวใจวาย|หัวใจล้มเหลว','%nsaid;%nondhp;d04:Pioglitazone',''),
-('sepsis','คราเคนติดเชื้อในเลือด','kraken','#9a7bf0',B,'germ blood','[Ss]epsis|[Ss]eptic|[Mm]eningitis|vasodilatory shock','%abx','','%acei;%arb;%dhp;%b1sel','d11:Tobramycin,Erythromycin,Fluoroquinolone;d15:Clindamycin,Erythromycin;d02:Fluconazole')]
+dict(k='germ',n='ปอดอักเสบติดเชื้อ',al='แฝดเชื้อปอดแฉะ',b='virus',c='#7ccf5a',t='germ lung',
+ tr='caps',d='เชื้อแบ่งตัว ทุก 3 เทิร์นได้แคปซูลกัน 8',rt='fail',rn='ปอดอักเสบรุนแรง',rd='หายใจล้มเหลว ตอบผิดแล้วเสียเลือด 5',
+ plus='d02:Amoxicillin,Penicillin,Amoxicillin-clavulanate,Ceftriaxone,Cefepime,Meropenem,Azithromycin,Clarithromycin,Doxycycline,Levofloxacin',
+ no='d02:Ciprofloxacin,Gentamicin,Metronidazole,Cloxacillin;d05:Codeine;d01:Morphine',
+ g=['เชื้อหลักคือ S. pneumoniae ประเมินความรุนแรงด้วย CURB-65','คนไข้นอกที่แข็งแรงดี: amoxicillin ขนาดสูงหรือ doxycycline','Ciprofloxacin ฤทธิ์ต่อ S. pneumoniae อ่อน ถ้าจะใช้กลุ่มนี้ให้เลือก levofloxacin']),
+dict(k='mood',n='โรคซึมเศร้า',al='เมฆฝนเกาะหัว',b='ghost',c='#a9b8ff',t='nt',
+ tr='fog',d='หมอกหนา ตัวเลือกถูกบัง ต้องนึกคำตอบก่อน',rt='slow',rn='ซึมเศร้าที่ดื้อต่อการรักษา',rd='ยาต้องใช้เวลา ยาที่เพิ่งลงสนามยังไม่ตีในเทิร์นนั้น',
+ use='[Dd]epress|ซึมเศร้า',plus='%ssri;%snri;d03:Bupropion,Mirtazapine,Amitriptyline',cut='d03:Alprazolam;d10:Pregabalin,Lamotrigine',
+ ci='ซึมเศร้า|[Dd]epress|ฆ่าตัวตาย',no='d05:Montelukast;d10:Levetiracetam;d07:Metoclopramide;d01:Tramadol',
+ g=['SSRI เป็นตัวแรก เริ่มเห็นผลใน 2–4 สัปดาห์ เต็มที่ราว 6–8 สัปดาห์','อาการดีแล้วต้องกินต่ออย่างน้อย 6 เดือน และห้ามหยุดทันที','อายุต่ำกว่า 25 ปีต้องติดตามความคิดทำร้ายตัวเองช่วงเริ่มยา ระวัง serotonin syndrome เมื่อใช้กับ tramadol']),
+dict(k='pain',n='ข้ออักเสบรูมาตอยด์',al='ถุงมือข้อบวมไฟ',b='flame',c='#ff8a3d',t='pain',
+ tr='twin',d='อักเสบสองข้าง ตี 2 ตัวพร้อมกัน แรงขึ้นทุกเทิร์น',rt='pannus',rn='ข้อผิดรูปถาวร',rd='กัดข้อ ทีมเราแรงลด 1 ทุกเทิร์น จนกว่าจะใช้ {k}',
+ kl='DMARDs',kc='d01:Methotrexate,Hydroxychloroquine,Sulfasalazine,Leflunomide',
+ plus='%nsaid;d01:Methotrexate,Hydroxychloroquine,Sulfasalazine,Leflunomide,Prednisolone;d09:Prednisolone,Prednisone,Methylprednisolone,Triamcinolone;d14:Folic acid',
+ no='d02:Ciprofloxacin,Levofloxacin,TMP-SMX;d08:Letrozole',
+ g=['Methotrexate เป็นตัวแรก กินสัปดาห์ละครั้ง คู่กับ folic acid ห้ามในคนท้อง','Hydroxychloroquine ต้องตรวจจอตา ส่วน leflunomide และ methotrexate ต้องดูค่าตับ','NSAIDs และ steroid แค่ลดอาการระหว่างรอ DMARDs ออกฤทธิ์']),
+dict(k='stone',n='โรคเกาต์',al='เม่นผลึกยูริก',b='crystal',c='#6fd3e8',t='acid',
+ tr='needle',d='เกราะผลึก 10 ตัวที่ตีโดนเข็มทิ่ม 1',rt='tophi',rn='Tophi และนิ่วกรดยูริก',rd='ก้อน tophi งอก ได้เกราะ 6 ทุกเทิร์น จนกว่าจะใช้ {k}',
+ kl='ยาลดกรดยูริก',kc='d01:Allopurinol,Febuxostat',
+ use='[Gg]out|uric',plus='d01:Colchicine,Allopurinol,Febuxostat,Prednisolone,Naproxen,Indomethacin,Etoricoxib;d06:Losartan;d13:Potassium citrate',cut='d06:Hydrochlorothiazide;d13:Tamsulosin,Tamsulosin (นิ่ว);d14:Calcium citrate',
+ ci='[Gg]out|uric',no='d06:Aspirin,Furosemide,Chlorthalidone,Hydrochlorothiazide',
+ g=['ตอนปวดเฉียบพลัน: colchicine ขนาดต่ำ, NSAIDs หรือ steroid ถ้ากินยาลดกรดยูริกอยู่แล้วไม่ต้องหยุด','ก่อนเริ่ม allopurinol ในคนไทยควรตรวจ HLA-B*58:01 กัน SJS/TEN','เป้าหมายกรดยูริกต่ำกว่า 6 mg/dL เริ่มขนาดต่ำแล้วค่อยเพิ่ม พร้อมยากันกำเริบ 3–6 เดือน']),
+dict(k='fit',n='โรคลมชัก',al='สมองลัดวงจร',b='brain',c='#ff9db0',t='volt',
+ tr='twitch',d='กระตุก ทุกเทิร์นสุ่ม 1 ตัวของเราให้ตีไม่ได้',rt='status',rn='Status epilepticus',rd='ชักไม่หยุด เราใช้การ์ดทุกใบ มันตี 2 จนกว่าจะใช้ {k}',
+ kl='benzodiazepine',kc='d03:Lorazepam',
+ use='ชัก(?!นำ)|[Ee]pilep',cut='d12:Magnesium sulfate;d14:Vitamin B6',ci='ชัก|[Ee]pilep|[Ss]eizure',no='d02:Meropenem',
+ g=['Carbamazepine ต้องตรวจ HLA-B*15:02 ก่อน เพราะคนไทยมียีนนี้บ่อยและเสี่ยง SJS/TEN','Valproate ทำให้ทารกพิการ เลี่ยงในหญิงวัยเจริญพันธุ์','Phenytoin เป็น zero-order เพิ่มขนาดนิดเดียวระดับยาอาจพุ่ง ห้ามหยุดยากันชักเอง']),
+dict(k='eye',n='ต้อหิน',al='ต้อหินตาเดียว',b='eye',c='#ffd24d',t='eye',
+ tr='narrow',d='ลานสายตาแคบ เห็นการ์ดในมือทีละ 3 ใบ',rt='rush',rn='มุมตาปิดเฉียบพลัน',rd='ตามัวเร็ว เวลาตอบเหลือ 15 วินาที จนกว่าจะใช้ {k}',
+ kl='ยาลดความดันตาที่ออกฤทธิ์เร็ว',kc='%aqueous;d11:Mannitol,Pilocarpine',
+ use='[Gg]laucoma|ocular hypertension|กันความดันตา',plus='d11:Pilocarpine',ci='ต้อหิน|[Gg]laucoma|มุมปิด|มุมตาแคบ|มุมแคบ',no='d11:Prednisolone;d10:Topiramate',
+ g=['Prostaglandin analog เช่น latanoprost เป็นตัวแรก หยอดวันละครั้งก่อนนอน แต่ออกฤทธิ์ช้า','Timolol หยอดตาห้ามในคนเป็นหอบหืด กดหัวตาหลังหยอดเพื่อลดการดูดซึม','หยอดสองขวดห่างกันอย่างน้อย 5 นาที']),
+dict(k='bp',n='ความดันโลหิตสูง',al='โกเลมหม้อแรงดัน',b='golem',c='#c9a27a',t='heart',
+ tr='hush',d='เพชฌฆาตเงียบ 2 เทิร์นแรกไม่บอกว่าจะทำอะไร',rt='sweep',rn='Hypertensive emergency',rd='อวัยวะเสียหายพร้อมกัน ตีทีมเราทุกตัว',
+ use='ความดันสูง|^ความดัน(?!ตก|ต่ำ|ใน)',plus='d06:Metoprolol',cut='d08:Ergometrine',ci='ความดันสูง|ความดันคุมไม่ได้|[Hh]ypertension',no='d12:Norepinephrine,Epinephrine,Vasopressin,Dopamine;%nsaid',
+ g=['เป้าหมายทั่วไปต่ำกว่า 130/80 mmHg ถ้าทนได้','ยากลุ่มแรก: ACEI หรือ ARB, CCB กลุ่ม DHP และ thiazide ไม่ใช้ ACEI คู่กับ ARB','ห้าม ACEI และ ARB ในคนท้อง ไอแห้งจาก ACEI ให้เปลี่ยนเป็น ARB']),
+dict(k='lung',n='หอบหืด',al='หลอดลมหดเกร็ง',b='ghost',c='#8fd6c8',t='lung',
+ tr='tight',d='หลอดลมตีบ แรงขึ้นทุกเทิร์น จนกว่าจะใช้ {k}',rt='gasp',rn='Status asthmaticus',rd='ออกซิเจนต่ำ ATP หายไป 1 ทุกเทิร์น จนกว่าจะใช้ {k}',
+ kl='ยาขยายหลอดลม',kc='%b2;d05:Ipratropium,Tiotropium,Theophylline',
+ use='หอบ|[Aa]sthma',plus='%b2;d05:Ipratropium,Tiotropium,Theophylline,Budesonide,Fluticasone,Beclomethasone,Montelukast,Zafirlukast,Prednisolone',cut='d05:Carbocisteine,Epinephrine;d01:Morphine',ci='หอบ|[Aa]sthma',no='%nsbb;d06:Aspirin;d01:Morphine',
+ g=['ทุกคนต้องได้ ICS ไม่ใช้ยาขยายหลอดลมออกฤทธิ์สั้น (SABA) ตัวเดียว','ยาบรรเทาที่แนะนำเป็นอันดับแรกคือ ICS-formoterol','บ้วนปากทุกครั้งหลังพ่น ICS กันเชื้อราในปาก']),
+dict(k='sugar',n='เบาหวานชนิดที่ 2',al='ก้อนน้ำตาลล้น',b='crystal',c='#ffb25e',t='sugar',
+ tr='resist',d='ดื้อ insulin การ์ดใบแรกของแต่ละเทิร์นแรงลดลง 30%',rt='syrup',rn='HHS น้ำตาลสูงวิกฤต',rd='เลือดข้นและขาดน้ำ ตอบผิดแล้วมันฟื้นเลือด 3',
+ plus='%antidm',no='%steroid;d12:Dextrose;d03:Olanzapine',
+ g=['มีโรคหัวใจล้มเหลวหรือไตเสื่อม ให้เลือก SGLT2 inhibitor หรือ GLP-1 RA โดยไม่ต้องรอค่า A1C','Metformin ห้ามเมื่อ eGFR ต่ำกว่า 30 เพราะเสี่ยง lactic acidosis','Sulfonylurea และ insulin ทำให้น้ำตาลต่ำ แก้ด้วยน้ำตาล 15 g แล้ววัดซ้ำใน 15 นาที']),
+dict(k='acid',n='กรดไหลย้อน',al='กระเพาะพ่นกรด',b='flame',c='#b7d94c',t='gut',
+ tr='splash',d='กรดกระเด็น ตัวแรกที่ตีในแต่ละเทิร์นเสียเลือด 3',rt='erode',rn='หลอดอาหารอักเสบเป็นแผล',rd='กรดกัดทะลุเกราะของเรา จนกว่าจะใช้ {k}',
+ kl='PPI',kc='%ppi',
+ plus='%ppi;d07:Famotidine,Aluminum,Magnesium;d14:Calcium carbonate',ci='หลอดอาหาร|GERD',no='%nsaid;d06:Aspirin,Nifedipine;d04:Alendronate;d05:Theophylline;d13:Oxybutynin;d02:Doxycycline;d14:Potassium chloride',
+ g=['PPI กินก่อนอาหารเช้า 30–60 นาที นาน 8 สัปดาห์','สัญญาณเตือน: กลืนลำบาก น้ำหนักลด ซีด ถ่ายดำ ต้องส่งพบแพทย์','ลดน้ำหนัก ไม่นอนหลังกินข้าว 3 ชั่วโมง และยกหัวเตียงสูง']),
+dict(k='skin',n='สะเก็ดเงิน',al='นิ่มเกล็ดเงิน',b='golem',c='#e59a86',t='skin',
+ tr='scale',d='ผิวหนาเร็ว เกราะงอก 3 ทุกเทิร์น',rt='burst',rn='Erythroderma แดงทั้งตัว',rd='เกล็ดระเบิด ไม่มีเกราะแล้ว แต่ตีทีมเราทุกตัว',
+ use='[Pp]soriasis|สะเก็ดเงิน',plus='d15:Calcipotriol,Calcipotriol-betamethasone,Tazarotene,Betamethasone,Clobetasol,Mometasone,Triamcinolone,Hydrocortisone,Tacrolimus;d01:Methotrexate',
+ no='d03:Lithium;d10:Propranolol;d06:Atenolol;d01:Hydroxychloroquine,Indomethacin,Prednisolone;d09:Prednisolone,Prednisone,Dexamethasone',
+ g=['ยาทาหลัก: steroid คู่กับ calcipotriol ใช้ steroid อ่อนที่หน้าและข้อพับ','เลี่ยง steroid แบบกิน เพราะหยุดแล้วเห่อรุนแรงกว่าเดิม','Lithium, β-blocker และยากลุ่มต้านมาลาเรียทำให้กำเริบได้']),
+dict(k='pale',n='โลหิตจางจากขาดธาตุเหล็ก',al='ผีเม็ดเลือดซีด',b='ghost',c='#f3d9d0',t='blood',
+ tr='drain',d='ดูดเลือด ตีเราได้เท่าไร ฟื้นเลือดครึ่งหนึ่ง',rt='faint',rn='ซีดรุนแรง หัวใจทำงานหนัก',rd='ออกซิเจนไม่พอ ATP หายไป 1 ทุกเทิร์น จนกว่าจะใช้ {k}',
+ kl='ธาตุเหล็ก',kc='%iron',
+ plus='%iron;d14:Vitamin C',no='d14:Calcium carbonate;%ppi;d07:Famotidine,Aluminum,Magnesium;d06:Aspirin;d01:Ibuprofen,Diclofenac;d02:Doxycycline',
+ g=['กินตอนท้องว่างกับ vitamin C วันละครั้งหรือวันเว้นวัน อุจจาระดำเป็นเรื่องปกติ','ห่างจากนม ชา แคลเซียม และยาลดกรดอย่างน้อย 2 ชั่วโมง','Hb ปกติแล้วกินต่ออีกราว 3 เดือนเพื่อเติม ferritin และต้องแยกธาลัสซีเมียก่อน']),
+dict(k='hf',n='หัวใจล้มเหลว',al='ไททันหัวใจล้า',b='titan',c='#f2553d',t='heart',s=1,
+ tr='pool',d='น้ำคั่ง ทุกเทิร์นฟื้นเลือด 3 และแรงขึ้น 1 ตอบผิดเสียเลือด 3',rt='drown',rn='น้ำท่วมปอดเฉียบพลัน',rd='คลื่นน้ำซัด ทุกตัวเสียเลือด 2 ทุกเทิร์น จนกว่าจะใช้ {k}',
+ kl='loop diuretic',kc='d06:Furosemide',
+ use='HF|heart failure|หัวใจล้มเหลว',plus='d06:Losartan',cut='d14:CoQ10',ci='[Hh]eart failure|HF|หัวใจวาย|หัวใจล้มเหลว',no='%nsaid;%nondhp;d04:Pioglitazone',
+ g=['ยา 4 เสาหลักที่ลดการตาย: ARNI หรือ ACEI หรือ ARB, β-blocker, MRA และ SGLT2 inhibitor','β-blocker ที่มีหลักฐาน: bisoprolol, carvedilol และ metoprolol succinate เริ่มขนาดต่ำตอนไม่มีน้ำเกิน','Furosemide ลดบวมได้ แต่ไม่ลดการตาย ให้คนไข้ชั่งน้ำหนักทุกวัน']),
+dict(k='sepsis',n='ติดเชื้อในกระแสเลือด',al='คราเคนติดเชื้อในเลือด',b='kraken',c='#9a7bf0',t='germ blood',s=1,
+ tr='arms',d='เชื้อลาม แรงขึ้นทุกเทิร์น เทิร์นคู่ตีตัวหลังสุด ตอบผิดเสียเลือด 3',rt='shock',rn='Septic shock',rd='ความดันตก ทุกตัวเสียเลือดสูงสุด 2 ทุกเทิร์น จนกว่าจะใช้ {k}',
+ kl='ยาเพิ่มความดัน',kc='d12:Norepinephrine,Vasopressin,Epinephrine;d05:Epinephrine',
+ plus='d02:Meropenem,Ceftriaxone,Cefepime,Gentamicin,Metronidazole;d12:Norepinephrine,Vasopressin,Epinephrine,Hydrocortisone;d05:Epinephrine;d09:Hydrocortisone',
+ no='%acei;%arb;%dhp;%b1sel;d04:Metformin;d12:Dopamine',
+ g=['สงสัยติดเชื้อและมี shock ให้ยาฆ่าเชื้อแบบครอบคลุมกว้างภายใน 1 ชั่วโมง','Norepinephrine เป็นยาเพิ่มความดันตัวแรก เป้าหมาย MAP ประมาณ 65 mmHg','ยังต้องพึ่งยาเพิ่มความดันอยู่ ให้พิจารณา hydrocortisone']),
+dict(k='cancer',n='มะเร็งเต้านม',al='ราชินีเซลล์แบ่งตัว',b='hydra',c='#58c08a',t='dna',s=1,
+ tr='split',d='แบ่งตัวทุกเทิร์น ลูกน้องเพิ่มแรงตัวละ 2 ตอบถูกกำจัดได้ ตอบผิดเสียเลือด 3',rt='meta',rn='ระยะแพร่กระจาย',rd='ลูกน้อง 4 ตัวบังไว้ ตีเข้าครึ่งเดียว ตอบถูกกำจัดได้ทีละตัว',
+ plus='d16:Cyclophosphamide,Doxorubicin,Epirubicin,Paclitaxel,Docetaxel,5-FU,Capecitabine,Gemcitabine,Carboplatin,Cisplatin,Trastuzumab;d08:Letrozole;d07:Ondansetron',
+ no='d08:Combined,Ethinylestradiol,Medroxyprogesterone,Levonorgestrel,Norethisterone,Drospirenone',
+ g=['ดูตัวรับก่อนเลือกยา: ER บวกใช้ยาต้านฮอร์โมน HER2 บวกใช้ trastuzumab ไม่มีทั้งหมดใช้เคมีบำบัดเป็นหลัก','Doxorubicin และ trastuzumab เป็นพิษต่อหัวใจ ต้องตรวจการบีบตัวของหัวใจ','Letrozole ใช้ในวัยหมดประจำเดือน และทำให้กระดูกบาง'])]
 # การ์ดความรู้ประจำอวัยวะ: A&P และเวทที่พูดถึงที่นั้นหรือกลไกของโรคนั้นตรง ๆ (บท ชื่อการ์ด)
 ORG={k:[x.strip() for x in l.split(';')] for k,l in (r.split('=',1) for r in """
-germ=a29 White blood cells;a29 Immunity;a30 Tissue & Skin;b07 Mutation & repair;b07 Operon
+germ=a35 Gas Exchange;a34 Lung Mechanics;a29 White blood cells;a29 Immunity
 mood=a14 Limbic;a14 Limbic structures;a14 Emotion;a10 Serotonin;a10 Catecholamine;a10 NT cycle;a07 Synapse;a07 Transmission;b12 สารชีวภาพ
 pain=a27 โครงสร้าง synovial joint;a27 Synovial joint 6 แบบ;a27 ข้อต่อสำคัญและ osteoarthritis;a27 Cartilage 3 ชนิด;a15 Pain;a25 Eicosanoids;a23 Cortisol
-stone=a39 Kidney Filtration;a40 Renal Tubule;a41 Acid–Base;b13 สลาย purine;b13 สังเคราะห์ purine
+stone=a27 ข้อต่อสำคัญและ osteoarthritis;a39 Kidney Filtration;a40 Renal Tubule;a41 Acid–Base;b13 สลาย purine;b13 สังเคราะห์ purine
 cancer=a02 Nucleus;a02 Microtubules;b06 DNA;b07 DNA replication;b07 Mutation & repair;b07 การควบคุมยีน;b13 NDP, NTP, dNTP;b13 สังเคราะห์ pyrimidine
 fit=a12 Epilepsy;a12 EEG;a13 Cortex layers;a10 Amino acid NT;a06 AP: Action Potential;a06 Refractory;a07 PSP;a08 Lobes
 eye=a19 Eye structure;a19 Aqueous;a19 Retina;a19 Visual field;a19 Eye disease;a10 ANS effects
@@ -38,26 +100,33 @@ sepsis=a29 White blood cells;a29 Immunity;a29 Coagulation cascade;a33 Blood Pres
 """.strip().splitlines())}
 # เหตุผลที่ยานั้นไม่เหมาะกับโรคนี้ ใช้เฉลยหลังจบด่าน: ชื่อยาหรือกลุ่มยา (regex) > เหตุผล บรรทัดแรกที่ตรงชนะ ทุกใบใน "ยาผิดโรค" ต้องมีครบ
 WHY={k:[tuple(x.split('>',1)) for x in v.strip().splitlines()] for k,v in {
-'germ':"""orticosteroid|Glucocorticoid>กดภูมิคุ้มกัน ร่างกายจึงสู้เชื้อได้น้อยลง""",
+'germ':"""^Ciprofloxacin>ฤทธิ์ต่อ S. pneumoniae อ่อน ถ้าจะใช้กลุ่มนี้ให้เลือก levofloxacin
+^Gentamicin>เข้าเนื้อปอดได้ไม่ดี และไม่ครอบคลุม S. pneumoniae
+^Metronidazole>ครอบคลุมแค่เชื้อไม่ใช้ออกซิเจน ไม่ครอบคลุมเชื้อหลักของปอดอักเสบ
+^Cloxacillin>เน้นเชื้อ S. aureus ไม่ใช่ตัวเลือกสำหรับเชื้อหลักของปอดอักเสบ
+^Codeine>กดการไอ เสมหะจึงคั่งในปอด
+^Morphine>กดการหายใจ ออกซิเจนยิ่งต่ำ""",
 'mood':"""^Montelukast>มีคำเตือนเรื่องผลต่ออารมณ์ เช่น ซึมเศร้าและความคิดฆ่าตัวตาย
 ^Levetiracetam>ทำให้หงุดหงิด อารมณ์แปรปรวน หรือซึมเศร้าได้
-^Metoclopramide>บล็อก D₂ ในสมอง ทำให้ซึมเศร้าได้""",
+^Metoclopramide>บล็อก D₂ ในสมอง ทำให้ซึมเศร้าได้
+^Tramadol>ใช้ร่วมกับ SSRI หรือ SNRI เสี่ยง serotonin syndrome และชัก""",
 'pain':"""Fluoroquinolone>ทำให้ปวดข้อ เอ็นอักเสบ หรือเอ็นขาดได้
-^Letrozole>ลด estrogen ทำให้ปวดข้อและข้อฝืดได้บ่อย""",
+^Letrozole>ลด estrogen ทำให้ปวดข้อและข้อฝืดได้บ่อย
+^TMP-SMX>ใช้กับ methotrexate แล้วขวาง folate ซ้ำกัน กดไขกระดูกรุนแรง""",
 'stone':"""^Aspirin>ขนาดต่ำทำให้ไตขับกรดยูริกได้น้อยลง
 [Tt]hiazide|Loop>แย่งขับกับกรดยูริกที่ไต กรดยูริกในเลือดจึงสูงขึ้น""",
-'cancer':"""^Pioglitazone>สัมพันธ์กับมะเร็งกระเพาะปัสสาวะ
-^Teriparatide>กระตุ้นการสร้างกระดูก จึงห้ามในคนที่มีมะเร็งกระดูกหรือเคยฉายรังสีที่กระดูก
-^Testosterone>มะเร็งต่อมลูกหมากโตตามฮอร์โมนเพศชาย
-^Levonorgestrel|^Medroxy|^Combined>มะเร็งเต้านมบางชนิดโตตามฮอร์โมนเพศหญิง""",
+'cancer':"""estrogen|^Combined>estrogen กระตุ้นมะเร็งเต้านมที่มีตัวรับฮอร์โมน
+.>ฮอร์โมนเพศหญิงกลุ่ม progestin กระตุ้นมะเร็งเต้านมที่มีตัวรับฮอร์โมนได้""",
 'fit':"""^Tramadol|^Bupropion|^Metoclopramide>ทำให้สมองชักง่ายขึ้น (ลด seizure threshold)
 ^Theophylline>บล็อก adenosine receptor สมองจึงถูกกระตุ้นง่ายขึ้น
-^Flumazenil>แย่งที่ BZD บน GABA-A ฤทธิ์กันชักจึงหายไปทันที""",
+^Flumazenil>แย่งที่ BZD บน GABA-A ฤทธิ์กันชักจึงหายไปทันที
+^Meropenem>ทำให้ระดับ valproate ในเลือดลดฮวบ จนคุมชักไม่อยู่""",
 'eye':"""^Prednisolone>steroid ทำให้น้ำในลูกตาระบายออกยากขึ้น ใช้นานแล้วความดันตาขึ้น
 ^Phenylephrine>กระตุ้น α₁ ที่ม่านตา ม่านตาขยาย มุมตาที่แคบอยู่แล้วจึงปิดได้
 ^Duloxetine>เพิ่ม NE และ 5-HT ม่านตาขยายได้ ความดันตาจึงขึ้นในคนมุมตาแคบ
 ^Lorazepam|^Alprazolam>ข้อมูลยาห้ามใช้ในต้อหินมุมปิดเฉียบพลัน
 ^Levodopa>ข้อมูลยาห้ามใช้ในต้อหินมุมแคบ
+^Topiramate>ทำให้ ciliary body บวม ดันมุมตาปิดเฉียบพลันได้
 .>ต้าน ACh ทำให้ม่านตาขยาย มุมตาแคบลง น้ำในลูกตาจึงระบายไม่ออก""",
 'bp':"""^Venlafaxine>เพิ่ม NE ความดันจึงขึ้นได้ตามขนาดยา
 ^Fludrocortisone>เก็บ Na⁺ และน้ำเหมือน aldosterone ความดันจึงขึ้น
@@ -72,15 +141,23 @@ NSAID|COX-2>ลด prostaglandin ที่ไต ทำให้คั่งน�
 ^Adenosine>ทำให้หลอดลมหดเกร็งในคนเป็นหอบหืดได้
 ^Morphine>กดการหายใจ และกระตุ้นการหลั่ง histamine""",
 'sugar':"""^Dextrose>เป็นน้ำตาลโดยตรง ใช้ตอนน้ำตาลในเลือดต่ำ
+^Olanzapine>ทำให้น้ำหนักขึ้นและดื้อ insulin มากขึ้น
 orticosteroid|Glucocorticoid>เพิ่มการสร้างน้ำตาลที่ตับ และทำให้ดื้อ insulin""",
 'acid':"""^Alendronate>ระคายเยื่อบุหลอดอาหารโดยตรง
 ^Theophylline>คลายหูรูดหลอดอาหาร กรดจึงย้อนง่ายขึ้น
-^Carbocisteine>ลดความเหนียวของเมือก รวมถึงเมือกที่เคลือบกระเพาะ
-^Donepezil>เพิ่ม ACh กรดจึงหลั่งมากขึ้น
+^Nifedipine>คลายกล้ามเนื้อเรียบของหูรูดหลอดอาหาร กรดจึงย้อนง่ายขึ้น
+^Oxybutynin>ต้าน ACh หูรูดคลายและกระเพาะบีบตัวช้า กรดจึงย้อนง่ายขึ้น
+^Doxycycline|^Potassium>เม็ดยาค้างในหลอดอาหารแล้วกัดจนเป็นแผลได้
 NSAID|COX>ลด prostaglandin ที่ปกป้องเยื่อบุทางเดินอาหาร เสี่ยงแผลและเลือดออก""",
-'skin':""".>เสี่ยงผื่นแพ้ยารุนแรง SJS/TEN""",
-'pale':"""^Carbamazepine>กดไขกระดูกได้ พบน้อยแต่รุนแรง
-.>ทำลายเซลล์ที่แบ่งตัวเร็ว รวมถึงเซลล์ต้นกำเนิดเม็ดเลือดในไขกระดูก""",
+'skin':"""^Lithium>กระตุ้นเม็ดเลือดขาวและเซลล์ผิวหนัง ทำให้กำเริบได้
+blocker>β-blocker ทำให้สะเก็ดเงินกำเริบได้
+^Hydroxychloroquine>ยากลุ่มต้านมาลาเรียทำให้กำเริบได้
+^Indomethacin>เพิ่ม leukotriene ทำให้กำเริบได้ในบางคน
+.>ถ้าใช้ steroid แบบกิน พอหยุดยาแล้วเห่อรุนแรงกว่าเดิมได้""",
+'pale':"""^Calcium|ntacid>จับธาตุเหล็กในลำไส้ ดูดซึมได้น้อยลง ต้องกินห่างกันอย่างน้อย 2 ชั่วโมง
+PPI|pump|H₂>ลดกรดในกระเพาะ ธาตุเหล็กจึงละลายและดูดซึมได้น้อยลง
+^Doxycycline>จับกับธาตุเหล็ก ดูดซึมได้น้อยลงทั้งคู่
+.>ทำให้เลือดออกในทางเดินอาหารได้ จึงยิ่งเสียธาตุเหล็ก""",
 'hf':"""^Pioglitazone>ทำให้คั่งน้ำ หัวใจที่บีบอ่อนอยู่แล้วจึงรับไม่ไหว
 ^Diltiazem|^Verapamil>ลดแรงบีบของหัวใจ
 ^Desmopressin>ทำให้ไตเก็บน้ำ น้ำจึงคั่งและ Na⁺ ในเลือดต่ำลง
@@ -93,4 +170,6 @@ NSAID|COX>ลด prostaglandin ที่ปกป้องเยื่อบุ�
 NSAID|COX-2>ลด prostaglandin ที่ไต ทำให้คั่งน้ำและเกลือ""",
 'sepsis':"""ACE|ARB>ลดฤทธิ์ angiotensin II หลอดเลือดยิ่งขยาย ความดันที่ตกอยู่จึงยิ่งต่ำ
 CCB>ขยายหลอดเลือด ความดันที่ตกอยู่จึงยิ่งต่ำ
-blocker>ลดอัตราเต้นและแรงบีบของหัวใจ ความดันที่ตกอยู่จึงยิ่งต่ำ"""}.items()}
+blocker>ลดอัตราเต้นและแรงบีบของหัวใจ ความดันที่ตกอยู่จึงยิ่งต่ำ
+^Metformin>เนื้อเยื่อขาดออกซิเจนอยู่แล้ว เสี่ยง lactic acidosis
+^Dopamine>ทำให้หัวใจเต้นผิดจังหวะมากกว่า norepinephrine จึงไม่ใช่ตัวแรก"""}.items()}
