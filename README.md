@@ -249,6 +249,7 @@ A&P · Biochem & Genetics · Micro & Immuno · Pharmacology · Pharmacognosy · 
 - หน้าเกม: `card-game/` (`game.js`, `style.css`, `art.js` ตัวละครประจำบท, `bodies.js` ศัตรู)
 - ข้อมูลการ์ด `card-game/*.json` สร้างอัตโนมัติ ห้ามแก้ตรง ๆ: `python3 src/card-game/build.py` (รันใหม่เมื่อแก้คลังข้อสอบ)
 - ความสามารถรายใบ: แก้ที่ `src/card-game/ab-{drug,ap,orchem,biochem}.txt` (ชื่อการ์ด|ชื่อความสามารถ|ATP|โค้ด) แล้วรัน `build.py` ซึ่งจะหยุดถ้าความสามารถซ้ำ ความหมายโค้ดอยู่ที่ `T` ใน `game.js` ส่วนงบพลังอยู่ที่ `src/card-game/abil.py`
-- ทดสอบความสามารถครบทุกใบ: วาง `src/card-game/test.js` ในคอนโซล แล้ว `await cardTest()`
+- variant ใบละ 3 (รหัสใบหลักต่อด้วย `_1` ถึง `_3`): `src/card-game/var.py` สร้าง `card-game/var.json` ตอนรัน `build.py` แก้เนื้อหาที่ `var-fact.txt` (หัวข้อย่อยของวิชาหลัก), `var-th.txt` (ธีมความสามารถ), `var-q.txt` (โจทย์เขียนเอง) และ `var-swap.txt` (ตัวลวงของข้อ "ข้อใดถูก")
+- ทดสอบความสามารถครบทุกใบ: วาง `src/card-game/test.js` ในคอนโซล แล้ว `await cardTest()` แบ่งส่วนได้ด้วย `cardTest(0,4)`
 - บอตเล่นเองเพื่อหาบั๊กและดูความยาก: วาง `src/card-game/bot.js` ในคอนโซล แล้ว `await bot(6,.75,3)` หรือดวล `await bot(6,.75,'d2')`
 - ความคืบหน้า: localStorage `card-game-1` และบน claude.ai เก็บใน db ส่วนตัวของผู้เล่นด้วย

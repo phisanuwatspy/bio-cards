@@ -46,7 +46,7 @@ button:focus-visible,summary:focus-visible,select:focus-visible,input:focus-visi
 .k-sp .pic{flex:1;width:auto;aspect-ratio:1;max-width:86%;margin:.35em auto .1em;border-radius:50%;box-shadow:0 0 0 .22em var(--c),0 0 0 .42em color-mix(in srgb,var(--c) 40%,#fff)}
 .k-sp .pic::before{bottom:-72%}.k-sp .pic svg{width:74%;height:74%}
 .card .band{position:absolute;z-index:2;left:50%;translate:-50% 0;bottom:calc(max(.8em,10.5px)*3 + 3.95em);background:var(--c);color:#fff;border-radius:1em;padding:.05em .8em;font:500 .92em/1.4 var(--h)}
-.k-sp .fx{background:rgba(0,0,0,.34);color:#fff}
+.k-sp .fx{background:rgba(0,0,0,.34);color:#fff}.card.k-sp .fx b{color:color-mix(in srgb,var(--c) 35%,#fff)}
 .card.lock .pic svg{filter:brightness(0);opacity:.28}
 .ab{text-align:left}.ab b{font:500 18px/1.4 var(--h);display:block}.ab p{font-size:15.5px;line-height:1.5}.ab i,.msg i{font-style:normal;font-weight:600;color:var(--no)}
 button.card{transition:transform .18s}
@@ -361,3 +361,12 @@ button.card{transition:transform .18s}
 @media(max-width:560px) and (min-height:721px) and (max-height:830px){.field.duel{gap:7px;padding-bottom:4px}.field.duel .tag{padding:4px 9px 5px}.duel #foe .tag p{margin-top:0;line-height:1.25}.field.duel .bar{height:9px;margin-top:2px}.field.duel .ug,.duel #foe .ug{margin-top:4px}.field.duel .team{--u:min(25vw,9vh)}}
 @media(max-width:560px) and (min-height:481px) and (max-height:620px){.duel #foe .tag p{display:none}.field.duel .unit,.field.duel .emp{height:calc(var(--u)*1.06)}.field.duel .unit .nme{display:none}}
 @media(max-width:560px) and (min-height:721px) and (max-height:755px){.field.duel .team{--u:min(25vw,7.3vh)}}
+/* variant: สีกรอบกับแถบบอกแบบ 1 กลไก/หัวข้อแรก 2 ข้อบ่งใช้/หัวข้อสอง 3 ผลข้างเคียง/หัวข้อสาม */
+.v1{--v:#1f8a7d}.v2{--v:#c07c00}.v3{--v:#c4453a}
+.card.va{background:color-mix(in srgb,var(--v) 30%,var(--paper))}.card.k-sp.va{background:color-mix(in srgb,var(--v) 50%,#10222b)}
+.card .vb{position:absolute;z-index:1;left:0;right:0;bottom:0;background:var(--v);color:#fff;font:500 max(.8em,10px)/1.55 var(--h);padding:0 2.1em;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.card.va .band{background:var(--v);color:#fff;max-width:94%;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;bottom:calc(max(.87em,10.5px)*(1.25*var(--fl,2) + .5) + 3.95em)}.card.va .band i{font-style:normal;font-size:max(.87em,10px)}
+.card.va .pic svg{translate:0 -4%}.unit.va{background:color-mix(in srgb,var(--v) 30%,var(--paper))}.duel #foes .unit.va{background:color-mix(in srgb,var(--v) 30%,#dfe9e6)}
+.fam{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px;max-width:760px;margin-top:16px;padding:14px;border-radius:18px;background:rgba(0,0,0,.2)}.fam .card{--w:100%;width:100%;font-size:clamp(12.5px,1.55vw,15.5px);border-radius:12px;padding:6px}.fam .card .pic,.fam .card .fx{border-radius:8px}.bkp{margin:0 0 12px}.more{margin-top:18px}
+.vsg{margin-bottom:12px}.vsg button{background:#efe2c3;color:var(--ink);flex:1 1 120px;min-width:0}.vsg button[aria-pressed=true]{background:var(--ink);color:#fff}.vsg small{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.vf{border-left:4px solid var(--ink);padding:2px 0 2px 14px;margin:0 0 16px}.vf p{margin:0}
+@media(max-width:560px){.fam{grid-template-columns:repeat(2,minmax(0,1fr));padding:10px;gap:12px}.fam .card{font-size:14px}.vsg button{flex:1 1 40%}}

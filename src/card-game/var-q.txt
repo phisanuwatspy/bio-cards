@@ -1,0 +1,1414 @@
+a01ao8g_2|ส่วนใดทำหน้าที่เปรียบเทียบค่าตัวแปรกับ set point|Control center|Receptor|Effector|Stimulus|Control center เทียบกับ set point แล้วสร้าง error signal
+a01h6yy_2|ระบบใดควบคุม homeostasis ได้รวดเร็วที่สุด|Nervous system|Endocrine system|Urinary system|Digestive system|Nervous system ตอบสนองเร็ว (rapid response) ผ่าน neuron networks
+a01h6yy_3|ระดับใดอยู่ระหว่าง Tissue level และ System level|Organ level|Cellular level|Chemical level|Organism level|Chemical → Cellular → Tissue → Organ → System → Organism
+a01i1r4_1|ข้อใดเป็นสัดส่วนของ ICF ต่อ body weight|40%|60%|20%|15%|ICF 40% · TBW 60% · ECF 20% · IF 15%
+a01i1r4_1|ดื่มน้ำแล้ว น้ำเข้าช่องไหนก่อน|plasma|ICF|IF||
+a01i1r4_1|เกลือหรือยาที่เข้าร่างกาย กระทบช่องไหนก่อน|plasma|ICF|IF||
+a01i1r4_3|ชายน้ำหนัก 70 kg มีปริมาณ plasma ประมาณเท่าใด|3.5 kg|10.5 kg|14 kg|28 kg|plasma 5% × 70 = 3.5 kg (IF 15% = 10.5, ECF 20% = 14, ICF 40% = 28)
+a01qp7r_2|ในการคลอด hormone ใดทำให้ uterus หดตัวมากขึ้นเรื่อย ๆ|Oxytocin|Thromboxane A₂|Insulin|Cortisol|Cervical stretch → oxytocin → uterine contraction
+a01qp7r_3|cervix ถูกยืดแล้ว brain สั่งหลั่งอะไร|oxytocin|insulin|ADH||
+a01xvjf_1|“ศึกษาตำแหน่งของอวัยวะต่าง ๆ ในร่างกาย” จัดเป็นสาขาใด|Regional anatomy|Systemic physiology|Pathophysiology|Cell physiology|Regional anatomy ศึกษาตำแหน่งอวัยวะในร่างกาย (สไลด์ 5)
+a01xvjf_2|Histology ศึกษาเรื่องใด|โครงสร้างของเนื้อเยื่อ|หน้าที่ของ kidney|พัฒนาการของตัวอ่อน|ภาพรังสี x-ray|Histology = microscopic anatomy ของเนื้อเยื่อ
+a01zwtr_1|ตัวรับรู้ (receptor) ในการคุม blood pressure คือข้อใด|Baroreceptors|Chemoreceptors ในจมูก|Stretch receptor ที่ปาก uterus|Thermoreceptors|Baroreceptors ที่ผนัง blood vessel รับรู้ความดัน
+a01zwtr_1|ใช้ positive feedback แล้วอุณหภูมิกายจะเป็นอย่างไร|วิ่งห่างจาก set point|กลับมาที่ 37°C|หยุดนิ่งไม่ขยับ||positive feedback เร่งการเปลี่ยนแปลงไปทางเดิม
+a01zwtr_1|มี pyrogen แล้ว set point จะเป็นอย่างไร|สูงขึ้น|ต่ำลง|เท่าเดิม||set point สูงขึ้น ร่างกายจึงสร้างความร้อนจนมีไข้
+a01zwtr_2|ผลที่แรงขึ้นทุกรอบเรียกว่าอะไร|positive feedback|negative feedback|set point||
+a01zwtr_2|อุณหภูมิกายสูงเกิน set point ร่างกายจะทำอะไร|หลั่งเหงื่อ|หนาวสั่น|หลอดเลือดผิวหด||
+a01zwtr_3|เมื่อ temperature ห้องต่ำลง ข้อใดเป็นการตอบสนองของร่างกาย|blood vessel ที่ skin หดตัว และสั่น|blood vessel ที่ skin ขยายตัว|เหงื่อออกมากขึ้น|heat production ลดลง|ร่างกายลด heat loss (vasoconstriction, curling up) และเพิ่ม heat production (shivering)
+a023psi_1|MHC protein ทำหน้าที่ใดของ membrane protein|Cell identity marker|Membrane enzyme|Transporter|Channel|MHC ใช้จดจำ cell ในระบบ immunity
+a027nh9_2|phagosome ไปหลอมกับอะไร|lysosome|Golgi|mitochondria||
+a027nh9_2|การย่อย organelle ที่เสื่อมของตัวเอง เรียกว่าอะไร|autophagy|phagocytosis|exocytosis||
+a027nh9_2|ปิด organelle ใดแล้วทั้งโรงงานช้าลงเพราะ ATP ตก|mitochondria|Golgi|lysosome||mitochondria เป็นแหล่งสร้าง ATP
+a027nh9_2|ข้อใดเป็น non-membranous organelle|Ribosome|Lysosome|Peroxisome|Golgi apparatus|Ribosome, cytoskeleton, centriole, cilia, flagella ไม่มีเยื่อหุ้ม
+a02d6ib_1|Cilia มีการจัดเรียง microtubule แบบใด|9+2|9+0|13 protofilaments ไม่มีแกนกลาง|9+3|Cilia/flagella 9+2 · centriole/basal body 9+0
+a02ey9r_3|ใน lysosome มี pH ประมาณเท่าไร|5.0|7.4|9.0||
+a02jyjs_1|organelle ใดใช้ catalase ทำลาย H₂O₂|Peroxisome|Lysosome|Golgi apparatus|Smooth ER|Peroxisome มี catalase เพื่อ detoxify
+a02jyjs_3|เชื้อที่ถูกห่อเข้ามาอยู่ใน vesicle ชื่ออะไร|phagosome|ribosome|peroxisome||
+a02ldqp_1|Lipid ชนิดใดทำให้ cell membrane แข็งขึ้น (stiffening)|Cholesterol|Glycolipid|Phospholipid head|Glycoprotein|Cholesterol 20% แทรกระหว่าง phospholipids
+a02ldqp_1|PLA2 ตัด phospholipid ได้อะไร|arachidonic acid|cholesterol|prostaglandin||
+a02ldqp_3|Glycolipid มีบทบาทสำคัญในเรื่องใด|Cell to cell recognition และ adhesion|สร้าง ATP|เป็น channel ให้ ion ผ่าน|สังเคราะห์ protein|Carbohydrate ด้าน outer surface ใช้จดจำ cell
+a02pcyv_2|อะไรพา ribosome ไปเกาะ rough ER|SRP|kinesin|clathrin||
+a02pcyv_3|Ribosome ของ eukaryote มีขนาดเท่าใด|80S (60S + 40S)|70S (50S + 30S)|80S (50S + 30S)|70S (60S + 40S)|Eukaryote 80S = 60S + 40S
+a02shyn_3|ออกจาก ER แล้ว protein ไปไหน|Golgi ด้าน cis|Golgi ด้าน trans|lysosome||
+a02w079_2|Motor protein ใดเคลื่อนจากปลาย (+) ไป (−)|Dynein|Kinesin|Myosin|Actin|Dynein = retrograde (+ → −)
+a036s2m_2|แช่ RBC ใน urea 300 mOsm/L แล้ว cell จะเป็นอย่างไร|บวม|เหี่ยว|ขนาดเท่าเดิม||urea ผ่าน membrane ได้ น้ำจึงตามเข้า cell
+a036s2m_3|วาง RBC ในน้ำกลั่น จะเกิดอะไร|บวมและแตก (lysed)|เหี่ยว (crenated)|รูปร่างปกติ|ไม่มีน้ำเคลื่อนที่|น้ำกลั่น = hypotonic → น้ำเข้า cell
+a03crv6_2|Inhibitor ทำให้ Km เพิ่มขึ้นแต่ Vmax เท่าเดิม เป็น inhibitor ชนิดใด|Competitive|Non-competitive|Uncompetitive|Irreversible|Competitive: Km ↑ Vmax unchanged
+a03fa2w_2|ถ้า membrane หนาขึ้น 2 เท่า (ปัจจัยอื่นคงที่) อัตราการแพร่จะเป็นอย่างไร|ลดลงครึ่งหนึ่ง|เพิ่มขึ้น 2 เท่า|ไม่เปลี่ยนแปลง|เพิ่มขึ้น 4 เท่า|J ∝ 1/ΔX
+a03liyy_1|Glucose เข้าสู่ intestinal cell ผ่าน SGLT1 ด้วยกลไกใด|Secondary active transport|Primary active transport|Simple diffusion|Pinocytosis|อาศัย Na⁺ gradient = secondary active
+a03liyy_1|glucose เข้า cell ทาง SGLT1 พร้อมกับอะไร|Na⁺|K⁺|Cl⁻||
+a03liyy_1|ถ้า pump หยุด SGLT1 จะเป็นอย่างไร|ดูด glucose ไม่ได้|ดูดได้เท่าเดิม|ดูดได้มากขึ้น||
+a03liyy_2|Digitalis ยับยั้ง Na⁺/K⁺ ATPase จะทำให้ Na⁺ ใน cell เป็นอย่างไร|เพิ่มขึ้น|ลดลง|ไม่เปลี่ยน|เป็นศูนย์|Pump ไม่ขน Na⁺ ออก → Na⁺ สะสมใน cell
+a03liyy_3|glucose เข้า β cell ทางใด|GLUT-2|GLUT-4|SGLT1||
+a03ltzm_1|NaCl 0.9% ≈ 150 mM มี osmolarity ประมาณเท่าใด|300 mOsm/L|150 mOsm/L|450 mOsm/L|75 mOsm/L|150 × 2 particle = 300 mOsm/L
+a03ltzm_1|ขาดน้ำ osmolarity สูง ADH จะเป็นอย่างไร|เพิ่มขึ้น|ลดลง|เท่าเดิม||
+a03ltzm_2|น้ำเข้า cell ด้วยวิธีใด|osmosis|exocytosis|active transport||
+a03nrqo_2|การนำ LDL เข้า cell อย่างจำเพาะเกิดด้วยกลไกใด|Receptor-mediated endocytosis|Pinocytosis|Phagocytosis|Exocytosis|Receptor-mediated endocytosis e.g. LDL uptake
+a03nrqo_3|สารใดผ่าน lipid bilayer ได้เองโดยไม่ต้องอาศัย protein|O₂|Glucose|Na⁺|Amino acid|Gases และ small uncharged molecules ผ่านได้
+a03nrqo_3|glucose ออกสู่เลือดด้วยวิธีใด|facilitated ทาง GLUT|primary active|exocytosis||
+a03tcyp_1|GLUT ชนิดใดตอบสนองต่อ insulin|GLUT4|GLUT1|GLUT3|GLUT5|GLUT4 = insulin sensitive (adipose, skeletal muscle)
+a03tcyp_1|glucose ผ่าน BBB ด้วยอะไร|GLUT1|GLUT4|SGLT1||
+a03tcyp_3|Transporter ใดมี affinity ต่อสารสูงกว่า|Km = 10 µg/mL|Km = 500 µg/mL|เท่ากัน|บอกไม่ได้จาก Km|Low Km = high affinity
+a03xw3m_1|ในเลือด steroid ต้องเกาะกับอะไร|carrier protein|glucose|red blood cell||
+a03xw3m_3|Na⁺-H⁺ exchanger เป็น transporter แบบใด|Antiport|Symport|Uniport|Channel|Exchanger = antiport (ขนคนละทิศ)
+a0432pm_3|ANP ทำให้เกิด vasodilation ผ่าน second messenger ใด|cGMP|cAMP|IP₃|DAG|Receptor guanylyl cyclase → cGMP
+a04aa3q_2|Ligand ของ nuclear receptor มีคุณสมบัติอย่างไร|Small hydrophobic molecule แพร่ผ่าน membrane ได้|Peptide hormone ขนาดใหญ่|Ion ที่มีประจุ|Neurotransmitter ที่ละลายน้ำ|Steroid, thyroid hormone, retinoids, vitamin D
+a04b3vz_2|glucocorticoid ยับยั้งที่ใด|PLA2|COX-1 เท่านั้น|LOX เท่านั้น||
+a04jmzm_1|Gαs ไปกระตุ้น enzyme ใด|adenylyl cyclase|phospholipase C|guanylyl cyclase||
+a04jmzm_2|Gq กระตุ้น enzyme ใดที่ membrane|PLC|adenylyl cyclase|PDE||
+a04jmzm_2|Gαi มีผลอย่างไร|ยับยั้ง adenylyl cyclase → cAMP ลด|กระตุ้น phospholipase C|กระตุ้น adenylyl cyclase|กระตุ้น cGMP phosphodiesterase|Gαi = inhibitory ต่อ AC
+a04jmzm_2|รสขมใช้ G protein ใด|Gαq|Gαi|Golf||
+a04l9oj_1|G protein ปล่อย GDP แล้วรับอะไรแทน|GTP|ATP|cAMP||
+a04l9oj_2|GPCR มีกี่ transmembrane domains|7|1|4|12|Seven transmembrane domains
+a04mxfz_2|อะไรพา Ca²⁺ ข้าม enterocyte|calbindin|calmodulin|troponin C||
+a04mxfz_2|ไม่มี troponin แล้ว Ca²⁺ จะไปจับกับอะไร|calmodulin|tropomyosin|dense body||
+a04mxfz_3|IP₃ ทำให้ Ca²⁺ ใน cell เพิ่มขึ้นโดย|จับ IP₃ receptor บน ER ให้ปล่อย Ca²⁺|กระตุ้น Ca²⁺ pump บน plasma membrane|จับ calmodulin|กระตุ้น Na⁺/Ca²⁺ exchanger|IP₃ → IP₃R on ER → Ca²⁺ release
+a04mxfz_3|Ca²⁺ ที่เข้ามามีนิดเดียว ไม่พอให้หด แล้วมันไปทำอะไร|ปลด Ca²⁺ จาก SR|จับ calmodulin|ไหลกลับออกไป||
+a04mxfz_3|Ca²⁺ ในกล้ามเนื้อหัวใจจับกับอะไรจึงหดตัว|troponin C|calmodulin|tropomyosin||
+a04xomq_1|GABA-A receptor เป็น channel ของ ion ใด|Cl⁻|Na⁺|Ca²⁺|K⁺|GABA-A = ligand-gated Cl⁻ channel
+a04xomq_1|receptor ที่เปิด channel ทันทีคือแบบใด|ionotropic|metabotropic|autoreceptor||
+a04xomq_2|glutamate มาจับแล้ว NMDA เปิดเลยไหม|ยังไม่เปิด|เปิดทันที|เปิดครึ่งเดียว||
+a04xomq_2|umami จับ receptor ของอะไร|glutamate|GABA|ACh||
+a04xomq_3|รสเค็มใช้ channel ของ ion ใด|Na⁺|Mg²⁺|Cl⁻||
+a04yqt0_1|cAMP ไปกระตุ้น kinase ตัวไหน|PKA|PKC|JAK||
+a04yqt0_1|PIP₂ ถูกตัดแล้วได้อะไร|IP₃ กับ DAG|cAMP กับ PPi|GDP กับ Pᵢ||
+a04yqt0_1|DAG กับ Ca²⁺ ร่วมกันกระตุ้นอะไร|PKC|PKA|PKG||
+a04yqt0_1|cAMP กระตุ้นอะไรต่อ|PKA|PKC|JAK||
+a04yqt0_2|IP₃ เปิดคลัง Ca²⁺ ที่ไหน|ER|nucleus|Golgi||
+a04yqt0_2|เมื่อแสงตกกระทบ rod cell จะเกิดอะไร|cGMP ลด channel ปิด เกิด hyperpolarization|cGMP เพิ่ม channel เปิด เกิด depolarization|cAMP เพิ่ม Na⁺ เข้า|IP₃ เพิ่ม Ca²⁺ ออกจาก ER|Gαt → PDE → ↓cGMP → hyperpolarization
+a04yqt0_2|จับ β cell แล้วใช้สัญญาณใด|Gs, cAMP|Gq, IP₃|JAK-STAT||
+a04yqt0_3|Growth hormone ส่งสัญญาณผ่านกลไกใด|JAK-STAT pathway|Gαs-cAMP|Nuclear receptor|Ligand-gated ion channel|GH, prolactin, cytokines, interferons → JAK-STAT
+a04zcsa_1|enzyme ใดสลาย cAMP เพื่อหยุดสัญญาณ|PDE|PLC|AChE||
+a04zcsa_1|Caffeine ทำให้ cAMP ใน cell เพิ่มขึ้นผ่านกลไกใด|ยับยั้ง phosphodiesterase|กระตุ้น Gαi|ยับยั้ง adenylyl cyclase|กระตุ้น protein phosphatase|PDE inhibitor → cAMP ไม่ถูกทำลาย
+a04zcsa_3|Golf กระตุ้น enzyme ใด|adenylyl cyclase|phospholipase C|phosphodiesterase||
+a04zcsa_3|Gs ไปกระตุ้น enzyme ใด|adenylyl cyclase|phospholipase C|phosphodiesterase||
+a056lxm_2|RMP มีค่าใกล้เคียงกับข้อใด|−70 mV|+61 mV|−20 mV||
+a056lxm_2|RMP ของ neuron ปกติมีค่าประมาณเท่าใด|−70 mV|+70 mV|0 mV|+30 mV|RMP ติดลบเสมอ ประมาณ −70 mV
+a056lxm_2|ภาวะ hypokalemia ทำให้ RMP เป็นอย่างไร|ลบมากขึ้น (hyperpolarization)|ลบน้อยลง (depolarization)|ไม่เปลี่ยน|กลายเป็นบวก|K⁺ out ↓ → K⁺ gradient มากขึ้น → E_K ลบมากขึ้น
+a05boxv_1|pump ปล่อย Na⁺ ออกนอก cell กี่ตัว|3|2|1||
+a05boxv_2|ขณะพัก ion ใดผ่าน membrane ได้มากที่สุด|K⁺|Na⁺|Ca²⁺||
+a05c3m6_1|เพิ่ม K⁺ นอก cell แล้ว Eₘ จะเป็นอย่างไร|ลบน้อยลง|ลบมากขึ้น|เท่าเดิม||K⁺ แพร่ออกน้อยลง จึงเกิด depolarization
+a05c3m6_1|ถ้า Eₘ = −84.6 mV และ E_Na = +61.5 mV Na⁺ จะเคลื่อนอย่างไร|เข้า cell|ออกจาก cell|ไม่เคลื่อนที่|เข้า-ออกเท่ากัน|Na⁺ ถูกดึงให้ Eₘ เข้าใกล้ +61.5 → เข้า cell
+a05c3m6_3|ขณะพัก membrane ของ neuron มี permeability ต่อ ion ใดสูงสุด|K⁺|Na⁺|Ca²⁺|Protein anion|K⁺ permeability สูงสุด → RMP ใกล้ E_K
+a05f7cj_1|เมื่อ K⁺ ออกไป ข้างใน cell จะเป็นอย่างไร|ลบมากขึ้น|บวกมากขึ้น|เป็นศูนย์||
+a05f7cj_1|K⁺ นอก cell สูงขึ้น RMP จะเป็นอย่างไร|ลบน้อยลง|ลบมากขึ้น|เท่าเดิม||
+a05f7cj_1|K⁺ ค้างอยู่ใน cell แล้วเกิดอะไร|depolarization|hyperpolarization|cell บวม||
+a05f7cj_1|channel ใดเปิดต่อ|Ca²⁺|Cl⁻|K⁺||
+a05f7cj_2|ทำไมศักย์จึงต่ำกว่า RMP ไปช่วงหนึ่ง|K⁺ channel ปิดช้า|Na⁺ channel ปิดช้า|pump หยุดทำงาน||
+a05f7cj_2|การเปิด K⁺ channel ทำให้ membrane potential เปลี่ยนแบบใด|Hyperpolarization|Depolarization|Overshoot|ไม่เปลี่ยน|K⁺ ออก → ลบมากขึ้น
+a05f7cj_2|ion ใดไหลเข้า hair cell แล้ว depolarize|K⁺|Na⁺|Cl⁻||
+a05gnmd_1|E_K จากสมการ Nernst ประมาณเท่าไร|−104.5 mV|+61.5 mV|−18.5 mV||
+a05gnmd_1|[K⁺]ᵢₙ = 140 mM, [K⁺]ₒᵤₜ = 14 mM ที่ 37 °C E_K เท่ากับเท่าใด|−61.5 mV|+61.5 mV|−123 mV|−6.15 mV|−61.5 × log(10) = −61.5 mV
+a05gnmd_2|เมื่อสองแรงเท่ากัน net flux เป็นเท่าไร|0|สูงสุด|ติดลบ||
+a05yubl_1|ion ชนิดใดมี equilibrium potential เป็นบวกใน cell ทั่วไป|Na⁺|K⁺|Cl⁻ (ที่ in 20/out 40)|ไม่มี|Na⁺ นอก cell มากกว่า → E_Na บวก
+a05yubl_1|ที่ Donnan equilibrium ข้อใดถูก|[K⁺]₁[Cl⁻]₁ = [K⁺]₂[Cl⁻]₂|[K⁺] สองฝั่งเท่ากันเสมอ|ฝั่งที่มี P⁻ มี Cl⁻ มากกว่า|น้ำเคลื่อนออกจากฝั่งที่มี P⁻|Product rule + electroneutrality
+a061vas_1|เส้นใยประสาทชนิดใดนำกระแสได้ช้าที่สุด|C fiber|Aα fiber|Aβ fiber|Aδ fiber|C = unmyelinated 0.5–2 m/s
+a061vas_2|ปวดแหลมและชัด ส่งทาง fiber ใด|Aδ|C|Ib||
+a062mqe_1|การกระตุ้น neuron 1 cell ด้วย suprathreshold stimuli จะได้ AP อย่างไร|ขนาดเท่ากับเมื่อใช้ threshold stimuli|ขนาดใหญ่ขึ้นตามความแรง|ไม่เกิด AP|เกิดแค่ local response|All-or-none: ไม่ทำให้ขนาด AP เพิ่ม
+a062mqe_2|Chronaxie คืออะไร|เวลาสั้นที่สุดที่ใช้กระตุ้นด้วยความแรง 2 เท่าของ rheobase แล้วเกิด AP|ความแรงต่ำสุดที่ทำให้เกิด AP|ช่วงที่กระตุ้นอย่างไรก็ไม่เกิด AP|เวลาตั้งแต่กระตุ้นจนเห็น AP|Rheobase = ความแรง · chronaxie = เวลา
+a06gwua_2|ทำไม ion จึงผ่าน BBB ไม่ได้|tight junction ปิด|ion ใหญ่เกินไป|astrocyte กินหมด||
+a06hg6b_1|อะไรทำให้บริเวณถัดไปถึง threshold|local current|hormone|ATP||
+a06hg6b_1|ถ้ามี myelin AP จะเดินทางแบบใด|กระโดดตาม node|ไหลต่อเนื่อง|ย้อนกลับได้||
+a06hg6b_3|ปัจจัยใดทำให้การนำ nerve impulse เร็วขึ้น|มี myelin และ axon ขนาดใหญ่|Membrane capacitance สูง|Membrane resistance ต่ำ|Longitudinal resistance สูง|Myelin ↓C ↑Rm · ขนาดใหญ่ ↓longitudinal resistance
+a06jv7i_1|AP มาถึงแล้ว channel ใดเปิด|Ca²⁺|Cl⁻|K⁺||
+a06jv7i_2|ช่วง repolarization เกิดจากอะไร|Na⁺ inactivation gate ปิด และ K⁺ channel เปิดให้ K⁺ ออก|Na⁺ activation gate เปิด|K⁺ เข้า cell|Ca²⁺ ออกจาก cell|Na⁺ หยุดเข้า + K⁺ ออก
+a06jv7i_3|ATP ไปปิด channel ของ ion ใด|K⁺|Ca²⁺|Na⁺||
+a06r336_2|Glia ชนิดใดสร้าง myelin ใน CNS|Oligodendroglia|Astrocyte|Microglia|Ependymal cell|CNS = oligodendroglia · PNS = Schwann cell
+a06r336_2|การงอกใหม่ของ axon เกิดได้ในกรณีใด|เกิดใน PNS และ cell body ไม่ถูกทำลาย|เกิดใน CNS ได้ทุกกรณี|เมื่อ cell body ถูกทำลาย|เกิดเฉพาะใน dendrite|Regeneration ใน peripheral nervous system ถ้า cell body ยังอยู่
+a06tz44_3|threshold อยู่ที่ประมาณกี่ mV|−55|−90|+30||
+a06xb10_1|ปล้องที่เพิ่งเกิด AP จะเข้าสู่ช่วงใด|refractory|threshold|summation||
+a06xb10_2|ในช่วง relative refractory period ข้อใดถูก|ต้องใช้ suprathreshold stimuli และ AP มีขนาดเล็กลง|ไม่สามารถเกิด AP ได้เลย|ใช้ subthreshold ก็เกิด AP|AP มีขนาดใหญ่กว่าปกติ|Relative: suprathreshold + AP เล็กกว่าปกติ
+a076bnw_1|EPP ต่างจาก PSP อย่างไร|EPP มีเฉพาะชนิดกระตุ้น ไม่มีชนิดยับยั้ง|EPP ไม่มี summation|EPP เกิดจาก K⁺ ออก|EPP เป็น all-or-none|EPP excitatory only, summation ได้
+a076bnw_3|อยากให้ ACh อยู่ที่ NMJ นานขึ้น ยาต้องยับยั้งอะไร|AChE|nicotinic receptor|Ca²⁺ channel||
+a076n6e_1|พอถึง threshold ion ใดวิ่งเข้า cell|Na⁺|K⁺|Cl⁻||
+a076n6e_2|การรวม EPSP จาก synaptic terminal หลายอันในเวลาเดียวกันเรียกว่า|Spatial summation|Temporal summation|Presynaptic facilitation|Accommodation|Spatial = หลายตำแหน่ง · temporal = ซ้ำ ๆ ที่เดิม
+a076n6e_2|Na⁺ เข้าฝั่ง post แล้วเกิดอะไร|EPSP|IPSP|hyperpolarization||
+a076n6e_3|ข้อใดเป็นลักษณะของ PSP|เป็น graded signal และรวมกันได้ (summation)|เป็น all-or-none|มี refractory period|นำไปได้ตลอดความยาว axon โดยไม่ลดลง|PSP graded, summation, no refractory
+a077h1c_2|ion ใดไหลเข้า pre-synaptic terminal แล้วกระตุ้น exocytosis|Ca²⁺|Na⁺|K⁺|Cl⁻|Voltage-gated Ca²⁺ channel
+a07d0jt_1|Myasthenia gravis มี antibody ต่ออะไร|nicotinic receptor|Ca²⁺ channel|AChE||
+a07d0jt_1|ใน Myasthenia gravis antibody ไปทำลายอะไร|nicotinic receptor|AChE|vesicle ของ ACh||
+a07d0jt_2|อะไรคอยหยุดสัญญาณ ไม่ให้กล้ามเนื้อหดค้าง|AChE|nicotinic receptor|voltage-gated Na⁺ channel||
+a07e1l2_1|ทำไมจึงไม่รู้สึกถึงเสื้อที่ใส่อยู่|adaptation|convergence|summation||
+a07e1l2_2|Synapse ชนิดใดไม่มี synaptic delay|Electrical synapse|Chemical synapse|Neuromuscular junction|Axo-axonic chemical synapse|Electrical synapse ผ่าน gap junction
+a07e1l2_2|Muscarinic receptor จัดเป็นแบบใด|Metabotropic (G protein)|Ionotropic|Electrical synapse|Gap junction|Muscarinic = GPCR → second messenger
+a07e1l2_2|Pre-synaptic inhibition เกิดที่ synapse แบบใด|Axo-axonic|Axo-somatic|Axo-dendritic|Gap junction|Inhibitory neuron synapse ที่ axon terminal
+a07e1l2_3|neurotransmitter ข้าม cleft ด้วยวิธีใด|แพร่ไป|กระโดดตาม node|ขนส่งด้วย kinesin||
+a07e1l2_3|Ia ต่อกับ α motoneuron แบบใด|monosynaptic|polysynaptic|gap junction||
+a07nl1v_1|neurotransmitter ออกฤทธิ์เร็วระดับใด|วินาที|ชั่วโมง|วัน||
+a07nl1v_2|AP มาถึงปลาย ion ใดไหลเข้า terminal|Ca²⁺|K⁺|Cl⁻||
+a07nl1v_3|Ca²⁺ จับกับอะไรให้ vesicle หลอม|synaptotagmin|calmodulin|troponin C||
+a080lw6_1|motor neuron ส่งคำสั่งออกไปที่อะไร|muscle|thalamus|dorsal horn||
+a080lw6_1|motor neuron ออกจาก cord ทางไหน|ventral root|dorsal root|dorsal column||
+a080lw6_3|Lumbar puncture นิยมเจาะที่ระดับใด|L3–L4|T12–L1|C7–T1|S5|Spinal cord สิ้นสุด L1–L2 เจาะต่ำกว่านั้น
+a0825am_2|สองซีกคุยกันผ่านอะไร|corpus callosum|internal capsule|fornix||
+a0825am_2|เส้นใยจาก cortex มัดรวมผ่านที่ใด|internal capsule|corpus callosum|fornix||
+a0825am_3|Cortex ชั้นใดรับข้อมูลจาก thalamus|Layer IV (internal granular)|Layer V (internal pyramidal)|Layer I (molecular)|Layer VI (multiform)|IV รับ sensory · V ส่ง motor
+a0825am_3|Substantia nigra อยู่ที่ส่วนใด|Midbrain|Pons|Medulla|Cerebellum|Midbrain (dopamine, Parkinson)
+a086noo_2|Cranial nerve ใดออกจาก pons|CN V, VI, VII, VIII|CN III, IV|CN IX, X, XI, XII|CN I, II|Pons: V–VIII
+a086noo_2|cell body ของ afferent neuron อยู่ที่ไหน|dorsal root ganglion|ventral horn ของ cord|postcentral gyrus||
+a086noo_3|Spinal nerves มีกี่คู่|31|12|33|24|8+12+5+5+1 = 31
+a08byb5_2|Nucleus ใดของ hypothalamus ควบคุม sleep-wake cycle|Suprachiasmatic nucleus|Arcuate nucleus|Preoptic nucleus|Mammillary body|SCN = biological clock
+a08w3w2_1|cortex ส่วนใดรับความรู้สึกจากร่างกาย|postcentral gyrus|precentral gyrus|occipital lobe||
+a08w3w2_2|cortex ส่วนใดสั่งการเคลื่อนไหว|precentral gyrus|postcentral gyrus|temporal lobe||
+a08w3w2_2|Primary motor cortex อยู่ที่ใด|Precentral gyrus (area 4)|Postcentral gyrus (areas 3,1,2)|Occipital lobe (area 17)|Temporal lobe (area 22)|Precentral = motor
+a08w3w2_3|primary visual คือ area ใด|17|4|22||
+a08w3w2_3|การอ่านต้องผ่านส่วนใดก่อนถึง Wernicke|angular gyrus|hippocampus|cerebellum||
+a08we0b_1|แรงยังดี แต่เดินเซและทรงตัวไม่ได้ เสียที่ไหน|cerebellum|occipital lobe|frontal lobe||cerebellum ปรับการเคลื่อนไหวให้เนียน เสียแล้วเกิด ataxia
+a08we0b_1|Output หลักของ cerebellar cortex มาจาก cell ใด|Purkinje cell (GABAergic)|Granule cell|Stellate cell|Pyramidal cell|Purkinje → deep cerebellar nuclei
+a08we0b_3|cerebellum เสีย แตะจมูกตัวเองจะเป็นอย่างไร|สั่นและเลยเป้า|แม่นเหมือนเดิม|ยกแขนไม่ขึ้น||
+a08we0b_3|ทารกดูดนม สัญญาณวิ่งไปที่ใด|hypothalamus|cerebellum|adrenal||
+a08x35h_3|CSF อยู่ในช่องใด|Subarachnoid space|Subdural space|Epidural space|ระหว่าง dura สองชั้น|Subarachnoid space บรรจุ CSF
+a08ywgj_2|Lentiform nucleus ประกอบด้วย|Putamen + globus pallidus|Caudate + putamen|Caudate + globus pallidus|Thalamus + putamen|Striatum = caudate + putamen
+a08ywgj_2|ส่วนใดสั่ง ANS ให้แสดงออก|hypothalamus|thalamus|striatum||
+a090hjz_2|โครงสร้างใดสำคัญที่สุดที่ทำให้ BBB ยอมให้สารผ่านน้อย|Tight junction ระหว่าง endothelial cells|Fenestrated capillary|Arachnoid granulation|Choroid plexus|Continuous capillary + TJ
+a0968h3_1|จุดที่ไม่มี BBB เรียกรวมว่าอะไร|CVOs|ventricles|meninges||
+a0968h3_1|Glucose ผ่าน BBB ด้วยกลไกใด|Facilitated diffusion ผ่าน GLUT1|Simple diffusion|Transcytosis|Efflux pump|D-glucose via GLUT1, GLUT3
+a0968h3_2|insulin ออกจาก cell ด้วยวิธีใด|exocytosis|diffusion|ผ่าน GLUT-2||
+a096bbn_3|CSF ถูกสร้างจากโครงสร้างใด|Choroid plexus|Arachnoid villi|Dura mater|Pineal gland|Choroid plexus = active secretion
+a09j1ni_2|ภาวะใดทำให้ cerebral blood flow เพิ่มขึ้น|PCO₂ สูง|PCO₂ ต่ำ|PO₂ สูง|CSF pressure > 100 mmHg|PCO₂ ↑ → vasodilation
+a09j1ni_2|MAP อยู่ในช่วงใด CBF จึงคงที่|60–180 mmHg|0–60 mmHg|180–250 mmHg|100–300 mmHg|Autoregulation range
+a09lgea_2|Posterior cerebral artery เป็นแขนงของ blood vessel ใด|Basilar artery|Internal carotid artery|Middle meningeal artery|Anterior communicating artery|Vertebral ×2 → basilar → PCA
+a09lgea_3|psychomotor มาจากส่วนใด|temporal lobe|occipital lobe|cerebellum||
+a09xgsc_2|brain รับเลือดประมาณกี่ % ของ cardiac output|15–17%|2%|25%|50%|2% BW แต่รับเลือด 15–17% CO
+a1013rk_1|locus coeruleus หลั่งอะไร|NE|ACh|GABA||
+a1013rk_2|DBH อยู่ที่ไหนของ cell|ใน vesicle|ใน cleft|ใน nucleus||
+a1013rk_2|เอนไซม์ rate-limiting ของการสร้าง catecholamine คือ|Tyrosine hydroxylase|Dopamine β-hydroxylase|DOPA decarboxylase|PNMT|Tyrosine → DOPA เป็นขั้นจำกัดอัตรา
+a104c33_1|Norepinephrine หมดฤทธิ์ด้วยกลไกใดเป็นหลัก|Reuptake กลับเข้า presynaptic|ถูก AChE ย่อย|แพร่ออกทางหลอดเลือดเท่านั้น|ถูก GABA transaminase ทำลาย|Reuptake สำคัญที่สุดของ catecholamine
+a104c33_2|vesicle ปล่อย NT ออกสู่ที่ใด|synaptic cleft|กระแสเลือด|cytoplasm||
+a104c33_2|ไอออนใดที่เข้าเซลล์แล้วกระตุ้นให้ vesicle เกิด exocytosis|Ca²⁺|Na⁺|K⁺|Cl⁻|Voltage-gated Ca²⁺ channel → Ca²⁺ influx → exocytosis
+a104c33_3|vesicle หลอมกับ membrane แล้วปล่อยของ เรียกว่าอะไร|exocytosis|endocytosis|autophagy||
+a104c33_3|vesicle เกาะ membrane ผ่าน protein กลุ่มใด|SNAP/SNARE|GPCR|tubulin||
+a104c33_3|ข้อใดเป็นวิธีหยุดฤทธิ์ NT|reuptake|exocytosis|Ca²⁺ influx||
+a10663z_1|receptor ของ ACh ที่เป็น ionotropic คือ|nicotinic|muscarinic|adrenergic||
+a10663z_1|post fiber ของ parasympathetic จับ receptor ใด|muscarinic|nicotinic|adrenergic||
+a10663z_1|Receptor ชนิดใดถูกยับยั้งด้วย atropine|Muscarinic receptor|Nicotinic N1 receptor|Nicotinic N2 receptor|GABA-A receptor|Atropine = muscarinic antagonist
+a10663z_3|ACh จับ receptor ชนิดใดที่กล้ามเนื้อลาย|nicotinic N1|muscarinic M2|β₁||
+a10663z_3|Muscarinic subtype ใดลด cAMP|M2 และ M4|M1 และ M3|M3 และ M5|M1 และ M5|M2/M4 ผ่าน Gi ลด cAMP
+a106c0e_1|Clonidine ลดการหลั่ง NE ได้เพราะ|เป็น α2 agonist ที่ presynaptic autoreceptor|เป็น β1 antagonist ที่หัวใจ|เป็น α1 antagonist ที่หลอดเลือด|ยับยั้ง MAO|α2 = autoreceptor ยับยั้งการหลั่ง
+a106c0e_2|Salbutamol ออกฤทธิ์ผ่าน receptor ใดเพื่อขยายหลอดลม|β2 agonist|α1 agonist|β1 antagonist|M3 agonist|β2 → bronchodilation
+a10k2cj_1|pre fiber ของ parasympathetic สั้นหรือยาว|ยาว|สั้น|ไม่มี pre fiber||
+a10k2cj_1|preganglionic neuron หลั่งอะไร|ACh|NE|dopamine||
+a10k2cj_2|White rami communicantes ประกอบด้วย fiber แบบใด|Preganglionic myelinated|Postganglionic unmyelinated|Somatic sensory|Parasympathetic postganglionic|White = myelinated pre · gray = unmyelinated post
+a10k2cj_2|Postganglionic sympathetic ที่ต่อมเหงื่อหลั่งสารใด|Acetylcholine|Norepinephrine|Epinephrine|Dopamine|Cholinergic sympathetic (ข้อยกเว้น)
+a10k2cj_3|post fiber ของ sympathetic หลั่งอะไรเป็นหลัก|NE|GABA|serotonin||
+a10k2cj_3|Chromaffin cell ของ adrenal medulla หลั่งอะไรมากที่สุด|Epinephrine ประมาณ 80%|Norepinephrine ประมาณ 80%|Acetylcholine|Dopamine|E 80% / NE 20%
+a10k2cj_3|ACh จับ receptor ใดที่ chromaffin cell|N2|M2|β₁||
+a10mij0_2|NT ที่สร้างเสร็จถูกเก็บไว้ที่ไหน|vesicle|cleft|nucleus||
+a10mij0_2|Neurohormone คืออะไร|NT ที่หลั่งเข้ากระแสเลือดไปออกฤทธิ์ที่อวัยวะส่วนปลาย|Hormone ที่สร้างใน synaptic vesicle เท่านั้น|NT ที่ออกฤทธิ์ที่ presynaptic เท่านั้น|Hormone ที่ไม่ต้องจับ receptor|เช่น hormone จาก hypothalamus
+a10mij0_2|คุณสมบัติใดไม่ใช่ของสารสื่อประสาท|หลั่งเข้ากระแสเลือดเพื่อไปออกฤทธิ์ไกล|สังเคราะห์ภายใน neuron|มีกลไกกำจัดออกจาก synaptic cleft|จับ receptor จำเพาะบน postsynaptic membrane|การหลั่งเข้ากระแสเลือดเป็นลักษณะ hormone
+a10v4ak_1|melatonin สร้างจากกรดอะมิโนใด|tryptophan|tyrosine|glycine||
+a10v4ak_3|Serotonin receptor ชนิดใดเป็น ionotropic|5-HT3|5-HT1A|5-HT2A|5-HT6|5-HT3 = Na⁺ channel เกี่ยวกับอาเจียน
+a10viwk_1|Ca²⁺ ทำให้ receptor ใดเพิ่มขึ้น|AMPA|GABA-A|nicotinic||
+a10viwk_1|hair cell หลั่ง NT ใด|glutamate|GABA|ACh||
+a10viwk_1|การหลั่ง glutamate จะเป็นอย่างไร|น้อยลง|มากขึ้น|เท่าเดิม||
+a10viwk_2|receptor ใดเปิดก่อนให้ Na⁺ เข้า|AMPA|NMDA|GABA-A||
+a10viwk_2|depolarize แล้ว ion ใดหลุดจากช่อง NMDA|Mg²⁺|Zn²⁺|Cl⁻||
+a10viwk_2|กระตุ้นถี่ ๆ แล้ว ion ใดหลุดจาก NMDA|Mg²⁺|Na⁺|Cl⁻||
+a10viwk_2|NMDA เปิดแล้ว ion สำคัญที่เข้ามาคืออะไร|Ca²⁺|Mg²⁺|Cl⁻||
+a10viwk_3|depolarize แล้ว ion ใดไหลเข้าต่อ|Ca²⁺|Cl⁻|K⁺||
+a10vszw_3|Preganglionic neuron ของ sympathetic มี cell body อยู่ที่ใด|Lateral horn ของ T1–L3|Brain stem และ S2–S4|Dorsal root ganglion|Terminal ganglia|Sympathetic = thoracolumbar
+a11a53p_1|ส่วนสุดท้ายของ reflex arc คืออะไร|effector|receptor|interneuron||
+a11a53p_1|ข้อใดเรียงลำดับ reflex arc ถูกต้อง|receptor → afferent → integrating center → efferent → effector|receptor → efferent → integrating center → afferent → effector|afferent → receptor → effector → efferent → integrating center|integrating center → receptor → afferent → effector → efferent|5 ส่วนตามทิศสัญญาณ
+a11a53p_1|Cell body ของ sensory neuron ใน spinal reflex อยู่ที่ใด|Dorsal root ganglion|Ventral horn|Lateral horn|Central canal|Sensory neuron เข้าทาง dorsal root มี cell body ใน DRG
+a11a53p_3|ความรู้สึกเจ็บเกิดเมื่อไร|หลัง reflex|ก่อน reflex|ไม่รู้สึกเลย||
+a11cldr_1|ยืดกล้ามเนื้อแล้ว fiber ใดยิงถี่|Ia จาก spindle|Ib จาก GTO|C fiber||
+a11cldr_1|แรงตึงที่เอ็นเพิ่ม อะไรยิงถี่|GTO|spindle|Pacinian||
+a11cldr_1|กล้ามเนื้อถูกยืด ตัวรับใดถูกกระตุ้น|spindle|GTO|nociceptor||
+a11cldr_2|spindle ส่งสัญญาณทาง fiber ใด|Ia|Ib|Aδ||
+a11cldr_2|Golgi tendon organ ส่งสัญญาณผ่าน fiber ชนิดใด|Ib fiber|Ia fiber|Aγ fiber|C fiber|Muscle spindle = Ia · GTO = Ib
+a11cldr_2|T3 จับ receptor ที่ใด|nucleus|ผิว cell|Golgi||
+a11cldr_3|กระตุ้น α อย่างเดียว spindle จะเป็นอย่างไร|หย่อน|ตึงขึ้น|ฉีกขาด||
+a11cldr_3|γ motor neuron เลี้ยงกล้ามเนื้อส่วนใด|Intrafusal muscle fiber|Extrafusal muscle fiber|Golgi tendon organ|Smooth muscle ของหลอดเลือด|Aγ → intrafusal ซึ่งมี muscle spindle
+a11cldr_3|Muscle spindle ทำหน้าที่รับรู้อะไร|ความยาวและการยืดของกล้ามเนื้อ|แรงตึงที่เอ็น|ความเจ็บปวดจากการบาดเจ็บ|ตำแหน่งข้อต่อจาก ligament|Spindle = stretch receptor (length)
+a11cldr_3|ถ้ากระตุ้น α motoneuron อย่างเดียว muscle spindle จะเป็นอย่างไร|หย่อนและแทบไม่ส่งสัญญาณ|ตึงขึ้นและส่งสัญญาณมากขึ้น|ส่งสัญญาณเท่าระยะพัก|ส่งสัญญาณผ่าน Ib fiber|Extrafusal หดแต่ intrafusal ไม่หด → spindle หย่อน
+a11eyga_1|Hyperreflexia ร่วมกับ clonus บ่งชี้ lesion ที่ใด|Upper motor neuron|Lower motor neuron|Dorsal root ganglion|Neuromuscular junction|UMN lesion → disinhibition
+a11eyga_2|gastrocnemius หดแล้วเท้าเป็นอย่างไร|กระดกลง|กระดกขึ้น|ไม่ขยับ||
+a11eyga_2|Ankle clonus เกิดจากการกระตุ้นซ้ำของ receptor ใด|Muscle spindle ของ gastrocnemius|Golgi tendon organ ของ tibialis|Nociceptor ที่ฝ่าเท้า|Pacinian corpuscle ที่ข้อเท้า|Dorsiflexion ยืด gastrocnemius ซ้ำ ๆ
+a11eyga_3|clonus พบใน lesion แบบใด|UMN|LMN|NMJ||
+a11h47e_1|ขาอีกข้าง มัดใดหด|extensor|flexor|ไม่มีมัดใด||
+a11h47e_1|Stretch reflex จัดเป็น reflex แบบใด|Monosynaptic ipsilateral|Polysynaptic contralateral|Polysynaptic ipsilateral|Monosynaptic contralateral|Ia → α-MN โดยตรง ข้างเดียวกัน
+a11h47e_2|ขาข้างที่เหยียบตะปู มัดใดหด|flexor|extensor|ไม่มีมัดใด||
+a11h47e_2|เหยียบตะปูด้วยเท้าขวา ขาซ้ายจะเป็นอย่างไร|เหยียด (extension) รับน้ำหนัก|งอ (flexion) หนีพร้อมกัน|อ่อนแรงทันที|ไม่มีการเปลี่ยนแปลง|Crossed extensor → contralateral extension
+a11h47e_3|Withdrawal reflex ต่างจาก stretch reflex อย่างไร|เป็น polysynaptic ผ่าน interneuron หลายตัว|เป็น monosynaptic ผ่าน Ia|ใช้ Golgi tendon organ เป็น receptor|เกิดเฉพาะเมื่อกล้ามเนื้อถูกยืด|Withdrawal = nociceptor + polysynaptic
+a11rpng_1|เสีย UMN แล้ว reflex เป็นอย่างไร|ไวเกิน|หายไป|ปกติ||
+a11rpng_2|เสีย LMN แล้วกล้ามเนื้อเป็นอย่างไร|อ่อนและลีบ|เกร็งแข็ง|โตขึ้น||
+a11rpng_3|Fasciculation และ flaccid paralysis พบใน lesion แบบใด|Lower motor neuron lesion|Upper motor neuron lesion|Cerebellar lesion|Basal ganglia lesion|LMN = flaccid, hyporeflexia, fasciculation, atrophy
+a11u9oj_1|Renshaw cell หลั่งสารสื่อประสาทชนิดใด|Glycine|Glutamate|Acetylcholine|Dopamine|Renshaw cell = inhibitory interneuron หลั่ง glycine (ถูก strychnine ยับยั้ง)
+a11wgdm_2|กล้ามเนื้อมัดใดหดจนขาเตะ|quadriceps|hamstrings|gastrocnemius||
+a11wgdm_3|ขณะนั้น hamstrings ทำอะไร|คลาย|หดพร้อมกัน|สั่นเป็นจังหวะ||
+a11zumy_1|Corneal reflex จัดเป็น reflex กลุ่มใด|Superficial reflex|Deep reflex|Visceral reflex|Pathological reflex|Superficial: corneal, abdominal, anal, plantar
+a11zumy_3|ผลสุดท้ายของ Golgi tendon reflex คืออะไร|กล้ามเนื้อมัดนั้นถูกยับยั้งและคลายตัว|กล้ามเนื้อมัดนั้นหดตัวแรงขึ้น|กล้ามเนื้อขาข้างตรงข้ามเหยียด|กล้ามเนื้อ flexor หดเพื่อหนี|Inverse stretch → inhibit motor neuron มัดเดิม
+a120j0f_1|REM-on cell ใช้ NT ใด|Acetylcholine|Norepinephrine|Serotonin|Histamine|REM-off = NE/5-HT · REM-on = ACh
+a120j0f_1|NT ใดทำงานใน REM|ACh|NE|5-HT||
+a120j0f_2|orexin มาจากที่ใด|lateral hypothalamus|basal forebrain|raphe nuclei||
+a120j0f_2|ตื่นนาน ๆ สารใดสะสม|adenosine|orexin|histamine||
+a120j0f_2|VLPO หลั่งอะไรเพื่อให้หลับ|GABA + galanin|NE + 5-HT|ACh + DA||
+a120j0f_3|Nucleus ใดหลั่ง GABA และ galanin เพื่อทำให้หลับ|Ventrolateral preoptic nucleus (VLPO)|Suprachiasmatic nucleus|Tuberomammillary nucleus|Lateral hypothalamus|VLPO ยับยั้ง arousal
+a1262o2_2|คลื่นใดยังพบได้แม้ตัด thalamus ออก|Delta wave|Alpha wave|Beta wave|Sleep spindle|Delta เกิดใน cortex เอง
+a1262o2_2|หลับลึก stage 3–4 คลื่นเด่นคืออะไร|delta|beta|alpha||
+a1262o2_3|EEG ขณะหลับตาสบายเป็นคลื่นชนิดใด|Alpha wave|Beta wave|Theta wave|Delta wave|Alpha 8–13 Hz
+a126ltx_1|Nucleus ใดหลั่ง histamine กระตุ้นการตื่นตัวของสมอง|Tuberomammillary nucleus|Locus coeruleus|Raphe nuclei|Substantia nigra|TMN ใน posterior hypothalamus
+a126ltx_1|raphe nuclei หลั่งอะไร|5-HT|DA|histamine||
+a126ltx_2|Awareness สัมพันธ์กับระบบใด|Cortico-thalamic network|Ascending RAS อย่างเดียว|Cerebellum|Spinal cord|Wakefulness = ARAS · awareness = cortico-thalamic
+a126ltx_2|5-HT ที่คุม mood มาจากที่ใด|raphe nuclei|VTA|locus coeruleus||
+a126ltx_3|Reticular formation อยู่ที่ใด|Midbrain, pons และ medulla|Cerebellum|Basal ganglia|Cerebral cortex ชั้น 4|RF อยู่ใน brain stem
+a12fxd6_1|EEG แบบ spike and dome พบใน seizure ชนิดใด|Absence seizure|Grand mal|Partial seizure|Psychomotor seizure|Absence = petit mal เด็ก
+a12fxd6_1|ข้อใดกระตุ้นให้เกิด grand mal ได้|Hyperventilation และ alkalosis|Hypoventilation และ acidosis|การนอนหลับลึก NREM|การได้ยา benzodiazepine|Trigger ตามสไลด์
+a12fxd6_1|grand mal มีคลื่นผิดปกติที่ใด|สองซีก|ซีกเดียว|ไม่มีเลย||
+a12fxd6_2|partial seizure ยังมีสติไหม|มีสติ|หมดสติทันที|coma||
+a12swbo_1|ขาลงของ locus coeruleus และ raphe nuclei ไปไขสันหลังทำหน้าที่ใด|ยับยั้งสัญญาณความเจ็บปวด|กระตุ้น muscle tone|ควบคุมการหลั่งเหงื่อ|กระตุ้น stretch reflex|Descending → inhibit pain
+a12swbo_2|ความเสียหายของ RAS ทำให้เกิดภาวะใด|Coma|Insomnia|Narcolepsy|Hyperreflexia|Damage of RAS – coma
+a12swbo_2|ใน REM muscle tone เป็นอย่างไร|หายไป|สูงขึ้น|ปกติ||
+a12swbo_3|ผู้ป่วยมี muscle tone ระหว่าง REM sleep จึงละเมออาละวาดตามความฝัน คือภาวะใด|REM behavior disorder|Narcolepsy|Sleep walking|Fatal familial insomnia|ปกติ REM ไม่มี muscle tone
+a12swbo_3|RAS เสียหายหนักจะเกิดอะไร|coma|insomnia|mania||
+a12waoa_2|Sleep walking เกิดในระยะใด|NREM sleep|REM sleep|ระยะตื่น|ช่วง coma|นอนละเมอเกิดช่วง NREM จำไม่ได้
+a12waoa_3|Sleep spindle และ K complex พบใน NREM stage ใด|Stage 2|Stage 1|Stage 3|Stage 4|Stage 2 = light sleep
+a131us9_1|Lesion ของ hippocampus ทำให้เกิด amnesia แบบใดเด่นที่สุด|Anterograde amnesia|Prosopagnosia|Visual agnosia|Dysarthria|Hippocampus เปลี่ยน short → long
+a131us9_3|ความจำแบบ skill และ habit เก็บที่ใด|Striatum|Amygdala|Hippocampus|Medial temporal lobe|Non-declarative skills → striatum
+a13a0n5_1|Thinking แบบ sequential และ analytical เป็นของซีกใด|Left brain|Right brain|ทั้งสองซีกเท่ากัน|Cerebellum|Left = logical, sequential
+a13a0n5_2|primary somatosensory คือ area ใด|3, 1, 2|17|41, 42||
+a13a0n5_2|primary auditory คือ area ใด|41, 42|18, 19|5, 7||
+a13a0n5_3|Relay ของ primary auditory area มาจากส่วนใดของ thalamus|Medial geniculate body|Lateral geniculate body|VPL|Anterior nucleus|Medial = หู (Music) · Lateral = ตา (Light)
+a13a0n5_3|ผู้ป่วยเห็นหน้าคนในครอบครัวแต่บอกไม่ได้ว่าเป็นใคร lesion อยู่ที่ใด|Fusiform (facial recognition) area|Angular gyrus|Broca's area|Frontal eye field|Prosopagnosia
+a13gw53_1|ฟังเข้าใจ พูดได้ แต่พูดตามไม่ได้ เสียที่ใด|arcuate fasciculus|Broca|Wernicke||ทางเชื่อมเสีย = conduction aphasia
+a13gw53_2|Lesion ของ area 18, 19 ทำให้เกิดอะไร|Visual agnosia|Blindness|Deafness|Motor aphasia|Visual association → แปลภาพไม่ได้
+a13gw53_2|Broca คือ area ใด|44, 45|39, 40|9–12||
+a13gw53_2|ทางเชื่อมเสีย เรียก aphasia แบบใด|conduction|sensory|motor||
+a13gw53_3|ผู้ป่วยพูดคล่องแต่ไม่มีความหมาย ไม่เข้าใจคำสั่ง lesion อยู่ที่ใด|Wernicke's area (22)|Broca's area (44, 45)|Area 4|Area 17|Fluent aphasia
+a13gw53_3|ทางเชื่อม Wernicke กับ Broca คืออะไร|arcuate fasciculus|corpus callosum|fornix||
+a13gw53_3|เสีย Wernicke แล้วการพูดเป็นอย่างไร|คล่องแต่ไม่รู้เรื่อง|ช้าแต่รู้เรื่อง|พูดได้ปกติดี||
+a13k10i_1|fiber ส่วนใหญ่ไขว้ข้างที่ไหน|pyramid|pons|thalamus||
+a13k10i_1|ชั้นใดของ cerebral cortex ทำหน้าที่ส่งสัญญาณออก (efferent)|ชั้น 3 และ 5|ชั้น 2 และ 4|ชั้น 1 และ 6|ชั้น 4 เท่านั้น|Efferent = pyramidal cell ชั้น 3, 5
+a13k10i_1|Cell ใดเป็น efferent cell หลักของ cortex|Pyramidal cell|Granular cell|Purkinje cell|Renshaw cell|Pyramidal ชั้น 3, 5
+a13k10i_3|รสไปสิ้นสุดที่ cortex ส่วนใด|insula|occipital|precentral||
+a13sc41_1|สั่นกระดิ่งบ่อย ๆ โดยไม่ให้อาหาร จนสุนัขไม่หลั่งน้ำลาย เรียกว่า|Internal inhibition|External inhibition|Sensitization|Imitation|Conditioning ถูกลบด้วย internal inhibition
+a13sc41_2|สั่นกระดิ่งบ่อยแต่ไม่ให้อาหาร จะเป็นอย่างไร|หยุดตอบสนอง|น้ำลายมากขึ้น|เหมือนเดิม||
+a13sc41_2|มีสิ่งอื่นแทรกแล้วไม่ตอบสนอง เรียกว่าอะไร|external inhibition|internal inhibition|potentiation||
+a13sc41_3|การนอนหลับได้ทั้งที่มีเสียงดังรอบตัวเป็นตัวอย่างของ|Habituation|Sensitization|Conditioned reflex|Trial and error|เพิกเฉยต่อตัวกระตุ้นซ้ำ
+a13sc41_3|จับคู่ซ้ำแล้ว สั่นกระดิ่งอย่างเดียวจะเกิดอะไร|น้ำลายไหล|ไม่ตอบสนอง|หลับ||
+a13vr6s_2|ใน LTP สิ่งใดเพิ่มขึ้นที่ postsynaptic ทำให้ EPSP ใหญ่ขึ้น|จำนวน AMPA receptor|จำนวน Mg²⁺ ใน pore|จำนวน GABA-A receptor|AChE|Ca²⁺ → เพิ่ม AMPA
+a13vr6s_2|ion ใดที่เข้าทาง NMDA เป็นกุญแจของ LTP|Ca²⁺|Cl⁻|H⁺||
+a13vr6s_2|หลัง LTP กระตุ้นครั้งเดียวจะได้ EPSP อย่างไร|ใหญ่ขึ้น|เล็กลง|เท่าเดิม||
+a148yhv_1|ศูนย์แรงจูงใจและรางวัลคือส่วนใด|nucleus accumbens|amygdala|mammillary body||
+a148yhv_2|ส่วนใดเฝ้าระวังภัยและความกลัว|amygdala|septal area|hippocampus||
+a148yhv_3|ทำลาย septal area แล้วเกิดอะไร|septal rage|anosmia|ataxia||
+a148yhv_3|Nucleus accumbens รับ input หลักจากที่ใด|Dopaminergic neuron ของ mesolimbic pathway|Locus coeruleus|Raphe nuclei|Cerebellum|VTA → n. accumbens
+a14fwe6_2|ขั้นสุดท้ายหลัง affection คืออะไร|expression|cognition|sensation||
+a14fwe6_2|NE และ 5-HT ต่ำ ทำให้เกิดอะไร|depression|schizophrenia|mania||
+a14fwe6_3|Dopamine ที่เพิ่มขึ้นใน limbic system สัมพันธ์กับโรคใด|Schizophrenia|Depression|Parkinson|Insomnia|DA ↑ → schizophrenia
+a14ignk_1|Prolactin inhibiting factor จาก hypothalamus คือ|Dopamine|Somatostatin|Oxytocin|Melatonin|PIF = dopamine
+a14ignk_2|เมื่ออุณหภูมิร่างกายสูงขึ้น บริเวณใดของ hypothalamus ถูกกระตุ้นเพื่อระบายความร้อน|Preoptic area|Posterior hypothalamus|Lateral hypothalamus|Ventromedial nucleus|Heat-losing (antirise) center
+a14kyh5_2|Periaqueductal gray จัดเป็นศูนย์ใด|Punishment center|Reward center|Satiety center|Thirst center|PAG รอบ cerebral aqueduct
+a14kyh5_3|การทำลาย ventromedial nucleus ทำให้เกิดอะไร|อ้วน เพราะศูนย์หิวทำงานตลอด|ผอมจนอดตาย|ไม่กระหายน้ำ|ไข้สูง|VMN = satiety center
+a14plnp_1|ระบบใดทำให้เกิดความรู้สึก|limbic system|cerebellum|brainstem||
+a14plnp_2|อวัยวะที่สำคัญที่สุดในระบบลิมบิกคือ|Hypothalamus|Amygdala|Hippocampus|Cingulate gyrus|
+a14plnp_2|Fornix เชื่อมโครงสร้างใด|Hippocampus → mammillary body|Amygdala → ventromedial nucleus|Mammillary body → anterior nucleus thalamus|VTA → nucleus accumbens|Fornix · stria terminalis · mammillothalamic tract
+a14plnp_2|ทำลาย cingulate gyrus และ subcallosal gyrus จะเกิดอะไร|ก้าวร้าว โมโหง่าย|สงบเฉยชา|ไม่หิว|ความจำดีขึ้น|Upper limbic ยับยั้ง rage
+a14plnp_3|fornix พาสัญญาณไปที่ใด|mammillary body|cerebellum|occipital lobe||
+a1505ar_1|Referred pain เกิดจากกลไกใด|Convergence ของ somatic และ visceral input ที่เซลล์เดียวกันใน dorsal horn|การ demyelination ของ CN V|Aβ fiber ปิด gate|Nociceptor ทำงานลดลง|Convergence
+a1505ar_2|ทางลงจาก PAG ใช้สารใดจับ μ-opioid|enkephalin|glutamate|substance P||
+a1505ar_2|การถูบริเวณที่เจ็บแล้วรู้สึกดีขึ้นอธิบายด้วยกลไกใด|Gate control: Aβ กระตุ้น inhibitory interneuron ใน substantia gelatinosa|Aδ fiber หลั่ง substance P มากขึ้น|C fiber ปิด descending pathway|ลด prostaglandin|Gate control theory
+a1505ar_3|Nucleus ใดใน descending pathway หลั่ง serotonin|Nucleus raphe magnus|Locus coeruleus|Periaqueductal gray|VPL|RVM: raphe magnus (5-HT)
+a1515ka_3|เมื่อแรงกระตุ้นเพิ่ม action potential เปลี่ยนแปลงอย่างไร|ความถี่เพิ่ม แต่ amplitude เท่าเดิม|Amplitude เพิ่มขึ้น|ความถี่ลดลง|Duration ของแต่ละ AP ยาวขึ้น|Frequency coding
+a152cyv_1|Dermatome ระดับใดเลี้ยงผิวหนังบริเวณสะดือ|T10|T4|L1|C6|T10 สะดือ
+a1543y6_1|Merkel's disk รับความรู้สึกใด|fine touch|vibration|temperature||
+a1543y6_1|Receptor ใดไวต่อ vibration ความถี่สูงและแรงกดลึก|Pacinian corpuscle|Merkel's disk|Ruffini's corpuscle|Free nerve ending|Pacinian = deep pressure, vibration (RA)
+a1543y6_1|Receptor ใดรับรู้การยืดของผิวหนังและเป็น slowly adapting|Ruffini's corpuscle|Meissner's corpuscle|Hair follicle receptor|Pacinian corpuscle|Ruffini = stretching (SA)
+a1543y6_2|Meissner ปรับตัวเร็วหรือช้า|เร็ว (RA)|ช้า (SA)|ไม่ปรับตัว||
+a1543y6_3|Receptor ที่ยังส่งสัญญาณตลอดเวลาที่ stimulus ยังอยู่เรียกว่า|Slowly adapting receptor|Rapidly adapting receptor|Phasic receptor|Nociceptor เท่านั้น|SA receptor
+a157dd2_2|spinothalamic ข้ามฝั่งที่ใด|spinal cord|medulla|pons||
+a157dd2_2|Brown-Séquard syndrome ด้านขวาจะเสีย pain และ temperature ที่ด้านใด|ซ้าย (contralateral)|ขวา (ipsilateral)|ทั้งสองข้าง|ไม่เสีย|Spinothalamic ข้ามที่ cord
+a157dd2_2|Romberg test positive บ่งชี้ lesion ที่ใด|Dorsal column ของ spinal cord|Lateral spinothalamic tract|Primary motor cortex|Cochlea|ยืนหลับตาแล้วล้ม
+a1593ok_1|DCML ข้ามฝั่งที่ใด|medulla|spinal cord|thalamus||
+a1593ok_1|DCML แวะ nucleus ใดของ thalamus|VPL|LGB|MGB||
+a1593ok_2|3rd order neuron ของ somatosensory pathway อยู่ที่ใด|Thalamus|Dorsal root ganglion|Dorsal horn|Medulla|3rd = thalamus (VPL/VPM)
+a15bdvy_2|Photoreceptor ตอบสนองต่อแสงด้วยการเปลี่ยนแปลงแบบใด|Hyperpolarization|Depolarization|Repolarization ทันที|ไม่เปลี่ยน membrane potential|Rod/cone → hyperpolarization
+a15bdvy_3|ลำดับขั้นตอนการรับความรู้สึกข้อใดถูก|Transduction → Transmission → Modulation → Perception|Transmission → Transduction → Perception → Modulation|Perception → Modulation → Transduction → Transmission|Modulation → Transduction → Transmission → Perception|
+a15bdvy_3|ข้อใดเป็นคุณสมบัติของ receptor potential|ไม่เป็นไปตาม all-or-none law|มี refractory period|Propagate ไปตาม axon ได้ไกล|ขนาดคงที่ทุกครั้ง|Graded potential
+a15bdvy_3|Receptor potential ต่างจาก action potential อย่างไร|ขนาดเพิ่มตามแรงกระตุ้นและไม่ propagate|เป็น all-or-none และ propagate|มี refractory period ยาวกว่า|เกิดเฉพาะที่ axon hillock|
+a15d7mu_2|ความรู้สึกจากใบหน้าส่งไปยัง nucleus ใดของ thalamus|VPM|VPL|LGB|MGB|Trigeminothalamic → VPM
+a15nwwx_2|neuropathic pain เกิดจากอะไรเสีย|ระบบประสาท|ผิวหนัง|กล้ามเนื้อ||
+a160eoy_1|Pontine reticular nuclei มีผลต่อ antigravity muscle อย่างไร|กระตุ้น|ยับยั้ง|ไม่มีผล|ทำให้คลายตัวถาวร|Pontine กระตุ้น · medullary ยับยั้ง
+a160eoy_2|Lesion ของ area of hand skill ทำให้เกิด|Motor apraxia|Motor aphasia|Hemiballismus|Intention tremor|
+a160eoy_3|Tract ใดเป็น alternative pathway ของ corticospinal tract|Rubrospinal tract|Spinothalamic tract|Tectospinal tract|Spinocerebellar tract|Red nucleus → cord
+a160eoy_3|Pyramidal tract lesion ทำให้เกิดอาการใด|Babinski sign, hypertonia, hyperreflexia|Flaccidity และ fasciculation|Intention tremor|Chorea|UMN lesion
+a16m7er_1|Huntington's disease เกิดจากการเสื่อมของ neuron ชนิดใด|GABAergic neuron ใน caudate และ putamen|Dopaminergic neuron ใน substantia nigra|Purkinje cell|Motor neuron ใน ventral horn|
+a16m7er_2|ACh มากกว่า DA ใน basal ganglia ทำให้เกิด|Hypokinesia|Hyperkinesia|Hemiballismus|Intention tremor|ACh > DA = hypokinesia
+a16m7er_3|อาการใดไม่ใช่ 4 hallmark ของ Parkinson|Intention tremor|Rigidity|Resting tremor|Postural instability|Parkinson = resting tremor · cerebellum = intention tremor
+a16up1f_1|Supplementary motor area มีหน้าที่ใด|วางแผน complex movement และ co-ordinate การเคลื่อนไหวแบบ bilateral|กระตุ้นกล้ามเนื้อหดตัวโดยตรง|ควบคุม voluntary eye movement|ควบคุมการพูด|
+a16up1f_1|Lateral corticospinal tract มีสัดส่วนประมาณเท่าใด|80%|20%|50%|100%|ข้ามที่ pyramid 80%
+a16up1f_2|เส้นใยข้ามฝั่งที่ pyramid ประมาณเท่าไร|80%|20%|50%||
+a16up1f_3|tract ใดพาคำสั่งเคลื่อนไหวลงไป|corticospinal|spinothalamic|optic||
+a16up1f_3|ชั้นในของ capsule ทำหน้าที่อะไร|ผลิตน้ำไขข้อ|สร้างกระดูกใหม่|ยึดกล้ามเนื้อ||
+a16we0b_1|mossy fiber ส่งทางอ้อมไปที่ cell ใดก่อน|granular cell|Purkinje|motor neuron||
+a16we0b_1|Purkinje ใช้ NT ใดยับยั้ง deep nucleus|GABA|glutamate|ACh||
+a16we0b_2|Input ที่สำคัญที่สุดของ cerebellum จากสมองคือ|Cortico-ponto-cerebellar tract|Olivo-cerebellar tract|Vestibulo-cerebellar tract|Reticulo-cerebellar tract|
+a16we0b_2|Dentate nucleus รับ output จาก zone ใดของ cerebellum|Lateral zone|Vermis|Paravermal|Flocculonodular|Lateral → dentate → plan
+a16we0b_3|fiber ใดส่งสัญญาณเมื่อทำพลาด|climbing|mossy|parallel||
+a16we0b_3|Climbing fiber มาจากที่ใด|Inferior olive|Pons|Vestibular nucleus|Red nucleus|Climbing = olive · mossy = pons, cortex
+a16we0b_3|Intention tremor เกิดจากความผิดปกติของส่วนใด|Cerebellum|Substantia nigra|Putamen|Primary motor cortex|ขาดกลไกหยุด overshoot
+a16ywgj_2|DA กระตุ้น receptor ใดของ direct pathway|D1|D2|D3||
+a16ywgj_3|indirect pathway ทำให้การเคลื่อนไหวเป็นอย่างไร|ลดลง|เพิ่มขึ้น|เท่าเดิม||
+a16ywgj_3|Dopamine จาก nigrostriatal tract มีผลต่อ direct และ indirect pathway อย่างไร|กระตุ้น direct (D1) และยับยั้ง indirect (D2)|ยับยั้งทั้งสอง|กระตุ้นทั้งสอง|ยับยั้ง direct และกระตุ้น indirect|DA = go
+a1715o0_1|เริ่มหมุนศีรษะ อะไรไหลตามไม่ทัน|endolymph|otolith|perilymph||
+a1715o0_1|Endolymph มีองค์ประกอบใด|K⁺ สูง Na⁺ ต่ำ|Na⁺ สูง K⁺ ต่ำ|Ca²⁺ สูง K⁺ ต่ำ|เหมือน CSF ทุกประการ|Endolymph ใน cochlear duct
+a1715o0_1|Otolithic membrane มีสารใดทำให้หนักกว่า endolymph|Calcium carbonate|Sodium chloride|Hyaluronic acid|Collagen|Otoconia CaCO₃
+a1715o0_2|Semicircular canal รับรู้การเคลื่อนไหวแบบใด|Angular acceleration (การหมุนศีรษะ)|Linear acceleration แนวราบ|แรงโน้มถ่วงขณะนิ่ง|เสียงความถี่ต่ำ|Crista ampullaris
+a176itq_1|Doll's eye sign positive ในผู้ป่วย coma หมายความว่าอย่างไร|Brainstem ยังทำงานปกติ|Brainstem ถูกทำลาย|Cerebellum ถูกทำลาย|หูชั้นในเสียทั้งสองข้าง|ตาเคลื่อนสวนทางการหันศีรษะ
+a176itq_2|หยุดหมุนทันที จะเซไปทางใด|ซ้าย|ขวา|ไม่เซ||
+a176itq_3|quick phase กระตุกไปทางใด|ซ้าย|ขวา|ลงล่าง||
+a176itq_3|หันศีรษะแล้วตาเคลื่อนสวนทาง แปลว่าอะไร|brainstem ยังดี|brainstem เสีย|หูหนวก||
+a176itq_3|Quick phase ของ nystagmus เกิดจากอะไร|Brainstem circuits|Vestibular system|Cerebral cortex|Cochlea|Slow = vestibular · quick = brainstem
+a17jpxu_1|conductive ข้างซ้าย Weber ดังข้างใด|ซ้าย|ขวา|เท่ากัน||
+a17jpxu_1|sensorineural ข้างซ้าย Weber ดังข้างใด|ขวา|ซ้าย|เท่ากัน||
+a17jpxu_1|ผู้ป่วยหูซ้ายมี earwax อุดตัน Weber test จะได้ยินดังข้างใด|ซ้าย|ขวา|เท่ากันสองข้าง|ไม่ได้ยินเลย|Conductive → lateralize ไปข้างที่เสีย
+a17jpxu_2|ลำดับ auditory pathway ข้อใดถูก|Cochlear nuclei → inferior colliculus → medial geniculate → area 41, 42|Cochlear nuclei → superior colliculus → lateral geniculate → area 17|Spiral ganglion → VPM → area 22 → 41|Cochlear nuclei → thalamus VPL → area 3,1,2|
+a17r8x6_1|กระดูกชิ้นใดดันที่ oval window|stapes|malleus|incus||
+a17r8x6_1|Organ of Corti อยู่บนโครงสร้างใด|Basilar membrane|Reissner's membrane|Round window|Tympanic membrane|
+a17r8x6_2|ของเหลวใน scala vestibuli คืออะไร|perilymph|endolymph|CSF||
+a17r8x6_3|เสียงความถี่สูงกระตุ้น hair cell บริเวณใดของ cochlea|Base|Apex|Helicotrema|Round window|High → base
+a17y3pl_1|Ossicles ในหูชั้นกลางขยายแรงดันเสียงประมาณเท่าใด|1.3 เท่า|22 เท่า|120 เท่า|2 เท่า|1.3 เท่า (รวมของเหลว 22 เท่า)
+a17y3pl_2|เสียงความถี่ต่ำ สั่นมากที่ส่วนใด|apex|base|oval window||basilar membrane ใกล้ apex รับเสียงต่ำ
+a17zss8_2|Rinne ของหูซ้ายที่เป็น conductive ได้ผลใด|ลบ|บวก|ทดสอบไม่ได้||
+a17zss8_2|หูอื้อจาก aminoglycoside สงสัยแบบใด|sensorineural|conductive|ขี้หูอุดตัน||
+a17zss8_2|Rinne test ผล AC < BC (−ve) บ่งชี้อะไร|Conductive hearing loss|Sensorineural hearing loss|ปกติ|Presbycusis|Rinne −ve = conductive
+a17zss8_3|เสียงสูงทำให้ basilar membrane สั่นที่ใด|ใกล้ฐาน (base)|ใกล้ยอด (apex)|ตลอดเส้น||
+a18i001_1|Gustatory cortex คือ Brodmann area ใด|Area 43 (insula)|Area 41|Area 17|Area 3,1,2|
+a18i001_2|ข้อใดไม่ใช่คุณสมบัติของ taste cell|เป็น neuron ชนิด bipolar|เป็น chemoreceptor|Regenerate ได้|เป็น modified epithelial cell|Taste cell not neuron
+a18i001_2|Taste cell ถูกเลี้ยงด้วย fiber ของเส้นประสาทใด|CN VII, IX, X|CN V, VII, XII|CN I, II, VIII|CN III, IV, VI|SVA ของ VII, IX, X
+a18i001_3|รสขมใช้กลไกใด|Gαq → PLC → ↑IP₃ → Ca²⁺ release จาก ER|Gustducin → AC → ↑cAMP|Na⁺ selective channel|mGluR4|
+a18yd8y_1|โมเลกุลกลิ่นจับ receptor บน cell ใด|olfactory neuron|taste cell|mitral cell||
+a18yd8y_1|Olfactory sensory neuron เป็น neuron ชนิดใด|Bipolar neuron|Multipolar neuron|Pseudounipolar neuron|Purkinje cell|
+a18yd8y_1|G protein ที่ใช้ใน olfactory transduction คือ|Golf|Gustducin|Gq|Gi|Golf → AC → cAMP
+a18yd8y_2|กลิ่นเข้า cortex โดยไม่ผ่านส่วนใด|thalamus|olfactory bulb|uncus||
+a18yd8y_2|Accessory olfactory system รับตัวกระตุ้นแบบใด|ของเหลว เช่น pheromones|สารระเหยในอากาศ|แสง|เสียง|
+a18yd8y_3|axon ลอดผ่านรูของกระดูกใด|cribriform plate|foramen magnum|optic canal||
+a18yd8y_3|Anosmia จากอุบัติเหตุมักเกิดจากการแตกของกระดูกใด|Cribriform plate of ethmoid|Sella turcica|Temporal bone|Zygomatic arch|
+a196091_2|Accommodation reflex ประกอบด้วยข้อใด|Convergence, pupillary constriction และ lens thickening|Divergence, mydriasis และ lens flattening|Convergence, mydriasis และ lens flattening|Divergence, miosis และ lens thickening|3 components
+a196091_2|ฉายไฟเข้าตาขวาแล้วรูม่านตาซ้ายหดด้วย เรียกว่า|Consensual light reflex|Direct light reflex|Accommodation reflex|Pupillary dilation reflex|
+a196091_3|สัญญาณไปถึง Edinger-Westphal กี่ข้าง|สองข้าง|ข้างเดียว|ไม่ถึงเลย||
+a19bngz_1|เนื้องอกต่อมใต้สมองกดตรงกลาง optic chiasm จะเกิด visual field defect แบบใด|Bitemporal hemianopia|Homonymous hemianopia|ตาบอดข้างเดียว|Superior quadrantanopia|Nasal fiber ข้ามที่ chiasm
+a19bngz_1|Lesion ที่ right optic tract ทำให้เกิด|Left homonymous hemianopia|Right homonymous hemianopia|Bitemporal hemianopia|Right eye blindness|หลัง chiasm → ลานตาฝั่งตรงข้าม
+a19bngz_3|ตัดที่ optic chiasm ลานสายตาหายแบบใด|ด้านนอกทั้งสองตา|ตาเดียวทั้งหมด|ไม่หายเลย||
+a19d980_3|Glaucoma ทำให้สูญเสียการมองเห็นส่วนใดก่อน|ขอบนอกของลานสายตา|ตรงกลางลานสายตา|เฉพาะการมองสี|เฉพาะในที่มืด|Peripheral field loss ก่อน
+a19pmjt_1|Radial muscle ของม่านตาหดตัวผ่าน receptor ใด|α1 adrenergic|β2 adrenergic|M3 muscarinic|Nicotinic|NE → α1 → mydriasis
+a19sh5s_1|จุดบอด (blind spot) ของตาคือ|Optic disc|Fovea centralis|Macula lutea|Ora serrata|ไม่มี photoreceptor
+a19sh5s_2|เซลล์ใดเชื่อมระหว่าง ganglion cell กับ bipolar cell|Amacrine cell|Horizontal cell|Müller cell|Rod cell|
+a19sh5s_2|Photoreceptor ที่ใช้มองในที่มืด (scotopic) คือ|Rod cell|Cone cell|Ganglion cell|Bipolar cell|Rod = rhodopsin
+a19sh5s_3|cell ใดยิง AP เป็นตัวแรก|ganglion|bipolar|rod||
+a19tp41_1|เมื่อแสงตก photoreceptor จะเกิดอะไร|Hyperpolarization เพราะ Na⁺ channel ปิด|Depolarization เพราะ Na⁺ channel เปิด|หลั่ง glutamate มากขึ้น|เกิด action potential ทันที|
+a19tp41_2|Color blindness ถ่ายทอดแบบใด|X-linked recessive|Autosomal dominant|Autosomal recessive|Y-linked|
+a19tp41_3|photoreceptor ถูกแสงแล้วเป็นอย่างไร|hyperpolarize|depolarize|เกิด AP||
+a19ud19_3|ชั้นใดของลูกตามีหลอดเลือดมากที่สุด|Choroid|Cornea|Lens|Vitreous body|
+a19zngs_1|aqueous ระบายออกทางใด|canal of Schlemm|optic nerve|vitreous||
+a19zngs_2|ยาหยอดตา β-blocker ลดความดันตาโดย|ลดการสร้าง aqueous humor|เพิ่ม outflow ผ่าน trabecular meshwork|ทำให้รูม่านตาขยาย|ทำให้ lens แบน|β2 → ↑production
+a19zngs_3|aqueous ไหลผ่านอะไรสู่ anterior chamber|pupil|lens|retina||
+a19zngs_3|มองใกล้ ciliary muscle ต้องทำอย่างไร|หดตัว|คลายตัว|ไม่เปลี่ยน||ciliary muscle หด lens จึงนูนขึ้น
+a200cdk_1|hormone สูงค้างนาน จำนวน receptor จะเป็นอย่างไร|ลดลง|เพิ่มขึ้น|เท่าเดิม||
+a200cdk_3|Cortisol ช่วยให้ glucagon และ epinephrine ออกฤทธิ์ได้เต็มที่ เป็น interaction แบบใด|Permissive effect|Additive effect|Antagonistic effect|Agonistic effect|
+a202xgm_1|TSH สูงแต่ T3, T4 ต่ำ บ่งชี้ปัญหาระดับใด|Primary (thyroid gland)|Secondary (pituitary)|Tertiary (hypothalamus)|Receptor up-regulation|
+a202xgm_2|ต่อมปลายทางเสีย แต่ pituitary ดี tropic hormone จะเป็นอย่างไร|สูง|ต่ำ|ปกติ||ปลายทางต่ำ จึงไม่มี feedback มากด = primary
+a207szr_1|cortisol ต่ำ feedback ต่อ ACTH เป็นอย่างไร|หายไป|แรงขึ้น|เท่าเดิม||
+a207szr_1|Hormone ใดเป็น steroid hormone|Aldosterone|Oxytocin|Epinephrine|Glucagon|
+a207szr_1|ข้อใดเป็นตัวอย่าง positive feedback|Cervical stretch → oxytocin → uterine contraction|T3, T4 สูง → TSH ลด|Glucose สูง → insulin เพิ่ม|Ca²⁺ ต่ำ → PTH เพิ่ม|
+a207szr_3|การหลั่ง insulin เมื่อ glucose ในเลือดสูง เป็นการกระตุ้นแบบใด|Humoral stimulus|Neural stimulus|Hormonal stimulus|Positive feedback|
+a20a2ea_1|adrenal medulla หลั่งอะไรมากที่สุด|epinephrine|ACh|dopamine||
+a20a2ea_1|PNMT เติม methyl แล้วได้อะไร|epinephrine|dopamine|cortisol||
+a20a2ea_1|hormone กลุ่ม amine ตัวใดทำตัวเหมือน steroid|thyroid hormone|epinephrine|dopamine||
+a20a2ea_1|medulla หลั่งตัวใดมากที่สุด|epinephrine|norepinephrine|dopamine||
+a20a2ea_2|DOPA decarboxylase เปลี่ยน DOPA เป็นอะไร|dopamine|NE|tyrosine||
+a20a2ea_2|tyrosine hydroxylase ให้ผลผลิตใด|L-DOPA|dopamine|melatonin||
+a20a2ea_3|AADC เปลี่ยน L-DOPA เป็นอะไร|dopamine|epinephrine|tyrosine||
+a20a2ea_3|dopamine β-hydroxylase ให้ผลผลิตใด|norepinephrine|L-DOPA|serotonin||
+a20a7qs_1|Pancreatic islets จัดเป็น anatomical classification แบบใด|Compound gland|Simple gland|Diffuse endocrine cell|Exocrine gland|
+a20a7qs_3|ต่อมใดจัดเป็น essential endocrine gland|Zona glomerulosa ของ adrenal gland|Adrenal medulla|Pineal gland|Thyroid gland|
+a20e0py_1|Thyroid hormone ถูกเก็บไว้ในต่อมโดยจับกับสารใด|Thyroglobulin|Albumin|Transcortin|Calmodulin|
+a20e0py_2|peptide สร้างเสร็จแล้วเก็บไว้ที่ใด|granules|nucleus|ไม่เก็บเลย||
+a20e0py_2|t½ ของ peptide เป็นอย่างไร|สั้น|ยาว|ไม่หมดฤทธิ์||
+a20e0py_3|steroid ออกจาก cell ด้วยวิธีใด|diffusion|exocytosis|ผ่าน pump||
+a20e0py_3|receptor ของ steroid อยู่ที่ใด|ใน cell|ผิว cell|ในเลือด||
+a20e0py_3|ข้อใดถูกเกี่ยวกับ steroid hormone|ไม่เก็บสะสม หลั่งโดย diffusion และ t½ ยาว|เก็บใน granules และหลั่งแบบ exocytosis|อยู่ในเลือดในรูป free hormone เป็นหลัก|จับกับ membrane receptor เป็นหลัก|
+a20n8xh_2|ข้อใดเป็นลักษณะของ endocrine system|ส่งสัญญาณทางเลือด ช้าแต่ผลอยู่นาน|ส่งสัญญาณผ่าน AP ภายในวินาที|หลั่งสารผ่าน duct สู่ผิว epithelium|ใช้แต่ neurotransmitter เฉพาะที่|
+a20n8xh_3|endocrine gland หลั่ง hormone เข้าที่ใด|เลือด|ท่อ (duct)|synapse||
+a20n8xh_3|Mammary gland จัดเป็นต่อมชนิดใด|Exocrine gland|Endocrine gland|Diffuse endocrine cell|Compound endocrine gland|
+a20tqjq_1|AC สร้าง second messenger ใด|cAMP|IP₃|cGMP||
+a20tqjq_1|ANP ออกฤทธิ์ผ่าน second messenger ใด|cGMP|cAMP|IP₃|DAG|
+a20tqjq_3|epinephrine จับ receptor ที่ใด|บน membrane|ใน nucleus|บน DNA||
+a20tqjq_3|hormone–receptor complex ไปจับอะไร|HRE บน DNA|ribosome|G protein||
+a213cwa_2|GH ทำให้ glucose ในเลือดเป็นอย่างไร|สูงขึ้น|ต่ำลง|เท่าเดิม||
+a213cwa_2|GH เกินในผู้ใหญ่ เรียกว่าอะไร|acromegaly|gigantism|dwarfism||
+a213cwa_2|GH เพิ่ม glucose ในเลือดผ่านกระบวนการใดเป็นหลัก|Gluconeogenesis|Glycogenolysis|Glycolysis|Lipogenesis|
+a213cwa_3|liver สร้างอะไรมาช่วยงาน GH|IGF-1|insulin|TBG||
+a213cwa_3|ข้อใดเป็นตัวกระตุ้นการหลั่ง GH|Hypoglycemia|Hyperglycemia|Obesity|Hyperlipidemia|
+a216jt6_1|TSH หลั่งสูงสุดช่วงใด|กลางคืน|ก่อนตื่นนอนตอนเช้า 2–4 ชม.|1–2 ชม. หลังหลับ|หลังมื้ออาหาร|
+a216jt6_2|T3/T4 สูงขึ้น TSH จะเป็นอย่างไร|ลดลง|เพิ่มขึ้น|เท่าเดิม||
+a216jt6_3|ส่วนใดบอกว่าเป็น hormone ตัวไหน|β subunit|α subunit|ทั้งสองเหมือนกัน||
+a217glp_2|ADH เพิ่มการดูดน้ำกลับที่ไตผ่าน receptor ใด|AVPR2 (cAMP)|AVPR1 (Gq)|Oxytocin receptor|MC2R|
+a217glp_3|Oxytocin ทำให้น้ำนมไหลโดยออกฤทธิ์ที่ cell ใด|Myoepithelial cells|Alveolar secretory cells|Lactotroph|Ductal epithelium|
+a21jokw_1|Prolactin-inhibiting factor (PIF) คือสารใด|Dopamine|Somatostatin|GABA|Serotonin|
+a21jokw_2|ให้ GnRH ราว 1 ครั้งต่อชั่วโมง hormone ใดเด่น|LH|FSH|prolactin||จังหวะเร็ว LH เด่น จังหวะช้า FSH เด่น
+a21jokw_2|Hypothalamic hormone ใดมีขนาดเล็กที่สุด (3 aa)|TRH|GnRH|GHIH|CRH|
+a21k3fi_1|β-endorphin ช่วยเรื่องใด|ลดปวด|เพิ่มความดัน|สร้างกระดูก||
+a21k3fi_2|POMC ถูกตัดแล้วได้ตัวใด|ACTH|TSH|insulin||
+a21k3fi_3|Precursor ของ ACTH คือ|Pro-opiomelanocortin (POMC)|Proinsulin|Thyroglobulin|Preprovasopressin|
+a21lzw5_1|prolactin สูงทำให้การตกไข่เป็นอย่างไร|หยุด|เร็วขึ้น|ปกติ||
+a21lzw5_1|Receptor ของ GH และ prolactin ใช้กลไกใด|JAK/STAT|Gs/cAMP|Gq/IP₃|Nuclear receptor|
+a21lzw5_2|ข้อใดทำให้ prolactin ลดลง|Dopamine|TRH|Estrogen|Suckling|
+a21lzw5_2|ระหว่างตั้งครรภ์ estrogen สูงแต่ยังไม่มีน้ำนมไหล เพราะ estrogen มีผลต่อ lactation แบบใด|Antagonistic|Synergistic|Permissive|Additive|
+a21lzw5_3|dopamine ลดลง prolactin จะเป็นอย่างไร|เพิ่มขึ้น|ลดลง|เท่าเดิม||
+a21lzw5_3|ยา block dopamine ทำให้ prolactin เป็นอย่างไร|สูงขึ้น|ต่ำลง|เท่าเดิม||
+a21of5p_1|Cell ชนิดใดมีมากที่สุดใน anterior pituitary|Somatotroph|Thyrotroph|Corticotroph|Gonadotroph|
+a21of5p_2|Anterior pituitary เจริญมาจากเนื้อเยื่อใด|Oral ectoderm|Diencephalon|Neural crest|Endoderm ของ foregut|
+a21of5p_3|posterior pituitary ทำหน้าที่ใด|เก็บและปล่อย|สร้าง hormone|ทำลาย hormone||
+a21p9ac_1|LH surge เกิดจาก feedback แบบใด|Positive feedback จาก estrogen|Negative feedback จาก progesterone|Negative feedback จาก inhibin|Positive feedback จาก activin|
+a21p9ac_2|ให้ GnRH ต่อเนื่องไม่เป็นจังหวะ LH และ FSH จะเป็นอย่างไร|ลดทั้งคู่|เพิ่มทั้งคู่|LH สูงอย่างเดียว||
+a21p9ac_3|การให้ GnRH แบบต่อเนื่อง (continuous) มีผลอย่างไร|ยับยั้งการหลั่ง FSH/LH|กระตุ้น LH มากขึ้น|กระตุ้น FSH มากขึ้น|ไม่มีผลต่อ gonadotroph|
+a21xvoq_1|ADH สร้างจาก nucleus ใดเป็นหลัก|Supraoptic nucleus|Paraventricular nucleus|Arcuate nucleus|Suprachiasmatic nucleus|
+a21xvoq_2|parvicellular neuron หลั่งอะไร|releasing hormone|tropic hormone|ADH||
+a21xvoq_2|releasing hormone ไปถึง anterior ทางใด|portal vessels|axon|ท่อน้ำเหลือง||
+a21xvoq_3|anterior pituitary หลั่งอะไรเข้าเลือด|tropic hormone|releasing hormone|oxytocin||
+a21xvoq_3|magnocellular neuron สร้างอะไร|ADH และ oxytocin|TSH และ ACTH|GH และ PRL||
+a21xvoq_3|hormone ใดบีบน้ำนมให้พุ่งออก|oxytocin|prolactin|estrogen||
+a224xzl_2|ปัจจัยใดกระตุ้น TRH/TSH|การอยู่ในที่หนาวนาน|Fasting|Glucocorticoid|Iodide สูง|
+a224xzl_3|การได้รับ iodide ปริมาณสูงมากทำให้เกิดอะไร|Wolff-Chaikoff block (organification ลดลง)|Thyroid hormone เพิ่มขึ้นถาวร|TSH receptor ถูกกระตุ้น|T4 เปลี่ยนเป็น T3 มากขึ้น|
+a224ync_1|iodine ติดบน tyrosine แล้วได้อะไร|MIT, DIT|T3, T4|rT3||
+a224ync_1|DIT + DIT ได้อะไร|T4|T3|MIT||
+a224ync_1|DIT + DIT ได้ผลิตภัณฑ์ใด|T4|T3|Reverse T3|MIT|
+a224ync_2|อะไรย่อย thyroglobulin ให้ hormone หลุดออก|lysosome|ribosome|Golgi||
+a224ync_2|เอนไซม์ใดทำ oxidation ของ iodide และ iodination|Thyroid peroxidase|Monodeiodinase|Lysosomal protease|Na⁺/K⁺-ATPase|
+a2252zg_1|Graves' disease ค่า TSH จะเป็นอย่างไร|ต่ำ|สูง|ปกติ||free T4 สูงกด TSH ผ่าน negative feedback
+a2252zg_2|อาการใดเป็นของ hyperthyroidism|Heat intolerance และ weight loss|Cold intolerance และ weight gain|Puffy face และ somnolent|Dry cold skin|
+a2252zg_3|Primary hypothyroidism มีผลตรวจแบบใด|TSH สูง, T3/T4 ต่ำ|TSH ต่ำ, T3/T4 ต่ำ|TSH ต่ำ, T3/T4 สูง|TSH สูง, T3/T4 สูง|
+a22575n_1|ตัด iodine ที่ outer ring ได้อะไร|T3|rT3|DIT||
+a22575n_1|T3 ส่วนใหญ่ในร่างกายมาจากที่ใด|เนื้อเยื่อตัด T4|thyroid หลั่งตรง|อาหาร||
+a22575n_1|T3 ในร่างกายส่วนใหญ่ (~80%) มาจากที่ใด|Deiodination ของ T4 ที่ peripheral tissue|หลั่งจาก thyroid โดยตรง|การย่อย thyroglobulin ในเลือด|การสร้างที่ pituitary|
+a22575n_2|ตัดที่ inner ring ได้อะไร|rT3|T3|MIT||
+a22575n_3|เอนไซม์ใดเปลี่ยน T4 เป็น reverse T3|5/3-monodeiodinase (inner ring)|5′/3′-monodeiodinase (outer ring)|Thyroid peroxidase|Lysosomal protease|
+a225966_1|สุดท้าย free T4 เป็นอย่างไร|กลับปกติ|สูงค้าง|ต่ำค้าง||
+a225966_2|ข้อใดทำให้ TBG เพิ่มขึ้น|ตั้งครรภ์|androgen|phenytoin||
+a225966_2|ยาใดลดระดับ TBG|Glucocorticoids|Oral contraceptives|Tamoxifen|Methadone|
+a225966_3|α จับคู่กับอะไรจึงได้ TSH|β-TSH|IGF-1|TBG||
+a225966_3|TBG จับ T4 มากขึ้น free T4 ช่วงแรกเป็นอย่างไร|ลดลง|เพิ่มขึ้น|เท่าเดิม||
+a225966_3|TBG เปลี่ยน ค่าใดเปลี่ยนตาม|total T4|free T4|free T3||
+a225966_3|หญิงตั้งครรภ์มี TBG เพิ่ม ผลต่อ thyroid hormone ข้อใดถูก|Total T4 เพิ่ม แต่ free T4 ปกติ|Free T4 เพิ่มถาวร|Total T4 ลดลง|TSH ลดลงถาวร|
+a2286ol_3|Thyroid hormone ลด plasma cholesterol โดยกลไกใด|เพิ่ม LDL receptor|ยับยั้ง HMG-CoA reductase|ลดการดูดซึมไขมัน|เพิ่ม lipoprotein lipase เท่านั้น|
+a22fcbk_2|TSH สูงขึ้น ต่อม thyroid จะเป็นอย่างไร|ทำงานมากขึ้น|ทำงานน้อยลง|ไม่เปลี่ยน||
+a22fcbk_3|สารใดยับยั้งการนำ iodine เข้าต่อม thyroid|Perchlorate|Thyroglobulin|TSH|Tyrosine|
+a22fy9e_1|T3, T4 ถูกเก็บไว้ที่ใด|colloid|nucleus|เลือด||
+a22fy9e_1|Calcitonin สร้างจาก cell ใดของ thyroid|Parafollicular (C) cell|Follicular cell|Chief cell|Oxyphil cell|
+a22fy9e_1|TSH receptor อยู่ที่ด้านใดของ follicular cell|Basolateral membrane|Apical membrane|Colloid lumen|Nuclear membrane|
+a22fy9e_2|thyroid hormone สูงขึ้น metabolism จะเป็นอย่างไร|เพิ่มขึ้น|ลดลง|เท่าเดิม||
+a22fy9e_3|cell สร้าง protein ใดปล่อยเข้า colloid|thyroglobulin|albumin|TBG||
+a22fy9e_3|T4 ต้องไปที่ใดก่อนถูกเปลี่ยน|เข้า cell|colloid|ปัสสาวะ||
+a233swy_1|enzyme ใดเปลี่ยนเป็น Ang II|ACE|renin|COMT||
+a233swy_1|Ang II กระตุ้น adrenal ให้หลั่งอะไร|aldosterone|cortisol|epinephrine||
+a233swy_1|aldosterone สูงเกิน K⁺ ในเลือดเป็นอย่างไร|ต่ำ|สูง|ปกติ||
+a233swy_2|aldosterone ทำอะไรกับ Na⁺ ที่ไต|ดูดกลับ|ขับออก|ไม่มีผล||
+a233swy_2|เสียเลือด 20% renin จะเป็นอย่างไร|สูงขึ้น|ต่ำลง|เท่าเดิม||เลือดไปไตลดลง JG cells จึงหลั่ง renin
+a233swy_2|Receptor ใดทำให้ JG cell หลั่ง renin|β1|α1|α2|β2|
+a233swy_3|ข้อใดกระตุ้นการหลั่ง aldosterone|Hyperkalemia|ANP|Hypernatremia|Dopamine|
+a233swy_3|Aldosterone เกินทำให้เกิดภาวะใด|Hypokalemia และ metabolic alkalosis|Hyperkalemia และ metabolic acidosis|Hyponatremia และ hypotension|Hypoglycemia|
+a23aux9_1|zona glomerulosa สร้างอะไร|aldosterone|cortisol|DHEA||
+a23aux9_1|เอนไซม์ใดมีเฉพาะใน zona glomerulosa|CYP11B2 (aldosterone synthase)|CYP11B1|CYP17|3β-HSD|
+a23aux9_2|ACTH ทำให้ adrenal cortex หลั่งอะไร|cortisol|epinephrine|renin||
+a23aux9_2|zona fasciculata สร้างอะไร|cortisol|aldosterone|epinephrine||
+a23aux9_2|Zona fasciculata สร้าง hormone ใดเป็นหลัก|Cortisol|Aldosterone|DHEA|Epinephrine|
+a23aux9_3|zona reticularis สร้างอะไร|DHEA|aldosterone|renin||
+a23aux9_3|Adrenal medulla คิดเป็นสัดส่วนประมาณเท่าใดของต่อม|10–20%|80–90%|50%|5%|
+a23fr6g_1|อะไรพา cholesterol เข้า mitochondria|StAR|TBG|ACE||
+a23fr6g_1|ขาด CYP11B1 สารใดสร้างไม่ได้|cortisol|DHEA|cholesterol||
+a23fr6g_2|steroid สร้างจากอะไร|cholesterol|tyrosine|glucose||
+a23fr6g_3|เอนไซม์ใดเปลี่ยน cholesterol เป็น pregnenolone|CYP11A1 (side chain cleavage)|CYP17|CYP21|CYP11B1|
+a23h2ja_1|เหตุใดต้องค่อย ๆ ลดขนาดยา corticosteroid ที่ใช้นานเกิน 3 สัปดาห์|HPA axis ถูกกดและ zona fasciculata ฝ่อ|ยาสะสมในตับ|ป้องกัน hyperkalemia|ป้องกัน Cushing's|
+a23h2ja_2|ฤทธิ์หลักของ cortisol ต่อ blood glucose ผ่านกระบวนการใด|Gluconeogenesis|Glycogenolysis ในกล้ามเนื้อ|Glycolysis|Lipogenesis|
+a23h2ja_2|การใช้ corticosteroid นานทำให้เกิดภาวะกระดูกใด|Osteoporosis|Osteopetrosis|Rickets|Gigantism|
+a23h2ja_3|cortisol สูงขึ้น glucose ในเลือดจะเป็นอย่างไร|สูงขึ้น|ต่ำลง|เท่าเดิม||
+a23knh8_1|Cortisol ในเลือดจับ carrier ใดมากที่สุด|CBG (transcortin)|Albumin|TBG|SHBG|
+a23knh8_1|Addison's disease มีความผิดปกติของ electrolyte แบบใด|Na⁺ ต่ำ K⁺ สูง|Na⁺ สูง K⁺ ต่ำ|Na⁺ สูง K⁺ สูง|Na⁺ ต่ำ K⁺ ต่ำ|
+a23knh8_3|adrenal ให้ androgen กี่ % ของผู้หญิง|50%|5%|100%||
+a23knh8_3|ขาดเอนไซม์ CYP11B1 จะทำให้ androgen เป็นอย่างไร|เพิ่มขึ้นจาก ACTH ที่สูง|ลดลงเพราะไม่มีสารตั้งต้น|ไม่เปลี่ยน|เปลี่ยนเป็น aldosterone ทั้งหมด|
+a23tq4s_1|Catecholamine ทำให้หลอดลมคลายตัวผ่าน receptor ใด|β2|β1|α1|α2|
+a23zgo3_1|Major metabolite ของ catecholamine ที่ใช้ตรวจ pheochromocytoma คือ|Vanillylmandelic acid (VMA)|5-HIAA|Homovanillic acid เท่านั้น|Cortisone|
+a23zgo3_2|ทำไมปลาย sympathetic nerve จึงหลั่ง NE 100% ไม่ใช่ epinephrine|ไม่มีเอนไซม์ PNMT|ไม่มี tyrosine hydroxylase|ไม่มี dopamine β-hydroxylase|ไม่มี MAO|
+a23zgo3_3|metabolite หลักของ catecholamine คืออะไร|VMA|bilirubin|urea||
+a23zgo3_3|ทำไมปลาย sympathetic nerve หลั่งแต่ NE|ไม่มี PNMT|ไม่มี DBH|ไม่มี Ca²⁺||
+a242njg_3|Cell ใดมีมากที่สุดใน islet|β cell (75%)|α cell (20%)|δ cell (5%)|PP cell|
+a242njg_3|α cell อยู่ตำแหน่งใดของ islet|Peripheral|Center|ระหว่าง A และ B|รอบ duct|
+a248dqj_3|เนื้อเยื่อใดนำ glucose เข้า cell โดยไม่ต้องพึ่ง insulin|Brain|Skeletal muscle|Adipose tissue|Cardiac muscle ขณะพัก|
+a249wce_1|ข้อใดเป็น chronic microvascular complication ของเบาหวาน|Retinopathy|Stroke|Coronary artery disease|Polyphagia|
+a249wce_2|ข้อใดกระตุ้นการหลั่ง GH|hypoglycemia|glucose สูง|IGF-1 สูง||
+a249wce_2|แบบ type 2 insulin และน้ำตาลเป็นอย่างไร|สูงทั้งคู่|ต่ำทั้งคู่|insulin ต่ำอย่างเดียว||cell ดื้อ insulin น้ำตาลจึงยังสูง
+a249wce_3|ระบบใดได้รับผลกระทบเร็วที่สุดเมื่อเกิด hypoglycemia|CNS|Skeletal muscle|Liver|Kidney|
+a24dqzm_1|Glucose transporter ที่ insulin เพิ่มใน muscle และ adipose คือ|GLUT4|GLUT2|SGLT1|GLUT1|
+a24dqzm_2|Insulin ยับยั้งเอนไซม์ใดใน adipocyte|Hormone-sensitive lipase|Lipoprotein lipase|Acetyl CoA carboxylase|Pyruvate dehydrogenase|
+a24dqzm_2|glycolysis ทำให้สารใดเพิ่มขึ้น|ATP|insulin|glycogen||
+a24dqzm_2|ขาด insulin glucose จะเข้า muscle ได้อย่างไร|น้อยลง|มากขึ้น|เท่าเดิม||
+a24dqzm_3|การตรวจ C-peptide ใช้ประเมินอะไร|Insulin ที่ร่างกายสร้างเอง (สัดส่วน 1:1)|ระดับ glucagon|ภาวะ insulin resistance โดยตรง|การทำงานของ α cell|
+a24dqzm_3|ตับยังทำอะไรให้น้ำตาลล้น|gluconeogenesis|glycogen synthesis|lipogenesis||
+a24fjex_2|Gluconeogenesis ส่วนใหญ่เกิดที่อวัยวะใด|ตับ (~75–90%)|ไต (~75–90%)|กล้ามเนื้อลาย|สมอง|
+a24fjex_3|Hormone ใดเป็นตัวเดียวที่ลด blood glucose|Insulin|Glucagon|Cortisol|Growth hormone|
+a24fjex_3|Insulin/glucagon ratio ขณะอดอาหารเป็นเท่าใด|1/3|20/1|1/1|10/1|
+a24i7qd_1|incretin ทำให้ gastric emptying เป็นอย่างไร|ช้าลง|เร็วขึ้น|เท่าเดิม||
+a24i7qd_2|ข้อใดไม่ใช่ฤทธิ์ของ incretin|เพิ่มการหลั่ง glucagon|เพิ่มการหลั่ง insulin|ทำให้ gastric emptying ช้าลง|เพิ่มความอิ่ม|
+a24i7qd_2|incretin หลั่งเมื่อใด|อาหารถึงลำไส้|อดอาหาร|นอนหลับ||
+a24i7qd_3|เอนไซม์ใดทำลาย GLP-1|DPP-4|ACE|MAO|COMT|
+a24i7qd_3|incretin เพิ่ม insulin เมื่อใด|glucose สูง|glucose ต่ำ|ตลอดเวลา||
+a24i7qd_3|enzyme ใดทำลาย GLP-1|DPP-4|ACE|PDE||
+a24l07j_2|Glucose ทำให้ β cell หลั่ง insulin โดยปิดช่องใด|ATP-sensitive K⁺ channel|Voltage-gated Na⁺ channel|Voltage-gated Ca²⁺ channel|Cl⁻ channel|
+a24l07j_3|DM เสียการหลั่งช่วงใดไป|phase I|phase II|ไม่เสียเลย||
+a250d2t_2|TSH สั่ง thyroid ให้หลั่งอะไร|T3, T4|calcitonin|PTH||
+a250d2t_2|Calcitonin หลั่งเมื่อใด|Plasma Ca²⁺ สูง|Plasma Ca²⁺ ต่ำ|PO₄ ต่ำ|PTH สูง|
+a250d2t_2|Ca²⁺ สูงเกินไป calcitonin จะสั่งเซลล์ไหนให้หยุดงาน|osteoclast|osteoblast|osteocyte||
+a250d2t_3|Trousseau's sign พบในภาวะใด|Hypoparathyroidism (hypocalcemia)|Hyperparathyroidism|Hypercalcemia|Hyperthyroidism|
+a2564my_2|Hormone ใดกระตุ้นการหดตัวของถุงน้ำดี|CCK|Gastrin|Secretin|Motilin|
+a2564my_3|Melatonin หลั่งมากเมื่อใด|ในที่มืด|ในที่สว่าง|หลังอาหาร|ขณะออกกำลังกาย|
+a258alf_1|PTH จับ receptor บน cell ใดของกระดูก|osteoblast|osteoclast|osteocyte เท่านั้น||
+a258alf_1|PTH กระตุ้น osteoclast อย่างไร|ทางอ้อม ผ่าน osteoblast หลั่ง RANK ligand, IL-6|จับ PTH receptor บน osteoclast โดยตรง|ผ่าน calcitonin receptor|ผ่าน VDR บน osteoclast|
+a258alf_1|mesenchymal cells ที่มารวมกันจะกลายเป็นเซลล์อะไร|osteoblast|osteoclast|chondrocyte||
+a258alf_2|osteoblast หลั่งอะไรไปปลุก osteoclast|RANKL|calcitonin|VDR||
+a258alf_2|osteoclast ทำอะไรกับกระดูก|สลาย|สร้าง|เชื่อม||
+a258alf_3|cell ใดหลั่ง PTH|chief cell|C cell|β cell||
+a258alf_3|PTH ทำอะไรกับ PO₄ ที่ไต|ขับทิ้ง|ดูดกลับเพิ่ม|ไม่มีผล||
+a258alf_3|PTH ต่ำ PO₄ ในเลือดจะเป็นอย่างไร|สูงขึ้น|ต่ำลง|เท่าเดิม||ไม่มี PTH ไตจึงขับ PO₄ ได้น้อยลง
+a258alf_3|PTH มีผลต่อ phosphate ที่ไตอย่างไร|ลดการดูดกลับ phosphate|เพิ่มการดูดกลับ phosphate|ไม่มีผล|เพิ่มการหลั่ง phosphate เข้าเลือดจากไต|
+a25fcgx_1|Hypocalcemia ทำให้ excitability ของ neuron เป็นอย่างไร|เพิ่มขึ้น (tetany, seizure)|ลดลง|ไม่เปลี่ยน|เป็นศูนย์|
+a25fcgx_2|นอกจากพยุงและป้องกันอวัยวะ กระดูกยังเก็บอะไรไว้ให้ร่างกาย|calcium กับ phosphorus|glucose กับ glycogen|sodium กับ chloride||
+a25fg4e_1|renin ตัด angiotensinogen ได้อะไร|Ang I|Ang II|aldosterone||
+a25fg4e_2|JG cells หลั่งอะไร|renin|ACE|ANP||
+a25fg4e_2|เลือก O₂ ต่ำ ไตจะหลั่งอะไร|EPO|renin|ANP||
+a25fg4e_2|ANP ออกฤทธิ์ผ่าน receptor ชนิดใด|Guanylate cyclase (cGMP)|GPCR/cAMP|Tyrosine kinase|Nuclear receptor|
+a25j6vh_1|ตับเติม OH ที่ carbon ตำแหน่งใด|25|1|7||
+a25j6vh_1|เอนไซม์ที่ไตเปลี่ยน 25-OH D3 เป็น active form คือ|1α-hydroxylase|25-hydroxylase|24-hydroxylase|11β-hydroxylase|
+a25j6vh_2|ไตใช้ enzyme ใดสร้าง calcitriol|1α-hydroxylase|25-hydroxylase|peroxidase||
+a25j6vh_2|calcitriol จับ receptor แบบใด|nuclear|GPCR|ionotropic||
+a25j6vh_2|calcitriol ทำให้ PO₄ ในเลือดเป็นอย่างไร|สูงขึ้น|ต่ำลง|เท่าเดิม||
+a25j6vh_2|Calcitriol มีผลต่อ phosphate ในเลือดอย่างไร|เพิ่ม|ลด|ไม่เปลี่ยน|ลดเฉพาะในไต|
+a25j6vh_3|ผิวหนังสร้าง vitamin D3 ด้วยอะไร|UV|ความร้อน|PTH||
+a25wnc8_1|COX-2 มีลักษณะใด|Inducible ถูกเหนี่ยวนำโดย inflammatory signal|Constitutive active ตลอดเวลา|สร้าง leukotriene|อยู่เฉพาะใน platelet|
+a25wnc8_2|TXA₂ ทำอะไรกับ platelet|กระตุ้น|ยับยั้ง|ไม่มีผล||
+a25wnc8_2|Eicosanoid ใดกระตุ้น platelet aggregation|Thromboxane A₂|Prostacyclin (PGI₂)|PGD₂|PGE₂|
+a2633v9_1|Osteoclast ใช้กรดอะไรละลายแร่ธาตุใต้ ruffled border|HCl (pH ~4)|Lactic acid (pH ~6)|Carbonic acid (pH ~7)|Acetic acid (pH ~5)|
+a2633v9_2|Hormone ใดส่งเสริม bone resorption เมื่อ Ca²⁺ ในเลือดต่ำ|Parathyroid hormone|Calcitonin|Estrogen|Growth hormone|
+a263j8f_1|osteoblast จะหลั่งอะไรออกมาก่อน|osteoid|HCl|calcitonin||
+a263j8f_1|เซลล์กระดูกใดเกิดจากการรวมกันของ monocyte|Osteoclast|Osteoblast|Osteocyte|Chondrocyte|
+a263j8f_2|osteoblast ที่ถูกฝังใน matrix จะกลายเป็นเซลล์อะไร|osteocyte|osteoclast|chondrocyte||
+a263j8f_2|osteoclast ใช้อะไรละลาย matrix|H⁺ กับ enzyme|Ca²⁺ กับ ATP|น้ำกับ collagen||
+a263j8f_3|เซลล์ทีมรื้อมีหลาย nucleus เพราะเกิดจากเซลล์ใดมารวมกัน|monocyte|osteoblast|fibroblast||
+a26915a_1|ในเนื้อกระดูก ส่วนไหนมีมากที่สุด|mineral|collagen|น้ำ||
+a26915a_1|อะไรยึดกระดูกกับกระดูก ไม่ให้ข้อหลุด|ligament|tendon|cartilage||
+a26915a_2|เอ็นที่เชื่อมกล้ามเนื้อกับกระดูกคืออะไร|Tendon|Ligament|Cartilage|Periosteum|
+a26915a_3|mineral ทำให้กระดูกแข็ง แล้ว collagen ให้คุณสมบัติอะไร|เหนียว ทนแรงดึง|เปราะ แตกง่าย|ทึบ กันน้ำซึม||
+a26915a_3|ถ้าแช่กระดูกในกรดจนแร่ธาตุหลุดออก กระดูกจะเป็นอย่างไร|บิดงอได้แต่ไม่แข็งแรง|แข็งแต่เปราะแตกง่าย|คงรูปและแข็งแรงเท่าเดิม|สลายหายไปทั้งหมด|
+a26m0ks_1|เมื่อโตเต็มวัย epiphyseal plate จะเป็นอย่างไร|ถูกแทนด้วยกระดูก|หนาขึ้นตลอดชีวิต|กลายเป็นโพรงข้อ||
+a26m0ks_1|ฝั่งใดของ epiphyseal plate ที่ cartilage แบ่งตัวเพิ่ม|ฝั่งที่ติดกับ epiphysis|ฝั่งที่ติดกับ diaphysis|ใจกลาง medullary cavity|ใต้ periosteum ของ shaft|
+a26m0ks_2|หลังเกิด hematoma ร่างกายเชื่อมรอยหักด้วยอะไรก่อน|fibrocartilaginous callus|lamellar compact bone|bony callus||
+a26m0ks_2|หลังเกิด hematoma อะไรจะมาเชื่อมรอยหักเป็นอย่างแรก|fibrocartilaginous callus|bony callus|compact bone||ปะด้วยกระดูกอ่อนก่อน แล้วค่อยเปลี่ยนเป็นกระดูก
+a26m0ks_2|Bony callus เกิดในระยะใดของการซ่อมกระดูกหัก|Stage 3 (6–8 สัปดาห์)|Stage 1 (ทันที)|Stage 2 (สัปดาห์แรก)|Stage 4 (หลายเดือน)|
+a26m0ks_3|callus ที่เป็นกระดูกอ่อนจะเปลี่ยนเป็นอะไรต่อ|bony callus|hematoma|yellow marrow||
+a26oovk_1|ช่องกลาง shaft ของผู้ใหญ่มีอะไรอยู่|yellow marrow|red marrow|synovial fluid||
+a26oovk_3|อะไรยึด periosteum ให้ติดกับกระดูก|Sharpey's fibers|elastic fibers|canaliculi||
+a26oovk_3|Spongy bone ตรงกลางของ flat bone เรียกว่าอะไร|Diploë|Trabeculae|Diaphysis|Osteon|
+a26p91e_1|หลังคลอด ossification center จุดที่สองเกิดตรงไหน|epiphysis|กลาง diaphysis|periosteum||
+a26p91e_1|Secondary ossification center เกิดที่ใดและเมื่อใด|ที่ epiphysis หลังคลอด|ที่ diaphysis ก่อนสัปดาห์ที่ 8|ที่ periosteum ในผู้ใหญ่|ที่ medullary cavity ช่วงใกล้คลอด|
+a26p91e_3|กระดูก clavicle สร้างด้วยกระบวนการใด|Intramembranous ossification|Endochondral ossification|Appositional growth เท่านั้น|Fracture repair|
+a26qsqj_1|osteocyte ถูกขังในกระดูกแข็ง จะได้สารอาหารผ่านทางไหน|canaliculi|trabeculae|Sharpey's fibers||
+a26qsqj_1|ลักษณะใดพบใน spongy bone|ได้เลือดโดยตรงจาก endosteum|มี osteon เรียงเป็นระเบียบ|มี Haversian canal ตรงกลาง|มี Volkmann's canal|
+a26qsqj_2|ช่องเล็กระหว่าง lamella เป็นบ้านของเซลล์ไหน|osteocyte|osteoclast|megakaryocyte||
+a26qsqj_2|ท่อที่วิ่งตั้งฉาก เชื่อมเข้ามาจาก periosteum ชื่ออะไร|Volkmann's canal|Haversian canal|medullary cavity||
+a26qsqj_2|spongy bone จัดเรียงตัวแบบไหน|ตาข่าย trabeculae|วงซ้อนของ osteon|แผ่นเรียบชั้นเดียว||
+a26qsqj_3|วงที่ซ้อนรอบ canal วาง collagen สลับทิศกัน ได้ประโยชน์อะไร|ทนแรงบิดได้ดี|ส่งเลือดได้เร็ว|สร้างเม็ดเลือดได้||
+a26qsqj_3|ช่องใดวิ่งตั้งฉากกับ central canal เพื่อนำหลอดเลือดจาก periosteum เข้ามา|Volkmann's canal|Haversian canal|Canaliculi|Lacunae|
+a271d5z_1|เหลือ cartilage คั่นระหว่าง epiphysis กับ diaphysis ไว้ทำไม|ให้กระดูกยาวได้ต่อ|ให้ข้อขยับได้|ให้สร้างเม็ดเลือดได้||
+a271d5z_1|ฝั่งที่ติด diaphysis จะเกิดอะไรกับ cartilage|ถูกแทนด้วยกระดูก|แบ่งตัวเพิ่มเรื่อย ๆ|กลายเป็นไขมัน||
+a271d5z_1|ถ้าสร้างกระดูกเร็วกว่าที่ cartilage โต plate จะเป็นอย่างไร|แคบลงจนปิด|หนาขึ้นเรื่อย ๆ|แยกออกจากกัน||
+a271d5z_1|ถ้า cartilage สึกไปเรื่อย ๆ joint space จะเป็นอย่างไร|แคบลง|กว้างขึ้น|เท่าเดิม||
+a271d5z_2|ปลายกระดูกในข้อหุ้มด้วยอะไร เพื่อลดแรงเสียดทาน|hyaline cartilage|elastic cartilage|periosteum||
+a271d5z_2|ส่วนกระดูกยาว เริ่มจากหุ่นที่ทำด้วยอะไร|hyaline cartilage|fibrous membrane|elastic cartilage||
+a271d5z_2|หมอนรองกระดูกต้องรับแรงกดมาก ควรใช้ cartilage ชนิดไหน|fibrocartilage|hyaline cartilage|elastic cartilage||
+a271d5z_2|Cartilage ชนิดใดแข็งแรงที่สุดและพบใน intervertebral disc|Fibrocartilage|Elastic cartilage|Hyaline cartilage|Calcified cartilage|
+a271d5z_3|ใบหูพับแล้วเด้งกลับได้ เพราะมีเส้นใยอะไรมาก|elastin|collagen|keratin||
+a271d5z_3|Cartilage ชนิดใดพบที่ใบหูและ epiglottis|Elastic cartilage|Hyaline cartilage|Fibrocartilage|Articular cartilage|
+a273qaq_1|ถ้าวาง suture ลงบนตาชั่ง จะเอียงไปทางไหน|Stability|Mobility|สมดุลตรงกลาง||
+a273qaq_3|ข้อที่ขยับไม่ได้เลยเรียกว่าอะไร|synarthrosis|diarthrosis|amphiarthrosis||
+a273qaq_3|ข้อต่อที่เคลื่อนไหวได้เล็กน้อยจัดเป็น functional classification แบบใด|Amphiarthrosis|Synarthrosis|Diarthrosis|Synostosis|
+a274svy_1|ข้อต่อใดมี articular disc และขยับทั้งแบบ gliding และ hinge|Temporomandibular joint|Knee joint|Hip joint|Ankle joint|
+a274svy_1|ใน osteoarthritis พบการเปลี่ยนแปลงใด|Cartilage loss และ joint space แคบลง|Synovial fluid เพิ่มขึ้นจนข้อกว้าง|Meniscus หนาขึ้น|Ligament สั้นลงจนข้อตาย|
+a274svy_2|ข้อใดเรียงจากเคลื่อนไหวได้มากไปน้อยถูกต้อง|Shoulder → hip → elbow → suture|Suture → elbow → hip → shoulder|Hip → shoulder → suture → elbow|Elbow → shoulder → suture → hip|
+a276i0t_1|Synovial fluid ผลิตจากโครงสร้างใด|Synovial membrane|Articular cartilage|Fibrous layer|Periosteum|
+a276i0t_3|น้ำไขข้อเหนียวลื่นเพราะมีสารอะไร|hyaluronic acid|lactic acid|hydrochloric acid||
+a27iq9p_1|ถ้าลองบังคับ hinge joint ให้ทำ rotation จะเกิดอะไร|ถูกบล็อก|หมุนได้รอบ|หมุนได้ครึ่งเดียว||hinge เป็น monoaxial ได้แค่งอกับเหยียด
+a27iq9p_1|Opposition ของนิ้วโป้งเกิดได้เพราะข้อต่อแบบใด|Saddle joint|Ball & socket joint|Hinge joint|Planar joint|
+a27iq9p_3|ข้อต่อ atlantoaxial (C1–C2) เป็น synovial joint แบบใด|Pivot joint|Hinge joint|Condyloid joint|Saddle joint|
+a27sksp_1|Epiphyseal plate ของเด็กเป็นข้อต่อชนิดใด|Synchondrosis|Symphysis|Suture|Planar joint|
+a27sksp_2|synchondrosis เชื่อมด้วย cartilage ชนิดไหน|hyaline|fibrocartilage|elastic||
+a27sksp_2|Pubic symphysis จัดเป็นข้อต่อชนิดใด|Symphysis (cartilaginous)|Synchondrosis|Syndesmosis|Gomphosis|
+a27u5cm_1|tibia กับ fibula ยึดกันด้วยอะไร|interosseous ligament|periodontal ligament|synovial membrane||
+a27u5cm_1|Periodontal ligament เป็นส่วนของข้อต่อชนิดใด|Gomphosis|Suture|Syndesmosis|Symphysis|
+a27u5cm_2|พอโตเต็มวัย suture จะกลายเป็นอะไร|กระดูกชิ้นเดียวกัน|ข้อที่ขยับได้|กระดูกอ่อนถาวร||
+a27u5cm_3|ฟันยึดอยู่ในเบ้าด้วยอะไร|periodontal ligament|interosseous ligament|hyaline cartilage||
+a27u5cm_3|Suture ที่มีขอบหยักคล้ายซิปคือแบบใด|Serrate suture|Plane suture|Squamous suture|Lap suture|
+a288dxf_1|พลังงานที่ใช้ง้างหัว myosin มาจากไหน|การสลาย ATP|การไหลของ Ca²⁺|การจับกับ actin||
+a288dxf_1|ต้องมีอะไรมาจับ หัว myosin ถึงจะยอมปล่อย actin|ATP ตัวใหม่|Ca²⁺ ตัวใหม่|ADP ตัวเดิม||
+a288dxf_1|ตอนกล้ามเนื้อคลายตัว ใช้ ATP ไปกับอะไร|ปั๊ม Ca²⁺ กลับ SR|สร้าง actin ใหม่|ไม่ใช้ ATP เลย||
+a288dxf_2|พอปล่อย ADP กับ Pi ออกไป หัว myosin จะทำอะไร|สะบัดดึง actin|หลุดจาก actin|ง้างขึ้นอีกครั้ง||
+a288dxf_3|Receptor ที่ motor end plate คือชนิดใด|Nicotinic receptor|Muscarinic receptor|β2-adrenergic receptor|Ryanodine receptor|
+a28dmck_3|ถ้าจะให้กล้ามเนื้อคลาย ต้องทำอะไรกับ Ca²⁺|ปั๊มกลับเข้า SR|ปล่อยจาก SR เพิ่ม|ส่งเข้า T-tubule||
+a28g34o_2|CP หมดในราว 15 วินาที แล้วใช้ทางไหนต่อโดยไม่ต้องมี O₂|glycolysis|aerobic respiration|oxidative phosphorylation||
+a28g34o_3|แหล่งพลังงานใดให้ ATP ได้เร็วที่สุดแต่ใช้ได้เพียงราว 15 วินาที|Creatine phosphate|Anaerobic glycolysis|Aerobic respiration|Beta oxidation|
+a28g34o_3|Fiber type ใดเป็น white fiber และล้าเร็ว|Type IIb (fast glycolytic)|Type I (slow oxidative)|Type IIa (fast oxidative)|Cardiac fiber|
+a28igqz_2|AP บนผิวเซลล์จะลงไปลึกข้างในได้ทางไหน|T-tubule|terminal cisternae|Z-line||
+a28igqz_2|อะไรบนผนัง T-tubule คอยรับรู้ศักย์ไฟฟ้า|DHP receptor|ryanodine receptor|nicotinic receptor||
+a28igqz_3|Triad ประกอบด้วยอะไร|T-tubule 1 อัน + terminal cisternae 2 อัน|Z-line + M-line + H-zone|Actin + myosin + troponin|Motor neuron + muscle fiber + Schwann cell|
+a28iy06_1|enzyme ตัวไหนเติม phosphate ให้หัว myosin|MLCK|AChE|Ca²⁺-ATPase||
+a28iy06_2|ใน smooth muscle Ca²⁺ จับกับโปรตีนใดเพื่อเริ่มการหดตัว|Calmodulin|Troponin-C|Tropomyosin|Myosin phosphatase|
+a28iy06_3|Ca²⁺ ใน smooth muscle มาจากไหน|นอกเซลล์และ SR|SR อย่างเดียว|mitochondria||
+a28mvc3_1|ขณะกล้ามเนื้อหดตัว ส่วนใดของ sarcomere มีความยาวคงที่|A-band|I-band|H-zone|ระยะ Z-line ถึง Z-line|
+a28mvc3_1|thin filament หรือ actin ยึดอยู่กับเส้นไหน|Z-line|M-line|H-zone||
+a28mvc3_1|ช่วงที่เท่ากับความยาวของ thick filament คือ band ไหน|A-band|I-band|H-zone||
+a28mvc3_2|Connective tissue ใดหุ้ม fascicle|Perimysium|Endomysium|Epimysium|Superficial fascia|
+a28mvc3_3|Troponin subunit ใดจับกับ Ca²⁺|Troponin-C|Troponin-I|Troponin-T|Tropomyosin|
+a28mvc3_3|ใน cross-bridge cycle ขั้นใดทำให้ myosin หลุดจาก actin|ATP ใหม่จับหัว myosin|ADP-Pi ถูกปล่อยออก|Ca²⁺ จับ troponin-C|Tropomyosin ปิด binding site|
+a28mvc3_3|หัวง้างแล้ว site เปิดแล้ว อะไรจะเกิดต่อ|myosin จับ actin|Ca²⁺ กลับเข้า SR|tropomyosin ปิด site||
+a28mvc3_3|พอ Ca²⁺ หลุดจาก troponin แล้ว tropomyosin จะทำอะไร|เลื่อนกลับมาปิด site|ดึง actin ต่อ|จับหัว myosin ไว้||
+a28sok6_3|ผู้ป่วย myasthenia gravis รักษาด้วยยากลุ่มใด|Acetylcholinesterase inhibitor|Nicotinic receptor antagonist|β-blocker|Ca²⁺ channel blocker|
+a28sok6_3|Flaccid paralysis สัมพันธ์กับรอยโรคที่ใด|Lower motor neuron|Upper motor neuron|Neuromuscular junction เท่านั้น|Sarcoplasmic reticulum|
+a28st13_1|Complete tetanus แตกต่างจาก incomplete tetanus อย่างไร|มีแต่การหดตัว ไม่มีช่วงคลาย|มีการคลายตัวสมบูรณ์ทุกครั้ง|เกิดจากเพิ่มจำนวน motor unit|เกิดเฉพาะใน cardiac muscle|
+a28st13_2|การหดตัวแบบ isometric มีลักษณะใด|Tension เพิ่มแต่ความยาวไม่เปลี่ยน|ความยาวเปลี่ยนแต่ tension คงที่|ไม่มี tension เลย|มี mechanical work มาก|
+a28st13_3|เหตุใด cardiac muscle จึงไม่เกิด tetanus|Refractory period ยาวเกือบเท่าช่วงหดตัว|ไม่มี troponin|ไม่มี Ca²⁺ ใน SR|มี motor unit น้อย|
+a28st13_3|AP ที่มี plateau ยาว ช่วยกันไม่ให้หัวใจเกิดอะไร|tetanus|twitch|depolarization||
+a28wtg1_1|กล้ามเนื้อชนิดใดมี nucleus หลายอันอยู่ที่ขอบเซลล์|Skeletal muscle|Cardiac muscle|Smooth muscle|ทั้งสามชนิด|
+a28wtg1_2|โครงสร้างใดทำหน้าที่แทน T-tubule ใน smooth muscle|Caveolae|Dense body|Intercalated disc|Terminal cisternae|
+a28wtg1_2|เซลล์กล้ามเนื้อหัวใจต่อกันด้วยอะไร|intercalated disc|dense body|motor end plate||
+a28wtg1_3|Plasma membrane ของเซลล์กล้ามเนื้อเรียกว่าอะไร|Sarcolemma|Sarcoplasm|Sarcomere|Sarcoplasmic reticulum|
+a28wtg1_3|Ca²⁺-induced Ca²⁺ release เป็นกลไก EC coupling ของกล้ามเนื้อชนิดใด|Cardiac muscle|Skeletal muscle|Multi-unit smooth muscle|ทุกชนิดเหมือนกัน|
+a28wtg1_3|กล้ามเนื้อชนิดไหนไม่มีลาย|smooth|cardiac|skeletal||
+a294o8g_1|คนเลือด O Bombay ไม่มี antigen ใดบน RBC|Antigen H|Antigen D|Antigen A เท่านั้น|Antigen B เท่านั้น|
+a294o8g_1|antigen A กับ B ต่างกันตรงไหน|น้ำตาลที่ต่อบน H|ชนิดของ hemoglobin|จำนวน RBC||
+a294o8g_1|คนกลุ่ม Bombay รับเลือดกรุ๊ป O ไม่ได้ เพราะมี antibody อะไร|anti-H|anti-D|anti-K||
+a294o8g_3|คนเลือดกรุ๊ป B รับเลือดจากกรุ๊ปใดได้|B และ O|B และ AB|A และ O|AB เท่านั้น|
+a294o8g_3|ถ้าให้เลือดกรุ๊ป B แก่คนกรุ๊ป A จะเกิดอะไร|RBC จับกลุ่มกัน|ไม่เกิดอะไรขึ้น|กรุ๊ปเลือดเปลี่ยน||
+a299y8c_1|เหล็กที่ได้จาก heme ถูกเอาไปทำอะไร|สร้าง Hb ใหม่|ขับทางปัสสาวะ|เปลี่ยนเป็น bilirubin||
+a299y8c_1|ส่วนที่เหลือของ heme จะกลายเป็นอะไร|bilirubin|creatinine|transferrin||
+a299y8c_2|Hemoglobin 1 โมเลกุลขน O₂ ได้สูงสุดกี่โมเลกุล|4|1|2|8|
+a299y8c_2|Hemoglobin ชนิดใดมี gamma chain|HbF|HbA|HbA2|HbH|
+a299y8c_3|macrophage แยก Hb ออกเป็นอะไรกับอะไร|globin กับ heme|albumin กับ heme|globin กับ fibrin||
+a29e68v_1|platelet จับมือกันผ่าน GPIIb–IIIa ด้วยอะไร|fibrinogen|collagen|albumin||
+a29e68v_1|ก้อน platelet ยังหลวมอยู่ ต้องเสริมด้วยอะไร|fibrin|plasmin|histamine||
+a29e68v_2|Platelet ยึดกับ collagen ผ่าน GPIb โดยมีโปรตีนใดเชื่อม|von Willebrand factor|Fibrinogen|Thrombin|Plasminogen|
+a29e68v_2|อะไรเป็นกาวเชื่อม collagen กับ platelet|vWF|fibrin|heparin||
+a29e68v_2|platelet ที่ถูกกระตุ้นปล่อยอะไรไปเรียกเพื่อน|ADP กับ TXA2|NO กับ PGI₂|tPA กับ plasmin||
+a29e68v_3|สารใดที่ platelet หลั่งแล้วทำให้ทั้ง aggregation และ vasoconstriction|Thromboxane A2|Prostacyclin (PGI₂)|Nitric oxide|Heparin|
+a29k4fx_2|เม็ดเลือดขาวชนิดใดหลั่ง histamine และ heparin|Basophil|Eosinophil|Neutrophil|Monocyte|
+a29k4fx_3|เม็ดเลือดขาวชนิดใดพบมากที่สุด|Neutrophil|Lymphocyte|Monocyte|Eosinophil|
+a29l8ls_3|Erythropoietin สร้างจากอวัยวะใด|Kidney|Liver|Spleen|Bone marrow|
+a29l8ls_3|ช่วง hepatic period ของ prenatal hemopoiesis คือช่วงใด|2–7 เดือน ที่ liver และ spleen|0–2 เดือน ที่ yolk sac|5–9 เดือน ที่ red bone marrow|หลังคลอด ที่ flat bones|
+a29lvkp_1|Warfarin ยับยั้ง clotting factor ใด|II, VII, IX, X|I, V, VIII, XIII|III, IV, VI, XII|XI, XII, prekallikrein|
+a29lvkp_1|prothrombin จะถูกเปลี่ยนเป็นอะไร|thrombin|fibrin|plasmin||
+a29lvkp_2|Factor IV ในกระบวนการ coagulation คืออะไร|Ca²⁺|Tissue thromboplastin|Fibrinogen|Prothrombin|
+a29lvkp_2|Enzyme ใดย่อย fibrin ในกระบวนการ fibrinolysis|Plasmin|Thrombin|Kallikrein|Factor XIIIa|
+a29lvkp_2|factor ไหนเชื่อม fibrin ให้แน่นขึ้น|XIII|VIII|V||
+a29lvkp_2|ลิ่มเลือดที่หมดหน้าที่แล้วถูกย่อยด้วยอะไร|plasmin|thrombin|fibrinogen||
+a29lvkp_3|Extrinsic pathway เริ่มจากอะไร|Tissue thromboplastin (factor III) จากเนื้อเยื่อที่บาดเจ็บ|Factor XII ที่ถูกกระตุ้นโดย platelets|Plasminogen|Factor XIII|
+a29lvkp_3|ทาง intrinsic เริ่มจาก factor ไหน|XII|VII|X||
+a29odlz_2|ใส่ warfarin แล้ว ค่าไหนที่ใช้ติดตามจะยาวขึ้น|PT/INR|Hematocrit|จำนวน platelet||factor VII ลดลง ทาง extrinsic จึงช้าลง
+a29tlv3_2|protein ตัวไหนเป็นรถขนเหล็ก|transferrin|haptoglobin|ceruloplasmin||
+a29tlv3_2|protein ตัวไหนจะกลายเป็นตาข่ายห้ามเลือด|fibrinogen|albumin|transcortin||
+a29tlv3_3|Plasma protein ใดมีปริมาณมากที่สุด|Albumin|Globulin|Fibrinogen|Prothrombin|
+a29tlv3_3|plasma ของคนกรุ๊ป A มี antibody อะไร|anti-B|anti-A|ไม่มีเลย||
+a29tsq6_1|ค่า pH ปกติของเลือดอยู่ช่วงไหน|7.35–7.45|7.15–7.25|7.55–7.65||
+a29tsq6_3|ปริมาตรเลือดของผู้ชายหนัก 60 kg ประมาณเท่าใด (ใช้ 80 mL/kg)|4.8 L|3.6 L|6.0 L|8.0 L|
+a29zecz_1|การฉีด antivenom แก้พิษงูเป็นภูมิคุ้มกันแบบใด|Passive immunity|Natural active immunity|Artificial active immunity|Innate immunity|
+a29zecz_1|กลืนเชื้อแล้ว macrophage ทำอะไรต่อ|โชว์ antigen บน MHC II|หลั่ง antibody ออกมา|แบ่งตัวเป็น T cell||
+a29zecz_1|cytotoxic T cell ทำอะไรกับเซลล์ติดเชื้อ|จับแล้วทำลาย|เคลือบด้วย antibody|ส่ง IL-2 ให้||
+a29zecz_2|ใครมาอ่าน antigen บน MHC II|helper T cell|cytotoxic T cell|neutrophil||
+a29zecz_2|helper T cell ส่งอะไรไปปลุก cytotoxic T cell|IL-2|histamine|IgG||
+a29zecz_3|Antibody ชนิดใดข้ามรกได้|IgG|IgM|IgA|IgE|
+a30main_1|MSH ทำให้ melanocyte สร้างอะไร|melanin|melatonin|keratin||
+b010myj_2|หมู่ใด priority สูงสุด|–OH|–CHO|–H||
+b011yw8_2|enantiomer ต่างกันที่สมบัติใด|ทิศบิดแสง|จุดเดือด|มวลโมเลกุล||
+b017wk1_1|pH ลดลง 1 หน่วย [H⁺] จะเป็นอย่างไร|เพิ่ม 10 เท่า|ลด 10 เท่า|เพิ่ม 2 เท่า||
+b017wq1_1|ปฏิกิริยาในสิ่งมีชีวิตเกือบทั้งหมดต้องอาศัยอะไร|เอนไซม์|แสง|ไขมัน||
+b017wq1_2|carbohydrate ให้กี่ kcal/g|4|9|7||
+b017wq1_3|ปฏิกิริยาเคมีในเซลล์เรียกรวมว่าอะไร|metabolism|homeostasis|osmosis||
+b01cnbj_2|H ของน้ำโมเลกุลหนึ่งดึงดูดอะตอมใดของอีกโมเลกุล|O|H|ไม่ดึงดูดเลย||
+b01cnbj_2|ด้านใดของน้ำหันเข้าหา Na⁺|O|H|ทั้งสองด้าน||
+b01cnbj_3|สารที่มีทั้งส่วนชอบน้ำและไม่ชอบน้ำเรียกว่าอะไร|amphiphilic|hydrophilic|hydrophobic||
+b01udt9_1|เติมกรดลง buffer คือเติมอะไร|H⁺|OH⁻|Na⁺||
+b01udt9_1|buffer ดีที่สุดเมื่อ [A⁻] : [HA] เป็นเท่าไร|1 : 1|10 : 1|1 : 100||
+b01udt9_2|pH ปกติของเลือดคือเท่าไร|7.4|7.0|7.8||
+b01udt9_3|HA รับมือกับ OH⁻ แล้วได้อะไร|A⁻ + น้ำ|H₂ + O₂|HA เพิ่มขึ้น||
+b020m7g_1|sucrose ให้ผลกับ Benedict อย่างไร|ไม่เปลี่ยนสี|แดงอิฐ|น้ำเงินเข้ม||
+b020m7g_1|น้ำตาลใดไม่ให้ผลกับ Benedict|sucrose|glucose|lactose||
+b026dwn_2|glucose เป็นน้ำตาลแบบใด|aldohexose|ketohexose|aldopentose||
+b026dwn_2|ย้าย C=O ไปที่ C2 จะได้น้ำตาลแบบใด|ketose|aldose|pentose||
+b026dwn_3|น้ำตาล 5 C เรียกว่าอะไร|pentose|hexose|triose||
+b02qtov_2|amylose + I₂ ได้สีใด|น้ำเงิน|แดงอิฐ|เหลือง||
+b02qtov_2|แขนงของ amylopectin เกิดจากพันธะใด|α(1→6)|β(1→4)|α(1→1)||
+b02rg82_1|รีดิวซ์ C=O ของน้ำตาลได้อะไร|sugar alcohol|amino sugar|sugar acid||
+b02rg82_1|แทน –OH ด้วย –H ได้อะไร|deoxy sugar|amino sugar|glycoside||
+b02rg82_2|ออกซิไดซ์ที่ C6 ได้กรดแบบใด|uronic|aldonic|aldaric||
+b02rg82_3|ออกซิไดซ์ที่ C1 ได้กรดแบบใด|aldonic|uronic|aldaric||
+b02rg82_3|แทน –OH ด้วย –NH₂ ได้อะไร|amino sugar|deoxy sugar|sugar ester||
+b02t3db_1|–OH ของ C ตัวใดไปจับกับ C1|C5|C2|C6||
+b02t3db_3|α กับ β เปลี่ยนไปมาในน้ำเรียกว่าอะไร|mutarotation|oxidation|hydrolysis||
+b02yitl_2|C1 หลังปิดวงเรียกว่าอะไร|anomeric C|α-carbon|carbonyl C||
+b02yitl_2|maltose เป็น reducing sugar เพราะอะไร|anomeric –OH ยังว่าง|มี glucose สองตัว|ละลายน้ำได้ดี||
+b03qtvw_1|terpene ต่อมาจากหน่วยใด|isoprene|glycerol|glucose||
+b03qtvw_2|bile acid สร้างที่อวัยวะใด|ตับ|ถุงน้ำดี|ลำไส้เล็ก||
+b03qtvw_3|steroid hormone เข้าเซลล์อย่างไร|ผ่าน membrane เอง|ใช้ pump|ทาง ion channel||
+b03qtvw_3|vitamin D₃ สร้างที่ผิวหนังเมื่อได้อะไร|แสงแดด|ความร้อน|น้ำ||
+b03t0h8_1|เพิ่มพันธะคู่ จุดหลอมเหลวจะเป็นอย่างไร|ต่ำลง|สูงขึ้น|เท่าเดิม||
+b03tt41_1|น้ำมันละลายได้ดีในอะไร|chloroform|น้ำ|น้ำเกลือ||
+b03tt41_2|ลิพิดที่มีทั้งส่วนมีขั้วและไม่มีขั้วเรียกว่าอะไร|amphipathic|hydrophilic|isotonic||
+b03tt41_3|A D E K ดูดซึมพร้อมอะไร|ไขมัน|น้ำตาล|น้ำเปล่า||
+b03visc_1|ใช้ sonication แล้วได้ถุงชื่ออะไร|liposome|micelle|lysosome||
+b03visc_2|wax ใช้อะไรแทน glycerol|แอลกอฮอล์สายยาว|น้ำตาลสายยาว|กรดอะมิโน||
+b03yghp_2|glycerol + FA 3 สาย ได้อะไร|TG|wax|steroid||
+b03yghp_2|phosphoglyceride อยู่ในกลุ่มใด|compound|simple|derived||
+b03yghp_3|fatty acid ที่ได้จากการย่อย อยู่ในกลุ่มใด|derived|simple|compound||
+b03yjg8_2|เติม H₂ ที่พันธะคู่เรียกว่าอะไร|hydrogenation|hydrolysis|oxidation||
+b044zpl_1|สารใดใช้ทดสอบกรดอะมิโนแล้วได้สีม่วง|ninhydrin|iodine|Benedict||
+b04gflg_1|กรดอะมิโน 3 ตัว มี peptide bond กี่พันธะ|2|3|1||
+b04gflg_1|polypeptide มีกรดอะมิโนประมาณกี่ตัว|10–100|2–3|มากกว่า 1,000||
+b04gflg_2|กรดอะมิโน 2 ตัวต่อกันเรียกว่าอะไร|dipeptide|tripeptide|protein||
+b04led3_1|กรดอะมิโน 20 ชนิดต่างกันที่ใด|หมู่ R|หมู่ amino|หมู่ carboxyl||
+b04led3_1|essential amino acid ต้องได้จากที่ใด|อาหาร|ตับสร้าง|ไตสร้าง||
+b04led3_3|Asp และ Glu มีประจุใด|ลบ|บวก|ไม่มีประจุ||
+b04m495_1|disulfide เกิดจากอะตอมใดจับกัน|S–S|O–O|N–H||
+b04m495_3|α-helix เป็นโครงสร้างระดับใด|2°|1°|3°||
+b04srdf_3|denaturation ไม่ทำลายโครงสร้างระดับใด|1°|2°|4°||
+b04tkjj_1|pH ต่ำกว่า pI กรดอะมิโนมีประจุใด|บวก|ลบ|เป็นศูนย์||
+b04tkjj_3|R = H คือกรดอะมิโนใด|glycine|alanine|serine||
+b054hu3_1|เอนไซม์โครงสร้างต่างแต่เร่งปฏิกิริยาเดียวกันเรียกว่าอะไร|isozyme|zymogen|ribozyme||
+b05aam6_1|ที่ [S] = Km ค่า V เป็นเท่าไร|Vmax/2|Vmax|0||
+b05aam6_1|Km ต่ำ แปลว่า affinity เป็นอย่างไร|สูง|ต่ำ|ไม่เกี่ยวกัน||
+b05ekcm_1|กลุ่มที่ใช้น้ำสลายพันธะคือ class ใด|hydrolase|ligase|isomerase||
+b05ekcm_2|กลุ่มที่ตัดพันธะโดยไม่ใช้น้ำคือ class ใด|lyase|hydrolase|transferase||
+b05ekcm_3|กลุ่มที่ย้ายหมู่ฟังก์ชันคือ class ใด|transferase|hydrolase|lyase||
+b05ekcm_3|กลุ่มที่จัดเรียงภายในโมเลกุลคือ class ใด|isomerase|ligase|lyase||
+b05ekcm_3|กลุ่มที่เชื่อม 2 โมเลกุลคือ class ใด|ligase|lyase|hydrolase||
+b05keb2_1|coenzyme ทำหน้าที่ใด|ขนส่ง e⁻ / หมู่|สร้างโปรตีน|ย่อยแป้ง||
+b05keb2_1|NAD⁺ มาจากวิตามินใด|B3|B1|B12||
+b05keb2_3|apoenzyme + cofactor ได้อะไร|holoenzyme|zymogen|isozyme||
+b05ms7r_1|competitive inhibitor จับที่ใด|active site|allosteric site|ES complex||
+b05ms7r_1|competitive ทำให้ค่าใดเพิ่มขึ้น|Km|Vmax|ทั้งสองค่า||
+b05ms7r_2|irreversible จับด้วยพันธะใด|covalent|hydrogen|ionic||
+b05ms7r_2|เพิ่ม [S] มาก ๆ จะชนะ inhibitor แบบใด|competitive|noncompetitive|irreversible||S แย่ง active site กลับมาได้
+b05ms7r_3|noncompetitive จับที่ใด|allosteric site|active site|substrate||
+b05ms7r_3|uncompetitive จับกับอะไร|ES complex|E เปล่า|product||
+b05z8qc_1|pepsin ทำงานดีที่สุดที่ pH เท่าไร|2|7|9||
+b06673i_1|DNA สายคู่มี A 22% จะมี G กี่ %|28%|22%|56%|44%|A = T = 22 → A+T = 44 → G+C = 56 → G = 28%
+b06673i_2|DNA ที่มี GC มากขึ้น จะแยกสายที่อุณหภูมิใด|สูงขึ้น|ต่ำลง|เท่าเดิม||G≡C มี H-bond 3 พันธะ จึงแยกยากกว่า
+b06673i_2|ข้อใดทำให้ Tm ของ DNA สูงขึ้น|มีสัดส่วน G–C สูง|มีสัดส่วน A–T สูง|เป็นสายเดี่ยว|มี uracil มาก|G≡C มี H-bond 3 พันธะ
+b06673i_3|B-DNA 1 รอบเกลียวมีกี่คู่เบส|10|12|3.4|20|10 bp/turn ยาว 34 Å
+b067ief_3|การทดสอบ RNA ด้วย orcinol ให้สีอะไร|เขียว|น้ำเงิน|ม่วงแดง|เหลือง|orcinol + ribose → สารเชิงซ้อนสีเขียว
+b06i3x4_1|RNA ชนิดใดมีมากที่สุดในเซลล์|rRNA|mRNA|tRNA|snRNA|rRNA ~80%
+b06pncf_1|DNA เคลื่อนที่ใน gel electrophoresis ไปทางใด|จากขั้วลบไปขั้วบวก|จากขั้วบวกไปขั้วลบ|ไม่เคลื่อนที่|ขึ้นกับชนิดเบส|DNA มีประจุลบจาก phosphate
+b06u3qx_1|เติม phosphate 1 ตัวแล้วได้อะไร|nucleotide|nucleoside|base||
+b06u3qx_1|phosphate ต่อกันเองด้วยพันธะใด|anhydride|glycosidic|peptide||
+b06u3qx_1|Nucleoside ประกอบด้วยอะไร|base + pentose|base + phosphate|pentose + phosphate|base + pentose + phosphate|เพิ่ม phosphate จึงเป็น nucleotide
+b06u3qx_2|base + pentose เรียกว่าอะไร|nucleoside|nucleotide|nucleic acid||
+b06u3qx_2|เบสใดเป็น pyrimidine ที่พบเฉพาะใน RNA|Uracil|Thymine|Guanine|Adenine|U อยู่ใน RNA แทน T
+b06u3qx_3|พันธะที่ต่อ phosphate หมู่ที่ 2 และ 3 ใน NTP คือ|anhydride bond|phosphodiester bond|glycosidic bond|peptide bond|anhydride bond ทำให้เป็น high-energy compound
+b077zv2_1|aa-tRNA ตัวถัดไปเข้าที่ site ใด|A|P|E||
+b077zv2_2|tRNA ตัวใหม่เข้ามาแล้ว สาย polypeptide เป็นอย่างไร|ยาวขึ้น|สั้นลง|หลุดออก||
+b077zv2_2|เจอ stop codon แล้วอะไรเข้ามา|release factor|Met-tRNA|primase||
+b077zv2_2|aminoacyl-tRNA ตัวแรก (Met) เข้าที่ไซต์ใด|P site|A site|E site|Operator|ตัวแรกเข้า P site ตรง AUG ตัวต่อไปเข้า A site
+b077zv2_3|mRNA 5′-AUG GCA UGG UAA-3′ จะได้กรดอะมิโนกี่ตัว|3|4|2|1|AUG (Met) GCA (Ala) UGG (Trp) แล้วหยุดที่ UAA
+b077zv2_3|DNA template 3′-TAC GGA ATT-5′ ได้ mRNA ใด|5′-AUG CCU UAA-3′|5′-UAC GGA AUU-3′|5′-ATG CCT TAA-3′|3′-AUG CCU UAA-5′|จับคู่แล้วใช้ U แทน T
+b07kivm_1|เอนไซม์ใดเชื่อมรอยต่อ|DNA ligase|helicase|gyrase||
+b07kivm_1|เอนไซม์ที่เชื่อม Okazaki fragments คือ|DNA ligase|Helicase|Primase|DNA gyrase|ligase เชื่อมช่องว่าง
+b07kivm_2|เอนไซม์ใดแยกสาย DNA|helicase|ligase|primase||
+b07kivm_2|จุดเริ่มของสายใหม่ต้องมีอะไร|RNA primer|stop codon|poly A||
+b07kivm_2|DNA polymerase ใดมี 5′→3′ exonuclease ใช้ตัด RNA primer|DNA pol I|DNA pol II|DNA pol III|RNA polymerase|pol I มีครบ 3 กิจกรรม
+b07kivm_3|ท่อนสั้น ๆ บน lagging strand ชื่ออะไร|Okazaki|exon|codon||
+b07kivm_3|DNA polymerase ใดทำงานใน mitochondria|γ|α|β|δ|pol γ
+b07mhwm_2|เอนไซม์ที่ retrovirus ใช้สร้าง DNA จาก RNA คือ|Reverse transcriptase|RNA replicase|DNA ligase|Primase|RT ได้ cDNA
+b07qpxn_1|RNA polymerase ใดของ eukaryote สร้าง mRNA|RNA pol II|RNA pol I|RNA pol III|DNA pol α|pol II → mRNA
+b07qpxn_3|ข้อใดจำเป็นต่อ DNA replication แต่ไม่จำเป็นต่อ transcription|RNA primer|Mg²⁺|DNA template|ทิศทาง 5′→3′|RNA polymerase ไม่ต้องใช้ primer
+b07ukjg_1|ไม่มี lactose repressor จับที่ใด|operator|promoter|lacZ||
+b07ukjg_1|Repressor จับที่บริเวณใดของ operon|Operator|Promoter|Structural gene|Regulatory gene|repressor จับ operator
+b07ukjg_2|สภาวะใดเปิด operon เต็มที่|มี lac ไม่มี glu|มี lac มี glu|ไม่มี lac มี glu||
+b07ukjg_2|operon จะเปิดเต็มที่ในสภาวะใด|มี lac ไม่มี glu|มี lac มี glu|ไม่มี lac มี glu||lactose ปลด repressor และ cAMP สูงช่วย CAP จับ
+b07ukjg_2|สารใดเป็น inducer ของ lac operon|Allolactose|Glucose|cAMP|Tryptophan|allolactose + repressor → complex หลุดจาก operator
+b07ukjg_3|lactose เปลี่ยนเป็นอะไรไปจับ repressor|allolactose|glucose|cAMP||
+b07ukjg_3|repressor หลุดแล้วเกิดอะไร|ถอดรหัสได้|หยุดถอดรหัส|DNA ขาด||
+b07ukjg_3|ในภาวะ tryptophan สูง tryptophan ทำหน้าที่ใด|Co-repressor|Inducer|Activator ของ RNA pol|Structural gene product ที่ต้องสร้างเพิ่ม|trp จับ aporepressor เป็น repressor
+b07xycv_3|การเปลี่ยน codon UAC (Tyr) เป็น UAA เป็น mutation แบบใด|Nonsense|Missense|Silent|Transition ที่ไม่มีผล|UAA = stop codon
+b084rh5_2|stage ใดได้ ATP มากที่สุด|III|II|I||
+b084rh5_2|anabolism ใช้พลังงานจากอะไร|ATP และ NADPH|CO₂ และ NH₃|แสงเท่านั้น||
+b084rh5_2|ข้อใดเป็นลักษณะของ anabolism|ใช้พลังงานสร้างสารโมเลกุลใหญ่|ปล่อยพลังงานจาก oxidation|เปลี่ยนสารใหญ่เป็นสารตัวกลาง|ได้ CO₂ เป็นผลิตภัณฑ์สุดท้าย|anabolism ใช้ ATP
+b084rh5_3|stage I ย่อยอาหารเป็นอะไร|หน่วยย่อย|acetyl CoA|CO₂||
+b084yad_3|β-oxidation จัดเป็นวิถีแบบใด|Spiral|Linear|Cyclic|Branched|ชุดเอนไซม์เดิมใช้ซ้ำ
+b08anyp_1|S เปลี่ยนเป็น P ที่ส่วนใดของ E|active site|allosteric site|ปลาย N||
+b08anyp_2|Feedback inhibition มักเกิดที่ขั้นใด|ขั้นแรกหรือจุดแตกแขนง|ขั้นสุดท้าย|ขั้นที่ผันกลับได้ง่าย|ทุกขั้นเท่ากัน|ยับยั้งตั้งแต่ต้นทาง
+b08cyj9_1|ปฏิกิริยา A → B มี ΔG = +2.0 kcal/mol ถ้าจับคู่กับ ATP hydrolysis (−7.3) ΔG รวมเท่าใด|−5.3 kcal/mol|+9.3 kcal/mol|−9.3 kcal/mol|+5.3 kcal/mol|+2.0 + (−7.3) = −5.3 → เกิดได้
+b08cyj9_1|ปฏิกิริยา exergonic มี ΔG เป็นอย่างไร|ลบ|บวก|ศูนย์|ไม่แน่นอน|ปล่อยพลังงาน
+b08cyj9_2|G → G6P มี ΔG เป็นบวก จะเดินหน้าได้อย่างไร|จับคู่กับ ATP|เพิ่มเวลา|เพิ่มน้ำ||พลังงานจาก ATP ทำให้ ΔG รวมติดลบ
+b08oqht_1|Nitrosomonas (nitrifying bacterium) จัดเป็นกลุ่มใด|Chemoautotroph|Photoautotroph|Chemoheterotroph|Photoheterotroph|ใช้ CO₂ และพลังงานจาก redox
+b08qsif_1|substrate-level ADP ได้ phosphate จากอะไร|สารพลังงานสูง|ATP synthase|แสง||
+b08qsif_2|oxidative e⁻ ถูกส่งเข้าที่ใด|ETC|glycolysis|ribosome||
+b08qsif_3|การสร้าง ATP จาก creatine phosphate จัดเป็นแบบใด|Substrate-level phosphorylation|Oxidative phosphorylation|Photophosphorylation|Chemiosmosis|สารพลังงานสูงให้ Pi โดยตรง
+b08suhq_2|การย้ายหมู่ phosphoryl จาก ATP ไปยังสารอื่นจัดเป็นปฏิกิริยาใด|Group transfer|Hydrolytic|Isomerization|Oxidation–reduction|phosphoryl transfer
+b08wb16_2|ข้อใดเป็นตัวรับ e⁻ (electron carrier)|FAD|ATP|Acetyl CoA|G6P|NAD⁺, NADP⁺, FAD
+b08wb16_3|Coenzyme ของ aminotransferase มาจากวิตามินใด|B6|B1|B2|B12|PLP จาก pyridoxine
+b094yvb_1|glycolysis ได้ ATP สุทธิเท่าไร|2|4|36||
+b094yvb_2|hexokinase เปลี่ยน glucose เป็นอะไร|G6P|F1,6BP|G3P||
+b094yvb_2|สารใดยับยั้ง phosphofructokinase|ATP และ citrate|AMP และ ADP|F2,6BP|Glucose|พลังงานเหลือ → ชะลอ glycolysis
+b094yvb_3|จุดคุมหลักของ glycolysis คือเอนไซม์ใด|PFK|LDH|CPS I||
+b094z4j_1|lactate ถูกส่งไปที่อวัยวะใด|ตับ|ไต|สมอง||
+b094z4j_1|Cori cycle คือวงจรระหว่างอวัยวะใด|ตับกับกล้ามเนื้อ|ตับกับไต|ไตกับสมอง|ลำไส้กับตับ|glucose–lactate
+b094z4j_2|ตับเปลี่ยน lactate กลับเป็น glucose ด้วยวิถีใด|gluconeogenesis|glycolysis|ketogenesis||
+b094z4j_3|glucose จากตับกลับไปที่ใด|กล้ามเนื้อ|กระดูก|ลำไส้||
+b095ug0_1|ทารกที่อาเจียน ท้องเสียหลังดื่มนม และเลนส์ตาขุ่น น่าจะขาดเอนไซม์ใด|Galactose-1-phosphate uridyl transferase|Fructokinase|Sucrase|Glycogen phosphorylase|galactosemia
+b09elso_1|stage II ได้ตัวกลางร่วมชื่ออะไร|acetyl CoA|citrate|lactate||
+b09elso_1|เอนไซม์ใดในยีสต์ต้องใช้ TPP|Pyruvate decarboxylase|Alcohol dehydrogenase|Lactate dehydrogenase|Hexokinase|pyruvate decarboxylase ใช้ TPP
+b09elso_2|ขาด O₂ pyruvate กลายเป็นอะไร|lactate|acetyl CoA|citrate||
+b09elso_2|แต่ละรอบตัดออกมาเป็นอะไร|acetyl CoA|CO₂|pyruvate||
+b09hth6_1|Glycolysis ให้ ATP สุทธิกี่โมเลกุลต่อ glucose|2|4|36|38|4 − 2 = 2
+b09hw0o_1|α-KG เปลี่ยนต่อเป็นอะไร|succinyl-CoA|malate|citrate||
+b09hw0o_1|1 glucose หมุน Krebs กี่รอบ|2|1|6||
+b09hw0o_1|Krebs cycle 1 รอบ (1 acetyl CoA) ได้ NADH กี่โมเลกุล|3|6|2|1|2 acetyl CoA ได้ 6 NADH → 1 รอบได้ 3
+b09hw0o_2|succinyl-CoA → succinate ได้อะไร|GTP|NADH|CO₂||
+b09hw0o_2|succinate DH ให้อะไร|FADH₂|NADH|GTP||
+b09hw0o_3|isocitrate → α-KG ปล่อยอะไร|CO₂ + NADH|GTP|FADH₂||
+b09hw0o_3|NH₃ ไปเข้าวิถีใดที่ตับ|urea cycle|Krebs cycle|Cori cycle||
+b09iusd_1|เอนไซม์ใดใน PPP ใช้ TPP|Transketolase|Transaldolase|G6PD|Lactonase|transketolase ย้าย 2C ด้วย TPP
+b09iusd_3|ตัด phosphate ปลายของ ATP ออกแล้วเกิดอะไร|ปล่อยพลังงาน|ใช้พลังงาน|ได้ ribose||
+b09lltj_2|Active form ของ glucose ในการสร้าง glycogen คือ|UDP-glucose|Glucose-6-P|ADP-glucose|Glucose-1,6-bisP|Glc-1-P + UTP → UDP-glucose
+b09roq4_1|FADH₂ ส่ง e⁻ ให้ complex ใด|II|I|IV||
+b09roq4_1|complex ใดไม่ปั๊ม H⁺|II|I|III||
+b09roq4_1|cyanide บล็อก complex ใด|IV|I|II||
+b09roq4_1|ตัวรับอิเล็กตรอนตัวสุดท้ายของ ETC คือ|O₂|NAD⁺|CoQ|Complex I|O₂ → H₂O
+b09roq4_2|uncoupler ทำให้ ATP เป็นอย่างไร|ลดลง|เพิ่มขึ้น|เท่าเดิม||H⁺ รั่วกลับโดยไม่ผ่าน ATP synthase จึงได้ความร้อนแทน
+b09roq4_3|H⁺ ไหลกลับผ่านอะไรแล้วได้ ATP|ATP synthase|complex I|cyt c||
+b09roqn_1|oligosaccharide มีกี่หน่วย|2–10|1|มากกว่า 100||
+b09roqn_1|amylase ตัดพันธะใดได้|α(1→4)|β(1→4)|peptide||
+b09roqn_2|เอนไซม์ใดย่อย sucrose|Sucrase|Lactase|Maltase|Trehalase|sucrose → fructose + glucose
+b09roqn_3|เอนไซม์ใดเข้าไปตัด starch|amylase|lipase|pepsin||
+b09utjx_3|พืช CAM ตรึง CO₂ ครั้งแรกในช่วงเวลาใด|กลางคืน|กลางวัน|ตลอดเวลาเท่ากัน|เฉพาะตอนเช้า|กลางคืนด้วย PEP carboxylase
+b118mbn_1|สารใดยับยั้ง CAT I|malonyl CoA|carnitine|NADH||
+b118mbn_2|สายที่กำลังสร้างเกาะอยู่บนอะไร|ACP|tRNA|carnitine||
+b118mbn_3|CAT I ให้ผลผลิตใด|acyl-carnitine|acetyl CoA|malonyl CoA||
+b118mbn_3|อะไรพา acyl-carnitine เข้า matrix|translocase|GLUT4|ATP synthase||
+b118mbn_3|CAT II เปลี่ยนกลับเป็นอะไร|acyl-CoA|glycerol|ketone||
+b118mbn_3|ใน matrix acyl-CoA เข้าสู่วิถีใด|β-oxidation|glycolysis|urea cycle||
+b11c84q_1|palmitate ให้ ATP สุทธิเท่าไร|130|36|96||
+b11c84q_3|ครบ 7 รอบได้กรดไขมันใด|palmitate C16|stearate C18|acetate C2||
+b11d9un_3|ฮอร์โมนใดยับยั้ง lipase|Insulin|Glucagon|Epinephrine|Thyroxine|insulin เก็บพลังงาน
+b11ddb1_2|เพิ่งกินข้าว β-oxidation จะเป็นอย่างไร|ช้าลง|เร็วขึ้น|เท่าเดิม||malonyl CoA สูง จึงยับยั้ง CAT I
+b11ddb1_3|β-oxidation 1 รอบให้ ATP จาก FADH₂ และ NADH รวมเท่าใด (ไม่รวม acetyl CoA)|5|17|12|3|2 + 3
+b11ha5y_2|ทำไม linoleic acid จึงเป็น essential FA ในสัตว์|สัตว์ไม่มี desaturase ที่สร้างพันธะคู่เกินตำแหน่ง C-9|สัตว์สร้าง FA ยาวเกิน 16C ไม่ได้|linoleic อยู่ในรูป ACP|สัตว์ไม่มี malonyl-CoA|พืชมี Δ12, Δ15 desaturase
+b11ha5y_3|FA synthesis ใช้ coenzyme ใดเป็นตัวให้ H|NADPH|NADH|FADH₂|TPP|degradation ใช้ FAD/NAD⁺ ส่วน synthesis ใช้ NADPH
+b11hpw5_2|เอนไซม์ใดเฉพาะของ glyoxylate cycle|Isocitrate lyase|Citrate synthase|Fumarase|Succinate dehydrogenase|isocitrate → succinate + glyoxylate
+b11kp54_1|เอนไซม์ที่ activate fatty acid คือ|Fatty acyl-CoA synthetase|Lipoprotein lipase|Acetyl-CoA carboxylase|Thiolase|FFA → acyl-CoA
+b11v19p_1|Ketone body ใดเกิดจาก decarboxylation ของ acetoacetate|Acetone|β-Hydroxybutyrate|HMG-CoA|Acetyl CoA|acetoacetate → acetone + CO₂
+b11vdcl_2|สาร C30 ที่เป็นตัวกลางก่อนขดวงเป็น sterol คือ|Squalene|Isopentenyl pyrophosphate|HMG-CoA|Phosphatidic acid|2C15 → C30 squalene
+b124heu_1|CPS I สร้างสารใด|carbamoyl-P|citrulline|arginine||
+b124heu_1|เอนไซม์ใดปล่อย urea ออกมา|Arginase|Argininosuccinate lyase|Carbamoyl phosphate synthetase I|Ornithine transcarbamoylase|arginine → urea + ornithine
+b124heu_2|รวมกับ ornithine แล้วได้อะไร|citrulline|arginine|fumarate||
+b124heu_2|argininosuccinate แยกเป็น arginine กับอะไร|fumarate|citrate|urea||
+b124heu_2|arginase ให้ urea กับอะไร|ornithine|citrulline|aspartate||
+b124heu_2|ถ้า carbamoyl-P คั่ง ปัญหาอยู่ขั้นใด|รวมกับ ornithine|สร้าง urea|ตัด arginine||carbamoyl-P ต้องรวมกับ ornithine เป็น citrulline จึงคั่งเมื่อขั้นนี้เสีย
+b124heu_3|malate เปลี่ยนเป็นอะไรเพื่อเริ่มรอบใหม่|OAA|fumarate|pyruvate||
+b124heu_3|citrulline ออกไปที่ใด|cytosol|เลือด|nucleus||
+b125ug0_1|PKU เกิดจากการขาดเอนไซม์ใด|Phenylalanine hydroxylase|Tyrosinase|Homogentisate 1,2-dioxygenase|Arginase|Phe สะสม
+b12edmy_2|ALT เปลี่ยน alanine เป็นสารใด|Pyruvate|Oxaloacetate|α-Ketoglutarate|Fumarate|Ala + α-KG → pyruvate + Glu
+b12edmy_3|Valine สลายได้สารใด|Succinyl-CoA|Pyruvate|Oxaloacetate|α-Ketoglutarate|กลุ่ม 2
+b12lc5g_1|อะไรตัดชิ้น pro ของ pepsinogen|กรด H⁺|เบส|NAD⁺||
+b12lc5g_1|pepsinogen ถูกตัดแล้วได้อะไร|pepsin|trypsin|renin||
+b12lc5g_1|enterokinase ปลด zymogen ตัวใด|trypsinogen|pepsinogen|prothrombin||
+b12lc5g_1|trypsin ไปตัดตัวใดต่อ|chymotrypsinogen|enterokinase|pepsin||
+b12lc5g_2|เอนไซม์ใดเปลี่ยน trypsinogen เป็น trypsin|Enterokinase|Pepsin|Chymotrypsin|Aminopeptidase|enterokinase
+b12lc5g_3|เขียนชื่อ peptide จากปลายใด|N → C|C → N|ปลายใดก็ได้||
+b12nk4n_1|lysine อยู่ในกลุ่มใด|เบส|กรด|aromatic||
+b12nk4n_3|amino acid ใดเป็น ketogenic อย่างเดียว|Lysine|Phenylalanine|Alanine|Isoleucine|Leu & Lys
+b12piln_2|Serine สร้างจากสารใด|3-Phosphoglycerate|Pyruvate|Ribose-5-P|Oxaloacetate|3-PG → Ser, Gly, Cys
+b12t0wi_1|ALT ใช้ coenzyme ใด|PLP|TPP|FAD||
+b12t0wi_2|–NH₂ ไปรวมที่กรดอะมิโนใด|glutamate|alanine|aspartate||
+b12t0wi_2|N ตัวที่สองมาจากอะไร|aspartate|alanine|glycine||
+b12t0wi_3|GDH ทำให้ glutamate ปล่อยอะไร|NH₃|CO₂|ATP||
+b12t0wi_3|สารใดกระตุ้น glutamate dehydrogenase|ADP และ GDP|ATP และ GTP|NADPH|Urea|พลังงานต่ำ → เร่งสลาย
+b1343u3_1|pyrimidine สร้างวงใดก่อนต่อ PRPP|orotate|hypoxanthine|xanthine||
+b1343u3_2|CPS II ของ pyrimidine synthesis ต่างจาก CPS I อย่างไร|CPS II อยู่ใน cytosol ใช้ Gln, CPS I อยู่ใน mitochondria|CPS II อยู่ใน mitochondria|CPS II ใช้ใน urea cycle|ไม่ต่างกัน|
+b135ug0_2|Lesch-Nyhan syndrome ขาดเอนไซม์ใด|HGPRT|APRT|Xanthine oxidase|Adenosine deaminase|HGPRT
+b13d6dj_2|Nucleic acid เริ่มถูกย่อยที่ใด|ลำไส้เล็กส่วนต้นด้วย nuclease จากตับอ่อน|กระเพาะอาหารด้วย pepsin|ปากด้วย amylase|ลำไส้ใหญ่ด้วยแบคทีเรีย|nuclease จากตับอ่อน
+b13e5vu_3|ข้อใดเป็นผลผลิตจากการสลาย pyrimidine|β-Alanine|Uric acid|Allantoin|Xanthine|pyrimidine → β-alanine ฯลฯ
+b13ewz3_1|adenine เสีย NH₂ แล้วได้อะไร|hypoxanthine|uracil|thymine||
+b13ewz3_1|xanthine oxidase ให้ผลผลิตสุดท้ายใด|uric acid|urea|IMP||
+b13ewz3_2|เอนไซม์ที่เปลี่ยน xanthine เป็น uric acid คือ|Xanthine oxidase|HGPRT|Adenosine deaminase|Thymidylate synthase|xanthine oxidase
+b13l00e_2|purine สร้างวงบนอะไร|PRPP|ACP|tRNA||
+b13l00e_2|ต่อ PRPP แล้วได้ nucleotide ใด|UMP|IMP|GMP||
+b13l00e_2|การเปลี่ยน IMP → AMP ใช้พลังงานจากสารใด|GTP|ATP|UTP|NADPH|AMP ใช้ GTP ส่วน GMP ใช้ ATP
+b13l00e_3|purine ได้ nucleotide ตัวแรกคืออะไร|IMP|UMP|TMP||
+b13l00e_3|HGPRT ใช้สารตั้งต้นใดร่วมกับ PRPP|Hypoxanthine และ guanine|Adenine|Uracil|Thymine|HGPRT
+b13nk6z_1|เอนไซม์ใดเปลี่ยน FH₂ กลับเป็น FH₄|DHFR|CPS II|LDH||
+b13nk6z_2|dUMP รับ CH₃ แล้วเป็นอะไร|dTMP|dCMP|UTP||
+b13nk6z_2|เอนไซม์ใดเปลี่ยน ribonucleotide เป็น deoxyribonucleotide|Ribonucleotide reductase|Thymidylate synthase|DHFR|NDP kinase|reduce C2–OH
+b13nk6z_3|มี phosphate 3 ตัวเรียกว่าอะไร|NTP|NDP|NMP||
+b13sdnp_1|methotrexate บล็อกเอนไซม์ใด|DHFR|PFK|ligase||
+b13sdnp_2|5-FU บล็อกเอนไซม์ใด|thymidylate synthase|xanthine oxidase|DHFR||
+b13sdnp_2|5-Fluorouracil ออกฤทธิ์ยับยั้งเอนไซม์ใด|Thymidylate synthase|DHFR|Xanthine oxidase|HGPRT|FdUMP ยับยั้ง TS
+b13sdnp_3|allopurinol ยับยั้งเอนไซม์ใด|xanthine oxidase|thymidylate synthase|arginase||
+b13sdnp_3|allopurinol ลด uric acid โดยทำอะไร|ยับยั้งเอนไซม์|เร่งการขับ|ละลายผลึก||ยับยั้ง xanthine oxidase จึงสร้าง uric acid น้อยลง
+b144af2_1|การขาดวิตามินใดทำให้เป็นโรคลักปิดลักเปิด|C|B1|D|K|scurvy
+b14ij03_1|Kwashiorkor เกิดจากการขาดสารใด|โปรตีน|พลังงานทุกชนิด|วิตามิน C|ไอโอดีน|marasmus = ขาดพลังงาน
+b14kz8n_1|สารอาหารใดเพิ่ม kcal เร็วที่สุดต่อกรัม|fat|protein|carbohydrate||fat ให้ 9 kcal/g ส่วนอีกสองตัวให้ 4
+b14kz8n_1|สารอาหารใดไม่ให้พลังงาน|เกลือแร่|โปรตีน|ไขมัน|คาร์โบไฮเดรต|not energy-yielding
+b14lc1r_1|คนหนัก 55 kg ควรได้โปรตีนวันละประมาณเท่าใด|55 g|110 g|27.5 g|220 g|1 g/kg
+b14lc1r_2|ข้อใดไม่จัดเป็นใยอาหาร|Glycogen|Cellulose|Pectin|Hemicellulose|glycogen ย่อยได้ (α-glycosidic)
+b14lc1r_2|EPA และ DHA พบมากในอาหารใด|ปลา|ไขมันวัว|เนย|ไข่แดง|n-3 จากปลา
+b14lc1r_3|fat ให้กี่ kcal/g|9|4|7||
+b14lm0g_2|vitamin ให้กี่ kcal/g|0|4|9||
+b14lm0g_3|protein ให้กี่ kcal/g|4|9|0||
+b14qb4k_2|hemoglobin มีกี่ subunit|4|2|1||
+b14tvo2_2|ขาด vitamin C เป็นโรคใด|scurvy|rickets|เหน็บชา||
+b14tvo2_2|ผู้ใหญ่ขาดวิตามิน D เป็นโรคใด|Osteomalacia|Rickets|Scurvy|Pellagra|เด็ก = rickets
+d015jr8_1|methotrexate ตัดเสบียงทางใด|ยับยั้ง DHFR|ยับยั้ง DHODH|ยับยั้ง COX-2||
+d015jr8_1|Methotrexate ใน RA ให้บ่อยแค่ไหน|สัปดาห์ละครั้ง|วันละครั้ง|วันละ 2 ครั้ง|เดือนละครั้ง|กินทุกวัน = พิษถึงตายได้
+d0175co_3|ก่อนเริ่ม allopurinol ควรตรวจอะไร|HLA-B*58:01|HLA-B*15:02|creatinine kinase||HLA-B*58:01 บวกเสี่ยง SJS/TEN จาก allopurinol
+d0175co_3|ควรตรวจอะไรก่อนเริ่ม allopurinol ในคนไทย|HLA-B*58:01|HLA-B*15:02|G6PD|CYP2D6|ทำนาย SJS/TEN/DRESS · HLA-B*15:02 เป็นของ carbamazepine
+d017s1c_3|หมู่ใดใน ketoprofen ทำให้แพ้แสง|Benzophenone|Carboxylic acid|Methoxy|Sulfonamide|ดูด UV แล้วเกิดสารก่อแพ้ในผิวหนัง
+d01d1zv_1|ชิ้น "pro" ใน ibuprofen มาจากอะไร|propionic acid|protein|propanol||
+d01d1zv_1|ibuprofen เป็นกรดอ่อน จึงระคายอวัยวะใด|กระเพาะ|ผิวหนัง|ดวงตา||
+d01d1zv_1|Ibuprofen เป็นยากลุ่มใด|Non-selective NSAID|COX-2 selective inhibitor|Local anesthetic|Neuromuscular blocker|Ibuprofen มี stem -profen = Non-selective NSAID · ยับยั้ง COX-1 + COX-2
+d01gono_1|ชื่อ febuxostat บอกกลไกอะไร|ยับยั้ง xanthine oxidase|ยับยั้ง COX ที่ข้ออักเสบ|เร่งขับ urate ออกทางไต||
+d01i549_1|Enzyme ใดเปลี่ยน tramadol เป็น M1|CYP2D6|CYP2C9|CYP2E1|UGT2B7|poor metabolizer แก้ปวดไม่ได้ผล ultra-rapid เสี่ยงพิษ
+d01mhbj_1|morphine ทำอะไรกับ K⁺ channel|เปิดให้ K⁺ ไหลออก|ปิด K⁺ channel|ไม่มีผล||
+d01mhbj_2|ทำไม morphine ขนาดสูงจึงอันตราย|หายใจช้าลง|ความดันสูง|ชักเกร็ง||
+d01mhbj_3|ยาใดแย่ง μ receptor แก้พิษ morphine|naloxone|flumazenil|atropine||
+d01mhbj_3|ผลข้างเคียงใดของ morphine ที่ไม่เกิด tolerance|ท้องผูก|ง่วงซึม|คลื่นไส้|ฤทธิ์ระงับปวด|ท้องผูกและ miosis ไม่ชินยา จึงให้ laxative ตลอด
+d01nc1m_1|paracetamol ส่วนน้อยผ่าน CYP2E1 แล้วได้สารใด|NAPQI|glucuronide|sulfate conjugate||
+d01nc1m_1|เหตุใด paracetamol จึงแทบไม่ลดการอักเสบ|Peroxide สูงในเนื้อเยื่ออักเสบ|ยาไม่เข้าสู่กระแสเลือดเลย|ยาถูกทำลายในกระเพาะทั้งหมด|ยาจับเฉพาะ 5-LOX|สมอง peroxide ต่ำ ยาจึงได้ผลที่นั่น
+d01nc1m_2|ควรเริ่ม NAC หลังกิน paracetamol เกินภายในกี่ชั่วโมงจึงได้ผลดีที่สุด|8 ชั่วโมง|24 ชั่วโมง|72 ชั่วโมง||
+d01nc1m_2|Antidote ของ paracetamol เกินขนาดคือข้อใด|N-acetylcysteine|Naloxone|Flumazenil|Leucovorin|NAC เติม glutathione ได้ผลดีที่สุดภายใน 8 h
+d01nc1m_3|NAC แก้พิษ paracetamol ได้อย่างไร|สร้าง glutathione ใหม่จับ NAPQI|ยับยั้งการดูดซึม paracetamol|เร่งการขับทางไต|แข่งจับ receptor|cysteine
+d01wv11_1|celecoxib ตัดเส้นทางใดเป็นหลัก|COX-2|COX-1|5-LOX||
+d01wv11_1|Celecoxib เป็นยากลุ่มใด|COX-2 selective inhibitor|Non-selective NSAID|Local anesthetic|Neuromuscular blocker|Celecoxib มี stem -coxib = COX-2 selective inhibitor · ยับยั้ง COX-2 เป็นหลัก
+d01wv11_1|Celecoxib (-coxib) ทำให้เกิดผลอะไร|↓prostaglandin ที่อักเสบ|DNA จำลองตัวไม่ได้|กล้ามเนื้อลายอ่อนแรง||
+d01ydja_1|Colchicine ออกฤทธิ์โดยจับกับอะไร|Tubulin|Xanthine oxidase|COX-2|DHFR|microtubule ประกอบไม่ได้ neutrophil จึงเคลื่อนไม่ได้
+d020525_1|เหตุใด cloxacillin จึงไม่ได้ผลกับ MRSA|MRSA มี PBP2a ที่ยาจับไม่ได้|MRSA ไม่มีผนังเซลล์|Cloxacillin ไม่เข้าสู่กระแสเลือด|MRSA สร้าง ESBL|side chain กัน penicillinase ได้ แต่ไม่ช่วยเรื่อง PBP ที่เปลี่ยนไป
+d025ma2_1|วิตามินใดให้คู่ isoniazid เพื่อป้องกัน neuropathy|Pyridoxine|Thiamine|Vitamin B12|Vitamin E|B6
+d025ma2_1|ควรให้วิตามินใดคู่กับ isoniazid|Pyridoxine (B6)|Thiamine (B1)|Folic acid|Vitamin K|กัน peripheral neuropathy
+d0265e9_1|clarithromycin ยับยั้งเอนไซม์ใดที่ตับ|CYP3A4|CYP2D6|CYP1A2||
+d0266f7_1|Meropenem (-penem) ทำให้เกิดผลอะไร|cell wall พัง, spectrum กว้าง|สร้าง folate ไม่ได้|tRNA เกาะไม่ได้||
+d027ck1_3|ผู้ป่วยไตวายได้ cefepime ขนาดปกติ เสี่ยงอะไร|Encephalopathy และชัก|Tendon rupture|Ototoxicity ถาวร|QT ยาวจนหมดสติ|ยาสะสม ต้องลดขนาดเมื่อ CrCl < 60
+d027ck1_3|ข้อใดเป็น ADR ที่ต้องระวังของ Cefepime|แพ้ยา, ท้องเสีย|QT ยาว, ท้องไส้ปั่นป่วน, CYP3A4 interaction|พิษต่อไต, พิษต่อหู|ฟันเหลือง, แพ้แสง, หลอดอาหารอักเสบ|Cefepime (Cephalosporin) · ADR: แพ้ยา · ท้องเสีย
+d029e1x_1|Fluconazole ยับยั้ง enzyme ใดของเชื้อรา|CYP51, 14α-demethylase|Neuraminidase|InhA, enoyl reductase|DHFR, folate reductase|ergosterol จึงสร้างไม่ได้
+d029e1x_1|fluconazole ปิดการสร้างสารใดของเชื้อรา|ergosterol|peptidoglycan|mycolic acid||
+d029e1x_1|Fluconazole เป็นยากลุ่มใด|Azole antifungal|Echinocandin|Nitroimidazole|Proton pump inhibitor|Fluconazole มี stem -conazole = Azole antifungal · ยับยั้ง 14α-demethylase (CYP51) → ↓ergosterol
+d029kpj_1|Ceftriaxone (cef- / ceph-) ทำให้เกิดผลอะไร|cell wall พัง|โปรตีนผิดรูป|หยุดสร้างโปรตีน||
+d02byh8_1|Oseltamivir เป็นยากลุ่มใด|Neuraminidase inhibitor|HIV protease inhibitor|Anti-herpes antiviral|Azole antifungal|Oseltamivir มี stem -amivir = Neuraminidase inhibitor · ยับยั้ง neuraminidase
+d02byh8_3|ข้อใดเป็น ADR ที่ต้องระวังของ Oseltamivir|คลื่นไส้ อาเจียน|ไขมัน / น้ำตาลผิดปกติ, CYP3A4 interaction|พิษต่อไตเมื่อให้ IV, กดไขกระดูก|พิษต่อตับ, CYP3A4 interaction|Oseltamivir (Neuraminidase inhibitor) · ADR: คลื่นไส้ อาเจียน · Zanamivir: หลอดลมหด (ชนิดสูด)
+d02ejdo_1|เหตุใด gentamicin จึงไม่ได้ผลกับ anaerobe|ต้องใช้ O₂ ในการขนยาเข้าเซลล์|Anaerobe ไม่มี ribosome|Anaerobe สร้าง β-lactamase|ยาถูกทำลายที่ตับ|oxygen-dependent transport
+d02ejdo_1|เหตุใด gentamicin จึงต้องฉีด|–NH₃⁺ หลายหมู่ ไม่ดูดซึมทางปาก|ถูกกรดในกระเพาะทำลายจนหมด|ขมมากเกินกว่าจะกินได้|ถูก CYP3A4 ทำลายที่ผนังลำไส้|polycation ผ่านเยื่อหุ้มเซลล์ได้น้อย
+d02ejdo_1|gentamicin ต้องใช้อะไรในการเข้าเซลล์เชื้อ|การขนส่งที่ใช้ O₂|porin อย่างเดียว|pump ขับยา||
+d02ejdo_3|ผู้ป่วยได้ Gentamicin นาน ต้องเฝ้าระวังอะไร|การทำงานของไตและการได้ยิน|สีของฟันและการแพ้แสง|QT ยาวและหัวใจเต้นผิดจังหวะ|ผื่น SJS และการแพ้ sulfa|aminoglycoside พิษต่อไตและหู (nephro / ototoxicity)
+d02epr6_1|ควรเว้น antacid กับ ciprofloxacin อย่างไร|2–4 ชั่วโมง|กินพร้อมกันได้|10 นาที||
+d02epr6_1|Ciprofloxacin เป็นยากลุ่มใด|Fluoroquinolone|Tetracycline|Macrolide|Penicillin|Ciprofloxacin มี stem -floxacin = Fluoroquinolone · ยับยั้ง DNA gyrase + topoisomerase IV
+d02epr6_2|ผู้ป่วยกิน Ciprofloxacin พร้อมนมและยาลดกรดที่มี Mg²⁺ ผลคือ|ยาดูดซึมลดลงจาก chelation|ยาออกฤทธิ์แรงขึ้นจนเป็นพิษ|ไม่มีผลต่อการดูดซึมยา|ไตขับยาออกเร็วขึ้น|fluoroquinolone จับ Ca²⁺ / Mg²⁺ / Fe → ดูดซึมลด ควรกินห่างกัน
+d02epr6_2|ข้อใดเป็นข้อบ่งใช้ของ Ciprofloxacin|ติดเชื้อทางเดินปัสสาวะ, ปอดอักเสบ|สิว, rickettsia, Chlamydia, leptospirosis|ติดเชื้อทางเดินหายใจ, หูชั้นกลาง, ผิวหนัง|เชื้อดื้อยา, ติดเชื้อรุนแรงในโรงพยาบาล|Ciprofloxacin (Fluoroquinolone) ใช้: ติดเชื้อทางเดินปัสสาวะ · ปอดอักเสบ
+d02gwgm_1|azithromycin ยิงเป้าใดของแบคทีเรีย|ribosome 50S|ผนังเซลล์|DNA gyrase||
+d02gwgm_1|azithromycin t½ ยาวแค่ไหน จึงให้แค่ 3–5 วัน|~68 ชั่วโมง|~2 ชั่วโมง|~8 ชั่วโมง||
+d02gwgm_1|Azithromycin เป็นยากลุ่มใด|Macrolide|Aminoglycoside|Tetracycline|Penicillin|Azithromycin มี stem -thromycin = Macrolide · จับ ribosome 50S
+d02h4iy_1|TMP-SMX ทำให้ K⁺ สูงเพราะ trimethoprim ทำตัวคล้ายยาใด|Amiloride|Furosemide|Hydrochlorothiazide|Mannitol|ปิด ENaC ที่ท่อไต
+d02p2ko_1|เหตุใดต้องใช้ clindamycin ทาคู่ BPO|ป้องกัน C. acnes ดื้อยา|เพิ่มการดูดซึม clindamycin|ลดผิวแห้ง|ลดไวแสง|resistance
+d02p2ko_3|ผลข้างเคียงเด่นของ clindamycin คือข้อใด|C. difficile colitis|Tendon rupture|Ototoxicity|ฟันเปลี่ยนสี|ท้องเสียระหว่างใช้ต้องรีบบอก
+d02rzbj_1|Doxycycline (-cycline) ทำให้เกิดผลอะไร|tRNA เกาะไม่ได้|หยุดสร้างโปรตีน|DNA แบคทีเรียแตก||
+d02rzbj_2|ข้อใดเป็นคำแนะนำการกิน doxycycline|กินกับน้ำเต็มแก้วและนั่งตัวตรง|กินพร้อมนมเพื่อลดระคายเคือง|กินก่อนนอนทันที|กินพร้อมยาเม็ดธาตุเหล็ก|กันแผลหลอดอาหาร และเลี่ยง Ca/Fe
+d02vlb2_1|amoxicillin เจอ β-lactamase แล้วเกิดอะไร|วงถูกตัด|ยาแรงขึ้น|เข้าเซลล์ง่ายขึ้น||
+d02vlb2_1|หมู่ –NH₂ ช่วย amoxicillin อย่างไร|ผ่าน porin ของ Gram-negative|ทนต่อ β-lactamase ทุกชนิด|ผ่าน BBB เข้าสมองได้ดี||
+d02vlb2_2|amoxicillin ให้วันละครั้ง %T > MIC จะเป็นอย่างไร|ต่ำเกินเป้า|สูงเกินเป้า|เท่าเดิม||β-lactam ฆ่าตามเวลา ช่วงห่างยาวทำให้ระดับยาต่ำกว่า MIC นาน
+d02zp44_1|เหตุใด metronidazole จึงไม่ได้ผลกับแบคทีเรียที่ใช้ออกซิเจน|Aerobe reduce หมู่ nitro ไม่ได้|Aerobe ไม่มี DNA ให้ทำลาย|ยาถูกขับออกทางปอดหมด|Aerobe สร้าง β-lactamase|ยาเป็น prodrug ที่ต้องถูก reduce
+d02zp44_1|metronidazole ได้ผลกับเชื้อชนิดใด|anaerobe|aerobe|ทุกชนิดเท่ากัน||
+d02zp44_1|Metronidazole เป็นยากลุ่มใด|Nitroimidazole|Azole antifungal|Benzimidazole anthelmintic|Penicillin|Metronidazole มี stem -nidazole = Nitroimidazole · nitro ถูก reduce → free radical ทำลาย DNA
+d033rvq_1|haloperidol ปิด D₂ สาย nigrostriatal แล้วเกิดอะไร|EPS|ง่วงมาก|น้ำหนักลด||
+d033rvq_1|Haloperidol เป็นยากลุ่มใด|Typical antipsychotic|Atypical antipsychotic|Benzodiazepine|Barbiturate|Haloperidol มี stem -peridol = Typical antipsychotic · บล็อก D2 อย่างแรง
+d033rvq_2|Acute dystonia จาก haloperidol รักษาด้วยยาใด|Benztropine หรือ diphenhydramine|Dantrolene ร่วมประคบเย็น|Naloxone ซ้ำทุก 2 นาที|Flumazenil ทางหลอดเลือด|anticholinergic
+d036ytt_1|ไตจัดการ lithium เหมือนไอออนใด|Na⁺|K⁺|Ca²⁺||
+d036ytt_2|lithium ร่วมกับ thiazide ระดับยาจะเป็นอย่างไร|สูงเกินเป้า|ต่ำกว่าเป้า|ไม่เปลี่ยน||thiazide ทำให้ไตเก็บ lithium กลับมากขึ้น
+d036ytt_3|ยาใดเพิ่มระดับ lithium จนเป็นพิษได้|Hydrochlorothiazide|Theophylline|Acetazolamide|Caffeine ปริมาณมาก|ไตดูด Na⁺ และ lithium กลับมากขึ้น
+d036ytt_3|ระดับ lithium เท่าใดเริ่มมีพิษชัด|เกิน 1.5 mmol/L|0.4 mmol/L|0.8 mmol/L||
+d038l34_3|ผู้ป่วยได้ Olanzapine ต้องติดตามอะไร|น้ำหนักและน้ำตาลในเลือด|การได้ยินและการทรงตัว|สีฟันและเหงือก|ค่า INR และเลือดออก|-apine ทำน้ำหนักขึ้น น้ำตาลและไขมันสูง
+d03b2pu_3|ข้อใดเป็น ADR ที่ต้องระวังของ Paroxetine|คลื่นไส้, เสื่อมสมรรถภาพทางเพศ, serotonin syndrome|ท้องผูก, ปวดศีรษะ, QT ยาว|ง่วง, ติดยา, กดการหายใจ|กดการหายใจ, ติดยา, เหนี่ยวนำ CYP|Paroxetine (SSRI) · ADR: คลื่นไส้ · เสื่อมสมรรถภาพทางเพศ · serotonin syndrome
+d03hmnc_2|venlafaxine ขนาดสูงจะเพิ่มการปิดอะไร|NET|DAT|α₂||
+d03hmnc_3|Venlafaxine ขนาดสูงทำให้เกิดอะไรที่ต้องติดตาม|ความดันโลหิตสูง|น้ำตาลต่ำ|K⁺ สูง|หัวใจเต้นช้ามาก|ปิด NET → NE เพิ่ม
+d03pimu_1|หมู่ใดทำให้ lorazepam ถูก glucuronidate ได้ทันทีโดยไม่ผ่าน CYP|3-OH|7-Cl|2'-Cl-phenyl|วง diazepine|จึงปลอดภัยในโรคตับ
+d03s9cz_1|risperidone ทำให้ prolactin เป็นอย่างไร|สูงขึ้น|ต่ำลง|ไม่เปลี่ยน||
+d03z072_1|fluoxetine ละลายในไขมันมาก t½ จึงเป็นอย่างไร|ยาว|สั้นมาก|เท่ายาอื่น||
+d03z072_1|Fluoxetine เป็นยากลุ่มใด|SSRI|Tricyclic antidepressant|5-HT3 antagonist|Benzodiazepine|Fluoxetine มี stem -oxetine = SSRI · ยับยั้ง SERT → ↑serotonin
+d03zv47_1|bupropion ยับยั้งการดูดกลับของอะไร|NE และ DA|5-HT|GABA||
+d03zvlb_1|mirtazapine ปิดอะไรเป็นหลัก|α₂ ที่ปลายประสาท|SERT ที่ปลายประสาท|DAT ที่ปลายประสาท||
+d040d5d_1|เหตุใด teriparatide ต้องฉีดวันละครั้งแทนให้ต่อเนื่อง|PTH เป็นจังหวะกระตุ้น osteoblast ส่วนต่อเนื่องเพิ่มการสลาย|ยาถูกทำลายหมดถ้าให้ต่อเนื่องทางหลอดเลือด|การฉีดบ่อยทำให้เจ็บและผู้ป่วยไม่ร่วมมือ|การให้ต่อเนื่องทำให้ Ca ในเลือดต่ำมากจนชัก|anabolic window
+d041z5m_1|Pioglitazone ออกฤทธิ์ที่ receptor ใด|PPAR-γ|SUR1|SGLT2|GLP-1 receptor|nuclear receptor
+d041z5m_1|Pioglitazone เป็นยากลุ่มใด|PPAR-γ agonist|PPAR-α agonist|Sulfonylurea|DPP-4 inhibitor|Pioglitazone มี stem -glitazone = PPAR-γ agonist · กระตุ้น PPAR-γ → ↑insulin sensitivity
+d041z5m_2|pioglitazone ใช้เวลานานแค่ไหนจึงเห็นผลเต็มที่|6–12 สัปดาห์|1 วัน|1 สัปดาห์||
+d041z5m_3|ห้ามใช้ pioglitazone ในผู้ป่วยกลุ่มใด|Heart failure NYHA III–IV|ผู้สูงอายุทุกคนโดยไม่มีข้อยกเว้น|ไขมันในเลือดสูงที่ใช้ statin|ความดันโลหิตสูงที่คุมได้แล้ว|บวมน้ำ HF แย่ลง
+d049zx3_1|ควรเว้นระยะ levothyroxine จาก calcium อย่างน้อยเท่าใด|4 ชั่วโมง|5 นาที|30 นาที|1 สัปดาห์|chelation
+d049zx3_1|ควรเว้น levothyroxine จาก calcium อย่างน้อยกี่ชั่วโมง|4 ชั่วโมง|30 นาที|1 ชั่วโมง||
+d049zx3_2|ควรกิน levothyroxine อย่างไร|ท้องว่าง 30–60 นาทีก่อนอาหารเช้า|พร้อมนมและแคลเซียมตอนเช้า|ก่อนนอนพร้อมยา PPI ทุกคืน|หลังอาหารเช้าทันทีพร้อมกาแฟ|การดูดซึมดีที่สุด
+d04dq10_1|Alendronate ยับยั้ง enzyme ใดใน osteoclast|FPP synthase|Xanthine oxidase|Carbonic anhydrase|HMG-CoA reductase|nitrogen-bisphosphonate
+d04dq10_1|alendronate ยับยั้งเซลล์ใด|osteoclast|osteoblast|chondrocyte||
+d04dq10_1|Alendronate เป็นยากลุ่มใด|Bisphosphonate|Corticosteroid|Sulfonylurea|DPP-4 inhibitor|Alendronate มี stem -dronate = Bisphosphonate · ยับยั้ง osteoclast (farnesyl PP synthase)
+d04dq10_2|ผู้ป่วยได้ Alendronate ถามวิธีกิน ข้อใดถูก|ตอนเช้าท้องว่าง น้ำเปล่าเต็มแก้ว นั่งตรง 30 นาที|หลังอาหารเช้าทันที ดื่มพร้อมนมหนึ่งแก้ว|ก่อนนอน กินแล้วนอนราบได้ทันที|พร้อมยาลดกรดและแคลเซียมเพื่อกันกัดกระเพาะ|ดูดซึมน้อยมาก อาหาร นม Ca²⁺ ลดการดูดซึม · นั่งตรงกันหลอดอาหารอักเสบ
+d04euo6_1|Empagliflozin เป็นยากลุ่มใด|SGLT2 inhibitor|DPP-4 inhibitor|PPAR-γ agonist|Sulfonylurea|Empagliflozin มี stem -gliflozin = SGLT2 inhibitor · บล็อก SGLT2 → ขับ glucose ทางปัสสาวะ
+d04j12s_1|cabergoline ลดฮอร์โมนใด|prolactin|GH|TSH||
+d04j12s_2|Cabergoline รักษา prolactinoma ผ่าน receptor ใด|D₂ agonist|D₂ antagonist|Somatostatin receptor|GnRH receptor|dopamine กด prolactin
+d04mlvs_1|Metformin ต้องหยุดเมื่อ eGFR ต่ำกว่าเท่าใด|30|60|90|15 เท่านั้น|30–45 ใช้ได้ไม่เกิน 1,000 mg/วัน
+d04mlvs_1|metformin ทำให้ AMP สูงขึ้นแล้วกระตุ้นเอนไซม์ใด|AMPK|PKA|DPP-4||
+d04mlvs_1|metformin เดี่ยว ๆ ทำให้น้ำตาลต่ำไหม|ไม่ เพราะไม่กระตุ้น insulin|ใช่ เพราะกระตุ้น insulin|ใช่ ถ้ากินหลังอาหาร||
+d04mlvs_3|ผลข้างเคียงระยะยาวของ metformin ที่ควรตรวจคือข้อใด|Vitamin B12 ต่ำ|Vitamin K ต่ำ|Ca สูง|K⁺ สูง|neuropathy อาจมาจาก B12 ต่ำ
+d04mlvs_3|eGFR ต่ำกว่าเท่าใดห้ามใช้ metformin|30|60|90||
+d04mlvs_3|ข้อใดเป็น ADR ที่ต้องระวังของ Metformin|ท้องเสีย, lactic acidosis, ขาด vitamin B12|น้ำตาลต่ำ, น้ำหนักขึ้น|บวมน้ำ, น้ำหนักขึ้น, heart failure แย่ลง|ปวดข้อ, ตับอ่อนอักเสบ|Metformin (Biguanide) · ADR: ท้องเสีย · lactic acidosis · ขาด vitamin B12
+d04rmsb_1|ยาต้านเชื้อราใดเพิ่มระดับ gliclazide จนน้ำตาลต่ำ|Fluconazole|Nystatin|Terbinafine ทาเฉพาะที่|Clotrimazole ทาเฉพาะที่|ยับยั้ง CYP2C9
+d04vlc8_1|Methimazole ลงท้าย -azole แต่เป็นยากลุ่มใด|Thionamide|Azole antifungal|Proton pump inhibitor|Benzimidazole anthelmintic|ปิด TPO
+d04vlc8_3|ผู้ป่วยใช้ methimazole มีไข้และเจ็บคอ ควรทำอย่างไร|หยุดยาและตรวจ CBC ด่วน|เพิ่มขนาดยา|ให้ยาลดไข้แล้วใช้ยาต่อ|เปลี่ยนเวลากินยา|agranulocytosis
+d04za6q_3|ข้อใดเป็น ADR ที่ต้องระวังของ Canagliflozin|ติดเชื้อทางเดินปัสสาวะ / อวัยวะเพศ, euglycemic DKA|ปวดข้อ, ตับอ่อนอักเสบ|บวมน้ำ, น้ำหนักขึ้น, heart failure แย่ลง|น้ำตาลต่ำ, น้ำหนักขึ้น|Canagliflozin (SGLT2 inhibitor) · ADR: ติดเชื้อทางเดินปัสสาวะ / อวัยวะเพศ · euglycemic DKA
+d055cd0_1|dextromethorphan ปิดตัวรับใด|NMDA|μ opioid|H₁||
+d055cd0_3|Dextromethorphan ใช้ร่วมยาใดแล้วเสี่ยง serotonin syndrome|MAOI|Paracetamol|Amoxicillin|Salbutamol|ยับยั้ง SERT
+d059ofd_1|LABA ตัวใดใช้เป็น reliever ได้เมื่อคู่กับ budesonide|Formoterol|Salmeterol|Tiotropium|Theophylline|onset 1–3 นาที
+d059ofd_1|ยาใดทำให้ budesonide ผ่านด่านตับไปทั้งร่างกายมากขึ้น|ritonavir|paracetamol|omeprazole||
+d059ofd_2|Budesonide กินมีผลทั้งร่างกายน้อยเพราะเหตุใด|ถูกทำลายที่ตับรอบแรก ~90%|ไม่ถูกดูดซึมจากลำไส้เลย|ขับออกทางไตทันทีที่ดูดซึม|ไม่จับ glucocorticoid receptor|first-pass
+d05au87_1|เหตุใดต้องใช้ mouthpiece กับ ipratropium nebulizer|กันละอองเข้าตาจนเกิดต้อหิน|ให้ยาเข้าถึงถุงลมได้ลึกขึ้น|กันรสขมของยาค้างในปาก|กันเชื้อราขึ้นในช่องปาก|ม่านตาขยาย
+d05au87_1|Ipratropium เป็นยากลุ่มใด|Inhaled antimuscarinic|β2 agonist|Cholinesterase inhibitor|Proton pump inhibitor|Ipratropium มี stem -tropium = Inhaled antimuscarinic · บล็อก M3 receptor ที่หลอดลม
+d05au87_2|ข้อใดเป็นข้อบ่งใช้ของ Ipratropium|COPD, หอบหืด|myasthenia gravis, Alzheimer, แก้ฤทธิ์ NMB|GERD, แผลในกระเพาะ, กำจัด H. pylori|GERD, แผลในกระเพาะ|Ipratropium (Inhaled antimuscarinic) ใช้: COPD · หอบหืด
+d05bb8f_1|ทำไม tiotropium พ่นวันละครั้งพอ|หลุดจาก M₃ ช้ามาก|ขับทางไตช้า|สะสมในไขมัน||
+d05bb8f_3|ข้อใดเป็น ADR ที่ต้องระวังของ Tiotropium|ปากแห้ง, ปัสสาวะคั่ง|มือสั่น, ใจสั่น, K⁺ ต่ำ|cholinergic: น้ำลายมาก ท้องเสีย หัวใจเต้นช้า|ใช้นาน: ขาด Mg²⁺ / B12, กระดูกหัก|Tiotropium (Inhaled antimuscarinic) · ADR: ปากแห้ง · ปัสสาวะคั่ง
+d05bub0_1|Montelukast ปิด receptor ใด|CysLT1|H₁|M₃|β₂|leukotriene
+d05bub0_1|montelukast ปิดตัวรับใด|CysLT1|H₁|β₂||
+d05bub0_1|Montelukast เป็นยากลุ่มใด|Leukotriene receptor antagonist|β2 agonist|Inhaled antimuscarinic|Proton pump inhibitor|Montelukast มี stem -lukast = Leukotriene receptor antagonist · บล็อก CysLT1 receptor
+d05bub0_2|ผู้ป่วยหอบหืดใช้ Montelukast ต้องแนะนำให้สังเกตอะไร|ผลทางจิตประสาท เช่น ฝันร้าย|หัวใจเต้นช้าลงจนเป็นลม|น้ำตาลต่ำ มือสั่น เหงื่อออก|ปัสสาวะสีแดงคล้ายเลือด|Montelukast มีคำเตือนผลทางจิตประสาท
+d05bub0_3|ข้อใดเป็น ADR ที่ต้องระวังของ Montelukast|ผลทางจิตประสาท|มือสั่น, ใจสั่น, K⁺ ต่ำ|ปากแห้ง, ปัสสาวะคั่ง|ใช้นาน: ขาด Mg²⁺ / B12, กระดูกหัก|Montelukast (Leukotriene receptor antagonist) · ADR: ผลทางจิตประสาท (Montelukast)
+d05f9qv_3|ผลข้างเคียงทางเกลือแร่ของ salbutamol ขนาดสูงคือข้อใด|K⁺ ต่ำ|K⁺ สูง|Na⁺ สูง|Ca²⁺ สูง|K⁺ เข้าเซลล์
+d05nwr7_1|หางไขมันยาวของ salmeterol ทำให้เป็นอย่างไร|ออกฤทธิ์นาน แต่ขึ้นช้า|ออกฤทธิ์เร็ว แต่สั้น|ไม่ซึมเข้าเนื้อปอดเลย||
+d05nwr7_1|Salmeterol เป็นยากลุ่มใด|β2 agonist|β-blocker|Inhaled antimuscarinic|Proton pump inhibitor|Salmeterol มี stem -terol = β2 agonist · กระตุ้น β2 → ↑cAMP → หลอดลมคลาย
+d05p3tc_1|theophylline ถูกทำลายผ่าน CYP ใด|CYP1A2|CYP3A4|CYP2D6||
+d05p3tc_2|ผู้ป่วยใช้ theophylline แล้วเลิกบุหรี่ จะเกิดอะไร|ระดับ theophylline สูงขึ้น|ระดับ theophylline ลดลง|ไม่เปลี่ยน|ยาหมดฤทธิ์|CYP1A2 ไม่ถูกเหนี่ยวนำแล้ว
+d05p3tc_2|ผู้ป่วยเลิกบุหรี่ ระดับ theophylline จะเป็นอย่างไร|สูงขึ้น|ต่ำลง|ไม่เปลี่ยน||บุหรี่เหนี่ยวนำ CYP1A2 พอเลิก การทำลายยาลดลง
+d05p3tc_3|ระดับ theophylline เกินเท่าใดเริ่มมีพิษ|20 mg/L|5 mg/L|10 mg/L||
+d060y2o_1|hydrochlorothiazide ลดความดันผ่านส่วนใดเป็นหลัก|ปริมาตรน้ำ|ชีพจร|หัวใจบีบตัว||
+d060y2o_1|Hydrochlorothiazide เป็นยากลุ่มใด|Thiazide diuretic|Loop diuretic|Carbonic anhydrase inhibitor|Direct renin inhibitor|Hydrochlorothiazide มี stem -thiazide = Thiazide diuretic · ยับยั้ง Na⁺-Cl⁻ cotransporter ที่ distal tubule
+d063b6t_1|enalapril เป็น prodrug ที่ตับเปลี่ยนเป็นอะไร|enalaprilat|losartan|captopril||
+d063b6t_2|ผู้ป่วยความดันสูงใช้ Enalapril แล้วไอแห้งตลอดเวลา ควรเปลี่ยนเป็นยาใด|Losartan|Lisinopril|Captopril|Ramipril|ไอจาก bradykinin ค้างเมื่อยับยั้ง ACE · ARB (-sartan) ไม่ยุ่งกับ bradykinin · ตัวเลือกอื่นเป็น -pril เหมือนเดิม
+d06lrmg_1|Furosemide ออกฤทธิ์ที่ส่วนใดของ nephron|Thick ascending limb|Distal convoluted tubule|Collecting duct|Proximal tubule|NKCC2
+d06pqtx_3|ข้อใดเป็น ADR ที่ต้องระวังของ Ramipril|ไอแห้ง, angioedema, K⁺ สูง|หัวใจเต้นช้า, หลอดลมหด|หน้ามืดเมื่อลุกยืน, หัวใจเต้นช้า|หน้ามืดเมื่อลุกยืน|Ramipril (ACE inhibitor) · ADR: ไอแห้ง · angioedema · K⁺ สูง
+d06uykk_3|ข้อใดเป็น ADR ที่ต้องระวังของ Carvedilol|หน้ามืดเมื่อลุกยืน, หัวใจเต้นช้า|ท้องเสีย, K⁺ สูง|ไอแห้ง, angioedema, K⁺ สูง|K⁺ สูง, เวียนศีรษะ, ห้ามตั้งครรภ์|Carvedilol (α1 + β blocker) · ADR: หน้ามืดเมื่อลุกยืน · หัวใจเต้นช้า
+d06xb5b_1|Atorvastatin เป็นยากลุ่มใด|HMG-CoA reductase inhibitor|PPAR-α agonist|Echinocandin|Low molecular weight heparin|Atorvastatin มี stem -statin = HMG-CoA reductase inhibitor · ยับยั้ง HMG-CoA reductase
+d06yl80_2|ไต่ขนาด bisoprolol ใน HFrEF อย่างไร|เพิ่มทีละเท่าตัวทุก 2 สัปดาห์|เริ่มขนาดเต็มตั้งแต่วันแรก|เพิ่มขนาดขึ้นทุกวัน||
+d06z1md_1|Amlodipine เป็นยากลุ่มใด|Dihydropyridine CCB|Atypical antipsychotic|Typical antipsychotic|Direct renin inhibitor|Amlodipine มี stem -dipine = Dihydropyridine CCB · บล็อก L-type Ca²⁺ channel ที่หลอดเลือด
+d073mot_1|ผู้ใช้ omeprazole ทุกวัน ควรเลือก calcium ชนิดใด|Calcium citrate|Calcium carbonate|Calcium chloride|Calcium phosphate IV|acid-independent
+d073mot_1|omeprazole ต้องอาศัยกรดเปลี่ยนเป็นอะไรก่อนล็อกปั๊ม|sulfenamide|sulfonamide|sulfate||
+d073mot_1|ผู้ใช้ omeprazole ที่กระดูกพรุน ควรใช้ calcium แบบใด|citrate|carbonate|gluconate ฉีด||calcium citrate ไม่ต้องอาศัยกรดในการดูดซึม
+d073mot_2|ควรกิน omeprazole เวลาใด|ก่อนอาหารเช้า 30–60 นาที|หลังอาหารเย็น 2 ชั่วโมง|ก่อนนอนทุกคืน|พร้อมนม|ปั๊มต้องทำงาน
+d074oge_1|ยาชื่อ Rabeprazole ที่ไม่เคยเห็น น่าจะเป็นยากลุ่มใด (อ่านจาก stem)|Proton pump inhibitor|H2 receptor antagonist|Atypical antipsychotic|Azole antifungal|Rabeprazole มี stem -prazole → Proton pump inhibitor
+d07atry_1|Ondansetron เป็นยากลุ่มใด|5-HT3 antagonist|5-HT1B/1D agonist|SSRI|Proton pump inhibitor|Ondansetron มี stem -setron = 5-HT3 antagonist · บล็อก 5-HT3 ที่ CTZ และลำไส้
+d07bzxh_2|ขนาดสูงสุดของ loperamide ต่อวันในผู้ใหญ่คือข้อใด|16 mg|4 mg|60 mg|100 mg|เกินขนาด QT
+d07bzxh_3|ห้ามใช้ loperamide ในกรณีใด|ถ่ายเป็นเลือดและมีไข้|ท้องเสียเฉียบพลันไม่มีไข้|มี ileostomy|ท้องเสียของนักเดินทางเล็กน้อย|dysentery
+d07jxck_3|ข้อห้ามสำคัญของ misoprostol คือข้อใด|ตั้งครรภ์|เบาหวาน|ความดันสูง|ต้อหิน|บีบมดลูก
+d07lh4r_1|Famotidine เป็นยากลุ่มใด|H2 receptor antagonist|H1 antihistamine|Proton pump inhibitor|5-HT3 antagonist|Famotidine มี stem -tidine = H2 receptor antagonist · บล็อก H2 receptor ที่ parietal cell
+d07qnrz_1|แบคทีเรียหมัก lactulose ได้สารใด|กรด|ด่าง|แอมโมเนีย||
+d07qnrz_3|ให้ lactulose ขนาดสูงจนถ่ายเกิน 5 ครั้ง เสี่ยงอะไร|ขาดน้ำ|ท้องผูก|NH₃ สูง||ถ่ายมากเกินเสียน้ำและเกลือแร่
+d07qycp_1|Sucralfate ต้องอาศัยสิ่งใดในการออกฤทธิ์|กรดในกระเพาะ|น้ำดี|อาหารไขมันสูง|เอนไซม์จากตับอ่อน|polymerize ในกรด
+d07qycp_2|sucralfate ควรกินตอนไหน|ท้องว่าง|พร้อมอาหาร|ก่อนนอนหลังอาหาร||
+d07shha_3|ข้อใดเป็น ADR ที่ต้องระวังของ Pantoprazole|ใช้นาน: ขาด Mg²⁺ / B12, กระดูกหัก|CYP interaction, gynecomastia|น้ำหนักขึ้น น้ำตาลสูง, agranulocytosis|พิษต่อตับ, CYP3A4 interaction|Pantoprazole (Proton pump inhibitor) · ADR: ใช้นาน: ขาด Mg²⁺ / B12 · กระดูกหัก
+d07uqbl_3|เหตุใดห้ามกิน bisacodyl พร้อมนม|เคลือบละลายในกระเพาะ ปวดท้อง|ยาไม่ถูกดูดซึมเลย|นมทำให้ท้องผูกมากขึ้น|เกิด chelation|enteric coat
+d07xdhm_1|mesalazine เคลือบแบบละลายที่ pH ≥ 7 จะปล่อยยาที่ใด|ลำไส้ใหญ่ส่วนปลาย|กระเพาะ|ลำไส้เล็กส่วนต้น||
+d07xdhm_3|ADR ของ mesalazine ที่ต้องตรวจติดตามคือข้อใด|Interstitial nephritis|Ototoxicity ถาวร|Hypoglycemia รุนแรง|QT prolongation|creatinine
+d083icy_3|ห้ามใช้ carboprost ในผู้ป่วยกลุ่มใด|หอบหืด|เบาหวาน|ไทรอยด์ต่ำ|ไมเกรน|PGF₂α หดหลอดลม
+d085lt5_2|hCG ใช้ในการรักษามีบุตรยากเพื่อเลียนแบบฮอร์โมนใด|LH|FSH|Prolactin|Oxytocin|trigger
+d08ba2f_1|clomiphene เพิ่ม FSH ด้วยการปิดอะไร|estrogen receptor ที่สมอง|aromatase ที่รังไข่|FSH receptor ที่รังไข่||
+d08ejko_1|ยาคุมฉุกเฉิน levonorgestrel ทำงานอย่างไร|เลื่อนการตกไข่|ทำให้ตัวอ่อนหลุด|ฆ่าอสุจิ|ทำให้มดลูกบีบตัว|ไม่ใช่ยาทำแท้ง
+d08ejko_1|levonorgestrel มีฤทธิ์เสริมใดตามโครงสร้าง|androgen|estrogen|glucocorticoid||
+d08lqj8_1|Ulipristal ใช้ได้ภายในกี่ชั่วโมงหลังมีเพศสัมพันธ์|120 ชั่วโมง|24 ชั่วโมง|12 ชั่วโมง|240 ชั่วโมง|5 วัน
+d08q0l5_1|ชื่อลงท้าย -ozole แบบ letrozole บอกกลุ่มใด|aromatase inhibitor|azole antifungal|PPI||
+d08qt8o_1|testosterone ถูกเปลี่ยนเป็น DHT ด้วยเอนไซม์ใด|5α-reductase|aromatase|CYP3A4||
+d08qt8o_1|testosterone จากภายนอกทำให้อสุจิเป็นอย่างไร|ลดลง|เพิ่มขึ้น|ไม่เปลี่ยน||
+d08qt8o_2|เหตุใด testosterone ไม่เหมาะในชายที่ต้องการมีบุตร|กด LH FSH ทำให้อสุจิลด|ทำให้ estrogen ลด|ทำลาย prostate|ทำให้ prolactin สูง|negative feedback
+d08qt8o_3|ค่าเลือดใดต้องติดตามเมื่อใช้ testosterone|Hematocrit|HbA1c|TSH|Amylase|polycythemia
+d08uzty_1|Bromocriptine ลด prolactin ผ่าน receptor ใด|D₂ (agonist)|D₂ (antagonist)|5-HT₃|H₂|dopamine ยับยั้ง prolactin
+d08uzty_1|ADR ที่พบบ่อยของ bromocriptine คือข้อใด|คลื่นไส้|ไอแห้ง|K⁺ สูง|หูอื้อ|กินพร้อมอาหาร
+d08vonp_1|ADR สำคัญที่สุดของ desmopressin ในผู้สูงอายุคือข้อใด|Na⁺ ต่ำ|K⁺ สูง|น้ำตาลสูง|ความดันสูง|water retention
+d08vonp_1|ควรงดน้ำช่วงใดเมื่อใช้ desmopressin ก่อนนอน|1 ชั่วโมงก่อนถึง 8 ชั่วโมงหลัง|เฉพาะช่วงเช้าหลังตื่น|ไม่ต้องงดน้ำเลยทั้งวัน|งดน้ำ 3 วันก่อนเริ่มยา|fluid restriction
+d08vonp_3|desmopressin กินแล้วดื่มน้ำมากเสี่ยงอะไร|Na⁺ ต่ำ|K⁺ สูง|น้ำตาลต่ำ||
+d08vonp_3|desmopressin ก่อนนอนแล้วดื่มน้ำมากเสี่ยงอะไร|Na⁺ ต่ำ|K⁺ สูง|Ca²⁺ สูง||
+d090kgv_1|Dexamethasone ใช้ในภาวะสมองบวมจากเนื้องอกเพราะเหตุใด|แรงมาก ไม่เก็บ Na⁺|ฆ่าเซลล์มะเร็งโดยตรง|ขับน้ำออกทางไต|ลดความดันโลหิตแรง|vasogenic edema
+d090kgv_1|ชิ้น "meth" ใน dexamethasone หมายถึงอะไร|หมู่ methyl|หมู่ fluoro|หมู่ hydroxyl||
+d090kgv_1|หมู่ fluoro และ methyl ทำให้ dexamethasone เป็นอย่างไร|แรงมาก ไม่เก็บ Na⁺|อ่อน เก็บ Na⁺ มาก|แรงเท่า hydrocortisone||
+d097v3t_2|Sick day rule ของผู้ป่วยใช้ hydrocortisone ทดแทนคือข้อใด|มีไข้ให้เพิ่มเป็น 2 เท่า|มีไข้ให้หยุดยาทันที|มีไข้ให้ลดเหลือครึ่ง|มีไข้ไม่ต้องปรับยา|ป้องกัน crisis
+d097v3t_2|ผู้ใช้ hydrocortisone ทดแทน มีไข้ ควรปรับยาอย่างไร|เพิ่มขนาดชั่วคราว|หยุดยา|ลดขนาดลงครึ่ง||
+d09dt3e_1|Mifepristone ใช้คู่กับยาใดในการยุติการตั้งครรภ์|Misoprostol|Oxytocin|Ergometrine|Methotrexate|24–48 h ต่อมา
+d09dt3e_1|หลัง mifepristone ใช้ยาใดตามเพื่อให้มดลูกบีบ|misoprostol|oxytocin|carboprost||
+d09lvv9_1|betamethasone ในหญิงตั้งครรภ์ช่วยเร่งอะไรของทารก|surfactant ในปอด|การสร้างกระดูก|การเต้นของหัวใจ||
+d09qmas_1|mitotane ทำลาย adrenal cortex จึงต้องให้อะไรทดแทน|hydrocortisone|fludrocortisone อย่างเดียว|ไม่ต้องให้||
+d09qmas_2|ผู้ป่วยใช้ mitotane ต้องได้ยาใดร่วมเสมอ|Hydrocortisone|Spironolactone|Dexamethasone ขนาดต่ำครั้งเดียว|Fludrocortisone อย่างเดียว|adrenal insufficiency
+d09tswm_1|prednisone ต้องผ่านอวัยวะใดก่อนออกฤทธิ์|ตับ|ไต|ลำไส้ใหญ่||
+d100usa_2|selegiline ควรกินเวลาใด|ตอนเช้า|ก่อนนอน|กลางดึก||
+d101twg_1|ยาใดทำให้ระดับ lamotrigine สูงขึ้น ต้องไต่ช้ากว่า|valproate|carbamazepine|ยาคุม estrogen||
+d103be1_2|ADR ใดของ pramipexole ที่ต้องถามผู้ป่วยทุกครั้ง|พฤติกรรมพนันหรือซื้อของเกิน|ปัสสาวะเป็นสีส้มทุกครั้ง|เหงือกบวมโตช้า ๆ|ไอแห้งตอนกลางคืน|impulse-control
+d106wbv_1|sumatriptan ผ่าน 5-HT₁D หยุดการหลั่งสารใด|CGRP|histamine|serotonin||
+d106wbv_1|Sumatriptan เป็นยากลุ่มใด|5-HT1B/1D agonist|5-HT3 antagonist|Tricyclic antidepressant|Benzodiazepine|Sumatriptan มี stem -triptan = 5-HT1B/1D agonist · กระตุ้น 5-HT1B/1D
+d106wbv_1|Sumatriptan (-triptan) ทำให้เกิดผลอะไร|หลอดเลือดสมองหด, ↓CGRP|↑5-HT ใน synapse|Cl⁻ เข้านาน → กดประสาท||
+d106wbv_2|ควรกิน sumatriptan เมื่อใด|เมื่อเริ่มปวด migraine|ทุกวันเพื่อป้องกัน|หลังปวดหายแล้ว|ก่อนนอนทุกคืน|acute
+d106wbv_3|ผู้ป่วยข้อใดห้ามใช้ sumatriptan|เคยเป็น MI|อายุ 25 ปี ไม่มีโรคประจำตัว|กินยาคุมกำเนิด|มีประจำเดือน|หลอดเลือดหดเกร็ง
+d109y7n_2|phenytoin ขนาดสูงระดับยาเพิ่มแบบใด|เพิ่มพรวดไม่เป็นเส้นตรง|เพิ่มเป็นเส้นตรงตามขนาด|คงที่ไม่ว่าเพิ่มเท่าใด||
+d109y7n_2|เหตุใดต้องเพิ่มขนาด phenytoin ทีละน้อย|เป็น zero-order ในช่วงรักษา|ดูดซึมช้ามาก|ขับทางไตเร็ว|มี active metabolite|ระดับพุ่ง
+d109y7n_3|อาการพิษแรกของ phenytoin ที่มักพบคือข้อใด|Nystagmus|ปัสสาวะสีส้ม|ไอแห้ง|น้ำตาลต่ำ|ตามด้วยเดินเซ
+d10cqxx_1|Propranolol เป็นยากลุ่มใด|β-blocker|α1-blocker|β2 agonist|Direct renin inhibitor|Propranolol มี stem -olol = β-blocker · บล็อก β1 → ↓HR ↓แรงบีบ ↓renin
+d10ervt_1|ADR ของ topiramate คือข้อใด|คิดช้า และนิ่ว|ผื่น SJS บ่อย|เหงือกโต||
+d10ezin_1|Levetiracetam ออกฤทธิ์ที่เป้าใด|SV2A|α₂δ|GABA transaminase|COMT|synaptic vesicle protein 2A
+d10ezin_2|ผู้ป่วยใช้ levetiracetam แล้วหงุดหงิดก้าวร้าวมาก ทางเลือกในกลุ่มเดียวกันคือข้อใด|Brivaracetam|เพิ่มขนาด levetiracetam|Phenytoin IV|Memantine|พฤติกรรมน้อยกว่า
+d10folz_3|ก่อนเริ่ม carbamazepine ในคนไทยควรตรวจอะไร|HLA-B*15:02|HLA-B*58:01|TPMT|G6PD|SJS/TEN
+d10kopb_1|Donepezil ออกฤทธิ์อย่างไร|ยับยั้ง acetylcholinesterase ในสมอง|กระตุ้น muscarinic receptor โดยตรง|ปิด NMDA receptor|เพิ่มการสร้าง dopamine|ACh อยู่นานขึ้น
+d10kopb_2|ผู้ป่วยกิน donepezil ก่อนนอนแล้วฝันชัดมาก ควรแนะนำอย่างไร|ย้ายไปกินตอนเช้า|เพิ่มเป็น 23 mg|หยุดยาทันที|กินคู่ diphenhydramine|cholinergic ตอนกลางคืน
+d10kopb_3|donepezil ร่วมกับยาใดเสี่ยงหัวใจเต้นช้า|bisoprolol|oxybutynin|paracetamol||
+d10nuh4_1|gabapentin จับโปรตีนใด|α₂δ subunit|GABA-A receptor|Na⁺ channel||
+d10nuh4_1|Gabapentin ออกฤทธิ์ที่ใด|α₂δ ของ Ca²⁺ channel|GABA-A receptor|GABA transaminase|Na⁺ channel ของหัวใจ|ไม่ใช่ GABA
+d10ocb1_1|entacapone ปิดเอนไซม์ใด|COMT|MAO-B|DDC||
+d10ocb1_1|Entacapone ใช้อย่างไร|พร้อม levodopa ทุกครั้ง|กินเดี่ยววันละครั้ง|ก่อนนอนแยกจาก levodopa|ฉีดเดือนละครั้ง|เดี่ยวไม่ได้ผล
+d110lzq_1|ADR ถาวรของ latanoprost คือข้อใด|ม่านตาสีเข้มขึ้น|ตาแดงชั่วคราว|แสบตา|ตาพร่าชั่วคราว|iris pigmentation
+d110lzq_2|latanoprost ควรหยอดเวลาใด|ก่อนนอน|ตอนเช้า|หลังอาหาร||
+d110lzq_2|ควรหยอด latanoprost เวลาใด|วันละครั้งก่อนนอน|วันละ 4 ครั้ง|ทุก 2 ชั่วโมง|สัปดาห์ละครั้ง|once daily
+d1141rp_1|วิธีลดการดูดซึม timolol เข้าร่างกายคือข้อใด|หลับตาและกดหัวตา 1–2 นาที|กระพริบตาแรง ๆ ทันที|หยอด 2 หยดพร้อมกัน|หยอดแล้วนอนคว่ำ|punctal occlusion
+d1141rp_3|ผู้ป่วยข้อใดห้ามใช้ timolol หยอดตา|หอบหืด|ต้อกระจก|สายตาสั้น|ตาแห้งเล็กน้อย|bronchospasm
+d11921b_3|ข้อใดเป็น ADR ที่ต้องระวังของ Brinzolamide|metabolic acidosis, ชาปลายมือ|ท้องเสีย, K⁺ สูง|ไอแห้ง, angioedema, K⁺ สูง|K⁺ สูง, เวียนศีรษะ, ห้ามตั้งครรภ์|Brinzolamide (Carbonic anhydrase inhibitor) · ADR: metabolic acidosis · ชาปลายมือ
+d11bxci_1|tropicamide ทำให้ม่านตาและการมองใกล้เป็นอย่างไร|ขยาย มองใกล้ไม่ชัด|หด มองชัดขึ้น|ไม่เปลี่ยน||
+d11ga47_1|mannitol ลด IOP ด้วยการดึงน้ำออกจากที่ใด|vitreous|lens|cornea||
+d11ga47_3|ผู้ป่วยข้อใดต้องระวัง mannitol มากที่สุด|หัวใจล้มเหลว|สายตาสั้น|ต้อกระจก|ภูมิแพ้ตา|ปอดบวมน้ำ
+d11gcw6_1|Ketorolac หยอดตาช่วยป้องกันภาวะใดหลังผ่าตัดต้อกระจก|Cystoid macular edema|จอตาลอกหลังผ่าตัด|ต้อหินมุมปิดเฉียบพลัน|ตาขี้เกียจในผู้ใหญ่|CME
+d11iqbh_1|pilocarpine ทำอะไรกับ iris|บีบให้ตึง เปิดมุม|คลายให้หย่อน|ไม่มีผล||
+d11iqbh_1|Pilocarpine เปิดมุมตาได้อย่างไร|บีบ iris sphincter และ ciliary muscle|ขยายม่านตาให้กว้างขึ้นมาก|ลดการสร้าง aqueous ที่ ciliary|ทำลาย iris ส่วนที่ขวางมุม|miosis
+d11r1l6_1|acetazolamide ลด IOP ด้วยการลดอะไร|การสร้าง aqueous|การไหลออก|ความดันเลือด||
+d11r1l6_3|อาการที่คาดได้เมื่อกิน acetazolamide คือข้อใด|ชาปลายมือรอบปาก|ตาแดงหลังกิน|ขนตายาวขึ้น|ม่านตาหดเล็ก|paresthesia
+d11yvpb_1|brimonidine ในทารกผ่านอะไรได้|BBB|รก|ไต||
+d11yvpb_3|brimonidine ห้ามใช้ในเด็กอายุต่ำกว่าเท่าใด|2 ปี|12 ปี|6 เดือน||
+d11yvpb_3|Brimonidine ห้ามใช้ในผู้ใดเพราะหยุดหายใจได้|เด็กอายุน้อยกว่า 2 ปี|ผู้สูงอายุ|หญิงให้นมบุตรที่ลูกโตแล้ว|ผู้ใช้คอนแทคเลนส์|ผ่าน BBB
+d11z3qe_2|Apraclonidine ใช้เมื่อใดเป็นหลัก|รอบการทำเลเซอร์ระยะสั้น|ใช้ต่อเนื่องตลอดชีวิต|ขยายม่านตาตรวจจอตา|รักษาเชื้อราที่กระจกตา|tachyphylaxis
+d123zgp_1|norepinephrine ออกฤทธิ์ผ่านตัวรับใดเด่น|α₁|β₂|M₃||
+d12l3th_2|เหตุใดต้องเฝ้าดูผู้ป่วยหลังให้ naloxone|Naloxone หมดฤทธิ์ก่อน opioid|Naloxone ทำให้หลับลึก|Naloxone ทำให้ความดันตก|Naloxone สะสมในไต|t½ สั้น
+d12l3th_3|ให้ naloxone กับผู้ได้ methadone ต้องระวังอะไร|naloxone หมดก่อน กดหายใจกลับมา|ชักเกร็งทันทีหลังฉีดยา|แพ้ naloxone รุนแรงมาก||
+d12l3th_3|naloxone ต้านพิษของยากลุ่มใด|opioid|benzodiazepine|paracetamol||
+d12nylo_1|ยาใดกระตุ้น D₂ เองโดยไม่ต้องมี dopamine|pramipexole|entacapone|carbidopa||
+d12nylo_1|dopamine agonist มี ADR เด่นด้านพฤติกรรมใด|ติดพนัน|ซึมเศร้า|ลืมง่าย||
+d12ou01_3|Fomepizole แก้พิษ methanol อย่างไร|ยับยั้ง alcohol dehydrogenase|จับ methanol ในเลือด|เร่งการหายใจขับ methanol|เพิ่ม glutathione|ADH inhibitor
+d12sbvv_2|ข้อใดเป็นข้อบ่งใช้ของ Lidocaine|ยาชาเฉพาะที่, รักษา arrhythmia|คลายกล้ามเนื้อขณะผ่าตัด, ใส่ท่อช่วยหายใจ|ปวด, ไข้, อักเสบ|ข้ออักเสบ, ปวดในคนเสี่ยงแผลกระเพาะ|Lidocaine (Local anesthetic) ใช้: ยาชาเฉพาะที่ · Lidocaine รักษา arrhythmia
+d12ui2d_1|ยาใดลดฤทธิ์ adenosine|Theophylline|Dipyridamole|Carbamazepine|Verapamil|adenosine antagonist
+d12ui2d_1|adenosine ต้องให้อย่างไร|IV push เร็ว + flush|หยดช้า 30 นาที|IM||
+d12ui2d_1|adenosine บล็อกอะไรชั่ววินาที|AV node|SA node ถาวร|ventricle||
+d12ui2d_2|ขนาดแรกของ adenosine ใน SVT ผู้ใหญ่คือข้อใด|6 mg IV push เร็ว|1 mg IV หยดช้า|50 mg กิน|300 mg IV|+ flush
+d12ui2d_3|adenosine ห้ามในภาวะใด|หอบหืดรุนแรง|ความดันสูง|เบาหวาน||
+d12v6jg_1|amiodarone ครั้งที่สองให้หลังช็อกครั้งที่เท่าใด|ครั้งที่ 5|ครั้งที่ 1|ครั้งที่ 10||
+d12v6jg_1|amiodarone ระยะยาวต้องลดยาใดครึ่งหนึ่ง|warfarin และ digoxin|metformin และ insulin|amlodipine และ statin||
+d12v6jg_2|หลังช็อกครั้งที่ 3 ให้ amiodarone ขนาดใด|300 mg|150 mg|30 mg||
+d12zdky_3|ข้อห้ามสำคัญของ flumazenil คือข้อใด|Overdose ไม่ทราบชนิดที่อาจมี TCA|ง่วงหลังส่องกล้อง|ผู้ป่วยอายุ 30 ปี|ได้ midazolam จากหัตถการ|ชัก
+d136d5a_2|NAC ล้างกระเพาะปัสสาวะใช้ในผู้ป่วยกลุ่มใด|มี neobladder ที่สร้างเมือก|ติดเชื้อทางเดินปัสสาวะทุกราย|นิ่ว uric acid|ต่อมลูกหมากโต|mucus
+d139z64_1|ก่อนผ่าตัดต้อกระจก ผู้ใช้ tamsulosin ควรทำอะไร|แจ้งจักษุแพทย์เรื่องยา|เพิ่มขนาดยาเป็น 2 เท่า|กินยาตอนเช้าแทนตอนเย็น|เปลี่ยนเป็นแคปซูลบด|IFIS
+d139z64_1|tamsulosin มี ADR เฉพาะตอนผ่าตัดตาใด|IFIS|ต้อหิน|จอตาลอก||
+d139z64_3|ข้อใดเป็น ADR ที่ต้องระวังของ Tamsulosin|หน้ามืดเมื่อลุกยืน|ท้องเสีย, K⁺ สูง|ไอแห้ง, angioedema, K⁺ สูง|K⁺ สูง, เวียนศีรษะ, ห้ามตั้งครรภ์|Tamsulosin (α1-blocker) · ADR: หน้ามืดเมื่อลุกยืน (first-dose)
+d13hfkx_1|mirabegron ยับยั้ง CYP ใด|CYP2D6|CYP3A4|CYP1A2||
+d13hfkx_2|mirabegron ไม่มีฤทธิ์ใด จึงเหมาะผู้สูงอายุ|antimuscarinic|β₃ agonist|ลดปัสสาวะ||
+d13hfkx_3|ADR ที่ต้องติดตามเมื่อเริ่ม mirabegron|ความดันโลหิต|น้ำตาลในเลือด|การได้ยิน|สีปัสสาวะ|BP rise
+d13jcim_1|Sildenafil เป็นยากลุ่มใด|PDE5 inhibitor|α1-blocker|Direct renin inhibitor|ACE inhibitor|Sildenafil มี stem -afil = PDE5 inhibitor · ยับยั้ง PDE5 → cGMP ค้างนาน
+d13jcim_3|ผู้ใช้ isosorbide mononitrate ขอซื้อ sildenafil ควรทำอย่างไร|ห้ามจ่าย ความดันตกรุนแรง|จ่ายขนาดต่ำได้|ให้กินห่าง 1 ชั่วโมง|จ่ายคู่ tamsulosin|nitrate
+d13jcim_3|sildenafil ร่วมยาใดห้ามเด็ดขาด|nitrate|tamsulosin|paracetamol||
+d13k4ij_1|ต้องเว้น nitrate หลัง tadalafil นานเท่าใด|48 ชั่วโมง|4 ชั่วโมง|12 ชั่วโมง|1 สัปดาห์|long t½
+d13l165_1|Potassium citrate ละลายนิ่วชนิดใดได้|Uric acid|Calcium oxalate ก้อนใหญ่|Struvite|Cystine ทุกชนิด|alkaline urine
+d13os7a_2|ผู้ป่วยหยุด terazosin 5 วันแล้วจะกินต่อ ควรทำอย่างไร|เริ่มไต่จาก 1 mg ใหม่|กินขนาดเดิมเป็น 2 เท่า|กินขนาดเดิมได้เลย|เปลี่ยนเป็นวันละ 3 ครั้ง|retitrate
+d13qggy_1|Alprostadil ได้ผลแม้ทาง NO เสียเพราะอะไร|เพิ่ม cAMP ผ่าน EP receptor|ยับยั้ง PDE5 แรงกว่า|เพิ่มการสร้าง NO|ปิด α₁|PGE₁
+d13qggy_1|alprostadil ออกฤทธิ์ผ่านสารใด|cAMP|cGMP|Ca²⁺||
+d13qggy_1|alprostadil ใช้อย่างไร|ฉีดเข้า cavernosa|กินก่อนนอนทุกวัน|ทาที่ผิวหนังต้นขา||
+d13y2dy_2|ควรเริ่ม doxazosin อย่างไร|1 mg ก่อนนอน แล้วค่อย ๆ เพิ่ม|8 mg ตอนเช้าทันทีครั้งเดียว|4 mg วันละ 2 ครั้งตั้งแต่วันแรก|ฉีด IV ครั้งเดียวในคลินิก|first-dose syncope
+d13y2dy_3|ขนาดแรกของ doxazosin เสี่ยงอะไร|เป็นลมหน้ามืด|ไอแห้ง|ปัสสาวะไม่ออก||
+d14cyu1_1|CoQ10 มีผลอย่างไรต่อผู้ใช้ warfarin|INR ลดลง|INR สูงขึ้นมาก|เลือดออกง่ายขึ้นมาก|ไม่มีผลใด ๆ|vitamin K-like
+d14jk3b_2|omega-3 ขนาดเท่าใดใช้ลด TG สูงรุนแรง|2–4 g/วัน|200 mg/วัน|20 g/วัน||
+d14t7mq_1|Vitamin B1 มีชื่อทางเคมีว่าอะไร|Thiamine|Pyridoxine|Cobalamin|Riboflavin|B1
+d14whai_1|ขาด B12 แต่ให้ folic acid เดี่ยว เส้นประสาทเป็นอย่างไร|เสียต่อ|ดีขึ้น|ไม่เกี่ยวข้อง||
+d14whai_2|เหตุใดไม่ควรรักษา megaloblastic anemia ด้วย folic acid อย่างเดียว|บังการขาด B12 เส้นประสาทเสียต่อ|Folic acid ทำให้ซีดลง|Folic acid ทำให้ K⁺ สูง|Folic acid ทำลาย B12|masking
+d14whai_2|ขนาด folic acid ก่อนตั้งครรภ์ในหญิงทั่วไปคือข้อใด|0.4 mg/วัน|40 mg/วัน|4 g/วัน|0.004 mg/วัน|NTD
+d152md9_2|ควรทา tretinoin กับ BPO อย่างไร|คนละเวลา|ผสมกันก่อนทา|ทาพร้อมกันตอนเช้า|ใช้ BPO ปิดทับ|oxidation
+d15bpz7_1|ควรทา permethrin 5% ซ้ำเมื่อใด|หลัง 7 วัน|ทุกวัน|หลัง 7 ชั่วโมง|ไม่ต้องทาซ้ำ|eggs hatch
+d15pb9u_1|สารใดทำลาย calcipotriol เมื่อทาร่วม|Salicylic acid|Betamethasone|Emollient|Mometasone|inactivation
+d15pb9u_2|calcipotriol ทาได้ไม่เกินกี่กรัมต่อสัปดาห์|100 g|10 g|1,000 g||
+d15vjdy_1|Terbinafine ยับยั้ง CYP ตัวใด|CYP2D6|CYP3A4|CYP1A2|CYP2C9|metoprolol TCA
+d15vjdy_1|Terbinafine อยู่กลุ่มใด|Allylamine|Azole|Polyene|Echinocandin|-afine
+d15vjdy_1|terbinafine ปิดเอนไซม์ใด|squalene epoxidase|CYP51|β-glucan synthase||
+d15vjdy_2|ระยะเวลา terbinafine กินสำหรับเชื้อราเล็บเท้าคือข้อใด|12 สัปดาห์|1 สัปดาห์|1 ปี|3 วัน|toenail
+d161rjo_1|Encephalopathy จาก ifosfamide แก้ด้วยอะไร|Methylene blue|Mesna|Leucovorin|Dexrazoxane|chloroacetaldehyde
+d165h5v_3|ขาด DPD สมบูรณ์ ควรทำอย่างไรกับ 5-FU|ห้ามใช้|ใช้ขนาดเดิม|เพิ่มขนาด||
+d166iod_2|Capecitabine ควรกินเมื่อใด|ภายใน 30 นาทีหลังอาหาร|ท้องว่างก่อนนอน|พร้อมนมทุกครั้ง|สัปดาห์ละครั้งเช้าวันจันทร์|label
+d168olt_3|Trastuzumab ต่างจาก anthracycline เรื่องพิษหัวใจอย่างไร|มักกลับคืนได้|ไม่เคยกลับคืน|ไม่มีพิษหัวใจ|ขึ้นกับขนาดสะสมอย่างเดียว|reversible
+d168olt_3|พิษหัวใจของ trastuzumab ต่างจาก anthracycline อย่างไร|มักกลับคืนได้|ไม่เคยกลับคืน|ไม่มีพิษหัวใจ||
+d16b1o1_1|Doxorubicin เป็นยากลุ่มใด|Anthracycline|Platinum agent|Topoisomerase I inhibitor|Non-selective NSAID|Doxorubicin มี stem -rubicin = Anthracycline · แทรก DNA + ยับยั้ง topoisomerase II + free radical
+d16b1o1_1|Doxorubicin (-rubicin) ทำให้เกิดผลอะไร|DNA ขาดสองสาย|กระแสประสาทไม่ผ่าน|กล้ามเนื้อลายอ่อนแรง||
+d16b1o1_2|ขนาดสะสมตลอดชีวิตของ doxorubicin ประมาณเท่าใด|450–550 mg/m²|45–55 mg/m²|4,500 mg/m²|ไม่มีขีดจำกัด|cardiomyopathy
+d16b1o1_3|doxorubicin สะสมเกินเท่าใดเสี่ยงหัวใจล้มเหลวชัด|450–550 mg/m²|50 mg/m²|5,000 mg/m²||
+d16b1o1_3|ผู้ป่วยได้ Doxorubicin ขนาดสะสมสูง ต้องติดตามอะไร|การทำงานของหัวใจ|การได้ยินของหู|สีฟันและเหงือก|ระดับน้ำตาลในเลือด|anthracycline พิษต่อหัวใจขึ้นกับขนาดสะสม
+d16hasx_3|ข้อใดเป็น ADR ที่ต้องระวังของ Epirubicin|พิษต่อหัวใจ, ผมร่วง, ปัสสาวะสีแดง|พิษต่อไต + หู, คลื่นไส้รุนแรง|ท้องเสียรุนแรง, กดไขกระดูก|แผลในกระเพาะ, ไตเสื่อม, เลือดออก|Epirubicin (Anthracycline) · ADR: พิษต่อหัวใจ · ผมร่วง · ปัสสาวะสีแดง
+d16mciv_1|Mesna ป้องกัน ADR ใดของ cyclophosphamide|Hemorrhagic cystitis|Cardiomyopathy|Neuropathy|Ototoxicity|acrolein
+d16mciv_1|cyclophosphamide ได้สารใดที่ทำร้ายกระเพาะปัสสาวะ|acrolein|NAPQI|SN-38||
+d16ot3s_1|Imatinib เป็นยากลุ่มใด|Tyrosine kinase inhibitor|Monoclonal antibody|Platinum agent|Non-selective NSAID|Imatinib มี stem -tinib = Tyrosine kinase inhibitor · แย่ง ATP site ของ tyrosine kinase
+d16rx6a_1|Cisplatin เป็นยากลุ่มใด|Platinum agent|Anthracycline|Topoisomerase I inhibitor|Non-selective NSAID|Cisplatin มี stem -platin = Platinum agent · จับ DNA เกิด cross-link
+d16rx6a_3|cisplatin มีพิษเด่นต่ออวัยวะใด|ไตและหู|หัวใจ|ตับ||
+d16rx6a_3|ผู้ป่วยได้ Cisplatin ต้องให้สารน้ำมาก ๆ เพื่อ|ลดพิษต่อไต|ลดผมร่วง|ป้องกันหัวใจ|เพิ่มการดูดซึมยา|Cisplatin พิษต่อไตสูง การให้น้ำช่วยลดพิษ
+d16rx6a_3|ข้อใดเป็น ADR ที่ต้องระวังของ Cisplatin|พิษต่อไต + หู, คลื่นไส้รุนแรง|พิษต่อหัวใจ, ผมร่วง, ปัสสาวะสีแดง|ท้องเสียรุนแรง, กดไขกระดูก|แผลในกระเพาะ, ไตเสื่อม, เลือดออก|Cisplatin (Platinum agent) · ADR: พิษต่อไต + หู (Cisplatin) · คลื่นไส้รุนแรง
+d16x2nf_1|Irinotecan ยับยั้งเอนไซม์ใด|Topoisomerase I|Topoisomerase II|DHFR|Thymidylate synthase|SN-38
+d16x2nf_1|ท้องเสียระยะแรกจาก irinotecan แก้ด้วยอะไร|Atropine|Loperamide ขนาดสูง|Mesna|Leucovorin|cholinergic
+d16x2nf_1|irinotecan เปลี่ยนเป็น SN-38 แล้วจับเอนไซม์ใด|topoisomerase I|topoisomerase II|DHFR||
+d16xkye_1|ต้อง premedicate ก่อน paclitaxel ด้วยอะไร|Dexamethasone + H₁ + H₂ blocker|Mesna และ leucovorin ก่อนให้ยา|Atropine และ loperamide ก่อน|Dexrazoxane และ mesna ก่อน|Cremophor
+d16xkye_3|paclitaxel ต้องให้ยาก่อนเพราะแพ้สารใด|Cremophor|polysorbate|D5W||
+d16y1ux_3|พิษจำกัดขนาดของ vincristine คือข้อใด|Neuropathy|Myelosuppression|Cardiomyopathy|Hemorrhagic cystitis|neurotoxic
+d16y1ux_3|vincristine มีพิษจำกัดขนาดคืออะไร|neuropathy|กดไขกระดูก|หัวใจ||
+o016pom_2|การแชร์ e⁻ เป็นคู่เรียกว่าพันธะอะไร|covalent|ionic|hydrogen||
+o016pom_2|ΔEN ยิ่งมาก e⁻ จะถูกดึงอย่างไร|เข้าหาตัว EN สูง|เข้าหาตัว EN ต่ำ|อยู่ตรงกลาง||
+o01a7d0_2|เมื่อเกิดพันธะแล้ว N มี formal charge เท่าไร|+1|0|−1||
+o01a7d0_2|O ใน H₂O มี formal charge เท่าไร|0|+1|−1||
+o01a7d0_2|O ใน H₃O⁺ มี formal charge เท่าไร|+1|0|−1||
+o01a7d0_2|O ใน HO⁻ มี formal charge เท่าไร|−1|0|+1||
+o01bomd_2|โมเลกุลน้ำยึดกันด้วยแรงใด|H-bond|Van der Waals|ionic bond||
+o01nvke_1|C ที่เหลือ p orbital 1 อัน เป็น hybrid แบบใด|sp²|sp³|sp||
+o01nvke_3|triple bond มี π กี่พันธะ|2|1|3||
+o01z04w_3|ตามนิยาม Brønsted–Lowry base ทำอะไร|รับ H⁺|ให้ H⁺|รับ lone pair||
+o02wee0_1|OH⁻ เติมที่ใดของ ester|C=O|R′|α-C||
+o02wee0_3|เสีย H⁺ แล้วได้อะไร|alkene|ether|ketone||
+o02xndf_2|หมู่ที่เกาะกับโซ่ เขียนไว้ส่วนใดของชื่อ|prefix|suffix|parent||
+o02z1ye_1|หมู่ –CH₃ เรียกว่าอะไร|methyl|ethyl|propyl||
+o0394om_1|กลไกที่ผ่าน intermediate เรียกว่าอะไร|stepwise|concerted|chain||
+o0394om_2|termination เกิดจากอะไร|radical จับคู่กัน|แสงแรงขึ้นมาก|เติม CH₄ เพิ่ม||
+o0394om_3|กลไกที่จบในขั้นเดียวเรียกว่าอะไร|concerted|stepwise|chain||
+o039ll6_2|acetylide ทำหน้าที่ใด|nucleophile|electrophile|radical||
+o03aopr_1|ลูกศรหัวเดียว (fishhook) แทน e⁻ กี่ตัว|1|2|3||
+o03aopr_2|แตกแบบ heterolytic ได้อะไร|cation + anion|radical 2 ตัว|alkane||
+o03aopr_2|แตกแบบ heterolytic อะตอมใดได้ e⁻ ทั้งคู่|EN สูงกว่า|EN ต่ำกว่า|ตัวเล็กกว่า||
+o03aopr_2|Cl₂ เจอแสง แตกแบบใด|homolytic|heterolytic|ไม่แตก||
+o03aopr_2|แตกแบบได้ cation กับ anion พบในปฏิกิริยาใด|polar|radical|pericyclic||
+o03aopr_3|แตกแบบ homolytic ได้อะไร|radical 2 ตัว|cation + anion|carbene||
+o03aopr_3|homolytic นำไปสู่ปฏิกิริยาแบบใด|radical|ionic|acid–base||
+o03pkux_1|ใน transition state พันธะ C–Br เป็นอย่างไร|กำลังแตก|กำลังเกิด|ขาดแล้ว||
+o03pkux_2|จุดพลังงานสูงสุดเรียกว่าอะไร|transition state|intermediate|product||
+o03pkux_2|carbocation แบบใดเสถียรที่สุด|3°|1°|methyl||
+o03pkux_3|intermediate ที่ได้คืออะไร|carbocation|carbanion|radical||
+o03pkux_3|ได้ intermediate ใด|carbocation|carbanion|radical||
+o03pkux_3|ขั้นช้าได้ intermediate ใด|carbocation|carbanion|radical||
+o03pkux_3|carbanion แบบใดเสถียรที่สุด|methyl|3°|2°||
+o045ene_2|ได้สารตัวกลางแบบใด|tetrahedral|carbocation|enolate||
+o04dnqr_1|•CH₃ ทำกับ Cl₂ แล้วได้ CH₃Cl กับอะไร|Cl•|HCl|Cl⁻||
+o04dnqr_2|propagation 1 ได้ methyl radical กับอะไร|HCl|Cl₂|H₂||
+o04dnqr_3|initiation ได้อะไร|Cl• 2 ตัว|CH₃Cl|HCl||
+o04dnqr_3|propagation 2 ได้ product กับอะไร|Cl•|H•|HCl||
+o04s6uk_3|conformation ใดของ butane เสถียรที่สุด|anti|gauche|eclipsed||
+o04vnpv_1|ต่อลำดับเดียวกัน แต่จัดเรียง 3 มิติต่างกัน คืออะไร|stereoisomer|constitutional|isotope||
+o04vnpv_2|C* 2 ตัว มีได้มากสุดกี่ stereoisomer|4|2|8||
+o04vnpv_2|สูตรเดียวกันแต่ต่อคนละลำดับ เรียกว่าอะไร|constitutional|stereoisomer|conformer||
+o04vnpv_3|C₅H₁₂ แบบโซ่ตรงชื่ออะไร|pentane|butane|hexane||
+o04vnpv_3|C₅H₁₂ มีกี่ isomer|3|2|5||
+o055ene_1|C แต่ละตัวเหลือ p orbital กี่อัน|1|2|0||
+o055ene_1|C แต่ละตัวเหลือ p orbital วางตัวอย่างไร|ตั้งฉากกับวง|อยู่ในระนาบวง|ชี้เข้ากลางวง||
+o055ene_1|sp² เหลือ p orbital กี่อัน|1|0|2||
+o056y43_3|cis กับ trans ตัวใดเสถียรกว่า|trans|cis|เท่ากัน||
+o056y43_3|C ขวา F กับ H ตัวใด priority สูงกว่า|F|H|เท่ากัน||
+o056y43_3|หมู่ priority สูงอยู่ข้างเดียวกัน คือแบบใด|Z|E|trans||
+o056y43_3|ถ้าสลับไปอยู่คนละข้าง คือแบบใด|E|Z|cis||
+o05vrnk_1|reagent ใดเปลี่ยน alkene เป็น diol|KMnO₄ เย็น|H₂/Pd|HBr||
+o05vrnk_3|product หลักของ 1-butene คืออะไร|1-bromobutane|2-bromobutane|butane||
+o05vrnk_3|propene + HBr จะได้ตัวใดเป็นหลัก|2-bromopropane|1-bromopropane|propane||H⁺ ลง C ปลาย ได้ 2° carbocation ที่เสถียรกว่า
+o063lrl_3|reagent ใดให้ trans-alkene|Na / NH₃(l)|Lindlar|H₂ / Pd||
+o063lrl_3|2-butyne เป็น trans-alkene ใช้อะไร|Na / NH₃(l)|Lindlar|H₂ / Pd||Na ใน NH₃ เหลวเติม H คนละข้าง
+o063tj8_3|HBr มากเกินพอ จะได้สารใด|geminal dihalide|haloalkene|alkane||
+o065ene_1|C≡C มี σ และ π กี่พันธะ|1σ + 2π|2σ + 1π|3σ||
+o065ene_2|σ ของ C–C ใน ethyne มาจากอะไรซ้อนกัน|sp–sp|sp²–sp²|p–p||
+o06jei6_1|เบสใดแรงพอจะดึง H⁺ ออก|NaNH₂|H₂O|NaCl||
+o06jei6_2|H ของสารใดเป็นกรดแรงที่สุด|ethyne|ethene|ethane||
+o06jei6_3|acetylide ทำอะไรกับ alkyl halide|แทนที่ halogen|ดึง H ออก|ไม่ทำปฏิกิริยา||
+o06z6s9_1|benzene เสถียรเมื่อเทียบกับ alkene อย่างไร|เสถียรกว่า|เสถียรน้อยกว่า|เท่ากัน||
+o06z6s9_3|alkyne แบบใดมี H เป็นกรดอ่อน|terminal|internal|ทั้งสองแบบ||
+o074z95_2|π e⁻ ทั้ง 6 ตัวอยู่ที่ใด|กระจายทั่ววง|อยู่ที่ 3 พันธะ|อยู่บน C ตัวเดียว||
+o07c1q0_1|cyclobutadiene มี π e⁻ 4 ตัว เป็น aromatic ไหม|ไม่เป็น|เป็น|เป็นบางครั้ง||
+o07c1q0_3|π e⁻ กี่ตัวเข้ากฎ 4n + 2|6|4|8||
+o07irii_1|สองหมู่อยู่ตรงข้ามกัน เรียกว่าอะไร|para|meta|ortho||
+o07irii_2|สองหมู่อยู่ติดกัน (1,2) เรียกว่าอะไร|ortho|meta|para||
+o07irii_2|สองหมู่เว้น 1 ตำแหน่ง เรียกว่าอะไร|meta|ortho|para||
+o07irii_2|หมู่ใดทำให้วงช้าลง แต่ยังเข้า ortho/para|halogen|–NO₂|–OH||halogen ดึง e⁻ แบบ inductive แต่ให้ e⁻ แบบ resonance
+o07irii_3|–NO₂ บนวง ชี้หมู่ใหม่ไปตำแหน่งใด|meta|ortho/para|ortho เท่านั้น||
+o07kqpj_2|nitration ต้องใช้กรดคู่ใด|HNO₃ + H₂SO₄|HCl + ZnCl₂|HBr + FeBr₃||
+o07trbh_1|base ดึงอะไรออกในขั้นเร็ว|H⁺|Y⁺|e⁻||
+o07trbh_2|alkyne มี e⁻ มาก จึงทำปฏิกิริยาแบบใด|electrophilic addition|nucleophilic addition|hydrolysis||
+o07trbh_3|ทำไมจึงเป็น substitution ไม่ใช่ addition|วงคืนความเสถียร|ไม่มี H⁺ เหลือ|วงแตกออก||
+o087pid_1|ethane แบบใดพลังงานต่ำกว่า|staggered|eclipsed|เท่ากัน||
+o087pid_1|หมุนต่ออีก 60° ได้แบบใด|staggered|eclipsed|cis||
+o087pid_2|หมุนไป 60° ได้แบบใด|eclipsed|staggered|anti||
+o08b9yn_1|ทำไม C=C จึงหมุนไม่ได้|ต้องทำลาย π ก่อน|มี H มากเกินไป|σ แข็งเกินไป||
+o08b9yn_2|ตระกูลใดว่องไวน้อยที่สุด|alkane|alkene|alkyne||
+o08b9yn_2|C เปลี่ยนจาก sp² เป็นอะไร|sp³|sp|ไม่เปลี่ยน||
+o08gl4a_1|e⁻ จากพันธะใดวิ่งไปจับ H⁺|π ของ C=C|σ ของ C–H|lone pair ของ C||
+o08gl4a_2|OH⁻ เข้าหา C จากด้านใด|ตรงข้าม Br|เดียวกับ Br|ด้านใดก็ได้||
+o08gl4a_3|ตัวใดวิ่งเข้าหา C⁺|Br⁻|H⁺|OH⁻||
+o08gl4a_3|e⁻ จากพันธะ π ไปจับอะไร|H⁺|Br⁻|C⁺||
+o08gl4a_3|Br⁻ เข้าจับที่ใด|C⁺|H⁺|C ปลาย||
+o08jg8s_2|carbon intermediate ใดมี e⁻ รอบ C ครบ 8|carbanion|carbocation|radical||
+o08jg8s_2|carbon radical มี e⁻ รอบ C กี่ตัว|7|6|8||
+o08jg8s_3|C ที่มี valence e⁻ 7 ตัว คืออะไร|radical|carbocation|carbanion||
+o08jg8s_3|carbanion เป็นอะไร|nucleophile|electrophile|radical||
+o08jg8s_3|น้ำหลุดแล้วเหลืออะไร|carbocation|carbanion|radical||
+o08n0sd_3|พันธะใดของ peroxide แตกก่อน|O–O|C–H|O–R||
+o08z2cg_2|ผลรวมจัดเป็นปฏิกิริยาแบบใด|substitution|addition|elimination||
+o08z2cg_3|ขจัด H₂O ออกแล้วได้พันธะคู่ เรียกว่าอะไร|elimination|addition|substitution||
+o09kttf_1|หมุนพันธะเดี่ยวแล้วเปลี่ยนกันได้ คืออะไร|conformer|enantiomer|diastereomer||
+o09laxv_2|C ซ้าย Br กับ Cl ตัวใด priority สูงกว่า|Br|Cl|เท่ากัน||
+o09laxv_2|priority ดูจากอะไรของอะตอมที่ต่อตรง|เลขอะตอม|จำนวนพันธะ|ขนาดหมู่||
+o09laxv_2|priority ลำดับ 1 ของ lactic acid คือหมู่ใด|OH|COOH|CH₃||
+o09laxv_3|H อยู่เส้นนอน ต้องทำอย่างไรกับคำตอบ|กลับคำตอบ|ใช้ได้เลย|เริ่มใหม่||
+o09mpuz_2|ถ้า C ต่อหมู่ซ้ำกัน 2 หมู่ จะเป็นอย่างไร|achiral|chiral|racemic||
+o09nbqq_1|จุดตัดของกากบาทใน Fischer คืออะไร|C*|O|H||
+o09p9sq_1|racemic mixture หมุนแสงอย่างไร|ไม่หมุน|ตามเข็ม|ทวนเข็ม||
+o1036qb_2|SN2 นั้น Nu⁻ เข้าหา C ทางใด|ด้านหลัง|ด้านหน้า|ด้านใดก็ได้||
+o10cbma_2|ถ้า Br หลุดก่อนแล้วค่อยเสีย H⁺ คือกลไกใด|E1|E2|SN2||
+o10cbma_3|3° R–X กับ NaOEt จะเกิดอะไรเป็นหลัก|E2|SN2|SN1||
+o10hkbx_2|ถ้าใช้ 3° RX จะเกิดอะไรแทน|elimination|ต่อโซ่|ไม่เกิดเลย||
+o10jcw7_2|R–X + Mg ใน ether ได้อะไร|Grignard|alcohol|alkane||
+o110xa2_1|C ที่ถือ OH ต่อกับ C อื่น 2 ตัว คือชนิดใด|2°|1°|3°||
+o118204_1|แรงใดทำให้ alcohol มีจุดเดือดสูง|H-bond|ionic bond|dipole เท่านั้น||
+o118204_1|จุดเดือดของ aldehyde เทียบกับ alcohol|ต่ำกว่า|สูงกว่า|เท่ากัน||
+o118204_3|ทำไม R–X จึงไม่ละลายน้ำ|ไม่เกิด H-bond|มีประจุ|เบาเกินไป||
+o118m7p_1|จึงเป็นกรดเมื่อเทียบกับ alcohol อย่างไร|แรงกว่า|อ่อนกว่า|เท่ากัน||
+o118m7p_2|สารใดเป็นกรดแรงกว่ากัน|phenol|ethanol|เท่ากัน||
+o11ih9d_2|Lucas reagent ทำให้ alcohol ใดขุ่นทันที|3°|2°|1°||
+o11nwdw_2|product หลักคืออะไร|alkene|alcohol|alkane||
+o11nwdw_2|เติม H⁺ แล้วได้สารประเภทใด|alcohol|alkene|acid||
+o11q55k_1|alcohol ชนิดใดไม่ถูก oxidize|3°|2°|1°||
+o11q55k_2|enol เปลี่ยนต่อเป็นอะไร|ketone|alcohol|alkane||
+o11q55k_3|NaBH₄ เปลี่ยน aldehyde เป็นอะไร|1° alcohol|2° alcohol|acid||
+o11u2c8_1|ether กับ oxidizing agent เป็นอย่างไร|ไม่ทำปฏิกิริยา|ได้ ketone|ได้กรด||
+o11u2c8_3|ether ทำปฏิกิริยากับ Na ไหม|ไม่ทำ|ทำ ได้ H₂|ทำ ได้ O₂||
+o11u2c8_3|ether นิยมใช้เป็นอะไร|solvent|catalyst|base||
+o126xwf_1|enolate เข้าเติมที่ใด|C=O|α-C|OH||
+o126xwf_3|เสีย α-H แล้วได้อะไร|enolate|carbocation|radical||
+o126xwf_3|aldol มีหมู่ใดสองหมู่|aldehyde + OH|ketone + NH₂|acid + OH||
+o126xwf_3|aldol ขจัดอะไรออกได้ง่าย|น้ำ|CO₂|H₂||
+o129itg_1|NH₂OH ให้ผลผลิตใด|oxime|hydrazone|imine||
+o129itg_2|2° amine ให้ผลผลิตใด|enamine|imine|oxime||
+o129itg_3|1° amine เสียน้ำแล้วได้อะไร|imine|enamine|amide||
+o12qg0l_2|เติมน้ำแล้วได้สารใดก่อน|enol|ketone|aldehyde||
+o12razi_2|จะเปลี่ยน acetal กลับเป็น aldehyde ต้องเติมอะไร|น้ำ + กรด|เบส|alcohol||acetal เสถียรในเบส แต่ hydrolyze ในกรดที่มีน้ำ
+o12tjrs_2|สารใดให้กระจกเงินกับ Tollens|aldehyde|ketone|ether||
+o137frb_1|RCOOH เสีย H⁺ แล้วได้อะไร|carboxylate|alkoxide|carbocation||
+o137frb_1|สุดท้ายได้ alcohol กับอะไร|carboxylate|aldehyde|amide||
+o137frb_3|สารใดให้ฟอง CO₂ กับ NaHCO₃|CH₃COOH|phenol|ethanol||
+o13i4j6_1|กลุ่มใดหลุดออกเมื่อ C=O กลับคืน|leaving group|R|Nu ตัวเดิม||
+o13tn6g_1|ตัวใดว่องไวที่สุด|acyl halide|ester|amide||
+o13tn6g_1|acyl chloride + ROH ได้อะไร|ester|amide|anhydride||
+o13tn6g_1|anhydride + amine ได้อะไร|amide|ester|acyl chloride||
+o13tn6g_3|ปฏิกิริยากับน้ำเรียกว่าอะไร|hydrolysis|alcoholysis|aminolysis||
+o13tn6g_3|เริ่มจาก amide จะทำเป็น ester ด้วย alcohol ได้ไหม|ไม่ได้|ได้ทันที|ได้ถ้าเย็น||amide อยู่ล่างสุดของบันได จึงขึ้นไม่ได้
+o14kyd9_2|sulfonamide จาก amine ใดละลายในเบส|1°|2°|3°||
+o14pirt_2|1° aliphatic amine + HNO₂ จะเห็นอะไร|ฟอง N₂|น้ำมันเหลือง|ไม่เปลี่ยน||
+o14pirt_2|amine ชนิดใดให้น้ำมันเหลืองไม่ละลายน้ำ|2°|1° aliphatic|1° aromatic||ได้ N-nitrosoamine สีเหลือง
+o14r5kc_1|amine ชนิดใดให้ H-bond ไม่ได้|3°|1°|2°||
+o14r5kc_3|ether ตัวเล็กละลายน้ำได้เพราะอะไร|รับ H-bond ได้|ให้ H-bond ได้|แตกตัวเป็น ion||
+o14r5kc_3|N ของ amine เข้าที่อะตอมใด|C ของ C=O|O ของ C=O|α-C||
+o14uart_2|สารใดเป็นเบสแรงที่สุด|CH₃NH₂|aniline|acetamide||
+o14uart_3|N- นำหน้าชื่อ amide บอกอะไร|หมู่อยู่บน N|มี N สองตัว|เป็นเบสแรง||
+d0583yv_3|ผู้ใช้ zafirlukast มีตัวเหลืองและปวดชายโครงขวา ควรทำอย่างไร|หยุดยาแล้วตรวจการทำงานของตับ|ลดขนาดครึ่งหนึ่งแล้วใช้ต่อ|เปลี่ยนไปกินพร้อมอาหาร|เพิ่มยาแก้ปวดแล้วนัดอีก 3 เดือน|ตัวเหลืองกับปวดชายโครงขวาคือสัญญาณของตับอักเสบ · Zafirlukast มีพิษต่อตับ จึงต้องหยุดยาและตรวจ LFT
+d10vck9_3|เริ่ม memantine แล้วมึนงงและสับสนมากขึ้น ควรตรวจค่าใดก่อน|CrCl เพราะยาอาจสะสม|INR เพราะเลือดออกง่าย|TSH เพราะยากดไทรอยด์|ระดับ donepezil ในเลือด|Memantine ขับออกทางไต · ไตบกพร่องรุนแรงให้ได้ไม่เกิน 10 mg ต่อวัน · มึนงงและสับสนเป็นผลข้างเคียงของยาเอง
+d136d5a_3|หลังล้างกระเพาะปัสสาวะด้วย NAC แล้วปัสสาวะแสบ น่าจะเกิดจากอะไร|ยาระคายเยื่อบุกระเพาะปัสสาวะ|ยากดไขกระดูก|ยาทำให้เกิดนิ่ว|ยาทำให้ไตวาย|ผลข้างเคียงหลักของการหยอดคือระคายกระเพาะปัสสาวะ · ถ้ามีผื่นหรือหายใจลำบากให้นึกถึงแพ้ยา
+d14cyu1_3|กิน CoQ10 ก่อนนอนแล้วนอนไม่หลับ ควรแนะนำอย่างไร|ย้ายไปกินพร้อมมื้อเช้าหรือกลางวัน|เพิ่มขนาดเป็น 2 เท่า|หยุด statin ทันที|กินตอนท้องว่างก่อนนอน|นอนไม่หลับเป็นผลข้างเคียงของ CoQ10 · ยาละลายในไขมัน จึงกินพร้อมอาหารมื้อเช้าหรือกลางวัน
+d03evhm_1|ความง่วงของ quetiapine มาจากการปิด receptor ใด|H₁|D₂|M₂|5-HT₃|Quetiapine ปิด H₁ แรง จึงง่วงตั้งแต่ขนาดต่ำ · การปิด D₂ หลวมและหลุดเร็ว จึงมี EPS น้อย
+d06q9uv_1|หลังหยุด aspirin ขนาดต่ำ เกล็ดเลือดจะกลับมาทำงานปกติเมื่อใด|เมื่อมีเกล็ดเลือดใหม่มาแทน ราว 7–10 วัน|ภายใน 6 ชั่วโมงเมื่อยาหมดฤทธิ์|ภายใน 24 ชั่วโมงเท่าค่าครึ่งชีวิตยา|ทันทีเมื่อให้ vitamin K|Aspirin จับ COX-1 แบบถาวร เกล็ดเลือดไม่มีนิวเคลียสจึงสร้างเอนไซม์ใหม่ไม่ได้ · ต้องรอเกล็ดเลือดรุ่นใหม่
