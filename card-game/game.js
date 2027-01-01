@@ -3,7 +3,7 @@
           a:{n:ชื่อความสามารถ,c:ATP,x:[[จังหวะ,[[ผล,ค่า]]]],k:พลังโจมตี,h:เลือด}} ตัวละครมี k,h ส่วนเวทไม่มี (เขียนที่ src/card-game/ab-*.txt)
    เซฟ: S.ok[การ์ด]="รหัสข้อ.รหัสข้อ" ข้อที่เคยตอบถูก · S.miss[รหัสข้อ]=การ์ด ข้อที่ยังค้าง */
 {
-const REL='1 ม.ค. 07:34'; // วันของรุ่นนี้ stamp.py เขียนให้เอง วันไหนมีหลายรุ่นจะมีเวลาต่อท้าย
+const REL='1 ม.ค. 18:02'; // วันของรุ่นนี้ stamp.py เขียนให้เอง วันไหนมีหลายรุ่นจะมีเวลาต่อท้าย
 const $=i=>document.getElementById(i),app=$('app'),sheet=$('sheet');
 const esc=s=>String(s).replace(/[&<>"']/g,m=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[m]));
 const br=s=>esc(s).replace(/\n/g,'<br>');
@@ -87,7 +87,7 @@ let AC=null,OUT=null,sfT={};const WD=window.WORLD||null;
    จึงขออัตราที่แท็บนี้ยังไม่เคยใช้ทุกครั้ง จะได้ช่องใหม่ และทิ้งช่องเก่าเมื่อกลับมาหลังหายไปเกินหนึ่งนาทีหรือเปิดลำโพงใหม่ */
 const MSF=!!navigator.audioSession&&!navigator.maxTouchPoints,srate=()=>{let n;try{n=+sessionStorage.cgr||0;sessionStorage.cgr=(n+1)%400}catch(e){n=rnd(400)}return{sampleRate:48000-n}};
 let HT=0,RNW=0;
-function renew(){const c=AC;RNW=0;if(!c||!MSF)return;ambOff();AC=OUT=NZ=MB=RV=VN=null;setTimeout(()=>{try{c.close().catch(()=>{})}catch(e){}},500)}
+function renew(){const c=AC;RNW=0;if(!c||!MSF)return;ambOff();AC=OUT=NZ=MB=RV=null;setTimeout(()=>{try{c.close().catch(()=>{})}catch(e){}},500)}
 /* playback: iPhone ที่เปิดสวิตช์เงียบอยู่ก็ยังได้ยิน (Safari 16.4 ขึ้นไป) */
 function audio(){if(!S.snd)return null;try{if(navigator.audioSession&&navigator.audioSession.type!=='playback')navigator.audioSession.type='playback'}catch(e){}try{if(!AC){const K=window.AudioContext||window.webkitAudioContext;if(!K)return null;AC=MSF?new K(srate()):new K();OUT=bus(AC)}if(AC.state!=='running'&&AC.state!=='closed'){const r=AC.resume();if(r&&r.catch)r.catch(()=>{})}}catch(e){return null}return AC}
 /* เอฟเฟกต์ดังกว่าเพลงชัดเจน ตัวคุมยอดเสียงกันเสียงแตกตอนหลายเสียงซ้อนกัน */
@@ -96,9 +96,9 @@ const bus=c=>{const g=c.createGain(),k=c.createDynamicsCompressor();g.gain.value
 const wake=e=>{const t=e.target&&e.target.closest?e.target.closest('button'):null;if(!S.snd||(t&&t.matches('#vol,#snd')))return;if(RNW)renew();audio();if(!AB)mus();if(e.type==='click'&&t&&!t.closest('.opts'))sfx('tap')};
 for(const e of ['pointerdown','touchend','click','keydown'])document.addEventListener(e,wake,{capture:true,passive:true});
 document.addEventListener('visibilitychange',()=>{if(document.hidden){HT=Date.now();return}if(HT&&Date.now()-HT>6e4)RNW=1;if(AC)audio()});
-/* ton(ความถี่, เริ่ม, นาน, ชนิดคลื่น, ดัง, ความถี่ปลายทาง) nz คือเสียงซ่า */
+/* ton(ความถี่, เริ่ม, นาน, ชนิดคลื่น, ดัง, ความถี่ปลายทาง) nz คือเสียงซ่า at = เวลาที่ค่อย ๆ ดังขึ้น ไม่ใส่จะเริ่มดังทันที */
 const kit=(c,o)=>({ton(f,t,d,w='triangle',v=.3,f2){const s=c.createOscillator(),g=c.createGain(),a=c.currentTime+t;s.type=w;s.frequency.setValueAtTime(f,a);if(f2)s.frequency.exponentialRampToValueAtTime(f2,a+d);g.gain.setValueAtTime(.0001,a);g.gain.exponentialRampToValueAtTime(v,a+.012);g.gain.exponentialRampToValueAtTime(.0001,a+d);s.connect(g);g.connect(o);s.start(a);s.stop(a+d+.03)},
-  nz(t,d,v=.3,fc=1200,fc2){const n=Math.ceil(c.sampleRate*d),b=c.createBuffer(1,n,c.sampleRate),x=b.getChannelData(0);for(let i=0;i<n;i++)x[i]=(Math.random()*2-1)*(1-i/n);const s=c.createBufferSource(),f=c.createBiquadFilter(),g=c.createGain(),a=c.currentTime+t;f.type='lowpass';f.frequency.setValueAtTime(fc,a);if(fc2)f.frequency.exponentialRampToValueAtTime(fc2,a+d);g.gain.value=v;s.buffer=b;s.connect(f);f.connect(g);g.connect(o);s.start(a)}});
+  nz(t,d,v=.3,fc=1200,fc2,at){const n=Math.ceil(c.sampleRate*d),b=c.createBuffer(1,n,c.sampleRate),x=b.getChannelData(0);for(let i=0;i<n;i++)x[i]=(Math.random()*2-1)*(1-i/n)*(at?Math.min(1,i/at/c.sampleRate):1);const s=c.createBufferSource(),f=c.createBiquadFilter(),g=c.createGain(),a=c.currentTime+t;f.type='lowpass';f.frequency.setValueAtTime(fc,a);if(fc2)f.frequency.exponentialRampToValueAtTime(fc2,a+d);g.gain.value=v;s.buffer=b;s.connect(f);f.connect(g);g.connect(o);s.start(a)}});
 const SFX={tap:k=>k.ton(740,0,.09,'sine',.5,560),dive:k=>{k.nz(0,1.1,.7,240,3200);k.ton(330,0,1,'sine',.35,58)},card:k=>k.nz(0,.12,.9,2600,700),hit:k=>{k.nz(0,.14,1.15,1700,300);k.ton(170,0,.17,'sine',1.05,55)},big:k=>{k.nz(0,.34,.8,1100,120);k.ton(130,0,.4,'sine',.8,34)},
   /* ผลของการ์ด: ฟื้นเลือด เกราะ กันได้ พิษ แรงขึ้น หยุด ลงสนาม อ่อนลง ล้ม ยาตรงโรค ยาที่ไม่ควรใช้ */
   heal:k=>[587,880,1175].forEach((f,i)=>k.ton(f,i*.07,.3,'sine',.29)),shd:k=>{k.ton(1480,0,.34,'triangle',.4);k.ton(2217,.015,.26,'sine',.24);k.nz(0,.05,.8,5200,1800)},blk:k=>{k.nz(0,.08,1.4,4200,900);k.ton(620,0,.1,'square',.28,380)},
@@ -113,7 +113,7 @@ const SFX={tap:k=>k.ton(740,0,.09,'sine',.5,560),dive:k=>{k.nz(0,1.1,.7,240,3200
   win:k=>[523,659,784,1047,784,1047].forEach((f,i)=>k.ton(f,[0,.12,.24,.36,.54,.66][i],i>4?.7:.22,'triangle',.4)),lose:k=>[392,349,311,233].forEach((f,i)=>k.ton(f,i*.2,.4,'triangle',.42))};
 /* ---------- เพลงและเสียงบรรยากาศ ---------- */
 /* AT เสียงของอวัยวะ: ชนิดตัวกรอง ความถี่ ความคม ความดัง จังหวะขึ้นลงต่อวินาที ลึกแค่ไหน เสียงแทรก */
-const AT={flow:['lowpass',420,.8,.5,.9,.55,''],air:['bandpass',900,.7,.8,.24,.92,''],gut:['lowpass',260,1.5,.5,.35,.5,'bub'],nrv:['bandpass',1900,2,.08,.13,.6,'zap'],calm:['bandpass',600,.6,.3,.09,.8,'drop'],fire:['lowpass',620,.7,.4,.5,.4,'crk'],wet:['lowpass',480,1,.32,.17,.6,'drop'],room:['lowpass',150,.8,.2,.07,.3,'']},
+const AT={flow:['lowpass',420,.8,.5,.9,.55,''],air:['bandpass',900,.7,.8,.24,.92,''],gut:['lowpass',260,1.5,.5,.35,.5,'bub'],nrv:['bandpass',1900,2,.08,.13,.6,''],calm:['bandpass',600,.6,.3,.09,.8,'drop'],fire:['lowpass',620,.7,.4,.5,.4,''],wet:['lowpass',480,1,.32,.17,.6,'drop'],room:['lowpass',150,.8,.2,.07,.3,'']},
   /* EP เสียงระนาดไม้ของแต่ละที่: เสียงแทรกสูงกี่เท่า ดังแค่ไหน โน้ตยาวกี่วินาที คีย์ขยับกี่ครึ่งเสียง */
   EP={flow:[4,.2,.7,0],air:[3,.14,.95,2],gut:[2,.3,.5,-5],nrv:[5.4,.16,.6,2],calm:[3,.18,1.1,-5],fire:[2,.34,.6,0],wet:[4,.14,.85,-2],room:[4,.24,.6,-5],menu:[4,.2,.75,0]},
   AK={bp:'flow',sugar:'flow',sepsis:'flow',hf:'flow',pale:'flow',lung:'air',skin:'air',acid:'gut',fit:'nrv',mood:'calm',pain:'fire',stone:'wet',cancer:'wet',eye:'wet',germ:'wet'},
@@ -126,7 +126,7 @@ const AT={flow:['lowpass',420,.8,.5,.9,.55,''],air:['bandpass',900,.7,.8,.24,.92
   MEB=[76,0,76,79,0,76,72,0, 81,0,81,84,0,81,76,0, 84,0,81,84,0,81,72,0, 79,0,74,0,79,81,83,0, 76,0,76,79,0,76,72,0, 81,0,81,84,0,88,84,0, 84,0,81,0,84,0,81,0, 83,0,79,0,74,0,0,0,
     0,0,72,0,76,0,79,0, 76,0,0,0,0,0,0,0, 0,0,72,0,76,0,81,0, 79,0,0,0,74,0,0,0, 0,0,72,0,76,0,79,0, 84,0,0,81,0,0,76,0, 84,0,0,81,0,0,84,0, 83,0,79,0,86,0,0,0],
   ARP=[[1,0,3,2,0,4,3,0],[1,3,0,2,4,0,3,2],[2,0,1,3,0,2,4,0],[1,2,3,4,0,3,2,0]],hz=m=>440*2**((m-69)/12);
-let AB=null,NZ=null,MB=null,RV=null,VN=null;
+let AB=null,NZ=null,MB=null,RV=null;
 /* เพลงที่เข้ากับหน้าที่เปิดอยู่ หน้ารับการ์ดกับหน้าส่งเครื่องเล่นเพลงของศึกต่อ */
 function mus(){const p=app.firstChild&&app.firstChild.dataset?app.firstChild.dataset.p:'',in_=p==='bat'||p==='pass'||p==='rw';if(in_&&p!=='bat'&&AB&&AB.k!=='menu')return;ambOn(in_&&RUN?wkey()||'night':'menu')}
 /* รูปลำโพง: มีคลื่น = มีเสียงอยู่ กากบาท = เงียบ ใช้ทั้งหน้าแรกและในศึก */
@@ -142,10 +142,9 @@ function ambOn(k){if(AB&&AB.k===k)return;ambOff();const c=audio();if(!c)return;t
     /* เสียงก้องของห้อง 2.4 วินาที สร้างจากเสียงซ่าที่ค่อย ๆ หายและค่อย ๆ ทุ้ม */
     const r=c.sampleRate,n=Math.ceil(r*2.4),b=c.createBuffer(2,n,r),w=c.createGain();for(let h=0;h<2;h++){const x=b.getChannelData(h);let v=0;for(let i=0;i<n;i++){const u=i/n;v+=(Math.random()*2-1-v)*(.5-.38*u);x[i]=v*(1-u)**3}}RV=c.createConvolver();RV.buffer=b;w.gain.value=.26;RV.connect(w);w.connect(MB)}
   o.gain.value=0;o.connect(MB);o.connect(RV);s.buffer=NZ;s.loop=true;f.type=ty;f.frequency.value=fc;f.Q.value=q;g.gain.value=v*(1-dp/2);l.frequency.value=rt;lg.gain.value=v*dp/2;l.connect(lg);lg.connect(g.gain);s.connect(f);f.connect(g);g.connect(bd);bd.gain.value=mn?0:.12;bd.connect(o);s.start();l.start();lp.type='lowpass';lp.frequency.value=2800;lp.connect(o);
-  /* ความเป็น lofi: เสียงแผ่นเสียงเปาะแปะ ระดับเสียงแกว่งเบา ๆ เหมือนเทป กลองทุ้ม และคอร์ดยุบลงนิดทุกครั้งที่กลองใหญ่ลง */
-  if(!VN){const r=c.sampleRate,n=Math.ceil(r*7.3),b=c.createBuffer(1,n,r),x=b.getChannelData(0);for(let i=0;i<n;i++)x[i]=(Math.random()*2-1)*.012;for(let p=0;p<64;p++){const a=rnd(n-400),v=.12+Math.random()**4*.88,w=12+rnd(70);for(let i=0;i<w*4;i++)x[a+i]+=(Math.random()*2-1)*v*Math.exp(-i/w)}VN=b}
-  const vn=c.createBufferSource(),vg=c.createGain(),ww=c.createOscillator(),wob=c.createGain(),dk=c.createGain(),dr=c.createBiquadFilter(),hh=c.createBiquadFilter();vn.buffer=VN;vn.loop=true;vg.gain.value=.09;vn.connect(vg);vg.connect(o);vn.start();ww.frequency.value=.55;wob.gain.value=7;ww.connect(wob);ww.start();dk.connect(lp);dr.type='lowpass';dr.frequency.value=3600;dr.connect(o);hh.type='highpass';hh.frequency.value=4200;hh.connect(o);
-  const kd=kit(c,dr),kh=kit(c,hh),kt=kit(c,o),me=AB={x:[vn,ww],c,o,s,l,kt,k,nt:0,st:0,ar:rnd(4),ch:null,tr:0,iv:0};
+  /* ความเป็น lofi: ระดับเสียงแกว่งเบา ๆ เหมือนเทป กลองทุ้ม และคอร์ดยุบลงนิดทุกครั้งที่กลองใหญ่ลง */
+  const ww=c.createOscillator(),wob=c.createGain(),dk=c.createGain(),dr=c.createBiquadFilter(),hh=c.createBiquadFilter();ww.frequency.value=.55;wob.gain.value=7;ww.connect(wob);ww.start();dk.connect(lp);dr.type='lowpass';dr.frequency.value=3600;dr.connect(o);hh.type='highpass';hh.frequency.value=4200;hh.connect(o);
+  const kd=kit(c,dr),kh=kit(c,hh),kt=kit(c,o),me=AB={x:[ww],c,o,s,l,kt,k,nt:0,st:0,ar:rnd(4),ch:null,tr:0,iv:0};
   /* คอร์ดยาวลอยอยู่ข้างหลัง ค่อย ๆ ดังแล้วค่อย ๆ หาย ซ้อนกับห้องถัดไป */
   const pad=(ch,t,d)=>{for(let i=1;i<5;i++)for(const u of [-6,6]){const w=c.createOscillator(),e=c.createGain();w.type='triangle';w.frequency.value=hz(ch[i]+me.tr);w.detune.value=u;wob.connect(w.detune);e.gain.setValueAtTime(0,t);e.gain.linearRampToValueAtTime(.005,t+d*.4);e.gain.linearRampToValueAtTime(0,t+d*1.25);w.connect(e);e.connect(lp);w.start(t);w.stop(t+d*1.25+.05)}};
   /* ดีดหนึ่งเสียง: ขึ้นเร็วแล้วจางเร็ว เวลาและน้ำหนักเหลื่อมกันนิดเดียวเหมือนคนเล่น */
@@ -165,14 +164,15 @@ function ambOn(k){if(AB&&AB.k===k)return;ambOff();const c=audio();if(!c)return;t
     if(qs){if(i%4===2)kd.nz(T,.05,.03,1800);return}
     if(i===3){rho(ch,t,.03,d*2);bas(R,t,.1,d*1.4)}else if(i===5)bas(R>44?R-5:R+7,t,.11,d*1.6);else if(od&&i===7)bas(R+12,t,.06,d*.8);if(od&&i===6)rho(ch,t,.02,d*1.5);
     if(!i||i===5||(od&&i===3)||(bs&&i===7)||(cg&&!(i%2)))kick(t,T,i?.15:.2);
-    if(i%4===2){kd.nz(T+.012,.14,.1,2600);kd.ton(195,T+.012,.07,'triangle',.05,150)}kh.nz(T,i%2?.05:.03,(i%2?.038:.025)*(.7+Math.random()*.5),12000);if(br%8===7&&i>5)kd.nz(T+d*.5,.07,.05,2200);
+    /* ฉาบค่อย ๆ ดังขึ้นเหมือนเขย่าลูกแซ็ก ถ้าเริ่มดังทันทีจะฟังคล้ายไฟช็อต */
+    if(i%4===2){kd.nz(T+.012,.14,.1,2600);kd.ton(195,T+.012,.07,'triangle',.05,150)}kh.nz(T,i%2?.075:.06,(i%2?.034:.024)*(.85+Math.random()*.3),7000,0,.02);if(br%8===7&&i>5)kd.nz(T+d*.5,.07,.05,2200);
     if(cg)key(R+12+i,t,.045,.3);
     const x=br%24,k2=n%192,L=mn?MEL:MEB,m=L[k2]||0,a=ARP[me.ar][i];
     if(m&&mn&&x>15){let g=1;while(g<8&&!L[(k2+g)%192])g++;wsl(m,t+.015,.048,d*g*.92)}else if(m){key(m,t,.095,ep[2]*1.3);if(x>7&&x<16)key(m+12,t,.014,.4)}
     if(a&&!mn&&x>15)key(ch[a]+12,t,.035,ep[2])};
   me.iv=setInterval(()=>{if(AB!==me||c.state!=='running')return;const t=c.currentTime,b=RUN&&RUN.b,bs=!mn&&b&&!RUN.duel&&RUN.foes[RUN.st]&&RUN.foes[RUN.st].s,d=30/(mn?88:!AK[k]?90:bs?104:96);o.gain.setTargetAtTime(document.hidden?0:mn?.3:sheet.hidden?.26:.21,t,.25);if(document.hidden){me.nt=0;return}
     if(me.nt<t){me.nt=t+.06}while(me.nt<t+.55){play_(me.st++,me.nt,d);me.nt+=d}
-    if(!ex||mn||Math.random()>.05)return;if(ex==='drop')kt.ton(700+rnd(900),0,.32,'sine',.07,420);else if(ex==='bub')for(let i=0;i<3;i++)kt.ton(180+rnd(160),i*.09,.11,'sine',.14,380+rnd(200));else if(ex==='zap')for(let i=0;i<4;i++)kt.nz(i*.045,.03,.06,5000);else kt.nz(0,.05,.1,2400)},180);vol()}catch(e){AB=null}}
+    if(!ex||mn||Math.random()>.05)return;if(ex==='drop')kt.ton(700+rnd(900),0,.32,'sine',.07,420);else if(ex==='bub')for(let i=0;i<3;i++)kt.ton(180+rnd(160),i*.09,.11,'sine',.14,380+rnd(200));},180);vol()}catch(e){AB=null}}
 /* เสียงหัวใจเต้นตามจังหวะเดียวกับฉาก ดังขึ้นตอนบอส ตอนศัตรูชาร์จ และตอนเลือดเราเหลือน้อย */
 function thump(d){const a=AB,b=RUN&&RUN.b;if(!a||!b||a.c.state!=='running'||document.hidden)return;const f=RUN.foes[RUN.st],v=RUN.hp<=MX()*.3?.6:!RUN.duel&&(f.s||(b.int&&b.int.t==='charge'))?.38:AK[a.k]==='flow'?.16:0;if(v)try{a.kt.ton(110,0,.15,'sine',v,50);a.kt.ton(88,d*.3,.17,'sine',v*.7,44)}catch(e){}}
 function sfx(n,x){const t=performance.now();if(t-(sfT[n]||-99)<70)return;sfT[n]=t;if(WD)WD.fx(n);const c=audio();if(c&&c.state!=='closed')try{SFX[n](kit(c,OUT),x)}catch(e){}}
