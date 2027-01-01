@@ -44,12 +44,19 @@ def add(out,show=False):
     cnt=collections.Counter(k for v in P.values() for k in {k for k,_ in v})
     ch_=lambda c:c['i'][0] in 'da';any_={i for p in P for i in p};print('คู่',dict(cnt),'การ์ดที่มีความสัมพันธ์เฉพาะ',len(any_),'จาก',len(C))
     D=[]
+    def one(q):
+        ch,n=q.split(' ',1);m=[c['i'] for s in ('ap','biochem','orchem') for c in out[s] if c['c']==ch and c['n'].replace('⭐','').strip()==n]
+        assert len(m)==1,(q,m);return m[0]
     for boss,L in ((0,foes.F),(1,foes.BOSS)):
         for k,n,b,c,(tr,d),t,use,plus,ci,cplus,cut in L:
             def by_f(lab,rx): return [x['i'] for x in out['drug'] if rx and any(re.search(rx,z) for q,l in x['f'] if q==lab for z in l)]
             cu=set(sel(cut)) if cut else set();y=[i for i in dict.fromkeys(by_f('ใช้เมื่อ',use)+(sel(plus) if plus else [])) if i not in cu]
             no=[i for i in dict.fromkeys(by_f('ห้ามหรือระวัง',ci)+(sel(cplus) if cplus else [])) if i not in y]
             assert set(t.split())<=keys;z={'k':k,'n':n,'b':b,'c':c,'tr':tr,'d':d,'t':t.split(),'y':y,'x':no}
+            # o การ์ดความรู้ประจำอวัยวะ · w เหตุผลที่ยานั้นไม่เหมาะ ไว้เฉลยหลังจบด่าน
+            z['o']=[one(q) for q in foes.ORG[k]];z['w']={}
+            for i in no:
+                m=[v for rx,v in foes.WHY[k] if re.search(rx,N[i]['n']) or re.search(rx,N[i]['k'])];assert m,('ไม่มีเหตุผล',k,N[i]['n'],N[i]['k']);z['w'][i]=m[0]
             if boss: z['s']=1
             D.append(z)
             if show: print('\n##',n,len(y),len(no),'\n+',', '.join(N[i]['n'] for i in y),'\n-',', '.join(N[i]['n'] for i in no))
