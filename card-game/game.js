@@ -3,7 +3,7 @@
           a:{n:ชื่อความสามารถ,c:ATP,x:[[จังหวะ,[[ผล,ค่า]]]],k:พลังโจมตี,h:เลือด}} ตัวละครมี k,h ส่วนเวทไม่มี (เขียนที่ src/card-game/ab-*.txt)
    เซฟ: S.ok[การ์ด]="รหัสข้อ.รหัสข้อ" ข้อที่เคยตอบถูก · S.miss[รหัสข้อ]=การ์ด ข้อที่ยังค้าง */
 {
-const REL='1 ม.ค. 07:19'; // วันของรุ่นนี้ stamp.py เขียนให้เอง วันไหนมีหลายรุ่นจะมีเวลาต่อท้าย
+const REL='1 ม.ค. 07:27'; // วันของรุ่นนี้ stamp.py เขียนให้เอง วันไหนมีหลายรุ่นจะมีเวลาต่อท้าย
 const $=i=>document.getElementById(i),app=$('app'),sheet=$('sheet');
 const esc=s=>String(s).replace(/[&<>"']/g,m=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[m]));
 const br=s=>esc(s).replace(/\n/g,'<br>');
@@ -90,7 +90,8 @@ let HT=0,RNW=0;
 function renew(){const c=AC;RNW=0;if(!c||!MSF)return;ambOff();AC=OUT=NZ=MB=RV=VN=null;setTimeout(()=>{try{c.close().catch(()=>{})}catch(e){}},500)}
 /* playback: iPhone ที่เปิดสวิตช์เงียบอยู่ก็ยังได้ยิน (Safari 16.4 ขึ้นไป) */
 function audio(){if(!S.snd)return null;try{if(navigator.audioSession&&navigator.audioSession.type!=='playback')navigator.audioSession.type='playback'}catch(e){}try{if(!AC){const K=window.AudioContext||window.webkitAudioContext;if(!K)return null;AC=MSF?new K(srate()):new K();OUT=bus(AC)}if(AC.state!=='running'&&AC.state!=='closed'){const r=AC.resume();if(r&&r.catch)r.catch(()=>{})}}catch(e){return null}return AC}
-const bus=c=>{const g=c.createGain(),k=c.createDynamicsCompressor();g.gain.value=.42;g.connect(k);k.connect(c.destination);return g};
+/* เอฟเฟกต์ดังกว่าเพลงชัดเจน ตัวคุมยอดเสียงกันเสียงแตกตอนหลายเสียงซ้อนกัน */
+const bus=c=>{const g=c.createGain(),k=c.createDynamicsCompressor();g.gain.value=.6;for(const [n,v] of [['threshold',-12],['knee',8],['ratio',10],['attack',.002],['release',.12]])k[n].value=v;g.connect(k);k.connect(c.destination);return g};
 /* แตะครั้งแรกที่ไหนก็ได้ เพลงเริ่ม · iPhone พักเสียงตอนสลับแอป จึงปลุกใหม่ทุกครั้งที่แตะหรือกลับมา */
 const wake=e=>{const t=e.target&&e.target.closest?e.target.closest('button'):null;if(!S.snd||(t&&t.matches('#vol,#snd')))return;if(RNW)renew();audio();if(!AB)mus();if(e.type==='click'&&t&&!t.closest('.opts'))sfx('tap')};
 for(const e of ['pointerdown','touchend','click','keydown'])document.addEventListener(e,wake,{capture:true,passive:true});
@@ -98,14 +99,18 @@ document.addEventListener('visibilitychange',()=>{if(document.hidden){HT=Date.no
 /* ton(ความถี่, เริ่ม, นาน, ชนิดคลื่น, ดัง, ความถี่ปลายทาง) nz คือเสียงซ่า */
 const kit=(c,o)=>({ton(f,t,d,w='triangle',v=.3,f2){const s=c.createOscillator(),g=c.createGain(),a=c.currentTime+t;s.type=w;s.frequency.setValueAtTime(f,a);if(f2)s.frequency.exponentialRampToValueAtTime(f2,a+d);g.gain.setValueAtTime(.0001,a);g.gain.exponentialRampToValueAtTime(v,a+.012);g.gain.exponentialRampToValueAtTime(.0001,a+d);s.connect(g);g.connect(o);s.start(a);s.stop(a+d+.03)},
   nz(t,d,v=.3,fc=1200,fc2){const n=Math.ceil(c.sampleRate*d),b=c.createBuffer(1,n,c.sampleRate),x=b.getChannelData(0);for(let i=0;i<n;i++)x[i]=(Math.random()*2-1)*(1-i/n);const s=c.createBufferSource(),f=c.createBiquadFilter(),g=c.createGain(),a=c.currentTime+t;f.type='lowpass';f.frequency.setValueAtTime(fc,a);if(fc2)f.frequency.exponentialRampToValueAtTime(fc2,a+d);g.gain.value=v;s.buffer=b;s.connect(f);f.connect(g);g.connect(o);s.start(a)}});
-const SFX={tap:k=>k.ton(740,0,.08,'sine',.2,560),dive:k=>{k.nz(0,1.1,.7,240,3200);k.ton(330,0,1,'sine',.35,58)},card:k=>k.nz(0,.12,.9,2600,700),hit:k=>{k.nz(0,.14,.8,1500,300);k.ton(170,0,.16,'sine',.8,55)},big:k=>{k.nz(0,.34,.8,1100,120);k.ton(130,0,.4,'sine',.8,34)},
+const SFX={tap:k=>k.ton(740,0,.09,'sine',.5,560),dive:k=>{k.nz(0,1.1,.7,240,3200);k.ton(330,0,1,'sine',.35,58)},card:k=>k.nz(0,.12,.9,2600,700),hit:k=>{k.nz(0,.14,1.15,1700,300);k.ton(170,0,.17,'sine',1.05,55)},big:k=>{k.nz(0,.34,.8,1100,120);k.ton(130,0,.4,'sine',.8,34)},
+  /* ผลของการ์ด: ฟื้นเลือด เกราะ กันได้ พิษ แรงขึ้น หยุด ลงสนาม อ่อนลง ล้ม ยาตรงโรค ยาที่ไม่ควรใช้ */
+  heal:k=>[587,880,1175].forEach((f,i)=>k.ton(f,i*.07,.3,'sine',.29)),shd:k=>{k.ton(1480,0,.34,'triangle',.4);k.ton(2217,.015,.26,'sine',.24);k.nz(0,.05,.8,5200,1800)},blk:k=>{k.nz(0,.08,1.4,4200,900);k.ton(620,0,.1,'square',.28,380)},
+  poi:k=>[170,230,310].forEach((f,i)=>k.ton(f,i*.085,.13,'sine',.48,f*1.9)),pow:k=>{k.ton(294,0,.24,'sawtooth',.23,588);k.ton(440,.08,.22,'triangle',.5,880)},stp:k=>{k.ton(1568,0,.4,'sine',.36,392);k.nz(0,.22,.4,6000,1500)},
+  land:k=>{k.ton(240,0,.16,'sine',1.1,82);k.nz(0,.07,.85,1800,500)},dn:k=>{k.ton(392,0,.22,'triangle',.5,262);k.ton(294,.1,.26,'triangle',.45,185)},fall:k=>{k.ton(440,0,.42,'triangle',.64,98);k.nz(.1,.2,.5,900,200)},fit:k=>[1047,1568,2093].forEach((f,i)=>k.ton(f,i*.06,.34,'triangle',.3)),bad:k=>{k.ton(208,0,.34,'square',.3,196);k.ton(220,0,.34,'square',.3,185)},
   /* ตอบถูกติดกันยิ่งมาก เสียงยิ่งสูง */
   ok:(k,n)=>{const p=2**(Math.min(n||1,8)/12);[523,659,784].forEach((f,i)=>k.ton(f*p,i*.07,.26,'triangle',.5))},fast:k=>[784,988,1175,1568].forEach((f,i)=>k.ton(f,i*.05,.26,'triangle',.46)),
-  no:k=>{k.ton(233,0,.2,'sawtooth',.16,196);k.ton(175,.16,.34,'sawtooth',.16,116)},tick:k=>k.ton(1150,0,.06,'square',.3),
+  no:k=>{k.ton(233,0,.2,'sawtooth',.38,196);k.ton(175,.16,.34,'sawtooth',.38,116)},tick:k=>k.ton(1150,0,.07,'square',.62),
   chg:k=>{k.ton(70,0,.9,'sawtooth',.4,310);k.nz(0,.9,.3,300,2400)},brk:k=>{k.nz(0,.3,.7,5200,500);[1319,988,1760].forEach((f,i)=>k.ton(f,i*.05,.32,'triangle',.24));k.ton(120,0,.3,'sine',.6,40)},
   ult:k=>{k.nz(0,.5,.3,300,5000);k.ton(110,0,.5,'sawtooth',.2,440);[392,523,659,784].forEach(f=>k.ton(f,.5,.8,'triangle',.22));k.ton(65,.5,.7,'sine',.4,45)},
   fate:k=>[0,.24,.95,1.19].forEach((t,i)=>k.ton(i%2?58:72,t,.22,'sine',.9,38)),boss:k=>{[82,87].forEach(f=>k.ton(f,0,1.2,'sawtooth',.18));k.ton(41,0,1.2,'sine',.6);k.nz(0,.5,.3,400,80)},
-  win:k=>[523,659,784,1047,784,1047].forEach((f,i)=>k.ton(f,[0,.12,.24,.36,.54,.66][i],i>4?.7:.22,'triangle',.3)),lose:k=>[392,349,311,233].forEach((f,i)=>k.ton(f,i*.2,.4,'triangle',.26))};
+  win:k=>[523,659,784,1047,784,1047].forEach((f,i)=>k.ton(f,[0,.12,.24,.36,.54,.66][i],i>4?.7:.22,'triangle',.4)),lose:k=>[392,349,311,233].forEach((f,i)=>k.ton(f,i*.2,.4,'triangle',.42))};
 /* ---------- เพลงและเสียงบรรยากาศ ---------- */
 /* AT เสียงของอวัยวะ: ชนิดตัวกรอง ความถี่ ความคม ความดัง จังหวะขึ้นลงต่อวินาที ลึกแค่ไหน เสียงแทรก */
 const AT={flow:['lowpass',420,.8,.5,.9,.55,''],air:['bandpass',900,.7,.8,.24,.92,''],gut:['lowpass',260,1.5,.5,.35,.5,'bub'],nrv:['bandpass',1900,2,.08,.13,.6,'zap'],calm:['bandpass',600,.6,.3,.09,.8,'drop'],fire:['lowpass',620,.7,.4,.5,.4,'crk'],wet:['lowpass',480,1,.32,.17,.6,'drop'],room:['lowpass',150,.8,.2,.07,.3,'']},
@@ -165,11 +170,11 @@ function ambOn(k){if(AB&&AB.k===k)return;ambOff();const c=audio();if(!c)return;t
     const x=br%24,k2=n%192,L=mn?MEL:MEB,m=L[k2]||0,a=ARP[me.ar][i];
     if(m&&mn&&x>15){let g=1;while(g<8&&!L[(k2+g)%192])g++;wsl(m,t+.015,.048,d*g*.92)}else if(m){key(m,t,.095,ep[2]*1.3);if(x>7&&x<16)key(m+12,t,.014,.4)}
     if(a&&!mn&&x>15)key(ch[a]+12,t,.035,ep[2])};
-  me.iv=setInterval(()=>{if(AB!==me||c.state!=='running')return;const t=c.currentTime,b=RUN&&RUN.b,bs=!mn&&b&&!RUN.duel&&RUN.foes[RUN.st]&&RUN.foes[RUN.st].s,d=30/(mn?88:!AK[k]?90:bs?104:96);o.gain.setTargetAtTime(document.hidden?0:mn?.54:sheet.hidden?.46:.37,t,.25);if(document.hidden){me.nt=0;return}
+  me.iv=setInterval(()=>{if(AB!==me||c.state!=='running')return;const t=c.currentTime,b=RUN&&RUN.b,bs=!mn&&b&&!RUN.duel&&RUN.foes[RUN.st]&&RUN.foes[RUN.st].s,d=30/(mn?88:!AK[k]?90:bs?104:96);o.gain.setTargetAtTime(document.hidden?0:mn?.3:sheet.hidden?.26:.21,t,.25);if(document.hidden){me.nt=0;return}
     if(me.nt<t){me.nt=t+.06}while(me.nt<t+.55){play_(me.st++,me.nt,d);me.nt+=d}
-    if(!ex||mn||Math.random()>.05)return;if(ex==='drop')kt.ton(700+rnd(900),0,.32,'sine',.035,420);else if(ex==='bub')for(let i=0;i<3;i++)kt.ton(180+rnd(160),i*.09,.11,'sine',.07,380+rnd(200));else if(ex==='zap')for(let i=0;i<4;i++)kt.nz(i*.045,.03,.03,5000);else kt.nz(0,.05,.05,2400)},180);vol()}catch(e){AB=null}}
+    if(!ex||mn||Math.random()>.05)return;if(ex==='drop')kt.ton(700+rnd(900),0,.32,'sine',.07,420);else if(ex==='bub')for(let i=0;i<3;i++)kt.ton(180+rnd(160),i*.09,.11,'sine',.14,380+rnd(200));else if(ex==='zap')for(let i=0;i<4;i++)kt.nz(i*.045,.03,.06,5000);else kt.nz(0,.05,.1,2400)},180);vol()}catch(e){AB=null}}
 /* เสียงหัวใจเต้นตามจังหวะเดียวกับฉาก ดังขึ้นตอนบอส ตอนศัตรูชาร์จ และตอนเลือดเราเหลือน้อย */
-function thump(d){const a=AB,b=RUN&&RUN.b;if(!a||!b||a.c.state!=='running'||document.hidden)return;const f=RUN.foes[RUN.st],v=RUN.hp<=MX()*.3?.3:!RUN.duel&&(f.s||(b.int&&b.int.t==='charge'))?.18:AK[a.k]==='flow'?.08:0;if(v)try{a.kt.ton(110,0,.15,'sine',v,50);a.kt.ton(88,d*.3,.17,'sine',v*.7,44)}catch(e){}}
+function thump(d){const a=AB,b=RUN&&RUN.b;if(!a||!b||a.c.state!=='running'||document.hidden)return;const f=RUN.foes[RUN.st],v=RUN.hp<=MX()*.3?.6:!RUN.duel&&(f.s||(b.int&&b.int.t==='charge'))?.38:AK[a.k]==='flow'?.16:0;if(v)try{a.kt.ton(110,0,.15,'sine',v,50);a.kt.ton(88,d*.3,.17,'sine',v*.7,44)}catch(e){}}
 function sfx(n,x){const t=performance.now();if(t-(sfT[n]||-99)<70)return;sfT[n]=t;if(WD)WD.fx(n);const c=audio();if(c&&c.state!=='closed')try{SFX[n](kit(c,OUT),x)}catch(e){}}
 const buzz=ms=>{if(S.snd&&navigator.vibrate&&(!navigator.userActivation||navigator.userActivation.hasBeenActive))try{navigator.vibrate(ms)}catch(e){}};
 function quake(){const e=app.querySelector('.field');if(!e)return;e.classList.remove('quake');void e.offsetWidth;e.classList.add('quake');setTimeout(()=>e.classList.remove('quake'),460);sfx('big');buzz(60)}
@@ -400,7 +405,9 @@ function autoE(){clearTimeout(ATM);const e=$('end');if(!e)return;e.classList.rem
   void e.offsetWidth;e.style.setProperty('--t',t+'ms');e.classList.add('au');ATM=setTimeout(()=>{if(!spent())return;if(!sheet.hidden||document.hidden)return autoE();endTurn(1)},t)}
 const duelMsg=()=>{const b=RUN.b;if(RUN.pv==='o'&&away)return 'หลุดการเชื่อมต่อ รอกลับมา';if(act===1)return 'กำลังเลือกการ์ด';if(b.stun)return 'ทีมขยับไม่ได้ 1 เทิร์น';const n=flip(()=>b.team.reduce((a,u)=>a+atk(u),0));return n?`เทิร์นหน้าทีมจะตีรวม ${Math.max(0,n-b.wk)}`:RUN.pv?'ยังไม่มีตัวละครในสนาม':'ตาคุณแล้ว'};
 const side=w=>!fl?w:w==='me'?'foe':w==='foe'?'me':w==='mt'?'fs':w==='fs'?'mt':w;
-function pop(w,t){w=side(w);const e=$(w);if(!e)return;const d=document.createElement('div'),n=e.querySelectorAll(':scope>.pop').length;d.className='pop';d.textContent=t;d.style.marginLeft=[0,46,-46,80,-80][n%5]+'px';e.append(d);setTimeout(()=>d.remove(),1000)}
+/* เสียงตามตัวหนังสือที่ลอยขึ้น หลายตัวพร้อมกันดังครั้งเดียว */
+const PSF=[[/^(\+|ล้าง)/,'heal'],[/^เกราะ/,'shd'],[/^(กัน|ต้าน)/,'blk'],[/^พิษ/,'poi'],[/−/,'dn'],[/^แรง/,'pow'],[/^เลือด/,'heal'],[/^(หยุด|ขยับ)/,'stp']];
+function pop(w,t){w=side(w);const e=$(w);if(!e)return;const sf=PSF.find(x=>x[0].test(t));if(sf)sfx(sf[1]);const d=document.createElement('div'),n=e.querySelectorAll(':scope>.pop').length;d.className='pop';d.textContent=t;d.style.marginLeft=[0,46,-46,80,-80][n%5]+'px';e.append(d);setTimeout(()=>d.remove(),1000)}
 function anim(id,cl){id=side(id);const e=$(id);if(!e)return;e.classList.remove(cl);void e.getBoundingClientRect();e.classList.add(cl);if(cl==='hit')sfx('hit');if(cl!=='die')setTimeout(()=>e.classList.remove(cl),520)}
 const uid=u=>(fl?'v':'u')+RUN.b.team.indexOf(u);
 /* ตีฝ่ายตรงข้าม: ในโหมดดวลด่านหน้ารับแทน ส่วนเกินทะลุถึงตัวผู้เล่น · by คือตัวละครที่ตี (เวทและความสามารถไม่มี) */
@@ -413,7 +420,7 @@ function shield(n){const b=RUN.b,a=Math.min(b.my,n);b.my-=a;return n-a}
 function wound(u,n,by){const b=RUN.b;if(n<=0)return 0;const th=(RUN.duel&&!by)||u.sil?0:pas(u,'th')+(u.th||0),back=()=>{if(!th)return;if(by)flip(()=>{if(RUN.b.team.includes(by))wound(by,th)});else hitFoe(th)};
   if(u.by){u.by=0;pop(uid(u),'กันได้');back();return 0}
   n=Math.max(0,n-pas(u,'ar'));const over=Math.max(0,n-u.h);u.h=Math.max(0,u.h-n);pop(uid(u),n?'-'+n:'กันได้');anim(uid(u),'hit');back();if(!b.team.includes(u))return over;
-  if(u.h<=0){b.team.splice(b.team.indexOf(u),1);b.disc.push({i:u.i,q:u.q,re:0});b.fall=u.i;fire(u,'d')}else fire(u,'h');return over}
+  if(u.h<=0){b.team.splice(b.team.indexOf(u),1);b.disc.push({i:u.i,q:u.q,re:0});b.fall=u.i;sfx('fall');fire(u,'d')}else fire(u,'h');return over}
 function strike(n){n=shield(n);const u=front();if(!u)return n?hurt(n):pop('me','กันได้');const o=wound(u,n);if(o)hurt(o)}
 function sweep(n){for(const u of RUN.b.team.slice())if(!pas(u,'im'))wound(u,n);n=shield(n);if(n)hurt(n)}
 const fire=(u,t)=>{if(!u.sil)for(const [k,l] of CARDS[u.i].a.x)if(k===t)run(l,u.p)};
@@ -437,7 +444,7 @@ function run(l,m,o={}){const b=RUN.b,tm=b.team,up=(u,n)=>{u.h=Math.min(u.m,u.h+n
   deep--}
 /* ตัวละครลงสนาม: สนามเต็มให้แทนตัวที่เลือกไว้ */
 function enter(x,m,r){const b=RUN.b,c=CARDS[x.i],s=stat(c,m),u={i:x.i,q:x.q,k:s.k,h:s.h,m:s.h,p:m,by:0};u.by=pas(u,'by');
-  if(b.team.length>=3){const o=b.team[r]||b.team[0];b.disc.push({i:o.i,q:o.q,re:0});b.team[b.team.indexOf(o)]=u}else b.team.push(u);paint();anim(uid(u),'in');return u}
+  if(b.team.length>=3){const o=b.team[r]||b.team[0];b.disc.push({i:o.i,q:o.q,re:0});b.team[b.team.indexOf(o)]=u}else b.team.push(u);paint();anim(uid(u),'in');sfx('land');return u}
 /* ความสัมพันธ์ของการ์ด RL[A][B]=[ชนิด,เหตุผล]: + เสริมกัน, - A ต้าน B ฝั่งตรงข้าม, ! A ทำให้ B ในทีมเดียวกันอ่อนลง (ยาตีกัน), x ทั้งสองแบบ
    ไม่มีความสัมพันธ์เฉพาะแต่อยู่สายเดียวกัน ได้บัฟเล็กตามสาย · ลงก่อนหรือหลังให้ผลเหมือนกัน */
 const same=(a,b)=>a.t.find(t=>b.t.includes(t)),rel=(a,b,k)=>{const r=RL[a.i]&&RL[a.i][b.i];return r&&k.includes(r[0])?r:null};
@@ -472,8 +479,8 @@ function boostT(l,c){const o=[],f=(q,me)=>l.filter(x=>x.q===q&&!!x.me===!!me),ad
 /* โรค: ยาดูจากข้อบ่งใช้และข้อห้ามจริง ส่วน A&P กับเวทดูจากสายความรู้ */
 const fits=(c,f)=>!!f.y&&(c.s==='drug'?f.y.includes(c.i):!!f.o&&f.o.includes(c.i)||c.t.some(t=>f.t.includes(t))),harms=(c,f)=>!!f.x&&f.x.includes(c.i);
 function treat(c,m){const b=RUN.b,f=RUN.foes[RUN.st];if(RUN.duel||!f.y)return null;(b.kn=b.kn||[]).push(c.i);const lo=n=>{b.atk=Math.max(2,b.atk+n);if(b.int&&(b.int.t==='atk'||b.int.t==='area'))b.int.n=Math.max(1,b.int.n+n)};
-  if(fits(c,f)){const D=c.s==='drug',n=Math.round((D?5:3)*m);hitFoe(n);if(D)lo(-1);return [D?`ตรงโรค โจมตีเพิ่ม ${n} และ${f.n}แรงลดลง 1`:`ความรู้ตรงโรค โจมตีเพิ่ม ${n}`]}
-  if(harms(c,f)){lo(1);return [`ไม่เหมาะกับโรคนี้ ${f.n}แรงขึ้น 1`,(f.w||{})[c.i]]}return null}
+  if(fits(c,f)){const D=c.s==='drug',n=Math.round((D?5:3)*m);hitFoe(n);if(D){lo(-1);sfx('fit')}return [D?`ตรงโรค โจมตีเพิ่ม ${n} และ${f.n}แรงลดลง 1`:`ความรู้ตรงโรค โจมตีเพิ่ม ${n}`]}
+  if(harms(c,f)){lo(1);sfx('bad');return [`ไม่เหมาะกับโรคนี้ ${f.n}แรงขึ้น 1`,(f.w||{})[c.i]]}return null}
 /* sp 1 คือเสริมทีม ใช้ได้เฉพาะตัวละครตอนสนามเต็ม */
 async function play(sp){
   if(lock||sel<0)return;const b=RUN.b,x=b.hand[sel],c=CARDS[x.i],w=cost(c);if(w>b.atp)return;lock=true;sp=sp===1&&CHAR(c.s)&&b.team.length>2;
