@@ -1,7 +1,7 @@
 // คอนโซลของหน้าเกม (localhost): เช็กการ์ดประจำด่านครบทุกโรค ทั้งตอนเน้นวิชาและตอนปิดบท  await gload(); locTest()  · bad ต้องว่าง
 window.gload=async()=>{const src=await (await fetch('/card-game/game.js?t='+Date.now())).text(),k=src.lastIndexOf('boot();link();');
  (0,eval)(src.slice(0,k)+`window.G={power,deal,profile,PFS,names,lobby,pass,h2,card,face,full,gart,art,gold,build,rid,GI,GD,GX,MUG,detail,question,book,BK,ult,cut,home,hero,trait,abil,ail,aims,hitN,isKey,ksOf,kName,ailT,sees,enrage,front,shield,strike,play,endTurn,knowT,paint,set sel(v){sel=v},set lock(v){lock=v},set act(v){act=v},get S(){return S},enter,lend,cast,fire,anim,hitFoe,hurt,flip,show1,echo,lendB,turn,swapR,pass,lose,versus,storm,clash,fxv,CARDS,LK:()=>LK,CH,get CHS(){return CH},fits,harms,pool,LV,newFight,deckOf,local,lcAns,trip,battle,start,paint,win,reward,finish,treat,preT,lc,trap,CHAR,own,how,boot,save,saveRun,merge,lineup,lvOf,bsOf,bsG,metB,wonB,ALLF,set S(v){S=v},get R(){return RUN},set R(v){RUN=v}};`+src.slice(k).replace('link();',''));
- await new Promise(r=>setTimeout(r,1500));return Object.keys(G.CARDS).length};
+ /* รอจนข้อมูลโหลดครบจริง เครื่องยุ่งจะได้ไม่เริ่มก่อน */for(let k=0;k<300&&!(G.LK()&&Object.keys(G.CARDS).length>2000);k++)await new Promise(r=>setTimeout(r,100));await new Promise(r=>setTimeout(r,400));return Object.keys(G.CARDS).length};
 window.locTest=(N=40,pt=0,np=1)=>{const C=G.CARDS,bi=i=>C[i].b||i,S=G.S,bad={},t=(n,c)=>{if(!c)bad[n]=(bad[n]||0)+1},cnt={},keep=JSON.stringify([S.off,S.focus,S.miss]);S.mode='run';let runs=0;const short={};
  const ch=i=>C[i].s==='drug'||C[i].s==='ap';
  for(const f of G.LK().f.filter((f,i)=>i%np===pt))for(const focus of ['','drug','ap','biochem','orchem'])for(const off of [0,1,2])for(let r=0;r<(off||focus?6:N);r++){
@@ -18,7 +18,7 @@ window.locTest=(N=40,pt=0,np=1)=>{const C=G.CARDS,bi=i=>C[i].b||i,S=G.S,bad={},t
   t(id+' ใบประจำด่านไม่อยู่ครบ',l.every(i=>d.includes(i)));t(id+' มือแรกมีไม่ถึง 2',d.slice(0,5).filter(i=>l.includes(i)).length>=Math.min(2,l.length));t(id+' รางวัลหาย',R.got.every(i=>d.includes(i)));
   t(id+' ตัวละครเปลี่ยนจำนวน',d.filter(ch).length===base.filter(ch).length);t(id+' ปิดบทไว้แต่ยังหยิบ',l.every(i=>!S.off.includes(C[i].c)));t(id+' ความรู้ไม่ตรงโรค',o.every(i=>G.fits(C[i],f)));t(id+' ยาหนึ่งตัวเป็นทั้งสองอย่าง',!y.some(i=>x.includes(i)));
   t(id+' ไม่มีเหตุผล',x.every(i=>f.w[bi(i)]));
-  if(!off){t(id+' ไม่ครบ 2+1+1: '+[y.length,o.length,x.length],y.length===2&&o.length===1&&x.length===1)}else{const k=id+' '+[y.length,o.length,x.length];short[k]=(short[k]||0)+1}
+  if(!off){/* ยาของโรคที่สำรับมีอยู่แล้วเติมซ้ำไม่ได้ ที่ขาดใช้ความรู้แทน รวม 4 ใบเสมอ */const nb=new Set(base.map(i=>C[bi(i)].n)),av=new Set([...f.y,...(f.kc||[])].map(i=>C[i].n).filter(n=>!nb.has(n))).size,w=Math.min(2,av);t(id+' ไม่ครบ '+[w,3-w,1]+': '+[y.length,o.length,x.length],y.length===w&&o.length===3-w&&x.length===1)}else{const k=id+' '+[y.length,o.length,x.length];short[k]=(short[k]||0)+1}
   if(!focus&&!off){const k=f.k;cnt[k]=cnt[k]||new Set();o.forEach(i=>cnt[k].add(C[i].n))}
  }
  [S.off,S.focus,S.miss]=JSON.parse(keep);G.R=null;G.save();G.saveRun();return JSON.stringify({runs,bad,short:Object.entries(short).slice(0,60),org:Object.fromEntries(Object.entries(cnt).map(([k,v])=>[k,[...v].join('; ')]))})};
