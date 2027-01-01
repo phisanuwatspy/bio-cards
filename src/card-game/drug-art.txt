@@ -1,0 +1,318 @@
+# หน้าตาตัวละครยา บรรทัดละตัว ใช้ร่วมกันทุกบทที่มียาตัวนั้น · วาดโดยชุดตัวละครท้าย card-game/art.js
+# รหัสยา|สีหลัก|สีเข้ม|ผม|หัว|ชุด|ตราที่อก|มือซ้าย|มือขวา|หน้า   ข้อความหลัง # ของแต่ละช่อง = ที่มาจากโครงสร้างหรือการออกฤทธิ์ แสดงในหน้าการ์ด
+# วง: "6a 0:5(N72)" = วง 6 aromatic ต่อขอบขวาด้วยวง 5 มี N ที่มุม 72° ดูวิธีเขียนเต็มใน art.js
+# บท 1 ปวด ข้อ เกาต์
+nc1m|#2dd4bf|#0f766e|short:o||coat|6ar+O@180+N@0#วง benzene มี OH กับ NH อยู่ตรงข้ามกัน = ตำแหน่ง para|u.therm#ลดไข้ที่ hypothalamus|h.liver:NAPQI#เกินขนาดแล้ว NAPQI ทำลายตับ|h
+d1zv|#fbbf24|#92400e|spiky:y|tie|gi:r|6ar#วง phenyl|h.sword:COOH#หมู่กรดของ propionic acid|u.glove|g
+7s1c|#fb923c|#9a3412|flame:o||gi:o|6ar+CO@0#ketone คั่นระหว่างวง = keto|h.sword:COOH#หมู่กรดของ propionic acid|p|a
+zhuc|#f97316|#9a4a0c|slick:d|band:S#ใช้เฉพาะ S-isomer|gi:n|6a 0:6a#naphthalene สองวงติดกัน = nap|h.sword:COOH#หมู่กรดของ propionic acid|w|a
+69vr|#ea580c|#7c2d12|short:r|pom:Cl,Cl#คลอรีน 2 อะตอม = di-clo|gi:r|NH|h.sword:COOH#หมู่กรดของ phenylacetic acid|u|s
+cqoo|#d97706|#78350f|curly:v|*6a 0:5(N72)#indole ring = indo|gi:v||h.sword:COOH#หมู่กรดของ acetic acid|h.brain#ปวดหัวเป็นผลข้างเคียงเด่น|w
+kjxb|#b45309|#78350f|old:w|stache|gi:d|6a 0:6(S90,N30)#แกน oxicam มี S กับ N ในวง|h.sword:OH#enolic acid ไม่ใช่ carboxylic|u.clock:50h#half-life ยาวราว 50 ชั่วโมง|c
+d1zk|#f59e0b|#92400e|side:o|*5(S54,N-162)+CH₃@-18#methyl-thiazole = mel|gi:y||h.sword:OH#enolic acid|u.target#เลือก COX-2 มากกว่า|h
+wv11|#3b82f6|#1e3a8a|bun:b|*5(N54,N126)#pyrazole เชื่อมสองวงเบนซีน|over:w||h.key:SO₂NH₂#sulfonamide เสียบเข้ากระเป๋าข้างของ COX-2|p|s
+ofcv|#6366f1|#312e81|twin:v|*6ar(N60) ~0:6a(N60)#pyridine สองวงต่อกัน|over:y||h.key:SO₂CH₃#methyl sulfone ไม่มี sulfonamide|w|h
+i549|#64748b|#1e293b|side:k||split:b|6ar+O@0#วง phenyl ต่อ methoxy|h.orb:μ#จับ μ receptor อ่อน ๆ|h.orb:SNRI#ยับยั้งการเก็บกลับ 5-HT กับ NE|c
+mhbj|#1d4ed8|#172554|short:n|sleep:μ#full μ agonist|robe:y|6a 0:6 60:6#แกน phenanthrene สามวงหักมุม|h.poppy#มาจากฝิ่น|h.moon#ชื่อมาจาก Morpheus เทพแห่งความฝัน|z
+236d|#eab308|#713f12|wavy:y|*6=O@150 0:6 -60:6 0:5#4 วงของ steroid มีพันธะคู่เพิ่มในวง A (Δ1)|king:r||h.staff:OH#OH ที่ C-11 คือรูปที่ออกฤทธิ์|p|s
+ydja|#a855f7|#581c87|long:v|flower:v#มาจากดอก Colchicum|dress:y|7 141:6a 39^1:7#3 วง 6-7-7 ของ colchicine|h.rope#จับ tubulin ไม่ให้ต่อเป็น microtubule|d|h
+75co|#22c55e|#14532d|slick:g|shade|suit:y|6a(N-150,N90) 0:5(N0,N72)#หน้าตาเหมือน purine แค่สลับตำแหน่ง N|h.ban:XO#หลอก xanthine oxidase|p|l
+gono|#14b8a6|#134e4a|bob:t|pin:CN#หมู่ cyano|sport|5(S54,N-162)#thiazole ไม่ใช่โครง purine|h.stop:XO#ยับยั้ง xanthine oxidase|w|h
+5jr8|#eab308|#713f12|braid:y|*6a(N-150,N90) 0:6a(N-90,N90)#pteridine สองวงเหมือน folate|armor||h.lock:DHFR#ล็อก dihydrofolate reductase|u.leaf#ปลอมตัวเป็น folate|a
+5ltr|#38bdf8|#0c4a6e|curly:k3|specs|hoodie|6a+Cl@150 0:6a(N90)#quinoline มี Cl|h.eye#ต้องตรวจจอตาเป็นระยะ|u.orb:OH#หมู่ hydroxy|c
+5xxb|#fb7185|#881337|side:k||split:b|N=N#พันธะ azo ต่อยาสองตัว|h.orb:5-ASA#ครึ่ง 5-ASA ออกฤทธิ์ในลำไส้|h.orb:SP#ครึ่ง sulfapyridine|h
+znh3|#8b5cf6|#4c1d95|pony:v|pin:CF₃#CF₃ = flu|dress:w|5(O54,N126)#isoxazole เปิดวงแล้วจึงออกฤทธิ์|h.ban:DHODH#หยุดสร้าง pyrimidine|d|h
+# บท 2 ยาฆ่าเชื้อ
+vlb2|#f59e0b|#92400e|bob:g|pinl:OH#hydroxy = xi|armor||h.shield:4(N45) 0:5(S-50)#β-lactam ติดกับวง thiazolidine|h.sword:NH₂#หมู่ amino ช่วยผ่านเข้าเชื้อแกรมลบ|h
+72ah|#eab308|#713f12|slick:y|crown|armor||h.shield:4(N45) 0:5(S-50)#β-lactam ติดกับวง thiazolidine|u.mush#มาจากเชื้อรา Penicillium|s
+wpfq|#f59e0b|#92400e|spiky:o||armor:p||h.shield:4(N45) 0:5(S-50)#β-lactam ของ amoxicillin|h.shield:4(N45) 0:5(O-50)#โล่เสริม clavulanate มี O แทน S|g
+0525|#d97706|#78350f|short:d|helm:Cl#Cl บน isoxazolyl|armor:o||h.shield:4(N45) 0:5(S-50)#β-lactam ติดกับวง thiazolidine|h.wall#หมู่ใหญ่กัน penicillinase|a
+9kpj|#06b6d4|#155e75|tail:t||armor:b||h.shield:4(N45) 0:6(S-90)#β-lactam ติดวง 6 อะตอม = cephalosporin|u.clock:24h#half-life ยาว|s
+7ck1|#0ea5e9|#075985|flame:b|pin:N⁺#N⁺ ของ methylpyrrolidinium|armor:n||h.shield:4(N45) 0:6(S-90)#β-lactam ติดวง 6 อะตอม = cephalosporin|h.spear#มีทั้งประจุบวกและลบ ผ่านผนังแกรมลบเร็ว|a
+4hos|#2dd4bf|#115e59|bowl:t||armor:g||h.shield:4(N45) 0:6(S-90)#β-lactam ติดวง 6 อะตอม = cephalosporin|w.sword:NH₂#หมู่ amino เหมือน amoxicillin|h
+66f7|#8b5cf6|#4c1d95|long:v|crown|armor:v||h.shield:4(N45) 0:5+S@0#carbapenem ไม่มี S ในวง S ไปอยู่นอกวง|h.sword:OH#hydroxyethyl ทำให้ทน β-lactamase|s
+gwgm|#f472b6|#9d174d|twin:p|*15(N90)#วงใหญ่ 15 อะตอม มี N เพิ่มในวง|dress:y||h.candy#น้ำตาลที่เกาะข้างวง|u.clock:นาน#อยู่ในเนื้อเยื่อนาน|h
+65e9|#2dd4bf|#115e59|flame:t|*14#วงใหญ่ 14 อะตอม|cape:y||h.orb:OCH₃#6-O-methyl ทำให้ทนกรด|h.lock:3A4#ยับยั้ง CYP3A4|l
+epr6|#3b82f6|#1e3a8a|spiky:b|*6a+F@-150 0:6(N90)=O@-90#fluoroquinolone มี F ที่ตำแหน่ง 6|ninja:o|3#cyclopropyl = cipro|h.cut#ขวาง DNA gyrase|u|a
+y09h|#6366f1|#312e81|side:b|*6a+F@-150 0:6(N90)=O@-90#fluoroquinolone มี F ที่ตำแหน่ง 6|ninja:v||h.mirror:S#S-isomer = levo|h.lung#respiratory fluoroquinolone|h
+zp44|#475569|#111827|mohawk:k|band|punk|5(N54,N-162)#imidazole 5 เหลี่ยม|h.bomb:NO₂#หมู่ nitro ถูก reduce แล้วทำลาย DNA เชื้อ|h.ban:เหล้า#ห้ามดื่มแอลกอฮอล์|l
+rzbj|#22c55e|#14532d|curly:g|*6a 0:6 0:6 0:6;shade|sport|OH#doxy = ตัด OH ออกหนึ่งตำแหน่ง|h.sun#ผิวไวต่อแดด|o.ban:Ca#จับกับ Ca²⁺ ห้ามกินกับนม|c
+ejdo|#f43f5e|#881337|puffs:r|*6r(O-60) ~0:6(O-60) ~0:6(O-60)#น้ำตาล 3 วงต่อกัน|robe:y||h.orb:NH₃⁺#ประจุบวกหลายตำแหน่ง|h.orb:NH₃⁺|c
+p2ko|#a3e635|#3f6212|bob:g|pin:Cl#Cl ที่ C-7|hoodie:l|5(N90)#วง pyrrolidine|h.candy:6(S-30)#น้ำตาลที่มี S|h.gut#ระวังท้องเสียจาก C. difficile|s
+h4iy|#64748b|#1e293b|side:k||split:s|6a(N30,N150)#pyrimidine ของ trimethoprim|h.sword:TMP#ขวาง DHFR|h.sword:SMX#sulfonamide ขวาง DHPS|s
+9e1x|#d946ef|#86198f|twin:v|pom:F,F#ฟลูออรีน 2 อะตอม = flu|dress:y|5(N-90,N54,N126)#triazole มี N 3 อะตอม|h.mush#ต้านเชื้อรา|u.ban:CYP#ขวาง 14α-demethylase|h
+byh8|#fb923c|#9a3412|pony:o||sport:l|6+NH₂@90#cyclohexene จาก shikimic acid|h.glue:กาว#ไวรัสติดอยู่ที่ผิวเซลล์ออกไปไม่ได้|u.virus#ไข้หวัดใหญ่|h
+5ma2|#4f46e5|#312e81|short:n||ninja:r|6a(N90)#pyridine = isonicotinic|h.dagger:NHNH₂#hydrazide|h.lung#ใช้กับวัณโรค|a
+# บท 3 จิตเวช
+z072|#3b82f6|#1e3a8a|side:b|pin:CF₃#CF₃ = flu|hoodie|6a|h.sand#half-life ยาวมาก|w|h
+q4o8|#60a5fa|#1e40af|bob:b|pom:Cl,Cl#Cl 2 อะตอมบนวง phenyl|hoodie:p|6a 0:6#tetralin = -raline|h.heart#ใช้ได้ในโรคหัวใจ|u|s
+b2pu|#6366f1|#312e81|short:v|pin:F#para-fluoro = par|hoodie:k|5(O-90,O54) 162:6a#benzodioxole = ox|h.lock:2D6#ยับยั้ง CYP2D6 แรง|f|w
+7g2p|#0ea5e9|#075985|wavy:b|pin:F|hoodie:y|6a+CN@150 0:5(O0)#วง phthalane มี CN|h.mirror:S#S-enantiomer = es|u.target#เลือก SERT สูงสุด|s
+1kqd|#818cf8|#3730a3|tail:v|pin:CF₃#CF₃ = flu|knit:w|C=N–O#oxime ether = vox|h.cup:คาเฟอีน#ยับยั้ง CYP1A2 คาเฟอีนค้าง|d|h
+zv47|#f97316|#9a3412|flame:o|pin:Cl#Cl บนวง phenyl|punk|6ar+CO@0#aminoketone = -ion|u.bolt#เพิ่ม DA กับ NE|h.ban:บุหรี่#ช่วยเลิกบุหรี่|a
+zvlb|#a855f7|#581c87|curly:v|sleep|pj:y|7(N116) -13:6a -167^1:6a(N103) 90^1:6(N60)#4 วงติดกัน = tetracyclic|h.fork#อยากอาหาร น้ำหนักขึ้น|d|z
+8l34|#ec4899|#9d174d|puffs:p||apron:l|7(N-90,N116) -13:5(S-85) -167^1:6a#3 วง มี thiophene|h.donut#น้ำหนักกับน้ำตาลขึ้น|w|h
+vik9|#c084fc|#6b21a8|bob:v|pom:Cl,Cl#Cl 2 อะตอม|vest:y|6(N-90,N90)#piperazine|h.scale#partial agonist ปรับสมดุล D₂|u.orb:½|s
+3rvq|#dc2626|#7f1d1d|slick:r|pom:F,Cl#halogen สองชนิด = halo|cape:k|6(N90)+OH@-90#piperidinol|h.shield:D₂#ปิด D₂ receptor แรง|p|a
+s9cz|#f43f5e|#9f1239|twin:r|*6a+F@150 0:5(O72,N0)#benzisoxazole = ris|dress:w||h.milk:PRL#prolactin สูง|d|h
+evhm|#fb7185|#9f1239|long:p|sleep|pj:l|7(S-90,N64) -13:6a -167^1:6a#dibenzothiazepine มี S ในวงกลาง|h.pillow#ง่วงมาก|d|z
+6ytt|#94a3b8|#334155|mohawk:s|helm:Li#ธาตุ Li ไม่มีวง|space|Li⁺#ไอออนขนาดเล็กสุดในกลุ่มยา|h.salt:Na⁺#เกลือต่ำแล้ว lithium ค้าง|u.rock#lithos แปลว่าหิน|c
+eef7|#22c55e|#14532d|twin:g#ผมสองข้าง = propyl 2 สาย|band:COOH#กรดไขมันสายสั้น ไม่มีวงเลย|sport||h.ban:ท้อง#ห้ามในหญิงตั้งครรภ์|h.liver#ระวังตับ|h
+pimu|#8b5cf6|#4c1d95|bun:v|*6a+Cl@150 0:7(N-103,N51)#benzodiazepine วง 6 ติดวง 7|pj:y|OH#3-hydroxy ขับง่าย เหมาะกับผู้ป่วยตับ|h.pillow|d|z
+3vxa|#a78bfa|#5b21b6|pony:v|*6a+Cl@150 0:7(N-103,N51) -77:5(N-77,N-5)#triazole ติดวง 7 = triazolo|sport:y||u.bolt#ออกฤทธิ์เร็วสั้น|d|s
+hmnc|#14b8a6|#115e59|side:t|top1:OH#cyclohexanol|hoodie:y|6ar+O@180#methoxyphenyl|h.orb:5-HT#ขนาดต่ำเพิ่ม 5-HT|u.orb:NE#ขนาดสูงเพิ่ม NE ด้วย|h
+67a4|#0d9488|#134e4a|flame:t|*5(S-162)#thiophene มี S|hoodie:k|6a 0:6a#naphthalene|u.bolt#ปวดปลายประสาท|p|a
+sbbw|#b45309|#78350f|old:d|*7 -13:6a -167^1:6a#3 วง 6-7-6 = tricyclic|pj:o||h.orb:NE#เพิ่ม NE กับ 5-HT|h.glass#ปากแห้งจาก antimuscarinic|z
+zoih|#64748b|#1e293b|spiky:s||armor:k|3#cyclopropylmethyl เปลี่ยน agonist เป็น antagonist|h.shield:μ#ปิด μ receptor|h.ban:ฝิ่น|a
+# บท 4 ต่อมไร้ท่อ
+mlvs|#4ade80|#14532d|puffs:g|flower:v#ต้นแบบมาจากดอก French lilac|tee|N–C–N#biguanide มีแต่ N กับ C ไม่มีวง|h.bat#กระตุ้น AMPK|u.apple|h
+euo6|#3b82f6|#1e3a8a|side:b|pin:Cl#Cl บนวงกลาง|sport:w|5(O-90)#tetrahydrofuran|h.candy#โครงน้ำตาล glucose = gli|h.heart#ลด HF|h
+za6q|#818cf8|#3730a3|braid:b|pin:F#F บนวง phenyl|sport:y|5(S-90)#thiophene|h.candy#โครงน้ำตาล glucose = gli|h.bone#ระวังกระดูกหัก|h
+72vf|#6366f1|#312e81|slick:v|pin:Cl#Cl บนวงกลาง|sport:p|6a+O@0#ethoxyphenyl|h.candy#โครงน้ำตาล glucose = gli|h.kidney#ชะลอไตเสื่อม|a
+m88b|#2dd4bf|#115e59|bob:t|pom:F,F#F 3 อะตอมบนวง phenyl|vest|F₃|h.nocut#กัน DPP-4 ตัด GLP-1|u|h
+24ia|#22d3ee|#155e75|short:b|pin:CN#nitrile จับ DPP-4|vest:y||h.crystal#adamantane ทรงเพชร|h.nocut#กัน DPP-4 ตัด GLP-1|s
+1z5m|#facc15|#854d0e|curly:y|*5r(S-54,N90)=O@18=O@162#thiazolidinedione = -azone|over:b||h.drop:Na⁺#บวมน้ำ ระวัง HF|p|h
+9zx3|#fb7185|#9f1239|wavy:r|pom:I,I#ไอโอดีน 2 อะตอมของวงนอก|dress:y|6a ~-30:6a#สองวงต่อกันด้วย O|h.orb:I#ไอโอดีนอีก 2 อะตอมของวงใน|h.orb:I#รวมเป็น T4|h
+vlc8|#c084fc|#6b21a8|spiky:v||ninja:k|5(N-18,N-162)=S@-90#imidazole มี C=S = thione|h.stop:TPO#หยุด thyroid peroxidase|p|a
+orda|#a855f7|#581c87|short:v|mask|ninja:y|5(N-18,N-162)=S@-90#ข้างในคือ methimazole|h.gift#prodrug มีหมู่ ester ห่อไว้|u|l
+9pre|#38bdf8|#075985|twin:k#ผมสองข้าง = สาย A กับสาย B||split:o|S–S#สะพาน disulfide ยึดสองสายไว้|h.syringe:R|h.candy#พาน้ำตาลเข้าเซลล์|h
+bcl4|#a5b4fc|#3730a3|twin:y#ผมสองข้าง = สาย A กับสาย B|pom:Arg,Arg#เติม arginine 2 ตัวที่ปลายสาย B|pj:k|Gly#เปลี่ยน A21 เป็น glycine|h.syringe|h.clock:24h#ออกฤทธิ์เรียบยาวทั้งวัน|z
+fsyo|#f472b6|#9d174d|twin:r#ผมสองข้าง = สาย A กับสาย B|pin:Asp#เปลี่ยน B28 เป็น aspartic acid|sport:y|S–S#สะพาน disulfide ยึดสองสายไว้|h.syringe|u.bolt#ออกฤทธิ์เร็ว ฉีดแล้วกินข้าวเลย|g
+dq10|#d6d3d1|#57534e|slick:s|pom:P,P#ฟอสเฟต 2 หมู่ = bisphosphonate|armor:k|P–C–P#แกนที่เกาะแน่นกับกระดูก|h.bone#หยุด osteoclast|u.orb:NH₂#หมู่ amino|a
+0d5d|#fbbf24|#92400e|pony:b|band:1–34#กรดอะมิโน 34 ตัวแรกของ PTH|sport:y|PTH|h.syringe#ฉีดวันละครั้ง|u.hammer#กระตุ้น osteoblast สร้างกระดูก|h
+an3w|#5eead4|#0f766e|side:g|pin:CF₃#CF₃ บนวง phenyl|suit:y|6a 0:6a#naphthalene = cina|h.mirror:Ca#หลอก CaSR ว่า calcium สูง|h.thy#ต่อมข้างเคียงหลั่ง PTH ลด|w
+1uop|#64748b|#1e293b|bun:p|band:8#กรดอะมิโน 8 ตัว|dress:v|S–S#พับเป็นวงด้วย disulfide|h.stop:GH#ยับยั้ง growth hormone|h.syringe|c
+j12s|#f9a8d4|#9d174d|long:d|*6a 120:5(N-168) 60^1:6 0:6(N90)#ergoline 4 วงจากเชื้อรา ergot|dress:o||h.orb:D₂#กระตุ้น D₂ receptor|h.ban:PRL#ลด prolactin|s
+rmsb|#fb923c|#9a3412|short:b||vest:y|5 0:5(N0)#azabicyclo วงห้าสองวงติดกัน|h.key:SO₂NH#sulfonylurea ปิดช่อง K⁺ ที่ตับอ่อน|u.candy|h
+6ppo|#ea580c|#7c2d12|spiky:d||vest:o|6+CH₃@90#methyl-cyclohexyl|h.key:SO₂NH#sulfonylurea ปิดช่อง K⁺ ที่ตับอ่อน|u.clock:24h|s
+# บท 5
+f9qv|#60a5fa|#1e40af|mohawk:b#ผมสามแฉก = tert-butyl||sport:w|6a+OH@150#วง salicyl alcohol = sal|h.inhaler#พ่นตอนหอบ|u.clock:เร็ว#ออกฤทธิ์ใน 5 นาที|h
+g25m|#7dd3fc|#0369a1|mohawk:k#ผมสามแฉก = tert-butyl|pom:OH,OH#OH 2 หมู่แบบ meta = resorcinol|sport:g|6a|h.syringe#ฉีดใต้ผิวหนังได้|h.lung|g
+nwr7|#4ade80|#166534|braid:b#เปียยาว = หางไขมันยาวของโมเลกุล||hoodie:l|6a+OH@150#วง salicyl alcohol = sal|h.inhaler|u.clock:12h#หางยาวทำให้เกาะ β₂ นาน|c
+lflo|#2dd4bf|#0f766e|pony:r||sport:y|CHO#formamide = form|h.inhaler|u.clock:12h#ออกฤทธิ์เร็วและอยู่ 12 ชั่วโมง|h
+au87|#a78bfa|#5b21b6|puffs:g|top1:N⁺#N⁺ ทำให้ไม่เข้าสมอง|over:w|7!N@167@13#โครง tropane แบบ atropine|h.inhaler|h.ban:ACh#ปิด muscarinic receptor|c
+bb8f|#8b5cf6|#4c1d95|twin:k|*5(S126) ~-18:5(S90)#thiophene สองวง = tio|dress:g|N⁺#ประจุบวก ไม่เข้าสมอง|h.pill#แคปซูลสำหรับสูด ห้ามกลืน|u.clock:24h|s
+9ofd|#fb923c|#9a3412|wavy:o|*6=O@150 0:6 -60:6 0:5#4 วงของ steroid|cape:o|OH|h.inhaler#พ่นแล้วต้องบ้วนปาก|h.shield:อักเสบ#ลดการอักเสบของหลอดลม|h
+7u4y|#f97316|#9a3412|long:o|pom:F,F#ฟลูออรีน = flu|cape:w|6 0:6 -60:6 0:5#4 วงของ steroid|h.inhaler|u.orb:F#รวมทั้งหมด 3 อะตอม|s
+k3cw|#fdba74|#a16207|bob:d|pin:Cl#Cl ที่ C-9 = beclo|cape:y|6 0:6 -60:6 0:5#4 วงของ steroid|h.inhaler|p|c
+u3dz|#f59e0b|#92400e|flame:y|*6=O@150 0:6+CH₃@90 -60:6 0:5#4 วงของ steroid ต่อ CH₃|armor:r||h.iv#ให้ทางหลอดเลือดดำขนาดสูง|u.shield:อักเสบ|a
+7eqo|#fb923c|#7f1d1d|side:k||split:b|ICS#สองตัวยาในหลอดเดียว|h.inhaler#ใช้ทั้งคุมอาการและบรรเทา|u.orb:LABA#formoterol ขยายหลอดลม|g
+bub0|#818cf8|#3730a3|curly:d|*6a+Cl@150 0:6a(N90)#quinoline มี Cl|pj:y|3#cyclopropyl|h.sword:COOH#หมู่กรด|h.shield:LT#ปิด CysLT₁ receptor|z
+83yv|#6366f1|#312e81|slick:t|*6a 0:5(N72)#indole|suit:y||h.shield:LT#ปิด CysLT₁ receptor|h.cup#อาหารลดการดูดซึม กินตอนท้องว่าง|w
+p3tc|#d6a35c|#78350f|short:g|leaf#phylline = ใบไม้|over:e|6a(N-150,N90) 0:5(N-72,N72)#xanthine ญาติของ caffeine|h.cup#theo = ชา|h.scale#ช่วงระดับยาแคบ|c
+g0ga|#94a3b8|#334155|long:k|sleep|robe:v|6a+O@150 0:6 60:6#โครง morphine ที่มี methoxy|h.poppy#kodeia = หัวฝิ่น|h.lock:2D6#ต้องใช้ CYP2D6 เปลี่ยนเป็น morphine|z
+5cd0|#22d3ee|#0e7490|spiky:v||punk|6a 0:6 60:6#โครง morphinan|h.mirror:D#D-isomer ไม่กดการหายใจ|h.ban:ไอ|w
+nm5p|#86efac|#15803d|puffs:o|pom:Br,Br#โบรมีน 2 อะตอม = brox|over:y|6a+NH₂@90#aniline = am|h.broom#กวาดเสมหะออก|h.drop|h
+s4cy|#a3e635|#3f6212|bowl:y|pin:S#กำมะถันของ cysteine|apron|S|h.sword:COOH#carboxymethyl|u.broom#ทำให้เสมหะเหลวลง|h
+r34q|#ef4444|#991b1b|flame:r|pom:OH,OH#OH 2 หมู่ติดกัน = catechol|cape:y|6a|h.syringe#anaphylaxis ฉีดเข้ากล้ามทันที|u.orb:NHCH₃#มี methyl ที่ N|g
+# บท 6
+q9uv|#f1f5f9|#475569|short:w|nurse|coat:r|6a#วง salicylate|h.hammer:Ac#acetyl ติด COX ถาวร|h.plate#เกล็ดเลือดไม่เกาะกันตลอดอายุ|h
+xb5b|#f97316|#9a3412|slick:o|pin:F#F บนวง phenyl|suit:y|5(N90)#pyrrole ตรงกลาง|h.key:HMG#สายข้างหน้าตาเหมือน HMG-CoA|h.liver#หยุดสร้าง cholesterol ที่ตับ|c
+lrmg|#3b82f6|#1e3a8a|mohawk:b|*5(O-90)#วง furan = furo|over:y|Cl|h.key:SO₂NH₂#sulfonamide|u.tap#เปิดน้ำแรงที่สุดในกลุ่ม|g
+0y2o|#7dd3fc|#0369a1|side:b|pin:Cl#Cl = chloro|rain:b|6a 0:6(S-90,N-30,N90)#benzothiadiazine = thiazide|h.tap|h.key:SO₂NH₂#sulfonamide|h
+0odj|#22d3ee|#0e7490|old:b|cap:Cl#Cl = chlor|rain:b|6a 0:5(N0)=O@72#isoindolinone ไม่ใช่วง thiazide|h.tap|u.clock:40h#half-life ยาวกว่า HCTZ|c
+62lp|#facc15|#854d0e|wavy:v|*6=O@150 0:6 -60:6 0:5#4 วงคล้าย aldosterone|dress:y|5(O54)=O@126#lactone ต่อแบบ spiro|h.shield:Aldo#ปิด aldosterone receptor|h.salt:K⁺#เก็บ K⁺ ไว้|w
+3b6t|#4ade80|#166534|pony:o||vest:b|5(N90)#วง proline|h.nocut#หยุด ACE ไม่ให้ตัด Ang I|h.gift#ethyl ester = prodrug เปิดที่ตับ|h
+3axo|#22c55e|#14532d|short:y|pom:NH₂,NH₂#มาจาก lysine = lisin|vest:g|5(N90)#วง proline|h.nocut#หยุด ACE ไม่ให้ตัด Ang I|p|s
+pqtx|#16a34a|#14532d|spiky:r||vest:y|5 0:5(N72)#วง proline ติดกับ cyclopentane|h.nocut#หยุด ACE ไม่ให้ตัด Ang I|u.gift#ester = prodrug|g
+7h3x|#c084fc|#6b21a8|bob:r|*6ar ~0:6a#biphenyl|suit:w|5(N-162,N-90,N-18,N54)#tetrazole มี N 4 อะตอม|h.shield:AT₁#ปิด AT₁ receptor|p|h
+pbc5|#a855f7|#581c87|curly:b|*6ar ~0:6a#biphenyl|suit:y|5(N-162,N-90,N-18,N54)#tetrazole มี N 4 อะตอม|h.shield:AT₁#ปิด AT₁ receptor|u.orb:Val#โครง valine|c
+ronb|#8b5cf6|#4c1d95|slick:v|*6a 0:5(N-72,N72)#benzimidazole|suit:w|6ar ~0:6a#biphenyl|h.shield:AT₁#ปิด AT₁ receptor|u.clock:24h#half-life ยาวสุดในกลุ่ม|s
+f0kb|#94a3b8|#334155|short:b||tee|β₁#เลือก β₁ ที่หัวใจ|h.drop#ละลายน้ำ เข้าสมองน้อย|h.orb:CONH₂#หมู่ amide|c
+n8dw|#38bdf8|#075985|tail:r||hoodie:w|6a+O@150#methoxyethyl = met|h.heart#ลดอัตราการเต้น|u.shield:β₁#เลือก β₁|h
+yl80|#3b82f6|#1e3a8a|bob:y|pom:iPr,iPr#isopropyl สองข้าง = bis|knit:w|6a|h.shield:β₁#เลือก β₁ สูงที่สุดในกลุ่มนี้|u.heart|s
+uykk|#6366f1|#312e81|flame:k|*5(N-90) 18:6a 162^1:6a#carbazole 3 วง = carv|armor:v||h.shield:β#ปิด β receptor|h.shield:α₁#ปิด α₁ หลอดเลือดขยาย|a
+z1md|#f472b6|#9d174d|wavy:k|pin:Cl#Cl บนวง phenyl|dress:y|6(N90)#dihydropyridine = -dipine|h.gate:Ca²⁺#ปิดช่อง Ca²⁺ ที่หลอดเลือด|h.clock:40h#half-life ยาว|h
+0tem|#fb7185|#9f1239|spiky:y|top1:NO₂#nitro = ni|ninja:y|6(N90)#dihydropyridine = -dipine|h.gate:Ca²⁺#ปิดช่อง Ca²⁺ ที่หลอดเลือด|h.ban:แสง#สลายเมื่อโดนแสง|o
+0kx6|#fb923c|#9a3412|puffs:t||vest:y|6a 0:7(S-103,N103)#benzothiazepine มี S กับ N|h.gate:Ca²⁺#ปิดช่อง Ca²⁺ ทั้งหัวใจและหลอดเลือด|u.heart|c
+th98|#ef4444|#7f1d1d|slick:g|pom:OCH₃,OCH₃#methoxy หลายหมู่บนวง phenyl สองข้าง|king:y|CN|h.gate:Ca²⁺#ปิดช่อง Ca²⁺ ที่หัวใจเป็นหลัก|h.heart#หัวใจเต้นช้าลง|l
+# บท 7
+3mot|#14b8a6|#115e59|flame:p||over:y|6a+O@-150 0:5(N-72,N72)#benzimidazole มี methoxy = me|h.lock:H⁺#ล็อก proton pump ถาวร|h.stomach|h
+rz57|#06b6d4|#155e75|flame:v||over:w|6a+O@-150 0:5(N-72,N72)#benzimidazole มี methoxy|h.mirror:S#S-isomer = es|u.lock:H⁺#ล็อก proton pump ถาวร|s
+shha|#38bdf8|#075985|bowl:y|pom:F,F#หมู่ difluoromethoxy|over:y|6a 0:5(N-72,N72)#benzimidazole|h.lock:H⁺#ล็อก proton pump ถาวร|p|c
+4oge|#60a5fa|#1e40af|spiky:g||over:k|6a 0:5(N-72,N72)#benzimidazole|h.lock:H⁺#ล็อก proton pump ถาวร|u.clock:เร็ว#ออกฤทธิ์เร็วที่สุดในกลุ่ม|g
+lh4r|#a78bfa|#5b21b6|bob:t||pj:w|5(S54,N-162)#thiazole|h.shield:H₂#ปิด H₂ receptor|h.moon#ลดกรดกลางคืน|z
+rywg|#cbd5e1|#475569|short:s|helm:Al#ธาตุ aluminum|armor:s|OH₃#มี OH 3 หมู่|h.ban:H⁺#สะเทินกรด|h.stop:ท้องผูก|a
+oafr|#e0f2fe|#0369a1|puffs:w|helm:Mg#ธาตุ magnesium|armor:g|OH₂#มี OH 2 หมู่|h.ban:H⁺#สะเทินกรด|u.tap#ถ่ายเหลว|o
+qycp|#fbbf24|#92400e|old:y|hard:Al#aluminum = al|apron|6(O-30) ~30:5(O-18)#sucrose = sucr|h.glue:เคลือบ#เคลือบแผล|h.stomach|h
+jxck|#f472b6|#9d174d|bun:r||dress:y|5r=O@18+OH@162#วง 5 ของ prostaglandin E₁|h.stomach#ปกป้องเยื่อบุ|h.ban:ท้อง#ห้ามในหญิงตั้งครรภ์|w
+jx1s|#a3e635|#3f6212|side:g|pin:Cl#Cl = clo|sport:y|6a+NH₂@90#benzamide|h.ban:D₂#ปิด D₂ ลดอาเจียน|u.stomach#บีบตัวเร็วขึ้น|h
+25rh|#fdba74|#9a3412|bob:o|pin:Cl|vest:o|6a 0:5(N-72,N72)=O@0#benzimidazolone|h.ban:D₂#ปิด D₂ ลดอาเจียน|h.wall#ผ่าน BBB ได้น้อย|c
+uc6y|#f87171|#991b1b|curly:r|*14#วงใหญ่ 14 อะตอม|sport:y|motilin#ไปกระตุ้น motilin receptor|h.stomach#บีบตัวแรงขึ้น|u.candy#น้ำตาลที่เกาะข้างวง|g
+atry|#8b5cf6|#4c1d95|pony:g|*5(N-90) 18:6a 162^1:6=O@90#carbazolone 3 วง|coat|5(N54,N-162)#imidazole|h.shield:5-HT₃#ปิด 5-HT₃ receptor|w|h
+bzxh|#d97706|#78350f|bowl:d|pin:Cl|over:o|6(N90)#piperidine = per|h.gut#จับ μ ที่ลำไส้|h.stop:ถ่าย|l
+p5mi|#7dd3fc|#0369a1|short:t||rain:t|S–Ac#thioacetyl เปิดออกแล้วจับ Zn ของเอนไซม์|h.nocut#หยุด enkephalinase|h.tap#ลดการหลั่งน้ำ|w
+uqbl|#fb923c|#9a3412|twin:y#สองข้าง = bis||over:g|6a(N90)#pyridine|h.orb:OAc#acetate ข้างที่ 1|h.orb:OAc#acetate ข้างที่ 2|h
+fxwy|#4ade80|#166534|long:g|leaf|robe:y|6a 0:6 0:6a#โครง anthraquinone 3 วง|h.leaf#ใบมะขามแขก|h.clock:6–12h#กินก่อนนอน ถ่ายตอนเช้า|s
+qnrz|#f9a8d4|#9d174d|puffs:y||apron:o|6(O-30) ~30:5(O-18)#galactose ต่อกับ fructose|h.milk#lact = นม|h.drop#ดึงน้ำเข้าลำไส้|h
+gdlf|#67e8f9|#0e7490|braid:t#เปียยาว = สาย polymer||rain:t|–O–C–C–#หน่วยซ้ำ ไม่มีวง|h.glass#ต้องดื่มน้ำตาม|h.drop#อุ้มน้ำไว้ในลำไส้|h
+xdhm|#2dd4bf|#0f766e|tail:o|pom:NH₂,COOH#หมู่ amino กับหมู่กรด = 5-ASA|hoodie:y|6a|h.shield:อักเสบ#ออกฤทธิ์ที่ผิวลำไส้|h.gut|c
+# บท 8
+eh0x|#f472b6|#9d174d|long:p|flower|dress:w|6a+OH@150 0:6 -60:6 0:5#วง A เป็น aromatic แบบ estrogen|h.orb:C≡CH#ethinyl ทำให้กินได้|u.flower|s
+ejko|#a78bfa|#5b21b6|bob:v|bow|dress:y|6=O@150 0:6 -60:6 0:5#4 วงของ steroid|h.mirror:L#levo = L-isomer|u.orb:C≡CH#หมู่ ethinyl|h
+coqa|#d8b4fe|#7e22ce|wavy:r|bow|dress:w|6=O@150 0:6 -60:6 0:5#4 วง ไม่มี C-19 = nor|h.orb:C≡CH#หมู่ ethinyl|p|c
+ptda|#c084fc|#6b21a8|bun:k|pin:CH₃#methyl ที่ C-6 = me|dress:l|6=O@150 0:6 -60:6 0:5#4 วงของ steroid|h.syringe:3ด.#ฉีดทุก 3 เดือน|h.bone#ใช้นานมวลกระดูกลด|w
+kwtn|#f0abfc|#a21caf|pony:y|*6=O@150 0:6 60:3 -60^2:6 0:5 36:3#วง steroid ที่มีสามเหลี่ยม cyclopropane ติดอยู่สองวง|dress:b||h.drop#ขับน้ำ ไม่บวม|h.salt:K⁺#K⁺ อาจสูงแบบ spironolactone|h
+5kyy|#f472b6|#9d174d|twin:o||split:p|E+P#estrogen คู่กับ progestin|h.tablet:21|h.ban:ไข่ตก#ยับยั้งการตกไข่|k
+3dvd|#8b5cf6|#4c1d95|flame:p||cape:r|6=O@150 0:6 -60:6 0:5#4 วงของ steroid|h.tablet:1.5|u.clock:72h#กินให้เร็วที่สุด|g
+lqj8|#22d3ee|#0e7490|slick:p|pin:NMe₂#dimethylaminophenyl ที่ C-11|cape:v|6=O@150 0:6 -60:6 0:5#4 วงของ steroid|h.shield:PR#ปรับ progesterone receptor|u.clock:120h|a
+ba2f|#fbbf24|#b45309|curly:p|pin:Cl|dress:w|C=C#แกนกลางที่มี phenyl 3 วง = triphenylethylene|h.shield:ER#ปิด estrogen receptor ที่สมอง|h.egg#กระตุ้นไข่ตก|h
+q0l5|#fb923c|#c2410c|side:p|pom:CN,CN#nitrile สองข้าง|ninja:p|5(N-90,N54,N126)#triazole = -trozole|h.ban:E₂#หยุด aromatase|h.egg#กระตุ้นไข่ตก|w
+5lt5|#fda4af|#be123c|puffs:p|bow|robe:y|α+β#โปรตีนสองสายคู่กัน|h.syringe#ทำหน้าที่แทน LH|h.egg#ทำให้ไข่ตก|h
+ettn|#fde047|#a16207|puffs:v|flower|robe:p|α+β#โปรตีนสองสายคู่กัน|h.syringe#คือ FSH สังเคราะห์|u.balloon:FSH#follicle โตขึ้น|k
+qt8o|#60a5fa|#1e3a8a|flame:k|stache|sport:r|6=O@150 0:6 -60:6 0:5+OH@-18#4 วง มี OH ที่ C-17|h.dumb#เพิ่มกล้ามเนื้อ|u|g
+e6u5|#93c5fd|#1e40af|short:d||vest:y|6(N90)=O@150 0:6 -60:6 0:5#4 วง มี N แทรกในวง A = aza-steroid|h.ban:DHT#หยุด 5α-reductase ชนิด 2|u.comb#รักษาผมร่วงด้วย|h
+o789|#3b82f6|#1e3a8a|curly:d|pom:CF₃,CF₃#CF₃ สองหมู่|vest:o|6(N90)=O@150 0:6 -60:6 0:5#4 วง มี N แทรกในวง A = aza-steroid|h.ban:DHT#หยุด 5α-reductase ทั้งชนิด 1 และ 2|u.comb|s
+vonp|#7dd3fc|#0369a1|bowl:b|sleep|pj:y|S–S#เปปไทด์ 9 ตัวพับเป็นวง|h.bladder#ไม่ฉี่รดที่นอน|h.lock:V₂#กระตุ้น V₂ เก็บน้ำ|z
+l9hw|#fb7185|#be123c|long:r|flower|dress:y|S–S#เปปไทด์ 9 ตัวพับเป็นวง|h.womb#มดลูกบีบตัว|h.heart|s
+xqfq|#a16207|#451a03|wavy:d|*6a 120:5(N-168) 60^1:6 0:6(N90)#ergoline 4 วงจากเชื้อรา ergot|robe:o||h.womb#มดลูกบีบรัดแน่น|h.stop:เลือด|a
+3icy|#e879f9|#86198f|tail:p|pin:CH₃#methyl ที่ C-15 = carbo|dress:y|5r+OH@18+OH@162#วง 5 ของ prostaglandin F₂α|h.womb#มดลูกบีบตัว|h.ban:หอบหืด|a
+uzty|#fdba74|#9a3412|slick:d|*6a 120:5(N-168)+Br@120 60^1:6 0:6(N90)#ergoline 4 วง มี Br = bromo|suit:y||h.orb:D₂#กระตุ้น D₂ receptor|h.ban:PRL#ลด prolactin|c
+# บท 9
+7v3t|#fde68a|#a16207|short:y|*6=O@150 0:6 -60:6 0:5#4 วงของ steroid|king:o||h.orb:OH#OH ที่ C-11 ออกฤทธิ์ได้เลย|h.sun#หลั่งสูงสุดตอนเช้า|c
+tswm|#facc15|#713f12|bob:y|*6=O@150 0:6 -60:6 0:5#4 วงของ steroid|king:y||h.orb:C=O#ketone ที่ C-11 ยังไม่ออกฤทธิ์ = -one|h.liver#ตับเปลี่ยนเป็น prednisolone|w
+0kgv|#f59e0b|#78350f|flame:o|*6=O@150 0:6 -60:6 0:5#4 วงของ steroid|king:k|F#F ที่ C-9|h.sword:CH₃#methyl ชี้ลง (16α)|u.brain#ลดสมองบวม|g
+lvv9|#fdba74|#b45309|flame:b|*6=O@150 0:6 -60:6 0:5#4 วงของ steroid|king:b|F#F ที่ C-9|u.sword:CH₃#methyl ชี้ขึ้น (16β) = beta|h.lung#เร่งปอดทารกในครรภ์|a
+d7z2|#fbbf24|#854d0e|curly:y|*6=O@150 0:6 -60:6 0:5#4 วงของ steroid|king:g|5(O54,N-162)#oxazoline|h.dumb#ใช้ในโรคกล้ามเนื้อ DMD|p|h
+g0fd|#d9f99d|#4d7c0f|short:o|beret|apron|6=O@150 0:6 -60:6 0:5#4 วงของ steroid|h.tube:HC#ความแรงต่ำ ใช้ที่หน้าได้|w|h
+5k70|#fdba74|#c2410c|pony:d|beret|apron|6 0:6 -60:6 0:5#4 วงของ steroid|h.tube:BV|h.orb:ester#valerate ช่วยซึมเข้าผิว|c
+rep3|#f87171|#991b1b|flame:r|pin:Cl#Cl ที่ C-21 = clo|cape:k|6 0:6 -60:6 0:5#4 วงของ steroid|h.tube:I#class I แรงที่สุด|h.clock:14วัน#ใช้ไม่เกิน 2 สัปดาห์|g
+zgg5|#a78bfa|#6d28d9|slick:y|pin:F#F ที่ C-9|king:v|6 0:6 -60:6 0:5#4 วงของ steroid|h.syringe#ฉีดเข้าข้อ|h.orb:OH#OH ที่ C-16|c
+yvef|#7dd3fc|#0369a1|puffs:b|pin:F#F ที่ C-9 = flu|king:b|6=O@150 0:6 -60:6 0:5#4 วงของ steroid|h.salt:Na⁺#เก็บ Na⁺ แรง|h.drop|o
+bxen|#6ee7b7|#047857|side:y||cape:t|6 0:6 -60:6 0:5#4 วงของ steroid|h.inhaler|h.gift#prodrug เปิดที่ปอด|h
+8rsd|#22d3ee|#0e7490|bun:y|pom:Cl,Cl#Cl 2 อะตอม|apron:y|5(O-90)#furoate มีวง furan|h.tube:MF|u.clock:24h|s
+dt3e|#94a3b8|#334155|long:k|pin:NMe₂#dimethylaminophenyl ที่ C-11|cape:v|6=O@150 0:6 -60:6 0:5#4 วงของ steroid|h.shield:PR#ปิด progesterone receptor|h.shield:GR#ขนาดสูงปิด cortisol receptor ด้วย|a
+qmas|#a8a29e|#44403c|spiky:k|pom:Cl,Cl#คลอรีน ญาติของ DDT|punk|6ar ~0:6a#phenyl สองวง|h.bomb#ทำลาย adrenal cortex|h.kidney#ใช้ในมะเร็งต่อมหมวกไต|a
+# บท 10
+kopb|#2dd4bf|#0f766e|old:w|specs|knit:y|6a+O@-150+O@150 0:5=O@-72#indanone มี methoxy 2 หมู่|h.shield:AChE#หยุดเอนไซม์ย่อย ACh|u.brain|h
+vck9|#38bdf8|#0369a1|old:w1|beanie|knit:b|NH₂#หมู่ amine|h.crystal#adamantane ทรงเพชร|h.lock:NMDA#อุดช่อง NMDA|c
+8ggf|#818cf8|#3730a3|slick:k||split:b|6a+OH@150+OH@-150#catechol = -dopa|h.key:L#L-DOPA ผ่าน BBB ได้|h.shield:DDC#carbidopa กันยาโดนย่อยนอกสมอง|h
+3be1|#a5b4fc|#4338ca|curly:k||sport:b|6 0:5(S72,N-72)#benzothiazole|h.orb:D₂#กระตุ้น D₂ กับ D₃|h.bell#ระวังพฤติกรรมหุนหัน|w
+0usa|#c4b5fd|#6d28d9|tail:b||suit:b|C≡CH#propargyl ติด MAO-B ถาวร|h.lock:MAO-B|u.orb:DA#dopamine อยู่นานขึ้น|s
+ocb1|#fcd34d|#b45309|short:r|pom:OH,OH#catechol หลอก COMT|ninja:o|6a+NO₂@90#nitrocatechol|h.ban:COMT#หยุด COMT|u.drop#ปัสสาวะสีส้ม|c
+6wbv|#fb7185|#be123c|bob:b|*6a 0:5(N72)#indole เหมือน serotonin|cape:y||h.orb:SO₂N#sulfonamide = su|h.brain#หลอดเลือดสมองหดตัว|a
+cqxx|#60a5fa|#1d4ed8|flame:b|*6a 0:6a#naphthalene ละลายไขมันดี|suit:b||h.shield:β#ปิดทั้ง β₁ และ β₂|h.brain#เข้าสมองได้|c
+nuh4|#86efac|#15803d|wavy:g|phones|hoodie:w|6#วง cyclohexane ติดกับโครง GABA|h.sword:COOH#ปลายกรดเหมือน GABA|h.orb:NH₂#ปลาย amine เหมือน GABA|s
+0jws|#4ade80|#166534|pony:g|ears|hoodie:y|GABA#โครง GABA ต่อกิ่ง isobutyl ไม่มีวง|h.sword:COOH#ปลายกรดเหมือน GABA|h.gate:α₂δ#จับช่อง Ca²⁺|h
+folz|#f472b6|#9d174d|slick:o|*7(N-90) -13:6a -167^1:6a#3 วง 6-7-6 = azepine|armor:o||h.gate:Na⁺#ปิดช่อง Na⁺|h.ban:B*1502#ตรวจยีนก่อนใช้|a
+2h0s|#f9a8d4|#be185d|slick:y|*7(N-90)=O@64 -13:6a -167^1:6a#3 วง 6-7-6 เพิ่ม ketone = ox|armor:y||h.gate:Na⁺#ปิดช่อง Na⁺|h.salt:ต่ำ#Na⁺ ในเลือดต่ำ|c
+9y7n|#fca5a5|#b91c1c|flame:k||armor:r|5r(N90,N-54)=O@18=O@162#hydantoin|h.gate:Na⁺#ปิดช่อง Na⁺|u.scale#ระดับยาขึ้นแบบไม่เป็นเส้นตรง|l
+1twg|#bef264|#4d7c0f|bob:k|pom:Cl,Cl#Cl 2 อะตอมบนวง phenyl|hoodie:v|6a(N-90,N-30,N90)#triazine มี N 3 อะตอม|h.gate:Na⁺#ปิดช่อง Na⁺|h.clock:ช้าๆ#เพิ่มขนาดช้า ๆ กันผื่น SJS|h
+ervt|#c084fc|#7e22ce|puffs:k||sport:o|6(O-30)#โครงน้ำตาล fructose|h.hammer:SO₃N#sulfamate = -mate|h.stone#ระวังนิ่วในไต ดื่มน้ำมาก|w
+ezin|#67e8f9|#0e7490|short:t||tee|5(N54)=O@126#pyrrolidone = -racetam|h.key:SV2A#จับ SV2A ที่ถุงสารสื่อ|u.brain|h
+r3ae|#22d3ee|#155e75|short:g|top1:C₃#เพิ่มสาย propyl|tee|5(N54)=O@126#pyrrolidone = -racetam|h.key:SV2A#จับแน่นกว่า levetiracetam|u.bolt#เข้าสมองเร็ว|g
+# บท 11
+41rp|#fde047|#a16207|mohawk:t#ผมสามแฉก = tert-butyl||vest:y|5(N-18,S-90,N-162)#thiadiazole|h.eyedrop:β|h.ban:หอบหืด#ปิด β₂ ด้วย|c
+0lzq|#5eead4|#0f766e|twin:t||dress:y|5r+OH@18+OH@162#วง 5 ของ prostaglandin F₂α|h.eyedrop:F₂α|u.eye#ม่านตาสีเข้มขึ้นได้|s
+ixpt|#22d3ee|#0e7490|long:t|pin:CF₃#CF₃ บนวง phenoxy|dress:b|5r+OH@18+OH@162#วง 5 ของ prostaglandin F₂α|h.eyedrop:F₂α|u.eye|h
+613n|#2dd4bf|#115e59|wavy:p||dress:o|5r+OH@18+OH@162#วง 5 ของ prostaglandin F₂α|h.eyedrop:NH#เป็น amide ไม่ใช่ ester|h.feather#ขนตายาวขึ้น|k
+yhj5|#fdba74|#c2410c|bowl:g||over:b|6(S90) 0:5(S72)#สองวงที่มี S ทั้งคู่|h.eyedrop:CA|h.key:SO₂NH₂#sulfonamide จับ Zn²⁺ ของ carbonic anhydrase|c
+921b|#fb923c|#9a3412|bun:w||over:g|6(S90,N150) 0:5(S72)#สองวงที่มี S กับ N|h.eyedrop:เขย่า#เป็นยาแขวนตะกอน|h.key:SO₂NH₂#sulfonamide จับ Zn²⁺ ของ carbonic anhydrase|h
+r1l6|#ea580c|#7c2d12|spiky:t||rain:t|5(S-90,N54,N126)#thiadiazole|h.key:SO₂NH₂#sulfonamide จับ Zn²⁺ ของ carbonic anhydrase|h.eye|g
+yvpb|#c084fc|#7e22ce|slick:b|pin:Br#Br = brim|ninja:g|6a 0:6a(N-90,N90)#quinoxaline|h.eyedrop:α₂|h.eye|w
+z3qe|#a78bfa|#6d28d9|side:t|pom:Cl,Cl#Cl 2 อะตอมแบบ clonidine|ninja:y|6a+NH₂@90#NH₂ กันไม่ให้เข้าสมอง|h.eyedrop:α₂|p|c
+iqbh|#4ade80|#15803d|bob:g|leaf#มาจากต้น Pilocarpus|robe:g|5(O54)=O@126#วง lactone|h.eyedrop:M₃|h.target#รูม่านตาหด|o
+ga47|#7dd3fc|#0369a1|braid:w||rain:b|6×OH#น้ำตาลแอลกอฮอล์ 6 คาร์บอน ไม่มีวง|h.iv:20%|h.drop#ดึงน้ำออกจากสมอง|c
+bxci|#fca5a5|#b91c1c|puffs:d|specs|coat|6a(N90)#pyridine|h.eyedrop:M|h.clock:สั้น#ขยายม่านตาช่วงสั้น|o
+e0eb|#f87171|#991b1b|curly:g|gog|coat|5+OH@-90#cyclopentane มี OH = cyclopent|h.eyedrop:M|u.eye#ขยายม่านตาและหยุดเพ่ง|o
+9bta|#fb7185|#be123c|spiky:r||sport:y|6a+OH@150#มี OH หมู่เดียว ไม่เป็น catechol|h.eyedrop:α₁|u.eye#รูม่านตาขยาย|g
+bom1|#7f1d1d|#450a0a|long:k|flower:v|wizard:v|7!N@167@13#tropane มีสะพาน N พาดกลางวง|h.eyedrop:M|h.berry#มาจาก Atropa belladonna|w
+5vgf|#d6b98c|#78350f|bun:o|pom:NH₂,NH₂#หมู่ amino รวม 5 หมู่|armor:y|6r(O-60) ~0:6 ~0:6(O-60)#น้ำตาล 3 วงต่อกัน|h.eyedrop:TOB|u.germ|a
+vyl3|#93c5fd|#1e40af|flame:b|*6a+F@-150 0:6(N90)=O@-90#fluoroquinolone มี F|ninja:b||h.eyedrop:F|h.cut#ขวาง DNA gyrase|g
+f27d|#fda4af|#b91c1c|puffs:o|*14#วงใหญ่ 14 อะตอม|apron:o||h.tube:ตา|h.eye#ป้ายตาทารกแรกเกิด|h
+uaqi|#f9a8d4|#be185d|wavy:y|*6=O@150 0:6 -60:6 0:5#4 วงของ steroid|cape:y||h.eyedrop:เขย่า#เป็นยาแขวนตะกอน|h.orb:OAc#acetate ช่วยผ่านกระจกตา|s
+gcw6|#d1d5db|#4b5563|short:k||gi:b|5 0:5(N-144)#pyrrolizine สองวงห้า = -rolac|h.eyedrop:NSAID|h.sword:COOH#หมู่กรดแบบ NSAID|a
+# บท 12
+3zgp|#f87171|#991b1b|flame:d|pom:OH,OH#OH 2 หมู่ติดกัน = catechol|cape:r|6a|h.iv:NE|u.orb:NH₂#NH₂ ไม่มี methyl = nor|g
+nylo|#fdba74|#c2410c|spiky:o|pom:OH,OH#OH 2 หมู่ติดกัน = catechol|cape:o|6a|h.iv:DA|h.orb:NH₂#dopa ตัดหมู่กรดออกเหลือ amine|h
+j05q|#7dd3fc|#0369a1|tail:b||cape:b|S–S#เปปไทด์ 9 ตัวพับเป็นวง|h.iv:ADH|h.drop#V₂ เก็บน้ำ V₁ บีบหลอดเลือด|a
+f133|#a78bfa|#4c1d95|side:v|flower:v|wizard:r|7!N@167@13#tropane มีสะพาน N พาดกลางวง|h.syringe|h.heart#หัวใจเต้นเร็วขึ้น|g
+ui2d|#38bdf8|#0369a1|bowl:r|*6a(N-150,N90) 0:5(N-72,N72)#adenine มีโครง purine|sport:w|NH₂#หมู่ amino ของ adenine|h.syringe:เร็ว#ฉีดเร็วสุด|u.clock:10วิ#half-life ไม่ถึง 10 วินาที|o
+v6jg|#94a3b8|#475569|wavy:b|pom:I,I#ไอโอดีน 2 อะตอม = iod|armor:b|6a 0:5(O72)#benzofuran|h.gate:K⁺#ปิดช่อง K⁺ เป็นหลัก|h.clock:เดือน#half-life ยาวมาก|l
+sbvv|#5eead4|#0f766e|short:b|pom:CH₃,CH₃#methyl สองข้างของวง|coat|6a|h.syringe|h.gate:Na⁺#ปิดช่อง Na⁺|c
+47d3|#bef264|#3f6212|bun:s|helm:Mg#ธาตุ magnesium|armor:t|SO₄|h.iv:Mg|h.bolt#หยุด torsades|a
+l3th|#38bdf8|#075985|mohawk:r||cape:b|6a 0:6 60:6#โครงแบบ morphine|h.shield:μ#เบียด opioid ออกจาก μ|u.syringe:IV#ปลุกให้หายใจ ฤทธิ์สั้นต้องให้ซ้ำ|g
+zdky|#c4b5fd|#5b21b6|pony:k|*6a+F@150 0:7(N-103,N51) -77:5(N-77)#imidazo-benzodiazepine มี F = flu|cape:y||h.shield:BZD#เบียด benzodiazepine ออก|u.bell#ปลุกให้ตื่น|o
+5nft|#fde047|#a16207|curly:y|pin:SH#thiol ให้กำมะถัน|coat|SH#มาจาก cysteine|h.liver#เติม glutathione ให้ตับ|u.shield:NAPQI|h
+ou01|#a5b4fc|#3730a3|slick:k||vest:r|5(N54,N126)+CH₃@-90#4-methylpyrazole|h.ban:ADH#หยุด alcohol dehydrogenase|u.vial|a
+amvg|#fcd34d|#b45309|old:r|tophat|suit:y|C₂OH#คาร์บอน 2 ตัวกับ OH หนึ่งหมู่|h.wine#แย่ง ADH จาก methanol|p|k
+6c06|#fbcfe8|#be185d|pony:y||sport:w|6(O-30)+OH@90#วง glucose มี O ในวง|h.syringe:50%|u.bat#เพิ่มน้ำตาลในเลือดทันที|g
+7xk9|#93c5fd|#1d4ed8|twin:g||split:y|K⁺↓#ลด K⁺ ในเลือด|h.syringe:RI|h.candy#ให้น้ำตาลคู่กันน้ำตาลจะได้ไม่ตก|h
+51hw|#e2e8f0|#334155|short:w|helm:Ca#ธาตุ calcium|armor:w|Ca²⁺|h.syringe|u.heart#ปกป้องหัวใจเมื่อ K⁺ สูง|a
+tipp|#a5f3fc|#0e7490|bald|chef|apron:b|HCO₃#ไอออน bicarbonate|h.salt:โซดา|h.ban:H⁺#สะเทินกรดในเลือด|h
+# บท 13
+9z64|#38bdf8|#0369a1|old:s|cap|over:b|6a+O@150#วง phenyl มี methoxy|h.key:SO₂NH₂#sulfonamide|u.tap#ฉี่ไหลคล่อง|h
+0n2o|#0ea5e9|#075985|old:d|hard|over:y|6a+O@150#วง phenyl มี methoxy|h.stone#ช่วยให้นิ่วหลุด|h.key:SO₂NH₂#sulfonamide|g
+du2r|#818cf8|#3730a3|slick:s|pin:CF₃#CF₃ ที่ปลายสาย|suit:b|6a 0:5(N72)#indoline|h.target#เลือก α₁A สูงที่สุด|u.tap|c
+lvei|#4ade80|#166534|short:d|cap|vest:g|6a+O@-150+O@150 0:6a(N-30,N90)#quinazoline มี methoxy 2 หมู่|h.ban:α₁#คลายกล้ามเนื้อต่อมลูกหมาก|h.tap|h
+y2dy|#fb923c|#9a3412|curly:s||suit:r|6a+O@-150+O@150 0:6a(N-30,N90)#quinazoline มี methoxy 2 หมู่|h.ban:α₁#คลายหลอดเลือดและต่อมลูกหมาก|h.pillow#เริ่มกินก่อนนอน กันหน้ามืด|w
+os7a|#fde047|#a16207|bowl:k||pj:g|6a+O@-150+O@150 0:6a(N-30,N90)#quinazoline มี methoxy 2 หมู่|h.ban:α₁|h.moon#เริ่มกินก่อนนอน กันหน้ามืด|z
+jcim|#60a5fa|#1d4ed8|slick:b|shade|suit:b|6a(N-30,N90) 180:5(N-108,N180)#pyrazolo-pyrimidine คล้าย cGMP|h.ban:PDE5|h.clock:4h#เห็นเป็นสีฟ้าได้|k
+k4ij|#fbbf24|#b45309|flame:y|shade|suit:y|5(O-90,O54) 162:6a#benzodioxole|h.ban:PDE5|u.clock:36h#half-life ยาว|k
+d720|#a78bfa|#5b21b6|puffs:b||over:y|C≡C#alkyne = -butynin|h.bladder#คลายกระเพาะปัสสาวะ|h.glass#ปากแห้งเด่น|w
+0rw4|#22d3ee|#0e7490|bob:s||dress:b|6a 0:6(N0)#tetrahydroisoquinoline|h.shield:M₃#เลือก M₃|h.bladder|c
+3mt4|#e879f9|#86198f|side:d|pom:iPr,iPr#isopropyl สองข้างที่ N|tee|6a+OH@-150#phenol|h.shield:M#ปิด muscarinic|h.bladder|h
+0ho0|#f472b6|#9d174d|side:y|pom:iPr,iPr#isopropyl สองข้างที่ N|tee|6a+O@-150#phenol ถูกปิดเป็น ester|h.gift#prodrug ester เปิดแล้วเป็น 5-HMT|h.bladder|s
+hfkx|#86efac|#15803d|tail:g||sport:y|5(S54,N-162)#aminothiazole|h.orb:β₃#กระตุ้น β₃|h.bladder#กระเพาะปัสสาวะเก็บได้มากขึ้น|h
+4ikp|#5eead4|#0f766e|pony:b||sport:w|5(N90)#pyrrolidine|h.orb:β₃#กระตุ้น β₃|u.balloon#กระเพาะปัสสาวะคลายตัว|k
+qggy|#f9a8d4|#be185d|wavy:o||cape:p|5r=O@18+OH@162#วง 5 ของ prostaglandin E₁|h.syringe|h.heart#หลอดเลือดขยาย|c
+l165|#fde047|#a16207|puffs:v|helm:K#ธาตุ potassium|space|3COO⁻#citrate มี 3 หมู่กรด|h.stone#ละลายนิ่ว|h.glass|h
+6d5a|#99f6e4|#0f766e|curly:b|pin:SH#thiol ตัดพันธะ S–S ของเมือก|rain:b|SH#มาจาก cysteine|h.bladder|h.gun#ล้างเมือกออก|g
+# บท 14
+8n74|#fb923c|#9a3412|long:o#ผมยาว = สายพันธะคู่ 5 พันธะ||dress:y|6#วง β-ionone|h.eye#มองเห็นตอนกลางคืน|h.moon|h
+t7om|#fde047|#a16207|side:y|straw|tee|6+OH@150#วง A ที่เหลือหลังวง B เปิด = secosteroid|h.sun#ผิวสร้างเมื่อโดนแดด|h.bone#ช่วยดูดซึม Ca²⁺|h
+8n78|#bef264|#4d7c0f|braid:y#เปียยาว = หาง phytyl||armor:y|6a+OH@-150 0:6(O90)#chromanol มี OH|h.shield:ROS#รับอนุมูลอิสระแทนเยื่อหุ้มเซลล์|p|s
+t7rf|#4ade80|#166534|braid:g#เปียยาว = หาง phytyl|leaf|cape:g|6a 0:6=O@-90=O@90#naphthoquinone มี C=O สองหมู่|h.glue:clot#ช่วยสร้าง clotting factor|h.blood|h
+t7mq|#93c5fd|#1e40af|bowl:y||sport:y|6a(N-150,N90) ~-30:5(N150,S6)#pyrimidine ต่อกับ thiazole|h.orb:S#thio = กำมะถัน|u.bat#เผาผลาญน้ำตาล|g
+t7mt|#a5b4fc|#3730a3|puffs:y||tee|6a(N90)+OH@-150#pyridine = pyrid|h.brain#ช่วยสร้างสารสื่อประสาท|w|h
+366o|#f87171|#991b1b|bun:r|crown:Co#มี cobalt อยู่กลางวง|king:r|N₄Co#cobalt จับ N 4 ตัวของวง corrin|h.cell#สร้างเม็ดเลือดแดง|h.orb:CN#cyano|s
+whai|#86efac|#15803d|tail:g|leaf#folium = ใบไม้|robe:g|6a(N-150,N90) 0:6a(N-90,N90)#pteridine|h.dna#ช่วยสร้าง DNA|h.cell|h
+8n76|#fdba74|#c2410c|spiky:o|leaf|sport:y|5(O-90)=O@-18+OH@54+OH@126#วง lactone มี OH|h.orange|u.shield:ROS#ต้านอนุมูลอิสระ|g
+6bob|#e7e5e4|#57534e|bald|helm:Ca#ธาตุ calcium|armor:e|CO₃#ไอออน carbonate|h.shell#มีในเปลือกหอย|h.bone|h
+7kqs|#fef9c3|#a16207|short:y|helm:Ca#ธาตุ calcium|armor:y|3COO⁻#citrate มี 3 หมู่กรด|h.orange:y#citr = ส้มกับมะนาว|h.bone|c
+5jhc|#d9f99d|#3f6212|short:s|helm:Mg#ธาตุ magnesium|armor:g|MgO|h.rock|u.tap#ถ่ายเหลวได้|c
+5rkx|#c4b5fd|#5b21b6|spiky:v|helm:K#ธาตุ potassium|space|KCl|h.salt:K⁺|h.ban:ฉีดเร็ว#ห้ามฉีดเข้าเส้นเร็ว|a
+og4l|#a8a29e|#44403c|flame:r|helm:Fe#ธาตุเหล็ก|armor:r|SO₄|h.magnet|h.cell#สร้าง hemoglobin|g
+ax0k|#78716c|#292524|flame:d|helm:Fe#ธาตุเหล็ก|armor:o|C=C#fumarate มีพันธะคู่แบบ trans|h.orb:COO⁻#หมู่กรดข้างที่ 1|h.orb:COO⁻#หมู่กรดข้างที่ 2|a
+d4gj|#d6d3d1|#57534e|curly:d|helm:Fe#ธาตุเหล็ก|armor:d|6(O-30) ~30:6(O-30)#สายน้ำตาลห่อเหล็กไว้|h.candy|h.cell#สร้าง hemoglobin|h
+hndn|#cbd5e1|#334155|slick:w|helm:Zn#ธาตุ zinc|armor:k|SO₄|h.gear#เป็นส่วนของเอนไซม์|u.shield:Zn|c
+jk3b|#7dd3fc|#0369a1|wavy:b#ผมเป็นคลื่น = สายไขมันที่มีพันธะคู่ cis||rain:b|ω-3#พันธะคู่แรกนับจากปลายได้ตัวที่ 3|h.fish|h.heart#ลด triglyceride|h
+qwwi|#a7f3d0|#047857|puffs:g|ears|hoodie:y|มีชีวิต|h.germ#แบคทีเรียตัวดี|h.gut#อยู่ในลำไส้ใหญ่|k
+cyu1|#fdba74|#c2410c|braid:o#เปียยาว = isoprene 10 หน่วย||sport:k|6r=O@0=O@180#quinone มี C=O สองหมู่|h.bat#ส่ง electron ใน mitochondria|h.heart|g
+# บท 15
+s5gj|#7dd3fc|#0369a1|bowl:b|*23#วงใหญ่ 23 อะตอม|coat||h.tube:0.1%|h.ban:CaN#หยุด calcineurin|c
+vfl0|#5eead4|#0f766e|bob:p|*23#วงใหญ่ 23 อะตอม;pin:Cl#Cl หนึ่งอะตอม|coat||h.tube:1%|h.shield:คัน|h
+pb9u|#fde047|#a16207|pony:y|straw|dress:y|3#cyclopropyl ที่ปลายสาย|h.tube:D₃#ญาติของวิตามิน D|h.ban:Ca²⁺สูง#ใช้มากไป Ca²⁺ ขึ้น|h
+hmi4|#fdba74|#c2410c|twin:y||split:o|D₃+F#วิตามิน D คู่กับ steroid|h.tube:คู่|h.shield:อักเสบ#ลดผิวหนาและลดอักเสบพร้อมกัน|s
+wouk|#f9a8d4|#9d174d|flame:p||dress:k|6a 0:6(S90)#thiochroman มี S|h.tube:C≡C#alkyne ทำให้โมเลกุลแข็งตรง|h.ban:ท้อง#ห้ามในหญิงตั้งครรภ์|a
+3evm|#c4b5fd|#6d28d9|slick:p||suit:k|6a 0:6a#naphthalene|h.crystal#adamantane ทรงเพชร = ada|h.tube:0.1%|c
+2md9|#fdba74|#c2410c|long:y#ผมยาว = สายพันธะคู่แบบ all-trans||dress:o|6#วง β-ionone|h.tube:RA|h.sword:COOH#เป็นกรดของวิตามิน A|w
+5kgo|#fecaca|#b91c1c|spiky:w||punk|6a|h.bomb:O–O#พันธะ peroxide แตกเป็นอนุมูลอิสระ|h.germ#เชื้อไม่ดื้อยา|g
+e4cc|#86efac|#166534|bob:k|pin:Cl#Cl ที่ C-7|apron|5(N90)#วง pyrrolidine|h.tube:1%|h.ban:สิว|h
+kbjy|#fda4af|#be123c|curly:o|*14#วงใหญ่ 14 อะตอม|apron:y||h.vial:2%|h.ban:สิว#ฆ่าเชื้อสิว C. acnes|c
+tj6d|#fed7aa|#9a3412|mohawk:d|band|punk|5(N54,N-162)#imidazole 5 เหลี่ยม|h.tube:0.75%|u.orb:NO₂#หมู่ nitro|l
+qfbm|#d8b4fe|#7e22ce|side:g|*16#วงใหญ่ 16 อะตอม|ninja:y||h.tube:1%|h.mite#ตัวไรเป็นอัมพาต|a
+bpz7|#fde68a|#a16207|short:g|pom:Cl,Cl#Cl 2 อะตอม |ninja:g|3#cyclopropane แบบสารในดอกเบญจมาศ|h.flower:y#ต้นแบบ pyrethrin จากดอกไม้|h.mite#ฆ่าตัวหิด|g
+y05g|#7dd3fc|#075985|puffs:r|pom:Cl,Cl#Cl 2 อะตอมบนวง phenyl|rain:b|5(N54,N-162)#imidazole = -conazole|h.vial:แชมพู|h.mush#หยุดสร้าง ergosterol|h
+vjdy|#86efac|#15803d|mohawk:y#ผมสามแฉก = tert-butyl||hoodie:g|6a 0:6a#naphthalene|h.sword:C≡C#alkyne|h.mush#หยุด squalene epoxidase|g
+# บท 16
+mciv|#a78bfa|#5b21b6|twin:g#ผมสองข้าง = chloroethyl 2 แขน|pom:Cl,Cl#Cl ที่ปลายแขนทั้งสอง|robe:k|6(O-90,P-30,N30)#oxazaphosphorine มี P|h.dna#เชื่อมสาย DNA|h.bladder#พิษต่อกระเพาะปัสสาวะ ให้ mesna|a
+1rjo|#e879f9|#86198f|tail:g|pom:Cl,Cl#Cl ที่ปลายแขนคนละตำแหน่ง|robe:y|6(O-90,P-30,N30)#oxazaphosphorine มี P|h.dna|h.brain#พิษต่อสมองได้|w
+rx6a|#cbd5e1|#334155|bald:w|helm:Pt#platinum ตรงกลาง|armor:s||h.orb:Cl#Cl 2 ตัวอยู่ข้างเดียวกัน = cis|h.orb:NH₃|a
+y452|#e2e8f0|#475569|short:w|helm:Pt#platinum ตรงกลาง|armor:b|4#cyclobutane ของ dicarboxylate|h.orb:NH₃|h.plate#เกล็ดเลือดต่ำ|c
+qt7c|#7dd3fc|#0369a1|spiky:w|helm:Pt#platinum ตรงกลาง|armor:t|6#วง cyclohexane ของ DACH|h.orb:C₂O₄#oxalate = oxali|u.glove#ชาปลายมือเมื่อโดนเย็น|o
+b1o1|#ef4444|#991b1b|flame:r|*6a 0:6 0:6a 0:6#anthracycline 4 วงสีแดง|cape:k|OH#OH ที่ C-14|h.dna#แทรกระหว่างเบส|o.heart#พิษต่อหัวใจ|g
+hasx|#fb7185|#be123c|wavy:r|*6a 0:6 0:6a 0:6#anthracycline 4 วงสีแดง|cape:y||h.mirror:OH#OH ของน้ำตาลกลับด้าน = epi|u.heart#พิษต่อหัวใจน้อยกว่า|c
+oeik|#f43f5e|#9f1239|spiky:r|*6a 0:6 0:6a 0:6#anthracycline 4 วงสีแดง|cape:w|CH₃#ไม่มี OH ที่ C-14|h.blood#ใช้ใน leukemia|h.dna#แทรกระหว่างเบส|a
+xkye|#86efac|#14532d|long:g|leaf#มาจากต้น yew|robe:y|6 0:8 0:6#taxane 6-8-6|h.rope#ตรึง microtubule ไม่ให้คลาย|h.ban:แพ้#ให้ยากันแพ้ก่อน|a
+raks|#4ade80|#14532d|braid:g|leaf#มาจากใบต้น yew|robe:w|6 0:8 0:6#taxane 6-8-6|h.rope#ตรึง microtubule ไม่ให้คลาย|h.drop#บวมน้ำ|c
+y1ux|#a78bfa|#5b21b6|bob:v|flower:p#มาจากดอกแพงพวย|wizard:p|CHO#หมู่ formyl|h.cut#หยุดต่อ microtubule|h.bolt#พิษต่อเส้นประสาท|a
+vrz2|#c4b5fd|#6d28d9|pony:p|flower:p#มาจากดอกแพงพวย|wizard:y|CH₃#หมู่ methyl|h.cut#หยุดต่อ microtubule|h.bone#กดไขกระดูก|w
+axdr|#fcd34d|#92400e|curly:g|leaf#มาจากต้น mayapple|robe:o|6a 0:6 0:5(O0)=O@72#podophyllotoxin มีวง lactone|h.candy#มี glucose = -side|h.cut#ตัดค้างที่ topoisomerase II|l
+x2nf|#5eead4|#0f766e|tail:d|*6a 0:6a(N90) 0:5(N0) 36:6=O@-54 36:6(O6)#camptothecin 5 วงเรียงกัน|ninja:r||h.cut#ตัดค้างที่ topoisomerase I|h.gut#ท้องเสียรุนแรง|a
+5h5v|#4ade80|#15803d|short:k|pin:F#F ที่ตำแหน่ง 5|ninja:g|6(N90,N-30)=O@30=O@150#uracil|h.stop:TS#หยุดสร้าง thymine|h.dna|a
+6iod|#bef264|#4d7c0f|puffs:g|pin:F#F แบบเดียวกับ 5-FU|hoodie:y|5(O-90)#น้ำตาลแบบ ribose|h.gift#prodrug เปลี่ยนเป็น 5-FU|h.glove#มือเท้าแดงลอก|h
+id05|#7dd3fc|#075985|bob:g|pom:F,F#F 2 อะตอมบนน้ำตาล|ninja:y|6(N90,N-30)=O@30+NH₂@150#cytosine = cit|h.stop:DNA#ต่อสาย DNA ไม่ได้|w|g
+ssd3|#facc15|#a16207|slick:y|*6a(N-150,N90) 0:6a(N-90,N90)#pteridine สองวงเหมือน folate|cape:o||h.iv:สูง|h.leaf#ให้ leucovorin ช่วยเซลล์ปกติ|g
+ot3s|#fdba74|#c2410c|side:k|*6ar(N120) ~0:6a(N120,N0)#pyridine ต่อ pyrimidine|suit:g|6(N-90,N90)#piperazine|h.key:ATP#เสียบแทนที่ ATP|h.lock:BCR-ABL#ล็อก tyrosine kinase|s
+8olt|#93c5fd|#1d4ed8|long:w|halo|cape:p|mAb#แอนติบอดี ไม่ใช่โมเลกุลเล็ก|h.ab#รูปตัว Y|h.target#จับ HER2|s

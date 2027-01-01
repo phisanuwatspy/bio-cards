@@ -34,7 +34,8 @@ def secs(ch,name,bank,pre):
     return [{'i':ch+h(k,4),'c':ch,'n':k+': '+name if k in('พื้นฐาน','Disease','AP','Composition','Processing','Types') else k,'q':v} for k,v in big.items()]
 out={'ap':[],'orchem':[],'biochem':[],'drug':[]};CH=[]
 G={'ap':('ap','A&P 01–09'),'ap-mid2':('ap','A&P 10–19'),'ap-final1':('ap','A&P 20–25'),'ap-final2':('ap','A&P 26–29'),'orchem':('orchem','Orchem 01–07'),'orchem-final':('orchem','Orchem 08–13'),'biochem':('biochem','Biochem 1–5'),'biochem-final':('biochem','Biochem 6–14')}
-art={}
+# หน้าตาตัวละครยา: src/card-game/drug-art.txt
+LOOK=dict(l.split('|',1) for l in open(R+'/src/card-game/drug-art.txt',encoding='utf-8').read().splitlines() if l and l[0]!='#');art={}
 for x in D:
     if x['app']!='drug':
         s,g=G[x['app']];n=re.sub(r'\D','',x['id']);ch={'ap':'a','orchem':'o','biochem':'b'}[s]+n
@@ -64,7 +65,7 @@ for x in D:
                 if y: qs[k].append(y)
             assert qs[k],d['n']
             info=[[lab,lines(d[f])] for f,lab in (('m','กลไก'),('u','ใช้เมื่อ'),('a','ผลข้างเคียง'),('ci','ห้ามหรือระวัง'),('d','ขนาดยา'),('nm','ที่มาของชื่อ')) if d.get(f)]
-            i=ch+h(d['k'],4);out['drug'].append({'i':i,'c':ch,'n':d['n'],'k':inl(d['c']),'f':info,'q':qs[k]});art[i]=x['art'][d['k']]
+            i=ch+h(d['k'],4);out['drug'].append({'i':i,'c':ch,'n':d['n'],'k':inl(d['c']),'f':info,'q':qs[k]});art[i]=LOOK[i[len(ch):]]
 # A&P 30–43 จากคลังเดียวกันของ Dive
 m={t['id']:t for t in json.load(open(R+'/dive/race.json'))['t']};r=json.load(open(R+'/dive/race1.json'))['q']
 for k in range(1,15):
@@ -78,6 +79,7 @@ for c in out['drug']:
     for q in c['q']:
         if q[0] in W: q[4]=W.pop(q[0]).replace('|','\n')
 assert not W,('why.txt มีรหัสที่ไม่พบ',list(W))
+assert all(v.count('|')==8 for v in art.values()) and len({*LOOK.values()})==len({*art.values()}),'drug-art.txt ไม่ครบหรือมีรหัสเกิน'
 import sys;sys.path.insert(0,R+'/src/card-game');import abil
 for k,v in out.items(): abil.add(v,k)
 import link,fx;TH=link.add(out,'-v' in sys.argv);TH['v']=fx.add(out)

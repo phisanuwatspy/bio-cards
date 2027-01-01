@@ -4,7 +4,7 @@
    variant ใบละ 3 (var.json สร้างจาก src/card-game/var.py) รหัสเป็น รหัสใบหลัก_1 ถึง _3 · ใช้บท สาย คู่ และภาพร่วมกับใบหลัก แต่มีความสามารถกับโจทย์ของตัวเอง
    เซฟ: S.ok[การ์ด]="รหัสข้อ.รหัสข้อ" ข้อที่เคยตอบถูก · S.miss[รหัสข้อ]=การ์ด ข้อที่ยังค้าง */
 {
-const REL='1 ม.ค. 22:57'; // วันของรุ่นนี้ stamp.py เขียนให้เอง วันไหนมีหลายรุ่นจะมีเวลาต่อท้าย
+const REL='1 ม.ค. 23:28'; // วันของรุ่นนี้ stamp.py เขียนให้เอง วันไหนมีหลายรุ่นจะมีเวลาต่อท้าย
 const $=i=>document.getElementById(i),app=$('app'),sheet=$('sheet');
 const esc=s=>String(s).replace(/[&<>"']/g,m=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[m]));
 const br=s=>esc(s).replace(/\n/g,'<br>');
@@ -43,6 +43,8 @@ function setLK(l){LK=l;l.t.forEach(([k,n,a,h])=>TH[k]={n,b:[a,h]});const put=(i,
 const okq=c=>(S.ok[c.i]||'').split('.').filter(Boolean),own=c=>c.i in S.ok;
 const star=c=>{const n=okq(c).filter(x=>BYQ[x]===c.i).length,m=c.q.length;return !n?0:n>=m?3:n>=m/2?2:1};
 const pic=c=>c.s==='drug'?ART.drug(ART_D[rt(c)]||''):ART.topic[c.c]||ART.topic[SUB[c.s].a];
+/* MUG = ตัดเฉพาะหน้าตัวละครยาสำหรับรูปวงกลมเล็ก */
+const MUG='24 7 72 72';
 const svg=(s,v='-3 -3 126 126')=>`<svg viewBox="${v}" aria-hidden="true">${s}</svg>`;
 /* ความสามารถ: [คำเต็ม, คำย่อบนการ์ด] · n คือตัวเลขหลังคูณพลังแล้ว */
 const T={dm:[n=>`โจมตี ${n}`,n=>`ตี ${n}`],bk:[n=>`ได้เกราะ ${n}`,n=>`เกราะ ${n}`],he:[n=>`ฟื้นเลือดเรา ${n}`,n=>`เลือด +${n}`],
@@ -297,7 +299,7 @@ function detail(c,back){
   sheet.innerHTML=`<div class="ask det" role="dialog" aria-modal="true" aria-label="${esc(c.n)}"><div class="hd">${card(c,{cls:has?'':'lock'})}<div><h2>${esc(c.n)}</h2><p>${c.b?c.s==='drug'?`Variant ${c.v} ${esc(c.vt)}`:`Variant ${c.v} ของ ${esc(c.bn)}`:esc(c.k||'')}</p><p style="color:var(--soft)">${esc(SUB[c.s].n)} บท ${esc(ch.n)} ${esc(ch.t)}</p></div></div>
   ${fm.length>1?`<div class="seg vsg" role="group" aria-label="แบบของการ์ดนี้">${fm.map(x=>`<button data-v="${x.i}" aria-pressed="${x===c}">${x.b?'Variant '+x.v:'ใบหลัก'}<small>${esc(x.b?x.s==='drug'?x.vt:x.n:own(x)?'สะสมแล้ว':'ยังไม่มี')}</small></button>`).join('')}</div>`:''}
   <p class="kd">${KIND(c)} ใช้ ${c.a.c} ATP${c.a.k?` โจมตี ${stat(c).k} เลือด ${stat(c).h}`:''}</p>${abBox(c)}${c.d?`<div class="vf"><b>${esc(c.a.w)}</b><p>${has?`${esc(c.n)}: ${esc(c.d)}`:'ตอบคำถามของใบนี้ถูก 1 ข้อ แล้วจะบอกว่าทำไมใบนี้ทำแบบนี้'}</p></div>`:''}${kinBox(c,has)}
-  ${c.f?(has?`<dl>${c.f.map(([a,b])=>`<dt>${esc(a)}</dt><dd>${b.map(esc).join('<br>')}</dd>`).join('')}</dl>`:'<p>ตอบคำถามของยาตัวนี้ถูก 1 ข้อ แล้วข้อมูลยาจะเปิด</p>'):''}
+  ${c.f?(has?`<dl>${c.f.map(([a,b])=>`<dt>${esc(a)}</dt><dd>${b.map(esc).join('<br>')}</dd>`).join('')}<dt>รูปร่างมาจาก</dt><dd>${ART.why(ART_D[rt(c)]).map(([a,b])=>`${esc(a)}: ${esc(b)}`).join('<br>')}</dd></dl>`:'<p>ตอบคำถามของยาตัวนี้ถูก 1 ข้อ แล้วข้อมูลยาจะเปิด</p>'):''}
   <h3>ความรู้ที่ปลดล็อกแล้ว ${ok.length} จาก ${c.q.length}</h3>${c.q.filter(q=>ok.includes(q[0])).map(q=>`<div class="fact">${esc(q[2])}<b>${esc(q[3][0])}</b>${br(q[4])}</div>`).join('')}${ok.length<c.q.length?`<div class="fact x">อีก ${c.q.length-ok.length} ข้อรอให้ตอบ</div>`:''}
   <div class="row"><button class="btn hot" id="tr">ฝึกการ์ดนี้</button>${c.s==='drug'&&has?`<button class="btn pap" id="hr">${hero()===M?'เป็นตัวนำทีมอยู่':'ตั้งเป็นตัวนำทีม'}</button>`:''}<button class="btn" id="cl">ปิด</button></div></div>`;
   sheet.hidden=false;sheet.scrollTop=0;const close=()=>{sheet.hidden=true;if(back&&back.isConnected)back.focus()};
@@ -455,7 +457,7 @@ function hint(c,id){if(id in HNT)return HNT[id];const w=c.a.w;if(!w)return HNT[i
 const gauge=n=>{n=Math.min(UG,n|0);return `<div class="ug ${n>=UG?'full':''}" role="img" aria-label="ท่าไม้ตาย ${n} จาก ${UG} ขีด"><span>${n>=UG?'ท่าไม้ตายพร้อม':'ท่าไม้ตาย'}</span>${Array.from({length:UG},(_,i)=>`<i class="${i<n?'on':''}"></i>`).join('')}</div>`};
 function paint(){if(fl)return flip(paint);const b=RUN.b,f=RUN.foes[RUN.st],i=b.int,D=RUN.duel,H=RUN.pv?CARDS[RUN.hr]:hero();if(!$('hand'))return;
   const chip=(n,t,c)=>n?`<span class="sh ${c||''}">${t}</span>`:'';
-  $('mt').innerHTML=`<div class="nm"><i class="mug">${svg(pic(H))}</i><span>${esc(RUN.pv?RUN.nm:H.n)}</span>${chip(b.my,'เกราะ '+b.my)}${chip(b.mpo,'พิษ '+b.mpo,'po')}${chip(b.mvu,'เปราะ '+b.mvu,'vu')}${chip(b.mwk,'แรงลด '+b.mwk,'vu')}${chip(b.mst,'ทีมขยับไม่ได้','vu')}<span>${RUN.hp}/${MX()}</span></div><div class="bar"><i style="width:${RUN.hp/MX()*100}%"></i></div>${gauge(b.ug)}`;app.firstChild.classList.toggle('low',RUN.hp<=MX()*.3);
+  $('mt').innerHTML=`<div class="nm"><i class="mug">${svg(pic(H),MUG)}</i><span>${esc(RUN.pv?RUN.nm:H.n)}</span>${chip(b.my,'เกราะ '+b.my)}${chip(b.mpo,'พิษ '+b.mpo,'po')}${chip(b.mvu,'เปราะ '+b.mvu,'vu')}${chip(b.mwk,'แรงลด '+b.mwk,'vu')}${chip(b.mst,'ทีมขยับไม่ได้','vu')}<span>${RUN.hp}/${MX()}</span></div><div class="bar"><i style="width:${RUN.hp/MX()*100}%"></i></div>${gauge(b.ug)}`;app.firstChild.classList.toggle('low',RUN.hp<=MX()*.3);
   $('ft').innerHTML=`<div class="nm">${D?`<i class="mug">${FACE('20 0 200 200')}</i>`:''}<span>${esc(f.n)}</span>${chip(b.lv>1,'Lv.'+b.lv,'lv')}${chip(b.blk,'เกราะ '+b.blk)}${chip(b.po,'พิษ '+b.po,'po')}${chip(b.vu,'เปราะ '+b.vu,'vu')}<span>${b.hp}/${b.max}</span></div><div class="bar"><i style="width:${b.hp/b.max*100}%"></i></div>${D?gauge(b.e.ug):''}<p>${b.sil?'ความสามารถถูกปิดแล้ว':D?duelMsg():f.d}</p>`;
   const hit=Math.max(0,i.n-b.wk);
   $('fi').className='say'+(b.stun?'':i.t==='atk'||i.t==='area'?i.big?' at bg':' at':i.t==='charge'?' cg':'');rageUp();$('fs').classList.toggle('chg',!D&&!b.stun&&i.t==='charge');$('fi').innerHTML=D?esc(duelMsg()):b.stun?'ขยับไม่ได้ 1 เทิร์น':i.t==='broke'?'เสียหลัก<span class="cl"> ใช้ท่าใหญ่ไม่ได้</span>':i.t==='atk'?`${i.big?'ท่าใหญ่! โจมตี':'จะโจมตี'} ${hit}`:i.t==='area'?`จะกวาดทุกตัว ${hit}`:i.t==='def'?`จะตั้งเกราะ ${i.n}`:b.cb>0?`<span class="cx">ชาร์จท่าใหญ่ </span><span class="cl">ตอบถูกอีก ${b.cb} ข้อเพื่อขัด</span><span class="cs">ถูกอีก ${b.cb} ข้อ ขัดได้</span>`:'ชาร์จท่าใหญ่';
@@ -754,7 +756,7 @@ const callsMe=p=>{const i=p.presence.inv;return i&&typeof i==='object'&&i.to===m
 const headOf=p=>{const c=typeof p.presence.h==='string'&&Object.hasOwn(CARDS,p.presence.h)&&CARDS[p.presence.h];return c&&c.s==='drug'?c:CARDS[Object.keys(CARDS).find(i=>CARDS[i].n==='Paracetamol')]};
 function lobL(){const e=$('pl');if(!e)return;const l=peers().filter(p=>p.presence.lob===1),h=LINK&&!l.length?`<p>${net===2?'เบราว์เซอร์นี้เล่นคนละเครื่องไม่ได้':nerr==='net'?'ต่ออินเทอร์เน็ตไม่ได้ กำลังลองใหม่':nerr==='none'?'ยังไม่เจอห้องของเพื่อน ให้เพื่อนเปิดหน้าห้องค้างไว้ กำลังลองใหม่':!net?'กำลังเชื่อมต่อ':room&&room.host?'รอเพื่อนเปิดลิงก์':'รอเพื่อนกลับมาที่ห้อง'}</p>`:net===2?`<p>เล่นคนละเครื่องได้เมื่อเปิดเกมนี้บน claude.ai โดยล็อกอินแล้ว และเจ้าของเกมเชิญเข้ามา</p><button class="btn hot" id="loc">เล่นเครื่องเดียวกันแทน</button>`:!net?'<p>กำลังเชื่อมต่อ</p>'
     :!l.length?'<p>ยังไม่มีเพื่อนในห้อง ให้เพื่อนเปิดเกมนี้ แล้วเลือก สู้กับเพื่อน และ คนละเครื่อง</p>'
-    :l.map(p=>{const n=esc(nick(p.presence.n,'เพื่อน')),c=callsMe(p),w=inv&&inv.to===p.peer;return `<div class="pr"><i class="mug">${svg(pic(headOf(p)))}</i><b>${n}</b><span>${c?(LINK?'พร้อมดวลแล้ว':'ท้าคุณดวล'):w?'รอเพื่อนกดรับ':p.isMe?'อีกหน้าต่างของคุณ':''}</span><button class="btn ${c||!w?'hot':''}" ${LINK&&!c?'hidden':''} data-pr="${esc(p.peer)}">${c?(LINK?'เริ่มดวล':'รับคำท้า'):w?'ยกเลิก':'ท้าดวล'}</button></div>`}).join('');
+    :l.map(p=>{const n=esc(nick(p.presence.n,'เพื่อน')),c=callsMe(p),w=inv&&inv.to===p.peer;return `<div class="pr"><i class="mug">${svg(pic(headOf(p)),MUG)}</i><b>${n}</b><span>${c?(LINK?'พร้อมดวลแล้ว':'ท้าคุณดวล'):w?'รอเพื่อนกดรับ':p.isMe?'อีกหน้าต่างของคุณ':''}</span><button class="btn ${c||!w?'hot':''}" ${LINK&&!c?'hidden':''} data-pr="${esc(p.peer)}">${c?(LINK?'เริ่มดวล':'รับคำท้า'):w?'ยกเลิก':'ท้าดวล'}</button></div>`}).join('');
   if(e._h===h)return;e._h=h;e.innerHTML=h;on('loc',()=>{S.fm='l';save();names()});
   e.querySelectorAll('[data-pr]').forEach(b=>b.onclick=()=>{const p=peers().find(p=>p.peer===b.dataset.pr);if(!p)return;const c=callsMe(p);if(c)return accept(p,c);
     inv=inv&&inv.to===p.peer?null:{to:p.peer,id:code(12),dk:build()};say({inv});lobL()})}
