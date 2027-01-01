@@ -1,0 +1,978 @@
+# แก้ข้อเขียนมือใน var-q.txt ให้เดาไม่ได้ (รหัสคำถามคงเดิม)  รหัสคำถาม|โจทย์ใหม่หรือว่าง|ถูก~ลวง~ลวง~ลวง หรือว่าง|เฉลยหรือว่าง บรรทัดคั่นด้วย ¦
+000srt||Vmax/2~Vmax~0~2Vmax|
+00h5vb||แพร่ไป~ผ่าน gap junction~ขนส่งด้วย kinesin~active transport|cleft กว้างราว 20–40 nm NT จึงแพร่ข้ามได้เร็ว
+016din|DNA replication เอนไซม์ใดเชื่อมรอยต่อของท่อนสั้นบน lagging strand|DNA ligase~helicase~gyrase~primase|ligase สร้าง phosphodiester bond เชื่อม Okazaki fragment
+029wlu|enalapril ต้องถูกตับตัดหมู่ใดก่อนจึงออกฤทธิ์|ethyl ester~phosphate~sulfhydryl~acetyl|esterase ในตับตัด ethyl ester ได้ enalaprilat
+05j2kk||เพิ่มขึ้น~ลดลง~เท่าเดิม~หมดไป|
+0800qs||T3~rT3~DIT~MIT|
+08v7ar||muscarinic~nicotinic~adrenergic~dopaminergic|
+0aulhv||เพิ่มเท่าตัวทุก 2 สัปดาห์~เพิ่มเท่าตัวทุก 2 วัน~เริ่มขนาดเต็มตั้งแต่วันแรก~เพิ่มเท่าตัวทุก 6 เดือน|
+0bx4mb||tight junction ปิด~astrocyte เก็บไว้หมด~capillary มีรู fenestrae~GLUT1 ขวางไว้|
+0cqg40||เพิ่มขึ้น~ลดลง~เท่าเดิม~ไม่เปลี่ยนจนกว่า BP จะตก|
+0f5a8z|FA synthesis สายที่กำลังสร้างเกาะอยู่บนอะไร|ACP~tRNA~carnitine~CoA ใน matrix|ACP ถือสายด้วย phosphopantetheine ส่วน β-oxidation ใช้ CoA
+0ieqr2|ester ต้มกับ NaOH สุดท้ายได้ alcohol กับอะไร|carboxylate~aldehyde~amide~ether|กรดที่ได้เสีย H⁺ ให้เบสต่อ จึงอยู่ในรูป carboxylate ปฏิกิริยาย้อนไม่ได้
+0iwcof|||A-band คือความยาวของ myosin ซึ่งไม่หด ส่วน I และ H แคบลง
+0j0nn8||chief cell~C cell~β cell~follicular cell|
+0jb3pr||เปลี่ยนจาก T4 ในเนื้อเยื่อ~หลั่งจาก thyroid โดยตรง~ย่อย thyroglobulin ในเลือด~สร้างที่ pituitary|
+0muvfp|||ไขสันหลังจบราว L1–L2 เจาะต่ำกว่านั้นจึงไม่โดน
+0n9x49||Stability~Mobility~สมดุลตรงกลาง~Mobility ในวัยผู้ใหญ่|ขยับน้อยจึงมั่นคงมาก ส่วนข้อไหล่ตรงข้าม
+0tamwu||จับคู่กับ ATP~เพิ่ม enzyme~เพิ่ม product~ลดอุณหภูมิ|
+0tk6xj||กรดอินทรีย์~แอมโมเนีย~กรดน้ำดี~bicarbonate|
+0y16bi||solvent~catalyst~base~oxidizing agent|
+0zknu0|||ตับอ่อนมีทั้ง exocrine และ endocrine ในอวัยวะเดียว
+0zoc9n||2-bromopropane~1-bromopropane~propane~1,2-dibromopropane|Markovnikov: H ไป C ที่มี H มากกว่า Br ไป C⁺ 2°
+0zvaz2|||หยุดตั้งแต่ต้น จะได้ไม่สะสมสารตัวกลาง
+11eo13||thalamus~olfactory bulb~uncus~olfactory tract|กลิ่นเป็นประสาทรับความรู้สึกเดียวที่เข้า cortex ได้ก่อนผ่าน thalamus
+11xzrc||delta~beta~alpha~theta|ตื่นหลับตา = alpha ตื่นลืมตา = beta หลับลึก = delta
+12ofeu||Ca²⁺~Cl⁻~K⁺~Mg²⁺|
+131aon|aldol reaction enolate เข้าเติมที่ตำแหน่งใดของอีกโมเลกุล|C=O~α-C~OH~β-C ของตัวเอง|C ที่ α ของ enolate เป็น nucleophile เข้าหา C ที่เป็น δ⁺ ของ C=O
+15ggz3|ethane แบบ eclipsed หมุนพันธะ C–C ต่ออีก 60° ได้แบบใด|staggered~eclipsed~cis~gauche|H ที่บังกันแยกออกห่าง 60° พลังงานลดลง 2.9 kcal/mol
+15t8xw||arachidonic acid~diacylglycerol~IP₃~prostaglandin H₂|
+15wvku||Area 22~Area 44 และ 45~Area 4~Area 17|area 22 คือ Wernicke's area ส่วน Broca คือ 44 และ 45
+1acowb||arcuate fasciculus~corpus callosum~fornix~internal capsule|
+1b3tlb||HNO₃ + H₂SO₄~HCl + ZnCl₂~HBr + FeBr₃~H₃PO₄ + HCl|
+1c9265||กระดูกชิ้นเดียวกัน~ข้อที่ขยับได้~กระดูกอ่อนถาวร~symphysis|
+1d6hgf||melanin~keratin~melatonin~collagen|
+1e054l||GLUT1~GLUT4~SGLT1~GLUT2|GLUT1 ที่ endothelium ของสมองพา glucose เข้าตาม gradient ไม่พึ่ง insulin
+1faaeq||3°~2°~1°~methanol|
+1h9c2w||bilirubin~creatinine~transferrin~urobilinogen ทันที|
+1i8mwq||glucose สูง~glucose ต่ำ~ตลอดเวลา~ก่อนตื่นนอน|
+1i8mwy||K⁺~Na⁺~Cl⁻~H⁺|
+1ibarm||prolactin~GH~TSH~ACTH|
+1letmc|glucagon จับตัวรับที่ β cell ของตับอ่อนแล้วใช้สัญญาณใด|Gs, cAMP~Gq, IP₃~JAK-STAT~Gi, cAMP ลด|glucagon receptor เป็นชนิด Gs → cAMP → PKA เสริมการหลั่ง insulin
+1ltjhh||4~9~0~7|
+1mccts|substrate เปลี่ยนเป็น product ที่ส่วนใดของเอนไซม์|active site~allosteric site~ปลาย N~ปลาย C|active site มีหมู่ที่จับและเร่งปฏิกิริยา ส่วน allosteric site ใช้ปรับความเร็ว
+1mguqi|TBG ในเลือดเปลี่ยน ค่าใดของไทรอยด์เปลี่ยนตาม|total T4~free T4~free T3~ไม่มีค่าใดเปลี่ยน|total T4 รวมส่วนที่จับ TBG จึงเปลี่ยนตาม ส่วน free T4 คงเดิม
+1mkif7||ถูกแทนด้วยกระดูก~แบ่งตัวเพิ่มเรื่อย ๆ~กลายเป็นไขมัน~เปลี่ยนเป็นเอ็น|
+1oj7mf||methyl~3°~2°~1°|
+1qdt9r||ผ่าน GLUT ตาม gradient~ผ่านปั๊มที่ใช้ ATP โดยตรง~ออกทางถุง exocytosis~ผ่าน SGLT คู่กับ Na⁺|ใน enterocyte glucose สูงกว่าในเลือด จึงออกทาง GLUT2 โดยไม่ใช้ ATP
+1rentg||fibrocartilage~hyaline cartilage~elastic cartilage~calcified cartilage|
+1u5ddk||เล็กและ hydrophobic~ใหญ่และ hydrophilic~มีประจุและละลายน้ำ~เป็น peptide สายยาว|ต้องผ่าน membrane เองจึงจะถึง receptor ใน cell เช่น steroid และ T3
+1u6iyo||AMPA~GABA-A~nicotinic~glycine receptor|ใน LTP Ca²⁺ ผ่าน NMDA → CaMKII → เพิ่ม AMPA ที่ postsynaptic
+1v361e||adenylyl cyclase~phospholipase C~guanylyl cyclase~phosphodiesterase|
+1v415y||ยาว~สั้น~ไม่มี pre fiber~ยาวเท่ากับของ sympathetic|
+1vr3pa||II~I~IV~III|
+1wlz7r||N → C~C → N~จากกรดอะมิโนที่ใหญ่สุด~จากกรดอะมิโนที่มีประจุ|
+1yfniu||ATP synthase~complex I~cyt c~complex II|
+1yjqxc|อนุพันธ์ของกรดทำปฏิกิริยากับน้ำ เรียกว่าอะไร|hydrolysis~alcoholysis~aminolysis~esterification|hydro = น้ำ lysis = แตกออก ได้ carboxylic acid
+1yvd87||41, 42~18, 19~5, 7~44, 45|อยู่ที่ Heschl's gyrus ใน temporal lobe
+1ze94u|||มาจาก red nucleus คุม flexor ของแขน
+210qcd|||กระตุ้นถี่จน Ca²⁺ ไม่ทันกลับเข้า SR
+211as5||O~H~ทั้ง O และ H เท่ากัน~e⁻ วงใน|H เป็น δ⁺ ดึงดูด O ที่เป็น δ⁻ เรียก hydrogen bond
+216vgi||ester~amide~anhydride~aldehyde|
+2376hu|osteoclast มีหลาย nucleus เพราะเกิดจากเซลล์ใดมารวมกัน|monocyte~osteoblast~fibroblast~chondrocyte|osteoclast มาจากสายเม็ดเลือด ส่วน osteoblast มาจาก mesenchyme
+269dfq||fibrocartilaginous callus~lamellar compact bone~bony callus~elastic cartilage|
+280chr||ครั้งที่ 5~ครั้งที่ 2~ครั้งที่ 4~ครั้งที่ 8|
+2ai2c8||α₁~α₂~β₂~D₁|
+2bjizm||plasmin~thrombin~fibrinogen~factor XIII|tPA เปลี่ยน plasminogen เป็น plasmin ไปย่อย fibrin
+2cw9kz||urea cycle~Krebs cycle~Cori cycle~β-oxidation|ตับเปลี่ยน NH₃ ที่เป็นพิษเป็น urea ให้ไตขับ
+2dlnsj||hyaline~fibrocartilage~elastic~calcified fibrous|
+2efwaw|HBr เติมเข้า alkene ขั้นที่สอง ตัวใดวิ่งเข้าหา C⁺|Br⁻~H⁺~OH⁻~Br•|Br⁻ มี lone pair เข้าหา C⁺ ที่ขาด e⁻
+2gcfrt||CYP3A4~CYP2D6~CYP1A2~CYP2C9|
+2jp4bs||Ventrolateral preoptic~Suprachiasmatic~Tuberomammillary~Lateral hypothalamic|VLPO กดระบบตื่นทั้ง histamine, NE และ 5-HT
+2pzopn||thyroid hormone~epinephrine~dopamine~melatonin|ละลายในไขมัน จับ carrier และจับ nuclear receptor
+2r6hfz||polar~radical~pericyclic~photochemical|
+2t0jsb|||ขาดโปรตีน albumin ต่ำจึงบวม ส่วน marasmus ขาดพลังงานรวม
+2tx4u8|aldehyde เสีย α-H ให้เบสแล้วได้อะไร|enolate~carbocation~radical~acetal|ประจุลบที่ C กระจายไป O ได้ จึงเรียก enolate
+2uf9x0||ER~nucleus~Golgi~mitochondria|
+2upfr1||ด้านหลัง~ด้านหน้า~ด้านใดก็ได้~ทั้งสองด้านเท่ากัน|
+2v16t0||EPP มีแต่ชนิดกระตุ้น~EPP มีทั้งชนิดกระตุ้นและยับยั้ง~EPP เล็กกว่า PSP มาก~EPP เป็น all-or-none|
+2yjtrp|ทารกดูดนม สัญญาณจากหัวนมวิ่งไปที่ใดเพื่อให้หลั่ง oxytocin|hypothalamus~anterior pituitary โดยตรง~cerebellum~adrenal medulla|สัมผัสหัวนม → ไขสันหลัง → hypothalamus (PVN, SON) → posterior pituitary หลั่ง oxytocin
+2ynosf|orotate ต่อกับ PRPP แล้วได้ nucleotide ใดเป็นตัวแรก|UMP~IMP~GMP~CMP|orotate + PRPP → OMP แล้วเสีย CO₂ ได้ UMP
+3136xt||nicotinic N1~muscarinic M2~β₁~nicotinic N2|
+32c4vl|ใน Krebs cycle α-KG เปลี่ยนต่อเป็นอะไร|succinyl-CoA~malate~citrate~oxaloacetate|α-KG dehydrogenase ให้ NADH และ CO₂ ใช้ TPP เหมือน PDH
+32xk8w||N2~M2~β₁~N1|
+33ojhn||กระดกลง~กระดกขึ้น~ไม่ขยับ~บิดเข้าใน|
+346nj9||sensorineural~conductive~ขี้หูอุดตัน~mixed จาก otosclerosis|ยาทำลาย hair cell ใน cochlea จึงเป็นประสาทหู ไม่ใช่การนำเสียง
+35cod6||ต่อมหมวกไตฝ่อ สร้าง cortisol ไม่ทัน~ยาสะสมในตับ ต้องรอขับออก~K⁺ ในเลือดพุ่งสูงจากการหยุดยา~เกิด Cushing's หลังหยุดยา|
+36oqdi|lac repressor หลุดจาก operator แล้วเกิดอะไร|ถอดรหัสได้~CAP หลุด~หยุดถอดรหัส~mRNA สลาย|RNA polymerase เดินผ่านได้ จึงได้ mRNA ของ lacZYA
+38r1ae|CH₃Br + OH⁻ ได้ CH₃OH + Br⁻ จัดเป็นปฏิกิริยาแบบใด|substitution~addition~elimination~rearrangement|OH⁻ เข้าแทนที่ Br⁻ จำนวนพันธะ π ไม่เปลี่ยน
+393nxr|||ได้ 4 ใช้ไป 2 เหลือ 2 กับ NADH อีก 2
+39zunr||เอนไซม์~วิตามินทุกชนิด~ฮอร์โมน~แสง|
+3a2zj9||calcium citrate~calcium carbonate~calcium phosphate~calcium gluconate|
+3b9ddf||สูงขึ้น~ต่ำลง~เท่าเดิม~หยุดหลั่ง|
+3e7pmm|||oxytocin บีบน้ำนมออก ส่วน prolactin สร้างน้ำนม
+3g350p||tryptophan~tyrosine~glycine~histidine|
+3gkpru||ลดลง~เพิ่มขึ้น~เท่าเดิม~เพิ่มแล้วค้างสูง|
+3hqnep||pepsin~trypsin~renin~gastrin|zymogen กันไม่ให้ย่อยเซลล์ตัวเอง
+3j6uw6||T-tubule~terminal cisternae~Z-line~dense body|T-tubule พา AP ไปถึง DHP receptor ข้าง SR
+3kpx0w||เข้าหาตัว EN สูง~เข้าหาตัว EN ต่ำ~อยู่ตรงกลาง~เข้าหาตัวที่ใหญ่กว่า|
+3l30b0||α₂ ที่ปลายประสาท~SERT ที่ปลายประสาท~NET ที่ปลายประสาท~MAO-A ที่ปลายประสาท|
+3llgdc||ใหญ่ขึ้น~เล็กลง~เท่าเดิม~กลายเป็น IPSP|
+3ooinf|หมู่ priority สูงของ C=C อยู่ข้างเดียวกัน คือ isomer แบบใด|Z~E~trans~S|Z = zusammen แปลว่าอยู่ด้วยกัน
+3qb0tx||Hypocalcemia~Hypercalcemia~Hypokalemia~Hypernatremia|
+3rfswf|benzene มีสองหมู่ที่ตำแหน่ง 1,4 เรียกว่าอะไร|para~meta~ortho~geminal|1,2 = ortho 1,3 = meta 1,4 = para
+3rj5k3||spinal cord~medulla~pons~midbrain|
+3suarm||anti-H~anti-D~anti-K~anti-B เท่านั้น|
+3syyrv||K⁺~Na⁺~Ca²⁺~Mg²⁺|K⁺ leak channel เปิดมากที่สุด RMP จึงใกล้ E ของ K⁺
+3tesez||ETC~glycolysis~ribosome~Krebs cycle|
+3zbhvf|phenoxide เสถียรจาก resonance phenol จึงเป็นกรดอย่างไรเมื่อเทียบกับ alcohol|แรงกว่า~อ่อนกว่า~เท่ากัน~ไม่เป็นกรดเลย|ประจุลบกระจายเข้าวงได้ pKa ของ phenol ≈ 10 ส่วน alcohol ≈ 16
+41e7kz|เริ่มหมุนศีรษะ ของเหลวใดใน semicircular canal ไหลตามไม่ทัน|endolymph~otolith~perilymph~CSF|endolymph เฉื่อย จึงดัน cupula ไปทางตรงข้ามกับการหมุน
+43gw8w||ติดพนัน~กลัวที่แคบ~ลืมชื่อคน~พูดติดอ่าง|
+43o7u8||propionic acid~propanol~propylene glycol~proline|
+445y48||Cremophor EL~polysorbate 80~benzyl alcohol~propylene glycol|
+47vtud||ADH และ oxytocin~TSH และ ACTH~GH และ PRL~TRH และ CRH|
+47xkj5|เคาะเอ็นใต้สะบ้า กล้ามเนื้อมัดใดหดจนขาเตะ|quadriceps~hamstrings~gastrocnemius~tibialis anterior|เอ็นใต้สะบ้ายืด quadriceps → Ia → α motor neuron → quadriceps หด
+49lmg4|เหยียบตะปูแล้วยกเท้าหนี ขาข้างที่เหยียบกล้ามเนื้อกลุ่มใดหด|flexor~extensor~ไม่มีมัดใด~ทั้ง flexor และ extensor|withdrawal reflex ทำให้ flexor ของขาข้างที่เจ็บหด ยกเท้าหนี
+4ayoh8||Temporomandibular~Glenohumeral~Humeroulnar~Talocrural|
+4ex31p||SNAP/SNARE~clathrin/dynamin~connexon~synapsin/actin|
+4fp384||ใน PNS และ cell body ยังอยู่~ใน CNS และ cell body ยังอยู่~ใน PNS แม้ cell body ตายแล้ว~ใน CNS แม้ cell body ตายแล้ว|
+4hxp33|NaCl ละลายน้ำ อะตอมใดของน้ำหันเข้าหา Na⁺|O~H~ทั้งสองด้าน~สลับกันไปมา|O เป็น δ⁻ จึงหันเข้าหา Na⁺ ส่วน H หันเข้าหา Cl⁻
+4ip7y9|||serrate ขอบหยัก เช่น sagittal suture
+4k3r8p||depression~schizophrenia~mania~Huntington|
+4lki4r||PKC~PKA~PKG~CaM kinase|
+4lw8qo||acromegaly~gigantism~dwarfism~cretinism|
+4lzw0u||ลำไส้ใหญ่~กระเพาะอาหาร~duodenum~jejunum|
+4mlndr|ขั้นที่ช้าที่สุดของกลไก E1 ได้ intermediate ใด|carbocation~carbanion~radical~carbene|ขั้นช้าคือ leaving group หลุดได้ C⁺ แล้วเบสดึง H⁺ เร็ว
+4msyd3|alkoxide จาก Grignard หรือ hydride เติม H⁺ แล้วได้สารประเภทใด|alcohol~alkene~acid~ether|RO⁻ + H⁺ ได้ ROH
+4naqej|ethane แบบ staggered หมุนพันธะ C–C ไป 60° ได้แบบใด|eclipsed~staggered~anti~trans|staggered ห่างกัน 60° หมุนอีก 60° H จะบังกันพอดี
+4pjhgc||50%~5%~100%~10%|
+4qu4qj|alkene + HBr ขั้นแรก e⁻ จากพันธะใดวิ่งไปจับ H⁺|π ของ C=C~σ ของ C–H~lone pair ของ C~lone pair ของ Br|π อยู่เหนือและใต้ระนาบ หลุดง่ายกว่า σ
+4r9nxv||reuptake~exocytosis~Ca²⁺ influx~vesicle docking|วิธีหยุดมี 3 ทาง คือ reuptake เอนไซม์ย่อย และแพร่ออก
+4sej7h||amphiphilic~hydrophilic~hydrophobic~isotonic|เช่น กรดไขมัน phospholipid และน้ำดี เรียงตัวเป็น micelle หรือ bilayer
+4ynaku||transferrin~haptoglobin~ceruloplasmin~ferritin ในเซลล์|
+4ysodo||anhydride~glycosidic~peptide~phosphodiester|
+4ywry2||carboxylate~alkoxide~carbocation~acylium ion|
+528w90|axon ของเซลล์รับกลิ่นลอดผ่านรูของกระดูกใด|cribriform plate~foramen magnum~optic canal~superior orbital fissure|cribriform plate เป็นส่วนของ ethmoid ถ้าแตกจะเสียการได้กลิ่น
+52pqjn||สูงขึ้น เพราะ CYP1A2 ลดลง~ต่ำลง เพราะ CYP1A2 เพิ่มขึ้น~สูงขึ้น เพราะดูดซึมดีขึ้น~ไม่เปลี่ยน เพราะขับทางไต|
+52tjvq|glucose เข้า β cell แล้ว glycolysis เพิ่มสารใดจน K⁺ channel ปิด|ATP~insulin~glycogen~ketone|ATP เพิ่ม → K_ATP ปิด → depolarize → Ca²⁺ เข้า → หลั่ง insulin
+54i13f||perilymph~endolymph~CSF~aqueous humor|
+551s8w|||ยาแก้แพ้รุ่นแรกเข้าสมองปิด H₁ จึงง่วง
+55hijy|electrophilic aromatic substitution ขั้นที่สอง base ดึงอะไรออกจาก sigma complex|H⁺~Y⁺~e⁻~AlCl₃|เสีย H⁺ แล้ว e⁻ กลับเข้าวง วงจึงเป็น aromatic อีกครั้ง
+56iirr||5α-reductase~aromatase~17α-hydroxylase~11β-hydroxylase|
+5abcce||nucleoside~nucleotide~nucleic acid~NTP|
+5b14oh||nucleophile~electrophile~radical~Lewis acid|C⁻ มี lone pair เข้าหา R–X ต่อโซ่ให้ยาวขึ้น
+5ckky8||deoxy sugar~amino sugar~glycoside~sugar alcohol|
+5e7z8i||staggered~eclipsed~เท่ากัน~ขึ้นกับชนิดของ H|
+5eytrn||ย้ายไปกินมื้อเช้า~เพิ่มขนาดเป็น 2 เท่า~หยุด statin ที่ใช้อยู่~กินตอนท้องว่างก่อนนอน|
+5fvqyy||ทำงานมากขึ้น~ทำงานน้อยลง~ไม่เปลี่ยน~ฝ่อลง|
+5fw9j0|amine ทำกับ acyl chloride โดย N เข้าที่อะตอมใด|C ของ C=O~O ของ C=O~α-C~H ของ α-C|lone pair ของ N เข้าหา C ที่เป็น δ⁺ แล้ว Cl⁻ หลุด ได้ amide
+5gf9l4|||Ib → inhibitory interneuron → กล้ามเนื้อมัดเดิมคลาย กันเอ็นขาด
+5hr7u4||Facilitated diffusion~Simple diffusion~Secondary active transport~Transcytosis|
+5i5qdd||หยุด~เร็วขึ้น~ปกติ~ตกหลายใบ|
+5jke5w||α₂δ ของ Ca²⁺ channel~GABA-A receptor~Na⁺ channel~SV2A|
+5k8qv6||isomerase~ligase~lyase~transferase|เช่น glucose-6-P เป็น fructose-6-P
+5m6l4y||ทิศบิดแสง~จุดเดือด~มวลโมเลกุล~การละลายน้ำ|
+5n5n38|glucocorticoid ลดการสร้าง prostaglandin และ leukotriene โดยยับยั้งขั้นใด|PLA2~COX-1 เท่านั้น~LOX เท่านั้น~thromboxane synthase|glucocorticoid เพิ่ม annexin-1 (lipocortin) ยับยั้ง PLA₂ จึงไม่มี arachidonic acid ให้ทั้งสองทาง
+5piq9z||การสร้าง hormone ลดลงชั่วคราว~การสร้าง hormone เพิ่มขึ้นถาวร~TSH receptor ถูกกระตุ้น~T4 เปลี่ยนเป็น T3 มากขึ้น|Wolff-Chaikoff: iodide มากไปกด organification ราว 10 วัน
+5r3tpq||ถูกบล็อก~หมุนได้รอบ~หมุนได้เฉพาะตอนเหยียด~หมุนได้แต่ช้าลง|
+5rqqfi||ปั๊มกลับเข้า SR~ปล่อยจาก SR เพิ่ม~ส่งเข้า T-tubule~จับไว้กับ troponin|
+5t96d3||halogen~–NO₂~–OH~–CH₃|
+5xdn6a|catabolism stage I ย่อยอาหารเป็นอะไร|หน่วยย่อย~acetyl CoA~CO₂~lactate|โปรตีน แป้ง ไขมัน ถูกย่อยเป็นกรดอะมิโน glucose และกรดไขมัน ยังไม่ได้ ATP
+5y4gdw||lysosome~Golgi~mitochondria~peroxisome|
+5z6lr8||ergosterol~β-glucan~chitin~squalene|
+62k0k6||osteocyte~osteoclast~megakaryocyte~osteoblast|
+62ld4d||จับ receptor แล้วเว้าเข้าเป็นถุง~แพร่ผ่าน bilayer โดยตรง~กลืนของเหลวแบบไม่เลือก~ผ่าน transporter แบบ facilitated|
+64sahk|amoxicillin ให้วันละครั้งแทนวันละ 2–3 ครั้ง ค่าใดจะต่ำเกินเป้า|%T > MIC~Cmax/MIC~Vd~bioavailability|β-lactam ฆ่าตามเวลา ช่วงห่างยาวทำให้ระดับยาต่ำกว่า MIC นาน
+659vsu||isozyme~zymogen~ribozyme~apoenzyme|เช่น LDH 1–5 และ CK-MB ใช้บอกอวัยวะที่เสีย
+65fwa8||vesicle~cleft~nucleus~mitochondria|
+65x8pk||แอลกอฮอล์สายยาว~sphingosine~น้ำตาลหกคาร์บอน~cholesterol เท่านั้น|
+676f38||หายไป~สูงขึ้น~ปกติ~สูงเป็นพัก ๆ|
+67jdc9||synaptic cleft~กระแสเลือด~cytoplasm~กลับเข้า cell body|
+68fmat||C*~O~H~C ที่เป็น sp²|
+68xet6|หมู่ priority สูงของ C=C อยู่คนละข้าง คือ isomer แบบใด|E~Z~cis~R|E = entgegen แปลว่าตรงข้าม
+6cbgbu||ใน vesicle~ใน cleft~ใน nucleus~บน mitochondria|
+6dwhu9|celecoxib ไม่ค่อยทำให้เลือดออก เพราะไม่แตะสิ่งใดในเกล็ดเลือด|COX-1~P2Y₁₂~GPIIb/IIIa~PDE3|เกล็ดเลือดมีแต่ COX-1 จึงยังสร้าง TXA₂ ได้
+6ednho|||basophil ทำหน้าที่คล้าย mast cell พบน้อยกว่า 1%
+6f63ix||กดศูนย์หายใจ~ความดันสูงวิกฤต~ชักเกร็งต่อเนื่อง~หัวใจเต้นเร็วผิดจังหวะ|
+6gdz3e||มีสติ~หมดสติชั่วครู่แล้วตื่น~หมดสติแล้วเกร็งกระตุก~หลับลึกหลังชัก|
+6hknm9||ไม่ได้~ได้ทันที~ได้ถ้าเย็น~ได้ถ้าเติมน้ำ|
+6j1thu||มักกลับคืนได้ ไม่ขึ้นกับขนาดสะสม~ไม่กลับคืน ขึ้นกับขนาดสะสม~มักกลับคืนได้ แต่ขึ้นกับขนาดสะสม~ไม่กลับคืน แต่ไม่ขึ้นกับขนาดสะสม|
+6k6ik4||2~4~36~38|
+6kl3er||เลื่อนกลับมาปิด site~ดึง actin ต่อ~จับหัว myosin ไว้~หลุดออกจาก actin|
+6l8clt||osteocyte~osteoclast~chondrocyte~monocyte|
+6lmlfo|เบสใดแรงพอจะดึง H⁺ ออกจาก terminal alkyne|NaNH₂~H₂O~NaCl~NaHCO₃|pKa ของ alkyne ≈ 25 NH₃ ≈ 38 NaNH₂ จึงดึงได้ แต่ NaOH ไม่พอ
+6nm7ro||ลดลง~เพิ่มขึ้น~เท่าเดิม~หมดไปถาวร|
+6nmfjw||ปริมาตรเลือด~อัตราการเต้นหัวใจ~แรงบีบหัวใจ~angiotensin II|
+6o37a3||phagosome~lysosome~peroxisome~clathrin-coated pit|phagosome รวมกับ lysosome เป็น phagolysosome แล้วย่อยเชื้อ
+6ogoha||TXA₂~PGI₂~ADP~Nitric oxide|
+6r7vr1||130~36~96~38|
+6rnkq1|เกลือหรือยาที่ให้ทางหลอดเลือด กระทบช่องน้ำไหนของร่างกายก่อน|plasma~ICF~IF~CSF|ให้ทางหลอดเลือดเท่ากับใส่ลง plasma โดยตรง แล้วค่อยกระจายไป IF
+6txz5e|transamination หมู่ –NH₂ มักไปรวมที่กรดอะมิโนใด|glutamate~alanine~aspartate~glycine|α-KG รับหมู่ amino กลายเป็น glutamate แล้วส่งต่อให้ urea cycle
+6vgobp|alkyne เติมน้ำในกรด ได้สารใดก่อน|enol~ketone~aldehyde~carboxylic acid|น้ำเติมเข้า C≡C ได้ OH บน C=C คือ enol แล้วจึงเปลี่ยนเป็น ketone
+6xz11c||ยับยั้ง DHFR~ยับยั้ง DHODH~ยับยั้ง DHPS~ยับยั้ง IMPDH|
+6zamuw||glucocorticoid~catecholamine~thyroid hormone~growth hormone|
+70at9h||DHP receptor~ryanodine receptor~nicotinic receptor~muscarinic receptor|
+72iwj2||C=O~R′~α-C~O ของ OR′|
+73pgep|benzene มีสองหมู่ที่ตำแหน่ง 1,3 เรียกว่าอะไร|meta~ortho~para~vicinal|1,2 = ortho 1,3 = meta 1,4 = para
+76ypt3|||สิ่งเร้าซ้ำที่ไม่มีความหมาย สมองเลิกตอบสนอง
+7a7jvz||1°~2°~3°~ทุกชนิด|
+7b8zxs||helper T cell~cytotoxic T cell~neutrophil~NK cell|
+7f31v9|DM type 2 ระยะแรก เสียการหลั่ง insulin ช่วงใดไปก่อน|phase I~phase II~ไม่เสียเลย~ทั้งสองช่วงตั้งแต่แรก|phase I คือ insulin ที่เก็บในถุงพร้อมหลั่ง เสียก่อน น้ำตาลหลังอาหารจึงสูงก่อน
+7gudmn|β-oxidation แต่ละรอบตัดสารใดออกมา|acetyl CoA~CO₂~pyruvate~malonyl CoA|แต่ละรอบได้ acetyl CoA, NADH และ FADH₂ อย่างละ 1
+7ib01t||aldehyde + OH~ketone + NH₂~acid + OH~ester + OH|
+7j08zi||cAMP~cGMP~IP₃~nitric oxide|
+7rumiv||hydrolase~ligase~isomerase~oxidoreductase|
+7s0pj8||สูงขึ้น~ต่ำลง~เท่าเดิม~หมดไป|
+7ue84d||fine touch~vibration~temperature~deep pressure ที่เปลี่ยนเร็ว|
+7uz6e5||nicotinic~muscarinic M1~muscarinic M2~muscarinic M3|
+7v49dc||T3, T4~calcitonin~PTH~iodide|TSH จับ receptor ชนิด Gs กระตุ้นทุกขั้นของการสร้าง
+7x0elj||estrogen receptor ที่ hypothalamus~aromatase ที่รังไข่~GnRH receptor ที่ pituitary~progesterone receptor ที่มดลูก|
+81pco9||ACTH~TSH~insulin~GH|
+81uevj||หย่อน~ตึงขึ้น~ฉีกขาด~ความยาวเท่าเดิม|
+846335||ดึงออกจากมุมตา เปิดทางระบาย~ดันเข้าหามุมตา ปิดทางระบาย~ลดเลือดไปเลี้ยง ลดการสร้าง~ไม่มีผล แต่ลดการสร้าง aqueous|
+865480||Ca²⁺~K⁺~Cl⁻~Mg²⁺|
+86zat0||androgenic~estrogenic~mineralocorticoid~glucocorticoid|
+87wlku||EN สูงกว่า~EN ต่ำกว่า~ตัวเล็กกว่า~แบ่งเท่ากัน|
+8bk1uc|ท่อในกระดูกที่วิ่งตั้งฉากกับแนวยาว เชื่อมเข้ามาจาก periosteum ชื่ออะไร|Volkmann's canal~Haversian canal~medullary cavity~canaliculi|Haversian วิ่งตามยาว Volkmann วิ่งขวาง
+8dbm2v||คล่องแต่ไม่รู้เรื่อง~ช้าแต่รู้เรื่อง~คล่องและรู้เรื่อง แต่พูดตามไม่ได้~ออกเสียงไม่ชัดแต่รู้เรื่อง|
+8dbv35||ผ่าน membrane เอง~ใช้ pump~ทาง ion channel~จับ receptor บนผิวแล้วค้าง|
+8e9ukc||ionotropic~metabotropic~autoreceptor~receptor tyrosine kinase|
+8fln3v||0~4~9~7|
+8i2we6||Na⁺~K⁺~Ca²⁺~Cl⁻|
+8k5o7m||anomeric –OH ยังว่าง~ต่อกันแบบ α~มี glucose สองตัว~มี –OH ที่ C6|
+8kycqt|lac operon lactose เปลี่ยนเป็นอะไรไปจับ repressor|allolactose~glucose~cAMP~galactose เดี่ยว ๆ|allolactose เป็น inducer ทำให้ repressor หลุดจาก operator
+8meg8a||ต่ำกว่า~สูงกว่า~เท่ากัน~ต่ำกว่า alkane|
+8p03b6|||60 × 80 = 4,800 mL
+8ph8ib||carbanion~carbocation~radical~carbene|
+8pncf4||ลบ~บวก~ทดสอบไม่ได้~บวกแต่เสียงเบาลง|
+8qfzur|เหตุใด sumatriptan จึงห้ามในโรคหลอดเลือดหัวใจ|หดหลอดเลือดผ่าน 5-HT₁B~ขยายหลอดเลือดผ่าน 5-HT₂A~เพิ่มชีพจรผ่าน β₁~ยืด QT ผ่าน K⁺ channel|5-HT₁B มีที่ coronary ด้วย หดแล้วหัวใจขาดเลือด
+8qr11x|เหตุใด meropenem จึงใช้กับเชื้อ ESBL ได้|วงแหวนทนการตัดของ ESBL~ไม่ได้ออกฤทธิ์ที่ PBP~ยับยั้ง ESBL แบบถาวร~เข้าเชื้อผ่าน O₂ transport|หมู่ข้างแบบ trans ของ carbapenem บัง ESBL ไม่ให้ตัด β-lactam
+8reuz4||hyaline cartilage~elastic cartilage~periosteum~fibrocartilage|
+8rh5lc||Tight junction~Fenestrated capillary~Gap junction~Arachnoid granulation|endothelium ของสมองเชื่อมกันแน่น สารจึงต้องผ่านตัวเซลล์เท่านั้น
+8s2jhn||β subunit~α subunit~ทั้งสองเหมือนกัน~signal peptide|
+8wgkj8||ฉีดเข้า corpus cavernosum~ฉีดเข้ากล้ามต้นขา~กินก่อน 1 ชั่วโมง~แปะแผ่นที่ท้อง|
+8x0m14||สูงทั้งคู่~ต่ำทั้งคู่~insulin ต่ำอย่างเดียว~น้ำตาลต่ำ insulin สูง|
+8y7g2s||3~2~1~4|
+8yhfrv||β-oxidation~glycolysis~urea cycle~FA synthesis|
+907ndf||MIT, DIT~T3, T4~rT3~thyroglobulin|
+90koow|chlorination ของ methane ขั้น propagation แรกได้ methyl radical กับอะไร|HCl~Cl₂~H₂~H•|Cl• ดึง H จาก CH₄ ได้ HCl กับ •CH₃
+90s8r0|||SCN รับแสงจาก retina แล้วตั้งนาฬิกา 24 ชั่วโมง
+91ddva||RANKL~calcitonin~VDR~osteocalcin|
+91pqas||amylase~lipase~pepsin~lactase|ตัด α-1,4 จากน้ำลายและตับอ่อน ส่วนคนไม่มี cellulase
+931egw|||หายใจเร็วทำให้ CO₂ ลด เลือดเป็นด่าง neuron ไวขึ้น
+93zu2d||surfactant ในปอด~แคลเซียมในกระดูก~เม็ดเลือดแดงในตับ~bilirubin ที่ถูก conjugate|
+9430xw||ยับยั้งการสร้าง~เร่งการขับทางไต~ละลายผลึกในข้อ~เปลี่ยนเป็น allantoin|
+978mm4||SRP~kinesin~clathrin~importin|
+98wrdx||Galactose-1-phosphate uridyltransferase~Glucose-6-phosphate dehydrogenase~Fructose-1-phosphate aldolase~Lactase ที่ brush border|
+9a373i||adenosine~orexin~histamine~NE|adenosine มาจาก ATP ที่ใช้ไป caffeine ปิดตัวรับนี้จึงไม่ง่วง
+9ek9id||opioid~benzodiazepine~barbiturate~organophosphate|
+9erqlr|สัญญาณรสชาติไปสิ้นสุดที่ cortex ส่วนใด|insula~occipital~precentral~postcentral|ลิ้น → nucleus tractus solitarius → thalamus (VPM) → insula และ frontal operculum
+9grusm||Zona glomerulosa~Adrenal medulla~Pineal gland~Thyroid gland|
+9krl39||ribosome 50S~ribosome 30S~DNA gyrase~PBP|
+9lvo5n||Sharpey's fibers~elastic fibers~canaliculi~trabeculae|เป็น collagen ที่แทงเข้า compact bone
+9p6oqw||แคบลง~กว้างขึ้น~เท่าเดิม~เต็มไปด้วย marrow|
+9pyyf0|selegiline ควรกินตอนเช้าเพราะอะไร|มี metabolite ที่ทำให้นอนไม่หลับ~ทำให้ง่วงในตอนกลางวัน~ดูดซึมได้เฉพาะตอนท้องว่าง~dopamine สร้างมากที่สุดตอนเช้า|metabolite เป็น amphetamine อ่อน ๆ จึงให้เช้าและเที่ยง
+9pyzec||NE~ACh~GABA~serotonin|
+9qzgih||ligament~tendon~cartilage~bursa|ligament = กระดูกกับกระดูก tendon = กล้ามเนื้อกับกระดูก
+9s2ete||StAR~TBG~ACE~LDL|
+9stshd||epiphysis~กลาง diaphysis~periosteum~medullary cavity|
+9u03xe||ACE~renin~COMT~aldosterone synthase|
+9xaqfb||stepwise~concerted~chain~pericyclic|มีหลายขั้นและมี intermediate เช่น SN1 และ E1
+a1ryef||ตั้งครรภ์~androgen~phenytoin~glucocorticoid|
+a40yld||holoenzyme~zymogen~isozyme~apoprotein|apoenzyme ลำพังไม่ทำงาน ต้องมี cofactor
+a4toat||เบส~กรด~aromatic~กลุ่มมีกำมะถัน|
+a9c771|อ่าน R,S จาก Fischer โดย H อยู่เส้นนอน ต้องทำอย่างไรกับคำตอบที่อ่านได้|กลับคำตอบ~ใช้ได้เลย~เริ่มใหม่~ตอบว่า achiral|เส้นนอนชี้เข้าหาผู้มอง หมู่ 4 จึงอยู่ด้านหน้า ต้องกลับ R เป็น S
+a9yr5p||TG~wax~steroid~phospholipid|
+aayg6m||IP₃ กับ DAG~cAMP กับ PPi~GDP กับ Pᵢ~arachidonic acid กับ lysophospholipid|
+abi3q5||canal of Schlemm~optic nerve~vitreous~nasolacrimal duct|
+ac2zzn||pentose~hexose~triose~tetrose|
+adfuc7||Na⁺~K⁺~Cl⁻~H⁺|
+ag1rv5||44, 45~39, 40~9–12~41, 42|
+aigam8||Ethmoid~Sphenoid~Temporal~Zygomatic|
+ak6ibi||เลือด~ท่อ (duct)~synapse~ช่องว่างในลำไส้ (lumen)|
+anmzj5||บวก~ลบ~เป็นศูนย์~ขึ้นกับอุณหภูมิ|
+arkh3s|||ตรวจ VMA และ metanephrine ในปัสสาวะ 24 ชั่วโมง
+au29i1|||เหลือแต่ collagen ซึ่งให้ความเหนียว แร่ธาตุให้ความแข็ง
+av3be7||วงคืนความเสถียร~ไม่มี H⁺ เหลือ~วงแตกออก~E⁺ แรงเกินไป|
+av83i5|HBr เติมเข้า alkene ขั้นแรก e⁻ จากพันธะ π ไปจับอะไร|H⁺~Br⁻~C⁺~H•|π เป็น nucleophile จับ H ที่เป็น δ⁺ ของ HBr
+awqq9r||hyperpolarize~depolarize~เกิด AP~ไม่เปลี่ยนศักย์|ในที่มืด Na⁺ เข้าตลอด พอมีแสง channel ปิดจึงเป็นลบขึ้น
+axephj|||แสง → cGMP ลด → Na⁺ channel ปิด → หลั่ง glutamate น้อยลง
+axhpks||หน้ามืดเป็นลมเมื่อลุก~ไอแห้งเรื้อรัง~ปัสสาวะไม่ออก~หัวใจเต้นช้า|
+axp53o||NET~DAT~α₂ receptor~H₁ receptor|
+aygi4g|||ส่วนนี้คอยยับยั้ง rage center เมื่อเสียจึงโกรธง่าย
+ayudsg|||preoptic area สั่งเหงื่อออกและหลอดเลือดผิวขยาย ส่วน posterior คุมการสั่น
+b00jtm||ต่ำ~สูง~ปกติ~สูงแล้วค่อยต่ำ|
+b5tyxn||PLC~adenylyl cyclase~PDE~guanylyl cyclase|PLC ตัด PIP₂ เป็น IP₃ กับ DAG
+b83mc6|2-butanol กับ H₂SO₄ เข้มข้นที่ร้อน ได้ product หลักเป็นสารประเภทใด|alkene~alcohol~alkane~ketone|กรดเข้มข้นกับความร้อนดึงน้ำออก ได้ 2-butene เป็นหลักตาม Zaitsev
+b9h9pp|||V₂ → Gs → cAMP → เลื่อน AQP2 มาที่ผิวเซลล์
+baastj||UV~ความร้อน~PTH~calcitonin|
+balfm6||transferase~hydrolase~lyase~isomerase|เช่น aminotransferase และ kinase
+bccxh5|||K⁺ สูงและ angiotensin II กระตุ้น zona glomerulosa โดยตรง
+bdi9jz||Okazaki~exon~codon~intron|
+bfhybf||enamine~imine~oxime~amide|
+bfuk23||granules~nucleus~ไม่เก็บเลย~colloid|
+bfumxv||Ia จาก spindle~Ib จาก GTO~C fiber~Aδ|
+bfvfaq|ในการเกิดอารมณ์ ขั้นสุดท้ายหลัง affection คืออะไร|expression~cognition~sensation~affection ซ้ำ|cognition → affection → conation → expression
+bhh3ov||1~2~3~0|
+blogd4||thyroglobulin~albumin~TBG~calcitonin|
+bn5q0m|peptide hormone ในเลือดมี t½ เป็นอย่างไรเมื่อเทียบกับ steroid|สั้นเป็นนาที~ยาวเป็นวัน~ยาวเป็นสัปดาห์~ไม่หมดฤทธิ์|peptide ไม่จับ carrier จึงถูก peptidase ย่อยเร็ว ส่วน steroid จับ carrier อยู่ได้เป็นชั่วโมง
+bq3w23||Somatic กับ visceral input มารวมที่เซลล์เดียวกัน~Somatic กับ visceral input สลับเส้นทางกัน~Visceral nociceptor แตกแขนงไปผิวหนัง~Sympathetic กระตุ้น nociceptor ที่ผิวหนัง|สมองแปลว่ามาจากผิวหนัง เช่น MI ปวดแขนซ้าย
+bq4260||หดตัว~คลายตัว~หดตัวเฉพาะตาข้างถนัด~คลายแล้วหดสลับกัน|
+bs676u||2~1~3~0|triple = 1σ + 2π ส่วน double = 1σ + 1π
+bu90r6||Ca²⁺~Cl⁻~H⁺~Mg²⁺|
+bvokj7|||หลับตาแล้วล้มเพราะเสีย proprioception ถ้าเป็น cerebellum ลืมตาก็เซ
+bwh0m6||GTP~ATP~cAMP~GMP|
+bxclbq|||ตาเคลื่อนสวนทางกับศีรษะ แปลว่า vestibulo-ocular reflex ยังดี
+bxdkv7||Ia~Ib~Aδ~C|
+bxjtf8||2–10~1~10–100~มากกว่า 1,000|
+bxo0si||mammillary body~amygdala~VPL ของ thalamus~nucleus accumbens|
+bxrkdq||น้ำเงิน~แดงอิฐ~เหลือง~เขียว|
+byqzfh||ผลิตน้ำไขข้อ~ดูดซับแรงกระแทก~สร้าง osteoblast~ยึดเอ็นกับกระดูก|
+c0g8fi||CO₂ + NADH~GTP~FADH₂~CoA|
+c0nwfl||4~2~1~3|
+c34esk||oxytocin~prolactin~estrogen~progesterone|
+c3sow2||แคบลงจนปิด~หนาขึ้นเรื่อย ๆ~แยกออกจากกัน~กลายเป็นข้อต่อ|
+c3upwq|กรดอะมิโนที่หมู่ R เป็น H คือตัวใด|glycine~alanine~serine~cysteine|R เป็น H จึงไม่มี chiral carbon เป็นตัวเดียวใน 20 ตัว
+c4qvsb||กระตุ้น~ยับยั้ง~ไม่มีผล~ทำให้สร้างน้อยลง|
+c4r648||จับแล้วทำลาย~เคลือบด้วย antibody~ส่ง IL-2 ให้~กลืนแล้วโชว์ antigen|หลั่ง perforin และ granzyme ทำให้เซลล์ตายแบบ apoptosis
+c52saj||สารพลังงานสูง~ATP synthase~phosphate อิสระในน้ำ~แสง|
+c5tjua|benzene มีสองหมู่ที่ตำแหน่ง 1,2 เรียกว่าอะไร|ortho~meta~para~geminal|1,2 = ortho 1,3 = meta 1,4 = para
+c6vbyw|Sleep walking และ night terror เกิดในระยะใดของการนอน|N3~N1~N2~REM|N3 คือหลับลึก slow wave มีมากช่วงต้นคืน ตื่นมาจำไม่ได้
+c706p6||2~3~1~4|
+c74wvw||นอกเซลล์และ SR~SR อย่างเดียว~mitochondria~นอกเซลล์อย่างเดียว|smooth muscle มี SR น้อย จึงต้องพึ่ง Ca²⁺ จากนอกเซลล์ด้วย
+c7li68||depolarization~hyperpolarization~cell บวม~repolarization|
+c8nlqq|nucleoside ที่มี phosphate 3 ตัวเรียกว่าอะไร|NTP~NDP~NMP~nucleoside|nucleoside + 3 phosphate = NTP เช่น ATP
+cb7nxu|chlorination ของ methane ขั้น propagation ที่สองได้ CH₃Cl กับอะไร|Cl•~H•~HCl~H₂|•CH₃ ดึง Cl จาก Cl₂ ได้ CH₃Cl กับ Cl• ที่วนกลับไปใช้ต่อ
+cbqnox||ไม่เปลี่ยนสี~ตะกอนแดงอิฐ~ตะกอนเหลือง~วงสีม่วง|
+cfzhkn||EPSP~IPSP~hyperpolarization~presynaptic inhibition|
+ci6t3y||spindle~GTO~nociceptor~Pacinian corpuscle|
+cj3dct||concerted~stepwise~chain~acid–base|ตัดและสร้างพันธะพร้อมกัน เช่น SN2 และ E2
+cjjmn4||HRE บน DNA~ribosome~G protein~AUG บน mRNA|
+ckcodv||สร้าง Hb ใหม่~ขับทางปัสสาวะ~เปลี่ยนเป็น bilirubin~เก็บเป็น urea|
+cna7j6|desmopressin ก่อนนอนแล้วดื่มน้ำมาก อาการใดเตือนว่า Na⁺ ต่ำ|ปวดหัว คลื่นไส้ สับสน~ปากแห้ง กระหายน้ำมาก~มือจีบเกร็ง ชารอบปาก~ใจสั่น เหงื่อออก หิว|น้ำคั่งทำให้ Na⁺ ต่ำและสมองบวม ควรจำกัดน้ำก่อนนอน
+crbyah||positive feedback~negative feedback~set point~feedforward control|ผลย้อนไปเสริมตัวกระตุ้นเดิม เช่น คลอดลูก และการแข็งตัวของเลือด
+cs0tor||รับ H⁺~ให้ H⁺~รับ lone pair~ให้ OH⁻|
+cslizl||cerebellum~precentral gyrus~hippocampus~Wernicke's area|
+csyub8||liposome~micelle~lysosome~chylomicron|phospholipid bilayer ปิดเป็นถุง ใช้พายาได้
+cu7vae||ninhydrin~iodine~Benedict~Sakaguchi|ทำปฏิกิริยากับหมู่ amino อิสระ ส่วน proline ได้สีเหลือง
+cu9n6e||uronic~aldonic~aldaric~ascorbic|เช่น glucuronic acid ที่ตับใช้ขับยา
+cudknh||เนื้อเยื่อตัด T4~thyroid หลั่งตรง~อาหาร~pituitary หลั่ง|
+cufzt2||internal capsule~corpus callosum~fornix~arcuate fasciculus|corona radiata รวมเป็น internal capsule stroke จุดเล็กตรงนี้จึงอ่อนแรงทั้งซีก
+cukvit||แทนที่ halogen~ดึง H ออก~ไม่ทำปฏิกิริยา~เติมเข้าพันธะคู่|
+cvpap9||Aβ กระตุ้น interneuron ให้ปิดประตู~Aδ กระตุ้น interneuron ให้ปิดประตู~C fiber หยุดหลั่ง substance P เอง~Aβ ปิด nociceptor ที่ผิวหนังโดยตรง|gate control: Aβ กระตุ้น interneuron ใน substantia gelatinosa ปิดสัญญาณ C fiber
+cw1dk3||AV node~SA node~Purkinje fiber~accessory pathway|
+cw6j7k||การจดจำกันระหว่าง cell~การสร้าง ATP ใน cell~การพา ion ข้าม membrane~การสังเคราะห์ protein|
+cwmdwj||Mg²⁺~Na⁺~Cl⁻~Zn²⁺|
+cx0hfd||ใน cell~ผิว cell~ในเลือด~บน mitochondria|
+cxetkj||II~I~III~IV|
+cxhnls||ganglion~bipolar~rod~horizontal|
+cysile|ชักแบบ psychomotor (complex partial) มักเริ่มจากสมองส่วนใด|temporal lobe~occipital lobe~cerebellum~parietal lobe|ส่วนมากเริ่มที่ temporal lobe จึงมีกลิ่นแปลก déjà vu และท่าทางซ้ำ ๆ
+d28th8||pramipexole~entacapone~carbidopa~selegiline|
+d2jyrf|||ทั้งสองทางรวมกันแล้วทำให้เคลื่อนไหวง่ายขึ้น Parkinson ขาด dopamine จึงเคลื่อนไหวช้า
+d3qde0|Cori cycle glucose จากตับกลับไปที่ใด|กล้ามเนื้อ~กระดูก~ลำไส้~ไขกระดูก|กล้ามเนื้อใช้ glucose ต่อ ได้ lactate แล้ววนใหม่
+d5ytmo||osteoblast~osteoclast~chondrocyte~monocyte|
+d8eav9||GLUT-2~GLUT-4~SGLT1~GLUT-5|
+da666r||VMA~bilirubin~urea~5-HIAA|MAO และ COMT เปลี่ยน NE และ epinephrine เป็น VMA
+dadno1||dopamine~epinephrine~tyrosine~norepinephrine|
+daqgie||LH~FSH~prolactin~ACTH|
+dbbhkz||17~4~22~41|area 17 อยู่รอบ calcarine sulcus ใน occipital lobe
+dbo6vf||glycolysis~aerobic respiration~oxidative phosphorylation~beta oxidation|
+dc3p1j|||creatine phosphate ให้ phosphate แก่ ADP ขั้นเดียว
+dccfp9||7~6~8~5|
+ddyzjq||ต่อม thyroid~Pituitary~Hypothalamus~Receptor ที่เนื้อเยื่อ|ต่อมเสียจึงสร้าง T3, T4 ได้น้อย pituitary เร่ง TSH ขึ้น
+df9zdo|||PLP มาจาก B6 รับและส่งหมู่ amino
+dkayjq||nucleophile~electrophile~radical~Lewis acid|
+dtem2y||ลบมากขึ้น~บวกมากขึ้น~เป็นศูนย์~เท่าเดิม|
+dusrdm||Total T4 เพิ่ม แต่ free T4 ปกติ~Total T4 ปกติ แต่ free T4 เพิ่ม~Total T4 และ free T4 เพิ่มทั้งคู่~Total T4 ลด แต่ free T4 ปกติ|
+dvxxm7||cortisol~DHEA~cholesterol~pregnenolone|CYP11B1 คือ 11β-hydroxylase ขั้นสุดท้ายก่อนได้ cortisol
+dvzj25||ฟอง N₂~น้ำมันเหลือง~ไม่เปลี่ยน~ตะกอนขาว|
+dwm58f|||เช่น ADH และ oxytocin จาก posterior pituitary
+dxoxkq||competitive~noncompetitive~irreversible~uncompetitive|แย่ง active site กัน substrate มากจึงชนะ Vmax เท่าเดิม Km เพิ่ม
+dycwme||4 ชั่วโมง~30 นาที~1 ชั่วโมง~12 ชั่วโมง|
+dyi28e|||FADH₂ 2 + NADH 3 = 5 (คิดแบบเดิม)
+dyzdcc||รับ H-bond ได้~ให้ H-bond ได้~แตกตัวเป็น ion~มีประจุบน O|
+dzt66f||พิษต่อเส้นประสาท~กดไขกระดูก~พิษต่อหัวใจ~พิษต่อไต|
+e093p7||ADP กับ TXA2~NO กับ PGI₂~tPA กับ plasmin~heparin กับ antithrombin|
+e1jhxs||aldehyde~ketone~ether~alkane|
+e5ohe1||sp²~sp³~sp~ไม่ hybrid เลย|
+e65lnk||CYP11B2~CYP11B1~CYP17~CYP21|
+e74t1l||−104.5 mV~+61.5 mV~−18.5 mV~−70.0 mV|
+e7s4za|urea cycle ถ้า carbamoyl-P คั่ง ปัญหาอยู่ที่ขั้นใด|รวมกับ ornithine~สร้าง urea~ตัด arginine~แยก argininosuccinate|
+e86oh3||IGF-1~insulin~TBG~somatostatin|
+e8g78l||Na / NH₃(l)~Lindlar~H₂ / Pd~H₂O / H₂SO₄|
+e9svtq||เร็ว (RA)~ช้า (SA)~ไม่ปรับตัว~เร็วตอนเริ่ม แล้วค้าง (SA)|
+ebwj95|||ให้พลังงานแค่คาร์โบไฮเดรต โปรตีน ไขมัน และ alcohol
+edopkz||acyl-carnitine~acetyl CoA~malonyl CoA~acyl-CoA|
+edv3b0||CYP1A2~CYP2C9~CYP2D6~CYP2C19|
+ee3lcd||chymotrypsinogen~enterokinase~pepsin~trypsin inhibitor|
+ee46g6||valproate~carbamazepine~phenytoin~ยาคุม estrogen|
+eg080i|radical halogenation ขั้น termination เกิดจากอะไร|radical จับคู่กัน~แสงแรงขึ้นมาก~เติม CH₄ เพิ่ม~Cl₂ แตกด้วยแสง|radical 2 ตัวใช้ e⁻ เดี่ยวมาจับคู่กัน ไม่เหลือ radical ให้วนต่อ
+eg2z4c||7.4~7.0~7.8~6.8|
+egl8a3||metabolism~homeostasis~osmosis~diffusion|metabolism = catabolism (สลาย) + anabolism (สร้าง)
+ek8sp5|T4 ต้องไปที่ใดก่อนจึงถูกเปลี่ยนเป็น T3|เข้า cell~colloid~ปัสสาวะ~ผ่าน TSH receptor|deiodinase อยู่ใน cell ของเนื้อเยื่อ T4 จึงต้องเข้า cell ก่อน
+ekqp56|fluoxetine มีสารใดที่ออกฤทธิ์ต่อ ทำให้ยาอยู่นานหลายสัปดาห์|norfluoxetine~desvenlafaxine~nortriptyline~hydroxybupropion|norfluoxetine มี t½ 7–15 วัน จึงต้องเว้น 5 สัปดาห์ก่อนเริ่ม MAOI
+elnivl|จัด E,Z ของ C ที่มี F กับ H หมู่ใด priority สูงกว่า|F~H~เท่ากัน~ขึ้นกับ C อีกฝั่ง|ดูเลขอะตอมที่ต่อกับ C โดยตรง F (9) มากกว่า H (1)
+enafo2||muscle~thalamus~dorsal horn~dorsal root ganglion|
+enb69k||เวลาสั้นสุดที่ใช้ความแรง 2 เท่าของ rheobase~ความแรงต่ำสุดที่ทำให้เกิด AP เมื่อเวลาไม่จำกัด~เวลาสั้นสุดที่ใช้ความแรงเท่ากับ rheobase~ความแรงต่ำสุดเมื่อกระตุ้นนาน 2 เท่า|
+eo840n||nucleotide~nucleoside~base~nucleic acid|
+eoplvy||ผ่าน porin ของ Gram-negative~ทน β-lactamase ได้ทุกชนิด~จับ PBP2a ของ MRSA ได้~ผ่าน BBB ได้ดี|
+eqj7j2||achiral~chiral~racemic~meso เสมอ|
+eqs23o|conditioned reflex หายไปชั่วคราวเพราะมีสิ่งเร้าอื่นแทรก เรียกว่าอะไร|external inhibition~internal inhibition~potentiation~habituation|สิ่งเร้าใหม่จากภายนอกแย่งความสนใจ จึงหายชั่วคราว ต่างจาก internal inhibition ที่เลิกตอบเพราะไม่ให้รางวัล
+eqymt8||nucleus accumbens~amygdala~mammillary body~septal area|รับ dopamine จาก VTA ในทาง mesolimbic
+esz05n||derived~simple~compound~conjugated|
+etva3s||ACh~NE~5-HT~histamine|
+ewt8hm||scurvy~rickets~เหน็บชา~pellagra|
+ex9sir||7.35–7.45~7.15–7.25~7.55–7.65~6.95–7.05|
+exv0u6||thrombin~fibrin~plasmin~fibrinogen|factor Xa + Va + Ca²⁺ ตัด prothrombin (II) เป็น thrombin (IIa)
+exy7at||เลขอะตอม~จำนวนพันธะ~ขนาดหมู่~ค่า EN|
+eynt9v||osteoclast~osteoblast~osteocyte~chondrocyte|
+eyrutb|เมื่อเติมสารเข้า C=C แล้ว C เปลี่ยนจาก sp² เป็นอะไร|sp³~sp~ไม่เปลี่ยน~p ล้วน|พันธะ π หายไปเป็นพันธะ σ ใหม่ 2 พันธะ C จึงมี 4 หมู่รอบตัว
+f2ux9k||aldosterone~cortisol~epinephrine~DHEA|
+f3aeqv|ขณะ quadriceps หดจาก knee jerk กล้ามเนื้อ hamstrings ทำอะไร|คลาย~หดพร้อมกัน~สั่นเป็นจังหวะ~หดค้างหลัง quadriceps คลาย|Ia กระตุ้น inhibitory interneuron ให้ hamstrings คลาย เรียกว่า reciprocal inhibition
+f3e62a||Na⁺ หยุดเข้า และ K⁺ ออก~Na⁺ หยุดเข้า และ K⁺ เข้า~Na⁺ เข้าต่อ และ K⁺ ออก~Cl⁻ เข้า และ Ca²⁺ ออก|
+f3nvdf||myosin จับ actin~Ca²⁺ กลับเข้า SR~tropomyosin ปิด site~ATP ใหม่จับหัว myosin|
+f3xv9q||ES complex~E เปล่า~product~S อิสระ|จับหลัง substrate เข้าแล้ว Km และ Vmax จึงลดทั้งคู่
+f5ows7|||ACh อยู่นานขึ้น จึงชดเชย receptor ที่ถูก antibody ทำลาย เช่น pyridostigmine
+f809lp||ไวเกิน~หายไป~ปกติ~ช้าลงแต่ยังมี|
+f8akpt||อาหารถึงลำไส้~อดอาหาร~นอนหลับ~ก่อนตื่นนอน|
+f8ikaz||ก่อนอาหาร 1 ชั่วโมง~พร้อมอาหารคำแรก~หลังอาหารทันที~พร้อมยาลดกรด|
+f9tifl|glucose ปิดวง 6 เหลี่ยม –OH ของ C ตัวใดไปจับกับ C1|C5~C2~C6~C3|O ของ C5 เข้าหา C1 ได้วง 6 อะตอม (pyranose)
+feqvt2||calbindin~calmodulin~troponin C~calsequestrin|calbindin จับ Ca²⁺ พาไปฝั่งเลือด vitamin D เป็นตัวสั่งให้สร้าง
+fi2b2a||ระบบประสาท~ผิวหนัง~กล้ามเนื้อ~หลอดเลือด|
+fiyoya|fiber ส่วนใหญ่ของ corticospinal tract ไขว้ข้างที่ไหน|pyramid~pons~thalamus~midbrain|ราว 80% ไขว้ที่ pyramid ของ medulla กลายเป็น lateral corticospinal tract
+fk5m4t|tert-butyl bromide เสีย Br⁻ ไปก่อนใน SN1 ได้ intermediate ใด|carbocation~carbanion~radical~carbene|Br⁻ พา e⁻ ทั้งคู่ไป เหลือ 3° C⁺ ที่เสถียร
+fk6th4|||somatotroph ราว 50% หลั่ง GH
+fm6c8g||วินาที~ราวครึ่งชั่วโมง~หลายชั่วโมง~หลายวัน|NT ออกฤทธิ์เป็นมิลลิวินาทีถึงวินาที ส่วน hormone เป็นนาทีถึงวัน
+fmt7uz||hypoglycemia~glucose สูง~IGF-1 สูง~somatostatin|GH เพิ่มน้ำตาลในเลือด จึงหลั่งเมื่อน้ำตาลต่ำ ขณะหลับลึก และออกกำลังกาย
+fnynfn|เติมเบสลง buffer HA รับมือกับ OH⁻ แล้วได้อะไร|A⁻ + น้ำ~H₂ + O₂~HA เพิ่มขึ้น~H⁺ เพิ่มขึ้น|HA + OH⁻ → A⁻ + H₂O เบสแรงถูกเปลี่ยนเป็นเบสอ่อน pH จึงเปลี่ยนน้อย
+fqa4sz||อ่อนและลีบ~เกร็งแข็ง~โตขึ้น~สั่นเป็นจังหวะขณะพัก|
+fres5f||sugar alcohol~amino sugar~sugar acid~deoxy sugar|
+fsa3ot||amide~ester~acyl chloride~nitrile|
+ftjdc3||CysLT₁~H₁~TXA₂~DP₂|
+futti4|catabolism stage II ได้ตัวกลางร่วมชื่ออะไร|acetyl CoA~citrate~lactate~OAA|stage II เปลี่ยนหน่วยย่อยทุกชนิดเป็น acetyl CoA
+fuvr01|||ผลึกหนักจึงเลื่อนตามแรงโน้มถ่วง รับรู้การเอียงศีรษะ
+fwbkhn||POMC~Proinsulin~Thyroglobulin~Preprovasopressin|POMC ตัดได้ ACTH, MSH และ β-endorphin
+fxrni3||IV push เร็ว แล้ว flush~IV push ช้า 5 นาที~หยดใน 30 นาที~ฉีดเข้ากล้าม|
+fyky2g||PRPP~ACP~orotate~UDP-glucose|
+g25kry||hypothalamus~thalamus~striatum~cerebellum|hypothalamus คุมทั้ง ANS และ hormone อารมณ์จึงทำให้ใจสั่น เหงื่อออก
+g3dxit||sucrose~glucose~lactose~maltose|
+g3walz||MLCK~AChE~Ca²⁺-ATPase~calmodulin|
+g8e6g9||หมู่ methyl ที่ C16~หมู่ methyl ที่ C6~หมู่ fluoro ที่ C9~หมู่ methoxy ที่ C3|
+gcl6ed||3, 1, 2~17~41, 42~4|
+gdr7jj|||3-PG จาก glycolysis ได้ Ser แล้วเป็น Gly และ Cys ต่อ
+ge27qg|phenol กับ ethanol สารใดเป็นกรดแรงกว่า|phenol~ethanol~เท่ากัน~cyclohexanol|pKa ของ phenol ≈ 10 ส่วน ethanol ≈ 16 ค่าต่ำกว่าเป็นกรดแรงกว่า
+gfgi3w||malonyl CoA~carnitine~NADH~acyl-CoA|
+ggfxuk||IMP~UMP~TMP~CMP|IMP แล้วแยกเป็น AMP และ GMP
+gipw63||เสื่อมสมรรถภาพทางเพศ~น้ำลายไหลมาก~ขนดก เหงือกโต~ต้อหินมุมเปิด|
+gj7bw5|||conductive loss ได้ยินดังข้างที่เสีย ส่วน sensorineural ดังข้างที่ดี
+gkxq2d||osteoblast~osteoclast~osteocyte เท่านั้น~chondrocyte|
+glk7rc||ไม่หมุน~ตามเข็ม~ทวนเข็ม~ขึ้นกับความเข้มข้น|
+gm0ahi||PFK~LDH~CPS I~G6PD|PFK-1 เป็นขั้น committed
+gnb6c2||6~4~8~12|
+goqh37||กระจายทั่ววง~อยู่ที่ 3 พันธะ~อยู่บน C ตัวเดียว~อยู่ในระนาบวง|
+gqjomq||anomeric C~α-carbon~carbonyl C~chiral C ตัวสุดท้าย|
+gqlwkv|||cortex ส่งแผนผ่าน pons เข้า middle cerebellar peduncle
+gt8mqn||ต่ำลง~สูงขึ้น~เท่าเดิม~สูงขึ้นแล้วคงที่|
+gval7q||น้ำตาลที่ต่อบน H~ชนิดของ hemoglobin~จำนวน RBC~กรดอะมิโนของ protein ใน cell|
+gwrmjf|ใน withdrawal reflex ความรู้สึกเจ็บเกิดขึ้นเมื่อใด|หลัง reflex~ก่อน reflex~ไม่รู้สึกเลย~พร้อมกับ reflex พอดี|reflex วนที่ไขสันหลังก่อน สัญญาณเจ็บต้องเดินทางถึง cortex จึงรู้สึกทีหลัง
+gynpdy||fibrinogen~albumin~transcortin~transferrin|
+gz2eyo||oxytocin~ADH~prolactin~progesterone|
+h03xpu|C แต่ละตัวใน C=C เหลือ p orbital กี่อัน|1~2~0~3|sp² ใช้ p ไป 2 เหลือ 1 อัน มาซ้อนข้างกันเป็น π
+h0sa6h||yellow marrow~red marrow~synovial fluid~spongy bone|
+h2gakt||เปิดให้ K⁺ ไหลออก~ปิดไม่ให้ K⁺ ไหลออก~เปิดให้ K⁺ ไหลเข้า~ไม่มีผล แต่เปิด Na⁺|
+h2o870||ปล่อยพลังงาน~ใช้พลังงาน~ได้ ribose~ได้ glucose|
+h562p8||ขยาย มองใกล้ไม่ชัด~ขยาย มองไกลไม่ชัด~หด มองใกล้ไม่ชัด~หด มองไกลไม่ชัด|
+h7vtzb||4~9~7~0|
+h99n2e||CGRP~histamine~bradykinin~glutamate|
+h9o3s0||PKA~PKC~JAK~PKG|PKA เติม phosphate ให้โปรตีนเป้าหมายและ CREB
+h9rlzz||CVOs~arachnoid villi~ventricles~cisterns|
+hbflcw||AMPA~NMDA~GABA-A~glycine receptor|
+hfk0om||glutamate~GABA~ACh~glycine|
+hgcp7c|||Val, Ile, Met, Thr เข้าทาง succinyl-CoA จึงเป็น glucogenic
+hggmxz|HBr เติมเข้า alkene หลังได้ H⁺ แล้ว Br⁻ เข้าจับที่ใด|C⁺~H⁺~C ปลาย~C ที่มี H มากที่สุดเสมอ|Br⁻ เข้าที่ C ที่เป็น C⁺ จึงเป็นไปตาม Markovnikov
+hgr2l8||norepinephrine~L-DOPA~serotonin~melatonin|
+hhis7b||arcuate fasciculus~Broca~Wernicke~angular gyrus|เรียก conduction aphasia เพราะทางเชื่อม Wernicke กับ Broca ขาด
+hhnqa8||covalent~hydrogen~ionic~van der Waals|
+hkcqvv||Ventral tegmental area~Locus coeruleus~Raphe nuclei~Substantia nigra pars compacta|
+hnhtsv||ventral root~dorsal root~dorsal column~dorsal root ganglion|
+hnue5m||smooth~cardiac~skeletal ชนิดหดเร็ว~skeletal ชนิดหดช้า|actin กับ myosin ไม่เรียงเป็น sarcomere จึงไม่เห็นลาย
+hph0y7|||ผลคูณของ K⁺ กับ Cl⁻ สองฝั่งเท่ากัน แม้ความเข้มข้นแต่ละตัวไม่เท่า
+hq3ba9||L-DOPA~dopamine~melatonin~norepinephrine|
+hqfyd8||ราว 68 ชั่วโมง~ราว 6 ชั่วโมง~ราว 12 ชั่วโมง~ราว 24 ชั่วโมง|
+ht6mby||NH₃~CO₂~ATP~urea|
+ht9pz5||aldosterone~cortisol~DHEA~epinephrine|
+hufhzm||อยู่ใน cytosol และใช้ Gln~อยู่ใน mitochondria และใช้ Gln~อยู่ใน cytosol และใช้ NH₃~อยู่ใน mitochondria และใช้ NH₃|
+hwk3w6||GTP~NADH~CO₂~FADH₂|
+hxkyf4|||หลัง optic chiasm เส้นใยของลานสายตาซ้ายจากทั้งสองตามารวมข้างขวา
+hy79kw||แสงแดด~vitamin C~cholesterol จากอาหารเท่านั้น~ความเย็น|UVB เปลี่ยน 7-dehydrocholesterol เป็น vitamin D₃
+hyhef4|||ทอดยาวตลอด brainstem จึงคุมการตื่นและ vital center
+hyjgua||ต้องทำลาย π ก่อน~ต้องทำลาย σ ก่อน~sp² เกะกะกันเอง~H ผลักกันแรง|
+hywgzf|||+2.0 + (−7.3) = −5.3 จึงเกิดได้เอง
+hz5lj5|Cori cycle lactate จากกล้ามเนื้อถูกส่งไปที่อวัยวะใด|ตับ~ไต~สมอง~ม้าม|ตับใช้ 6 ATP เปลี่ยน lactate เป็น glucose
+i3c4vp||ornithine~citrulline~aspartate~fumarate|
+i3kcf3||1°~2°~4°~3°|
+i4tuf2||conformer~enantiomer~diastereomer~constitutional isomer|ไม่ต้องตัดพันธะ เช่น staggered กับ eclipsed
+i6egwg|||ball-and-socket ขยับมากสุด hip เบ้าลึกกว่า shoulder
+i75pdv||ผ่าน osteoblast หลั่ง RANK ligand~จับ receptor บน osteoclast เอง~ผ่าน osteocyte หลั่ง calcitonin~ผ่าน VDR บน osteoclast|
+i7cxzo|||aldosterone มาจาก cholesterol เช่นเดียวกับ cortisol และ hormone เพศ
+i7i5xh||sulfenamide~sulfonamide~sulfone~sulfate|
+i9kdro||ไม่ เพราะไม่กระตุ้น insulin~ไม่ เพราะดูดซึมได้น้อย~ใช่ เพราะกระตุ้น insulin~ใช่ เพราะขับ glucose ทางไต|
+ie6qql||stereoisomer~constitutional~isotope~homolog|ต่างกันแค่ทิศในอวกาศ เช่น cis/trans และ enantiomer
+ifat3q|lac operon ไม่มี lactose repressor จับที่ใด|operator~promoter~lacZ~CAP site|repressor นั่งบน operator ขวาง RNA polymerase
+ih6qp5||autophagy~phagocytosis~exocytosis~apoptosis|
+ijsvl2||ตาเข้าหากัน ม่านตาหด เลนส์หนาขึ้น~ตาเข้าหากัน ม่านตาหด เลนส์บางลง~ตาเข้าหากัน ม่านตาขยาย เลนส์หนาขึ้น~ตาแยกจากกัน ม่านตาหด เลนส์บางลง|CN III ทำทั้งสามอย่าง ciliary muscle หด zonule หย่อน เลนส์จึงหนา
+ijy94i||nitrate~amlodipine~finasteride~losartan|
+imc1f5|||basilar membrane สั่นแล้ว hair cell งอกับ tectorial membrane
+iohevo|||เด็กเป็น rickets ผู้ใหญ่เป็น osteomalacia
+iprjpi||α(1→6)~β(1→4)~α(1→1)~β(1→6)|
+iqu2h1|||sarco- = กล้ามเนื้อ, sarcoplasmic reticulum คือที่เก็บ Ca²⁺
+itgulu|สภาวะใดเปิด lac operon เต็มที่|มี lac ไม่มี glu~มี lac มี glu~ไม่มี lac มี glu~ไม่มีทั้ง lac และ glu|lactose ปลด repressor และ glucose หมดทำให้ cAMP สูง CAP จึงช่วยเปิด
+iuehwp||α(1→4)~β(1→4)~peptide~β(1→6)|
+iva7is||1 : 1~10 : 1~1 : 100~10 : 10 เฉพาะที่ pH 7|
+iza42j||IV~I~II~III|
+izz3mk||น้ำ + กรด~เบส~alcohol~NaBH₄|
+j03j4y|nucleophilic acyl substitution กลุ่มใดหลุดออกเมื่อ C=O กลับคืน|leaving group~R~Nu ตัวเดิม~O ของ C=O|C=O กลับคืนโดยผลัก leaving group เช่น Cl⁻ ออก
+j1b784||lactate~acetyl CoA~citrate~OAA|
+j1czax||สูง~ต่ำ~ไม่เกี่ยวกัน~เท่ากับ Vmax|
+j1fl00|||กระตุ้น PAG แล้วเกิดความกลัวและหนี ตรงข้ามกับ reward center
+j26ead|สุนัขที่เรียนรู้แล้ว ถ้าสั่นกระดิ่งบ่อย ๆ โดยไม่ให้อาหาร จะเป็นอย่างไร|หยุดตอบสนอง~น้ำลายมากขึ้น~ตอบสนองเท่าเดิม~ตอบสนองเร็วขึ้น|ไม่มีอาหารตามมา สมองเรียนรู้ใหม่ว่ากระดิ่งไม่มีความหมาย เรียกว่า internal inhibition
+j4fn3h|จุดพลังงานสูงสุดของปฏิกิริยาแต่ละขั้นเรียกว่าอะไร|transition state~intermediate~product~ground state|transition state อยู่บนยอด แยกออกมาไม่ได้ ส่วน intermediate อยู่ในหลุม
+j4xep9|||tendon = กล้ามเนื้อกับกระดูก ligament = กระดูกกับกระดูก
+j5t39x|||phosphate ย้ายจากสารหนึ่งไป ADP ตรง ๆ ไม่ผ่าน ETC
+j6c5jd||dorsal root ganglion~ventral horn ของ cord~dorsal horn ของ cord~sympathetic ganglion|
+j6noey||medulla~spinal cord~thalamus~pons|
+j9t7yl||dipeptide~tripeptide~protein~oligosaccharide|2 ตัวมี peptide bond 1 พันธะ
+j9wbja||E2~SN2~SN1~ได้ ether เป็นหลัก|3° เกะกะ SN2 ไม่เกิด เบสแรงจึงดึง H พร้อมหมู่หลุด
+jasx4f|หมุนตัวไปทางซ้ายนาน ๆ แล้วหยุดทันที จะเซไปทางใด|ซ้าย~ขวา~ไม่เซ~ข้างหน้า|หยุดแล้ว endolymph ยังไหลไปทางซ้าย สมองคิดว่ากำลังหมุนไปขวา จึงเกร็งตัวแก้จนเซไปซ้าย
+jc2fwc||K⁺ ต่ำและขาดน้ำ~K⁺ สูงและบวมน้ำ~Mg²⁺ สูงและง่วง~น้ำตาลในเลือดต่ำ|
+jd5fmw||เพิ่มขนาด 2–3 เท่าจนไข้ลง~หยุดยาจนกว่าไข้จะลง~ลดขนาดลงครึ่งหนึ่ง~คงขนาดเดิม เพิ่มแต่น้ำ|
+jda8zk|mirabegron เหมาะกับผู้สูงอายุกว่า oxybutynin เพราะไม่ทำให้เกิดอะไร|สับสนและปากแห้ง~ความดันสูง~ปวดหัว~ติดเชื้อทางเดินปัสสาวะ|กระตุ้น β₃ ไม่ปิด muscarinic จึงไม่สับสนและปากไม่แห้ง
+jf59bx||osmosis~primary active transport~secondary active transport~exocytosis|
+jfnwvf||VPL~LGB~MGB~VPM|
+jippdv||S–S~O–O~N–H~C–S|
+jke4k4||สะบัดดึง actin~หลุดจาก actin~ง้างขึ้นอีกครั้ง~จับ ATP แล้วหยุดนิ่ง|
+jlzik8||isoprene~glycerol~glucose~acetate เดี่ยว ๆ|isoprene มี 5C monoterpene จึงมี 10C
+jna3z2||covalent~ionic~hydrogen~van der Waals|ionic คือให้และรับ e⁻ ส่วน covalent คือใช้ร่วมกัน
+jnq2je||H⁺ กับ enzyme~Ca²⁺ กับ ATP~น้ำกับ collagen~NaOH กับ elastase|
+jp9rdx|Olfactory receptor จับโมเลกุลกลิ่นแล้วส่งสัญญาณผ่าน G protein ใด|Golf → cAMP~Gq → IP₃~Gi → cAMP ลด~Gustducin → cAMP ลด|Golf → adenylyl cyclase → cAMP → เปิด channel ให้ Na⁺ และ Ca²⁺ เข้า
+jplkf6||ดูด glucose ไม่ได้~ดูดได้เท่าเดิม~ดูดได้มากขึ้น~เปลี่ยนไปใช้ ATP โดยตรง|
+jq4gjb||ให้กระดูกยาวได้ต่อ~ให้ข้อขยับได้~ให้สร้างเม็ดเลือดได้~ให้เก็บ yellow marrow|
+jqc51u||nicotinic receptor~AChE~vesicle ของ ACh~voltage-gated Ca²⁺ channel|
+jt9d3s|||hypothalamus เป็นทางออกของระบบลิมบิก คุม ANS, hormone และพฤติกรรม
+jv5zwu||postcentral gyrus~precentral gyrus~occipital lobe~superior temporal gyrus|postcentral gyrus คือ area 3, 1, 2 ส่วน precentral คือ motor
+jw4g94||ritonavir~rifampicin~omeprazole~montelukast|
+jx38pq||aldonic~uronic~aldaric~lactic|เช่น gluconic acid ส่วนออกซิไดซ์ทั้งสองปลายได้ aldaric
+k0g4vr||lysosome~ribosome~Golgi~thyroid peroxidase|
+k0ng9p||topoisomerase I~topoisomerase II~DHFR~tubulin|
+k1g6fv||DPP-4~ACE~PDE~COMT|
+k2cnzv||AChE~nicotinic receptor~Ca²⁺ channel~choline acetyltransferase|
+k2cobc||กินยาก่อน 2 ชั่วโมง~กินยาหลัง 30 นาที~กินพร้อมกันได้~กินห่างกัน 24 ชั่วโมง|
+k3y2q1|Arginase พบมากที่สุดในอวัยวะใด|ตับ~ไต~สมอง~กล้ามเนื้อลาย|urea cycle ครบวงจรมีที่ตับ จึงมี arginase มากที่สุด
+k4ov8k||กระโดดตาม node~ไหลต่อเนื่องทุกจุดของ axon~เกิดเฉพาะใต้ปล้อง myelin~ไปสองทิศพร้อมกัน|
+k589n1||DHFR~CPS II~LDH~thymidylate synthase|methotrexate ปิด DHFR จึงขาด THF
+k6gr51||pentane~butane~hexane~propane|
+k75l38||ATP ตัวใหม่~ADP ตัวเดิม~Ca²⁺ ตัวใหม่~Pi ตัวเดิม|
+k7lqcs|||สารในเลือดกระตุ้นต่อมโดยตรง ไม่ผ่านประสาทหรือ hormone อื่น
+k99kgy||กระตุ้น~ยับยั้ง~กระตุ้นเฉพาะ flexor~ไม่มีผล|
+kal6bu||K⁺~Ca²⁺~Na⁺~Cl⁻|
+kcppao||anti-B~anti-A~ไม่มีเลย~anti-A และ anti-B|
+kdj27l|||ได้พลังงานจากออกซิไดซ์ NH₃ และใช้ CO₂ เป็นแหล่งคาร์บอน
+kdu1on||ยาวขึ้น~สั้นลง~หลุดออก~หยุดต่อ|
+kgt5kn|||choroid เลี้ยง photoreceptor ชั้นนอกของ retina
+kjk4wn|ผู้ป่วยหมดสติ หันศีรษะแล้วตาเคลื่อนสวนทาง แปลว่าอะไร|brainstem ยังดี~brainstem เสีย~cerebellum เสีย~semicircular canal เสียทั้งสองข้าง|doll's eye บวก แปลว่าทางเดินจาก vestibular ถึง CN III และ VI ใน brainstem ยังทำงาน
+kqw1dw|||หลอดเลือดหดลดการเสียความร้อน สั่นเพิ่มการสร้างความร้อน เป็น negative feedback
+kqyroa||gluconeogenesis~glycolysis~ketogenesis~glycogenolysis|
+kso99j||synaptotagmin~calmodulin~troponin C~synapsin|
+kswdet|||หลอดเลือดเล็กคือ retinopathy, nephropathy, neuropathy หลอดเลือดใหญ่คือ MI, stroke
+kt3lyo||tRNA เข้า A site ไม่ได้~peptide bond เกิดไม่ได้~mRNA อ่านผิดรหัส~DNA คลายเกลียวไม่ได้|
+ktlfat||เพิ่มขึ้น~ลดลง~เท่าเดิม~ลดเฉพาะตอนพัก|
+ku48h1|doxorubicin ทำให้ DNA ขาดสองสายโดยขัดขวางเอนไซม์ใด|topoisomerase II~topoisomerase I~telomerase~DNA ligase|แทรกใน DNA แล้วตรึง topoisomerase II ไม่ให้ต่อสายกลับ
+kuguse||Na⁺ ต่ำ~Na⁺ สูง~K⁺ สูง~K⁺ ต่ำ|
+kybmhe||สูงขึ้น~ต่ำลง~เท่าเดิม~แกว่งขึ้นลงทุกชั่วโมง|
+kz82tn||−70 mV~−55 mV~−20 mV~+30 mV|
+kz9t68||ขวา~ซ้าย~เท่ากัน~ไม่ได้ยินทั้งสองข้าง|
+kzcq00|orexin ที่ทำให้ตื่น สร้างจากสมองส่วนใด|lateral hypothalamus~basal forebrain~raphe nuclei~VLPO|orexin (hypocretin) มาจาก lateral hypothalamus ถ้าขาดเกิด narcolepsy
+l3l44r|||Fick's law: อัตราแพร่แปรผกผันกับความหนา
+l43wym|||ปลาทะเลได้จากสาหร่าย เช่น แซลมอนและทู
+l67w9z|||autoregulation หดหรือขยายหลอดเลือดสมองให้ flow คงที่
+l6kv2y||amphipathic~hydrophilic~isotonic~hydrophobic|
+l6rnq6|พันธะ π ของ alkyne มี e⁻ มาก จึงทำปฏิกิริยาแบบใด|electrophilic addition~nucleophilic addition~hydrolysis~elimination|e⁻ ในพันธะ π เข้าหา electrophile เช่น HBr และ Br₂
+l7p5o0||1σ + 2π~2σ + 1π~3σ~1σ + 1π|
+l9zf37||โชว์ antigen บน MHC II~หลั่ง antibody ออกมา~แบ่งตัวเป็น T cell~หลั่ง perforin ฆ่า T cell|MHC II แสดงให้ CD4⁺ T cell ส่วน MHC I แสดงให้ CD8⁺
+lauq4o||D1~D2~D3~D4|
+lckqow|ibuprofen เป็นกรดอ่อน สะสมในเซลล์เยื่อบุที่ใดจนระคาย|กระเพาะอาหาร~หลอดอาหาร~ลำไส้ใหญ่~กระเพาะปัสสาวะ|ในกระเพาะ pH ต่ำ ยาไม่แตกตัวจึงเข้าเซลล์ได้ เข้าไปแล้วแตกตัวจึงติดอยู่
+lejg03|||ตรงที่ optic nerve ออกจากตา ไม่มี photoreceptor
+lf8h4s|||พลังงานพอแล้วจึงหยุด ส่วน AMP และ F-2,6-BP กระตุ้น
+licqvp||misoprostol~ulipristal~terbutaline~medroxyprogesterone|
+lkq5ip|urea cycle N ตัวที่สองของ urea มาจากอะไร|aspartate~alanine~glycine~glutamine|N ตัวแรกมาจาก NH₃ ตัวที่สองมาจาก aspartate
+lmtg9q||3°~2°~1°~ทุกชนิดถูก oxidize|
+lo6ez0||ไขมัน~น้ำตาล~น้ำ~โปรตีน|ละลายในไขมัน จึงต้องมีน้ำดีและไขมันในมื้ออาหาร
+logc0k|HBr เติมเข้า alkene ขั้นแรก π จับ H⁺ แล้วได้ intermediate ใด|carbocation~carbanion~radical~carbene|π ใช้ e⁻ จับ H⁺ อีก C จึงขาด e⁻ กลายเป็น C⁺
+loju4x||ยับยั้ง xanthine oxidase~ยับยั้ง URAT1 ที่ไต~สลาย uric acid เป็น allantoin~ยับยั้ง microtubule ของ neutrophil|
+lrc2ca||ดูดกลับ~ขับออก~ไม่มีผล~แลกกับ Cl⁻ ออกไป|
+lrhovw||หอบหืดรุนแรง~ไทรอยด์เป็นพิษ~เบาหวาน~ต้อหินมุมปิด|
+lsnsuo|posterior pituitary ทำหน้าที่ใดกับ ADH และ oxytocin|เก็บและปล่อย~สร้าง hormone~ทำลาย hormone~เปลี่ยน hormone ให้ออกฤทธิ์|ตัวสร้างคือ hypothalamus (SON และ PVN)
+lvd07w||anaerobe~aerobe Gram-negative~aerobe Gram-positive~atypical|
+lwq1ic||GABA~glutamate~ACh~glycine|
+lyu3nr||ไม่มี PNMT~ไม่มี DBH~ไม่มี Ca²⁺~ไม่มี COMT|
+lzu3rh||epinephrine~dopamine~cortisol~metanephrine|
+m0eko4||จำเรื่องใหม่ไม่ได้~จำเรื่องวัยเด็กไม่ได้~จำหน้าคนไม่ได้~จำวิธีขี่จักรยานไม่ได้|
+m14sh7|||IgG ผ่าน FcRn ของรก ส่วน IgA อยู่ในน้ำนม
+m1cdfu||ใกล้ฐาน (base)~ใกล้ยอด (apex)~ตลอดเส้น~ตรงกลาง|
+m1jfj8||synarthrosis~diarthrosis~amphiarthrosis~synovial joint|syn- ไม่ขยับ amphi- ขยับน้อย di- ขยับอิสระ
+m5rfzz||ลบ~บวก~ไม่มีประจุ~เป็นกลางที่ pH 7|
+m6qp42||EPS~prolactin สูง~ความดันตก~ปากแห้ง|
+m76jfu||NAPQI~N-acetylcysteine~p-aminophenol~acrolein|
+m7ftmt||mutarotation~oxidation~hydrolysis~epimerization|วงเปิดเป็นโซ่ตรงแล้วปิดใหม่ได้ทั้งสองแบบ
+m7xhft|letrozole ลดสารใดในเลือดโดยยับยั้งเอนไซม์ที่ไขมันและรังไข่|estradiol~testosterone~progesterone~cortisol|aromatase เปลี่ยน androgen เป็น estrogen ยับยั้งแล้ว estradiol ลด
+ma6qka||การขนส่งที่ใช้ O₂~การขนส่งที่ใช้ folate~ตัวพา glucose~siderophore ที่จับเหล็ก|
+mb8p0x||แรงมาก แทบไม่เก็บ Na⁺~แรงมาก เก็บ Na⁺ มาก~แรงน้อย แทบไม่เก็บ Na⁺~แรงน้อย เก็บ Na⁺ มาก|
+mbkgao|1-butene + HBr ที่มี ROOR ได้ product หลักใด|1-bromobutane~2-bromobutane~butane~1,2-dibromobutane|ROOR ทำให้เกิด Br• เข้าที่ C ปลาย เป็น anti-Markovnikov
+mbkz2r||ต่ำ~สูง~ปกติ~สูงเฉพาะตอนเช้า|
+mg2kv5||80%~20%~50%~100%|
+mi8np6|ceftriaxone ทำให้เชื้อตายเพราะยับยั้งขั้นใด|การเชื่อมสาย peptidoglycan~การสร้าง N-acetylmuramic acid~การต่อสาย mycolic acid~การสร้าง ergosterol|จับ PBP ไม่ให้ต่อสาย peptidoglycan ผนังจึงอ่อนแล้วเซลล์แตก
+milc1z|จัด R,S ของ lactic acid หมู่ใดเป็นลำดับ 1|OH~COOH~CH₃~H|O (8) มากกว่า C ลำดับคือ OH > COOH > CH₃ > H
+mjxhjo||nucleus~ผิว cell~Golgi~G protein|T3 จับ nuclear receptor ที่อยู่กับ DNA แล้วเปิดยีน
+mkrf49||intercalated disc~dense body~motor end plate~T-tubule|
+mru2lq||canaliculi~trabeculae~Sharpey's fibers~Volkmann's canal|
+ms5jo8||ขนส่ง e⁻ / หมู่~เป็น active site แทนโปรตีน~เก็บรหัสพันธุกรรม~เป็นผนังเซลล์|
+msmxh3|||น้ำกลั่นเป็น hypotonic น้ำจึงเข้า RBC จนแตก
+mtqnax|fumarate จาก urea cycle เป็น malate แล้วเปลี่ยนเป็นอะไรเพื่อเริ่มรอบใหม่|OAA~fumarate~pyruvate~citrate|malate → OAA → aspartate ให้ N ตัวที่สองของรอบใหม่
+muhx16||adenylyl cyclase~phospholipase C~phosphodiesterase~guanylyl cyclase|
+mumye5||squalene epoxidase~14α-demethylase~β-glucan synthase~chitin synthase|
+mw29of||epinephrine~ACh~dopamine~norepinephrine|
+mwm0gw|adrenal medulla หลั่ง catecholamine ตัวใดมากที่สุด|epinephrine~norepinephrine~dopamine~ACh|medulla มี PNMT จึงเปลี่ยน NE เป็น epinephrine ได้ราว 80%
+mwrjhq||ไตและหู~หัวใจและปอด~ตับและผิวหนัง~ตาและลำไส้ใหญ่|
+mx6hca||exocytosis~diffusion~ผ่าน GLUT-2~primary active transport|
+my3qmf|||จับคู่สวนทาง T→A A→U C→G G→C
+mycnjd||น้อยลง~มากขึ้น~เท่าเดิม~หยุดสนิทถาวร|
+myw95p||periodontal ligament~interosseous ligament~hyaline cartilage~sutural ligament|เป็น collagen ของข้อต่อแบบ gomphosis
+n0jpck||UMN~LMN~NMJ~cerebellum|
+n2hxa7||Fusiform area~Angular gyrus~Broca's area~Frontal eye field|เรียก prosopagnosia เห็นแต่จำหน้าไม่ได้
+n2x29q|||5-FU เป็น FdUMP ล็อกเอนไซม์ จึงไม่มี dTMP
+n37eg8||ปั๊ม Ca²⁺ กลับ SR~ดันหัว myosin กลับที่เดิม~สร้าง actin ใหม่~ส่ง Na⁺ เข้า T-tubule|
+n38nsk||ยาระคายเยื่อบุ~ติดเชื้อราจากยา~นิ่วจากยา~แพ้ยาแบบ IgE|
+n3bzrt|ตัวรับรสขมส่งสัญญาณผ่าน G protein ใด|Gαq~Gαi~Golf~Gαs|T2R จับ gustducin กับ Gq → PLC → IP₃ → Ca²⁺ ใน cell เพิ่ม
+n3tld6||Symphysis~Synchondrosis~Syndesmosis~Gomphosis|เชื่อมด้วย fibrocartilage ขยับได้เล็กน้อย
+n4v1na||fibrinogen~collagen~albumin~thrombin|
+n4vuce|alkyne เติมน้ำได้ enol แล้ว enol เปลี่ยนต่อเป็นสารใด|ketone~alcohol~alkane~ether|enol ย้าย H เป็น C=O ที่เสถียรกว่า เรียกว่า tautomerization
+n58mt5||acyl-CoA~glycerol~ketone~acetoacetate|
+na1u6u||elimination~addition~substitution~hydration|ขจัดน้ำเรียก dehydration เป็น elimination แบบหนึ่ง
+naq0ci||ลบน้อยลง~ลบมากขึ้น~เท่าเดิม~กลายเป็นบวกทันที|
+nb05e8||ligase~lyase~hydrolase~transferase|ligase ใช้ ATP เช่น DNA ligase
+nd8cfn||radical 2 ตัว~cation + anion~carbene~anion 2 ตัว|
+nh7al4||fat~protein~carbohydrate~vitamin|
+ni0vhl||enkephalin~glutamate~substance P~CGRP|PAG → raphe (5-HT) → interneuron หลั่ง enkephalin ปิด substance P
+nj2quo|Montelukast ปิดผลของสารใดในหลอดลม|LTD₄~Histamine~Acetylcholine~PGE₂|LTD₄ จับ CysLT₁ ทำให้หลอดลมหดและบวม montelukast เข้าไปปิดตัวรับนี้
+njcdq2||imine~enamine~amide~oxime|
+nlrbyp||8 ชั่วโมง~24 ชั่วโมง~48 ชั่วโมง~72 ชั่วโมง|
+nod3x3||compound~simple~derived~ไม่จัดเป็นลิพิด|compound lipid มีหมู่อื่นนอกจากกรดไขมันกับ alcohol เช่น phosphate
+noeb2f|FA synthesis ครบ 7 รอบได้กรดไขมันใด|palmitate C16~stearate C18~acetate C2~myristate C14|เริ่ม 2C เพิ่มรอบละ 2C ครบ 7 รอบได้ 2 + 14 = 16C
+nojcba||interosseous ligament~periodontal ligament~synovial membrane~fibrocartilage|
+npayqt||cation + anion~radical 2 ตัว~alkane~carbene|
+nptok4|||perchlorate แย่งที่ NIS ส่วน PTU ปิด TPO
+npv1ri||mineral~collagen~น้ำ~ไขมัน|hydroxyapatite ราว 60–70% ที่เหลือเป็น collagen และน้ำ
+nqoxcr|||ปิด β₂ ที่ ciliary body จึงลด aqueous humor
+nr3o6p||E1~E2~SN2~SN1|E1 สองขั้นผ่าน C⁺ ส่วน E2 ขั้นเดียว
+nreoio||หลั่งเหงื่อ~หนาวสั่น~หลอดเลือดผิวหด~เพิ่ม metabolic rate|
+nrj2q3||K⁺ channel ปิดช้า~Na⁺ channel ปิดช้า~pump หยุดทำงาน~Ca²⁺ ค้างอยู่ใน cell|
+ntwsm7||releasing hormone~tropic hormone~ADH~oxytocin|
+nw8elr||sp–sp~sp²–sp²~p–p~sp³–sp³|
+nzajsr|||กล้ามเนื้อส่ง lactate ตับส่ง glucose กลับ
+o0byzp||ให้เป็นจังหวะกระตุ้น osteoblast ให้ต่อเนื่องเพิ่มการสลาย~ให้เป็นจังหวะกด osteoclast ให้ต่อเนื่องเพิ่มการสร้าง~ให้ต่อเนื่องแล้วยาถูกทำลายหมดก่อนถึงกระดูก~ให้ต่อเนื่องแล้ว Ca²⁺ ในเลือดต่ำจนชัก|
+o104pi||Hyperreflexia และ Babinski บวก~Areflexia และ fasciculation~Intention tremor และ ataxia~Chorea และ hypotonia|
+o1a8mm||30~45~60~90|
+o2scyf||ห้ามใช้~ลดขนาดลงครึ่งหนึ่ง~ใช้ขนาดเดิม เฝ้าดูเม็ดเลือด~ให้ leucovorin คู่ แล้วใช้ขนาดเดิม|
+o3ives||oxime~hydrazone~imine~enamine|aldehyde หรือ ketone + NH₂OH ได้ C=N–OH
+o3zmxm||Aδ~C~Ib~Aβ|
+o5ykh7||กำลังแตก~กำลังเกิด~ขาดแล้ว~แข็งแรงขึ้น|
+o65vdv||4~2~8~3|
+o6tops||2~7~9~5|
+o9i9nn||lyase~hydrolase~transferase~ligase|hydrolase ใช้น้ำตัด ส่วน lyase ไม่ใช้น้ำ มักได้พันธะคู่
+ob5621|||spinothalamic tract ไขว้ที่ไขสันหลังทันที จึงเสียข้างตรงข้าม
+ocfgmx||tropic hormone~releasing hormone~oxytocin~ADH|
+odm3wu||corticospinal~spinothalamic~optic~spinocerebellar|
+ofuir2||xanthine oxidase~thymidylate synthase~arginase~DHFR|
+ogca6q||vWF~fibrin~heparin~fibrinogen|
+okmv76|ตัด iodine ที่วงในของ T4 ได้อะไร|rT3~T3~MIT~DIT|ตัด outer ring ได้ T3 ที่ออกฤทธิ์ ตัด inner ring ได้ rT3 ที่ไม่ออกฤทธิ์
+okwzmd|renin ตัดสารตั้งต้นที่สร้างจากอวัยวะใด|ตับ~ไต~ปอด~ต่อมหมวกไต|ตับสร้าง angiotensinogen ไตหลั่ง renin มาตัดเป็น angiotensin I
+ol6yom||ทนแรงบิดได้ดี~ส่งเลือดได้เร็ว~สร้างเม็ดเลือดได้~ยืดยาวได้มากขึ้น|
+olq52j||ตับ~ไต~ปอด~ต่อมหมวกไต|
+opowy0||meta~ortho/para~ortho เท่านั้น~para เท่านั้น|
+oqa6ah|ผู้ป่วย DM type 2 ตับยังทำกระบวนการใดต่อจนน้ำตาลในเลือดสูง|gluconeogenesis~glycogen synthesis~lipogenesis~glycolysis|ตับดื้อ insulin จึงไม่ถูกสั่งให้หยุดสร้าง glucose
+ordwbu|||Phe เปลี่ยนเป็น Tyr ไม่ได้ จึงต้องจำกัด Phe
+ose2cp||calcium กับ phosphorus~glucose กับ glycogen~sodium กับ chloride~iron กับ copper|
+osnjjn||ลดลง~เพิ่มขึ้น~เท่าเดิม~เพิ่มแล้วลด|
+ou1h2m|จับคู่กระดิ่งกับอาหารซ้ำแล้ว สั่นกระดิ่งอย่างเดียวจะเกิดอะไร|น้ำลายไหล~หยุดตอบสนอง~น้ำลายไหลเฉพาะเมื่อมีอาหาร~หันหนีเสียง|กระดิ่งกลายเป็น conditioned stimulus จึงทำให้น้ำลายไหลได้เอง
+ou8vi2|ย้าย C=O ของ glucose จาก C1 ไปที่ C2 จะได้น้ำตาลแบบใด|ketose~aldose~pentose~sugar acid|C=O ที่ C1 คือ aldose ย้ายไป C2 คือ ketose เช่น glucose เป็น fructose
+oubwnb||3~2~5~4|
+ov4u07||25~1~7~24|
+oweefh|||ความดันกด optic disc เส้นใยขอบเสียก่อน จึงไม่รู้ตัวจนเป็นมาก
+oxbzb7||น้ำ~CO₂~H₂~alcohol|
+oyd64e|||dopamine จับ D₂ ที่ lactotroph ยาต้าน D₂ จึงทำให้ prolactin สูง
+oyfia2|||ไตเก็บ Na⁺ แลกกับขับ K⁺ และ H⁺ ออก
+p0btmm|||คนกรุ๊ป B มี anti-A จึงรับ A และ AB ไม่ได้
+p0jl3g|ribosome เจอ stop codon แล้วอะไรเข้ามาที่ A site|release factor~Met-tRNA~primase~ribosome ใหม่|ไม่มี tRNA ที่อ่าน stop codon release factor จึงเข้ามาแทนแล้วตัดสายออก
+p0r9xd||fibrin~plasmin~histamine~heparin|
+p2xftx||NMDA~μ opioid~H₁~GABA-A|
+p30yl6||ซ้าย~ขวา~ลงล่าง~ขึ้นบน|
+p54rky||trypsinogen~pepsinogen~prothrombin~fibrinogen|
+p5doio||methyl~ethyl~propyl~methylene|
+p6byuu|||ΔG ลบ = คายพลังงาน เกิดได้เอง
+p6cenn||osteoid~HCl~calcitonin~hydroxyapatite|
+p6fdv0||Na / NH₃(l)~Lindlar~H₂ / Pd~KMnO₄ เย็น|
+p6jaae|แรงตึงที่เอ็นกล้ามเนื้อเพิ่มขึ้น ตัวรับใดยิงสัญญาณถี่ขึ้น|GTO~spindle~Pacinian~Merkel's disk|GTO อยู่ที่เอ็น วัดแรงตึง ส่วน muscle spindle วัดความยาว
+p7kk2m|||อยู่ที่ insula และ frontal operculum
+p8spmh||เสถียรกว่า~เสถียรน้อยกว่า~เท่ากัน~เสถียรเฉพาะตอนเย็น|
+p9f3uk|Nu⁻ เติมเข้า C=O ของ ester แล้วได้สารตัวกลางแบบใด|tetrahedral~carbocation~enolate~radical|C ของ C=O เปลี่ยนจาก sp² เป็น sp³ ชั่วคราว มี 4 หมู่รอบ C
+p9t65a||allosteric site~active site~substrate~coenzyme|
+pbod0z||−1~0~+1~−2|
+pc3gyl||5.0~6.5~7.2~2.0|ปั๊ม H⁺ เข้าจน pH ราว 5 acid hydrolase จึงทำงาน ถ้ารั่วออก cytosol pH 7.2 จะทำงานแย่
+penqgp||0~+1~−1~−2|
+pf5h8j||Ca²⁺~Cl⁻~K⁺~Mg²⁺|
+ple9nz||ช้าลง~เร็วขึ้น~เท่าเดิม~หยุดสนิท|
+plsp9e||3°~1°~methyl~2°|หมู่ alkyl ให้ e⁻ และมี hyperconjugation 3° > 2° > 1° > methyl
+po4txr|||trabeculae บาง จึงรับสารจาก endosteum ได้โดยไม่ต้องมี Haversian canal
+ppw8ob||หมู่อยู่บน N~มี N สองตัว~เป็นเบสแรง~เป็นวง|
+pqdk0e||ethyne~ethene~ethane~เท่ากันทุกตัว|
+pqhrcy||Refractory period ยาวเกือบเท่าหดตัว~Refractory period สั้นกว่าช่วงหดตัวมาก~Ca²⁺ ใน SR หมดทุกครั้งที่หดตัว~มี motor unit น้อยกว่ากล้ามเนื้อลาย|
+pt3j3w||สั่นและเลยเป้า~สั่นเฉพาะตอนอยู่นิ่ง~อ่อนแรงจนยกไม่ขึ้น~แม่นแต่ไม่รู้สึกว่าแตะ|
+ptu4et||CYP2D6~CYP3A4~CYP1A2~CYP2C9|
+pvfpsj||vWF~Fibrinogen~Fibronectin~Thrombin|
+pvnp2i||geminal dihalide~haloalkene~alkane~vicinal dihalide|
+pzegcr||ต้องกระตุ้นแรงขึ้น และ AP เล็กลง~ต้องกระตุ้นแรงขึ้น และ AP ใหญ่ขึ้น~กระตุ้นเบาลงได้ และ AP เล็กลง~กระตุ้นแรงแค่ไหนก็ไม่เกิด AP|
+q1fhtw||2°~1°~3°~4°|
+q3km0e||Purkinje cell~Granule cell~Basket cell~Golgi cell|
+q4tl8w||naloxone หมดฤทธิ์ก่อน กดหายใจซ้ำ~methadone หมดฤทธิ์ก่อน ชักเกร็ง~ทั้งคู่ยืด QT จนหัวใจหยุด~naloxone เปลี่ยน methadone เป็น morphine|
+q51imz||cortisol~epinephrine~renin~norepinephrine|
+q5ia7h|||C fiber เล็กและไม่มี myelin ราว 0.5–2 m/s
+q8k0eu|กระดูกยาวสร้างโดยเริ่มจากแม่แบบที่เป็นเนื้อเยื่อใด|hyaline cartilage~fibrous membrane~elastic cartilage~fibrocartilage|endochondral ossification แทนที่ hyaline cartilage ด้วยกระดูก
+q8pmr4|lac operon จะเปิดเต็มที่ในสภาวะใด|มี lac ไม่มี glu~มี lac มี glu~ไม่มี lac มี glu~ไม่มีทั้ง lac และ glu|
+qb9l1c||2–4 g/วัน~200–400 mg/วัน~0.5–1 g/วัน~10–20 g/วัน|
+qbznlt||amygdala~septal area~hippocampus~nucleus accumbens|
+qhobe8||ออกฤทธิ์นาน แต่เริ่มช้า~ออกฤทธิ์นาน และเริ่มเร็ว~ออกฤทธิ์สั้น แต่เริ่มเร็ว~ออกฤทธิ์สั้น และเริ่มช้า|
+qifa6o||CH₃COOH~phenol~ethanol~CH₃CHO|
+qiygcj|catabolism stage ใดได้ ATP มากที่สุด|III~II~I~เท่ากันทุก stage|stage III คือ TCA กับ oxidative phosphorylation
+qne0ee|||O₂ เล็กและไม่มีขั้ว จึงละลายผ่าน lipid ได้ตรง ๆ
+qnm4q3||+1~0~−1~−2|
+qo0fm8|||AP เป็น all-or-none ความแรงจึงบอกด้วยความถี่
+qortb2||Mg²⁺~Zn²⁺~Cl⁻~Ca²⁺|
+qr32dn|DNA polymerase เริ่มต่อสายใหม่ได้ต้องมีอะไรก่อน|RNA primer~stop codon~poly A~Okazaki fragment|DNA polymerase ต่อได้แต่จากปลาย 3′-OH ที่มีอยู่แล้ว primase จึงสร้าง RNA primer ให้
+qr8n0b||XII~VII~X~III|
+qrmh0i||ขับทิ้ง~ดูดกลับเพิ่ม~ไม่มีผล~แลกกับ Na⁺ เข้าเลือด|
+qsmbvr||coma~insomnia~mania~narcolepsy|RAS ปลุก cortex ให้ตื่น ถ้าเสียจึงหมดสติ
+qtbzvr|||เช่น pubic symphysis และข้อระหว่างกระดูกสันหลัง
+qu66c8|O₂ ในเลือดต่ำ ไตจะหลั่ง hormone ใด|EPO~renin~ANP~calcitriol|ไตรับรู้ O₂ ต่ำแล้วหลั่ง EPO ไปกระตุ้นไขกระดูกให้สร้าง RBC
+qv86vf||colloid~nucleus~เลือด~granules ใน cytosol|
+qwk2xp||CYP11A1~CYP17~CYP21~CYP11B1|ตัดโซ่ข้างใน mitochondria เป็นขั้นจำกัดความเร็วของ steroid
+qxphcp||ไม่เป็น~เป็น~เป็นบางครั้ง~เป็นเมื่อมีแสง|
+qxzgy3||local current~K⁺ leak~Ca²⁺ จาก SR~neurotransmitter|Na⁺ ที่เข้ามาไหลไปข้าง ๆ ทำให้บริเวณถัดไป depolarize
+r11nxq||สูงขึ้น~ต่ำลง~เท่าเดิม~ต่ำแล้วค่อยสูง|
+r14j5x||5-HT~DA~histamine~NE|
+r6co7b||angular gyrus~Broca's area~hippocampus~precentral gyrus|
+r7l6g2|acetylide ทำกับ R–X ชนิด 3° จะเกิดอะไรแทนการต่อโซ่|elimination~ต่อโซ่~ไม่เกิดเลย~SN2 เร็วขึ้น|3° เกะกะเกินกว่า SN2 acetylide เป็นเบสแรงจึงดึง H ได้ alkene
+r8km2z|อนุพันธ์ของกรดตัวใดว่องไวต่อ Nu⁻ ที่สุด|acyl halide~acid anhydride~ester~amide|Cl⁻ หลุดง่ายสุดและให้ e⁻ แก่ C=O น้อยสุด ลำดับคือ halide > anhydride > ester > amide
+r8sjd4||หายไป~แรงขึ้น~เท่าเดิม~กลับมากด CRH แทน|
+r9gn3m||3°~1°~2°~ให้ได้ทุกชนิด|
+rahq3y||granular cell~Purkinje~motor neuron~climbing fiber|
+rb7z0u||monosynaptic~ผ่าน interneuron 1 ตัว~ผ่าน interneuron หลายตัว~gap junction|ไม่มี interneuron คั่น stretch reflex จึงเร็วที่สุด
+rb8q47||bisoprolol~amlodipine~losartan~hydrochlorothiazide|
+rc2an4||ไม่มี desaturase ที่เลย C-9~ไม่มี desaturase ที่ C-9~ไม่มี elongase ที่เลย C-16~ไม่มี thioesterase ตัดสาย|
+rc5f5d|เหยียบตะปูแล้วยกเท้าหนี ขาอีกข้างกล้ามเนื้อกลุ่มใดหดเพื่อรับน้ำหนัก|extensor~flexor~ไม่มีมัดใด~ทั้ง flexor และ extensor|crossed extensor reflex ทำให้ขาข้างตรงข้ามเหยียดรับน้ำหนัก
+rd0g6h||H-bond~ionic bond~dipole เท่านั้น~van der Waals|
+rdrc71||เกิน 1.5 mmol/L~เกิน 0.4 mmol/L~เกิน 0.8 mmol/L~เกิน 1.0 mmol/L|
+renytq||เพิ่มพรวดเมื่อเอนไซม์อิ่มตัว~เพิ่มเป็นเส้นตรงตามขนาด~คงที่เพราะเหนี่ยวนำเอนไซม์~ลดลงเพราะขับทางไตเร็วขึ้น|
+revgqu||mitochondria~Golgi~lysosome~peroxisome|
+rf3zdc||หมู่ R~หมู่ amino~หมู่ carboxyl~α-H|โครงหลักเหมือนกัน หมู่ R กำหนดประจุ ขั้ว และขนาด
+rf8x8g|ระหว่าง translation aminoacyl-tRNA ตัวถัดไปเข้าที่ site ใดของ ribosome|A~P~E~operator|A = aminoacyl รับตัวใหม่ P = peptidyl ถือสาย E = exit ปล่อยออก
+rfsou0|สารใดหยุดสัญญาณที่ neuromuscular junction ไม่ให้กล้ามเนื้อหดค้าง|AChE~nicotinic receptor~voltage-gated Na⁺ channel~synaptotagmin|AChE ย่อย ACh ใน synaptic cleft ภายในไม่กี่มิลลิวินาที
+rhxc26|α subunit จับคู่กับ subunit ใดจึงได้ TSH|β-TSH~IGF-1~TBG~β-LH|TSH, LH, FSH และ hCG ใช้ α เหมือนกัน β เป็นตัวกำหนดความจำเพาะ
+rifdep||2°~1° aliphatic~1° aromatic~3° aliphatic|
+rim08h|||เผาผลาญสูงจึงร้อนและผอม
+rinh6v||raphe nuclei~VTA~locus coeruleus~substantia nigra|raphe → 5-HT, locus coeruleus → NE, VTA → dopamine
+rkqr2b||hyaluronic acid~lactic acid~hydrochloric acid~chondroitinase|synovial membrane สร้าง hyaluronic acid ช่วยหล่อลื่น
+rl8b5i||การสลาย ATP~การไหลของ Ca²⁺~การจับกับ actin~creatine phosphate จับตรง|
+rocr2p||450–550 mg/m²~100–150 mg/m²~900–1,000 mg/m²~1,500–2,000 mg/m²|
+rpy8tr||ช้าลง~เร็วขึ้น~เท่าเดิม~ช้าลงแล้วเร็วขึ้นทันที|insulin → malonyl-CoA เพิ่ม → ปิด CAT I กรดไขมันจึงเข้า mitochondria ไม่ได้
+rsbatc|ถ้าก้าน pituitary ขาด hormone ใดกลับสูงขึ้นเพราะขาดตัวยับยั้ง|Prolactin~GH~ACTH~TSH|dopamine จาก hypothalamus ยับยั้ง prolactin ตัวอื่นต้องมี releasing hormone จึงลดลง
+rsuw4b||เป็นศูนย์~สูงสุดไปทางเข้า cell~สูงสุดไปทางออกจาก cell~เท่ากับค่า permeability|
+rwpb6r||บน membrane~ใน nucleus~บน DNA~ใน cytosol|
+ryyybf||globin กับ heme~albumin กับ heme~globin กับ fibrin~albumin กับ Fe³⁺|
+rzyks2||PDE~adenylyl cyclase~PLC~GTPase|
+s17xwp||สูงขึ้น~ต่ำลง~เท่าเดิม~ต่ำลงเฉพาะตอนเช้า|
+s24pg1||ลดปวด~เพิ่มความดัน~สร้างกระดูก~ขับน้ำ|
+s2c9dp||DHFR~PFK~ligase~xanthine oxidase|
+s3parz||Na⁺~Mg²⁺~Cl⁻~H⁺|
+s75gd6|||neutrophil 60–70% มาถึงที่ติดเชื้อก่อน
+s7mf5o|cerebellum รับสัญญาณความผิดพลาดของการเคลื่อนไหวผ่าน fiber ใด|climbing~mossy~parallel~Purkinje|climbing fiber มาจาก inferior olive บอกความผิดพลาด ส่วน mossy fiber พาข้อมูลทั่วไป
+s7w36p||warfarin และ digoxin~metformin และ insulin~losartan และ furosemide~levothyroxine และ calcium|
+sa7c22|||เปลี่ยนเป็นไฟฟ้า ส่งขึ้นไป ปรับความแรง แล้วจึงรับรู้
+sabe4b|ให้เลือดกรุ๊ป B แก่คนกรุ๊ป A จะเกิดอะไรกับ RBC ที่ให้เข้าไป|RBC จับกลุ่มกัน~ไม่เกิดอะไรขึ้น~กรุ๊ปเลือดเปลี่ยน~RBC ค่อย ๆ เปลี่ยนเป็นกรุ๊ป A|คนกรุ๊ป A มี anti-B ในเลือด จึงจับ RBC กรุ๊ป B ให้เกาะกลุ่มแล้วแตก
+scx1w2||ACh~NE~dopamine~serotonin|
+sg1ufu||ตับ~ถุงน้ำดี~ลำไส้เล็ก~ตับอ่อน|
+sn1qcj|tamsulosin ทำให้เกิด IFIS ระหว่างผ่าตัดใด|ต้อกระจก~ต้อหิน~จอตาลอก~กระจกตา|ปิด α₁A ที่ iris ทำให้ม่านตาหย่อนระหว่างผ่าตัดต้อกระจก
+sn6mzi||ยังไม่เปิด ต้องมี glycine ด้วย~เปิดทันที ให้ Ca²⁺ เข้า~เปิดทันที ให้ Cl⁻ เข้า~ยังไม่เปิด ต้องมี GTP มาจับ|
+so7i8z||stapes~malleus~incus~tympanic membrane|
+soygj6|celecoxib ทำให้สารใดลดลงมากกว่ากัน เมื่อเทียบกับ aspirin|PGI₂ จากผนังหลอดเลือด~TXA₂ จากเกล็ดเลือด~leukotriene จากเม็ดเลือดขาว~bradykinin ในพลาสมา|COX-2 ที่ผนังหลอดเลือดสร้าง PGI₂ ส่วน aspirin ลด TXA₂ จากเกล็ดเลือด¦PGI₂ ลดอย่างเดียวจึงเสี่ยงลิ่มเลือด
+ss2xmw||diffusion~exocytosis~ผ่าน pump~endocytosis|
+ss3qxb||GABA + galanin~NE + 5-HT~ACh + DA~glutamate + orexin|
+ssgumi||dopamine~NE~tyrosine~epinephrine|
+swcxqf||หลุดจาก M₃ ช้ามาก~ขับทางไตช้ามาก~สะสมในไขมันมาก~ตับทำลายช้ามาก|
+sxa8bp||pupil~lens~retina~cornea|
+szu7pm||1α-hydroxylase~25-hydroxylase~peroxidase~24-hydroxylase|
+t1dn0o||+1~0~−1~−2|
+t2gdbm||ลดลง~เพิ่มขึ้น~เท่าเดิม~สั่นเป็นจังหวะ|
+t4fso2||ไม่ทำ~ทำ ได้ H₂~ทำ ได้ O₂~ทำ ได้ alkane|
+t58w38||ถูกเหนี่ยวนำเมื่ออักเสบ~ทำงานคงที่ตลอดเวลา~พบเฉพาะในเกล็ดเลือด~สร้าง leukotriene|COX-1 มีประจำดูแลกระเพาะและเกล็ดเลือด COX-2 เพิ่มเมื่ออักเสบ
+t68x8t||ก่อนนอน~ตื่นเช้า~หลังอาหารเที่ยง~ทุก 6 ชั่วโมง|
+t74olr|ดื่มน้ำแล้วดูดซึมจากลำไส้ น้ำเข้าช่องน้ำไหนของร่างกายก่อน|plasma~ICF~IF~CSF|น้ำจากลำไส้เข้าเส้นเลือดฝอยก่อน แล้วจึงไป IF และ ICF
+tacm92|||α, δ, ε ทำงานใน nucleus ส่วน γ อยู่ใน mitochondria
+tb1rmx||BBB~ผนังลำไส้~รก~หลอดฝอยในไต|
+tb7xec||สูงขึ้น~ต่ำลง~เท่าเดิม~ต่ำลงเฉพาะตอนเช้า|
+tcqzve||9~4~7~2|
+tdhewq||กระตุ้น α₂ ที่ปลายประสาท~ปิด α₂ ที่ปลายประสาท~ปิด β₁ ที่ปลายประสาท~ยับยั้ง MAO ที่ปลายประสาท|α₂ autoreceptor เป็น Gi ลด cAMP และ Ca²⁺ จึงหลั่ง NE ลดลง
+tefx1d||apex~base~oval window~round window|
+tgez4w||Z-line~M-line~H-zone~A-band|
+thg2ur||adenylyl cyclase~phospholipase C~phosphodiesterase~guanylyl cyclase|adenylyl cyclase สร้าง cAMP ไปเปิด channel ของเซลล์รับกลิ่น
+thmks5||Br~Cl~เท่ากัน~ดูจากหมู่ถัดไป|
+tjr1z8||PT/INR~Hematocrit~จำนวน platelet~bleeding time|warfarin ลด II, VII, IX, X ตัว VII หมดก่อน PT จึงยาว
+tnxnwr||2~1~6~4|glucose → 2 pyruvate → 2 acetyl CoA
+tqe4k5||conduction~sensory~motor~global|
+ts08op||nuclear~GPCR~ionotropic~tyrosine kinase|
+tthc36||translocase~GLUT4~ATP synthase~albumin|
+tu6ren|glyceraldehyde จัด R,S หมู่ใด priority สูงสุด|–OH~–CHO~–H~–CH₂OH|
+tu6txn||สร้าง H-bond กับน้ำไม่ได้~แตกตัวเป็นไอออนในน้ำ~จับกันเองด้วย H-bond แรง~มีมวลเบากว่าน้ำ|
+turtca|C ที่เป็น sp² เหลือ p orbital ที่ไม่ได้ hybrid กี่อัน|1~0~2~3|มี p 3 อัน sp² ใช้ไป 2 จึงเหลือ 1
+tv9l2f||ด้านนอกทั้งสองตา~ด้านในทั้งสองตา~ซีกเดียวกันทั้งสองตา~ตาเดียวทั้งหมด|
+ty8ll9||วิ่งห่างจาก set point~แกว่งรอบ set point เดิม~กลับเข้าหา set point~ค้างอยู่ที่ set point ใหม่|
+tyo154||สูง~ต่ำ~ปกติ~ไม่มีเลย|ไม่มี negative feedback จาก hormone ปลายทาง
+tyxr4u||สูงขึ้น~ต่ำลง~เท่าเดิม~ไม่แน่นอน|G≡C มี 3 H-bond A=T มี 2
+u23p4v||KMnO₄ เย็น~H₂/Pd~HBr~O₃ แล้ว Zn|
+u44cpj||cholesterol~tyrosine~glucose~arachidonic acid|
+u5ub24||PLP~TPP~FAD~biotin|
+ua79z7||วางแผนการเคลื่อนไหวซับซ้อนสองข้าง~สั่งกล้ามเนื้อแต่ละมัดโดยตรง~คุมการกลอกตาแบบตั้งใจ~คุมการออกเสียงพูด|area 6 ส่วนใน ใช้ตอนวางลำดับท่าทางสองมือ
+uasz7f||ลดลง~เพิ่มขึ้น~เท่าเดิม~เท่าเดิมแต่ไวขึ้น|
+udzdjj|||เป็น hyaline cartilage ที่ภายหลังกลายเป็นกระดูก
+ueakcu||กินไม่หยุดจนอ้วน~ไม่กินจนผอม~ไม่ดื่มน้ำจนขาดน้ำ~ตัวร้อนจนไข้สูง|ventromedial คือศูนย์อิ่ม ส่วน lateral คือศูนย์หิว
+ueuhwq|||ทำ 4 ขั้นซ้ำ แต่สายสั้นลงรอบละ 2C ไม่กลับมาที่เดิมเหมือนวงจร
+uezlpy||precentral gyrus~postcentral gyrus~temporal lobe~occipital lobe|
+uh0neu|||ไตหลั่ง EPO ผู้ป่วยไตวายจึงซีด
+uh9o0j||fibrocartilaginous callus~bony callus~compact bone~elastic cartilage|ต่อด้วย bony callus แล้ว remodeling
+ujeyt2|urea cycle argininosuccinate แยกเป็น arginine กับอะไร|fumarate~citrate~urea~aspartate|argininosuccinate lyase ตัดได้ arginine กับ fumarate ซึ่งเข้า TCA ต่อ
+ujzpdr||Km~Vmax~ทั้งสองค่า~kcat|
+ukf897||ลำไส้เล็ก~กระเพาะอาหาร~ปาก~ลำไส้ใหญ่|
+ulko6t||glutamate~GABA~ACh~NE|
+um8gz1|||NE และ 5-HT กระตุ้น interneuron ให้หลั่ง enkephalin ใน dorsal horn
+uo351j||O–O~C–H~O–R~O–H|
+uqe7wf||2°~1°~3°~4°|
+uqvt63||uric acid~urea~IMP~allantoin|
+uuqpio||renin~ACE~ANP~aldosterone|หลั่งเมื่อ BP ต่ำ Na⁺ ต่ำ หรือ β₁ ถูกกระตุ้น
+uvpw4g||Grignard~alcohol~alkane~alkene|ได้ RMgX ซึ่ง C เป็น nucleophile ห้ามเจอน้ำ
+uxama7||ถูกแทนด้วยกระดูก~หนาขึ้นตลอดชีวิต~กลายเป็นโพรงข้อ~เปลี่ยนเป็น fibrocartilage|
+uxfv93||100 g~15 g~30 g~500 g|
+uxniiw||acrolein~NAPQI~SN-38~phosphoramide mustard|
+uy45ip||สูงขึ้น~ต่ำลง~เท่าเดิม~ต่ำลงเฉพาะหลังอาหาร|
+uyu6hb||1° alcohol~2° alcohol~acid~alkane|
+v0rzu6||Tissue factor (factor III)~Factor XII สัมผัส collagen~Factor VIII จากเกล็ดเลือด~Plasminogen ในพลาสมา|
+v2idrg||naloxone~flumazenil~neostigmine~physostigmine|
+v2thrb||ขนาดแปรตามสัญญาณ และรวมกันได้~ขนาดคงที่ และรวมกันไม่ได้~ขนาดแปรตามสัญญาณ แต่มี refractory period~ขนาดคงที่ และนำไปได้ไกลไม่ลดลง|
+v4hr4o||CBG~Albumin~TBG~SHBG|CBG จับราว 90% ที่เหลือจับ albumin และอยู่อิสระ
+v5n4a7|carbocation เสีย H⁺ ที่ C ข้าง ๆ แล้วได้สารใด|alkene~ether~ketone~alkane|เสีย H⁺ จาก C ข้าง C⁺ แล้ว e⁻ คู่นั้นกลายเป็นพันธะ π (E1)
+v5pqmp||ขนาดเท่ากับใช้ threshold stimuli~ขนาดใหญ่กว่าใช้ threshold stimuli~ขนาดเล็กกว่าใช้ threshold stimuli~เกิดแค่ local potential|
+v6f6it||ไม่ทำปฏิกิริยา~ได้ ketone~ได้กรด~ได้ alcohol|
+v8o6l1||amino sugar~deoxy sugar~sugar ester~sugar acid|
+v8sy32||ลดทั้งคู่~เพิ่มทั้งคู่~LH สูงอย่างเดียว~FSH สูงอย่างเดียว|
+v9en0l||ตาข่าย trabeculae~วงซ้อนของ osteon~แผ่นเรียบชั้นเดียว~ท่อขนานตาม shaft|trabeculae เรียงตามแนวแรง เบาแต่รับแรงได้
+vaoucu||วง β-lactam ถูกเปิด~หมู่ –NH₂ ถูกตัด~จับ PBP แน่นขึ้น~ถูกปั๊มออกจากเชื้อ|
+vdanop||cortisol~aldosterone~epinephrine~testosterone|
+vdvo0k||Golgi ด้าน cis~Golgi ด้าน trans~lysosome~nucleus|
+veuz5l||NE และ dopamine~5-HT และ NE~5-HT อย่างเดียว~GABA และ glycine|
+vfji0e|risperidone ทำให้น้ำนมไหลได้ เพราะปิด D₂ ที่สายใด|tuberoinfundibular~nigrostriatal~mesolimbic~mesocortical|dopamine สาย tuberoinfundibular ยับยั้ง prolactin เมื่อปิด D₂ prolactin จึงสูง
+vi04ul||carbamoyl-P~citrulline~arginine~ornithine|
+vi0efw|TBG เพิ่มขึ้นจากการตั้งครรภ์ เมื่อปรับตัวแล้ว free T4 เป็นอย่างไร|กลับปกติ~สูงค้าง~ต่ำค้าง~ต่ำลงเรื่อย ๆ|TBG จับ T4 มากขึ้น free ลดชั่วคราว TSH จึงเพิ่มการสร้างจน free T4 กลับปกติ
+vikwma||กรด H⁺~เบส HCO₃⁻~enterokinase~bile salt|กรดเปลี่ยนรูป pepsinogen ให้ตัดตัวเอง
+vil64p||hypoxanthine~xanthine~guanine~uracil|adenine เสีย NH₂ เป็น hypoxanthine, guanine เป็น xanthine, cytosine เป็น uracil
+vkv7pe||calmodulin~troponin T~tropomyosin~calsequestrin|
+vme2ak||terminal~internal~ทั้งสองแบบ~ไม่มีแบบใดเลย|
+vmid4t||elastin~collagen~keratin~reticular fiber|elastic cartilage พบที่ใบหูและ epiglottis
+vmw9jb||hydrogenation~hydrolysis~oxidation~saponification|น้ำมันพืชแข็งตัวเป็นมาการีน อาจได้ trans fat
+vn8jzu||NE~GABA~serotonin~ACh|
+vo0ft2||tetanus~twitch~depolarization~repolarization|plateau จาก Ca²⁺ ทำให้ refractory period ยาว
+vo2kbk||T4~T3~MIT~rT3|
+vo4nwj||homolytic~heterolytic~ไม่แตก~แตกเป็น Cl⁺ กับ Cl⁻|แบ่ง e⁻ คนละตัวได้ Cl• 2 ตัว
+vos04o||adaptation~convergence~summation~lateral inhibition|receptor ชนิดปรับตัวเร็วหยุดส่งสัญญาณเมื่อแรงกดคงที่
+vtmjg6||septal rage~Klüver-Bucy~anterograde amnesia~อ้วนเพราะกินไม่หยุด|
+vucj3z||troponin C~calmodulin~tropomyosin~troponin I|
+vxza4c||−55~−70~−90~−20|
+vyfcc5||IL-2~histamine~IgG~perforin|
+vysbhi||คิดช้า และนิ่วในไต~เหงือกโต และขนดก~น้ำหนักขึ้น และผมร่วง~หลอดเลือดอักเสบ และไข้|
+vzab9v||10–100~2–3~มากกว่า 1,000~100–1,000|น้อยกว่า 10 เรียก oligopeptide มากกว่า 100 เรียก protein
+w2egot||effector~receptor~interneuron~afferent neuron|
+w2ycwf|||Ca²⁺ เชื่อม factor กับ phospholipid citrate จับ Ca²⁺ เลือดจึงไม่แข็ง
+w4dyq7|||G≡C มี 3 H-bond และซ้อนกันแน่นกว่า
+w4ui78|p orbital ที่เหลือของ C ใน benzene วางตัวอย่างไร|ตั้งฉากกับวง~อยู่ในระนาบวง~ชี้เข้ากลางวง~ชี้ออกจากวง|p ทั้ง 6 อันตั้งฉากกับระนาบวง จึงซ้อนกันได้รอบวง
+w7m9nf||exocytosis~endocytosis~autophagy~transcytosis|
+w7voj0|alcohol 3° รับ H⁺ แล้วน้ำหลุด เหลือ intermediate ใด|carbocation~carbanion~radical~carbene|OH กลายเป็น OH₂⁺ ซึ่งหลุดง่าย เหลือ 3° C⁺
+w8z8sy||anti~gauche~eclipsed~เท่ากันทุกแบบ|
+wa5uz8||H⁺~OH⁻~Na⁺~HCO₃⁻|
+war031|||ketogenic อย่างเดียวมี 2 ตัวคือ Leu และ Lys
+wbd620||cAMP~IP₃~cGMP~DAG|
+wbyf5p||aldohexose~ketohexose~aldopentose~ketopentose|มี aldehyde และ 6 คาร์บอน ส่วน fructose เป็น ketohexose
+wcaim6|urea cycle carbamoyl-P รวมกับ ornithine แล้วได้อะไร|citrulline~arginine~fumarate~urea|ornithine transcarbamoylase รวมสองตัวเป็น citrulline ใน mitochondria
+wegluc||ปากมดลูกยืด → oxytocin เพิ่ม~T3, T4 สูง → TSH ลด~Glucose สูง → insulin เพิ่ม~Ca²⁺ ต่ำ → PTH เพิ่ม|
+wel3ve|||ไขมันใน duodenum กระตุ้น CCK บีบถุงน้ำดีและหลั่งเอนไซม์ตับอ่อน
+wgs27j||active site~allosteric site~ES complex~ปลาย C ของเอนไซม์|
+wgx1ns||อาหาร~ตับสร้าง~ไตสร้าง~กล้ามเนื้อสร้าง|
+wiyjlk||helicase~ligase~primase~DNA polymerase|ใช้ ATP แยก H-bond แล้ว SSB จับสายเดี่ยวไว้
+wmgr9j|||สัญญาณเข้าทาง afferent ออกทาง efferent
+wnnljp||ซ้าย~ขวา~เท่ากัน~ไม่ได้ยินทั้งสองข้าง|
+wnptse|||กระดูกแบนและ clavicle สร้างจาก mesenchyme ตรง ไม่ผ่านกระดูกอ่อน
+wpitkk||น้อยลง~มากขึ้นทาง GLUT2~มากขึ้นทาง SGLT1~เท่าเดิมทาง GLUT4|
+wqv1qm||FADH₂~NADH~GTP~CO₂|
+wrp9hu||thymidylate synthase~xanthine oxidase~DHFR~ribonucleotide reductase|
+wsgsm1||เพิ่มขึ้น~ลดลง~ไม่เปลี่ยน~เพิ่มแล้วหายไปถาวร|Ca²⁺ ต่ำทำให้ Na⁺ channel เปิดง่าย จึงเกร็งและชัก
+wsowez||PKA~PKC~JAK~PKG|cAMP จับ regulatory subunit ของ PKA ปล่อย catalytic subunit ออกมาทำงาน
+wtlfdm||trans~cis~เท่ากัน~ขึ้นกับอุณหภูมิเท่านั้น|trans หมู่ใหญ่อยู่ห่างกัน จึงไม่เบียด
+wv02zv|สมองสองซีกส่งข้อมูลถึงกันผ่านโครงสร้างใด|corpus callosum~internal capsule~fornix~cingulum|corpus callosum เป็น commissural fiber มัดใหญ่สุดที่เชื่อมสองซีก
+wxcjd3|lithium ร่วมกับยาใดแล้วระดับมักไม่สูงขึ้น|theophylline~hydrochlorothiazide~ibuprofen~enalapril|theophylline เพิ่มการขับ lithium ส่วน thiazide, ACEI และ NSAID ทำให้ระดับสูง
+wz22jt||ทั้งสองข้าง~ข้างเดียวกับตาที่ส่อง~ข้างตรงข้ามกับตาที่ส่อง~ไม่ถึง เพราะแวะ cortex|
+wzmuag||H-bond~Van der Waals~ionic bond~พันธะ covalent|
+x671dn||osteoclast~osteoblast~osteocyte~chondrocyte|
+x7zd5v||orotate~hypoxanthine~xanthine~uracil|
+x9apuc||constitutional~stereoisomer~conformer~enantiomer|เช่น butane กับ isobutane
+xaxiff||เสียต่อ เพราะ methylmalonate คั่ง~ดีขึ้น เพราะ DNA สร้างได้~ดีขึ้น เพราะ folate แทน B12 ได้~เสียต่อ เพราะ folate เป็นพิษเอง|
+xbbvkx||vitreous~lens~cornea~retina|
+xblqv5||ATP และ NADPH~NADH และ FADH₂~CO₂ และ NH₃~AMP และ NAD⁺|
+xephn7||300 mg~150 mg~100 mg~600 mg|
+xf6am2||AMPK~PKA~DPP-4~PPAR-γ|
+xlhdxz||dTMP~dCMP~UTP~dUTP|
+xlzfut|||พลังงานต่ำ จึงเร่งให้ α-ketoglutarate เข้า TCA
+xmp6g5|||cortisol เองไม่ออกฤทธิ์แทน แต่ต้องมีอยู่ ตัวอื่นจึงออกฤทธิ์เต็มที่
+xnpjnz|urea cycle citrulline ที่สร้างใน mitochondria ออกไปที่ใด|cytosol~เลือด~nucleus~lysosome|citrulline ออกไปรวมกับ aspartate ใน cytosol
+xo0amj||HLA-B*58:01~HLA-B*15:02~HLA-B*57:01~HLA-B27|
+xpkyo1||ลดลง เพราะ LH และ FSH ถูกกด~เพิ่มขึ้น เพราะ testosterone สูง~ไม่เปลี่ยน เพราะอัณฑะสร้างเอง~ลดลง เพราะ prolactin สูง|
+xr41n0|||carpometacarpal ของนิ้วโป้งเป็น saddle เคลื่อนได้ 2 แกน
+xse3qp||Hypoxanthine และ guanine~Adenine และ guanine~Uracil และ cytosine~Xanthine และ adenine|
+xup704||COMT~MAO-B~DOPA decarboxylase~tyrosine hydroxylase|
+xw4ofd||refractory~latent period~supernormal period~summation|
+xx60cg||A-band~I-band~H-zone~ระยะ Z-line ถึง Z-line|
+y0hsok|Amygdala ตอบสนองต่ออารมณ์ใดเด่นที่สุด|ความกลัว~ความอิ่มเอม~ความเบื่อ~ความง่วง|amygdala ประเมินภัยและสร้างความกลัว ถ้าเสียทั้งสองข้างจะไม่กลัว (Klüver-Bucy)
+y11oz4|||ยีน opsin แดงและเขียวอยู่บน X จึงพบในชายมากกว่า
+y2odru|||สั่นตอนเอื้อมหยิบ ต่างจาก Parkinson ที่สั่นตอนพัก
+y4ftis||6–12 สัปดาห์~1–3 วัน~1–2 สัปดาห์~6–12 เดือน|
+y5rt67|OH⁻ ทำกับ CH₃Br แบบ SN2 เข้าหา C จากด้านใด|ตรงข้าม Br~เดียวกับ Br~ด้านใดก็ได้~ตั้งฉากกับ C–Br|backside attack ทำให้ configuration กลับด้าน
+y6kwik||ปลด Ca²⁺ จาก SR~จับ calmodulin~ไหลกลับออกไป~ปิด Na⁺ channel|
+y74eki||nicotinic receptor~Ca²⁺ channel~AChE~muscarinic receptor|
+y7tblk|radical halogenation ของ methane ขั้น initiation ได้อะไร|Cl• 2 ตัว~CH₃Cl~HCl~Cl⁺ กับ Cl⁻|แสงหรือความร้อนตัด Cl–Cl แบบ homolytic ได้ Cl• 2 ตัว
+yc6o1r|||มี synapse เดียวและตอบในข้างเดิม
+ycoe2b||20 mg/L~5 mg/L~10 mg/L~40 mg/L|
+yee5r0||chloroform~น้ำ~น้ำเกลือ~กรดเกลือเจือจาง|
+yen8q6||Na⁺~K⁺~Cl⁻~Mg²⁺|
+ygh354||เหนียว ทนแรงดึง~เปราะ แตกง่าย~ทึบ กันน้ำซึม~ลื่น ลดแรงเสียดทาน|
+yhdcjt|||พบในกล้ามเนื้อลาย ส่วนหัวใจเป็น diad
+ymrwdc|β cell ของตับอ่อน depolarize แล้ว channel ใดเปิดต่อเพื่อให้หลั่ง insulin|Ca²⁺~Cl⁻~K⁺~Mg²⁺|K_ATP ปิด → depolarize → voltage-gated Ca²⁺ channel เปิด → ถุง insulin ออกนอก cell
+ynaal6||DHEA~aldosterone~renin~epinephrine|
+yp2lsr||G6P~F1,6BP~G3P~F6P|
+yr3vrz||radical~carbocation~carbanion~carbene|
+yrbjif||prefix~suffix~parent~locant|
+ys03gb||carrier protein~chylomicron~fibrinogen~red blood cell|steroid ไม่ละลายน้ำ ต้องจับ CBG, SHBG หรือ albumin
+ys35ni|ในการสมานกระดูกหัก soft callus เปลี่ยนเป็น bony callus โดยเซลล์ใด|osteoblast~osteoclast~chondroclast~fibroblast|osteoblast วางกระดูกแทนกระดูกอ่อน แล้ว osteoclast มาตกแต่งทีหลัง
+yv1xgm||XIII~VIII~V~IX|
+yv4dzj||บวม~เหี่ยว~ขนาดเท่าเดิม~เหี่ยวก่อนแล้วกลับเท่าเดิม|
+yve01e|||ขาดวิตามิน C สร้าง collagen ไม่แข็งแรง เลือดออกตามไรฟัน
+yyty97||Cl•~HCl~Cl⁻~H•|
+z12e1y||เพิ่ม 10 เท่า~ลด 10 เท่า~เพิ่ม 2 เท่า~ลด 2 เท่า|
+z2nu9m||ลบน้อยลง~ลบมากขึ้น~เท่าเดิม~กลายเป็นบวกทันที|
+z5132u|||ส่วน utricle และ saccule รับความเร่งแนวตรง
+z5fztg||alkane~alkene~alkyne~alkadiene|มีแต่พันธะ σ C–C และ C–H ที่แทบไม่มีขั้ว
+z96xqr||การสร้าง aqueous~การไหลออกทาง uveoscleral~ปริมาตรของ vitreous~ความหนาของกระจกตา|
+zbk2b3||สองซีก~ซีกเดียว~ไม่มีเลย~เฉพาะ temporal lobe|
+zc0f37|||endo- หุ้มเส้นใย peri- หุ้มมัด epi- หุ้มทั้งกล้ามเนื้อ
+zedvfb||B3~B1~B12~B6|
+zij35r||radical~ionic~acid–base~pericyclic|
+zlh5zi||CH₃NH₂~aniline~acetamide~p-nitroaniline|alkyl ให้ e⁻ แก่ N ส่วน aniline lone pair เข้าวง และ amide ไม่เป็นเบส
+zlwf0h||สลาย~สร้าง~เชื่อม~หุ้มด้วยกระดูกอ่อน|
+zqixwp||PLC → IP₃ → Ca²⁺ ออกจาก ER~AC → cAMP → ปิด K⁺ channel~Na⁺ เข้าทาง ENaC โดยตรง~H⁺ เข้าแล้วปิด K⁺ channel|ใช้ Gq ร่วมกับ gustducin เหมือนรสหวานและ umami ส่วนเค็มใช้ Na⁺ channel
+zshuxl||Ca²⁺~Mg²⁺~Cl⁻~HCO₃⁻|
+zstmlc||2 ปี~6 ปี~12 ปี~18 ปี|

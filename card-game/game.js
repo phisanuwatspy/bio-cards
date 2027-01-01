@@ -4,7 +4,7 @@
    variant ใบละ 3 (var.json สร้างจาก src/card-game/var.py) รหัสเป็น รหัสใบหลัก_1 ถึง _3 · ใช้บท สาย คู่ และภาพร่วมกับใบหลัก แต่มีความสามารถกับโจทย์ของตัวเอง
    เซฟ: S.ok[การ์ด]="รหัสข้อ.รหัสข้อ" ข้อที่เคยตอบถูก · S.miss[รหัสข้อ]=การ์ด ข้อที่ยังค้าง */
 {
-const REL='2 ม.ค. 04:41'; // วันของรุ่นนี้ stamp.py เขียนให้เอง วันไหนมีหลายรุ่นจะมีเวลาต่อท้าย
+const REL='2 ม.ค. 05:47'; // วันของรุ่นนี้ stamp.py เขียนให้เอง วันไหนมีหลายรุ่นจะมีเวลาต่อท้าย
 const $=i=>document.getElementById(i),app=$('app'),sheet=$('sheet');
 const esc=s=>String(s).replace(/[&<>"']/g,m=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[m]));
 const br=s=>esc(s).replace(/\n/g,'<br>');
@@ -94,30 +94,36 @@ const stars=c=>`<span class="stars" aria-label="ความชำนาญ ${st
 /* การ์ดสองประเภท: ตัวละครกรอบกระดาษมีพลังโจมตีกับเลือด เวทกรอบเข้มช่องภาพกลม · o.hide ซ่อนความสามารถตอนถามคำถาม */
 function card(c,o={}){const t=o.tag||'div',wd=o.hide?'':o.w===0?'':c.a.w||'',ch=CHAR(c.s),m=o.m||base(c),s=ch&&stat(c,m),tg=o.re?'แก้มือ':o.lv?'ข้อยาก':'',w=Math.max(...c.n.split(/[\s,–-]+/).map(w=>w.replace(/[\u0e31\u0e34-\u0e3a\u0e47-\u0e4e]/g,'').length));
   return `<${t} class="card s-${c.s} ${ch?'k-ch':'k-sp'} ${c.b?'va v'+c.v+' ':''}${frm(c,o.en)}${o.en?'foe ':''}${wd?'wd ':''}${o.cls||''}" ${o.at||''} ${o.k!=null?`style="--k:${o.k}"`:''}><span class="cost">${o.c!=null?o.c:c.a.c}</span>${tg?`<span class="tg">${tg}</span>`:stars(c)}<span class="pic">${face(c)}${c.b&&ch?`<span class="vb">${esc(c.vt)}</span>`:''}</span>${ch?ATK(s.k)+HP(s.h):`<span class="band">${c.b?`<i>${esc(c.vt)}</i>`:'เวท'}</span>`}<b class="nme" style="--z:${Math.min(1,12.5/w).toFixed(2)}"><span>${esc(c.n)}</span></b><span class="fx">${wd?`<b>${esc(wd)}</b>`:''}<span>${o.hide?'ตอบถูกแล้วออกฤทธิ์':abS(c,m)}</span></span></${t}>`}
-const abBox=(c,m)=>`<div class="ab"><b>${esc(c.a.n)}</b>${abT(c,m)}</div>`;
+/* ชื่อความสามารถใบ้คำตอบ จึงบอกเมื่อตอบถูกแล้ว 1 ข้อ (h) */
+const abBox=(c,h)=>`<div class="ab"><b>${h?esc(c.a.n):'ความสามารถ'}</b>${abT(c)}</div>`;
 /* pool มีแต่ใบหลัก ส่วนจะออกเป็นใบหลักหรือ variant ให้ vary เลือกตอนเข้าสำรับ สำรับหนึ่งจึงมีเรื่องเดียวกันได้แบบเดียว */
 /* บทที่ปิดไว้ (S.off) กับวิชาที่เน้น (S.focus) มีผลเฉพาะดวลกับบอต · all คือทุกบท */
 const pool=(s,all)=>Object.values(CARDS).filter(c=>!c.b&&(!s||c.s===s)&&(all||!S.off.includes(c.c)));
 /* ใบที่มีข้อค้างแก้มือมาก่อน แล้วใบหลักที่ยังไม่มี แล้ว variant ที่ยังไม่มี · bot สุ่มล้วน */
 function vary(i,bot){const c=CARDS[i],v=c&&c.vs;if(!v)return i;const a=[i,...v];if(bot)return Math.random()<.35?i:v[rnd(3)];const m=new Set(Object.values(S.miss)),k=a.filter(j=>m.has(j));if(k.length)return k[rnd(k.length)];
   if(Math.random()<(own(c)?.25:.5))return i;const u=v.filter(j=>!(j in S.ok));return (u.length?u:v)[rnd((u.length?u:v).length)]}
-/* โจทย์ของ variant เก็บแบบย่อใน var.json (ดูชนิด 0–6 ใน src/card-game/var.py) แตกเป็นข้อเต็มตอนใช้ใบนั้นครั้งแรก */
+/* โจทย์ของ variant เก็บแบบย่อใน var.json (ดูชนิด 0–6 ใน src/card-game/var.py) แตกเป็นข้อเต็มตอนใช้ใบนั้นครั้งแรก
+   F ข้อเท็จจริง [ชื่อ, ข้อความ, จุดเริ่ม, ความยาวที่ถูกแทน, ลวง 3 แบบ] ตัวลวงคือข้อความเดิมที่เปลี่ยนเฉพาะช่วงนั้น จึงเดาจากรูปประโยคไม่ได้
+   c.m ของยา [กลไกจริง, กลไกลวง 3, ข้อบ่งใช้ที่ผิด, S:ผลข้างเคียงหรือ C:วิธีใช้ที่ผิด] */
 const VT=['กลไก','ข้อบ่งใช้','ผลข้างเคียง'],VL=['กลไก','ใช้เมื่อ','ผลข้างเคียง','ห้ามหรือระวัง','ขนาดยา','ที่มาของชื่อ'],
-  VQ=[n=>`${n} ออกฤทธิ์อย่างไร`,n=>`${n} ใช้เมื่อใด`,n=>`ผลข้างเคียงของ ${n} คือข้อใด`,n=>`${n} ห้ามใช้หรือต้องระวังในกรณีใด`,n=>`ขนาดและวิธีใช้ของ ${n} คือข้อใด`],
+  VQ=[n=>`กลไกของ ${n} คือข้อใด`,n=>`${n} ใช้เมื่อใด`,n=>`ผลข้างเคียงของ ${n} คือข้อใด`,n=>`${n} ห้ามใช้หรือต้องระวังในกรณีใด`,n=>`ขนาดและวิธีใช้ของ ${n} คือข้อใด`],VS=[0,1,2,4],VN=['กลไก','ใช้เมื่อ','ผลข้างเคียง','การใช้'],
   brief=r=>{let o=r[0]||'';for(const x of r.slice(1)){if(o.length+2+x.length>80)break;o+=', '+x}return o};
-function vq(r,c,F,D){const [t,id,lv,a,...z]=r,f=k=>F[k][0]+': '+F[k][1],q=(s,o,e)=>[id,lv,s,o,e,1],row=(k,l)=>{const x=D[k].f.find(y=>y[0]===VL[l]);return x?x[1]:[]};
-  if(t===0){const l=[a,...z];return q(`${c.n} ตรงกับข้อใด`,[c.d,...l.map(k=>F[k][1])],'ข้อที่เหลือเป็นของเรื่องอื่น\n'+l.map(f).join('\n'))}
-  if(t===1)return q(`“${F[a][1]}” คือข้อใด`,[a,...z].map(k=>F[k][0]),z.map(f).join('\n'));
-  if(t===2)return q('ข้อใดจับคู่ผิด',[F[a][0]+': '+F[z[0]][1],...z.slice(1).map(f)],'ที่ถูกคือ '+f(a)+'\n'+f(z[0]));
-  if(t===3)return q(`ข้อใดถูกเกี่ยวกับ ${c.n}`,[c.d,a,...z],'');
+function vq(r,c,F,D){const [t,id,lv,a,...z]=r,T=k=>F[k][0]+': '+F[k][1],W=(k,j)=>F[k][1].slice(0,F[k][2])+F[k][4+j]+F[k][1].slice(F[k][2]+F[k][3]),q=(s,o,e)=>[id,lv,s,o,e,1],
+    own=l=>c.f.find(y=>y[0]===VL[l])[1],row=(k,l)=>{const x=D[k].f.find(y=>y[0]===VL[l]);return x?x[1]:[]},one=k=>q(`ข้อใดถูกเกี่ยวกับ ${F[k][0]}`,[F[k][1],W(k,0),W(k,1),W(k,2)],'');
+  const mixq=l=>q('ข้อใดถูก',[T(a),...l.map(([k,j])=>F[k][0]+': '+W(k,j))],'ข้อที่เหลือต้องแก้เป็น\n'+l.map(([k])=>T(k)).join('\n'));
+  if(t===0&&z.length)return mixq(z);
+  if(t===0||t===3)return one(c.x);
+  if(t===1){if(!z[0])return mixq(z.slice(1));const [n,d,p,l,...w]=F[a];return q(`“${n}: ${d.slice(0,p)}____${d.slice(p+l)}” เติมด้วยข้อใด`,[d.slice(p,p+l),...w],T(a))}
+  if(t===2)return q('ข้อใดผิด',[F[a][0]+': '+W(a,z[0]),...z.slice(1).map(T)],'ที่ถูกคือ '+T(a));
   if(t===4)return [id,lv,a,z[0],z[1]||(c.d?c.n+': '+c.d:'')];
-  if(t===5)return q(VQ[a](c.n),[brief((c.f.find(y=>y[0]===VL[a])||[0,[]])[1]),...z.map(k=>brief(row(k,a)))],'ข้ออื่นเป็นของ '+z.map(k=>D[k].n).join(', '));
-  const g=(k,m)=>D[k].n+': '+row(m,a)[0];return q(`ข้อใดจับคู่ผิด (${VL[a]})`,[g(z[0],z[1]),...z.slice(2).map(k=>g(k,k))],'ที่ถูกคือ '+g(z[0],z[0])+'\n'+g(z[1],z[1]))}
+  if(t===5){if(!a)return q(VQ[0](c.n),c.m.slice(0,4),brief(own(0)));const m=c.n.toLowerCase().match(/[a-z]{4,}/g)||[],o=own(a).filter(x=>a>3||!m.some(w=>x.toLowerCase().includes(w)));return q(VQ[a](c.n),[brief(o.length?o:own(a)),...z.map(k=>typeof k==='string'?k:brief(row(k,a)))],typeof z[0]==='string'?'':'ข้ออื่นเป็นของ '+z.map(k=>D[k].n).join(', '))}
+  return q(`ข้อใดผิดเกี่ยวกับ ${c.n}`,[VN[a]+': '+(a?a>1?c.m[5].slice(2):c.m[4]:c.m[z[0]]),...[0,1,2,3].filter(k=>k!==a).map((k,n)=>VN[k]+': '+(k?own(VS[k])[z[n+1]]:c.m[0]))],
+    'ที่ถูกคือ '+VN[a]+': '+(a?brief(own(VS[a])):c.m[0])+(a>2?'\nห้ามหรือระวัง: '+brief(own(3)):''))}
 /* D รายการยาตามลำดับในไฟล์ N การ์ดวิชาหลักตามลำดับในไฟล์ (ข้อเท็จจริงใบละ 3 เรียงตามนี้) */
 function setV(o,D,N){const x=s=>s.split(';').map(p=>{const [t,...l]=p.split(' ');return [t,l.map(e=>[e.slice(0,2),+e.slice(2)])]}),F=o.f;
-  const put=(c,k)=>{const R=o.v[c.i];if(!R)return;c.vs=R.map((r,n)=>{const v={i:c.i+'_'+(n+1),b:c.i,bn:c.n,v:n+1,vt:k<0?VT[n]:c.n,s:c.s,c:c.c,t:c.t,k:c.k,f:c.f,n:k<0?c.n:F[k+n][0],d:k<0?'':F[k+n][1],a:{n:r[0],w:r[1],c:r[2],x:x(r[3]),k:r[4],h:r[5]}};
+  const put=(c,k,m)=>{const R=o.v[c.i];if(!R)return;c.vs=R.map((r,n)=>{const v={i:c.i+'_'+(n+1),b:c.i,bn:c.n,v:n+1,vt:k<0?VT[n]:c.n,s:c.s,c:c.c,t:c.t,k:c.k,f:c.f,m,x:k+n,n:k<0?c.n:F[k+n][0],d:k<0?'':F[k+n][1],a:{n:r[0],w:r[1],c:r[2],x:x(r[3]),k:r[4],h:r[5]}};
     Object.defineProperty(v,'q',{configurable:true,get(){const q=r[6].map(z=>vq(z,v,F,D));Object.defineProperty(v,'q',{value:q});return q}});CARDS[v.i]=v;r[6].forEach(z=>BYQ[z[1]]=v.i);return v.i})};
-  D.forEach(c=>put(c,-1));N.forEach((c,n)=>put(c,n*3))}
+  D.forEach((c,n)=>put(c,-1,o.m[n]));N.forEach((c,n)=>put(c,n*3))}
 /* เลือกคำถาม: ข้อที่ค้าง > ข้อที่ยังไม่เคยถูก > ข้อเก่า */
 function ask(c,used){const ok=okq(c),q=mix(c.q);const f=a=>a.filter(x=>!used.has(x[0]));
   return (f(q.filter(x=>S.miss[x[0]]))[0]||f(q.filter(x=>!ok.includes(x[0])))[0]||f(q)[0]||q[0])[0]}
@@ -324,10 +330,10 @@ function kinBox(c,has){const nm=l=>{const n=[...new Set(l.filter(i=>i!==rt(c)).m
   return ds(fits,'เก่งกับโรค','g')+ds(harms,'ไม่เหมาะกับโรค','w')+sec(`เสริมกับ (${bfT(PB)})`,o.g,'g')+sec(`ต้าน (${bfT(NB)})`,o.e,'e')+sec('ตีกัน ทำให้ใบนี้ของทีมเราอ่อนลง',o.w,'w')+sec('อ่อนลงเมื่อเจอ',o.v,'w')+`<div class="rl"><b>สาย</b><p>${c.t.map(t=>`${esc(TH[t].n)} ${bfT(TH[t].b)}`).join('<br>')}</p></div>`}
 function detail(c,back){
   const ok=okq(c),ch=CHM[c.c],has=own(c),M=CARDS[rt(c)],fm=fam(M);
-  sheet.innerHTML=`<div class="ask det" role="dialog" aria-modal="true" aria-label="${esc(c.n)}"><div class="hd">${card(c,{cls:has?'':'lock'})}<div><h2>${esc(c.n)}</h2><p>${c.b?c.s==='drug'?`Variant ${c.v} ${esc(c.vt)}`:`Variant ${c.v} ของ ${esc(c.bn)}`:esc(c.k||'')}</p><p style="color:var(--soft)">${esc(SUB[c.s].n)} บท ${esc(ch.n)} ${esc(ch.t)}</p></div></div>
+  sheet.innerHTML=`<div class="ask det" role="dialog" aria-modal="true" aria-label="${esc(c.n)}"><div class="hd">${card(c,{cls:has?'':'lock'})}<div><h2>${esc(c.n)}</h2><p>${c.b?c.s==='drug'?`Variant ${c.v} ${esc(c.vt)}`:`Variant ${c.v} ของ ${esc(c.bn)}`:has||!c.k?esc(c.k||''):'ตอบถูก 1 ข้อแล้วจะบอกกลุ่มยา'}</p><p style="color:var(--soft)">${esc(SUB[c.s].n)} บท ${esc(ch.n)} ${esc(ch.t)}</p></div></div>
   ${fm.length>1?`<div class="seg vsg" role="group" aria-label="แบบของการ์ดนี้">${fm.map(x=>`<button data-v="${x.i}" aria-pressed="${x===c}">${x.b?'Variant '+x.v:'ใบหลัก'}<small>${esc(x.b?x.s==='drug'?x.vt:x.n:own(x)?'สะสมแล้ว':'ยังไม่มี')}</small></button>`).join('')}</div>`:''}
   ${art(c)?`<div class="gfig ${gold(c)?'':'lk'}"><img src="${gsrc(c)}" data-g="${c.i}" alt=""><p>${gold(c)?`<b>การ์ดทอง</b>ตอบถูกครบทุกข้อของใบนี้แล้ว`:`<b>การ์ดเงิน</b>ตอบถูกอีก ${gleft(c)} ข้อ ใบนี้จะเปลี่ยนเป็นการ์ดทอง`}</p></div>`:''}
-  <p class="kd">${KIND(c)} ใช้ ${c.a.c} ATP${c.a.k?` โจมตี ${stat(c).k} เลือด ${stat(c).h}`:''}</p>${abBox(c)}${c.d?`<div class="vf"><b>${esc(c.a.w)}</b><p>${has?`${esc(c.n)}: ${esc(c.d)}`:'ตอบคำถามของใบนี้ถูก 1 ข้อ แล้วจะบอกว่าทำไมใบนี้ทำแบบนี้'}</p></div>`:''}${kinBox(c,has)}
+  <p class="kd">${KIND(c)} ใช้ ${c.a.c} ATP${c.a.k?` โจมตี ${stat(c).k} เลือด ${stat(c).h}`:''}</p>${abBox(c,has)}${c.d?`<div class="vf"><b>${esc(c.a.w)}</b><p>${has?`${esc(c.n)}: ${esc(c.d)}`:'ตอบคำถามของใบนี้ถูก 1 ข้อ แล้วจะบอกว่าทำไมใบนี้ทำแบบนี้'}</p></div>`:''}${kinBox(c,has)}
   ${c.f?(has?`<dl>${c.f.map(([a,b])=>`<dt>${esc(a)}</dt><dd>${b.map(esc).join('<br>')}</dd>`).join('')}<dt>รูปร่างมาจาก</dt><dd>${ART.why(ART_D[rt(c)]).map(([a,b])=>`${esc(a)}: ${esc(b)}`).join('<br>')}</dd></dl>`:'<p>ตอบคำถามของยาตัวนี้ถูก 1 ข้อ แล้วข้อมูลยาจะเปิด</p>'):''}
   <h3>ความรู้ที่ปลดล็อกแล้ว ${ok.length} จาก ${c.q.length}</h3>${c.q.filter(q=>ok.includes(q[0])).map(q=>`<div class="fact">${esc(q[2])}<b>${esc(q[3][0])}</b>${br(q[4])}</div>`).join('')}${ok.length<c.q.length?`<div class="fact x">อีก ${c.q.length-ok.length} ข้อรอให้ตอบ</div>`:''}
   <div class="row"><button class="btn hot" id="tr">ฝึกการ์ดนี้</button>${c.s==='drug'&&(has||art(c))?`<button class="btn pap" id="hr">${hero()===M?'เป็นโปรไฟล์อยู่':'ตั้งเป็นโปรไฟล์'}</button>`:''}<button class="btn" id="cl">ปิด</button></div></div>`;
@@ -975,7 +981,7 @@ async function win(){wonB();shat();quake();$('fi').style.visibility='hidden';con
 const knowT=f=>f.g?`<section class="tell kw"><h2>เรื่องที่ต้องรู้: ${esc(f.n)}</h2><ul>${f.g.map(x=>`<li>${esc(x)}</li>`).join('')}</ul><p>ร่างโกรธคือ ${esc(f.rn)}</p></section>`:'';
 function lcAns(f,l){l=(l||[]).map(i=>CARDS[i]).filter(Boolean);if(!f.y)return'';if(!l.length)return knowT(f);const w=c=>harms(c,f)?2:c.s==='drug'?0:1,W=['ตรงโรค','ความรู้ของที่นี่','ไม่ควรใช้'];
   return `<section class="tell"><h2>เฉลยการ์ดของด่าน${esc(f.n)}</h2>${l.slice().sort((a,b)=>w(a)-w(b)).map(c=>`<div class="w${w(c)}"><i>${W[w(c)]}</i><b>${esc(c.n)}</b><span>${w(c)===2?esc((f.w||{})[rt(c)]||''):w(c)?c.n===CHM[c.c].t?'':esc(CHM[c.c].t):c.k||''}</span></div>`).join('')}</section>${knowT(f)}`}
-function reward(){show(`<div class="page" data-p="rw"><div class="in mid"><h1>ผ่านด่าน ${RUN.st}</h1>${lcAns(RUN.foes[RUN.st-1],RUN.loc)}<p>ฟื้นเลือด 15 แล้วเลือกการ์ด 1 ใบไว้ใช้ในด่านต่อไป</p><div class="pick">${RUN.pick.map(i=>{const c=CARDS[i];return `<button class="opt" data-i="${i}">${card(c)}<span class="ot"><em>${KIND(c)} ${esc(SUB[c.s].n)}</em>${abBox(c)}</span></button>`}).join('')}</div><p>ด่านต่อไป: ${RUN.foes[RUN.st].n}<br>${WD&&WD.has(RUN.foes[RUN.st].k)?`รออยู่ที่${WD.ORG[RUN.foes[RUN.st].k].n}<br>`:''}${RUN.foes[RUN.st].d}</p></div></div>`);
+function reward(){show(`<div class="page" data-p="rw"><div class="in mid"><h1>ผ่านด่าน ${RUN.st}</h1>${lcAns(RUN.foes[RUN.st-1],RUN.loc)}<p>ฟื้นเลือด 15 แล้วเลือกการ์ด 1 ใบไว้ใช้ในด่านต่อไป</p><div class="pick">${RUN.pick.map(i=>{const c=CARDS[i];return `<button class="opt" data-i="${i}">${card(c)}<span class="ot"><em>${KIND(c)} ${esc(SUB[c.s].n)}</em>${abBox(c,own(c))}</span></button>`}).join('')}</div><p>ด่านต่อไป: ${RUN.foes[RUN.st].n}<br>${WD&&WD.has(RUN.foes[RUN.st].k)?`รออยู่ที่${WD.ORG[RUN.foes[RUN.st].k].n}<br>`:''}${RUN.foes[RUN.st].d}</p></div></div>`);
   app.querySelectorAll('[data-i]').forEach(b=>b.onclick=()=>{const i=b.dataset.i;RUN.got.push(i);if(!(i in S.ok))S.ok[i]='';save();RUN.pick=null;newFight();battle()})}
 /* เลือดหมดครั้งแรกของรอบ: ได้โจทย์ชี้ชะตา 1 ข้อจากข้อที่พลาดในรอบนี้ ตอบถูกแล้วสู้ต่อ · nt 1 คือเริ่มเทิร์นใหม่ให้ */
 async function lose(nt){const R=RUN,gone=()=>RUN!==R||!$('hand');saveRun();const end=R.lc||R.pv;if(end&&$('mt')){vx('ko','mt',[90,160,255]);sfx('shat');if(R.duel)vx('cheer','fs')}await wait(end?1500:700);if(RUN!==R)return;if(end)return finish(false);if(gone())return;

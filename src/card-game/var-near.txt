@@ -1,0 +1,1126 @@
+# ตัวลวงใกล้เคียงของข้อเท็จจริงทุกข้อใน var-fact.txt  รหัสร่าง|ช่วงที่ถูกแทน (ว่าง = ทั้งประโยค)|ลวง|ลวง|ลวง   ข้อที่ไม่มีในนี้ใช้ var-swap.txt
+a01xvjf_1|หน้าที่การทำงาน (function)|โครงสร้างและรูปร่าง (structure)|การเปลี่ยนแปลงเมื่อเป็นโรค (pathology)|พัฒนาการตั้งแต่ตัวอ่อน (embryology)
+a01xvjf_2|เนื้อเยื่อ|อวัยวะทั้งชิ้น|organelle|ระบบร่างกาย
+a01xvjf_3|surface, regional, systemic|cytology, histology|surface, cytology, systemic|regional, histology, systemic
+a01i1r4_3|ก่อนช่องอื่น|หลัง IF|หลัง ICF|พร้อมกับ ICF
+a01h6yy_1||รับคำสั่งทาง efferent pathway แล้วปรับค่าตัวแปร|เทียบค่าของตัวแปรกับ set point แล้วสั่งการ|วัดค่าของตัวแปร แล้วส่งสัญญาณทาง efferent pathway
+a01h6yy_2|body temperature, BP, น้ำ, glucose|แสง, เสียง, กลิ่น, อุณหภูมิห้อง|แสง, แรงกดที่ผิว, BP, glucose|เชื้อโรค, อุณหภูมิห้อง, น้ำ, กลิ่น
+a01h6yy_3|reset ได้ตามภาวะและช่วงวัน|คงที่ตลอดชีวิต เปลี่ยนไม่ได้|เปลี่ยนได้เฉพาะเมื่อเป็นโรค|เท่ากับค่าที่ sensor วัดได้เสมอ
+a01ao8g_1|เทียบค่ากับ set point → error signal|วัดค่าตัวแปร → ส่ง afferent|ดึงค่าตัวแปรกลับ → ปรับ set point|รับ efferent → หลั่ง hormone
+a01ao8g_2||sensor → control center = efferent, control center → effector = afferent|sensor → effector = afferent, effector → control center = efferent|control center → sensor = afferent, sensor → effector = efferent
+a01ao8g_3||nervous: ช้าแต่นาน ผ่าน neurotransmitter, endocrine: เร็ว ผ่าน hormone|nervous: เร็ว ผ่าน hormone, endocrine: ช้าแต่นาน ผ่าน neurotransmitter|nervous: เร็วและนาน ผ่าน neurotransmitter, endocrine: เร็วแต่สั้น ผ่าน hormone
+a01zwtr_1|ดึงค่ากลับเข้าหา set point|วัดค่าแล้วส่งทาง afferent|เทียบค่ากับ set point|ตั้ง set point ใหม่ทุกครั้ง
+a01zwtr_2|ผนังหลอดเลือด จับว่า BP|hypothalamus จับว่า osmolarity|carotid body จับว่า PCO₂|ผิวหนัง จับว่าอุณหภูมิ
+a01zwtr_3|BP สูง ทำให้ BP กลับลงมา|BP ต่ำ ทำให้ BP กลับขึ้นไป|BP ต่ำ ทำให้ BP ยิ่งลดลง|PCO₂ สูง ทำให้ PCO₂ กลับลงมา
+a01qp7r_1|ยิ่งยืดยิ่งหลั่งเพิ่มจนคลอด|ยิ่งยืดยิ่งหลั่งน้อยลงจนคลอด|ยืดแล้วหยุดหลั่งทันที|ไม่ยืดจึงหลั่งเพิ่ม
+a01qp7r_2|Thromboxane A₂|prostacyclin|oxytocin|nitric oxide
+a01qp7r_3|cervix เริ่มวงจรตอนคลอด|ผนังหลอดเลือด เริ่มวงจรคุม BP|ผิวหนัง เริ่มวงจรคุมอุณหภูมิ|aortic body เริ่มวงจรคุม PO₂
+a027nh9_1|cytosol + organelles|cytosol + nucleus|organelles + cell membrane|nucleus + organelles
+a027nh9_2|mitochondria, ER, Golgi, lysosome, peroxisome|mitochondria, ER, Golgi, ribosome, centriole|ribosome, proteasome, centriole, cytoskeleton|ER, Golgi, nucleolus, ribosome, lysosome
+a027nh9_3|cell membrane, nucleus, cytoplasm|cell wall, nucleus, cytosol|cell membrane, nucleolus, ribosome|cell wall, chloroplast, cytoplasm
+a02ldqp_1|polar head หันหาน้ำ, lipid tail หันเข้าหากัน|lipid tail หันหาน้ำ, polar head หันเข้าหากัน|polar head และ lipid tail หันหาน้ำทั้งคู่|เรียงเป็นชั้นเดียว lipid tail หันออกนอก cell
+a02ldqp_2|แข็งขึ้น (stiffening)|เหลวขึ้นทุกอุณหภูมิ|มีประจุลบมากขึ้น|มีรูให้น้ำผ่านมากขึ้น
+a02ldqp_3|cell-to-cell recognition, adhesion|ทำให้ membrane แข็งขึ้น|พา ion ข้าม membrane|สร้าง ATP ให้ membrane
+a023psi_1|identity marker บน membrane ให้ cell จดจำกัน|enzyme บน membrane ให้ cell ย่อยอาหาร|transporter บน membrane ให้ glucose ผ่าน|channel บน membrane ให้ ion ผ่าน
+a023psi_2|เกาะผิวด้านในหรือนอก|ฝังทะลุตลอดความหนา|ฝังเฉพาะกลางชั้น lipid tail|ลอยอิสระอยู่ใน cytosol
+a023psi_3|lactase, adenylyl cyclase|GLUT1, aquaporin|MHC, glycolipid|actin, tubulin
+a02mw6q_1|RNA และ protein ผ่านเข้าออก|DNA ผ่านออกไป cytoplasm|เฉพาะ ion และน้ำผ่าน|ribosome ทั้ง 80S ผ่านเข้าออก
+a02mw6q_2|rRNA → ribosome|mRNA → protein|tRNA → amino acid|DNA → chromosome
+a02mw6q_3||2 ชั้น, inner ต่อ rough ER, มี nucleopore|ชั้นเดียว ต่อ smooth ER, มี nucleopore|2 ชั้น, outer ต่อ Golgi, ไม่มีรู
+a02pcyv_1|หลายตัวสร้าง protein เดียวกัน|ตัวเดียวสร้างหลาย protein|หลายตัวรวมเป็น 80S เดียว|หลายตัวบน mRNA คนละเส้น
+a02pcyv_2|signal sequence + SRP นำ ribosome ไป rough ER|ubiquitin นำ ribosome ไป proteasome|clathrin นำ ribosome ไป Golgi|kinesin นำ ribosome ไป smooth ER
+a02pcyv_3|70S = 50S + 30S|80S = 60S + 40S|70S = 40S + 30S|80S = 50S + 30S
+a02shyn_1|ต่อเนื่อง ไม่ต้องรอสัญญาณ|เมื่อ Ca²⁺ ใน cell เพิ่มเท่านั้น|เป็นช่วงตามสัญญาณ hormone|เฉพาะเมื่อ AP มาถึง
+a02shyn_2|เก็บใน vesicle รอสัญญาณ hormone หรือประสาท|หลั่งต่อเนื่อง ไม่ต้องรอสัญญาณ|แพร่ผ่าน membrane ทันทีที่สร้างเสร็จ|ส่งไป lysosome เพื่อย่อยก่อนหลั่ง
+a02shyn_3||trans รับของจาก ER, cis ส่ง vesicle ออก|cis รับของจาก nucleus, trans ส่งกลับ ER|cis ส่งของไป lysosome, trans รับของจาก ER
+a02jyjs_1|H₂O₂ เป็นน้ำกับ O₂ ใน peroxisome|O₂⁻ เป็น H₂O₂ ใน mitochondria|H₂O₂ เป็นน้ำ โดยใช้ glutathione|O₂ เป็น H₂O₂ ใน lysosome
+a02jyjs_2|ที่ peroxisome ช่วยย่อย|ที่ lysosome ช่วยย่อย|ที่ smooth ER สร้างขึ้น|ที่ mitochondria ย่อยเองตั้งแต่ต้น
+a02jyjs_3|peroxisome|lysosome|melanosome|centriole
+a02w079_1||keratin (III), vimentin/desmin (I–II), neurofilament (V), lamin (IV), nestin (VI)|actin (I–II), tubulin (III), neurofilament (IV), lamin (V)|keratin (I–II), vimentin/desmin (IV), neurofilament (III), lamin (VI), nestin (V)
+a02w079_2|kinesin, dynein และ myosin|actin, tubulin และ keratin|clathrin, dynamin และ SNARE|vimentin, desmin และ lamin
+a02d6ib_1|13 protofilament → ท่อกลวง|9 protofilament → ท่อกลวง|13 protofilament → เส้นตัน|2 protofilament → เกลียวคู่
+a02d6ib_2|kinetochore, astral microtubules|actin, myosin filament|keratin, desmin filament|lamin, nuclear pore
+a02d6ib_3|(−) → (+), anterograde|(+) → (−), retrograde|(−) → (+), retrograde|(+) → (−), anterograde
+a02ey9r_1|กั้นไม่ให้ protein ไหล|ให้ ion ผ่านระหว่าง cell|ยึด cell ติด basement membrane|ยึด cell ด้วย keratin ให้ทนแรงดึง
+a02ey9r_2|lipid flip, rotate, flow|lipid อยู่นิ่งกับที่|protein อยู่นิ่ง lipid ไม่หมุน|lipid หมุนได้แต่ไหลไม่ได้
+a02ey9r_3|สร้าง ATP|ย่อย H₂O₂|สร้าง steroid จาก cholesterol|เก็บ Ca²⁺ ให้กล้ามเนื้อ
+a03fa2w_1|แปรผกผันกับความหนา membrane|แปรผันตรงกับความหนา membrane|แปรผกผันกับพื้นที่ผิว|แปรผกผันกับความต่างความเข้มข้น
+a03fa2w_2|แปรผกผันกับ flux|แปรผันตรงกับ flux|แปรผันตรงกับค่า D|แปรผกผันกับ ΔC
+a03fa2w_3|ไม่มีประจุ ละลายไขมัน แพร่ผ่าน membrane ได้เอง|มีประจุ ละลายน้ำ แพร่ผ่าน membrane ได้เอง|ไม่มีประจุ ละลายไขมัน ต้องใช้ carrier เสมอ|มีประจุ ละลายไขมัน ต้องใช้ ATP
+a03ltzm_1|2 mOsm/L|1 mOsm/L|0.5 mOsm/L|3 mOsm/L
+a03ltzm_2|น้ำผ่านได้แต่ solute ผ่านไม่ได้|solute ผ่านได้แต่น้ำผ่านไม่ได้|น้ำและ solute ผ่านได้เท่ากัน|น้ำผ่านได้เฉพาะเมื่อมี ATP
+a03ltzm_3|isoosmotic แต่ hypotonic → cell บวม|isoosmotic และ isotonic → cell ไม่เปลี่ยน|hyperosmotic และ hypertonic → cell เหี่ยว|isoosmotic แต่ hypertonic → cell เหี่ยว
+a036s2m_1|น้ำเข้า cell ทำให้ cell บวม|น้ำออกจาก cell ทำให้ cell เหี่ยว|น้ำเข้าเท่ากับออก cell ขนาดเดิม|solute เข้า cell ทำให้ cell เหี่ยว
+a036s2m_2|ผ่านไม่ได้|ผ่านได้|ละลายไขมัน|มีประจุบวก
+a036s2m_3|isotonic, cell ไม่เปลี่ยน|hypotonic, cell บวม|hypertonic, cell เหี่ยว|hypotonic, cell แตก
+a03xw3m_1|AQP1 (water channel) เปิดตลอด|GLUT4 (glucose) เปิดเมื่อมี insulin|voltage-gated Na⁺ เปิดเมื่อ depolarize|CFTR (Cl⁻) เปิดเมื่อมี cAMP
+a03xw3m_2|จับ substrate แล้วเปลี่ยนรูปร่าง|เปิดเป็นรูตลอดเวลา แล้ว|ห่อ substrate ด้วย vesicle แล้ว|ละลาย substrate ในชั้นไขมัน แล้ว
+a03xw3m_3|Na⁺-glucose, Na⁺-K⁺-2Cl⁻|Na⁺-H⁺, Cl⁻-HCO₃⁻|Na⁺-Ca²⁺, Na⁺-H⁺|GLUT1, GLUT4
+a03liyy_2|3 Na⁺ ออก, 2 K⁺ เข้า|2 Na⁺ ออก, 3 K⁺ เข้า|3 Na⁺ เข้า, 2 K⁺ ออก|1 Na⁺ ออก, 1 K⁺ เข้า
+a03liyy_3||primary = ใช้ Na⁺ gradient (SGLT1 glucose เข้า), secondary = ATP ตรง (Na⁺ ออก basolateral)|primary = ATP ตรง (SGLT1 glucose เข้า), secondary = ใช้ Na⁺ gradient (Na⁺ ออก basolateral)|primary = ตาม gradient (GLUT2), secondary = ใช้ ATP ตรง (Na⁺/K⁺ ATPase)
+a03tcyp_2|ยิ่งต่ำ affinity ยิ่งสูง|ยิ่งสูง affinity ยิ่งสูง|ยิ่งต่ำ Vmax ยิ่งสูง|ยิ่งสูง จำนวน transporter ยิ่งมาก
+a03tcyp_3|จำนวน transporter|affinity ของ transporter|ค่า Km ของ substrate|ความหนาของ membrane
+a03crv6_1|site เดียวกัน, Km ↑, Vmax เท่าเดิม|คนละ site, Km เท่าเดิม, Vmax ↓|site เดียวกัน, Km ↓, Vmax เท่าเดิม|จับ ES เท่านั้น, Km ↓, Vmax ↓
+a03crv6_3|Vmax ลด, Km เท่าเดิม|Vmax เท่าเดิม, Km เพิ่ม|Vmax ลด, Km ลด|Vmax เพิ่ม, Km เท่าเดิม
+a03nrqo_1|β cell, liver, intestine, kidney, high Km|กล้ามเนื้อ, ไขมัน, ตอบสนองต่อ insulin|neuron, placenta, low Km|RBC, BBB, low Km
+a03nrqo_2|SNAPs & SNAREs|clathrin & dynamin|kinesin & dynein|actin & myosin
+a03nrqo_3||simple = saturation, specificity, facilitated = เส้นตรง ไม่ specific|simple = ใช้ ATP, facilitated = ใช้ Na⁺ gradient|simple = เส้นตรง ต้องใช้ carrier, facilitated = เส้นตรง ไม่มีจุดอิ่มตัว
+a0425ut_1|กระแสเลือดถึง cell ที่อยู่ไกล|ของเหลวรอบ cell ถึง cell ข้างเคียง|synaptic cleft ถึง neuron ตัวถัดไป|ผิว cell แล้วออกฤทธิ์กับ cell เดิม
+a0425ut_2|cell ข้างเคียง|cell เดิมที่หลั่ง|cell ไกลผ่านกระแสเลือด|neuron ผ่าน synapse
+a0425ut_3|connexon ให้ ion และ solute เล็กผ่าน|claudin กั้นไม่ให้ ion ผ่าน|cadherin ยึด cell ให้ติดกัน|SNARE พา vesicle หลอมกับ membrane
+a04aa3q_1|ละลายไขมัน ออกฤทธิ์ช้าผ่าน gene transcription|ละลายน้ำ ออกฤทธิ์ช้าผ่าน gene transcription|ละลายไขมัน ออกฤทธิ์ทันทีผ่าน ion channel|ละลายน้ำ ออกฤทธิ์เร็วผ่าน G protein
+a04aa3q_2|ละลายน้ำ ซึ่งผ่าน membrane ไม่ได้|ละลายไขมัน ซึ่งผ่าน membrane ได้|ละลายน้ำ ซึ่งผ่าน membrane ได้เอง|ละลายไขมัน ซึ่งต้องเข้า nucleus
+a04aa3q_3|นอก cell ที่มาจับ receptor|ใน cell ที่ G protein สร้างขึ้น|ใน nucleus ที่จับกับ DNA|ใน cytosol เช่น cAMP
+a04xomq_1|Cl⁻ channel ที่มี benzodiazepine|K⁺ channel ที่มี benzodiazepine|Cl⁻ channel ที่มี strychnine|GPCR ที่มี baclofen
+a04xomq_2|glycine, ให้ Ca²⁺ และ Na⁺ ผ่าน|GABA, ให้ Cl⁻ ผ่าน|serotonin, ให้ K⁺ ผ่าน|glycine, ให้ Cl⁻ และ K⁺ ผ่าน
+a04xomq_3|channel เปิดทันที, เร็วที่สุด|G protein ทำงาน, ใช้เวลาเป็นวินาที|gene transcription, ใช้เวลาเป็นชั่วโมง|tyrosine kinase ทำงาน, ใช้เวลาเป็นนาที
+a04l9oj_1||ligand จับ → GTP ออก GDP เข้า → Gα-GDP แยกจาก βγ → กระตุ้น effector|ligand จับ → ATP สลาย → Gα รวมกับ βγ → กระตุ้น effector|ligand จับ → GDP ออก GTP เข้า → Gα รวมกับ βγ → GTPase เปิดสัญญาณ
+a04l9oj_2|sequestration, down-regulation, inactivation|dimerization, autophosphorylation, docking|up-regulation, GTP loading, activation|cleavage, secretion, recycling
+a04l9oj_3|GTP เป็น GDP ทำให้ G protein หยุดทำงาน|GDP เป็น GTP ทำให้ G protein เริ่มทำงาน|cAMP เป็น AMP ทำให้ PKA หยุดทำงาน|ATP เป็น cAMP ทำให้ PKA เริ่มทำงาน
+a04jmzm_3|PLC ได้ IP₃ กับ DAG|adenylyl cyclase ได้ cAMP|guanylyl cyclase ได้ cGMP|PLA₂ ได้ arachidonic acid
+a04zcsa_1|ATP เป็น cAMP|GTP เป็น cGMP|cAMP เป็น AMP|PIP₂ เป็น IP₃
+a04zcsa_3|CREB → transcription|STAT → transcription|MLCK → หดตัว|Ras → MAP kinase
+a04mxfz_1||ใน cell ราว 10⁻³ M ส่วนนอก cell และใน ER ต่ำกว่า 10⁻⁷ M|ใน cell และใน ER ต่ำกว่า 10⁻⁷ M ส่วนนอก cell ราว 10⁻³ M|ใน cell นอก cell และใน ER ราว 10⁻³ M เท่ากัน
+a04mxfz_2|skeletal muscle|smooth muscle|หลอดเลือดขนาดเล็ก|ciliary
+a04mxfz_3|MLCK → smooth muscle|troponin → skeletal muscle|PKC → DAG|RyR → cardiac muscle
+a046ld4_1|Grb2 + SOS → Ras-GTP → MAP kinase|Gαs → cAMP → PKA|JAK → STAT → nucleus|IP₃ → Ca²⁺ → calmodulin
+a046ld4_2|receptor tyrosine kinase (RTK)|GPCR ชนิด Gαs|JAK-STAT receptor|nuclear receptor
+a046ld4_3|RTK, JAK-STAT, guanylyl cyclase|nicotinic, GABA-A, NMDA|muscarinic, β₁, α₁|VDR, THR, RAR
+a0432pm_1|NO → cGMP → vasodilation|ANP → cAMP → vasodilation|NO → cAMP → vasoconstriction|ACh → IP₃ → vasoconstriction
+a0432pm_2|cGMP กระตุ้น ทำให้กล้ามเนื้อเรียบคลาย|cAMP กระตุ้น ทำให้กล้ามเนื้อเรียบหด|DAG กระตุ้น ทำให้กล้ามเนื้อเรียบหด|cGMP ยับยั้ง ทำให้กล้ามเนื้อเรียบหด
+a0432pm_3|ANP, BNP → cGMP|ADH, oxytocin → cGMP|ANP, BNP → cAMP|aldosterone, cortisol → IP₃
+a04b3vz_1|VDR, THR, RAR, PPAR|GR, MR, AR, ER|EGFR, IR, IGF-1R|M1, M3, α₁
+a04b3vz_2|hsp90|RXR|DNA|calmodulin
+a04b3vz_3|DNA เฉพาะ|mRNA ที่ ribosome|G protein ที่ membrane|tRNA ใน cytosol
+a04yqt0_1||PLC ตัด PIP₂ → IP₃ (เปิด Na⁺ ที่ membrane) + DAG (→ PKA)|PLC ตัด PIP₂ → DAG (เปิด Ca²⁺ ที่ ER) + IP₃ (+ Ca²⁺ → PKC)|PLA₂ ตัด PIP₂ → IP₃ (เปิด Ca²⁺ ที่ ER) + cAMP (→ PKA)
+a04yqt0_2|Ca²⁺ channel ที่ ER|K⁺ channel ที่ membrane|Cl⁻ channel ที่ membrane|Ca²⁺ pump ที่ ER
+a04yqt0_3||agonist = จับแต่ไม่เกิดผล, antagonist = จับและเกิดผล|agonist = จับและเกิดผล, antagonist = จับแล้วเกิดผลตรงข้ามเสมอ|agonist = จับคนละ site, antagonist = ไม่จับ receptor
+a05gnmd_1||Eₓ = −(61.5·z), log([X]ₒᵤₜ/[X]ᵢₙ)|Eₓ = +(61.5/z), log([X]ᵢₙ/[X]ₒᵤₜ)|Eₓ = −(61.5/z), log([X]ₒᵤₜ/[X]ᵢₙ)
+a05gnmd_2|net flux = 0|net flux สูงสุด|permeability = 0|driving force สูงสุด
+a05gnmd_3||Eₘ บวกกับ E ของ ion ยิ่งรวมมาก ion ยิ่งไหลแรง|Eₘ ลบด้วย E ของ ion ยิ่งต่างมาก ion ยิ่งหยุดนิ่ง|Eₘ คูณ permeability ยิ่งต่ำ ion ยิ่งไหลแรง
+a05c3m6_3|permeability สูงสุด|permeability ต่ำสุด|ความเข้มข้นนอก cell สูงสุด|ขนาดเล็กที่สุด
+a05yubl_1||[K⁺]₁[Cl⁻]₂ = [K⁺]₂[Cl⁻]₁, electroneutrality|[K⁺]₁ + [Cl⁻]₁ = [K⁺]₂ + [Cl⁻]₂, electroneutrality|[K⁺]₁ = [K⁺]₂, [Cl⁻]₁ = [Cl⁻]₂
+a05yubl_3||เคลื่อนทีหลังตาม K⁺ ที่ไปก่อน|เคลื่อนก่อนสวน concentration gradient โดยใช้ ATP|ไม่เคลื่อนเลย มีแต่ K⁺ ที่ข้ามฝั่ง
+a06tz44_2|แล้วเกิด AP|โดยไม่เกิด AP|แล้วหดสั้นลง|แล้วคืนรูปเดิม
+a06tz44_3|−55 mV ถึงค่านี้แล้วเกิด AP|−70 mV ถึงค่านี้แล้วเกิด AP|−90 mV ถึงค่านี้แล้วเกิด AP|0 mV ถึงค่านี้แล้วเกิด AP
+a06hn3o_1|ตั้งแต่กระตุ้นจนเห็น AP|ที่กระตุ้นอย่างไรก็ไม่เกิด AP|สั้นสุดที่ใช้ 2 เท่าของ rheobase|ที่ศักย์ต่ำกว่า RMP
+a06hn3o_2|นอก cell ด้วยขั้ว 2 อัน เห็นคลื่นขึ้นและลง|ใน cell ด้วยขั้ว 1 อัน เห็นคลื่นขึ้นอย่างเดียว|นอก cell ด้วยขั้ว 1 อัน เห็นศักย์ −70 mV|ใน cell ด้วยขั้ว 2 อัน เห็น overshoot
+a06hn3o_3|ถึง threshold เกิด AP ขนาดเท่าเดิม|ยิ่งกระตุ้นแรง AP ยิ่งใหญ่|ต่ำกว่า threshold ก็เกิด AP ขนาดเล็ก|AP เล็กลงเรื่อย ๆ ตามระยะทาง
+a062mqe_1|ความแรงต่ำสุดที่เกิด AP|เวลาสั้นสุดที่เกิด AP|ความแรงสูงสุดที่ nerve ทนได้|ความแรง 2 เท่าของ threshold
+a062mqe_2|เวลาสั้นสุดที่ใช้ 2× rheobase|เวลานานสุดที่ใช้ 1× rheobase|ความแรงต่ำสุดที่เกิด AP|เวลาสั้นสุดที่ใช้ 10× rheobase
+a062mqe_3|ไม่เป็น all-or-none|เป็น all-or-none เหมือนเส้นเดี่ยว|ไม่มี threshold เลย|นำได้ทิศเดียวเท่านั้น
+a06jv7i_1|m gate ปิด, h gate เปิด|m gate เปิด, h gate ปิด|m gate เปิด, h gate เปิด|m gate ปิด, h gate ปิด
+a06jv7i_2||activation (m) gate เปิด, Na⁺ เข้าเพิ่ม|inactivation (h) gate เปิด, K⁺ channel ปิด → K⁺ ค้างใน cell|inactivation (h) gate ปิด, K⁺ channel (slow) เปิด → K⁺ เข้า
+a06jv7i_3|activation (m) gate ของ Na⁺ channel เปิด → Na⁺ เข้า|inactivation (h) gate ของ Na⁺ channel ปิด → K⁺ ออก|K⁺ channel (slow) เปิด → K⁺ เข้า|Cl⁻ channel เปิด → Cl⁻ เข้า
+a06xb10_1|latent addition → refractory → supernormal → subnormal|refractory → latent addition → subnormal → supernormal|latent addition → supernormal → refractory → subnormal|subnormal → refractory → supernormal → latent addition
+a06xb10_2|กระตุ้นแรงแค่ไหนก็ไม่เกิด AP|ต้องกระตุ้นแรงกว่าปกติจึงเกิด AP|กระตุ้นเบากว่าปกติก็เกิด AP|กระตุ้นซ้ำแล้ว AP ใหญ่ขึ้น
+a06xb10_3|Na⁺ channel inactivation|K⁺ channel ปิดสนิท|Ca²⁺ channel เปิดค้าง|Na⁺/K⁺ pump หยุดทำงาน
+a06hg6b_1|ลด capacitance เพิ่ม resistance|เพิ่ม capacitance ลด resistance|ลด capacitance ลด resistance|เพิ่ม capacitance เพิ่ม resistance
+a06hg6b_2|ทำให้บริเวณข้างเคียงถึง threshold|ทำให้บริเวณเดิมเกิด AP ซ้ำ|ทำให้บริเวณข้างเคียงเข้า refractory|ปล่อย neurotransmitter ระหว่างทาง
+a061vas_1|12–30 m/s, pain, cold|0.5–2 m/s, ไม่มี myelin|70–120 m/s, muscle spindle|30–70 m/s, touch, pressure
+a061vas_2|ไม่มี myelin, 0.5–2 m/s|มี myelin บาง, 12–30 m/s|มี myelin หนา, 70–120 m/s|ไม่มี myelin, 12–30 m/s
+a061vas_3|Aα (muscle spindle, golgi tendon organ)|Aβ (touch, pressure)|Aδ (pain, cold)|C (pain, temperature)
+a06r336_1||axon ส่วนต้นติด cell body เสื่อม, regeneration ได้ใน CNS|axon ส่วนปลายต่อรอยตัดเสื่อม, regeneration ได้ดีใน CNS|myelin เสื่อมแต่ axon ปกติ, regeneration ไม่ได้ทั้ง PNS และ CNS
+a06r336_2|Schwann cell, oligodendroglia|oligodendroglia, Schwann cell|astrocyte, microglia|Schwann cell, astrocyte
+a06r336_3||ขนจาก cell body ไปปลาย axon ด้วย kinesin|ขนจาก axon กลับ cell body ด้วย kinesin|ขนจาก cell body ไปปลาย axon ด้วย dynein
+a06gwua_1|นำเร็วไม่เท่ากัน → ถึงขั้วบันทึกไม่พร้อมกัน|นำเร็วเท่ากัน → ถึงขั้วบันทึกพร้อมกัน|มี threshold เท่ากัน → เกิด AP พร้อมกัน|นำคนละทิศ → คลื่นหักล้างกันหมด
+a06gwua_2||astrocyte (phagocytic), microglia (BBB), ependymal (myelin)|astrocyte (CSF), microglia (myelin), ependymal (BBB)|astrocyte (myelin), microglia (CSF), ependymal (phagocytic)
+a06gwua_3|จุดเกิด AP แรก|จุดหลั่ง neurotransmitter|จุดสร้าง protein ของ neuron|จุดรับสัญญาณจาก dendrite อื่น
+a07e1l2_1||cell เดียว → หลาย cell, หลาย cell → cell เดียว|หลาย cell → หลาย cell, cell เดียว → cell เดียว|EPSP รวมกันตามเวลา, EPSP รวมกันตามตำแหน่ง
+a07e1l2_2|synaptic cleft|myelin sheath|node of Ranvier|axon hillock
+a07e1l2_3|post-synaptic, NT = ACh|pre-synaptic, NT = ACh|post-synaptic, NT = NE|post-synaptic, NT = glutamate
+a07nl1v_2||peptide สร้างที่ terminal, non-peptide สร้างใน cell body ขนด้วย fast axonal transport|peptide สร้างใน cell body ขนด้วย slow axonal transport, non-peptide สร้างใน nucleus|peptide และ non-peptide สร้างที่ terminal เหมือนกัน
+a07nl1v_3|ยิ่งเข้ามาก NT ยิ่งหลั่งมาก|ยิ่งเข้ามาก NT ยิ่งหลั่งน้อย|ยิ่งออกมาก NT ยิ่งหลั่งมาก|เข้ามากหรือน้อย NT หลั่งเท่าเดิม
+a076n6e_2|EPSP จาก terminal เดิมมาถี่ ๆ|EPSP จากหลาย terminal พร้อมกัน|AP หลายลูกใน axon เดียวกัน|IPSP กับ EPSP จากคนละ terminal
+a076n6e_3|EPSP จากหลาย terminal พร้อมกัน|EPSP จาก terminal เดิมที่มาถี่ ๆ|AP จากหลาย axon ในมัดเดียวกัน|EPP จาก motor end plate เดียว
+a076bnw_1|ยับยั้ง ACh release|ยับยั้ง AChE|ปิด nicotinic receptor|กระตุ้นการหลั่ง ACh
+a076bnw_2|nicotinic receptor|ACh release|AChE|voltage-gated Na⁺ channel
+a076bnw_3|nicotinic (N1) → Na⁺ เข้า|nicotinic (N2) → Ca²⁺ ออก|muscarinic (M2) → K⁺ ออก|muscarinic (M3) → Ca²⁺ เข้า
+a07d0jt_1|nicotinic receptor → receptor ลด|voltage-gated Ca²⁺ channel → ACh หลั่งลด|AChE → ACh ค้างมาก|myelin → นำกระแสช้าลง
+a07d0jt_3|Na⁺ channel|K⁺ channel|Ca²⁺ channel|nicotinic receptor
+a077h1c_1|voltage-gated Na⁺ channel|ligand-gated channel|nicotinic receptor|K⁺ leak channel
+a077h1c_2||serotonin เปิด K⁺ channel → hyperpolarize → Ca²⁺ เข้าน้อย → NT มาก|GABA เปิด Cl⁻ channel → depolarize นาน → Ca²⁺ เข้ามาก → NT มาก|serotonin ปิด Ca²⁺ channel → depolarize สั้น → K⁺ ออกมาก → NT มาก
+a077h1c_3|IPSP ที่ post-synaptic neuron|EPSP ที่ post-synaptic neuron|AP ที่ pre-synaptic terminal|EPP ที่ motor end plate
+a08xt66_1||oligodendrocyte (PNS), Schwann (CNS)|astrocyte (CNS), Schwann (PNS)|oligodendrocyte (CNS), satellite cell (PNS)
+a08xt66_2|pseudo-unipolar (sensory), multipolar|pseudo-unipolar (motor), multipolar|unipolar (interneuron), astrocyte|microglia (sensory), multipolar
+a08xt66_3|rER ใน cell body|mitochondria ใน axon|vesicle ใน terminal|microtubule ใน dendrite
+a08x35h_1|ไม่มี blood vessel และ nerve|มี dural venous sinus|แนบผิวสมองทุกร่อง|มี nerve จาก CN V มากที่สุด
+a08x35h_2|นอกสุด หนา, dural venous sinus|ในสุด บาง แนบผิวสมอง|ชั้นกลาง ไม่มีหลอดเลือด|นอกสุด บาง, มี CSF อยู่ข้างใน
+a08x35h_3|dura → arachnoid → (subarachnoid space, CSF) → pia|pia → arachnoid → (subarachnoid space, CSF) → dura|arachnoid → dura → (subdural space, CSF) → pia|dura → (epidural space, CSF) → pia → arachnoid
+a08w3w2_1|frontal / parietal|parietal / occipital|frontal / temporal|temporal / occipital
+a08w3w2_2|somatosensory (3, 1, 2)|primary motor (4)|primary visual (17)|primary auditory (41, 42)
+a08w3w2_3||Broca (22) temporal = พูด; Wernicke (44, 45) frontal = เข้าใจภาษา|Broca (44, 45) frontal = เข้าใจภาษา; Wernicke (22) temporal = พูด|Broca (17) occipital = อ่าน; Wernicke (4) frontal = พูด
+a08ywgj_1|ส่งออก → thalamus|รับเข้า ← cortex โดยตรง|ส่งออก → spinal cord|สร้าง dopamine → striatum
+a08ywgj_2|caudate + putamen|putamen + globus pallidus|caudate + globus pallidus|thalamus + putamen
+a08ywgj_3|Parkinson's, Huntington's|Alzheimer's, ataxia|myasthenia gravis, Lambert-Eaton|multiple sclerosis, Guillain-Barré
+a08byb5_1|epithalamus, melatonin|hypothalamus, melatonin|epithalamus, serotonin เข้าเลือด|thalamus, oxytocin
+a08byb5_2|temperature, หิว-อิ่ม, กระหายน้ำ|ทรงตัว, ความแม่นยำ, จังหวะ|การหายใจ, อาเจียน, กลืน|การได้ยิน, ภาษา, ความจำ
+a08byb5_3|CN II|CN III|CN VIII|corticospinal tract
+a08vpwc_1||sleep-wake, หิว-อิ่ม, temperature|visual, auditory reflex (colliculi)|balance, motor coordination
+a08vpwc_2|medulla|pons|midbrain|spinal cord ระดับ C5
+a08vpwc_3||อยู่ใน pons, เชื่อม lateral → 3rd ventricle|อยู่ใน midbrain, เชื่อม lateral → 3rd ventricle|อยู่ใน medulla, เชื่อม 4th ventricle → central canal
+a08we0b_1|เคลื่อนไหวไม่ประสาน|อ่อนแรงครึ่งซีก|สั่นขณะพักและแข็งเกร็ง|ชาครึ่งซีก
+a08we0b_2|GABAergic ส่ง axon ไป deep nuclei|glutamatergic ส่ง axon ไป thalamus|cholinergic ส่ง axon ไป cortex|GABAergic ส่ง axon ไป spinal cord
+a08we0b_3||คุมการทรงตัวและการกลอกตา|วางแผนการเคลื่อนไหวร่วมกับ cortex|เริ่มการเคลื่อนไหวแทน motor cortex
+a080lw6_1||dorsal มี motor neuron, ventral รับ sensory, lateral = autonomic|dorsal = autonomic, ventral รับ sensory, lateral มี motor neuron|dorsal รับ sensory, ventral = autonomic, lateral มี motor neuron
+a080lw6_2||cervical C1–C4 (แขน), lumbosacral T12–L2 (ขา)|cervical C4–T1 (ขา), lumbosacral L2–S3 (แขน)|thoracic T1–T12 (แขน), lumbosacral L5–S5 (ขา)
+a080lw6_3|C8, T12, L5, S5, Co1|C7, T12, L5, S5, Co2|C7, T12, L6, S5, Co1|C8, T11, L5, S6, Co1
+a086noo_1|ผิวหนังที่ nerve แต่ละเส้นเลี้ยง|กล้ามเนื้อที่ nerve แต่ละเส้นเลี้ยง|ผิวหนังที่หลอดเลือดแต่ละเส้นเลี้ยง|อวัยวะภายในที่ nerve แต่ละเส้นเลี้ยง
+a086noo_2|CN V VII IX X|CN III IV VI XII|CN I II III XI|CN III VII IX XI
+a086noo_3|mixed nerve|sensory nerve ล้วน|motor nerve ล้วน|autonomic nerve ล้วน
+a0825am_1|ACh → cortex|dopamine → striatum|NE → cortex|serotonin → spinal cord
+a0825am_2||ภายใน hemisphere เดียว (corpus callosum), ข้าม 2 hemisphere|cortex ลง spinal cord (internal capsule), ข้าม 2 hemisphere|ข้าม 2 hemisphere (fornix), cortex ไป thalamus
+a0825am_3||midbrain V–VIII, pons III–IV, medulla IX–XII|midbrain I–II, pons III–VI, medulla VII–XII|midbrain III–IV, pons IX–XII, medulla V–VIII
+a09xgsc_1|3–5 นาที|30–60 นาที|3–5 วินาที|2–3 ชั่วโมง
+a09xgsc_2|15–17% ของ CO|2% ของ CO|30–35% ของ CO|50% ของ CO
+a09xgsc_3|ไม่ต้องใช้ insulin|ต้องใช้ insulin|โดยใช้ ATP โดยตรง|พร้อมกับ Na⁺
+a09lgea_1|vertebral 2 เส้นรวมกันที่ pons|ICA 2 เส้นรวมกันที่ midbrain|PCA 2 เส้นรวมกันที่ pons|vertebral 2 เส้นรวมกันที่ C6
+a09lgea_2|ACA กับ MCA|PCA กับ MCA|basilar กับ PCA|ACA กับ vertebral
+a09lgea_3|occipital, midbrain, thalamus|frontal ด้านใน, ขา|ผิวข้างของ frontal และ parietal|medulla, pons, cerebellum
+a09m175_1|ICA และ CN III, IV, VI|basilar artery และ CN IX, X, XI|MCA และ CN II, VII|vertebral artery และ CN VIII, XII
+a09m175_2||รับเลือดจาก internal jugular vein ส่งเข้า transverse sinus|รับเลือดจาก cavernous sinus ส่งเข้า superior sagittal sinus|รับเลือดจาก straight sinus ส่งลง external jugular vein
+a09m175_3||มี valve, อยู่ใน subarachnoid space ชั้นเดียว|ไม่มี valve, อยู่ใน venous sinus ใต้ pia mater|มี valve, อยู่ใน venous sinus ระหว่าง dura 2 ชั้น
+a09j1ni_1|ขยาย CBF เพิ่ม|หดตัว CBF ลด|ขยาย CBF ลด|ไม่เปลี่ยน CBF คงที่
+a09j1ni_2|60–180 mmHg|20–60 mmHg|180–250 mmHg|100–120 mmHg
+a09j1ni_3|หดตัวเพื่อคุม CBF ให้คงที่|ขยายตัวเพื่อเพิ่ม CBF|ขยายตัวเพื่อคุม CBF ให้คงที่|ไม่เปลี่ยน ปล่อยให้ CBF เพิ่มตาม
+a0968h3_1||glucose, amino acid, lactate (ผ่าน transporter)|insulin, transferrin (ผ่าน receptor)|dopamine, penicillin, Na⁺ (มีประจุ)
+a0968h3_2|insulin, transferrin|glucose, lactate|alcohol, caffeine|Na⁺, K⁺
+a0968h3_3|ไม่มี BBB, capillary fenestrated|มี BBB แน่นที่สุด, tight junction มาก|ไม่มี BBB, capillary continuous|มี BBB, ไม่มี capillary
+a096bbn_2|สร้าง CSF ใน ventricle|ดูดกลับ CSF เข้า venous sinus|สร้าง CSF ใน subdural space|ดูดกลับ CSF ใน ventricle
+a090hjz_1|end arteries เลี้ยง brain ด้านใน|anastomosis เลี้ยงผิว cortex|end arteries เลี้ยง dura mater|vein ระบายเลือดจาก brain ด้านใน
+a090hjz_2|continuous capillary + tight junction|fenestrated capillary + gap junction|sinusoid + รูขนาดใหญ่|fenestrated capillary + tight junction
+a090hjz_3||แตกแล้วเลือดเข้า subarachnoid space (SAH)|กระดูกแตกที่ occipital → SDH|ฉีกแล้วเกิด SDH จาก bridging vein
+a104c33_2||dynamin หุ้ม → clathrin ตัด → synapsin ลอก → ATPase ยึด actin|clathrin หุ้ม → ATPase ตัด → dynamin ลอก → SNARE ยึด actin|SNARE หุ้ม → dynamin ตัด → synapsin ลอก → clathrin ยึด actin
+a104c33_3|voltage-gated Ca²⁺ เปิด → Ca²⁺ เข้า|voltage-gated K⁺ เปิด → K⁺ ออก|ligand-gated Ca²⁺ เปิด → Ca²⁺ ออก|voltage-gated Na⁺ ปิด → Na⁺ ค้าง
+a10663z_1|muscarinic|nicotinic N1|nicotinic N2|α₁
+a10663z_2||N1 อยู่ที่ autonomic ganglia, N2 อยู่ที่ NMJ|N1 อยู่ที่หัวใจ, N2 อยู่ที่ NMJ|N1 และ N2 อยู่ที่กล้ามเนื้อเรียบ
+a10663z_3||M = ionotropic Na⁺ (atropine), N = metabotropic (d-tubocurarine)|M = metabotropic (d-tubocurarine), N = ionotropic Na⁺ (atropine)|M = ionotropic Cl⁻ (atropine), N = ionotropic K⁺ (d-tubocurarine)
+a1013rk_1|NE|serotonin|dopamine|ACh
+a1013rk_2||tyrosine → DOPA (DBH) → DA (rate-limiting) → NE (TH) → E (PNMT)|tryptophan → DOPA (TH) → DA → NE (PNMT) → E (DBH)|tyrosine → DOPA (TH rate-limiting) → NE (DBH) → DA → E (PNMT)
+a1013rk_3||NE ชอบ β, E ชอบ α|NE และ E ชอบ α เท่ากัน ไม่จับ β|NE ชอบ β₂, E ชอบ α₁ เท่านั้น
+a10v4ak_1|serotonin|NE|dopamine|histamine
+a10v4ak_2|serotonin|dopamine|GABA|histamine
+a10v4ak_3|serotonin กลับเข้า neuron เป็นเป้าของ SSRI|NE กลับเข้า neuron เป็นเป้าของ SSRI|serotonin เข้า vesicle เป็นเป้าของ reserpine|dopamine กลับเข้า neuron เป็นเป้าของ cocaine
+a10viwk_1|glutamate ด้วย GAD, GABA-A เปิด Cl⁻|glutamate ด้วย GAD, GABA-A เปิด Na⁺|glycine ด้วย GAD, GABA-A เปิด K⁺|aspartate ด้วย MAO, GABA-A เปิด Ca²⁺
+a10viwk_2|Mg²⁺ block ที่ RMP, เปิดเมื่อ AMPA depolarize|Ca²⁺ block ที่ RMP, เปิดเมื่อ GABA hyperpolarize|Mg²⁺ เปิดที่ RMP, ปิดเมื่อ AMPA depolarize|Zn²⁺ block ที่ RMP, เปิดเมื่อ AMPA ปิด
+a10viwk_3|brain stem และ cord, strychnine ปิดแล้วชัก|cortex และ hippocampus, bicuculline ปิดแล้วชัก|brain stem และ cord, atropine ปิดแล้วชัก|basal ganglia, strychnine เสริมแล้วหลับ
+a10vszw_1|lacrimal gland, submandibular & sublingual|parotid gland|lacrimal gland, parotid|ciliary muscle, sphincter pupillae
+a10vszw_2|parotid gland|submandibular gland|lacrimal gland|sublingual gland
+a10vszw_3|lateral horn T1–L3|lateral horn S2–S4|brain stem และ S2–S4|ventral horn T1–T12
+a10k2cj_1|ACh → N2|ACh → N1|NE → N2|ACh → M2
+a10k2cj_2|ต่อมเหงื่อ|หัวใจ|ม่านตา|ไต
+a10tzj1_1||para → ejaculation, sym → erection|para → erection และ ejaculation, sym ไม่เกี่ยว|somatic → erection, para → ejaculation
+a10tzj1_2||para ผ่าน M3 เพิ่ม HR, sym ผ่าน β2 ลด HR และแรงบีบ|para ผ่าน M2 เพิ่ม HR, sym ผ่าน α1 ลด HR และแรงบีบ|para ผ่าน N1 ลด HR, sym ผ่าน β3 เพิ่ม HR และแรงบีบ
+a10tzj1_3|คุม medulla อีกที ส่วน medulla คุมหัวใจและหลอดเลือดโดยตรง|คุมหัวใจโดยตรง ส่วน medulla คุมอุณหภูมิ|ถูก medulla สั่งทุกอย่าง ไม่มีผลต่อ ANS|คุมเฉพาะ somatic ส่วน cerebellum คุมหัวใจ
+a106c0e_1||α1 หัวใจ, α2 หลอดลมขยาย, β1 หลอดเลือดหด, β2 presynaptic, β3 ไขมัน|α1 presynaptic, α2 หลอดเลือดหด, β1 หลอดลมขยาย, β2 หัวใจ, β3 ไขมัน|α1 หลอดเลือดหด, α2 หัวใจ, β1 ไขมัน, β2 presynaptic, β3 หลอดลมขยาย
+a10mij0_1|L-arginine (NOS), ไม่เก็บใน vesicle, ↑cGMP|L-arginine (NOS), เก็บใน vesicle, ↑cAMP|L-tyrosine (TH), ไม่เก็บใน vesicle, ↑cGMP|L-glutamate (GAD), ไม่เก็บใน vesicle, ↓cGMP
+a10mij0_2||NT = เข้ากระแสเลือด, hormone = เฉพาะที่ cleft, hormone ใน cleft = neurohormone|NT = เฉพาะที่ cleft, hormone = เข้ากระแสเลือด, NT ใน cleft = neurohormone|NT = เข้ากระแสเลือด, hormone = เข้าท่อ, NT เข้าท่อ = neurohormone
+a10mij0_3|arcuate nucleus → pituitary, DA ยับยั้ง prolactin|substantia nigra → striatum, DA คุมการเคลื่อนไหว|VTA → nucleus accumbens, DA ให้ความพึงพอใจ|arcuate nucleus → pituitary, DA กระตุ้น prolactin
+a11a53p_1|อัตโนมัติต่อสิ่งเร้า ไม่ต้องรอสมองสั่ง|อัตโนมัติต่อสิ่งเร้า หลังสมองตัดสินใจแล้ว|โดยตั้งใจต่อสิ่งเร้า ผ่าน motor cortex|เป็นจังหวะต่อเนื่อง เริ่มด้วยใจ
+a11a53p_2|ตั้งใจทำ เช่น เขียนหนังสือ เล่นดนตรี|เริ่มด้วยใจแล้วทำต่อเอง เช่น เดิน กลืน|ตอบสนองเอง เช่น ชักมือหนีของร้อน|ไม่ต้องใช้ cortex เช่น ขาเตะเมื่อเคาะเข่า
+a11a53p_3|เดิน กลืน|เล่นเปียโน เขียนหนังสือ|ชักเท้าหนีตะปู|ขาเตะเมื่อเคาะเข่า
+a11u9oj_2|ใน cord → multisegmental reflex|จาก cord ไป cortex → รับรู้ความรู้สึก|จาก cortex ลง cord → voluntary movement|ใน brainstem → กลอกตา
+a11u9oj_3|muscle spindle|Golgi tendon organ|neuromuscular junction|joint capsule
+a11cldr_2|วัดแรงตึงของเอ็น ส่งสัญญาณทาง Ib|วัดความยาวกล้ามเนื้อ ส่งสัญญาณทาง Ia|วัดแรงตึงของเอ็น ส่งสัญญาณทาง Ia|วัดความยาวกล้ามเนื้อ ส่งสัญญาณทาง Ib
+a11cldr_3|extrafusal หด → spindle หย่อน ไม่ส่งสัญญาณ|extrafusal หด → spindle ตึง ส่งสัญญาณมากขึ้น|intrafusal หด → spindle ตึง ส่งสัญญาณมากขึ้น|extrafusal คลาย → spindle หย่อน GTO ยิงถี่
+a11wgdm_2||spindle สั่งกล้ามเนื้อมัดเดิมหด กันหย่อน|GTO สั่งกล้ามเนื้อมัดเดิมหดแรงขึ้น กันหลุด|nociceptor สั่งกล้ามเนื้อ flexor หด หนีสิ่งเจ็บ
+a11wgdm_3|spindle ยังรับรู้ได้ (คุม sensitivity)|spindle หยุดรับรู้ชั่วคราว (กันหดซ้ำ)|GTO หยุดรับรู้ชั่วคราว (เพิ่มแรง)|กล้ามเนื้อตรงข้ามหดด้วย (ตรึงข้อ)
+a11eyga_1||flaccid, hyporeflexia, fasciculation, atrophy มาก|spastic, hyporeflexia, fasciculation, atrophy มาก|flaccid, hyperreflexia + clonus, Babinski, ไม่มี atrophy
+a11eyga_2|dorsiflexion ยืด gastrocnemius|plantarflexion ยืด tibialis anterior|dorsiflexion ยืด quadriceps|plantarflexion ยืด gastrocnemius
+a11eyga_3|กระดกขึ้น บอก UMN lesion|งอลง บอก UMN lesion|กระดกขึ้น บอก LMN lesion|งอลง บอก cerebellar lesion
+a11h47e_1||spindle → monosynaptic → extensor หด + reciprocal inhibition|GTO → disynaptic → กล้ามเนื้อมัดเดิมคลาย|nociceptor → monosynaptic → extensor หด + ไม่มี afterdischarge
+a11h47e_2|ขาข้างตรงข้ามเหยียดเพื่อรับน้ำหนัก|ขาข้างตรงข้ามงอหนีพร้อมกัน|ขาข้างเดิมเหยียดเพื่อดันสิ่งเจ็บ|แขนข้างเดียวกันเหยียดเพื่อทรงตัว
+a11h47e_3|ความเจ็บ เป็นจุดเริ่มของ withdrawal|การยืด เป็นจุดเริ่มของ stretch|แรงตึงเอ็น เป็นจุดเริ่มของ inverse stretch|แรงกดที่ฝ่าเท้า เป็นจุดเริ่มของ supportive
+a11rpng_1||spastic, hyperreflexia, clonus, Babinski|flaccid, hyperreflexia, clonus, atrophy|spastic, hyporeflexia, fasciculation, ไม่มี atrophy
+a11rpng_2||มีแต่ motor fiber จึงไม่มี UMN|เป็น mixed nerve จึงมีทั้ง UMN และ LMN|มีแต่ parasympathetic fiber จึงไม่มี LMN
+a11rpng_3|LMN|UMN|cerebellar|basal ganglia
+a11zumy_1|การขับถ่าย หายไปช่วงแรกของ spinal shock|การขับถ่าย ไวเกินตั้งแต่แรกของ spinal shock|การหายใจ หายไปช่วงแรกของ spinal shock|การกลืน ไม่เปลี่ยนใน spinal shock
+a11zumy_2|ขาเหยียดดันพื้น|ขางอหนีพื้น|ขาอีกข้างงอขึ้น|นิ้วเท้ากางออก
+a11zumy_3||ระยะแรก BP ↑, reflex ไวเกิน → ต่อมา reflex หายถาวร|ระยะแรก BP ↓, ไม่มี reflex → ต่อมาคำสั่งสมองกลับ แต่ cord reflex ไม่กลับ|ระยะแรก BP ปกติ, reflex ปกติ → ต่อมาเสียทั้ง reflex และคำสั่งสมอง
+a126ltx_1|5-HT → thalamus & cortex, ขาลงยับยั้งปวด|NE → thalamus & cortex, ขาลงกระตุ้นปวด|histamine → cortex, ไม่มีขาลง|DA → striatum, ขาลงยับยั้งปวด
+a126ltx_2||SNc → mesolimbic/mesocortical (กระตุ้น), VTA → nigrostriatal (ยับยั้ง)|SNc → tuberoinfundibular, VTA → nigrostriatal|SNc → spinal cord (ยับยั้งปวด), VTA → cerebellum
+a126ltx_3|ACh → awakeness|NE → awakeness|GABA → sleep|5-HT → sleep
+a1262o2_1|4–7 Hz|8–13 Hz|14–30 Hz|<3.5 Hz
+a1262o2_2|8–13 Hz intensity ~50, หลับตาสบาย|14–30 Hz, ลืมตาตั้งใจคิด|4–7 Hz, เด็กและ emotional stress|<3.5 Hz, หลับลึก
+a12waoa_1||HR, BP และการหายใจช้าและคงที่ ไม่ฝัน|HR, BP และการหายใจคงที่ muscle tone สูง ละเมอเดิน|มี sleep spindle และ K complex ตาอยู่นิ่ง
+a12waoa_2|sleep spindle + K complex|delta wave มากกว่าครึ่ง|alpha wave + ตากลอกเร็ว|spike and dome
+a12waoa_3|growth hormone|cortisol|melatonin เท่านั้น|epinephrine
+a120j0f_2|GABA กับ galanin กดระบบตื่น|orexin กับ histamine กดระบบตื่น|NE กับ 5-HT กระตุ้นระบบหลับ|ACh กับ glutamate กดระบบตื่น
+a120j0f_3|สะสมขณะตื่น ทำให้ง่วง|สะสมขณะหลับ ทำให้ตื่น|หลั่งตามแสง ทำให้ตื่น|ลดลงขณะตื่น ทำให้ง่วง
+a12fxd6_1|alkalosis, hyperventilation|acidosis, hypoventilation|benzodiazepine, การหลับลึก|hypercapnia, hypothermia
+a12fxd6_2|ชักซีกตรงข้าม, มีสติ|ชักซีกเดียวกัน, หมดสติ|ชักทั้งตัว, หมดสติ|ชักซีกเดียวกัน, มีสติ
+a12fxd6_3|spike and dome, thalamocortical|hypsarrhythmia, brainstem|delta wave ข้างเดียว, temporal|alpha wave ปกติ, cerebellar
+a12swbo_1|locus coeruleus (NE)|raphe nuclei (5-HT)|substantia nigra (DA)|VLPO (GABA)
+a12swbo_2||ไม่เสีย muscle tone ขณะ REM / อาละวาดตามฝัน|ง่วงจาก adenosine สะสม / นอนไม่หลับถาวร|หมดสติชั่วครู่ / EEG spike and dome
+a12swbo_3|gliosis ที่ thalamus และ olive|gliosis ที่ cerebellum และ pons|ขาด orexin ที่ lateral hypothalamus|neuron ตายที่ substantia nigra
+a13k10i_1||afferent ชั้น 3, 5; efferent ชั้น 2, 4 (granular)|afferent ชั้น 1, 6; efferent ชั้น 2, 4 (pyramidal)|afferent ชั้น 5, 6; efferent ชั้น 1, 2 (pyramidal)
+a13k10i_2|ชั้น 3 และ 5|ชั้น 2 และ 4|ชั้น 1 และ 6|ชั้น 4 เท่านั้น
+a13k10i_3|prefrontal กับ parieto-temporo-occipital ใช้คิดและวางแผน|precentral กับ postcentral ใช้สั่งและรับสัมผัส|area 17 กับ 41 ใช้มองและฟัง|insula กับ cingulate ใช้รับรสและคุมอวัยวะภายใน
+a13a0n5_1|อวัยวะภายใน|กล้ามเนื้อลาย|การมองเห็น|การได้ยินและภาษา
+a13a0n5_2|3, 1, 2; association 5, 7|4; association 6, 8|17; association 18, 19|41, 42; association 22
+a13a0n5_3|39, 40 อ่านเขียน; lesion dyslexia, agraphia|44, 45 พูด; lesion motor aphasia|18, 19 แปลภาพ; lesion visual agnosia|9–12 วางแผน; lesion บุคลิกเปลี่ยน
+a13sc41_1||สั่นกระดิ่งบ่อยโดยไม่ให้อาหาร → หยุดตอบสนอง|สั่นกระดิ่งพร้อมให้อาหาร → ตอบสนองแรงขึ้น|สั่นกระดิ่งเสียงเดิมซ้ำ → ชินจนไม่สนใจ
+a13sc41_2|โดยไม่ให้อาหาร → หยุดตอบสนอง|แล้วมีสิ่งอื่นแทรก → ไม่ตอบสนอง|โดยให้อาหารทุกครั้ง → หยุดตอบสนอง|โดยไม่ให้อาหาร → ตอบสนองแรงขึ้น
+a13sc41_3|จับคู่เสียงกระดิ่งกับอาหารซ้ำ จนเสียงอย่างเดียวก็|ให้รางวัลทุกครั้งที่ทำถูก จนทำเองแล้ว|สั่นกระดิ่งอย่างเดียวซ้ำ จนได้ยินแล้ว|ให้ดูตัวอื่นทำซ้ำ จนเห็นแล้ว
+a13gw53_1|เส้นประสาท/กล้ามเนื้อช่วยพูดเสีย|เข้าใจภาษาไม่ได้|Broca's area เสีย|ความจำคำศัพท์หายไป
+a13gw53_2|เข้าใจได้ แต่พูดช้า ยาก ไม่เป็นคำ|ไม่เข้าใจ แต่พูดคล่องไม่มีความหมาย|เข้าใจได้ พูดได้ แต่พูดตามไม่ได้|ไม่เข้าใจ และอ่านเขียนไม่ได้เท่านั้น
+a13gw53_3|พูดคล่องแต่ไม่มีความหมาย ไม่เข้าใจภาษา|พูดช้า ยาก แต่เข้าใจภาษา|พูดคล่อง เข้าใจภาษา แต่พูดตามไม่ได้|พูดไม่ชัดเพราะลิ้นอ่อนแรง เข้าใจภาษา
+a13vr6s_2||tetanus → AMPA ปลด Mg²⁺ → Cl⁻ → NMDA ลด → EPSP เล็ก|กระตุ้นช้า ๆ → NMDA ปลด Ca²⁺ → Mg²⁺ → AMPA ลด → EPSP ใหญ่|tetanus → GABA-A ปลด Mg²⁺ → Ca²⁺ → AMPA เพิ่ม → IPSP ใหญ่
+a13vr6s_3|เปลี่ยนความจำสั้นเป็นความจำยาว|เก็บทักษะและนิสัยถาวร|เก็บความจำเรื่องความกลัว|ดึงความจำเก่าออกมาพูด
+a131us9_1|ก่อนเกิดเหตุไม่ออก|หลังเกิดเหตุไม่ออก|ที่เป็นทักษะไม่ออกเท่านั้น|หน้าคนไม่ออกเท่านั้น
+a131us9_2|สร้างความจำใหม่หลังเกิดเหตุไม่ได้|นึกเรื่องก่อนเกิดเหตุไม่ออก|ลืมทักษะที่ฝึกไว้ทั้งหมด|จำหน้าคนคุ้นเคยไม่ได้
+a131us9_3|striatum และ cerebellum, อารมณ์ที่ amygdala|hippocampus, อารมณ์ที่ cerebellum|amygdala, อารมณ์ที่ striatum|medial temporal lobe, อารมณ์ที่ thalamus
+a14plnp_1|สร้างความจำ|คุมความกลัว|ให้รางวัลและแรงจูงใจ|ยับยั้ง rage
+a14plnp_2|mammillary body → anterior thalamus → cingulate|amygdala → VPL → postcentral gyrus|cingulate → mammillary body → anterior thalamus|nucleus accumbens → VTA → prefrontal
+a14plnp_3|mammillary body → anterior n. thalamus|hippocampus → mammillary body|amygdala → ventromedial nucleus|anterior n. thalamus → cingulate gyrus
+a14ignk_1|รับแสงจาก retina คุม melatonin|รับ osmolarity คุม ADH|รับอุณหภูมิเลือด คุมเหงื่อ|รับ leptin คุมความอิ่ม
+a14ignk_2|lateral hypo; ↑osmolarity, ↓volume|preoptic area; ↓osmolarity, ↑volume|ventromedial n.; ↑osmolarity, ↑volume|posterior hypo; ↓osmolarity, ↓volume
+a14kyh5_1|ยับยั้งทั้ง reward และ punishment → สงบ|กระตุ้นทั้ง reward และ punishment → ตื่นตัว|ยับยั้งเฉพาะ reward → ก้าวร้าว|กระตุ้นเฉพาะ punishment → สงบ
+a14kyh5_2|punishment center แรง ๆ|reward center แรง ๆ|satiety center นาน ๆ|nucleus accumbens แรง ๆ
+a148yhv_1|ความกลัว|ความหิวและอิ่ม|นาฬิกาชีวภาพ|ความจำเชิงทักษะ
+a148yhv_3|ช่วยยับยั้ง rage|เป็นศูนย์กระตุ้น rage|เป็นแหล่งสร้าง dopamine|เป็นนาฬิกาชีวภาพ
+a14fwe6_1|อารมณ์ทำให้เกิดอาการทางกาย|โรคทางกายทำให้เกิดอาการประสาทหลอน|แกล้งทำอาการเพื่อผลประโยชน์|พยาธิสภาพสมองทำให้ชัก
+a14fwe6_2|5-HT แล้วขาด 5-HT ตามมา|GABA แล้วขาด GABA ตามมา|ACh แล้วขาด ACh ตามมา|5-HT แล้ว 5-HT สูงถาวร
+a14fwe6_3|motor cortex, ANS และ hormone|sensory cortex, thalamus และ cerebellum|retina, SCN และ pineal gland|spinal cord, spindle และ GTO
+a15bdvy_1|ปรับสัญญาณ ↑ (facilitate) หรือ ↓ (inhibit) ก่อนถึง higher center|แปลง stimulus เป็นสัญญาณไฟฟ้าที่ receptor|ส่ง AP ตาม axon ไปถึง CNS|แปลความหมายสัญญาณที่ cortex
+a15bdvy_2|receptor แปลง stimulus เป็น receptor potential|axon ส่ง AP จาก receptor ไป CNS|interneuron ปรับสัญญาณให้แรงหรือเบา|cortex แปลสัญญาณเป็นความรู้สึก
+a15bdvy_3|graded, ไม่ propagate|all-or-none, propagate ไกล|graded, propagate ไกล|ขนาดคงที่, ไม่ propagate
+a1515ka_2|modality, intensity, location, duration|modality, threshold, capacitance, duration|frequency, latency, resistance, location|intensity, volume, polarity, rheobase
+a152cyv_1||C6 นิ้วก้อย, T4–5 สะดือ, T10 หัวนม, L1 หัวเข่า, S1 นิ้วโป้งเท้า|C8 นิ้วโป้ง, T4–5 หัวนม, T10 ขาหนีบ, L1 สะดือ, S1 นิ้วเท้าเล็ก|C6 นิ้วโป้ง, T4–5 ลิ้นปี่, T10 หัวนม, L1 สะดือ, S1 ขาหนีบ
+a152cyv_2||Aα (Ib); muscle tension; SA|Aβ; การยืดของผิวหนัง; SA|C; muscle length; RA
+a152cyv_3||vibration, pressure; Aβ|fine touch, การยืดผิวหนัง; Aβ|muscle tension; Aα (Ib)
+a1543y6_1|Merkel's disk, Ruffini's corpuscle, Golgi tendon organ|Meissner's corpuscle, Pacinian corpuscle, hair follicle|Merkel's disk, Pacinian corpuscle, Meissner's corpuscle|Pacinian corpuscle, Ruffini's corpuscle, hair follicle
+a1543y6_2|touch ที่ glabrous skin, RA|touch ที่ glabrous skin, SA|vibration ลึกใต้ผิวหนัง, RA|การยืดของผิวหนัง, SA
+a1543y6_3|Aα (Ib), muscle tension, SA|Aα (Ia), muscle length, RA & SA|Aβ, vibration, RA|Aα (Ib), muscle length, RA
+a1593ok_1||Aδ/C → DRG → dorsal horn → decussate ที่ cord → VPL → 3,1,2|Aβ → DRG → dorsal column nuclei (medulla) → ไม่ไขว้ → VPM → 4|Aβ → DRG → dorsal horn → decussate ที่ pons → LGB → 3,1,2
+a1593ok_2||1st order neuron ที่ DRG ก่อนเข้า cord|2nd order neuron ที่ dorsal horn ก่อนไขว้|3rd order neuron ที่ thalamus หลังไขว้
+a1593ok_3|fine touch คงที่, SA|fine touch เปลี่ยนแปลง, RA|vibration ความถี่สูง, RA|crude touch, ปวด, SA
+a157dd2_1|proprioception, vision, vestibular|proprioception, vision, hearing|vision, vestibular, pain|temperature, vision, vestibular
+a157dd2_2|pain และ temperature ไขว้ที่ระดับ cord|pain และ temperature ไขว้ที่ medulla|fine touch และ vibration ไขว้ที่ระดับ cord|fine touch และ vibration ไขว้ที่ medulla
+a157dd2_3|proprioception ไป cerebellum โดยไม่รู้ตัว|proprioception ไป cortex โดยรู้ตัว|pain ไป thalamus โดยรู้ตัว|temperature ไป cerebellum โดยไม่รู้ตัว
+a15atxl_1|ช้า จึงรู้ว่าเตายังร้อนอยู่ตลอด|เร็ว จึงรู้เฉพาะตอนเริ่มแตะเตา|ช้า จึงรู้เฉพาะตอนเริ่มและเลิกแตะ|เร็ว จึงรู้ว่าเตายังร้อนอยู่ตลอด
+a15atxl_2|ปรับตัวเร็ว แช่น้ำอุ่นสักพักก็ไม่รู้สึกอุ่น|ปรับตัวช้า แช่น้ำอุ่นนานก็ยังรู้สึกอุ่น|ไม่ปรับตัว แช่น้ำอุ่นนานยิ่งรู้สึกร้อน|ปรับตัวเร็ว แช่น้ำอุ่นนานยิ่งรู้สึกอุ่น
+a15atxl_3|Aδ fiber ทำงานช่วง 10–40 °C|C fiber ทำงานช่วง 30–50 °C|Aβ fiber ทำงานช่วง 10–40 °C|Aδ fiber ทำงานเฉพาะเกิน 45 °C
+a1505ar_1|Aβ เปิด SG → ปิดประตู, Aδ/C ปิด SG → ปวดผ่าน|Aβ ปิด SG → เปิดประตู, Aδ/C เปิด SG → ปวดไม่ผ่าน|Aβ เปิด SG → เปิดประตู, Aδ/C เปิด SG → ปวดผ่าน|Aβ ปิด SG → ปิดประตู, Aδ/C ปิด SG → ปวดไม่ผ่าน
+a1505ar_2|substance P, glutamate, CGRP|enkephalin, GABA, serotonin|ACh, dopamine, NE|GABA, glycine, endorphin
+a1505ar_3|ผ่าน μ receptor|ผ่าน NK1 receptor|ผ่าน NMDA receptor|ผ่าน 5-HT3 receptor
+a15nwwx_1|compression → demyelination → ectopic firing + ephaptic|ไวรัส → ganglion อักเสบ → ตุ่มน้ำ|ขาดเลือด → axon ตาย → ชาถาวร|หลอดเลือดขยาย → CGRP → ปวดตุบ ๆ
+a15nwwx_2|อวัยวะภายในมีปัญหาแต่ปวดที่ผิวหนัง|ผิวหนังมีแผลแต่ปวดที่อวัยวะภายใน|แขนถูกตัดแล้วแต่ยังปวดที่แขน|เส้นประสาทเสียจึงปวดตามแนวเส้น
+a15nwwx_3|ยิงสัญญาณเองโดยไม่มีสิ่งกระตุ้น|ส่งสัญญาณข้ามไปเส้นข้างเคียง|ไม่ส่งสัญญาณแม้กระตุ้นแรง|ส่งสัญญาณช้าลงแต่ปกติ
+a15d7mu_2|principal n. → VPM รับสัมผัสใบหน้า|principal n. → VPL รับสัมผัสใบหน้า|solitary n. → VPM รับรสจากลิ้น|cochlear n. → MGB รับเสียง
+a15d7mu_3|crude touch|fine touch|vibration|proprioception
+a16up1f_1|ventral horn → bilateral movement|ventral horn → คุมนิ้วมือข้างเดียว|dorsal horn → bilateral movement|lateral horn → คุม sympathetic
+a16up1f_2|medulla|pons|midbrain|cervical cord
+a16up1f_3|corticospinal จาก cortex ลงก้านสมอง|corpus callosum ระหว่างสองซีก|spinothalamic จาก cord ขึ้น medulla|optic tract จาก retina ไป chiasm
+a16ywgj_1||ปกติกระตุ้น thalamus ถูกกดแล้วเคลื่อนไหวยากขึ้น|ปกติยับยั้ง thalamus ถูกกระตุ้นแล้วเคลื่อนไหวง่ายขึ้น|ปกติกระตุ้น STN ถูกกดแล้วเคลื่อนไหวไม่ได้
+a16ywgj_2|D1 ที่ putamen กด GPi ช่วยให้|D2 ที่ putamen กด GPi ช่วยให้|D1 ที่ putamen กระตุ้น GPi ช่วยหยุดการ|D2 ที่ putamen กระตุ้น STN ช่วยให้
+a16m7er_1|autosomal dominant, GABA neuron caudate/putamen เสื่อม|autosomal recessive, GABA neuron caudate/putamen เสื่อม|autosomal dominant, dopamine neuron ใน SN เสื่อม|X-linked, Purkinje cell ใน cerebellum เสื่อม
+a16m7er_2||GP hemiballismus, STN athetosis, putamen Parkinsonism, SN chorea|GP chorea, STN Parkinsonism, putamen hemiballismus, SN athetosis|GP Parkinsonism, STN chorea, putamen athetosis, SN hemiballismus
+a16m7er_3||L-dopa; cholinergic agonist; DA antagonist (ง่วง, น้ำนมไหล)|haloperidol; anticholinergic; DA agonist (อาเจียน, น้ำนมไหล)|L-dopa; AChE inhibitor; DA agonist (ท้องผูก, กระตุ้นน้ำนม)
+a16we0b_1|GABA ยับยั้ง deep nucleus|glutamate กระตุ้น deep nucleus|GABA ยับยั้ง motor neuron โดยตรง|ACh กระตุ้น red nucleus
+a16we0b_2|การทรงตัวและการกลอกตา|การวางแผนเคลื่อนไหว|ความแม่นของแขนขา|การพูดและภาษา
+a16we0b_3|วางแผนการเคลื่อนไหว|คุมการทรงตัวและการกลอกตา|ปรับแขนขาส่วนปลายให้แม่น|คุมท่าทางของลำตัว
+a160eoy_1|กระตุ้นกล้ามเนื้อหดตัวโดยตรง, homunculus|วางแผนการเคลื่อนไหวสองข้าง, ไม่มี homunculus|รับสัมผัสจากผิวหนัง, homunculus|คุมการกลอกตาโดยตั้งใจ, ไม่มี homunculus
+a160eoy_2|sensory → area 4, คุม axial muscle|sensory → area 17, คุมการกลอกตา|ความจำ → area 22, คุมการพูด|sensory → area 4, คุมกล้ามเนื้อนิ้วมือเท่านั้น
+a160eoy_3|ศีรษะและตาให้หันตามสิ่งเร้า|แขนขาให้หดตามตั้งใจ|ลำตัวให้ต้านแรงโน้มถ่วง|นิ้วมือให้ขยับละเอียด
+a17r8x6_1||oval → scala tympani (stapes), round → scala vestibuli|oval → scala media (malleus), round → scala tympani|oval → scala vestibuli (incus), round → scala media
+a17r8x6_3|scala vestibuli กับ tympani ที่ปลาย|scala vestibuli กับ media ที่ฐาน|scala media กับ tympani ที่ปลาย|middle ear กับ nasopharynx
+a17y3pl_1||ทางลัดผ่านกะโหลกเข้า cochlea, ไม่ผ่าน ossicles|ทางปกติผ่านใบหู รูหู, ไม่ต้องใช้ ossicles|ทางผ่านกะโหลกเข้าหูชั้นกลาง, ถูกขยายโดย cochlea
+a17y3pl_2|เสียงแหลม ราว 15,000 Hz|เสียงทุ้ม ราว 100 Hz|เสียงกลาง ราว 1,000 Hz|เสียงทุ้ม ราว 15,000 Hz
+a17y3pl_3|เสียงทุ้ม ราว 100 Hz|เสียงแหลม ราว 15,000 Hz|เสียงแหลม ราว 100 Hz|เสียงกลาง ราว 4,000 Hz
+a17zss8_1|endolymph มากผิดปกติ|perilymph รั่วหมด|hair cell ตายจากเสียงดัง|หินปูนหลุดจาก macula
+a17zss8_2||AC > BC (+) = conductive, AC < BC (−) ปกติ/SNHL|AC > BC (−) ปกติ, AC < BC (+) = SNHL|AC = BC (+) ปกติ/SNHL, AC > BC (−) = conductive
+a17zss8_3|hair cell เสื่อม, basilar membrane แข็งขึ้น|endolymph คั่ง, vertigo เป็นพัก ๆ|ossicles ติดแข็ง, stapes ไม่ขยับ|ขี้หูอุดตัน, เยื่อแก้วหูทะลุ
+a1715o0_1||macula + cupula (เท่ากับ endolymph); crista + otolithic membrane (CaCO₃, หนักกว่า)|macula + tectorial membrane (เบากว่า); crista + cupula (CaCO₃)|macula + otolithic membrane (เท่ากับ endolymph); crista + cupula (หนักกว่า)
+a1715o0_2|การหมุน (angular acceleration)|การเคลื่อนเป็นเส้นตรง (linear acceleration)|แรงโน้มถ่วงขณะอยู่นิ่ง|ความถี่ของเสียง
+a1715o0_3|การเคลื่อนเป็นเส้นตรงและการก้มเงย|การหมุนศีรษะรอบแกน|เสียงความถี่ต่ำ|แรงดันในหูชั้นกลาง
+a176itq_1|สวนทางศีรษะ สั่งจาก vestibular|ตามทางศีรษะ สั่งจาก vestibular|สวนทางศีรษะ สั่งจาก cortex|ตามทางศีรษะ สั่งจาก brainstem
+a176itq_2|ตาค่อย ๆ กลอกแล้วกระตุกกลับ|ตาเหล่เข้าในทั้งสองข้าง|ตาค้างนิ่งกลอกไม่ได้|ตากลอกเร็วเท่ากันสองทิศ
+a176itq_3|เร็ว สั่งจาก brainstem|เร็ว สั่งจาก cochlea|ช้า สั่งจาก vestibular|ช้า สั่งจาก cortex
+a17jpxu_1||conductive → ดังข้างที่ดี, sensorineural → ข้างที่เสีย|conductive → ดังเท่ากัน, sensorineural → ข้างที่เสีย|conductive → ดังข้างที่เสีย, sensorineural → ข้างที่เสีย
+a17jpxu_2|inferior colliculus → MGB → 41, 42|superior colliculus → LGB → 17|inferior colliculus → LGB → 41, 42|superior colliculus → MGB → 3, 1, 2
+a17jpxu_3||endolymph มากผิดปกติ / เสียงในหู|vestibular nerve อักเสบจากไวรัส / เวียนหลายวัน|crystals ใน cochlea / หินปูนหลุดจาก crista
+a18yd8y_1|สารระเหยในอากาศ|pheromone ในของเหลว|สารละลายในน้ำลาย|แรงกดในโพรงจมูก
+a18yd8y_2|pheromone เกี่ยวกับการสืบพันธุ์และอาณาเขต|สารระเหยทั่วไปที่ใช้แยกกลิ่นอาหาร|สารขมเกี่ยวกับการเลี่ยงพิษ|อุณหภูมิอากาศที่หายใจเข้า
+a18yd8y_3|เสียการได้กลิ่น เช่น cribriform plate แตก|เสียการรับรส เช่น Bell's palsy|ได้กลิ่นผิดเพี้ยน เช่น temporal lobe ชัก|เสียการได้ยิน เช่น temporal bone แตก
+a18i001_1|เสียการรับรส เช่น Bell's palsy หรือสูบบุหรี่จัด|เสียการได้กลิ่น เช่น cribriform plate แตก|รับรสผิดเพี้ยนจากยาเท่านั้น|เสียความรู้สึกที่ลิ้น เช่น CN XII เสีย
+a18i001_2|modified epithelial, not neuron, regenerate|bipolar neuron, ไม่ regenerate|modified epithelial, not neuron, ไม่ regenerate|pseudounipolar neuron, regenerate
+a18i001_3|mGluR4 + ionotropic glutamate|ENaC (Na⁺ channel)|T1R2 + T1R3 + Gs|T2R + gustducin
+a19pmjt_1||circular (NE, α1) → miosis; radial (para) → mydriasis|circular (para) → mydriasis; radial (NE, α1) → miosis|circular (para) → miosis; radial (NE, β2) → miosis
+a19pmjt_2|สร้าง mucin, tear film; มี goblet cell|สร้าง aqueous humor; มี ciliary process|หักเหแสงมากที่สุด; ไม่มีหลอดเลือด|ยึด lens; มี zonular fiber
+a19pmjt_3|CN IV superior oblique, CN VI lateral rectus|CN IV lateral rectus, CN VI superior oblique|CN IV inferior oblique, CN VI medial rectus|CN IV superior rectus, CN VI lateral rectus
+a19sh5s_1|cone มาก ไม่มี rod|rod มาก ไม่มี cone|cone และ rod เท่ากัน|ไม่มี photoreceptor
+a19sh5s_2|photoreceptor กับ bipolar|bipolar กับ ganglion|ganglion กับ optic nerve|photoreceptor กับ pigment epithelium
+a19sh5s_3|ganglion กับ bipolar|photoreceptor กับ bipolar|photoreceptor กับ ganglion|ganglion กับ LGB
+a19zngs_3|สร้าง aqueous humor|ระบาย aqueous humor|สร้าง vitreous humor|สร้างน้ำตา
+a19tp41_1|ไวแสงมาก ใช้ในที่มืด ไม่เห็นสี|ไวแสงน้อย ใช้กลางวัน เห็นสี|ไวแสงมาก ใช้ในที่มืด เห็นสี|ไวแสงน้อย ใช้ในที่มืด ไม่เห็นสี
+a19tp41_2|กลางวัน เห็นสีและรายละเอียด|ในที่มืด ไวแสงแต่ไม่เห็นสี|กลางวัน เห็นขาวดำและการเคลื่อนไหว|ในที่มืด เห็นสีและรายละเอียด
+a19tp41_3|420, 530, 560 nm = trichromatic|380, 450, 700 nm = trichromatic|420, 530 nm = dichromatic|498 nm = monochromatic
+a192cyv_1|3rd order neuron คัดกรอง position, movement, color, shape|1st order neuron รับแสงแล้วเปลี่ยนเป็นไฟฟ้า|3rd order neuron คุม pupillary reflex|4th order neuron แปลความหมายของภาพ
+a192cyv_2|nasal fiber ข้าม, Rt field → Lt tract|temporal fiber ข้าม, Rt field → Lt tract|nasal fiber ข้าม, Rt field → Rt tract|fiber ทุกเส้นข้าม, Lt field → Lt tract
+a192cyv_3|pupillary reflex & eye movement|คัดกรองสีและรูปร่างก่อนส่ง cortex|relay เสียงไป MGB|รับภาพขั้นแรก area 17
+a19bngz_1|Right optic tract, Right visual cortex (macular sparing)|Left optic tract, Left visual cortex (macular sparing)|Pituitary tumor กดกลาง chiasm|Right optic nerve ก่อนถึง chiasm
+a19bngz_2|Right Meyer's loop|Left Meyer's loop|Right parietal radiation|Right optic nerve
+a19bngz_3|Pituitary tumor กดกลาง chiasm|Right optic tract ถูกตัด|Left Meyer's loop เสีย|Optic nerve ขาดข้างเดียว
+a196091_1|ข้างเดียวกันขยาย|ข้างเดียวกันหด|ข้างตรงข้ามขยาย|ทั้งสองข้างหด
+a196091_2|ตกใจ กลัว ในที่สลัว แล้วรูม่านตาขยาย|มองใกล้ แล้วรูม่านตาหด|แสงจ้า แล้วรูม่านตาหด|ตกใจ กลัว แล้วรูม่านตาหด
+a196091_3|superior colliculus → Edinger-Westphal → CN III → circular m.|LGB → area 17 → CN VI → lateral rectus|inferior colliculus → Edinger-Westphal → CN IV → radial m.|superior colliculus → superior cervical ganglion → radial m.
+a19d980_1|สั้น ภาพตกหลัง retina|ยาว ภาพตกก่อนถึง retina|สั้น ภาพตกก่อนถึง retina|ยาว ภาพตกหลัง retina
+a19d980_2|ยาว ภาพตกก่อนถึง retina|สั้น ภาพตกหลัง retina|ยาว ภาพตกหลัง retina|สั้น ภาพตกก่อนถึง retina
+a19d980_3|lens ยืดหยุ่นน้อยลงตามอายุ มองใกล้ไม่ชัด|lens ยืดหยุ่นน้อยลงตามอายุ มองไกลไม่ชัด|lens ขุ่นตามอายุ มองมัวทุกระยะ|กระบอกตายาวขึ้นตามอายุ มองไกลไม่ชัด
+a19ud19_1|visual acuity|visual field|color vision|intraocular pressure
+a19ud19_2|water, collagen, hyaluronic acid|water, crystallin, keratin|water, mucin, lysozyme|lipid, elastin, chondroitin
+a19ud19_3|ตัวกลางหักเหแรก|จุดรับภาพชัดที่สุด|มีหลอดเลือดมาเลี้ยงมาก|ปรับโฟกัสเมื่อมองใกล้
+a20n8xh_1|มี duct; sweat, sebaceous, mammary|ไม่มี duct; pituitary, thyroid, adrenal|มี duct; thyroid, parathyroid, pineal|ไม่มี duct; sweat, sebaceous, salivary
+a20n8xh_2|AP เร็วระดับวินาที|hormone เร็วระดับวินาที|AP ช้าระดับชั่วโมง|hormone ช้าแต่นานเป็นวัน
+a20n8xh_3|ductless, high vascularity, หลั่งเข้า ECF|มี duct, low vascularity, หลั่งสู่ผิว epithelium|ductless, low vascularity, หลั่งเข้า lumen|มี duct, high vascularity, หลั่งเข้า ECF
+a20a7qs_1|GI, liver, kidney, atrium|pituitary, thyroid, parathyroid|pancreatic islets, gonad, placenta|sweat, sebaceous, mammary
+a20a7qs_2|pancreatic islets, gonad, placenta|pituitary, thyroid, adrenal|sweat, sebaceous, salivary|GI, liver, atrium
+a20a7qs_3|thyroid, pineal|zona glomerulosa, parathyroid|parathyroid, pancreatic islets|zona glomerulosa, pancreatic islets
+a20a2ea_1|NE เป็น epinephrine|dopamine เป็น NE|L-DOPA เป็น dopamine|epinephrine เป็น metanephrine
+a20a2ea_2|tyrosine → L-DOPA|L-DOPA → dopamine|phenylalanine → tyrosine|dopamine → NE
+a20a2ea_3|L-DOPA → dopamine|tyrosine → L-DOPA|dopamine → NE|NE → epinephrine
+a20e0py_1|ตับเติมหมู่ให้ hormone ละลายน้ำ แล้วขับออก|ตับตัดหมู่ให้ hormone ละลายไขมัน แล้วเก็บไว้|ไตย่อย peptide hormone เป็น amino acid|เซลล์เป้าหมายเติมหมู่ให้ hormone ออกฤทธิ์แรงขึ้น
+a20e0py_2|แบบ free, t½ สั้น ถูก peptidase ย่อย|แบบจับ protein, t½ ยาว ตับขับออก|แบบ free, t½ ยาว ไม่ถูกย่อย|แบบจับ protein, t½ สั้น ถูก COMT ย่อย
+a20e0py_3|steroid และ thyroid hormone ทำให้ t½ ยาว|peptide และ catecholamine ทำให้ t½ ยาว|steroid และ thyroid hormone ทำให้ t½ สั้น|insulin และ glucagon ทำให้ออกฤทธิ์เร็ว
+a207szr_1|ขยายสัญญาณ, oxytocin ขณะคลอด|ขยายสัญญาณ, T3/T4 กด TSH|ลดสัญญาณ, oxytocin ขณะคลอด|ลดสัญญาณ, insulin เมื่อ glucose ลด
+a207szr_2|หลั่งตามรอบวัน เช่น cortisol|หลั่งตามรอบวัน เช่น PTH|หลั่งทุกชั่วโมง เช่น GnRH|หลั่งตามรอบเดือน เช่น LH
+a207szr_3|sympathetic สั่ง adrenal medulla หลั่ง E, NE|Ca²⁺ ในเลือดสั่ง parathyroid หลั่ง PTH|ACTH สั่ง adrenal cortex หลั่ง cortisol|parasympathetic สั่ง adrenal medulla หลั่ง E, NE
+a20tqjq_1|ผ่าน membrane ไม่ได้|ละลายไขมันและเข้า nucleus ได้|จับ HRE บน DNA|จับ binding protein ในเลือด
+a20tqjq_2|DNA|mRNA|membrane receptor|ribosome
+a20tqjq_3|HRE, DNA = 2nd messenger, ช้า|HRE, DNA = 2nd messenger, เร็วระดับวินาที|G protein, cAMP = 2nd messenger, เร็ว|JAK, STAT = 2nd messenger, ช้า
+a200cdk_1|สูงนาน → desensitization|ต่ำนาน → desensitization|สูงนาน → ไวขึ้น|เป็นจังหวะ → ไวขึ้น
+a200cdk_2|ช่วยให้อีกตัวออกฤทธิ์ได้เต็มที่|ต้านฤทธิ์ของอีกตัวจนหมด|เสริมกับอีกตัวแบบผลบวกพอดี|แย่ง receptor เดียวกับอีกตัว
+a200cdk_3|ต่ำนาน → ไวขึ้น|สูงนาน → ไวขึ้น|ต่ำนาน → desensitization|สูงนาน → receptor เพิ่มขึ้น
+a202xgm_2|pituitary, tropic hormone ต่ำ|target gland, tropic hormone สูง|hypothalamus, tropic hormone สูง|pituitary, tropic hormone สูง
+a202xgm_3|adenoma, hyperplasia หรือ cancer|atrophy, autoimmune destruction หรือการผ่าตัด|receptor ที่หายไปจากเซลล์เป้าหมาย|การขาดสารตั้งต้น เช่น iodine หรือ cholesterol
+a21xvoq_1|paraventricular|supraoptic|arcuate|suprachiasmatic
+a21xvoq_2||parvicellular → tract → posterior, magnocellular → portal → anterior|parvicellular → portal → posterior, magnocellular → tract → anterior|parvicellular → tract → anterior, magnocellular → portal → posterior
+a21xvoq_3|เก็บ ADH และ oxytocin|สร้าง ADH และ oxytocin|เก็บ GH และ prolactin|สร้าง TSH และ ACTH
+a21of5p_1|sphenoid, 0.5–1 g|sphenoid, 15–20 g|temporal, 0.5–1 g|ethmoid, 5–10 g
+a21of5p_2|กลีบหลัง 25% เจริญจาก diencephalon|กลีบหน้า 75% เจริญจาก oral ectoderm|กลีบหลัง 25% เจริญจาก oral ectoderm|กลีบหลัง 75% เจริญจาก neural crest
+a21jokw_1|TSH และ prolactin|TSH และ GH|ACTH และ prolactin|TSH อย่างเดียว ยับยั้ง prolactin
+a21jokw_3|ยับยั้ง GH และ TSH|กระตุ้น GH และ TSH|ยับยั้ง prolactin และ ACTH|ยับยั้ง LH และ FSH
+a21k3fi_1|opioid ลดปวด|catecholamine เพิ่ม BP|cortisol เพิ่ม glucose|melatonin ทำให้ง่วง
+a21k3fi_2|ACTH|TSH|GH|LH และ FSH
+a216jt6_1|TSH|GH|ACTH|prolactin
+a216jt6_2||TRH ยับยั้ง ส่วน T3/T4 กระตุ้นกลับ|TRH กระตุ้น ส่วน T3/T4 กระตุ้นเสริม|somatostatin กระตุ้น ส่วน T3/T4 ไม่มีผลกลับ
+a216jt6_3||α subunit ต่างกัน β subunit เหมือนกัน เช่น TSH, LH, FSH|α subunit เหมือนกัน β subunit ต่างกัน เช่น GH, prolactin, ACTH|α และ β subunit เหมือนกัน ต่างแค่น้ำตาล เช่น TSH, LH, FSH
+a21p9ac_1|ไข่ตก สร้าง progesterone และ testosterone|follicle โต สร้าง inhibin และ sperm|มดลูกบีบตัวและน้ำนมพุ่ง|เต้านมสร้างน้ำนม ไข่ไม่ตก
+a21p9ac_2|down-regulate → ↓ LH/FSH|up-regulate → ↑ LH/FSH|down-regulate → ↑ LH ↓ FSH|ไม่เปลี่ยน receptor → LH/FSH คงที่
+a21p9ac_3||hourly → FSH, 1/3 hr → LH, continuous → ↓ทั้งคู่|hourly → LH, 1/3 hr → FSH, continuous → ↑ทั้งคู่|hourly → ↓ทั้งคู่, 1/3 hr → LH, continuous → FSH
+a213cwa_1|somatomedin C, tyrosine kinase, มี C-domain|somatomedin C, JAK/STAT, ไม่มี C-domain|somatostatin, Gi, มี C-domain|somatotropin, tyrosine kinase, ไม่มี C-domain
+a213cwa_2|เพิ่ม gluconeogenesis และต้าน insulin|ลด gluconeogenesis และเสริม insulin|เพิ่ม glycolysis และเสริม insulin|ลด lipolysis และต้าน glucagon
+a213cwa_3|เกินหลัง epiphysis ปิด มือ เท้า คางโต|เกินก่อน epiphysis ปิด ตัวสูงใหญ่|ขาดหลัง epiphysis ปิด กล้ามเนื้อลด|ขาดก่อน epiphysis ปิด ตัวเตี้ย
+a21lzw5_1|กด gonadotropin ไข่จึงไม่ตก|กระตุ้น gonadotropin ไข่จึงตกเร็ว|กด TSH จึงน้ำหนักขึ้น|กระตุ้น LH surge ไข่จึงตกหลายใบ
+a21lzw5_2|เต้านมโต แต่ต้านการหลั่งน้ำนม|เต้านมโต และกระตุ้นการหลั่งน้ำนม|น้ำนมพุ่ง แต่เต้านมไม่โต|ลดขนาดเต้านม และต้านการหลั่งน้ำนม
+a21lzw5_3|ยับยั้ง prolactin จาก hypothalamus|กระตุ้น prolactin จาก hypothalamus|ยับยั้ง TSH จาก posterior pituitary|กระตุ้น oxytocin จาก hypothalamus
+a217glp_1|cAMP → aquaporin 2|IP₃ → aquaporin 2|cGMP → aquaporin 1|cAMP → SGLT2
+a217glp_2|Gq → หลอดเลือดหดตัว|Gs → หลอดเลือดขยายตัว|Gs → aquaporin 2 ที่ไต|Gi → หัวใจเต้นช้า
+a217glp_3|ขาด ADH หรือไตไม่ตอบสนอง|ADH มากเกินหรือไตไวเกิน|ขาด insulin จน glucose ล้น|ขาด aldosterone จนเสียเกลือ
+a22fy9e_1|cuboidal, สร้าง T3/T4|cuboidal, สร้าง calcitonin|squamous, สร้าง PTH|columnar, สร้าง TSH
+a22fy9e_2|20 g, 2 lobes + isthmus, เก็บ|0.5 g, 2 lobes + stalk, เก็บ|20 g, 4 lobes ไม่มี isthmus, เก็บ|100 g, 2 lobes + isthmus, เก็บ
+a22fy9e_3|thyroglobulin|albumin|TBG|calcitonin
+a224ync_1||DIT+DIT = T3, DIT+MIT = T4|MIT+MIT = T4, DIT+DIT = T3/rT3|DIT+DIT = T4, MIT+MIT = T3/rT3
+a224ync_2|I⁻ → I⁰, thyroid peroxidase|I⁰ → I⁻, deiodinase|I⁻ เข้า cell, Na⁺/I⁻ cotransporter|I⁻ → I⁰, lysosomal protease
+a224ync_3|Na⁺/I⁻ cotransporter (2° active)|I⁻ channel (ตาม gradient)|I⁻ pump ใช้ ATP ตรง (1° active)|Na⁺/I⁻ exchanger (แลกออก)
+a22fcbk_1|iodine uptake|thyroid peroxidase|deiodinase|การปล่อย thyroglobulin
+a22fcbk_2|Gs/cAMP ที่ basolateral|Gs/cAMP ที่ apical|Gq/IP₃ ที่ basolateral เท่านั้น|tyrosine kinase ที่ basolateral
+a22fcbk_3|goiter เมื่อ TSH สูงนาน|goiter เมื่อ TSH ต่ำนาน|ต่อมฝ่อเมื่อ TSH สูงนาน|ต่อมฝ่อเมื่อ TRH สูงนาน
+a225966_1|ไม่จับ protein เท่านั้นที่ออกฤทธิ์|จับ TBG เท่านั้นที่ออกฤทธิ์|ไม่จับ protein ซึ่งไม่ออกฤทธิ์|จับ albumin เท่านั้นที่เข้า cell ได้
+a225966_3|total T4 เพิ่ม แต่ free T4 ปกติ|total T4 เพิ่ม และ free T4 เพิ่ม|total T4 ปกติ แต่ free T4 ลดถาวร|total T4 ลด แต่ free T4 ปกติ
+a22575n_1|T4 เป็น T3 ที่ตับและไต|T3 เป็น T4 ที่ตับและไต|MIT เป็น DIT ที่ thyroid|T4 เป็น thyroglobulin ที่ตับ
+a22575n_2|T3 receptor|estrogen receptor|TSH receptor|glucocorticoid receptor
+a22575n_3|รูปที่ไม่ออกฤทธิ์|รูปที่ออกฤทธิ์แรงที่สุด|รูปที่เก็บไว้ใน colloid|รูปที่จับ TSH receptor
+a224xzl_1|2 mg/day → organification block|2 mg/day → organification เพิ่ม|2 mg/day → TBG block|2 mg/day → deiodinase block
+a224xzl_2|กระตุ้น TRH ผ่าน arcuate nucleus|ยับยั้ง TRH ผ่าน arcuate nucleus|กระตุ้น GnRH ผ่าน supraoptic nucleus|ยับยั้ง TSH ที่ thyroid โดยตรง
+a224xzl_3|iodine ↓ → uptake ↑ ไวต่อ TSH ↑|iodine ↓ → uptake ↓ ไวต่อ TSH ↓|iodine ↓ → uptake ↑ ไวต่อ TSH ↓|iodine ↓ → uptake ↓ ไวต่อ TSH ↑
+a2286ol_1|เพิ่มฤทธิ์ของ catecholamine และ GH|ลดฤทธิ์ของ catecholamine และ GH|เพิ่มฤทธิ์ของ insulin และ PTH|ลดฤทธิ์ของ cortisol และ ACTH
+a2286ol_3|เพิ่ม LDL receptor|ยับยั้ง HMG-CoA reductase|ลดการดูดซึมที่ลำไส้|จับ bile acid
+a2252zg_1|autoimmune ทำให้ hyperthyroid และ goiter|autoimmune ทำให้ hypothyroid และต่อมฝ่อ|ขาด iodine ทำให้ hypothyroid และ goiter|เนื้องอก pituitary ทำให้ TSH สูง
+a2252zg_2|ขาด thyroid hormone ตั้งแต่เด็ก สติปัญญาช้า|ขาด GH ตั้งแต่เด็ก สติปัญญาปกติ|ขาด thyroid hormone ตอนผู้ใหญ่ ผิวบวม|thyroid hormone เกินตั้งแต่เด็ก ตัวสูง
+a2252zg_3|TSH สูง T4 ต่ำ|TSH ต่ำ T4 ต่ำ|TSH ต่ำ T4 สูง|TSH สูง T4 สูง
+a23aux9_1|aldosterone คุมเกลือ|cortisol คุมน้ำตาล|androgen คุมลักษณะเพศ|epinephrine คุม BP
+a23aux9_2|cortisol คุมน้ำตาล|aldosterone คุมเกลือ|DHEA คุมลักษณะเพศ|norepinephrine คุม BP
+a23aux9_3|adrenal androgen|aldosterone|epinephrine|cortisol เป็นหลัก
+a23zgo3_1|NE เป็น E, sympathetic nerve ไม่มี enzyme นี้|dopamine เป็น NE, sympathetic nerve ไม่มี enzyme นี้|NE เป็น E, sympathetic nerve มี enzyme นี้มากที่สุด|E เป็น metanephrine, adrenal medulla ไม่มี enzyme นี้
+a23zgo3_2|catecholamine|serotonin|cortisol|acetylcholine
+a23zgo3_3|85 : 15|15 : 85|50 : 50|99 : 1
+a23tq4s_2|เพิ่ม glucose, FFA และ ketoacids|เพิ่ม glucose แต่ลด FFA และ ketoacids|ลด glucose, FFA และ ketoacids|ลด glucose แต่เพิ่ม FFA
+a23fr6g_1|steroid hormone ทุกตัว|catecholamine ทุกตัว|thyroid hormone|peptide hormone ทุกตัว
+a23fr6g_2|cholesterol เข้า mitochondria|cholesterol เข้า lysosome|pregnenolone เข้า nucleus|cortisol ออกจาก cell
+a23fr6g_3|17α-hydroxylase และ 17,20 lyase ไปทาง cortisol, androgen|21-hydroxylase ไปทาง aldosterone, cortisol|11β-hydroxylase ขั้นสุดท้ายของ cortisol|side chain cleavage ได้ pregnenolone
+a23h2ja_1|เกิน 3 สัปดาห์ ต่อมฝ่อ ต้องค่อย ๆ ลดยา|เกิน 3 วัน ต่อมโต หยุดยาได้ทันที|เกิน 3 สัปดาห์ ต่อมโต หยุดยาได้ทันที|เกิน 3 ปี ต่อมฝ่อ ก่อนหน้านั้นหยุดได้ทันที
+a23h2ja_2|สร้างลด สลายเพิ่ม → osteoporosis|สร้างเพิ่ม สลายลด → osteopetrosis|สร้างลด สลายลด → กระดูกคงเดิม|แร่ธาตุไม่เกาะ osteoid → rickets
+a233swy_1|renin (JG) → Ang I → ACE → Ang II → aldosterone|ACE (JG) → Ang I → renin → Ang II → aldosterone|renin (ตับ) → Ang II → ACE → Ang I → cortisol|renin (JG) → Ang I → ACE → Ang II → ANP
+a233swy_3|แรงราว 30 เท่า แทบไม่เก็บเกลือ|แรงเท่า cortisol เก็บเกลือมาก|แรงราว 4 เท่า เก็บเกลือปานกลาง|อ่อนกว่า cortisol เก็บเกลือแรงที่สุด
+a23knh8_1|Na⁺ ต่ำ K⁺ สูง|Na⁺ สูง K⁺ ต่ำ|Na⁺ ต่ำ K⁺ ต่ำ|Na⁺ สูง K⁺ สูง
+a23knh8_2|ความดันสูงและ K⁺ ต่ำ|ความดันต่ำและ K⁺ สูง|ความดันสูงและ K⁺ สูง|ความดันต่ำและ K⁺ ต่ำ
+a23knh8_3|ไม่ feedback กลับไปกด ACTH|feedback กลับไปกด ACTH แรงกว่า cortisol|feedback กลับไปกด TSH|feedback กลับไปกระตุ้น renin
+a242njg_1|pancreatic polypeptide|somatostatin|glucagon|ghrelin
+a242njg_2|somatostatin มีราว 5%|somatostatin มีราว 75%|glucagon มีราว 20%|pancreatic polypeptide มีราว 5%
+a242njg_3|glucagon มีราว 20% อยู่ขอบ islet|glucagon มีราว 20% อยู่กลาง islet|insulin มีราว 75% อยู่กลาง islet|somatostatin มีราว 5% อยู่ขอบ islet
+a248dqj_1||ตับ 400–600 g, กล้ามเนื้อ 60–125 g|ตับ 60–125 g, กล้ามเนื้อ 10–20 g|ตับ 5–10 g, กล้ามเนื้อ 400–600 g
+a248dqj_2|80–110 mg%, fed กลับปกติใน 2–4 ชม.|126–180 mg%, fed กลับปกติใน 2–4 ชม.|80–110 mg%, fed กลับปกติใน 8–12 ชม.|40–60 mg%, fed กลับปกติใน 30 นาที
+a248dqj_3|2–4 ชม. ด้วย insulin|8–12 ชม. ด้วย insulin|2–4 ชม. ด้วย glucagon|15 นาที ด้วย cortisol
+a24l07j_1|หลั่งจาก vesicle ที่เก็บไว้ หายไปใน DM|หลั่งจาก insulin ที่สร้างใหม่ หายไปใน DM|หลั่งจาก vesicle ที่เก็บไว้ เพิ่มขึ้นใน DM|หลั่งจาก insulin ที่สร้างใหม่ อยู่นานเป็นชั่วโมง
+a24l07j_2|เข้าเมื่อ depolarize แล้วดัน insulin ออก|ออกเมื่อ depolarize แล้วกัก insulin ไว้|เข้าเมื่อ hyperpolarize แล้วดัน insulin ออก|เข้าพร้อม glucose ทาง GLUT2
+a24l07j_3|β cell|skeletal muscle|adipocyte|RBC
+a24i7qd_1|ทำลาย incretin|สร้าง incretin|ทำลาย insulin|ย่อย disaccharide
+a24i7qd_2|เพิ่ม insulin ลด glucagon กระเพาะว่างช้า|เพิ่ม insulin เพิ่ม glucagon กระเพาะว่างเร็ว|ลด insulin เพิ่ม glucagon กระเพาะว่างช้า|เพิ่ม insulin ลด glucagon กระเพาะว่างเร็ว
+a24dqzm_1|เพิ่ม GLUT4 และ LPL เก็บ TG, ลด HSL|เพิ่ม GLUT4 และ HSL สลาย TG, ลด LPL|เพิ่ม GLUT2 และ LPL เก็บ TG, เพิ่ม HSL|ลด GLUT4 และ LPL สลาย TG, เพิ่ม HSL
+a24dqzm_2|เพิ่มการสร้าง ลดการสลาย|ลดการสร้าง เพิ่มการสลาย|เพิ่มทั้งการสร้างและการสลาย|ลดทั้งการสร้างและการสลาย
+a24fjex_1|glucagon, E, GH, cortisol|glucagon, E, GLP-1, somatostatin|insulin, GIP, GH, cortisol|leptin, E, calcitonin, aldosterone
+a24fjex_2|glycogenolysis, gluconeogenesis, สลายไขมัน, สร้าง ketone|glycogenesis, glycolysis, สร้างไขมัน, ลด ketone|glycogenolysis, glycolysis, สร้างไขมัน, สร้าง ketone|glycogenesis, gluconeogenesis, สลายไขมัน, ลด ketone
+a24fjex_3|ยับยั้ง insulin + glucagon, ถูกยับยั้งโดย insulin|กระตุ้น insulin + glucagon, ถูกยับยั้งโดย insulin|ยับยั้งเฉพาะ glucagon, ถูกกระตุ้นโดย insulin|กระตุ้น insulin ยับยั้ง glucagon, ไม่ถูกคุมโดย insulin
+a249wce_1|glucose ล้นไปในปัสสาวะแล้วดึงน้ำตาม|ADH หลั่งน้อยลงเพราะ glucose ต่ำ|ketone กระตุ้นกระเพาะปัสสาวะให้บีบ|aldosterone สูงทำให้ขับน้ำ
+a249wce_3|epinephrine ทำให้ซีด เหงื่อออก|insulin ทำให้ซีด เหงื่อออก|acetylcholine ทำให้หน้าแดง ผิวแห้ง|cortisol ทำให้ตัวแดง ผิวแห้ง
+a25fcgx_2|85% อยู่ในกระดูก ในเลือดราว 4 mg/dL|50% อยู่ในกระดูก ในเลือดราว 10 mg/dL|99% อยู่ในกระดูก ในเลือดราว 10 mg/dL|15% อยู่ในกระดูก ในเลือดราว 4 mg/dL
+a25fcgx_3|ราว 50% ≈ 1.2 mmol/L|ราว 10% ≈ 0.2 mmol/L|ราว 90% ≈ 2.2 mmol/L|ราว 40% ≈ 4 mmol/L
+a258alf_1|osteoblast ส่งให้ osteoclast ทำงานเมื่อมี PTH|osteoclast ส่งให้ osteoblast ทำงานเมื่อมี PTH|osteoblast ส่งให้ osteoclast หยุดเมื่อมี PTH|chief cell ส่งให้ osteoclast ทำงานเมื่อ Ca²⁺ สูง
+a258alf_2|H⁺-ATPase pH 4.5, cathepsin K|H⁺-ATPase pH 7.4, alkaline phosphatase|Na⁺/K⁺-ATPase pH 4.5, pepsin|carbonic anhydrase pH 8, collagenase เท่านั้น
+a25j6vh_1||skin 7-dehydrocholesterol → kidney 25-OH → liver 1α-OH → 1,25-(OH)₂D₃|skin cholesterol → liver 1α-OH → kidney 25-OH → 1,25-(OH)₂D₃|gut 7-dehydrocholesterol → liver 24-OH → kidney 25-OH → 24,25-(OH)₂D₃
+a25j6vh_3|โดน UV แล้วเป็น vitamin D₃|โดน UV แล้วเป็น calcitriol ทันที|โดนความร้อนแล้วเป็น vitamin D₂|ถูก 1α-hydroxylase แล้วเป็น vitamin D₃
+a250d2t_1|Ca²⁺ ต่ำ PO₄ สูง เกิด tetany|Ca²⁺ สูง PO₄ ต่ำ เกิดนิ่วไต|Ca²⁺ ต่ำ PO₄ ต่ำ เกิด rickets|Ca²⁺ สูง PO₄ สูง เกิด tetany
+a250d2t_3|มือเกร็งเมื่อรัดแขน บอก hypocalcemia|มือเกร็งเมื่อรัดแขน บอก hypercalcemia|หน้ากระตุกเมื่อเคาะแก้ม บอก hypercalcemia|มืออ่อนแรงเมื่อรัดแขน บอก hypokalemia
+a2564my_1|จาก I cell ทำให้ถุงน้ำดีบีบ|จาก G cell ทำให้หลั่งกรด|จาก S cell ทำให้ถุงน้ำดีบีบ|จาก I cell ทำให้กระเพาะว่างเร็ว
+a2564my_2|T cell|B cell|RBC|platelet
+a2564my_3|pineal หลั่งตอนมืด|pineal หลั่งตอนสว่าง|SCN หลั่งตอนมืด|pituitary หลั่งตอนมืด
+a25fg4e_2|atrium ขับ Na⁺ และน้ำ ผ่าน guanylyl cyclase|atrium ดูดกลับ Na⁺ และน้ำ ผ่าน guanylyl cyclase|ventricle ขับ K⁺ และน้ำ ผ่าน adenylyl cyclase|JG cell ขับ Na⁺ และน้ำ ผ่าน guanylyl cyclase
+a25wnc8_1|มดลูกหดตัว (คลอด, ปวดประจำเดือน); bronchoconstriction|มดลูกคลายตัว (ยับยั้งคลอด); bronchodilation|มดลูกหดตัว (คลอด, ปวดประจำเดือน); bronchodilation|มดลูกคลายตัว (ยับยั้งคลอด); bronchoconstriction
+a25wnc8_2||PGI₂ constrict + กระตุ้น platelet, TXA₂ dilate + ยับยั้ง platelet|PGI₂ dilate + กระตุ้น platelet, TXA₂ constrict + ยับยั้ง platelet|PGI₂ constrict + ยับยั้ง platelet, TXA₂ dilate + กระตุ้น platelet
+a26915a_1|collagen → เหนียว ทนแรงดึงและบิด|collagen → แข็งแต่เปราะ|elastin → ยืดแล้วเด้งกลับ|calcium phosphate → ทนแรงกด
+a26915a_2|กระดูกกับกระดูก|กล้ามเนื้อกับกระดูก|กล้ามเนื้อกับผิวหนัง|periosteum กับกระดูก
+a26915a_3|calcium phosphate → แข็งแต่เปราะ|calcium phosphate → เหนียวทนแรงดึง|calcium carbonate → ยืดหยุ่น|magnesium phosphate → เหนียวทนแรงบิด
+a263j8f_1||ตัวอ่อน บนผิวกระดูก, หลั่ง osteoid, ส่งสัญญาณทาง gap junction เท่านั้น|หลาย nucleus ใน Howship's lacunae, หลั่งกรด, สลาย matrix|เต็มวัย ใน medullary cavity, สร้างเม็ดเลือด, ส่งสัญญาณทาง Volkmann's canal
+a263j8f_2|unmineralized matrix|mineralized matrix|เซลล์กระดูกเต็มวัย|กระดูกอ่อนที่มีแคลเซียม
+a263j8f_3|calcium phosphate + calcium hydroxide|calcium carbonate + calcium hydroxide|calcium phosphate + calcium chloride|magnesium phosphate + calcium oxide
+a26qsqj_1|ตามขวาง ตั้งฉาก central canal|ตามยาว อยู่กลาง osteon|ช่องเล็กเชื่อม lacunae เข้าหากัน|โพรงกลาง shaft เก็บ marrow
+a26qsqj_2|ระหว่าง osteon, เหลือจาก remodeling|รอบ central canal, วงซ้อนของ osteon|รอบนอก shaft, ใต้ periosteum|ใน spongy bone, เรียงเป็นตาข่าย
+a26qsqj_3|collagen สลับทิศระหว่างชั้น → ทนแรงบิด|collagen เรียงทิศเดียวทุกชั้น → ทนแรงบิด|collagen สลับทิศระหว่างชั้น → ยืดหยุ่นเหมือนยาง|แร่ธาตุสลับชั้นกับไขมัน → เบา
+a26oovk_1|ผู้ใหญ่ yellow, ทารก red|ผู้ใหญ่ red, ทารก yellow|ผู้ใหญ่ yellow, ทารก yellow|ผู้ใหญ่ red, ทารก red
+a26oovk_2|ไขมัน, anemia รุนแรงกลับเป็น red ได้|ไขมัน, เปลี่ยนกลับเป็น red ไม่ได้|สร้างเม็ดเลือด, พบมากในทารก|เก็บ calcium, anemia รุนแรงกลับเป็น red ได้
+a26oovk_3|shaft, compact bone|ปลายกระดูก, spongy bone|shaft, spongy bone|ปลายกระดูก, hyaline cartilage
+a26p91e_1|epiphysis เกิดหลังคลอด|diaphysis เกิดก่อนคลอด|epiphysis เกิดก่อนสัปดาห์ที่ 8|diaphysis เกิดหลังคลอด
+a26p91e_2|diaphysis เกิดก่อนคลอด|epiphysis เกิดหลังคลอด|diaphysis เกิดหลังคลอด|epiphysis เกิดก่อนคลอด
+a26p91e_3|perichondrium เปลี่ยนเป็น osteoblast หุ้มกลางแท่ง|endosteum เปลี่ยนเป็น osteoclast เจาะกลางแท่ง|perichondrium เปลี่ยนเป็น chondroblast หุ้มปลายแท่ง|osteoblast รวมตัวที่ epiphysis หลังคลอด
+a26m0ks_1|กระดูกอ่อนที่ทำให้กระดูกยาวขึ้น|กระดูกอ่อนที่ลดแรงเสียดทานในข้อ|compact bone ที่ทำให้กระดูกหนาขึ้น|fibrocartilage ที่เชื่อมรอยหัก
+a26m0ks_2|กระดูกใหม่มาแทน ราว 6–8 สัปดาห์|กระดูกใหม่มาแทน ราว 2–3 วัน|กระดูกอ่อนเชื่อมรอยหัก ราว 6–8 เดือน|ก้อนเลือดอุดรอยหัก ภายใน 8 ชั่วโมง
+a26m0ks_3|เชื่อมรอยหักชั่วคราวก่อนเป็นกระดูก|ก้อนเลือดที่เกิดทันทีหลังหัก|กระดูกแข็งที่แทนที่หลัง 6–8 สัปดาห์|compact bone ที่ปรับรูปในขั้นสุดท้าย
+a2633v9_2|ช่วยดูดซึม Ca²⁺ ที่ duodenum|ลดการดูดซึม Ca²⁺ ที่ duodenum|ช่วยดูดซึม Ca²⁺ ที่ colon เท่านั้น|ช่วยขับ Ca²⁺ ทางไต
+a271d5z_1|ขาวนวล เรียบ พบมากที่สุด เช่น ผิวข้อ|ยืดหยุ่น เหลือง เช่น ใบหู epiglottis|แข็งแรงที่สุด เช่น หมอนรองกระดูก|ขาวนวล เรียบ พบน้อยที่สุด เช่น pubic symphysis
+a271d5z_2|ใบหูและ epiglottis|ผิวข้อและ trachea|หมอนรองกระดูกและ meniscus|ซี่โครงและจมูก
+a271d5z_3|intervertebral disc, pubic symphysis, meniscus|ผิวข้อ, trachea, costal cartilage|ใบหู, epiglottis, eustachian tube|epiphyseal plate, จมูก, larynx
+a273qaq_1|ยึดด้วย connective tissue เหนียว ขยับได้น้อย|ยึดด้วย hyaline cartilage ขยับได้น้อย|มีโพรงข้อและน้ำไขข้อ ขยับได้อิสระ|ยึดด้วย fibrocartilage รับแรงกระแทก
+a273qaq_2|less stable|more stable|equally stable|more cartilaginous
+a273qaq_3|freely movable = synovial|immovable = fibrous|slightly movable = cartilaginous|freely movable = cartilaginous
+a27u5cm_1|รากฟันกับเบ้าฟัน|tibia กับ fibula|เหงือกกับเคลือบฟัน|กะโหลกแต่ละชิ้น
+a27u5cm_2|กะโหลก, ข้อตาย → synostosis|ฟันกับเบ้าฟัน, ข้อขยับได้ → synovial|กระดูกสันหลัง, รับแรง → symphysis|tibia กับ fibula, ข้อตาย → gomphosis
+a27u5cm_3|ฟันกับเบ้าฟัน|กะโหลกแต่ละชิ้น|tibia กับ fibula|กระดูกหัวหน่าวสองข้าง
+a27sksp_1|hyaline + fibro; กลางลำตัว: pubic, mandibular, vertebral bodies|hyaline อย่างเดียว; costochondral, epiphyseal plate|fibrous tissue; กะโหลก, ฟัน|synovial; ไหล่, สะโพก, เข่า
+a27sksp_2|hyaline, costochondral, epiphyseal plate|fibrocartilage, pubic, vertebral bodies|elastic, ใบหู, epiglottis|hyaline, หมอนรองกระดูก, meniscus
+a27sksp_3|รับแรงกระแทก|สร้างน้ำไขข้อ|ยึดไม่ให้ขยับเลย|สร้างเม็ดเลือด
+a276i0t_1|synovial fluid เหนียวลื่น|กระดูกแข็งและเปราะ|cartilage มีหลอดเลือดมาก|ligament ยืดได้เหมือนยาง
+a276i0t_2|ชั้นนอกของ capsule|ชั้นในของ capsule|ชั้นหุ้มปลายกระดูกในข้อ|หมอนรองในโพรงข้อ
+a276i0t_3|ผลิต synovial fluid|ผลิต hyaline cartilage|ดูดซับแรงกระแทก|ยึดกระดูกให้ข้อแน่น
+a27iq9p_1|rotation, supination, pronation; radioulnar, atlantoaxial|flexion, extension; elbow, interphalangeal|opposition, abduction; CMC นิ้วโป้ง|gliding; intercarpal, facet
+a27iq9p_2|CMC นิ้วโป้งเท่านั้น|MCP นิ้วชี้|atlantoaxial|radiocarpal
+a27iq9p_3|MCP, atlantooccipital|CMC นิ้วโป้ง, intercarpal|hip, shoulder|elbow, atlantoaxial
+a274svy_1|articular cartilage สึก|synovial membrane อักเสบจาก autoimmune|ผลึก urate สะสมในข้อ|เชื้อแบคทีเรียเข้าข้อ
+a274svy_2|ขยับขึ้นลงและยื่นหน้าหลัง|ขยับขึ้นลงเท่านั้น|หมุนได้รอบเหมือนหัวไหล่|ขยับไม่ได้หลังฟันขึ้นครบ
+a274svy_3|trochlea + ulna|acetabulum + femur|glenoid + humerus|talus + tibia
+a28wtg1_1|รูปกระสวย ไม่มีลาย nucleus อยู่กลาง|ทรงกระบอก มีลาย nucleus อยู่ขอบ|แตกแขนง มีลาย nucleus อยู่กลาง|รูปกระสวย มีลาย nucleus อยู่ขอบ
+a28wtg1_2|แตกแขนง มี intercalated disc|ไม่แตกแขนง มี motor end plate|รูปกระสวย มี dense body|แตกแขนง ไม่มีลาย
+a28wtg1_3|มีลาย หลาย nucleus อยู่ขอบ สั่งได้|มีลาย nucleus เดียวอยู่กลาง สั่งไม่ได้|ไม่มีลาย nucleus เดียวอยู่กลาง สั่งไม่ได้|มีลาย หลาย nucleus อยู่กลาง สั่งไม่ได้
+a28mvc3_2|muscle fiber แต่ละเส้น|fascicle แต่ละมัด|กล้ามเนื้อทั้งมัด|myofibril แต่ละเส้น
+a28igqz_1|3–5 fibers, งานละเอียด|3–5 fibers, งานออกแรงมาก|1,000–2,000 fibers, งานละเอียด|100–200 fibers, งานทรงตัว
+a28igqz_2|Ca²⁺, ryanodine receptor|Na⁺, DHP receptor|ACh, nicotinic receptor|ATP, troponin-C
+a28igqz_3|ออกแรงได้มาก|ทำงานละเอียดได้มาก|ล้าช้าที่สุด|ตอบสนองก่อนเสมอ
+a288dxf_1|หลุดจาก actin|จับ actin แน่นขึ้น|ดึง actin เข้าหากัน|ปล่อย Ca²⁺
+a288dxf_2|ปล่อย ADP กับ Pi แล้วดึง actin|จับ ATP แล้วดึง actin|สลาย ATP แล้วหลุดจาก actin|จับ Ca²⁺ แล้วปล่อย actin
+a288dxf_3|Ca²⁺ เข้า knob → ACh → nicotinic → Na⁺ เข้า|K⁺ เข้า knob → ACh → muscarinic → Ca²⁺ เข้า|Ca²⁺ ออกจาก knob → NE → nicotinic → Na⁺ เข้า|Na⁺ เข้า knob → ACh → muscarinic → K⁺ ออก
+a28st13_1|จำนวน motor unit|ความถี่ของ AP ในเส้นเดียว|ขนาดของ AP|จำนวน sarcomere
+a28st13_2|tension คงที่ ความยาวเปลี่ยน มี work|tension เพิ่ม ความยาวคงที่ ไม่มี work|tension คงที่ ความยาวคงที่ ไม่มี work|tension ลด ความยาวเปลี่ยน ไม่มี work
+a28st13_3|excitation และ EC coupling|การปั๊ม Ca²⁺ กลับ SR|cross-bridge cycle|การสร้าง ATP ใหม่
+a28g34o_1|O₂|Ca²⁺|glycogen|creatine phosphate
+a28sok6_1|spasm ที่นาน ตึงและปวด|หดเกร็งต่อเนื่องจาก UMN lesion|กล้ามเนื้อลีบจากไม่ได้ใช้|กล้ามเนื้ออ่อนแรงเมื่อใช้ซ้ำ
+a28sok6_2|ไม่ได้ใช้หรือเส้นประสาทเสีย|ใช้งานหนักต่อเนื่อง|UMN lesion เท่านั้น|ขาด ACh esterase
+a28sok6_3|เกร็งต่อเนื่อง จาก upper motor neuron|อ่อนปวกเปียก จาก upper motor neuron|เกร็งต่อเนื่อง จาก lower motor neuron|สั่นขณะพัก จาก cerebellar
+a28iy06_1|ยับยั้ง MLCK → คลาย|กระตุ้น MLCK → หด|ยับยั้ง phosphatase → หด|ยับยั้ง SERCA → คลาย
+a28iy06_3|phosphorylate LC20 → จับ actin|dephosphorylate LC20 → หลุดจาก actin|phosphorylate troponin → จับ Ca²⁺|phosphorylate phospholamban → คลาย
+a28dmck_2|phospholamban หัวใจบีบแรงและคลายเร็ว|MLCK หัวใจบีบเบาและคลายช้า|phospholamban หัวใจบีบแรงแต่คลายช้า|troponin-T หัวใจบีบเบาและคลายเร็ว
+a28dmck_3|Ca²⁺ เข้า → ryanodine → Ca²⁺ จาก SR|Na⁺ เข้า → DHP → Ca²⁺ จาก mitochondria|AP → DHP ดึง ryanodine โดยไม่ต้องมี Ca²⁺ เข้า|IP₃ → ryanodine → Ca²⁺ ออกนอก cell
+a29tsq6_1|หญิง 37–48% ชาย 45–52%|หญิง 45–52% ชาย 37–48%|หญิง 20–30% ชาย 25–35%|หญิง 55–60% ชาย 60–65%
+a29tsq6_2|130,000–360,000/µL|4,000–11,000/µL|4–6 ล้าน/µL|13,000–36,000/µL
+a29tsq6_3|ที่ไม่มี clotting proteins|ที่ยังมี clotting proteins ครบ|ที่ไม่มี albumin|รวมกับเม็ดเลือดทั้งหมด
+a29tlv3_1|ตับสร้าง ไตขับ|ไตสร้าง ตับขับ|กล้ามเนื้อสร้าง ไตขับ|ม้ามสร้าง ตับขับ
+a29tlv3_2|protein มากสุดใน plasma คุม oncotic pressure|protein มากสุดใน plasma เป็น antibody|protein น้อยสุดใน plasma คุม oncotic pressure|protein ราว 4% ใน plasma ใช้แข็งตัวของเลือด
+a29tlv3_3|36%|60%|4%|90%
+a29l8ls_1|ไต, หลั่งเมื่อ PO₂ ต่ำ|ไต, หลั่งเมื่อ PO₂ สูง|ตับ, หลั่งเมื่อเหล็กต่ำ|ไขกระดูก, หลั่งเมื่อ PO₂ ต่ำ
+a29l8ls_2|เพิ่ม DNA ไม่แบ่งเซลล์|แบ่งเซลล์ ไม่เพิ่ม DNA|เสีย nucleus ก่อนเข้าเลือด|รวมเซลล์หลายตัวเข้าด้วยกัน
+a29l8ls_3|yolk sac 0–2 → liver/spleen 2–7 → marrow 5–9|liver/spleen 0–2 → yolk sac 2–7 → marrow 5–9|marrow 0–2 → yolk sac 2–7 → liver/spleen 5–9|yolk sac 0–2 → marrow 2–7 → liver/spleen 5–9
+a299y8c_1|Fe²⁺ จับ O₂, Hb 1 ตัวจับได้ 4 O₂|Fe³⁺ จับ O₂, Hb 1 ตัวจับได้ 4 O₂|Fe²⁺ จับ O₂, Hb 1 ตัวจับได้ 1 O₂|Cu²⁺ จับ O₂, Hb 1 ตัวจับได้ 2 O₂
+a299y8c_2|Fe³⁺ ปล่อย O₂ ยาก|Fe²⁺ ปล่อย O₂ ง่าย|Fe³⁺ ปล่อย O₂ ง่าย|Fe²⁺ จับ CO แทน O₂
+a294o8g_1|ไม่มี antigen H → รับได้จาก Bombay เท่านั้น|ไม่มี antigen H → รับกรุ๊ป O ได้ทุกคน|มีแต่ antigen H → รับได้จากทุกกรุ๊ป|ไม่มี antigen D → รับได้จาก Rh⁻ เท่านั้น
+a294o8g_2|แม่ Rh⁻ ลูก Rh⁺, ครรภ์ถัดไป anti-D|แม่ Rh⁺ ลูก Rh⁻, ครรภ์ถัดไป anti-D|แม่ Rh⁻ ลูก Rh⁻, ครรภ์แรก anti-D|แม่กรุ๊ป O ลูกกรุ๊ป O, ครรภ์ถัดไป anti-H
+a294o8g_3||A มี anti-A, O = universal recipient, AB = universal donor|A มี anti-B, O = universal recipient, AB = universal donor|A มี anti-A, O = universal donor, AB = universal recipient
+a29k4fx_1||60–70%; 3–5 lobes; bacteria|<1%; 2 lobes; histamine, heparin|20–30%; nucleus กลม; antibody
+a29k4fx_2|60–70%, PMN, phagocytose bacteria|20–30%, nucleus กลม, สร้าง antibody|2–4%, 2 lobes, ฆ่า parasite|60–70%, PMN, หลั่ง histamine และ heparin
+a29k4fx_3|3–8%, ใหญ่สุด → macrophage|20–30%, เล็กสุด → plasma cell|3–8%, ใหญ่สุด → mast cell|60–70%, ใหญ่สุด → macrophage
+a29zecz_1|ร่างกายสร้าง antibody เอง จากติดเชื้อหรือวัคซีน|ได้รับ antibody สำเร็จ จากรกหรือน้ำนม|ได้รับ antibody สำเร็จ จาก antivenom|มีมาแต่เกิด ไม่จำเพาะต่อเชื้อ
+a29zecz_2|perforin กับ granzyme|antibody กับ complement|histamine กับ heparin|lysozyme กับ HOCl เท่านั้น
+a29zecz_3|การแพ้และ anaphylaxis|การข้ามรกไปปกป้องทารก|เยื่อเมือกและน้ำนม|การตอบสนองครั้งแรก
+a29e68v_1|fibrinogen เชื่อม platelet|vWF เชื่อม collagen|thrombin เชื่อม fibrin|heparin เชื่อม antithrombin
+a29e68v_2||fibrinogen–vWF–GPIIb → NO, PGI₂ → GPIb + collagen|collagen–fibrin–GPIb → heparin, tPA → GPIIb–IIIa + plasmin|collagen–vWF–GPIIb–IIIa → serotonin, ADP, PGI₂ → GPIb + thrombin
+a29lvkp_1|เชื่อม fibrin ให้เป็นร่างแหแข็งแรง|เปลี่ยน prothrombin เป็น thrombin|เปลี่ยน fibrinogen เป็น fibrin|ย่อย fibrin ให้ลิ่มสลาย
+a29lvkp_2|fibrinogen เป็น fibrin|fibrin เป็น fibrinogen|prothrombin เป็น thrombin|plasminogen เป็น plasmin
+a29lvkp_3|XII → XI → IX → VIII → X ช้ากว่า|III → VII → X เร็วกว่า|XII → IX → XI → VII → X เร็วกว่า|X → V → II → I ช้ากว่า
+a29odlz_1|Xa + thrombin|VIIIa + Va|plasmin + tPA|COX-1 + TXA₂
+a29odlz_2|II, VII, IX, X|I, V, VIII, XIII|III, IV, V, VI|VIII, IX, XI, XII
+a29odlz_3|VIIIa, Va|Xa, IIa|VIIa, IXa|XIIa, XIa
+a30main_1|melanin อยู่ที่ stratum basale|melanin อยู่ที่ stratum corneum|keratin อยู่ที่ stratum basale|melatonin อยู่ที่ dermis
+a30main_2|จับและเสนอ antigen ใน epidermis|รับสัมผัสเบาใน epidermis|สร้าง melanin ใน epidermis|สร้าง collagen ใน dermis
+a30main_3|ถึง dermis ปลายประสาทเสีย จึงไม่ปวด|แค่ epidermis ปลายประสาทปกติ จึงปวดมาก|ถึง dermis ตื้น มีตุ่มน้ำ จึงปวดมาก|แค่ epidermis ปลายประสาทเสีย จึงไม่ปวด
+a31main_1|atrium depolarize|atrium repolarize|ventricle depolarize|AV node หน่วงสัญญาณ
+a31main_2|ventricle repolarize|ventricle depolarize|atrium repolarize|Purkinje depolarize
+a31main_3|หน่วงสัญญาณให้ atrium บีบก่อน ventricle|เริ่มสัญญาณเป็นจังหวะหลักของหัวใจ|เร่งสัญญาณให้ ventricle บีบก่อน atrium|กระจายสัญญาณเร็วทั่ว ventricle
+a32main_1||ความต้านทานที่ ventricle ต้องบีบสู้ ยิ่งมาก stroke volume ยิ่งลด|เลือดที่ยืด ventricle ก่อนบีบ ยิ่งมาก stroke volume ยิ่งลด|เลือดที่เหลือใน ventricle หลังบีบ ยิ่งมาก stroke volume ยิ่งเพิ่ม
+a32main_2|stroke volume หาร EDV ปกติราว 55–70%|stroke volume หาร ESV ปกติราว 55–70%|ESV หาร EDV ปกติราว 55–70%|stroke volume หาร EDV ปกติราว 30–40%
+a32main_3|mitral และ tricuspid ปิด|aortic และ pulmonic ปิด|mitral และ tricuspid เปิด|aortic และ pulmonic เปิด
+a33main_1|diastolic + 1/3 ของ pulse pressure|systolic + 1/3 ของ pulse pressure|diastolic + 1/2 ของ systolic|systolic − 1/3 ของ diastolic
+a33main_2|baroreceptor ที่ส่งทาง CN IX|baroreceptor ที่ส่งทาง CN X|chemoreceptor ที่ส่งทาง CN IX|baroreceptor ที่ส่งทาง CN VII
+a34main_1|ลด surface tension กัน alveoli แฟบ|เพิ่ม surface tension กัน alveoli โป่ง|ลด surface tension ทำให้หลอดลมหด|เพิ่มความหนืดเมือก กันเชื้อเข้าปอด
+a34main_2|ลมเข้า pleural space ปอดแฟบ|น้ำเข้า pleural space ปอดแฟบ|ลมค้างใน alveoli ปอดโป่ง|เลือดเข้า alveoli ปอดแน่น
+a35main_2|CO จับ Hb แน่นกว่า O₂ มาก|CO จับ Hb หลวมกว่า O₂ มาก|CO เปลี่ยน Fe²⁺ เป็น Fe³⁺|CO ทำลาย alveoli โดยตรง
+a36main_1|การเคลื่อนไหวของทางเดินอาหาร|การหลั่งและเลือดที่ submucosa|การดูดซึมไขมัน|การหลั่งกรดเท่านั้น
+a36main_2|LES ไม่คลายเมื่อกลืน|LES หย่อนตลอดเวลา|pylorus ไม่คลายหลังอาหาร|UES ไม่คลายเมื่อกลืน
+a36main_3|ช่วงอดอาหาร คุมโดย motilin|หลังอาหาร คุมโดย motilin|ช่วงอดอาหาร คุมโดย gastrin|หลังอาหาร คุมโดย CCK
+a37main_1|parietal cell ช่วยดูดซึม B12 ที่ terminal ileum|chief cell ช่วยดูดซึม B12 ที่ terminal ileum|parietal cell ช่วยดูดซึม iron ที่ duodenum|G cell ช่วยดูดซึม folate ที่ jejunum
+a37main_2|HCO₃⁻ เมื่อมีกรดในลำไส้|HCO₃⁻ เมื่อมีไขมันในลำไส้|enzyme เมื่อมีไขมันในลำไส้|insulin เมื่อมี glucose ในลำไส้
+a37main_3|ไขมันจากลำไส้เข้า lymph|ไขมันจากตับเข้าเลือด|cholesterol กลับตับ|ไขมันจากลำไส้เข้า portal vein
+a38main_1|macrophage ประจำตับ|เซลล์เก็บ vitamin A ในตับ|เซลล์สร้างน้ำดีในตับ|T cell ประจำตับ
+a38main_2|ไม่ละลายน้ำ ต้องเกาะ albumin|ละลายน้ำ ขับทางปัสสาวะได้|ละลายน้ำ ขับทางน้ำดีได้ทันที|ไม่ละลายน้ำ ต้องเกาะ transferrin
+a38main_3|portal hypertension และ albumin ต่ำ|portal hypertension และ albumin สูง|ความดันปอดสูง และ globulin ต่ำ|น้ำดีอุดตัน และ bilirubin สูง
+a39main_1|จับ NaCl ในท่อไต คุม GFR และ renin|จับ BP ใน afferent arteriole และหลั่ง renin เอง|ดูดน้ำกลับใน collecting duct ตาม ADH|กรองเลือดใน glomerulus ด้วย foot process
+a39main_2|foot process เป็นชั้นกรอง|รู fenestrae เป็นชั้นกรองแรก|brush border ดูดกลับ|actin หดคุมพื้นที่กรอง
+a40main_1|ดูด NaCl กลับแต่ไม่ให้น้ำผ่าน|ดูดน้ำกลับแต่ไม่ให้ NaCl ผ่าน|ดูดทั้ง NaCl และน้ำกลับเท่ากัน|ขับ NaCl ออกและให้น้ำผ่าน
+a40main_2|เก็บ Na⁺ ขับ K⁺ ที่ท่อไตส่วนปลาย|เก็บ K⁺ ขับ Na⁺ ที่ท่อไตส่วนปลาย|เก็บ Na⁺ ขับ K⁺ ที่ท่อไตส่วนต้น|เก็บน้ำอย่างเดียวที่ collecting duct
+a42main_2|Sertoli cell ต่อกันแน่น|Leydig cell ต่อกันแน่น|หลอดเลือดไม่มีรู|spermatogonia ต่อกันแน่น
+a42main_3|5α-reductase|aromatase|17β-HSD เท่านั้น|21-hydroxylase
+a43main_1|progesterone หลังไข่ตก|progesterone ก่อนไข่ตก|FSH หลังไข่ตก|hCG หลังไข่ตก
+a43main_2|รก รักษา corpus luteum ช่วงต้นครรภ์|pituitary รักษา corpus luteum ช่วงต้นครรภ์|รก บีบมดลูกช่วงใกล้คลอด|corpus luteum รักษารกตลอดครรภ์
+a43main_3|granulosa cell ให้ follicle โต|theca cell ให้สร้าง androgen|corpus luteum ให้สร้าง progesterone|Leydig cell ให้สร้าง testosterone
+o01nvke_2|ให้ครบทุก orbital ก่อนแล้วค่อยเข้าคู่|เข้าคู่ให้เต็ม orbital แรกก่อนเสมอ|ลง orbital พลังงานสูงก่อน|ให้ spin ตรงข้ามกันทุก orbital
+o01nvke_3|ไม่เกิน 2 ตัว spin ตรงข้าม|ไม่เกิน 2 ตัว spin เดียวกัน|ไม่เกิน 1 ตัว|ไม่เกิน 8 ตัว spin ใดก็ได้
+o016pom_1|ใช้ e⁻ ร่วมกัน|ให้และรับ e⁻ ขาดจากกัน|ดึงดูดกันด้วยประจุตรงข้าม|ยึดกันผ่าน H กับ lone pair
+o016pom_2|< 0.5 nonpolar, 0.5–2 polar, > 2 ionic|< 0.5 ionic, 0.5–2 polar, > 2 nonpolar|< 0.5 polar, 0.5–2 ionic, > 2 nonpolar|< 2 nonpolar, 2–4 polar, > 4 ionic
+o016pom_3|ดึง e⁻ ในพันธะ, F สูงสุด|ดึง e⁻ ในพันธะ, O สูงสุด|ให้ e⁻ ในพันธะ, F สูงสุด|เสีย e⁻ จนเป็นไอออน, Cs สูงสุด
+o01a7d0_1|มีทั้ง + และ − แต่ประจุสุทธิ 0|มีแต่ + ประจุสุทธิ +1|มีแต่ − ประจุสุทธิ −1|ไม่มีประจุบนอะตอมใดเลย
+o01a7d0_2|เพิ่มขึ้น 1|ลดลง 1|เพิ่มขึ้น 2|ไม่เปลี่ยน
+o01a7d0_3|3 พันธะ 1 lone pair ประจุ +1|2 พันธะ 2 lone pair ประจุ 0|1 พันธะ 3 lone pair ประจุ −1|3 พันธะ 2 lone pair ประจุ −1
+o01bomd_1||มีขั้วละลายในไม่มีขั้ว ไม่มีขั้วละลายในมีขั้ว|โมเลกุลเล็กละลายในเล็ก ใหญ่ละลายในใหญ่|มีขั้วละลายได้ทุกตัวทำละลาย ไม่มีขั้วไม่ละลายในอะไรเลย
+o01bomd_2|H-bond > dipole–dipole > van der Waals|dipole–dipole > H-bond > van der Waals|van der Waals > dipole–dipole > H-bond|H-bond > van der Waals > dipole–dipole
+o01bomd_3|induced dipole ยิ่งพื้นที่สัมผัสมาก แรงยิ่งมาก|induced dipole ยิ่งพื้นที่สัมผัสมาก แรงยิ่งน้อย|permanent dipole ยิ่งโมเลกุลเล็ก แรงยิ่งมาก|H กับ lone pair ยิ่งแตกกิ่งมาก แรงยิ่งมาก
+o01z04w_1|RCOOH > H₂O > ROH > RC≡CH|H₂O > RCOOH > RC≡CH > ROH|ROH > H₂O > RCOOH > RC≡CH|RC≡CH > ROH > H₂O > RCOOH
+o01z04w_2|กรดให้ H⁺ ไปแล้ว|เบสรับ H⁺ มาแล้ว|กรดรับ e⁻ คู่แล้ว|เบสให้ e⁻ คู่แล้ว
+o01z04w_3||acid รับ H⁺, base ให้ H⁺|acid รับคู่ e⁻, base ให้คู่ e⁻|acid ให้ OH⁻, base รับ OH⁻
+o01zmix_1|มองตามแกนพันธะ C–C|มองจากด้านข้างตั้งฉากกับพันธะ C–C|มองด้วยเส้นทึบและเส้นประ|มองเป็นกากบาทเส้นตั้งกับเส้นนอน
+o01zmix_2|ใน 2 มิติด้วยเส้นตั้งและเส้นนอน|ตามแกนพันธะ C–C ด้วยวงกลม|ด้วย wedge ทึบและเส้นประ|ด้วยรูปเก้าอี้ axial กับ equatorial
+o01zmix_3|4 ตัว จึงไม่มี H|4 ตัว จึงมี H 1 ตัว|3 ตัว จึงมี H 1 ตัว|3 ตัว จึงไม่มี H
+o01plqw_1|urea จาก ammonium cyanate ล้ม|acetic acid จาก ethanol ล้ม|urea จาก ammonium cyanate สนับสนุน|benzene จาก acetylene ล้ม
+o01plqw_2|ต้องได้จากสิ่งมีชีวิตเท่านั้น|สังเคราะห์จากสารอนินทรีย์ได้|มีคาร์บอนทุกตัวแต่ไม่มี H|สลายเป็นสารอนินทรีย์ไม่ได้
+o01plqw_3|C ต่อกับ C เองได้เป็นสายยาวและวง|C ต่อกับ H ได้มากที่สุด 4 ตัว|C เปลี่ยน hybrid ได้ 3 แบบ|C สร้างพันธะไอออนิกกับโลหะ
+o02z1ye_1|ที่ให้หมู่หลักได้เลขต่ำสุด|ที่ให้หมู่หลักได้เลขสูงสุด|ที่ใกล้หมู่ methyl ที่สุดเสมอ|ซ้ายสุดของรูปเสมอ
+o02z1ye_2|acid > ester > amide > aldehyde > ketone > alcohol > amine|acid > alcohol > ketone > aldehyde > amide > ester > amine|amine > alcohol > ketone > aldehyde > amide > ester > acid|acid > amide > ketone > ester > alcohol > aldehyde > amine
+o02z1ye_3|-al = aldehyde, -one = ketone|-al = ketone, -one = aldehyde|-al = alcohol, -one = ketone|-al = aldehyde, -one = ester
+o02q0gg_1|ใช้ตัวเลขบอกตำแหน่ง ใช้ o, m, p ไม่ได้|ใช้ o, m, p บอกตำแหน่ง ใช้ตัวเลขไม่ได้|ใช้ตัวเลขหรือ o, m, p ก็ได้|ไม่ต้องบอกตำแหน่ง
+o02q0gg_2|C₆H₅– ต่อที่วงโดยตรง|C₆H₅CH₂– มี CH₂ คั่น|C₆H₄< ต่อสองตำแหน่ง|C₆H₁₁– วงที่ไม่ aromatic
+o02q0gg_3|C₆H₅CH₂– มี CH₂ คั่น|C₆H₅– ต่อที่วงโดยตรง|C₆H₅CO– มี C=O คั่น|C₆H₅CH=CH– มีพันธะคู่คั่น
+o02xndf_1|มด ชื่อ IUPAC คือ methanoic acid|น้ำส้มสายชู ชื่อ IUPAC คือ ethanoic acid|มด ชื่อ IUPAC คือ ethanoic acid|เนยบูด ชื่อ IUPAC คือ butanoic acid
+o02xndf_2|prefix + parent + suffix|parent + prefix + suffix|suffix + parent + prefix|prefix + suffix + parent
+o02xndf_3|Penicillium notatum สั้นกว่า|Streptomyces สั้นกว่า|Aspergillus niger สั้นกว่า|Penicillium notatum ยาวกว่า
+o02wee0_1|R–COO–R′ ได้จากกรดกับ alcohol|R–CO–NH–R′ ได้จากกรดกับ amine|R–O–R′ ได้จาก alcohol สองตัว|R–COO–R′ ได้จาก aldehyde กับ alcohol
+o02wee0_2|–C≡N มีพันธะสามระหว่าง C กับ N|–C=N– มีพันธะคู่ระหว่าง C กับ N|–NO₂ มี N ต่อกับ O สองตัว|–CONH₂ มี C=O ต่อกับ N
+o02wee0_3|R–O–R′ มี O คั่นระหว่าง C สองข้าง|R–CO–R′ มี C=O คั่นกลาง|R–S–R′ มี S คั่นระหว่าง C สองข้าง|R–OH มี O ต่อกับ H
+o02tk6b_1|ที่มีระบบ π ตาม Hückel's rule เช่น benzene|ที่ไม่มีระบบ π เช่น cyclohexane|ที่มีพันธะคู่ 1 พันธะ เช่น cyclohexene|ที่มี π 4 ตัว เช่น cyclobutadiene
+o02tk6b_2|ไม่ aromatic เช่น cyclohexane|เป็น aromatic เช่น benzene|มี N ในวงเสมอ เช่น pyridine|ไม่มีวง เช่น hexane
+o02tk6b_3|มีแค่ C กับ H|มี C, H และ O|มี C กับ halogen|มี C, H และ N
+o03aopr_1||ลูกศรหัวเต็ม แทนการย้าย e⁻ 2 ตัว|ลูกศรหัวครึ่ง แทนการย้าย e⁻ 2 ตัว|ลูกศรสองหัว แทน resonance
+o03aopr_2|EN สูงเอา e⁻ ทั้งคู่ ได้ cation กับ anion|EN ต่ำเอา e⁻ ทั้งคู่ ได้ cation กับ anion|ทั้งสองแบ่ง e⁻ คนละตัว ได้ radical|EN สูงเอา e⁻ ตัวเดียว ได้ radical กับ anion
+o03aopr_3||e⁻ ไปที่อะตอม EN สูงทั้งคู่ ได้ ion ใช้ตัวทำละลายมีขั้ว|แบ่ง e⁻ คนละ 1 ตัว ได้ cation กับ anion ใช้แสง|แบ่ง e⁻ คนละ 2 ตัว ได้ carbanion ใช้ความร้อน
+o03pkux_1|จุดพลังงานสูงสุด แยกเก็บไม่ได้|จุดพลังงานต่ำสุดระหว่างสองขั้น ตรวจพบได้|จุดพลังงานสูงสุด แยกเก็บได้|จุดพลังงานของผลิตภัณฑ์ เสถียรที่สุด
+o03pkux_2|3° > 2° > 1° > methyl|methyl > 1° > 2° > 3°|2° > 3° > 1° > methyl|1° > 2° > methyl > 3°
+o03pkux_3|nucleophile, methyl เสถียรสุด|nucleophile, 3° เสถียรสุด|electrophile, methyl เสถียรสุด|electrophile, 3° เสถียรสุด
+o039ll6_1|มี O มาก เช่น KMnO₄, K₂Cr₂O₇, O₃|มี H มาก เช่น NaBH₄, LiAlH₄, H₂|มี lone pair เช่น NH₃, H₂O, OH⁻|ขาด e⁻ เช่น AlCl₃, BF₃, H⁺
+o039ll6_2|มี H มาก เช่น NaBH₄, LiAlH₄, H₂/Ni|มี O มาก เช่น KMnO₄, K₂Cr₂O₇, O₃|มี H มาก เช่น H₂SO₄, HNO₃, HCl|มี halogen เช่น Br₂, Cl₂, I₂
+o039ll6_3|มี e⁻ เหลือ ให้คู่ e⁻|ขาด e⁻ รับคู่ e⁻|มี e⁻ เดี่ยว ให้ e⁻ ตัวเดียว|มี H⁺ เหลือ ให้ H⁺
+o0394om_1|พันธะเก่าแตกพร้อมพันธะใหม่เกิด ในขั้นเดียว|พันธะเก่าแตกก่อน ได้ C⁺ แล้วพันธะใหม่เกิด|พันธะใหม่เกิดก่อน ได้ tetrahedral แล้วพันธะเก่าแตก|radical ชนกันต่อเนื่องเป็นสายโซ่
+o0394om_2||เริ่มจากอะตอมที่ขาด e⁻ ไปหา e⁻|เริ่มจาก H⁺ ไปหาคู่ e⁻|เริ่มจากนิวเคลียสไปหาประจุบวก
+o0394om_3||ขั้นเดียว ไม่ผ่าน intermediate เช่น SN2|หลายขั้น ไม่มี intermediate มีแต่ transition state|ขั้นเดียว ผ่าน C⁺ ที่แยกเก็บได้
+o0322e8_2|monomer ต่อกันเป็น polymer|polymer แตกออกเป็น monomer|isomer เปลี่ยนรูปไปมา|monomer แลกหมู่กัน
+o0322e8_3|เติมเข้าพันธะ π ของสารไม่อิ่มตัว|แทนที่ H ของสารอิ่มตัว|ขจัดหมู่ออกจากสารอิ่มตัว|ย้ายหมู่ภายในโมเลกุลเดียวกัน
+o045ene_1|sp³–sp³ ยาว 1.54 Å|sp²–sp² ยาว 1.34 Å|sp–sp ยาว 1.20 Å|sp³–sp³ ยาว 1.20 Å
+o045ene_2|CₙH₂ₙ₊₂ ถ้าเป็นวง CₙH₂ₙ|CₙH₂ₙ ถ้าเป็นวง CₙH₂ₙ₋₂|CₙH₂ₙ₋₂ ถ้าเป็นวง CₙH₂ₙ₊₂|CₙH₂ₙ₊₂ ถ้าเป็นวง CₙH₂ₙ₊₂
+o045ene_3|C sp³ มุม 109.5°|C sp² มุม 120°|C sp³ มุม 120°|C sp มุม 180°
+o04s6uk_1|รูปที่เสถียรที่สุดของ cyclohexane|รูปที่พลังงานสูงที่สุดของ cyclohexane|รูปที่เสถียรที่สุดของ cyclopropane|รูปแบนของ benzene
+o04s6uk_2|axial กับ equatorial สลับกัน|cis กับ trans สลับกัน|R กับ S สลับกัน|วงแตกแล้วปิดใหม่
+o04s6uk_3|ไม่ทับกัน เสถียรกว่า eclipsed|ไม่ทับกัน เสถียรน้อยกว่า eclipsed|ทับกันพอดี เสถียรกว่า eclipsed|ทับกันพอดี พลังงานเท่า eclipsed
+o04dnqr_1|ไม่ทำกับกรด เบส หรือ oxidizing agent|ทำกับกรดได้ แต่ไม่ทำกับเบส|ทำกับ oxidizing agent ได้ทันที|ทำกับเบสแก่ได้ C⁻
+o04dnqr_2|CO₂ น้ำ และความร้อน|CO น้ำ และความร้อน|CO₂ H₂ และความร้อน|เขม่า C และ H₂
+o04dnqr_3|แสงหรือความร้อน ได้ alkyl halide|H₂SO₄ เย็น ได้ alkyl halide|แสงหรือความร้อน ได้ alcohol|Pt หรือ Ni ได้ alkane
+o04z6s9_1|van der Waals เพราะไม่มีขั้ว|H-bond เพราะมี H มาก|dipole–dipole เพราะ C–H มีขั้วแรง|ionic เพราะ C มีประจุ
+o04z6s9_2|ไม่ละลายน้ำ ละลายใน hexane, benzene|ละลายน้ำดี ไม่ละลายใน hexane, benzene|ละลายทั้งในน้ำและ hexane|ไม่ละลายในตัวทำละลายใดเลย
+o04vnpv_1|ต่ออะตอมคนละลำดับ|จัดในสามมิติต่างกัน|หมุนพันธะเดี่ยวแล้วเหมือนกัน|มีจำนวน neutron ต่างกัน
+o04vnpv_2|ต่อเหมือนกัน แต่จัดในที่ว่างต่างกัน|ต่ออะตอมคนละลำดับ สูตรเดียวกัน|ต่อเหมือนกัน แต่สูตรโมเลกุลต่างกัน|ต่อคนละลำดับ หมู่ฟังก์ชันต่างกัน
+o04vnpv_3|3 แบบ|2 แบบ|5 แบบ|4 แบบ
+o055ene_1|1σ จาก sp²–sp² กับ 1π จาก p–p|1σ จาก p–p กับ 1π จาก sp²–sp²|2σ จาก sp²–sp² ไม่มี π|1σ จาก sp–sp กับ 2π จาก p–p
+o055ene_2|อยู่ระนาบเดียวกัน มุม 120°|อยู่ระนาบเดียวกัน มุม 109.5°|อยู่เส้นตรงเดียวกัน มุม 180°|อยู่คนละระนาบ มุม 120°
+o055ene_3|เหนือและใต้ระนาบ กันไม่ให้พันธะหมุน|อยู่บนแกนพันธะ พันธะหมุนได้อิสระ|เหนือและใต้ระนาบ พันธะหมุนได้อิสระ|อยู่บนแกนพันธะ กันไม่ให้พันธะหมุน
+o056y43_1|ทั้งสองฝั่งของพันธะคู่มีหมู่ต่างกัน|ฝั่งเดียวของพันธะคู่มีหมู่เหมือนกัน|ทั้งสองฝั่งของพันธะสามมีหมู่ต่างกัน|ทั้งสองฝั่งของพันธะคู่มีแต่ H
+o056y43_2||Z หมู่สำคัญอยู่คนละด้าน, E ด้านเดียวกัน|Z หมู่ใหญ่สุดอยู่ในระนาบ, E นอกระนาบ|Z หมุนแสงขวา, E หมุนแสงซ้าย
+o056y43_3|ต่อกับอะตอมนั้น 2 ตัว|ต่อกับอะตอมนั้น 1 ตัว|ต่อกับ H 2 ตัว|เลขอะตอมรวมกันสองเท่า
+o05hbhc_1|H⁺ ไปที่ C ที่มี H มากกว่า|H⁺ ไปที่ C ที่มี H น้อยกว่า|Br⁻ ไปที่ C ที่มี H มากกว่า|H⁺ ไปที่ C ใดก็ได้เท่ากัน
+o05hbhc_2|H₂O + H₂SO₄ เติมน้ำได้ alcohol|H₂O + H₂SO₄ ดึงน้ำได้ alkene|H₂ + Pt เติมได้ alkane|KMnO₄ เย็น เติมได้ diol
+o05hbhc_3|H₂ + Pt, Pd, Ni ได้ alkane|H₂O + H₂SO₄ ได้ alcohol|NaBH₄ ได้ alkane|H₂ + Pt, Pd, Ni ได้ alkyne
+o05vrnk_1|KMnO₄ เย็น หรือ OsO₄ ได้ 1,2-diol ด้านเดียวกัน|KMnO₄ ร้อน ได้กรดจากการตัดพันธะ|KMnO₄ เย็น หรือ OsO₄ ได้ 1,2-diol คนละด้าน|O₃ แล้ว Zn ได้ aldehyde
+o05vrnk_2|จับ C ปลายก่อน เพราะได้ radical ที่เสถียรกว่า|จับ C กลางก่อน เพราะได้ radical ที่เสถียรกว่า|จับ C ปลายก่อน เพราะได้ carbocation ที่เสถียรกว่า|จับ C กลางก่อน เพราะเกะกะน้อยกว่า
+o05vrnk_3||Markovnikov, Br ไปที่ C ที่มี H น้อยกว่า|anti-Markovnikov, Br ไปที่ C ที่มี H น้อยกว่า|Markovnikov, H ไปที่ C ที่มี H มากกว่า
+o065ene_1|1σ + 2π ตั้งฉากกัน มุม 180°|1σ + 2π ขนานกัน มุม 120°|2σ + 1π มุม 180°|3σ มุม 109.5°
+o065ene_2|อยู่ปลาย มี H บน C sp|อยู่กลางโซ่ ไม่มี H บน C sp|อยู่ปลาย ไม่มี H บน C sp|อยู่ปลาย มี H บน C sp²
+o065ene_3|อยู่กลางโซ่ ไม่มี H บน C sp|อยู่ปลาย มี H บน C sp|อยู่กลางโซ่ มี H บน C sp|อยู่ในวง aromatic เสมอ
+o063lrl_1|O₃ หรือ KMnO₄ ตัด C≡C ได้ carboxylic acid|O₃ หรือ KMnO₄ ตัด C≡C ได้ alcohol|H₂ กับ Lindlar ตัด C≡C ได้ alkene|O₃ หรือ KMnO₄ เติม C≡C ได้ 1,2-diol
+o063lrl_2|ครั้งเดียว ได้ cis alkene|ครั้งเดียว ได้ trans alkene|สองครั้ง ได้ alkane|ครั้งเดียว ได้ enol
+o063lrl_3|ได้ trans alkene|ได้ cis alkene|ได้ alkane|ได้ acetylide
+o063tj8_1|ได้ enol แล้วเปลี่ยนเป็น ketone|ได้ ketone แล้วเปลี่ยนเป็น enol ถาวร|ได้ diol แล้วหยุด|ได้ enol แล้วเปลี่ยนเป็น ether
+o063tj8_2|anti-Markovnikov, Br ไปที่ C ปลาย|Markovnikov, Br ไปที่ C ใน|anti-Markovnikov, Br ไปที่ C ใน|Markovnikov, Br ไปที่ C ปลาย
+o063tj8_3|geminal dihalide|vicinal dihalide|haloalkene|tetrahalide
+o06jei6_2|ethyne > ethene > ethane|ethane > ethene > ethyne|ethene > ethyne > ethane|ethyne > ethane > ethene
+o06jei6_3|ดึง H ปลาย alkyne ได้ acetylide anion|เติม H ให้ alkyne ได้ trans alkene|ดึง H กลางโซ่ ได้ carbocation|เติม NH₂ ที่ alkyne ได้ amide
+o06z6s9_1|สูงกว่า alkene ที่ C เท่ากันเล็กน้อย|ต่ำกว่า alkene ที่ C เท่ากันมาก|สูงกว่า alcohol ที่ C เท่ากัน|เท่ากับน้ำ
+o06z6s9_2|ละลายใน benzene, ether ไม่ละลายน้ำ|ละลายน้ำ ไม่ละลายใน benzene, ether|ละลายทั้งในน้ำและ ether|ไม่ละลายทั้งในน้ำและ ether
+o06z6s9_3|สูงกว่า terminal alkyne|ต่ำกว่า terminal alkyne|เท่ากับ terminal alkyne|สูงกว่า alcohol
+o07c1q0_1|4 ตัว ไม่เป็น aromatic|6 ตัว เป็น aromatic|4 ตัว เป็น aromatic|2 ตัว เป็น aromatic
+o07c1q0_2|imidazole, furan|cyclohexane, toluene|benzene, naphthalene|piperidine, morpholine
+o07c1q0_3|4n + 2 เป็น aromatic|4n เป็น aromatic|2n + 4 เป็น aromatic|4n + 2 เป็น antiaromatic
+o0731sd_1|–CH₃|–NH₂|–OH|–CH=CH₂
+o0731sd_2|–NH₂|–NO₂|–CH₃|–OH
+o0731sd_3|–CH=CH₂|–CH₂CH₃|–CHO|–OCH₃
+o074z95_1|nonpolar ไม่ละลายน้ำ เบากว่าน้ำ|polar ละลายน้ำ หนักกว่าน้ำ|nonpolar ไม่ละลายน้ำ หนักกว่าน้ำ|nonpolar ละลายน้ำ เบากว่าน้ำ
+o074z95_2|6 ตัวกระจายรอบวง|6 ตัวอยู่ที่ 3 พันธะคู่ตายตัว|4 ตัวกระจายรอบวง|6 ตัวอยู่ในระนาบวง
+o074z95_3|sp² 120°, วงแบนราบ|sp³ 109.5°, วงรูปเก้าอี้|sp² 109.5°, วงแบนราบ|sp 180°, วงแบนราบ
+o07trbh_1|carbocation ขั้นนี้ช้าสุด|carbocation ขั้นนี้เร็วสุด|carbanion ขั้นนี้ช้าสุด|radical ขั้นนี้ช้าสุด
+o07trbh_2|เมฆ π เข้าหา E⁺|เมฆ π รับ Nu⁻|H ของวงเข้าหา E⁺|C ของวงรับ H⁻
+o07trbh_3|วงเสีย H⁺ จึงได้ substitution ไม่ใช่ addition|วงรับ Nu⁻ จึงได้ addition ไม่ใช่ substitution|วงเสีย H⁻ จึงได้ oxidation|วงเสีย H⁺ จึงได้ elimination เป็น alkyne
+o07kqpj_1|acyl chloride + AlCl₃, E⁺ = acylium ion|alkyl chloride + AlCl₃, E⁺ = carbocation|acyl chloride + NaOH, E⁺ = enolate|carboxylic acid + H₂SO₄, E⁺ = H₃O⁺
+o07kqpj_2|HNO₃ + H₂SO₄, E⁺ = NO₂⁺|HNO₃ + HCl, E⁺ = NO⁺|SO₃ + H₂SO₄, E⁺ = HSO₃⁺|NaNO₂ + HCl, E⁺ = NO₃⁻
+o07kqpj_3|R–Cl + AlCl₃, E⁺ = R⁺|RCOCl + AlCl₃, E⁺ = RCO⁺|R–Cl + Mg, E⁺ = R⁻|R–OH + Na, E⁺ = RO⁺
+o07irii_1|ช้าลง แต่ยังชี้ ortho, para|ช้าลง และชี้ meta|เร็วขึ้น และชี้ ortho, para|เร็วขึ้น แต่ชี้ meta
+o07irii_2|ให้ e⁻ ทำให้เร็วขึ้น ชี้ ortho, para|ดึง e⁻ ทำให้ช้าลง ชี้ meta|ให้ e⁻ ทำให้เร็วขึ้น ชี้ meta|ดึง e⁻ ทำให้ช้าลง ชี้ ortho, para
+o07irii_3|ดึง e⁻ ทำให้ช้าลง ชี้ meta|ให้ e⁻ ทำให้เร็วขึ้น ชี้ ortho, para|ดึง e⁻ ทำให้ช้าลง ชี้ ortho, para|ให้ e⁻ ทำให้เร็วขึ้น ชี้ meta
+o08b9yn_1||C–C ต้องทำลาย σ ก่อน C=C หมุนได้อิสระ|C–C และ C=C หมุนได้อิสระทั้งคู่|C–C หมุนได้อิสระ C=C ต้องทำลาย σ ก่อน
+o08b9yn_2|CₙH₂ₙ₋₂, sp 180°, 1σ + 2π|CₙH₂ₙ, sp² 120°, 1σ + 1π|CₙH₂ₙ₊₂, sp³ 109.5°, 1σ|CₙH₂ₙ₋₂, sp² 120°, 2σ + 1π
+o08b9yn_3|nonpolar เบากว่าน้ำ ยิ่งโมเลกุลใหญ่จุดเดือดยิ่งสูง|nonpolar หนักกว่าน้ำ ยิ่งโมเลกุลใหญ่จุดเดือดยิ่งต่ำ|polar เบากว่าน้ำ จุดเดือดเท่ากันทุกตัว|nonpolar เบากว่าน้ำ ยิ่งแตกกิ่งจุดเดือดยิ่งสูง
+o087pid_1|สูงกว่า staggered 2.9 kcal/mol|ต่ำกว่า staggered 2.9 kcal/mol|สูงกว่า staggered 29 kcal/mol|เท่ากับ staggered พอดี
+o087pid_2|ด้านเดียวกันของระนาบวง|คนละด้านของระนาบวง|ตำแหน่ง axial ทั้งคู่เสมอ|บน C ตัวเดียวกัน
+o087pid_3|หมู่ใหญ่อยู่ตำแหน่งนี้แล้วเสถียรกว่า|หมู่ใหญ่อยู่ตำแหน่งนี้แล้วเสถียรน้อยกว่า|ตั้งฉากกับวง ชนกันแบบ 1,3-diaxial|หมู่เล็กอยู่ตำแหน่งนี้เสมอ
+o08n0sd_1|ใช้แสงหรือความร้อน ได้ R–X|ใช้ AlCl₃ ได้ R–X|ใช้แสงหรือความร้อน ได้ R–OH|ใช้เบสแก่ ได้ alkene
+o08n0sd_2|ย้ายมาให้ C⁺ เสถียรขึ้น|ย้ายออกให้ C⁺ เสถียรน้อยลง|ย้ายมาให้ carbanion เสถียรขึ้น|หลุดไปเป็น radical
+o08n0sd_3|anti-Markovnikov|Markovnikov|syn สองหมู่|ตัดพันธะคู่
+o08d3zf_1|ได้ enol แล้วเป็น ketone|ได้ enol แล้วเป็น alcohol|ได้ diol แล้วเป็น ether|ได้ carboxylic acid ทันที
+o08d3zf_2|carboxylic acid กับ CO₂|carboxylic acid 2 ตัวเสมอ|aldehyde กับ H₂O₂|ketone กับ CO
+o08d3zf_3|C เดียวกัน (geminal)|C ติดกัน (vicinal)|C คนละปลายโซ่|C เดียวกัน (vicinal)
+o08jg8s_1|6 ตัว, sp², p ว่าง|8 ตัว, sp³, มี lone pair|7 ตัว, sp², p มี e⁻ เดี่ยว|6 ตัว, sp³, p เต็ม
+o08jg8s_2|7 ตัว เป็นกลาง มี e⁻ เดี่ยว|6 ตัว ประจุบวก p ว่าง|8 ตัว ประจุลบ มี lone pair|7 ตัว ประจุลบ มี e⁻ เดี่ยว
+o08jg8s_3|8 ตัว มี lone pair เป็น nucleophile แรง|6 ตัว p ว่าง เป็น electrophile แรง|8 ตัว มี lone pair เป็น electrophile แรง|7 ตัว มี e⁻ เดี่ยว เป็น radical
+o08z2cg_1|ไม่อิ่มตัวเป็นอิ่มตัว ได้พันธะ σ เพิ่ม|อิ่มตัวเป็นไม่อิ่มตัว ได้พันธะ π เพิ่ม|หมู่ใหม่แทนหมู่เดิม จำนวนพันธะเท่าเดิม|ไม่อิ่มตัวเป็นอิ่มตัว ได้พันธะ π เพิ่ม
+o08z2cg_2|อิ่มตัวเป็นไม่อิ่มตัว ได้พันธะ π|ไม่อิ่มตัวเป็นอิ่มตัว ได้พันธะ σ|หมู่ใหม่แทนหมู่เดิม ไม่ได้พันธะ π|อิ่มตัวเป็นไม่อิ่มตัว เสียพันธะ π
+o08z2cg_3|หมู่ใหม่เข้าแทนหมู่เดิม|หมู่ใหม่เติมเข้าพันธะ π|หมู่เดิมหลุดได้พันธะคู่|หมู่เดิมย้ายตำแหน่งในโมเลกุล
+o08gl4a_1|lone pair ของ N เข้าหา AlCl₃|lone pair ของ Al เข้าหา N|H⁺ ของ N เข้าหา AlCl₃|พันธะ π เข้าหา H⁺
+o08gl4a_2|เข้าด้านหลังขณะ Br⁻ หลุด|เข้าด้านหลังหลัง Br⁻ หลุดไปแล้ว|เข้าด้านหน้าขณะ Br⁻ หลุด|ดึง β-H ขณะ Br⁻ หลุด
+o08gl4a_3||Br⁻ เข้าหา π ก่อน ได้ C⁻ แล้วดึง H⁺|π ดึง H⁺ พร้อม Br⁻ เข้าหา ในขั้นเดียว|Br• เข้าหา π ก่อน ได้ radical แล้วดึง H•
+o09kttf_1|ต้องสลายพันธะจึงเปลี่ยนเป็นกันได้|หมุนพันธะเดี่ยวก็เปลี่ยนเป็นกันได้|ต่ออะตอมคนละลำดับกัน|สูตรโมเลกุลต่างกัน
+o09kttf_2|หมุนรอบพันธะเดี่ยวก็เปลี่ยนกันได้|ต้องสลายพันธะจึงเปลี่ยนกันได้|หมุนรอบพันธะคู่จึงเปลี่ยนกันได้|เป็นภาพในกระจกที่ซ้อนไม่ได้
+o09kttf_3|คนละลำดับ เช่น ethanol กับ dimethyl ether|เหมือนกัน เช่น cis กับ trans-2-butene|เหมือนกัน เช่น D กับ L-glucose|คนละลำดับ เช่น chair กับ boat cyclohexane
+o09mpuz_1|ซ้อนไม่ได้, ไม่มีระนาบสมมาตร|ซ้อนได้, มีระนาบสมมาตร|ซ้อนไม่ได้, มีระนาบสมมาตร|ซ้อนได้, ไม่มี C sp³
+o09mpuz_2|sp³ ที่ต่อ 4 หมู่ต่างกัน|sp³ ที่ต่อ 2 หมู่เหมือนกัน|sp² ที่ต่อ 3 หมู่ต่างกัน|sp³ ที่ต่อ 4 หมู่เหมือนกัน
+o09mpuz_3|C* 1 ตัว จึงมี enantiomer 1 คู่|C* 2 ตัว จึงมี stereoisomer 4 แบบ|C* 1 ตัว จึงมี meso 1 แบบ|ไม่มี C* จึง achiral
+o09nbqq_1|ไปด้านหลังระนาบ|เข้าหาผู้ดู|อยู่ในระนาบพอดี|ไปทางขวาของระนาบ
+o09nbqq_2|ยื่นเข้าหาผู้ดู|ชี้ไปด้านหลังระนาบ|อยู่ในระนาบพอดี|หมุนได้อิสระ
+o09nbqq_3|ยื่นเข้าหาผู้ดู|ชี้ไปด้านหลัง|อยู่ในระนาบกระดาษ|ยังไม่รู้ทิศทาง
+o09laxv_1|ดูอะตอมถัดไป พันธะคู่นับ 2 ครั้ง|ดูอะตอมถัดไป พันธะคู่นับ 1 ครั้ง|ดูขนาดหมู่รวม ไม่นับพันธะคู่|ถือว่า priority เท่ากัน
+o09laxv_2|เลขอะตอมมากมาก่อน เช่น Br > Cl > O > N > C > H|เลขอะตอมน้อยมาก่อน เช่น H > C > N > O > Cl > Br|EN มากมาก่อน เช่น O > N > Cl > Br > C > H|ขนาดหมู่มากมาก่อน เช่น CH₃ > OH > Br > H
+o09laxv_3|ต้องกลับคำตอบ R เป็น S|ใช้คำตอบ R หรือ S ได้ทันที|ต้องหมุนภาพ 90° ก่อน|แปลว่าเป็น achiral
+o09p9sq_1|1 : 1 หักล้างกัน → optically inactive|1 : 1 เสริมกัน → หมุนแสงสองเท่า|3 : 1 → หมุนแสงตามตัวที่มาก|1 : 1 ไม่หักล้างกัน → optically active
+o09p9sq_2|เท่ากันคนละทิศ|เท่ากันทิศเดียวกัน|ไม่เท่ากันคนละทิศ|ไม่ได้ทั้งคู่
+o09p9sq_3|[α] = α / (l × c), l เป็น dm, c เป็น g/mL|[α] = α × l × c, l เป็น dm, c เป็น g/mL|[α] = α / (l × c), l เป็น cm, c เป็น mol/L|[α] = (l × c) / α, l เป็น dm, c เป็น g/mL
+o09fg3x_1|diastereomer ที่ต่างกันแค่ 1 center|enantiomer ที่ต่างกันทุก center|diastereomer ที่ต่างกันทุก center|conformer ที่ต่างกันแค่การหมุน
+o09fg3x_2|ไม่ใช่ภาพในกระจก สมบัติต่างกัน|เป็นภาพในกระจก สมบัติเหมือนกัน|ไม่ใช่ภาพในกระจก สมบัติเหมือนกันทุกอย่าง|เป็นภาพในกระจก สมบัติต่างกันมาก
+o09fg3x_3|มี C* แต่มีระนาบสมมาตร จึงไม่หมุนแสง|ไม่มี C* และไม่มีระนาบสมมาตร จึงไม่หมุนแสง|มี C* และไม่มีระนาบสมมาตร จึงหมุนแสง|มี enantiomer 1 : 1 หักล้างกัน จึงไม่หมุนแสง
+o104z6w_1|ไม่ละลายน้ำ ละลายใน organic solvent|ละลายน้ำดี ไม่ละลายใน organic solvent|ละลายทั้งในน้ำและ organic solvent|ไม่ละลายทั้งในน้ำและ organic solvent
+o104z6w_2|R–I > R–Br > R–Cl|R–Cl > R–Br > R–I|R–Br > R–I > R–Cl|R–I > R–Cl > R–Br
+o104z6w_3|C เป็น δ⁺ จึงถูก Nu⁻ เข้าหา|C เป็น δ⁻ จึงถูก E⁺ เข้าหา|C เป็น δ⁺ จึงถูก E⁺ เข้าหา|C เป็นกลาง จึงต้องใช้ radical
+o1036qb_1|ด้านหลัง configuration กลับด้าน|ด้านหน้า configuration คงเดิม|ด้านหลัง configuration คงเดิม|สองด้าน ได้ racemic
+o1036qb_2|k[R–X][Nu⁻] อันดับสอง|k[R–X] อันดับหนึ่ง|k[Nu⁻] อันดับหนึ่ง|k[R–X][Nu⁻]² อันดับสาม
+o1036qb_3|DMF, DMSO ช่วยให้ SN2 เร็วขึ้น|DMF, DMSO ทำให้ SN2 ช้าลง|น้ำ, ethanol ช่วยให้ SN2 เร็วขึ้น|DMF, DMSO ช่วยให้ SN1 เร็วขึ้น
+o1052tf_1|SN2|SN1|E1|radical
+o1052tf_2|X หลุดก่อน ได้ C⁺ แบนราบ Nu⁻ เข้าได้ 2 ด้าน|Nu⁻ เข้าก่อน X จึงหลุด เข้าได้ด้านหลังด้านเดียว|X หลุดก่อน ได้ C⁺ รูป tetrahedral Nu⁻ เข้าได้ด้านเดียว|X หลุดพร้อม Nu⁻ เข้า ไม่มี C⁺
+o1052tf_3|k[R–X] ไม่ขึ้นกับ Nu⁻|k[Nu⁻] ไม่ขึ้นกับ R–X|k[R–X][Nu⁻] ขึ้นกับทั้งคู่|k[R–X]² ไม่ขึ้นกับ Nu⁻
+o10hkbx_1|base แรงที่ใช้ขจัด HX|nucleophile ที่ใช้ได้ alcohol เป็นหลัก|กรดที่ใช้เติม HX|oxidizing agent ที่ใช้ตัดพันธะคู่
+o10hkbx_2|ขจัด H กับ X ออก ได้ alkene|เติม H กับ X เข้า ได้ alkyl halide|ขจัด H กับ OH ออก ได้ alkene|ขจัด X กับ X ออก ได้ alkane
+o10hkbx_3|base ดึง H พร้อมกับ X หลุด ในขั้นเดียว|X หลุดก่อน ได้ C⁺ แล้ว base ดึง H|base ดึง H ก่อน ได้ C⁻ เสถียร แล้ว X หลุดช้า ๆ|Nu⁻ เข้าด้านหลังพร้อมกับ X หลุด
+o10cbma_1|elimination มากกว่า substitution|substitution มากกว่า elimination|addition มากกว่า elimination|substitution เท่ากับ elimination
+o10cbma_2|alkene เป็นหลักผ่าน E2|alcohol เป็นหลักผ่าน SN2|alkene เป็นหลักผ่าน E1|ether เป็นหลักผ่าน SN1
+o10cbma_3|SN2|SN1|E1|E2
+o10jcw7_1|R–X + Mg ใน ether แห้ง ได้ R–MgX|R–X + Mg ในน้ำ ได้ R–MgX|R–OH + Mg ใน ether แห้ง ได้ R–MgOH|R–X + Zn ในกรด ได้ R–MgX
+o10jcw7_2|ใช้ HCl, HBr, HI โดย 3° เร็วที่สุด|ใช้ HCl, HBr, HI โดย 1° เร็วที่สุด|ใช้ NaCl, NaBr, NaI โดย 3° เร็วที่สุด|ใช้ KMnO₄ โดย 2° เร็วที่สุด
+o10jcw7_3|alkane|alcohol|ketone|alkene
+o110xa2_1|C ที่ –OH เกาะ|จำนวน –OH ในโมเลกุล|ความยาวโซ่หลัก|ตำแหน่งเลขของ –OH
+o110xa2_2||common: alkoxy alkane, IUPAC: ชื่อ alkyl 2 หมู่ + ether|common: ชื่อ alkyl 2 หมู่ + ether, IUPAC: alkanol alkane|common: ชื่อ alkyl 2 หมู่ + ester, IUPAC: alkyl alkanoate
+o110xa2_3|วง aromatic โดยตรง|CH₂ ที่ติดวง aromatic|วง cyclohexane โดยตรง|C=O ที่ติดวง aromatic
+o118204_1|สูงกว่า alkane และ R–X|ต่ำกว่า alkane และ R–X|สูงกว่า alkane แต่ต่ำกว่า R–X|เท่ากับ ether
+o118204_2|ละลายน้ำดี ยิ่งโซ่ยาวยิ่งละลายน้อย|ละลายน้ำดี ยิ่งโซ่ยาวยิ่งละลายมาก|ไม่ละลายน้ำเลยทุกขนาด|ละลายน้ำดีเท่ากันทุกขนาด
+o118204_3|O–H มีขั้วแรง|C–H มีขั้วแรง|C–O ไม่มีขั้ว|C–C หมุนได้อิสระ
+o118m7p_1|CH₃OH > 1° > 2° > 3°|3° > 2° > 1° > CH₃OH|1° > CH₃OH > 3° > 2°|2° > 1° > CH₃OH > 3°
+o118m7p_2|resonance, phenol จึงเป็นกรดแรงกว่า alcohol|resonance, phenol จึงเป็นกรดอ่อนกว่า alcohol|H-bond, phenol จึงเป็นเบสแรงกว่า alcohol|inductive ของ alkyl, phenol จึงเป็นกลาง
+o118m7p_3|เสีย H⁺|รับ H⁺|เสีย OH⁻|เสีย H₂O
+o11nwdw_2|ดึงน้ำออกจาก alcohol ได้ alkene|เติมน้ำให้ alkene ได้ alcohol|oxidize alcohol ได้ ketone|ดึง H₂ ออกจาก alcohol ได้ aldehyde
+o11nwdw_3||3° และ 2° ไปทาง E2, 1° ไปทาง E1|ทุกชนิดไปทาง E1|1° และ 2° ไปทาง SN2, 3° ไปทาง SN1
+o11ih9d_1|ขุ่นทันที เพราะ C⁺ เสถียร|ไม่ขุ่น เพราะเกะกะ|ขุ่นใน 5–10 นาที เพราะ C⁺ เสถียร|ขุ่นทันที เพราะเกิด SN2 เร็ว
+o11ih9d_2|แทบไม่ขุ่นที่อุณหภูมิห้อง|ขุ่นทันทีที่อุณหภูมิห้อง|ขุ่นใน 5 นาทีที่อุณหภูมิห้อง|ได้ตะกอนสีเหลืองทันที
+o11ih9d_3|RCOOH + ROH ใช้กรดเร่ง ได้ ester กับน้ำ|RCOOH + RNH₂ ใช้กรดเร่ง ได้ ester กับน้ำ|RCOOH + ROH ใช้เบสเร่ง ได้ ester กับ H₂|RCHO + ROH ใช้กรดเร่ง ได้ ester กับน้ำ
+o11q55k_1|aldehyde แล้วต่อเป็น carboxylic acid|ketone แล้วหยุด|carboxylic acid แล้วกลับเป็น aldehyde|alkene แล้วต่อเป็น diol
+o11q55k_2|ketone แล้วหยุด|aldehyde แล้วต่อเป็น carboxylic acid|ketone แล้วต่อเป็น carboxylic acid|alkene แล้วหยุด
+o11q55k_3|ไม่เกิด เพราะไม่มี H บน C–OH|ไม่เกิด เพราะไม่มี H บน O|ได้ ketone เพราะมี H บน C–OH|ได้ ester เพราะเกะกะ
+o11u2c8_1|ไม่ทำกับ oxidizing agent, reducing agent หรือเบส|ทำกับ oxidizing agent ทันที แต่ไม่ทำกับเบส|ไม่ทำกับ HI ร้อน แต่ทำกับเบส|ทำกับ Na ได้ H₂ แต่ไม่ทำกับเบส
+o11u2c8_2|HI หรือ HBr ร้อนตัดพันธะ C–O|HCl เย็นตัดพันธะ C–C|NaOH ร้อนตัดพันธะ C–O|NaBH₄ ตัดพันธะ C–O
+o11u2c8_3||ให้ H-bond ได้แต่รับไม่ได้ จึงละลายน้ำพอควร|ทั้งให้และรับ H-bond ได้ จึงละลายน้ำดีมาก|ทั้งให้และรับ H-bond ไม่ได้ จึงไม่ละลายน้ำ
+o12qg0l_1|กลางโซ่ ชื่อลงท้าย -one|ปลายโซ่ ชื่อลงท้าย -al|กลางโซ่ ชื่อลงท้าย -al|ปลายโซ่ ชื่อลงท้าย -one
+o12qg0l_2|ปลายโซ่ ชื่อลงท้าย -al|กลางโซ่ ชื่อลงท้าย -one|ปลายโซ่ ชื่อลงท้าย -ol|กลางโซ่ ชื่อลงท้าย -al
+o12qg0l_3|dipole–dipole เพราะไม่มี O–H|H-bond เพราะมี O–H|van der Waals อย่างเดียว เพราะไม่มีขั้วและไม่มี O–H|ionic เพราะ O มีประจุเต็มและไม่มี O–H
+o12razi_1|sp² เป็น sp³|sp³ เป็น sp²|sp² เป็น sp|sp เป็น sp²
+o12razi_2|alcohol 2 ตัว ในกรด|alcohol 1 ตัว ในกรด|alcohol 2 ตัว ในเบส|amine 2 ตัว ในกรด
+o12razi_3||C เป็น δ⁻ รับ H⁺, O เป็น δ⁺ ถูก Nu⁻ เข้า|C เป็น δ⁺ รับ H⁺, O เป็น δ⁻ ถูก Nu⁻ เข้า|C และ O เป็น δ⁻ ทั้งคู่ ถูก E⁺ เข้า
+o12dzkp_1|ได้ adduct ละลายน้ำ ใช้แยก aldehyde|ได้ ตะกอนส้มแดง ใช้ตรวจ C=O|ได้ กระจกเงิน ใช้แยก ketone|ได้ adduct ไม่ละลายน้ำ ใช้แยก ether
+o12dzkp_2|cyanohydrin|hemiacetal|oxime|nitrile ไม่มี OH
+o12dzkp_3||aldehyde ได้ 2° alcohol, ketone ได้ 1° alcohol|aldehyde และ ketone ได้ 1° alcohol|aldehyde ได้กรด, ketone ไม่ทำ
+o129itg_1|hydrazone ตะกอนส้มแดง บอกว่ามี C=O|oxime ตะกอนขาว บอกว่ามี C=O|hydrazone ตะกอนส้มแดง บอกว่ามี –OH|กระจกเงิน บอกว่าเป็น aldehyde
+o129itg_2|intermediate ก่อนเสียน้ำเป็น imine|ผลผลิตสุดท้ายหลังเสียน้ำ|intermediate ก่อนเสียน้ำเป็น ester|intermediate ก่อนเสีย CO₂ เป็น amine
+o129itg_3|2° amine|1° amine|3° amine|NH₂OH
+o12tjrs_1|Cu²⁺ เป็นตะกอนแดงอิฐ กับ aliphatic aldehyde|Ag⁺ เป็นกระจกเงิน กับ aliphatic aldehyde|Cu²⁺ เป็นตะกอนแดงอิฐ กับ ketone ทุกตัว|Cu²⁺ เป็นตะกอนเหลือง กับ methyl ketone
+o12tjrs_2|aldehyde ทำให้เกิดกระจกเงิน|ketone ทำให้เกิดกระจกเงิน|aldehyde ทำให้เกิดตะกอนเหลือง|alcohol ทำให้เกิดกระจกเงิน
+o12tjrs_3|CH₃CO– + I₂/NaOH ได้ CHI₃ ตะกอนเหลือง|CH₃CO– + I₂/NaOH ได้ CHI₃ ตะกอนแดงอิฐ|CHO– + I₂/NaOH ได้ Ag ตะกอนเงิน|CH₃CH₂CO–Ph + I₂/NaOH ได้ CHI₃ ตะกอนเหลือง
+o126xwf_2|มากกว่า enol ที่สมดุล|น้อยกว่า enol ที่สมดุล|เท่ากับ enol ที่สมดุล|เฉพาะในสารละลายเบส
+o13ytbm_1|-oic acid เช่น acetic, formic|-oate เช่น ethyl acetate|-ol เช่น carbolic acid|-al เช่น formaldehyde
+o13ytbm_2|ester|amide|anhydride|ether
+o13ytbm_3|amide ที่เป็นวง เช่นใน penicillin|ester ที่เป็นวง เช่นใน penicillin|amide ที่เป็นวง เช่นใน aspirin|anhydride ที่เป็นวง เช่นใน morphine
+o13pupf_1|สูงสุดในกลุ่ม เพราะมี H-bond หลายจุด|ต่ำสุดในกลุ่ม เพราะไม่มี H-bond|สูงสุดในกลุ่ม เพราะเป็น ionic|ต่ำกว่า ester เพราะโมเลกุลเบา
+o13pupf_2|ว่องไวเกินไป จึงไม่พบในธรรมชาติ|เฉื่อยมาก จึงพบมากในธรรมชาติ|ว่องไวเกินไป จึงพบเฉพาะใน protein|เฉื่อยเกินไป จึงไม่พบในธรรมชาติ
+o13pupf_3|แบ่งให้ C=O พันธะ C–N จึงหมุนยาก|แบ่งให้ C=O พันธะ C–N จึงหมุนได้อิสระ|อยู่กับ N ตลอด จึงเป็นเบสแรง|รับ H⁺ ก่อน พันธะ C–N จึงแตกง่าย
+o137frb_1|carboxylate เสถียรขึ้น กรดแรงขึ้น|carboxylate เสถียรน้อยลง กรดอ่อนลง|carboxylate เสถียรขึ้น กรดอ่อนลง|carboxylate ไม่เปลี่ยน กรดเท่าเดิม
+o137frb_2|O ทั้งสอง กรดจึงแรงกว่า alcohol|O ตัวเดียว กรดจึงแรงกว่า alcohol|O ทั้งสอง กรดจึงอ่อนกว่า alcohol|C และ O กรดจึงแรงเท่า phenol
+o137frb_3|ทำกับ carboxylic acid ได้ฟอง CO₂ แต่ไม่ทำกับ phenol|ทำกับ phenol ได้ฟอง CO₂ แต่ไม่ทำกับ carboxylic acid|ทำกับทั้ง carboxylic acid และ phenol ได้ฟอง CO₂|ทำกับ carboxylic acid ได้ฟอง H₂ แต่ไม่ทำกับ phenol
+o13i4j6_1|Nu⁻ เติมเข้า C=O ก่อน leaving group หลุด|leaving group หลุดก่อน Nu⁻ เติมเข้า C=O|Nu⁻ ดึง α-H ก่อน leaving group หลุด|E⁺ เกาะวง aromatic ก่อน H⁺ หลุด
+o13i4j6_2|กรดกับ amine เป็น amide หรือ peptide|กรดกับ alkane เป็น ketone|amine กับ amine เป็น azo|alcohol กับ alcohol เป็น ether
+o13i4j6_3|กรด + alcohol ใช้ H⁺ เร่ง ได้ ester|กรด + alcohol ใช้ OH⁻ เร่ง ได้ ester|กรด + amine ใช้ H⁺ เร่ง ได้ ester|aldehyde + alcohol ใช้ H⁺ เร่ง ได้ ester
+o13tn6g_1|halide > anhydride > ester > amide|amide > ester > anhydride > halide|anhydride > halide > amide > ester|halide > ester > anhydride > amide
+o13tn6g_2|acyl halide + amine ได้ amide|acyl halide + alcohol ได้ ester|acyl halide + น้ำ ได้กรด|amide + alcohol ได้ amine
+o13tn6g_3|acyl halide + alcohol ได้ ester|acyl halide + amine ได้ amide|acyl halide + น้ำ ได้กรด|amide + น้ำ ได้ alcohol
+o13p3ja_1|น้ำในกรดหรือเบส ได้กรดกับ alcohol|น้ำในกรดหรือเบส ได้กรดกับ amine|alcohol ในกรด ได้ ester ตัวใหม่|น้ำในกรดหรือเบส ได้ aldehyde กับ alcohol
+o13p3ja_2|ester + เบส ได้สบู่กับ alcohol|ester + กรด ได้สบู่กับ alcohol|amide + เบส ได้สบู่กับ amine|ester + เบส ได้ ether กับน้ำ
+o13p3ja_3|ยากสุด ต้องใช้กรดหรือเบสร้อน|ง่ายสุด เกิดกับน้ำเย็นทันที|ยากสุด ต้องใช้แสงเท่านั้น|ง่ายกว่า ester ใช้กรดเย็น
+o14t43x_1|aryl อย่างน้อย 1 หมู่|alkyl อย่างน้อย 1 หมู่|acyl อย่างน้อย 1 หมู่|aryl ครบ 3 หมู่เท่านั้น
+o14t43x_2|4 หมู่ มีประจุบวก|3 หมู่ เป็นกลาง|4 หมู่ มีประจุลบ|3 หมู่ มีประจุบวก
+o14t43x_3|ทั้งเบสและ nucleophile|ทั้งกรดและ electrophile|เบส แต่ไม่เป็น nucleophile|กรดอ่อนและ nucleophile
+o14r5kc_1||C1–C6 ละลายน้ำ และ 3° > 2° > 1°|ไม่ละลายน้ำทุกขนาด|C1–C20 ละลายน้ำเท่ากันหมด
+o14r5kc_2|ต่ำกว่า alcohol แต่สูงกว่า ether|สูงกว่า alcohol และ ether|ต่ำกว่าทั้ง alcohol และ ether|สูงกว่า alcohol แต่ต่ำกว่า ether
+o14r5kc_3|ไม่มี N–H จึงให้ H-bond ไม่ได้|มี N–H จึงให้ H-bond ได้|ไม่มี lone pair จึงรับ H-bond ไม่ได้|ไม่มี N–H จึงไม่ละลายน้ำเลย
+o14uart_1|ให้ e⁻ ทำให้เบสแรงขึ้น|ให้ e⁻ ทำให้เบสอ่อนลง|ดึง e⁻ ทำให้เบสแรงขึ้น|ดึง e⁻ ทำให้เบสอ่อนลง
+o14uart_2|กระจายเข้าวง เบสจึงอ่อน|กระจายเข้าวง เบสจึงแรง|อยู่บน N เต็มที่ เบสจึงแรง|ตั้งฉากกับวง เบสจึงแรงเท่า NH₃
+o14uart_3|แทบไม่เป็นเบส|เป็นเบสแรงกว่า amine|เป็นเบสแรงเท่า aniline|เป็นเบสแรงขึ้นเมื่อร้อน
+o14kyd9_1||1° ไม่ละลายในเบส 2° ละลาย 3° ไม่เกิด|1° ไม่เกิด 2° ไม่ละลาย 3° ละลายในเบส|1° และ 2° ละลายในเบส 3° ไม่ละลาย
+o14kyd9_2||1° เท่านั้นได้ amide, 2° ไม่เกิดเพราะเกะกะ|1° 2° และ 3° ได้ amide เหมือนกัน|3° ได้ amide, 1° และ 2° ไม่เกิดเพราะมี H บน N
+o14kyd9_3|ของผสม 1° ถึง 4°|1° อย่างเดียว|amide อย่างเดียว|3° อย่างเดียว
+o14pirt_1|diazonium + phenol ได้สารมีสีที่ตำแหน่ง para|diazonium + phenol ได้สารไม่มีสีที่ตำแหน่ง meta|diazonium + alkane ได้สารมีสีที่ปลายโซ่|nitro + phenol ได้สารมีสีที่ตำแหน่ง meta
+o14pirt_2|ฟอง N₂ ทันที|น้ำมันเหลืองไม่ละลายน้ำ|diazonium ที่เสถียรตอนเย็น|ฟอง CO₂ ทันที
+o14pirt_3|aromatic 1° amine + HNO₂ ที่เย็นจัด|aromatic 1° amine + HNO₂ ที่ร้อนจัด|aliphatic 2° amine + HNO₂ ที่เย็นจัด|aromatic 3° amine + HNO₃ ที่เย็นจัด
+b017wq1_1|ทั้งหมดในเซลล์ ทั้งสร้างและสลาย|ในเซลล์เฉพาะส่วนที่สลายสาร|ในเซลล์เฉพาะส่วนที่สร้างสาร|ที่รักษาอุณหภูมิและ pH ให้คงที่
+b017wq1_2|carbohydrate, lipid, protein, nucleic acid|carbohydrate, lipid, protein, เกลือแร่|น้ำ, O₂, CO₂, nucleic acid|วิตามิน, เกลือแร่, น้ำ, lipid
+b017wq1_3|ขนาด ประจุ ความมีขั้ว และการละลาย|สี กลิ่น รส และความแข็ง|จำนวน neutron และกัมมันตรังสี|ราคา แหล่งที่มา และอายุการเก็บ
+b01cnbj_1|หางไม่มีขั้วหันเข้าใน หัวมีขั้วหันหาน้ำ|หัวมีขั้วหันเข้าใน หางไม่มีขั้วหันหาน้ำ|หางไม่มีขั้วหันชนกันเป็นสองชั้น มีน้ำอยู่ตรงกลาง|หัวและหางเรียงสลับกัน ละลายในไขมัน
+b01cnbj_3|H ของโมเลกุลหนึ่งดึงดูด O ของอีกโมเลกุล|O ของโมเลกุลหนึ่งดึงดูด O ของอีกโมเลกุล|H กับ O ในโมเลกุลเดียวกันใช้ e⁻ ร่วมกัน|H ของโมเลกุลหนึ่งดึงดูด H ของอีกโมเลกุล
+b017wk1_1|1.5–3.0 ต่ำสุดในร่างกาย|4.5–5.5 ต่ำสุดในร่างกาย|7.5–8.5 สูงสุดในร่างกาย|6.5–7.0 ใกล้เคียงน้ำลาย
+b017wk1_2|ตัวรับคู่ e⁻ เช่น BF₃|ตัวให้คู่ e⁻ เช่น NH₃|ตัวให้ H⁺ เช่น HCl|ตัวรับ H⁺ เช่น OH⁻
+b017wk1_3|แตกตัวสมบูรณ์ เช่น HCl, H₂SO₄, HNO₃|แตกตัวบางส่วน เช่น HCl, H₂SO₄, HNO₃|แตกตัวสมบูรณ์ เช่น CH₃COOH, H₂CO₃|แตกตัวบางส่วน เช่น NaOH, KOH
+b01udt9_1|กรดอ่อนกับเกลือของมัน ต้าน|กรดแก่กับเกลือของมัน ต้าน|กรดแก่กับเบสแก่ ต้าน|กรดอ่อนกับเกลือของมัน เร่ง
+b01udt9_2|ปกติ 7.4, ต่ำเป็น acidosis, สูงเป็น alkalosis|ปกติ 7.4, ต่ำเป็น alkalosis, สูงเป็น acidosis|ปกติ 7.0, ต่ำเป็น acidosis, สูงเป็น alkalosis|ปกติ 7.8, ต่ำเป็น acidosis, สูงเป็น alkalosis
+b01udt9_3|pKa + log([A⁻]/[HA])|pKa + log([HA]/[A⁻])|pKa − log([A⁻]/[HA])|pKa × log([A⁻]/[HA])
+b011yw8_1|มีระนาบสมมาตรภายใน ไม่บิดแสง|ไม่มีระนาบสมมาตรภายใน บิดแสง|มีระนาบสมมาตรภายใน บิดแสงขวา|เป็นของผสม 1 : 1 ไม่บิดแสง
+b011yw8_2|ภาพในกระจกที่ซ้อนกันไม่ได้ บิดแสงตรงข้าม|ภาพในกระจกที่ซ้อนกันได้ ไม่บิดแสง|ไม่ใช่ภาพในกระจก จุดเดือดต่างกัน|ภาพในกระจกที่ซ้อนกันไม่ได้ จุดเดือดต่างกัน
+b011yw8_3|ไม่ใช่ภาพในกระจก|เป็นภาพในกระจกซ้อนกันไม่ได้|มีระนาบสมมาตรภายใน|เปลี่ยนกันได้เมื่อหมุนพันธะเดี่ยว
+b010myj_1|หมุนรอบพันธะเดี่ยว, chair เสถียรกว่า boat|หมุนรอบพันธะเดี่ยว, boat เสถียรกว่า chair|การสลับหมู่บน C*, chair เสถียรกว่า boat|หมุนรอบพันธะคู่, boat เสถียรกว่า chair
+b010myj_2|–OH > –CHO > –CH₂OH > –H|–CHO > –OH > –CH₂OH > –H|–CH₂OH > –CHO > –OH > –H|–OH > –CH₂OH > –CHO > –H
+b010myj_3|cis หมู่ใหญ่ด้านเดียวกัน, trans คนละด้าน|cis หมู่ใหญ่คนละด้าน, trans ด้านเดียวกัน|cis บิดแสงขวา, trans บิดแสงซ้าย|cis เสถียรกว่า, trans เปลี่ยนเป็น cis ได้เอง
+b026dwn_1|ketone เช่น fructose|aldehyde เช่น glucose|ketone เช่น galactose|aldehyde เช่น fructose
+b026dwn_2|แบบวง|แบบสายเปิดเส้นตั้งเส้นนอน|แบบมองตามแกนพันธะ|แบบเก้าอี้ axial กับ equatorial
+b026dwn_3|6 C เช่น glucose|5 C เช่น ribose|3 C เช่น glyceraldehyde|6 C เช่น ribose
+b02t3db_1|วง 6 เหลี่ยมจาก –OH ของ C5 กับ C=O ของ C1|วง 5 เหลี่ยมจาก –OH ของ C5 กับ C=O ของ C2|วง 6 เหลี่ยมจาก –OH ของ C2 กับ C=O ของ C1|วง 5 เหลี่ยมจาก –OH ของ C6 กับ C=O ของ C1
+b02t3db_2|α กับ β เปลี่ยนไปมาผ่านสายเปิดจนสมดุล|D กับ L เปลี่ยนไปมาผ่านสายเปิดจนสมดุล|α กับ β แยกจากกันถาวรหลังปิดวง|glucose เปลี่ยนเป็น fructose ด้วยเบส
+b02t3db_3|C เดียว เช่น glucose กับ galactose ที่ C4|C เดียว เช่น glucose กับ galactose ที่ C2|C เดียว เช่น glucose กับ mannose ที่ C4|ทุก C* เช่น D-glucose กับ L-glucose
+b02rg82_1|–OH เป็น –NH₂ เช่น glucosamine|–OH เป็น –H เช่น deoxyribose|C=O เป็น –OH เช่น sorbitol|C6 เป็น –COOH เช่น glucuronic acid
+b02rg82_2|aglycone ซึ่งมักเป็นส่วนออกฤทธิ์|aglycone ซึ่งมักไม่มีฤทธิ์|น้ำตาลอีกตัวเท่านั้น|phosphate ซึ่งเป็นส่วนออกฤทธิ์
+b02rg82_3|ต่อกับ phosphate เป็น sugar ester|ต่อกับ phosphate เป็น sugar alcohol|ต่อกับ sulfate เป็น amino sugar|ต่อกับ aglycone เป็น glycoside
+b02yitl_1|Gal-β(1→4)-Glc เป็นน้ำตาลรีดิวซ์|Gal-β(1→4)-Glc ไม่ใช่น้ำตาลรีดิวซ์|Glc-α(1→4)-Glc เป็นน้ำตาลรีดิวซ์|Glc-α1→β2-Fru ไม่ใช่น้ำตาลรีดิวซ์
+b02yitl_2|มี anomeric –OH อิสระ รีดิวซ์ Cu²⁺ ได้|ไม่มี anomeric –OH อิสระ รีดิวซ์ Cu²⁺ ไม่ได้|มี anomeric –OH อิสระ ออกซิไดซ์ Cu²⁺ ได้|มี –OH ที่ C6 อิสระ รีดิวซ์ Ag⁺ ไม่ได้
+b02yitl_3|Glc-α1→β2-Fru ไม่ใช่น้ำตาลรีดิวซ์|Glc-α1→β2-Fru เป็นน้ำตาลรีดิวซ์|Glc-α(1→4)-Glc เป็นน้ำตาลรีดิวซ์|Gal-β(1→4)-Glc ไม่ใช่น้ำตาลรีดิวซ์
+b02qtov_1|ลำไส้เล็กย่อยไม่ได้ ทำตัวเหมือนใยอาหาร|ลำไส้เล็กย่อยได้เร็ว ทำให้น้ำตาลพุ่ง|กระเพาะย่อยด้วย pepsin ให้พลังงานสูง|ลำไส้ใหญ่ย่อยไม่ได้ ดูดซึมเป็น glucose
+b02qtov_2|amylopectin แต่แขนงถี่กว่า สะสมในสัตว์|amylopectin แต่แขนงห่างกว่า สะสมในพืช|amylose ไม่มีแขนง สะสมในสัตว์|cellulose แต่แขนงถี่กว่า สะสมในพืช
+b02qtov_3|แบบ β1,4 สายตรง คนย่อยไม่ได้|แบบ α1,4 สายตรง คนย่อยได้|แบบ β1,4 มีแขนง คนย่อยได้|แบบ α1,6 มีแขนง คนย่อยไม่ได้
+b020m7g_1|น้ำตาลรีดิวซ์เปลี่ยน Cu²⁺ เป็นตะกอนแดงอิฐ|น้ำตาลทุกชนิดเปลี่ยน Cu²⁺ เป็นตะกอนแดงอิฐ|น้ำตาลรีดิวซ์เปลี่ยน Ag⁺ เป็นวงสีม่วง|ketose เท่านั้นเปลี่ยน Cu²⁺ เป็นสีแดงเชอร์รี
+b020m7g_2|คาร์โบไฮเดรตทุกชนิดให้วงสีม่วง|เฉพาะน้ำตาลรีดิวซ์ให้วงสีม่วง|คาร์โบไฮเดรตทุกชนิดให้ตะกอนแดงอิฐ|เฉพาะแป้งให้สีน้ำเงินเข้ม
+b020m7g_3|ketose เช่น fructose ให้สีแดงเร็ว|aldose เช่น glucose ให้สีแดงเร็ว|ketose เช่น fructose ให้สีน้ำเงินเร็ว|pentose เช่น ribose ให้สีเขียวเร็ว
+b03tt41_1|ไม่ละลายน้ำ ละลายใน ether, chloroform|ละลายน้ำ ไม่ละลายใน ether, chloroform|ละลายทั้งในน้ำและ chloroform|ไม่ละลายทั้งในน้ำและ ether
+b03tt41_2||สะสมพลังงาน เป็น membrane ฉนวน และเร่งปฏิกิริยาแทนเอนไซม์|เก็บรหัสพันธุกรรม และเป็นสารตั้งต้นของกรดอะมิโน|ให้พลังงานเร็วที่สุด 4 kcal/g และขนส่ง O₂ ในเลือด
+b03tt41_3|มีทั้งส่วนมีขั้วและไม่มีขั้ว|มีแต่ส่วนมีขั้ว|มีแต่ส่วนไม่มีขั้ว|เป็นได้ทั้งกรดและเบส
+b03t0h8_1|สายยาวยิ่งสูง พันธะคู่ cis มากยิ่งต่ำ|สายยาวยิ่งต่ำ พันธะคู่ cis มากยิ่งสูง|สายยาวยิ่งสูง พันธะคู่ cis มากยิ่งสูง|สายยาวยิ่งต่ำ พันธะคู่ cis มากยิ่งต่ำ
+b03t0h8_2|จากปลาย –CH₃|จากปลาย –COOH|จากกลางสาย|จาก C ที่ต่อกับ glycerol
+b03t0h8_3|linoleic acid เป็น ω-6|linoleic acid เป็น ω-3|α-linolenic acid เป็น ω-3|oleic acid เป็น ω-9
+b03yghp_1|ทำสบู่ไม่ได้ เช่น steroid, vitamin A D E K|ทำสบู่ไม่ได้ เช่น triglyceride, wax|ทำสบู่ได้ เช่น steroid, vitamin A D E K|ทำสบู่ได้ เช่น triglyceride, phospholipid
+b03yghp_2|triglyceride + KOH ได้ glycerol กับสบู่|triglyceride + H₂ ได้ไขแข็งกับ glycerol|cholesterol + KOH ได้ glycerol กับสบู่|triglyceride + KOH ได้ glucose กับกรดอะมิโน
+b03yghp_3|ระยะใกล้จาก arachidonic acid|ระยะไกลจาก cholesterol|ระยะใกล้จาก tyrosine|ระยะไกลจาก arachidonic acid
+b03visc_1|sphingolipid ที่มีน้ำตาล มากในสมองและประสาท|phosphoglyceride ที่มีน้ำตาล มากในตับ|sphingolipid ที่มี phosphocholine ไม่มีน้ำตาล|triglyceride ที่มีน้ำตาล มากในไขมันสะสม
+b03visc_2|กับ alcohol สายยาว เช่น ไขผึ้ง|กับ glycerol เช่น น้ำมันพืช|กับ alcohol สายสั้น เช่น น้ำส้มสายชู|กับ sphingosine เช่น ไขสมอง
+b03visc_3|ถุง phospholipid ที่เตรียมด้วยคลื่นเสียงในน้ำ|ก้อนกรดไขมันชั้นเดียว ไม่มีน้ำข้างใน|ถุงย่อยสารในเซลล์ที่มี enzyme กรด|อนุภาคขนส่ง cholesterol ในเลือด
+b03qtvw_1|membrane สัตว์ เป็นสารตั้งต้น steroid hormone|membrane พืช เป็นสารตั้งต้น steroid hormone|membrane สัตว์ เป็นสารตั้งต้น eicosanoid|ผนังเซลล์แบคทีเรีย เป็นสารตั้งต้น vitamin C
+b03qtvw_2|ตับสร้าง เก็บในถุงน้ำดี ช่วย emulsify ไขมัน|ถุงน้ำดีสร้าง เก็บในตับ ช่วย emulsify ไขมัน|ตับอ่อนสร้าง เก็บในถุงน้ำดี ตัดพันธะ ester ของไขมัน|ตับสร้าง เก็บในถุงน้ำดี ช่วยย่อยโปรตีน
+b03qtvw_3|โครงวง 4 วงเชื่อมกัน|โครงวง 3 วงแยกกัน|สายยาวต่อกับ glycerol|โครงวง 4 วงที่ต่อกับน้ำตาลเสมอ
+b03yjg8_1|ยิ่งสูงยิ่งไม่อิ่มตัวมาก เหม็นหืนง่าย|ยิ่งสูงยิ่งอิ่มตัวมาก เหม็นหืนยาก|ยิ่งสูงยิ่งสายสั้น ละลายน้ำง่าย|ยิ่งต่ำยิ่งไม่อิ่มตัวมาก เหม็นหืนง่าย
+b03yjg8_2|พา cholesterol กลับตับ|พา cholesterol จากตับไปเนื้อเยื่อ|พา triglyceride จากลำไส้|พา triglyceride จากตับไปเนื้อเยื่อ
+b03yjg8_3|ได้ไขแข็ง อาจเกิด trans fat|ได้น้ำมันเหลว อาจเกิด trans fat|ได้ไขแข็ง ไม่มีทางเกิด trans fat|ได้สบู่กับ glycerol
+b04led3_1|ร่างกายสร้างไม่ได้ ต้องได้จากอาหาร|ร่างกายสร้างได้พอ ไม่ต้องได้จากอาหาร|ร่างกายสร้างได้เฉพาะตอนนอน|ร่างกายสร้างที่ตับจาก glucose
+b04led3_2|Phe, Tyr, Trp มีวงและดูดแสง UV|Lys, Arg, His มีวงและดูดแสง UV|Phe, Tyr, Trp มีประจุบวกที่ pH 7|Val, Leu, Ile มีสายแตกแขนงและดูดแสง UV
+b04led3_3|Lys, Arg, His มีประจุบวก|Asp, Glu มีประจุลบ|Lys, Arg, His มีประจุลบ|Ser, Thr, Tyr มีหมู่ OH
+b04tkjj_1|ประจุสุทธิบวก วิ่งไปขั้วลบ|ประจุสุทธิลบ วิ่งไปขั้วบวก|ประจุสุทธิบวก วิ่งไปขั้วบวก|ประจุสุทธิ 0 ไม่เคลื่อนที่
+b04tkjj_2|มี –NH₃⁺ และ –COO⁻ ในโมเลกุลเดียว, เป็นทั้งกรดและเบส|มี –NH₂ และ –COOH ไม่มีประจุเลย, เป็นกลาง|มีแต่ –NH₃⁺, เป็นกรดอย่างเดียว|มีแต่ –COO⁻, เป็นเบสอย่างเดียว
+b04tkjj_3|ประจุสุทธิ 0 ละลายน้อยสุดและตกตะกอน|ประจุสุทธิ 0 ละลายมากสุดและไม่ตกตะกอน|ประจุสุทธิบวก ละลายน้อยสุดและตกตะกอน|ประจุสุทธิลบ ละลายมากสุดและเคลื่อนเร็ว
+b044zpl_1|guanidine ของ Arg|phenol ของ Tyr|indole ของ Trp|SH ของ Cys
+b044zpl_2|หมู่ amino อิสระให้สีม่วง ส่วน Pro ให้สีเหลือง|หมู่ amino อิสระให้สีเหลือง ส่วน Pro ให้สีม่วง|หมู่ carboxyl อิสระให้สีม่วง ส่วน Gly ให้สีเหลือง|วง aromatic ให้สีม่วง ส่วน Pro ให้สีแดง
+b044zpl_3|ตรวจวง aromatic ให้สีเหลือง|ตรวจวง aromatic ให้สีม่วง|ตรวจ SH ให้ตะกอนดำ|ตรวจ peptide bond ให้สีม่วง
+b04gflg_1|–COOH กับ –NH₂, n ตัวมี n − 1 พันธะ|–COOH กับ –NH₂, n ตัวมี n พันธะ|–COOH กับ –OH, n ตัวมี n − 1 พันธะ|–SH กับ –SH, n ตัวมี n + 1 พันธะ
+b04gflg_2|tripeptide ที่ต้านออกซิเดชัน|dipeptide ที่เร่งออกซิเดชัน|tripeptide ที่ขนส่ง O₂|โปรตีน 4 สายที่ต้านออกซิเดชัน
+b04gflg_3|protein + prosthetic group เช่น glycoprotein|protein ล้วนมีแต่กรดอะมิโน เช่น albumin|protein + น้ำตาลที่ไม่ต่อกัน เช่น keratin|protein ที่ถูกย่อยบางส่วน เช่น peptone
+b04m495_1|Cys 2 ตัวต่อกัน ตัดแล้วต่อใหม่ตอนดัดผม|Met 2 ตัวต่อกัน ตัดแล้วต่อใหม่ตอนดัดผม|Ser 2 ตัวต่อกัน ตัดไม่ได้เลย|Lys กับ Asp ดึงดูดกันด้วยประจุ
+b04m495_2|เส้นยาวแข็งแรง เช่น keratin, collagen|เส้นยาวแข็งแรง เช่น hemoglobin, albumin|ก้อนกลมละลายน้ำดี เช่น keratin, collagen|ก้อนกลมละลายน้ำดี เช่น enzyme, antibody
+b04m495_3|H-bond ในสายเดียวกัน|H-bond ระหว่างคนละสายเท่านั้น|disulfide ในสายเดียวกัน|ionic bond ระหว่างหมู่ R
+b04srdf_1|ฟองคงตัวดีสุดที่ pI เช่น ไข่ขาว|ฟองคงตัวแย่สุดที่ pI เช่น ไข่ขาว|ฟองคงตัวดีสุดที่ pH สูงสุด เช่น ไข่แดง|ฟองคงตัวดีขึ้นเมื่อมีไขมัน เช่น ไข่แดง
+b04srdf_2|ลดแรงตึงผิว ให้น้ำกับน้ำมันเข้ากัน เช่น ไข่แดง|เพิ่มแรงตึงผิว ให้น้ำกับน้ำมันแยกกัน เช่น ไข่แดง|ลดแรงตึงผิว ให้ฟองยุบเร็ว เช่น น้ำมันพืช|จับน้ำไว้เป็นเจล เช่น gelatin
+b04srdf_3|โครงสร้าง 3 มิติเสีย แต่ peptide bond ยังอยู่|peptide bond ขาด แต่โครงสร้าง 3 มิติยังอยู่|โครงสร้าง 3 มิติเสีย และ peptide bond ขาดหมด|ลำดับกรดอะมิโนเปลี่ยน แต่รูปร่างเดิม
+b05smt4_1||เอนไซม์มีรูปตายตัวพอดีกับ substrate ตั้งแต่แรก|เอนไซม์เปลี่ยนรูป substrate ให้เป็นเอนไซม์|product เหนี่ยวนำให้เอนไซม์หยุดทำงาน
+b05smt4_2|ตำแหน่งที่ substrate จับและเกิดปฏิกิริยา|ตำแหน่งที่ตัวควบคุมจับ แต่ไม่เกิดปฏิกิริยา|ตำแหน่งที่ inhibitor ชนิด noncompetitive จับ|ตำแหน่งปลาย N ที่ถูกตัดออกก่อนทำงาน
+b05ekcm_1|เลข 4 ตัว ตัวแรกบอก class ของเอนไซม์|เลข 4 ตัว ตัวสุดท้ายบอก class ของเอนไซม์|เลข 3 ตัว ตัวแรกบอกมวลของเอนไซม์|เลข 6 ตัว ตัวแรกบอกชนิดของ substrate
+b05ekcm_2|ย้ายหมู่ระหว่างสาร เช่น transaminase|ใช้น้ำสลายพันธะ เช่น lipase|ต่อสองโมเลกุลด้วย ATP เช่น DNA ligase|ย้าย e⁻ ระหว่างสาร เช่น dehydrogenase
+b05ekcm_3|โดยไม่ใช้น้ำ ได้พันธะคู่|โดยใช้น้ำ ได้สองโมเลกุล|โดยใช้ ATP ได้พันธะใหม่|โดยย้าย e⁻ ได้ NADH
+b05aam6_1|ครึ่งหนึ่งของ Vmax ยิ่งต่ำ affinity ยิ่งสูง|ครึ่งหนึ่งของ Vmax ยิ่งต่ำ affinity ยิ่งต่ำ|ค่า Vmax เต็ม ยิ่งต่ำ affinity ยิ่งสูง|ครึ่งหนึ่งของ Vmax ยิ่งสูง affinity ยิ่งสูง
+b05aam6_2|1/V กับ 1/[S] ตัดแกน y ที่ 1/Vmax|1/V กับ 1/[S] ตัดแกน y ที่ 1/Km|V กับ [S] เป็นเส้นโค้ง ตัดแกน y ที่ Vmax|V กับ V/[S] ตัดแกน y ที่ Km
+b05aam6_3|turnover number = Vmax/[E]|turnover number = Vmax × [E]|affinity = Km/[E]|turnover number = Km/Vmax
+b05z8qc_1|1.5 ในกระเพาะ|1.5 ในลำไส้เล็ก|8 ในกระเพาะ|7 ในช่องปาก
+b05z8qc_2|8 ในลำไส้เล็ก|8 ในกระเพาะ|1.5 ในลำไส้เล็ก|5 ในลำไส้ใหญ่
+b05z8qc_3|เสียสภาพ ความเร็วตก|เสียสภาพ ความเร็วเพิ่ม|แข็งแรงขึ้น ความเร็วเพิ่มไม่หยุด|เปลี่ยนเป็น coenzyme ความเร็วคงที่
+b05ms7r_1|แย่ง active site, Km เพิ่ม, Vmax เท่าเดิม|แย่ง active site, Km เท่าเดิม, Vmax ลด|จับที่อื่น, Km เท่าเดิม, Vmax ลด|จับ ES complex, Km ลด, Vmax ลด
+b05ms7r_2|covalent เช่น DIPF, sarin|H-bond เช่น DIPF, sarin|covalent เช่น malonate, statin|ionic หลุดออกง่าย เช่น edrophonium
+b05ms7r_3|จับที่อื่น, Vmax ลด, Km เท่าเดิม|จับที่อื่น, Vmax เท่าเดิม, Km เพิ่ม|แย่ง active site, Vmax เท่าเดิม, Km เพิ่ม|จับ ES complex, Vmax ลด, Km ลด
+b054hu3_1|ยังไม่ทำงาน เช่น pepsinogen|ยังไม่ทำงาน เช่น pepsin|ทำงานแล้ว เช่น trypsin|โครงสร้างต่างแต่เร่งปฏิกิริยาเดียวกัน เช่น LDH1–5
+b054hu3_2|sigmoid ถูกคุมที่ตำแหน่งอื่น|hyperbola ถูกคุมที่ active site|sigmoid ถูกคุมที่ active site เท่านั้น|เส้นตรง ไม่ถูกคุมเลย
+b054hu3_3|product สุดท้ายยับยั้งเอนไซม์ตัวแรก|product สุดท้ายกระตุ้นเอนไซม์ตัวแรก|substrate แรกยับยั้งเอนไซม์ตัวสุดท้าย|product ตัวแรกยับยั้งเอนไซม์ตัวสุดท้าย
+b05keb2_1|vitamin B3 ทำหน้าที่พา e⁻|vitamin B2 ทำหน้าที่พา e⁻|vitamin B3 ทำหน้าที่พา CO₂|vitamin B6 ทำหน้าที่ย้าย amino
+b05keb2_2|vitamin B6 ย้ายหมู่ amino|vitamin B6 ย้ายหมู่ carboxyl|vitamin B1 ย้ายหมู่ aldehyde|vitamin B3 ย้ายหมู่ amino
+b05keb2_3|carboxyl (CO₂)|amino (NH₂)|acyl (CoA)|methyl (CH₃)
+b06u3qx_1|base + pentose ไม่มี phosphate|base + pentose + phosphate|base + phosphate ไม่มี pentose|pentose + phosphate ไม่มี base
+b06u3qx_2|base 2 วง ได้แก่ A กับ G|base 1 วง ได้แก่ A กับ G|base 1 วง ได้แก่ C กับ T|base 2 วง ได้แก่ C กับ U
+b06u3qx_3|RNA แทน thymine|DNA แทน thymine|RNA แทน cytosine|RNA แทน adenine
+b067ief_2|deoxyribose ของ DNA ให้สีน้ำเงิน|ribose ของ RNA ให้สีน้ำเงิน|deoxyribose ของ DNA ให้สีเขียว|phosphate ของ DNA ให้สีเหลือง
+b067ief_3|ribose ของ RNA ให้สีเขียว|deoxyribose ของ DNA ให้สีเขียว|ribose ของ RNA ให้สีน้ำเงิน|base ของ RNA ให้สีม่วง
+b06g95q_1|ต่อ nucleotide เป็นสาย|ต่อ base กับน้ำตาล|จับคู่ base ของสองสาย|ต่อ phosphate กันเองใน ATP
+b06g95q_2|second messenger|ตัวพาพลังงานสร้าง protein|ตัวรับ e⁻ ใน ETC|ตัวพา glucose สร้าง glycogen
+b06g95q_3|ให้พลังงานตอนสร้าง protein|เป็น second messenger ของ glucagon|พา glucose ตอนสร้าง glycogen|พา choline ตอนสร้าง phospholipid
+b06673i_1|A = T และ G = C|A = G และ T = C|A = C และ G = T|A + T = G + C เสมอ
+b06673i_2|แยกสายได้ 50% ยิ่ง GC มากยิ่งสูง|แยกสายได้ 50% ยิ่ง AT มากยิ่งสูง|แยกสายได้ 100% ยิ่ง GC มากยิ่งต่ำ|จำลองตัวเร็วสุด ยิ่ง GC มากยิ่งต่ำ
+b06673i_3|แยกสายแล้วดูด UV มากขึ้น|แยกสายแล้วดูด UV น้อยลง|จับคู่สายแล้วดูด UV มากขึ้น|แยกสายแล้วหยุดดูด UV
+b06i3x4_1|ราว 5% พา codon ไปที่ ribosome|ราว 80% พา codon ไปที่ ribosome|ราว 5% พา anticodon ไปที่ ribosome|ราว 15% พา amino acid ไปที่ ribosome
+b06i3x4_2|เล็กสุด รูป clover leaf มี anticodon|เล็กสุด รูป clover leaf มี codon|ใหญ่สุด รูปเส้นตรง มี anticodon|มากสุด เป็นส่วนของ ribosome
+b06pncf_1|DNA ประจุลบวิ่งไปขั้วบวก แยกตามขนาด|DNA ประจุบวกวิ่งไปขั้วลบ แยกตามขนาด|DNA ประจุลบวิ่งไปขั้วบวก ชิ้นใหญ่ไปไกลกว่า|DNA เป็นกลาง แยกตามลำดับเบส
+b06pncf_3|ชิ้นใหญ่ราว 1,000–2,000 bp|ชิ้นเล็กกว่า 50 bp|ชิ้นที่ต่างกัน 1 bp|protein ตามค่า pI
+b07mhwm_1|สร้าง cDNA จาก RNA พบใน retrovirus|สร้าง RNA จาก RNA พบใน retrovirus|สร้าง RNA จาก DNA พบใน eukaryote ทุกชนิด|สร้าง DNA จาก DNA พบใน bacteria
+b07mhwm_2|สร้าง RNA จาก RNA พบใน RNA virus|สร้าง DNA จาก RNA พบใน retrovirus|สร้าง RNA จาก DNA พบใน bacteria|สร้าง protein จาก RNA พบใน ribosome
+b07mhwm_3|แปลลำดับ RNA เป็น protein|คัดลอกลำดับ DNA เป็น RNA|คัดลอกลำดับ DNA เป็น DNA|เปลี่ยนลำดับ RNA เป็น DNA
+b07kivm_1|แยกเกลียว DNA ให้เป็นสายเดี่ยว|เชื่อมรอยต่อของ Okazaki|คลายเกลียวซูเปอร์ข้างหน้า fork|สร้าง RNA primer สั้น ๆ
+b07kivm_3|เชื่อมรอยต่อของ Okazaki fragment|ตัด RNA primer ออกจาก Okazaki fragment|แยกเกลียว DNA ที่ replication fork|สร้าง primer ให้ Okazaki fragment
+b07xycv_1|UV ทำให้ T ข้างกันติดกัน|UV ทำให้ T จับกับ A ผิดคู่|รังสี X ทำให้ DNA ขาดสองสาย|สารเคมีทำให้ C กลายเป็น U
+b07xycv_2|stop, protein สั้นลง|stop, protein ยาวขึ้น|กรดอะมิโนตัวอื่น, protein ยาวเท่าเดิม|codon ที่ได้กรดอะมิโนตัวเดิม
+b07xycv_3|เพิ่มหรือหาย 1 base อ่าน codon เลื่อนทั้งสาย|แทนที่ 1 base ได้กรดอะมิโนเปลี่ยนตัวเดียว|เพิ่มหรือหาย 3 base อ่าน codon เลื่อนทั้งสาย|แทนที่ 1 base ได้กรดอะมิโนตัวเดิม
+b07qpxn_1|สร้าง mRNA ใน eukaryote|สร้าง rRNA ใน eukaryote|สร้าง tRNA ใน eukaryote|สร้าง mRNA ใน prokaryote
+b07qpxn_2|promoter ที่เริ่ม transcription|operator ที่ repressor จับ|mRNA ที่เริ่ม translation|terminator ที่จบ transcription
+b07qpxn_3|ที่ใช้เป็นแม่แบบ เป็นคู่สมกับ RNA|ที่ไม่ใช้เป็นแม่แบบ เหมือนกับ RNA|ที่ใช้เป็นแม่แบบ ลำดับเหมือน RNA ทุกตัว|ที่สร้างเป็นท่อนสั้น ๆ ก่อนเชื่อม
+b077zv2_1|ถือสาย peptide ที่กำลังต่อ|รับ aminoacyl-tRNA ตัวใหม่|ปล่อย tRNA เปล่าออก|จับ release factor
+b077zv2_2|รับ aminoacyl-tRNA ตัวใหม่|ถือสาย peptide ที่กำลังต่อ|ปล่อย tRNA เปล่าออก|รับ Met-tRNA ตัวแรก
+b077zv2_3|stop codon แล้วปลดสาย peptide|start codon แล้วเริ่มสาย peptide|E site แล้วปลด tRNA เปล่า|promoter แล้วปลด mRNA
+b07irxb_1|ตลอดเวลา|เฉพาะเมื่อมีตัวเหนี่ยวนำ|เฉพาะเมื่อ product หมด|เฉพาะในระยะแบ่งเซลล์
+b07irxb_2|เมื่อมีตัวเหนี่ยวนำ|ตลอดเวลาในระดับคงที่|เมื่อมี product มากพอ|เฉพาะเมื่อ DNA เสียหาย
+b07irxb_3|ปิดยีนเมื่อมี product พอแล้ว|เปิดยีนเมื่อมี product พอแล้ว|ปิดยีนเมื่อ substrate เข้ามา|เปิดยีนตลอดเวลา
+b07ukjg_1|inducer ที่ดึง repressor ออกจาก lac operator|co-repressor ที่พา repressor ไปจับ lac operator|activator ที่จับ cAMP แล้วเปิด lac operon|inducer ที่ดึง repressor ออกจาก trp operator
+b07ukjg_2|เต็มที่เมื่อ glucose หมด|เต็มที่เมื่อ glucose สูง|เล็กน้อยเมื่อ lactose หมด|เต็มที่เมื่อ tryptophan สูง
+b07ukjg_3|co-repressor ที่ปิด trp operon|inducer ที่เปิด trp operon|co-repressor ที่ปิด lac operon|activator ที่เปิด lac operon
+b08oqht_1|แสงกับ CO₂ เช่น พืช|แสงกับสารอินทรีย์ เช่น พืช|สารอนินทรีย์กับ CO₂ เช่น Nitrosomonas|สารอินทรีย์ทั้งหมด เช่น คน
+b08oqht_2|สารอินทรีย์ทั้งเป็นพลังงานและแหล่ง C เช่น คน|แสงเป็นพลังงานและ CO₂ เป็นแหล่ง C เช่น พืช|สารอนินทรีย์เป็นพลังงานและ CO₂ เป็นแหล่ง C เช่น Nitrosomonas|แสงเป็นพลังงานและสารอินทรีย์เป็นแหล่ง C เช่น คน
+b08oqht_3|redox ของสารอนินทรีย์กับ CO₂ เช่น Nitrosomonas|แสงกับ CO₂ เช่น Nitrosomonas|redox ของสารอินทรีย์กับสารอินทรีย์ เช่น E. coli|redox ของสารอนินทรีย์กับสารอินทรีย์ เช่น พืช
+b08wb16_1|ตัวพา e⁻ ไปสร้าง ATP|ตัวพา phosphate ไปสร้างไขมัน|ตัวพา acyl ไปสร้าง cholesterol|ตัวพา methyl ไปสร้าง DNA
+b08wb16_2|กลางจากแป้ง ไขมัน และ protein|เฉพาะจากไขมันเท่านั้น|สุดท้ายที่ขับออกทางปัสสาวะ|กลางที่เปลี่ยนกลับเป็น glucose ได้ในคน
+b08wb16_3|vitamin B1|vitamin B2|vitamin B6|vitamin B3
+b084rh5_1|สลายสารใหญ่เป็นเล็ก ปล่อยพลังงาน|สลายสารใหญ่เป็นเล็ก ใช้พลังงาน|สร้างสารใหญ่จากเล็ก ใช้พลังงาน|สร้างสารใหญ่จากเล็ก ปล่อยพลังงาน
+b084rh5_2|สร้างสารใหญ่จากเล็ก ใช้ ATP และ NADPH|สร้างสารใหญ่จากเล็ก ได้ ATP และ NADPH|สลายสารใหญ่เป็นเล็ก ได้ ATP และ NADH|สลายสารใหญ่เป็นเล็ก ใช้ ATP และ NADPH
+b084rh5_3|TCA กับ oxidative phosphorylation ได้ ATP มากสุด|ย่อยสารใหญ่เป็นหน่วยย่อย ไม่ได้ ATP|glycolysis กับ β-oxidation ได้ acetyl CoA|TCA กับ oxidative phosphorylation ได้ ATP น้อยสุด
+b084yad_1|สารตั้งต้นวนกลับมาใหม่ เช่น Krebs cycle|สารตั้งต้นวนกลับมาใหม่ เช่น glycolysis|ใช้ enzyme ชุดเดิมซ้ำกับสายที่สั้นลง เช่น Krebs cycle|ต่อกันเป็นเส้นตรง เช่น urea cycle
+b084yad_2|ใช้ enzyme ชุดเดิมซ้ำ เช่น β-oxidation|ใช้ enzyme คนละชุดทุกขั้น เช่น β-oxidation|ใช้ enzyme ชุดเดิมซ้ำ เช่น glycolysis|สารตั้งต้นวนกลับมาใหม่ เช่น Krebs cycle
+b084yad_3|เป็นเส้นตรง เช่น glycolysis|เป็นเส้นตรง เช่น Krebs cycle|เป็นเกลียวซ้ำ เช่น glycolysis|วนกลับจุดเริ่ม เช่น urea cycle
+b08suhq_1|ย้ายหมู่ เช่น phosphoryl จาก ATP|จัดอะตอมใหม่ในโมเลกุลเดิม เช่น G6P เป็น F6P|ตัดพันธะด้วยน้ำ เช่น lactose เป็นน้ำตาลเดี่ยว|ย้าย e⁻ เช่น malate เป็น OAA
+b08suhq_2|จัดอะตอมใหม่ในโมเลกุลเดิม|ย้ายหมู่ไปอีกโมเลกุล|ต่อสองโมเลกุลด้วย ATP|ตัดโมเลกุลด้วยน้ำ
+b08suhq_3|ต่อสองโมเลกุลเข้าด้วยกันโดยใช้ ATP|ตัดหนึ่งโมเลกุลเป็นสองโดยใช้น้ำ|ต่อสองโมเลกุลเข้าด้วยกันโดยได้ ATP|จัดอะตอมใหม่โดยไม่ใช้พลังงาน
+b08anyp_1|ช้าที่สุด เป็นตัวกำหนดความเร็วของวิถี|เร็วที่สุด เป็นตัวกำหนดความเร็วของวิถี|ช้าที่สุด แต่ไม่มีผลต่อความเร็วของวิถี|สุดท้ายเสมอ เป็นตัวกำหนดความเร็วของวิถี
+b08anyp_2|เติม phosphate ให้ enzyme|เอา phosphate ออกจาก enzyme|เติม methyl ให้ DNA|ตัด enzyme ที่ peptide bond
+b08anyp_3|เอา phosphate ออกจาก enzyme|เติม phosphate ให้ enzyme|ตัด phosphodiester ของ DNA|สร้าง ATP จาก ADP
+b08cyj9_1|ΔG เป็นลบ เกิดได้เอง|ΔG เป็นบวก เกิดได้เอง|ΔG เป็นลบ ต้องใส่พลังงาน|ΔG เป็นศูนย์ อยู่ที่สมดุล
+b08cyj9_2|ΔG เป็นบวก ต้องใส่พลังงาน|ΔG เป็นลบ ต้องใส่พลังงาน|ΔG เป็นบวก เกิดได้เอง|ΔG เป็นศูนย์ อยู่ที่สมดุล
+b08cyj9_3|การสลาย ATP ให้ปฏิกิริยาที่ใช้พลังงานเดินได้|การสร้าง ATP ให้ปฏิกิริยาที่ใช้พลังงานเดินได้|การสลาย ATP ให้ปฏิกิริยาที่คายพลังงานหยุด|เอนไซม์ให้ ΔG เปลี่ยนจากบวกเป็นลบ
+b08qsif_1|PEP และ 1,3-BPG ให้ phosphate แก่ ADP โดยตรง|NADH และ FADH₂ ให้ e⁻ แก่ ETC ก่อนได้ ATP|G6P และ F6P ให้ phosphate แก่ ADP โดยตรง|แสงให้พลังงานแก่ ADP โดยตรง
+b08qsif_2|e⁻ จาก NADH, FADH₂ ผ่าน ETC|phosphate จาก PEP ให้ ADP โดยตรง|e⁻ จากน้ำและแสงใน chloroplast|e⁻ จาก NADPH, ATP ผ่าน glycolysis
+b08qsif_3|แสงสร้าง ATP ใน chloroplast|แสงสร้าง ATP ใน mitochondria|NADH สร้าง ATP ใน chloroplast เท่านั้น|creatine phosphate สร้าง ATP ในกล้ามเนื้อ
+b09roqn_1|starch เป็น oligosaccharide|cellulose เป็น glucose|lactose เป็น galactose กับ glucose|protein เป็น peptide
+b09roqn_2|lactose เป็น galactose กับ glucose|lactose เป็น glucose 2 ตัว|sucrose เป็น fructose กับ glucose|maltose เป็น galactose กับ glucose
+b09roqn_3|sucrose เป็น fructose กับ glucose|sucrose เป็น glucose 2 ตัว|maltose เป็น glucose 2 ตัว|sucrose เป็น galactose กับ fructose
+b094yvb_1|AMP กระตุ้น, ATP ยับยั้ง|ATP กระตุ้น, AMP ยับยั้ง|citrate กระตุ้น, AMP ยับยั้ง|AMP กระตุ้น, F2,6BP ยับยั้ง
+b094yvb_2|ขั้นแรก เติม phosphate ให้ glucose โดยใช้ ATP|ขั้นแรก เติม phosphate ให้ glucose โดยได้ ATP|ขั้นสุดท้าย ย้าย phosphate ให้ ADP ได้ pyruvate|ขั้นที่ 3 เติม phosphate ให้ F6P โดยใช้ ATP
+b094yvb_3|ขั้นสุดท้าย ได้ pyruvate กับ ATP|ขั้นสุดท้าย ได้ pyruvate โดยใช้ ATP|ขั้นแรก ได้ G6P โดยใช้ ATP|ขั้นกลาง ได้ G3P กับ DHAP
+b09elso_1|ขาด O₂ เปลี่ยน pyruvate เป็น lactate|มี O₂ เปลี่ยน pyruvate เป็น acetyl CoA|ขาด O₂ เปลี่ยน pyruvate เป็น citrate|ขาด O₂ เปลี่ยน lactate เป็น ethanol
+b09elso_2|มี O₂ เปลี่ยน pyruvate เป็น acetyl CoA|ขาด O₂ เปลี่ยน pyruvate เป็น lactate|มี O₂ เปลี่ยน pyruvate เป็น OAA|มี O₂ เปลี่ยน acetyl CoA เป็น citrate
+b09elso_3|ethanol กับ CO₂|ethanol กับ O₂|lactate กับ CO₂|acetyl CoA กับ H₂O
+b09hw0o_1|acetyl CoA กับ OAA เป็น citrate|acetyl CoA กับ succinate เป็น citrate|pyruvate กับ OAA เป็น malate|acetyl CoA กับ glyoxylate เป็น malate
+b09hw0o_2|FADH₂|GTP|NADH กับ CO₂|ATP กับ H₂O
+b09hw0o_3|NADH กับ CO₂ ตัวแรก|FADH₂ กับ CO₂ ตัวแรก|GTP กับ CoA|NADH แต่ไม่มี CO₂
+b09roq4_1|complex IV ใช้ O₂ ไม่ได้|complex I รับ e⁻ จาก NADH ไม่ได้|ATP synthase ปล่อย H⁺ ไม่ได้|complex III ส่ง e⁻ ให้ cyt c ไม่ได้
+b09roq4_2|uncoupler ปล่อย H⁺ รั่ว ได้ความร้อนแทน ATP|ยับยั้ง ATP synthase H⁺ คั่ง ได้ ATP ลด|ยับยั้ง complex IV ใช้ O₂ ไม่ได้|uncoupler ปล่อย H⁺ รั่ว ได้ ATP เพิ่ม
+b09roq4_3|ATP synthase|complex IV|complex I|hexokinase
+b09hth6_1|malate–aspartate shuttle|glycerol 3-phosphate shuttle|fermentation ล้วน|Cori cycle
+b09hth6_2|น้อยกว่า เหลือ 36|มากกว่า เป็น 40|น้อยกว่า เหลือ 2|เท่ากับ malate–aspartate คือ 38
+b09hth6_3|2 ATP|36 ATP|4 ATP|0 ATP
+b09iusd_1|pentose phosphate pathway|glycolysis|gluconeogenesis|glycogen synthesis
+b09iusd_2|สร้างไขมันและต้านออกซิเดชัน|ส่ง e⁻ เข้า ETC เพื่อสร้าง ATP|ย้ายหมู่ amino|สลายไขมันใน mitochondria
+b09iusd_3|nucleotide|กรดไขมัน|ketone body|urea
+b094z4j_1|lactate จากกล้ามเนื้อไปเป็น glucose ที่ตับ|glucose จากกล้ามเนื้อไปเป็น lactate ที่ตับ|alanine จากกล้ามเนื้อไปเป็น urea ที่ไต|lactate จากตับไปเป็น glucose ที่กล้ามเนื้อ
+b094z4j_2|pyruvate เป็น OAA เริ่ม gluconeogenesis|pyruvate เป็น acetyl CoA เข้า Krebs cycle|OAA เป็น PEP จบ glycolysis|pyruvate เป็น lactate ตอนขาด O₂
+b094z4j_3|glucose อิสระจากตับ|glucose อิสระจากกล้ามเนื้อ|glucose-1-P จาก glycogen|lactate จากตับ
+b09utjx_1|CO₂ กับ RuBP ใน Calvin cycle|CO₂ กับ PEP ในเซลล์ mesophyll ของพืช C4|O₂ กับ cytochrome ใน ETC|น้ำกับแสงใน photosystem II
+b09utjx_2|แยกน้ำ ได้ O₂ ใช้แสง 680 nm|แยกน้ำ ได้ O₂ ใช้แสง 700 nm|รีดิวซ์ NADP⁺ ได้ NADPH ใช้แสง 700 nm|จับ CO₂ ได้น้ำตาล ใช้แสง 680 nm
+b09utjx_3|ตอนกลางคืน เช่น สับปะรด|ตอนกลางวัน เช่น สับปะรด|ตอนกลางคืน เช่น ข้าวโพด|ในเซลล์ bundle sheath เช่น อ้อย
+b09lltj_1|สลาย glycogen ได้ glucose-1-phosphate|สลาย glycogen ได้ glucose-6-phosphate โดยตรง|สร้าง glycogen จาก UDP-glucose|สลาย glycogen ได้ glucose อิสระทั้งหมด
+b09lltj_2|UDP-glucose ด้วยพันธะ α1→4|UDP-glucose ด้วยพันธะ α1→6|ADP-glucose ด้วยพันธะ β1→4|glucose-6-P ด้วยพันธะ α1→4
+b095ug0_1|galactose ไม่ได้ เกิดต้อกระจก ต้องเลี่ยงนม|fructose ไม่ได้ เกิดตับวาย ต้องเลี่ยงผลไม้|lactose ไม่ได้ ท้องอืดอย่างเดียว ต้องเลี่ยงนม|phenylalanine ไม่ได้ สมองเสีย ต้องเลี่ยง aspartame
+b095ug0_2|ขาด lactase ดื่มนมแล้วท้องอืด|ขาด sucrase กินน้ำตาลทรายแล้วท้องอืด|แพ้ casein ดื่มนมแล้วผื่นขึ้น|ขาด uridyl transferase ดื่มนมแล้วต้อกระจก
+b095ug0_3|fructose-1-P สะสมในตับและไต|galactose-1-P สะสมในเลนส์ตา|glycogen สะสมในกล้ามเนื้อ|fructose สะสมในสมองอย่างเดียว
+b11kp54_1|TAG ใน lipoprotein ที่ผนังหลอดเลือด|TAG ในเซลล์ไขมันเมื่ออดอาหาร|TAG ในลำไส้เล็กร่วมกับ bile|cholesterol ester ในตับ
+b11kp54_2|ไขมันแตกเป็น micelle|ไขมันรวมเป็นก้อนใหญ่|TAG แตกพันธะเป็นกรดไขมัน|ไขมันเปลี่ยนเป็น ketone body
+b11kp54_3|กระตุ้นกรดไขมันด้วย ATP กับ CoA|กระตุ้นกรดไขมันด้วย GTP กับ carnitine|สร้าง malonyl CoA ด้วย ATP กับ CO₂|ตัด acetyl CoA ด้วย CoA
+b118mbn_1|การเผากรดไขมัน|การสร้างกรดไขมัน|การสร้าง cholesterol|การสร้าง ketone body
+b118mbn_2|CAT I ไม่ให้สร้างกับสลายพร้อมกัน|CAT II ไม่ให้สร้างกับสลายพร้อมกัน|acetyl CoA carboxylase ไม่ให้สร้างต่อ|HMG-CoA reductase ไม่ให้สร้าง cholesterol
+b118mbn_3|acyl-carnitine กลับเป็น acyl-CoA ใน matrix|acyl-CoA เป็น acyl-carnitine ใน cytosol|acyl-CoA เป็น acyl-carnitine ใน matrix|กรดไขมันเป็น acyl-CoA ใน cytosol
+b11ddb1_1|ขั้นสุดท้าย ตัด acetyl CoA ออก|ขั้นแรก ตัด H₂ ออกให้ FAD|ขั้นที่สอง เติมน้ำที่พันธะคู่|ขั้นสุดท้าย เติม malonyl CoA เข้า
+b11ddb1_2|เติมน้ำที่พันธะคู่|เติม H₂ ที่พันธะคู่|ดึงน้ำออกให้เกิดพันธะคู่|ใช้น้ำตัด acetyl CoA ออก
+b11ddb1_3|FADH₂ และพันธะคู่แบบ trans|FADH₂ และพันธะคู่แบบ cis|NADH และพันธะคู่แบบ trans|NADPH และพันธะเดี่ยว
+b11c84q_1|129–130 ATP|36–38 ATP|90–96 ATP|145–150 ATP
+b11c84q_2|C หาร 2 แล้วลบ 1|C หาร 2 แล้วบวก 1|C ลบ 1 แล้วหาร 3|C หาร 2 พอดี
+b11c84q_3|กรดไขมัน C คี่ ไปเป็น succinyl-CoA|กรดไขมัน C คู่ ไปเป็น succinyl-CoA|กรดไขมัน C คี่ ไปเป็น acetoacetate|กรดไขมัน C คี่ ไปเป็น malonyl CoA
+b11hpw5_1|isocitrate เป็น succinate กับ glyoxylate|isocitrate เป็น α-KG กับ CO₂|citrate เป็น acetyl CoA กับ OAA|isocitrate เป็น fumarate กับ glyoxylate
+b11hpw5_2|glyoxylate กับ acetyl CoA เป็น malate|glyoxylate กับ succinate เป็น malate|OAA กับ acetyl CoA เป็น citrate|fumarate กับน้ำเป็น malate
+b11hpw5_3|พืชที่เปลี่ยนไขมันเป็นน้ำตาล|สัตว์ที่เปลี่ยนไขมันเป็นน้ำตาล|พืชที่เปลี่ยนน้ำตาลเป็นไขมัน|พืชที่ใช้แสงสร้างน้ำตาล
+b11ha5y_2|ถือสายกรดไขมันระหว่างสร้าง|ถือสายกรดไขมันระหว่างสลาย|พากรดไขมันเข้า mitochondria|พา cholesterol ในเลือด
+b11ha5y_3|พา acetyl CoA ออกจาก mitochondria|พา acetyl CoA เข้า mitochondria|พา acyl-CoA เข้า mitochondria|พา NADPH ออกจาก mitochondria
+b11v19p_1|ตัวแรกที่ตับสร้าง|ตัวที่มีมากสุดในเลือดตอนอดอาหาร|ตัวที่ระเหยทางลมหายใจ|ตัวที่กล้ามเนื้อสร้าง
+b11v19p_2|มากสุดในเลือดตอนอดอาหาร|น้อยสุดในเลือดตอนอดอาหาร|ระเหยออกทางลมหายใจ|ได้เฉพาะหลังกินอาหาร
+b11v19p_3|ที่ระเหยออกทางลมหายใจ|ที่มีมากสุดในเลือดตอนอดอาหาร|ตัวแรกที่ตับสร้าง|ที่สมองใช้เป็นพลังงานหลัก
+b11vdcl_2|ทั้ง TAG และ phospholipid|ทั้ง cholesterol และ bile acid|ทั้ง ketone body และ cholesterol|TAG อย่างเดียว ไม่ใช่ phospholipid
+b11vdcl_3|สาย C30 ก่อนปิดวงเป็น sterol|สาย C5 ที่เป็นหน่วยตั้งต้นของ sterol|สาย C27 หลังปิดวงเป็น sterol|สาย C15 ก่อนต่อกันเป็น C30
+b11d9un_1|กรดไขมันจำเป็น 18:2|กรดไขมันจำเป็น 18:3|กรดไขมันไม่จำเป็น 18:1|กรดไขมันอิ่มตัว 18:0
+b11d9un_2|sphingomyelinase|β-glucosidase|hexosaminidase A|α-galactosidase
+b11d9un_3|ขาด β-glucosidase ตับม้ามโต|ขาด hexosaminidase A ตาบอดหูหนวก|ขาด sphingomyelinase ตับม้ามโต|ขาด β-glucosidase ต้อกระจก
+b12lc5g_1|trypsinogen เป็น trypsin|pepsinogen เป็น pepsin|chymotrypsinogen เป็น chymotrypsin|procarboxypeptidase เป็น carboxypeptidase
+b12lc5g_2|ตัดหลัง Phe, Trp, Tyr|ตัดหลัง Lys, Arg|ตัดจากปลาย N ทีละตัว|ตัดจากปลาย C ทีละตัว
+b12lc5g_3|ปลาย C|ปลาย N|กลางสายหลัง Lys|กลางสายหลัง Phe
+b12t0wi_1|alanine ได้ pyruvate|alanine ได้ OAA|aspartate ได้ OAA|glutamine ได้ glutamate
+b12t0wi_2|aspartate ได้ OAA|aspartate ได้ pyruvate|alanine ได้ pyruvate|asparagine ได้ aspartate
+b12t0wi_3|ปล่อย NH₃ จาก glutamate ใน mitochondria|ปล่อย NH₃ จาก glutamate ใน nucleus|ย้าย NH₂ จาก alanine ไป α-KG ใน cytosol|ปล่อย urea จาก arginine ใน cytosol
+b122e3i_1|NH₃ จากเนื้อเยื่อไปตับ|NH₃ จากตับไปเนื้อเยื่อ|urea จากตับไปไต|CO₂ จากเนื้อเยื่อไปปอด
+b122e3i_2|NH₃ จากกล้ามเนื้อไปตับ|NH₃ จากตับไปกล้ามเนื้อ|lactate จากกล้ามเนื้อไปไต|NH₃ จากสมองไปไต
+b122e3i_3|นกและสัตว์เลื้อยคลาน|คนและสัตว์เลี้ยงลูกด้วยนม|ปลาและสัตว์น้ำ|พืชและยีสต์
+b124heu_1|ขั้นแรกของ urea cycle ใน mitochondria|ขั้นแรกของ urea cycle ใน cytosol|ขั้นแรกของ pyrimidine synthesis ใน cytosol|ขั้นสุดท้ายของ urea cycle ใน mitochondria
+b124heu_2|arginine ได้ urea กับ ornithine|arginine ได้ urea กับ citrulline|argininosuccinate ได้ arginine กับ fumarate|arginine ได้ NH₃ กับ glutamate
+b124heu_3|ให้ N ตัวที่สองแก่ urea|ให้ N ตัวแรกแก่ urea ผ่าน CPS I|ให้ C แก่ urea|รับ N ออกจาก urea
+b12edmy_1|pyruvate|succinyl-CoA|α-ketoglutarate|acetoacetate
+b12edmy_3|succinyl-CoA|pyruvate|oxaloacetate|α-ketoglutarate
+b12nk4n_1|ketogenic ล้วน สร้าง glucose ไม่ได้|glucogenic ล้วน สร้าง ketone ไม่ได้|ทั้ง glucogenic และ ketogenic|ketogenic ล้วน แต่สร้าง glucose ได้
+b12nk4n_2|pyruvate หรือสารใน Krebs cycle|acetyl CoA หรือ acetoacetate เท่านั้น|urea หรือ creatinine|malonyl CoA หรือกรดไขมัน
+b12nk4n_3|เป็นทั้ง glucogenic และ ketogenic|เป็น ketogenic อย่างเดียว|เป็น glucogenic อย่างเดียว|ไม่เป็นทั้ง glucogenic และ ketogenic
+b12piln_1|Ser, Gly, Cys|Ala, Val, Leu|Asp, Asn, Lys|Glu, Gln, Pro
+b12piln_2|Asp, Asn, Lys, Met|Ser, Gly, Cys, Ala|Glu, Gln, Pro, Arg|Phe, Tyr, Trp, His
+b12piln_3|จุดแรกที่ product ย้อนมายับยั้ง|จุดสุดท้ายที่ product ถูกปล่อย|จุดที่ substrate ผันกลับได้ง่ายสุด|จุดที่ไม่มี enzyme ควบคุม
+b12nofe_1|tryptophan|tyrosine|histidine|glutamate
+b12nofe_2|tyrosine|tryptophan|histidine|glycine
+b12nofe_3|methyl|amino|phosphoryl|carboxyl
+b125ug0_1|ขาด Phe hydroxylase, Phe สะสมทำลายสมอง|ขาด tyrosinase, Tyr สะสมทำลายสมอง|ขาด Phe hydroxylase, Tyr สะสมทำลายไต|ขาด homogentisate oxidase, ปัสสาวะดำ
+b125ug0_2|ปัสสาวะดำเมื่อตั้งทิ้งไว้|ปัสสาวะกลิ่นน้ำเชื่อม|ปัสสาวะกลิ่นอับเหมือนหนู|ปัสสาวะเป็นฟองจากโปรตีน
+b125ug0_3|Leu, Ile, Val ไม่ได้ ปัสสาวะกลิ่นน้ำเชื่อม|Phe ไม่ได้ ปัสสาวะกลิ่นอับ|Leu, Ile, Val ไม่ได้ ปัสสาวะดำ|Met ไม่ได้ ปัสสาวะกลิ่นน้ำเชื่อม
+b13d6dj_1|เป็น nucleotide ในลำไส้เล็ก|เป็น nucleotide ในกระเพาะอาหาร|เป็น base อิสระในปาก|เป็น uric acid ในลำไส้เล็ก
+b13d6dj_2|glucose ไปสร้าง glycogen|glucose ไปสลายใน glycolysis|choline ไปสร้าง phospholipid|amino ไปสร้าง urea
+b13d6dj_3|ที่ทำให้หลอดเลือดขยาย|ที่ทำให้หลอดเลือดหด|ที่กระตุ้นการสลาย glycogen เป็นหลัก|ที่ปล่อย Ca²⁺ จาก SR
+b13ewz3_1|xanthine เป็น uric acid|uric acid เป็น allantoin|adenosine เป็น inosine|guanine เป็น GMP
+b13ewz3_2|adenosine ก่อนเป็น xanthine|thymine ก่อนเป็น β-aminoisobutyrate|guanosine ก่อนเป็น guanine|uric acid ก่อนเป็น allantoin
+b13ewz3_3|purine ในสัตว์เลี้ยงลูกด้วยนมส่วนใหญ่|purine ในคนและลิงใหญ่|pyrimidine ในสัตว์เลี้ยงลูกด้วยนมส่วนใหญ่|protein ในนกและสัตว์เลื้อยคลาน
+b13e5vu_1|C กับ U|A กับ G|T เท่านั้น|G กับ U
+b13e5vu_2|thymine|cytosine|uracil|adenine
+b13e5vu_3|ละลายน้ำดี ไม่ตกผลึก|ละลายน้ำยาก ตกผลึกในข้อ|ได้ uric acid สะสมในไต|ได้ allantoin ขับทางน้ำดี
+b13l00e_1|ribose-5-phosphate ที่ถูกกระตุ้นด้วย ATP|ribose-5-phosphate ที่ถูกรีดิวซ์ด้วย NADPH|glucose-1-phosphate ที่ถูกกระตุ้นด้วย UTP|deoxyribose ที่ถูกกระตุ้นด้วย GTP
+b13l00e_2|purine ตัวแรกที่สร้างเสร็จ ก่อนเป็น AMP หรือ GMP|pyrimidine ตัวแรกที่สร้างเสร็จ ก่อนเป็น UTP หรือ CTP|purine ตัวสุดท้าย หลัง AMP และ GMP|สารที่ได้จากการสลาย uric acid
+b13l00e_3|hypoxanthine กับ guanine กลับมาใช้|adenine กลับมาใช้|uracil กับ cytosine กลับมาใช้|uric acid กับ xanthine กลับมาใช้
+b1343u3_1|การสร้าง pyrimidine อยู่ใน cytosol|การสร้าง pyrimidine อยู่ใน mitochondria|urea cycle อยู่ใน mitochondria|การสร้าง purine อยู่ใน cytosol
+b1343u3_2|วง pyrimidine ก่อนต่อกับ PRPP|วง purine ก่อนต่อกับ PRPP|วง pyrimidine หลังต่อกับ PRPP|วง purine ที่ได้จากการสลาย
+b1343u3_3|UTP เป็น CTP โดยใช้ Gln|CTP เป็น UTP โดยใช้ Gln|UTP เป็น CTP โดยใช้ Gly|UMP เป็น TMP โดยใช้ folate
+b13nk6z_1|ribose เป็น deoxyribose|deoxyribose เป็น ribose|dUMP เป็น dTMP|UTP เป็น CTP
+b13nk6z_2|dUMP เป็น dTMP|UMP เป็น CMP|dTMP เป็น dUMP|dCMP เป็น dUMP
+b13nk6z_3|THF|NADPH|PRPP|dUMP
+b13sdnp_1|DHFR ใช้รักษามะเร็ง|thymidylate synthase โดยตรง ใช้รักษามะเร็ง|xanthine oxidase ใช้รักษาเกาต์|ribonucleotide reductase ใช้รักษาเกาต์
+b13sdnp_2|thymidylate synthase|DHFR|xanthine oxidase|ribonucleotide reductase
+b13sdnp_3|xanthine oxidase ใช้กับเกาต์|xanthine oxidase ใช้กับมะเร็ง|DHFR ใช้กับเกาต์|URAT1 ใช้กับเกาต์
+b135ug0_1|monosodium urate สะสมในข้อ|calcium pyrophosphate สะสมในข้อ|calcium oxalate สะสมในไต|cholesterol สะสมในข้อ
+b135ug0_2|ขาด HGPRT, uric acid สูง|ขาด HGPRT, uric acid ต่ำ|ขาด xanthine oxidase, uric acid ต่ำ|ขาด adenosine deaminase, ภูมิคุ้มกันต่ำ
+b135ug0_3|ภูมิคุ้มกันบกพร่องจากขาด adenosine deaminase|uric acid สูงจากขาด HGPRT|ภูมิคุ้มกันบกพร่องจากขาด xanthine oxidase|โลหิตจางจากขาด G6PD
+b14kz8n_1|ให้พลังงานต่อกรัมสูงสุด|ให้พลังงานต่อกรัมต่ำสุด|ให้พลังงานเท่ากับโปรตีนต่อกรัม|ไม่ให้พลังงานแต่จำเป็น
+b14kz8n_2|เนื้อนมไข่, ข้าวแป้ง, ผัก, ผลไม้, ไขมัน|เนื้อนมไข่, ข้าวแป้ง, ผักผลไม้, ไขมัน, น้ำตาล|โปรตีน, วิตามิน, เกลือแร่, น้ำ, ใยอาหาร|เนื้อ, นม, ไข่, ถั่ว, ข้าว
+b14kz8n_3|วิตามินกับเกลือแร่ จำเป็นแต่ไม่ให้พลังงาน|วิตามินกับเกลือแร่ ให้พลังงาน 4 kcal/g|โปรตีนกับไขมัน จำเป็นและให้พลังงาน|น้ำกับใยอาหาร ไม่จำเป็นและไม่ให้พลังงาน
+b14lc1r_1|ย่อยไม่ได้ ช่วยคุมน้ำตาลและขับถ่าย|ย่อยได้เร็ว ทำให้น้ำตาลขึ้นเร็ว|ย่อยไม่ได้ ทำให้ท้องผูกและน้ำตาลสูง|ย่อยได้ในกระเพาะ ให้พลังงาน 9 kcal/g
+b14lc1r_2|omega-3 ในปลา ลด triglyceride|omega-6 ในน้ำมันถั่วเหลือง ลด triglyceride|omega-3 ในปลา เพิ่ม triglyceride|omega-9 ในน้ำมันมะกอก ลด LDL
+b14lc1r_3|เพิ่ม LDL เสี่ยงโรคหัวใจ|ลด LDL ป้องกันโรคหัวใจ|เพิ่ม HDL ป้องกันโรคหัวใจ|ลด triglyceride เสี่ยงเลือดออก
+b144af2_1|เหน็บชา|ลักปิดลักเปิด|ตาบอดกลางคืน|โรคกระดูกอ่อน
+b144af2_2|pellagra|beriberi|scurvy|megaloblastic anemia
+b144af2_3|เลือดออกตามไรฟัน|เลือดแข็งตัวช้าจากขาด factor II|ผิวหนังอักเสบ ท้องเสีย สมองเสื่อม|ขาบวมชา หัวใจวาย
+b14tvo2_1|ตาบอดกลางคืน|เลือดออกตามไรฟัน|เหน็บชา|กระดูกอ่อน
+b14tvo2_2|rickets หรือ osteomalacia|pellagra หรือ dermatitis|scurvy หรือ เลือดออกตามไรฟัน|beriberi หรือ หัวใจวาย
+b14tvo2_3|เลือดแข็งตัวช้า|เลือดแข็งตัวเร็วเกินไป|ตาบอดกลางคืน|กระดูกอ่อนในเด็ก
+b14qb4k_1|thyroxine ขาดแล้วคอพอก|hemoglobin ขาดแล้วโลหิตจาง|thyroxine ขาดแล้วกระดูกพรุน|insulin ขาดแล้วเบาหวาน
+b14qb4k_2|hemoglobin ขาดแล้วโลหิตจาง|thyroxine ขาดแล้วคอพอก|hemoglobin ขาดแล้วเลือดข้น|กระดูกและฟัน ขาดแล้วกระดูกพรุน
+b14qb4k_3|1 mL ต่อ kcal หรือ 6–8 แก้วต่อวัน|10 mL ต่อ kcal หรือ 6–8 แก้วต่อวัน|1 mL ต่อ kcal หรือ 2–3 แก้วต่อวัน|0.1 mL ต่อ kcal หรือ 15–20 แก้วต่อวัน
+b14bwok_1|พลังงานพื้นฐานขณะพัก วัดจากการใช้ O₂|พลังงานทั้งวันรวมกิจกรรม วัดจากการใช้ O₂|พลังงานที่ใช้ย่อยอาหาร วัดจากอุณหภูมิ|พลังงานพื้นฐานขณะพัก วัดจากน้ำหนักอาหาร
+b14bwok_2|BMR บวกพลังงานที่ใช้ทำกิจกรรม|BMR ลบพลังงานที่ใช้ทำกิจกรรม|BMR อย่างเดียวขณะนอนนิ่ง|พลังงานจากอาหารหารด้วยน้ำหนักตัว
+b14bwok_3|มากกว่าที่ร่างกายใช้ได้จริง|น้อยกว่าที่ร่างกายใช้ได้จริง|เท่ากับที่ร่างกายใช้ได้จริงพอดี|เฉพาะส่วนที่มาจากใยอาหาร
+b14lm0g_1|พลังงาน น้ำตาล ไขมัน โซเดียม|พลังงาน โปรตีน วิตามิน ใยอาหาร|น้ำตาล แคลเซียม เหล็ก โซเดียม|พลังงาน cholesterol โปรตีน น้ำ
+b14lm0g_2|80 kcal|40 kcal|160 kcal|240 kcal
+b14lm0g_3|วัยรุ่นและชายวัยทำงาน|เด็กเล็กและผู้สูงอายุ|นักกีฬาและผู้ใช้แรงงานหนัก|หญิงวัยทำงานและผู้สูงอายุ
+b14ij03_1|ขาด protein เป็นหลัก บวมน้ำ|ขาด protein เป็นหลัก ผอมแห้งไม่บวม|ขาดพลังงานรวม บวมน้ำ|ขาด vitamin B1 เป็นหลัก บวมน้ำ
+b14ij03_2|ขาดพลังงานรวม ผอมแห้ง|ขาด protein อย่างเดียว บวมน้ำ|ได้พลังงานเกิน อ้วนลงพุง|ขาดพลังงานรวม บวมน้ำและตับโต
+b14ij03_3|อาหารกับการแสดงออกของยีน|อาหารกับแรงจูงใจในการกิน|ยากับการแสดงออกของยีน|อาหารกับเชื้อจุลินทรีย์ในลำไส้เท่านั้น

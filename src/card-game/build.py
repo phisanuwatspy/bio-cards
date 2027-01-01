@@ -34,6 +34,7 @@ def secs(ch,name,bank,pre):
     return [{'i':ch+h(k,4),'c':ch,'n':k+': '+name if k in('พื้นฐาน','Disease','AP','Composition','Processing','Types') else k,'q':v} for k,v in big.items()]
 out={'ap':[],'orchem':[],'biochem':[],'drug':[]};CH=[]
 G={'ap':('ap','A&P 01–09'),'ap-mid2':('ap','A&P 10–19'),'ap-final1':('ap','A&P 20–25'),'ap-final2':('ap','A&P 26–29'),'orchem':('orchem','Orchem 01–07'),'orchem-final':('orchem','Orchem 08–13'),'biochem':('biochem','Biochem 1–5'),'biochem-final':('biochem','Biochem 6–14')}
+WD=[l.split('|') for l in open(R+'/src/card-game/var-drug.txt',encoding='utf-8').read().splitlines() if l and l[0]!='#']
 # หน้าตาตัวละครยา: src/card-game/drug-art.txt
 LOOK=dict(l.split('|',1) for l in open(R+'/src/card-game/drug-art.txt',encoding='utf-8').read().splitlines() if l and l[0]!='#');art={}
 for x in D:
@@ -47,9 +48,10 @@ for x in D:
             m=re.search(r'\b\d\d\b',b['s'])
             y=m and 0<int(m[0])<=len(L) and Q(b['q'],b['o'],b['e'],b['t'])
             if y: qs[int(m[0])-1].append(y)
-        rnd=random.Random(ch)
+        rnd=random.Random(ch);n0=len(out['drug'])
         tok=lambda s:set(re.findall(r'[a-z0-9α-ωก-๙]{3,}',tag(s).lower()))
         for k,d in enumerate(L):
+            assert WD[n0+k][1]==d['n'],(WD[n0+k][1],d['n'])
             others=[z for z in L if z['n']!=d['n']];rnd.shuffle(others)
             cls=[];used=set(tok(d['c']))
             for z in others:
@@ -57,12 +59,19 @@ for x in D:
                 if not(w&used): cls.append(inl(z['c']));used|=w
             if len(cls)>=3:
                 y=Q(f"{d['n']} จัดอยู่ในกลุ่มยาใดตรงที่สุด",[d['c']]+cls[:3],f"{d['n']}: {inl(d['c'])} · {d['m']}",'rec')
-                if y: qs[k].append(y)
+                if y: y[3]=[y[3][0]]+WD[n0+k][2].split('~');qs[k].append(y)   # กลุ่มยาลวงเขียนมือใน var-drug.txt
             br=lines(d.get('b',''))
             if br and re.match(r'[A-Z]',br[0]) and br[0].lower()!=d['n'].lower():
                 bad=[z['n'] for z in others if not(set(lines(z.get('b','')))&set(br))][:3]
                 y=Q(f"ชื่อการค้า {br[0]} คือยาตัวใด",[d['n']]+bad,f"{br[0]} = {d['n']} · {inl(d['c'])}",'rec')
-                if y: qs[k].append(y)
+                if y:   # ถามกลับด้าน: ชื่อการค้าของยาตัวนี้ ตัวลวงคือชื่อการค้าของยาที่ใกล้กันในบทเดียวกัน
+                    gn=lambda z:re.search(r'[A-Za-z]{2,}',z['n'])[0].lower();b1=lambda z:next((w for w in lines(z.get('b','')) if re.match(r'[A-Z]',w) and w.lower()!=z['n'].lower()),'')
+                    w=[];cand=sorted(others,key=lambda z:-len(tok(z['c'])&tok(d['c'])))
+                    for z in cand+[z for a in D if a['app']=='drug' for z in a['drugs']['l']]:
+                        v=b1(z)
+                        if v and v not in lines(d.get('b','')) and v not in w and gn(z)!=gn(d) and not(set(lines(z.get('b','')))&set(br)): w.append(v)
+                        if len(w)==3: break
+                    y[2]=f"ชื่อการค้าของ {d['n']} คือข้อใด";y[3]=[br[0]]+w;y[4]=f"{d['n']} = {', '.join(br[:3])}\n{inl(d['c'])}";qs[k].append(y)
             assert qs[k],d['n']
             info=[[lab,lines(d[f])] for f,lab in (('m','กลไก'),('u','ใช้เมื่อ'),('a','ผลข้างเคียง'),('ci','ห้ามหรือระวัง'),('d','ขนาดยา'),('nm','ที่มาของชื่อ')) if d.get(f)]
             i=ch+h(d['k'],4);out['drug'].append({'i':i,'c':ch,'n':d['n'],'k':inl(d['c']),'f':info,'q':qs[k]});art[i]=LOOK[i[len(ch):]]
@@ -79,6 +88,14 @@ for c in out['drug']:
     for q in c['q']:
         if q[0] in W: q[4]=W.pop(q[0]).replace('|','\n')
 assert not W,('why.txt มีรหัสที่ไม่พบ',list(W))
+# ข้อของใบหลักที่เดาได้จากชื่อการ์ดหรือความยาวตัวเลือก: main-opt.txt แทนโจทย์ ตัวเลือก และคำอธิบาย รหัสคงเดิม
+W={a[0]:a for a in(l.split('|') for l in open(R+'/src/card-game/main-opt.txt',encoding='utf-8').read().splitlines() if l and l[0]!='#')}
+for v in out.values():
+    for c in v:
+        for q in c['q']:
+            if q[0] in W: _,s,o,e=W.pop(q[0]);q[2]=s or q[2];q[3]=o.split('~');q[4]=e.replace('¦','\n') if e else q[4]
+            assert len(q[3])==4==len(set(q[3])),q
+assert not W,('main-opt.txt มีรหัสที่ไม่พบ',list(W)[:9])
 assert all(v.count('|')==8 for v in art.values()) and len({*LOOK.values()})==len({*art.values()}),'drug-art.txt ไม่ครบหรือมีรหัสเกิน'
 import sys;sys.path.insert(0,R+'/src/card-game');import abil
 for k,v in out.items(): abil.add(v,k)

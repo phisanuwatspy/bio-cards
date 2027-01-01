@@ -161,6 +161,28 @@ def swaps():
         if l[0]=='#': continue
         a=l.rstrip('\n').split('|');assert len(a)==4 and len(set(a))==4 and a[0] not in o,l;o[a[0]]=a[1:]
     return o
+def nears(SP,F,ids):
+    """ตัวลวงใกล้เคียงของข้อเท็จจริงทุกข้อ -> [ชื่อ, ข้อเท็จจริง, จุดเริ่ม, ความยาวที่ถูกแทน, ลวง, ลวง, ลวง]  ลวง = ข้อเท็จจริงเดิมที่เปลี่ยนเฉพาะช่วงนั้น"""
+    N={}
+    for l in open(H+'var-near.txt',encoding='utf-8'):
+        if l[0]=='#': continue
+        a=l.rstrip('\n').split('|');assert len(a)==5 and a[0] not in N and len(set(a[2:]))==3 and all(a[2:]),l;N[a[0]]=a[1:]
+    o=[]
+    for i,(t,d) in zip(ids,F):
+        if d in SP: assert i not in N,i;o.append([t,d,0,len(d),*SP[d]]);continue
+        assert i in N,('ไม่มีตัวลวงของ',i,t,d);old,*w=N.pop(i);assert old in d and old not in w,(i,old,d);o.append([t,d,d.index(old),len(old) or len(d),*w])
+    assert not N,('var-near.txt มีรหัสที่ไม่พบ',list(N)[:5]);return o
+def gap(x):
+    """1 = ถามแบบเติมช่องว่างได้ (ช่วงที่แทนสั้นพอ และคำในเฉลยไม่โผล่อยู่ในโจทย์ข้างเดียว)"""
+    t,d,p,n,*w=x;r=(t+' '+d[:p]+' '+d[p+n:]).lower();tk=lambda y:[z for z in re.findall(r'[a-zα-ω0-9]{3,}|[ก-๙]{4,}',y.lower()) if z in r]
+    return int(n<.7*len(d) and not(tk(d[p:p+n]) and not any(map(tk,w))))
+def rows(f,n):
+    o={}
+    for l in open(H+f,encoding='utf-8'):
+        if l[0]=='#': continue
+        a=l.rstrip('\n').split('|');assert len(a)==n and a[0] not in o,(f,l);o[a[0]]=a[1:]
+    return o
+def four(o,w): assert len(o)==4 and len(set(o))==4 and all(o),w;return o
 KT={x[0]:x for x in TH}
 def whats():
     W={a[0]:a[1:] for a in(l.split() for l in open(H+'var-th.txt',encoding='utf-8') if l[0]!='#')};assert all(len(v)==3 and all(k in KT for k in v) for v in W.values()),[k for k,v in W.items() if len(v)!=3 or any(z not in KT for z in v)];return W
@@ -171,9 +193,10 @@ def facts():
     return F
 def add(out,hid,seen,chs):
     """คืนข้อมูล var.json: f ข้อเท็จจริงเรียงตามลำดับการ์ด, v {รหัสการ์ด:[ร่าง 1,2,3]}"""
-    F=facts();SP=swaps();WH=whats();assert set(WH)==set(F),set(WH)^set(F);AQ=collections.defaultdict(list);log=collections.Counter()
+    F=facts();SP=swaps();OP=rows('var-opt.txt',4);WH=whats();assert set(WH)==set(F),set(WH)^set(F);AQ=collections.defaultdict(list);log=collections.Counter()
     for l in open(H+'var-q.txt',encoding='utf-8'): a=l.rstrip('\n').split('|');assert len(a)==7,l;AQ[a[0]].append(a[1:])
     L=[(c['i'],c['c'],n,*f) for s in('ap','orchem','biochem') for c in out[s] for n,f in enumerate(F[c['i']])];assert len(L)==3*len(F),'var-fact.txt ไม่ตรงกับการ์ด'
+    NR=nears(SP,[(t,d) for _,_,_,t,d in L],[f'{i}_{n+1}' for i,_,n,_,_ in L])
     at={(i,n):k for k,(i,_,n,*_) in enumerate(L)};by=collections.defaultdict(list)
     for k,x in enumerate(L): by[x[1]].append(k)
     near={}
@@ -182,6 +205,10 @@ def add(out,hid,seen,chs):
         for j,c in enumerate(cs): near[c]=[k for d in(1,-1,2,-2) if 0<=j+d<len(cs) for k in by[cs[j+d]]]
     def qid(*a):
         i=hid('v|'+'|'.join(map(str,a)),6);assert i not in seen,('รหัสคำถามซ้ำ',a);seen.add(i);return i
+    def hand(i,a):
+        """ข้อเขียนมือใน var-q.txt รหัสคิดจากข้อความเดิม แล้วค่อยใช้โจทย์กับตัวเลือกที่แก้ใน var-opt.txt"""
+        o=[z for z in a[1:5] if z];e=[z.strip() for z in re.split(r'\s+·\s+',a[5]) if z.strip()];x=qid(i,4,a[0],o[0]);s,w,y=OP.pop(x,['','','']);s=s or a[0];e=y.split('¦') if y else e
+        return [4,x,1 if len(a[0])>70 else 0,s,four(w.split('~') if w else o,(x,a)),'\n'.join(e)]
     V={};NM=collections.Counter();used=collections.defaultdict(set)
     for s in('ap','orchem','biochem'):
         sp=s!='ap'
@@ -213,7 +240,7 @@ def add(out,hid,seen,chs):
                     return g
                 if not tell(t,d):
                     g=pickd(k)
-                    if len(g)==3: q.append([0,qid(i,0,t,d),0,*g])
+                    if len(g)==3: q.append([0,qid(i,0,t,d),0]+([g[R%3],*[[z,(R//7+j)%3] for j,z in enumerate([k]+[z for z in g if z!=g[R%3]])]] if d in SP else []))
                     else: log['ไม่มีตัวลวงพอ']+=1
                 nt=lambda z:not tell(L[z][3],L[z][4]) and t.lower() not in L[z][3].lower() and L[z][3].lower() not in t.lower()
                 f=sib[n%2] if nt(sib[n%2]) else sib[1-n%2]
@@ -222,7 +249,7 @@ def add(out,hid,seen,chs):
                     for z in [k]+order:
                         if z not in g and ok(z,f,g): g.append(z)
                         if len(g)==3: break
-                    if len(g)==3: q.append([1,qid(i,1,L[f][3],L[f][4]),0,f,*g])
+                    if len(g)==3: q.append([1,qid(i,1,L[f][3],L[f][4]),0,f,*([1] if gap(NR[f]) else [0,*[[z,(R//3+j)%3] for j,z in enumerate(g)]])])
                 # จับคู่ผิด: a คู่กับข้อเท็จจริงของ b ส่วนอีกสามคู่ถูก
                 sh=[z for z in order if len(L[z][3])+len(L[z][4])<92 and z!=k];done=0
                 for a_ in ([k]+sh if R%4==0 else sh+[k]):
@@ -233,16 +260,16 @@ def add(out,hid,seen,chs):
                             for z in([k] if a_!=k and len(t)+len(d)<110 else [])+sh:
                                 if z not in(a_,b_) and z not in rest and L[z][3].lower() not in [L[y][3].lower() for y in rest+[a_,b_]]: rest.append(z)
                                 if len(rest)==3: break
-                            if len(rest)==3: q.append([2,qid(i,2,a_,b_,L[a_][3],L[b_][3]),1,a_,b_,*rest]);done=1;break
+                            if len(rest)==3: q.append([2,qid(i,2,a_,b_,L[a_][3],L[b_][3]),1,a_,R//5%3,*rest]);done=1;break
                 fl=SP.pop(d,None)
-                if fl: q.append([3,qid(i,3,t,d),0,*fl])
+                if fl: q.append([3,qid(i,3,t,d),0])
                 for a_ in AQ.pop(i,[]):
-                    o=[z for z in a_[1:5] if z];e=[z.strip() for z in re.split(r'\s+·\s+',a_[5]) if z.strip()];q.append([4,qid(i,4,a_[0],o[0]),1 if len(a_[0])>70 else 0,a_[0],o,'\n'.join(e)])
+                    q.append(hand(i,a_))
                 assert len(q)>=2,(i,t,d,q);vs.append([a['n'],a['w'],a['c'],code(a['x']),a.get('k',0),a.get('h',0),q]);log[f'ข้อ {len(q)}']+=1
                 for z in q: log['ชนิด %d'%z[0]]+=1
             V[c['i']]=vs
-    drugs(out,V,AQ,qid,used,log);assert not SP,('var-swap.txt มีข้อเท็จจริงที่ไม่พบ',list(SP)[:9]);assert not AQ,('var-q.txt มีรหัสที่ไม่พบ',list(AQ)[:5])
-    return {'f':[[t,d] for _,_,_,t,d in L],'v':V},log
+    M=drugs(out,V,AQ,qid,used,log,hand);assert not OP,('var-opt.txt มีรหัสที่ไม่พบ',list(OP)[:9]);assert not SP,('var-swap.txt มีข้อเท็จจริงที่ไม่พบ',list(SP)[:9]);assert not AQ,('var-q.txt มีรหัสที่ไม่พบ',list(AQ)[:5])
+    return {'f':NR,'m':M,'v':V},log
 # ---------- ยา ----------
 # ยาตระกูลเดียวกันมีกลไก ข้อบ่งใช้ และผลข้างเคียงร่วมกัน ห้ามเอามาเป็นตัวลวงของกัน
 FAM=[r'cortico|steroid|glucocort|mineralocort',r'NSAID|COX|salicyl',r'opioid',r'β[₁-₃1-3]?[- ]?(?:selective )?(?:blocker|adrenergic ant)|-olol|α/β',r'statin|HMG',r'azole|CYP51',r'\bACE|\bARB|AT₁|ARNI|renin',r'benzodiaz|GABA|Z-drug|barbit',r'muscarin|anticholin|antichol',r'H₁|histamin',r'SSRI|SNRI|TCA|MAO|depress|5-HT',r'psychotic|D₂',r'estrogen|progest|contracep|SERM|aromatase|gonad|GnRH',r'insulin|sulfonyl|glinide|GLP|DPP|SGLT|biguan|glucosid|PPAR|thiazolid',r'penicill|ceph|β-lactam|lactam|carbapen',r'aminoglyc',r'macrol|lincos',r'quinol',r'tetracyc',r'retino|vitamin A',r'diuret|thiazide|loop|carbonic',r'calcium channel|CCB|dihydrop',r'α₁|α1',r'prostagl',r'coagul|platelet|P2Y|Xa|thrombin|heparin|fibrinol|vitamin K',r'triptan|ergot|CGRP',r'dopamin|levodopa|COMT',r'cholinest',r'β₂|LABA|SABA',r'nitrate|NO donor|vasodil',r'sodium channel|Na⁺ channel|anticonv|antiepil|epilep',r'virus|viral|nucleoside|NNRTI|NRTI|protease|integrase',r'immunosup|calcineurin|mTOR|antimetab|JAK|TNF|interleuk|IL-|monoclon',r'laxat|ระบาย',r'antacid|PPI|proton|H₂',r'thyro|ไทรอยด์',r'bisphos|กระดูก|PTH|RANK',r'digox|glycoside',r'antiarr|class I|K⁺ channel']
@@ -264,9 +291,29 @@ def brief(r):
         if len(o)+2+len(x)>80: break
         o+=', '+x
     return o
-def drugs(out,V,AQ,qid,used,log):
+NICE=(1,1.2,1.5,2,2.5,3,4,5,6,7.5,8,10)
+def scale(s,f):
+    """คูณขนาดยาทุกตัวในข้อความด้วย f แล้วปัดเป็นเลขที่พบในขนาดยาจริง ไม่แตะเวลา ความถี่ ผลตรวจ และอายุ"""
+    U=r'(?:mcg|µg|mg|g|units?|IU|mmol|mEq|mL|%)(?![A-Za-z])(?!/dL|/mL|/min/1|/min\b(?=.*GFR)| ?(?:น้ำ|ของน้ำหนัก))';n=r'\d[\d,]*(?:\.\d+)?'
+    def one(x):
+        v=float(x.replace(',',''))*f
+        if not v: return x
+        e=0
+        while v>=10: v/=10;e+=1
+        while v<1: v*=10;e-=1
+        v=min(NICE,key=lambda k:abs(k-v))*10.0**e;t=f'{v:.6f}'.rstrip('0').rstrip('.');i,_,d=t.partition('.');return f'{int(i):,}'+('.'+d if d else '')
+    def rep(m):
+        if re.search(r'(?:[<>≤≥=]|CrCl|GFR|น้ำหนัก|ไม่เกินอายุ)\s*$',s[:m.start()]) and not re.search(r'(?:max|ไม่เกิน|สูงสุด)\s*[<≤]?\s*$',s[:m.start()]): return m[0]
+        return re.sub(r'(?<![\d.,])(\d[\d,.]*)\s?[–-]\s?\1(?![\d.,])',r'\1',re.sub(n,lambda z:one(z[0]),m[1]))+m[2]
+    s=re.sub(rf'((?:max|สูงสุด|ไม่เกิน) )({n})(?=\)|,(?!\d)|$)',lambda m:m[1]+one(m[2]),s)   # เพดานที่เขียนไม่มีหน่วย เช่น (max 30)
+    return re.sub(rf'((?<![\d.A-Za-z:×-]){n}(?:\s?[–-]\s?{n})?(?:\s?→\s?{n}(?:\s?[–-]\s?{n})?)*)(\s?{U})',rep,s)
+def doses(t,R):
+    """ตัวลวงของขนาดยา: ขนาดจริงอยู่ได้ทุกลำดับ จึงเลือกจากความคุ้นเคยหรือเลือกตัวกลางไม่ได้"""
+    o=[scale(t,f) for f in((.1,.25,4),(.25,4,10),(.1,4,10),(.1,.25,10))[R%4]];return o if len({t,*o})==4 else None
+def drugs(out,V,AQ,qid,used,log,hand):
     D=out['drug'];row=lambda c,l:next((z[1] for z in c['f'] if z[0]==LAB[l]),[]);full=lambda c,l:', '.join(row(c,l))
-    idx={c['i']:n for n,c in enumerate(D)};by=collections.defaultdict(list)
+    idx={c['i']:n for n,c in enumerate(D)};by=collections.defaultdict(list);W=rows('var-drug.txt',6);DS=rows('var-dose.txt',2);assert set(W)==set(idx),set(W)^set(idx)
+    M=[[*four(W[c['i']][2].split('~'),c['n']),W[c['i']][3],W[c['i']][4]] for c in D]
     for c in D: by[c['c']].append(c)
     cls=lambda c:toks(c['k'])
     for c in D:
@@ -287,6 +334,16 @@ def drugs(out,V,AQ,qid,used,log):
                     g.append(z)
                     if len(g)==3: return [idx[y['i']] for y in g]
             return None
+        def dis2(l,me,g0,R):
+            """ตัวลวงจากยาอื่นในบทเดียวกันก่อน ยาวใกล้เคียงกัน และเฉลยมีโอกาสยาวเป็นลำดับใดก็ได้ ถ้าไม่พอใช้ชุดเดิม"""
+            bm=brief(row(c,l));C=[]
+            for z in others:
+                f=full(z,l);bf=brief(row(z,l))
+                if not f or bf==bm or FM&fam(z) or cls(z)&cls(c) or l in(2,3) and not clear(row(z,l)) or not .55<len(bf)/max(1,len(bm))<1.8 or alike(f,me)>.25 or c['n'].lower() in f.lower() or any(alike(f,full(y,l))>.4 or brief(row(y,l))==bf for y in C): continue
+                C.append(z)
+                if len(C)==10: break
+            up=[z for z in C if len(brief(row(z,l)))>=len(bm)];dn=[z for z in C if z not in up];k=1+R%3;g=up[:k];g+=dn[:3-len(g)];g+=[z for z in up if z not in g][:3-len(g)]
+            return [idx[z['i']] for z in g] if len(g)==3 else g0
         def wrong(l,i):
             """ยา a ไม่ได้มีข้อเท็จจริงของ b"""
             s=lambda z:row(z,l)[0] if row(z,l) else '';G=[z for z in others if s(z) and len(s(z))<70]
@@ -328,9 +385,14 @@ def drugs(out,V,AQ,qid,used,log):
                 me=full(c,l)
                 if not me or c['n'].lower() in me.lower(): continue
                 g=dis(l)
-                if g: q.append([5,qid(i,5,l,me),0,l,*g])
+                if g:
+                    x=qid(i,5,l,me);R=hh(x);q.append([5,x,0,l,*([] if l==0 else l==4 and (DS.pop(x,[''])[0].split('~') if x in DS else doses(brief(row(c,l)),R)) or dis2(l,me,g,R))])
             w=wrong((0,1,2)[n-1],i)
-            if w: q.append([6,qid(i,6,*w),1,(0,1,2)[n-1],*w])
+            if w:   # หนึ่งข้อผิดกับสามข้อถูกของยาตัวนี้เอง หัวข้อที่ผิดสลับกันในแต่ละร่าง เดาจากร่างไม่ได้
+                x=qid(i,6,*w);R=hh(x);l=(n+H0)%3;l=3 if l==2 and M[idx[i0]][5][0]=='C' else l
+                FL=len(M[idx[i0]][1+R%3] if l==0 else M[idx[i0]][3+l][2:] if l==2 else M[idx[i0]][4] if l==1 else M[idx[i0]][5][2:])   # ข้อถูกที่ยาวใกล้ข้อผิด จะได้เดาจากความยาวไม่ได้
+                def pk(y,j): v=sorted(range(len(row(c,y))),key=lambda m:abs(len(row(c,y)[m])-FL-(4 if R>>j&1 else -2)));return v[0]
+                q.append([6,x,1,l,1+R%3,*[pk(y,j) if y else 0 for j,y in enumerate((0,1,2,4)) if j!=l]])
             if n==1:   # ท้ายชื่อบอกอะไร ใช้เฉพาะคำลงท้ายที่บอกกลุ่มยาจริง
                 P=stem(c)
                 if P:
@@ -341,8 +403,10 @@ def drugs(out,V,AQ,qid,used,log):
                         if len(g)==3: break
                     if len(g)==3: q.append([4,qid(i,7,*P),0,f"“{P[0]}” ในชื่อ {c['n']} บอกอะไร",[P[1],*g],'\n'.join(row(c,5))])
             for a_ in AQ.pop(i,[]):
-                o=[z for z in a_[1:5] if z];e=[z.strip() for z in re.split(r'\s+·\s+',a_[5]) if z.strip()];q.append([4,qid(i,4,a_[0],o[0]),1 if len(a_[0])>70 else 0,a_[0],o,'\n'.join(e)])
+                q.append(hand(i,a_))
             if len(q)<2: log['ยาข้อน้อย']+=1;print('ข้อน้อย',i,c['n'],len(q))
             for z in q: log['ชนิด %d'%z[0]]+=1
             vs.append([a['n'],a['w'],a['c'],code(a['x']),a['k'],a['h'],q])
         V[i0]=vs
+    assert not DS,('var-dose.txt มีรหัสที่ไม่พบ',list(DS)[:5])
+    return M
