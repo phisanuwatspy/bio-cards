@@ -4,7 +4,7 @@ tr d ความสามารถร่างปกติ · rt rn rd คว�
 use regex จากช่อง "ใช้เมื่อ" · plus ยาที่เพิ่ม · cut ยาที่ตัดออก · ci regex จาก "ห้ามหรือระวัง" · no ยาผิดโรคที่เพิ่ม · xcut ตัดออกจากยาผิดโรค
 g เรื่องที่ต้องรู้ 3 ข้อ โชว์หลังจบด่าน · กติกาของแต่ละความสามารถอยู่ใน game.js ค้นคำว่า AIL"""
 F=[
-dict(k='germ',n='ปอดอักเสบติดเชื้อ',al='แฝดเชื้อปอดแฉะ',b='virus',c='#7ccf5a',t='germ lung',
+dict(k='germ',n='ปอดอักเสบติดเชื้อ',al='แฝดเชื้อปอดแฉะ',b='virus',c='#5c9e5a',t='germ lung',
  tr='caps',d='เชื้อแบ่งตัว ทุก 3 เทิร์นได้แคปซูลกัน 8',rt='fail',rn='ปอดอักเสบรุนแรง',rd='หายใจล้มเหลว ตอบผิดแล้วเสียเลือด 5',
  plus='d02:Amoxicillin,Penicillin,Amoxicillin-clavulanate,Ceftriaxone,Cefepime,Meropenem,Azithromycin,Clarithromycin,Doxycycline,Levofloxacin',
  no='d02:Ciprofloxacin,Gentamicin,Metronidazole,Cloxacillin;d05:Codeine;d01:Morphine',
@@ -36,16 +36,16 @@ dict(k='eye',n='ต้อหิน',al='ต้อหินตาเดียว'
  kl='ยาลดความดันตาที่ออกฤทธิ์เร็ว',kc='%aqueous;d11:Mannitol,Pilocarpine',
  use='[Gg]laucoma|ocular hypertension|กันความดันตา',plus='d11:Pilocarpine',ci='ต้อหิน|[Gg]laucoma|มุมปิด|มุมตาแคบ|มุมแคบ',no='d11:Prednisolone;d10:Topiramate',
  g=['Prostaglandin analog เช่น latanoprost เป็นตัวแรก หยอดวันละครั้งก่อนนอน แต่ออกฤทธิ์ช้า','Timolol หยอดตาห้ามในคนเป็นหอบหืด กดหัวตาหลังหยอดเพื่อลดการดูดซึม','หยอดสองขวดห่างกันอย่างน้อย 5 นาที']),
-dict(k='bp',n='ความดันโลหิตสูง',al='โกเลมหม้อแรงดัน',b='golem',c='#c9a27a',t='heart',
+dict(k='bp',n='ความดันโลหิตสูง',al='โกเลมหม้อแรงดัน',b='golem',c='#d9433b',t='heart',
  tr='hush',d='เพชฌฆาตเงียบ 2 เทิร์นแรกไม่บอกว่าจะทำอะไร',rt='sweep',rn='Hypertensive emergency',rd='อวัยวะเสียหายพร้อมกัน ตีทีมเราทุกตัว',
  use='ความดันสูง|^ความดัน(?!ตก|ต่ำ|ใน)',plus='d06:Metoprolol',cut='d08:Ergometrine',ci='ความดันสูง|ความดันคุมไม่ได้|[Hh]ypertension',no='d12:Norepinephrine,Epinephrine,Vasopressin,Dopamine;%nsaid',
  g=['เป้าหมายทั่วไปต่ำกว่า 130/80 mmHg ถ้าทนได้','ยากลุ่มแรก: ACEI หรือ ARB, CCB กลุ่ม DHP และ thiazide ไม่ใช้ ACEI คู่กับ ARB','ห้าม ACEI และ ARB ในคนท้อง ไอแห้งจาก ACEI ให้เปลี่ยนเป็น ARB']),
-dict(k='lung',n='หอบหืด',al='หลอดลมหดเกร็ง',b='ghost',c='#8fd6c8',t='lung',
+dict(k='lung',n='หอบหืด',al='หลอดลมหดเกร็ง',b='ghost',c='#3fa79b',t='lung',
  tr='tight',d='หลอดลมตีบ แรงขึ้นทุกเทิร์น จนกว่าจะใช้ {k}',rt='gasp',rn='Status asthmaticus',rd='ออกซิเจนต่ำ ATP หายไป 1 ทุกเทิร์น จนกว่าจะใช้ {k}',
  kl='ยาขยายหลอดลม',kc='%b2;d05:Ipratropium,Tiotropium,Theophylline',
  use='หอบ|[Aa]sthma',plus='%b2;d05:Ipratropium,Tiotropium,Theophylline,Budesonide,Fluticasone,Beclomethasone,Montelukast,Zafirlukast,Prednisolone',cut='d05:Carbocisteine,Epinephrine;d01:Morphine',ci='หอบ|[Aa]sthma',no='%nsbb;d06:Aspirin;d01:Morphine',
  g=['ทุกคนต้องได้ ICS ไม่ใช้ยาขยายหลอดลมออกฤทธิ์สั้น (SABA) ตัวเดียว','ยาบรรเทาที่แนะนำเป็นอันดับแรกคือ ICS-formoterol','บ้วนปากทุกครั้งหลังพ่น ICS กันเชื้อราในปาก']),
-dict(k='sugar',n='เบาหวานชนิดที่ 2',al='ก้อนน้ำตาลล้น',b='crystal',c='#ffb25e',t='sugar',
+dict(k='sugar',n='เบาหวานชนิดที่ 2',al='ก้อนน้ำตาลล้น',b='crystal',c='#e39a3b',t='sugar',
  tr='resist',d='ดื้อ insulin การ์ดใบแรกของแต่ละเทิร์นแรงลดลง 30%',rt='syrup',rn='HHS น้ำตาลสูงวิกฤต',rd='เลือดข้นและขาดน้ำ ตอบผิดแล้วมันฟื้นเลือด 3',
  plus='%antidm',no='%steroid;d12:Dextrose;d03:Olanzapine',
  g=['มีโรคหัวใจล้มเหลวหรือไตเสื่อม ให้เลือก SGLT2 inhibitor หรือ GLP-1 RA โดยไม่ต้องรอค่า A1C','Metformin ห้ามเมื่อ eGFR ต่ำกว่า 30 เพราะเสี่ยง lactic acidosis','Sulfonylurea และ insulin ทำให้น้ำตาลต่ำ แก้ด้วยน้ำตาล 15 g แล้ววัดซ้ำใน 15 นาที']),
@@ -64,7 +64,35 @@ dict(k='pale',n='โลหิตจางจากขาดธาตุเหล
  kl='ธาตุเหล็ก',kc='%iron',
  plus='%iron;d14:Vitamin C',no='d14:Calcium carbonate;%ppi;d07:Famotidine,Aluminum,Magnesium;d06:Aspirin;d01:Ibuprofen,Diclofenac;d02:Doxycycline',
  g=['กินตอนท้องว่างกับ vitamin C วันละครั้งหรือวันเว้นวัน อุจจาระดำเป็นเรื่องปกติ','ห่างจากนม ชา แคลเซียม และยาลดกรดอย่างน้อย 2 ชั่วโมง','Hb ปกติแล้วกินต่ออีกราว 3 เดือนเพื่อเติม ferritin และต้องแยกธาลัสซีเมียก่อน']),
-dict(k='hf',n='หัวใจล้มเหลว',al='ไททันหัวใจล้า',b='titan',c='#f2553d',t='heart',s=1,
+dict(k='acs',n='หลอดเลือดหัวใจตีบเฉียบพลัน',al='ก้อนไขมันอุดหัวใจ',b='golem',c='#e0a93c',t='heart blood',
+ tr='plaque',d='ก้อนไขมันโตเงียบ เกราะหนาขึ้นทุกเทิร์นจนถึง 6',rt='stemi',rn='STEMI ลิ่มเลือดอุดสนิท',rd='ต้องตีให้เสียเลือด 40% ภายใน 3 เทิร์น ไม่อย่างนั้นโดนท่าใหญ่ทุกตัว',
+ plus='d06:Aspirin,Atorvastatin,Metoprolol,Bisoprolol,Ramipril,Enalapril,Lisinopril,Valsartan',
+ no='%nsaid;d10:Sumatriptan;d13:Sildenafil,Tadalafil;d08:Ergometrine;d04:Levothyroxine',
+ g=['เคี้ยว aspirin ทันทีถ้าไม่มีข้อห้าม แล้วใช้คู่กับ P2Y12 inhibitor อย่างน้อย 12 เดือนถ้าไม่เสี่ยงเลือดออก','ให้ statin ขนาดสูงทุกคน ไม่ต้องรอผล LDL','ห้าม nitrate ถ้าเพิ่งใช้ sildenafil ใน 24 ชั่วโมง หรือ tadalafil ใน 48 ชั่วโมง']),
+dict(k='graves',n='ไทรอยด์เป็นพิษ',al='ผีเสื้อไทรอยด์คลั่ง',b='ghost',c='#d6568f',t='horm',
+ tr='rapid',d='เผาผลาญเร็ว ทุกเทิร์นที่ 3 ตี 2 ครั้ง',rt='surge',rn='Thyroid storm',rd='พายุไทรอยด์ เวลาตอบเหลือ 20 วินาที จนกว่าจะใช้ {k}',
+ kl='ยาต้านไทรอยด์หรือ propranolol',kc='d04:Methimazole,Carbimazole;d10:Propranolol',
+ plus='d04:Methimazole,Carbimazole;d10:Propranolol;d06:Atenolol,Metoprolol;d09:Hydrocortisone;d12:Hydrocortisone',
+ no='d04:Levothyroxine;d12:Amiodarone,Salbutamol;d05:Salbutamol,Terbutaline',
+ g=['Methimazole เป็นตัวแรก ส่วน PTU ใช้ในไตรมาสแรกของการตั้งครรภ์และ thyroid storm','ไข้ เจ็บคอ แผลในปาก ให้หยุดยาและตรวจเม็ดเลือดขาวทันที เพราะอาจเป็น agranulocytosis','Propranolol คุมใจสั่นและมือสั่นระหว่างรอยาต้านไทรอยด์ออกฤทธิ์']),
+dict(k='bone',n='กระดูกพรุน',al='ยักษ์กระดูกพรุน',b='golem',c='#b9a77d',t='bone',
+ tr='gnaw',d='ทุกครั้งที่โดนตี osteoclast แทะเกราะของเรา 1',rt='frail',rn='กระดูกหักจากแรงเบา',rd='สะโพกหัก ทุกเทิร์นสุ่ม 1 ตัวของเราให้ตีไม่ได้ จนกว่าจะใช้ {k}',
+ kl='alendronate หรือ teriparatide',kc='d04:Alendronate,Teriparatide',
+ plus='d04:Alendronate,Teriparatide;d14:Calcium carbonate,Calcium citrate,Vitamin D3',
+ no='d01:Prednisolone;d09:Prednisolone,Prednisone,Dexamethasone;d08:Letrozole,Medroxyprogesterone;d10:Phenytoin,Carbamazepine;d04:Pioglitazone',
+ g=['วินิจฉัยเมื่อ T-score เท่ากับหรือต่ำกว่า −2.5 หรือมีกระดูกหักจากแรงกระแทกเบา','Alendronate กินตอนท้องว่างกับน้ำเปล่า แล้วห้ามนอนอย่างน้อย 30 นาที','ใช้ steroid นาน 3 เดือนขึ้นไป ต้องประเมินกระดูกทุกคน']),
+dict(k='copd',n='ปอดอุดกั้นเรื้อรัง',al='ปล่องควันปอดโป่ง',b='ghost',c='#77808f',t='lung',
+ tr='trap',d='ลมค้างในปอด เทิร์นไหนเสียเลือดไม่ถึง 8 มันเก็บแรง 3 ไว้ปล่อยในท่าใหญ่',rt='smoke',rn='กำเริบเฉียบพลัน CO₂ คั่ง',rd='ควันหนา ทุกเทิร์นตัวเลือกถูกบังจนกว่าจะตอบถูก 1 ข้อ',
+ plus='%b2;d05:Tiotropium,Ipratropium,Theophylline,Carbocisteine,Prednisolone,Methylprednisolone,Budesonide,Fluticasone;d09:Prednisolone;d02:Azithromycin',
+ no='%nsbb;%opioid;%benzo',xcut='d01:Tramadol',
+ g=['ยาหลักคือยาขยายหลอดลมออกฤทธิ์ยาว: LAMA และ LABA','เพิ่ม ICS เมื่อกำเริบบ่อยและ eosinophil สูง โดยเฉพาะตั้งแต่ 300 ขึ้นไป แต่ ICS เพิ่มความเสี่ยงปอดอักเสบ','เลิกบุหรี่ได้ผลที่สุด ตอนกำเริบให้ออกซิเจนเป้าหมาย SpO₂ 88–92%']),
+dict(k='ana',n='แพ้รุนแรงเฉียบพลัน',al='แมสต์เซลล์ระเบิด',b='virus',c='#8d63c9',t='germ',
+ tr='hista',d='หลั่ง histamine ตอบผิดแล้วทีมเราทุกตัวเสียเลือด 2',rt='anaph',rn='Anaphylactic shock',rd='นับถอยหลัง 3 เทิร์นแล้วโดนท่าใหญ่ทุกตัว จนกว่าจะใช้ {k}',
+ kl='epinephrine',kc='d05:Epinephrine;d12:Epinephrine',
+ plus='d05:Epinephrine,Salbutamol,Methylprednisolone;d12:Epinephrine,Salbutamol,Norepinephrine,Hydrocortisone;d09:Hydrocortisone,Methylprednisolone',
+ no='%nsbb;%acei;d02:Penicillin,Amoxicillin;d01:Ibuprofen,Diclofenac,Morphine',
+ g=['Epinephrine ฉีดเข้ากล้ามต้นขาด้านนอกทันที 0.01 mg/kg สูงสุด 0.5 mg ในผู้ใหญ่ ซ้ำได้ทุก 5–15 นาที','ยาแก้แพ้และ steroid เป็นยาเสริม ห้ามใช้แทน epinephrine','คนที่ใช้ β-blocker อาจไม่ตอบสนองต่อ epinephrine ให้ใช้ glucagon']),
+dict(k='hf',n='หัวใจล้มเหลว',al='ไททันหัวใจล้า',b='titan',c='#b8344a',t='heart',s=1,
  tr='pool',d='น้ำคั่ง ทุกเทิร์นฟื้นเลือด 3 และแรงขึ้น 1 ตอบผิดเสียเลือด 3',rt='drown',rn='น้ำท่วมปอดเฉียบพลัน',rd='คลื่นน้ำซัด ทุกตัวเสียเลือด 2 ทุกเทิร์น จนกว่าจะใช้ {k}',
  kl='loop diuretic',kc='d06:Furosemide',
  use='HF|heart failure|หัวใจล้มเหลว',plus='d06:Losartan',cut='d14:CoQ10',ci='[Hh]eart failure|HF|หัวใจวาย|หัวใจล้มเหลว',no='%nsaid;%nondhp;d04:Pioglitazone',
@@ -88,15 +116,20 @@ pain=a27 โครงสร้าง synovial joint;a27 Synovial joint 6 แบ�
 stone=a27 ข้อต่อสำคัญและ osteoarthritis;a39 Kidney Filtration;a40 Renal Tubule;a41 Acid–Base;b13 สลาย purine;b13 สังเคราะห์ purine
 cancer=a02 Nucleus;a02 Microtubules;b06 DNA;b07 DNA replication;b07 Mutation & repair;b07 การควบคุมยีน;b13 NDP, NTP, dNTP;b13 สังเคราะห์ pyrimidine
 fit=a12 Epilepsy;a12 EEG;a13 Cortex layers;a10 Amino acid NT;a06 AP: Action Potential;a06 Refractory;a07 PSP;a08 Lobes
-eye=a19 Eye structure;a19 Aqueous;a19 Retina;a19 Visual field;a19 Eye disease;a10 ANS effects
-bp=a33 Blood Pressure;a32 Cardiac Output;a23 Aldosterone และ RAAS;a28 Smooth muscle;a23 α/β receptor และผล;a25 EPO, renin, ANP;a10 ANS effects;b14 เกลือแร่ & น้ำ
-lung=a34 Lung Mechanics;a35 Gas Exchange;a28 Smooth muscle;a23 α/β receptor และผล;a25 Eicosanoids;a04 cAMP;a10 ANS effects
+eye=a19 Eye structure;a19 Aqueous;a19 Retina;a19 Visual field;a19 Eye disease
+bp=a33 Blood Pressure;a32 Cardiac Output;a23 Aldosterone และ RAAS;a28 Smooth muscle;a23 α/β receptor และผล;a25 EPO, renin, ANP;b14 เกลือแร่ & น้ำ
+lung=a34 Lung Mechanics;a35 Gas Exchange;a28 Smooth muscle;a23 α/β receptor และผล;a25 Eicosanoids;a04 cAMP
 sugar=a24 Islet of Langerhans;a24 Blood glucose;a24 การหลั่ง insulin;a24 Incretin;a24 Insulin actions;a24 Glucagon และ fed vs fast;b09 Glycolysis;b09 Gluconeogenesis;b09 Glycogen;b11 Ketone bodies
 acid=a36 GI Motility;a37 Digestion;a25 Pineal, thymus, GI;b01 pH & ทฤษฎีกรด-เบส;o01 กรด–เบส
 skin=a30 Tissue & Skin;a15 Fine touch;a15 Temperature;a29 Immunity;a29 White blood cells;a23 Cortisol
 pale=a29 Hemopoiesis;a29 RBC และ hemoglobin;a29 องค์ประกอบและหน้าที่;a25 EPO, renin, ANP;a26 ชนิดกระดูกและ long bone;b14 วิตามินละลายน้ำ;b14 เกลือแร่ & น้ำ
 hf=a31 Heart & ECG;a32 Cardiac Output;a33 Blood Pressure;a28 Cardiac muscle และตารางเทียบ;a23 Aldosterone และ RAAS;a25 EPO, renin, ANP;a23 α/β receptor และผล
 sepsis=a29 White blood cells;a29 Immunity;a29 Coagulation cascade;a33 Blood Pressure;a32 Cardiac Output;a35 Gas Exchange
+acs=a31 Heart & ECG;a32 Cardiac Output;a29 Vascular spasm และ platelet plug;a29 Coagulation cascade;a29 Fibrinolysis, anticoagulant, ยา, lab;a28 Cardiac muscle และตารางเทียบ;b11 TAG, PL, Cholesterol;b03 ปฏิกิริยา, Lipoprotein, การทดสอบ
+graves=a22 Follicle และ thyroid hormone;a22 การสร้าง T3/T4;a22 TSH action และ iodine;a22 การขนส่งและ TBG;a22 กลไกออกฤทธิ์และ deiodination;a22 การควบคุมการหลั่ง;a22 ผลทางสรีรวิทยา;a22 Thyroid dysfunction;a23 α/β receptor และผล
+bone=a26 Bone cells และ bone matrix;a26 Osteon, compact vs spongy;a26 การโตและการซ่อมกระดูกหัก;a26 Remodeling และ hormone;a25 Calcium และ phosphate;a25 Bone remodeling และ PTH;a25 Calcitriol;a25 Calcitonin และโรค parathyroid;b14 วิตามินละลายไขมัน
+copd=a34 Lung Mechanics;a35 Gas Exchange;a28 Smooth muscle;a41 Acid–Base;a23 α/β receptor และผล;a10 ACh
+ana=a29 Immunity;a29 White blood cells;a33 Blood Pressure;a28 Smooth muscle;a23 α/β receptor และผล;a23 Catecholamines;a04 GPCR
 """.strip().splitlines())}
 # เหตุผลที่ยานั้นไม่เหมาะกับโรคนี้ ใช้เฉลยหลังจบด่าน: ชื่อยาหรือกลุ่มยา (regex) > เหตุผล บรรทัดแรกที่ตรงชนะ ทุกใบใน "ยาผิดโรค" ต้องมีครบ
 WHY={k:[tuple(x.split('>',1)) for x in v.strip().splitlines()] for k,v in {
@@ -172,4 +205,26 @@ NSAID|COX-2>ลด prostaglandin ที่ไต ทำให้คั่งน�
 CCB>ขยายหลอดเลือด ความดันที่ตกอยู่จึงยิ่งต่ำ
 blocker>ลดอัตราเต้นและแรงบีบของหัวใจ ความดันที่ตกอยู่จึงยิ่งต่ำ
 ^Metformin>เนื้อเยื่อขาดออกซิเจนอยู่แล้ว เสี่ยง lactic acidosis
-^Dopamine>ทำให้หัวใจเต้นผิดจังหวะมากกว่า norepinephrine จึงไม่ใช่ตัวแรก"""}.items()}
+^Dopamine>ทำให้หัวใจเต้นผิดจังหวะมากกว่า norepinephrine จึงไม่ใช่ตัวแรก""",
+'acs':"""^Sumatriptan>กระตุ้น 5-HT₁B ที่หลอดเลือดหัวใจ หลอดเลือดจึงหดเกร็ง
+^Ergometrine>ทำให้หลอดเลือดหัวใจหดเกร็ง
+^Sildenafil|^Tadalafil>ใช้ร่วมกับ nitrate แล้วความดันตกรุนแรง และห้ามใช้เมื่อหัวใจเพิ่งขาดเลือด
+^Levothyroxine>เร่งให้หัวใจเต้นเร็วและใช้ออกซิเจนมากขึ้น
+NSAID|COX-2>เพิ่มความเสี่ยงหัวใจขาดเลือดซ้ำ ควรหยุดทันทีที่สงสัย ACS""",
+'graves':"""^Levothyroxine>เพิ่มฮอร์โมนไทรอยด์ที่เกินอยู่แล้ว
+^Amiodarone>มีไอโอดีนสูงมาก ทำให้ไทรอยด์เป็นพิษได้เอง
+^Salbutamol|^Terbutaline>กระตุ้น β หัวใจที่เต้นเร็วอยู่แล้วจึงยิ่งเร็วขึ้น""",
+'bone':"""^Letrozole>ลด estrogen กระดูกจึงบางลงเร็ว
+^Medroxy>กด estrogen ใช้นานแล้วมวลกระดูกลดลง
+^Phenytoin|^Carbamazepine>เร่งเอนไซม์ตับให้ทำลาย vitamin D เร็วขึ้น ดูดซึม calcium ได้น้อยลง
+^Pioglitazone>ทำให้สร้างเซลล์ไขมันแทนเซลล์สร้างกระดูก กระดูกหักง่ายขึ้นโดยเฉพาะผู้หญิง
+orticosteroid|Glucocorticoid>ลดการสร้างกระดูกและลดการดูดซึม calcium""",
+'copd':"""^Carvedilol|^Propranolol|^Timolol>บล็อก β₂ หลอดลมจึงหด ถ้าจำเป็นให้ใช้ตัวที่เลือก β₁
+^Codeine>กดการไอและการหายใจ เสมหะจึงคั่ง
+^Morphine>กดการหายใจ CO₂ ยิ่งคั่ง ใช้ขนาดต่ำได้เฉพาะเพื่อลดหอบในการดูแลแบบประคับประคอง
+^Lorazepam|^Alprazolam>กดการหายใจ CO₂ ยิ่งคั่ง""",
+'ana':"""^Carvedilol|^Propranolol|^Timolol>บล็อก β ทำให้ epinephrine ออกฤทธิ์ได้ไม่เต็มที่
+ACE>ทำให้ bradykinin คั่ง เกิด angioedema ได้ และทำให้อาการแพ้รุนแรงขึ้น
+^Penicillin|^Amoxicillin>เป็นยาที่กระตุ้นการแพ้รุนแรงได้บ่อย
+^Morphine>กระตุ้น mast cell ให้ปล่อย histamine ได้โดยตรง
+NSAID>เป็นยาที่กระตุ้นการแพ้รุนแรงได้บ่อย"""}.items()}
