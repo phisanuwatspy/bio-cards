@@ -92,6 +92,61 @@ dict(k='ana',n='แพ้รุนแรงเฉียบพลัน',al='แ�
  plus='d05:Epinephrine,Salbutamol,Methylprednisolone;d12:Epinephrine,Salbutamol,Norepinephrine,Hydrocortisone;d09:Hydrocortisone,Methylprednisolone',
  no='%nsbb;%acei;d02:Penicillin,Amoxicillin;d01:Ibuprofen,Diclofenac,Morphine',
  g=['Epinephrine ฉีดเข้ากล้ามต้นขาด้านนอกทันที 0.01 mg/kg สูงสุด 0.5 mg ในผู้ใหญ่ ซ้ำได้ทุก 5–15 นาที','ยาแก้แพ้และ steroid เป็นยาเสริม ห้ามใช้แทน epinephrine','คนที่ใช้ β-blocker อาจไม่ตอบสนองต่อ epinephrine ให้ใช้ glucagon']),
+dict(k='tb',n='วัณโรคปอด',al='อัศวินเกราะขี้ผึ้ง',b='golem',c='#b5523b',t='germ lung',
+ tr='wax',d='เกราะขี้ผึ้ง ตีเข้าครึ่งเดียว จนกว่าจะตอบถูกติดกัน 3 ข้อ ตอบผิดเริ่มนับใหม่',rt='mdr',rn='วัณโรคดื้อยาหลายขนาน',rd='เชื้อดื้อยา การ์ดที่เคยใช้กับมันแล้ว ใช้ซ้ำแรงเหลือครึ่งเดียว',
+ plus='d02:Isoniazid,Levofloxacin;d14:Vitamin B6',
+ no='d07:Aluminum;d08:Combined;d01:Methotrexate,Leflunomide;d02:Amoxicillin,Cephalexin',
+ g=['สูตรมาตรฐาน 2HRZE/4HR: isoniazid (H), rifampicin (R), pyrazinamide (Z), ethambutol (E) 2 เดือน แล้วต่อ H กับ R อีก 4 เดือน','พิษเด่น: R ปัสสาวะสีส้มและเร่ง CYP, H ชาปลายมือเท้าจึงให้คู่ vitamin B6, Z กรดยูริกสูง, E ตามัวแยกสีไม่ได้','H, R และ Z เป็นพิษต่อตับ กินยาไม่ครบทำให้เชื้อดื้อยา']),
+dict(k='hp',n='แผลในกระเพาะจากเชื้อ H. pylori',al='เกลียวเจาะกระเพาะ',b='virus',c='#c2577a',t='gut germ',
+ tr='urea',d='เมฆแอมโมเนีย กันการโจมตีครั้งแรกของเราทุกเทิร์น',rt='bleed',rn='แผลเลือดออก',rd='เลือดออกในกระเพาะ เราเสียเลือด 3 ทุกเทิร์น จนกว่าจะใช้ {k}',
+ kl='PPI',kc='%ppi',
+ plus='%ppi;d02:Metronidazole,Amoxicillin,Clarithromycin,Levofloxacin;d07:Sucralfate',
+ no='%nsaid;d06:Aspirin;d04:Alendronate;d09:Prednisolone,Dexamethasone',
+ g=['สาเหตุหลักคือเชื้อ H. pylori และยากลุ่ม NSAIDs','เมื่อไม่รู้ผลดื้อยา ใช้ PPI, bismuth, tetracycline และ metronidazole นาน 14 วัน ใช้ clarithromycin เมื่อรู้ว่าเชื้อยังไวเท่านั้น','Metronidazole ห้ามดื่มเหล้า ส่วน bismuth ทำให้ลิ้นและอุจจาระดำ']),
+dict(k='uc',n='ลำไส้ใหญ่อักเสบเรื้อรัง',al='งูลำไส้อักเสบ',b='flame',c='#d9694f',t='gut pain',
+ tr='burn',d='อักเสบต่อเนื่อง โดนตีแล้วแสบสะสมถึง 3 เสียเลือดเท่านั้นทุกเทิร์น ใช้ยาตรงโรคหายแสบ',rt='mega',rn='Toxic megacolon',rd='ลำไส้พองใกล้แตก เลือดมันเหลือไม่ถึง 1 ใน 4 เมื่อไร เทิร์นนั้นระเบิดใส่เราทุกตัว',
+ plus='d07:Mesalazine;d01:Sulfasalazine,Prednisolone;d09:Prednisolone,Hydrocortisone,Methylprednisolone,Budesonide;d14:Folic acid',
+ no='d01:Ibuprofen,Naproxen,Diclofenac;d07:Loperamide;d02:Clindamycin;d01:Morphine',
+ g=['Mesalazine เป็นตัวแรกในโรคระดับน้อยถึงปานกลาง ใช้แบบกินคู่กับแบบสวนได้ผลดีกว่ากินอย่างเดียว','Steroid ใช้คุมตอนกำเริบ ไม่ใช้คุมโรคระยะยาว','Sulfasalazine ขวางการดูดซึม folate ให้เสริม folic acid']),
+dict(k='pd',n='พาร์กินสัน',al='หุ่นไขลานฝืด',b='golem',c='#5f7f8c',t='nt brain',
+ tr='stiff',d='ตัวแข็งเกร็ง ได้เกราะ 6 ทุกเทิร์น แต่โจมตีได้เทิร์นเว้นเทิร์น',rt='onoff',rn='On-off และ dyskinesia',rd='เทิร์นคี่ตี 2 ครั้ง เทิร์นคู่แข็งเป็นน้ำแข็ง ตีไม่เข้า จนกว่าจะใช้ {k}',
+ kl='entacapone หรือ selegiline',kc='d10:Entacapone,Selegiline',
+ plus='d10:Levodopa,Pramipexole,Selegiline,Entacapone;d08:Bromocriptine;d07:Domperidone',
+ no='d03:Haloperidol,Risperidone,Olanzapine;d07:Metoclopramide',
+ g=['Levodopa ให้คู่ carbidopa เพื่อกันถูกเปลี่ยนนอกสมอง กินห่างอาหารโปรตีนสูง','ห้าม metoclopramide แก้คลื่นไส้ ให้เลือก domperidone','ยาหมดฤทธิ์ก่อนมื้อถัดไป (wearing-off) แก้ด้วยแบ่งมื้อถี่ขึ้น หรือเพิ่ม entacapone หรือ MAO-B inhibitor']),
+dict(k='mig',n='ไมเกรน',al='ค้อนทุบครึ่งหัว',b='brain',c='#7a4fa3',t='pain brain',
+ tr='aura',d='แสงวาบบังตัวเลือก 1 ข้อทุกครั้ง ถ้าข้อที่เห็นไม่มีข้อไหนถูก คำตอบอยู่ใต้แสง',rt='moh',rn='ปวดหัวจากใช้ยาเกิน',rd='ยิ่งใช้ยาบ่อยยิ่งปวด ใช้การ์ดเดิมซ้ำ มันแรงขึ้น 2',
+ plus='d10:Sumatriptan,Propranolol,Topiramate,Amitriptyline,Valproate;d01:Paracetamol,Ibuprofen,Naproxen;d07:Metoclopramide;d03:Amitriptyline,Valproate',
+ no='d08:Combined,Ethinylestradiol,Ergometrine;%opioid',
+ g=['Triptan กินทันทีที่เริ่มปวด ห้ามในคนเป็นโรคหัวใจขาดเลือด','ปวดบ่อยให้ใช้ยาป้องกัน เช่น propranolol, topiramate, amitriptyline','คนที่มี aura ห้ามยาคุมฮอร์โมนรวม เพราะเสี่ยง stroke']),
+dict(k='bd',n='ไบโพลาร์',al='สองหน้าสุริยันจันทรา',b='flame',c='#e2913a',t='nt brain',
+ tr='polar',d='สลับขั้ว เทิร์นคี่ตีแรง เทิร์นคู่ฟื้นเลือด 4',rt='mania',rn='Mania เฉียบพลัน',rd='หยุดไม่อยู่ ตี 3 ครั้งทุกเทิร์น แต่ไม่ระวังตัว โดนเราตีเจ็บขึ้น 30%',
+ plus='d03:Lithium,Valproate,Quetiapine,Olanzapine,Risperidone,Aripiprazole;d10:Lamotrigine,Carbamazepine,Valproate',
+ no='d03:Venlafaxine,Amitriptyline;d10:Amitriptyline;d01:Ibuprofen,Naproxen,Diclofenac,Prednisolone;d06:Hydrochlorothiazide,Chlorthalidone,Enalapril',
+ g=['Lithium ระดับคุมโรค 0.6–1.0 mEq/L เกิน 1.5 เริ่มเป็นพิษ','NSAIDs, thiazide และ ACEI ทำให้ระดับ lithium สูงขึ้น ต้องกินน้ำและเกลือให้คงที่','ใช้ยาต้านเศร้าตัวเดียวอาจพลิกเป็น mania ส่วน lamotrigine ต้องเพิ่มขนาดช้ากัน SJS']),
+dict(k='sz',n='จิตเภท',al='วิทยุเสียงหลอน',b='golem',c='#3d7d8f',t='nt brain',
+ tr='voice',d='เสียงหลอนกระซิบให้เลือก 1 ข้อ ส่วนใหญ่เป็นข้อผิด ตอบผิดตามเสียง เสียเลือด 4',rt='static',rn='กำเริบหลังหยุดยา',rd='คลื่นรบกวน ใช้การ์ดใบแรกของเทิร์นแล้ว ใบที่เหลือในมือถูกสลับใหม่หมด จนกว่าจะใช้ {k}',
+ kl='ยาต้านโรคจิต',kc='d03:Haloperidol,Risperidone,Olanzapine,Quetiapine,Aripiprazole',
+ plus='d03:Haloperidol,Risperidone,Olanzapine,Quetiapine,Aripiprazole,Lorazepam',
+ no='d10:Levodopa,Pramipexole;d03:Bupropion;d08:Bromocriptine;d04:Cabergoline',
+ g=['ยาบล็อก D₂: haloperidol และ risperidone เด่นเรื่อง EPS ส่วน olanzapine เด่นเรื่องน้ำหนักและน้ำตาล','ไข้สูง ตัวแข็ง สับสน ให้นึกถึง NMS หยุดยาทันที','ดื้อยา 2 ตัวขึ้นไปใช้ clozapine และต้องตรวจเม็ดเลือดขาว']),
+dict(k='ckd',n='ไตวายเรื้อรัง',al='โกเลมไตกรองตัน',b='golem',c='#9a4b3f',t='water',
+ tr='waste',d='ของเสียคั่ง ใช้การ์ดเกิน 2 ใบในเทิร์นเดียว ใบที่เกินทำให้ทีมเสียเลือดใบละ 1',rt='hyperk',rn='Hyperkalemia',rd='โพแทสเซียมสูง หัวใจใกล้หยุด เราตีเข้าครึ่งเดียว จนกว่าจะใช้ {k}',
+ kl='calcium gluconate',kc='d12:Calcium gluconate',
+ plus='%acei;%arb;d04:Dapagliflozin,Empagliflozin,Canagliflozin,Cinacalcet;d06:Furosemide;d14:Calcium carbonate,Vitamin D3;d12:Calcium gluconate,Insulin-dextrose,Salbutamol,Sodium bicarbonate',
+ no='d01:Ibuprofen,Naproxen,Diclofenac;d02:Gentamicin;d14:Potassium chloride,Magnesium oxide;d13:Potassium citrate;d07:Magnesium,Aluminum',
+ g=['นิยาม: eGFR ต่ำกว่า 60 หรือมีความเสียหายของไต นานเกิน 3 เดือน','ACEI หรือ ARB คู่กับ SGLT2 inhibitor ชะลอไตเสื่อม','โพแทสเซียมสูงและคลื่นหัวใจเปลี่ยน: ให้ calcium gluconate ก่อนเพื่อปกป้องหัวใจ แล้วตามด้วย insulin กับ dextrose']),
+dict(k='uti',n='กระเพาะปัสสาวะอักเสบ',al='อีโคไลปีนท่อ',b='virus',c='#c98a2e',t='germ water',
+ tr='climb',d='ปีนท่อขึ้นไต เทิร์นไหนเสียเลือดไม่ถึง 8 มันขึ้น 1 ขั้น ครบ 3 ขั้นโดนท่าใหญ่ทุกตัว',rt='pyelo',rn='กรวยไตอักเสบ',rd='ไข้หนาวสั่น ตี 2 ครั้งทุกเทิร์น โดนแล้วแสบสะสมถึง 3 ใช้ยาตรงโรคหายแสบ',
+ plus='d02:TMP-SMX,Ciprofloxacin,Levofloxacin,Ceftriaxone,Cephalexin,Amoxicillin-clavulanate,Gentamicin',
+ no='d02:Azithromycin,Clarithromycin,Clindamycin,Cloxacillin,Metronidazole,Amoxicillin',
+ g=['เชื้อหลักคือ E. coli ตัวเลือกแรกคือ nitrofurantoin, fosfomycin หรือ TMP-SMX ตามความไวของเชื้อในพื้นที่','มีไข้ หนาวสั่น ปวดเอว ให้นึกถึงกรวยไตอักเสบและส่งพบแพทย์','พบเชื้อแต่ไม่มีอาการไม่ต้องรักษา ยกเว้นคนท้องหรือก่อนผ่าตัดทางเดินปัสสาวะ']),
+dict(k='bph',n='ต่อมลูกหมากโต',al='วอลนัตบีบท่อ',b='golem',c='#8c6a3f',t='sex water',
+ tr='squeeze',d='บีบท่อปัสสาวะ เราจั่วการ์ดได้น้อยลง 1 ใบทุกเทิร์น',rt='retain',rn='ปัสสาวะไม่ออกเฉียบพลัน',rd='อุดตันสนิท จั่วได้เทิร์นละ 3 ใบ จนกว่าจะใช้ {k}',
+ kl='α₁-blocker',kc='d13:Tamsulosin,Silodosin,Alfuzosin,Doxazosin,Terazosin',
+ plus='d13:Tamsulosin,Silodosin,Alfuzosin,Doxazosin,Terazosin,Finasteride,Dutasteride,Tadalafil;d08:Finasteride,Dutasteride',
+ no='d13:Oxybutynin,Tolterodine;d03:Amitriptyline;d10:Amitriptyline;d11:Phenylephrine;d08:Testosterone',
+ g=['α₁-blocker เห็นผลในไม่กี่วัน แต่ไม่ลดขนาดต่อม ระวังหน้ามืดตอนลุก','5α-reductase inhibitor ต้องรอราว 6 เดือน และทำให้ค่า PSA ลดลงครึ่งหนึ่ง','เลี่ยงยาแก้แพ้รุ่นแรก ยาแก้คัดจมูกชนิดกิน และ anticholinergic']),
 dict(k='hf',n='หัวใจล้มเหลว',al='ไททันหัวใจล้า',b='titan',c='#b8344a',t='heart',s=1,
  tr='pool',d='น้ำคั่ง ทุกเทิร์นฟื้นเลือด 3 และแรงขึ้น 1 ตอบผิดเสียเลือด 3',rt='drown',rn='น้ำท่วมปอดเฉียบพลัน',rd='คลื่นน้ำซัด ทุกตัวเสียเลือด 2 ทุกเทิร์น จนกว่าจะใช้ {k}',
  kl='loop diuretic',kc='d06:Furosemide',
@@ -130,6 +185,16 @@ graves=a22 Follicle และ thyroid hormone;a22 การสร้าง T3/T4
 bone=a26 Bone cells และ bone matrix;a26 Osteon, compact vs spongy;a26 การโตและการซ่อมกระดูกหัก;a26 Remodeling และ hormone;a25 Calcium และ phosphate;a25 Bone remodeling และ PTH;a25 Calcitriol;a25 Calcitonin และโรค parathyroid;b14 วิตามินละลายไขมัน
 copd=a34 Lung Mechanics;a35 Gas Exchange;a28 Smooth muscle;a41 Acid–Base;a23 α/β receptor และผล;a10 ACh
 ana=a29 Immunity;a29 White blood cells;a33 Blood Pressure;a28 Smooth muscle;a23 α/β receptor และผล;a23 Catecholamines;a04 GPCR
+tb=a34 Lung Mechanics;a35 Gas Exchange;a29 Immunity;a29 White blood cells;a38 Liver & Bile;b14 วิตามินละลายน้ำ
+hp=a36 GI Motility;a37 Digestion;a25 Pineal, thymus, GI;a25 Eicosanoids;a29 Immunity;b01 pH & ทฤษฎีกรด-เบส
+uc=a36 GI Motility;a37 Digestion;a29 Immunity;a29 White blood cells;a25 Eicosanoids;a23 Cortisol;b14 วิตามินละลายน้ำ
+pd=a16 Basal ganglia;a16 BG disorders;a08 Basal ganglia;a10 Catecholamine;a10 ACh;a10 NT cycle;a09 BBB
+mig=a15 Pain;a10 Serotonin;a09 Blood supply;a09 Autoregulation;a08 Meninges;a08 Lobes;a25 Eicosanoids
+bd=a14 Limbic;a14 Emotion;a14 Behavior;a10 Serotonin;a10 Catecholamine;a12 Sleep-wake;a04 GPCR;a04 Ca²⁺
+sz=a14 Limbic;a14 Behavior;a10 Catecholamine;a10 Serotonin;a10 NT cycle;a07 Synapse;a13 Cortex layers;a21 Prolactin
+ckd=a39 Kidney Filtration;a40 Renal Tubule;a41 Acid–Base;a25 EPO, renin, ANP;a25 Calcium และ phosphate;a25 Calcitriol;a05 RMP;b14 เกลือแร่ & น้ำ
+uti=a39 Kidney Filtration;a40 Renal Tubule;a29 Immunity;a29 White blood cells
+bph=a42 Male Reproduction;a10 ANS effects;a10 ANS structure;a28 Smooth muscle;a39 Kidney Filtration;a23 α/β receptor และผล
 """.strip().splitlines())}
 # เหตุผลที่ยานั้นไม่เหมาะกับโรคนี้ ใช้เฉลยหลังจบด่าน: ชื่อยาหรือกลุ่มยา (regex) > เหตุผล บรรทัดแรกที่ตรงชนะ ทุกใบใน "ยาผิดโรค" ต้องมีครบ
 WHY={k:[tuple(x.split('>',1)) for x in v.strip().splitlines()] for k,v in {
@@ -227,4 +292,43 @@ orticosteroid|Glucocorticoid>ลดการสร้างกระดูกแ
 ACE>ทำให้ bradykinin คั่ง เกิด angioedema ได้ และทำให้อาการแพ้รุนแรงขึ้น
 ^Penicillin|^Amoxicillin>เป็นยาที่กระตุ้นการแพ้รุนแรงได้บ่อย
 ^Morphine>กระตุ้น mast cell ให้ปล่อย histamine ได้โดยตรง
-NSAID>เป็นยาที่กระตุ้นการแพ้รุนแรงได้บ่อย"""}.items()}
+NSAID>เป็นยาที่กระตุ้นการแพ้รุนแรงได้บ่อย""",
+'tb':"""^Aluminum>จับยาในลำไส้ ทำให้ isoniazid ดูดซึมได้น้อยลง ต้องกินห่างกัน
+^Combined>rifampicin ในสูตรวัณโรคเร่งเอนไซม์ตับ ยาคุมจึงไม่ได้ผล
+^Methotrexate|^Leflunomide>กดภูมิคุ้มกัน เชื้อแฝงกำเริบได้ และเป็นพิษต่อตับซ้ำกับยาวัณโรค
+^Amoxicillin|^Cephalexin>เชื้อวัณโรคสร้าง β-lactamase และผนังเป็นไขมันหนา ยาจึงไม่ได้ผล""",
+'hp':"""^Celecoxib|^Etoricoxib>ระคายกระเพาะน้อยกว่า NSAIDs ตัวอื่น แต่แผลที่มีอยู่แล้วยังหายช้าลงและเลือดออกได้
+^Alendronate>ระคายเยื่อบุทางเดินอาหารส่วนบนโดยตรง
+^Prednisolone|^Dexamethasone>ทำให้แผลหายช้า และเพิ่มความเสี่ยงเลือดออกเมื่อใช้คู่กับ NSAIDs
+^Aspirin>ลด prostaglandin ที่ปกป้องกระเพาะ และกดเกล็ดเลือด เลือดจึงออกง่าย
+.>ลด prostaglandin ที่ปกป้องเยื่อบุกระเพาะ แผลจึงแย่ลงและเลือดออกได้""",
+'uc':"""^Loperamide>ลำไส้หยุดบีบตัว ตอนโรครุนแรงเสี่ยง toxic megacolon
+^Morphine>ลดการบีบตัวของลำไส้ ตอนโรครุนแรงเสี่ยง toxic megacolon
+^Clindamycin>เสี่ยงติดเชื้อ C. difficile ซ้ำ อาการจะยิ่งหนัก
+.>ลด prostaglandin ที่ปกป้องเยื่อบุลำไส้ กระตุ้นให้โรคกำเริบได้""",
+'pd':"""^Metoclopramide>ผ่านเข้าสมองไปบล็อก D₂ อาการจึงแย่ลง แก้คลื่นไส้ให้เลือก domperidone
+.>บล็อก D₂ ในสมองที่ขาด dopamine อยู่แล้ว ตัวจึงยิ่งแข็ง""",
+'mig':"""^Ergometrine>หดหลอดเลือดแรง ห้ามใช้ห่างจาก triptan ไม่ถึง 24 ชั่วโมง
+^Combined|^Ethinyl>estrogen ในคนที่ปวดแบบมี aura เพิ่มความเสี่ยง stroke
+.>ใช้บ่อยแล้วกลายเป็นปวดหัวจากใช้ยาเกิน ไม่ใช่ตัวเลือกแรก""",
+'bd':"""^Venlafaxine|^Amitriptyline>ใช้ยาต้านเศร้าตัวเดียวอาจพลิกเป็น mania
+^Prednisolone>steroid กระตุ้นให้เกิด mania ได้
+^Enalapril>ลดการขับ lithium ทางไต ระดับยาจึงสูงจนเป็นพิษได้
+[Tt]hiazide|^Chlorthalidone>ไตดูด lithium กลับพร้อม Na⁺ มากขึ้น ระดับยาจึงสูงจนเป็นพิษได้
+.>ลดการขับ lithium ทางไต ระดับยาจึงสูงจนเป็นพิษได้""",
+'sz':"""^Levodopa|^Bupropion>เพิ่ม dopamine อาการหลอนและหลงผิดจึงกำเริบได้
+.>กระตุ้น D₂ โดยตรง ทำให้ประสาทหลอนได้""",
+'ckd':"""^Gentamicin>เป็นพิษต่อท่อไต และไตที่เสื่อมขับยาออกได้ช้า
+^Potassium>ไตขับโพแทสเซียมไม่ทัน ระดับในเลือดจึงสูงจนหัวใจเต้นผิดจังหวะ
+^Magnesium>ไตขับแมกนีเซียมไม่ทัน จึงคั่งจนกดประสาทและการหายใจได้
+^Aluminum>อะลูมิเนียมคั่ง ใช้นานแล้วสะสมในกระดูกและสมอง
+.>ลด prostaglandin ที่ขยายหลอดเลือดเข้าไต เลือดไปเลี้ยงไตจึงลดลง""",
+'uti':"""^Azithromycin|^Clarithromycin>ระดับยาในปัสสาวะไม่พอ และ E. coli มักดื้อ
+^Clindamycin>ไม่ครอบคลุมเชื้อแกรมลบอย่าง E. coli
+^Cloxacillin>เน้นเชื้อ S. aureus ไม่ครอบคลุม E. coli
+^Metronidazole>ครอบคลุมแค่เชื้อไม่ใช้ออกซิเจนกับโปรโตซัว
+^Amoxicillin>E. coli ดื้อสูง เพราะสร้าง β-lactamase""",
+'bph':"""^Oxybutynin|^Tolterodine>ต้าน ACh กระเพาะปัสสาวะบีบตัวอ่อน ปัสสาวะจึงค้าง
+^Amitriptyline>มีฤทธิ์ต้าน ACh ปัสสาวะจึงยิ่งออกยาก
+^Phenylephrine>กระตุ้น α₁ ที่คอกระเพาะปัสสาวะ ท่อจึงตีบลง
+^Testosterone>เปลี่ยนเป็น DHT กระตุ้นให้ต่อมโตขึ้นได้"""}.items()}
