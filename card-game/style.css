@@ -58,7 +58,7 @@ button.card{transition:transform .18s}
 .sky{position:absolute;left:60.6%;top:46.4%;width:212vmax;height:212vmax;margin:-106vmax 0 0 -106vmax;
  background:radial-gradient(circle closest-side,#ffe9a8 0,#ffb14a 8%,#f2643f 18%,#a92d45 32%,#4f1d3d 50%,#123a44 75%,#0a2a33)}
 .ly{position:absolute;inset:0;width:100%;height:100%;overflow:visible}
-.crn{transform:translateY(var(--cr,90px)) scale(var(--cs,1));transform-origin:523px -175px}.boss{transform-origin:56% 60%;animation:loom 7s ease-in-out infinite alternate}.bits{animation:drift 5s ease-in-out infinite alternate}
+.crn{transform:translateY(var(--cr,102px)) scale(var(--cs,1));transform-origin:526px -190px}.boss{transform-origin:56% 60%;animation:loom 7s ease-in-out infinite alternate}.bits{animation:drift 5s ease-in-out infinite alternate}
 @keyframes loom{to{transform:translateY(-1.6%) scale(1.02)}}@keyframes drift{to{transform:translateY(-2.4%)}}
 .cvu{position:relative;height:100%;overflow-y:auto;display:flex;flex-direction:column;justify-content:center;padding:calc(var(--st) + 16px) max(20px,4vw) calc(var(--sb) + 20px);background:linear-gradient(90deg,#071f27f2 0,#071f27d9 24%,#071f2700 52%)}
 .cover h1{line-height:0;width:min(46vw,540px);flex:none}.logo{width:100%;height:auto;overflow:visible}
@@ -71,7 +71,7 @@ button.card{transition:transform .18s}
 /* จอคอมและแท็บเล็ตแนวนอน: เมนูอยู่กลางจอ บอสจ้องอยู่เหนือเมนู ทีมยืนขนาบสองข้าง · --pw ครึ่งความกว้างเมนู */
 .mg{transform:translate(4px,4px)}
 @media(min-aspect-ratio:1/1) and (min-height:481px){[data-p=home]{--pw:270px}
-[data-p=home] .stage{right:auto;left:50%;translate:-56% 0}[data-p=home] .boss{translate:0 5.5%;--cr:124px;--cs:.84}
+[data-p=home] .stage{right:auto;left:50%;translate:-56% 0}[data-p=home] .boss{translate:0 5.5%;--cr:134px;--cs:.84}
 [data-p=home] .tl{transform-origin:66.4% 89.5%;transform:translateX(calc(-10.4% - var(--pw) - 8px)) scale(var(--ts,1))}[data-p=home] .tr{transform-origin:64.5% 89.5%;transform:translateX(calc(var(--pw) + 8px - 8.5%)) scale(var(--ts,1))}[data-p=home] .mg{transform:translate(52px,4px)}[data-p=home] .b0{transform:translate(-340px,-190px)}[data-p=home] .b2{transform:translate(-190px,-90px)}[data-p=home] .b1{transform:translate(215px,-150px)}[data-p=home] .b3{transform:translate(330px,-215px)}
 [data-p=home] .cvu{align-items:center;justify-content:flex-start;padding:calc(var(--st) + 5.5vh) 16px 16px;background:none}[data-p=home] h1{width:min(39vh,60vw);margin-bottom:17vh}
 [data-p=home] .pan{width:calc(var(--pw)*2);max-width:100%;background:#071f27eb;border:4px solid #171019;border-radius:26px;padding:16px 18px 18px;text-align:center}
@@ -146,7 +146,7 @@ button.card{transition:transform .18s}
 .tag .nm>span:last-child{margin-left:auto}.sh.po{background:#4b8f2f}.sh.vu{background:#8a4bd0}
 .tag p{font-size:13.5px;line-height:1.35;margin-top:5px;color:#43545a}
 .say{background:var(--ink);color:#fff;border-radius:12px;padding:6px 13px;font:500 15.5px/1.35 var(--h);position:relative;margin-bottom:10px;text-align:center}
-.say::after{content:"";position:absolute;left:50%;bottom:-7px;margin-left:-7px;border:7px solid transparent;border-top-color:var(--ink);border-bottom:0}
+.say .cs{display:none}.say::after{content:"";position:absolute;left:50%;bottom:-7px;margin-left:-7px;border:7px solid transparent;border-top-color:var(--ink);border-bottom:0}
 .say.at{background:var(--hot)}.say.at::after{border-top-color:var(--hot)}
 .pop{position:absolute;z-index:5;left:50%;top:32%;font:600 38px/1 var(--h);color:#fff;-webkit-text-stroke:7px var(--ink);paint-order:stroke fill;animation:pop 1s forwards;pointer-events:none;white-space:nowrap;translate:-50% 0}@keyframes pop{20%{transform:scale(1.25)}100%{transform:translateY(-70px);opacity:0}}
 .ctl{display:flex;align-items:center;gap:10px;padding:8px 14px;max-width:980px;width:100%;margin:0 auto;position:relative;z-index:3}
@@ -324,6 +324,23 @@ button.card{transition:transform .18s}
 @media(max-aspect-ratio:1/1) and (max-width:480px){.cover .seg:has(#stg){gap:6px}.cover .seg:has(#stg) button{padding-inline:4px}.cover .seg #stg small{font-size:12px}}
 @media(max-height:480px){.bar_>p{display:none}.bar_{justify-content:space-between;padding:5px 12px}.sls svg,.sls b{height:32px}.sls b{line-height:28px}}
 /* จอแนวตั้งเตี้ย: ป้ายท่าศัตรูอยู่ข้างตัว ที่เหนือหัวว่าง ตัวละครจึงใหญ่ขึ้น */
-@media(max-width:560px) and (min-height:621px) and (max-height:800px){.field:not(.duel) #foe .say{position:absolute;z-index:3;top:10px;left:calc(50% + 58px);margin:0;max-width:calc(50% - 58px);text-wrap:balance}.field:not(.duel) #foe .say::after{left:-4px;bottom:auto;top:50%;margin:-5px 0 0;width:10px;height:10px;border:0;background:inherit;rotate:45deg}.field:not(.duel) #foe .spr{margin-top:-14px}}
-/* เตี้ยมาก เช่น iPhone SE: ศัตรูอยู่ซ้าย แถบเลือดกับป้ายท่าอยู่ขวา */
-@media(max-width:560px) and (min-height:481px) and (max-height:620px){.field:not(.duel) #foe{display:grid;grid-template:"art say" auto "art tag" auto/96px minmax(0,1fr);gap:4px 8px;align-content:end;justify-items:start}.field:not(.duel) #foe .spr{grid-area:art;height:auto;min-height:88px;margin:0}.field:not(.duel) #foe .tag{grid-area:tag;padding:5px 9px 7px}.field:not(.duel) #foe .tag .nm{font-size:13.5px}.field:not(.duel) #foe .tag .sh{font-size:12px;padding:0 5px}.field:not(.duel) #foe .bar{height:12px;margin-top:3px}.field:not(.duel) #foe .say{grid-area:say;z-index:3;margin:0}.field:not(.duel) #foe .say::after{left:12px}.field:not(.duel) #foe .say.cg{margin-left:-30px;white-space:nowrap}.field:not(.duel) #foe .say.cg::after{left:42px}.say .cx{display:none}}
+/* ---------- บอสตัวใหญ่ ---------- ภาพล้ำขึ้นไปใต้แถบบน และเหลื่อมหลังป้ายชื่อ ป้ายท่าย้ายไปข้างตัว */
+.field:not(.duel) .team{z-index:1}.field:not(.duel) #foe .tag{position:relative;z-index:2}.field:not(.duel) #foe>.pop{z-index:5}
+.spr::before{content:"";position:absolute;inset:-6% -12% 4%;border-radius:50%;background:radial-gradient(closest-side,#ff3d1fb3,#ff3d1f59 45%,#ff3d1f00);opacity:0;pointer-events:none}
+.spr.rg::before{opacity:1;animation:rgp 1.1s ease-in-out infinite alternate}@keyframes rgp{from{opacity:.45;transform:scale(.94)}to{opacity:1;transform:scale(1.05)}}
+.spr.rg .bob{animation-duration:1.5s}#fs.rgi{animation:rgi .52s ease-out}@keyframes rgi{0%{transform:scale(.8);filter:brightness(5) saturate(0)}45%{transform:scale(1.16);filter:brightness(1.7)}70%{transform:scale(.97) rotate(-2deg)}100%{transform:none}}
+@media(min-width:761px) and (min-height:481px){.field:not(.duel){grid-template-columns:minmax(0,min(240px,22vw)) minmax(0,480px) minmax(0,400px)}
+.field:not(.duel) #foe .spr{max-height:min(430px,56vh);margin:-34px 0 -14px}.field:not(.duel) #foe .tag{max-width:350px}
+.field:not(.duel) #foe .say{position:absolute;z-index:3;right:calc(50% + 104px);bottom:min(calc(40% + 84px),320px);margin:0;width:max-content;max-width:230px;text-wrap:balance}
+.field:not(.duel) #foe .say::after{left:auto;right:-4px;bottom:auto;top:50%;margin:-5px 0 0;width:10px;height:10px;border:0;background:inherit;rotate:45deg}}
+@media(min-width:561px) and (max-width:760px) and (min-height:481px){.field:not(.duel) #foe .spr{max-height:none;margin:-16px 0 -10px}}
+@media(max-width:560px) and (min-height:621px){.field:not(.duel) #foe .say{position:absolute;z-index:3;top:6px;left:calc(50% + 72px);margin:0;max-width:calc(50vw - 82px);text-wrap:balance}.field:not(.duel) #foe .say::after{left:-4px;bottom:auto;top:50%;margin:-5px 0 0;width:10px;height:10px;border:0;background:inherit;rotate:45deg}.field:not(.duel) #foe .spr{max-height:none;margin:-28px 0 -10px}}
+@media(max-width:560px) and (min-height:621px) and (max-height:720px){.field:not(.duel) .team{--u:min(24vw,10.8vh)}.field:not(.duel) #foe .bob{inset:-14px 0 0}}
+/* จอโทรศัพท์เตี้ย: แถบบนและช่องทีมกระชับลง ให้ที่กับบอส */
+@media(max-width:560px) and (min-height:481px) and (max-height:720px){.bat:not(:has(.duel)) .hud{padding:calc(var(--st) + 3px) 12px 2px}.bat:not(:has(.duel)) .ctl{row-gap:5px}.field:not(.duel){gap:7px}.field:not(.duel) .unit,.field:not(.duel) .emp{height:calc(var(--u)*1.2)}}
+/* เตี้ยมาก เช่น iPhone SE: ศัตรูอยู่ซ้าย แถบเลือดอยู่ขวา ป้ายท่าทับช่วงล่างของตัว ไม่บังหน้า */
+@media(max-width:560px) and (min-height:481px) and (max-height:620px){.field:not(.duel) #foe{display:grid;grid-template:"art tag" auto/126px minmax(0,1fr);gap:0 8px;align-content:end;align-items:end}.field:not(.duel) #foe .spr{grid-area:art;height:auto;min-height:118px;margin:-60px -6px 0 -8px}.field:not(.duel) #foe .tag{grid-area:tag;padding:5px 9px 7px}.field:not(.duel) #foe .tag .nm{font-size:13.5px}.field:not(.duel) #foe .tag .sh{font-size:12px;padding:0 5px}.field:not(.duel) #foe .bar{height:12px;margin-top:3px}.field:not(.duel) #foe .say{position:absolute;z-index:3;left:-6px;bottom:-3px;width:max-content;max-width:138px;margin:0;text-wrap:balance}.field:not(.duel) #foe .say::after{display:none}.say .cx,.say .cl{display:none}.say .cs{display:inline}.field:not(.duel) #foe .say.bg{font-size:13.5px}}
+/* มือถือแนวนอน: บอสชิดขวา ป้ายท่าวางบนแถบเลือด */
+@media(max-height:480px){.field:not(.duel) #foe{display:grid;grid-template:"say art" minmax(0,1fr) "tag art" auto/minmax(0,1fr) 128px;gap:5px 4px}.field:not(.duel) #foe .spr{grid-area:art;height:100%;margin:0}.field:not(.duel) #foe .bob{inset:34px 0 -4px}.field:not(.duel) #foe .say{grid-area:say;position:relative;inset:auto!important;align-self:end;justify-self:end;z-index:3}.field:not(.duel) #foe .tag{grid-area:tag}.say .cl{display:none}.say .cs{display:inline}}
+/* แท็บเล็ตแนวตั้ง: ร่างโกรธกว้างกว่าช่อง ขยับเข้ามาไม่ให้ตกขอบขวา */
+@media(min-width:761px) and (max-width:1000px) and (min-height:761px){.spr.rg #fs{translate:-9% 0}}

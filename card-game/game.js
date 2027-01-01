@@ -3,7 +3,7 @@
           a:{n:ชื่อความสามารถ,c:ATP,x:[[จังหวะ,[[ผล,ค่า]]]],k:พลังโจมตี,h:เลือด}} ตัวละครมี k,h ส่วนเวทไม่มี (เขียนที่ src/card-game/ab-*.txt)
    เซฟ: S.ok[การ์ด]="รหัสข้อ.รหัสข้อ" ข้อที่เคยตอบถูก · S.miss[รหัสข้อ]=การ์ด ข้อที่ยังค้าง */
 {
-const REL='1 ม.ค. 18:35'; // วันของรุ่นนี้ stamp.py เขียนให้เอง วันไหนมีหลายรุ่นจะมีเวลาต่อท้าย
+const REL='1 ม.ค. 18:53'; // วันของรุ่นนี้ stamp.py เขียนให้เอง วันไหนมีหลายรุ่นจะมีเวลาต่อท้าย
 const $=i=>document.getElementById(i),app=$('app'),sheet=$('sheet');
 const esc=s=>String(s).replace(/[&<>"']/g,m=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[m]));
 const br=s=>esc(s).replace(/\n/g,'<br>');
@@ -158,7 +158,7 @@ function ambOn(k){if(AB&&AB.k===k)return;ambOff();const c=audio();if(!c)return;t
     wsl=(m,t,v,l)=>{const x=c.createOscillator(),e=c.createGain(),y=c.createOscillator(),z=c.createGain();x.frequency.setValueAtTime(hz(m+me.tr)*.97,t);x.frequency.exponentialRampToValueAtTime(hz(m+me.tr),t+.05);y.frequency.value=5.6;z.gain.value=hz(m)*.006;y.connect(z);z.connect(x.frequency);wob.connect(x.detune);e.gain.setValueAtTime(0,t);e.gain.linearRampToValueAtTime(v,t+.035);e.gain.setValueAtTime(v,t+l*.75);e.gain.linearRampToValueAtTime(0,t+l);x.connect(e);e.connect(lp);x.start(t);y.start(t);x.stop(t+l+.02);y.stop(t+l+.02)};
   /* ทีละครึ่งจังหวะ แบบสวิง: เปียโนไฟฟ้า เบส กลองบูมแบปเบา ๆ แล้วทำนองระนาด · ตอนตอบคำถามเหลือคอร์ด เบส กับเคาะเบา ๆ จะได้คิดออก · ศัตรูใกล้แพ้ เพลงขยับคีย์สูงขึ้น */
   const play_=(n,t0,d)=>{const b=!mn&&RUN&&RUN.b,i=n%8,br=n>>3,t=t0+(i%2?d*.28:0),T=t-c.currentTime,qs=!sheet.hidden&&!mn,fo=b&&!RUN.duel&&b.hp>0,cg=fo&&b.int&&b.int.t==='charge',bs=fo&&RUN.foes[RUN.st].s;
-    if(!i||!me.ch){const set=mn?ACH.menu:bs?ACH.boss:ACH.run;me.ch=set[br%set.length];me.tr=ep[3]+(b&&b.hp<=b.max*.45?2:0);pad(me.ch,t,d*8);if(!(br%4))me.ar=rnd(4)}
+    if(!i||!me.ch){const set=mn?ACH.menu:bs?ACH.boss:ACH.run;me.ch=set[br%set.length];me.tr=ep[3]+(b&&b.hp*2<b.max?2:0);pad(me.ch,t,d*8);if(!(br%4))me.ar=rnd(4)}
     const ch=me.ch,R=ch[0],od=br%2;
     if(!i){rho(ch,t,.042,d*5);bas(R,t,.13,d*2.6)}
     if(qs){if(i%4===2)kd.nz(T,.05,.03,1800);return}
@@ -344,10 +344,14 @@ let NT=null;const note=(t,x,k)=>{NT={t,x,k}};
 let sel=-1,peek=-1,rep=0,lock=false,act=0;
 const SHELF=`<svg class="shelf" viewBox="0 0 1000 400" preserveAspectRatio="xMidYMax slice" aria-hidden="true"><g fill="#0f4c53"><rect x="-600" y="128" width="2200" height="12"/><rect x="-600" y="262" width="2200" height="12"/></g><g fill="#2a7a7d" opacity=".55">${Array.from({length:44},(_,i)=>{const x=-590+i*50,h=[62,84,48,74,56][i%5],w=[34,26,38,30,24][i%5],y=i%2?128:262;return `<rect x="${x}" y="${y-h}" width="${w}" height="${h}" rx="7"/><rect x="${x+w*.2}" y="${y-h-11}" width="${w*.6}" height="14" rx="4"/><rect x="${x+4}" y="${y-h*.62}" width="${w-8}" height="${h*.34}" fill="#bfe0d2" opacity=".5"/>`}).join('')}</g><rect x="-600" y="352" width="2200" height="60" fill="#0a3639"/><rect x="-600" y="344" width="2200" height="10" fill="#2a7a7d"/></svg>`;
 /* โหลดภาพศัตรูของรอบนี้ไว้ก่อน เปลี่ยนด่านแล้วจะได้ขึ้นทันที */
-const preF=()=>{if(!RUN.duel)RUN.foes.slice(RUN.st).forEach(ART.load)};
+const preF=()=>{if(!RUN.duel){RUN.foes.slice(RUN.st).forEach(f=>ART.load(f));ART.load(RUN.foes[RUN.st],1).addEventListener('load',()=>rageUp())}};
+/* ภาพศัตรูชิดขอบล่างเสมอ เท้าจึงไม่ลอยจากป้ายชื่อ */
+const foeS=x=>svg(x,'0 0 240 220').replace('<svg','<svg preserveAspectRatio="xMidYMax meet"');
+/* เลือดต่ำกว่าครึ่ง ศัตรูเปลี่ยนเป็นร่างโกรธ ฟื้นเลือดเกินครึ่งก็กลับร่างเดิม ตอนเลือดหมดคงร่างไว้ */
+const rageUp=()=>{const e=$('fs');if(!RUN||!RUN.b||RUN.duel||!e||RUN.b.hp<=0)return;const b=RUN.b,f=RUN.foes[RUN.st];const r=b.hp*2<b.max?ART.rage(f):'';if(!!r===!!e.dataset.r)return;e.dataset.r=r?1:'';e.innerHTML=foeS(r||ART.foe(f));e.closest('.spr').classList.toggle('rg',!!r);if(!r||b.rg)return;b.rg=1;saveRun();anim('fs','rgi');quake();sfx('boss');setTimeout(()=>{if($('fs')===e)pop('foe','โกรธแล้ว!')},450)};
 function battle(){preF();NT=null;sel=-1;peek=-1;lock=!!RUN.wt;act=RUN.wt?1:0;busyR=false;const f=RUN.foes[RUN.st],D=RUN.duel,wk=wkey(),wl=wk?'<div class="wld" id="wld"></div>':'';
   show(`<div class="bat ${wk&&!D?'inb':''}" data-p="bat">${D?'':wl}<div class="hud"><button class="ib" id="out">พักไว้</button><div class="way" aria-label="${D?`ดวลกับ${EN()}`:`ด่าน ${RUN.st+1} จาก ${RUN.n}`}">${D?`<b>${RUN.pv==='l'?`ตาของ ${esc(RUN.nm)}`:RUN.pv?`ดวลกับ ${EN()}`:'ดวลกับบอต'}</b>`:Array.from({length:RUN.n},(_,i)=>`<i class="${i<RUN.st?'on':i===RUN.st?'now':''}"></i>`).join('')}</div><button class="ib sd" id="snd"></button><button class="ib" id="how">วิธีเล่น</button></div>
-  <div class="field ${D?'duel':''}">${wk&&!D?'':SHELF}${D?wl:''}<div class="who" id="foe"><div class="say" id="fi"></div><div class="spr"><div class="bob"><div id="fs" style="height:100%">${D?FACE('0 0 240 220'):svg(ART.foe(f),'0 0 240 220')}</div></div></div><div class="tag" id="ft"></div></div>
+  <div class="field ${D?'duel':''}">${wk&&!D?'':SHELF}${D?wl:''}<div class="who" id="foe"><div class="say" id="fi"></div><div class="spr"><div class="bob"><div id="fs" style="height:100%">${D?FACE('0 0 240 220'):foeS(ART.foe(f))}</div></div></div><div class="tag" id="ft"></div></div>
   ${D?`<div class="team" id="foes">${[0,1,2].map(i=>`<div class="slot" id="v${i}"><div class="ui"></div></div>`).join('')}</div>`:''}
   <div class="team" id="team">${[0,1,2].map(i=>`<div class="slot" id="u${i}"><div class="ui"></div></div>`).join('')}</div>
   <div class="who" id="me"><div class="tag" id="mt"></div></div></div>
@@ -400,7 +404,7 @@ function paint(){if(fl)return flip(paint);const b=RUN.b,f=RUN.foes[RUN.st],i=b.i
   $('mt').innerHTML=`<div class="nm"><i class="mug">${svg(pic(H))}</i><span>${esc(RUN.pv?RUN.nm:H.n)}</span>${chip(b.my,'เกราะ '+b.my)}${chip(b.mpo,'พิษ '+b.mpo,'po')}${chip(b.mvu,'เปราะ '+b.mvu,'vu')}${chip(b.mwk,'แรงลด '+b.mwk,'vu')}${chip(b.mst,'ทีมขยับไม่ได้','vu')}<span>${RUN.hp}/${MX()}</span></div><div class="bar"><i style="width:${RUN.hp/MX()*100}%"></i></div>${gauge(b.ug)}`;app.firstChild.classList.toggle('low',RUN.hp<=MX()*.3);
   $('ft').innerHTML=`<div class="nm">${D?`<i class="mug">${FACE('20 0 200 200')}</i>`:''}<span>${esc(f.n)}</span>${chip(b.blk,'เกราะ '+b.blk)}${chip(b.po,'พิษ '+b.po,'po')}${chip(b.vu,'เปราะ '+b.vu,'vu')}<span>${b.hp}/${b.max}</span></div><div class="bar"><i style="width:${b.hp/b.max*100}%"></i></div>${D?gauge(b.e.ug):''}<p>${b.sil?'ความสามารถถูกปิดแล้ว':D?duelMsg():f.d}</p>`;
   const hit=Math.max(0,i.n-b.wk);
-  $('fi').className='say'+(b.stun?'':i.t==='atk'||i.t==='area'?i.big?' at bg':' at':i.t==='charge'?' cg':'');$('fs').classList.toggle('chg',!D&&!b.stun&&i.t==='charge');$('fi').innerHTML=D?esc(duelMsg()):b.stun?'ขยับไม่ได้ 1 เทิร์น':i.t==='broke'?'เสียหลัก ใช้ท่าใหญ่ไม่ได้':i.t==='atk'?`${i.big?'ท่าใหญ่! โจมตี':'จะโจมตี'} ${hit}`:i.t==='area'?`จะกวาดทุกตัว ${hit}`:i.t==='def'?`จะตั้งเกราะ ${i.n}`:b.cb>0?`<span class="cx">ชาร์จท่าใหญ่ </span>ตอบถูกอีก ${b.cb} ข้อเพื่อขัด`:'ชาร์จท่าใหญ่';
+  $('fi').className='say'+(b.stun?'':i.t==='atk'||i.t==='area'?i.big?' at bg':' at':i.t==='charge'?' cg':'');rageUp();$('fs').classList.toggle('chg',!D&&!b.stun&&i.t==='charge');$('fi').innerHTML=D?esc(duelMsg()):b.stun?'ขยับไม่ได้ 1 เทิร์น':i.t==='broke'?'เสียหลัก<span class="cl"> ใช้ท่าใหญ่ไม่ได้</span>':i.t==='atk'?`${i.big?'ท่าใหญ่! โจมตี':'จะโจมตี'} ${hit}`:i.t==='area'?`จะกวาดทุกตัว ${hit}`:i.t==='def'?`จะตั้งเกราะ ${i.n}`:b.cb>0?`<span class="cx">ชาร์จท่าใหญ่ </span><span class="cl">ตอบถูกอีก ${b.cb} ข้อเพื่อขัด</span><span class="cs">ถูกอีก ${b.cb} ข้อ ขัดได้</span>`:'ชาร์จท่าใหญ่';
   const s=b.hand[sel],c=s&&CARDS[s.i],full=c&&CHAR(c.s)&&b.team.length===3,fr=front();if(full&&rep>2)rep=0;
   for(let k=0;k<3;k++){const u=b.team[k],e=$('u'+k).firstChild,C=u&&CARDS[u.i];
     e.innerHTML=u?`<button class="unit s-${C.s} ${full&&k===rep?'out':''} ${k===peek?'pk':''} ${c&&!(full&&k===rep)?mark1(c,u,0):''}" data-u="${k}" aria-label="${esc(C.n)} โจมตี ${atk(u)} เลือด ${u.h}"><span class="up">${svg(pic(C))}</span>${ATK(atk(u))}${HP(u.h)}<b class="nme"><span>${esc(C.n)}</span></b>${full&&k===rep?'<em>เลือกไว้</em>':u===fr?'<em>ด่านหน้า</em>':''}</button>`:'<div class="emp">ว่าง</div>'}
