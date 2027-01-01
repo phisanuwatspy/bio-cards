@@ -4,7 +4,7 @@
    variant ใบละ 3 (var.json สร้างจาก src/card-game/var.py) รหัสเป็น รหัสใบหลัก_1 ถึง _3 · ใช้บท สาย คู่ และภาพร่วมกับใบหลัก แต่มีความสามารถกับโจทย์ของตัวเอง
    เซฟ: S.ok[การ์ด]="รหัสข้อ.รหัสข้อ" ข้อที่เคยตอบถูก · S.miss[รหัสข้อ]=การ์ด ข้อที่ยังค้าง */
 {
-const REL='2 ม.ค. 00:38'; // วันของรุ่นนี้ stamp.py เขียนให้เอง วันไหนมีหลายรุ่นจะมีเวลาต่อท้าย
+const REL='2 ม.ค. 00:43'; // วันของรุ่นนี้ stamp.py เขียนให้เอง วันไหนมีหลายรุ่นจะมีเวลาต่อท้าย
 const $=i=>document.getElementById(i),app=$('app'),sheet=$('sheet');
 const esc=s=>String(s).replace(/[&<>"']/g,m=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[m]));
 const br=s=>esc(s).replace(/\n/g,'<br>');
@@ -17,7 +17,7 @@ let CARDS={},BYQ={},CH=[],CHM={},ART_D={},ready=false;
 
 /* ---------- เซฟ ---------- */
 const KEY='card-game-1',LS={get(k){try{return JSON.parse(localStorage.getItem(k))}catch(e){return null}},set(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}}};
-const fresh=()=>({v:1,ok:{},miss:{},wins:0,runs:0,best:0,hero:'',off:[],focus:'',len:3,mode:'run',bl:1,dw:0,fm:'l',pk:[],n1:'',n2:'',snd:1,bs:{},at:0});
+const fresh=()=>({v:1,ok:{},miss:{},wins:0,runs:0,best:0,hero:'',off:[],focus:'',len:3,mode:'run',bl:1,dw:0,fm:'l',pk:[],n1:'',n2:'',h2:'',snd:1,bs:{},at:0});
 let S=Object.assign(fresh(),LS.get(KEY)||{}),RUN=LS.get(KEY+'-run'),cloud=null,ct=0,busy=false,again=false;
 function save(){S.at=Date.now();LS.set(KEY,S);if(cloud){clearTimeout(ct);ct=setTimeout(push,2500)}}
 async function push(){if(busy){again=true;return}busy=true;try{await cloud.set({json:JSON.stringify(S)})}catch(e){}busy=false;if(again){again=false;push()}}
@@ -227,6 +227,17 @@ function ban(t,x,k,ms=1500){const f=app.querySelector('.field');if(!f)return;con
 /* ฉากคั่นเต็มจอ แตะเพื่อข้าม */
 function cut(k,t,x,pic,ms){return new Promise(r=>{const f=app.querySelector('.bat');if(!f)return r();const e=document.createElement('button');e.className='cut '+k;e.innerHTML=`<span class="cb"><i>${pic}</i><span><b>${esc(t)}</b><em>${esc(x)}</em></span></span>`;f.append(e);let d=0;const go=()=>{if(!d){d=1;e.remove();r()}};e.onclick=go;setTimeout(go,ms)})}
 
+/* ---------- โปรไฟล์ ---------- */
+/* รูปโปรไฟล์เลือกได้จากยาที่มีภาพวาดใหญ่ทุกตัว ไม่ต้องสะสมก่อน · เก็บเป็น S.hero จึงขึ้นในศึก ท่าไม้ตาย ผลการเล่น และฝั่งเพื่อนด้วย · เพื่อนเครื่องเดียวกันใช้ S.h2 */
+const PFS=()=>{const n=new Set();return Object.values(CARDS).filter(c=>!c.b&&art(c)&&!n.has(gart(c))&&n.add(gart(c)))},h2=()=>CARDS[S.h2]||(PFH&&PFH!==hero()?PFH:PFH=mix(PFS().filter(c=>gart(c)!==gart(hero())))[0]||mix(pool('drug'))[0]);let PFH=null;
+const pfb=(c,id,l)=>`<button type="button" class="pfa" id="${id}" aria-label="${l}"><i class="mug">${face(c,MUG)}</i></button>`;
+function profile(c,done,nm){const sy=n=>esc(n.replace(/^(Hydroxy|Indo|Sulfa|Metho|Predni)(?=\w{5})/,'$1\u00ad')),back=document.activeElement&&document.activeElement.id,l=PFS();
+  sheet.innerHTML=`<div class="ask det pfd" role="dialog" aria-modal="true" aria-label="เลือกโปรไฟล์"><h2>เลือกโปรไฟล์</h2><div class="pfx" id="px"></div>${nm===undefined?'':`<label class="pfn">ชื่อ<input id="pn" maxlength="14" autocomplete="off" value="${esc(nm)}" placeholder="ตั้งชื่อเล่น"></label>`}<div class="pfg" role="group" aria-label="รูปโปรไฟล์">${l.map(x=>`<button data-h="${x.i}"><i>${face(x,MUG)}</i><span>${sy(x.n)}</span></button>`).join('')}</div><div class="row"><button class="btn hot" id="ps">ใช้โปรไฟล์นี้</button><button class="btn" id="cl">ปิด</button></div></div>`;
+  const pv=()=>{$('px').innerHTML=`${full(c)}<p><b>${sy(c.n)}</b>${esc(c.k||'')}</p>`;sheet.querySelectorAll('[data-h]').forEach(b=>{const x=CARDS[b.dataset.h];b.setAttribute('aria-pressed',x===c||!!gart(c)&&gart(x)===gart(c))})},close=()=>{sheet.hidden=true;const e=back&&$(back);if(e)e.focus({preventScroll:true})};
+  pv();sheet.hidden=false;sheet.scrollTop=0;sheet.onclick=e=>{if(e.target===sheet)close()};on('cl',close);
+  sheet.querySelectorAll('[data-h]').forEach(b=>b.onclick=()=>{c=CARDS[b.dataset.h];pv();sheet.scrollTo({top:0,behavior:'smooth'})});
+  on('ps',()=>{const n=$('pn');done(c,n?nick(n.value,''):'');close()});$('cl').focus({preventScroll:true})}
+
 /* ---------- หน้าแรก ---------- */
 /* มุมบนของปก: เลขรุ่น ปุ่มเสียง และปุ่มเต็มจอเฉพาะเครื่องที่ทำได้ */
 const CNR=()=>`<p class="ver">V.${REL}</p><div class="cnr"><button class="fsb spk" id="vol" aria-label="เปิดเสียง"></button>${document.fullscreenEnabled?'<button class="fsb" id="full">เต็มจอ</button>':''}</div>`,fsl=()=>{const e=$('full');if(e)e.textContent=document.fullscreenElement?'ออกจากเต็มจอ':'เต็มจอ'};document.addEventListener('fullscreenchange',fsl);
@@ -234,7 +245,7 @@ function home(){
   const own_=Object.keys(S.ok).filter(k=>CARDS[k]).length,tot=Object.keys(CARDS).length,q=Object.values(CARDS).reduce((a,c)=>a+okq(c).length,0);
   /* ปกวาดครั้งเดียว เปลี่ยนโหมดแล้ววาดใหม่เฉพาะปุ่ม ภาพจึงไม่กะพริบ */
   if(!app.firstChild||app.firstChild.dataset.p!=='home')show(`<div class="cover" data-p="home">${ART.scene}${CNR()}<div class="cvu"><h1 aria-label="ศึกการ์ดเภสัช">${ART.logo}</h1><div class="pan"></div></div></div>`);
-  sheet.hidden=true;app.querySelector('.pan').innerHTML=`<p class="lead">ตอบถูก การ์ดจึงออกฤทธิ์ เรียกตัวละครและร่ายเวทสู้กับโรค</p>
+  sheet.hidden=true;app.querySelector('.pan').innerHTML=`<button class="pfc" id="pf" aria-label="เลือกโปรไฟล์ ตอนนี้ใช้ ${esc(hero().n)}"><i class="mug">${face(hero(),MUG)}</i><span><b>${esc(S.n1||hero().n)}</b><small>เลือกโปรไฟล์</small></span></button><p class="lead">ตอบถูก การ์ดจึงออกฤทธิ์ เรียกตัวละครและร่ายเวทสู้กับโรค</p>
   <div class="mode" role="group" aria-label="โหมด">${[['run','ลุยด่าน','สู้กับโรค'],['duel','ดวลกับบอต','ผู้เล่นอีกคน'],['friend','สู้กับเพื่อน','เล่นสองคน']].map(([k,t,d])=>`<button data-m="${k}" aria-pressed="${S.mode===k}">${t}<small>${d}</small></button>`).join('')}</div>
   <div class="seg" role="group" aria-label="${S.mode==='friend'?'วิธีเล่นกับเพื่อน':S.mode==='duel'?'ความเก่งของบอต':'ความยาวของรอบ'}">${S.mode==='friend'?[['l','เครื่องเดียวกัน','ผลัดกันเล่น'],['o','คนละเครื่อง',LINK?'ส่งลิงก์ให้เพื่อน':'เปิดพร้อมกันบน claude.ai']].map(([k,t,d])=>`<button data-fm="${k}" aria-pressed="${S.fm===k}">${t}<small>${d}</small></button>`).join(''):S.mode==='duel'?[1,2,3].map(n=>`<button data-bl="${n}" aria-pressed="${S.bl===n}">${BOTS[n].l}<small>ตอบถูกราว ${Math.round(BOTS[n].acc*100)}%</small></button>`).join(''):[[1,'1 ด่าน'],[3,'3 ด่าน'],[5,'5 ด่าน']].map(([n,t])=>`<button data-len="${n}" aria-pressed="${S.len===n}">${t}</button>`).join('')+`<button id="stg">เลือกด่าน<small>${pkd().length?`เลือกไว้ ${pkd().length}`:'ตอนนี้สุ่มให้'}</small></button>`}</div>
   <div class="act">${RUN?`<button class="btn hot" id="cont">${RUN.duel?'ดวลต่อ':`เล่นต่อ ด่าน ${RUN.st+1}`}</button><button class="btn pap" id="new">เริ่มรอบใหม่</button>`:`<button class="btn hot" id="new">เริ่มเล่น</button>`}</div><div class="act sm"><button class="btn" id="deck">เลือกบท</button><button class="btn" id="book">สมุดการ์ด</button><button class="btn" id="hw">วิธีเล่น</button></div>
@@ -242,7 +253,7 @@ function home(){
   app.querySelectorAll('[data-len]').forEach(b=>b.onclick=()=>{S.len=+b.dataset.len;save();home();app.querySelector(`[data-len="${S.len}"]`).focus()});
   for(const [a,k,f] of [['m','mode',String],['bl','bl',Number],['fm','fm',String]])app.querySelectorAll(`[data-${a}]`).forEach(b=>b.onclick=()=>{const v=b.dataset[a];S[k]=f(v);save();home();app.querySelector(`[data-${a}="${v}"]`).focus()});
   fsl();vol();on('vol',()=>{if(S.snd&&AB){S.snd=0;ambOff()}else{S.snd=1;renew();mus();sfx('ok')}save();vol()});on('full',()=>{const r=document.fullscreenElement?document.exitFullscreen():document.documentElement.requestFullscreen({navigationUI:'hide'});if(r&&r.catch)r.catch(()=>toast('เบราว์เซอร์นี้เปิดเต็มจอไม่ได้'))});
-  on('cont',()=>RUN.pick?reward():RUN.hold?pass():battle());on('new',start);on('stg',()=>stgs());on('deck',deck);on('book',()=>book());on('hw',()=>how());fresher();
+  on('pf',()=>profile(hero(),(c,n)=>{S.hero=c.i;S.n1=n;save();home();toast('เปลี่ยนโปรไฟล์แล้ว')},S.n1||''));on('cont',()=>RUN.pick?reward():RUN.hold?pass():battle());on('new',start);on('stg',()=>stgs());on('deck',deck);on('book',()=>book());on('hw',()=>how());fresher();
 }
 
 /* ---------- เลือกด่าน ---------- */
@@ -310,10 +321,10 @@ function detail(c,back){
   <p class="kd">${KIND(c)} ใช้ ${c.a.c} ATP${c.a.k?` โจมตี ${stat(c).k} เลือด ${stat(c).h}`:''}</p>${abBox(c)}${c.d?`<div class="vf"><b>${esc(c.a.w)}</b><p>${has?`${esc(c.n)}: ${esc(c.d)}`:'ตอบคำถามของใบนี้ถูก 1 ข้อ แล้วจะบอกว่าทำไมใบนี้ทำแบบนี้'}</p></div>`:''}${kinBox(c,has)}
   ${c.f?(has?`<dl>${c.f.map(([a,b])=>`<dt>${esc(a)}</dt><dd>${b.map(esc).join('<br>')}</dd>`).join('')}<dt>รูปร่างมาจาก</dt><dd>${ART.why(ART_D[rt(c)]).map(([a,b])=>`${esc(a)}: ${esc(b)}`).join('<br>')}</dd></dl>`:'<p>ตอบคำถามของยาตัวนี้ถูก 1 ข้อ แล้วข้อมูลยาจะเปิด</p>'):''}
   <h3>ความรู้ที่ปลดล็อกแล้ว ${ok.length} จาก ${c.q.length}</h3>${c.q.filter(q=>ok.includes(q[0])).map(q=>`<div class="fact">${esc(q[2])}<b>${esc(q[3][0])}</b>${br(q[4])}</div>`).join('')}${ok.length<c.q.length?`<div class="fact x">อีก ${c.q.length-ok.length} ข้อรอให้ตอบ</div>`:''}
-  <div class="row"><button class="btn hot" id="tr">ฝึกการ์ดนี้</button>${c.s==='drug'&&has?`<button class="btn pap" id="hr">${hero()===M?'เป็นตัวนำทีมอยู่':'ตั้งเป็นตัวนำทีม'}</button>`:''}<button class="btn" id="cl">ปิด</button></div></div>`;
+  <div class="row"><button class="btn hot" id="tr">ฝึกการ์ดนี้</button>${c.s==='drug'&&(has||art(c))?`<button class="btn pap" id="hr">${hero()===M?'เป็นโปรไฟล์อยู่':'ตั้งเป็นโปรไฟล์'}</button>`:''}<button class="btn" id="cl">ปิด</button></div></div>`;
   sheet.hidden=false;sheet.scrollTop=0;const close=()=>{sheet.hidden=true;if(back&&back.isConnected)back.focus()};
   sheet.querySelectorAll('[data-v]').forEach(b=>b.onclick=()=>{detail(CARDS[b.dataset.v],back);const e=sheet.querySelector(`[data-v="${b.dataset.v}"]`);if(e)e.focus({preventScroll:true})});
-  on('cl',close);sheet.onclick=e=>{if(e.target===sheet)close()};on('hr',()=>{S.hero=rt(c);save();toast(c.n+' เป็นตัวนำทีมแล้ว');detail(c,back)});
+  on('cl',close);sheet.onclick=e=>{if(e.target===sheet)close()};on('hr',()=>{S.hero=rt(c);save();toast('ใช้ '+c.n+' เป็นโปรไฟล์แล้ว');detail(c,back)});
   on('tr',async()=>{sheet.onclick=null;const used=new Set();for(let k=0;k<c.q.length;k++){const id=ask(c,used);used.add(id);const r=await question(c,id,{end:true});if(r===null)break}book();detail(c)});
   $('cl').focus({preventScroll:true});
 }
@@ -496,7 +507,7 @@ function hint(c,id){if(id in HNT)return HNT[id];const w=c.a.w;if(!w)return HNT[i
 const gauge=n=>{n=Math.min(UG,n|0);return `<div class="ug ${n>=UG?'full':''}" role="img" aria-label="ท่าไม้ตาย ${n} จาก ${UG} ขีด"><span>${n>=UG?'ท่าไม้ตายพร้อม':'ท่าไม้ตาย'}</span>${Array.from({length:UG},(_,i)=>`<i class="${i<n?'on':''}"></i>`).join('')}</div>`};
 function paint(){if(fl)return flip(paint);const b=RUN.b,f=RUN.foes[RUN.st],i=b.int,D=RUN.duel,H=RUN.pv?CARDS[RUN.hr]:hero();if(!$('hand'))return;
   const chip=(n,t,c)=>n?`<span class="sh ${c||''}">${t}</span>`:'';
-  $('mt').innerHTML=`<div class="nm"><i class="mug">${face(H,MUG)}</i><span>${esc(RUN.pv?RUN.nm:H.n)}</span>${chip(b.my,'เกราะ '+b.my)}${chip(b.mpo,'พิษ '+b.mpo,'po')}${chip(b.mvu,'เปราะ '+b.mvu,'vu')}${chip(b.mwk,'แรงลด '+b.mwk,'vu')}${chip(b.mst,'ทีมขยับไม่ได้','vu')}<span>${RUN.hp}/${MX()}</span></div><div class="bar"><i style="width:${RUN.hp/MX()*100}%"></i></div>${gauge(b.ug)}`;app.firstChild.classList.toggle('low',RUN.hp<=MX()*.3);
+  $('mt').innerHTML=`<div class="nm"><i class="mug">${face(H,MUG)}</i><span>${esc(RUN.pv?RUN.nm:S.n1||H.n)}</span>${chip(b.my,'เกราะ '+b.my)}${chip(b.mpo,'พิษ '+b.mpo,'po')}${chip(b.mvu,'เปราะ '+b.mvu,'vu')}${chip(b.mwk,'แรงลด '+b.mwk,'vu')}${chip(b.mst,'ทีมขยับไม่ได้','vu')}<span>${RUN.hp}/${MX()}</span></div><div class="bar"><i style="width:${RUN.hp/MX()*100}%"></i></div>${gauge(b.ug)}`;app.firstChild.classList.toggle('low',RUN.hp<=MX()*.3);
   $('ft').innerHTML=`<div class="nm">${D?`<i class="mug">${FACE('20 0 200 200')}</i>`:''}<span>${esc(f.n)}</span>${chip(b.lv>1,'Lv.'+b.lv,'lv')}${chip(b.blk,'เกราะ '+b.blk)}${chip(b.po,'พิษ '+b.po,'po')}${chip(b.vu,'เปราะ '+b.vu,'vu')}${chip(!D&&/^(split|meta)$/.test(trait())&&b.mn|0,'ลูกน้อง '+b.mn,'mn')}<span>${b.hp}/${b.max}</span></div><div class="bar"><i style="width:${b.hp/b.max*100}%"></i></div>${D?gauge(b.e.ug):''}<p>${b.sil?'ความสามารถถูกปิดแล้ว':D?duelMsg():ailT()}</p>`;
   const hit=D?0:hitN(),hs=!D&&b.turn<3&&trait()==='hush';
   $('fi').className='say'+(b.stun?'':hs?'':hitting(i.t)?i.big?' at bg':' at':i.t==='charge'?' cg':'');rageUp();$('fs').classList.toggle('chg',!D&&!b.stun&&i.t==='charge');$('fi').innerHTML=D?esc(duelMsg()):b.stun?'ขยับไม่ได้ 1 เทิร์น':i.t==='broke'?'เสียหลัก<span class="cl"> ใช้ท่าใหญ่ไม่ได้</span>':hs?'ไม่มีอาการ<span class="cx"> เดาไม่ได้ว่าจะทำอะไร</span>':i.t==='atk'?`${i.big?'ท่าใหญ่! ':'จะ'}${!D&&trait()==='arms'&&b.turn%2===0&&b.team.length>1?'ตีตัวหลัง':'โจมตี'} ${hit}`:i.t==='two'?`${i.big?'ท่าใหญ่! ตี':'จะตี'} 2 ตัว ตัวละ ${hit}`:i.t==='area'?`${i.big?'ท่าใหญ่! กวาด':'จะกวาด'}ทุกตัว ${hit}`:i.t==='def'?`จะตั้งเกราะ ${i.n}`:b.cb>0?`<span class="cx">ชาร์จท่าใหญ่ </span><span class="cl">ตอบถูกอีก ${b.cb} ข้อเพื่อขัด</span><span class="cs">ถูกอีก ${b.cb} ข้อ ขัดได้</span>`:'ชาร์จท่าใหญ่';
@@ -714,13 +725,15 @@ function swapR(){swap();fl^=1;for(const [x,y] of [['nm','en'],['hr','eh'],['gu',
 function versus(o){RUN={v:2,n:1,st:0,hp:DHP,duel:1,foes:[{n:o.en,tr:'',d:''}],sn:[],bs:[],used:[],right:0,all:0,miss:[],br:0,ba:0,bm:[],got:[],b:null,pick:null,gu:0,eg:0,...o};S.runs++;save();newFight(1)}
 function names(){
   show(`<div class="page" data-p="names"><div class="in mid"><h1>สู้กับเพื่อน</h1><p>ผลัดกันเล่นบนเครื่องนี้ จบเทิร์นแล้วส่งเครื่องให้เพื่อน</p>
-  <form class="frm" id="nf"><label>คุณ<input id="n1" maxlength="14" autocomplete="off" value="${esc(S.n1||'')}" placeholder="ผู้เล่น 1"></label><label>เพื่อน<input id="n2" maxlength="14" autocomplete="off" value="${esc(S.n2||'')}" placeholder="ผู้เล่น 2"></label>
+  <form class="frm" id="nf"><div class="pfr">${pfb(hero(),'p1','เลือกโปรไฟล์ของคุณ')}<label>คุณ<input id="n1" maxlength="14" autocomplete="off" value="${esc(S.n1||'')}" placeholder="ผู้เล่น 1"></label></div><div class="pfr">${pfb(h2(),'p2','เลือกโปรไฟล์ของเพื่อน')}<label>เพื่อน<input id="n2" maxlength="14" autocomplete="off" value="${esc(S.n2||'')}" placeholder="ผู้เล่น 2"></label></div>
+  <p>แตะรูปเพื่อเลือกโปรไฟล์</p>
   <p>ความคืบหน้าและการ์ดที่สะสมบันทึกเฉพาะข้อที่คุณตอบ</p><div class="act" style="justify-content:center"><button class="btn hot">เริ่มดวล</button><button class="btn" type="button" id="bk">กลับ</button></div></form></div></div>`);
-  on('bk',home);$('nf').onsubmit=e=>{e.preventDefault();S.n1=nick($('n1').value,'');S.n2=nick($('n2').value,'');const h=hero();
-    versus({pv:'l',deck:build(),bd:build(1),nm:S.n1||'ผู้เล่น 1',en:S.n2||'ผู้เล่น 2',hr:h.i,eh:mix(pool('drug').filter(c=>c!==h)).sort((a,b)=>art(b)-art(a))[0].i,eg:1});
+  const kp=()=>{S.n1=nick($('n1').value,'');S.n2=nick($('n2').value,'')},pk=(id,c,k)=>on(id,()=>profile(c(),x=>{kp();S[k]=x.i;save();names()}));pk('p1',hero,'hero');pk('p2',h2,'h2');
+  on('bk',home);$('nf').onsubmit=e=>{e.preventDefault();kp();const h=hero();
+    versus({pv:'l',deck:build(),bd:build(1),nm:S.n1||'ผู้เล่น 1',en:S.n2||'ผู้เล่น 2',hr:h.i,eh:h2().i,eg:1});
     if(rnd(2))swapR();RUN.b.e.nat=1;turn();RUN.hold=1;saveRun();pass()}}
 /* หน้าส่งเครื่อง: กันไม่ให้เห็นมือของอีกฝ่าย */
-function pass(){const b=RUN.b;act=0;show(`<div class="page" data-p="pass"><div class="in mid"><svg viewBox="-3 -3 126 126" width="150" height="150" aria-hidden="true">${pic(CARDS[RUN.hr])}</svg><h1>ตาของ ${esc(RUN.nm)}</h1><p>${b.turn===1?'ได้เริ่มก่อน ส่วนอีกฝ่ายได้ ATP เพิ่ม 1 ในเทิร์นแรก':`ส่งเครื่องให้ ${esc(RUN.nm)}`}<br>${esc(RUN.nm)} เหลือเลือด ${RUN.hp}<br>${esc(RUN.en)} เหลือเลือด ${b.hp}</p><div class="act" style="justify-content:center"><button class="btn hot" id="go">เริ่มเทิร์น</button><button class="btn" id="hm">พักไว้</button></div></div></div>`);
+function pass(){const b=RUN.b;act=0;show(`<div class="page" data-p="pass"><div class="in mid"><span class="fh">${full(CARDS[RUN.hr])}</span><h1>ตาของ ${esc(RUN.nm)}</h1><p>${b.turn===1?'ได้เริ่มก่อน ส่วนอีกฝ่ายได้ ATP เพิ่ม 1 ในเทิร์นแรก':`ส่งเครื่องให้ ${esc(RUN.nm)}`}<br>${esc(RUN.nm)} เหลือเลือด ${RUN.hp}<br>${esc(RUN.en)} เหลือเลือด ${b.hp}</p><div class="act" style="justify-content:center"><button class="btn hot" id="go">เริ่มเทิร์น</button><button class="btn" id="hm">พักไว้</button></div></div></div>`);
   on('go',()=>{RUN.hold=0;saveRun();battle()});on('hm',home);$('go').focus({preventScroll:true})}
 
 /* คนละเครื่อง: ใช้ room ของ claude.ai ทุกอย่างอยู่ใน presence ของแต่ละคน
@@ -790,8 +803,8 @@ function take(d){Object.assign(RUN.b,d.b,{hp:d.fh});RUN.hp=d.hp;swap();fl^=1;[RU
 function pub(ev,t){RUN.s++;RUN.last={id:RUN.id,sd:RUN.sd,s:RUN.s,st:enc(),ev:ev||null,t:t?1:0};announce()}
 /* ห้องรอ */
 function lobby(){inv=null;if(LINK)JOIN?enterRoom(JOIN,false):enterRoom(rm&&rm.host?rm.code:okC(SS.get('card-room'))||code(16),true);const H=LINK&&room.host;const h=()=>hero().i;
-  show(`<div class="page" data-p="lob"><div class="in mid"><h1>สู้กับเพื่อน</h1><p>${H?'ส่งลิงก์นี้ให้เพื่อน เพื่อนกดแล้วเล่นได้เลย ไม่ต้องล็อกอิน':LINK?'ใส่ชื่อแล้วกดเริ่มดวล':'เพื่อนที่เปิดห้องนี้อยู่จะขึ้นด้านล่าง'}</p>${H?`<div class="inv"><div id="qr"></div><div><input id="ln" readonly aria-label="ลิงก์ห้อง" value="${esc(urlOf())}"><div class="act">${navigator.share?'<button class="btn hot" id="sh">ส่งลิงก์</button>':''}<button class="btn ${navigator.share?'':'hot'}" id="cp">คัดลอกลิงก์</button></div><p>เปิดหน้านี้ค้างไว้จนเพื่อนเข้ามา</p></div></div>`:''}<div class="frm"><label>ชื่อที่เพื่อนจะเห็น<input id="n1" maxlength="14" autocomplete="off" value="${esc(S.n1||'')}" placeholder="ตั้งชื่อเล่น"></label></div><div class="lob" id="pl" role="status"></div>${LINK?'':'<p>ถ้าเพื่อนไม่มีบัญชี claude.ai <a href="https://phisanuwatspy.github.io/bio-cards/card-game/" target="_blank" rel="noopener">เล่นแบบส่งลิงก์</a></p>'}<div class="act" style="justify-content:center"><button class="btn" id="bk">กลับ</button>${LINK&&!H?'<button class="btn" id="own">สร้างห้องเอง</button>':''}</div></div></div>`);
-  say({n:S.n1||'เพื่อน',h:h(),lob:1,inv:null});on('bk',()=>{leave();if(LINK){room.close();room=null}home()});
+  show(`<div class="page" data-p="lob"><div class="in mid"><h1>สู้กับเพื่อน</h1><p>${H?'ส่งลิงก์นี้ให้เพื่อน เพื่อนกดแล้วเล่นได้เลย ไม่ต้องล็อกอิน':LINK?'ใส่ชื่อแล้วกดเริ่มดวล':'เพื่อนที่เปิดห้องนี้อยู่จะขึ้นด้านล่าง'}</p>${H?`<div class="inv"><div id="qr"></div><div><input id="ln" readonly aria-label="ลิงก์ห้อง" value="${esc(urlOf())}"><div class="act">${navigator.share?'<button class="btn hot" id="sh">ส่งลิงก์</button>':''}<button class="btn ${navigator.share?'':'hot'}" id="cp">คัดลอกลิงก์</button></div><p>เปิดหน้านี้ค้างไว้จนเพื่อนเข้ามา</p></div></div>`:''}<div class="frm"><div class="pfr">${pfb(hero(),'p1','เลือกโปรไฟล์ของคุณ')}<label>ชื่อที่เพื่อนจะเห็น<input id="n1" maxlength="14" autocomplete="off" value="${esc(S.n1||'')}" placeholder="ตั้งชื่อเล่น"></label></div></div><div class="lob" id="pl" role="status"></div>${LINK?'':'<p>ถ้าเพื่อนไม่มีบัญชี claude.ai <a href="https://phisanuwatspy.github.io/bio-cards/card-game/" target="_blank" rel="noopener">เล่นแบบส่งลิงก์</a></p>'}<div class="act" style="justify-content:center"><button class="btn" id="bk">กลับ</button>${LINK&&!H?'<button class="btn" id="own">สร้างห้องเอง</button>':''}</div></div></div>`);
+  say({n:S.n1||'เพื่อน',h:h(),lob:1,inv:null});on('p1',()=>profile(hero(),x=>{S.hero=x.i;save();say({h:x.i});const e=$('p1');if(e)e.innerHTML=`<i class="mug">${face(x,MUG)}</i>`}));on('bk',()=>{leave();if(LINK){room.close();room=null}home()});
   on('own',()=>{JOIN='';rm=null;try{history.replaceState(null,'',location.pathname)}catch(e){}lobby()});on('sh',()=>navigator.share({title:'ศึกการ์ดเภสัช',text:'มาดวลการ์ดกัน',url:urlOf()}).catch(()=>{}));
   on('cp',async()=>{try{await navigator.clipboard.writeText(urlOf())}catch(e){$('ln').select();document.execCommand('copy')}toast('คัดลอกลิงก์แล้ว')});qr();$('n1').oninput=e=>{S.n1=nick(e.target.value,'');save();say({n:S.n1||'เพื่อน'})};lobL()}
 const leave=()=>{inv=null;say({lob:null,inv:null})};
@@ -880,6 +893,7 @@ function how(nw){const NV=`<dt>Variant</dt><dd>การ์ดทุกเรื
   <dl style="margin-top:14px">${nw?(nw===1?N:'')+NV:`${RUN&&RUN.pv?`<dt>สู้กับเพื่อน</dt><dd>ทั้งสองฝ่ายมีสำรับ ATP และสนาม 3 ตัวเท่ากัน เลือดคนละ ${DHP}<br>คนที่เริ่มทีหลังได้ ATP เพิ่ม 1 ในเทิร์นแรก<br>ต้องตีด่านหน้าของเพื่อนก่อน ส่วนที่เกินจึงทะลุถึงตัวเพื่อน<br>ดาวความชำนาญไม่เพิ่มพลังในโหมดนี้ จะได้สู้กันอย่างเท่าเทียม<br>${RUN.pv==='l'?'จบเทิร์นแล้วส่งเครื่องให้เพื่อน':'ตอนเพื่อนเล่น คุณจะเห็นโจทย์และคำตอบของเพื่อน<br>ถ้าใครหลุด เปิดเกมใหม่แล้วกดดวลต่อได้'}</dd>`:RUN&&RUN.duel?`<dt>ดวลกับบอต</dt><dd>บอตมีสำรับ ATP และสนาม 3 ตัวเหมือนเรา เลือด ${DHP} เท่ากัน เราเริ่มก่อน<br>บอตต้องตอบคำถามเหมือนกัน ตอบผิดการ์ดก็ไม่ออกฤทธิ์<br>ต้องตีด่านหน้าของบอตก่อน ส่วนที่เกินจึงทะลุถึงตัวบอต<br>แตะตัวละครของบอตเพื่อดูความสามารถ</dd>`:""}<dt>ใช้การ์ด</dt><dd>แตะการ์ดหนึ่งครั้งเพื่อดูความสามารถ แตะซ้ำหรือกดปุ่มใช้เพื่อเปิดคำถาม<br>ตอบถูกการ์ดจึงออกฤทธิ์</dd>
   ${N}
   <dt>การ์ดเงินกับการ์ดทอง</dt><dd>ยา ${new Set(Object.values(GI)).size} ตัวมีภาพวาดใหญ่ เริ่มเป็นการ์ดเงิน<br>ใบไหนตอบถูกครบทุกข้อจนได้ 3 ดาว ใบนั้นเปลี่ยนเป็นการ์ดทอง<br>ดูรายชื่อได้ในสมุดการ์ด เลือก “ยาที่มีภาพวาดใหญ่”</dd>
+  <dt>โปรไฟล์</dt><dd>แตะรูปที่หน้าแรกเพื่อเปลี่ยนรูปกับชื่อ รูปนี้จะขึ้นข้างแถบเลือดและตอนใช้ท่าไม้ตาย</dd>
   <dt>เวลา</dt><dd>ข้อละ ${TSEC} วินาที หมดเวลานับว่าตอบผิด</dd>
   <dt>ตัวละคร</dt><dd>ยาและ A&P กรอบสีครีม มีพลังโจมตีและเลือด<br>ยืนในสนามได้ 3 ตัว ตีศัตรูเองทุกจบเทิร์น<br>ตัวที่อยู่ด่านหน้ารับดาเมจแทนเรา ส่วนที่เกินทะลุมาถึงเรา</dd>
   <dt>สนามเต็ม</dt><dd>แตะเลือกเพื่อนในสนาม 1 ตัว แล้วเลือกปุ่ม<br>เสริมทีม: เพื่อนได้พลังโจมตีและเลือดครึ่งหนึ่งของใบนี้ ความสามารถเมื่อลงสนามกับบัฟคู่ยังทำงาน แล้วการ์ดกลับเข้ากอง<br>แทนที่: ใบนี้ลงสนามแทน ตัวเดิมกลับเข้ากอง</dd>
