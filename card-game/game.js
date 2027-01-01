@@ -3,7 +3,7 @@
           a:{n:ชื่อความสามารถ,c:ATP,x:[[จังหวะ,[[ผล,ค่า]]]],k:พลังโจมตี,h:เลือด}} ตัวละครมี k,h ส่วนเวทไม่มี (เขียนที่ src/card-game/ab-*.txt)
    เซฟ: S.ok[การ์ด]="รหัสข้อ.รหัสข้อ" ข้อที่เคยตอบถูก · S.miss[รหัสข้อ]=การ์ด ข้อที่ยังค้าง */
 {
-const REL='1 ม.ค. 07:14'; // วันของรุ่นนี้ stamp.py เขียนให้เอง วันไหนมีหลายรุ่นจะมีเวลาต่อท้าย
+const REL='1 ม.ค. 07:19'; // วันของรุ่นนี้ stamp.py เขียนให้เอง วันไหนมีหลายรุ่นจะมีเวลาต่อท้าย
 const $=i=>document.getElementById(i),app=$('app'),sheet=$('sheet');
 const esc=s=>String(s).replace(/[&<>"']/g,m=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[m]));
 const br=s=>esc(s).replace(/\n/g,'<br>');
@@ -87,7 +87,7 @@ let AC=null,OUT=null,sfT={};const WD=window.WORLD||null;
    จึงขออัตราที่แท็บนี้ยังไม่เคยใช้ทุกครั้ง จะได้ช่องใหม่ และทิ้งช่องเก่าเมื่อกลับมาหลังหายไปเกินหนึ่งนาทีหรือเปิดลำโพงใหม่ */
 const MSF=!!navigator.audioSession&&!navigator.maxTouchPoints,srate=()=>{let n;try{n=+sessionStorage.cgr||0;sessionStorage.cgr=(n+1)%400}catch(e){n=rnd(400)}return{sampleRate:48000-n}};
 let HT=0,RNW=0;
-function renew(){const c=AC;RNW=0;if(!c||!MSF)return;ambOff();AC=OUT=NZ=MB=RV=null;setTimeout(()=>{try{c.close().catch(()=>{})}catch(e){}},500)}
+function renew(){const c=AC;RNW=0;if(!c||!MSF)return;ambOff();AC=OUT=NZ=MB=RV=VN=null;setTimeout(()=>{try{c.close().catch(()=>{})}catch(e){}},500)}
 /* playback: iPhone ที่เปิดสวิตช์เงียบอยู่ก็ยังได้ยิน (Safari 16.4 ขึ้นไป) */
 function audio(){if(!S.snd)return null;try{if(navigator.audioSession&&navigator.audioSession.type!=='playback')navigator.audioSession.type='playback'}catch(e){}try{if(!AC){const K=window.AudioContext||window.webkitAudioContext;if(!K)return null;AC=MSF?new K(srate()):new K();OUT=bus(AC)}if(AC.state!=='running'&&AC.state!=='closed'){const r=AC.resume();if(r&&r.catch)r.catch(()=>{})}}catch(e){return null}return AC}
 const bus=c=>{const g=c.createGain(),k=c.createDynamicsCompressor();g.gain.value=.42;g.connect(k);k.connect(c.destination);return g};
@@ -112,8 +112,8 @@ const AT={flow:['lowpass',420,.8,.5,.9,.55,''],air:['bandpass',900,.7,.8,.24,.92
   /* EP เสียงระนาดไม้ของแต่ละที่: เสียงแทรกสูงกี่เท่า ดังแค่ไหน โน้ตยาวกี่วินาที คีย์ขยับกี่ครึ่งเสียง */
   EP={flow:[4,.2,.7,0],air:[3,.14,.95,2],gut:[2,.3,.5,-5],nrv:[5.4,.16,.6,2],calm:[3,.18,1.1,-5],fire:[2,.34,.6,0],wet:[4,.14,.85,-2],room:[4,.24,.6,-5],menu:[4,.2,.75,0]},
   AK={bp:'flow',sugar:'flow',sepsis:'flow',hf:'flow',pale:'flow',lung:'air',skin:'air',acid:'gut',fit:'nrv',mood:'calm',pain:'fire',stone:'wet',cancer:'wet',eye:'wet',germ:'wet'},
-  /* คอร์ด: เสียงเบส แล้วโน้ตสี่ตัวของอูคูเลเล (เลขโน้ต MIDI) · run ศึกทั่วไป boss ด่านบอส menu หน้าอื่น ๆ 24 ห้อง */
-  ACH=(()=>{const C=[48,60,64,67,72],A=[45,60,64,69,72],F=[41,60,65,69,72],G=[43,59,62,67,71],E=[40,59,64,67,71],a=[C,A,F,G,C,A,G,C];return{run:[C,A,F,G],boss:[A,F,C,G],menu:[...a,...a,F,G,E,A,F,G,C,G]}})(),
+  /* คอร์ดแจ๊สนุ่มแบบ lofi: เสียงเบส แล้วโน้ตสี่ตัวของเปียโนไฟฟ้า (เลขโน้ต MIDI) ไม่มีโน้ตไหนชนทำนองครึ่งเสียง · run ศึกทั่วไป boss ด่านบอส menu หน้าอื่น ๆ 24 ห้อง */
+  ACH=(()=>{const C=[48,55,57,62,64],A=[45,55,60,64,67],F=[41,57,60,62,67],G=[43,53,57,59,62],E=[40,55,59,62,64],a=[C,A,F,G,C,A,G,C];return{run:[C,A,F,G],boss:[A,F,C,G],menu:[...a,...a,F,G,E,A,F,G,C,G]}})(),
   /* ทำนอง ห้องละ 8 ครึ่งจังหวะ 0 คือปล่อยให้โน้ตก่อนหน้าก้องต่อ · MEL หน้าแรก ระนาด 16 ห้อง แล้วผิวปาก 8 ห้อง · MEB ในศึก 16 ห้องแล้วพัก 8 ใช้ได้ทั้งคอร์ด run และ boss */
   MEL=[79,0,76,0,72,74,76,0, 79,0,76,0,72,0,69,0, 81,0,77,0,74,76,77,0, 79,0,74,0,0,74,76,77, 79,0,76,0,72,74,76,0, 79,0,81,0,84,0,81,0, 79,0,77,0,74,0,71,0, 72,0,0,67,72,0,0,0,
     79,0,76,76,72,74,76,0, 79,0,76,0,72,0,69,0, 81,0,77,0,74,76,77,81, 83,0,79,0,0,74,76,77, 79,0,76,0,72,74,76,0, 79,0,81,0,84,0,88,0, 86,0,83,0,79,0,83,0, 84,0,0,79,84,0,0,0,
@@ -121,13 +121,13 @@ const AT={flow:['lowpass',420,.8,.5,.9,.55,''],air:['bandpass',900,.7,.8,.24,.92
   MEB=[76,0,76,79,0,76,72,0, 81,0,81,84,0,81,76,0, 84,0,81,84,0,81,72,0, 79,0,74,0,79,81,83,0, 76,0,76,79,0,76,72,0, 81,0,81,84,0,88,84,0, 84,0,81,0,84,0,81,0, 83,0,79,0,74,0,0,0,
     0,0,72,0,76,0,79,0, 76,0,0,0,0,0,0,0, 0,0,72,0,76,0,81,0, 79,0,0,0,74,0,0,0, 0,0,72,0,76,0,79,0, 84,0,0,81,0,0,76,0, 84,0,0,81,0,0,84,0, 83,0,79,0,86,0,0,0],
   ARP=[[1,0,3,2,0,4,3,0],[1,3,0,2,4,0,3,2],[2,0,1,3,0,2,4,0],[1,2,3,4,0,3,2,0]],hz=m=>440*2**((m-69)/12);
-let AB=null,NZ=null,MB=null,RV=null;
+let AB=null,NZ=null,MB=null,RV=null,VN=null;
 /* เพลงที่เข้ากับหน้าที่เปิดอยู่ หน้ารับการ์ดกับหน้าส่งเครื่องเล่นเพลงของศึกต่อ */
 function mus(){const p=app.firstChild&&app.firstChild.dataset?app.firstChild.dataset.p:'',in_=p==='bat'||p==='pass'||p==='rw';if(in_&&p!=='bat'&&AB&&AB.k!=='menu')return;ambOn(in_&&RUN?wkey()||'night':'menu')}
 /* รูปลำโพง: มีคลื่น = มีเสียงอยู่ กากบาท = เงียบ ใช้ทั้งหน้าแรกและในศึก */
 const spk=(e,on)=>{e.innerHTML=`<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 9v6h4l6 5V4L7 9z" fill="currentColor"/>${on?'<path d="M16 8.5c1.8 2 1.8 5 0 7M18.5 6c3.3 3.5 3.3 8.5 0 12"':'<path d="M16.5 9.5l5 5M21.5 9.5l-5 5"'} fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>`;e.setAttribute('aria-label',on?'ปิดเสียง':'เปิดเสียง')},
   vol=()=>{const e=$('vol');if(e)spk(e,S.snd&&AB)};
-function ambOff(){const a=AB;AB=null;vol();if(!a)return;clearInterval(a.iv);try{a.o.gain.cancelScheduledValues(a.c.currentTime);a.o.gain.setTargetAtTime(0,a.c.currentTime,.25)}catch(e){}setTimeout(()=>{try{a.s.stop();a.l.stop();a.o.disconnect()}catch(e){}},1500)}
+function ambOff(){const a=AB;AB=null;vol();if(!a)return;clearInterval(a.iv);try{a.o.gain.cancelScheduledValues(a.c.currentTime);a.o.gain.setTargetAtTime(0,a.c.currentTime,.25)}catch(e){}setTimeout(()=>{try{a.s.stop();a.l.stop();a.x.forEach(n=>n.stop());a.o.disconnect()}catch(e){}},1500)}
 function ambOn(k){if(AB&&AB.k===k)return;ambOff();const c=audio();if(!c)return;try{
   /* เสียงซ่าทุ้มยาว 4 วินาที วนต่อกันได้ไม่สะดุด: ท้ายที่เกินมาค่อย ๆ กลืนเข้ากับต้น */
   if(!NZ){const r=c.sampleRate,n=r*4,m=r>>2,b=c.createBuffer(1,n,r),x=b.getChannelData(0),y=new Float32Array(n+m);let v=0;for(let i=0;i<n+m;i++){v=(v+.04*(Math.random()*2-1))/1.02;y[i]=v*6}for(let i=0;i<n;i++)x[i]=i<m?y[i]*i/m+y[n+i]*(1-i/m):y[i];NZ=b}
@@ -135,32 +135,37 @@ function ambOn(k){if(AB&&AB.k===k)return;ambOff();const c=audio();if(!c)return;t
   /* เพลงมีตัวคุมยอดเสียงของตัวเอง แยกจาก SFX เสียงตีจึงยังหนักเท่าเดิม */
   if(!MB){MB=c.createDynamicsCompressor();for(const [n,v] of [['threshold',-12],['knee',10],['ratio',8],['attack',.004],['release',.16]])MB[n].value=v;MB.connect(c.destination);
     /* เสียงก้องของห้อง 2.4 วินาที สร้างจากเสียงซ่าที่ค่อย ๆ หายและค่อย ๆ ทุ้ม */
-    const r=c.sampleRate,n=Math.ceil(r*2.4),b=c.createBuffer(2,n,r),w=c.createGain();for(let h=0;h<2;h++){const x=b.getChannelData(h);let v=0;for(let i=0;i<n;i++){const u=i/n;v+=(Math.random()*2-1-v)*(.5-.38*u);x[i]=v*(1-u)**3}}RV=c.createConvolver();RV.buffer=b;w.gain.value=.2;RV.connect(w);w.connect(MB)}
-  o.gain.value=0;o.connect(MB);o.connect(RV);s.buffer=NZ;s.loop=true;f.type=ty;f.frequency.value=fc;f.Q.value=q;g.gain.value=v*(1-dp/2);l.frequency.value=rt;lg.gain.value=v*dp/2;l.connect(lg);lg.connect(g.gain);s.connect(f);f.connect(g);g.connect(bd);bd.gain.value=mn?0:.12;bd.connect(o);s.start();l.start();lp.type='lowpass';lp.frequency.value=4200;lp.connect(o);
-  const kt=kit(c,o),me=AB={c,o,s,l,kt,k,nt:0,st:0,ar:rnd(4),ch:null,tr:0,iv:0};
+    const r=c.sampleRate,n=Math.ceil(r*2.4),b=c.createBuffer(2,n,r),w=c.createGain();for(let h=0;h<2;h++){const x=b.getChannelData(h);let v=0;for(let i=0;i<n;i++){const u=i/n;v+=(Math.random()*2-1-v)*(.5-.38*u);x[i]=v*(1-u)**3}}RV=c.createConvolver();RV.buffer=b;w.gain.value=.26;RV.connect(w);w.connect(MB)}
+  o.gain.value=0;o.connect(MB);o.connect(RV);s.buffer=NZ;s.loop=true;f.type=ty;f.frequency.value=fc;f.Q.value=q;g.gain.value=v*(1-dp/2);l.frequency.value=rt;lg.gain.value=v*dp/2;l.connect(lg);lg.connect(g.gain);s.connect(f);f.connect(g);g.connect(bd);bd.gain.value=mn?0:.12;bd.connect(o);s.start();l.start();lp.type='lowpass';lp.frequency.value=2800;lp.connect(o);
+  /* ความเป็น lofi: เสียงแผ่นเสียงเปาะแปะ ระดับเสียงแกว่งเบา ๆ เหมือนเทป กลองทุ้ม และคอร์ดยุบลงนิดทุกครั้งที่กลองใหญ่ลง */
+  if(!VN){const r=c.sampleRate,n=Math.ceil(r*7.3),b=c.createBuffer(1,n,r),x=b.getChannelData(0);for(let i=0;i<n;i++)x[i]=(Math.random()*2-1)*.012;for(let p=0;p<64;p++){const a=rnd(n-400),v=.12+Math.random()**4*.88,w=12+rnd(70);for(let i=0;i<w*4;i++)x[a+i]+=(Math.random()*2-1)*v*Math.exp(-i/w)}VN=b}
+  const vn=c.createBufferSource(),vg=c.createGain(),ww=c.createOscillator(),wob=c.createGain(),dk=c.createGain(),dr=c.createBiquadFilter(),hh=c.createBiquadFilter();vn.buffer=VN;vn.loop=true;vg.gain.value=.09;vn.connect(vg);vg.connect(o);vn.start();ww.frequency.value=.55;wob.gain.value=7;ww.connect(wob);ww.start();dk.connect(lp);dr.type='lowpass';dr.frequency.value=3600;dr.connect(o);hh.type='highpass';hh.frequency.value=4200;hh.connect(o);
+  const kd=kit(c,dr),kh=kit(c,hh),kt=kit(c,o),me=AB={x:[vn,ww],c,o,s,l,kt,k,nt:0,st:0,ar:rnd(4),ch:null,tr:0,iv:0};
   /* คอร์ดยาวลอยอยู่ข้างหลัง ค่อย ๆ ดังแล้วค่อย ๆ หาย ซ้อนกับห้องถัดไป */
-  const pad=(ch,t,d)=>{for(let i=1;i<5;i++)for(const u of [-6,6]){const w=c.createOscillator(),e=c.createGain();w.type='triangle';w.frequency.value=hz(ch[i]+me.tr-12);w.detune.value=u;e.gain.setValueAtTime(0,t);e.gain.linearRampToValueAtTime(.006,t+d*.4);e.gain.linearRampToValueAtTime(0,t+d*1.25);w.connect(e);e.connect(lp);w.start(t);w.stop(t+d*1.25+.05)}};
+  const pad=(ch,t,d)=>{for(let i=1;i<5;i++)for(const u of [-6,6]){const w=c.createOscillator(),e=c.createGain();w.type='triangle';w.frequency.value=hz(ch[i]+me.tr);w.detune.value=u;wob.connect(w.detune);e.gain.setValueAtTime(0,t);e.gain.linearRampToValueAtTime(.005,t+d*.4);e.gain.linearRampToValueAtTime(0,t+d*1.25);w.connect(e);e.connect(lp);w.start(t);w.stop(t+d*1.25+.05)}};
   /* ดีดหนึ่งเสียง: ขึ้นเร็วแล้วจางเร็ว เวลาและน้ำหนักเหลื่อมกันนิดเดียวเหมือนคนเล่น */
-  const pl=(f,t,v,l,w)=>{const x=c.createOscillator(),e=c.createGain();x.type=w;x.frequency.value=f;e.gain.setValueAtTime(0,t);e.gain.linearRampToValueAtTime(v,t+.006);e.gain.setTargetAtTime(0,t+.006,l/3.2);x.connect(e);e.connect(lp);x.start(t);x.stop(t+l*1.9)},
-    key=(m,t,v,l)=>{t+=Math.random()*.008;v*=.9+Math.random()*.2;const f=hz(m+me.tr);pl(f,t,v,l,'triangle');pl(f*ep[0],t,v*ep[1],l*.3,'sine')},
-    bas=(m,t,v)=>{m+=me.tr;while(m<40)m+=12;pl(hz(m),t,v,.34,'triangle')},
-    /* อูคูเลเล: ดีดลงไล่จากสายล่าง ดีดขึ้นเบากว่าและไล่จากสายบน */
-    uke=(ch,t,v,up)=>(up?[4,3,2]:[1,2,3,4]).forEach((j,x)=>pl(hz(ch[j]+me.tr),t+x*.011,v,.24,'triangle')),
+  const pl=(f,t,v,l,w,to=lp)=>{const x=c.createOscillator(),e=c.createGain();x.type=w;x.frequency.value=f;wob.connect(x.detune);e.gain.setValueAtTime(0,t);e.gain.linearRampToValueAtTime(v,t+.007);e.gain.setTargetAtTime(0,t+.007,l/3.2);x.connect(e);e.connect(to);x.start(t);x.stop(t+l*1.9)},
+    key=(m,t,v,l)=>{t+=.008+Math.random()*.016;v*=.86+Math.random()*.24;const f=hz(m+me.tr);pl(f,t,v,l,'triangle');pl(f*ep[0],t,v*ep[1],l*.3,'sine')},
+    bas=(m,t,v,l)=>{m+=me.tr;while(m<40)m+=12;pl(hz(m),t,v,l,'triangle')},
+    /* เปียโนไฟฟ้า: ตัวเสียงกลม มีเสียงแก้วใสแวบเดียวตอนกด */
+    rho=(ch,t,v,l)=>{for(let j=1;j<5;j++){const f=hz(ch[j]+me.tr),a=t+j*.011+Math.random()*.006;pl(f,a,v,l,'sine',dk);pl(f*2,a,v*.26,l*.55,'sine',dk);pl(f*7,a,v*.05,.14,'sine',dk)}},
+    kick=(t,T,v)=>{kd.ton(112,T,.17,'sine',v,44);dk.gain.setTargetAtTime(.6,t,.012);dk.gain.setTargetAtTime(1,t+.1,.1)},
     /* ผิวปาก: เสียงยาวเท่าช่องว่างก่อนโน้ตถัดไป สั่นเบา ๆ */
-    wsl=(m,t,v,l)=>{const x=c.createOscillator(),e=c.createGain(),y=c.createOscillator(),z=c.createGain();x.frequency.setValueAtTime(hz(m+me.tr)*.97,t);x.frequency.exponentialRampToValueAtTime(hz(m+me.tr),t+.05);y.frequency.value=5.6;z.gain.value=hz(m)*.006;y.connect(z);z.connect(x.frequency);e.gain.setValueAtTime(0,t);e.gain.linearRampToValueAtTime(v,t+.035);e.gain.setValueAtTime(v,t+l*.75);e.gain.linearRampToValueAtTime(0,t+l);x.connect(e);e.connect(lp);x.start(t);y.start(t);x.stop(t+l+.02);y.stop(t+l+.02)};
-  /* ทีละครึ่งจังหวะ: เบสเด้ง อูคูเลเลจังหวะยก ปรบมือ ลูกแซ็ก แล้วทำนองระนาด · ตอนตอบคำถามเหลือเบสกับอูคูเลเลเบา ๆ จะได้คิดออก · ศัตรูใกล้แพ้ เพลงขยับคีย์สูงขึ้น */
-  const play_=(n,t0,d)=>{const b=!mn&&RUN&&RUN.b,i=n%8,br=n>>3,t=t0+(i%2?d*.2:0),T=t-c.currentTime,qs=!sheet.hidden&&!mn,fo=b&&!RUN.duel&&b.hp>0,cg=fo&&b.int&&b.int.t==='charge',bs=fo&&RUN.foes[RUN.st].s;
+    wsl=(m,t,v,l)=>{const x=c.createOscillator(),e=c.createGain(),y=c.createOscillator(),z=c.createGain();x.frequency.setValueAtTime(hz(m+me.tr)*.97,t);x.frequency.exponentialRampToValueAtTime(hz(m+me.tr),t+.05);y.frequency.value=5.6;z.gain.value=hz(m)*.006;y.connect(z);z.connect(x.frequency);wob.connect(x.detune);e.gain.setValueAtTime(0,t);e.gain.linearRampToValueAtTime(v,t+.035);e.gain.setValueAtTime(v,t+l*.75);e.gain.linearRampToValueAtTime(0,t+l);x.connect(e);e.connect(lp);x.start(t);y.start(t);x.stop(t+l+.02);y.stop(t+l+.02)};
+  /* ทีละครึ่งจังหวะ แบบสวิง: เปียโนไฟฟ้า เบส กลองบูมแบปเบา ๆ แล้วทำนองระนาด · ตอนตอบคำถามเหลือคอร์ด เบส กับเคาะเบา ๆ จะได้คิดออก · ศัตรูใกล้แพ้ เพลงขยับคีย์สูงขึ้น */
+  const play_=(n,t0,d)=>{const b=!mn&&RUN&&RUN.b,i=n%8,br=n>>3,t=t0+(i%2?d*.28:0),T=t-c.currentTime,qs=!sheet.hidden&&!mn,fo=b&&!RUN.duel&&b.hp>0,cg=fo&&b.int&&b.int.t==='charge',bs=fo&&RUN.foes[RUN.st].s;
     if(!i||!me.ch){const set=mn?ACH.menu:bs?ACH.boss:ACH.run;me.ch=set[br%set.length];me.tr=ep[3]+(b&&b.hp<=b.max*.45?2:0);pad(me.ch,t,d*8);if(!(br%4))me.ar=rnd(4)}
-    const ch=me.ch,R=ch[0],q=qs?.95:1;
-    if(!i)bas(R,t,.15*q);else if(i===4)bas(R>44?R-5:R+7,t,.13*q);else if(!qs&&(i===7||(bs&&i%2)))bas(R,t,.08);
-    if(i%4===2)uke(ch,t,.03*q);else if(!qs&&(i===3||i===7))uke(ch,t,.016,1);
-    if(qs)return;
-    if(!(i%4)||(cg&&!(i%2))||(bs&&i===3))kt.ton(125,T,.12,'sine',.1,50);if(i%4===2)kt.nz(T,.08,.055,3000);else if(i%2)kt.nz(T,.035,.02,7500);if(br%8===7&&i>4)kt.nz(T,.06,.05,2200);
-    if(cg)key(R+12+i,t,.05,.3);
+    const ch=me.ch,R=ch[0],od=br%2;
+    if(!i){rho(ch,t,.042,d*5);bas(R,t,.13,d*2.6)}
+    if(qs){if(i%4===2)kd.nz(T,.05,.03,1800);return}
+    if(i===3){rho(ch,t,.03,d*2);bas(R,t,.1,d*1.4)}else if(i===5)bas(R>44?R-5:R+7,t,.11,d*1.6);else if(od&&i===7)bas(R+12,t,.06,d*.8);if(od&&i===6)rho(ch,t,.02,d*1.5);
+    if(!i||i===5||(od&&i===3)||(bs&&i===7)||(cg&&!(i%2)))kick(t,T,i?.15:.2);
+    if(i%4===2){kd.nz(T+.012,.14,.1,2600);kd.ton(195,T+.012,.07,'triangle',.05,150)}kh.nz(T,i%2?.05:.03,(i%2?.038:.025)*(.7+Math.random()*.5),12000);if(br%8===7&&i>5)kd.nz(T+d*.5,.07,.05,2200);
+    if(cg)key(R+12+i,t,.045,.3);
     const x=br%24,k2=n%192,L=mn?MEL:MEB,m=L[k2]||0,a=ARP[me.ar][i];
-    if(m&&mn&&x>15){let g=1;while(g<8&&!L[(k2+g)%192])g++;wsl(m,t,.055,d*g*.92)}else if(m){key(m,t,.1,ep[2]);if(x>7&&x<16)key(m+12,t,.02,.4)}
-    if(a&&(mn?x>15:x>15||(x>7&&!m)))key(ch[a],t,.04,ep[2]*.7)};
-  me.iv=setInterval(()=>{if(AB!==me||c.state!=='running')return;const t=c.currentTime,b=RUN&&RUN.b,bs=!mn&&b&&!RUN.duel&&RUN.foes[RUN.st]&&RUN.foes[RUN.st].s,d=30/(mn?116:!AK[k]?118:bs?134:122);o.gain.setTargetAtTime(document.hidden?0:mn?.62:sheet.hidden?.52:.42,t,.25);if(document.hidden){me.nt=0;return}
+    if(m&&mn&&x>15){let g=1;while(g<8&&!L[(k2+g)%192])g++;wsl(m,t+.015,.048,d*g*.92)}else if(m){key(m,t,.095,ep[2]*1.3);if(x>7&&x<16)key(m+12,t,.014,.4)}
+    if(a&&!mn&&x>15)key(ch[a]+12,t,.035,ep[2])};
+  me.iv=setInterval(()=>{if(AB!==me||c.state!=='running')return;const t=c.currentTime,b=RUN&&RUN.b,bs=!mn&&b&&!RUN.duel&&RUN.foes[RUN.st]&&RUN.foes[RUN.st].s,d=30/(mn?88:!AK[k]?90:bs?104:96);o.gain.setTargetAtTime(document.hidden?0:mn?.54:sheet.hidden?.46:.37,t,.25);if(document.hidden){me.nt=0;return}
     if(me.nt<t){me.nt=t+.06}while(me.nt<t+.55){play_(me.st++,me.nt,d);me.nt+=d}
     if(!ex||mn||Math.random()>.05)return;if(ex==='drop')kt.ton(700+rnd(900),0,.32,'sine',.035,420);else if(ex==='bub')for(let i=0;i<3;i++)kt.ton(180+rnd(160),i*.09,.11,'sine',.07,380+rnd(200));else if(ex==='zap')for(let i=0;i<4;i++)kt.nz(i*.045,.03,.03,5000);else kt.nz(0,.05,.05,2400)},180);vol()}catch(e){AB=null}}
 /* เสียงหัวใจเต้นตามจังหวะเดียวกับฉาก ดังขึ้นตอนบอส ตอนศัตรูชาร์จ และตอนเลือดเราเหลือน้อย */
