@@ -345,8 +345,12 @@ button.card{transition:transform .18s}
 @media(max-width:560px) and (min-height:481px) and (max-height:620px){.field:not(.duel) #foe{display:grid;grid-template:"art tag" auto/126px minmax(0,1fr);gap:0 8px;align-content:end;align-items:end}.field:not(.duel) #foe .spr{grid-area:art;height:auto;min-height:118px;margin:-60px -6px 0 -8px}.field:not(.duel) #foe .tag{grid-area:tag;padding:5px 9px 7px}.field:not(.duel) #foe .tag .nm{font-size:13.5px}.field:not(.duel) #foe .tag .sh{font-size:12px;padding:0 5px}.field:not(.duel) #foe .bar{height:12px;margin-top:3px}.field:not(.duel) #foe .say{position:absolute;z-index:3;left:-6px;bottom:-3px;width:max-content;max-width:138px;margin:0;text-wrap:balance}.field:not(.duel) #foe .say::after{display:none}.say .cx,.say .cl{display:none}.say .cs{display:inline}.field:not(.duel) #foe .say.bg{font-size:13.5px}}
 /* มือถือแนวนอน: บอสชิดขวา ป้ายท่าวางบนแถบเลือด */
 @media(max-height:480px){.field:not(.duel) #foe{display:grid;grid-template:"say art" minmax(0,1fr) "tag art" auto/minmax(0,1fr) 128px;gap:5px 4px}.field:not(.duel) #foe .spr{grid-area:art;height:100%;margin:0}.field:not(.duel) #foe .bob{inset:34px 0 -4px}.field:not(.duel) #foe .say{grid-area:say;position:relative;inset:auto!important;align-self:end;justify-self:end;z-index:3}.field:not(.duel) #foe .tag{grid-area:tag}.say .cl{display:none}.say .cs{display:inline}}
-/* แท็บเล็ตแนวตั้ง: ร่างโกรธกว้างกว่าช่อง ขยับเข้ามาไม่ให้ตกขอบขวา */
-@media(min-width:761px) and (max-width:1000px) and (min-height:761px){.spr.rg #fs{translate:-9% 0}}
+/* ร่างโกรธเป็นภาพกว้าง จอที่ช่องบอสแคบย่อลงให้เห็นครบทั้งตัว */
+.spr.rg #fs{transform-origin:50% 100%}
+@media(min-width:761px) and (min-height:481px){.spr.rg #fs{scale:.92}}
+@media(min-width:761px) and (max-width:1000px) and (min-height:761px){.spr.rg #fs{scale:.86;translate:-9% 0}}
+@media(max-width:560px) and (min-height:481px) and (max-height:620px){.spr.rg #fs{scale:.88;translate:8px 0}}
+@media(max-height:480px){.spr.rg #fs{scale:.84}}
 
 /* ---------- เอฟเฟกต์การต่อสู้ ---------- ผืนวาดอยู่เหนือตัวละคร ใต้ตัวเลขและข้อความ */
 .vfx{position:absolute;inset:0;width:100%;height:100%;z-index:4;pointer-events:none}
