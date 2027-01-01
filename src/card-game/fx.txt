@@ -1,0 +1,821 @@
+# เอฟเฟกต์เฉพาะใบ อ่านโดย fx.py   ชื่อการ์ด (ขึ้นต้น)|ท่า ของที่เคลื่อนไหว ของที่เป้าหมาย     ลำดับเดียวกับ ab-*.txt
+# ท่า: rain ตกลงมา jet พุ่งใส่ orb โคจรแล้วรัด burst ระเบิดออก rise ลอยขึ้น wave คลื่นวิ่งไป chain ต่อเป็นสาย grow งอกล้อมรอบ suck ดูดออก slam ชิ้นยักษ์กระแทก
+#  seal กากบาททับ cut ผ่ากลาง twin คู่กระจก beat เต้นเป็นจังหวะ gate ช่องเปิดให้ผ่าน shut ช่องปิดกั้น key เสียบเข้าตัวรับ block อุดตัวรับ swap สลับที่ loop วนเป็นวงจร
+#  helix เกลียว DNA fog หมอก scan ลำแสงกวาด flame ไฟลุก wall เรียงเป็นกำแพง clump ดึงมารวมกัน
+# ของ: ชื่อภาพใน OBJ (world.js) หรือ =ข้อความ เป็นเหรียญมีตัวหนังสือ   ต่อท้าย #สี เปลี่ยนสีได้ (r o y g l t s b p k w n a)
+@d01
+Para|rain snow brain
+Ibup|seal pill =COX
+Keto|suck bolt =COX
+Napr|orb clock =COX
+Dicl|seal pill#o =COX-2
+Indo|shut blood vessel
+Piro|orb clock#p joint
+Melo|key pill#y =COX-2
+Cele|gate =SO₂ =COX-2
+Etor|key key#s =COX-2
+Tram|twin =μ brain
+Morp|key =μ brain
+Pred|seal =GR =NF-κB
+Colc|shut wbc joint
+Allo|seal stone#y =XO
+Febu|block pill#b =XO
+Meth|burst =Ado joint
+Hydr|rise =OH⁻ ves
+Sulf|cut =N=N gut
+Lefl|suck =UMP dna
+@d02
+Amox|burst brick bact
+Peni|slam =PBP cocci
+Amox|grow shield bact
+Clox|orb shield#b cocci
+Ceft|jet needle brain
+Cefe|gate pill#t bact
+Ceph|rain brick skin
+Mero|scan bact shield#r
+Azit|clump =50S lung
+Clar|block =50S ribo
+Cipr|helix =gyrase bact
+Levo|helix bolt#s lung
+Metr|cut dna bact
+Doxy|block =tRNA ribo
+Gent|jet =30S ribo
+Clin|shut =toxin ribo
+TMP|seal =SMX =folate
+Fluc|suck =ergo fungus
+Osel|clump virus lock
+Ison|key =KatG bact
+@d03
+Fluo|orb =5-HT clock
+Sert|rain =5-HT smile
+Paro|shut =5-HT =SERT
+Esci|twin =S =5-HT
+Fluv|key =σ₁ brain
+Bupr|flame =DA brain
+Mirt|rain moon bread
+Olan|block =5-HT =D₂
+Arip|clump =DA scale
+Halo|block lock =D₂
+Risp|orb =5-HT₂ =D₂
+Quet|burst moon =D₂
+Lith|loop =Li⁺ scale
+Valp|rain =GABA neuron
+Lora|gate =Cl⁻ =GABA
+Alpr|gate =Cl⁻ smile
+Venl|grow =NE =5-HT
+Dulo|shut bolt spine
+Amit|twin =NE =5-HT
+Nalt|block glass =μ
+@d04
+Metf|shut glu liver
+Empa|suck glu kidney
+Cana|suck glu gut
+Dapa|suck glu heart
+Sita|seal =GLP-1 =DPP-4
+Vild|orb clock =DPP-4
+Piog|key =PPAR-γ fat
+Levo|flame =T₄ thy
+Meth|seal =I =TPO
+Carb|swap pill =MMI
+Regu|key =insulin =GLUT4
+Glar|clump =insulin skin
+Aspa|jet =insulin bolt
+Alen|grow shield#w bone
+Teri|beat bone =PTH
+Cina|key =Ca²⁺ =CaSR
+Octr|shut =GH =SST
+Cabe|key =D₂ milk
+Glic|burst =insulin panc
+Glim|shut =K⁺ panc
+@d05
+Salb|gate air lung
+Terb|gate air womb
+Salm|grow zig =β₂
+Form|jet air =β₂
+Ipra|block =ACh lung
+Tiot|orb =M₃ lung
+Bude|fog =GR lung
+Flut|fog clock lung
+Becl|cut =ester lung
+Pred|rain snow lung
+Meth|jet needle lung
+Bude|twin air lung
+Mont|block =LTD₄ moon
+Zafi|block =LTD₄ air
+Theo|seal clock =PDE
+Code|swap pill =morphine
+Dext|shut air brain
+Ambr|grow bub lung
+Carb|suck mucus lung
+Epin|slam needle heart
+@d06
+Aspi|seal plt =COX-1
+Ator|seal oil =HMGR
+Furo|suck drop kidney
+Hydr|suck =Na⁺ kidney
+Chlo|suck =Na⁺ clock
+Spir|swap =K⁺ drop
+Enal|seal =Ang-II =ACE
+Lisi|shut =Ang-II =ACE
+Rami|shut =Ang-II vessel
+Losa|block =Ang-II =AT₁
+Vals|block key#o =AT₁
+Telm|orb clock =AT₁
+Aten|seal =β₁ heart
+Meto|wave ecg heart
+Biso|block =NE =β₁
+Carv|twin =β heart
+Amlo|shut =Ca²⁺ vessel
+Nife|beat vessel =Ca²⁺
+Dilt|shut =Ca²⁺ heart
+Vera|shut bolt heart
+@d07
+Omep|seal =H⁺ stomach
+Esom|twin =S stomach
+Pant|shut =H⁺ stomach
+Rabe|seal bolt =H⁺
+Famo|block =histamine =H₂
+Alum|clump =Al³⁺ acid
+Magn|swap =OH⁻ acid
+Sucr|slam patch stomach
+Miso|grow =PGE₁ stomach
+Meto|jet apple stomach
+Domp|block =DA stomach
+Eryt|wave =motilin gut
+Onda|block =5-HT brain
+Lope|shut drop gut
+Race|orb =ENK gut
+Bisa|wave bolt gut
+Senn|cut leaf gut
+Lact|clump =NH₃ gut
+Macr|orb drop sponge
+Mesa|grow patch gut
+@d08
+Ethi|orb =EE liver
+Levo|shut sperm womb
+Nore|suck blood#k womb
+Medr|jet needle womb
+Dros|suck drop =P₄
+Comb|loop =EE =P₄
+Levo|shut egg clock
+Ulip|orb clock egg
+Clom|block =E₂ brain
+Letr|seal =E₂ =CYP19
+hCG|burst egg =hCG
+Foll|grow egg =FSH
+Test|beat muscle =T
+Fina|seal =DHT =5α-R
+Duta|twin =5α-R =DHT
+Desm|gate drop =AQP2
+Oxyt|beat womb =OXT
+Ergo|beat womb bolt
+Carb|burst =PGF₂α womb
+Brom|shut milk =D₂
+@d09
+Hydr|rise =cortisol adren
+Pred|seal =GR flame
+Pred|swap =C=O =OH
+Meth|seal snow flame
+Dexa|slam =GR flame
+Beta|rise bub lung
+Defl|rain snow muscle
+Hydr|fog snow skin
+Beta|jet tube skin
+Clob|slam tube skin
+Tria|jet needle joint
+Flud|gate =Na⁺ kidney
+Spir|block =Aldo kidney
+Bude|fog =GR gut
+Flut|key =GR nose
+Becl|swap =BDP =17-BMP
+Cicl|shut pill tongue
+Mome|orb sun nose
+Mife|block =cortisol =GR
+Mito|flame adren
+@d10
+Done|seal =ACh =AChE
+Mema|shut =Ca²⁺ =NMDA
+Levo|gate =L-DOPA brain
+Pram|key =D₂ brain
+Sele|seal =DA =MAO-B
+Enta|seal =L-DOPA =COMT
+Suma|clump =5-HT₁ vessel
+Prop|block =NE hand
+Amit|rain =NE neuron
+Gaba|shut =Ca²⁺ =α₂δ
+Preg|block bolt =α₂δ
+Dulo|grow =NE spine
+Carb|shut =Na⁺ neuron
+Oxca|shut =Na⁺ bolt
+Phen|seal =Na⁺ neuron
+Lamo|shut =Glu ves
+Valp|loop =GABA =Na⁺
+Topi|loop =Na⁺ =AMPA
+Leve|clump ves =SV2A
+Briv|seal ves =SV2A
+@d11
+Timo|shut tear eye
+Lata|suck tear =FP
+Trav|gate tear =FP
+Bima|twin tear eye
+Dorz|seal =HCO₃⁻ =CA
+Brin|seal tear =CA
+Acet|seal drop =CA
+Brim|key =α₂ eye
+Apra|key =α₂ shield
+Pilo|key =M₃ pupil
+Mann|suck drop brain
+Trop|beat pupil clock
+Cycl|shut =ACh pupil
+Phen|key =α₁ pupil
+Atro|orb clock pupil
+Tobr|jet tear bact
+Fluo|helix =gyrase eye
+Eryt|rain tube eye
+Pred|rain snow eye
+Keto|seal =PGE₂ eye
+@d12
+Epin|slam bolt heart
+Nore|clump =NE vessel
+Dopa|loop =DA heart
+Vaso|clump =V₁ vessel
+Atro|block =ACh heart
+Aden|seal clock heart
+Amio|shut =K⁺ heart
+Lido|shut =Na⁺ heart
+Magn|rain =Mg²⁺ neuron
+Nalo|burst =morphine =μ
+Flum|burst =BZD =GABA
+N-ac|clump =GSH =NAPQI
+Fome|seal glass =ADH
+Etha|block glass =ADH
+Dext|jet glu vessel
+Insu|gate =K⁺ =insulin
+Salb|key =β₂ =K⁺
+Calc|grow =Ca²⁺ heart
+Sodi|swap =HCO₃⁻ =H⁺
+Hydr|jet needle adren
+@d13
+Tams|gate drop bladder
+Tams|gate stone kidney
+Silo|key =α₁A bladder
+Alfu|clump =α₁ bladder
+Doxa|gate blood vessel
+Tera|block =NE moon
+Fina|suck =DHT bladder
+Duta|seal =DHT bladder
+Sild|rain =cGMP vessel
+Tada|orb =cGMP clock
+Oxyb|seal =M₃ bladder
+Soli|block =ACh bladder
+Tolt|shut =ACh bladder
+Feso|swap pill =5-HMT
+Mira|key =β₃ bladder
+Vibe|grow =β₃ bladder
+Desm|gate drop moon
+Alpr|rise =cAMP vessel
+Pota|orb =citrate stone
+NAC|cut =S–S mucus
+@d14
+Vita|scan eye moon
+Vita|swap liver kidney
+Vita|clump =E rad
+Vita|grow clot =K
+Vita|flame =TPP mito
+Vita|swap =NH₂ =PLP
+Vita|loop =B₁₂ =folate
+Foli|chain =CH₃ =THF
+Vita|grow prot =C
+Calc|grow =Ca²⁺ bread
+Calc|grow =Ca²⁺ =citrate
+Magn|rain =Mg²⁺ muscle
+Pota|rain =K⁺ heart
+Ferr|gate =Fe²⁺ gut
+Ferr|jet =Fe²⁺ rbc
+Iron|orb =Fe³⁺ shield
+Zinc|key =Zn²⁺ enz
+Omeg|suck =TG fish
+Prob|grow bact#l gut
+CoQ1|chain =e⁻ =Q₁₀
+@d15
+Hydr|rain snow skin
+Tria|jet needle skin
+Beta|burst tube skin
+Clob|slam snow skin
+Mome|orb sun skin
+Tacr|seal =NFAT =CaN
+Pime|key =FKBP-12 skin
+Calc|key =VDR skin
+Calc|twin =D₃ skin
+Taza|key =RAR skin
+Adap|gate oil skin
+Tret|suck skin =RA
+Benz|burst rad bact
+Clin|shut =50S bact
+Eryt|twin =50S bact
+Metr|seal flame skin
+Iver|gate =Cl⁻ mite
+Perm|gate =Na⁺ mite
+Keto|burst =ergo fungus
+Terb|seal oil fungus
+@d16
+Cycl|jet =mustard dna
+Ifos|orb =mesna dna
+Cisp|key =Pt dna
+Carb|grow =Pt dna
+Oxal|orb =Pt dna
+Doxo|helix rad tumor
+Epir|twin rad dna
+Daun|burst rad wbc
+Pacl|grow tubu tumor
+Doce|clump tubu tumor
+Vinc|cut tubu tumor
+Vinb|burst tubu tumor
+Etop|cut dna =Topo-II
+Irin|cut dna =Topo-I
+5-FU|seal =FdUMP =TS
+Cape|chain pill =5-FU
+Gemc|helix =dFdC tumor
+Meth|seal =MTX =DHFR
+Imat|block =ATP =BCR-ABL
+Tras|key =HER2 tumor
+@a01
+Ana|scan bone muscle
+Bod|rise drop cell
+Hom|loop scale thermo
+Fee|loop =+ =−
+Neg|loop =− thermo
+Pos|loop =+ womb
+@a02
+Com|grow gear cell
+Mem|wall plip cell
+Mem|wall key cell
+Nuc|clump dna cell
+Rib|chain bead ribo
+Gol|jet ves cell
+Per|burst bub =H₂O₂
+Cyt|grow tubu cell
+Mic|jet ves tubu
+ภาพ|loop gear cell
+@a03
+Sim|fog bub cell
+Osm|gate drop cell
+Ton|beat cell drop
+Tra|gate glu cell
+Act|swap =3Na⁺ =2K⁺
+Kin|rise glu =Vmax
+Inh|block glu cell
+ภาพ|wall plip drop
+@a04
+Com|wave ves cell
+Rec|key key lock
+Lig|gate =Na⁺ =ACh
+GPC|wall bead =GPCR
+Gα |loop =Gs =Gi
+cAM|burst =cAMP =AC
+Ca²|wave =Ca²⁺ cell
+RTK|twin =P =RTK
+Gua|rise =cGMP vessel
+Nuc|key =steroid dna
+ภาพ|chain =P =kinase
+@a05
+Ner|orb =K⁺ scale
+Mul|loop =K⁺ =Na⁺
+RMP|wall =−70 cell
+Don|clump =A⁻ cell
+Hyp|slam bolt =−55
+ภาพ|beat bolt cell
+@a06
+Pro|slam bolt neuron
+AP:|wave bolt neuron
+Sti|burst bolt hand
+Mec|swap =Na⁺ =K⁺
+Ref|seal bolt clock
+Pro|chain bolt neuron
+Fib|jet bolt =Aα
+Deg|cut neuron
+ภาพ|jet bolt neuron
+@a07
+Syn|jet ves neuron
+Tra|burst ves =Ca²⁺
+PSP|swap =EPSP =IPSP
+NMJ|jet =ACh muscle
+Dis|block =Ab =AChR
+ภาพ|wave ves neuron
+@a08
+Ner|orb neuron =glia
+Men|grow shield brain
+Lob|twin brain star
+Bas|orb gear brain
+Die|gate bolt brain
+Bra|beat brain heart
+Cer|orb scale brain
+Spi|chain bolt spine
+PNS|jet bolt spine
+ภาพ|loop bolt brain
+@a09
+Blo|jet rbc brain
+Art|loop rbc vessel
+Ven|suck blood brain
+Aut|beat vessel brain
+BBB|wall brick brain
+CSF|orb drop brain
+ภาพ|rain =O₂ brain
+@a10
+NT |loop ves neuron
+ACh|burst =ACh neuron
+Cat|chain =Tyr =NE
+Ser|chain =Trp =5-HT
+Ami|swap =Glu =GABA
+ANS|chain neuron =ganglion
+ANS|swap =ACh =NE
+ANS|swap bolt moon
+ANS|swap key lock
+ภาพ|beat heart bolt
+@a11
+Ref|wave bolt spine
+Mot|jet =α-MN muscle
+Mus|rise coil muscle
+Str|slam hammer muscle
+Cli|beat hammer star
+Wit|flame hand
+UMN|cut bolt spine
+ภาพ|loop bolt spine
+@a12
+RAS|burst sun brain
+EEG|wave eeg brain
+Sle|rain moon brain
+Sle|swap sun moon
+Epi|burst bolt brain
+ภาพ|wave eeg moon
+@a13
+Cor|grow brick brain
+Spe|scan star brain
+Lea|grow neuron brain
+Lan|wave snd brain
+Mem|clump book brain
+Amn|suck book brain
+@a14
+Lim|loop heart brain
+Hyp|orb thermo brain
+Beh|rain star =DA
+Lim|twin bolt#p brain
+Emo|beat heart#p brain
+@a15
+Pro|gate star brain
+Att|scan hand skin
+Pat|chain bolt brain
+Rec|swap hand bolt
+Fin|rain feather hand
+Pro|orb joint muscle
+Tem|swap snow flame
+Pai|slam bolt skin
+Neu|flame bolt neuron
+ภาพ|wave bolt brain
+@a16
+Cor|twin bolt spine
+Bas|swap =เร่ง =เบรก
+BG |burst hand brain
+Cer|scan scale brain
+ภาพ|loop brain muscle
+@a17
+Coc|wave snd ear
+Con|slam hammer ear
+Hea|shut snd ear
+Ves|orb drop ear
+VOR|orb eye ear
+ภาพ|beat ear scale
+@a18
+Olf|fog flower nose
+Gus|rain salt tongue
+@a19
+Eye|scan sun eye
+Ret|jet sun eye
+Aqu|loop tear eye
+Pho|swap moon sun
+Pat|twin eye brain
+Vis|scan eye brain
+Ref|beat pupil sun
+Eye|fog =IOP eye
+ภาพ|chain eye brain
+@a20
+Ner|swap bolt ves
+ต่อ|burst ves vessel
+ชนิ|swap bead stero
+เก็|clump =hormone prot
+การ|seal ves =−
+กลไ|key ves dna
+ผลต|jet ves vessel
+End|swap =1° =2°
+@a21
+Hyp|jet ves brain
+โคร|swap =FSH =ADH
+Rel|swap =TRH =SST
+ACT|cut =POMC =ACTH
+TSH|jet =TSH thy
+Gon|swap =LH =FSH
+GH |rise bone =GH
+Pro|rain milk =PRL
+ADH|swap drop womb
+@a22
+Fol|clump =I thy
+การ|key =I =Tyr
+TSH|beat thy =TSH
+การ|orb =T₄ =TBG
+กลไ|cut =T₄ =T₃
+การ|loop =T₃ =TSH
+ผลท|flame =T₃ heart
+Thy|key =Ab thy
+@a23
+โคร|loop salt glu
+Cat|burst =Epi adren
+α/β|swap =α =β
+Ste|chain =chol adren
+Cor|orb shield =cortisol
+Ald|gate =Na⁺ =Aldo
+And|block =21-OH adren
+@a24
+Isl|loop =β =α
+Blo|orb glu scale
+การ|gate =insulin panc
+Inc|jet =GLP-1 panc
+Ins|key =insulin glu
+Glu|burst glu liver
+Hyp|rain glu blood
+@a25
+Cal|grow =Ca²⁺ muscle
+Bon|suck =Ca²⁺ bone
+Cal|key =D₃ gut
+Cal|rain =Ca²⁺ bone
+Pin|rain moon =melatonin
+EPO|grow rbc =EPO
+Eic|chain =AA =PG
+@a26
+หน้|beat bone shield
+Bon|swap =blast =clast
+Ost|loop bone vessel
+ชนิ|rain bone star
+Int|chain bone =cartilage
+การ|clump bone patch
+Rem|slam bone muscle
+@a27
+Car|beat joint drop
+Mob|loop joint bone
+Fib|grow patch bone
+Car|orb sponge spine
+โคร|rain drop joint
+Syn|orb joint =×6
+ข้อ|burst bone joint
+@a28
+3 ช|swap muscle heart
+Ana|swap tubu#r muscle
+Tri|jet =Ca²⁺ muscle
+Exc|key =Ca²⁺ =TnC
+Twi|wave bolt muscle
+พลั|flame =ATP muscle
+ยาแ|shut =Ca²⁺ muscle
+Smo|clump =CaM gut
+Car|beat heart =Ca²⁺
+@a29
+องค|loop rbc wbc
+Pla|orb drop =albumin
+Hem|burst rbc bone
+RBC|jet =O₂ rbc
+Blo|loop =A =B
+Whi|jet wbc bact
+Imm|clump =Ab virus
+Vas|clump plt vessel
+Coa|grow clot blood
+Fib|cut clot =plasmin
+@a30
+Tis|grow brick skin
+@a31
+Hea|wave ecg =SA
+@a32
+Car|beat heart blood
+@a33
+Blo|jet blood vessel
+@a34
+Lun|rise air lung
+@a35
+Gas|swap =O₂ =CO₂
+@a36
+GI |wave apple gut
+@a37
+Dig|cut bread enz
+@a38
+Liv|suck =toxin liver
+@a39
+Kid|rain drop kidney
+@a40
+Ren|loop drop kidney
+@a41
+Aci|swap lung kidney
+@a42
+Mal|jet sperm =T
+@a43
+Fem|beat egg =LH
+@o01
+Orb|clump orb =sp³
+พัน|clump =e⁻ =F
+For|swap =+ =−
+สภา|swap drop oil
+กรด|swap =H⁺ =B
+สูต|grow zig star
+พื้|chain =C zig
+@o02
+กฎก|grow =1 zig
+Ben|orb =X benz
+ชื่|swap =IUPAC flask
+หมู|key =OH zig
+การ|swap zig benz
+@o03
+การ|cut =C–H rad
+Int|slam =C⁺ flask
+Nuc|jet =Nu⁻ =E⁺
+กลไ|jet arrow =e⁻
+ประ|loop gear flask
+@o04
+โคร|orb zig =σ
+Con|twin zig =60°
+ปฏิ|flame =CO₂ zig
+สมบ|rise bub zig
+Iso|twin zig =C₅
+@o05
+โคร|clump orb dbl
+Cis|twin dbl =cis
+Ele|jet =HBr dbl
+Oxi|cut dbl =O₃
+@o06
+โคร|slam tri =180°
+Hyd|grow =H₂ tri
+Add|swap =enol =keto
+ควา|jet tri =R–X
+สมบ|chain tri star
+@o07
+Aro|orb =4n+2 benz
+การ|loop =1 benz
+พัน|beat benz shield
+Ele|swap =E⁺ benz
+5 ป|burst star benz
+ผลข|key =o/p benz
+@o08
+เที|loop dbl tri
+Iso|twin chair star
+ปฏิ|chain rad =Cl•
+ปฏิ|rain =Br tri
+การ|burst =C⁺ bub
+ประ|rain flask zig
+การ|wave =e⁻ benz
+@o09
+Iso|twin hand zig
+Chi|twin =C* hand
+Per|scan zig book
+R,S|loop =R =S
+Opt|swap =(+) =(−)
+หลา|twin =C* chair
+@o10
+โคร|orb =Cl =C
+SN2|swap =Nu⁻ =X
+SN1|burst =X =C⁺
+Eli|suck =HX dbl
+SN |swap =SN =E
+Gri|jet =RMgX =C=O
+@o11
+โคร|loop =OH zig
+สมบ|chain =OH drop
+กรด|loop =O⁻ benz
+Deh|suck drop dbl
+Sub|fog =Cl flask
+Oxi|key =PCC =CHO
+Eth|flame bub =R–O–R
+@o12
+Car|swap =δ⁺ =δ⁻
+Nuc|jet =ROH =C=O
+HCN|key =CN =C=O
+Ami|jet =NH₂ =C=O
+Oxi|grow =Ag flask
+α-H|chain =C=O =Cα
+@o13
+ตระ|loop =Cl =OR
+Res|twin =COOH zig
+ควา|burst =CO₂ acid
+Nuc|swap =Nu⁻ =C=O
+Aci|slam =Cl =C=O
+Est|cut oil soap
+@o14
+ชนิ|orb =C =N
+สมบ|fog fish nose
+ควา|key =H⁺ =NH₂
+ปฏิ|rain =SO₂ flask
+กรด|slam bomb =N₂⁺
+@b01
+ชีว|loop flask leaf
+น้ำ|rain drop salt
+pH |rain =H⁺ scale
+บัฟ|orb =H⁺ shield
+ไอโ|swap =OH zig
+D/L|swap =D =L
+@b02
+คาร|flame glu bolt
+ไอโ|swap =OH glu
+อนุ|key =P glu
+โอล|twin glu star
+โพล|chain glu leaf
+สมบ|fog =Cu⁺ flask
+@b03
+ลิพ|orb drop oil
+กรด|flame zig thermo
+ประ|loop oil cell
+Gly|wall plip =PO₄
+Ste|slam stero star
+ปฏิ|swap =LDL =HDL
+@b04
+โคร|rain bead =20
+ประ|orb =+ =pI
+ปฏิ|fog bead#p flask
+เปป|chain bead star
+โคร|clump bead prot
+การ|flame prot thermo
+@b05
+เอน|orb gear =Ea
+การ|loop enz gear
+จลน|rise =S =Vmax
+ปัจ|orb thermo enz
+ตัว|block pill enz
+การ|key star enz
+Cof|key =NAD⁺ enz
+@b06
+องค|clump =P =base
+สมบ|swap =A =T
+ควา|burst =ATP =cAMP
+DNA|helix star dna
+RNA|chain =U ribo
+การ|twin dna thermo
+@b07
+Cen|chain dna ribo
+DNA|twin dna enz
+Mut|key patch dna
+Tra|helix =mRNA enz
+Tra|chain bead =AUG
+การ|swap =เปิด =ปิด
+Ope|key =lactose dna
+@b08
+แหล|swap sun bread
+ผลผ|clump apple =acetyl-CoA
+Cat|swap scis brick
+รูป|loop arrow gear
+ปฏิ|orb flask =×6
+การ|block =product enz
+ATP|burst =P =ATP
+สร้|rain =ATP gear
+@b09
+ภาพ|cut bread tongue
+Gly|cut glu =ATP
+ชะต|swap =O₂ =lactate
+Kre|loop =citrate =NADH
+ETC|gate =H⁺ =ATP
+สรุ|clump =ATP star
+Pen|loop =NADPH =ribose
+Glu|rise glu liver
+Pho|rain sun leaf
+Gly|grow glu liver
+โรค|clump glu liver
+@b11
+การ|jet lipo vessel
+Car|gate zig mito
+β-o|cut zig =C₂
+คำน|loop zig =ATP
+Gly|loop leaf glu
+FA |chain =C₂ zig
+Ket|flame =ketone brain
+TAG|clump oil cell
+ภาพ|swap oil glu
+@b12
+บทบ|cut meat enz
+Dea|suck =NH₂ bead
+ขนส|orb =NH₃ =Gln
+Ure|loop =NH₃ =urea
+การ|jet bead mito
+Glu|swap glu =ketone
+การ|rain meat bead
+สาร|burst bead =DA
+โรค|clump =Phe brain
+@b13
+ควา|rise book dna
+สลา|burst stone =purine
+สลา|suck drop =pyrimidine
+สัง|grow =N =ribose
+สัง|swap benz =ribose
+NDP|chain =P =NTP
+ยา |cut =base tumor
+โรค|rain stone joint
+@b14
+พื้|loop apple bread
+Car|loop =4 =9
+วิต|rain apple drop
+วิต|clump apple oil
+เกล|orb salt drop
+พลั|flame apple muscle
+ธงโ|scan apple book
+ภาว|orb apple scale

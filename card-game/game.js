@@ -3,7 +3,7 @@
           a:{n:ชื่อความสามารถ,c:ATP,x:[[จังหวะ,[[ผล,ค่า]]]],k:พลังโจมตี,h:เลือด}} ตัวละครมี k,h ส่วนเวทไม่มี (เขียนที่ src/card-game/ab-*.txt)
    เซฟ: S.ok[การ์ด]="รหัสข้อ.รหัสข้อ" ข้อที่เคยตอบถูก · S.miss[รหัสข้อ]=การ์ด ข้อที่ยังค้าง */
 {
-const REL='1 ม.ค. 20:28'; // วันของรุ่นนี้ stamp.py เขียนให้เอง วันไหนมีหลายรุ่นจะมีเวลาต่อท้าย
+const REL='1 ม.ค. 20:59'; // วันของรุ่นนี้ stamp.py เขียนให้เอง วันไหนมีหลายรุ่นจะมีเวลาต่อท้าย
 const $=i=>document.getElementById(i),app=$('app'),sheet=$('sheet');
 const esc=s=>String(s).replace(/[&<>"']/g,m=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[m]));
 const br=s=>esc(s).replace(/\n/g,'<br>');
@@ -83,7 +83,9 @@ const on=(id,f)=>{const e=$(id);if(e)e.onclick=f};
 const hero=()=>CARDS[S.hero]||Object.values(CARDS).find(c=>c.n==='Paracetamol');
 
 /* เอฟเฟกต์ภาพของสนามอยู่ใน world.js (WORLD.vfx) · vx(ชื่อ, ...) ไม่มีหรือพังก็เล่นต่อได้ */
-const vx=(n,...a)=>{try{return WD&&WD.vfx?WD.vfx[n](...a):false}catch(e){console.error(e);return false}},fk=()=>RUN.duel?'':RUN.foes[RUN.st].k;
+const vx=(n,...a)=>{try{return WD&&WD.vfx?WD.vfx[n](...a):false}catch(e){console.error(e);return false}},fk=()=>RUN.duel?'':RUN.foes[RUN.st].k,
+  /* ฉากประจำการ์ด 'ท่า ของ ของที่เป้าหมาย' เขียนไว้ใน src/card-game/fx.txt */
+  fxv=i=>LK&&LK.v&&LK.v[i]||'';
 /* ---------- เสียงและแรงกระแทก ---------- */
 /* เสียงสร้างสดทั้งหมด ไม่มีไฟล์ · เบราว์เซอร์ยอมให้มีเสียงหลังแตะครั้งแรกเท่านั้น */
 let AC=null,OUT=null,sfT={};const WD=window.WORLD||null;
@@ -376,13 +378,18 @@ function battle(){preF();NT=null;sel=-1;peek=-1;lock=!!RUN.wt;act=RUN.wt?1:0;bus
   const rules=()=>{const k=RUN.pv?'sf':'sd',sn=S.seen;if(sn!==3||(D&&!S[k])){S.seen=3;const fst=sn!==2||(D&&!S[k]);if(D)S[k]=1;save();how(!fst)}};
   /* ปิดเกมไปตอนเลือดหมด กลับมาตอบโจทย์ชี้ชะตาข้อเดิม */
   if(RUN.hp<=0&&!RUN.pv){lock=true;lose(1);return}
-  if(D)rules();else opening(f).then(ok=>{if(ok)rules()});
+  if(D){rules();clash()}else opening(f).then(ok=>{if(ok)rules()});
   if(RUN.pv==='o'){Q=[];away=false;if(LINK&&RUN.rm)enterRoom(RUN.rm.code,!!RUN.rm.host);announce();tick()}}
+/* เปิดดวลครั้งแรกของศึก: พลังสองฝ่ายชนกัน รอจนปิดหน้าวิธีเล่นก่อน · ตาต่อ ๆ ไปของเครื่องเดียวกันมีแสงรวมเข้าตัวคนที่ถึงตา */
+function clash(){const R=RUN,go=()=>{if(RUN!==R||!$('hand'))return;if(!sheet.hidden)return setTimeout(go,300);if(R.vz)return vx('ready','mt');R.vz=1;saveRun();vx('vs','mt','fs');sfx('ult');setTimeout(()=>{if(RUN===R&&$('hand')){sfx('brk');quake()}},620)};setTimeout(go,120)}
 /* ---------- โลกในร่างกาย ---------- */
 /* ฉากและแผนที่อยู่ใน world.js · wkey คีย์ฉากของศึกนี้ ว่างถ้าโหลดฉากไม่ได้หรือเป็นรอบเก่าที่ไม่มีคีย์โรค */
 const wkey=()=>!WD?'':RUN.duel?'night':WD.has(RUN.foes[RUN.st].k)?RUN.foes[RUN.st].k:'';
 /* ยิ่งศัตรูเลือดน้อย ฉากยิ่งกลับเป็นปกติ */
-function wset(){if(!WD||!RUN||!RUN.b)return;const b=RUN.b;WD.set({ill:RUN.duel?1:b.hp/b.max,hp:RUN.hp/MX(),chg:!RUN.duel&&!b.stun&&b.int&&b.int.t==='charge',turn:act===1});if(WD.vfx)WD.vfx.aura(RUN.duel||b.hp<=0?null:{e:'fs',k:fk(),rage:b.hp*2<b.max&&!!($('fs')&&$('fs').dataset.r),chg:!b.stun&&b.int&&b.int.t==='charge',lv:b.lv||1,stop:()=>!sheet.hidden||!!app.querySelector('.trp,.cut')})}
+function wset(){if(!WD||!RUN||!RUN.b)return;const b=RUN.b;WD.set({ill:RUN.duel?1:b.hp/b.max,hp:RUN.hp/MX(),chg:!RUN.duel&&!b.stun&&b.int&&b.int.t==='charge',turn:act===1});if(WD.vfx){const stop=()=>!sheet.hidden||!!app.querySelector('.trp,.cut');
+  /* ดวล: เลือดต่ำกว่าครึ่งมีสะเก็ดไฟ ท่าไม้ตายพร้อมมีแสงทอง เห็นทั้งสองฝ่าย */
+  if(RUN.duel)WD.vfx.aura(...[['fs',b.hp,b.max,b.e.ug,[255,90,60]],['mt',RUN.hp,MX(),b.ug,[90,180,255]]].map(([e,h,m,u,c])=>h>0&&{e,c,rage:h*2<m,chg:(u|0)>=UG,lv:1,stop}));
+  else WD.vfx.aura(b.hp<=0?null:{e:'fs',k:fk(),rage:b.hp*2<b.max&&!!($('fs')&&$('fs').dataset.r),chg:!b.stun&&b.int&&b.int.t==='charge',lv:b.lv||1,stop})}}
 /* โรคพูด: 0 เปิดตัว 1 ชาร์จ 2 ใกล้แพ้ */
 function quip(n){const p=$('foe'),k=!RUN.duel&&wkey();if(!p||!k)return;const o=p.querySelector('.tlk'),d=document.createElement('div');if(o)o.remove();d.className='tlk';d.textContent=WD.ORG[k].say[n];d.style.setProperty('--th',$('ft').offsetHeight+'px');p.append(d);setTimeout(()=>d.remove(),3200)}
 /* เดินทางไปอวัยวะของด่านนี้บนแผนที่ร่างกาย แตะเพื่อเข้าไปทันที */
@@ -423,9 +430,9 @@ function paint(){if(fl)return flip(paint);const b=RUN.b,f=RUN.foes[RUN.st],i=b.i
   $('fi').className='say'+(b.stun?'':i.t==='atk'||i.t==='area'?i.big?' at bg':' at':i.t==='charge'?' cg':'');rageUp();$('fs').classList.toggle('chg',!D&&!b.stun&&i.t==='charge');$('fi').innerHTML=D?esc(duelMsg()):b.stun?'ขยับไม่ได้ 1 เทิร์น':i.t==='broke'?'เสียหลัก<span class="cl"> ใช้ท่าใหญ่ไม่ได้</span>':i.t==='atk'?`${i.big?'ท่าใหญ่! โจมตี':'จะโจมตี'} ${hit}`:i.t==='area'?`จะกวาดทุกตัว ${hit}`:i.t==='def'?`จะตั้งเกราะ ${i.n}`:b.cb>0?`<span class="cx">ชาร์จท่าใหญ่ </span><span class="cl">ตอบถูกอีก ${b.cb} ข้อเพื่อขัด</span><span class="cs">ถูกอีก ${b.cb} ข้อ ขัดได้</span>`:'ชาร์จท่าใหญ่';
   const s=b.hand[sel],c=s&&CARDS[s.i],full=c&&CHAR(c.s)&&b.team.length===3,fr=front();if(full&&rep>2)rep=0;
   for(let k=0;k<3;k++){const u=b.team[k],e=$('u'+k).firstChild,C=u&&CARDS[u.i];
-    e.innerHTML=u?`<button class="unit s-${C.s} ${full&&k===rep?'out':''} ${k===peek?'pk':''} ${c&&!(full&&k===rep)?mark1(c,u,0):''}" data-u="${k}" aria-label="${esc(C.n)} โจมตี ${atk(u)} เลือด ${u.h}"><span class="up">${svg(pic(C))}</span>${ATK(atk(u))}${HP(u.h)}<b class="nme"><span>${esc(C.n)}</span></b>${full&&k===rep?'<em>เลือกไว้</em>':u===fr?'<em>ด่านหน้า</em>':''}</button>`:'<div class="emp">ว่าง</div>'}
+    e.innerHTML=u?`<button class="unit s-${C.s} ${full&&k===rep?'out':''} ${k===peek?'pk':''} ${c&&!(full&&k===rep)?mark1(c,u,0):''}" data-u="${k}" data-c="${u.i}" aria-label="${esc(C.n)} โจมตี ${atk(u)} เลือด ${u.h}"><span class="up">${svg(pic(C))}</span>${ATK(atk(u))}${HP(u.h)}<b class="nme"><span>${esc(C.n)}</span></b>${full&&k===rep?'<em>เลือกไว้</em>':u===fr?'<em>ด่านหน้า</em>':''}</button>`:'<div class="emp">ว่าง</div>'}
   if(D){const ef=flip(front);for(let k=0;k<3;k++){const u=b.et[k],C=u&&CARDS[u.i],a=u&&flip(()=>atk(u));
-    $('v'+k).firstChild.innerHTML=u?`<button class="unit s-${C.s} ${k+3===peek?'pk':''} ${c?mark1(c,u,1):''}" data-u="${k+3}" aria-label="ของ${EN()} ${esc(C.n)} โจมตี ${a} เลือด ${u.h}"><span class="up">${svg(pic(C))}</span>${ATK(a)}${HP(u.h)}<b class="nme"><span>${esc(C.n)}</span></b>${u===ef?'<em>ด่านหน้า</em>':''}</button>`:'<div class="emp">ว่าง</div>'}
+    $('v'+k).firstChild.innerHTML=u?`<button class="unit s-${C.s} ${k+3===peek?'pk':''} ${c?mark1(c,u,1):''}" data-u="${k+3}" data-c="${u.i}" aria-label="ของ${EN()} ${esc(C.n)} โจมตี ${a} เลือด ${u.h}"><span class="up">${svg(pic(C))}</span>${ATK(a)}${HP(u.h)}<b class="nme"><span>${esc(C.n)}</span></b>${u===ef?'<em>ด่านหน้า</em>':''}</button>`:'<div class="emp">ว่าง</div>'}
     $('foes').querySelectorAll('[data-u]').forEach(e=>e.onclick=()=>{if(lock&&!(RUN.wt&&!busyR))return;const k=+e.dataset.u;peek=k===peek?-1:k;sel=-1;paint();const z=$('v'+(k-3)).querySelector('button');if(z)z.focus({preventScroll:true})})}
   $('team').querySelectorAll('[data-u]').forEach(e=>e.onclick=()=>{if(lock&&!(RUN.wt&&!busyR))return;const k=+e.dataset.u;if(full){rep=k}else{peek=k===peek?-1:k;sel=-1}paint();const z=$('u'+k).querySelector('button');if(z)z.focus({preventScroll:true})});
   const pu=peek>2?b.et&&b.et[peek-3]:b.team[peek],pc=pu&&CARDS[pu.i],m=s&&power(s),pa=pu&&(peek>2?flip(()=>atk(pu)):atk(pu));
@@ -451,9 +458,10 @@ const side=w=>!fl?w:w==='me'?'foe':w==='foe'?'me':w==='mt'?'fs':w==='fs'?'mt':w;
 /* เสียงตามตัวหนังสือที่ลอยขึ้น หลายตัวพร้อมกันดังครั้งเดียว */
 const PSF=[[/^(\+|ล้าง)/,'heal'],[/^เกราะ/,'shd'],[/^(กัน|ต้าน)/,'blk'],[/^พิษ/,'poi'],[/−/,'dn'],[/^แรง/,'pow'],[/^เลือด/,'heal'],[/^(หยุด|ขยับ)/,'stp']];
 function pop(w,t){w=side(w);const e=$(w);if(!e)return;const sf=PSF.find(x=>x[0].test(t));if(sf){sfx(sf[1]);vx(sf[1],w==='foe'?'fs':w==='me'?'mt':w)}const d=document.createElement('div'),n=e.querySelectorAll(':scope>.pop').length,hn=/^-(\d+)$/.exec(t);d.className='pop '+(hn?+hn[1]>17?'xl':+hn[1]>9?'lg':'':sf?'p-'+sf[1]:'');d.textContent=t;d.style.marginLeft=[0,46,-46,80,-80][n%5]+'px';e.append(d);setTimeout(()=>d.remove(),1000)}
-function anim(id,cl){id=side(id);const e=$(id);if(!e)return;e.classList.remove(cl);void e.getBoundingClientRect();e.classList.add(cl);if(cl==='hit')sfx('hit');if(cl==='go'&&id!=='fs'&&id!=='mt')dash(e,id);if(cl==='in'){const u=e.querySelector('.unit');vx('summon',e,u&&u.classList.contains('s-ap')?'ap':'drug')}if(cl!=='die')setTimeout(()=>e.classList.remove(cl),520)}
+function anim(id,cl){id=side(id);const e=$(id);if(!e)return;e.classList.remove(cl);void e.getBoundingClientRect();e.classList.add(cl);if(cl==='hit')sfx('hit');if(cl==='go'&&id!=='fs'&&id!=='mt')dash(e,id);if(cl==='in'){const c=CARDS[uci(e)];vx('summon',e,c?c.s:'drug',c&&fxv(c.i))}if(cl!=='die')setTimeout(()=>e.classList.remove(cl),520)}
 /* ตัวละครปล่อยพลังใส่ด่านหน้าของอีกฝั่ง ไม่มีด่านหน้าก็ใส่ตัวศัตรู */
-const dash=(e,id)=>{const u=e.querySelector('.unit'),b=id[0]==='v',q=RUN.duel&&app.querySelector((b?'#team':'#foes')+' .unit');sfx('whs');vx('shoot',e,q?app.querySelector((b?'#team':'#foes')+' .unit:has(em)')||q:b?'mt':'fs',u&&u.classList.contains('s-ap')?'ap':'drug')};
+const uci=e=>{const u=e&&e.querySelector('.unit');return u?u.dataset.c:''};
+const dash=(e,id)=>{const c=CARDS[uci(e)],b=id[0]==='v',q=RUN.duel&&app.querySelector((b?'#team':'#foes')+' .unit');sfx('whs');vx('shoot',e,q?app.querySelector((b?'#team':'#foes')+' .unit:has(em)')||q:b?'mt':'fs',c?c.s:'drug',c&&fxv(c.i))};
 const uid=u=>(fl?'v':'u')+RUN.b.team.indexOf(u);
 /* ตีฝ่ายตรงข้าม: ในโหมดดวลด่านหน้ารับแทน ส่วนเกินทะลุถึงตัวผู้เล่น · by คือตัวละครที่ตี (เวทและความสามารถไม่มี) */
 function hitFoe(n,pi,by){const b=RUN.b;if(n<=0||b.hp<=0)return;if(b.vu)n=Math.round(n*1.5);const a=pi?0:Math.min(b.blk,n);b.blk-=a;n-=a;if(!n)return pop('foe','กันได้');
@@ -468,7 +476,10 @@ function wound(u,n,by){const b=RUN.b;if(n<=0)return 0;const th=(RUN.duel&&!by)||
   if(u.h<=0){b.team.splice(b.team.indexOf(u),1);b.disc.push({i:u.i,q:u.q,re:0});b.fall=u.i;sfx('fall');fire(u,'d')}else fire(u,'h');return over}
 function strike(n){n=shield(n);const u=front();if(!u)return n?hurt(n):pop('me','กันได้');const o=wound(u,n);if(o)hurt(o)}
 function sweep(n){for(const u of RUN.b.team.slice())if(!pas(u,'im'))wound(u,n);n=shield(n);if(n)hurt(n)}
-const fire=(u,t)=>{if(!u.sil)for(const [k,l] of CARDS[u.i].a.x)if(k===t)run(l,u.p)};
+const BAD=/^(dm|da|dc|dh|ex|px|rd|po|wk|st|vu|ak|si|mx)$/,front2=id=>{const e=$(id[0]==='v'?'team':'foes');return e&&(e.querySelector('.unit:has(em)')||e.querySelector('.unit'))};
+/* ความสามารถของตัวละครเล่นฉากของการ์ดใบนั้น: มีผลกับศัตรูก็ไปเกิดที่ศัตรู มีผลกับฝ่ายเราเกิดที่ตัวเอง · ตอนลงสนาม (s) มีฉากของตัวเองแล้ว */
+const show1=(u,t,l)=>{const c=CARDS[u.i],id=uid(u),me=$(id)?id:side('mt'),bad=l.some(([k])=>BAD.test(k));if(bad)vx('abi',me,RUN.duel&&l.some(([k])=>k[0]==='d'&&BAD.test(k))&&front2(id)||side('fs'),fxv(c.i),c.s);else if(t!=='s')vx('scene',me,fxv(c.i),1,0,c.s)};
+const fire=(u,t)=>{if(!u.sil)for(const [k,l] of CARDS[u.i].a.x)if(k===t){show1(u,t,l);run(l,u.p)}};
 const all=t=>RUN.b.team.slice().forEach(u=>{if(RUN.b.team.includes(u))fire(u,t)});
 const swing=u=>{const b=RUN.b,n=atk(u),r=Math.min(b.mwk||0,n);if(r)b.mwk-=r;hitFoe(n-r,pas(u,'pi'),RUN.duel?u:null);const z=pas(u,'pz');if(z)RUN.b.po+=z};
 let deep=0;
@@ -513,7 +524,7 @@ const weak=l=>l.some(x=>x.me)?.5:1;
 /* เสริมทีม (ใช้ตอนสนามเต็ม): เพื่อนตัวที่เลือกได้พลังครึ่งหนึ่งของใบนี้ ถ้าโดนต้านหรือตีกันเหลือครึ่งของครึ่ง แล้วใบนี้กลับเข้ากอง
    ความสามารถเมื่อลงสนามกับบัฟคู่ยังทำงาน (ผู้เรียกสั่ง boost กับ onE ต่อ) ส่วนความสามารถแบบอื่นต้องยืนในสนามจึงไม่ทำงาน */
 const aid=(c,m,l=planB(c))=>{const s=stat(c,m*weak(l));return [Math.max(1,Math.round(s.k/2)),Math.max(1,Math.round(s.h/2))]},isE=([t])=>t==='s',onE=(c,m)=>c.a.x.filter(isE).forEach(([,l])=>run(l,m));
-function lend(x,m,r){const b=RUN.b,c=CARDS[x.i],u=b.team[r]||b.team[0],g=aid(c,m);b.disc.push({i:x.i,q:x.q,re:0});give(u,g);paint();return [u,g]}
+function lend(x,m,r){const b=RUN.b,c=CARDS[x.i],u=b.team[r]||b.team[0],g=aid(c,m);b.disc.push({i:x.i,q:x.q,re:0});give(u,g);paint();vx('scene',uid(u),fxv(c.i),1,0,c.s);return [u,g]}
 /* กรอบสี: เขียวเสริมหรือเนิฟศัตรูได้ แดงตีกันหรือโดนต้าน */
 const mark=c=>{const l=planB(c);return l.some(x=>x.q==='!'||x.me)?'bad ':l.length?'kin ':''},mark1=(c,u,foe)=>{const l=foe?plan(c,[],[u]):plan(c,[u]);return !l.length?'':foe?(l.some(x=>!x.me)?'ner':'bad'):l[0].q==='!'?'bad':'kin'};
 const nmL=l=>[...new Set(l.map(x=>x.d.n))].join(', ');
@@ -559,13 +570,13 @@ async function ult(){const b=RUN.b,R=RUN,H=RUN.pv?CARDS[RUN.hr]:hero(),gone=()=>
   await wait(300);if(!gone()){lock=false;paint()}}
 /* ทีมรุมตี n ครั้ง คืนพลังรวม หรือ null ถ้าออกจากหน้านี้ไปแล้ว */
 async function storm(n,bot,gone){const b=RUN.b,P=f=>bot?flip(f):f(),d=P(()=>(RUN.duel?2:3)+Math.round(b.team.reduce((a,u)=>a+atk(u),0)/(RUN.duel?4:3)));let s=0;
-  for(let i=0;i<n;i++){if(P(()=>b.hp<=0))break;const w=i>1?d*2:d;s+=w;P(()=>{vx('storm',b.team.map(uid),side('fs'),i,i>1);b.team.forEach(u=>{const e=$(uid(u));if(e){e.classList.remove('go');void e.offsetWidth;e.classList.add('go');setTimeout(()=>e.classList.remove('go'),520)}});hitFoe(w)});sfx('beam');if(i>1)quake();paint();await wait(i>1?520:340);if(gone())return null}return s}
+  for(let i=0;i<n;i++){if(P(()=>b.hp<=0))break;const w=i>1?d*2:d;s+=w;P(()=>{vx('storm',b.team.map(uid),side('fs'),i,i>1,b.team.map(u=>fxv(u.i)));b.team.forEach(u=>{const e=$(uid(u));if(e){e.classList.remove('go');void e.offsetWidth;e.classList.add('go');setTimeout(()=>e.classList.remove('go'),520)}});hitFoe(w)});sfx('beam');if(i>1)quake();paint();await wait(i>1?520:340);if(gone())return null}return s}
 /* อีกฝ่ายใช้ท่าไม้ตาย */
 async function ultB(n,face,gone){sfx('ult');await cut('foe',`${RUN.pv?RUN.en:'บอต'}ใช้ท่าไม้ตาย`,`ตอบถูก ${n} จาก 3 ข้อ`,face,2100);if(gone())return null;return storm(n,1,gone)}
 function cast(c){const d=document.createElement('div');d.className='cast s-'+c.s;d.innerHTML=svg(pic(c));const f=app.querySelector('.field');if(!f)return;
   /* เวทที่มีผลกับศัตรูพุ่งใส่ศัตรู ที่เหลือพุ่งเข้าฝ่ายที่ใช้ */
-  const bad=c.a.x[0][1].some(([k])=>/^(dm|da|dc|dh|ex|px|rd|po|wk|st|vu|ak|si|mx)$/.test(k)),t=(act===1)===bad?'mt':'fs',q=$(t),a=f.getBoundingClientRect(),b=(q&&q.offsetWidth?q:$(t==='fs'?'foe':'me')).getBoundingClientRect();
-  d.style.setProperty('--tx',Math.round(b.left+b.width/2-a.left-a.width/2)+'px');d.style.setProperty('--ty',Math.round(b.top+b.height/2-a.top-a.height*.45)+'px');f.append(d);vx('magic',t,c.s);sfx('whs');setTimeout(()=>d.remove(),650)}
+  const bad=c.a.x[0][1].some(([k])=>BAD.test(k)),t=(act===1)===bad?'mt':'fs',q=$(t),a=f.getBoundingClientRect(),b=(q&&q.offsetWidth?q:$(t==='fs'?'foe':'me')).getBoundingClientRect();
+  d.style.setProperty('--tx',Math.round(b.left+b.width/2-a.left-a.width/2)+'px');d.style.setProperty('--ty',Math.round(b.top+b.height/2-a.top-a.height*.45)+'px');f.append(d);vx('magic',t,c.s,fxv(c.i));sfx('whs');setTimeout(()=>d.remove(),650)}
 /* ช่วงตี: ทีมของฝ่ายที่จบเทิร์นตีทีละตัว แล้วพิษบนฝ่ายตรงข้ามทำงาน คืน false ถ้าออกจากหน้านี้ไปแล้ว */
 async function assault(bot,gone){const b=RUN.b,P=f=>bot?flip(f):f(),over=()=>b.hp<=0||RUN.hp<=0;
   if(P(()=>{const s=b.mst;b.mst=0;return s})){P(()=>pop('me','ขยับไม่ได้'));await wait(400);if(gone())return false}
@@ -579,13 +590,13 @@ async function endTurn(k){if(lock)return;if(k!==1)NT=null;lock=true;act=2;sel=pe
   if(RUN.pv==='o'){RUN.wt=1;pub(null,1)}
   if(b.hp<=0)return win();if(RUN.hp<=0)return lose(1);
   if(RUN.pv==='l'){swapR();turn();RUN.hold=1;saveRun();return pass()}
-  if(RUN.pv){act=1;saveRun();paint();return tick()}
+  if(RUN.pv){act=1;saveRun();paint();vx('ready','fs',1);return tick()}
   if(RUN.duel){if(!await botTurn(gone))return}
   else{b.blk=0;
     if(b.stun){b.stun=0;pop('foe','ขยับไม่ได้')}
     else if(i.t==='atk'||i.t==='area'){const n=Math.max(0,i.n-b.wk);b.wk=0;anim('fs','go');await wait(240);if(gone())return;if(n)i.t==='atk'?strike(n):sweep(n);else pop('foe','หมดแรง')}else if(i.t==='def'){b.blk+=i.n;pop('foe','+'+i.n)}else if(i.t==='broke')pop('foe','เสียหลัก');else{pop('foe','ชาร์จ!');sfx('chg')}}
   if(b.hp<=0){paint();return win()}
-  if(RUN.hp>0)turn();else saveRun();
+  if(RUN.hp>0){turn();if(RUN.duel)vx('ready','mt')}else saveRun();
   paint();if($('end'))$('end').disabled=true;await wait(RUN.duel?300:600);if(gone())return;if(RUN.hp<=0)return lose(1);lock=false;paint()}
 
 /* ---------- บอต ---------- */
@@ -602,7 +613,7 @@ const pickB=sm=>{const b=RUN.b,l=b.hand.filter(x=>cost(CARDS[x.i])<=b.atp).map(x
 function showB(h,ms){return new Promise(r=>{const f=app.querySelector('.bat');if(!f)return r();let e=$('bt');if(!e){e=document.createElement('button');e.id='bt';f.append(e)}e.innerHTML=h;let d=0;const go=()=>{if(!d){d=1;r()}};e.onclick=go;setTimeout(go,ms)})}
 /* อีกฝ่ายเสริมทีม ใช้ทั้งบอตและภาพตาของเพื่อน */
 async function lendB(x,c,m,r){const R=RUN,[u]=flip(()=>lend(x,m,r));toast(`${c.n} เสริม ${CARDS[u.i].n}`);await wait(300);if(RUN===R&&$('hand'))flip(()=>{tell(c,boost(c));onE(c,m)})}
-async function botTurn(gone){const b=RUN.b,L=BOTS[RUN.duel];act=1;flip(deal);paint();await wait(500);if(gone())return false;
+async function botTurn(gone){const b=RUN.b,L=BOTS[RUN.duel];act=1;flip(deal);paint();vx('ready','fs',1);await wait(500);if(gone())return false;
   if((b.e.ug|0)>=UG){b.e.ug=0;let n=0;for(let i=0;i<3;i++)if(Math.random()<L.acc)n++;RUN.ba+=3;RUN.br+=n;if(await ultB(n,FACE('20 0 200 200'),gone)===null)return false;paint();if(b.hp<=0||RUN.hp<=0)return true}
   for(let n=0;n<8;n++){const x=n&&Math.random()<L.lz?null:flip(()=>pickB(L.sm));if(!x)break;const c=CARDS[x.i],q=qOf(x.q);
     const [m,p,h,sp]=flip(()=>{const sp=CHAR(c.s)&&b.team.length>2&&worth(x,1)>worth(x,0),m=power(x),p=Math.min(.97,L.acc-(q[1]?.08:0)+(x.re?.2:0)+b.hi*.12),h=card(c,{lv:q[1],re:x.re,m,c:cost(c)});b.hand.splice(b.hand.indexOf(x),1);b.atp-=cost(c);b.di=0;b.hi=0;b.cat=1;return [m,p,h,sp]});
@@ -735,7 +746,7 @@ async function pump(){if(pumping||!Q.length||!RUN||!RUN.wt||!$('hand'))return;pu
       try{if(g.s===RUN.s+1&&(c||uv||g.t)){busyR=true;if(c)await echo(c,v,gone);else if(uv)await ultB(v.n,FACE(),gone);else{act=2;await assault(1,gone)}}}catch(e){console.error(e)}
       if(gone())return;act=1;take(d);RUN.s=g.s;busyR=false;
       const over=RUN.hp<=0?-1:RUN.b.hp<=0?1:0;if(over){RUN.wt=0;saveRun();paint();go=false;return over<0?lose():win()}
-      if(g.t){RUN.wt=0;turn();lock=false;saveRun();paint();toast('ตาคุณแล้ว')}else{saveRun();paint()}}
+      if(g.t){RUN.wt=0;turn();lock=false;saveRun();paint();vx('ready','mt');toast('ตาคุณแล้ว')}else{saveRun();paint()}}
   }finally{busyR=false;pumping=false;if(go&&Q.length)setTimeout(pump,0)}}
 let busyR=false;
 async function echo(c,v,gone){const q=qOf(v.q),ok=v.a===0,b=RUN.b,m=v.m;
@@ -805,6 +816,7 @@ function how(nw){const N=`<dt>ตอบไว</dt><dd>ตอบถูกก่�
   <dt>ศัตรูคือโรค</dt><dd>ในโหมดลุยด่าน ยาที่รักษาโรคนั้นโจมตีเพิ่มและทำให้โรคอ่อนแรงลง ยาที่ห้ามใช้ทำให้โรคแรงขึ้น<br>คิดจากชื่อยาก่อนใช้ ยาที่เคยตอบถูกแล้วจะมีป้ายบอก</dd>
   ${RUN&&RUN.duel?'':'<dt>การ์ดของด่าน</dt><dd>ทุกด่านมีการ์ดใหม่ 4 ใบมาแทนใบเดิมเฉพาะด่านนั้น<br>เป็นยาของโรคนั้น ความรู้ของอวัยวะนั้น และยาที่ไม่ควรใช้ 1 ใบ<br>เกมไม่บอกว่าใบไหนเป็นใบไหน เฉลยให้หลังจบด่าน</dd>'}
   <dt>ความสามารถมาจากอะไร</dt><dd>โจมตีและพิษ: ฆ่าเชื้อ ทำลายเซลล์ หรือปฏิกิริยาเคมี<br>ลดแรงศัตรู: ลดปวด ลดอักเสบ หรือยับยั้งกลไกของโรค<br>เกราะและตัวกัน: ปกป้อง เคลือบ หรือเก็บน้ำและเกลือ<br>ฟื้นเลือด: เติมสิ่งที่ขาด ซ่อมแซม หรือขยายหลอดลม<br>แรงขึ้น: กระตุ้นตัวรับ<br>พังเกราะ: ขับออก ละลาย หรือเปิดทางระบาย<br>จบเทิร์น: ออกฤทธิ์ยาว<br>เมื่อล้ม: ส่วนใหญ่เป็น prodrug ที่ต้องถูกเปลี่ยนก่อน</dd>
+  <dt>ภาพตอนใช้การ์ด</dt><dd>แต่ละใบมีภาพของตัวเอง แสดงสิ่งที่การ์ดนั้นทำจริง<br>เช่น Furosemide ดูดน้ำออกจากไต Amlodipine ปิดช่อง Ca²⁺ ที่หลอดเลือด<br>กากบาทคือยับยั้ง แม่กุญแจหรือเม็ดยาที่เสียบอยู่คือปิดตัวรับ</dd>
   <dt>สถานะศัตรู</dt><dd>พิษ: เสียเลือดเท่าจำนวนพิษทุกจบเทิร์น แล้วพิษลดลง 1<br>เปราะ: เจ็บเพิ่ม 50%<br>กวาด: โดนตัวละครทุกตัวและเรา</dd>
   <dt>ATP</dt><dd>มี 3 ต่อเทิร์น เลขมุมซ้ายบนคือจำนวนที่ใช้<br>ใช้หมดแล้วจบเทิร์นให้เอง แต่จะรอก่อนถ้าท่าไม้ตายพร้อม หรือมีใบที่ใช้ 0 ATP</dd>
   <dt>แรงขึ้นเมื่อไร</dt><dd>ข้อยาก แรงขึ้น 30%<br>ตอบถูกติดกัน ข้อละ 10% สูงสุด 50%<br>แก้มือข้อที่เคยผิด 50%<br>ดาวความชำนาญ ดวงละ 10%</dd>
@@ -813,8 +825,8 @@ function how(nw){const N=`<dt>ตอบไว</dt><dd>ตอบถูกก่�
 
 /* ---------- จบศึก ---------- */
 /* บอสแตกเป็นเสี่ยง เล่นไม่ได้ก็ล้มแบบเดิม */
-function shat(){const t=app.querySelector('.tlk');if(t)t.remove();const e=$('fs'),f=RUN.foes[RUN.st],g=e&&e.querySelector('image'),b=e&&e.closest('.spr');if(g&&!RUN.duel&&vx('shatter',g,ART.load(f,!!e.dataset.r),f.k)){e.style.visibility='hidden';b.classList.remove('rg');sfx('shat')}else anim('fs','die')}
-async function win(){wonB();shat();quake();$('fi').style.visibility='hidden';const R=RUN,wk=!RUN.duel&&wkey(),T=wk?2300:900;if(wk){const o=WD.ORG[wk];WD.cure();ban(o.say[3],RUN.st===RUN.n-1?'คนไข้หายป่วยแล้ว':'ผ่านด่าน '+(RUN.st+1),'bk hl',2300)}
+function shat(){const t=app.querySelector('.tlk');if(t)t.remove();const e=$('fs'),f=RUN.foes[RUN.st],g=e&&e.querySelector('image'),b=e&&e.closest('.spr');if(g&&!RUN.duel&&vx('shatter',g,ART.load(f,!!e.dataset.r),f.k)){e.style.visibility='hidden';b.classList.remove('rg');sfx('shat')}else{anim('fs','die');if(RUN.duel){vx('ko','fs');vx('cheer','mt');sfx('shat')}}}
+async function win(){wonB();shat();quake();$('fi').style.visibility='hidden';const R=RUN,wk=!RUN.duel&&wkey(),T=wk?2300:RUN.duel?1700:900;if(wk){const o=WD.ORG[wk];WD.cure();ban(o.say[3],RUN.st===RUN.n-1?'คนไข้หายป่วยแล้ว':'ผ่านด่าน '+(RUN.st+1),'bk hl',2300)}
   if(RUN.st===RUN.n-1){await wait(T);if(RUN!==R)return;return finish(true)}
   RUN.st++;RUN.hp=Math.min(MAX,RUN.hp+15);const have=new Set([...RUN.deck,...(RUN.loc||[])]),w=S.focus?[S.focus,...mix(SK.filter(s=>s!==S.focus)).slice(0,2)]:mix(SK).slice(0,3);
   RUN.pick=w.map(s=>{const p=mix(pool(s).filter(c=>!have.has(c.i)));const z=s==='drug'&&p.find(c=>fits(c,RUN.foes[RUN.st]));return (z||p.find(c=>!own(c))||p[0]||mix(pool(s))[0]).i});saveRun();await wait(T);if(RUN===R&&$('hand'))reward()}
@@ -824,7 +836,7 @@ function lcAns(f,l){l=(l||[]).map(i=>CARDS[i]).filter(Boolean);if(!l.length||!f.
 function reward(){show(`<div class="page" data-p="rw"><div class="in mid"><h1>ผ่านด่าน ${RUN.st}</h1>${lcAns(RUN.foes[RUN.st-1],RUN.loc)}<p>ฟื้นเลือด 15 แล้วเลือกการ์ด 1 ใบเข้าสำรับ</p><div class="pick">${RUN.pick.map(i=>{const c=CARDS[i];return `<button class="opt" data-i="${i}">${card(c)}<span class="ot"><em>${KIND(c)} ${esc(SUB[c.s].n)}</em>${abBox(c)}</span></button>`}).join('')}</div><p>ด่านต่อไป: ${RUN.foes[RUN.st].n}<br>${WD&&WD.has(RUN.foes[RUN.st].k)?`รออยู่ที่${WD.ORG[RUN.foes[RUN.st].k].n}<br>`:''}${RUN.foes[RUN.st].d}</p></div></div>`);
   app.querySelectorAll('[data-i]').forEach(b=>b.onclick=()=>{const i=b.dataset.i;RUN.deck.push(i);RUN.got.push(i);if(!(i in S.ok))S.ok[i]='';save();RUN.pick=null;newFight();battle()})}
 /* เลือดหมดครั้งแรกของรอบ: ได้โจทย์ชี้ชะตา 1 ข้อจากข้อที่พลาดในรอบนี้ ตอบถูกแล้วสู้ต่อ · nt 1 คือเริ่มเทิร์นใหม่ให้ */
-async function lose(nt){const R=RUN,gone=()=>RUN!==R||!$('hand');saveRun();await wait(700);if(RUN!==R)return;if(R.lc||R.pv)return finish(false);if(gone())return;
+async function lose(nt){const R=RUN,gone=()=>RUN!==R||!$('hand');saveRun();const end=R.lc||R.pv;if(end&&$('mt')){vx('ko','mt',[90,160,255]);sfx('shat');if(R.duel)vx('cheer','fs')}await wait(end?1500:700);if(RUN!==R)return;if(end)return finish(false);if(gone())return;
   const q=R.lq=R.lq&&BYQ[R.lq]?R.lq:again_(1)[0];saveRun();sfx('fate');await cut('fate','โจทย์ชี้ชะตา',`ตอบถูกแล้วลุกขึ้นสู้ต่อ เลือดกลับมา ${FATE}`,svg(pic(hero())),2400);if(gone())return;
   const ok=await question(CARDS[BYQ[q]],q,{fate:1});if(gone())return;R.lc=1;R.all++;if(ok)R.right++;else if(!R.miss.includes(q))R.miss.push(q);if(!ok)return finish(false);
   R.hp=FATE;act=0;pop('me','+'+FATE);ban('ลุกขึ้นสู้ต่อ',`เลือดกลับมา ${FATE}`,'bk');sfx('brk');note('รอดแล้ว','โจทย์ชี้ชะตาใช้ได้รอบละครั้งเดียว','s-ap');if(nt)turn();else saveRun();paint();await wait(350);if(!gone()){lock=false;paint()}}
