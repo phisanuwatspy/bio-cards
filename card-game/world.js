@@ -177,7 +177,7 @@ function night(w){const {g,W,H,R,t}=w;g.clearRect(0,0,W,H);const bot=w.turn?1:0;
 
 /* ---------- สิ่งที่ลอยอยู่ ---------- */
 const TUBE=new Set([tube,heart,cave]);
-function seed(w){w.P=[];for(const [k,n,dep] of w.o.ps){const m=Math.round(n*cl(w.W*w.H/420000,.7,1.5));for(let i=0;i<m;i++)w.P.push({k,dep,q:i/m,a:rd(TAU),r:rd(.12,.92),z:rd(.14,1),x:rd(),y:rd(),s:rd(.7,1.3),o:rd(TAU),v:rd(-1,1)})}
+function seed(w){w.P=[];for(const [k,n,dep] of w.o.ps){const m=Math.round(n*cl(w.W*w.H/420000,1.1,1.5));for(let i=0;i<m;i++)w.P.push({k,dep,q:i/m,a:rd(TAU),r:rd(.12,.92),z:rd(.14,1),x:rd(),y:rd(),s:rd(.7,1.3),o:rd(TAU),v:rd(-1,1)})}
   if([nerve,cell].includes(w.o.f)){const N=w.o.f===cell?12:13;w.nd=[];for(let i=0;i<N;i++){const cN=3;w.nd.push({i,x:((i%cN)+.5+rd(-.3,.3))/cN*1.16-.08,y:(Math.floor(i/cN)+.4+rd(-.3,.3))/Math.ceil(N/cN)*.82,z:rd(),a:rd(TAU)})}
     w.ed=[];for(let i=0;i<N;i++){const near=w.nd.map((m,j)=>[Math.hypot(m.x-w.nd[i].x,(m.y-w.nd[i].y)*1.4),j]).filter(e=>e[1]!==i).sort((a,b)=>a[0]-b[0]).slice(0,3);for(const [,j] of near)if(!w.ed.some(e=>e.a===j&&e.b===i))w.ed.push({a:i,b:j,k:rd(-.7,.7),r:rd(),v:rd(.25,.6)})}}
   if(w.o.f===marrow){w.nd=[];const s=w.R*.27,nx=Math.ceil(w.W/s)+1,ny=Math.ceil(w.H/(s*.86))+1;for(let j=0;j<ny;j++)for(let i=0;i<nx;i++)w.nd.push({x:(i+(j&1?.5:0)+rd(-.1,.1))*s/w.W,y:(j+rd(-.1,.1))*s*.86/w.H,z:rd(),a:rd(TAU),r:.27*rd(.36,.45)})}
@@ -196,7 +196,8 @@ function waves(w){const {g,dt,R}=w;w.wv=w.wv.filter(v=>(v.t+=dt)<v.d);for(const 
 
 /* ---------- วงจร ---------- */
 let w=null;const still=()=>matchMedia('(prefers-reduced-motion:reduce)').matches,tilt={x:0,y:0};
-addEventListener('pointermove',e=>{if(e.pointerType==='mouse'){tilt.x=e.clientX/innerWidth-.5;tilt.y=e.clientY/innerHeight-.5}},{passive:true});
+/* ฉากเอียงตามเมาส์ และตามจุดที่แตะบนมือถือ */
+for(const n of ['pointermove','pointerdown'])addEventListener(n,e=>{tilt.x=e.clientX/innerWidth-.5;tilt.y=e.clientY/innerHeight-.5},{passive:true});
 addEventListener('deviceorientation',e=>{if(e.gamma!=null){tilt.x=cl(e.gamma/40,-.5,.5);tilt.y=cl(((e.beta||0)-45)/60,-.5,.5)}},{passive:true});
 /* วาดฉากคมใกล้เคียงจอจริง ไม่เกินราว 3 ล้านจุด เครื่องช้าลดลงเอง (LQ) การ์ดกับปุ่มจึงยังลื่น · er ครึ่งความสูงของบอส ใช้เว้นที่ว่างหลังตัวบอส */
 let LQ=1;
@@ -241,11 +242,13 @@ const TAU=Math.PI*2,INK='#16242b',WH=[255,255,255],rd=(a=1,b)=>b===undefined?Mat
 /* สีตามวิชาของการ์ด และสีตามตัวโรค */
 const KC={drug:[255,112,88],ap:[84,168,255],biochem:[255,196,50],orchem:[168,112,255]},
   BC={germ:[112,205,80],mood:[150,130,240],pain:[255,140,50],stone:[120,205,255],cancer:[120,210,70],fit:[255,130,185],eye:[250,205,110],bp:[235,60,60],lung:[140,200,240],sugar:[250,190,80],acid:[180,225,60],skin:[250,140,150],pale:[235,70,70],hf:[240,60,70],sepsis:[165,90,230],acs:[255,190,70],graves:[255,110,150],bone:[225,205,150],copd:[165,175,195],ana:[190,120,255],tb:[240,190,120],hp:[245,125,165],uc:[255,140,105],pd:[150,200,220],mig:[185,135,255],bd:[255,185,80],sz:[255,120,195],ckd:[200,130,255],uti:[245,195,85],bph:[150,215,245]};
-let cv=null,g,host,W=0,H=0,U=1,P=[],on=0,last=0,av=16,au=[],nh=0,lt=0,fT=0,run=0,src=KC.drug;
+let cv=null,g,host,W=0,H=0,U=1,P=[],on=0,last=0,av=16,bs=16.7,wk=4,au=[],nh=0,lt=0,fT=0,run=0,src=KC.drug;
 const MAXP=560,still=()=>matchMedia('(prefers-reduced-motion:reduce)').matches,G={};
 /* จุดแสงนุ่ม วาดครั้งเดียวต่อสี */
 function dotS(c){const k=c.map(v=>v>>4).join();if(G[k])return G[k];const s=document.createElement('canvas');s.width=s.height=64;const x=s.getContext('2d'),q=x.createRadialGradient(32,32,0,32,32,32);q.addColorStop(0,'rgba(255,255,255,1)');q.addColorStop(.22,css(mixc(c,WH,.45),.95));q.addColorStop(.5,css(c,.42));q.addColorStop(1,css(c,0));x.fillStyle=q;x.fillRect(0,0,64,64);return G[k]=s}
-const add=o=>{if(P.length<MAXP||o.must)P.push({t:0,...o});go()},many=(n,f)=>{n=Math.round(n*(av>26?.5:1));for(let i=0;i<n;i++)add(f(i,n))};
+/* เครื่องวาดไม่ทันจริงเท่านั้นจึงลดจำนวน  bs คือจังหวะปกติของจอ มือถือที่ประหยัดแบตวาด 30 ภาพต่อวินาทีเป็นปกติ ไม่นับว่าช้า  wk คือเวลาที่ใช้วาดต่อภาพ */
+const busy=k=>av>bs*k||wk>13,beat=g=>{bs=cl(bs+(Math.min(g,50)-bs)*.12,16.7,34)};
+const add=o=>{if(P.length<MAXP||o.must)P.push({t:0,...o});go()},many=(n,f)=>{n=Math.round(n*(busy(1.6)?.5:1));for(let i=0;i<n;i++)add(f(i,n))};
 const poly=p=>{g.beginPath();p.forEach(([x,y],i)=>i?g.lineTo(x,y):g.moveTo(x,y));g.closePath()};
 const hexa=(x,y,r,a=0)=>Array.from({length:6},(_,i)=>[x+Math.cos(a+i*TAU/6)*r,y+Math.sin(a+i*TAU/6)*r]);
 function zig(a,b,j){const n=Math.max(4,Math.round(Math.hypot(b[0]-a[0],b[1]-a[1])/(26*U))),nx=-(b[1]-a[1]),ny=b[0]-a[0],l=Math.hypot(nx,ny)||1,p=[a];for(let i=1;i<n;i++){const t=i/n,o=rd(-j,j)*Math.sin(t*Math.PI);p.push([a[0]+(b[0]-a[0])*t+nx/l*o,a[1]+(b[1]-a[1])*t+ny/l*o])}p.push(b);return p}
@@ -417,7 +420,7 @@ const DR={
     S(ci(s),3.4);if(o.sub!=='orchem')S(ci(s*.8),1.8);g.save();g.rotate(r);if(o.sub==='orchem'){S(()=>{poly(hexa(0,0,s*.66));g.stroke()},4);S(ci(s*.4),3);S(()=>{for(const [x,y] of hexa(0,0,s*.66)){g.beginPath();g.arc(x,y,s*.07,0,TAU);g.stroke()}},2.6)}else{S(()=>{for(let i=0;i<2;i++){poly([0,1,2].map(j=>[Math.cos((j+i*.5)*TAU/3)*s*.79,Math.sin((j+i*.5)*TAU/3)*s*.79]));g.stroke()}},2.6)}g.restore();
     g.rotate(-r*1.5);S(()=>{g.setLineDash([s*.16,s*.1]);g.beginPath();g.arc(0,0,s*.9,0,TAU);g.stroke();g.setLineDash([])},2.2);g.restore()},
   /* ลูกพลังพุ่งไปหาเป้า: แคปซูล (ยา) คลื่นชีพจร (A&P) ลูกกลม (เวท) ทิ้งหางไว้ตามทาง */
-  prj(o,q){const e=q*q*(1.6-.6*q),x=o.a[0]+(o.b[0]-o.a[0])*e+Math.sin(q*Math.PI)*(o.cx||0),y=o.a[1]+(o.b[1]-o.a[1])*e+Math.sin(q*Math.PI)*(o.cy||0),an=Math.atan2(y-(o.y??o.a[1]),x-(o.x??o.a[0]));o.x=x;o.y=y;const s=o.s;for(let i=0;i<(o.w&&o.lo?1:2);i++)add({k:'dot',d:rd(.16,.34),x:x+rd(-s,s)*.4,y:y+rd(-s,s)*.4,vx:0,vy:0,s:s*rd(.5,1),c:o.c});
+  prj(o,q,dt){const px=o.x??o.a[0],py=o.y??o.a[1],e=q*q*(1.6-.6*q),x=o.a[0]+(o.b[0]-o.a[0])*e+Math.sin(q*Math.PI)*(o.cx||0),y=o.a[1]+(o.b[1]-o.a[1])*e+Math.sin(q*Math.PI)*(o.cy||0),an=Math.atan2(y-(o.y??o.a[1]),x-(o.x??o.a[0]));o.x=x;o.y=y;const s=o.s;/* หางแสงปล่อยตามเวลา จอ 30 หรือ 60 ภาพต่อวินาทีจึงหนาเท่ากัน */for(o.n=(o.n||0)+dt*(o.w&&o.lo?60:120);o.n>=1;o.n--){const f=rd();add({k:'dot',d:rd(.16,.34),x:x-(x-px)*f+rd(-s,s)*.4,y:y-(y-py)*f+rd(-s,s)*.4,vx:0,vy:0,s:s*rd(.5,1),c:o.c})}
     lit(()=>g.drawImage(dotS(o.c),x-s*2.6,y-s*2.6,s*5.2,s*5.2));if(o.w){const z=s*1.9,i=ob(o.w);g.save();g.translate(x,y);if(o.w[0]!=='=')g.rotate(i.n in HD?an+HD[i.n]:q*5);g.drawImage(i.im,-z,-z,z*2,z*2);g.restore();return}
     g.save();g.translate(x,y);g.rotate(an);g.lineJoin='round';g.strokeStyle=INK;g.lineWidth=4*U;
     if(o.sub==='drug'){g.beginPath();g.roundRect(-s*1.3,-s*.62,s*2.6,s*1.24,s*.62);g.stroke();g.fillStyle='#fff6e4';g.fill();g.beginPath();g.roundRect(0,-s*.62,s*1.3,s*1.24,[0,s*.62,s*.62,0]);g.fillStyle=css(o.c);g.fill()}
@@ -432,16 +435,16 @@ const DR={
   /* เสาแสงตอนลงสนาม */
   pil(o,q){const w=o.w*(q<.25?out(q*4):1-(q-.25)/.75*.9);g.globalAlpha=1-q*q;const l=g.createLinearGradient(o.x-w/2,0,o.x+w/2,0);for(const [t,c,a] of [[0,o.c,0],[.22,o.c,.55],[.38,mixc(o.c,WH,.6),.9],[.5,WH,.98],[.62,mixc(o.c,WH,.6),.9],[.78,o.c,.55],[1,o.c,0]])l.addColorStop(t,css(c,a));g.fillStyle=l;g.fillRect(o.x-w/2,o.y-o.h,w,o.h);g.beginPath();g.ellipse(o.x,o.y,w/2,w*.13,0,0,Math.PI);g.fill()}};
 /* ---------- วงจร ---------- */
-function size(){if(!cv)return;const r=host.getBoundingClientRect(),d=Math.min(devicePixelRatio||1,1.5,Math.sqrt(1.8e6/Math.max(1,r.width*r.height)));W=r.width;H=r.height;U=cl(Math.min(W,H)/620,.62,1.3);cv.width=Math.round(W*d);cv.height=Math.round(H*d);g=cv.getContext('2d');g.setTransform(d,0,0,d,0,0)}
+function size(){if(!cv)return;const r=host.getBoundingClientRect(),d=Math.min(devicePixelRatio||1,1.5,Math.sqrt(1.8e6/Math.max(1,r.width*r.height)));W=r.width;H=r.height;U=cl(Math.min(Math.sqrt(W*H)/620,H/520),.62,1.3);cv.width=Math.round(W*d);cv.height=Math.round(H*d);g=cv.getContext('2d');g.setTransform(d,0,0,d,0,0)}
 function at(e){if(typeof e==='string')e=document.getElementById(e);if(!e||!cv)return null;let r=e.getBoundingClientRect();if(r.width<4){e=e.closest('.who');if(!e)return null;r=e.getBoundingClientRect()}const h=host.getBoundingClientRect();return {x:r.left-h.left+r.width/2,y:r.top-h.top+r.height/2,w:r.width,h:r.height}}
 /* ภาพบอสเป็นกรอบกว้าง ตัวจริงเล็กกว่า ใช้ด้านที่สั้นกว่าเป็นขนาดตัว */
 const bd=e=>{const a=at(e);if(!a)return null;a.r=Math.min(a.w,a.h)*.5;return a};
 function go(){if(!on&&cv){on=1;last=performance.now();const id=++run;requestAnimationFrame(t=>frame(t,id))}}
-function frame(now,id){if(id!==run)return;if(!cv||!cv.isConnected){on=0;P=[];return}const gap=now-last,dt=cl(gap/1000,0,.05);last=now;av+=(Math.min(gap,100)-av)*.05;g.clearRect(0,0,W,H);
-  const go_=au.filter(a=>!a.stop());for(const a of go_)aura(a,dt,now);const L=P;P=[];for(const o of L){o.t+=dt;if(o.t<0){P.push(o);continue}const q=o.t/o.d;if(q>=1){if(o.end)try{o.end()}catch(e){}continue}g.globalAlpha=1;try{DR[o.k](o,q,dt)}catch(e){console.error(e);continue}P.push(o)}g.globalAlpha=1;
+function frame(now,id){if(id!==run)return;if(!cv||!cv.isConnected){on=0;P=[];return}const gap=now-last,dt=cl(gap/1000,0,.05);last=now;av+=(Math.min(gap,100)-av)*.05;if(P.length<25)beat(gap);const w0=performance.now();g.clearRect(0,0,W,H);
+  const go_=au.filter(a=>!a.stop());for(const a of go_)aura(a,dt,now);const L=P;P=[];for(const o of L){o.t+=dt;if(o.t<0){P.push(o);continue}const q=o.t/o.d;if(q>=1){if(o.end)try{o.end()}catch(e){}continue}g.globalAlpha=1;try{DR[o.k](o,q,dt)}catch(e){console.error(e);continue}P.push(o)}g.globalAlpha=1;wk+=(performance.now()-w0-wk)*.08;
   if(P.length||go_.length)requestAnimationFrame(t=>frame(t,id));else{on=0;g.clearRect(0,0,W,H)}}
 /* ออร่ารอบบอสตลอดเวลา: โกรธมีสะเก็ดไฟกับสายฟ้า ชาร์จดูดแสงเข้าตัว Lv. สูงมีแสงทองลอย */
-function aura(a,dt,now){if(!a.b||now-a.bt>500){a.b=bd(a.e);a.bt=now;a.tg=a.b&&a.b.w>a.b.h*2}const b=a.b;if(!b||av>34)return;
+function aura(a,dt,now){if(!a.b||now-a.bt>500){a.b=bd(a.e);a.bt=now;a.tg=a.b&&a.b.w>a.b.h*2}const b=a.b;if(!b||busy(2.04))return;
   /* ป้ายชื่อแบนกว้าง (โหมดดวล): แสงลอยจากขอบบน ไม่บังตัวเลข */
   if(a.tg){const c=a.chg?[255,186,60]:[255,92,44];a.n=(a.n||0)+dt*(a.chg&&a.rage?34:20);while(a.n>1){a.n--;const d=a.chg&&(!a.rage||rd()<.5)?c:[255,92,44];add({k:'dot',d:rd(.5,1),x:b.x+rd(-.5,.5)*b.w,y:b.y-b.h*.46,vx:rd(-8,8)*U,vy:-rd(26,80)*U,s:rd(3,7)*U,c:d})}return}
   if(a.rage){a.n=(a.n||0)+dt*24;while(a.n>1){a.n--;const s=rd()<.5?-1:1;add({k:'dot',d:rd(.7,1.4),x:b.x+s*b.r*rd(.35,1.1),y:b.y+b.r*rd(-.1,.95),vx:s*rd(4,22)*U,vy:-rd(60,150)*U,s:rd(3,7.5)*U,c:rd()<.35?a.c:[255,100,34]})}
@@ -488,7 +491,7 @@ const ACT={
 /* เล่นฉากของการ์ดที่จุด b รัศมี R · v คือ 'ท่า ของ ของที่เป้าหมาย' · lv 2 เต็ม 1 ย่อ · หลายใบพร้อมกันเล่นไล่กัน */
 let SQ=[],srw='',srT=0;const spec=v=>{const [a,A,B]=(v||'').split(' ');return ACT[a]?{a,A,B:B||A}:null},arm=v=>{const z=spec(v);if(z){srw=z.A;srT=performance.now()}return z};
 function play(b,R,v,lv,t0=0,sub,dir=1){const z=spec(v);if(!z)return;const now=performance.now();SQ=SQ.filter(t=>now-t<420);const k=SQ.length;if(k>4)return;SQ.push(now);t0+=k*.14;if(k&&lv<2)b={...b,x:b.x+(k&1?1:-1)*R*.5*Math.ceil(k/2)};
-  const D=lv>1?1.5:1.12,A=z.A,x={...z,R,D,lv,t0,sub,dir,c:ob(A).c,as:A[0]==='='?(lv>1?.27:.34):(lv>1?.23:.28),bs:z.B[0]==='='?.28:.23,sp1:/^(brick|patch|feather)/.test(A),n:n=>Math.max(2,Math.round(n*(lv>1?1:.6)*(av>26?.6:1))),p:(X,Y)=>({x:b.x+X*R,y:b.y+Y*R}),hd:(w,a)=>{const n=w.replace(/#.$/,'');return w[0]==='='?0:n in HD?a+HD[n]:null}};
+  const D=lv>1?1.5:1.12,A=z.A,x={...z,R,D,lv,t0,sub,dir,c:ob(A).c,as:A[0]==='='?(lv>1?.27:.34):(lv>1?.23:.28),bs:z.B[0]==='='?.28:.23,sp1:/^(brick|patch|feather)/.test(A),n:n=>Math.max(2,Math.round(n*(lv>1?1:.6)*(busy(1.6)?.6:1))),p:(X,Y)=>({x:b.x+X*R,y:b.y+Y*R}),hd:(w,a)=>{const n=w.replace(/#.$/,'');return w[0]==='='?0:n in HD?a+HD[n]:null}};
   x.o=(w,t,d,f,m)=>add({k:'ob',must:1,w,t:-(t0+t),d,x:b.x,y:b.y,R,f,...m});x.mid=(w,s,f)=>x.o(w,0,D,q=>{const [X=0,Y=0,z=1,r=0,sx=1,sy=1]=f?f(q):[];return[X,Y,s*z*(q<.14?bk(q/.14):1),r,cl((1-q)*6),sx,sy]});
   x.at=(q,f)=>add({k:'nil',must:1,t:-(t0+q*D),d:1e-3,end:f});x.rg=(X,Y,r,w,t=0,f,c)=>{const o=x.p(X,Y);ring(o,r*R/U,w,c||x.c,.42,t0+t*D,f)};x.sp=(X,Y,n,v)=>{const o=x.p(X,Y);many(lv>1?n:n*.6,()=>{const t=rd(TAU),k=rd(.4,1)*v*U;return{k:'dot',d:rd(.3,.6),x:o.x,y:o.y,vx:Math.cos(t)*k,vy:Math.sin(t)*k,dr:2,s:rd(4,9)*U,c:x.c}})};
   add({k:'bg',must:1,t:-t0,d:D,x:b.x,y:b.y,r:R*1.75});ACT[z.a](x)}
@@ -545,14 +548,16 @@ const E={
     s.forEach((p,i)=>{const z=spec(vs[i]);if(z)for(let j=0;j<(end?4:2);j++)add({k:'prj',must:1,t:-j*.05,d:.26,a:[p.x,p.y],b:[b.x+rd(-.4,.4)*b.r,b.y+rd(-.4,.4)*b.r],cx:rd(-60,60)*U,cy:rd(-40,20)*U,s:13*U,c:ob(z.A).c,w:z.A,lo:1})});if(vs[n%(vs.length||1)])arm(vs[n%vs.length]);
     if(end){add({k:'pil',must:1,t:-.1,d:.75,x:b.x,y:b.y+b.r*.8,w:b.r*2.1,h:b.y+b.r*.8+60,c:src});rays(b,b.r*2.1,30,null,.5,.12);ring(b,b.r*2.4/U,22,src,.7,.12);shards(b,16,src,760,13);flash([255,236,180],.34)}},
   /* บอสแตกสลาย: im คือภาพที่โหลดแล้ว r คือตำแหน่งภาพบนจอ คืน true ถ้าเล่นได้ */
-  shatter(el,im,k){const a=at(el),c=BC[k]||KC.ap;if(!a||!im||!im.naturalWidth)return false;const nx=W<560?6:8,ny=W<560?5:6,w=a.w/nx,h=a.h/ny,hd=.3,z=Math.min(1.5,im.naturalWidth/a.w),[A,B]=[0,1].map(()=>{const c=document.createElement('canvas');c.width=Math.ceil(a.w*z);c.height=Math.ceil(a.h*z);c.getContext('2d').drawImage(im,0,0,c.width,c.height);return c}),sw=A.width/nx,sh=A.height/ny,x2=B.getContext('2d');x2.globalCompositeOperation='source-in';x2.fillStyle='#fff';x2.fillRect(0,0,B.width,B.height);
+  shatter(el,im,k){const a=at(el),c=BC[k]||KC.ap;if(!a||!im||!im.naturalWidth)return false;const nx=8,ny=6,w=a.w/nx,h=a.h/ny,hd=.3,z=Math.min(1.5,im.naturalWidth/a.w),[A,B]=[0,1].map(()=>{const c=document.createElement('canvas');c.width=Math.ceil(a.w*z);c.height=Math.ceil(a.h*z);c.getContext('2d').drawImage(im,0,0,c.width,c.height);return c}),sw=A.width/nx,sh=A.height/ny,x2=B.getContext('2d');x2.globalCompositeOperation='source-in';x2.fillStyle='#fff';x2.fillRect(0,0,B.width,B.height);
     /* ชิ้นที่ไม่มีเนื้อภาพไม่ต้องวาด ชิ้นที่เต็มเท่านั้นมีขอบขาว */
     let D=null;try{D=A.getContext('2d').getImageData(0,0,A.width,A.height).data}catch(e){}const solid=(i,j,p)=>{if(!D)return 1;let n=0,k=0;for(let a=.08;a<1;a+=.21)for(let b=.08;b<1-a;b+=.21){const u=1-a-b,m=p[0][0]*u+p[1][0]*a+p[2][0]*b+.5,q=p[0][1]*u+p[1][1]*a+p[2][1]*b+.5;k++;if(D[(Math.min(A.height-1,((j+q)*sh)|0)*A.width+Math.min(A.width-1,((i+m)*sw)|0))*4+3]>90)n++}return n/k};
     for(let j=0;j<ny;j++)for(let i=0;i<nx;i++){const x=a.x-a.w/2+(i+.5)*w,y=a.y-a.h/2+(j+.5)*h,f=(i+j)&1;for(const s of [0,1]){const t=Math.atan2(y-a.y,x-a.x)+rd(-.35,.35),v=rd(140,520)*U,p=f?(s?[[-.5,-.5],[.5,-.5],[.5,.5]]:[[-.5,-.5],[.5,.5],[-.5,.5]]):(s?[[-.5,-.5],[.5,-.5],[-.5,.5]]:[[.5,-.5],[.5,.5],[-.5,.5]]),so=solid(i,j,p);if(!so)continue;P.push({k:'tile',t:0,d:hd+rd(.75,1.25),hd,im:A,wi:B,full:so>.8,sx:i*sw,sy:j*sh,sw,sh,w:w+1,h:h+1,p:p.map(([m,n])=>[m*(w+1),n*(h+1)]),x,y,r:0,vr:rd(-7,7),vx:Math.cos(t)*v,vy:Math.sin(t)*v-160*U})}}
     const b={x:a.x,y:a.y,r:Math.min(a.w,a.h)*.5};rays(b,b.r*2.3,18,mixc(c,WH,.75),.75,.06);ring(b,b.r*2.3/U,20,c,.8,hd);ring(b,b.r*1.6/U,12,WH,.6,hd+.08);setTimeout(()=>{if(cv&&cv.isConnected){flash(WH,.34);sparks(b,26,c,900,6);many(34,()=>({k:'dot',t:-rd(.5),d:rd(.9,1.7),x:b.x+rd(-1,1)*b.r,y:b.y+rd(-.6,.9)*b.r,vx:rd(-30,30)*U,vy:-rd(50,210)*U,s:rd(4,10)*U,c:mixc(c,[255,240,180],.6)}))}},hd*1000);go();return true}};
 addEventListener('resize',()=>{if(cv&&cv.isConnected){size();au.forEach(a=>a.b=null)}});
 /* mount ผืนใหม่ทุกครั้งที่วาดสนาม · aura ตั้งสถานะบอส stop คืน true ตอนต้องพัก เช่น กำลังตอบคำถาม · ปิดภาพเคลื่อนไหวในเครื่องไว้ ไม่เล่นอะไรเลย */
-const api={mount(h){P=[];au=[];on=0;cv=null;SQ=[];srw='';if(still())return;host=h;cv=document.createElement('canvas');cv.className='vfx';cv.setAttribute('aria-hidden','true');h.append(cv);size()},
+const api={mount(h){P=[];au=[];on=0;cv=null;SQ=[];srw='';if(still())return;host=h;cv=document.createElement('canvas');cv.className='vfx';cv.setAttribute('aria-hidden','true');h.append(cv);size();
+    /* จับจังหวะจอตอนยังไม่มี effect */
+    const c=cv;let n=0,l=0;setTimeout(()=>requestAnimationFrame(function f(t){if(l&&P.length<25)beat(t-l);l=t;if(cv===c&&++n<40)requestAnimationFrame(f)}),700)},
   aura(...l){if(!cv)return;au=l.filter(o=>o&&(o.rage||o.chg||o.lv>=5)).map(o=>({...au.find(a=>a.e===o.e),...o,c:BC[o.k]||o.c||KC.ap}));if(au.length)go()},get n(){return P.length},get av(){return av},get W(){return [W,H]}};
 for(const k in E)api[k]=(...a)=>cv&&cv.isConnected?E[k](...a):false;
 return api})();
