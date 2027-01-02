@@ -96,16 +96,33 @@ for v in out.values():
             if q[0] in W: _,s,o,e=W.pop(q[0]);q[2]=s or q[2];q[3]=o.split('~');q[4]=e.replace('¦','\n') if e else q[4]
             assert len(q[3])==4==len(set(q[3])),q
 assert not W,('main-opt.txt มีรหัสที่ไม่พบ',list(W)[:9])
+# คำอธิบายชุดล่าสุด ทับของเดิม: exp-q.txt "รหัส|บรรทัด1¦บรรทัด2" (ใบหลักกับข้อชนิด 4 ใน var.py) · exp-drug.txt "รหัสยา|กลไกถึงการใช้|ผลข้างเคียง|ข้อห้าม|ขนาด" · exp-fact.txt "รหัสการ์ด|เหตุผล 3 ช่อง" ใช้ใน var.py
+def tab(f,n):
+    T={}
+    for l in open(R+'/src/card-game/'+f,encoding='utf-8').read().splitlines():
+        if l and l[0]!='#': a=l.split('|');assert len(a)==n and a[0] not in T,(f,l);T[a[0]]=a[1:]
+    return T
+EQ={k:v[0].replace('¦','\n') for k,v in tab('exp-q.txt',2).items()};ED=tab('exp-drug.txt',5)
+for v in out.values():
+    for c in v:
+        for q in c['q']: q[4]=EQ.pop(q[0],q[4])
+        if c['i'] in ED: c['y']=ED.pop(c['i'])
+assert not ED,('exp-drug.txt มีรหัสที่ไม่พบ',list(ED)[:9])
 assert all(v.count('|')==8 for v in art.values()) and len({*LOOK.values()})==len({*art.values()}),'drug-art.txt ไม่ครบหรือมีรหัสเกิน'
 import sys;sys.path.insert(0,R+'/src/card-game');import abil
 for k,v in out.items(): abil.add(v,k)
 import link,fx;TH=link.add(out,'-v' in sys.argv);TH['v']=fx.add(out)
 dup=abil.check(out);assert not dup,'\n'.join(map(str,dup))
 ids=[c['i'] for v in out.values() for c in v];assert len(ids)==len(set(ids))
-import var;VR,_=var.add(out,h,seen,CH)
+import var;var.EQ=EQ;var.EF=tab('exp-fact.txt',4);var.EO={(l.split('|')[0],int(l.split('|')[1])):l.split('|')[2:] for l in open(R+'/src/card-game/exp-opt.txt',encoding='utf-8').read().splitlines() if l and l[0]!='#'};VR,_=var.add(out,h,seen,CH);assert not EQ,('exp-q.txt มีรหัสที่ไม่พบ',list(EQ)[:9]);assert not var.EO,('exp-opt.txt มีรหัสที่ไม่พบ',list(var.EO)[:9]);assert not var.EF,('exp-fact.txt มีรหัสที่ไม่พบ',list(var.EF)[:9])
 def w(f,a): open(O+f,'w',encoding='utf-8').write('[\n'+',\n'.join(json.dumps(x,ensure_ascii=False,separators=(',',':')) for x in a)+'\n]\n')
 for k,v in out.items(): w(k+'.json',v);print(k,len(v),'การ์ด',sum(len(c['q']) for c in v),'ข้อ',os.path.getsize(O+k+'.json')//1024,'KB','น้อยสุด',min(len(c['q']) for c in v))
 w('art.json',[[k,v] for k,v in art.items()]);w('chapters.json',CH);open(O+'links.json','w',encoding='utf-8').write(json.dumps(TH,ensure_ascii=False,separators=(',',':')));print(len(CH),'บท')
+VR['l']={}  # คำอธิบายสั้นของคำที่เป็นตัวเลือก จาก exp-lex.txt
+for l in open(R+'/src/card-game/exp-lex.txt',encoding='utf-8').read().splitlines():
+    if l and l[0]!='#':
+        k,v=l.split('|')
+        for x in k.split('='): assert x not in VR['l'],('exp-lex.txt ซ้ำ',x);VR['l'][x]=v
 open(O+'var.json','w',encoding='utf-8').write(json.dumps(VR,ensure_ascii=False,separators=(',',':')));print('variant',sum(map(len,VR['v'].values())),'ใบ',sum(len(x[6]) for v in VR['v'].values() for x in v),'ข้อ')
 allt=json.dumps(out,ensure_ascii=False);print('จุดกลางที่เหลือ',allt.count(' · '),'แท็ก',collections.Counter(re.findall(r'</?[a-zA-Z]+[^>]{0,20}>',allt)).most_common(8))
 print(max((len(c['n']),c['n']) for v in out.values() for c in v))

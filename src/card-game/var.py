@@ -58,6 +58,7 @@ CAPT={'dr':1,'b1':1,'bh':1,'po':1,'wk':2,'he':3,'dm':4,'bk':3,'hf':2,'ha':1,'hi'
 ALL=set(EFF);OK={'s':ALL,'c':ALL,'t':set(CAPT)-{'vu','ex'},'r':{'dm','bk','he','ha','hf','po','wk','b1','dr','nx','hi','di','ak','bh'},'h':{'dm','bk','he','hf','wk','po','vu','b1'},'w':{'bk','he','hi','nx','dr','dm','wk','ha'},'d':{'dm','bk','he','ha','po','wk','dr','at','bf','b1','vu','st','di','ex','bh'}}
 ADJ=('dm','bk','he','hf','ha','rd','ex','wk','dh','dc','da')
 PN={'gd':1,'th':2,'ar':1,'au':1,'pi':1,'im':1,'pz':1,'gr':1,'rg':2,'by':1}
+EQ,EF,EO={},{},{}  # คำอธิบายจาก exp-q.txt exp-fact.txt กับ exp-opt.txt ที่ build.py อ่านมาให้
 def hh(s):
     v=5381
     for c in s: v=((v<<5)+v^ord(c))&0xffffffff
@@ -208,7 +209,7 @@ def add(out,hid,seen,chs):
     def hand(i,a):
         """ข้อเขียนมือใน var-q.txt รหัสคิดจากข้อความเดิม แล้วค่อยใช้โจทย์กับตัวเลือกที่แก้ใน var-opt.txt"""
         o=[z for z in a[1:5] if z];e=[z.strip() for z in re.split(r'\s+·\s+',a[5]) if z.strip()];x=qid(i,4,a[0],o[0]);s,w,y=OP.pop(x,['','','']);s=s or a[0];e=y.split('¦') if y else e
-        return [4,x,1 if len(a[0])>70 else 0,s,four(w.split('~') if w else o,(x,a)),'\n'.join(e)]
+        return [4,x,1 if len(a[0])>70 else 0,s,four(w.split('~') if w else o,(x,a)),EQ.pop(x,'\n'.join(e))]
     V={};NM=collections.Counter();used=collections.defaultdict(set)
     for s in('ap','orchem','biochem'):
         sp=s!='ap'
@@ -269,6 +270,12 @@ def add(out,hid,seen,chs):
                 for z in q: log['ชนิด %d'%z[0]]+=1
             V[c['i']]=vs
     M=drugs(out,V,AQ,qid,used,log,hand);assert not OP,('var-opt.txt มีรหัสที่ไม่พบ',list(OP)[:9]);assert not SP,('var-swap.txt มีข้อเท็จจริงที่ไม่พบ',list(SP)[:9]);assert not AQ,('var-q.txt มีรหัสที่ไม่พบ',list(AQ)[:5])
+    for k,x in enumerate(L): NR[k]=[*NR[k][:7],*[z for z in EF.get(x[0],['']*3)[x[2]:x[2]+1] if z]]
+    # โน้ตของลวงที่เปลี่ยนทั้งข้อความ ต่อท้ายเป็นช่องที่ 8
+    for k,x in enumerate(L):
+        o=EO.pop((x[0],x[2]),0)
+        if o: assert len(NR[k])==8 and NR[k][2]==0 and NR[k][3]==len(NR[k][1]),x;NR[k].append(o)
+    for x in L: EF.pop(x[0],0)
     return {'f':NR,'m':M,'v':V},log
 # ---------- ยา ----------
 # ยาตระกูลเดียวกันมีกลไก ข้อบ่งใช้ และผลข้างเคียงร่วมกัน ห้ามเอามาเป็นตัวลวงของกัน
@@ -401,7 +408,7 @@ def drugs(out,V,AQ,qid,used,log,hand):
                         r=stem(z)
                         if r and r[0]!=P[0] and not fam(z)&FM and alike(r[1],P[1])<.2 and alike(r[1],c['k'])<.25 and all(alike(r[1],u)<.3 for u in g): g.append(r[1])
                         if len(g)==3: break
-                    if len(g)==3: q.append([4,qid(i,7,*P),0,f"“{P[0]}” ในชื่อ {c['n']} บอกอะไร",[P[1],*g],'\n'.join(row(c,5))])
+                    if len(g)==3: x=qid(i,7,*P);q.append([4,x,0,f"“{P[0]}” ในชื่อ {c['n']} บอกอะไร",[P[1],*g],EQ.pop(x,'\n'.join(row(c,5)))])
             for a_ in AQ.pop(i,[]):
                 q.append(hand(i,a_))
             if len(q)<2: log['ยาข้อน้อย']+=1;print('ข้อน้อย',i,c['n'],len(q))

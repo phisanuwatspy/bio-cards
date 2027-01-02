@@ -1,0 +1,400 @@
+# คำอธิบายสั้นของคำที่ใช้เป็นตัวเลือก ขึ้นใต้ตัวเลือกหลังตอบ: คำ=ชื่ออื่น|คำอธิบาย (วงเล็บในคำถูกตัดทิ้งก่อนเทียบ)
+Ototoxicity|หูเสื่อมจากยา เช่น aminoglycoside, furosemide, cisplatin
+GnRH agonist|เช่น leuprolide, goserelin ให้นานแล้วกดฮอร์โมนเพศ
+GnRH antagonist|เช่น ganirelix, cetrorelix กดฮอร์โมนเพศได้ทันที
+Histamine|ทำให้คัน บวม หลอดลมตีบ และกรดหลั่งทาง H₂
+Tendon rupture|เอ็นขาด เป็นผลข้างเคียงของ fluoroquinolone
+Barbiturate=Barbiturate antiepileptic|เช่น phenobarbital เปิด GABA-A นานขึ้น กดการหายใจได้
+Estrogen|เช่น ethinylestradiol ทำให้เยื่อบุมดลูกหนาและเสี่ยงลิ่มเลือด
+Alkylating agent|เติมหมู่ alkyl ให้ DNA เช่น cyclophosphamide
+Alkylating agent, nitrosourea|เช่น carmustine, lomustine ผ่านเข้าสมองได้
+Ca²⁺|ช่วยหดกล้ามเนื้อ หลั่งสาร และแข็งตัวของเลือด
+H₁=H₁ receptor=Histamine H₁|receptor ของ histamine ที่ทำให้คัน บวม และตื่นตัว
+H₂=H₂ receptor|receptor ของ histamine ที่กระเพาะ สั่งหลั่งกรด
+β₁=β₁ receptor|อยู่ที่หัวใจและไต ทำให้เต้นเร็วแรงและหลั่ง renin
+β₂=β₂ receptor=β₂ adrenergic receptor|อยู่ที่หลอดลมและมดลูก กระตุ้นแล้วคลายตัว
+β₃|อยู่ที่กระเพาะปัสสาวะ กระตุ้นแล้วคลาย เช่น mirabegron
+α₁=α₁-adrenergic|อยู่ที่หลอดเลือดและคอกระเพาะปัสสาวะ กระตุ้นแล้วหด
+α₁A|α₁ ชนิดที่ต่อมลูกหมาก เป็นเป้าของ tamsulosin
+α₂|อยู่ปลายประสาท กระตุ้นแล้วหลั่ง NE ลดลง เช่น clonidine
+TSH|ฮอร์โมนจาก pituitary สั่งไทรอยด์ ใช้ติดตาม levothyroxine
+Glucagon|เพิ่มน้ำตาลจากตับ ใช้แก้น้ำตาลต่ำและ β-blocker เกินขนาด
+D₂=D₂ receptor=Dopamine D₂|receptor ของ dopamine ยาจิตเวชปิดที่นี่
+M₁=Muscarinic M₁|receptor ของ ACh ในสมองและต่อม ถูกปิดแล้วปากแห้ง สับสน
+M₂|receptor ของ ACh ที่หัวใจ ทำให้เต้นช้า
+M₃=M₃ receptor=M₃ muscarinic receptor|receptor ของ ACh ที่หลอดลม ต่อม และกระเพาะปัสสาวะ ทำให้หดและหลั่ง
+Cortisol|glucocorticoid จากต่อมหมวกไต เพิ่มน้ำตาลและกดการอักเสบ
+T-type Ca²⁺ channel blocker|เช่น ethosuximide ใช้กับ absence seizure
+Cholinesterase inhibitor=Acetylcholinesterase inhibitor|เช่น donepezil, neostigmine ทำให้ ACh มากขึ้น
+CYP2C9|เปลี่ยน warfarin, phenytoin และ NSAID
+CYP2D6|เปลี่ยน codeine, tramadol, metoprolol และยาจิตเวชหลายตัว
+CYP3A4|เอนไซม์ตับที่เปลี่ยนยามากชนิดที่สุด เช่น statin บางตัว, DHP
+CYP1A2|เปลี่ยน theophylline, clozapine บุหรี่เร่งตัวนี้
+CYP2E1|เปลี่ยน alcohol และสร้าง NAPQI จาก paracetamol
+CYP2B6|เปลี่ยน bupropion และ efavirenz
+CYP2A6|เปลี่ยน nicotine เป็นหลัก
+TNF-α inhibitor|เช่น adalimumab, infliximab ใช้ใน RA และ UC
+COX-1=Cyclooxygenase-1|มีประจำ สร้าง PG ปกป้องกระเพาะ และ TXA₂ ในเกล็ดเลือด
+COX-2|ถูกสร้างเมื่ออักเสบ เป็นเป้าของ celecoxib
+Prolactin|ฮอร์โมนสร้างน้ำนม สูงขึ้นเมื่อ D₂ ถูกปิด
+GLP-1 receptor agonist|เช่น semaglutide, liraglutide ลดน้ำตาลและความหิว
+GLP-1 receptor|กระตุ้นแล้วหลั่ง insulin เมื่อน้ำตาลสูงและอิ่มนาน
+Direct renin inhibitor=Renin inhibitor|คือ aliskiren หยุด RAAS ตั้งแต่ต้นทาง
+Insulin|พา glucose เข้าเซลล์ และดัน K⁺ เข้าเซลล์ด้วย
+Bulk-forming laxative=Bulk-forming|เช่น psyllium อุ้มน้ำเพิ่มกาก ต้องดื่มน้ำมาก
+Stool softener|เช่น docusate ทำให้อุจจาระนุ่ม
+Torsades de pointes|หัวใจเต้นผิดจังหวะจาก QT ยาว
+QT prolongation|QT ยาว เช่นจาก macrolide, haloperidol, amiodarone
+Antimetabolite, purine analog|เช่น 6-mercaptopurine ปลอมเป็น purine
+Antimetabolite|หน้าตาเหมือนสารตั้งต้นของ DNA เช่น methotrexate, 5-FU
+Purine analog|เช่น 6-mercaptopurine, azathioprine
+Pyrimidine analog|เช่น 5-FU, cytarabine, gemcitabine
+Hemorrhagic cystitis|กระเพาะปัสสาวะเลือดออกจาก cyclophosphamide, ifosfamide
+Folate|ใช้สร้าง DNA ขาดแล้วเม็ดเลือดแดงตัวใหญ่
+Partial μ agonist|เช่น buprenorphine ได้ฤทธิ์ไม่เต็มและมีเพดาน
+Uricosuric, URAT1 inhibitor|เช่น probenecid ขับ uric acid ทางไต
+Cyclooxygenase=COX|สร้าง prostaglandin เป็นเป้าของ NSAID
+Uricase|เปลี่ยน uric acid เป็น allantoin เช่น rasburicase
+RNA polymerase|สร้าง RNA เป็นเป้าของ rifampicin
+Serotonin syndrome|ไข้ สั่น clonus จาก serotonin มากเกิน
+DNA gyrase|คลายเกลียว DNA ของแบคทีเรีย เป็นเป้าของ quinolone
+Flumazenil IV=Flumazenil|ยาแก้พิษ benzodiazepine
+Insulin, intermediate|คือ NPH สีขุ่น ออกฤทธิ์ราว 12–18 ชั่วโมง
+Mast cell stabilizer|เช่น cromolyn กัน histamine หลั่ง ต้องใช้ก่อนมีอาการ
+Acetylcholinesterase|สลาย ACh ถูกปิดโดย donepezil และยาฆ่าแมลง
+Lipid profile|ตรวจไขมัน ใช้ติดตาม statin
+HbA1c|น้ำตาลเฉลี่ย 2–3 เดือน
+Metabolic alkalosis|เลือดเป็นด่าง เช่นจาก loop, thiazide หรืออาเจียน
+Aromatase|เปลี่ยน androgen เป็น estrogen เป็นเป้าของ letrozole
+GABA-A modulator|เช่น benzodiazepine ทำให้ Cl⁻ เข้ามากขึ้น
+GABA-A|ช่อง Cl⁻ ที่ทำให้สงบ เป็นเป้าของ benzodiazepine
+GABA-B=GABA-B receptor|เป็นเป้าของ baclofen คลายกล้ามเนื้อ
+Agranulocytosis|เม็ดเลือดขาวต่ำมาก เช่นจาก clozapine, methimazole
+GABA-transaminase inhibitor|คือ vigabatrin
+GABA transaminase|สลาย GABA ถูกปิดโดย vigabatrin
+GABA transporter|ดูด GABA กลับ ถูกปิดโดย tiagabine
+α₂δ ligand|คือ gabapentin, pregabalin
+SV2A ligand|คือ levetiracetam
+AMPA antagonist|คือ perampanel
+AMPA|receptor ของ glutamate ที่ให้ Na⁺ เข้า
+Na⁺ channel blocker|เช่น phenytoin, carbamazepine, lidocaine
+Na⁺ channel=Voltage-gated Na⁺ channel=Voltage-gated Na⁺|เริ่ม action potential ปิดแล้วกันชักและทำให้ชา
+Class I|ปิด Na⁺ channel เช่น lidocaine, flecainide
+Class Ib antiarrhythmic=Class Ib|เช่น lidocaine, mexiletine ใช้กับ ventricle
+Class Ic antiarrhythmic=Class Ic|เช่น flecainide, propafenone
+Class II|β-blocker ลดจังหวะที่ SA และ AV node
+Class III=Type III|ปิด K⁺ channel เช่น amiodarone, sotalol
+Class IV=Class IV antiarrhythmic|CCB กลุ่ม non-DHP คือ verapamil, diltiazem
+Cardiac membrane stabilizer|คือ calcium gluconate กันหัวใจหยุดตอน K⁺ สูง
+Parenteral iron|ธาตุเหล็กฉีด เช่น iron sucrose ใช้เมื่อกินไม่ได้ผล
+Sulfonylurea|เช่น glipizide, gliclazide กระตุ้นหลั่ง insulin เสี่ยงน้ำตาลต่ำ
+Meglitinide|คือ repaglinide กระตุ้นหลั่ง insulin สั้น ๆ กินพร้อมอาหาร
+α-Glucosidase inhibitor|คือ acarbose ชะลอการย่อยแป้ง ทำให้ท้องอืด
+PPAR-γ|เป็นเป้าของ pioglitazone ทำให้ไวต่อ insulin
+SGLT2|ดูด glucose กลับที่ไต ปิดแล้วขับน้ำตาลทิ้ง
+K⁺ ATP|ช่องที่ β cell ปิดโดย sulfonylurea แล้ว insulin หลั่ง
+Antacid|สะเทินกรดทันที เช่น Al(OH)₃, Mg(OH)₂
+JAK inhibitor|เช่น tofacitinib ใช้ใน RA
+Nephrotoxicity|ไตเสียหาย เช่นจาก aminoglycoside, NSAID, amphotericin B
+Disulfiram-like reaction|หน้าแดง อาเจียนเมื่อดื่มเหล้า เช่นคู่กับ metronidazole
+Nitrofuran|คือ nitrofurantoin ใช้กับ UTI ส่วนล่าง
+Glycopeptide|คือ vancomycin ขวางการสร้างผนังเซลล์
+30S ribosome=Ribosome 30S|เป็นเป้าของ aminoglycoside และ tetracycline
+50S ribosome=Ribosome 50S|เป็นเป้าของ macrolide, clindamycin, linezolid
+Polyene antifungal=Polyene|คือ amphotericin B, nystatin เจาะรู ergosterol
+Azole=Antifungal azole|เช่น fluconazole ขวางการสร้าง ergosterol
+Triazole=Triazole antifungal|เช่น fluconazole, itraconazole
+Allylamine|คือ terbinafine ขวาง squalene epoxidase
+Echinocandin|เช่น caspofungin ขวางการสร้าง β-glucan
+β-1,3-glucan synthase=β-glucan synthase|สร้างผนังของเชื้อรา เป็นเป้าของ echinocandin
+Lanosterol 14α-demethylase|สร้าง ergosterol เป็นเป้าของ azole
+Chitin synthase|สร้าง chitin ในผนังเชื้อรา ยังไม่มียาหลักที่ใช้ตัวนี้
+Antifungal|ใช้กับเชื้อรา
+Antibacterial|ใช้กับแบคทีเรีย
+Antiprotozoal|ใช้กับโปรโตซัว เช่น metronidazole
+μ-opioid|เป็นเป้าของ morphine แก้ปวดแต่กดการหายใจ
+μ agonist=Opioid agonist|เช่น morphine, codeine, loperamide
+μ antagonist=Full antagonist|เช่น naloxone, naltrexone ใช้แก้ฤทธิ์ opioid
+Opioid antagonist, peripheral|เช่น methylnaltrexone แก้ท้องผูกโดยไม่แก้ปวดหาย
+Opioid withdrawal|ขาด opioid แล้วกระวนกระวาย ท้องเสีย รูม่านตาขยาย
+Full agonist|ได้ฤทธิ์เต็มที่ เช่น morphine
+Inverse agonist|ทำให้ได้ผลตรงข้ามกับ agonist
+Full D₂ agonist|เช่น pramipexole ใช้ใน Parkinson's
+Naloxone IV=Naloxone|ยาแก้พิษ opioid
+Ezetimibe=Cholesterol absorption inhibitor|ezetimibe ลดการดูดซึม cholesterol ที่ลำไส้
+PCSK9 inhibitor|เช่น evolocumab ทำให้ตับเก็บ LDL มากขึ้น
+Fibrate|เช่น fenofibrate ลด triglyceride
+Radioactive iodine|I-131 ทำลายไทรอยด์ ห้ามในคนท้อง
+Na⁺/I⁻ symporter|ดูด iodide เข้าไทรอยด์ ถูกแย่งโดย perchlorate
+Hypercalcemia|Ca²⁺ สูง เช่นจาก vitamin D เกินหรือ thiazide
+Hyponatremia|Na⁺ ต่ำ เช่นจาก thiazide, SSRI, desmopressin
+Hypothyroidism|ไทรอยด์ต่ำ ขี้หนาว น้ำหนักขึ้น เช่นจาก lithium
+SERM=Selective estrogen modulator|เช่น raloxifene, tamoxifen, clomiphene
+Selective estrogen receptor degrader|คือ fulvestrant
+Estrogen receptor|เป็นเป้าของ tamoxifen และ raloxifene
+RANKL inhibitor|คือ denosumab ลดการสลายกระดูก
+Corticosteroid|เช่น prednisolone ลดการอักเสบ
+Corticosteroid, long-acting|คือ dexamethasone ออกฤทธิ์เกิน 36 ชั่วโมง
+Hydrocortisone 1%|steroid ทาความแรงต่ำ ใช้ที่หน้าได้
+Topical corticosteroid, moderate|เช่น triamcinolone 0.1%
+Glucocorticoid receptor=GR|เป็นเป้าของ steroid อยู่ใน cytoplasm แล้วเข้านิวเคลียส
+Mineralocorticoid agonist|คือ fludrocortisone เก็บ Na⁺
+Secondary adrenal insufficiency|ต่อมหมวกไตฝ่อจากใช้ steroid นานหรือ pituitary เสีย
+Primary adrenal insufficiency|คือ Addison's ผิวคล้ำ K⁺ สูง
+Adrenal crisis|ช็อกจากขาด cortisol มักเกิดเมื่อหยุด steroid ทันที
+Cushing's syndrome|cortisol เกิน หน้ากลม น้ำตาลสูง
+Conn's syndrome|aldosterone เกิน ความดันสูง K⁺ ต่ำ
+Pheochromocytoma|เนื้องอกที่หลั่ง catecholamine ต้องปิด α ก่อน β
+Carbonic anhydrase inhibitor|คือ acetazolamide, dorzolamide
+Carbonic anhydrase|สร้าง HCO₃⁻ ถูกปิดโดย acetazolamide
+ENaC blocker|คือ amiloride, triamterene เก็บ K⁺
+NKCC2|ตัวพาที่ loop of Henle เป็นเป้าของ furosemide
+Thiazide|เช่น HCTZ ทำงานที่ distal tubule
+Loop of Henle|เป็นที่ทำงานของ furosemide
+Distal tubule|เป็นที่ทำงานของ thiazide
+Calcium channel blocker, DHP|เช่น amlodipine, nifedipine ขยายหลอดเลือด ข้อเท้าบวม
+Calcium channel blocker, non-DHP=Non-DHP CCB|คือ verapamil, diltiazem ทำให้หัวใจช้าลง
+L-type Ca²⁺=Ca²⁺ channel|เป็นเป้าของ CCB ที่หลอดเลือดและหัวใจ
+AT₁ receptor=AT₁|เป็นเป้าของ ARB เช่น losartan
+Angiotensin receptor blocker|เช่น losartan, valsartan ไม่ทำให้ไอ
+Aldosterone synthase|สร้าง aldosterone ในชั้น glomerulosa
+Neprilysin|สลาย BNP ถูกปิดโดย sacubitril
+Neprilysin inhibitor|คือ sacubitril ใช้คู่ valsartan ในหัวใจวาย
+Chymase|สร้าง angiotensin II ได้โดยไม่ผ่าน ACE
+Nitrate|เช่น ISDN, nitroglycerin ให้ NO ขยายหลอดเลือดดำ
+α₁-selective blocker|เช่น prazosin, doxazosin เสี่ยงหน้ามืดครั้งแรก
+α₁ agonist=α₁-selective agonist|คือ phenylephrine ทำให้หลอดเลือดหดและรูม่านตาขยาย
+α₂ agonist|เช่น clonidine, brimonidine, dexmedetomidine
+β₁ agonist|คือ dobutamine ใช้เพิ่มแรงบีบหัวใจ
+β₂-selective agonist|เช่น salbutamol, terbutaline
+Vasopressor|ทำให้หลอดเลือดหด เช่น norepinephrine
+P2Y₁₂ inhibitor, irreversible|คือ clopidogrel, prasugrel
+GPIIb/IIIa antagonist|เช่น eptifibatide กันเกล็ดเลือดเกาะขั้นสุดท้าย
+TXA₂=Thromboxane|เรียกเกล็ดเลือดและทำให้หลอดเลือดหด aspirin ปิดการสร้าง
+INR|ใช้ติดตาม warfarin
+Plasmin|ละลาย fibrin ถูกกระตุ้นโดย alteplase
+Protamine sulfate=Protamine|ยาแก้พิษ heparin
+Gastrin receptor=CCK₂ receptor|รับ gastrin ที่ parietal cell สั่งหลั่งกรด
+Gastrin|สั่งหลั่งกรดในกระเพาะ
+Potassium-competitive acid blocker|คือ vonoprazan ไม่ต้องรอกรดเหมือน PPI
+Nizatidine=Roxatidine|เป็น H₂ blocker อีกตัวหนึ่ง
+Dopamine antagonist=D₂ antagonist|เช่น metoclopramide, domperidone, haloperidol
+NK₁ antagonist|คือ aprepitant กันอาเจียนจากเคมีบำบัดช่วงหลัง
+H₁ antagonist=H₁ receptor antagonist=Antihistamine|เช่น cetirizine, chlorpheniramine
+H₁ receptor antihistamine|เช่น cetirizine, loratadine
+Granisetron|เป็น 5-HT₃ antagonist เหมือน ondansetron
+EPS|อาการแข็งเกร็งสั่นจากปิด D₂
+Acute dystonia|กล้ามเนื้อเกร็งบิดฉับพลันจากปิด D₂ ให้ benztropine
+Benztropine|anticholinergic ใช้แก้ EPS
+Parkinsonism|สั่น แข็ง ช้า จากขาด dopamine หรือถูกปิด D₂
+Dantrolene IV|ใช้กับ malignant hyperthermia และ NMS
+Adsorbent|เช่น activated charcoal, smectite ดูดสารไว้ในลำไส้
+Acetylcholine=ACh|ทำให้กล้ามเนื้อหด ต่อมหลั่ง หัวใจช้า
+Nicotinic|receptor ของ ACh ที่กล้ามเนื้อลายและปมประสาท
+Cholinergic agonist|เช่น pilocarpine, bethanechol
+Levodopa|กลายเป็น dopamine ในสมอง ใช้ใน Parkinson's
+Dopa decarboxylase|เปลี่ยน levodopa เป็น dopamine ถูกปิดโดย carbidopa
+Catechol-O-methyltransferase|สลาย dopamine ถูกปิดโดย entacapone
+Monoamine oxidase B=MAO-B|สลาย dopamine ในสมอง ถูกปิดโดย selegiline
+MAO-A inhibitor=MAOI|เช่น moclobemide, phenelzine ห้ามคู่กับ SSRI
+Dopamine agonist, non-ergot|คือ pramipexole, ropinirole
+Dopamine agonist|ergot เช่น bromocriptine, cabergoline ลด prolactin
+Z-drug|เช่น zolpidem ใช้ช่วยหลับ
+Azapirone|คือ buspirone กังวลลดแต่ไม่ง่วง ออกฤทธิ์ช้า
+Benzodiazepine|เช่น diazepam, lorazepam เสี่ยงติดและง่วง
+Stimulant|เช่น methylphenidate ใช้ใน ADHD
+Phenothiazine|เช่น chlorpromazine ยาจิตเวชรุ่นแรก
+Clozapine|ใช้ในจิตเภทดื้อยา เสี่ยง agranulocytosis
+Chlorpromazine|ยาจิตเวชรุ่นแรก ง่วงและความดันตก
+Tetracyclic|คือ mirtazapine ทำให้ง่วงและอยากอาหาร
+Lithium toxicity|สั่น เดินเซ สับสน เมื่อระดับเกิน 1.5
+Anticholinergic toxicity|ตัวร้อน ปากแห้ง รูม่านตาขยาย สับสน
+Alcohol withdrawal|สั่น ชัก เพ้อ รักษาด้วย benzodiazepine
+TCA overdose|QRS กว้าง ชัก ให้ sodium bicarbonate
+Aldehyde dehydrogenase|สลาย acetaldehyde ถูกปิดโดย disulfiram
+Aldehyde dehydrogenase inhibitor=Antidote, aldehyde dehydrogenase inhibitor|คือ disulfiram ทำให้ดื่มเหล้าแล้วไม่สบาย
+Rhabdomyolysis|กล้ามเนื้อสลาย เช่นจาก statin
+Androgen receptor antagonist|เช่น bicalutamide, spironolactone
+Vasopressin V₂ antagonist|คือ tolvaptan ขับน้ำเปล่า แก้ Na⁺ ต่ำ
+Vasopressin V₁ agonist|เช่น terlipressin ทำให้หลอดเลือดหด
+Vasopressin analog|คือ desmopressin เก็บน้ำที่ไต
+Nephrogenic diabetes insipidus|ไตไม่ตอบสนอง ADH เช่นจาก lithium
+Benzimidazole|เช่น albendazole, mebendazole ฆ่าพยาธิ
+Avermectin=Ivermectin|ivermectin ทำให้พยาธิเป็นอัมพาต ใช้กับหิดด้วย
+Alzheimer's=Dementia|ความจำเสื่อม ใช้ donepezil
+Retinal detachment|จอตาลอก เห็นแสงวาบหรือม่านบัง
+Herpes simplex|ไวรัสเริม ใช้ acyclovir
+Herpes keratitis|เริมที่กระจกตา ห้ามหยอด steroid เดี่ยว
+Antihistamine eye drop|เช่น olopatadine ใช้กับตาคันจากภูมิแพ้
+Steroid eye drop|ใช้นานแล้วความดันตาขึ้นและต้อกระจก
+Local anesthetic eye drop|เช่น tetracaine ห้ามใช้เองที่บ้าน
+Isopto Atropine|ชื่อการค้าของ atropine หยอดตา ขยายม่านตา
+EP₃ receptor|รับ prostaglandin E
+Uveoscleral pathway|ทางระบายน้ำในตาที่ latanoprost เพิ่ม
+Acetaldehyde|สารจาก alcohol ทำให้หน้าแดง คลื่นไส้
+Wernicke's encephalopathy|ขาด B1 สับสน เดินเซ ตากลอกผิด
+Macrolide|เช่น azithromycin, clarithromycin จับ 50S
+Ketolide|คือ telithromycin ญาติของ macrolide
+Monobactam|คือ aztreonam ใช้กับแกรมลบ แพ้ penicillin ใช้ได้
+Fluoroquinolone|เช่น ciprofloxacin, levofloxacin
+Cephalosporin|เช่น ceftriaxone, cephalexin
+Rifamycin=Rifampicin|rifampicin ปิด RNA polymerase และเร่ง CYP
+Oxazolidinone|คือ linezolid
+Fosfomycin|ใช้ครั้งเดียวใน UTI ส่วนล่าง
+Nitrofurantoin|ใช้กับ UTI ส่วนล่าง ไม่ใช้เมื่อไตเสื่อมมาก
+Topical aminoglycoside|เช่น neomycin, gentamicin ทา
+Sulfonamide|เช่น sulfamethoxazole ขวางการสร้าง folate
+Penicillin-binding protein=Peptidoglycan cross-link|เป็นเป้าของ β-lactam
+Cell wall|ผนังแบคทีเรีย เป็นเป้าของ β-lactam และ vancomycin
+Dihydropteroate synthase|สร้าง folate ขั้นแรก เป็นเป้าของ sulfonamide
+Enoyl-ACP reductase, InhA|สร้าง mycolic acid เป็นเป้าของ isoniazid
+Efflux pump inhibitor|กันเชื้อปั๊มยาออก ยังไม่มีใช้ทั่วไป
+Pseudomonas=Pseudomonas aeruginosa|แกรมลบดื้อยา ใช้ ceftazidime, piperacillin/tazobactam
+ESBL E. coli|ดื้อ cephalosporin ใช้ carbapenem
+Anaerobe|เชื้อไม่ใช้ O₂ ใช้ metronidazole, clindamycin
+Aerobic Gram-positive|เช่น Staph, Strep
+Mycobacterium|เชื้อวัณโรคและโรคเรื้อน
+Streptococcus pneumoniae|เชื้อปอดบวมจากชุมชนที่พบบ่อย
+Typhoid|ไข้ไทฟอยด์ ใช้ ceftriaxone หรือ azithromycin
+Cmax/MIC|ยาที่ฆ่าตามความเข้มข้น เช่น aminoglycoside
+Gray baby syndrome|ทารกตัวเทาจาก chloramphenicol
+Kernicterus|bilirubin เข้าสมองทารก เช่นจาก sulfonamide
+Red man syndrome|ตัวแดงจากหยด vancomycin เร็วเกิน
+Neuraminidase|ช่วยไวรัสไข้หวัดใหญ่ออกจากเซลล์ เป็นเป้าของ oseltamivir
+M2 ion channel=M2 inhibitor|เป้าของ amantadine ปัจจุบันเชื้อดื้อแล้ว
+Polymerase acidic endonuclease inhibitor|คือ baloxavir
+Nucleoside analog|เช่น acyclovir ปลอมเป็นเบสของไวรัส
+Acyclovir|ใช้กับเริมและงูสวัด
+Valganciclovir|ใช้กับ CMV กดไขกระดูก
+Influenza|ไข้หวัดใหญ่ ใช้ oseltamivir
+Candidiasis=Candida albicans|เชื้อยีสต์ ใช้ fluconazole, nystatin
+Biliary sludge|ตะกอนน้ำดีจาก ceftriaxone
+Short-acting β₂ agonist|คือ salbutamol ใช้ตอนหอบ
+Methylxanthine derivative|คือ theophylline ช่วงปลอดภัยแคบ
+Leukotriene antagonist|คือ montelukast
+CysLT1 receptor|เป็นเป้าของ montelukast
+Mucolytic|เช่น N-acetylcysteine, ambroxol ละลายเสมหะ
+LABA + LAMA|คู่หลักใน COPD
+ICS + LAMA|ไม่ใช่คู่มาตรฐานถ้าไม่มี LABA
+SABA + SAMA|ใช้ตอนกำเริบ เช่น fenoterol/ipratropium
+Phosphodiesterase-4 inhibitor=PDE4 inhibitor=PDE4|คือ roflumilast ใช้ใน COPD
+PDE3 inhibitor=PDE3|คือ milrinone, cilostazol
+PDE5|เป็นเป้าของ sildenafil ห้ามคู่ nitrate
+Topical PDE4 inhibitor|คือ crisaborole
+Topical JAK inhibitor|คือ ruxolitinib ชนิดทา
+Calcineurin=Calcineurin phosphatase|เป็นเป้าของ cyclosporine, tacrolimus
+Retinoid|เช่น tretinoin, adapalene ห้ามในคนท้อง
+Retinoic acid receptor|เป็นเป้าของ tretinoin และ adapalene
+Vitamin D receptor=VDR|เป็นเป้าของ calcitriol, calcipotriol
+Vitamin D analog|เช่น calcitriol, calcipotriol
+Coal tar|ใช้กับสะเก็ดเงินและรังแค เปื้อนและไวแดด
+Vaseline|เคลือบผิวกันน้ำระเหย
+Skin-lightening agent|เช่น hydroquinone ใช้กับฝ้า
+Azelaic acid|ใช้กับสิวและฝ้า ใช้ในคนท้องได้
+BPO + adapalene=Topical retinoid + benzoyl peroxide|คู่รักษาสิวที่ไม่ทำให้เชื้อดื้อ
+Clindamycin + BPO|คู่ยาฆ่าเชื้อกับ BPO ลดการดื้อ
+Tinea cruris|สังคัง ใช้ยาฆ่าเชื้อราทา
+Onychomycosis|เชื้อราที่เล็บ ใช้ terbinafine กิน
+Seborrheic dermatitis|ผื่นมันเป็นขุย ใช้ ketoconazole
+Alopecia areata|ผมร่วงเป็นหย่อมจากภูมิคุ้มกัน
+Contact dermatitis|ผื่นจากสิ่งที่สัมผัส
+Rosacea|หน้าแดงเรื้อรัง ใช้ metronidazole ทา
+Melasma|ฝ้า ใช้ hydroquinone และกันแดด
+Scalp psoriasis|สะเก็ดเงินที่หนังศีรษะ
+Dermatophyte|เชื้อรากลาก
+Hand-foot syndrome|มือเท้าแดงลอกจาก capecitabine, doxorubicin liposomal
+Mesna|กันกระเพาะปัสสาวะเลือดออกจาก ifosfamide
+Dexrazoxane|กันหัวใจเสียจาก doxorubicin
+Acrolein|สารพิษจาก cyclophosphamide ที่กัดกระเพาะปัสสาวะ
+Topoisomerase I|เป็นเป้าของ irinotecan, topotecan
+Topoisomerase II=Topoisomerase|เป็นเป้าของ etoposide, doxorubicin
+BCR-ABL|เป็นเป้าของ imatinib ใน CML
+HER2|เป็นเป้าของ trastuzumab
+CD20|เป็นเป้าของ rituximab
+Proteasome|เป็นเป้าของ bortezomib
+mTOR inhibitor|เช่น everolimus, sirolimus
+Tyrosine kinase receptor|receptor ที่เติม phosphate ให้ tyrosine เช่น insulin, EGFR
+Neuropathy|ชาปลายมือเท้า เช่นจาก vincristine, paclitaxel, isoniazid
+Cardiomyopathy|กล้ามเนื้อหัวใจเสีย เช่นจาก doxorubicin
+UGT1A1|กำจัด SN-38 คนที่ทำงานน้อยพิษจาก irinotecan สูง
+DPD|สลาย 5-FU ขาดแล้วพิษรุนแรง
+SN-38|ตัวออกฤทธิ์ของ irinotecan
+FdUMP|ตัวออกฤทธิ์ของ 5-FU
+NAT2|เติม acetyl ให้ isoniazid คนทำช้าเสี่ยงชา
+OCT2|พา metformin ออกทางไต
+P-glycoprotein|ปั๊มยาออก เช่น digoxin, loperamide
+HLA-B*15:02|เสี่ยง SJS จาก carbamazepine
+TPMT*3A|สลาย azathioprine และ 6-MP ช้า ไขกระดูกถูกกด
+CYP2C19*2|เปลี่ยน clopidogrel ได้น้อย ยาไม่ค่อยออกฤทธิ์
+CYP2D6 poor metabolizer|เปลี่ยน codeine เป็น morphine ไม่ได้
+AICAR|สารที่คั่งเพราะ methotrexate ทำให้ adenosine เพิ่ม
+DHODH|สร้าง pyrimidine เป็นเป้าของ leflunomide
+Sulfapyridine|ส่วนของ sulfasalazine ที่ทำให้เกิดผลข้างเคียง
+M6G|สารจาก morphine ที่ยังแก้ปวด คั่งเมื่อไตเสื่อม
+NSAID|เช่น ibuprofen, diclofenac ปิด COX
+Fenamate|เช่น mefenamic acid
+LTA₄=LTC₄|อยู่ในสาย leukotriene ทำให้หลอดลมตีบ
+Leukotriene|ทำให้หลอดลมตีบ มาจาก 5-LOX
+Prostaglandin|ทำให้ปวด ไข้ และปกป้องกระเพาะ
+Prostaglandin F₂α|ทำให้มดลูกหดและลดความดันตา
+Oxytocin receptor|กระตุ้นแล้วมดลูกหด
+Oxytocic peptide|คือ oxytocin เร่งคลอด
+Oxytocin antagonist|คือ atosiban ยับยั้งคลอด
+Tocolytic|ยายับยั้งคลอด เช่น nifedipine, terbutaline
+Progestin|เช่น levonorgestrel ทำให้มูกข้นและกันไข่ตก
+Progesterone receptor modulator|คือ ulipristal คุมฉุกเฉินได้ถึง 120 ชั่วโมง
+Progesterone antagonist|คือ mifepristone
+Gonadotropin|FSH, LH, hCG ใช้กระตุ้นไข่
+LH receptor|รับ LH และ hCG ทำให้ไข่ตก
+LNG 1.5 mg|ยาคุมฉุกเฉิน กินภายใน 72 ชั่วโมง
+DMPA|ยาคุมฉีดทุก 3 เดือน
+Prolactinoma|เนื้องอกหลั่ง prolactin ใช้ cabergoline
+Triptan|เช่น sumatriptan ใช้ตอนปวด migraine
+Ergot|เช่น ergotamine หลอดเลือดหดแรง
+CGRP antagonist|เช่น rimegepant, erenumab ใช้กับ migraine
+Cluster headache|ปวดรอบตาข้างเดียวเป็นชุด ใช้ O₂ กับ sumatriptan
+Absence seizure|เหม่อสั้น ๆ ในเด็ก ใช้ ethosuximide หรือ valproate
+Status epilepticus|ชักไม่หยุด ให้ benzodiazepine ก่อน
+Gingival hyperplasia|เหงือกบวมโตจาก phenytoin, nifedipine, cyclosporine
+Nephrolithiasis|นิ่วไต เช่นจาก topiramate, acetazolamide
+MHD|ตัวออกฤทธิ์ของ oxcarbazepine
+Nortriptyline|ตัวออกฤทธิ์ของ amitriptyline
+Thiopurine|คือ azathioprine, 6-MP
+Xanthine oxidase inhibitor|คือ allopurinol, febuxostat
+Urinary acidifier|ทำให้ปัสสาวะเป็นกรด นิ่ว uric acid จะแย่ลง
+Iron chelator=Antidote, iron chelator=Chelating agent|จับโลหะออก เช่น deferoxamine
+Antidote, cholinesterase reactivator|คือ pralidoxime ใช้กับยาฆ่าแมลง
+Methylene blue|แก้ methemoglobinemia
+Sodium bicarbonate 8.4%|ทำให้เลือดเป็นด่าง ใช้ใน TCA เกินขนาด
+Cation exchange resin|จับ K⁺ ในลำไส้ เช่น Kayexalate
+K⁺ removal therapy|เอา K⁺ ออกจากตัว เช่น resin, furosemide, ล้างไต
+Potassium shift therapy|ดัน K⁺ เข้าเซลล์ เช่น insulin, salbutamol
+Isotonic crystalloid|เช่น NSS, Ringer's lactate ใช้เติมน้ำในหลอดเลือด
+Ringer's lactate|มี Ca²⁺ จึงห้ามผสมกับ ceftriaxone และเลือด
+D5W|น้ำตาล 5% ไม่มีเกลือ
+Hypertonic saline|ใช้ใน Na⁺ ต่ำรุนแรงหรือลดสมองบวม
+Phosphate binder|เช่น CaCO₃, sevelamer กินพร้อมอาหาร
+PTH receptor|เป็นเป้าของ teriparatide
+Calcitonin receptor|เป็นเป้าของ calcitonin ลดการสลายกระดูก
+GH receptor antagonist|คือ pegvisomant
+GH|ฮอร์โมนเติบโต ถูกกดด้วย octreotide
+Erythropoietin|กระตุ้นไขกระดูก ใช้ในโลหิตจางจากไตวาย
+Ferritin|บอกเหล็กสะสม
+Transferrin|พาเหล็กในเลือด
+Cobalamin|คือ vitamin B12
+Thiamine|คือ vitamin B1
+G6PD deficiency|เม็ดเลือดแดงแตกจาก primaquine, dapsone, ถั่วปากอ้า
+Glutathione reductase|ทำ glutathione กลับมาใช้ใหม่โดยใช้ NADPH
+Hodgkin|มะเร็งต่อมน้ำเหลือง ใช้ ABVD
+ABVD|สูตรของ Hodgkin lymphoma
+FOLFOX|สูตรของมะเร็งลำไส้ใหญ่
+Chronic myeloid leukemia|ใช้ imatinib
+HER2+ breast cancer|ใช้ trastuzumab
+Toxic megacolon|ลำไส้ใหญ่พองจากอักเสบรุนแรง ห้ามยาหยุดถ่าย
+Pancreatitis|ตับอ่อนอักเสบ เช่นจาก valproate, GLP-1 agonist
+Hepatitis|ตับอักเสบ เช่นจาก isoniazid
+GERD|กรดไหลย้อน ใช้ PPI
+Anaphylaxis|แพ้รุนแรง ให้ epinephrine IM ทันที
+Nephrotic syndrome|โปรตีนรั่วทางไต บวม
+Acute gout|ใช้ NSAID, colchicine หรือ steroid ยังไม่เริ่ม allopurinol
+Total cholesterol|รวมทั้ง LDL และ HDL จึงไม่ใช่เป้าหลัก

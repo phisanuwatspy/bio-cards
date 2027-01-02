@@ -1,0 +1,352 @@
+# ข้อลวงที่เปลี่ยนทั้งข้อความ บอกว่าข้อความนั้นเป็นของอะไร: รหัสการ์ด|ลำดับข้อเท็จจริง 0–2|โน้ตของลวงตัวที่ 1|2|3 (ว่าง = เกมเทียบคำที่ต่างให้เอง)
+a01h6yy|0|นี่คือ effector|นี่คือ integrating center|
+a01h6yy|2|ปรับได้ เช่นเวลาเป็นไข้|คนปกติก็เปลี่ยนตามเวลาของวัน|ค่าที่วัดได้ต้องเอามาเทียบกับ set point จึงไม่ใช่ตัวเดียวกัน
+a027nh9|0||cell membrane เป็นขอบนอก ไม่รวมใน cytoplasm|
+a027nh9|1||กลุ่มนี้ไม่มีเยื่อหุ้ม|
+a02ldqp|2|เป็นงานของ cholesterol|เป็นงานของโปรตีน channel กับ pump|ATP มาจาก mitochondria
+a023psi|1|นี่คือ integral protein|โปรตีนที่ฝังอยู่ก็เป็น integral|ลอยอิสระแล้วไม่นับเป็นโปรตีนของเยื่อ
+a023psi|2|เป็น transporter กับ channel|เป็นป้ายบอกตัวเซลล์|เป็น cytoskeleton
+a02shyn|1|นี่คือ constitutive secretion|แบบนี้คือ steroid ไม่มีถุงเก็บ|ไป lysosome คือถูกย่อย ไม่ใช่หลั่ง
+a02w079|2|||นี่คือ intermediate filament
+a02d6ib|1|เป็นเส้นหดตัวของกล้ามเนื้อ|เป็น intermediate filament|เป็นโครงของนิวเคลียส
+a02d6ib|2|นี่คือ dynein||
+a03ltzm|2||เหี่ยวเกิดเมื่อตัวละลายเข้าเซลล์ไม่ได้ แต่ urea เข้าได้|
+a036s2m|0||นี่คือ isotonic|
+a03xw3m|0|เป็น carrier ต้องรอ insulin|เป็น gated channel เปิดเมื่อศักย์เปลี่ยน|เป็น gated channel เปิดเมื่อมีสัญญาณ
+a03xw3m|2|สวนทางกัน คือ antiport|สวนทางกัน คือ antiport|พาตัวเดียว คือ uniport
+a03nrqo|0|นี่คือ GLUT4|นี่คือ GLUT3|นี่คือ GLUT1
+a0425ut|2|นี่คือ tight junction|นี่คือ adherens junction กับ desmosome|ใช้ตอนหลั่งสาร ไม่ใช่รอยต่อเซลล์
+a04l9oj|1|เป็นขั้นตอนเปิดทำงานของ RTK|ทิศตรงข้าม ทำให้ไวขึ้น|ไม่ใช่วิธีลดความไวของ receptor
+a04jmzm|1||นี่คือ Gαq|
+a046ld4|2|เป็น ion channel|เป็น GPCR|เป็น receptor ในนิวเคลียส
+a04b3vz|0|เป็น steroid receptor จับคู่ตัวเอง|เป็น RTK ที่ผิวเซลล์|เป็น GPCR
+a05gnmd|0|z ต้องเป็นตัวหาร และสลับในกับนอก||
+a05yubl|0|||โปรตีนที่ผ่านไม่ได้ทำให้สองฝั่งไม่เท่ากัน
+a05yubl|2|สลับลำดับ Cl⁻ ต้องนำก่อน||Cl⁻ ผ่านเยื่อได้ จึงต้องเคลื่อนด้วย
+a05f7cj|2|||นี่คือ absolute refractory period
+a06tz44|0|||ขัดกับ all-or-none แรงเกินก็สูงเท่าเดิม
+a062mqe|0|ใช้เวลาวัดคือ chronaxie|ต้องเป็นค่าต่ำสุด|2 เท่าใช้ตอนวัด chronaxie
+a062mqe|1||นี่คือ rheobase|
+a062mqe|2||แต่ละเส้นมี threshold ไม่เท่ากัน|ทิศทางไม่เกี่ยวกับขนาดสัญญาณ
+a06jv7i|1|นี่คือ depolarization||
+a06xb10|1|นี่คือ relative refractory|นี่คือ supernormal period|AP มีขนาดคงที่
+a06xb10|2|||pump หยุดมีผลช้ามาก ไม่ใช่ในหลักมิลลิวินาที
+a06hg6b|1|บริเวณเดิมยัง refractory อยู่|refractory ตามหลัง AP ไม่ได้มาก่อน|NT หลั่งที่ปลายเท่านั้น
+a061vas|2|Aβ คือ group II|Aδ คือ group III|C คือ group IV
+a06r336|1||เป็น glia แต่ไม่สร้าง myelin|
+a07e1l2|0|||นี่คือ temporal กับ spatial summation
+a07nl1v|2|||Ca²⁺ เป็นตัวสั่งหลั่ง ปริมาณจึงมีผล
+a076bnw|0||นี่คือ curare|
+a08xt66|2|||Nissl ย้อมติด RNA ใน cell body ไม่ใช่ท่อใน dendrite
+a08x35h|0|อยู่ใน dura mater|นี่คือ pia mater|
+a08x35h|1|นี่คือ pia mater|นี่คือ arachnoid mater|
+a08w3w2|0|นี่คือ parieto-occipital sulcus||อยู่ด้านล่างหลัง ไม่ใช่ร่องกลาง
+a08w3w2|1|อยู่ precentral gyrus|อยู่ occipital lobe|อยู่ temporal lobe
+a08ywgj|0|ฝั่งรับเข้าคือ striatum||นี่คือ substantia nigra
+a08ywgj|1|นี่คือ lentiform nucleus||
+a08ywgj|2|เสียที่ cortex กับ cerebellum|เสียที่รอยต่อประสาทกับกล้ามเนื้อ|เสียที่ myelin
+a08vpwc|0|เป็นหน้าที่ของ hypothalamus|อยู่ที่ midbrain|เป็นหน้าที่ของ cerebellum
+a08we0b|0|เป็นของ stroke ที่ทางสั่งการ|นี่คือ Parkinson's|เป็นของทางรับความรู้สึก
+a08we0b|2|นี่คือ vestibulocerebellum|นี่คือ cerebrocerebellum|cerebellum ไม่เริ่มการเคลื่อนไหวเอง
+a086noo|0||ต้องแบ่งตามเส้นประสาท ไม่ใช่หลอดเลือด|
+a09lgea|2|นี่คือ ACA|นี่คือ MCA|นี่คือ vertebrobasilar
+a0968h3|0|ละลายน้ำ ต้องมีตัวพา|ใหญ่เกิน ต้องใช้ถุง|กลุ่มนี้ผ่านเองไม่ได้
+a0968h3|1|ใช้ transporter|แพร่ผ่านไขมันได้เอง|ใช้ channel กับ pump
+a0968h3|2|ตรงข้าม CVOs ต้องชิมเลือด จึงไม่มีกำแพง||
+a090hjz|1||แบบนี้คือตับกับไขกระดูก|
+a090hjz|2|SAH มาจาก aneurysm แตก||SDH มาจากหลอดเลือดดำ
+a10vszw|0|parotid ใช้ CN IX||ในลูกตาใช้ CN III
+a10tzj1|2|||hypothalamus คุม autonomic ส่วน cerebellum คุมการเคลื่อนไหว
+a106c0e|1|ต้องเป็น agonist antagonist จะทำให้หอบ||
+a106c0e|2|||นี่คือ prazosin
+a10mij0|2|นี่คือ nigrostriatal||
+a11a53p|1|นี่คือ semi-automatic|นี่คือ reflex|นี่คือ stretch reflex
+a11wgdm|0||นี่คือ inverse stretch reflex|นี่คือ α-γ coactivation
+a11wgdm|1|นี่คือ stretch reflex|GTO ทำให้คลาย ไม่ใช่หด|นี่คือ withdrawal reflex
+a11eyga|0|นี่คือ LMN lesion||
+a11h47e|0||นี่คือ inverse stretch reflex|
+a11h47e|1|งอทั้งสองข้างก็ล้ม|ขาข้างเดิมต้องงอหนี|คนใช้ขาอีกข้างรับน้ำหนัก
+a11rpng|0|นี่คือ UMN lesion||
+a11rpng|1||mixed nerve คือ V, VII, IX, X|
+a126ltx|1|สลับคู่กัน SNc คู่กับ nigrostriatal||
+a1262o2|1|นี่คือ beta|นี่คือ theta|นี่คือ delta
+a1262o2|2|นี่คือ alpha|นี่คือ beta|
+a12waoa|0|นี่คือ NREM หลับลึก|ละเมอเดินเกิดใน NREM และ REM กล้ามเนื้อต้องอ่อนแรง|นี่คือ NREM stage 2
+a12waoa|1|นี่คือหลับลึก|alpha คือตื่นหลับตา ตากลอกเร็วคือ REM|นี่คือ absence seizure
+a120j0f|0|||orexin ใช้ตอนตื่น
+a120j0f|2|ตรงข้าม หลับแล้วถูกล้างออก|สารที่ขึ้นกับแสงคือ melatonin และลดลงเมื่อมีแสง|
+a12swbo|1||เป็นอาการนอนไม่หลับ|นี่คือ absence seizure
+a12swbo|2||นี่คือ narcolepsy|นี่คือ Parkinson's
+a13k10i|2|เป็น primary cortex|เป็น primary cortex|เป็นส่วนรับอวัยวะภายใน
+a13sc41|0|นี่คือ extinction|นี่คือการฝึกต่อ (reinforcement)|นี่คือ habituation
+a13gw53|1|นี่คือ Wernicke's aphasia||Broca's ยังเข้าใจภาษา
+a13gw53|2|นี่คือ Broca's aphasia|นี่คือ conduction aphasia|นี่คือ dysarthria
+a13vr6s|2|เป็นงานของ basal ganglia กับ cerebellum|เป็นงานของ amygdala|ความจำเก่าเก็บอยู่ใน cortex
+a131us9|1|นี่คือ retrograde amnesia|ทักษะเป็นความจำคนละระบบ มักยังอยู่|นี่คือ prosopagnosia
+a14plnp|2||ทางนี้คือ amygdala ไป hypothalamus|
+a14ignk|2|นี่คือ posterior hypothalamus|นี่คือ VMN|นี่คือ osmoreceptor ใกล้ OVLT
+a14kyh5|2|VMN ยับยั้ง rage ถูกทำลายจึงก้าวร้าว||ศูนย์หิวคือ lateral hypothalamus
+a14fwe6|0|ทิศกลับกัน ต้องเริ่มจากอารมณ์|นี่คือ malingering|นี่คือ epilepsy
+a15bdvy|0|นี่คือ transduction|นี่คือ transmission|นี่คือ perception
+a15bdvy|1||นี่คือ modulation|นี่คือ perception
+a152cyv|1||นี่คือ Ruffini|
+a152cyv|2|นี่คือ Pacinian||นี่คือ Golgi tendon organ
+a1543y6|1||นี่คือ Pacinian|นี่คือ Ruffini
+a1543y6|2||นี่คือ Pacinian|
+a1593ok|2||นี่คือ Pacinian|นี่คือ free nerve ending
+a15atxl|1|นี่คือ tonic receptor|receptor ทุกชนิดไม่ได้ร้อนขึ้นเอง|
+a1505ar|1|กลุ่มนี้ลดปวด|เป็น NT ทั่วไป ไม่ใช่ของทางปวด|กลุ่มนี้ยับยั้ง
+a15nwwx|0|นี่คืองูสวัด||นี่คือ migraine
+a15d7mu|0||นี่คือ two-point discrimination|
+a16ywgj|0|||GPi ใช้ GABA จึงยับยั้ง ไม่ใช่กระตุ้น
+a16ywgj|2|นี่คือ direct pathway||
+a16we0b|2|นี่คือ flocculonodular lobe|นี่คือ intermediate zone|นี่คือ vermis
+a17y3pl|0|นี่คือ bone conduction||
+a17zss8|2|นี่คือ Meniere's disease|นี่คือ otosclerosis|เป็น conductive loss
+a176itq|1|นี่คือ esotropia|นี่คืออัมพาตกล้ามเนื้อตา|nystagmus มีจังหวะช้ากับเร็วไม่เท่ากัน
+a17jpxu|2|นี่คือ Meniere's disease|นี่คือ vestibular neuritis|
+a18yd8y|2||นี่คือ dysosmia|
+a18i001|0|นี่คือ anosmia|นี่คือ dysgeusia|CN XII คุมการขยับลิ้น ไม่รับรส
+a18i001|2|นี่คือรสเค็ม|นี่คือรสหวาน|
+a19pmjt|1||นี่คือ cornea|นี่คือ ciliary body
+a19zngs|0||นี่คือ pilocarpine|นี่คือ mydriatic เช่น tropicamide
+a19zngs|2|||เป็นงานของ lacrimal gland
+a19tp41|0|นี่คือ cone||
+a192cyv|2|เป็นงานของ LGN|เป็นงานของ inferior colliculus|เป็นงานของ visual cortex
+a19bngz|0||นี่คือ bitemporal hemianopia|
+a19bngz|2|ได้ homonymous hemianopia|ได้ตาบอดเสี้ยวบน (quadrantanopia)|ได้ตาบอดข้างเดียว
+a196091|1|นี่คือ accommodation reflex|นี่คือ light reflex|
+a19d980|2||นี่คือต้อกระจก|นี่คือสายตาสั้น
+a20n8xh|0|นี่คือ endocrine gland||
+a20a2ea|1|นี่คือ AADC||
+a20a2ea|2|||นี่คือ PNMT
+a20e0py|0|||เติมหมู่แล้วหมดฤทธิ์ เตรียมขับทิ้ง
+a207szr|0|||นี่คือ negative feedback
+a207szr|2|นี่คือ humoral control||
+a21lzw5|0||prolactin ไม่กด TSH|ตรงข้าม LH ถูกกด
+a217glp|1|ทำให้ความดันลด ไม่ตรงกับชื่อ vasopressin|นี่คือ AVPR2|นี่คือ M₂
+a224ync|1|ทิศกลับกัน deiodinase ตัด I ออกจาก T4|นี่คือ trapping|
+a224ync|2|I⁻ ถูกดูดเข้าสวน gradient จึงใช้ channel ไม่ได้||
+a2286ol|0|||T3 เสริมฤทธิ์ ไม่ได้ลด
+a23tq4s|0||หลอดลมขยายคือ β2|หัวใจเร็วขึ้นคือ β1
+a23tq4s|2||หลอดลมใช้ β2 ปิด β1 อย่างเดียวจึงเสี่ยงน้อยกว่า|เป็นยาปิด ไม่ใช่กระตุ้น
+a23fr6g|2|นี่คือ CYP21|นี่คือ CYP11B1|นี่คือ CYP11A1
+a23h2ja|1|ทิศตรงข้าม||rickets มาจากขาด vitamin D
+a23h2ja|2|ก่อนนอนคือช่วงต่ำ|ตอนตื่นยังสูงอยู่|ขึ้นลงตามนาฬิกาของวัน
+a24l07j|0|||นี่คือ phase II
+a24l07j|1|||Ca²⁺ มีช่องของตัวเอง ส่วน GLUT2 พาแต่น้ำตาล
+a24dqzm|1|นี่คือผลของ cortisol|insulin เก็บของ จึงไม่เพิ่มการสลาย|insulin เพิ่มการสร้าง
+a24fjex|1|นี่คือผลของ insulin||
+a24fjex|2||somatostatin ยับยั้งทั้งคู่|
+a249wce|0||ketone ไม่ได้ทำให้กระเพาะปัสสาวะบีบ|aldosterone เก็บ Na⁺ กับน้ำ
+a258alf|1|||ต้องเป็นกรดจึงละลายแร่ธาตุได้
+a250d2t|2||เคาะแก้มคือ Chvostek sign และบอก Ca²⁺ ต่ำ|hypokalemia ทำให้อ่อนแรง ไม่ใช่มือเกร็ง
+a25fg4e|0|ทิศตรงข้าม|ทำให้เก็บ Na⁺|สั่งให้หลั่ง aldosterone เพิ่ม
+a25wnc8|0|นี่คือผลของ PGI₂ กับ β2 agonist||
+a25wnc8|2|||นี่คือ thromboxane A₂
+a26915a|0||elastin มีน้อยในกระดูก|แร่ธาตุเป็นอีกส่วนหนึ่ง ไม่ใช่โปรตีน
+a263j8f|1||นี่คือ osteocyte|นี่คือ calcified cartilage
+a26qsqj|0|นี่คือ Haversian canal|นี่คือ canaliculi|นี่คือ medullary cavity
+a26qsqj|1|นี่คือ concentric lamellae|นี่คือ circumferential lamellae|นี่คือ trabeculae
+a26qsqj|2|||กระดูกไม่มีชั้นไขมันสลับ
+a26oovk|1||นี่คือ red marrow|
+a26oovk|2|||นี่คือ epiphysis
+a26m0ks|1|||นี่คือ hematoma
+a26m0ks|2|นี่คือ hematoma|นี่คือ bony callus|นี่คือ remodeling
+a271d5z|0|นี่คือ elastic cartilage|นี่คือ fibrocartilage|
+a273qaq|0||นี่คือ synovial joint|
+a273qaq|2|นี่คือ synarthrosis||
+a27sksp|0|นี่คือ synchondrosis|นี่คือ suture กับ gomphosis|นี่คือ synovial joint
+a27sksp|1|นี่คือ symphysis|เป็น elastic cartilage และไม่ใช่ข้อต่อ|
+a276i0t|1||นี่คือ articular cartilage|นี่คือ meniscus
+a276i0t|2||เป็นงานของ cartilage กับ meniscus|เป็นงานของ ligament
+a27iq9p|0|นี่คือ hinge|นี่คือ saddle|นี่คือ plane
+a28wtg1|1|นี่คือ skeletal muscle|นี่คือ smooth muscle|
+a28mvc3|0|||ส่วนที่ยาวเท่าเดิมคือ A-band
+a28mvc3|2|||ตัวที่จับ Ca²⁺ คือ troponin C
+a28sok6|0|นี่คือ spasticity|นี่คือ atrophy|นี่คือ fatigue หรือ myasthenia gravis
+a28iy06|1|นี่คือ β2|นี่คือ nitric oxide|นี่คือ M₂
+a299y8c|1|||นี่คือ carboxyhemoglobin
+a299y8c|2|||นี่คือ HbA₂
+a29k4fx|0|||นี่คือ lymphocyte
+a29k4fx|1|นี่คือ lymphocyte|นี่คือ eosinophil|
+a29k4fx|2|นี่คือ B lymphocyte||
+a29zecz|0|||นี่คือ innate immunity
+a29e68v|1|สลับตัวกัน และ NO กับ PGI₂ เป็นตัวห้ามเกาะ||
+a29e68v|2|||นี่คือ plasmin
+a29lvkp|0|นี่คือ factor Xa||
+a30main|1|||นี่คือ fibroblast
+a31main|0|||ช่วงนี้คือ PR segment
+a31main|1|||Purkinje อยู่ในช่วง QRS
+a31main|2|นี่คือ SA node|ลำดับกลับกัน atrium ต้องบีบก่อน|
+a33main|2|septic หลอดเลือดขยาย|นี่คือ hypovolemic shock|นี่คือ cardiogenic shock
+a34main|0|||เป็นงานของเมือกกับ cilia
+a34main|1||นี่คือ emphysema|เลือดไม่ได้อยู่ใน pleural space
+a34main|2||ออกง่ายค่าจะไม่ต่ำ|
+a35main|1||นี่คือ methemoglobin จาก nitrite|CO แย่งที่ O₂ ไม่ได้ทำลายปอด
+a35main|2|||ตัวสั่งคือ O₂ ต่ำ และหดเฉพาะจุด
+a36main|1||อยู่ปลายกระเพาะ คือ pyloric stenosis|
+a38main|0|นี่คือ stellate cell|นี่คือ hepatocyte|
+a38main|1|นี่คือ conjugated bilirubin|ต้องผ่านตับเติมหมู่ก่อน|
+a39main|0||นี่คือ principal cell|นี่คือ podocyte
+a40main|1|||นี่คือ ADH
+a41main|0||นี่คือ metabolic alkalosis|
+a41main|1|นี่คือ respiratory acidosis||นี่คือ metabolic alkalosis
+a42main|0|||นี่คือ Sertoli cell
+o01bomd|0|สลับกัน|ดูขั้ว ไม่ได้ดูขนาด|ไม่มีขั้วละลายใน hexane ได้
+o01zmix|0|นี่คือ sawhorse|นี่คือ wedge–dash|นี่คือ Fischer projection
+o01plqw|2||นี่คือ hybridization|C ชอบแบ่ง e⁻ เป็นโควาเลนต์
+o02z1ye|1||เรียงกลับหัว|
+o02q0gg|0|||ไม่บอกตำแหน่งจะไม่รู้ว่าเป็นตัวไหน
+o02q0gg|1|นี่คือ benzyl|นี่คือ phenylene|นี่คือ cyclohexyl
+o02q0gg|2|นี่คือ phenyl||นี่คือ styryl
+o02wee0|1||นี่คือ nitro|นี่คือ amide
+o02wee0|2|นี่คือ ketone||
+o03aopr|0|||ลูกศรสองหัวไม่ได้แทนการย้าย e⁻
+o03aopr|2|นี่คือ heterolytic||
+o03pkux|0|นี่คือ intermediate||ผลิตภัณฑ์อยู่จุดต่ำ
+o0394om|0|นี่คือแบบ SN1|นี่คือ addition–elimination|นี่คือ radical chain
+o0394om|1|||ลูกศรแสดงการย้าย e⁻ เท่านั้น
+o0322e8|0||นี่คือ addition|นี่คือ substitution
+o0322e8|1||นี่คือ isomerization|
+o0322e8|2|นี่คือ substitution|นี่คือ elimination|นี่คือ rearrangement
+o04s6uk|0|||benzene เป็นวงแบนเพราะ sp²
+o04s6uk|1|||แค่พลิกรูป ไม่มีพันธะแตก
+o04z6s9|0|H-bond ต้องเป็น H ที่ติด N, O, F|C–H แทบไม่มีขั้ว|alkane ไม่มีประจุ
+o04z6s9|1||ไม่มีขั้วจึงไม่เข้ากับน้ำ|ละลายในตัวทำละลายไม่มีขั้ว
+o04z6s9|2|alkane เบากว่าน้ำ น้ำมันจึงลอย||
+o04vnpv|1|นี่คือ constitutional isomer||นี่คือ functional isomer
+o056y43|1|สลับกัน|ดูว่าอยู่ด้านเดียวกันไหม ไม่ดูระนาบ|การหมุนแสงใช้ (+) กับ (−)
+o05hbhc|1||นี่คือ hydrogenation|นี่คือ hydroxylation
+o05vrnk|0|นี่คือ oxidative cleavage||
+o05vrnk|1|||C กลางเกะกะมากกว่า
+o06z6s9|0|||ไม่มี H-bond จึงต่ำกว่าน้ำมาก
+o074z95|0|benzene ไม่มีขั้วและลอยบนน้ำ||
+o074z95|2|นี่คือ cyclohexane||
+o07trbh|1||ตัวที่ให้ e⁻ คือเมฆ π ไม่ใช่ H|รับ H⁻ คือเป็น electrophile
+o08b9yn|1||นี่คือ alkane|
+o08b9yn|2|เบากว่าน้ำ และยิ่งใหญ่ยิ่งเดือดสูง||
+o087pid|2|นี่คือ axial|นี่คือ axial|ที่ว่างตรงนี้กว้าง จึงเหมาะกับหมู่ใหญ่
+o08d3zf|0|||ได้กรดต้องใช้ KMnO₄ ตัดพันธะ
+o08z2cg|0||นี่คือ substitution|
+o08z2cg|1||นี่คือ substitution|
+o09kttf|0|นี่คือ conformer|นี่คือ constitutional isomer|สูตรต่างกันไม่นับเป็น isomer
+o09kttf|1|นี่คือ configurational isomer|พันธะคู่หมุนไม่ได้|นี่คือ enantiomer
+o09nbqq|1|เส้นตั้งต่างหากที่ชี้ไปหลัง|Fischer ไม่มีเส้นในระนาบ มีแต่ C กลาง|หมุนแล้ว configuration อาจกลับ
+o09laxv|0||กฎดูเลขอะตอม ไม่ใช่ขนาด|ต้องไล่ดูต่อจนเจอจุดต่าง
+o09fg3x|0|||นี่คือ conformer หมุนเปลี่ยนกันได้
+o09fg3x|2||นี่คือ chiral molecule ทั่วไป|
+o104z6w|2|||X ดึง e⁻ ไป C จึงไม่เป็นกลาง
+o1036qb|1|นี่คือ SN1|ต้องมี R–X ด้วยเสมอ|ชนกันทีละ 1 ต่อ 1
+o1052tf|1|Nu⁻ เข้าด้านหลังคือ SN2||นี่คือ SN2
+o1052tf|2||นี่คือ SN2|
+o10hkbx|0|ได้ alcohol ต้องใช้ KOH ในน้ำ|KOH เป็นเบส|ตัดพันธะคู่ใช้ KMnO₄ ร้อน
+o118204|1||ตัวเล็กละลายน้ำได้ทุกสัดส่วน|โซ่ยาวไม่ชอบน้ำ จึงละลายน้อยลง
+o11nwdw|0||นี่คือ Markovnikov's rule|ขจัดครั้งเดียวได้แค่ alkene
+o11nwdw|2||1° ทำ C⁺ ไม่เสถียร จึงไป E2|
+o11ih9d|0|SN1 ไม่กลัวเกะกะ||
+o11ih9d|1|นี่คือ 3° alcohol|นี่คือ 2° alcohol|ตะกอนเหลืองคือ iodoform test
+o11q55k|2|||ester ต้องมีกรดมาทำกับ alcohol
+o11u2c8|0|||ทำกับ Na ได้ H₂ คือ alcohol เพราะมี O–H
+o11u2c8|1|ต้องร้อน และตัดที่ C–O||
+o11u2c8|2||นี่คือ alcohol|O มีคู่อิเล็กตรอน จึงรับ H-bond ได้
+o12dzkp|0|นี่คือ 2,4-DNP||
+o129itg|1|ตัวสุดท้ายคือ imine||
+o126xwf|0|ในกรดได้ enol ที่เป็นกลาง||นี่คือ nucleophilic addition
+o126xwf|2|||นี่คือ Cannizzaro
+o13pupf|0|||H-bond มีผลมากกว่ามวล
+o13pupf|1|ว่องไวที่สุดในอนุพันธ์กรด เจอน้ำก็สลาย||
+o13p3ja|2|ง่ายสุดคือ acyl halide||ester ง่ายกว่า เพราะ N ให้ e⁻ เก่งกว่า O
+o14r5kc|0||ตัวเล็กจับ H-bond กับน้ำได้|โซ่ยาวไม่ชอบน้ำ
+o14uart|0|||ตัวดึง e⁻ เช่น NO₂ กับวง benzene
+o14kyd9|1|2° ยังมี H บน N จึงเกิดได้||
+b017wq1|1|||วิตามิน เกลือแร่ น้ำ ไม่นับเป็นสี่กลุ่มหลัก
+b017wq1|2|เป็นลักษณะภายนอก บอกพฤติกรรมในน้ำไม่ได้|เป็นสมบัติของนิวเคลียสอะตอม|ไม่ใช่สมบัติทางเคมี
+b01cnbj|0|กลับด้าน จะเป็นแบบนี้ในน้ำมัน|นี่คือ liposome|ต้องแยกหัวกับหางคนละฝั่ง
+b01cnbj|1|||น้ำหุ้มทั้งสอง ion
+b01cnbj|2||นี่คือ covalent bond|
+b017wk1|0||ลำไส้เล็กเป็นเบสอ่อน|นี่คือน้ำลาย
+b011yw8|0|นี่คือ chiral molecule||
+b011yw8|1|ซ้อนกันได้คือสารตัวเดียวกัน|นี่คือ diastereomer|
+b02t3db|1|||นี่คือ isomerization ของ aldose เป็น ketose
+b02yitl|0|||นี่คือ sucrose
+b02yitl|2||นี่คือ maltose|
+b02qtov|0|นี่คือแป้งทั่วไปที่ย่อยง่าย|pepsin ย่อยโปรตีน|แบคทีเรียในลำไส้ใหญ่หมักได้กรดไขมันสั้น
+b020m7g|0|||ใช้ได้ทั้ง aldose กับ ketose, สีแดงเชอร์รีคือ Seliwanoff
+b020m7g|1|ตรวจน้ำตาลรีดิวซ์คือ Benedict|ตะกอนแดงอิฐคือ Benedict|นี่คือ iodine test
+b020m7g|2|||นี่คือ Bial's test
+b03tt41|0|||ไม่ชอบน้ำแต่ละลายใน ether ได้
+b03tt41|1||เป็นของ nucleic acid|4 kcal/g คือ carbohydrate, ขนส่ง O₂ คือ hemoglobin
+b03tt41|2|นี่คือ hydrophilic|นี่คือ hydrophobic|นี่คือ amphoteric
+b03yghp|0|||นี่คือ saponifiable lipid
+b03visc|2|นี่คือ micelle|นี่คือ lysosome|นี่คือ lipoprotein
+b03qtvw|2||นี่คือ triglyceride กับ phospholipid|
+b03yjg8|0|สลับกัน iodine เติมที่พันธะคู่|ความยาวสายดูจาก saponification value|
+b03yjg8|1||นี่คือ chylomicron|นี่คือ VLDL
+b04led3|0|นี่คือ nonessential|สร้างไม่ได้ ไม่เกี่ยวกับเวลา|นี่คือ nonessential
+b04led3|1|||นี่คือ branched-chain ซึ่งไม่ดูดแสง UV ช่วงนี้
+b04led3|2|นี่คือ acidic amino acid||นี่คือกลุ่มมี OH
+b04tkjj|0|เกิดเมื่อ pH สูงกว่า pI||เกิดเมื่อ pH เท่ากับ pI
+b04tkjj|1|ในน้ำจริงแทบไม่อยู่ในรูปนี้|เป็นแบบนี้ตอน pH ต่ำ|เป็นแบบนี้ตอน pH สูง
+b04tkjj|2|||เกิดเมื่อ pH สูงกว่า pI
+b044zpl|2||นี่คือ lead acetate test|นี่คือ biuret test
+b04gflg|1|มีกรดอะมิโน 3 ตัว Glu, Cys, Gly||โปรตีน 4 สายเช่น hemoglobin หรือ catalase
+b04m495|0|||นี่คือ ionic bond หรือ salt bridge
+b04m495|1|||นี่คือ globular protein
+b04srdf|0|||ไขมันทำให้ฟองยุบ จึงห้ามมีไข่แดงปน
+b04srdf|2|||ลำดับเปลี่ยนคือ mutation
+b05smt4|0|||นี่คือ feedback inhibition
+b05smt4|1|นี่คือ allosteric site||นี่คือส่วน pro ของ zymogen
+b05smt4|2|||สลับกัน เอนไซม์ไม่เปลี่ยน ΔG
+b05ekcm|1||นี่คือ ligase|นี่คือ oxidoreductase
+b05aam6|2||affinity ดูจาก Km|
+b054hu3|2||กลับทิศ ตัวท้ายต้องย้อนมาตัวแรก|
+b06u3qx|0|มี phosphate แล้วเรียก nucleotide||ขาด base ไปก็ไม่ใช่ nucleoside
+b06i3x4|1|||นี่คือ rRNA
+b06i3x4|2||นี่คือ tRNA|
+b06pncf|0|||phosphate ทำให้ DNA เป็นลบ
+b07mhwm|2|นี่คือ transcription||
+b07kivm|0|นี่คือ DNA ligase|นี่คือ topoisomerase|นี่คือ primase
+b07kivm|1||นี่คือ DNA ligase|นี่คือ helicase
+b07kivm|2||นี่คือ helicase|
+b07xycv|2|นี่คือ missense mutation||
+b077zv2|0|นี่คือ A site|นี่คือ E site|release factor เข้า A site
+b077zv2|1|นี่คือ P site|นี่คือ E site|
+b07irxb|2||substrate เข้ามาคือเปิดยีน เรียก induction|นี่คือ constitutive gene
+b07ukjg|0||นี่คือ CAP|
+b084rh5|0||นี่คือ anabolism|
+b084rh5|2|นี่คือ stage I||
+b084yad|1|||นี่คือ cyclic pathway
+b08suhq|0|นี่คือ isomerization|นี่คือ hydrolysis|
+b08suhq|1|นี่คือ group transfer|นี่คือ ligation|นี่คือ hydrolysis
+b08suhq|2|นี่คือ hydrolysis|ต่อพันธะต้องจ่าย ATP ไม่ใช่ได้|นี่คือ isomerization
+b08anyp|2||นี่คือ nuclease|นี่คือ ATP synthase หรือ kinase
+b08cyj9|0|||นี่คือสมดุล
+b08cyj9|1|||นี่คือสมดุล
+b09roq4|1||นี่คือ cyanide กับ CO|
+b09lltj|2|นี่คือ glycogen synthase||
+b095ug0|1|นี่คือ sucrase deficiency|นี่คือแพ้โปรตีนนมวัว|นี่คือ galactosemia
+b095ug0|2|นี่คือ galactosemia|นี่คือ McArdle|fructose เผาที่ตับ ไม่ได้ค้างที่สมอง
+b11ddb1|0||นี่คือ hydration|
+b11ddb1|1|เติม H₂ คือ hydrogenation ในฝั่งสร้าง|ดึงน้ำออกคือ dehydration ในฝั่งสร้าง|ตัวที่ใช้ตัดคือ CoA
+b11ha5y|0||นี่คือ thioesterase|
+b11vdcl|0|นี่คือ acetyl CoA carboxylase||
+b11d9un|0||นี่คือ oleic acid|นี่คือ stearic acid
+b11d9un|2|นี่คือ Tay–Sachs||
+b12lc5g|1||นี่คือ aminopeptidase|นี่คือ carboxypeptidase
+b12piln|2||committed step มักย้อนไม่ได้|เป็นจุดที่ถูกคุมแน่นที่สุด
+b125ug0|0|||นี่คือ alkaptonuria
+b125ug0|1|นี่คือ MSUD|นี่คือ PKU|นี่คือโรคไต
+b13l00e|1|||uric acid เป็นปลายทางของการสลาย
+b1343u3|1|||orotate เป็น pyrimidine และอยู่ฝั่งสร้าง
+b135ug0|1|||นี่คือ ADA deficiency (SCID)
+b135ug0|2|นี่คือ Lesch–Nyhan||นี่คือ G6PD deficiency
+b14kz8n|1||นี่คือสารอาหาร ไม่ใช่หมู่อาหาร|เนื้อ นม ไข่ ถั่ว อยู่หมู่เดียวกัน
+b14kz8n|2||นี่คือ macronutrient|น้ำจำเป็นมาก
+b14lc1r|0|นี่คือน้ำตาลเชิงเดี่ยว||9 kcal/g คือไขมัน
+b14lc1r|1|||นี่คือ oleic acid
+b14lc1r|2|||ลด triglyceride คือ omega-3
+b14bwok|0||นี่คือ thermic effect of food|
+b14bwok|1|ต้องบวก ไม่ใช่ลบ|ยังไม่รวมกิจกรรม|เป็น kcal ต่อกิโลกรัม ไม่ใช่ TDEE
+b14lm0g|2|กลุ่มนี้ใช้ราว 1,600|กลุ่มนี้ใช้ราว 2,400|กลุ่มนี้ใช้ราว 1,600
+b14ij03|1|นี่คือ kwashiorkor|นี่คือ metabolic syndrome|
