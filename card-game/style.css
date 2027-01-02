@@ -67,7 +67,7 @@ button.card{transition:transform .18s}
 .cover .btn.hot{font-size:22px;min-height:58px;padding:10px 34px;border-radius:16px}.act.sm{margin-top:14px}
 .nums{display:flex;flex-wrap:wrap;gap:4px 18px;font-size:14px;margin-top:18px}.nums b{font:600 18px/1.3 var(--h);margin-right:5px}
 /* เลขรุ่นมุมขวาบน */
-.ver{position:absolute;z-index:1;top:calc(var(--st) + 8px);right:calc(env(safe-area-inset-right,0px) + 10px);margin:0;padding:2px 9px;border-radius:99px;background:#071f27b3;color:#fff6e4;font-size:13px;line-height:1.4;font-variant-numeric:tabular-nums;pointer-events:none}
+.ver{position:absolute;z-index:1;top:calc(var(--st) + 8px);right:calc(env(safe-area-inset-right,0px) + 10px);margin:0;color:#fff6e48c;font-size:11px;line-height:1.4;font-variant-numeric:tabular-nums;pointer-events:none}
 /* จอคอมและแท็บเล็ตแนวนอน: เมนูอยู่กลางจอ บอสจ้องอยู่เหนือเมนู ทีมยืนขนาบสองข้าง · --pw ครึ่งความกว้างเมนู */
 .mg{transform:translate(4px,4px)}
 @media(min-aspect-ratio:1/1) and (min-height:481px){[data-p=home]{--pw:270px}
@@ -404,7 +404,7 @@ button.card{transition:transform .18s}
 .pfc{display:inline-flex;align-items:center;gap:11px;min-height:56px;padding:5px 18px 5px 6px;border-radius:99px;background:#071f27b3;color:#fff6e4;text-align:left;margin-top:16px;max-width:100%}.pfc .mug{width:48px;height:48px;margin:0}.pfc span{min-width:0}.pfc b{display:block;font:500 17px/1.25 var(--h);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.pfc small{display:block;font-size:13px;line-height:1.3;color:#ffd97a}
 /* จอแนวนอน: โปรไฟล์ไปอยู่มุมซ้ายบนใต้ปุ่มเสียง ปุ่มเริ่มเล่นจะได้ไม่ตกขอบ · มือถือแนวนอนอยู่ข้างปุ่มเสียง */
 @media(min-aspect-ratio:1/1){.cover .pfc{position:absolute;z-index:2;margin:0;top:calc(var(--st) + 60px);left:calc(env(safe-area-inset-left,0px) + 8px);max-width:230px}}
-@media(min-aspect-ratio:1/1) and (max-height:480px){.cover .pfc{top:calc(var(--st) + 22px);left:calc(max(20px,4vw,calc(env(safe-area-inset-left,0px) + 8px)) + min(36vw,42vh) + 72px);min-height:50px;max-width:180px}.cover:has(#full) .pfc{left:calc(max(20px,4vw,calc(env(safe-area-inset-left,0px) + 8px)) + min(36vw,42vh) + 148px)}.pfc .mug{width:42px;height:42px}}
+@media(min-aspect-ratio:1/1) and (max-height:480px){.cover .pfc{top:calc(var(--st) + 22px);left:calc(max(20px,4vw,calc(env(safe-area-inset-left,0px) + 8px)) + min(36vw,42vh) + 72px);min-height:50px;max-width:212px}.cover:has(#full) .pfc{left:calc(max(20px,4vw,calc(env(safe-area-inset-left,0px) + 8px)) + min(36vw,42vh) + 148px)}.pfc .mug{width:42px;height:42px}}
 .pfc .mug,.pfa .mug{box-shadow:0 0 0 3px #e2b04a}
 .pfa{flex:none;width:58px;height:58px;padding:0;border-radius:50%;background:none}.pfa .mug{display:block;width:100%;height:100%;margin:0}.pfr{display:flex;align-items:flex-end;gap:14px}.pfr label{flex:1;min-width:0}
 .pfx{display:flex;align-items:center;border-radius:16px;margin:4px 0 14px;color:#fff;border:3px solid #d79a25;background:#10222b;overflow:hidden}.pfx i{flex:none;display:block;width:clamp(140px,46%,250px);aspect-ratio:1;border-right:3px solid #d79a25;background:radial-gradient(circle at 50% 38%,#d6eef0,#4b93a1 52%,#173843);overflow:hidden}.pfx svg{display:block;width:100%;height:100%}.pfx p{margin:0;padding:12px 16px;line-height:1.45;min-width:0;overflow-wrap:anywhere}.pfx b{display:block;font:600 clamp(17px,4.7vw,23px)/1.25 var(--h);color:#ffd97a}
